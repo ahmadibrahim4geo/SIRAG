@@ -150,3 +150,6 @@ Parsed actual 2659-row upstream index (43 categories) in execution harness, obse
 
 ## Cross-run Arabic review and advisory integration
 New reviewed exact paragraph-span copy editor for equivalent-format runs, numeric/protected-span guards, advisory selection bridge and three fixtures. Confirmed previous run 46501602521: 192 Node +109 native Python passed. New CI pending. Complex fields/different styles and native Word remain open.
+
+## Existing footer repair and temporal cartography
+Added single-section missing PAGE footer repair with actual OOXML relationship/content type and source integrity; no existing footer replacement. Added actual common-support temporal choropleth series with shared breaks/colors/scale, checksummed outputs and tests. Three test bodies, CI pending. Host and print acceptance separate.

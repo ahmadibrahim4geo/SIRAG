@@ -24,3 +24,5 @@ Do not change breaks merely to exaggerate difference.
 
 ## Resources
 Detailed governing requirements: [master plan §15](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+For a temporal normalized choropleth with a shared polygon layer and comparable definitions, use `scripts/map_series.py`: stable IDs, common breaks/colors/extent/scale and individual provenance; inspect actual images and do not assume temporal comparability.
