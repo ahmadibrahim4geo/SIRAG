@@ -24,3 +24,7 @@ No fabricated accuracy or sensor coverage.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Expanded executable and methodology path
+Use `spectral` for the explicit 11 index IDs and `landsatScale` for product-specific C2 L2 reflectance/temperature scaling. Verify sensor bands, QA/masks, DN range and actual scene before interpretation.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.

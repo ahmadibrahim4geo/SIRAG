@@ -27,3 +27,7 @@ Detailed governing requirements: [master plan §10](../../docs/SIRAG_MASTER_DEVE
 ## Additional validated component path
 For DD/DMS and column-order preflight, use `node scripts/sirag.mjs coordinates authorized.json`. Specify longitude/latitude columns and verified EPSG:4326, explicitly confirm axis order before returning points. Never auto-swap or infer CRS from range.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Expanded executable and methodology path
+Use `inventory_extended.py --deep` for explicit local mixed-format metadata and `scientific_native.py netcdf` for CF attributes. Format recognition, metadata read, geometry validation and actual analysis are distinct.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.

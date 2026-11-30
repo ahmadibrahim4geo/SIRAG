@@ -28,3 +28,7 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Tested local implementation path
 Use `scripts/terrain_native.py overlay` with already aligned normalized criterion GeoTIFFs and explicit nonnegative weights summing to one. NoData propagates. Do not infer criterion normalization.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
+
+## Expanded executable and methodology path
+Use `topsis` for explicitly directed vector-normalized alternatives and `sensitivity` for declared weight scenarios. No universal thresholds or probabilistic uncertainty inferred.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.

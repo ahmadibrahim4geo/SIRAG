@@ -24,3 +24,7 @@ Use local_inventory.py; unknown format or CRS remains unknown.
 
 ## Resources
 Detailed governing requirements: [master plan §10](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Expanded executable and methodology path
+Use `inventory_extended.py` on an explicitly authorized folder, with bounded depth and count. `--deep` activates optional metadata readers; report unsupported and failed paths, not false read support.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.

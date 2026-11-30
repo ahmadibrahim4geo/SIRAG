@@ -27,3 +27,7 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Additional validated component path
 Use `method` to structure discovery when the method is absent. It plans scientific and software searches separately; no live search or verified scientific method is implied. Respect local-only and network policies.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Expanded executable and methodology path
+Use `methodSearch` and `methodCard` for the 101-entry 20-family discovery index. This is not a whitelist; fill the full MethodCard and verify source literature for any method before execution.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.

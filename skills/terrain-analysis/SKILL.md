@@ -27,3 +27,7 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Tested local implementation path
 Use `scripts/terrain_native.py slope` on an authorized north-up metre GeoTIFF with confirmed metre elevation. Preserve NoData and check output CRS.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
+
+## Expanded executable and methodology path
+Use `terrainCell` for Horn slope, aspect, TPI, Riley TRI and local hillshade on 3x3 projected metre windows. Raster-wide terrain outputs are still limited to the separate native adapter.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
