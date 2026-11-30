@@ -1,0 +1,59 @@
+{
+  "environment": "V8; exact revised core function bodies and previous/new tests; exact Crossref adapter with injected synthetic fetcher and AbortSignal.timeout shim",
+  "results": [
+    {
+      "id": "scope-deny",
+      "status": "PASS"
+    },
+    {
+      "id": "rainfall",
+      "status": "PASS"
+    },
+    {
+      "id": "contradiction",
+      "status": "PASS"
+    },
+    {
+      "id": "percent-rounding",
+      "status": "PASS"
+    },
+    {
+      "id": "zero-denominator",
+      "status": "PASS"
+    },
+    {
+      "id": "overlay",
+      "status": "PASS"
+    },
+    {
+      "id": "network",
+      "status": "PASS"
+    },
+    {
+      "id": "join",
+      "status": "PASS"
+    },
+    {
+      "id": "abstract-limit",
+      "status": "PASS"
+    },
+    {
+      "id": "explicit high-impact permission",
+      "status": "PASS"
+    },
+    {
+      "id": "crossref-no-network-without-explicit-approval",
+      "status": "PASS"
+    },
+    {
+      "id": "crossref-metadata-only",
+      "status": "PASS"
+    },
+    {
+      "id": "crossref-404-unverified",
+      "status": "PASS"
+    }
+  ],
+  "initial_harness_failure": "Two authorized cases initially failed because V8 lacked AbortSignal. Retested with explicit timeout shim; actual timeout behavior not tested.",
+  "limitations": "No live network calls. Native Node test runner unconfirmed; mock tests establish control flow only."
+}

@@ -1,4 +1,12 @@
-export function allowAction(contract,action){if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions))return false;if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;if(["network","download","upload"].includes(action)&&contract.network_policy!=="ALLOW")return false;if(action==="download"&&!["ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy))return false;if(action==="download"&&contract.data_policy==="APPROVE_EACH_SOURCE"&&contract.source_approved!==true)return false;return true}
+export function allowAction(contract,action){
+ if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions)||typeof action!=="string")return false;
+ if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;
+ const guarded=["network","download","upload","send","publish","delete","install","overwrite","copy_external","execute_external"];
+ if(guarded.includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
+ if(["network","download","upload","send"].includes(action)&&contract.network_policy!=="ALLOW")return false;
+ if(action==="download"&&(!["ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.data_policy==="APPROVE_EACH_SOURCE"&&contract.source_approved!==true))return false;
+ return true
+}
 
 export function summarize(values){if(!Array.isArray(values)||!values.length||values.some(x=>typeof x!=="number"||!Number.isFinite(x)))throw Error("Finite numeric data required");const min=Math.min(...values),max=Math.max(...values);return {min,max,range:max-min,mean:values.reduce((a,b)=>a+b,0)/values.length,max_min_ratio:min===0?null:max/min}}
 
