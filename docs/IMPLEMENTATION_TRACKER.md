@@ -103,3 +103,6 @@ Added 7 terrain products, 12 spectral index variants, cost distance with barrier
 
 ## Spatial validation and real geography
 Added actual blocked CV for five algorithms with separation, complete fold accounting and baselines; three synthetic test bodies. Added Natural Earth public-domain pinned regional fixture with three real-data test bodies (geometry/density/point containment; distances; GPKG and PNG). One primary paper's specific spatial-CV recommendation reviewed from full text, not independent implementation acceptance. CI pending.
+
+## Real-data topology correction
+Run 46442141681: 166 Node passed, native 73 executed (one assertion failure and one error); all spatial CV fixtures passed. Natural Earth contains invalid polygon geometry; native reprojection rejected it. Added explicit, auditable repair on a copy and rejection tests; new CI pending. No raw source modified, no failure concealed.

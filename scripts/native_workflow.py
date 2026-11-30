@@ -79,6 +79,9 @@ def _adapter(op,paths,out,p):
     if op=='choropleth':
         from map_native import render
         _keys(p,['layer','spec'],['layer','spec']);return render(paths[0],out,p['spec'],paths[1],_layer(p))
+    if op=='repair-polygons':
+        from geometry_repair import repair_polygons
+        _keys(p,['layer','id_field','diagnostic_crs','max_relative_area_change','repair_approved'],['layer','id_field','diagnostic_crs','max_relative_area_change','repair_approved']);return repair_polygons(paths[0],_layer(p),out,p['id_field'],p['diagnostic_crs'],p['max_relative_area_change'],p['repair_approved'])
     if op=='terrain-product':
         from raster_science import terrain_product
         _keys(p,['operation','vertical_metres','azimuth','altitude'],['operation','vertical_metres']);return terrain_product(paths[0],out,**p)
@@ -96,7 +99,7 @@ def _adapter(op,paths,out,p):
         _keys(p,['harmonized_classes_confirmed'],['harmonized_classes_confirmed']);return categorical_change(paths[0],paths[1],out,**p)
     raise ValueError('Unknown adapter; discover and review a suitable implementation')
 # Number of named file inputs and formats, fixed output suffix. Overlay accepts >=2 TIFFs.
-OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif'),'terrain-product':(['.tif'],'.tif'),'spectral-product':(None,'.tif'),'cost-distance':(['.tif','.tif'],'.tif'),'drainage-product':(['.tif'],'.tif')}
+OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif'),'repair-polygons':(['.gpkg'],'.gpkg'),'terrain-product':(['.tif'],'.tif'),'spectral-product':(None,'.tif'),'cost-distance':(['.tif','.tif'],'.tif'),'drainage-product':(['.tif'],'.tif')}
 
 def execute(spec,target):
     _keys(spec,['id','question','contract','inputs','steps'],['id','question','contract','inputs','steps'])

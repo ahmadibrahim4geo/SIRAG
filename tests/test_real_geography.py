@@ -9,12 +9,22 @@ class RealGeography(unittest.TestCase):
         return tuple(gpd.read_file(ROOT/'tests'/'fixtures'/('natural-earth-'+n+'.geojson')) for n in ('countries','capitals'))
     def test_real_geometry_and_population(self):
         from pyproj import Geod
-        g,p=self.data();self.assertEqual(len(g),3);self.assertEqual(len(p),3);self.assertEqual(g.crs.to_epsg(),4326);self.assertTrue(g.geometry.is_valid.all());self.assertEqual(set(g['POP_YEAR']),{2019})
+        g,p=self.data();self.assertEqual(len(g),3);self.assertEqual(len(p),3);self.assertEqual(g.crs.to_epsg(),4326);self.assertFalse(g.geometry.is_valid.all(),'Upstream invalid geometry must be detected');self.assertEqual(set(g['POP_YEAR']),{2019})
         self.assertEqual(dict(zip(g.ADM0_A3,g.POP_EST)),{'EGY':100388073,'LBY':6777452,'SDN':42813238})
-        area=g.to_crs(6933).geometry.area.to_numpy();geo=Geod(ellps='WGS84')
-        for geom,computed in zip(g.geometry,area):
-            geodesic=abs(geo.geometry_area_perimeter(geom)[0]);self.assertLess(abs(computed-geodesic)/geodesic,.03)
-        for _,row in p.iterrows():self.assertTrue(g.loc[g.ADM0_A3==row.adm0_a3].geometry.iloc[0].covers(row.geometry))
+        import geopandas as gpd
+        from geometry_repair import repair_polygons
+        from research_io import digest
+        source=ROOT/'tests'/'fixtures'/'natural-earth-countries.geojson';before=digest(source)
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/'repaired.gpkg';report=repair_polygons(source,None,out,'ADM0_A3','EPSG:6933',.01,True)
+            self.assertGreater(report['repaired_count'],0);self.assertEqual(report['repaired_count'],int((~g.geometry.is_valid).sum()))
+            self.assertEqual(digest(source),before)
+            print('NATURAL_EARTH_REPAIR_EVIDENCE '+json.dumps(report,ensure_ascii=False))
+            q=gpd.read_file(out);self.assertTrue(q.geometry.is_valid.all())
+            area=q.to_crs(6933).geometry.area.to_numpy();geo=Geod(ellps='WGS84')
+            for geom,computed in zip(q.geometry,area):
+                geodesic=abs(geo.geometry_area_perimeter(geom)[0]);self.assertLess(abs(computed-geodesic)/geodesic,.03)
+            for _,row in p.iterrows():self.assertTrue(q.loc[q.ADM0_A3==row.adm0_a3].geometry.iloc[0].covers(row.geometry))
     def test_real_capital_distances(self):
         from geographic_native import geodesic
         _,p=self.data();points={r['name']:[r.geometry.x,r.geometry.y] for _,r in p.iterrows()}
@@ -25,13 +35,17 @@ class RealGeography(unittest.TestCase):
         from PIL import Image
         from native_gis import vector_operation
         from map_native import render
+        from geometry_repair import repair_polygons
         from research_io import digest
         g,_=self.data();font=Path(os.environ.get('SIRAG_TEST_ARABIC_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
         if not font.is_file():self.skipTest('Local test font unavailable')
         source=ROOT/'tests'/'fixtures'/'natural-earth-countries.geojson';before=digest(source)
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);input=root/'countries.gpkg';projected=root/'projected.gpkg';out=root/'density.gpkg';png=root/'density.png'
-            g.to_file(input,layer='countries',driver='GPKG');vector_operation('reproject',input,projected,layer='countries',crs='EPSG:6933')
+            g.to_file(input,layer='countries',driver='GPKG')
+            with self.assertRaisesRegex(ValueError,'Invalid'):vector_operation('reproject',input,projected,layer='countries',crs='EPSG:6933')
+            fixed=root/'repaired.gpkg';repair_polygons(input,'countries',fixed,'ADM0_A3','EPSG:6933',.01,True)
+            vector_operation('reproject',fixed,projected,layer='result',crs='EPSG:6933')
             q=gpd.read_file(projected);q['density']=q['POP_EST']/(q.geometry.area/1e6)
             self.assertTrue(90<q.loc[q.ADM0_A3=='EGY','density'].iloc[0]<115)
             self.assertTrue(3<q.loc[q.ADM0_A3=='LBY','density'].iloc[0]<5)
