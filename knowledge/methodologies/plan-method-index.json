@@ -2346,12 +2346,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/hydrology_extensions.mjs d8Catchment",
       "scripts/terrain_native.py flow"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
     "validation": [
-      "Sinks, flats, ties, expected directions"
+      "Sinks, flats, ties, expected directions",
+      "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -2436,12 +2438,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/hydrology_extensions.mjs d8Catchment",
       "GRASS/QGIS/WhiteboxTools"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
     "validation": [
-      "Known basin and boundary, independent outlet checks"
+      "Known basin and boundary, independent outlet checks",
+      "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -2480,12 +2484,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/hydrology_extensions.mjs d8Catchment",
       "GRASS/QGIS/WhiteboxTools"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
     "validation": [
-      "Field/channel comparison and scale sensitivity"
+      "Field/channel comparison and scale sensitivity",
+      "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
