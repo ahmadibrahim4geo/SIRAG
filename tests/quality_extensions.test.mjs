@@ -17,8 +17,8 @@ test("academic style profile uses inspected sources and consented abstract corre
  const {academicStyleProfile}=await import("../scripts/quality_extensions.mjs");
  const sample={source_id:"T1",locator:"chapter 2 paragraph 4",text:"توضح النتائج تباينًا مكانيًا. ويُفسر هذا التباين في ضوء العوامل المحلية.",genre:"geography thesis",kind:"thesis",access:"FULL_TEXT",reviewed:true,use_permitted:true,observations:[{feature:"paragraph-function",guidance:"Separate reporting from interpretation."}]};
  const config={samples:[sample],language:"ar",scope:"results writing",consent:{approved:true,local_only:true},corrections:[{id:"L1",feature:"grammar",guidance:"Review prepositional agreement.",accepted:true,consent:true}]};
- const p=academicStyleProfile(config);assert.equal(p.provenance[0].source_id,"T1");assert.equal(p.model_training,false);assert.ok(!JSON.stringify(p).includes(sample.text));
- assert.throws(()=>academicStyleProfile({...config,samples:[{...sample,access:"ABSTRACT_ONLY"}]}));
- assert.throws(()=>academicStyleProfile({...config,corrections:[{...config.corrections[0],consent:false}]}));
- assert.throws(()=>academicStyleProfile({...config,samples:[{...sample,observations:[{feature:"paragraph-function",guidance:sample.text}]}]}));
+ const p=academicStyleProfile(config);assert(p.provenance[0].source_id==="T1");assert(p.model_training===false);assert(!JSON.stringify(p).includes(sample.text));
+ assert(reject(()=>academicStyleProfile({...config,samples:[{...sample,access:"ABSTRACT_ONLY"}]})));
+ assert(reject(()=>academicStyleProfile({...config,corrections:[{...config.corrections[0],consent:false}]})));
+ assert(reject(()=>academicStyleProfile({...config,samples:[{...sample,observations:[{feature:"paragraph-function",guidance:sample.text}]}]})));
 });
