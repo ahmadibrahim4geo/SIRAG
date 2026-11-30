@@ -71,10 +71,12 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
     word = DispatchEx("Word.Application")
     doc = None
     history = []
+    original_update_links = None
     try:
         word.Visible = False
         word.DisplayAlerts = 0
         word.AutomationSecurity = 3
+        original_update_links = word.Options.UpdateLinksAtOpen
         word.Options.UpdateLinksAtOpen = False
         doc = word.Documents.Open(str(out), ConfirmConversions=False, ReadOnly=False, AddToRecentFiles=False)
         if doc.ProtectionType != -1 or doc.ReadOnly:
@@ -89,6 +91,9 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
         def token(f):
             parts = str(f.Code.Text).strip().split()
             return parts[0].upper() if parts else ""
+        def internal_hyperlink(f):
+            code=str(f.Code.Text).strip()
+            return token(f)=="HYPERLINK" and code.upper().startswith("HYPERLINK \\L ")
         def snapshot():
             doc.Repaginate()
             records = []
@@ -97,12 +102,24 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
                 if kind in SUPPORTED:
                     records.append([kind, str(f.Code.Text), str(f.Result.Text),
                                     int(f.Result.Information(3)), int(f.Result.Information(1))])
-            payload = json.dumps([int(doc.ComputeStatistics(2)), records], ensure_ascii=False)
+            # Include actual semantic heading and stable authored bookmark positions.
+            targets=[]
+            for para in doc.Paragraphs:
+                if 1 <= int(para.OutlineLevel) <= 9:
+                    r=para.Range.Duplicate;r.Collapse(1)
+                    targets.append(["heading",str(para.Range.Text),int(r.Information(3)),int(r.Information(1))])
+            for b in doc.Bookmarks:
+                if str(b.Name).startswith("SIRAG_"):
+                    r=b.Range.Duplicate;r.Collapse(1)
+                    targets.append([str(b.Name),int(r.Information(3)),int(r.Information(1))])
+            payload = json.dumps([int(doc.ComputeStatistics(2)), records, targets], ensure_ascii=False)
             return hashlib.sha256(payload.encode("utf-8")).hexdigest()
         previous, stable = None, False
         for i in range(max_iterations):
             for f in list(fields()):
                 kind = token(f)
+                if internal_hyperlink(f):
+                    continue  # Word may create these inside refreshed TOCs.
                 if kind not in SUPPORTED or f.Locked:
                     raise RuntimeError("Unsupported or locked field encountered")
                 if kind != "TOC" and not f.Update():
@@ -128,12 +145,21 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
                   "pdf_sha256":digest(pdf),"index_accuracy":"NOT_VERIFIED","visual_acceptance":"NOT_RUN"}
         (t/"refresh-evidence.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         return result
+    except Exception as exc:
+        failure={"status":"BLOCKED","index_accuracy":"NOT_VERIFIED","iterations":history,
+                 "source_sha256":original,"error_type":type(exc).__name__}
+        (t/"refresh-evidence.json").write_text(json.dumps(failure,indent=2),encoding="utf-8")
+        raise
     finally:
         try:
             if doc is not None:
                 doc.Close(False)
         finally:
-            word.Quit()
+            try:
+                if original_update_links is not None:
+                    word.Options.UpdateLinksAtOpen=original_update_links
+            finally:
+                word.Quit()
 
 
 if __name__ == "__main__":
