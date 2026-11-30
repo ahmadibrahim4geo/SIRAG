@@ -20,3 +20,6 @@ See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md)
 
 ## Final synchronization
 Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXING_EXPANSION_PLAN.md). Require stable target IDs, independently observed printed labels and physical pages. Use [validator](../../scripts/academic_index_validator.py) and [guarded Word refresh](../../scripts/academic_field_refresh.py). Do not claim final acceptance from successful refresh alone. Missing observations or changed hashes invalidate acceptance.
+
+### Actual PDF evidence (linked index rows)
+Use `python scripts/academic_pdf_index_evidence.py locators.json final.docx final.pdf --ledger-out evidence.json` to extract printed labels and internal link destinations from actual PDF text regions using reviewed row/target locators. The script checks anchor text and compares physical destinations with independently located target pages, then validates the resulting ledger. It does not discover every row automatically; ambiguous RTL text, missing links and unsupported reference types require reviewed manual evidence. Do not treat this as native Word or visual acceptance.
