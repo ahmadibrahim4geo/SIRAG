@@ -22,3 +22,7 @@ No Moran/LISA values without real calculation.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Additional bounded scientific tools
+Use `quadrat` for rectangular full-cell counts and `localMoran` for descriptive local Moran statistics and quadrants. No significance claim; verify weights, study geometry, permutations and multiple comparisons before inference.
+See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
