@@ -1,0 +1,149 @@
+{
+  "creation_approved": true,
+  "content_approved": true,
+  "document_type": "scientific-report",
+  "title": "تقرير تجريبي عن البيانات الجغرافية",
+  "profile": {
+    "profile_id": "sirag-ar-draft-v1",
+    "institutional_standard": false,
+    "arabic_font": "Arial",
+    "latin_font": "Times New Roman",
+    "body_pt": 14,
+    "heading_pts": [
+      18,
+      16,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "caption_pt": 12,
+    "table_pt": 12,
+    "line_spacing": 1.5,
+    "space_after_pt": 6,
+    "page_margins_cm": {
+      "top": 2.5,
+      "bottom": 2.5,
+      "left": 2.5,
+      "right": 3
+    },
+    "page_size_cm": [
+      21,
+      29.7
+    ],
+    "body_alignment": "both",
+    "locale": "ar-EG",
+    "note": "Configurable fallback only; no font bundled or presence claimed."
+  },
+  "expected_outline": [
+    {
+      "id": "intro",
+      "title": "المقدمة",
+      "level": 1
+    },
+    {
+      "id": "method",
+      "title": "المنهجية",
+      "level": 1
+    },
+    {
+      "id": "results",
+      "title": "النتائج",
+      "level": 1
+    },
+    {
+      "id": "refs",
+      "title": "المراجع",
+      "level": 1
+    }
+  ],
+  "source_ids": [
+    "SYNTHETIC-1"
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "status": "COMPLETE",
+      "content_reviewed": true,
+      "source_ids": [
+        "SYNTHETIC-1"
+      ],
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "direction": "rtl",
+          "text": "هذا مثال اصطناعي لا يمثل نتائج دراسة ميدانية."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "status": "COMPLETE",
+      "content_reviewed": true,
+      "source_ids": [
+        "SYNTHETIC-1"
+      ],
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "direction": "rtl",
+          "text": "تستخدم قيم افتراضية لاختبار تنسيق الوثيقة فقط."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "status": "COMPLETE",
+      "content_reviewed": true,
+      "source_ids": [
+        "SYNTHETIC-1"
+      ],
+      "blocks": [
+        {
+          "kind": "table",
+          "rtl": true,
+          "caption": "قيم افتراضية لاختبار الجدول",
+          "source": "SYNTHETIC-1",
+          "rows": [
+            [
+              "الفئة",
+              "القيمة"
+            ],
+            [
+              "أ",
+              "10"
+            ],
+            [
+              "ب",
+              "20"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "status": "COMPLETE",
+      "content_reviewed": true,
+      "source_ids": [
+        "SYNTHETIC-1"
+      ],
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "direction": "rtl",
+          "text": "SYNTHETIC-1 — بيانات اختبار اصطناعية، ليست مرجعًا علميًا منشورًا."
+        }
+      ]
+    }
+  ],
+  "lists": [
+    "contents",
+    "tables"
+  ],
+  "page_number_footer": true,
+  "title_page": true
+}

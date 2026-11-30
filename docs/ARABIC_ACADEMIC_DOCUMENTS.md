@@ -19,3 +19,6 @@ Config: scope="format-only", formatting_approved=true, source_sha256 from audit,
 
 ## Quality gate
 Check outline coverage, title and headings, scientific coherence, paragraph styles, bidi/Latin preservation, page layout, captions, lists, tables, references, and original content. Separate technical OOXML evidence from actual rendering and scientific evidence. Do not claim a document is fully formatted until its final pages are inspected.
+
+## Assemble a complete new document
+`python scripts/create_academic_docx.py approved-content.json new.docx` assembles an actual Word file from supplied approved content. See `examples/academic-report-content.json`. The expected_outline must contain ordered unique IDs, exact titles and levels. Each section declares COMPLETE/PARTIAL/MISSING, actual text/table/image blocks, reviewed content and source IDs. Missing sections block full creation unless partial output is explicitly approved and labeled. Images require local path and hash approval. The assembler supports a title page, semantic headings, RTL/LTR paragraphs, tables with repeated header, supplied figures/maps, genuine SEQ caption fields, TOC and list fields, and PAGE footer field. No page numbers invented. It does not independently verify the scientific claims or render Word pages; refresh fields and inspect the output in an actual host before final delivery.

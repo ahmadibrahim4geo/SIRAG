@@ -17,3 +17,5 @@ Actual formatted document and explicit completeness/limitations; no invented inf
 
 ## Execution and limits
 See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md), [profiles](../../templates/academic-documents/profiles.json), [outline templates](../../templates/academic-documents/outlines.json) and [local DOCX adapter](../../scripts/academic_docx.py). Automated structural inspection is not native visual validation or scientific peer review.
+
+For a new authorized document, assemble supplied evidence-grounded section content via `scripts/create_academic_docx.py` or equivalent native editor. Do not use the synthetic example as research. Inspect all actual pages and refresh fields before final delivery; report limitations if unavailable.

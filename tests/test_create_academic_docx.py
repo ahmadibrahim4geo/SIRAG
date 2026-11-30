@@ -1,0 +1,31 @@
+import sys,unittest,importlib.util,tempfile,json,zipfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+@unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('docx','lxml','PIL')),'Optional Word creation libraries unavailable')
+class CreateAcademicDocx(unittest.TestCase):
+    def config(self):
+        return {'creation_approved':True,'content_approved':True,'document_type':'scientific-report','title':'تقرير علمي تجريبي','profile':json.loads((ROOT/'templates/academic-documents/profiles.json').read_text())['fallback_ar'],'expected_outline':[{'id':'a','title':'المقدمة','level':1},{'id':'b','title':'النتائج','level':1},{'id':'c','title':'المراجع','level':1}],'source_ids':['S1'],'sections':[{'id':'a','status':'COMPLETE','content_reviewed':True,'source_ids':['S1'],'blocks':[{'kind':'paragraph','text':'نص تجريبي موثق. GIS 12500 كم²','direction':'rtl'}]},{'id':'b','status':'COMPLETE','content_reviewed':True,'source_ids':['S1'],'blocks':[{'kind':'table','caption':'نتائج تجريبية','source':'S1','rtl':True,'rows':[['البيان','القيمة'],['أ','12500']]}]},{'id':'c','status':'COMPLETE','content_reviewed':True,'source_ids':['S1'],'blocks':[{'kind':'paragraph','text':'Synthetic fixture reference.','direction':'ltr'}]}],'lists':['contents','tables'],'page_number_footer':True,'title_page':True}
+    def test_assemble_document(self):
+        from create_academic_docx import create_document
+        from docx import Document
+        from docx_review import NS,load_main
+        from PIL import Image
+        from research_io import digest
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/'بحث.docx';asset=root/'map.png';Image.new('RGB',(200,100),'white').save(asset)
+            c=self.config();c['approved_assets']=[{'id':'m','path':str(asset),'sha256':digest(asset)}];c['sections'][1]['blocks'].append({'kind':'map','asset_id':'m','width_cm':8,'caption':'خريطة تجريبية','source':'S1'});c['lists'].append('maps')
+            r=create_document(p,c);self.assertTrue(r['all_declared_sections_complete']);self.assertTrue(r['outline']['outline_comparison']['matches_exactly']);self.assertEqual(r['field_refresh'],'REQUIRED_IN_WORD');self.assertEqual(r['native_rendering'],'NOT_RUN')
+            q=Document(p);self.assertEqual(q.tables[0].cell(1,1).text,'12500');self.assertEqual(len(q.inline_shapes),1)
+            with zipfile.ZipFile(p) as z:
+                x=load_main(z);i=x.xpath('.//w:instrText/text()',namespaces=NS);self.assertTrue(any('SEQ Map' in a for a in i));self.assertTrue(any('SEQ Table' in a for a in i));self.assertTrue(any('TOC' in a for a in i));self.assertTrue(any(b'PAGE' in z.read(n) for n in z.namelist() if n.startswith('word/footer') and n.endswith('.xml')))
+            with self.assertRaises(ValueError):create_document(p,c)
+    def test_incomplete_and_heading_only(self):
+        from create_academic_docx import create_document
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'out.docx';c=self.config();c['sections'].pop()
+            r=create_document(p,c);self.assertEqual(r['status'],'BLOCKED');self.assertFalse(p.exists());self.assertEqual(r['missing_or_partial'],['c'])
+            c['allow_partial']=True;r=create_document(p,c);self.assertEqual(r['status'],'PARTIAL');self.assertFalse(r['all_declared_sections_complete'])
+            c=self.config();c['sections'][0]['blocks']=[]
+            with self.assertRaisesRegex(ValueError,'Heading-only'):create_document(Path(d)/'empty.docx',c)
+if __name__=='__main__':unittest.main()

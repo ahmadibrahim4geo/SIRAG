@@ -111,3 +111,6 @@ Run 46442561561: repair and actual cartography passed, but one real point contai
 
 ## Arabic academic document production (owner continuation)
 Added six specialist skills, adaptable document outlines, configurable Arabic typography/page profile, mandatory full-document coverage policy and actual local DOCX structural audit/format-only copy with RTL, heading levels, table direction, page layout, genuine TOC field and source/content integrity guard. New tests and bundle count 60 specialists; CI pending. Native Word rendering, pagination, font checks and extra index fields remain separate.
+
+## Actual new Arabic academic document assembly
+Added local DOCX assembler with approved section coverage, semantic heading hierarchy, bilingual direction, table and image blocks, SEQ captions, TOC/list/PAGE fields, incomplete-section blocking, and new-file protection. Tests pending CI. Actual field refresh and visual/host validation separate.
