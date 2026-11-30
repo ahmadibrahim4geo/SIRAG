@@ -14,6 +14,8 @@ def build(config,source,target):
     if config.get('mode')!='full-project' or config.get('authorized') is not True or config.get('network_policy')!='DENY' or config.get('data_policy')!='LOCAL_ONLY' or config.get('contains_personal_data') is not False:raise ValueError('Explicit local full-project authorization and non-personal data confirmation required')
     for k in ('question','source_id','producer','period','geography','units','value_field','source_description'):
         if not isinstance(config.get(k),str) or not config[k].strip() or len(config[k])>1000:raise ValueError('Required bounded metadata: '+k)
+    allowed={'mode','authorized','network_policy','data_policy','contains_personal_data','question','source_id','producer','period','geography','units','value_field','source_description'}
+    if set(config)-allowed:raise ValueError('Unknown configuration fields; do not include secrets or personal metadata')
     s=Path(source).resolve(strict=True); t=Path(target); parent=t.parent.resolve(strict=True)
     if s.suffix.lower()!='.csv' or not s.is_file() or s.stat().st_size>20*1024*1024:raise ValueError('Local CSV <=20 MiB required')
     if t.exists() or t.is_symlink() or any((p/'.git').exists() for p in (parent,*parent.parents)):raise ValueError('New private research directory outside any Git checkout required')
@@ -35,7 +37,7 @@ def build(config,source,target):
     def write(relative,text,kind):
         p=t/relative
         with p.open('x',encoding='utf-8',newline='') as f:f.write(text)
-        artifacts.append({'path':relative,'kind':kind,'checksum':sha(p),'run_id':run_id,'status':'CREATED_CHECKSUMMED','source_ids':[config['source_id']]})
+        artifacts.append({'artifact_id':f'A-{len(artifacts)+1:02d}','path':relative,'kind':kind,'checksum':sha(p),'run_id':run_id,'status':'PARTIAL','verification':'CREATED_CHECKSUMMED','source_ids':[config['source_id']]})
     def js(relative,value,kind):write(relative,json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n',kind)
     try:
         for name in FOLDERS:(t/name).mkdir()

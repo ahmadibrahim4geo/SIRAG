@@ -14,4 +14,6 @@ class ProjectTest(unittest.TestCase):
             with self.assertRaises(ValueError):build(config,s,target)
             with self.assertRaises(ValueError):build({**config,'contains_personal_data':True},s,p/'private')
             self.assertFalse((p/'private').exists())
+            with self.assertRaises(ValueError):build({**config,'unexpected':'not allowed'},s,p/'unexpected')
+            self.assertTrue(all(x['artifact_id'] and x['status']=='PARTIAL' for x in m['artifacts']))
 if __name__=='__main__':unittest.main()
