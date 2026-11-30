@@ -1,0 +1,22 @@
+{
+  "environment": "V8 isolate; exact function and fixture bodies",
+  "results": [
+    {
+      "id": "leap-month-and-missing",
+      "status": "PASS"
+    },
+    {
+      "id": "season-year-label",
+      "status": "PASS"
+    },
+    {
+      "id": "class-transitions",
+      "status": "PASS"
+    },
+    {
+      "id": "patch-adjacency",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic daily series and grid arrays; no actual climate data, raster CRS verification, ecological interpretation or model validation."
+}
