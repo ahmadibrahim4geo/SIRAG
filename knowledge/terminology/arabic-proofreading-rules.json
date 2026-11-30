@@ -1,0 +1,938 @@
+[
+  {
+    "id": "hamza-wasl-1",
+    "category": "spelling",
+    "original": "إستخدام",
+    "replacement": "استخدام",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-2",
+    "category": "spelling",
+    "original": "إستعمال",
+    "replacement": "استعمال",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-3",
+    "category": "spelling",
+    "original": "إستنتاج",
+    "replacement": "استنتاج",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-4",
+    "category": "spelling",
+    "original": "إستنتاجات",
+    "replacement": "استنتاجات",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-5",
+    "category": "spelling",
+    "original": "إستشعار",
+    "replacement": "استشعار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-6",
+    "category": "spelling",
+    "original": "الإستشعار",
+    "replacement": "الاستشعار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-7",
+    "category": "spelling",
+    "original": "إستبيان",
+    "replacement": "استبيان",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-8",
+    "category": "spelling",
+    "original": "الإستبيان",
+    "replacement": "الاستبيان",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-9",
+    "category": "spelling",
+    "original": "إستبعاد",
+    "replacement": "استبعاد",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-10",
+    "category": "spelling",
+    "original": "إستيفاء",
+    "replacement": "استيفاء",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-11",
+    "category": "spelling",
+    "original": "إستقرار",
+    "replacement": "استقرار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-12",
+    "category": "spelling",
+    "original": "إستخراج",
+    "replacement": "استخراج",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-13",
+    "category": "spelling",
+    "original": "إستكشاف",
+    "replacement": "استكشاف",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-14",
+    "category": "spelling",
+    "original": "إستناد",
+    "replacement": "استناد",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-15",
+    "category": "spelling",
+    "original": "إستنادًا",
+    "replacement": "استنادًا",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-16",
+    "category": "spelling",
+    "original": "إرتفاع",
+    "replacement": "ارتفاع",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-17",
+    "category": "spelling",
+    "original": "بإرتفاع",
+    "replacement": "بارتفاع",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-18",
+    "category": "spelling",
+    "original": "إنخفاض",
+    "replacement": "انخفاض",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-19",
+    "category": "spelling",
+    "original": "الإنخفاض",
+    "replacement": "الانخفاض",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-20",
+    "category": "spelling",
+    "original": "إنتشار",
+    "replacement": "انتشار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-21",
+    "category": "spelling",
+    "original": "إنتقال",
+    "replacement": "انتقال",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-22",
+    "category": "spelling",
+    "original": "إختلاف",
+    "replacement": "اختلاف",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-23",
+    "category": "spelling",
+    "original": "إختيار",
+    "replacement": "اختيار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-24",
+    "category": "spelling",
+    "original": "إختبار",
+    "replacement": "اختبار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-25",
+    "category": "spelling",
+    "original": "إعتماد",
+    "replacement": "اعتماد",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-26",
+    "category": "spelling",
+    "original": "إعتبار",
+    "replacement": "اعتبار",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-27",
+    "category": "spelling",
+    "original": "إتجاه",
+    "replacement": "اتجاه",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-28",
+    "category": "spelling",
+    "original": "الإتجاه",
+    "replacement": "الاتجاه",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-29",
+    "category": "spelling",
+    "original": "إتصال",
+    "replacement": "اتصال",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-30",
+    "category": "spelling",
+    "original": "إتساق",
+    "replacement": "اتساق",
+    "explanation": "همزة الوصل في المصدر أو الاسم المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-31",
+    "category": "spelling",
+    "original": "احصاء",
+    "replacement": "إحصاء",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-32",
+    "category": "spelling",
+    "original": "احصائية",
+    "replacement": "إحصائية",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-33",
+    "category": "spelling",
+    "original": "الاحصاء",
+    "replacement": "الإحصاء",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-34",
+    "category": "spelling",
+    "original": "الاحصائية",
+    "replacement": "الإحصائية",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-35",
+    "category": "spelling",
+    "original": "اجراءات",
+    "replacement": "إجراءات",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-36",
+    "category": "spelling",
+    "original": "اجراء",
+    "replacement": "إجراء",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-37",
+    "category": "spelling",
+    "original": "الاجراءات",
+    "replacement": "الإجراءات",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-38",
+    "category": "spelling",
+    "original": "ادارة",
+    "replacement": "إدارة",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-39",
+    "category": "spelling",
+    "original": "الادارة",
+    "replacement": "الإدارة",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-40",
+    "category": "spelling",
+    "original": "ادوات",
+    "replacement": "أدوات",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-41",
+    "category": "spelling",
+    "original": "اداة",
+    "replacement": "أداة",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-42",
+    "category": "spelling",
+    "original": "احداثيات",
+    "replacement": "إحداثيات",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-43",
+    "category": "spelling",
+    "original": "الاحداثيات",
+    "replacement": "الإحداثيات",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-44",
+    "category": "spelling",
+    "original": "اقليم",
+    "replacement": "إقليم",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-45",
+    "category": "spelling",
+    "original": "اقليمية",
+    "replacement": "إقليمية",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-46",
+    "category": "spelling",
+    "original": "انماط",
+    "replacement": "أنماط",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-47",
+    "category": "spelling",
+    "original": "ابعاد",
+    "replacement": "أبعاد",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-48",
+    "category": "spelling",
+    "original": "اهداف",
+    "replacement": "أهداف",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-49",
+    "category": "spelling",
+    "original": "اهمية",
+    "replacement": "أهمية",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-50",
+    "category": "spelling",
+    "original": "اسباب",
+    "replacement": "أسباب",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-51",
+    "category": "spelling",
+    "original": "اساليب",
+    "replacement": "أساليب",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-52",
+    "category": "spelling",
+    "original": "اثار",
+    "replacement": "آثار",
+    "explanation": "همزة القطع في الاسم المعجمي المحدد",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-medial-53",
+    "category": "spelling",
+    "original": "مسؤلية",
+    "replacement": "مسؤولية",
+    "explanation": "رسم الهمزة في كلمات محددة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-medial-54",
+    "category": "spelling",
+    "original": "بيءة",
+    "replacement": "بيئة",
+    "explanation": "رسم الهمزة في كلمات محددة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-medial-55",
+    "category": "spelling",
+    "original": "بيءية",
+    "replacement": "بيئية",
+    "explanation": "رسم الهمزة في كلمات محددة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-medial-56",
+    "category": "spelling",
+    "original": "هيءة",
+    "replacement": "هيئة",
+    "explanation": "رسم الهمزة في كلمات محددة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-medial-57",
+    "category": "spelling",
+    "original": "قراءه",
+    "replacement": "قراءة",
+    "explanation": "رسم الهمزة في كلمات محددة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-58",
+    "category": "spelling",
+    "original": "الجغرافيه",
+    "replacement": "الجغرافية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-59",
+    "category": "spelling",
+    "original": "المنهجيه",
+    "replacement": "المنهجية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-60",
+    "category": "spelling",
+    "original": "المكانيه",
+    "replacement": "المكانية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-61",
+    "category": "spelling",
+    "original": "الزمانيه",
+    "replacement": "الزمانية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-62",
+    "category": "spelling",
+    "original": "الطبيعيه",
+    "replacement": "الطبيعية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-63",
+    "category": "spelling",
+    "original": "البشريه",
+    "replacement": "البشرية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-64",
+    "category": "spelling",
+    "original": "البيئيه",
+    "replacement": "البيئية",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-65",
+    "category": "spelling",
+    "original": "الكثافه",
+    "replacement": "الكثافة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-66",
+    "category": "spelling",
+    "original": "المساحه",
+    "replacement": "المساحة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-67",
+    "category": "spelling",
+    "original": "الدراسه",
+    "replacement": "الدراسة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-68",
+    "category": "spelling",
+    "original": "الظاهره",
+    "replacement": "الظاهرة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-69",
+    "category": "spelling",
+    "original": "المدينه",
+    "replacement": "المدينة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-70",
+    "category": "spelling",
+    "original": "الخريطه",
+    "replacement": "الخريطة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-71",
+    "category": "spelling",
+    "original": "المقارنه",
+    "replacement": "المقارنة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-72",
+    "category": "spelling",
+    "original": "النتيجه",
+    "replacement": "النتيجة",
+    "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": [
+      "SIRAG-PLAN-7",
+      "KSAA-ORTHOGRAPHY"
+    ],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  }
+]

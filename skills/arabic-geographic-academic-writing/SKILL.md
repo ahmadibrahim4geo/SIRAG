@@ -27,3 +27,6 @@ Detailed governing requirements: [master plan §6](../../docs/SIRAG_MASTER_DEVEL
 
 ## Full academic document route
 For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.
+
+## Arabic terminology and language gates
+Use [Arabic language review](../../docs/ARABIC_LANGUAGE_REVIEW.md) before final document assembly. Maintain a project glossary with term, definition, English equivalent, source, context and preferred form. Separate spelling/grammar from scientific meaning and preserve author style.

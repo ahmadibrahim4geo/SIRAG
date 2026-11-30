@@ -117,3 +117,6 @@ Added local DOCX assembler with approved section coverage, semantic heading hier
 
 ## Confirmed Arabic document CI
 Run 46445020980: 167 JS and 81 native Python tests passed (248 distinct tests), no native skips; 413-entry bundle built. Added CI-only actual LibreOffice PDF rendering, font matching, page bounds and synthetic page artifacts; new CI pending. Native Word field update/visual review still not certified.
+
+## Arabic linguistic depth — owner continuation §§6–7
+Added 72 bounded orthography examples, contextual suggestions, protected-span report and explicitly approved exact-span DOCX formatting/correction, tests for scope, protected quotes, cross-run refusal and precise red/highlight marking. References reviewed at declared access levels; external models not installed. New CI pending.

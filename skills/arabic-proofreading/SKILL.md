@@ -25,3 +25,6 @@ Example بإرتفاع → بارتفاع; do not fix scientific error in spelli
 
 ## Resources
 Detailed governing requirements: [master plan §7](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Arabic deep review and exact-span tool
+Follow [Arabic language review](../../docs/ARABIC_LANGUAGE_REVIEW.md) and the curated orthography rule library. Run `arabic_proofread.py` in report-only mode first, screen all context, names, citations and quotations; explicitly approve individual issue IDs before making an exact-span copy. Contextual grammar, morphology, terminology and style require semantic review; do not claim model integration without actual execution. No manuscript sent externally. Do not convert acceptable variants into errors.
