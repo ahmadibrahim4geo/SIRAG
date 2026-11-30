@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
-import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,sessionSummary} from "../core/role-router/advisory-session.mjs";
+import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
 
 function privateDir(dir,create=false){
@@ -35,6 +35,10 @@ export function applyEvent(s,e){
  case "scope":return setScope(s,e.scope);
  case "coverage":return coverage(s,e.coverage);
  case "version":return recordVersion(s,e.version);
+ case "direction":return recordDirection(s,e.direction);
+ case "choose_direction":return chooseDirection(s,e.id);
+ case "milestone":return recordMilestone(s,e.milestone);
+ case "attach_document":return attachDocument(s,e.document);
  default:throw Error("Unknown advisory event");
  }
 }
