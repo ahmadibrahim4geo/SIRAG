@@ -531,11 +531,11 @@
     "family": "interpolation",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "idw",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -548,11 +548,11 @@
     "family": "interpolation",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_advanced_spatial.py",
-      "test_name": "test_kriging",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -565,11 +565,11 @@
     "family": "interpolation",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_rbf",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -582,11 +582,11 @@
     "family": "interpolation",
     "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_rbf",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -599,11 +599,11 @@
     "family": "interpolation",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spatial-leakage",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1381,11 +1381,11 @@
     "family": "climate",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "idw",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1449,11 +1449,11 @@
     "family": "remote-sensing",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_rf_classification_and_regression",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1653,11 +1653,11 @@
     "family": "geoai",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_rf_classification_and_regression",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1670,11 +1670,11 @@
     "family": "geoai",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_xgboost",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1687,11 +1687,11 @@
     "family": "geoai",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spatial-leakage",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1704,11 +1704,11 @@
     "family": "geoai",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "confusion",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",

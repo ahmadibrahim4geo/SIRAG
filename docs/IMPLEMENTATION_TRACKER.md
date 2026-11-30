@@ -100,3 +100,6 @@ Added actual global/local Moran and Gi* permutation inference, multiple-testing 
 
 ## Native raster depth
 Added 7 terrain products, 12 spectral index variants, cost distance with barriers and D8 direction/accumulation/watershed/stream GeoTIFF outputs with flat routing. Four native workflow adapters and five new fixture bodies. CI pending. No commercial or regional scientific equivalence claimed.
+
+## Spatial validation and real geography
+Added actual blocked CV for five algorithms with separation, complete fold accounting and baselines; three synthetic test bodies. Added Natural Earth public-domain pinned regional fixture with three real-data test bodies (geometry/density/point containment; distances; GPKG and PNG). One primary paper's specific spatial-CV recommendation reviewed from full text, not independent implementation acceptance. CI pending.

@@ -2239,12 +2239,14 @@
       "CRS"
     ],
     "engine_mappings": [
-      "scripts/scientific.mjs idw"
+      "scripts/scientific.mjs idw",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "NUMERIC_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Spatial holdout and exact sample behavior"
+      "Spatial holdout and exact sample behavior",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -2268,11 +2270,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "idw",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -2312,12 +2314,14 @@
     ],
     "engine_mappings": [
       "GSTools/PyKrige",
-      "scripts/advanced_spatial.py:ordinary_kriging"
+      "scripts/advanced_spatial.py:ordinary_kriging",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
-      "Spatial CV, variogram fit and uncertainty calibration"
+      "Spatial CV, variogram fit and uncertainty calibration",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -2341,11 +2345,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_advanced_spatial.py",
-      "test_name": "test_kriging",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -2383,12 +2387,14 @@
     ],
     "engine_mappings": [
       "GRASS/QGIS/SciPy",
-      "scripts/geographic_native.py#rbf"
+      "scripts/geographic_native.py#rbf",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
-      "Overshoot and holdout error"
+      "Overshoot and holdout error",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -2418,11 +2424,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_rbf",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -2461,12 +2467,14 @@
     ],
     "engine_mappings": [
       "SciPy RBFInterpolator",
-      "scripts/geographic_native.py#rbf"
+      "scripts/geographic_native.py#rbf",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
-      "Held-out error, numerical conditioning"
+      "Held-out error, numerical conditioning",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -2496,11 +2504,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_rbf",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -2513,8 +2521,20 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: assess predictions on excluded observations."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+        "doi": "10.1111/ecog.02881",
+        "url": "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1111/ecog.02881",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "access": "FULL_TEXT",
+        "locator": "Blocking to account for spatial and temporal autocorrelation; Disentangling blocking and extrapolation",
+        "scientific_support_reviewed": true,
+        "use": "Supports explicit spatial blocking and evaluating induced extrapolation; does not validate code or select a universal separation",
+        "review_date": "2026-11-30"
+      }
+    ],
+    "source_review_status": "SPECIFIC_FULL_TEXT_CLAIM_REVIEWED_METHOD_REQUIRES_REVIEW",
     "assumptions": [
       "Confirm method-specific independent folds; observed/predicted values.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -2537,12 +2557,14 @@
       "metrics"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs spatialValidation/validationErrors"
+      "scripts/analysis_extensions.mjs spatialValidation/validationErrors",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "NUMERIC_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Spatial blocks, buffer, RMSE/bias"
+      "Spatial blocks, buffer, RMSE/bias",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -2566,11 +2588,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spatial-leakage",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -5650,12 +5672,14 @@
       "independent station CV"
     ],
     "engine_mappings": [
-      "scripts/scientific.mjs idw"
+      "scripts/scientific.mjs idw",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Spatial CV and representativeness"
+      "Spatial CV and representativeness",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -5679,11 +5703,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "idw",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -5966,12 +5990,14 @@
     ],
     "engine_mappings": [
       "scikit-learn/GEE/QGIS",
-      "scripts/spatial_models_native.py#fit_model"
+      "scripts/spatial_models_native.py#fit_model",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Explicit spatial holdout classification of supplied features. CI pending; scientific and regional acceptance not established.",
     "validation": [
-      "Confusion matrix, spatial separation and sampling"
+      "Confusion matrix, spatial separation and sampling",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -5995,11 +6021,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_rf_classification_and_regression",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -6786,12 +6812,14 @@
     ],
     "engine_mappings": [
       "scikit-learn",
-      "scripts/spatial_models_native.py#fit_model"
+      "scripts/spatial_models_native.py#fit_model",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Actual random forest classifier/regressor; one spatial holdout. CI pending; scientific and regional acceptance not established.",
     "validation": [
-      "Spatial test split, baseline and calibration"
+      "Spatial test split, baseline and calibration",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -6815,11 +6843,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_rf_classification_and_regression",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -6857,12 +6885,14 @@
     ],
     "engine_mappings": [
       "XGBoost",
-      "scripts/spatial_models_native.py#fit_model"
+      "scripts/spatial_models_native.py#fit_model",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Actual CPU XGBoost classifier/regressor; one spatial holdout. CI pending; scientific and regional acceptance not established.",
     "validation": [
-      "Spatial leakage, overfit, baseline and error"
+      "Spatial leakage, overfit, baseline and error",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -6886,11 +6916,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_xgboost",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -6903,8 +6933,20 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: model spatial outcome with explicit dependence/leakage control."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+        "doi": "10.1111/ecog.02881",
+        "url": "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1111/ecog.02881",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "access": "FULL_TEXT",
+        "locator": "Blocking to account for spatial and temporal autocorrelation; Disentangling blocking and extrapolation",
+        "scientific_support_reviewed": true,
+        "use": "Supports explicit spatial blocking and evaluating induced extrapolation; does not validate code or select a universal separation",
+        "review_date": "2026-11-30"
+      }
+    ],
+    "source_review_status": "SPECIFIC_FULL_TEXT_CLAIM_REVIEWED_METHOD_REQUIRES_REVIEW",
     "assumptions": [
       "Confirm method-specific geo-linked samples, blocks and meaningful features.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -6926,12 +6968,14 @@
       "seed"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs spatialValidation"
+      "scripts/analysis_extensions.mjs spatialValidation",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Spatial split, buffer, geographic generalization"
+      "Spatial split, buffer, geographic generalization",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -6955,11 +6999,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spatial-leakage",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -6995,12 +7039,14 @@
       "independent test"
     ],
     "engine_mappings": [
-      "scripts/scientific.mjs confusionMatrix; scripts/analysis_extensions.mjs validationErrors"
+      "scripts/scientific.mjs confusionMatrix; scripts/analysis_extensions.mjs validationErrors",
+      "scripts/spatial_cross_validation.py#spatial_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Confusion matrix or RMSE, calibration and independence"
+      "Confusion matrix or RMSE, calibration and independence",
+      "Declared held-out block folds, minimum separation, baseline and out-of-fold metrics; parameter tuning and independent regional test remain separate"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",
@@ -7024,11 +7070,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "confusion",
+      "test_file": "tests/test_spatial_cv.py",
+      "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   }
 ]

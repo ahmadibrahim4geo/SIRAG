@@ -26,3 +26,5 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Expanded implementation path
 Use `spatialValidation` for supplied block overlap and `validationErrors` for held-out error metrics; verify actual geographical independence.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
+
+For predictive/interpolation studies, use [spatial validation](../../docs/SPATIAL_VALIDATION.md); compare fixed-model blocked holdout metrics to a training-only baseline and record extrapolation limitations.

@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Khartoum",
+        "adm0_a3": "SDN",
+        "ne_id": 1159151275
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.532233,
+          15.590024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tripoli",
+        "adm0_a3": "LBY",
+        "ne_id": 1159151415
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.180012,
+          32.8925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Cairo",
+        "adm0_a3": "EGY",
+        "ne_id": 1159151603
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.248022,
+          30.051906
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "producer": "Natural Earth",
+  "version": "v5.1.2",
+  "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "upstream_license": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/LICENSE.md",
+  "dataset_url": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/",
+  "scope": "Cartographic sample; default de facto boundary representation, not authoritative legal borders. Population estimates are dated 2019, not current census. No sensitive data.",
+  "records": [
+    {
+      "file": "tests/fixtures/natural-earth-countries.geojson",
+      "source_url": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_admin_0_countries.geojson",
+      "source_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+      "source_blob_sha": "1e6ab74c7042f97013be69ceec798be8e1aff27d",
+      "feature_count": 3,
+      "source_total": 177,
+      "retained_fields": [
+        "ADMIN",
+        "ADM0_A3",
+        "POP_EST",
+        "POP_YEAR",
+        "NE_ID",
+        "NAME_AR"
+      ],
+      "transform": "Feature/attribute subset only; original geometries preserved",
+      "license": "Public domain",
+      "scale": "1:110,000,000",
+      "review_date": "2026-11-30"
+    },
+    {
+      "file": "tests/fixtures/natural-earth-capitals.geojson",
+      "source_url": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_populated_places_simple.geojson",
+      "source_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+      "source_blob_sha": "f89d94fbb541264c8ae5593b71a269dd3ca6ddbd",
+      "feature_count": 3,
+      "source_total": 243,
+      "retained_fields": [
+        "name",
+        "adm0_a3",
+        "ne_id"
+      ],
+      "transform": "Feature/attribute subset only; original geometries preserved",
+      "license": "Public domain",
+      "scale": "1:110,000,000",
+      "review_date": "2026-11-30"
+    }
+  ]
+}
