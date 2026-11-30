@@ -1,0 +1,16 @@
+{
+  "commit": "8d7e8070f2c24dcf40d4ae42b83c3c8a50fe0150",
+  "run_id": 46434590073,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46434590073",
+  "node_pass": 147,
+  "native_python_pass": 43,
+  "native_skipped": 0,
+  "offline_job_id": 141903044299,
+  "native_job_id": 141903045161,
+  "artifact": {
+    "id": 15386902430,
+    "bytes": 554892,
+    "full_bundle_entries": 315
+  },
+  "limitations": "Synthetic component fixtures and extracted development archives only; no independent regional science, native commercial GIS, or agent host certification."
+}

@@ -43,4 +43,4 @@ See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten inde
 
 [Applied geography](APPLIED_GEOGRAPHY.md) expands bounded component mappings; CI confirmed in run 46433932220.
 
-[Advanced spatial](ADVANCED_SPATIAL.md): five additional partial components; CI pending.
+[Advanced spatial](ADVANCED_SPATIAL.md): five additional partial components; CI confirmed in run 46434590073.

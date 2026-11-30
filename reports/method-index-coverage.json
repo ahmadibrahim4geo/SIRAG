@@ -9,6 +9,6 @@
     "NUMERIC_TESTED": 32,
     "DISCOVERY_REQUIRED": 8
   },
-  "limitations": "New advanced components pending CI; full scientific, real-data and host validation remain open.",
-  "latest_evidence": "reports/confirmed-applied-ci.json"
+  "limitations": "Latest component fixture CI confirmed. 8 discovery-only methods; all 101 still require appropriate scientific source/assumption and scenario-specific acceptance before claiming full scientific execution.",
+  "latest_evidence": "reports/confirmed-advanced-spatial-ci.json"
 }

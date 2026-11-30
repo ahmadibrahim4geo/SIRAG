@@ -121,6 +121,7 @@
   "reports/bundle-builder-native-evidence.json",
   "reports/catalog-test-evidence.json",
   "reports/climate-landscape-evidence.json",
+  "reports/confirmed-advanced-spatial-ci.json",
   "reports/confirmed-applied-ci.json",
   "reports/confirmed-baseline-ci.json",
   "reports/confirmed-document-ci.json",
