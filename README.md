@@ -80,3 +80,5 @@ The [field research, spatial services, climate and hydrology guide](docs/FIELD_S
 Additional bounded operations: [spatial weights, point distances and fuzzy overlay](docs/SPATIAL_WEIGHTS_EXTENSIONS.md).
 
 [School accessibility project](docs/SCHOOL_ACCESSIBILITY_PROJECT.md): local GeoPackage, routes, CSV, SVG and reproducibility manifest. Development archives are produced by the CI workflow, not certified host installations.
+
+[Advanced native geography](docs/GEOGRAPHIC_NATIVE.md): ellipsoidal distance, centrality, quartic KDE, RBF, curvature, terrain profile, sampled LOS, areal weighting, and Landsat ST scaling. [Verified development CI](reports/confirmed-native-ci.json) records 137 Node and 24 native Python passes for the preceding commit.

@@ -1,0 +1,30 @@
+{
+  "commit": "70d9296b0fbc7ed6c35a07ef72342b1eec28427a",
+  "run_id": 46431133094,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46431133094",
+  "offline": {
+    "job_id": 141890909967,
+    "status": "PASS",
+    "node_pass": 137,
+    "python_pass": 7,
+    "python_skipped": 17,
+    "archive_isolated_check": "PASS",
+    "framework_entries": 295
+  },
+  "native": {
+    "job_id": 141890910008,
+    "status": "PASS",
+    "python_pass": 24,
+    "python_skipped": 0,
+    "school_project": "PASS"
+  },
+  "artifact": {
+    "id": 15384863056,
+    "name": "sirag-development-packages",
+    "bytes": 516788,
+    "expired": false,
+    "retention_days": 14
+  },
+  "plan_blob": "dd853a39b013f4bb06cffe40e6b3d2029bd31d3d",
+  "limitations": "CI tests are actual native fixture execution; no licensed Word/GIS app or agent host acceptance, no real regional research."
+}

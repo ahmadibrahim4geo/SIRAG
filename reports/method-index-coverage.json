@@ -5,10 +5,10 @@
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 9,
-    "DISCOVERY_REQUIRED": 41,
+    "DISCOVERY_REQUIRED": 31,
     "NUMERIC_TESTED": 32,
-    "PARTIAL_COMPOSITION": 17
+    "PARTIAL_COMPOSITION": 27
   },
-  "limitations": "Structural method index and bounded fixture results; many methods remain discovery-only or partial. No real-data, full-text, native host or scientific acceptance inferred.",
-  "latest_evidence": "reports/spatial-weights-extension-evidence.json"
+  "limitations": "Structural method index and bounded fixture results; many methods remain discovery-only or partial. No real-data, full-text, native host or scientific acceptance inferred. New geographic adapters are PARTIAL_COMPOSITION until CI confirmation.",
+  "latest_evidence": "reports/confirmed-native-ci.json"
 }

@@ -74,3 +74,9 @@ Current continuation: 16 additional tracked JavaScript fixture bodies passed in 
 ## Full CI verification and school workflow continuation
 
 Baseline native CI confirmed: 137 Node PASS, Python 7 PASS/16 SKIP, framework 288 entries built (run 46430067622). Added local school accessibility project, known-answer tie/bridge/unreachable and rerun fixture, native CI job with explicit failure on skipped tests, and isolated package verification/artifact upload. New batch CI pending until verified. See [audit](../reports/continuation-audit-2026-11-30.md), [school workflow](../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) and baseline evidence JSON. Actual host, regional and scientific acceptance remain open.
+
+## Confirmed full fixture CI and advanced geography
+
+GitHub run 46431133094 on commit `70d9296b0fbc7ed6c35a07ef72342b1eec28427a`: 137 Node tests passed; all 24 native Python tests passed without skips, including the end-to-end local school fixture (T28/T29/T47 technical workflow). Full 295-entry framework built, standalone/framework verified after extraction outside checkout, development artifact 15384863056 uploaded. Source plan blob exactly matches owner attachment (dd853a39b013f4bb06cffe40e6b3d2029bd31d3d). Earlier YAML failure 46431056847 was corrected. These are actual CI results, not a claim of native commercial or agent host acceptance.
+
+Added nine geographic adapters (ten method index entries) with eight new test bodies. New CI execution pending. Current counts: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":31,"NUMERIC_TESTED":32,"PARTIAL_COMPOSITION":27}. No complete scientific scenario promoted. See [guide](../docs/GEOGRAPHIC_NATIVE.md) and `reports/confirmed-native-ci.json`.

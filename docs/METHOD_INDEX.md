@@ -31,10 +31,12 @@ Use `plan-method-index.json` alongside the existing detailed example cards and t
 
 - NATIVE_CODE_PREEXISTING: 2
 - NATIVE_FIXTURE_TESTED: 9
-- DISCOVERY_REQUIRED: 41
+- DISCOVERY_REQUIRED: 31
 - NUMERIC_TESTED: 32
-- PARTIAL_COMPOSITION: 17
+- PARTIAL_COMPOSITION: 27
 
 For the supplemental primary and operational references, see `field-spatial-climate-sources.json`. The index is still a discovery aid; no method becomes scientifically accepted from a fixture or source metadata alone.
 
 See [spatial weights extension](SPATIAL_WEIGHTS_EXTENSIONS.md) for the latest five bounded components.
+
+See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten index entries. Native execution evidence pending for this batch.
