@@ -28,3 +28,7 @@ Detailed governing requirements: [master plan §13](../../docs/SIRAG_MASTER_DEVE
 ## Additional validated component path
 Use `privacy` only for authorized local non-identifying group aggregation, suppress small groups and prohibit automatic publication. This is not anonymization or ethics approval.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Additional bounded scientific tools
+For sample planning, use `sampleSize`, `allocateStrata`, `codebook` and `cronbachAlpha` in the local CLI with explicit assumptions and researcher-approved data. No actual pilot, sample selection, participant responses or ethics approval is generated.
+See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
