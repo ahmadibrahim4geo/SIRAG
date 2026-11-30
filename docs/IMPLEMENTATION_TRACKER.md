@@ -144,3 +144,6 @@ Added PRISMA-inspired record/report/study flow reconciliation and local WMS/WFS/
 
 ## Consolidated acceptance tracking
 Added live read-only tracking inventory and consolidated master/addenda backlog; reconciled 30 pending method fixture pointers with confirmed baseline log. Fixed over-escaped new equation/appendix TOC test literal after run 46501006328; same-page target and new method fixtures already passed that run. New full CI pending. No requirement or scenario promoted solely by counting.
+
+## Full owner catalog review
+Parsed actual 2659-row upstream index (43 categories) in execution harness, observed literal Arabic search gap, added bilingual lexical lookup and two tests; original index not copied or live-checked. New CI pending.

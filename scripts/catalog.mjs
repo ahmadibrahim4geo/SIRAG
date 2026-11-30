@@ -1,3 +1,22 @@
 export function parseCsv(text){if(typeof text!=="string")throw Error("CSV text required");text=text.replace(/^\uFEFF/,"");let rows=[],row=[],field="",quoted=false,closed=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}else field+=c;continue}if(c===","){row.push(field);field="";closed=false}else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);rows.push(row);row=[];field="";closed=false}else if(c==='"'&&field===""&&!closed)quoted=true;else{if(closed||c==='"')throw Error("Malformed CSV field");field+=c}}if(quoted)throw Error("Unclosed CSV quote");if(row.length||field!==""||closed){row.push(field);rows.push(row)}if(!rows.length)throw Error("Missing CSV header");const header=rows.shift();if(new Set(header).size!==header.length||header.some(x=>!x))throw Error("Invalid CSV header");return rows.filter(x=>x.some(v=>v!=="")).map(x=>{if(x.length!==header.length)throw Error("CSV column count mismatch");return Object.fromEntries(header.map((k,i)=>[k,x[i]]))})}
 
 export function findCatalog(rows,query,limit=25){if(typeof query!=="string"||!query.trim()||!Number.isInteger(limit)||limit<1||limit>100)throw Error("Query and limit (1-100) required");const terms=query.normalize("NFKC").toLowerCase().trim().split(/\s+/);const fields=["Source Name","Description","Category","Coverage","Data Type","Format"];return rows.filter(x=>terms.every(t=>fields.some(k=>String(x[k]??"").normalize("NFKC").toLowerCase().includes(t)))).slice(0,limit).map(x=>({source_name:x["Source Name"]??null,category:x.Category??null,coverage:x.Coverage??null,original_url:x["Original URL"]??null,index_url:x["Updated URL"]??null,index_license:x["License Type"]??null,index_last_checked:x["Last Checked"]??null,live_access:"UNVERIFIED",rights:"UNVERIFIED",source_kind:"CATALOG_RECORD",download_performed:false}))}
+
+const groups=[
+ ["مصر","Egypt","Egyptian"],["القاهرة","Cairo"],["سكان","population","demography","census"],["تضاريس","terrain","elevation","DEM"],["مناخ","climate","meteorology","weather"],["أمطار","rainfall","precipitation"],["جيولوجيا","geology","geological"],["طرق","roads","transport","highways"],["تربة","soil","soils"],["مرئيات","imagery","satellite"],["لاندسات","Landsat"],["سنتينل","Sentinel"],["مياه","water","hydrology"],["أحواض","watershed","catchment","basin"],["حدود","boundaries","boundary"],["عمران","urban","settlement"],["غطاء","land cover","vegetation"]
+];
+const normalize=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/[\u064b-\u065f\u0670]/g,"");
+export function findCatalogExtended(rows,query,options={}){
+ if(!Array.isArray(rows)||rows.length>200000||typeof query!=="string"||!query.trim()||query.length>300)throw Error("Bounded index and query required");
+ const limit=options.limit??25;if(!Number.isInteger(limit)||limit<1||limit>100)throw Error("Invalid limit");
+ const terms=normalize(query).trim().split(/\s+/);const variants=terms.map(t=>[...new Set([t,...groups.filter(g=>g.map(normalize).includes(t)).flat().map(normalize)])]);
+ const fields=["Source Name","Description","Category","Coverage","Data Type","Format","Domain"];
+ const hits=[];
+ for(const x of rows){const values=fields.map(k=>normalize(x[k]));if(!variants.every(g=>g.some(t=>values.some(v=>v.includes(t)))))continue;
+  if(options.excludeMarkedBroken===true&&normalize(x["Link Status"])==="broken")continue;
+  const score=terms.reduce((a,t)=>a+(values[0].includes(t)?5:values.some(v=>v.includes(t))?2:1),0);
+  hits.push({source_name:x["Source Name"]??null,category:x.Category??null,coverage:x.Coverage??null,original_url:x["Original URL"]??null,index_url:x["Updated URL"]??null,index_license:x["License Type"]??null,index_last_checked:x["Last Checked"]??null,index_link_status:x["Link Status"]??null,source_kind:"CATALOG_RECORD",live_access:"UNVERIFIED",rights:"UNVERIFIED",download_performed:false,relevance_score:score});
+ }
+ hits.sort((a,b)=>b.relevance_score-a.relevance_score||String(a.source_name).localeCompare(String(b.source_name)));
+ return {status:"INDEX_CANDIDATES_ONLY",matched: hits.length,records:hits.slice(0,limit),expanded_terms:variants,limitations:"Lexical bilingual expansion, not actual coverage, licensing, or current link verification. Zero matches is not proof that data do not exist; search original producers and other catalogs."};
+}

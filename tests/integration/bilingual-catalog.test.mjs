@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {findCatalogExtended} from "../../scripts/catalog.mjs";
+const rows=[{"Source Name":"Egypt population","Coverage":"Egypt","Link Status":"Broken","License Type":"Free"},{"Source Name":"Egyptian census","Coverage":"Egypt","Link Status":"Working"},{"Source Name":"Global population","Coverage":"Global","Link Status":"Working"}];
+test("Arabic Egyptian population query expands both terms",()=>{const r=findCatalogExtended(rows,"مصر سكان");assert.equal(r.matched,2);assert.ok(r.records.every(x=>x.rights==="UNVERIFIED"&&x.live_access==="UNVERIFIED"));assert.equal(findCatalogExtended(rows,"مصر سكان",{excludeMarkedBroken:true}).matched,1)});
+test("missing local catalog matches do not certify absence",()=>{const r=findCatalogExtended(rows,"القاهرة جيولوجيا");assert.equal(r.matched,0);assert.equal(r.status,"INDEX_CANDIDATES_ONLY")});
