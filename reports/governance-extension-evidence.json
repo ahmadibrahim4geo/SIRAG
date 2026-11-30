@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "environment": "V8 isolate; exact function and fixture bodies exercised before commit",
+  "results": [
+    {
+      "id": "external-rights-and-instructions",
+      "related": [
+        "T48"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "contract-conflict",
+      "related": [
+        "T58",
+        "T26",
+        "T27"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "publication-sensitive-data",
+      "related": [
+        "T51",
+        "T44",
+        "T49"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "field-aggregation-privacy",
+      "related": [
+        "T44"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "new-output",
+      "related": [
+        "T57"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "research-run-evidence",
+      "related": [
+        "T55",
+        "T18",
+        "T56"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic structured inputs only. Not an external code sandbox, actual ethics approval, real author data, complete publication scan or full research artifact delivery. Path suggestion alone is not filesystem protection."
+}
