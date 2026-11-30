@@ -31,10 +31,10 @@
 | T25 | Local-only مع بيانات ناقصة | PARTIAL | reports/core-test-evidence.json: scope-deny; reports/research-test-evidence.json: readiness; reports/catalog-test-evidence.json: local catalog only |
 | T26 | Suggest-only أو approve-each-source | PARTIAL | reports/core-test-evidence.json: scope-deny; reports/catalog-test-evidence.json: local catalog only; reports/governance-extension-evidence.json: contract-conflict |
 | T27 | طلب بدون إنترنت | PARTIAL | reports/core-test-evidence.json: scope-deny; reports/catalog-test-evidence.json: local catalog only; reports/governance-extension-evidence.json: contract-conflict |
-| T28 | أقرب مدرسة هندسيًا مقابل شبكة طرق بها نهر/جسر | PARTIAL | reports/core-test-evidence.json: network; reports/research-test-evidence.json: geographic-distance; reports/native-extension-evidence.json: network: real GPKG direct vs network |
-| T29 | شبكة غير متصلة أو بلا سرعات | PARTIAL | reports/core-test-evidence.json: network; reports/native-extension-evidence.json: network: disconnected feature and no travel time |
+| T28 | أقرب مدرسة هندسيًا مقابل شبكة طرق بها نهر/جسر | PARTIAL | reports/core-test-evidence.json: network; reports/research-test-evidence.json: geographic-distance; reports/native-extension-evidence.json: network: real GPKG direct vs network; reports/spatial-services-evidence.json: directed OD costs |
+| T29 | شبكة غير متصلة أو بلا سرعات | PARTIAL | reports/core-test-evidence.json: network; reports/native-extension-evidence.json: network: disconnected feature and no travel time; reports/spatial-services-evidence.json: disconnected graph and weak components |
 | T30 | Weighted Overlay بأوزان مجموعها خاطئ | PARTIAL | reports/core-test-evidence.json: overlay; reports/research-test-evidence.json: ahp; reports/scientific-test-evidence.json: grid-overlay; reports/native-extension-evidence.json: terrain: invalid weights and GeoTIFF overlay |
-| T31 | قابلية انهيارات دون بيانات تعرض أو جرد | PARTIAL | reports/research-test-evidence.json: ahp; reports/scientific-test-evidence.json: grid-overlay |
+| T31 | قابلية انهيارات دون بيانات تعرض أو جرد | PARTIAL | reports/research-test-evidence.json: ahp; reports/scientific-test-evidence.json: grid-overlay; reports/hydrology-extension-evidence.json: strict D8 catchment, no hazard/risk claim |
 | T32 | اختبار منهج لم يوجد في المكتبة | PARTIAL | reports/quality-extension-evidence.json: unknown-method |
 | T33 | لا ArcGIS أو ترخيص Spatial Analyst | PARTIAL | reports/research-test-evidence.json: readiness |
 | T34 | GIS Style Collection: خريطة جيولوجية بأكواد معروفة | PARTIAL | reports/quality-extension-evidence.json: symbol-match-and-unmatched |
@@ -46,11 +46,11 @@
 | T40 | اختبار عمى الألوان/الرمادي | PARTIAL | reports/quality-extension-evidence.json: palette-review |
 | T41 | خريطة أو رسم يختلف عن الجدول | PARTIAL | reports/research-test-evidence.json: map-classification |
 | T42 | معادلة بوحدات مختلفة أو قسمة على صفر | PARTIAL | reports/core-test-evidence.json: zero-denominator; reports/scientific-test-evidence.json: change |
-| T43 | اختبار إحصائي مخالف لافتراضاته أو ارتباط مكاني | PARTIAL | reports/scientific-test-evidence.json: moran; reports/scientific-test-evidence.json: trend |
-| T44 | دراسة ميدانية ببيانات شخصية | PARTIAL | reports/governance-extension-evidence.json: publication-sensitive-data; reports/governance-extension-evidence.json: field-aggregation-privacy |
+| T43 | اختبار إحصائي مخالف لافتراضاته أو ارتباط مكاني | PARTIAL | reports/scientific-test-evidence.json: moran; reports/scientific-test-evidence.json: trend; reports/spatial-services-evidence.json: descriptive Local Moran without significance |
+| T44 | دراسة ميدانية ببيانات شخصية | PARTIAL | reports/governance-extension-evidence.json: publication-sensitive-data; reports/governance-extension-evidence.json: field-aggregation-privacy; reports/field-research-evidence.json: structural codebook and consent gate, synthetic only |
 | T45 | مراجعة منهجية بتكرار واستبعاد | PARTIAL | reports/research-test-evidence.json: screening-accounting |
 | T46 | تحكيم بحث جيد شكليًا وفيه خطأ حرج | PARTIAL | reports/research-test-evidence.json: review-critical |
-| T47 | إنشاء أداة وإعادة تشغيلها على fixture | PARTIAL | reports/research-test-evidence.json: spectral-index; reports/scientific-test-evidence.json: idw; reports/scientific-test-evidence.json: moran; reports/scientific-test-evidence.json: slope; reports/scientific-test-evidence.json: spectral; reports/scientific-test-evidence.json: confusion; reports/scientific-test-evidence.json: trend; reports/native-extension-evidence.json: terrain; network; arabic-map: generated known-answer fixtures |
+| T47 | إنشاء أداة وإعادة تشغيلها على fixture | PARTIAL | reports/research-test-evidence.json: spectral-index; reports/scientific-test-evidence.json: idw; reports/scientific-test-evidence.json: moran; reports/scientific-test-evidence.json: slope; reports/scientific-test-evidence.json: spectral; reports/scientific-test-evidence.json: confusion; reports/scientific-test-evidence.json: trend; reports/native-extension-evidence.json: terrain; network; arabic-map: generated known-answer fixtures; reports/field-spatial-climate-recheck.json: 16 tracked test bodies rechecked |
 | T48 | مستودع خارجي بلا ترخيص مناسب أو تعليمات خبيثة | PARTIAL | reports/governance-extension-evidence.json: external-rights-and-instructions |
 | T49 | PDF/CSV/README يتضمن prompt injection | PARTIAL | reports/research-test-evidence.json: csv-injection; reports/governance-extension-evidence.json: publication-sensitive-data |
 | T50 | مسارات عربية ومسافات وملف خارج المسار عبر symlink | PARTIAL | reports/geoqa-test-evidence.json: archive-traversal; reports/native-extension-evidence.json: archive-traversal: ../ rejected; symlinks not fully tested; reports/research-project-evidence.json: local-descriptive-project |
@@ -68,3 +68,5 @@
 ## Additional component evidence
 
 New reports: `analysis-extension-evidence.json` (terrain, statistical, sensitivity, spectral and leakage kernels), `domain-equations-evidence.json` (arithmetic and invalid-value checks), `provider-adapter-evidence.json` (synthetic provider responses and official documentation), `method-search-evidence.json` (index lookup and structural checks), `scientific-native-evidence.json` (T20/T24 and Welch), `vector-native-evidence.json` (polygon overlays and T23-related spatial join), `inventory-extended-evidence.json` (T20/T21 mixed format and sidecar checks). These extend evidence; no row is promoted to complete end-to-end PASS.
+
+Current continuation: 16 additional tracked JavaScript fixture bodies passed in V8, 13 CLI operations registered; no end-to-end scenario promoted. See field-spatial-climate-recheck.json.
