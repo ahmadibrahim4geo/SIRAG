@@ -40,7 +40,7 @@ export function startSession({id,contract,mode,categories,locale="ar",entry,cons
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
- return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],events:[]};
+ return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],events:[]};
 }
 function next(s,type,data={}){const n=copy(s);n.revision++;n.events.push({revision:n.revision,type,...data});return n}
 export function answer(s,key,status,value=null){
@@ -125,5 +125,29 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s){
- return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions};
+ return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery};
+}
+
+export function recordDirection(s,d){
+ if(!s.categories.some(c=>["idea","discovery"].includes(c)))throw Error("Idea exploration not requested");
+ need(s,"draft");
+ for(const k of ["id","title","question","feasibility","data_needs","method","limitations"])str(d[k],k);
+ if(s.directions.some(x=>x.id===d.id))throw Error("Duplicate direction");
+ const n=next(s,"direction",{id:d.id});n.directions.push({...copy(d),status:"candidate",novelty:"NOT_ESTABLISHED"});return n;
+}
+export function chooseDirection(s,id){
+ if(!s.directions.some(x=>x.id===id))throw Error("Unknown candidate direction");
+ const n=next(s,"choose_direction",{id});n.chosen_direction=id;return n;
+}
+export function recordMilestone(s,m){
+ if(!["question","objectives","hypotheses","outline","sources","data","methods","analysis","validation","deliverables"].includes(m.kind)||!["PROPOSED","APPROVED","PARTIAL","BLOCKED","COMPLETED"].includes(m.status))throw Error("Unknown research milestone");
+ need(s,"draft");str(m.description,"milestone description");
+ if(m.status==="COMPLETED")str(m.evidence,"actual milestone evidence");
+ const n=next(s,"milestone",{kind:m.kind,status:m.status});n.milestones.push(copy(m));return n;
+}
+export function attachDocument(s,d){
+ need(s,"read");if(!d||!sha.test(d.sha256)||s.documents.some(x=>x.sha256===d.sha256))throw Error("New document version required");
+ const n=next(s,"attach_document",{id:str(d.id,"document ID"),sha256:d.sha256});n.documents.push(copy(d));n.active=d.sha256;n.entry="manuscript";
+ for(const x of n.issues)if(x.decision==="accepted"&&!x.applied)x.decision="pending";
+ return n;
 }
