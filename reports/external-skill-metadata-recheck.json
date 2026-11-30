@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-30",
+  "source": "Master plan §19; remaining candidate repositories",
+  "results": [
+    {
+      "id": "candidate-15",
+      "repo": "yy/scholar-kit",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 194
+    },
+    {
+      "id": "candidate-16",
+      "repo": "vincenzoimp/academic-research-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 172
+    },
+    {
+      "id": "candidate-17",
+      "repo": "Xuzhen-Li/literature-review-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 1241
+    },
+    {
+      "id": "candidate-18",
+      "repo": "ShaishavMaisuria/research-paper-lifecycle-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 1189
+    },
+    {
+      "id": "candidate-19",
+      "repo": "TerraLabAI/geoai-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 174
+    },
+    {
+      "id": "candidate-21",
+      "repo": "junbolian/Academic-Humanizer",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 2361
+    },
+    {
+      "id": "candidate-22",
+      "repo": "Wang-Ruibin/paper-alchemist",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 344
+    },
+    {
+      "id": "candidate-23",
+      "repo": "blader/humanizer",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 276
+    },
+    {
+      "id": "candidate-24",
+      "repo": "WenyuChiou/academic-writing-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 14999
+    },
+    {
+      "id": "candidate-25",
+      "repo": "Jason-Mar1/awesome-academic-research-skills",
+      "status": "VERIFIED_METADATA",
+      "default_branch": "main",
+      "archived": false,
+      "size": 28
+    }
+  ],
+  "limitations": "Metadata only, no source code copied, no license clearance or execution"
+}
