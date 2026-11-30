@@ -25,3 +25,9 @@ Initial identity, scope, portable guidance and candidate registry.
 - Rebuilt English README with bilingual opening identity; added independent research/source/search/review/output languages and regenerated portable packages.
 - Reviewed section-19 candidate README and root license indications; added local multilingual reference exports and screening/citation network helpers.
 - Updated bundle allowlist and specialist links. Full acceptance remains partial.
+
+### 0.2.0-dev — expanded scientific analysis
+
+- 101 method entries across 20 analysis families, dynamic lexical discovery, structural preflight.
+- Added 25 geographic domain equations, numeric terrain and spectral helpers, TOPSIS, sensitivity and validation.
+- Tested real synthetic NetCDF, raster alignment, Welch, polygon overlay/join and mixed-format metadata readers; added local provider adapters and reviewed official documentation.

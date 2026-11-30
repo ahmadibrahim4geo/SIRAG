@@ -64,3 +64,7 @@
 | T58 | اختلاف تعليمات مهارتين خارجيتين | PARTIAL | reports/governance-extension-evidence.json: contract-conflict |
 | T59 | طلب اكتشاف AI أو تشابه كتابة | PARTIAL | reports/quality-extension-evidence.json: authenticity-no-attribution |
 | T60 | سلامة الهوية والتوزيع | PARTIAL | reports/package-byte-evidence.json: portable ZIP bytes/CRC; native host loading not tested |
+
+## Additional component evidence
+
+New reports: `analysis-extension-evidence.json` (terrain, statistical, sensitivity, spectral and leakage kernels), `domain-equations-evidence.json` (arithmetic and invalid-value checks), `provider-adapter-evidence.json` (synthetic provider responses and official documentation), `method-search-evidence.json` (index lookup and structural checks), `scientific-native-evidence.json` (T20/T24 and Welch), `vector-native-evidence.json` (polygon overlays and T23-related spatial join), `inventory-extended-evidence.json` (T20/T21 mixed format and sidecar checks). These extend evidence; no row is promoted to complete end-to-end PASS.

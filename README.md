@@ -18,7 +18,7 @@ SIRAG is a modular scientific research and geospatial analysis framework for res
 | Scientific evidence | Source discovery, DOI metadata, claim-evidence ledgers, literature and systematic review |
 | Academic writing | Multilingual drafting, scoped proofreading, translation review, author-style profiles, integrity and reviewer response |
 | Geographic data | Provenance, catalog queries, local inventory, coordinate and CRS checks, quality and readiness |
-| Spatial analysis | Network accessibility, terrain, raster overlay, remote-sensing indices, statistics and method selection |
+| Spatial analysis | Network accessibility, terrain, raster and vector overlay, remote-sensing indices, statistics, TOPSIS, sensitivity and method discovery |
 | Cartography | Representation, classification, color and symbol checks, Arabic and Latin-script map previews |
 | Document review | Local PDF, DOCX and XLSX extraction; scoped Word review and OOXML tracked revision markup |
 | Reproducibility | Method cards, parameters, input/output hashes, local project folders and delivery manifests |
@@ -68,3 +68,7 @@ No fabricated sources, results or citations. Preserve original inputs, enforce r
 ## Development and verification
 
 The [master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) remains the normative development specification. All 178 explicit source URLs in the original plan are indexed in the [source registry](docs/SOURCE_REGISTRY.md). The prior JavaScript test bodies were rechecked from the tracked source; native fixture evidence and remaining acceptance gates are documented in [reports](reports/), including the [prior-batch reconciliation](reports/prior-batches-reconciliation.md). Full native host and scientific acceptance remain outstanding. The project license and final visual identity await owner approval.
+
+## Scientific analysis resources
+
+Explore the [101-method discovery index](docs/METHOD_INDEX.md), [25 domain equations](docs/EQUATION_LIBRARY.md), [native scientific tools](docs/SCIENTIFIC_NATIVE.md), [analysis extensions](docs/ANALYSIS_EXTENSIONS.md) and [provider adapters](docs/PROVIDER_ADAPTERS.md). The method index records actual implementation status; catalog coverage does not mean every algorithm is implemented or scientifically validated.

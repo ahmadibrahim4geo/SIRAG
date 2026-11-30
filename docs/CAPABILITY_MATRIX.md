@@ -15,3 +15,7 @@
 | Distribution | Portable ZIP staging, manifest and builder | Full native build, all hosts and release |
 
 Evidence levels are bounded. Never substitute a mock, guidance file or checksum for scientific or native-host acceptance.
+
+## Expanded scientific batch
+
+101 methodology discovery entries: 9 native fixture-tested, 18 numeric-tested, 9 partial compositions, 2 preexisting native code entries without acceptance in this batch, 63 requiring discovery and implementation. Seven new Python fixtures and 45 new V8 cases passed. Optional actual local readers and vector/raster tools are documented in SCIENTIFIC_NATIVE.md; no general-purpose host or scientific acceptance is implied.

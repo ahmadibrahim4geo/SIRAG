@@ -5,3 +5,5 @@ Overall status: PARTIAL, not release-ready. 52 V8 component checks and 10 native
 Prior-batch audit: 50 tracked JavaScript test bodies passed in V8, not a native Node suite. Additional multilingual and reference checks passed, and portable ZIPs were rebuilt. All 13 section-19 repositories now have README-level review, without code or rights clearance. No full acceptance scenario promoted. See current tracker and individual evidence reports.
 
 All 178 explicit master-plan source URLs are now indexed. Additional native synthetic package-builder tests passed (3/3). The actual complete repository build, live Crossref retrieval and third-party skills/assets remain unaccepted. Full audit: [prior-batches-reconciliation](prior-batches-reconciliation.md).
+
+Expanded scientific batch: 101-entry discovery index and 25 new numeric equations; 45 new V8 fixture cases, seven new Python tests on synthetic actual files. All evidence remains component-level. Eight source records updated with official documentation; direct live DOI response unavailable through web. No full scenario PASS, real regional scientific study, proprietary host or production release claimed.

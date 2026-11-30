@@ -23,3 +23,11 @@ The original 50 tracked JavaScript test bodies passed in a V8 recheck (not nativ
 ## Further corrections
 
 All 178 explicit source URLs are represented; 65 previously omitted URLs added. P0 GIS Development Skills crosswalk, adaptive planning and explicit core action approvals are now integrated. Seven portable ZIP archives updated; full allowlist includes 240 files. See `reports/prior-batches-reconciliation.md` for the audit and remaining gates. No production acceptance claimed.
+
+## Expanded scientific analysis batch
+
+- §10: mixed-format metadata inventory, NetCDF and aligned categorical/continuous GeoTIFF tested locally; format-only recognition stays explicit.
+- §11: 101 named methods, 20 families, discovery index and structural MethodCard preflight; five native vector operations, numeric terrain, TOPSIS, sensitivity, 11 spectral indices, validation metrics. Status counts: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":63,"NUMERIC_TESTED":18,"PARTIAL_COMPOSITION":9}.
+- §13: 25 domain equations plus descriptive correlation and guarded Welch inference, numeric known-answer checks.
+- §4/9: DataCite and POWER response parsers, scoped request planning, Landsat scaling; eight plan source records with official documentation evidence. Direct live Crossref JSON was inaccessible via the web tool, not certified.
+- Seven new Python tests (NetCDF/raster/Welch, vector and inventory) passed against actual synthetic files; earlier seven local tests reran successfully. Forty-five new V8 fixture cases (9 analysis, 29 equations, 4 provider, 3 method search) passed; actual index lookup also checked. No complete end-to-end scenario or licensed/native host certification promoted.
