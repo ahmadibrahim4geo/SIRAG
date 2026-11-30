@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
-import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,sessionSummary} from "../core/role-router/advisory-session.mjs";
+import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
 
 function privateDir(dir,create=false){
@@ -39,6 +39,13 @@ export function applyEvent(s,e){
  case "choose_direction":return chooseDirection(s,e.id);
  case "milestone":return recordMilestone(s,e.milestone);
  case "attach_document":return attachDocument(s,e.document);
+ case "understanding":return recordUnderstanding(s,e.understanding);
+ case "question":return proposeQuestion(s,e.question);
+ case "dialogue_asked":return markDialogueAsked(s,e.ids);
+ case "dialogue_answer":return answerDialogue(s,e.id,e.status,e.value);
+ case "viewpoint":return recordViewpoint(s,e.viewpoint);
+ case "pagination_choice":return choosePagination(s,e.choice);
+ case "style_guidance":return recordStyleGuidance(s,e.guidance);
  default:throw Error("Unknown advisory event");
  }
 }
