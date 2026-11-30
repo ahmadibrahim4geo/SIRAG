@@ -47,3 +47,6 @@ def run(target):
     return result
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("target");a=p.parse_args();run(a.target)
+    from render_pagination_fixture import run as pagination_probe
+    pagination=pagination_probe(Path(a.target)/"pagination")
+    print(json.dumps(pagination,ensure_ascii=False))
