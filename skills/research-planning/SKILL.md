@@ -31,3 +31,6 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 
 ## Full academic document route
 For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.
+
+## Interactive inception
+Use docs/INTERACTIVE_ADVISORY.md and the advisory-session core for no-topic/idea/proposal sessions. Ask only meaningful unanswered questions; accept delegated unknowns, offer evidence-grounded feasible alternatives and record the chosen direction and milestones. Do not require a fully formed research question before helping.
