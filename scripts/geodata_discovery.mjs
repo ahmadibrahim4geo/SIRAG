@@ -48,3 +48,59 @@ export async function searchStac(q,contract,{fetcher=fetch}={}){
  return {...log,status:"METADATA_CANDIDATES",records,rejected,next_page_available:Array.isArray(data.links)&&data.links.some(x=>x?.rel==="next"),limitations:"One bounded metadata page, bbox/time intersection only; no proof of complete coverage, license, actual accuracy or download. No asset links followed."};
  }catch{return {...plan,network_performed:true,status:"UNVERIFIED",records:[],reason:"Network, timeout, size limit or malformed metadata"}}
 }
+
+export function providerCatalogPlan(q){
+ if(!q||!["cmr","hdx"].includes(q.provider)||!safeString(q.keyword,200)||q.keyword.trim().length<2||/[\r\n\x00-\x1f]/.test(q.keyword)||!Number.isInteger(q.limit)||q.limit<1||q.limit>50)throw Error("Provider, bounded keyword and limit required");
+ let url;
+ if(q.provider==="cmr"){
+  url=new URL("https://cmr.earthdata.nasa.gov/search/collections.json");url.searchParams.set("keyword",q.keyword);url.searchParams.set("page_size",String(q.limit));
+  if(q.bbox!==undefined){if(!validBox(q.bbox))throw Error("Explicit WGS84 bbox required");url.searchParams.set("bounding_box",q.bbox.join(","))}
+  if(q.start!==undefined||q.end!==undefined){if(!isDate(q.start)||!isDate(q.end)||q.start>q.end)throw Error("Both valid dates required");url.searchParams.set("temporal",q.start+"T00:00:00Z,"+q.end+"T23:59:59Z")}
+ }else{
+  if(q.bbox!==undefined||q.start!==undefined||q.end!==undefined)throw Error("HDX keyword search does not verify spatial/time overlap");
+  url=new URL("https://data.humdata.org/api/3/action/package_search");url.searchParams.set("q",q.keyword);url.searchParams.set("rows",String(q.limit));
+ }
+ return {provider:q.provider,metadata_url:url.toString(),query_sha256:createHash("sha256").update(url.toString()).digest("hex"),network_performed:false,download_performed:false,limit:q.limit};
+}
+export async function providerCatalogSearch(q,contract,{fetcher=fetch}={}){
+ const plan=providerCatalogPlan(q);
+ if(!allowAction(contract,"network")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED"};
+ const clean=(x,n=500)=>safeString(x,n)?x:null;
+ try{
+ const response=await fetcher(plan.metadata_url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});
+ const log={...plan,network_performed:true,checked_at:new Date().toISOString()};
+ if(!response.ok)return {...log,status:"UNVERIFIED",http_status:response.status,records:[]};
+ const data=await boundedJson(response);
+ const raw=q.provider==="cmr"?data?.feed?.entry:data?.success===true?data.result?.results:null;
+ if(!Array.isArray(raw)||raw.length>q.limit)throw Error("Unexpected provider response");
+ const records=[],seen=new Set();
+ for(const row of raw){
+  if(!safeString(row?.id,300)||seen.has(row.id))continue;
+  if(q.provider==="cmr"){
+   if(!/^C\d+-[A-Za-z0-9_-]+$/.test(row.id)||!clean(row.dataset_id??row.title))continue;
+   records.push({id:row.id,title:clean(row.dataset_id??row.title),short_name:clean(row.short_name),version:clean(row.version_id),producer_or_archive:clean(row.archive_center),start_datetime:clean(row.time_start),end_datetime:clean(row.time_end),coverage:"PROVIDER_COLLECTION_METADATA_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
+  }else{
+   if(!clean(row.title)||row.private===true||row.state&&row.state!=="active")continue;
+   records.push({id:row.id,title:clean(row.title),name:clean(row.name),publisher:clean(row.organization?.title),metadata_modified:clean(row.metadata_modified),declared_license:clean(row.license_title??row.license_id),resource_formats:Array.isArray(row.resources)?[...new Set(row.resources.slice(0,100).map(x=>clean(x?.format,80)).filter(Boolean))]:[],coverage:"KEYWORD_MATCH_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
+  }
+  seen.add(row.id)
+ }
+ return {...log,status:"METADATA_CANDIDATES",records,rejected:raw.length-records.length,reported_total:q.provider==="hdx"&&Number.isInteger(data.result?.count)?data.result.count:null,limitations:"Collection/package discovery only. No resource links followed, no asset downloads, no proven dataset coverage or licensing. Search results are untrusted metadata."};
+ }catch{return {...plan,network_performed:true,status:"UNVERIFIED",records:[],reason:"Network, timeout, size limit or malformed metadata"}}
+}
+
+export function datasetSuitability(requirements,candidates){
+ if(!requirements||!Array.isArray(requirements.criteria)||!requirements.criteria.length||requirements.criteria.length>30||!Array.isArray(candidates)||candidates.length>200)throw Error("Explicit research criteria and candidate cards required");
+ const allowed=new Set(["coverage","time","resolution","accuracy","crs","units","format","source_type","license","access","sample","citation","uncertainty","cost"]);
+ const ids=new Set();for(const c of requirements.criteria){if(!c||!allowed.has(c.id)||ids.has(c.id)||typeof c.requirement!=="string"||!c.requirement.trim()||typeof c.essential!=="boolean")throw Error("Unique explicit criteria required");ids.add(c.id)}
+ if(!["coverage","time","license","access","source_type"].every(x=>requirements.criteria.some(c=>c.id===x&&c.essential)))throw Error("Coverage, time, license, access and source type must be explicit essential gates");
+ const seen=new Set(),records=[];
+ for(const x of candidates){
+  if(!x||!safeString(x.id,200)||seen.has(x.id)||!safeString(x.title,500)||!safeString(x.producer,500)||!safeString(x.official_url,1000)||!/^https:\/\//i.test(x.official_url)||!Array.isArray(x.assessments))throw Error("Unique dataset identity and official source required");
+  seen.add(x.id);const a=new Map();for(const item of x.assessments){if(!item||!ids.has(item.criterion)||a.has(item.criterion)||!["MEETS","DOES_NOT_MEET","UNKNOWN"].includes(item.status))throw Error("Invalid criterion assessment");a.set(item.criterion,item)}
+  const checks=requirements.criteria.map(c=>{const v=a.get(c.id);let status=v?.status??"UNKNOWN";if(status!=="UNKNOWN"&&(!safeString(v?.evidence,2000)||!safeString(v?.locator,1000)||v.reviewed!==true))status="UNKNOWN";return {criterion:c.id,essential:c.essential,status,evidence:status==="UNKNOWN"?null:v.evidence,locator:status==="UNKNOWN"?null:v.locator}});
+  const blocked=checks.filter(c=>c.essential&&c.status==="DOES_NOT_MEET"),unknown=checks.filter(c=>c.essential&&c.status==="UNKNOWN");
+  records.push({id:x.id,title:x.title,checks,status:blocked.length?"UNSUITABLE":unknown.length?"REVIEW_REQUIRED":"DECLARED_ESSENTIAL_CRITERIA_MET",known_optional_met:checks.filter(c=>!c.essential&&c.status==="MEETS").length,unknown_essential:unknown.map(c=>c.criterion),blocked_essential:blocked.map(c=>c.criterion)});
+ }
+ return {status:"ASSESSMENT_ONLY",records,download_authorized:false,limitations:"Comparative declared evidence gate, not independent legal/scientific validation. Unknown essential criteria cannot pass; metadata and sample verification remain distinct."};
+}

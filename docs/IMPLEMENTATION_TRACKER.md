@@ -129,3 +129,6 @@ Reviewed owner's catalog and GIS skills; added 32 candidate records, bilingual r
 
 ## Contextual Arabic corrections and local dictionary
 Stable issue IDs; reviewer-approved custom single-run spans for grammar, style and terminology, protected ranges and numeric checks; local Hunspell Arabic dictionary screening (not grammar). CI-only actual dictionary smoke fixture added, no dictionary redistribution. Prior run 46450359882 passed 171 JS and 84 Python, plus LibreOffice 3-page render smoke; subsequent CI pending. Native Word visual review remains unverified.
+
+## Broader catalog and suitability gate
+Added bounded CMR collection and HDX CKAN package search, 35 candidate records, and essential-criteria evidence gate; four additional Node tests. The earlier 46450829007 passed 175 JS + 84 native Python and render smoke. New CI pending. Live provider assets and national geoportals require separate validation.

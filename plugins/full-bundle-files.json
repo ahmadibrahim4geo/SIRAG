@@ -381,6 +381,7 @@
   "tests/hydrology_extensions.test.mjs",
   "tests/integration/general-workflow.test.mjs",
   "tests/integration/geodata-discovery.test.mjs",
+  "tests/integration/geodata-providers.test.mjs",
   "tests/integration/integration-gates.test.mjs",
   "tests/integration/literature-discovery.test.mjs",
   "tests/method_index.test.mjs",

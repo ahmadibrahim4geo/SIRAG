@@ -446,5 +446,47 @@
     "rights": "UNVERIFIED",
     "sample": "NOT_RUN",
     "last_reviewed": null
+  },
+  {
+    "id": "hdx",
+    "title": "Humanitarian Data Exchange",
+    "url": "https://data.humdata.org/",
+    "kind": "catalog",
+    "theme": "population",
+    "tags": "سكان حدود خدمات إنسانية",
+    "note": "Verify contributor, country, sensitivity and dataset rights",
+    "documentation_status": "PUBLIC_DOCUMENTATION_REVIEWED",
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED",
+    "sample": "NOT_RUN",
+    "last_reviewed": "2026-11-30"
+  },
+  {
+    "id": "ogc-records",
+    "title": "OGC API Records",
+    "url": "https://ogcapi.ogc.org/records/",
+    "kind": "standard",
+    "theme": "all",
+    "tags": "فهارس بيانات مكانية معايير",
+    "note": "Standard not actual endpoint; discover provider-specific implementation",
+    "documentation_status": "PUBLIC_DOCUMENTATION_REVIEWED",
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED",
+    "sample": "NOT_RUN",
+    "last_reviewed": "2026-11-30"
+  },
+  {
+    "id": "earthaccess",
+    "title": "NASA earthaccess",
+    "url": "https://earthaccess.readthedocs.io/en/v0.16.0/user-reference/api/api/",
+    "kind": "tool",
+    "theme": "remote-sensing",
+    "tags": "ناسا أقمار مرئيات تحميل",
+    "note": "Optional Python client; review actual version/credentials/data rights, not auto install",
+    "documentation_status": "PUBLIC_DOCUMENTATION_REVIEWED",
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED",
+    "sample": "NOT_RUN",
+    "last_reviewed": "2026-11-30"
   }
 ]
