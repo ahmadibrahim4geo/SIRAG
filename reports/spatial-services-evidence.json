@@ -1,0 +1,26 @@
+{
+  "environment": "V8 isolate; exact function and fixture bodies",
+  "results": [
+    {
+      "id": "od-directed",
+      "status": "PASS"
+    },
+    {
+      "id": "connectivity",
+      "status": "PASS"
+    },
+    {
+      "id": "quadrat-boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "local-moran",
+      "status": "PASS"
+    },
+    {
+      "id": "service-coverage",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic arrays; no native spatial layers, actual travel costs, significance, service polygons or regional validation."
+}
