@@ -1,0 +1,42 @@
+{
+  "environment": "V8 isolate; exact functions and fixture bodies",
+  "results": [
+    {
+      "id": "descriptive-weighted",
+      "status": "PASS"
+    },
+    {
+      "id": "correlation-known",
+      "status": "PASS"
+    },
+    {
+      "id": "inferential-gate",
+      "status": "PASS"
+    },
+    {
+      "id": "terrain-aspect",
+      "status": "PASS"
+    },
+    {
+      "id": "topsis",
+      "status": "PASS"
+    },
+    {
+      "id": "sensitivity",
+      "status": "PASS"
+    },
+    {
+      "id": "spectral",
+      "status": "PASS"
+    },
+    {
+      "id": "spatial-leakage",
+      "status": "PASS"
+    },
+    {
+      "id": "validation-errors",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Numeric synthetic fixtures only; no native GIS or statistical inference, actual remote sensing scenes, model fit or spatial split geometry verified."
+}
