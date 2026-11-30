@@ -1,0 +1,22 @@
+{
+  "environment": "Python 3.13.5 standard library; isolated test directory",
+  "command": "python -m unittest discover -s tests -v",
+  "results": [
+    {
+      "id": "local-descriptive-project",
+      "related": [
+        "T55",
+        "T57",
+        "T18",
+        "T50"
+      ],
+      "status": "PASS",
+      "details": "Actual local Arabic path and CSV fixture: range 185, mean 100, missing 1; all 17 specified folders, 11 checksummed artifacts, SVG parsed, source SHA-256 unchanged, no raw data copy; existing target and personal data rejected."
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/research_project.py": "70008c06408eef4ac23ca1e5f83919938d23270d",
+    "tests/test_research_project.py": "63229b4b806e413eb6567f4e3808df39d891a22b"
+  },
+  "limitations": "Descriptive-only synthetic workflow; no maps, actual literature, independent research or full thesis."
+}
