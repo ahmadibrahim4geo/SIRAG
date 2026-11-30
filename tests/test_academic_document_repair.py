@@ -69,4 +69,31 @@ class ExistingRepairTests(unittest.TestCase):
             with self.assertRaises(ValueError):repair(s,root/"wrong3.docx",plan)
             self.assertFalse(any(root.glob("wrong*.docx")))
 
+    def test_existing_section_and_live_index_collision(self):
+        from docx import Document
+        from docx.enum.section import WD_SECTION_START
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        from academic_document_repair import inventory,repair
+        from docx_review import load_main,NS
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);s=root/"sections.docx";t=root/"fixed.docx"
+            doc=Document();doc.add_paragraph("المقدمة .... 99")
+            p=doc.sections[0].footer.paragraphs[0]
+            fld=OxmlElement("w:fldSimple");fld.set(qn("w:instr"),"PAGE");p._p.append(fld)
+            doc.add_section(WD_SECTION_START.NEW_PAGE);doc.add_paragraph("Main text")
+            doc.save(s)
+            report=inventory(s)
+            plan={"scope":"numbering-repair","approved":True,"source_sha256":report["source_sha256"],
+                  "sections":[{"index":1,"original_format":None,"original_start":None,"format":"decimal","start":1}]}
+            repair(s,t,plan)
+            with zipfile.ZipFile(t) as z:
+                self.assertEqual(load_main(z).xpath(".//w:pgNumType/@w:start",namespaces=NS),["1"])
+            p=doc.add_paragraph()
+            fld=OxmlElement("w:fldSimple");fld.set(qn("w:instr"),'TOC \\o "1-3"');p._p.append(fld)
+            other=root/"existing.docx";doc.save(other)
+            plan={"scope":"numbering-repair","approved":True,"source_sha256":inventory(other)["source_sha256"],
+                  "indexes":[{"kind":"contents","rows":[{"index":0,"original":"المقدمة .... 99"}]}]}
+            with self.assertRaisesRegex(ValueError,"Existing native index"):repair(other,root/"duplicate.docx",plan)
+
 if __name__=="__main__":unittest.main()
