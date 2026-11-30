@@ -1,0 +1,73 @@
+"""Safe corrected-paragraph excerpts, not whole-document edits or Track Changes."""
+import argparse
+import difflib
+import html
+import json
+import re
+from pathlib import Path
+
+TOKEN=re.compile(r"\s+|[\w\u064b-\u065f\u0670]+|[^\w\s]",re.UNICODE)
+FACT=re.compile(r"https?://\S+|10\.\d{4,9}/\S+|\d+(?:[.,٫٬]\d+)*(?:[%٪])?")
+LANGUAGE={"spelling","grammar","punctuation","style","paragraph"}
+
+def spans(original,replacement):
+    if not isinstance(original,str) or not isinstance(replacement,str):
+        raise ValueError("Exact original and replacement strings required")
+    a,b=TOKEN.findall(original),TOKEN.findall(replacement)
+    out=[];deletions=[]
+    for op,i,j,k,l in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
+        if op in ("delete","replace"):deletions.append("".join(a[i:j]))
+        if k!=l:out.append({"text":"".join(b[k:l]),"changed":op!="equal"})
+    if "".join(x["text"] for x in out)!=replacement:raise RuntimeError("Lossy diff")
+    return {"spans":out,"removed":deletions}
+
+def prepare(rows):
+    if not isinstance(rows,list) or not rows:raise ValueError("Selected paragraphs required")
+    result=[];ids=set();orders=set()
+    for row in rows:
+        if row.get("category") not in LANGUAGE or not isinstance(row.get("id"),str) or not row["id"] or row["id"] in ids:raise ValueError("Unique reviewed language issues required")
+        order=row.get("order")
+        if type(order) is not int or order<0 or order in orders:raise ValueError("Unique source paragraph order required")
+        ids.add(row["id"]);orders.add(order)
+        a,b=row["original"],row["replacement"]
+        if not isinstance(a,str) or not isinstance(b,str) or not b.strip():raise ValueError("Nonempty corrected paragraph required")
+        if FACT.findall(a)!=FACT.findall(b):raise ValueError("Language-only edits cannot change factual tokens")
+        if row.get("direction") not in ("rtl","ltr"):raise ValueError("Explicit paragraph direction required")
+        if a==b:continue
+        result.append({"id":row["id"],"order":order,"direction":row["direction"],**spans(a,b)})
+    return sorted(result,key=lambda r:r["order"])
+
+def as_html(rows):
+    chunks=['<!doctype html><html><head><meta charset="utf-8"><title>Corrected paragraphs</title></head><body>']
+    for row in rows:
+        chunks.append('<p dir="'+row["direction"]+'">')
+        for part in row["spans"]:
+            escaped=html.escape(part["text"])
+            chunks.append('<span style="color:#C00000">'+escaped+'</span>' if part["changed"] else escaped)
+        chunks.append('</p>')
+    return "".join(chunks)+"</body></html>"
+
+def as_docx(rows,target):
+    from docx import Document
+    from docx.shared import RGBColor
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    d=Document()
+    for row in rows:
+        p=d.add_paragraph()
+        bidi=OxmlElement("w:bidi");bidi.set(qn("w:val"),"1" if row["direction"]=="rtl" else "0");p._p.get_or_add_pPr().append(bidi)
+        for part in row["spans"]:
+            r=p.add_run(part["text"])
+            if part["changed"]:r.font.color.rgb=RGBColor.from_string("C00000")
+    with Path(target).open("xb") as f:d.save(f)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("selected_json");p.add_argument("target");a=p.parse_args()
+    rows=prepare(json.loads(Path(a.selected_json).read_text(encoding="utf-8")))
+    t=Path(a.target)
+    if t.suffix.lower()==".docx":as_docx(rows,t)
+    elif t.suffix.lower() in (".html",".json"):
+        with t.open("x",encoding="utf-8") as f:
+            f.write(as_html(rows) if t.suffix.lower()==".html" else json.dumps(rows,ensure_ascii=False,indent=2))
+    else:raise ValueError("Use DOCX, HTML or JSON output")
+if __name__=="__main__":main()
