@@ -1,0 +1,23 @@
+{
+  "environment": "Local Python standard library, isolated temporary directory",
+  "command": "python -m unittest discover -v",
+  "results": [
+    {
+      "id": "build_integrity_and_refusal",
+      "status": "PASS"
+    },
+    {
+      "id": "secret_and_missing_manifest_rejected_before_output",
+      "status": "PASS"
+    },
+    {
+      "id": "symlink_ancestor_rejected",
+      "status": "PASS"
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/build_skill_bundle.py": "a797037ef767791247ee7c421ed187ac1fcd2d31",
+    "tests/test_build_skill_bundle.py": "edf260e3ca450ff7933545a3c45abcee4ea337e6"
+  },
+  "limitations": "Synthetic 54-skill repository with two profiles, not full SIRAG checkout. No host installation or actual full framework build confirmed."
+}
