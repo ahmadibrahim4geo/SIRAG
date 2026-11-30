@@ -9,3 +9,5 @@ test("GeoJSON extent and unknown CRS",()=>{assert.deepEqual(inspectGeoJSON(fixtu
 test("SVG two features and escaped title",()=>{const svg=renderPointMap(fixture.features.map(f=>({name:f.properties.name,coordinates:f.geometry.coordinates})),spec);assert.equal(svg.match(/<circle /g).length,2);assert.ok(svg.includes("Synthetic &amp; sample"))});
 test("archive traversal",()=>assert.throws(()=>guardArchiveNames(["../evil"])));
 test("delivery guard",()=>assert.equal(checkDelivery([{artifact_id:"a",status:"PASS",path:"a"}])[0].status,"UNVERIFIED"));
+
+test("multilingual proofreading routing",()=>{assert.deepEqual(resolveRoute("proofreading","ar-EG"),["arabic-proofreading"]);assert.deepEqual(resolveRoute("proofreading","en-GB"),["english-proofreading"]);assert.deepEqual(resolveRoute("proofreading","fr-FR"),["academic-translation"]);assert.deepEqual(resolveRoute("proofreading","zh-Hant"),["academic-translation"])});

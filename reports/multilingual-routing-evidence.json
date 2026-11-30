@@ -1,0 +1,60 @@
+{
+  "environment": "V8 exact revised profile source and tracked test bodies; route function evaluated directly",
+  "results": [
+    {
+      "id": "dd-dms-arabic",
+      "status": "PASS"
+    },
+    {
+      "id": "coordinate-ambiguity",
+      "status": "PASS"
+    },
+    {
+      "id": "style-format",
+      "status": "PASS"
+    },
+    {
+      "id": "symbol-match-and-unmatched",
+      "status": "PASS"
+    },
+    {
+      "id": "palette-review",
+      "status": "PASS"
+    },
+    {
+      "id": "consented-author-profile",
+      "status": "PASS"
+    },
+    {
+      "id": "authenticity-no-attribution",
+      "status": "PASS"
+    },
+    {
+      "id": "unknown-method",
+      "status": "PASS"
+    },
+    {
+      "id": "multilingual-author-profile",
+      "status": "PASS"
+    }
+  ],
+  "routeTests": [
+    {
+      "id": "ar-EG",
+      "status": "PASS"
+    },
+    {
+      "id": "en-GB",
+      "status": "PASS"
+    },
+    {
+      "id": "fr-FR",
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hant",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Intl.Segmenter counts are descriptive; not language-specific stylistic assessment or actual multilingual proofreading. Host support must be checked."
+}

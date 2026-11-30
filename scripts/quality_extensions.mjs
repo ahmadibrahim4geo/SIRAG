@@ -67,9 +67,10 @@ export function assessPalette(hex,{kind="categorical",background="#ffffff"}={}){
 }
 
 export function profileWriting(samples,consent,{language,scope}={}){
- if(consent?.approved!==true||consent?.local_only!==true||!scope||!["ar","en","mixed"].includes(language))throw Error("Explicit authorized local style-analysis consent, scope and language required");
+ if(consent?.approved!==true||consent?.local_only!==true||!scope||typeof language!=="string"||!language.trim())throw Error("Explicit authorized local style-analysis consent, scope and language required");
  if(!Array.isArray(samples)||!samples.length||samples.length>30||samples.some(x=>typeof x!=="string"||!x.trim()||x.length>100000))throw Error("1–30 bounded nonempty authorized samples required");
- const words=s=>s.match(/[\p{L}\p{N}]+/gu)??[],sentences=s=>s.split(/[.!?؟؛]+(?=\s|$)/u).filter(x=>x.trim());
+ let locale;try{locale=language==="mixed"?"und":Intl.getCanonicalLocales(language)[0]}catch{throw Error("Invalid language tag")}
+ const words=s=>Array.from(new Intl.Segmenter(locale,{granularity:"word"}).segment(s)).filter(x=>x.isWordLike).map(x=>x.segment),sentences=s=>Array.from(new Intl.Segmenter(locale,{granularity:"sentence"}).segment(s)).map(x=>x.segment).filter(x=>x.trim());
  const ss=samples.flatMap(sentences),paragraphs=samples.flatMap(s=>s.split(/\n\s*\n/u).filter(x=>x.trim()));
  const average=a=>a.reduce((x,y)=>x+y,0)/Math.max(a.length,1);
  const punctuation={};for(const s of samples)for(const c of s.match(/[،,؛;:؟?!().]/gu)??[])punctuation[c]=(punctuation[c]??0)+1;
