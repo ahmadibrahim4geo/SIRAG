@@ -26,3 +26,13 @@
 | geoai | 4 |
 
 Use `plan-method-index.json` alongside the existing detailed example cards and the original plan. Do not misrepresent a candidate engine as installed. Operational links and source-access labels are separate from scientific method validation.
+
+## Latest component coverage
+
+- NATIVE_CODE_PREEXISTING: 2
+- NATIVE_FIXTURE_TESTED: 9
+- DISCOVERY_REQUIRED: 46
+- NUMERIC_TESTED: 29
+- PARTIAL_COMPOSITION: 15
+
+For the supplemental primary and operational references, see `field-spatial-climate-sources.json`. The index is still a discovery aid; no method becomes scientifically accepted from a fixture or source metadata alone.
