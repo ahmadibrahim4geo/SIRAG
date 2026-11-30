@@ -5,9 +5,10 @@
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 9,
-    "DISCOVERY_REQUIRED": 63,
-    "NUMERIC_TESTED": 18,
-    "PARTIAL_COMPOSITION": 9
+    "DISCOVERY_REQUIRED": 46,
+    "NUMERIC_TESTED": 29,
+    "PARTIAL_COMPOSITION": 15
   },
-  "limitations": "Structural index plus bounded component evidence; original sources, full parameter and formula coverage, actual region and native hosts still need validation."
+  "limitations": "Structural method index and bounded fixture results; many methods remain discovery-only or partial. No real-data, full-text, native host or scientific acceptance inferred.",
+  "latest_evidence": "reports/field-spatial-climate-recheck.json"
 }
