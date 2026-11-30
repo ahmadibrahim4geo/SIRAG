@@ -112,5 +112,5 @@ const routing={
     "research-tool-generation"
   ]
 };
-export function resolveRoute(mode,locale){if(!Object.hasOwn(routing,mode))throw Error("Unknown mode; do not silently expand scope");const chosen=routing[mode];if(mode==="proofreading")return locale==="ar"?["arabic-proofreading"]:locale==="en"?["english-proofreading"]:chosen;return [...chosen]}
+export function resolveRoute(mode,locale){if(!Object.hasOwn(routing,mode))throw Error("Unknown mode; do not silently expand scope");const chosen=routing[mode];if(mode==="proofreading"){if(!locale)return chosen;let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};return lang==="ar"?["arabic-proofreading"]:lang==="en"?["english-proofreading"]:["academic-translation"];}return [...chosen]}
 export {routing};

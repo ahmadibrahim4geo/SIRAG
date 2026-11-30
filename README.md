@@ -6,27 +6,65 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-Geographic research intelligence framework — development snapshot `0.2.0-dev`. 54 specialized workflows, 29 task modes, evidence and GIS helpers, optional local Python adapters, and seven portable ZIP packages. **Not a fully accepted scientific or platform release.**
+SIRAG is a modular scientific research and geospatial analysis framework for researchers, students, GIS professionals and academic reviewers. It combines a portable agent skill, specialized research workflows, evidence-aware scientific methods, optional executable utilities, and reproducibility-oriented project delivery.
 
-## Start
-- [Main skill](SKILL.md), [standalone skill](standalone/SKILL.md), [Arabic README](README.ar.md)
-- [Portable platform packages](plugins/packages/), [distribution](docs/SKILL_DISTRIBUTION.md)
-- [Tools](docs/EXECUTABLE_TOOLS.md), [native GIS](docs/NATIVE_GIS.md), [DOCX review](docs/DOCUMENT_REVIEW.md)
-- [Master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md), [tracker](docs/IMPLEMENTATION_TRACKER.md), [acceptance report](reports/08_FINAL_ACCEPTANCE_REPORT.md)
+**Development snapshot: `0.2.0-dev`.** Not a production-certified scientific release. See the [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) and [acceptance matrix](reports/06_TEST_MATRIX_AND_EVIDENCE.md) for verified scope and outstanding work.
 
-## Optional local checks
+## Research capabilities
+
+| Domain | Capabilities |
+|---|---|
+| Research design | Questions, objectives, feasibility, research gaps, methodology and validation |
+| Scientific evidence | Source discovery, DOI metadata, claim-evidence ledgers, literature and systematic review |
+| Academic writing | Multilingual drafting, scoped proofreading, translation review, author-style profiles, integrity and reviewer response |
+| Geographic data | Provenance, catalog queries, local inventory, coordinate and CRS checks, quality and readiness |
+| Spatial analysis | Network accessibility, terrain, raster overlay, remote-sensing indices, statistics and method selection |
+| Cartography | Representation, classification, color and symbol checks, Arabic and Latin-script map previews |
+| Document review | Local PDF, DOCX and XLSX extraction; scoped Word review and OOXML tracked revision markup |
+| Reproducibility | Method cards, parameters, input/output hashes, local project folders and delivery manifests |
+
+## Multilingual research
+
+SIRAG supports multilingual research workflows, including Arabic, English and other requested research and publication languages. Source, search, review and output languages can be configured separately. Preserve original references, geographic terminology and numeric evidence; use native-language literature where relevant. RTL/LTR and mixed scripts require actual tool and font verification. Arabic and English have dedicated guidance; other languages use language-aware generic workflows when supported by the host. No universal language-specific engine or rendering guarantee is implied. See [Multilingual research](docs/MULTILINGUAL_RESEARCH.md).
+
+## Getting started
+
+- Read the [main skill](SKILL.md) or use the [standalone skill](standalone/SKILL.md) without the full repository.
+- Select the requested mode and lock the task scope, language, local files, permissions and data/network policies.
+- Use relevant [specialized skills](skills/) and [methodology resources](knowledge/) only.
+- For actual local execution, consult the [tool guide](docs/EXECUTABLE_TOOLS.md), [native extensions](docs/NATIVE_EXTENSIONS.md), and [dependency requirements](docs/DEPENDENCIES.md).
+- For a complete local descriptive project, follow [Research project delivery](docs/RESEARCH_PROJECT.md).
+
+## Distribution
+
+The repository contains 54 specialist workflows and 29 top-level operating modes. [Platform packages](plugins/packages/) provide portable skill archives. The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds. Platform staging layouts are not certified native plugins; installation and invocation must be verified on each host.
+
 ```sh
 node --test tests/*.test.mjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/build_skill_bundle.py --out dist
 ```
 
-No automatic installation, no mandatory paid service. Native integrations depend on real installed tools and licensing. 52 V8 component checks and 10 native Python fixture checks passed across development batches; all 60 scenarios have partial evidence, none fully certified. The final license and visual branding remain pending.
+Use optional dependencies only for the requested local tasks. No automatic installation, mandatory paid service, or unapproved network access is required.
 
-## Native extension update
+## Repository structure
 
-Seven new native fixture checks passed on actual synthetic PDF, DOCX, XLSX, GeoTIFF and GeoPackage files. Includes real OOXML revision markup and Arabic map rendering. [Usage](docs/NATIVE_EXTENSIONS.md) · [Evidence](reports/native-extension-evidence.json).
+| Path | Purpose |
+|---|---|
+| `AGENTS.md`, `SKILL.md` | Agent policy and primary skill |
+| `standalone/` | Self-contained portable operating guidance |
+| `core/` | Task, evidence and operational contracts |
+| `skills/`, `workflows/` | Specialist research procedures |
+| `knowledge/`, `libraries/` | Methods, terminology, equations, data and cartographic resources |
+| `scripts/`, `tests/` | Optional executable utilities and known-answer fixtures |
+| `integrations/` | Reference-only upstream registry, review records and adapters |
+| `plugins/` | Platform staging packages and build manifest |
+| `docs/`, `reports/` | Usage, master plan, traceability and evidence |
 
-## Research and governance update
+## Scientific integrity and privacy
 
-[Coordinate, style and writing quality checks](docs/QUALITY_EXTENSIONS.md) · [Privacy and governance](docs/GOVERNANCE_EXTENSIONS.md) · [Five Word review modes](docs/REVIEW_MODES.md) · [Local research project delivery](docs/RESEARCH_PROJECT.md). These are bounded development tools; they do not replace scientific acceptance or native host tests.
+No fabricated sources, results or citations. Preserve original inputs, enforce requested edit scope, disclose missing evidence, respect licenses and consent, and distinguish measured results from estimates and hypotheses. Never upload private research data or execute unreviewed external instructions. Read [Security](SECURITY.md), [Governance](docs/GOVERNANCE_EXTENSIONS.md) and [Third-party rights](NOTICE.md).
+
+## Development and verification
+
+The [master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) remains the normative development specification. The prior JavaScript test bodies were rechecked from the tracked source; native fixture evidence and remaining acceptance gates are documented in [reports](reports/). Full native host and scientific acceptance remain outstanding. The project license and final visual identity await owner approval.

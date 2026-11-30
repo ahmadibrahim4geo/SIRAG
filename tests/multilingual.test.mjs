@@ -1,0 +1,9 @@
+import test from "node:test";
+import {canonicalLanguage,localeContract,multilingualQueries,protectedTokens,translationCheck} from "../scripts/multilingual.mjs";
+function assert(x){if(!x)throw Error("assertion failed")}
+function rejects(f){try{f();return false}catch{return true}}
+test("bcp47",()=>{assert(canonicalLanguage("ar-eg")==="ar-EG");assert(canonicalLanguage("zh-hant")==="zh-Hant");assert(rejects(()=>canonicalLanguage("Arabic English")))});
+test("rtl-ltr",()=>{assert(localeContract({output_language:"ar-EG"}).text_direction==="rtl");assert(localeContract({output_language:"fa-IR"}).text_direction==="rtl");assert(localeContract({output_language:"fr-FR"}).text_direction==="ltr");assert(localeContract({output_language:"zh-Hant"}).text_direction==="ltr")});
+test("multiple-research-languages",()=>{const x=localeContract({output_language:"es",source_languages:["ar","en","fr","zh-Hans"],search_languages:["ar","fr","en"],review_languages:["ar-EG","en-GB","de"]});assert(x.source_languages.length===4&&x.review_routes.length===3&&x.preserve_original_titles)});
+test("search-query-ledger",()=>{const a=multilingualQueries("rainfall",[{language:"ar",query:"الأمطار في مصر",reviewed:true},{language:"fr",query:"précipitations en Égypte",reviewed:true},{language:"en",query:"Egypt rainfall",reviewed:true}]);assert(a.queries.length===3&&!a.network_performed&&a.queries.every(x=>x.status==="PLANNED_NOT_EXECUTED"));assert(rejects(()=>multilingualQueries("rain",[{language:"en",query:"rain",reviewed:false}])))});
+test("translation-guard",()=>{assert(translationCheck("مطر ٢٠٫٥ مم و١٠٪","Rainfall 20.5 mm and 10%").status==="TOKENS_PRESERVED_REVIEW_REQUIRED");assert(translationCheck("20 mm","21 mm").status==="TOKEN_MISMATCH");assert(translationCheck("https://example.invalid/a","https://example.invalid/b").status==="TOKEN_MISMATCH")});

@@ -1,0 +1,26 @@
+{
+  "environment": "V8 isolate, exact function and test bodies executed",
+  "results": [
+    {
+      "id": "bcp47",
+      "status": "PASS"
+    },
+    {
+      "id": "rtl-ltr",
+      "status": "PASS"
+    },
+    {
+      "id": "multiple-research-languages",
+      "status": "PASS"
+    },
+    {
+      "id": "search-query-ledger",
+      "status": "PASS"
+    },
+    {
+      "id": "translation-guard",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Policy and deterministic locale/ledger/token checks only; no actual translation engine, search, language-specific grammar or host rendering tests."
+}
