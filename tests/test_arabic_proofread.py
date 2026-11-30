@@ -37,4 +37,17 @@ class ArabicProofread(unittest.TestCase):
             apply_docx(p,o,c);self.assertEqual(Document(o).paragraphs[0].text,'إرتفاع وإحصاء');self.assertEqual(digest(p),before)
             c['edits_approved']=False
             with self.assertRaises(ValueError):apply_docx(p,root/'no.docx',c)
+    def test_stable_ids_and_contextual_grammar(self):
+        from docx import Document
+        from arabic_proofread import detect,scan_docx,apply_docx
+        from docx_review import digest
+        txt='الدراسة الدراسة إستخدام'
+        self.assertEqual(detect(txt,['spelling'])['issues'][0]['issue_id'],next(x['issue_id'] for x in detect(txt,['style','spelling'])['issues'] if x['category']=='spelling'))
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/'original.docx';o=root/'review.docx';doc=Document();v='يتراوح بين 10 إلى 20 مم';doc.add_paragraph(v);doc.save(p)
+            a=v.index('إلى');c={'edits_approved':True,'source_sha256':digest(p),'category':'grammar','mode':'clean','approved_custom_edits':[{'paragraph_index':0,'start':a,'end':a+3,'original':'إلى','replacement':'و','category':'grammar','rationale':'إصلاح تركيب بين مع الحفاظ على القيم','meaning_reviewed':True}]}
+            apply_docx(p,o,c);self.assertEqual(Document(o).paragraphs[0].text,'يتراوح بين 10 و 20 مم')
+            c['approved_custom_edits'][0].update(start=v.index('10'),end=v.index('10')+2,original='10',replacement='11')
+            with self.assertRaises(RuntimeError):apply_docx(p,root/'blocked.docx',c)
+            self.assertFalse((root/'blocked.docx').exists())
 if __name__=='__main__':unittest.main()

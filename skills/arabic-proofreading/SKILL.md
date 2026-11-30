@@ -28,3 +28,5 @@ Detailed governing requirements: [master plan §7](../../docs/SIRAG_MASTER_DEVEL
 
 ## Arabic deep review and exact-span tool
 Follow [Arabic language review](../../docs/ARABIC_LANGUAGE_REVIEW.md) and the curated orthography rule library. Run `arabic_proofread.py` in report-only mode first, screen all context, names, citations and quotations; explicitly approve individual issue IDs before making an exact-span copy. Contextual grammar, morphology, terminology and style require semantic review; do not claim model integration without actual execution. No manuscript sent externally. Do not convert acceptable variants into errors.
+
+Optional local dictionary screening via `arabic_dictionary.py`; unknown words are not confirmed errors. Reviewer-approved contextual edits can use exact-span `approved_custom_edits`; protect meaning, facts, citations and names. No automatic model install.

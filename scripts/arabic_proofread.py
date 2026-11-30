@@ -1,6 +1,6 @@
 """Offline conservative Arabic candidate detection and explicitly approved exact-span DOCX review.
 No model download, normalization of source, or automatic grammar correction."""
-import argparse,copy,json,re,zipfile,unicodedata
+import argparse,copy,json,re,zipfile,unicodedata,hashlib
 from pathlib import Path
 from docx_review import NS,tag,safe_members,load_main,digest
 from academic_docx import R_ORDER,setprop,props
@@ -41,7 +41,7 @@ def detect(text,categories,protected_ranges=None,protected_terms=None):
     for m in re.finditer(r'(?<!\w)([\u0621-\u064a]{3,})\s+\1(?!\w)',text):
         add(m.start(),m.end(),None,'style','adjacent-repeat','تكرار متجاور محتمل؛ قد يكون مقصودًا، راجع السياق','CONTEXT_REVIEW',['SIRAG-PLAN-6'])
     results.sort(key=lambda x:(x['start'],x['end'],x['rule_id']))
-    for i,x in enumerate(results):x['issue_id']='AR-%05d'%(i+1)
+    for x in results:x['issue_id']='AR-'+hashlib.sha256(json.dumps([x['rule_id'],x['start'],x['end'],x['original']],ensure_ascii=False).encode()).hexdigest()[:16]
     return {'status':'PARTIAL','issues':results,'category_counts':{k:sum(x['category']==k for x in results) for k in categories},'protected_range_count':len(protected),'auto_apply':False,'limitations':'Bounded rule candidates, not a comprehensive spellchecker or grammar analyzer. No automatic edits. Proper names, references, quotations, formulas and domain meaning need reviewer screening; no page numbers inferred.'}
 def scan_docx(source,categories,protected_terms=None,skip_paragraph_indices=None):
     s=Path(source).resolve(strict=True)
@@ -75,10 +75,10 @@ def apply_docx(source,target,config):
     s=Path(source).resolve(strict=True);t=Path(target)
     if s.suffix.lower()!='.docx' or t.suffix.lower()!='.docx' or t.exists() or t.is_symlink() or t.resolve()==s:raise ValueError('New DOCX copy required')
     category=config.get('category');mode=config.get('mode')
-    if config.get('edits_approved') is not True or category not in ('spelling','punctuation') or mode not in ('clean','red','red-underline','highlight') or config.get('source_sha256')!=digest(s):raise ValueError('Exact source and approved bounded category/mode required')
+    if config.get('edits_approved') is not True or category not in CATS or mode not in ('clean','red','red-underline','highlight') or config.get('source_sha256')!=digest(s):raise ValueError('Exact source and approved bounded category/mode required')
     report=scan_docx(s,[category],config.get('protected_terms'),config.get('skip_paragraph_indices'))
-    before=report['source_sha256'];issues={x['issue_id']:x for x in report['issues']};selected=config.get('approved_issue_ids')
-    if not isinstance(selected,list) or not selected or len(set(selected))!=len(selected):raise ValueError('Unique reviewed issue IDs required')
+    before=report['source_sha256'];issues={x['issue_id']:x for x in report['issues']};selected=config.get('approved_issue_ids',[]);custom=config.get('approved_custom_edits',[])
+    if not isinstance(selected,list) or not isinstance(custom,list) or not (selected or custom) or len(set(selected))!=len(selected) or len(custom)>1000 or selected and category not in ('spelling','punctuation'):raise ValueError('Unique reviewed candidates or explicit contextual edits required')
     chosen=[]
     for id in selected:
         x=issues.get(id)
@@ -86,6 +86,22 @@ def apply_docx(source,target,config):
         chosen.append(x)
     with zipfile.ZipFile(s) as z:
         safe_members(z);root=load_main(z);paragraphs=root.xpath('.//w:body//w:p',namespaces=NS)
+        # Contextual edits are explicitly supplied by a reviewer, never inferred
+        # from a grammar heuristic or dictionary misspelling.
+        excluded=set(report['paragraphs_excluded'])
+        for n,x in enumerate(custom):
+            if not isinstance(x,dict) or set(x)!={'paragraph_index','start','end','original','replacement','category','rationale','meaning_reviewed'} or x['category']!=category or x['meaning_reviewed'] is not True or not isinstance(x['rationale'],str) or not x['rationale'].strip() or not isinstance(x['replacement'],str) or len(x['replacement'])>2000:raise ValueError('Explicit contextual review declaration required')
+            i=x['paragraph_index'];a=x['start'];b=x['end']
+            if type(i) is not int or not 0<=i<len(paragraphs) or i in excluded:raise ValueError('Protected or unavailable paragraph')
+            runs=paragraphs[i].findall(tag('r'));vals=[q.find(tag('t')).text or '' for q in runs];txt=''.join(vals)
+            if type(a) is not int or type(b) is not int or not 0<=a<b<=len(txt) or txt[a:b]!=x['original'] or any(a<hi and b>lo for lo,hi in protect_ranges(txt,[],config.get('protected_terms',[]))):raise ValueError('Stale or protected contextual span')
+            pos=0;loc=None
+            for j,v in enumerate(vals):
+                if pos<=a and b<=pos+len(v):loc={'run_index':j,'run_start':a-pos,'run_end':b-pos};break
+                pos+=len(v)
+            if loc is None:raise ValueError('Cross-run contextual edit requires native review')
+            chosen.append({'issue_id':'CUSTOM-'+str(n+1),'paragraph_index':i,'locator':loc,'original':x['original'],'suggestion':x['replacement']})
+        if mode in ('red','red-underline') and any(x['suggestion']=='' for x in chosen):raise ValueError('Deletion has no red replacement; use highlight or clean mode')
         groups={}
         for x in chosen:groups.setdefault((x['paragraph_index'],x['locator']['run_index']),[]).append(x)
         original_runs={(i,j):paragraphs[i].findall(tag('r'))[j] for i,j in groups}
@@ -119,7 +135,7 @@ def apply_docx(source,target,config):
     with zipfile.ZipFile(s) as a,zipfile.ZipFile(t) as b:
         if b.testzip() is not None or a.namelist()!=b.namelist() or any(a.read(n)!=b.read(n) for n in a.namelist() if n!='word/document.xml'):raise RuntimeError('Package integrity failure')
     if digest(s)!=before:raise RuntimeError('Source changed')
-    return {'status':'PARTIAL','source_sha256':before,'output_sha256':digest(t),'applied_issue_ids':selected,'mode':mode,'category':category,'native_rendering':'NOT_RUN','limitations':'Exact approved spans only; visual highlights are not Word Track Changes. Existing protected parts unchanged.'}
+    return {'status':'PARTIAL','source_sha256':before,'output_sha256':digest(t),'applied_issue_ids':selected,'approved_custom_edit_count':len(custom),'mode':mode,'category':category,'native_rendering':'NOT_RUN','limitations':'Exact approved spans only; visual highlights are not Word Track Changes. Existing protected parts unchanged.'}
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('source');a.add_argument('--config',required=True);a.add_argument('--target');x=a.parse_args()
     c=json.loads(Path(x.config).read_text(encoding='utf-8'))

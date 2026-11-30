@@ -126,3 +126,6 @@ Added institution guidance and citation sources, full scientific section workflo
 
 ## Geographic data discovery §§9–10
 Reviewed owner's catalog and GIS skills; added 32 candidate records, bilingual retrieval, three bounded STAC metadata adapters with exact query authorization, source provenance template, external reference candidates, four tests. No asset fetch, full catalog mirror, automatic integration or current license claim. CI pending. Additional provider protocols, native GIS and all remaining requirement-level scientific acceptance remain open.
+
+## Contextual Arabic corrections and local dictionary
+Stable issue IDs; reviewer-approved custom single-run spans for grammar, style and terminology, protected ranges and numeric checks; local Hunspell Arabic dictionary screening (not grammar). CI-only actual dictionary smoke fixture added, no dictionary redistribution. Prior run 46450359882 passed 171 JS and 84 Python, plus LibreOffice 3-page render smoke; subsequent CI pending. Native Word visual review remains unverified.

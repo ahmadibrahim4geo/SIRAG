@@ -3929,5 +3929,19 @@
     "fallback": "Use validated local SIRAG tools and original providers",
     "maintenance_notes": "Discovery candidate, not verified datasets",
     "last_checked": "2026-11-30"
+  },
+  {
+    "id": "arabic-ayaspell",
+    "canonical_url": "https://github.com/linuxscout/ayaspell",
+    "status": "PUBLIC_DESCRIPTION_REVIEWED",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "OPTIONAL_LOCAL_DICTIONARY",
+    "security_review": "NOT_RUN",
+    "test_status": "PENDING_CI",
+    "fallback": "Built-in bounded candidate rules",
+    "maintenance_notes": "Use user-approved installed dictionary; no assets redistributed",
+    "last_checked": "2026-11-30"
   }
 ]

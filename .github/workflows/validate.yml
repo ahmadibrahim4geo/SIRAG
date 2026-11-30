@@ -60,8 +60,10 @@ jobs:
       - name: Install document renderer and licensed fixture fonts (CI only)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core fonts-liberation2 fontconfig
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core fonts-liberation2 fontconfig hunspell hunspell-ar
           python -m pip install --only-binary=:all: python-docx==1.2.0 lxml==6.1.1 Pillow==12.3.0 PyMuPDF==1.26.7
+      - name: Check installed Arabic spelling dictionary on synthetic words
+        run: python scripts/check_arabic_dictionary_fixture.py
       - name: Render synthetic Arabic academic DOCX to PDF and page images
         run: python scripts/render_academic_fixture.py "$RUNNER_TEMP/sirag-academic-render"
       - name: Store synthetic academic rendering evidence
