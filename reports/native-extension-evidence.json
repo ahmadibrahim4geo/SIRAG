@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-30",
+  "environment": {
+    "python": "3.13.5",
+    "PyMuPDF": "1.26.7",
+    "python-docx": "1.2.0",
+    "openpyxl": "3.1.5",
+    "lxml": "6.1.1",
+    "rasterio": "1.5.0",
+    "numpy": "2.3.5",
+    "pyproj": "3.7.2",
+    "geopandas": "1.1.2",
+    "networkx": "3.6.1",
+    "shapely": "2.1.2",
+    "pyogrio": "0.12.1",
+    "arabic_shaping": "Pillow RAQM available"
+  },
+  "command": "python -m unittest discover -s tests -v (isolated working copy of newly added native test modules; all optional dependencies available; seven executed; zero skipped)",
+  "results": [
+    {
+      "id": "pdf-coverage",
+      "status": "PASS",
+      "test": "test_pdf_coverage",
+      "details": "Two-page generated PDF, page cap, text, blank-page flag and preserved SHA-256."
+    },
+    {
+      "id": "excel-formula",
+      "status": "PASS",
+      "test": "test_excel_formula",
+      "details": "Real XLSX with Arabic sheet and literal formula; source hash unchanged."
+    },
+    {
+      "id": "docx-track",
+      "status": "PASS",
+      "test": "test_docx_real_package_and_track",
+      "details": "Generated DOCX with Arabic text, bold run and table; real OOXML insertion/deletion, table reopened, source hash preserved and numeric change refused."
+    },
+    {
+      "id": "archive-traversal",
+      "status": "PASS",
+      "test": "test_archive_traversal",
+      "details": "Archive containing ../ entry refused."
+    },
+    {
+      "id": "terrain",
+      "status": "PASS",
+      "test": "test_terrain_raster",
+      "details": "Real GeoTIFF: slope 45°, edge NoData, expected D8 contributing cell counts and weighted overlay; invalid weights and missing vertical-unit confirmation refused."
+    },
+    {
+      "id": "network",
+      "status": "PASS",
+      "test": "test_directed_network_gpkg",
+      "details": "Real four-layer synthetic GPKG: nearest by road differs from nearest by direct distance; 10 m road cost and disconnected village, source hash preserved."
+    },
+    {
+      "id": "arabic-map",
+      "status": "PASS",
+      "test": "test_arabic_choropleth_png",
+      "details": "Real synthetic GPKG polygons, two classes and NoData, PNG 1600x1200 at 300 dpi, actual pixel colors and rejection of count data; initial font glyph defect corrected, final render visually inspected."
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/research_io.py": "f3d01f7815fcd61aae514ec81aa604b013ed50ed",
+    "scripts/terrain_native.py": "0023873fe5cdacd643e1ad962fa60a2e79a275a8",
+    "scripts/word_revisions.py": "22ab06f199ff9dd0580aaf33e6ce48640737febe",
+    "scripts/network_native.py": "d8fcba0ea4927d096f9115dda2fa9c64e4fe2bea",
+    "scripts/map_native.py": "7f3c97e84aafeba6c1e897e6e4ac080c1439cb96",
+    "tests/test_native_extensions.py": "b74b795db35f4e36a4e5562623637734a4af93ac",
+    "tests/test_network_native.py": "c345462058713ca0287edeab8e5bcc9e76782f02",
+    "tests/test_map_native.py": "e7e929c8b1f01acdc1b38a9dc5283291fe9dd59e"
+  },
+  "limitations": "Synthetic known-answer fixtures; not full repository test run. No Word accept/reject UI, ArcGIS/QGIS UI, live services, actual regional research or full packaging acceptance. Font is local, not redistributed."
+}

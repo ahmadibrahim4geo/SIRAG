@@ -21,4 +21,8 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/build_skill_bundle.py --out dist
 ```
 
-No automatic installation, no mandatory paid service. Native integrations depend on real installed tools and licensing. 38 component checks ran in V8; no full end-to-end acceptance scenario is certified. The final license and visual branding remain pending.
+No automatic installation, no mandatory paid service. Native integrations depend on real installed tools and licensing. 38 previous V8 component checks and seven new native Python fixture checks passed; no full end-to-end acceptance scenario is certified. The final license and visual branding remain pending.
+
+## Native extension update
+
+Seven new native fixture checks passed on actual synthetic PDF, DOCX, XLSX, GeoTIFF and GeoPackage files. Includes real OOXML revision markup and Arabic map rendering. [Usage](docs/NATIVE_EXTENSIONS.md) · [Evidence](reports/native-extension-evidence.json).

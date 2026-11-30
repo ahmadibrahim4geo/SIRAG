@@ -14,3 +14,7 @@
 - [الخطة](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md)، [حالة التنفيذ](docs/IMPLEMENTATION_TRACKER.md)، [التقرير](reports/08_FINAL_ACCEPTANCE_REPORT.md)
 
 تم تشغيل 38 فحصًا جزئيًا للمكونات، مع فحص بنية الحزم. لم يكتمل اختبار القبول الشامل في بيئات GIS وWord والعملاء. لا تُثبّت تبعيات تلقائيًا أو تفرض اشتراكًا. الترخيص والهوية البصرية غير معتمدين بعد.
+
+## تحديث الأدوات المحلية
+
+نجحت سبعة اختبارات محلية إضافية على ملفات اصطناعية فعلية: PDF وDOCX وXLSX وGeoTIFF وGeoPackage، بما في ذلك تعقب التغييرات بنيويًا وإخراج خريطة عربية. [دليل الاستخدام](docs/NATIVE_EXTENSIONS.md) · [أدلة الاختبارات](reports/native-extension-evidence.json).
