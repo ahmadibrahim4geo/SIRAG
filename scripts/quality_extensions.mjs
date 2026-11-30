@@ -89,3 +89,28 @@ export function methodDiscovery(question,candidates,{networkAllowed=false,localE
  const usable=candidates.filter(x=>x.method_id&&x.definition&&Array.isArray(x.scientific_sources)&&x.scientific_sources.length&&Array.isArray(x.validation)&&x.validation.length);
  return {status:usable.length?"COMPARE_CANDIDATES":"DISCOVERY_REQUIRED",question,usable:usable.map(x=>x.method_id),search_plan:[{query:question+" methodology validation limitations",source:"peer-reviewed literature"},{query:question+" algorithm documentation",source:"official software documentation, separate from scientific evidence"}],local_evidence_count:localEvidence.length,network_performed:false,next:usable.length?"Compare assumptions, data, scale, uncertainty, engine and independent validation":networkAllowed?"Use authorized source discovery, verify literature, create MethodCard and fixture":"Use local verified literature or mark BLOCKED if missing",limitations:"No search performed and no scientific method invented."};
 }
+
+/** Build a descriptive academic style profile from inspected, authorized samples.
+ * Never persist excerpts; guidance is reviewed abstraction, not a copied passage.
+ * Provenance declarations require agent review; no automatic source retrieval. */
+export function academicStyleProfile({samples,corrections=[],language,scope,consent}={}){
+ if(!Array.isArray(samples)||!samples.length||samples.length>30||!Array.isArray(corrections)||corrections.length>100)throw Error("Bounded inspected samples required");
+ const text=x=>typeof x==="string"&&x.trim();
+ const kinds=new Set(["thesis","article","manual","researcher-sample"]);
+ const features=new Set(["paragraph-function","argument","transition","hedging","terminology","citation-integration","table-map-interpretation","register","grammar","punctuation","sentence-structure"]);
+ const seen=new Set(),observations=[];
+ for(const s of samples){
+  if(!s||!text(s.source_id)||!text(s.locator)||!text(s.text)||!text(s.genre)||!kinds.has(s.kind)||!["FULL_TEXT","USER_PROVIDED"].includes(s.access)||s.reviewed!==true||s.use_permitted!==true)throw Error("Inspected accessible and permitted source sample required");
+  if(s.kind==="researcher-sample"&&s.consent!==true)throw Error("Author sample consent required");
+  const key=s.source_id+"#"+s.locator;if(seen.has(key))throw Error("Duplicate sample locator");seen.add(key);
+  if(!Array.isArray(s.observations))throw Error("Explicit reviewed style observations required");
+  for(const o of s.observations){if(!features.has(o.feature)||!text(o.guidance)||o.guidance.length>500||s.text.includes(o.guidance))throw Error("Abstract stylistic guidance, not copied excerpt, required");observations.push({source_id:s.source_id,locator:s.locator,feature:o.feature,guidance:o.guidance});}
+ }
+ const rules=[];
+ for(const c of corrections){
+  if(c?.accepted!==true||c.consent!==true||!text(c.id)||!features.has(c.feature)||!text(c.guidance)||c.guidance.length>500)throw Error("Consented accepted abstract correction required");
+  rules.push({id:c.id,feature:c.feature,guidance:c.guidance});
+ }
+ const aggregate=profileWriting(samples.map(s=>s.text),consent,{language,scope});
+ return {...aggregate,provenance:samples.map(({source_id,locator,genre,kind,access})=>({source_id,locator,genre,kind,access})),observations,accepted_correction_rules:rules,scientific_claim_transfer:false,model_training:false,status:"DESCRIPTIVE_REVIEW_REQUIRED"};
+}
