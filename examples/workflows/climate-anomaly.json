@@ -1,0 +1,216 @@
+{
+  "id": "climate-anomaly",
+  "question": "Compare precipitation to a reference period",
+  "contract": {
+    "task_id": "climate-anomaly",
+    "intent": "local synthetic analysis",
+    "allowed_actions": [
+      "read",
+      "analyze"
+    ],
+    "forbidden_actions": [
+      "download",
+      "upload",
+      "publish",
+      "overwrite"
+    ],
+    "network_policy": "DENY",
+    "data_policy": "LOCAL_ONLY"
+  },
+  "inputs": {
+    "baseline": {
+      "source_id": "SYNTHETIC-baseline",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        {
+          "year": 1991,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1992,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1993,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1994,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1995,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1996,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1997,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1998,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 1999,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2000,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2001,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2002,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2003,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2004,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2005,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2006,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2007,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2008,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2009,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2010,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2011,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2012,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2013,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2014,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2015,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2016,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2017,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2018,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2019,
+          "period": "Jan",
+          "precip_mm": 100
+        },
+        {
+          "year": 2020,
+          "period": "Jan",
+          "precip_mm": 100
+        }
+      ]
+    },
+    "observed": {
+      "source_id": "SYNTHETIC-observed",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": 50
+    }
+  },
+  "steps": [
+    {
+      "id": "anomaly",
+      "operation": "precipitationAnomaly",
+      "method_id": "drought",
+      "purpose": "Descriptive anomaly only",
+      "args": {
+        "baseline": {
+          "$ref": "input.baseline"
+        },
+        "observed": {
+          "$ref": "input.observed"
+        },
+        "period": "Jan"
+      }
+    },
+    {
+      "id": "summary",
+      "operation": "summary",
+      "method_id": "descriptive-statistics",
+      "purpose": "Reference and current precipitation",
+      "args": {
+        "values": [
+          {
+            "$ref": "step.anomaly.normal_mm"
+          },
+          {
+            "$ref": "input.observed"
+          }
+        ]
+      }
+    }
+  ]
+}

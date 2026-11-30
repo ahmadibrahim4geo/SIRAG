@@ -1,0 +1,75 @@
+{
+  "id": "environmental-suitability",
+  "question": "Compare explicit criterion weights and overlay scores",
+  "contract": {
+    "task_id": "environmental-suitability",
+    "intent": "local synthetic analysis",
+    "allowed_actions": [
+      "read",
+      "analyze"
+    ],
+    "forbidden_actions": [
+      "download",
+      "upload",
+      "publish",
+      "overwrite"
+    ],
+    "network_policy": "DENY",
+    "data_policy": "LOCAL_ONLY"
+  },
+  "inputs": {
+    "criteria": {
+      "source_id": "SYNTHETIC-criteria",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        0.8,
+        0.4,
+        0.6
+      ]
+    },
+    "weights": {
+      "source_id": "SYNTHETIC-weights",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "suitability",
+      "operation": "overlay",
+      "method_id": "weighted-overlay",
+      "purpose": "Apply declared normalized weights",
+      "args": {
+        "values": {
+          "$ref": "input.criteria"
+        },
+        "weights": {
+          "$ref": "input.weights"
+        }
+      }
+    },
+    {
+      "id": "summary",
+      "operation": "summary",
+      "method_id": "descriptive-statistics",
+      "purpose": "Compare original criteria and score",
+      "args": {
+        "values": [
+          {
+            "$ref": "step.suitability"
+          },
+          {
+            "$ref": "input.criteria.0"
+          },
+          {
+            "$ref": "input.criteria.1"
+          }
+        ]
+      }
+    }
+  ]
+}

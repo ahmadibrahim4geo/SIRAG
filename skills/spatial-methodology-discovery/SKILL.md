@@ -31,3 +31,6 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 ## Expanded executable and methodology path
 Use `methodSearch` and `methodCard` for the 101-entry 20-family discovery index. This is not a whitelist; fill the full MethodCard and verify source literature for any method before execution.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+## Open-ended execution
+Use [method comparison](../../core/scientific-reasoning/compare.mjs), [capability gate](../../core/capability-discovery/select.mjs) and [general workflow](../../docs/GENERAL_RESEARCH_WORKFLOW.md). The 101 entries and executable adapters do not restrict the scientific question; an unlisted method triggers discovery, not substitution.

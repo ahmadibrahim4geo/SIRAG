@@ -1,0 +1,98 @@
+{
+  "id": "population-services",
+  "question": "Compare population density and service coverage",
+  "contract": {
+    "task_id": "population-services",
+    "intent": "local synthetic analysis",
+    "allowed_actions": [
+      "read",
+      "analyze"
+    ],
+    "forbidden_actions": [
+      "download",
+      "upload",
+      "publish",
+      "overwrite"
+    ],
+    "network_policy": "DENY",
+    "data_policy": "LOCAL_ONLY"
+  },
+  "inputs": {
+    "population": {
+      "source_id": "SYNTHETIC-population",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        {
+          "id": "A",
+          "population": 90,
+          "area_km2": 5
+        },
+        {
+          "id": "B",
+          "population": 10,
+          "area_km2": 5
+        }
+      ]
+    },
+    "groups": {
+      "source_id": "SYNTHETIC-groups",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        {
+          "id": "A",
+          "population": 90,
+          "covered": 45
+        },
+        {
+          "id": "B",
+          "population": 10,
+          "covered": 8
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "density",
+      "operation": "populationDistribution",
+      "method_id": "population-distribution",
+      "purpose": "Compute density",
+      "args": {
+        "rows": {
+          "$ref": "input.population"
+        }
+      }
+    },
+    {
+      "id": "equity",
+      "operation": "equityGroups",
+      "method_id": "spatial-equity",
+      "purpose": "Compare aggregate shares",
+      "args": {
+        "rows": {
+          "$ref": "input.groups"
+        },
+        "minimumGroupSize": 5
+      }
+    },
+    {
+      "id": "summary",
+      "operation": "summary",
+      "method_id": "descriptive-statistics",
+      "purpose": "Summarize regional and local density",
+      "args": {
+        "values": [
+          {
+            "$ref": "step.density.regional_density_per_km2"
+          },
+          {
+            "$ref": "step.density.results.0.density_per_km2"
+          },
+          {
+            "$ref": "step.density.results.1.density_per_km2"
+          }
+        ]
+      }
+    }
+  ]
+}

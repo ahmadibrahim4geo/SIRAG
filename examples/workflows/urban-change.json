@@ -1,0 +1,84 @@
+{
+  "id": "urban-change",
+  "question": "How much urban land changed on paired valid support?",
+  "contract": {
+    "task_id": "urban-change",
+    "intent": "local synthetic analysis",
+    "allowed_actions": [
+      "read",
+      "analyze"
+    ],
+    "forbidden_actions": [
+      "download",
+      "upload",
+      "publish",
+      "overwrite"
+    ],
+    "network_policy": "DENY",
+    "data_policy": "LOCAL_ONLY"
+  },
+  "inputs": {
+    "before": {
+      "source_id": "SYNTHETIC-before",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        1,
+        0,
+        1,
+        null,
+        0
+      ]
+    },
+    "after": {
+      "source_id": "SYNTHETIC-after",
+      "description": "Synthetic test fixture, not real regional data",
+      "value": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "change",
+      "operation": "urbanGrowth",
+      "method_id": "urban-growth",
+      "purpose": "Paired change",
+      "args": {
+        "before": {
+          "$ref": "input.before"
+        },
+        "after": {
+          "$ref": "input.after"
+        },
+        "urbanCode": 1,
+        "cellAreaM2": 1000000,
+        "alignedEqualAreaConfirmed": true
+      }
+    },
+    {
+      "id": "classes",
+      "operation": "classes",
+      "method_id": "classify",
+      "purpose": "Classify gain and loss",
+      "args": {
+        "values": [
+          {
+            "$ref": "step.change.gain_cells"
+          },
+          {
+            "$ref": "step.change.loss_cells"
+          }
+        ],
+        "breaks": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

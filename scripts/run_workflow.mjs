@@ -1,0 +1,3 @@
+import {readFileSync,statSync} from "node:fs";
+import {runWorkflow,LOCAL_OPERATIONS} from "../core/scientific-reasoning/workflow.mjs";
+try{const path=process.argv[2];if(path==="--list"){console.log(JSON.stringify(LOCAL_OPERATIONS,null,2))}else{if(!path)throw Error("Usage: node scripts/run_workflow.mjs authorized-workflow.json");const s=statSync(path);if(!s.isFile()||s.size>20*1024*1024)throw Error("Bounded local JSON required");const r=await runWorkflow(JSON.parse(readFileSync(path,"utf8")));console.log(JSON.stringify(r,null,2));if(r.status==="FAIL")process.exitCode=1}}catch(e){console.error(e.message);process.exitCode=1}

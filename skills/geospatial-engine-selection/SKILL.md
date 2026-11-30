@@ -25,3 +25,6 @@ Module discovery alone is not proof of licensed functionality.
 
 ## Resources
 Detailed governing requirements: [master plan §12](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Engine preflight
+Use [capability selection](../../core/capability-discovery/select.mjs) with actual version, rights, format and algorithm probe evidence; free-first among eligible candidates, not a license determination.
