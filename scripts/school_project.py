@@ -1,6 +1,6 @@
 """Local school accessibility project: actual GeoPackage, CSV, SVG and evidence.
 No remote data, snapping, travel time, population coverage or scientific certification."""
-import argparse, csv, hashlib, json, math, platform, re
+import argparse, csv, hashlib, json, math, platform, re, uuid
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from importlib.metadata import version
@@ -57,9 +57,9 @@ def project(config, source, target):
             route_records.append(rec);route_geoms.append(geom)
     if digest(s)!=before:raise RuntimeError('Source changed')
     t.mkdir(exist_ok=False)
-    artifacts=[]
+    artifacts=[];run_id=str(uuid.uuid4())
     def register(name):
-        path=t/name;artifacts.append({'path':name,'sha256':digest(path),'bytes':path.stat().st_size})
+        path=t/name;h=digest(path);artifacts.append({'artifact_id':f'A-{len(artifacts)+1:02d}','path':name,'sha256':h,'checksum':h,'bytes':path.stat().st_size,'status':'PARTIAL','run_id':run_id,'source_ids':[config['source_id']]})
     def write(name,content):
         with (t/name).open('x',encoding='utf-8') as f:f.write(content)
         register(name)
@@ -107,10 +107,10 @@ def project(config, source, target):
         label(40,620,f'Source ID: {config["source_id"][:60]} | CRS: {nodes.crs}',12)
         label(40,638,'No traffic, travel times, snapping or service capacity inferred.',12)
         write('map.svg',ET.tostring(svg,encoding='unicode'));ET.parse(t/'map.svg')
-        write('method.json',json.dumps({'method':'directed Dijkstra on road geometry lengths; separate planar nearest comparison','source_id':config['source_id'],'source_description':config['source_description'],'source_sha256':before,'crs':str(nodes.crs),'tolerance_m':tolerance,'synthetic':config['synthetic'],'python':platform.python_version(),'versions':{x:version(x) for x in ('geopandas','pyogrio','networkx','shapely')},'code_sha256':digest(__file__),'network_code_sha256':digest(Path(__file__).with_name('network_native.py')),'limits':'Known supplied topology only; no automatic snap, real-world route completeness or inference.'},ensure_ascii=False,indent=2))
+        write('method.json',json.dumps({'run_id':run_id,'method_id':'nearest-school-directed','status':'PARTIAL','input_checksums':{config['source_id']:before},'parameters':{'tolerance_m':tolerance,'distance_unit':'m','network_policy':'DENY'},'method':'directed Dijkstra on road geometry lengths; separate planar nearest comparison','source_id':config['source_id'],'source_description':config['source_description'],'source_sha256':before,'crs':str(nodes.crs),'tolerance_m':tolerance,'synthetic':config['synthetic'],'python':platform.python_version(),'versions':{x:version(x) for x in ('geopandas','pyogrio','networkx','shapely')},'code_sha256':digest(__file__),'network_code_sha256':digest(Path(__file__).with_name('network_native.py')),'limits':'Known supplied topology only; no automatic snap, real-world route completeness or inference.'},ensure_ascii=False,indent=2))
         write('results.json',json.dumps({'results':rows,'comparison':records,'reachable_villages':len(reachable),'unreachable_villages':len(vp)-len(reachable),'travel_time_status':'NOT_RUN'},ensure_ascii=False,indent=2,allow_nan=False))
         if digest(s)!=before or any(digest(t/a['path'])!=a['sha256'] for a in artifacts):raise RuntimeError('Integrity failure')
-        manifest={'status':'PARTIAL','source_sha256':before,'artifacts':artifacts,'synthetic':config['synthetic'],'publication_allowed':False,'scientific_acceptance':'NOT_RUN','limitations':'Local workflow; SVG parsed but not visually or print certified; no real-world validation.'}
+        manifest={'status':'PARTIAL','run_id':run_id,'source_sha256':before,'artifacts':artifacts,'synthetic':config['synthetic'],'publication_allowed':False,'scientific_acceptance':'NOT_RUN','limitations':'Local workflow; SVG parsed but not visually or print certified; no real-world validation.'}
         with (t/'DELIVERY_MANIFEST.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,ensure_ascii=False,indent=2)
         return manifest
     except Exception:

@@ -27,3 +27,6 @@ CLI operations: `describe`, `pearson`, `inferentialDesign`, `terrainCell`, `tops
 ## Field, services, climate and hydrology
 
 13 additional operations are exposed by the JSON CLI. See [field, spatial and climate tools](FIELD_SPATIAL_CLIMATE.md). The tracked source/test bodies passed 16 fixture checks in V8; native Node invocation, regional validation and host acceptance remain open.
+
+## Native CI and local workflows
+Run 46431848749 confirmed 137 Node and 32 native Python tests. See [school project](SCHOOL_ACCESSIBILITY_PROJECT.md), [advanced geography](GEOGRAPHIC_NATIVE.md), [spatial weights](SPATIAL_WEIGHTS_EXTENSIONS.md) and [PDF corpus](PDF_CORPUS.md). The new corpus and contract tests are pending CI; proprietary host acceptance remains open.

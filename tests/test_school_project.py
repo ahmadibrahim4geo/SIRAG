@@ -1,7 +1,7 @@
 import importlib.util,sys,tempfile,unittest,json,csv
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-@unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('geopandas','pyogrio','shapely','networkx')),'Optional GIS dependencies unavailable')
+@unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('geopandas','pyogrio','shapely','networkx','jsonschema')),'Optional GIS dependencies unavailable')
 class SchoolProject(unittest.TestCase):
     def test_school_project(self):
         import geopandas as gpd
@@ -21,6 +21,10 @@ class SchoolProject(unittest.TestCase):
             before=digest(s);conf=dict(authorized=True,network_policy='DENY',data_policy='LOCAL_ONLY',contains_personal_data=False,source_id='SYNTHETIC',source_description='Known answer bridge fixture',synthetic=True)
             with self.assertRaises(ValueError):project({**conf,'authorized':False},s,out)
             m=project(conf,s,out);self.assertEqual(digest(s),before);self.assertEqual(len(m['artifacts']),5)
+            from jsonschema import Draft202012Validator
+            schemas=Path(__file__).resolve().parents[1]/'core'/'contracts'
+            Draft202012Validator(json.loads((schemas/'delivery-manifest.schema.json').read_text())).validate(m)
+            Draft202012Validator(json.loads((schemas/'analysis-run.schema.json').read_text())).validate(json.loads((out/'method.json').read_text()))
             for a in m['artifacts']:self.assertEqual(digest(out/a['path']),a['sha256'])
             result=json.loads((out/'results.json').read_text());self.assertEqual(result['travel_time_status'],'NOT_RUN')
             rows=result['comparison'];self.assertEqual([x['school_id'] for x in rows],['B','C',None]);self.assertEqual([x['distance_m'] for x in rows],[10,10,None]);self.assertEqual(rows[0]['direct_school_ids'],'A')

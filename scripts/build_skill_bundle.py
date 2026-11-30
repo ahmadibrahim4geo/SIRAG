@@ -37,7 +37,7 @@ def build(out,root=ROOT):
     if not all('skills/'+n+'/SKILL.md' in explicit for n in modes):raise ValueError('Missing specialist in manifest')
     for n in explicit:
         parts=path_parts(n)
-        if Path(n).suffix.lower() not in EXT or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
+        if (Path(n).suffix.lower() not in EXT and n!='requirements-ci.txt') or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
     # Read and inspect every allowed file before creating any archive.
     cache={};total=0
     for n in explicit:
