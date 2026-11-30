@@ -57,6 +57,6 @@ class Geography(unittest.TestCase):
             p=Path(d)/'raw.tif';q=Path(d)/'temp.tif'
             with rasterio.open(p,'w',driver='GTiff',width=2,height=1,count=1,dtype='uint16',crs='EPSG:32636',transform=from_origin(0,30,30,30),nodata=0) as f:f.write(np.array([[44947,0]],dtype='uint16'),1)
             before=digest(p);r=g.landsat_temperature(p,q,'C2_L2_ST',[1,65455],'K',True);self.assertEqual(r['valid_cells'],1);self.assertEqual(digest(p),before)
-            with rasterio.open(q) as f:self.assertAlmostEqual(f.read(1)[0,0],302.630743,places=5);self.assertTrue(np.isnan(f.read(1)[0,1]));self.assertEqual(f.units[0],'K')
+            with rasterio.open(q) as f:self.assertAlmostEqual(f.read(1)[0,0],302.62974494,places=5);self.assertTrue(np.isnan(f.read(1)[0,1]));self.assertEqual(f.units[0],'K')
             with self.assertRaises(ValueError):g.landsat_temperature(p,q,'C2_L2_ST',[1,65455],'K',True)
 if __name__=='__main__':unittest.main()
