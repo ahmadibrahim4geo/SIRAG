@@ -1,0 +1,131 @@
+{
+  "environment": "V8 isolate; byte generation and local header/CRC/EOCD checks",
+  "packages": [
+    {
+      "id": "portable",
+      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
+      "size": 12251,
+      "entries": [
+        {
+          "path": "sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": "sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "codex",
+      "sha": "cb9cdca9e162ec55649fae21f39410106b7a5e76",
+      "size": 12311,
+      "entries": [
+        {
+          "path": ".agents/skills/sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": ".agents/skills/sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "chatgpt",
+      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
+      "size": 12251,
+      "entries": [
+        {
+          "path": "sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": "sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "claude-code",
+      "sha": "34721abefad8872ba14c9f1ecefd98076931a0cd",
+      "size": 12311,
+      "entries": [
+        {
+          "path": ".claude/skills/sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": ".claude/skills/sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "claude-ai",
+      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
+      "size": 12251,
+      "entries": [
+        {
+          "path": "sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": "sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "antigravity",
+      "sha": "cb9cdca9e162ec55649fae21f39410106b7a5e76",
+      "size": 12311,
+      "entries": [
+        {
+          "path": ".agents/skills/sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": ".agents/skills/sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "id": "cursor",
+      "sha": "0e6c89ab78f3b1681af710252bb5af67ad4c2592",
+      "size": 12311,
+      "entries": [
+        {
+          "path": ".cursor/skills/sirag/SKILL.md",
+          "size": 11789,
+          "crc32": "cd7a30f6"
+        },
+        {
+          "path": ".cursor/skills/sirag/NOTICE.md",
+          "size": 230,
+          "crc32": "6e703c99"
+        }
+      ],
+      "status": "BUILT_NOT_HOST_TESTED"
+    }
+  ]
+}

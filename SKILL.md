@@ -2,7 +2,7 @@
 name: sirag
 description: "Assist geographic scientific research, source verification, academic writing, GIS analysis, cartography and peer review while enforcing task scope, evidence and privacy."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
 
 # SIRAG | سِرَاج
