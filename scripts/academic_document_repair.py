@@ -25,7 +25,7 @@ NUMBER = re.compile(r"^\s*[\d٠-٩۰-۹]+(?:[.\-–][\d٠-٩۰-۹]+)*[.)\-–:]?
 CAPTION = re.compile(r"^\s*(جدول|شكل|صورة|خريطة|رسم بياني|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix)\s*[\s(]*[\d٠-٩۰-۹]", re.I)
 INDEX_ROW = re.compile(r"(?:\.{2,}|\t)\s*[\d٠-٩۰-۹ivxlcdmأبجدهوزحطيكلمنسعفصقرشتثخذضظغ]+\s*$",re.I)
 INDEX_TITLE = re.compile(r"^\s*(?:فهرس|قائمة)\s+(?:المحتويات|الجداول|الأشكال|الخرائط|الصور|الرسوم البيانية|اللوحات|المعادلات|الملاحق)|^\s*(?:table of contents|list of (?:tables|figures|maps|photos|charts|plates|equations|appendices))\s*$",re.I)
-PAGE_FORMATS={"decimal","lowerRoman","upperRoman","lowerLetter","upperLetter"}
+PAGE_FORMATS={"decimal","lowerRoman","upperRoman","lowerLetter","upperLetter","arabicAbjad","arabicAlpha"}
 
 def xml(z,name):
     raw=z.read(name)
@@ -254,7 +254,7 @@ def repair(source,target,plan):
             seen.add(i);sec=sec_nodes[i];state=section_state(sec)
             if state!={"format":row["original_format"],"start":row["original_start"]}:raise ValueError("Stale section state")
             fmt,start=row["format"],row["start"]
-            if fmt not in PAGE_FORMATS or (start is not None and (type(start) is not int or not 1<=start<=9999)):raise ValueError("Invalid page format/start")
+            if fmt not in PAGE_FORMATS or (start is not None and (type(start) is not int or not (0 if fmt=="decimal" else 1)<=start<=9999)):raise ValueError("Invalid page format/start")
             if sec.find(tag("sectPrChange")) is not None:raise ValueError("Protected section")
             # Require explicit live page field in an existing header/footer part.
             rels=xml(z,"word/_rels/document.xml.rels")
