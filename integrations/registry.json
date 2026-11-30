@@ -14,7 +14,18 @@
     "license_evidence": "https://github.com/ahmadibrahim4geo/GIS-Development-Skills/blob/ff570b724e353f78eb324d93c8454b06f4f49a21/LICENSE",
     "license_scope": "Top-level evidence only; individual assets and dependencies not cleared",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Reviewed excerpts of geospatial-data-discovery, geospatial-data-catalogs, geospatial-api-integration and free-first-policy; no external code executed."
+    "maintenance_notes": "Reviewed excerpts of geospatial-data-discovery, geospatial-data-catalogs, geospatial-api-integration and free-first-policy; no external code executed.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 349
+      },
+      {
+        "section": "18",
+        "line": 644
+      }
+    ],
+    "plan_context": "- GIS Development Skills: https://github.com/ahmadibrahim4geo/GIS-Development-Skills — اقرأ `skills/geospatial-data-discovery/SKILL.md` و`skills/geospatial-data-catalogs/SKILL.md` و`skills/geospatial-api-integration/SKILL.md`، وراجع `references/geospatial-data-repositories.json`, `references/free-geospatial-apis.md`, `references/free-first-policy.md` وملفات الإحالة الحالية بدل نسخ الكتالوج بالكامل."
   },
   {
     "id": "candidate-2",
@@ -31,7 +42,18 @@
     "license_evidence": "https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026/blob/a82e70886be723ddd0bfa63c0dec50b346a36655/LICENSE",
     "license_scope": "Top-level evidence only; individual assets and dependencies not cleared",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Read data/master_index.csv header and 3 rows; catalog only. Dataset rights vary. Local CSV adapter added."
+    "maintenance_notes": "Read data/master_index.csv header and 3 rows; catalog only. Dataset rights vary. Local CSV adapter added.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 348
+      },
+      {
+        "section": "18",
+        "line": 645
+      }
+    ],
+    "plan_context": "- المستودع الأساسي: https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026 — وفق README الذي تمت مراجعته: أكثر من 2,660 مصدرًا موزعة على أكثر من 40 تصنيفًا، مع `data/master_index.csv` و`data/master_index.json` ومصنف Excel، وسجل تدقيق روابط. افحص الملفات والإصدار فعليًا قبل استخدامهم. نتيجة تدقيق قديمة لا تثبت الوصول اليوم."
   },
   {
     "id": "candidate-3",
@@ -48,7 +70,18 @@
     "license_evidence": null,
     "license_scope": "Top-level evidence only; individual assets and dependencies not cleared",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Reviewed README excerpt; LICENSE at root returned 404; asset rights not established. Do not redistribute styles/fonts."
+    "maintenance_notes": "Reviewed README excerpt; LICENSE at root returned 404; asset rights not established. Do not redistribute styles/fonts.",
+    "plan_locators": [
+      {
+        "section": "15",
+        "line": 579
+      },
+      {
+        "section": "18",
+        "line": 646
+      }
+    ],
+    "plan_context": "المستودع: https://github.com/ahmadibrahim4geo/GIS-Style-Collection. وفق README الذي تمت مراجعته: 486 ملف ArcMap `.style`، 230 ملف ArcGIS Pro `.stylx`، 114 ServerStyle، 37 LYRX، 11 MXD، أكثر من 50 خطًا، 40 نسخة عربية تحتوي 45,589 رمزًا بحسب التوثيق، 4,125 ملفًا و27 تصنيفًا. هذه أرقام موثقة في README وليست إعادة عدّ للملفات. افحص أحدث نسخة فعلية قبل الاعتماد."
   },
   {
     "id": "candidate-4",
@@ -63,7 +96,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 647
+      }
+    ],
+    "plan_context": "| P1 | https://github.com/ahmadibrahim4geo/SGI | الرسومات العلمية والجيومورفولوجية والقطاعات |"
   },
   {
     "id": "candidate-5",
@@ -78,7 +118,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 648
+      }
+    ],
+    "plan_context": "| P1 | https://github.com/ahmadibrahim4geo/MIRSAD | المناخ ومحطات الأرصاد والأطالس، تحقق من طرق الحساب وإصداراتها |"
   },
   {
     "id": "candidate-6",
@@ -93,7 +140,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 649
+      }
+    ],
+    "plan_context": "| P1 | https://github.com/ahmadibrahim4geo/ATIAF | المؤشرات الطيفية ومعالجة المرئيات وLST؛ اسم الرابط ATIAF كما ظهر في قائمة المستودعات، والهوية ATYAF/أطياف تحتاج تحققًا من التوثيق |"
   },
   {
     "id": "candidate-7",
@@ -108,7 +162,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 650
+      }
+    ],
+    "plan_context": "| P1 | https://github.com/ahmadibrahim4geo/MDAR | تحويل الإحداثيات والإسقاطات ووحداتها |"
   },
   {
     "id": "candidate-8",
@@ -123,7 +184,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 651
+      }
+    ],
+    "plan_context": "| P2 | https://github.com/ahmadibrahim4geo/DALIL | جمع المعالم والخدمات من المصادر المصرح بها فقط؛ احترام الخصوصية والشروط |"
   },
   {
     "id": "candidate-9",
@@ -138,7 +206,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 652
+      }
+    ],
+    "plan_context": "| P2 | https://github.com/ahmadibrahim4geo/GeologicalCrossSectionToolbox | القطاعات الجيولوجية حسب المدخلات والقدرة |"
   },
   {
     "id": "candidate-10",
@@ -153,7 +228,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 653
+      }
+    ],
+    "plan_context": "| P2 | https://github.com/ahmadibrahim4geo/Create-FlowArrow-Tool | خرائط الحركة والتدفقات |"
   },
   {
     "id": "candidate-11",
@@ -168,7 +250,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 654
+      }
+    ],
+    "plan_context": "| P2 | https://github.com/ahmadibrahim4geo/Z-EARTH | التمثيل الجغرافي ثنائي/ثلاثي الأبعاد، لا بديل عن التحقق العلمي |"
   },
   {
     "id": "candidate-12",
@@ -183,7 +272,14 @@
     "test_status": "NOT_RUN",
     "fallback": "Use independently validated local methods or report BLOCKED",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified."
+    "maintenance_notes": "Repository metadata only; default branch main; commit, license, code and integration remain unverified.",
+    "plan_locators": [
+      {
+        "section": "18",
+        "line": 655
+      }
+    ],
+    "plan_context": "| P2 | https://github.com/ahmadibrahim4geo/Storm_Drainage_Calculation_dashboard | حسابات تصريف الأمطار وفق التخصص والمنهج |"
   },
   {
     "id": "candidate-13",
@@ -203,7 +299,14 @@
     "maintenance_notes": "Read README and license excerpt; individual skill dependencies and security not audited. Pinned README excerpt additionally inspected; per-skill files, dependencies, license scope and security still pending.",
     "readme_blob": "3fcebf5c0e49e39dc87e5b577d0368d313124862",
     "upstream_path": "README.md",
-    "intended_use": "Broad scientific workflows; prioritize literature, geographic and statistical candidates, not bulk installation."
+    "intended_use": "Broad scientific workflows; prioritize literature, geographic and statistical candidates, not bulk installation.",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 668
+      }
+    ],
+    "plan_context": "| P0 | [K-Dense Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills) | البحث العلمي، الفرضيات، الإحصاء، الكتابة والتحكيم، التصور؛ انتقِ ما يلائم الجغرافيا. |"
   },
   {
     "id": "candidate-14",
@@ -223,7 +326,14 @@
     "maintenance_notes": "Read README and license excerpt; individual skill dependencies and security not audited. Pinned README excerpt additionally inspected; per-skill files, dependencies, license scope and security still pending.",
     "readme_blob": "f2277a58665a59472992e6f840f371deb9a7140d",
     "upstream_path": "README.md",
-    "intended_use": "Research lifecycle and verification workflows; compare duplication with K-Dense, no auto-install."
+    "intended_use": "Research lifecycle and verification workflows; compare duplication with K-Dense, no auto-install.",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 669
+      }
+    ],
+    "plan_context": "| P0 | [Kalaris Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) | دورة البحث، التوثيق، المراجعة المنهجية، التصميم والنشر، إزالة التداخل مع K-Dense. |"
   },
   {
     "id": "candidate-15",
@@ -243,7 +353,14 @@
     "readme_blob": "4633ef9772deeb266fb9c9030e256782cf79c85c",
     "license_blob": "dd83e0356fba26e24839cb34b4096b5eab9128a4",
     "intended_use": "Reference lookup, citation and symbolic-math verification; possible external manuscript/figure disclosure. Keep only reference until per-operation privacy review.",
-    "coverage_gap": "reference-verification; equation-validation"
+    "coverage_gap": "reference-verification; equation-validation",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 670
+      }
+    ],
+    "plan_context": "| P1 | [Scholar Kit](https://github.com/yy/scholar-kit) | التحقق من المراجع والمعادلات وLaTeX والتحكيم. |"
   },
   {
     "id": "candidate-16",
@@ -263,7 +380,14 @@
     "readme_blob": "9ba925e71ef99a850c2d07894aa71bd1a9a72829",
     "license_blob": "230b7cb69dd3e38bc98d2067649914db1deb30f4",
     "intended_use": "Paper digests, citation graph and submission lifecycle; tightly coupled scaffold; SIRAG uses its own scope and folder contracts.",
-    "coverage_gap": "literature-review; reviewer-response"
+    "coverage_gap": "literature-review; reviewer-response",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 671
+      }
+    ],
+    "plan_context": "| P1 | [Academic Research Skills](https://github.com/vincenzoimp/academic-research-skills) | تحليل الأدبيات والنقد والمراجع. |"
   },
   {
     "id": "candidate-17",
@@ -283,7 +407,14 @@
     "readme_blob": "432633aa2ee06184ea4d228a9b2eb8b8482e3190",
     "license_blob": "091fc3d306cb3d867cf9db99913877720f6617c7",
     "intended_use": "Review protocol, explicit approval gates, identifier checks and reference exports; do not adopt automatic download without user permission.",
-    "coverage_gap": "systematic-review; source-verification"
+    "coverage_gap": "systematic-review; source-verification",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 672
+      }
+    ],
+    "plan_context": "| P1 | [Literature Review Skills](https://github.com/Xuzhen-Li/literature-review-skills) | الاستقصاء والمراجعة المنهجية، معايير الفرز، الأدلة. |"
   },
   {
     "id": "candidate-18",
@@ -303,7 +434,14 @@
     "readme_blob": "5593a0cb089f2c56e5e1075e6e2e98b8a2f73d6c",
     "license_blob": "eb3828b3020dcbadce1a382b44aba04afd818b55",
     "intended_use": "Venue-specific submission preparation and publication checks; submission always requires explicit authorization.",
-    "coverage_gap": "publication-ethics; reviewer-response"
+    "coverage_gap": "publication-ethics; reviewer-response",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 673
+      }
+    ],
+    "plan_context": "| P1 | [Research Paper Lifecycle Skills](https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills) | دورة النشر والرد على المحكمين والعروض. |"
   },
   {
     "id": "candidate-19",
@@ -323,7 +461,14 @@
     "readme_blob": "86da8c70e8103876f2429e396bdc5be59d2d53a8",
     "license_blob": "1a163822c5020fc1a9919151283f8a7fe17e4cb4",
     "intended_use": "QGIS, spatial SQL, remote sensing, object detection and cartography; potential overlap with GIS Development Skills; native code remains unreviewed.",
-    "coverage_gap": "geospatial-engine-selection; spatial-analysis; research-tool-generation"
+    "coverage_gap": "geospatial-engine-selection; spatial-analysis; research-tool-generation",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 674
+      }
+    ],
+    "plan_context": "| P1 | [GeoAI Skills](https://github.com/TerraLabAI/geoai-skills) | مقارنة قدراته الجغرافية مع GIS Development Skills، ودمج الفجوات فقط. |"
   },
   {
     "id": "candidate-20",
@@ -343,7 +488,14 @@
     "maintenance_notes": "Repository metadata and license excerpt available; root SKILL.md returned 404, actual skill path not located. No integration. Pinned README excerpt additionally inspected; per-skill files, dependencies, license scope and security still pending.",
     "readme_blob": "a7315951b3e842d3d3826f8824b73d9ad7ca3269",
     "upstream_path": "README.md",
-    "intended_use": "Arabic research question, IMRaD, academic writing and quality review; use Arabic specialist with evidence and geographic context."
+    "intended_use": "Arabic research question, IMRaD, academic writing and quality review; use Arabic specialist with evidence and geographic context.",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 675
+      }
+    ],
+    "plan_context": "| P0 | [Arabic Academic Skill](https://github.com/specailm5/arabic-academic-skill) | الكتابة الأكاديمية العربية، مع اختبارها جغرافيًا ولغويًا. |"
   },
   {
     "id": "candidate-21",
@@ -363,7 +515,14 @@
     "readme_blob": "dab384e6c7e3deae8f3e261df01cd733ad903cdd",
     "license_blob": "3fb46d7daf2013c20dc5c3a41bacec9bf60296b8",
     "intended_use": "Editing protection for numeric, equation and citation tokens; no detector evasion and no removal of necessary reproducibility detail.",
-    "coverage_gap": "academic-writing-authenticity; academic-editing"
+    "coverage_gap": "academic-writing-authenticity; academic-editing",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 676
+      }
+    ],
+    "plan_context": "| P1 | [Academic Humanizer](https://github.com/junbolian/Academic-Humanizer) | الحفاظ على الأرقام والمراجع والمعادلات أثناء التحرير، وتحسين الصياغة الطبيعية دون التحايل على الكشف. |"
   },
   {
     "id": "candidate-22",
@@ -383,7 +542,14 @@
     "readme_blob": "18c402b44b17364d852d939ba4cc626b0f670a78",
     "license_blob": "92aa3ca964425e35a0eeccc1f7d4ae787149e107",
     "intended_use": "Section-level evidence and approved writing-profile guidance; no automatic install or transfer of author samples.",
-    "coverage_gap": "writing-style-learning; scientific-writing"
+    "coverage_gap": "writing-style-learning; scientific-writing",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 677
+      }
+    ],
+    "plan_context": "| P2 | [Paper Alchemist](https://github.com/Wang-Ruibin/paper-alchemist) | تحليل خصائص أسلوب المؤلف، مع الخصوصية والأصالة. |"
   },
   {
     "id": "candidate-23",
@@ -403,7 +569,14 @@
     "readme_blob": "86dc45f76a5755a85c57013088b38c6dd2e73e18",
     "license_blob": "625297fb778f32eb39d3a5b97e3e3b611b7304d6",
     "intended_use": "General repetitive wording review; lower priority than scientific correctness; no detector-evasion goals.",
-    "coverage_gap": "academic-writing-authenticity"
+    "coverage_gap": "academic-writing-authenticity",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 678
+      }
+    ],
+    "plan_context": "| P2 | [Humanizer](https://github.com/blader/humanizer) | تقليل الحشو والتراكيب النمطية؛ لا تستورد أهداف مراوغة أدوات الكشف. |"
   },
   {
     "id": "candidate-24",
@@ -423,7 +596,14 @@
     "readme_blob": "12d8ca47fe51f995a34354be7faabeb1291e5f16",
     "license_blob": "c71119323e8397ed3307004e4ecce4f0dca92908",
     "intended_use": "Evidence-linked manuscript planning, review-only default, language-specific guidance; use only relevant language route.",
-    "coverage_gap": "scientific-writing; scientific-review"
+    "coverage_gap": "scientific-writing; scientific-review",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 679
+      }
+    ],
+    "plan_context": "| P1 | [Academic Writing Skills](https://github.com/WenyuChiou/academic-writing-skills) | الكتابة والتحرير والتجهيز للنشر. |"
   },
   {
     "id": "candidate-25",
@@ -443,7 +623,14 @@
     "readme_blob": "1bf1e3b009090f9027ac22d74de2f72f2c6693a0",
     "license_blob": "2500943bc8e7f4397c28589316d60c8526fa62b5",
     "intended_use": "Discovery index only, not validation, installation or license permission.",
-    "coverage_gap": "research-tool-generation"
+    "coverage_gap": "research-tool-generation",
+    "plan_locators": [
+      {
+        "section": "19",
+        "line": 680
+      }
+    ],
+    "plan_context": "| P2 | [Awesome Academic Research Skills](https://github.com/Jason-Mar1/awesome-academic-research-skills) | دليل اكتشاف وليس دليل جودة أو إذن تنفيذ. |"
   },
   {
     "id": "candidate-26",
@@ -456,7 +643,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 699
+      }
+    ],
+    "plan_context": "| [CAMeL Tools](https://github.com/CAMeL-Lab/camel_tools) | تحليل اللغة العربية صرفيًا ولغويًا |"
   },
   {
     "id": "candidate-27",
@@ -469,7 +663,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 700
+      }
+    ],
+    "plan_context": "| [CAMeL Text Editing](https://github.com/CAMeL-Lab/text-editing) | تصحيح عربي بحثي، تحقق من النماذج والترخيص |"
   },
   {
     "id": "candidate-28",
@@ -482,7 +683,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 701
+      }
+    ],
+    "plan_context": "| [LanguageTool](https://github.com/languagetool-org/languagetool) | تدقيق لغوي حسب اللغة المتاحة |"
   },
   {
     "id": "candidate-29",
@@ -495,7 +703,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 702
+      }
+    ],
+    "plan_context": "| [Stanza](https://github.com/stanfordnlp/stanza) | تحليل نحوي ولغوي |"
   },
   {
     "id": "candidate-30",
@@ -508,7 +723,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 703
+      }
+    ],
+    "plan_context": "| [Hunspell](https://github.com/hunspell/hunspell) | قواميس التدقيق الإملائي |"
   },
   {
     "id": "candidate-31",
@@ -521,7 +743,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 704
+      }
+    ],
+    "plan_context": "| [Farasa](https://farasa.qcri.org/) | معالجة اللغة العربية، تحقق من شروط الوصول |"
   },
   {
     "id": "candidate-32",
@@ -534,7 +763,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 710
+      }
+    ],
+    "plan_context": "| [GROBID](https://github.com/grobidOrg/grobid) | هيكلة الأبحاث والمراجع |"
   },
   {
     "id": "candidate-33",
@@ -547,7 +783,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 711
+      }
+    ],
+    "plan_context": "| [Docling](https://github.com/docling-project/docling) | قراءة الوثائق والجداول |"
   },
   {
     "id": "candidate-34",
@@ -560,7 +803,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 712
+      }
+    ],
+    "plan_context": "| [Marker](https://github.com/datalab-to/marker) | PDF إلى Markdown وبيانات منظمة |"
   },
   {
     "id": "candidate-35",
@@ -573,7 +823,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 713
+      }
+    ],
+    "plan_context": "| [MinerU](https://github.com/opendatalab/MinerU) | النصوص والمعادلات والجداول |"
   },
   {
     "id": "candidate-36",
@@ -586,7 +843,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 714
+      }
+    ],
+    "plan_context": "| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | صفحات PDF ونصوص وصور؛ تحقق من الترخيص |"
   },
   {
     "id": "candidate-37",
@@ -599,7 +863,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 715
+      }
+    ],
+    "plan_context": "| [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | OCR للصور والوثائق |"
   },
   {
     "id": "candidate-38",
@@ -612,7 +883,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 716
+      }
+    ],
+    "plan_context": "| [Tesseract](https://github.com/tesseract-ocr/tesseract) | OCR مع حزمة لغة مناسبة |"
   },
   {
     "id": "candidate-39",
@@ -625,7 +903,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 717
+      }
+    ],
+    "plan_context": "| [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | PDF مصور قابل للبحث |"
   },
   {
     "id": "candidate-40",
@@ -638,7 +923,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 723
+      }
+    ],
+    "plan_context": "| [ASReview](https://github.com/asreview/asreview) | فرز الأدبيات بالتعلم النشط |"
   },
   {
     "id": "candidate-41",
@@ -651,7 +943,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 724
+      }
+    ],
+    "plan_context": "| [Awesome Evidence Synthesis](https://github.com/evidencesynthesis-tools/awesome-evidence-synthesis) | دليل اكتشاف أدوات المراجعات |"
   },
   {
     "id": "candidate-42",
@@ -664,7 +963,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 725
+      }
+    ],
+    "plan_context": "| [litsearchr](https://github.com/elizagrames/litsearchr) | استراتيجية البحث |"
   },
   {
     "id": "candidate-43",
@@ -677,7 +983,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 726
+      }
+    ],
+    "plan_context": "| [revtools](https://github.com/mjwestgate/revtools) | إدارة وفرز الدراسات |"
   },
   {
     "id": "candidate-44",
@@ -690,7 +1003,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 727
+      }
+    ],
+    "plan_context": "| [bibliometrix](https://github.com/massimoaria/bibliometrix) | التحليل الببليومتري |"
   },
   {
     "id": "candidate-45",
@@ -703,7 +1023,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 728
+      }
+    ],
+    "plan_context": "| [metafor](https://github.com/wviechtb/metafor) | Meta-analysis في R |"
   },
   {
     "id": "candidate-46",
@@ -716,7 +1043,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 734
+      }
+    ],
+    "plan_context": "| [Zotero](https://github.com/zotero/zotero) | مكتبة الباحث والمراجع |"
   },
   {
     "id": "candidate-47",
@@ -729,7 +1063,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 735
+      }
+    ],
+    "plan_context": "| [PyZotero](https://github.com/urschrei/pyzotero) | تكامل برمجي مصرح |"
   },
   {
     "id": "candidate-48",
@@ -742,7 +1083,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 736
+      }
+    ],
+    "plan_context": "| [Better BibTeX](https://github.com/retorquere/zotero-better-bibtex) | مفاتيح الاقتباس والتصدير |"
   },
   {
     "id": "candidate-49",
@@ -755,7 +1103,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 737
+      }
+    ],
+    "plan_context": "| [CSL Styles](https://github.com/citation-style-language/styles) | أنماط التوثيق |"
   },
   {
     "id": "candidate-50",
@@ -768,7 +1123,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 738
+      }
+    ],
+    "plan_context": "| [Citeproc JS](https://github.com/Juris-M/citeproc-js) | تنسيق الاستشهادات |"
   },
   {
     "id": "candidate-51",
@@ -781,7 +1143,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 739
+      }
+    ],
+    "plan_context": "| [PyAlex](https://github.com/J535D165/pyalex) | OpenAlex |"
   },
   {
     "id": "candidate-52",
@@ -794,7 +1163,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 740
+      }
+    ],
+    "plan_context": "| [Habanero](https://github.com/sckott/habanero) | Crossref |"
   },
   {
     "id": "candidate-53",
@@ -807,7 +1183,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 741
+      }
+    ],
+    "plan_context": "| [JabRef](https://github.com/JabRef/jabref) | إدارة BibTeX |"
   },
   {
     "id": "candidate-54",
@@ -820,7 +1203,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 747
+      }
+    ],
+    "plan_context": "| [Geocomputation with Python](https://github.com/geocompx/geocompy) | مرجع المناهج البرمجية الجغرافية |"
   },
   {
     "id": "candidate-55",
@@ -833,7 +1223,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 748
+      }
+    ],
+    "plan_context": "| [Geocomputation with R](https://github.com/geocompx/geocompr) | تحليل جغرافي باستخدام R |"
   },
   {
     "id": "candidate-56",
@@ -846,7 +1243,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 749
+      }
+    ],
+    "plan_context": "| [Geographic Data Science](https://github.com/gdsbook/book) | علم البيانات الجغرافية |"
   },
   {
     "id": "candidate-57",
@@ -859,7 +1263,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 750
+      }
+    ],
+    "plan_context": "| [PySAL](https://github.com/pysal/pysal) | إحصاء مكاني |"
   },
   {
     "id": "candidate-58",
@@ -872,7 +1283,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 751
+      }
+    ],
+    "plan_context": "| [QGIS Documentation](https://github.com/qgis/QGIS-Documentation) | أدلة الأدوات والتدريب حسب الإصدار |"
   },
   {
     "id": "candidate-59",
@@ -885,7 +1303,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 752
+      }
+    ],
+    "plan_context": "| [Awesome GIS](https://github.com/sshuair/awesome-gis) | دليل اكتشاف مكتبات |"
   },
   {
     "id": "candidate-60",
@@ -898,7 +1323,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 753
+      }
+    ],
+    "plan_context": "| [Awesome Geospatial](https://github.com/sacridini/Awesome-Geospatial) | دليل اكتشاف موارد |"
   },
   {
     "id": "candidate-61",
@@ -911,7 +1343,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 754
+      }
+    ],
+    "plan_context": "| [Spatial Thoughts](https://spatialthoughts.com/) | أمثلة ودروس تطبيقية |"
   },
   {
     "id": "candidate-62",
@@ -924,7 +1363,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 755
+      }
+    ],
+    "plan_context": "| [GDAL](https://github.com/OSGeo/gdal) | معالجة وصيغ GIS |"
   },
   {
     "id": "candidate-63",
@@ -937,7 +1383,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 756
+      }
+    ],
+    "plan_context": "| [PROJ](https://github.com/OSGeo/PROJ) | التحويلات والإسقاطات |"
   },
   {
     "id": "candidate-64",
@@ -950,7 +1403,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 757
+      }
+    ],
+    "plan_context": "| [GeoPandas](https://github.com/geopandas/geopandas) | Vector |"
   },
   {
     "id": "candidate-65",
@@ -963,7 +1423,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 758
+      }
+    ],
+    "plan_context": "| [Rasterio](https://github.com/rasterio/rasterio) | Raster |"
   },
   {
     "id": "candidate-66",
@@ -976,7 +1443,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 759
+      }
+    ],
+    "plan_context": "| [OSMnx](https://github.com/gboeing/osmnx) | شبكات OSM |"
   },
   {
     "id": "candidate-67",
@@ -989,7 +1463,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 760
+      }
+    ],
+    "plan_context": "| [NetworkX](https://github.com/networkx/networkx) | خوارزميات الشبكات |"
   },
   {
     "id": "candidate-68",
@@ -1002,7 +1483,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 761
+      }
+    ],
+    "plan_context": "| [Xarray](https://github.com/pydata/xarray) | بيانات متعددة الأبعاد |"
   },
   {
     "id": "candidate-69",
@@ -1015,7 +1503,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 762
+      }
+    ],
+    "plan_context": "| [PDAL](https://github.com/PDAL/PDAL) | سحب نقطية |"
   },
   {
     "id": "candidate-70",
@@ -1028,7 +1523,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 764
+      }
+    ],
+    "plan_context": "بقية مكتبات جدول القسم 12 تُسجل بروابطها الرسمية بعد التحقق. استخدم توثيق Esri (https://pro.arcgis.com/)، QGIS (https://docs.qgis.org/)، PostGIS (https://postgis.net/)، GRASS (https://grass.osgeo.org/) والإصدارات الفعلية، بوصفها توثيقًا تشغيليًا لا بديلًا عن الأساس العلمي. استعن بالكتب المذكورة عند إعداد موسوعة المناهج، وبالدراسات الأصلية عند اعتماد طريقة محددة."
   },
   {
     "id": "candidate-71",
@@ -1041,7 +1543,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 764
+      }
+    ],
+    "plan_context": "بقية مكتبات جدول القسم 12 تُسجل بروابطها الرسمية بعد التحقق. استخدم توثيق Esri (https://pro.arcgis.com/)، QGIS (https://docs.qgis.org/)، PostGIS (https://postgis.net/)، GRASS (https://grass.osgeo.org/) والإصدارات الفعلية، بوصفها توثيقًا تشغيليًا لا بديلًا عن الأساس العلمي. استعن بالكتب المذكورة عند إعداد موسوعة المناهج، وبالدراسات الأصلية عند اعتماد طريقة محددة."
   },
   {
     "id": "candidate-72",
@@ -1054,7 +1563,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 764
+      }
+    ],
+    "plan_context": "بقية مكتبات جدول القسم 12 تُسجل بروابطها الرسمية بعد التحقق. استخدم توثيق Esri (https://pro.arcgis.com/)، QGIS (https://docs.qgis.org/)، PostGIS (https://postgis.net/)، GRASS (https://grass.osgeo.org/) والإصدارات الفعلية، بوصفها توثيقًا تشغيليًا لا بديلًا عن الأساس العلمي. استعن بالكتب المذكورة عند إعداد موسوعة المناهج، وبالدراسات الأصلية عند اعتماد طريقة محددة."
   },
   {
     "id": "candidate-73",
@@ -1067,7 +1583,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 764
+      }
+    ],
+    "plan_context": "بقية مكتبات جدول القسم 12 تُسجل بروابطها الرسمية بعد التحقق. استخدم توثيق Esri (https://pro.arcgis.com/)، QGIS (https://docs.qgis.org/)، PostGIS (https://postgis.net/)، GRASS (https://grass.osgeo.org/) والإصدارات الفعلية، بوصفها توثيقًا تشغيليًا لا بديلًا عن الأساس العلمي. استعن بالكتب المذكورة عند إعداد موسوعة المناهج، وبالدراسات الأصلية عند اعتماد طريقة محددة."
   },
   {
     "id": "candidate-74",
@@ -1080,7 +1603,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 770
+      }
+    ],
+    "plan_context": "| [ODK](https://github.com/getodk) | جمع البيانات الميدانية |"
   },
   {
     "id": "candidate-75",
@@ -1093,7 +1623,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 771
+      }
+    ],
+    "plan_context": "| [KoBoToolbox](https://github.com/kobotoolbox) | الاستبيانات |"
   },
   {
     "id": "candidate-76",
@@ -1106,7 +1643,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 772
+      }
+    ],
+    "plan_context": "| [SurveyJS](https://github.com/surveyjs/survey-library) | نماذج الاستبيانات |"
   },
   {
     "id": "candidate-77",
@@ -1119,7 +1663,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 773
+      }
+    ],
+    "plan_context": "| [Taguette](https://github.com/remram44/taguette) | الترميز النوعي |"
   },
   {
     "id": "candidate-78",
@@ -1132,7 +1683,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 774
+      }
+    ],
+    "plan_context": "| [Statsmodels](https://github.com/statsmodels/statsmodels) | الإحصاء والاستدلال |"
   },
   {
     "id": "candidate-79",
@@ -1145,7 +1703,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 775
+      }
+    ],
+    "plan_context": "| [Pingouin](https://github.com/raphaelvallat/pingouin) | اختبارات إحصائية |"
   },
   {
     "id": "candidate-80",
@@ -1158,7 +1723,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 776
+      }
+    ],
+    "plan_context": "| [PyMC](https://github.com/pymc-devs/pymc) | نمذجة بايزية |"
   },
   {
     "id": "candidate-81",
@@ -1171,7 +1743,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 777
+      }
+    ],
+    "plan_context": "| [SymPy](https://github.com/sympy/sympy) | حسابات رمزية |"
   },
   {
     "id": "candidate-82",
@@ -1184,7 +1763,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 778
+      }
+    ],
+    "plan_context": "| [SciPy](https://github.com/scipy/scipy) | حسابات علمية |"
   },
   {
     "id": "candidate-83",
@@ -1197,7 +1783,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 779
+      }
+    ],
+    "plan_context": "| [NumPy](https://github.com/numpy/numpy) | حساب عددي |"
   },
   {
     "id": "candidate-84",
@@ -1210,7 +1803,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 780
+      }
+    ],
+    "plan_context": "| [Pint](https://github.com/hgrecco/pint) | وحدات القياس |"
   },
   {
     "id": "candidate-85",
@@ -1223,7 +1823,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 781
+      }
+    ],
+    "plan_context": "| [SALib](https://github.com/SALib/SALib) | الحساسية |"
   },
   {
     "id": "candidate-86",
@@ -1236,7 +1843,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 782
+      }
+    ],
+    "plan_context": "| [Uncertainties](https://github.com/lmfit/uncertainties) | انتقال عدم اليقين |"
   },
   {
     "id": "candidate-87",
@@ -1249,7 +1863,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 783
+      }
+    ],
+    "plan_context": "| [Pandas](https://github.com/pandas-dev/pandas) | تنظيف وتحليل جداول |"
   },
   {
     "id": "candidate-88",
@@ -1262,7 +1883,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 789
+      }
+    ],
+    "plan_context": "| [Matplotlib](https://github.com/matplotlib/matplotlib) | رسوم علمية |"
   },
   {
     "id": "candidate-89",
@@ -1275,7 +1903,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 790
+      }
+    ],
+    "plan_context": "| [Seaborn](https://github.com/mwaskom/seaborn) | تصور إحصائي |"
   },
   {
     "id": "candidate-90",
@@ -1288,7 +1923,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 791
+      }
+    ],
+    "plan_context": "| [Plotly](https://github.com/plotly/plotly.py) | تصور تفاعلي |"
   },
   {
     "id": "candidate-91",
@@ -1301,7 +1943,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 792
+      }
+    ],
+    "plan_context": "| [Cartopy](https://github.com/SciTools/cartopy) | خرائط وإسقاطات |"
   },
   {
     "id": "candidate-92",
@@ -1314,7 +1963,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 793
+      }
+    ],
+    "plan_context": "| [PyGMT](https://github.com/GenericMappingTools/pygmt) | خرائط علمية وجيولوجية |"
   },
   {
     "id": "candidate-93",
@@ -1327,7 +1983,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 794
+      }
+    ],
+    "plan_context": "| [PyVista](https://github.com/pyvista/pyvista) | تمثيل ثلاثي الأبعاد |"
   },
   {
     "id": "candidate-94",
@@ -1340,7 +2003,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 795
+      }
+    ],
+    "plan_context": "| [cmcrameri](https://github.com/callumrollo/cmcrameri) | Scientific Colour Maps في Python |"
   },
   {
     "id": "candidate-95",
@@ -1353,7 +2023,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 796
+      }
+    ],
+    "plan_context": "| [Cmocean](https://github.com/matplotlib/cmocean) | ألوان البحار والمحيطات |"
   },
   {
     "id": "candidate-96",
@@ -1366,7 +2043,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 797
+      }
+    ],
+    "plan_context": "| [Manim](https://github.com/ManimCommunity/manim) | رسوم تعليمية علمية متحركة |"
   },
   {
     "id": "candidate-97",
@@ -1379,7 +2063,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 798
+      }
+    ],
+    "plan_context": "| [Mermaid](https://github.com/mermaid-js/mermaid) | مخططات سير العمل |"
   },
   {
     "id": "candidate-98",
@@ -1392,7 +2083,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 804
+      }
+    ],
+    "plan_context": "| [python-docx](https://github.com/python-openxml/python-docx) | Word؛ افحص حدود التعليقات والتعقب |"
   },
   {
     "id": "candidate-99",
@@ -1405,7 +2103,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 805
+      }
+    ],
+    "plan_context": "| [Open XML SDK](https://github.com/dotnet/Open-XML-SDK) | OOXML متقدم |"
   },
   {
     "id": "candidate-100",
@@ -1418,7 +2123,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 806
+      }
+    ],
+    "plan_context": "| [Pandoc](https://github.com/jgm/pandoc) | تحويل الصيغ |"
   },
   {
     "id": "candidate-101",
@@ -1431,7 +2143,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 807
+      }
+    ],
+    "plan_context": "| [Quarto](https://github.com/quarto-dev/quarto-cli) | تقارير قابلة للإعادة |"
   },
   {
     "id": "candidate-102",
@@ -1444,7 +2163,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 808
+      }
+    ],
+    "plan_context": "| [Typst](https://github.com/typst/typst) | التنضيد |"
   },
   {
     "id": "candidate-103",
@@ -1457,7 +2183,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 809
+      }
+    ],
+    "plan_context": "| [Openpyxl](https://github.com/theorchard/openpyxl) | مرشح رابط ورد في النقاش؛ تحقق من المصدر الرسمي الحالي عبر https://openpyxl.readthedocs.io/ قبل الدمج |"
   },
   {
     "id": "candidate-104",
@@ -1470,7 +2203,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 809
+      }
+    ],
+    "plan_context": "| [Openpyxl](https://github.com/theorchard/openpyxl) | مرشح رابط ورد في النقاش؛ تحقق من المصدر الرسمي الحالي عبر https://openpyxl.readthedocs.io/ قبل الدمج |"
   },
   {
     "id": "candidate-105",
@@ -1483,7 +2223,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 810
+      }
+    ],
+    "plan_context": "| [python-pptx](https://github.com/scanny/python-pptx) | عروض البحث |"
   },
   {
     "id": "candidate-106",
@@ -1496,7 +2243,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 811
+      }
+    ],
+    "plan_context": "| [LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop) | تحرير LaTeX في بيئة متوافقة |"
   },
   {
     "id": "candidate-107",
@@ -1509,7 +2263,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 817
+      }
+    ],
+    "plan_context": "| [Snakemake](https://github.com/snakemake/snakemake) | سير العمل البحثي |"
   },
   {
     "id": "candidate-108",
@@ -1522,7 +2283,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 818
+      }
+    ],
+    "plan_context": "| [DVC](https://github.com/iterative/dvc) | إصدارات البيانات |"
   },
   {
     "id": "candidate-109",
@@ -1535,7 +2303,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 819
+      }
+    ],
+    "plan_context": "| [DataLad](https://github.com/datalad/datalad) | إدارة البيانات البحثية |"
   },
   {
     "id": "candidate-110",
@@ -1548,7 +2323,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 820
+      }
+    ],
+    "plan_context": "| [Pandera](https://github.com/unionai-oss/pandera) | التحقق من الجداول |"
   },
   {
     "id": "candidate-111",
@@ -1561,7 +2343,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 821
+      }
+    ],
+    "plan_context": "| [Frictionless](https://github.com/frictionlessdata/frictionless-py) | التوثيق والتحقق |"
   },
   {
     "id": "candidate-112",
@@ -1574,7 +2363,14 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 822
+      }
+    ],
+    "plan_context": "| [RO-Crate](https://github.com/ResearchObject/ro-crate-py) | حزم الأدلة البحثية |"
   },
   {
     "id": "candidate-113",
@@ -1587,6 +2383,1451 @@
     "integration_mode": "REFERENCE_ONLY",
     "security_review": "NOT_RUN",
     "test_status": "NOT_RUN",
-    "fallback": "Use independently validated local methods or report BLOCKED"
+    "fallback": "Use independently validated local methods or report BLOCKED",
+    "plan_locators": [
+      {
+        "section": "20",
+        "line": 823
+      }
+    ],
+    "plan_context": "| [Jupyter](https://github.com/jupyter) | Notebooks وتحليلات قابلة للتوثيق |"
+  },
+  {
+    "id": "plan-source-1",
+    "canonical_url": "https://github.com/ahmadibrahim4geo/SIRAG",
+    "source_section": "",
+    "category": "plan-reference",
+    "status": "VERIFIED_METADATA",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Project repository verified via connector; no third-party license implied.",
+    "plan_locators": [
+      {
+        "section": "",
+        "line": 14
+      }
+    ],
+    "plan_context": "| المستودع الرسمي | https://github.com/ahmadibrahim4geo/SIRAG |"
+  },
+  {
+    "id": "plan-source-2",
+    "canonical_url": "https://github.com/ahmadibrahim4geo/SIRAG.git",
+    "source_section": "",
+    "category": "plan-reference",
+    "status": "VERIFIED_METADATA",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Project repository verified via connector; no third-party license implied.",
+    "plan_locators": [
+      {
+        "section": "",
+        "line": 15
+      },
+      {
+        "section": "30",
+        "line": 1235
+      }
+    ],
+    "plan_context": "| رابط Git | https://github.com/ahmadibrahim4geo/SIRAG.git |"
+  },
+  {
+    "id": "plan-source-3",
+    "canonical_url": "https://agentskills.io/specification",
+    "source_section": "1",
+    "category": "distribution-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "1",
+        "line": 68
+      }
+    ],
+    "plan_context": "المواصفة المرجعية: https://agentskills.io/specification — افحص نسختها الحالية ومتطلبات frontmatter وبنية الملفات قبل التنفيذ. `SKILL.md` نقطة تفعيل وتوجيه وقت الاستخدام، و`AGENTS.md` يحدد قواعد إدارة الوكيل وتطوير المشروع؛ لا تفترض أن كل منصة تقرأ الملفين تلقائيًا."
+  },
+  {
+    "id": "plan-source-4",
+    "canonical_url": "https://scholar.google.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 197
+      }
+    ],
+    "plan_context": "| Google Scholar | https://scholar.google.com/ | اكتشاف الأدبيات، ليس ضمانًا للتحكيم. |"
+  },
+  {
+    "id": "plan-source-5",
+    "canonical_url": "https://www.crossref.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 198
+      }
+    ],
+    "plan_context": "| Crossref | https://www.crossref.org/ | DOI وبيانات النشر وحالات التحديث عند توفرها. |"
+  },
+  {
+    "id": "plan-source-6",
+    "canonical_url": "https://datacite.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 199
+      }
+    ],
+    "plan_context": "| DataCite | https://datacite.org/ | معرفات البيانات والمنتجات العلمية. |"
+  },
+  {
+    "id": "plan-source-7",
+    "canonical_url": "https://openalex.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 200
+      }
+    ],
+    "plan_context": "| OpenAlex | https://openalex.org/ | اكتشاف الأدبيات والعلاقات الببليومترية. |"
+  },
+  {
+    "id": "plan-source-8",
+    "canonical_url": "https://www.semanticscholar.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 201
+      }
+    ],
+    "plan_context": "| Semantic Scholar | https://www.semanticscholar.org/ | اكتشاف ومتابعة الاستشهادات. |"
+  },
+  {
+    "id": "plan-source-9",
+    "canonical_url": "https://www.scopus.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 202
+      }
+    ],
+    "plan_context": "| Scopus | https://www.scopus.com/ | فهرسة علمية وفق الوصول المصرح. |"
+  },
+  {
+    "id": "plan-source-10",
+    "canonical_url": "https://www.webofscience.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 203
+      }
+    ],
+    "plan_context": "| Web of Science | https://www.webofscience.com/ | فهرسة واستشهادات وفق الاشتراك. |"
+  },
+  {
+    "id": "plan-source-11",
+    "canonical_url": "https://doaj.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 204
+      }
+    ],
+    "plan_context": "| DOAJ | https://doaj.org/ | دليل دوريات الوصول المفتوح. |"
+  },
+  {
+    "id": "plan-source-12",
+    "canonical_url": "https://www.sciencedirect.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 205
+      }
+    ],
+    "plan_context": "| ScienceDirect | https://www.sciencedirect.com/ | منصة ناشر ومواد علمية. |"
+  },
+  {
+    "id": "plan-source-13",
+    "canonical_url": "https://link.springer.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 206
+      }
+    ],
+    "plan_context": "| Springer Nature | https://link.springer.com/ | كتب ودوريات. |"
+  },
+  {
+    "id": "plan-source-14",
+    "canonical_url": "https://onlinelibrary.wiley.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 207
+      }
+    ],
+    "plan_context": "| Wiley | https://onlinelibrary.wiley.com/ | دوريات وكتب. |"
+  },
+  {
+    "id": "plan-source-15",
+    "canonical_url": "https://www.tandfonline.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 208
+      }
+    ],
+    "plan_context": "| Taylor & Francis | https://www.tandfonline.com/ | دوريات تخصصية منها الجغرافيا. |"
+  },
+  {
+    "id": "plan-source-16",
+    "canonical_url": "https://www.researchgate.net/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 209
+      }
+    ],
+    "plan_context": "| ResearchGate | https://www.researchgate.net/ | اكتشاف نسخ ودراسات، تحقق من الناشر. |"
+  },
+  {
+    "id": "plan-source-17",
+    "canonical_url": "https://zenodo.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 210
+      }
+    ],
+    "plan_context": "| Zenodo | https://zenodo.org/ | أرشيف بيانات وأكواد وأبحاث. |"
+  },
+  {
+    "id": "plan-source-18",
+    "canonical_url": "https://core.ac.uk/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 211
+      }
+    ],
+    "plan_context": "| CORE | https://core.ac.uk/ | اكتشاف مستودعات ونصوص مفتوحة. |"
+  },
+  {
+    "id": "plan-source-19",
+    "canonical_url": "https://www.ekb.eg/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 212
+      }
+    ],
+    "plan_context": "| بنك المعرفة المصري | https://www.ekb.eg/ | وصول بحسب أهلية المستخدم. |"
+  },
+  {
+    "id": "plan-source-20",
+    "canonical_url": "https://mandumah.com/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 213
+      }
+    ],
+    "plan_context": "| دار المنظومة | https://mandumah.com/ | دوريات ورسائل عربية بحسب الوصول. |"
+  },
+  {
+    "id": "plan-source-21",
+    "canonical_url": "https://www.crossref.org/services/crossmark/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 215
+      }
+    ],
+    "plan_context": "| Crossmark | https://www.crossref.org/services/crossmark/ | تحديثات وتصحيحات وحالات النشر المتاحة. |"
+  },
+  {
+    "id": "plan-source-22",
+    "canonical_url": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 216
+      }
+    ],
+    "plan_context": "| Retraction Watch via Crossref | https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/ | بيانات السحب والتصحيحات المتاحة. |"
+  },
+  {
+    "id": "plan-source-23",
+    "canonical_url": "https://orcid.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 217
+      }
+    ],
+    "plan_context": "| ORCID | https://orcid.org/ | التمييز بين هويات المؤلفين؛ ليس شهادة جودة. |"
+  },
+  {
+    "id": "plan-source-24",
+    "canonical_url": "https://ror.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 218
+      }
+    ],
+    "plan_context": "| ROR | https://ror.org/ | معرفات المؤسسات البحثية. |"
+  },
+  {
+    "id": "plan-source-25",
+    "canonical_url": "https://doi.org/",
+    "source_section": "4",
+    "category": "scholarly-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "4",
+        "line": 224
+      }
+    ],
+    "plan_context": "- اكتشف المرجع ثم افحص صفحة الناشر أو المستودع الرسمي، ومعرف DOI/ISBN/ISSN/Handle أو رقم الرسالة إن وجد. طابق العنوان والمؤلفين والسنة والمجلة والمجلد والعدد والصفحات/رقم المقال. استخدم https://doi.org/ مع DOI صحيح ولا تخترعه."
+  },
+  {
+    "id": "plan-source-26",
+    "canonical_url": "https://power.larc.nasa.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 356
+      }
+    ],
+    "plan_context": "| المناخ والأرصاد | NASA POWER (https://power.larc.nasa.gov/)، NOAA (https://www.ncei.noaa.gov/)، Copernicus CDS (https://cds.climate.copernicus.eu/)، ECMWF (https://www.ecmwf.int/) |"
+  },
+  {
+    "id": "plan-source-27",
+    "canonical_url": "https://www.ncei.noaa.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 356
+      }
+    ],
+    "plan_context": "| المناخ والأرصاد | NASA POWER (https://power.larc.nasa.gov/)، NOAA (https://www.ncei.noaa.gov/)، Copernicus CDS (https://cds.climate.copernicus.eu/)، ECMWF (https://www.ecmwf.int/) |"
+  },
+  {
+    "id": "plan-source-28",
+    "canonical_url": "https://cds.climate.copernicus.eu/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 356
+      }
+    ],
+    "plan_context": "| المناخ والأرصاد | NASA POWER (https://power.larc.nasa.gov/)، NOAA (https://www.ncei.noaa.gov/)، Copernicus CDS (https://cds.climate.copernicus.eu/)، ECMWF (https://www.ecmwf.int/) |"
+  },
+  {
+    "id": "plan-source-29",
+    "canonical_url": "https://www.ecmwf.int/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 356
+      }
+    ],
+    "plan_context": "| المناخ والأرصاد | NASA POWER (https://power.larc.nasa.gov/)، NOAA (https://www.ncei.noaa.gov/)، Copernicus CDS (https://cds.climate.copernicus.eu/)، ECMWF (https://www.ecmwf.int/) |"
+  },
+  {
+    "id": "plan-source-30",
+    "canonical_url": "https://earthexplorer.usgs.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 357
+      }
+    ],
+    "plan_context": "| المرئيات الفضائية | USGS EarthExplorer (https://earthexplorer.usgs.gov/)، NASA Earthdata (https://www.earthdata.nasa.gov/)، Copernicus Data Space (https://dataspace.copernicus.eu/) |"
+  },
+  {
+    "id": "plan-source-31",
+    "canonical_url": "https://www.earthdata.nasa.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 357
+      }
+    ],
+    "plan_context": "| المرئيات الفضائية | USGS EarthExplorer (https://earthexplorer.usgs.gov/)، NASA Earthdata (https://www.earthdata.nasa.gov/)، Copernicus Data Space (https://dataspace.copernicus.eu/) |"
+  },
+  {
+    "id": "plan-source-32",
+    "canonical_url": "https://dataspace.copernicus.eu/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 357
+      }
+    ],
+    "plan_context": "| المرئيات الفضائية | USGS EarthExplorer (https://earthexplorer.usgs.gov/)، NASA Earthdata (https://www.earthdata.nasa.gov/)، Copernicus Data Space (https://dataspace.copernicus.eu/) |"
+  },
+  {
+    "id": "plan-source-33",
+    "canonical_url": "https://search.asf.alaska.edu/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 358
+      }
+    ],
+    "plan_context": "| الارتفاعات والتضاريس | SRTM وNASADEM عبر NASA/USGS، Copernicus DEM عبر Copernicus، ALOS عبر JAXA/ASF (https://search.asf.alaska.edu/) وفق المنتج الفعلي |"
+  },
+  {
+    "id": "plan-source-34",
+    "canonical_url": "https://www.worldpop.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 359
+      }
+    ],
+    "plan_context": "| السكان والعمران | WorldPop (https://www.worldpop.org/)، GHSL (https://human-settlement.emergency.copernicus.eu/)، UN Population (https://population.un.org/) |"
+  },
+  {
+    "id": "plan-source-35",
+    "canonical_url": "https://human-settlement.emergency.copernicus.eu/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 359
+      }
+    ],
+    "plan_context": "| السكان والعمران | WorldPop (https://www.worldpop.org/)، GHSL (https://human-settlement.emergency.copernicus.eu/)، UN Population (https://population.un.org/) |"
+  },
+  {
+    "id": "plan-source-36",
+    "canonical_url": "https://population.un.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 359
+      }
+    ],
+    "plan_context": "| السكان والعمران | WorldPop (https://www.worldpop.org/)، GHSL (https://human-settlement.emergency.copernicus.eu/)، UN Population (https://population.un.org/) |"
+  },
+  {
+    "id": "plan-source-37",
+    "canonical_url": "https://data.worldbank.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 360
+      }
+    ],
+    "plan_context": "| الاقتصاد والتنمية | World Bank (https://data.worldbank.org/)، IMF (https://www.imf.org/)، UNData (https://data.un.org/) |"
+  },
+  {
+    "id": "plan-source-38",
+    "canonical_url": "https://www.imf.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 360
+      }
+    ],
+    "plan_context": "| الاقتصاد والتنمية | World Bank (https://data.worldbank.org/)، IMF (https://www.imf.org/)، UNData (https://data.un.org/) |"
+  },
+  {
+    "id": "plan-source-39",
+    "canonical_url": "https://data.un.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 360
+      }
+    ],
+    "plan_context": "| الاقتصاد والتنمية | World Bank (https://data.worldbank.org/)، IMF (https://www.imf.org/)، UNData (https://data.un.org/) |"
+  },
+  {
+    "id": "plan-source-40",
+    "canonical_url": "https://www.fao.org/faostat/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 361
+      }
+    ],
+    "plan_context": "| الزراعة | FAOSTAT (https://www.fao.org/faostat/) |"
+  },
+  {
+    "id": "plan-source-41",
+    "canonical_url": "https://soilgrids.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 362
+      }
+    ],
+    "plan_context": "| التربة والبيئة | SoilGrids (https://soilgrids.org/)، FAO (https://www.fao.org/)، OpenLandMap (https://openlandmap.org/) |"
+  },
+  {
+    "id": "plan-source-42",
+    "canonical_url": "https://www.fao.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 362
+      }
+    ],
+    "plan_context": "| التربة والبيئة | SoilGrids (https://soilgrids.org/)، FAO (https://www.fao.org/)، OpenLandMap (https://openlandmap.org/) |"
+  },
+  {
+    "id": "plan-source-43",
+    "canonical_url": "https://openlandmap.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 362
+      }
+    ],
+    "plan_context": "| التربة والبيئة | SoilGrids (https://soilgrids.org/)، FAO (https://www.fao.org/)، OpenLandMap (https://openlandmap.org/) |"
+  },
+  {
+    "id": "plan-source-44",
+    "canonical_url": "https://www.usgs.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 363
+      }
+    ],
+    "plan_context": "| الجيولوجيا | USGS (https://www.usgs.gov/)، الهيئات الجيولوجية الوطنية وخرائطها الرسمية |"
+  },
+  {
+    "id": "plan-source-45",
+    "canonical_url": "https://www.gebco.net/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 364
+      }
+    ],
+    "plan_context": "| البحار والأعماق | GEBCO (https://www.gebco.net/)، NOAA، Copernicus Marine (https://marine.copernicus.eu/) |"
+  },
+  {
+    "id": "plan-source-46",
+    "canonical_url": "https://marine.copernicus.eu/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 364
+      }
+    ],
+    "plan_context": "| البحار والأعماق | GEBCO (https://www.gebco.net/)، NOAA، Copernicus Marine (https://marine.copernicus.eu/) |"
+  },
+  {
+    "id": "plan-source-47",
+    "canonical_url": "https://www.openstreetmap.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 365
+      }
+    ],
+    "plan_context": "| الطرق والمعالم والخدمات | OpenStreetMap (https://www.openstreetmap.org/)، Overture Maps (https://overturemaps.org/)، الجهات الحكومية |"
+  },
+  {
+    "id": "plan-source-48",
+    "canonical_url": "https://overturemaps.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 365
+      }
+    ],
+    "plan_context": "| الطرق والمعالم والخدمات | OpenStreetMap (https://www.openstreetmap.org/)، Overture Maps (https://overturemaps.org/)، الجهات الحكومية |"
+  },
+  {
+    "id": "plan-source-49",
+    "canonical_url": "https://www.geoboundaries.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 366
+      }
+    ],
+    "plan_context": "| الحدود | الجهات الرسمية أولًا، geoBoundaries (https://www.geoboundaries.org/) مع ذكر الإصدار والمستوى، مصادر أخرى حسب الحقوق |"
+  },
+  {
+    "id": "plan-source-50",
+    "canonical_url": "https://www.capmas.gov.eg/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 367
+      }
+    ],
+    "plan_context": "| مصر | CAPMAS (https://www.capmas.gov.eg/)، الهيئة العامة للأرصاد، الجهات المساحية والوزارات والهيئات المختصة وفق التخصص |"
+  },
+  {
+    "id": "plan-source-51",
+    "canonical_url": "https://firms.modaps.eosdis.nasa.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 368
+      }
+    ],
+    "plan_context": "| المخاطر والحرائق والزلازل | NASA FIRMS (https://firms.modaps.eosdis.nasa.gov/)، USGS Earthquake (https://earthquake.usgs.gov/)، البيانات الرسمية المحلية |"
+  },
+  {
+    "id": "plan-source-52",
+    "canonical_url": "https://earthquake.usgs.gov/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 368
+      }
+    ],
+    "plan_context": "| المخاطر والحرائق والزلازل | NASA FIRMS (https://firms.modaps.eosdis.nasa.gov/)، USGS Earthquake (https://earthquake.usgs.gov/)، البيانات الرسمية المحلية |"
+  },
+  {
+    "id": "plan-source-53",
+    "canonical_url": "https://www.gbif.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 369
+      }
+    ],
+    "plan_context": "| التنوع الحيوي | GBIF (https://www.gbif.org/)، iNaturalist (https://www.inaturalist.org/) مع حماية المواقع الحساسة |"
+  },
+  {
+    "id": "plan-source-54",
+    "canonical_url": "https://www.inaturalist.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 369
+      }
+    ],
+    "plan_context": "| التنوع الحيوي | GBIF (https://www.gbif.org/)، iNaturalist (https://www.inaturalist.org/) مع حماية المواقع الحساسة |"
+  },
+  {
+    "id": "plan-source-55",
+    "canonical_url": "https://stacindex.org/",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 370
+      }
+    ],
+    "plan_context": "| فهارس بيانات وموارد | STAC Index (https://stacindex.org/)، Earth Engine Data Catalog (https://developers.google.com/earth-engine/datasets)، مستودعات GIS المذكورة |"
+  },
+  {
+    "id": "plan-source-56",
+    "canonical_url": "https://developers.google.com/earth-engine/datasets",
+    "source_section": "9",
+    "category": "geographic-data-source",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "9",
+        "line": 370
+      }
+    ],
+    "plan_context": "| فهارس بيانات وموارد | STAC Index (https://stacindex.org/)، Earth Engine Data Catalog (https://developers.google.com/earth-engine/datasets)، مستودعات GIS المذكورة |"
+  },
+  {
+    "id": "plan-source-57",
+    "canonical_url": "https://colorbrewer2.org/",
+    "source_section": "15",
+    "category": "cartographic-reference",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "15",
+        "line": 571
+      }
+    ],
+    "plan_context": "- مرجع ColorBrewer: https://colorbrewer2.org/؛ Scientific Colour Maps: https://www.fabiocrameri.ch/colourmaps/؛ cmocean للعلوم البحرية؛ معايير الجهات المتخصصة للجيولوجيا والتربة واستخدامات الأراضي والخرائط الرسمية."
+  },
+  {
+    "id": "plan-source-58",
+    "canonical_url": "https://www.fabiocrameri.ch/colourmaps/",
+    "source_section": "15",
+    "category": "cartographic-reference",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "15",
+        "line": 571
+      }
+    ],
+    "plan_context": "- مرجع ColorBrewer: https://colorbrewer2.org/؛ Scientific Colour Maps: https://www.fabiocrameri.ch/colourmaps/؛ cmocean للعلوم البحرية؛ معايير الجهات المتخصصة للجيولوجيا والتربة واستخدامات الأراضي والخرائط الرسمية."
+  },
+  {
+    "id": "plan-source-59",
+    "canonical_url": "https://publicationethics.org/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 829
+      }
+    ],
+    "plan_context": "| COPE | https://publicationethics.org/ — أخلاقيات النشر والإفصاح |"
+  },
+  {
+    "id": "plan-source-60",
+    "canonical_url": "https://www.prisma-statement.org/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 830
+      }
+    ],
+    "plan_context": "| PRISMA 2020 | https://www.prisma-statement.org/ — المراجعات المنهجية المناسبة |"
+  },
+  {
+    "id": "plan-source-61",
+    "canonical_url": "https://www.equator-network.org/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 831
+      }
+    ],
+    "plan_context": "| EQUATOR | https://www.equator-network.org/ — اختيار إرشادات التقارير حسب تصميم الدراسة |"
+  },
+  {
+    "id": "plan-source-62",
+    "canonical_url": "https://www.go-fair.org/fair-principles/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 832
+      }
+    ],
+    "plan_context": "| FAIR | https://www.go-fair.org/fair-principles/ — قابلية اكتشاف البيانات والوصول والتشغيل البيني وإعادة الاستخدام، مع حقوق الوصول |"
+  },
+  {
+    "id": "plan-source-63",
+    "canonical_url": "https://www.ogc.org/standards/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 833
+      }
+    ],
+    "plan_context": "| OGC | https://www.ogc.org/standards/ — معايير البيانات والخدمات المكانية |"
+  },
+  {
+    "id": "plan-source-64",
+    "canonical_url": "https://www.iso.org/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 834
+      },
+      {
+        "section": "21",
+        "line": 835
+      }
+    ],
+    "plan_context": "| ISO 19115 (السلسلة) | https://www.iso.org/ — metadata جغرافية، تحقق من الجزء والإصدار المناسبين |"
+  },
+  {
+    "id": "plan-source-65",
+    "canonical_url": "https://ngmdb.usgs.gov/fgdc_gds/",
+    "source_section": "21",
+    "category": "scientific-standard",
+    "status": "CANDIDATE",
+    "version_or_commit": null,
+    "license": null,
+    "license_verified": false,
+    "integration_mode": "REFERENCE_ONLY",
+    "security_review": "NOT_RUN",
+    "test_status": "NOT_RUN",
+    "fallback": "Use independently verified sources or report unavailable",
+    "maintenance_notes": "Explicit source link in owner plan; live access, rights, product coverage and adapter not yet verified.",
+    "plan_locators": [
+      {
+        "section": "21",
+        "line": 836
+      }
+    ],
+    "plan_context": "| USGS FGDC | https://ngmdb.usgs.gov/fgdc_gds/ — الرموز الجيولوجية، نطاق المعيار والمقياس |"
   }
 ]

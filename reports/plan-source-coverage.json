@@ -1,0 +1,19 @@
+{
+  "source": "docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md",
+  "source_unique_urls": 178,
+  "registry_entries": 178,
+  "new_entries": 65,
+  "unmapped_urls": [],
+  "by_first_section": {
+    "1": 1,
+    "4": 22,
+    "9": 31,
+    "15": 2,
+    "18": 12,
+    "19": 13,
+    "20": 88,
+    "21": 7,
+    "": 2
+  },
+  "limitations": "Coverage of explicit HTTP(S) URLs, not source availability, data product validation, license or execution. Unlinked resources such as OFOQ and unspecified universities must be discovered without inventing URLs."
+}

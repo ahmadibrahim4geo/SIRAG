@@ -1,0 +1,3 @@
+# Source registry
+
+`integrations/registry.json` is the unified index for explicit source URLs and agent-skill candidates in the original master plan. Source line locators preserve traceability. `CANDIDATE` means the reference is recorded, not live-verified. `VERIFIED_METADATA` is metadata-only; it does not authorize downloads, copying or execution. Individual data products must receive a provenance card and access/license review. All plan HTTP(S) URLs are represented (see `reports/plan-source-coverage.json`); unlinked entities and future resources still require discovery. Never infer a URL for OFOQ or a university repository.
