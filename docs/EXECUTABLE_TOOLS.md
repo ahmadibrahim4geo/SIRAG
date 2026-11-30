@@ -23,3 +23,7 @@ Adaptive depth/impact planning and bounded recovery: [ADAPTIVE_PLANNING.md](ADAP
 ## Expanded scientific analysis
 
 CLI operations: `describe`, `pearson`, `inferentialDesign`, `terrainCell`, `topsis`, `sensitivity`, `spectral`, `spatialValidation`, `validationErrors`, `equation`, `datacite`, `powerDaily`, `powerRequest`, `landsatScale`, `methodSearch`, `methodCard`, `effort`, `approvalGate`, `recovery`. Native commands in [Scientific native](SCIENTIFIC_NATIVE.md); [Method index](METHOD_INDEX.md), [Equation library](EQUATION_LIBRARY.md), [Provider adapters](PROVIDER_ADAPTERS.md). CLI wiring is not a native Node acceptance result.
+
+## Field, services, climate and hydrology
+
+13 additional operations are exposed by the JSON CLI. See [field, spatial and climate tools](FIELD_SPATIAL_CLIMATE.md). The tracked source/test bodies passed 16 fixture checks in V8; native Node invocation, regional validation and host acceptance remain open.
