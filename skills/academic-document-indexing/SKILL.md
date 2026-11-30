@@ -17,3 +17,6 @@ Real fields or explicitly pending field refresh; list/cross-reference audit when
 
 ## Execution and limits
 See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md), [profiles](../../templates/academic-documents/profiles.json), [outline templates](../../templates/academic-documents/outlines.json) and [local DOCX adapter](../../scripts/academic_docx.py). Automated structural inspection is not native visual validation or scientific peer review.
+
+## Final synchronization
+Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXING_EXPANSION_PLAN.md). Require stable target IDs, independently observed printed labels and physical pages. Use [validator](../../scripts/academic_index_validator.py) and [guarded Word refresh](../../scripts/academic_field_refresh.py). Do not claim final acceptance from successful refresh alone. Missing observations or changed hashes invalidate acceptance.
