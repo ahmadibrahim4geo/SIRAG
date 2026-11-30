@@ -1,0 +1,32 @@
+{
+  "environment": "Local Python with xarray/scipy/numpy/rasterio; isolated synthetic fixtures",
+  "command": "python -m unittest discover -s tests -v",
+  "new_results": [
+    {
+      "id": "test_netcdf",
+      "status": "PASS",
+      "details": "NetCDF via scipy backend; Arabic path, CF convention, time calendar, units, fill value and cell_methods, original hash unchanged"
+    },
+    {
+      "id": "test_alignment",
+      "status": "PASS",
+      "details": "Real two-resolution GeoTIFFs; exact nearest class preservation, continuous bilinear fractional results, no overwrite, input hash unchanged"
+    },
+    {
+      "id": "test_welch",
+      "status": "PASS",
+      "details": "Statistic, p value and df agree with SciPy ttest_ind; effect difference -4, CI, missing design approval blocked"
+    }
+  ],
+  "previous_local_cases_reexecuted": 7,
+  "full_local_run": {
+    "executed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verified_git_blobs": {
+    "scripts/scientific_native.py": "6a02bf27e700978dfb5ea3690f4bf9b80caba25d",
+    "tests/test_scientific_native.py": "4766a4d081bfffa7e1b41295b467ce7747032eb4"
+  },
+  "limitations": "Previous seven tests reran in existing local working directory; only new two source/test blobs verified here. No real regional data, full checkout or inference assumption verification."
+}
