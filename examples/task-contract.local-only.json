@@ -1,0 +1,27 @@
+{
+  "task_id": "synthetic-schools",
+  "intent": "nearest school; report only",
+  "allowed_actions": [
+    "read",
+    "analyze"
+  ],
+  "forbidden_actions": [
+    "download",
+    "upload",
+    "edit",
+    "publish"
+  ],
+  "network_policy": "DENY",
+  "data_policy": "LOCAL_ONLY",
+  "input_paths": [],
+  "output_formats": [
+    "text"
+  ],
+  "assumptions": [
+    "Synthetic fixture only"
+  ],
+  "required_evidence": [
+    "graph edge cost unit",
+    "unreachable status"
+  ]
+}

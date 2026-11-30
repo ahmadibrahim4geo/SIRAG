@@ -1,0 +1,23 @@
+{
+  "environment": "V8 isolate",
+  "upstream_commit": "a82e70886be723ddd0bfa63c0dec50b346a36655",
+  "upstream_sample_lines": "1–4",
+  "checks": [
+    {
+      "id": "catalog-real-sample",
+      "status": "PASS",
+      "actual": "3 rows parsed; Amazon record found; quoted comma retained; access unverified"
+    },
+    {
+      "id": "catalog-arabic-fixture",
+      "status": "PASS",
+      "actual": "Arabic and English search terms matched same record"
+    },
+    {
+      "id": "catalog-invalid-csv",
+      "status": "PASS",
+      "actual": "unclosed quote rejected"
+    }
+  ],
+  "limitations": "Node CLI, full catalog and live provider access not tested"
+}

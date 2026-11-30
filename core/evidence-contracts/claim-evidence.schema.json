@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClaimEvidenceRecord",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "exact_claim",
+    "support_status",
+    "access_level"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exact_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "DOI_or_identifier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "access_level": {
+      "enum": [
+        "FULL_TEXT",
+        "ABSTRACT_ONLY",
+        "METADATA_ONLY",
+        "USER_PROVIDED",
+        "UNAVAILABLE"
+      ]
+    },
+    "support_status": {
+      "enum": [
+        "SUPPORTED",
+        "PARTIALLY_SUPPORTED",
+        "CONTRADICTED",
+        "UNVERIFIED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}
