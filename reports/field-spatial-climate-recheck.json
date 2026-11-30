@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-30",
+  "environment": "V8 isolate; exact tracked JS source/test bodies rerun; ES module syntax stripped; synchronous test registration; not native Node test runner",
+  "results": [
+    {
+      "file": "tests/field_research.test.mjs",
+      "id": "finite-population",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/field_research.test.mjs",
+      "id": "stratified-allocation",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/field_research.test.mjs",
+      "id": "codebook",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/field_research.test.mjs",
+      "id": "alpha",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/spatial_services.test.mjs",
+      "id": "od-directed",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/spatial_services.test.mjs",
+      "id": "connectivity",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/spatial_services.test.mjs",
+      "id": "quadrat-boundary",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/spatial_services.test.mjs",
+      "id": "local-moran",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/spatial_services.test.mjs",
+      "id": "service-coverage",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/climate_landscape.test.mjs",
+      "id": "leap-month-and-missing",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/climate_landscape.test.mjs",
+      "id": "season-year-label",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/climate_landscape.test.mjs",
+      "id": "class-transitions",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/climate_landscape.test.mjs",
+      "id": "patch-adjacency",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/hydrology_extensions.test.mjs",
+      "id": "known-catchment",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/hydrology_extensions.test.mjs",
+      "id": "nodata-and-flat",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/hydrology_extensions.test.mjs",
+      "id": "outlet-and-units-refusal",
+      "status": "PASS"
+    }
+  ],
+  "blobs": {
+    "scripts/field_research.mjs": "770a06fa8a0020f3fa2135486610c2269a2f5c1b",
+    "tests/field_research.test.mjs": "ab40176ada20f44855a3df277ecd4c3d98246795",
+    "scripts/spatial_services.mjs": "56d8241fe2d2d32becc333b1ab0c5bb9fa875b79",
+    "tests/spatial_services.test.mjs": "22c5aeedf12d8867f4cb98028f590e62246d395c",
+    "scripts/climate_landscape.mjs": "a64d2455b0131266254c904d51fff3a9832398d2",
+    "tests/climate_landscape.test.mjs": "938ae57b6714f1a1310763952f62d2c7b14f5ce5",
+    "scripts/hydrology_extensions.mjs": "ad38f874d16fa4f58b0190f93851de2fd52e93e0",
+    "tests/hydrology_extensions.test.mjs": "c660a8fc0058426ec0b06001b7de48ff74680fc4"
+  },
+  "cli_operations_checked": [
+    "sampleSize",
+    "allocateStrata",
+    "codebook",
+    "cronbachAlpha",
+    "networkCosts",
+    "weakComponents",
+    "quadrat",
+    "localMoran",
+    "serviceCoverage",
+    "dailyClimate",
+    "categoricalChange",
+    "landscapePatches",
+    "d8Catchment"
+  ],
+  "method_entries": 101,
+  "method_status_counts": {
+    "NATIVE_CODE_PREEXISTING": 2,
+    "NATIVE_FIXTURE_TESTED": 9,
+    "DISCOVERY_REQUIRED": 46,
+    "NUMERIC_TESTED": 29,
+    "PARTIAL_COMPOSITION": 15
+  },
+  "limitations": "Component tests on synthetic arrays and structure only; no live regional study, native CLI runner, full-text source validation, or host acceptance."
+}
