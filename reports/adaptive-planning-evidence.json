@@ -1,0 +1,22 @@
+{
+  "environment": "V8; exact function and fixture bodies",
+  "results": [
+    {
+      "id": "small-request-impact-independent",
+      "status": "PASS"
+    },
+    {
+      "id": "unknown-action",
+      "status": "PASS"
+    },
+    {
+      "id": "network-denial",
+      "status": "PASS"
+    },
+    {
+      "id": "bounded-recovery",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Original SIRAG advisory planner inspired by upstream documentation; not actual AAREF port or host authorization."
+}
