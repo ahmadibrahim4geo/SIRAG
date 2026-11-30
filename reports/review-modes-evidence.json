@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "python-docx": "1.2.0",
+    "lxml": "6.1.1",
+    "Pillow": "installed"
+  },
+  "command": "python -m unittest discover -s tests -v (isolated copy of new review module and tests)",
+  "results": [
+    {
+      "id": "review-modes",
+      "related": [
+        "T03",
+        "T04",
+        "T17",
+        "T57"
+      ],
+      "status": "PASS",
+      "details": "All five modes on generated Arabic DOCX with bold text, table, header and image; source SHA-256 unchanged; relevant XML property and actual classic comment reopened; overwrite and numeric edit refused"
+    },
+    {
+      "id": "existing-comment",
+      "related": [
+        "T04"
+      ],
+      "status": "PASS",
+      "details": "Existing classic comment retained and second comment added, both reopened"
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/review_modes.py": "36857ca24e7167e06e1c8469040790c554a38d98",
+    "tests/test_review_modes.py": "0df7ca28047c21a06b3ea632c1d5140d2bc93714"
+  },
+  "limitations": "Native Microsoft Word layout and UI not run; main document eligible single runs, classic comments only; no full acceptance for complex field/revision/footnote review."
+}
