@@ -24,3 +24,7 @@ For fieldwork, collect only necessary data, document permission, consent and sam
 ## Hydrology extension
 
 `d8Catchment` accepts a bounded metric DEM array, explicit horizontal and vertical metre confirmation, zero-based outlet row/column IDs, and a stream threshold in contributing cells. Returns directions, accumulation, upstream cell membership and area at each outlet, and a binary stream mask with null NoData. Strict downhill paths only: no depression fill, breach, flat routing, external inflow or discharge. Nested basins can overlap. It is not a flood forecast or a complete watershed GIS export. Three V8 known-answer/refusal cases passed; see `reports/hydrology-extension-evidence.json`.
+
+## Source evidence
+
+See [field-spatial-climate-sources.json](../knowledge/methodologies/field-spatial-climate-sources.json). Primary scientific article metadata/abstract excerpts (Cronbach, Anselin, O'Callaghan and Mark) are separate from operational and official documentation (CDC, Esri, GeoDa, FRAGSTATS and NOAA). No full-text scientific support review or native software equivalence is claimed. DJF is a calendar grouping; the names of seasons depend on hemisphere and local climate.
