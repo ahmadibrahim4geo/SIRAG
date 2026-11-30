@@ -1,0 +1,21 @@
+{
+  "environment": "Local Python, GeoPandas, pyogrio, NumPy, Shapely; synthetic GeoPackage polygons",
+  "command": "python -m unittest discover -s tests -p 'test_vector_native.py' -v",
+  "results": [
+    {
+      "id": "test_overlay_and_dissolve",
+      "status": "PASS",
+      "details": "Intersect, union, erase checked against known areas; dissolve group count and explicitly dropped attributes; source hash and overwrite refusal."
+    },
+    {
+      "id": "test_join_cardinality_and_unmatched",
+      "status": "PASS",
+      "details": "One-to-many left spatial join, two matches and retained unmatched source."
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/vector_native.py": "41acc029b6dfe1cd76b1bb9ef831b8cb7d09c82b",
+    "tests/test_vector_native.py": "3a38cdb53b6e85ebcd13ebbc7ec330630f1d9188"
+  },
+  "limitations": "Polygon subset only; no native ArcGIS/QGIS or real study area tested."
+}
