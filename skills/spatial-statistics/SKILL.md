@@ -32,3 +32,5 @@ Use [spatial weights extensions](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) for e
 
 ## Extended statistical execution
 Use the design-gated local tests and randomization/SPI tools in [scientific inference](../../docs/DEEP_SCIENTIFIC_INFERENCE.md) when appropriate. Do not equate permutation significance or SPI with a causal conclusion or hazard certification.
+
+Use [method completion extensions](../../docs/METHOD_COMPLETION_EXTENSIONS.md) for explicit graph-based basin morphometry or nested spatial GWR validation when appropriate; do not claim MGWR or flood modeling from these components.

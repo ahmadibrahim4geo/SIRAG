@@ -135,3 +135,6 @@ Added bounded CMR collection and HDX CKAN package search, 35 candidate records, 
 
 ## Consolidated plan continuation — academic indexing
 Baseline bae5f3e: 188 Node + 101 native tests, seven of eight LibreOffice footer policies matched; Abjad expected أ vs extracted ا, not normalized away. Added reviewed same-page anchor/title verification and equation/appendix caption/list blocks; tests pending. No native Word or final page-index acceptance claimed.
+
+## Method depth continuation
+Added drainage graph Strahler ordering and basin morphometry, nested fixed-Gaussian GWR spatial validation against training-only OLS; four test bodies. Added method mappings without promoting scientific acceptance. Corrected equation/appendix list labels. CI pending.

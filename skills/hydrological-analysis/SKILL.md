@@ -36,3 +36,5 @@ See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_C
 
 ## Actual raster products
 Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.
+
+Use [method completion extensions](../../docs/METHOD_COMPLETION_EXTENSIONS.md) for explicit graph-based basin morphometry or nested spatial GWR validation when appropriate; do not claim MGWR or flood modeling from these components.

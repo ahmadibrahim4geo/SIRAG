@@ -2028,10 +2028,11 @@
     ],
     "engine_mappings": [
       "spreg",
-      "scripts/spatial_models_native.py#spatial_error"
+      "scripts/spatial_models_native.py#spatial_error",
+      "scripts/gwr_validation.py#gwr_nested_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Spatial error GLS conditional on fixed lambda, no inference. CI pending; scientific and regional acceptance not established.",
+    "limitations": "Fixed Gaussian GWR and global OLS baseline; not spatial error/lag model acceptance. Independent regional and scientific validation required.",
     "validation": [
       "Residual Moran, collinearity, model comparison"
     ],
@@ -2057,11 +2058,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_spatial_error",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_nested_linear_known_answer",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -2098,10 +2099,11 @@
     ],
     "engine_mappings": [
       "mgwr",
-      "scripts/advanced_spatial.py:local_regression"
+      "scripts/advanced_spatial.py:local_regression",
+      "scripts/gwr_validation.py#gwr_nested_cv"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
+    "limitations": "Nested blocked GWR validation only; MGWR remains unavailable. Independent regional and scientific validation required.",
     "validation": [
       "Local sample support, collinearity, leakage and diagnostics"
     ],
@@ -2127,11 +2129,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_advanced_spatial.py",
-      "test_name": "test_regression",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_nested_linear_known_answer",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -4006,10 +4008,11 @@
     ],
     "engine_mappings": [
       "scripts/equations.mjs basin metrics",
-      "Python/QGIS"
+      "Python/QGIS",
+      "scripts/basin_morphometry.py#basin_metrics"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Single outlet Strahler graph and basin metrics. Independent regional and scientific validation required.",
     "validation": [
       "Length/area consistency, definition and scale"
     ],
@@ -4035,11 +4038,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/equations.test.mjs",
-      "test_name": "drainage-density",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_known_basin",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {

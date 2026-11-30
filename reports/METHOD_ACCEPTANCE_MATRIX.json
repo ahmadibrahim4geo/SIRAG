@@ -480,11 +480,11 @@
     "family": "spatial-modeling",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_spatial_models_native.py",
-      "test_name": "test_spatial_error",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_nested_linear_known_answer",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -497,11 +497,11 @@
     "family": "spatial-modeling",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_advanced_spatial.py",
-      "test_name": "test_regression",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_nested_linear_known_answer",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -939,11 +939,11 @@
     "family": "hydrology",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/equations.test.mjs",
-      "test_name": "drainage-density",
+      "test_file": "tests/test_method_completion.py",
+      "test_name": "test_known_basin",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",

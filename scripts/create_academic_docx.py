@@ -210,7 +210,7 @@ def create_document(target,c):
         apply_page_number(d.sections[-1],fmt,start)
     if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     for k in requested_lists:
-        label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات"}[k]
+        label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات","equations":"قائمة المعادلات","appendices":"قائمة الملاحق"}[k]
         paragraph(label,size=p["heading_pts"][0],align=WD_ALIGN_PARAGRAPH.CENTER)
         q=paragraph("",align=WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+keys[list_types[k]]+'" \\h \\z')
     if page_sections is not None:numbered_section("decimal",page_sections["main_start"])
