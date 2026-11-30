@@ -22,13 +22,18 @@ def create_document(target,c):
     if c.get("document_type") not in ("research-paper","thesis","scientific-report","research-proposal","standalone-chapter"):raise ValueError("Explicit document type required")
     p=c["profile"];validate_profile(p);title=require_text(c["title"],"title",500)
     numbering=c.get("numbering",{})
-    if not isinstance(numbering,dict) or set(numbering)-{"headings","captions","page_sections"} or type(numbering.get("headings",False)) is not bool or numbering.get("captions","continuous") not in ("continuous","chapter"):
+    if not isinstance(numbering,dict) or set(numbering)-{"headings","captions","page_sections","continuous_pages"} or type(numbering.get("headings",False)) is not bool or numbering.get("captions","continuous") not in ("continuous","chapter"):
         raise ValueError("Invalid optional numbering profile")
     chapter_captions=numbering.get("captions")=="chapter"
     if chapter_captions and not numbering.get("headings"):raise ValueError("Chapter captions require numbered headings")
+    continuous=numbering.get("continuous_pages")
+    if continuous is not None:
+        if not isinstance(continuous,dict) or set(continuous)!={"start","cover"} or type(continuous["start"]) is not int or not 0<=continuous["start"]<=9999 or continuous["cover"] not in ("visible","hidden_counted","excluded") or c.get("page_number_footer") is not True or continuous["cover"]!="visible" and c.get("title_page") is not True:
+            raise ValueError("Explicit continuous start and cover policy required")
     page_sections=numbering.get("page_sections")
+    if continuous is not None and page_sections is not None:raise ValueError("Choose one page numbering policy")
     if page_sections is not None:
-        if not isinstance(page_sections,dict) or set(page_sections)!={"preliminary_format","main_start"} or page_sections["preliminary_format"] not in ("lowerRoman","upperRoman","decimal","lowerLetter","upperLetter") or type(page_sections["main_start"]) is not int or not 1<=page_sections["main_start"]<=9999 or c.get("title_page") is not True or c.get("page_number_footer") is not True:
+        if not isinstance(page_sections,dict) or set(page_sections)!={"preliminary_format","main_start"} or page_sections["preliminary_format"] not in ("lowerRoman","upperRoman","decimal","lowerLetter","upperLetter","arabicAbjad","arabicAlpha") or type(page_sections["main_start"]) is not int or not 0<=page_sections["main_start"]<=9999 or c.get("title_page") is not True or c.get("page_number_footer") is not True:
             raise ValueError("Page sections require cover, footer, supported preliminary format and main start")
     expected=c["expected_outline"];sections=c["sections"]
     if not isinstance(expected,list) or not isinstance(sections,list) or not 1<=len(expected)<=300:raise ValueError("Approved ordered outline required")
@@ -177,11 +182,9 @@ def create_document(target,c):
         r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
         q.paragraph_format.keep_with_next=kind=="table"
         if kind!="table":paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
-    def numbered_section(fmt,start):
-        d.add_section(WD_SECTION_START.NEW_PAGE)
-        section=d.sections[-1]
+    def apply_page_number(section,fmt,start,hide_first=False):
         section.footer.is_linked_to_previous=False
-        section.different_first_page_header_footer=False
+        section.different_first_page_header_footer=hide_first
         pg=section._sectPr.find(qn("w:pgNumType"))
         if pg is None:
             pg=OxmlElement("w:pgNumType")
@@ -189,9 +192,19 @@ def create_document(target,c):
         pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
         q=section.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     q=d.add_paragraph(title,style="Title");para_style(q,"rtl",p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
-    if c.get("title_page") is True and page_sections is None:d.add_page_break()
+    if continuous is not None:
+        if continuous["cover"]=="excluded":
+            d.add_section(WD_SECTION_START.NEW_PAGE)
+            apply_page_number(d.sections[-1],"decimal",continuous["start"])
+        else:
+            apply_page_number(d.sections[0],"decimal",continuous["start"],continuous["cover"]=="hidden_counted")
+            if c.get("title_page") is True:d.add_page_break()
+    elif c.get("title_page") is True and page_sections is None:d.add_page_break()
     requested_lists=c.get("lists",[])
     if not isinstance(requested_lists,list) or len(set(requested_lists))!=len(requested_lists) or any(x not in {"contents",*list_types} for x in requested_lists):raise ValueError("Explicit supported list names required")
+    def numbered_section(fmt,start):
+        d.add_section(WD_SECTION_START.NEW_PAGE)
+        apply_page_number(d.sections[-1],fmt,start)
     if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     for k in requested_lists:
         label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات"}[k]
@@ -199,7 +212,7 @@ def create_document(target,c):
         q=paragraph("",align=WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+keys[list_types[k]]+'" \\h \\z')
     if page_sections is not None:numbered_section("decimal",page_sections["main_start"])
     elif requested_lists:d.add_page_break()
-    if c.get("page_number_footer") is True and page_sections is None:
+    if c.get("page_number_footer") is True and page_sections is None and continuous is None:
         q=sec.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     for item in expected:
         row=seen.get(item["id"],{"status":"MISSING","blocks":[]});level=item["level"]
