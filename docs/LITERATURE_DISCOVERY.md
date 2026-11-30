@@ -1,0 +1,7 @@
+# Open-ended literature discovery
+
+The 101-method catalog is a starting point, not an execution boundary or a substitute for scientific literature. For any unlisted research question, formulate search terms, compare alternative methods and complete a reviewed MethodCard before choosing an authorized execution path.
+
+The optional CLI `node scripts/sirag.mjs literatureDiscovery authorized-query.json` queries the Crossref REST works endpoint using `query.bibliographic` and 1–50 rows. The exact public query must be explicitly approved in the task contract, with network approval and confirmation that it contains no private data. No manuscript or local file is sent. Results are deduplicated DOI metadata candidates and a bounded query ledger; title, year and authors must still be checked. Update relations trigger review. Results are neither peer-review certification nor full-text claim support. A failed request is not evidence of absence. No automatic retry, full-text retrieval, publication or execution follows.
+
+Official API documentation reviewed 2026-11-30: https://www.crossref.org/documentation/retrieve-metadata/rest-api/ and https://api.crossref.org/swagger-ui/index.html . Tests inject synthetic responses and verify privacy gating and failure handling; live provider connectivity remains NOT_RUN. For actual scientific acceptance read the primary source in full, record exact locators, check assumptions, verify equations independently, and use appropriate regional data and validation.

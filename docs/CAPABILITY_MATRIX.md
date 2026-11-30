@@ -1,21 +1,17 @@
 # Capability and evidence matrix
 
+Verified checkpoint: [run 46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658), 162 Node + 53 native Python tests passed, no native skips. Subsequent changes require their own CI. All acceptance statuses below are bounded.
+
 | Capability | Current evidence | Remaining gate |
 |---|---|---|
-| 54 workflows and 29 modes | Guidance, scope and routing component checks | Host invocation and independent behavior |
-| Numeric/graph/evidence utilities | Prior 50 tracked JS test bodies rechecked in V8 | Native Node full suite |
-| Multilingual research | BCP 47, RTL/LTR, query ledger, token checks, multilingual profile/routing | Language-specific tooling and actual translated/source-reviewed work |
-| DOI references | Metadata identity and guarded adapter | Live source and claim verification |
-| Local data | CSV, DD/DMS, GeoJSON and readiness checks | Full format/engine inventory |
-| GIS | Native synthetic GeoTIFF/GPKG slope, D8, overlay, road network | Real regional data, ArcGIS/QGIS and independent validation |
-| Maps | Synthetic Arabic PNG, class/palette checks and FGDC metadata | Original assets/rights, print and native layouts |
-| Documents | Native synthetic PDF/DOCX/XLSX and OOXML review/revision tests | OCR, complex manuscripts and Word UI |
-| Research delivery | 17 folders, 11 checksummed descriptive artifacts | Real full study and scholarly acceptance |
-| External integrations | Reference metadata and policy preflight | Per-asset rights, security, implementation and tests |
-| Distribution | Portable ZIP staging, manifest and builder | Full native build, all hosts and release |
+| Repository structure | 138 of 140 planned entries present; 54 specialist SKILL.md files | LICENSE owner approval; dist generated, not tracked; visual identity asset approval |
+| Scope and reasoning | 29 modes, capability selection, method comparison, evidence and delivery gates | Actual agent-host behavior |
+| Method coverage | 101 cards with formulas/algorithm descriptions, units, parameters, examples and related fixture pointers | 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; zero full independent scientific acceptances |
+| General execution | Ordered numeric workflows and 18 native file adapters; checksummed output manifests | Larger real datasets, domain validation, additional engine adapters |
+| GeoAI and environmental | RF/XGBoost holdout tests, fixed-lambda spatial error, bounded visibility and scenario exposure | Calibration, scientific model selection, full hazard models, uncertainty |
+| Literature | DOI metadata, screening, query ledger and optional bounded public search | Live provider, full-text support and retraction checks |
+| Maps and documents | Native GeoPackage/GeoTIFF, PNG choropleth, PDF/DOCX/XLSX synthetic fixtures | Native GIS/Word clients, print, complex documents and actual research |
+| Integration | Registry, metadata and policy gates | Per-asset rights/security, actual integrations and host tests |
+| Distribution | Development archive build and isolated verification | Host installation, release approval and licensing |
 
-Evidence levels are bounded. Never substitute a mock, guidance file or checksum for scientific or native-host acceptance.
-
-## Expanded scientific batch
-
-101 methodology discovery entries: 9 native fixture-tested, 18 numeric-tested, 9 partial compositions, 2 preexisting native code entries without acceptance in this batch, 63 requiring discovery and implementation. Seven new Python fixtures and 45 new V8 cases passed. Optional actual local readers and vector/raster tools are documented in SCIENTIFIC_NATIVE.md; no general-purpose host or scientific acceptance is implied.
+All 60 plan scenarios retain partial evidence; the 777 source-line requirement map is not a completion percentage. See [method matrix](../reports/METHOD_ACCEPTANCE_MATRIX.json), [structure audit](../reports/STRUCTURE_AUDIT.md), [acceptance report](../reports/08_FINAL_ACCEPTANCE_REPORT.md).

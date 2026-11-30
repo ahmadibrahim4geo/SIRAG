@@ -1,0 +1,28 @@
+{
+  "commit": "1bc74aab6bb53811d56f0843d8af5e8c0cbc89a1",
+  "run_id": 46438859658,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658",
+  "status": "success",
+  "node": {
+    "job_id": 141918125359,
+    "passed": 162,
+    "failed": 0
+  },
+  "native_python": {
+    "job_id": 141918124440,
+    "passed": 53,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total_distinct_tests": 215,
+  "bundle": {
+    "artifact_id": 15388452372,
+    "manifest_entries": 375,
+    "uploaded_bytes": 619897
+  },
+  "limitations": [
+    "Synthetic fixtures; not regional scientific acceptance",
+    "Offline Python job skipped 44 optional cases; separate native job ran all 53",
+    "No host certification"
+  ]
+}

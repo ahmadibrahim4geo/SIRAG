@@ -1,5 +1,7 @@
 # Acceptance test matrix
 
+**Current status:** see the verified continuation checkpoint at the end; older batch totals below are historical.
+
 52 V8 component checks and 10 native Python fixture checks passed across development batches (62 total); seven portable archives built and byte-checked earlier. All 60 plan scenarios now have partial component evidence; zero complete end-to-end scenarios certified. Full repository suite, proprietary clients, actual external asset licensing and live-source/agent host acceptance remain unconfirmed. See the individual evidence reports.
 
 | ID | Scenario | Status | Partial evidence / missing gate |
@@ -96,3 +98,9 @@ Run 46433932220 passed 147 Node and 38 native Python tests, zero native skips; a
 ## Verified continuation checkpoint — 2026-11-30
 
 Run [46434590073](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46434590073) for `8d7e8070f2c24dcf40d4ae42b83c3c8a50fe0150`: 147 Node and 43 native Python tests passed; no native skips or failures. Development ZIP artifact 15386902430, 315-entry framework, isolated extracted archive verification passed. These replace earlier pending-CI notices for the advanced spatial batch, not the remaining scientific or platform acceptance gates. Current method coverage: 2 preexisting native mappings, 14 native fixture-tested, 32 numerical fixture-tested, 45 partial compositions, 8 discovery-only. Remaining discovery-only: spatial regression, flood, desertification, coastal risk, classification, viewshed, random forest, XGBoost. A partial component is not a completed scientific method or acceptance scenario. Continue original master plan without treating this checkpoint as a release. Evidence: `reports/confirmed-advanced-spatial-ci.json`.
+
+## Verified continuation checkpoint — 2026-11-30
+
+Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658) verified 162 Node and 53 native Python tests (215 distinct tests; 0 native skips). The full development bundle contained 375 entries. The offline job intentionally lacked native dependencies; the separate native job exercised all cases. Evidence: [confirmed-native-workflow-ci.json](confirmed-native-workflow-ci.json).
+
+Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.

@@ -1,5 +1,7 @@
 # Implementation tracker — 0.2.0-dev
 
+**Current status:** see the verified continuation checkpoint at the end; older batch totals below are historical.
+
 | Stage | Status | Implemented | Remaining acceptance |
 |---|---|---|---|
 | P0-A | PARTIAL | Baseline, bilingual identity, architecture, source-line traceability | final branding/license and independent baseline review |
@@ -86,3 +88,9 @@ Run 46437153133: 161 Node and 49 native Python tests, no native skips. Enriched 
 
 ## Confirmed card CI and native file workflow
 Run 46438197804 passed 162 JS and 50 native Python tests, zero native skips; buffer/clip/reprojection verified. Added 18-adapter general native file workflow and actual categorical raster change; new native CI pending. Primary scientific review/real regional data/host gates remain open.
+
+## Verified continuation checkpoint — 2026-11-30
+
+Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658) verified 162 Node and 53 native Python tests (215 distinct tests; 0 native skips). The full development bundle contained 375 entries. The offline job intentionally lacked native dependencies; the separate native job exercised all cases. Evidence: [confirmed-native-workflow-ci.json](../reports/confirmed-native-workflow-ci.json).
+
+Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.

@@ -40,7 +40,7 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 The repository contains 54 specialist workflows and 29 top-level operating modes. [Platform packages](plugins/packages/) provide portable skill archives. The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds. Platform staging layouts are not certified native plugins; installation and invocation must be verified on each host.
 
 ```sh
-node --test tests/*.test.mjs
+node scripts/run_node_tests.mjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/build_skill_bundle.py --out dist
 ```
@@ -90,3 +90,12 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 [Advanced spatial components](docs/ADVANCED_SPATIAL.md): ordinary kriging, local regression, rectangular CSR, compactness and sampled horizon. [Confirmed applied CI](reports/confirmed-applied-ci.json): 147 Node and 38 native Python tests.
 
 Latest verified development checkpoint: [147 Node and 43 native Python tests](reports/confirmed-advanced-spatial-ci.json). [Download CI development packages](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46434590073) (temporary GitHub Actions artifact; not a release).
+
+
+## Verified continuation checkpoint — 2026-11-30
+
+Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658) verified 162 Node and 53 native Python tests (215 distinct tests; 0 native skips). The full development bundle contained 375 entries. The offline job intentionally lacked native dependencies; the separate native job exercised all cases. Evidence: [confirmed-native-workflow-ci.json](reports/confirmed-native-workflow-ci.json).
+
+Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.
+
+[General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json).

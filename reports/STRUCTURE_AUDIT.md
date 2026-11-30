@@ -146,3 +146,7 @@ Baseline `fc7fdd789cc38aa3860995d7036d81f346f74797`, original plan blob dd853a39
 | `dist` | MISSING | GENERATED_IGNORED |
 
 No duplicate catalogs or empty directory placeholders. Core and integration gates are structural, not verification of actual host or repository license. Brand asset README alone does not establish completed visual identity. Original 777 requirement rows and 60 acceptance scenarios remain separate. This batch adds a structural gate, not 138 functional passes.
+
+## Verified structural outcome
+
+At checkpoint `1bc74aab6bb53811d56f0843d8af5e8c0cbc89a1`, the nontruncated tree contained 384 tracked files and 127 directories; all 32 addressable missing entries were filled. 138/140 planned entries are present. LICENSE requires owner approval and dist is generated/gitignored. The existing brand directory is not an approved visual asset package. Structural presence does not imply full feature acceptance. CI run 46438859658 passed the structural test and component suites.

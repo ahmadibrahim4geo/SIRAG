@@ -34,3 +34,5 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 
 ## Open-ended execution
 Use [method comparison](../../core/scientific-reasoning/compare.mjs), [capability gate](../../core/capability-discovery/select.mjs) and [general workflow](../../docs/GENERAL_RESEARCH_WORKFLOW.md). The 101 entries and executable adapters do not restrict the scientific question; an unlisted method triggers discovery, not substitution.
+
+For approved public search terms only, use the optional [literature discovery adapter](../../docs/LITERATURE_DISCOVERY.md); never treat metadata as scientific acceptance. The local execution engine remains separate from network operations.
