@@ -1,0 +1,104 @@
+[
+  {
+    "id": "cdc-sample-design",
+    "kind": "OPERATIONAL_GUIDANCE",
+    "title": "StatCalc — Android User Guide",
+    "url": "https://www.cdc.gov/epiinfo/user-guide/android/statcalc.html",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "Population survey sample size",
+    "use": "Population, expected frequency, design effect and confidence inputs; not formula equivalence verification.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "cronbach-1951",
+    "kind": "SCIENTIFIC_LITERATURE",
+    "title": "Coefficient alpha and the internal structure of tests",
+    "doi": "10.1007/BF02310555",
+    "url": "https://www.cambridge.org/core/product/identifier/S0033312300046494/type/journal_article",
+    "access": "ABSTRACT_ONLY",
+    "locator": "Publisher abstract and bibliographic metadata",
+    "use": "Original coefficient alpha research; no full-text formula review.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "esri-network-solvers",
+    "kind": "OPERATIONAL_GUIDANCE",
+    "title": "Network Analyst solvers",
+    "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/network-analyst-solver-types.html",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "OD cost matrix and service area descriptions",
+    "use": "Distinguish least-cost OD solver from service-area geometry.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "anselin-1995",
+    "kind": "SCIENTIFIC_LITERATURE",
+    "title": "Local Indicators of Spatial Association—LISA",
+    "doi": "10.1111/j.1538-4632.1995.tb00338.x",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1538-4632.1995.tb00338.x",
+    "access": "ABSTRACT_ONLY",
+    "locator": "Publisher abstract and bibliographic metadata",
+    "use": "Local spatial association and contribution to global indicators; exact implementation not certified.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "geoda-local-moran",
+    "kind": "OPERATIONAL_GUIDANCE",
+    "title": "Local Moran",
+    "url": "https://lanselin.github.io/introbook_vol1/local-moran.html",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "Local Moran permutation inference",
+    "use": "Distinguish descriptive local statistic from significance analysis.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "ocallaghan-mark-1984",
+    "kind": "SCIENTIFIC_LITERATURE",
+    "title": "The extraction of drainage networks from digital elevation data",
+    "doi": "10.1016/S0734-189X(84)80011-0",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0734189X84800110",
+    "access": "ABSTRACT_ONLY",
+    "locator": "Publisher bibliographic page; DOI independently matched in dblp",
+    "use": "Original DEM drainage network literature; no full-text algorithm audit.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "esri-hydrology",
+    "kind": "OPERATIONAL_GUIDANCE",
+    "title": "Hydrologic analysis sample applications",
+    "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/hydrologic-analysis-sample-applications.html",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "Flow direction, accumulation, watershed and stream threshold workflow",
+    "use": "Operational method distinctions; no ArcGIS execution.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "fragstats-adjacency",
+    "kind": "OPERATIONAL_GUIDANCE",
+    "title": "Setting analysis parameters",
+    "url": "https://fragstats.org/index.php/running-via-the-graphical-user-interface/step-5-setting-analysis-parameters?highlight=WyJlIiwicGFuZSJd",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "Four- and eight-cell neighbor rule",
+    "use": "Adjacency choice affects patch counts and configuration metrics.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  },
+  {
+    "id": "noaa-seasons",
+    "kind": "OFFICIAL_GUIDANCE",
+    "title": "Meteorological Versus Astronomical Seasons",
+    "url": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons",
+    "access": "DOCUMENTATION_EXCERPT",
+    "locator": "Meteorological three-month season definitions",
+    "use": "DJF/MAM/JJA/SON grouping. SIRAG's strict completeness and January-year labeling are explicit local decisions, not attributed to NOAA.",
+    "review_date": "2026-11-30",
+    "scientific_support_reviewed": false
+  }
+]
