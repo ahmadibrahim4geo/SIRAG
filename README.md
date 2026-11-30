@@ -86,3 +86,5 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 [PDF corpus coverage](docs/PDF_CORPUS.md): bounded local multi-document inventory and optional authorized local OCR; [native geography CI](reports/confirmed-geographic-ci.json) confirms 32 native tests for the preceding commit.
 
 [Applied geography](docs/APPLIED_GEOGRAPHY.md): bounded erosion, population, services, precipitation anomaly, class change, space-time, Landsat QA, raster proximity and depression fill. [Document CI](reports/confirmed-document-ci.json) confirms 36 native fixture passes for the preceding commit.
+
+[Advanced spatial components](docs/ADVANCED_SPATIAL.md): ordinary kriging, local regression, rectangular CSR, compactness and sampled horizon. [Confirmed applied CI](reports/confirmed-applied-ci.json): 147 Node and 38 native Python tests.

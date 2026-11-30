@@ -1082,10 +1082,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "PySAL pointpats"
+      "PySAL pointpats",
+      "scripts/advanced_spatial.py:point_pattern"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
       "Simulation envelope, edge correction"
     ],
@@ -1422,10 +1423,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "mgwr"
+      "mgwr",
+      "scripts/advanced_spatial.py:local_regression"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
       "Local sample support, collinearity, leakage and diagnostics"
     ],
@@ -1558,10 +1560,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GSTools/PyKrige"
+      "GSTools/PyKrige",
+      "scripts/advanced_spatial.py:ordinary_kriging"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
       "Spatial CV, variogram fit and uncertainty calibration"
     ],
@@ -3109,10 +3112,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/Python"
+      "GIS/Python",
+      "scripts/advanced_spatial.py:compactness"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
       "Scale and boundary sensitivity"
     ],
@@ -4365,10 +4369,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "OFOQ/SGI"
+      "OFOQ/SGI",
+      "scripts/advanced_spatial.py:horizon"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded partial component; see docs/ADVANCED_SPATIAL.md; independent scientific validation required.",
     "validation": [
       "Known peaks and geometry; no photograph claim"
     ],

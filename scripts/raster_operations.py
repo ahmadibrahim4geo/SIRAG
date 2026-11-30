@@ -35,7 +35,7 @@ def run(operation,source,target,*,source_code=None,connectivity=8,artificial_sin
         if tr.b or tr.d or tr.a<=0 or tr.e>=0:raise ValueError('North-up grid required')
         a=f.read(1,masked=True).astype('float64').filled(np.nan);valid=np.isfinite(a)
         if operation=='proximity':
-            if not math.isfinite(source_code) or not np.any(valid&(a==source_code)):raise ValueError('Explicit source code with at least one valid source cell required')
+            if source_code is None or not math.isfinite(source_code) or not np.any(valid&(a==source_code)):raise ValueError('Explicit source code with at least one valid source cell required')
             b=distance_transform_edt(~(valid&(a==source_code)),sampling=(-tr.e,tr.a));b[~valid]=np.nan;units='m';info={'source_cells':int(np.sum(valid&(a==source_code))),'limitations':'Euclidean distance between cell centres, not barrier or network distance; NoData masked only in output.'}
         elif operation=='fill':
             if vertical_metres is not True:raise ValueError('Metre elevations required')

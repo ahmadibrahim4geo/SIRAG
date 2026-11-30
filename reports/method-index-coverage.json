@@ -5,10 +5,10 @@
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 14,
-    "PARTIAL_COMPOSITION": 40,
+    "PARTIAL_COMPOSITION": 45,
     "NUMERIC_TESTED": 32,
-    "DISCOVERY_REQUIRED": 13
+    "DISCOVERY_REQUIRED": 8
   },
-  "limitations": "New component mappings pending CI; scientific and real-data validation remain open.",
-  "latest_evidence": "reports/confirmed-document-ci.json"
+  "limitations": "New advanced components pending CI; full scientific, real-data and host validation remain open.",
+  "latest_evidence": "reports/confirmed-applied-ci.json"
 }

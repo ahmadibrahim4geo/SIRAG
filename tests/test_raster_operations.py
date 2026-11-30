@@ -11,6 +11,7 @@ class HydrologyRaster(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'data.tif';q=Path(d)/'dist.tif';f=Path(d)/'fill.tif';a=np.array([[5,5,5],[5,1,5],[5,5,5]],dtype=float)
             with rasterio.open(p,'w',driver='GTiff',width=3,height=3,count=1,dtype='float64',crs='EPSG:32636',transform=from_origin(0,6,2,2),nodata=-9999) as out:out.write(a,1)
+            with self.assertRaises(ValueError):run('proximity',p,q)
             h=digest(p);r=run('proximity',p,q,source_code=1);self.assertEqual(r['source_cells'],1)
             with rasterio.open(q) as out:self.assertTrue(np.allclose(out.read(1),[[2*2**.5,2,2*2**.5],[2,0,2],[2*2**.5,2,2*2**.5]]))
             with self.assertRaises(ValueError):run('fill',p,f,vertical_metres=True)

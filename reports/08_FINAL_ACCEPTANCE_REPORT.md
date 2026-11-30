@@ -42,3 +42,7 @@ Run 46431848749 (commit `fe7d624058b578e135166031ca39362111046578`) passed 137 N
 ## Document CI confirmation and applied geography continuation
 
 Run 46433203107 confirmed 137 Node and 36 native Python tests, zero native skips. 100-PDF coverage fixture and 10 schema definitions / 101 draft cards passed after correcting seven legacy records. Artifact 15385306828. New bounded applied geography components: 10 JSON operations, 2 GeoTIFF operations, 18 method mappings (including existing tested components). New CI pending. Current statuses: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":14,"PARTIAL_COMPOSITION":40,"NUMERIC_TESTED":32,"DISCOVERY_REQUIRED":13}. Scientific sources, real regional validation and native host acceptance remain open. See [applied geography](../docs/APPLIED_GEOGRAPHY.md) and `reports/confirmed-document-ci.json`.
+
+## Applied geography verification and advanced spatial continuation
+
+Run 46433932220 passed 147 Node and 38 native Python tests, zero native skips; artifact 15386426435. Added five bounded advanced spatial operations; 8 of 101 methods now remain discovery-only, scientific acceptance remains open. See `docs/ADVANCED_SPATIAL.md` and `reports/confirmed-applied-ci.json`. New batch CI pending.

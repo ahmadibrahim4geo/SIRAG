@@ -1,0 +1,15 @@
+{
+  "commit": "ca1c37dc2dc56f5f23afc2d8e63babd1341378d6",
+  "run_id": 46433932220,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46433932220",
+  "node_pass": 147,
+  "native_python_pass": 38,
+  "native_skipped": 0,
+  "offline_job_id": 141900741335,
+  "native_job_id": 141900741845,
+  "artifact": {
+    "id": 15386426435,
+    "bytes": 549480
+  },
+  "limitations": "Bounded numerical/native fixtures and package build only."
+}
