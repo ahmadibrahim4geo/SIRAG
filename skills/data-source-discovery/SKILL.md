@@ -2,22 +2,24 @@
 name: data-source-discovery
 description: "Find original producers and metadata, coverage, access, license and resolution; no download without policy permission."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # data-source-discovery
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Theme, AOI, dates, resolution, access policy. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Find original producers and metadata, coverage, access, license and resolution; no download without policy permission.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Search pinned catalog locally if available
+2. identify original publisher and dataset product
+3. inspect access, license, coverage, effective accuracy and sample
+4. separate reference search from data download.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 9 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+DatasetRecord and alternative options. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+Catalog link is not proof of availability or permission.
+
+## Resources
+Detailed governing requirements: [master plan §9](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

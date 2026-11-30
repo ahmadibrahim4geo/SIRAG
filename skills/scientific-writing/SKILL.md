@@ -2,22 +2,26 @@
 name: scientific-writing
 description: "Write only requested section from verified evidence, separate observation from interpretation, retain scientific terms and limitations."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # scientific-writing
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Requested section, evidence and target audience. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Write only requested section from verified evidence, separate observation from interpretation, retain scientific terms and limitations.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Use accurate geographic terminology
+2. draft observation and interpretation separately
+3. link figures and tables
+4. preserve units, uncertainty and citations
+5. label missing data
+6. revise with author.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 6.1 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+Draft and evidence mapping if requested. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+Do not fabricate results, references, affiliations or author contributions.
+
+## Resources
+Detailed governing requirements: [master plan §6](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

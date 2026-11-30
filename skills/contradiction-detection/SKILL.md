@@ -2,22 +2,24 @@
 name: contradiction-detection
 description: "Compare fact records after matching geography, time, definition, units and denominator; flag potential conflict, not automatic replacement."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # contradiction-detection
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Facts with context and locators. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Compare fact records after matching geography, time, definition, units and denominator; flag potential conflict, not automatic replacement.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Normalize definition, geographic boundaries, year, units, denominator and precision
+2. compare like with like
+3. distinguish contradiction, valid difference and unresolved
+4. preserve both values.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 8.1 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+Fact ledger and conflict report. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+12,500 vs 15,200 km² is only confirmed if definitions and time match.
+
+## Resources
+Detailed governing requirements: [master plan §8](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

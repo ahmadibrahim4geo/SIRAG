@@ -2,22 +2,25 @@
 name: claim-evidence-verification
 description: "Record exact claim, source locator, access and support status; distinguish topical relevance from actual support."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # claim-evidence-verification
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Exact claims and inspected sources. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Record exact claim, source locator, access and support status; distinguish topical relevance from actual support.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Split material claims
+2. identify source locator and actual evidence
+3. assess whether finding supports claim, magnitude and scope
+4. record conflict and uncertainty
+5. link calculated claims to run.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 4.3 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+ClaimEvidenceRecord per material claim. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+Abstract-only cannot support details not present in abstract.
+
+## Resources
+Detailed governing requirements: [master plan §4](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

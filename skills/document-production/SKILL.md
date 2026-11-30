@@ -2,22 +2,25 @@
 name: document-production
 description: "Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # document-production
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Requested format, templates and review mode. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Preserve original hash
+2. create new output only as authorized
+3. maintain RTL/LTR, styles, fields, figures, citations and pagination
+4. check true tracked changes vs visual fallback
+5. inspect final export.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 23 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+Editable or requested output and issue log. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+If native rendering or document preservation cannot be verified, disclose limits.
+
+## Resources
+Detailed governing requirements: [master plan §23](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

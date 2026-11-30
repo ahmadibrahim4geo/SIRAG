@@ -2,22 +2,23 @@
 name: spatial-statistics
 description: "Define spatial weights, scale, edge effects, dependence and significance assumptions; avoid unsupported inference."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # spatial-statistics
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Spatial observations, sampling and neighborhood. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Define spatial weights, scale, edge effects, dependence and significance assumptions; avoid unsupported inference.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Choose spatial weights with documented distance/adjacency, standardization and isolated features
+2. check dependence, edge effects, MAUP
+3. use permutations with seed and account for multiple comparisons.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 11.2 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+Weights specification, statistic and uncertainty when executed. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+No Moran/LISA values without real calculation.
+
+## Resources
+Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

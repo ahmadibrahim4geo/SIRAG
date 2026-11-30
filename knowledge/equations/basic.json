@@ -1,0 +1,55 @@
+[
+  {
+    "equation_id": "range",
+    "name_ar": "المدى",
+    "name_en": "Range",
+    "formula": "max(x)-min(x)",
+    "units": "same as x",
+    "domain": "nonempty finite numeric sample",
+    "source": "Master plan §13.2",
+    "example_input": [
+      200,
+      125,
+      60,
+      15
+    ],
+    "expected_result": 185,
+    "verification": "scripts/core.mjs summarize"
+  },
+  {
+    "equation_id": "ndvi",
+    "name_ar": "مؤشر الاختلاف الطبيعي للغطاء النباتي",
+    "name_en": "Normalized Difference Vegetation Index",
+    "formula": "(NIR-Red)/(NIR+Red)",
+    "units": "dimensionless",
+    "domain": "valid reflectances, nonzero denominator; current helper restricts inputs to nonnegative values",
+    "source": "https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index",
+    "example_input": [
+      0.6,
+      0.2
+    ],
+    "expected_result": 0.5,
+    "verification": "scripts/research.mjs ndvi"
+  },
+  {
+    "equation_id": "weighted-overlay",
+    "name_ar": "التراكب الموزون",
+    "name_en": "Weighted linear combination",
+    "formula": "sum(w_i * x_i)",
+    "units": "normalized criterion units",
+    "domain": "aligned criteria, nonnegative weights sum to one; explicit NoData mask",
+    "source": "Master plan §11.4; scientific sources required for chosen weights",
+    "example_input": {
+      "values": [
+        2,
+        4
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "expected_result": 3,
+    "verification": "scripts/core.mjs weightedOverlay"
+  }
+]

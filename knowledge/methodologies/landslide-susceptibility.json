@@ -1,0 +1,32 @@
+{
+  "method_id": "landslide-susceptibility",
+  "definition": "Relative spatial susceptibility, not hazard probability or risk",
+  "scientific_sources": [
+    "Master plan §11.4; verify original region-specific literature before execution"
+  ],
+  "data_requirements": [
+    "DEM",
+    "geology and other justified criteria",
+    "aligned grids",
+    "independent landslide inventory for external validation"
+  ],
+  "assumptions": [
+    "criteria direction and scales justified",
+    "weights nonnegative and sum to one",
+    "NoData explicit"
+  ],
+  "engine_mappings": {
+    "weights": "scripts/research.mjs validateWeightsMatrix",
+    "overlay": "scripts/core.mjs weightedOverlay (cell-level only)"
+  },
+  "limitations": [
+    "No validated regional landslide model provided",
+    "No exposure/vulnerability implies no risk map"
+  ],
+  "validation": [
+    "Weight sum",
+    "AHP reciprocity and consistency",
+    "Sensitivity",
+    "Independent spatial validation where available"
+  ]
+}

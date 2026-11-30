@@ -1,0 +1,35 @@
+{
+  "method_id": "nearest-school",
+  "definition": "Nearest eligible facility according to explicit metric",
+  "scientific_sources": [
+    "Master plan §11.3",
+    "https://docs.qgis.org/",
+    "https://pro.arcgis.com/"
+  ],
+  "data_requirements": [
+    "villages",
+    "schools",
+    "network for travel",
+    "validated speeds for time"
+  ],
+  "assumptions": [
+    "eligible facilities only",
+    "known CRS",
+    "connected directed graph for network"
+  ],
+  "engine_mappings": {
+    "direct": "scripts/research.mjs nearestDirect (spherical approximation)",
+    "network": "scripts/core.mjs shortestPath (supplied directed weighted graph)",
+    "native": "QGIS/ArcGIS target algorithm and license must be checked"
+  },
+  "limitations": [
+    "No road topology inferred",
+    "No time from distance alone"
+  ],
+  "validation": [
+    "Synthetic direct versus route",
+    "Unreachable facility",
+    "Tie",
+    "CRS and unit check"
+  ]
+}

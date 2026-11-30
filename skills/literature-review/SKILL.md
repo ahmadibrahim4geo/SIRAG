@@ -2,22 +2,24 @@
 name: literature-review
 description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries."
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
 ---
-
 # literature-review
 
-## Activation
-Use only when the user's requested scope requires this capability.
+## Activation and input
+Topic, languages, dates, databases. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Read the TaskContract; check permitted inputs, outputs, network and available tools.
-2. Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries.
-3. Record actual evidence and limits; protect sources and avoid unapproved changes.
-4. Verify requested outputs against original evidence and report PASS, PARTIAL, BLOCKED or NOT_RUN as appropriate.
+1. Log queries, inclusion/exclusion, source coverage
+2. verify original studies
+3. extract study area, methods and findings
+4. synthesize differences by context and quality.
 
-## Acceptance
-A claim, computation, edit or map must be supported by inspected input and actual validation. Do not claim execution without a working engine. For detailed domain-specific requirements, consult section 5 of the [master plan](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Root scope and integrity rules always apply.
+## Output contract
+Search protocol and comparison matrix. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.
 
-## Status
-Operational agent guidance; not an independently tested native engine or certified integration.
+## Edge case and quality gate
+Do not claim exhaustive novelty on limited search.
+
+## Resources
+Detailed governing requirements: [master plan §5](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

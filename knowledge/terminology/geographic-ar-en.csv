@@ -1,0 +1,10 @@
+Arabic,English,Usage
+قابلية حدوث الانهيارات,Landslide susceptibility,Relative tendency not temporal probability
+الخطر,Hazard,Potential damaging phenomenon with defined intensity or probability
+التعرض,Exposure,People or assets in hazard area
+الهشاشة,Vulnerability,Propensity to suffer harm
+المخاطر,Risk,Consequences or likelihood conditional on hazard exposure vulnerability
+الارتباط الذاتي المكاني,Spatial autocorrelation,Spatial dependence of observations
+الدقة المكانية,Spatial resolution,Grid spacing differs from effective accuracy
+القيم المفقودة,NoData,Not the same as zero
+المسافة المباشرة,Direct distance,Not network travel distance
