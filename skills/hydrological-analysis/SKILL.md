@@ -29,3 +29,7 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Tested local implementation path
 Use `scripts/terrain_native.py flow` for strict downhill D8 contributing cells. This implementation does not fill pits or route flats; never interpret it as discharge or inundation.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
+
+## Additional bounded scientific tools
+Use `d8Catchment` for bounded strict-downhill array directions, accumulation, outlet upstream membership and threshold stream masks. It does not fill or breach DEM depressions, route flats, snap outlets or predict discharge.
+See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
