@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dataset-record",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "title",
+    "producer",
+    "source_type",
+    "license",
+    "readiness"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "official_landing_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "download_or_service_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "citation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "release_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accessed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spatial_resolution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_accuracy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "horizontal_crs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vertical_datum": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "units": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nodata": {},
+    "scale_offset": {},
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attribution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "access_conditions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checksum": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "local_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readiness": {
+      "enum": [
+        "READY",
+        "NEEDS_PREPARATION",
+        "MISSING",
+        "UNSUITABLE",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

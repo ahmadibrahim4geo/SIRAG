@@ -1,0 +1,12 @@
+{
+  "crs": "EPSG:4326",
+  "title": "Synthetic & sample points",
+  "source": "Synthetic fixture, not observed locations",
+  "units": "Sample point",
+  "extent": [
+    29,
+    28,
+    32,
+    31
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "map-spec",
+  "type": "object",
+  "required": [
+    "theme",
+    "target_crs",
+    "map_type",
+    "legend_units",
+    "validation_checks"
+  ],
+  "properties": {
+    "theme": {
+      "type": "string",
+      "minLength": 1
+    },
+    "AOI": {},
+    "target_crs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "map_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value_field": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalization": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "classification": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "class_breaks": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "palette_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "symbology_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "legend_units": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "layout": {
+      "type": "object"
+    },
+    "export_format": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validation_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

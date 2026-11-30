@@ -1,0 +1,30 @@
+{
+  "environment": "V8 isolate",
+  "checks": [
+    {
+      "id": "route-scope",
+      "status": "PASS"
+    },
+    {
+      "id": "geojson",
+      "status": "PASS"
+    },
+    {
+      "id": "unknown-crs",
+      "status": "PASS"
+    },
+    {
+      "id": "map-svg",
+      "status": "PASS"
+    },
+    {
+      "id": "archive-traversal",
+      "status": "PASS"
+    },
+    {
+      "id": "delivery-guard",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "SVG string produced; visual/native GIS validation not performed. GeoJSON scan is structural, not topology validation. Archive name validator not integrated with arbitrary unpacking."
+}

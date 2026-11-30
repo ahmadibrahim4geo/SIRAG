@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source-record",
+  "type": "object",
+  "required": [
+    "source_id",
+    "title",
+    "access_level",
+    "verification_status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "doi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "official_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "access_level": {
+      "enum": [
+        "FULL_TEXT",
+        "ABSTRACT_ONLY",
+        "METADATA_ONLY",
+        "USER_PROVIDED",
+        "UNAVAILABLE"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "BLOCKED",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

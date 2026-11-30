@@ -1,0 +1,3 @@
+# Architecture
+
+Research interface → TaskContract → route → capability and data readiness → evidence/method choice → authorized execution → quality gates → manifest. The Markdown skill is vendor-neutral and guides host reasoning; JavaScript pure helpers provide deterministic checks. Python inventory and engine discovery are optional local adapters. Integration registry is pinned reference metadata, not third-party executable installation. Preserve original data and do not infer permission from documents. Native engines require real license and tool checks. Delivery status attaches to the artifact, not the general feature name.
