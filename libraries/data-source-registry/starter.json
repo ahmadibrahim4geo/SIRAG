@@ -1,0 +1,153 @@
+[
+  {
+    "category": "المناخ والأرصاد",
+    "description": "NASA POWER (https://power.larc.nasa.gov/)، NOAA (https://www.ncei.noaa.gov/)، Copernicus CDS (https://cds.climate.copernicus.eu/)، ECMWF (https://www.ecmwf.int/)",
+    "official_urls": [
+      "https://power.larc.nasa.gov/",
+      "https://www.ncei.noaa.gov/",
+      "https://cds.climate.copernicus.eu/",
+      "https://www.ecmwf.int/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "المرئيات الفضائية",
+    "description": "USGS EarthExplorer (https://earthexplorer.usgs.gov/)، NASA Earthdata (https://www.earthdata.nasa.gov/)، Copernicus Data Space (https://dataspace.copernicus.eu/)",
+    "official_urls": [
+      "https://earthexplorer.usgs.gov/",
+      "https://www.earthdata.nasa.gov/",
+      "https://dataspace.copernicus.eu/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الارتفاعات والتضاريس",
+    "description": "SRTM وNASADEM عبر NASA/USGS، Copernicus DEM عبر Copernicus، ALOS عبر JAXA/ASF (https://search.asf.alaska.edu/) وفق المنتج الفعلي",
+    "official_urls": [
+      "https://search.asf.alaska.edu/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "السكان والعمران",
+    "description": "WorldPop (https://www.worldpop.org/)، GHSL (https://human-settlement.emergency.copernicus.eu/)، UN Population (https://population.un.org/)",
+    "official_urls": [
+      "https://www.worldpop.org/",
+      "https://human-settlement.emergency.copernicus.eu/",
+      "https://population.un.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الاقتصاد والتنمية",
+    "description": "World Bank (https://data.worldbank.org/)، IMF (https://www.imf.org/)، UNData (https://data.un.org/)",
+    "official_urls": [
+      "https://data.worldbank.org/",
+      "https://www.imf.org/",
+      "https://data.un.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الزراعة",
+    "description": "FAOSTAT (https://www.fao.org/faostat/)",
+    "official_urls": [
+      "https://www.fao.org/faostat/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "التربة والبيئة",
+    "description": "SoilGrids (https://soilgrids.org/)، FAO (https://www.fao.org/)، OpenLandMap (https://openlandmap.org/)",
+    "official_urls": [
+      "https://soilgrids.org/",
+      "https://www.fao.org/",
+      "https://openlandmap.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الجيولوجيا",
+    "description": "USGS (https://www.usgs.gov/)، الهيئات الجيولوجية الوطنية وخرائطها الرسمية",
+    "official_urls": [
+      "https://www.usgs.gov/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "البحار والأعماق",
+    "description": "GEBCO (https://www.gebco.net/)، NOAA، Copernicus Marine (https://marine.copernicus.eu/)",
+    "official_urls": [
+      "https://www.gebco.net/",
+      "https://marine.copernicus.eu/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الطرق والمعالم والخدمات",
+    "description": "OpenStreetMap (https://www.openstreetmap.org/)، Overture Maps (https://overturemaps.org/)، الجهات الحكومية",
+    "official_urls": [
+      "https://www.openstreetmap.org/",
+      "https://overturemaps.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "الحدود",
+    "description": "الجهات الرسمية أولًا، geoBoundaries (https://www.geoboundaries.org/) مع ذكر الإصدار والمستوى، مصادر أخرى حسب الحقوق",
+    "official_urls": [
+      "https://www.geoboundaries.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "مصر",
+    "description": "CAPMAS (https://www.capmas.gov.eg/)، الهيئة العامة للأرصاد، الجهات المساحية والوزارات والهيئات المختصة وفق التخصص",
+    "official_urls": [
+      "https://www.capmas.gov.eg/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "المخاطر والحرائق والزلازل",
+    "description": "NASA FIRMS (https://firms.modaps.eosdis.nasa.gov/)، USGS Earthquake (https://earthquake.usgs.gov/)، البيانات الرسمية المحلية",
+    "official_urls": [
+      "https://firms.modaps.eosdis.nasa.gov/",
+      "https://earthquake.usgs.gov/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "التنوع الحيوي",
+    "description": "GBIF (https://www.gbif.org/)، iNaturalist (https://www.inaturalist.org/) مع حماية المواقع الحساسة",
+    "official_urls": [
+      "https://www.gbif.org/",
+      "https://www.inaturalist.org/"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  },
+  {
+    "category": "فهارس بيانات وموارد",
+    "description": "STAC Index (https://stacindex.org/)، Earth Engine Data Catalog (https://developers.google.com/earth-engine/datasets)، مستودعات GIS المذكورة",
+    "official_urls": [
+      "https://stacindex.org/",
+      "https://developers.google.com/earth-engine/datasets"
+    ],
+    "access": "UNVERIFIED",
+    "rights": "UNVERIFIED"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "idw",
+    "family": "interpolation",
+    "implementation": "scripts/scientific.mjs idw",
+    "requirements": [
+      "projected metric coordinates",
+      "valid samples",
+      "justified power"
+    ],
+    "validation": [
+      "coincident conflicts",
+      "held-out spatial samples"
+    ],
+    "limitations": "Deterministic, no uncertainty model"
+  },
+  {
+    "id": "moran-i",
+    "family": "spatial statistics",
+    "implementation": "scripts/scientific.mjs moranI",
+    "requirements": [
+      "nonconstant data",
+      "explicit weights and standardization"
+    ],
+    "validation": [
+      "known-answer test",
+      "permutation inference if needed"
+    ],
+    "limitations": "Statistic only; no significance result"
+  },
+  {
+    "id": "horn-slope",
+    "family": "terrain",
+    "implementation": "scripts/scientific.mjs slopeHorn",
+    "requirements": [
+      "3x3 DEM",
+      "same horizontal and vertical units"
+    ],
+    "validation": [
+      "flat and tilted surface",
+      "NoData and edges"
+    ],
+    "limitations": "Cell-level kernel; no raster engine"
+  },
+  {
+    "id": "ndvi",
+    "family": "remote sensing",
+    "implementation": "scripts/native_gis.py raster_ndvi",
+    "requirements": [
+      "verified bands",
+      "scaled reflectance",
+      "cloud masks",
+      "aligned grid"
+    ],
+    "validation": [
+      "known reflectance values",
+      "NoData and independent sample"
+    ],
+    "limitations": "No native test result in this environment"
+  },
+  {
+    "id": "linear-trend",
+    "family": "climate and time series",
+    "implementation": "scripts/scientific.mjs linearTrend",
+    "requirements": [
+      "paired finite observations",
+      "consistent time units"
+    ],
+    "validation": [
+      "known linear fixture",
+      "autocorrelation, seasonality and residual check"
+    ],
+    "limitations": "No significance or causal claim"
+  },
+  {
+    "id": "classification-accuracy",
+    "family": "GeoAI",
+    "implementation": "scripts/scientific.mjs confusionMatrix",
+    "requirements": [
+      "independent paired labeled samples",
+      "explicit class list"
+    ],
+    "validation": [
+      "known confusion matrix",
+      "spatial independence and sampling design"
+    ],
+    "limitations": "No area-adjusted estimate"
+  },
+  {
+    "id": "weighted-overlay",
+    "family": "multicriteria",
+    "implementation": "scripts/scientific.mjs overlayGrid",
+    "requirements": [
+      "aligned grids",
+      "normalized weights",
+      "NoData mask",
+      "scientific direction"
+    ],
+    "validation": [
+      "weight sum",
+      "sensitivity",
+      "external sample"
+    ],
+    "limitations": "Arrays only, no georeferenced raster I/O"
+  }
+]

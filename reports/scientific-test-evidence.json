@@ -1,0 +1,65 @@
+{
+  "environment": "V8 isolate; known-answer array fixtures only",
+  "results": [
+    {
+      "id": "idw",
+      "related": [
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "moran",
+      "related": [
+        "T43",
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "slope",
+      "related": [
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "spectral",
+      "related": [
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "change",
+      "related": [
+        "T42"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "confusion",
+      "related": [
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "grid-overlay",
+      "related": [
+        "T30",
+        "T31"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "trend",
+      "related": [
+        "T43",
+        "T47"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "limitations": "No native raster/vector dataset, p-value, geostatistical model or validation sample independence tested"
+}
