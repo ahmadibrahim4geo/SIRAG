@@ -27,3 +27,7 @@ Detailed governing requirements: [master plan §4](../../docs/SIRAG_MASTER_DEVEL
 ## Reference management implementation
 Use `referenceExport` for supplied and reviewed reference records; exclude known retractions and mismatched identities. Draft RIS/BibTeX/CSL output is not source verification or citation-style rendering.
 See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
+
+## Expanded implementation path
+Use `datacite` to normalize explicit local DOI metadata; publisher identity, rights, publication state and claim support are separate checks.
+See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).

@@ -19,3 +19,7 @@ The CLI accepts `coordinates`, `style`, `symbols`, `palette`, `profile`, `authen
 CLI JSON operations: `languages`, `queries`, `translationCheck`, `referenceExport`, `citationNetwork`, `reviewLedger`. See [language policy](MULTILINGUAL_RESEARCH.md) and [reference workflows](REFERENCE_WORKFLOWS.md). V8 tests exercised functions; native CLI runner and live sources remain unconfirmed.
 
 Adaptive depth/impact planning and bounded recovery: [ADAPTIVE_PLANNING.md](ADAPTIVE_PLANNING.md). The core guard now requires explicit action approvals for protected operations; Crossref tests used a mock response and timeout shim. See [source registry](SOURCE_REGISTRY.md).
+
+## Expanded scientific analysis
+
+CLI operations: `describe`, `pearson`, `inferentialDesign`, `terrainCell`, `topsis`, `sensitivity`, `spectral`, `spatialValidation`, `validationErrors`, `equation`, `datacite`, `powerDaily`, `powerRequest`, `landsatScale`, `methodSearch`, `methodCard`, `effort`, `approvalGate`, `recovery`. Native commands in [Scientific native](SCIENTIFIC_NATIVE.md); [Method index](METHOD_INDEX.md), [Equation library](EQUATION_LIBRARY.md), [Provider adapters](PROVIDER_ADAPTERS.md). CLI wiring is not a native Node acceptance result.
