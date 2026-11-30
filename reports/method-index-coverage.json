@@ -4,10 +4,10 @@
   "entry_count": 101,
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
-    "DISCOVERY_REQUIRED": 70,
-    "NUMERIC_TESTED": 17,
-    "NATIVE_FIXTURE_TESTED": 4,
-    "PARTIAL_COMPOSITION": 8
+    "NATIVE_FIXTURE_TESTED": 9,
+    "DISCOVERY_REQUIRED": 63,
+    "NUMERIC_TESTED": 18,
+    "PARTIAL_COMPOSITION": 9
   },
-  "limitations": "Structural index of plan methods, not full implementation, full formula coverage or source verification."
+  "limitations": "Structural index plus bounded component evidence; original sources, full parameter and formula coverage, actual region and native hosts still need validation."
 }

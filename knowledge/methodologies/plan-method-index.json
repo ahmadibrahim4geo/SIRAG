@@ -117,12 +117,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/vector_native.py intersect",
       "QGIS/ArcGIS/GeoPandas"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Known overlap area and cardinality"
+      "Known overlap area and cardinality",
+      "See reports/vector-native-evidence.json; bounded polygon subset only"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -162,12 +164,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/vector_native.py union",
       "QGIS/ArcGIS/GeoPandas"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Area conservation and no unintended overlaps"
+      "Area conservation and no unintended overlaps",
+      "See reports/vector-native-evidence.json; bounded polygon subset only"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -206,12 +210,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/vector_native.py dissolve",
       "QGIS/ArcGIS/GeoPandas"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Group totals, multipart geometry and attributes"
+      "Group totals, multipart geometry and attributes",
+      "See reports/vector-native-evidence.json; bounded polygon subset only"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -250,12 +256,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/vector_native.py spatial-join",
       "QGIS/ArcGIS/GeoPandas"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Boundary/tie and unmatched records"
+      "Boundary/tie and unmatched records",
+      "See reports/vector-native-evidence.json; bounded polygon subset only"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -337,12 +345,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/vector_native.py erase",
       "QGIS/ArcGIS/GeoPandas"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
-      "Known removed area and boundary behavior"
+      "Known removed area and boundary behavior",
+      "See reports/vector-native-evidence.json; bounded polygon subset only"
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -2501,9 +2511,10 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/equations.mjs basin metrics",
       "Python/QGIS"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
       "Length/area consistency, definition and scale"
@@ -2976,9 +2987,10 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/equations.mjs population-density",
       "Python/GIS"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
+    "implementation_status": "NUMERIC_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
       "Denominator consistency and totals"

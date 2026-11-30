@@ -1,0 +1,3 @@
+# Geographic equation library
+
+The original `knowledge/equations/basic.json` is preserved. `domain-equations.json` adds 25 named numeric-tested equations with Arabic/English labels, formulas, variables, units, assumptions and examples. Call `node scripts/sirag.mjs equation input.json` with `{"id":"population-density","variables":{"population":1000,"area_km2":10}}` for a deterministic calculation: 100 persons/km². Verify original domain definitions, especially basin length, stream ordering, denominator, time and measurement units. Arithmetic tests are not scientific or dimensional certification.
