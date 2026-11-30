@@ -686,7 +686,7 @@
       "Use when the research question explicitly requires: find network reachability under cost limit."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific graph; cutoff; cost units.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -720,6 +720,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-network-solvers",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Network Analyst solvers",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/network-analyst-solver-types.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "OD cost matrix and service area descriptions",
+        "use": "Distinguish least-cost OD solver from service-area geometry.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -733,7 +746,7 @@
       "Use when the research question explicitly requires: compare costs for origin-destination pairs."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific origins, destinations, directed graph.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -765,6 +778,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-network-solvers",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Network Analyst solvers",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/network-analyst-solver-types.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "OD cost matrix and service area descriptions",
+        "use": "Distinguish least-cost OD solver from service-area geometry.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -1095,8 +1121,21 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: locate local association using a specified weights matrix."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "id": "anselin-1995",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "title": "Local Indicators of Spatial Association—LISA",
+        "doi": "10.1111/j.1538-4632.1995.tb00338.x",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1538-4632.1995.tb00338.x",
+        "access": "ABSTRACT_ONLY",
+        "locator": "Publisher abstract and bibliographic metadata",
+        "use": "Local spatial association and contribution to global indicators; exact implementation not certified.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
+    ],
+    "source_review_status": "ABSTRACT_METADATA_REVIEWED_FULL_TEXT_REQUIRED",
     "assumptions": [
       "Confirm method-specific observations; weights; null and correction.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -1130,6 +1169,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "geoda-local-moran",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Local Moran",
+        "url": "https://lanselin.github.io/introbook_vol1/local-moran.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Local Moran permutation inference",
+        "use": "Distinguish descriptive local statistic from significance analysis.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2327,8 +2379,21 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: assign downstream direction using chosen algorithm."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "id": "ocallaghan-mark-1984",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "title": "The extraction of drainage networks from digital elevation data",
+        "doi": "10.1016/S0734-189X(84)80011-0",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0734189X84800110",
+        "access": "ABSTRACT_ONLY",
+        "locator": "Publisher bibliographic page; DOI independently matched in dblp",
+        "use": "Original DEM drainage network literature; no full-text algorithm audit.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
+    ],
+    "source_review_status": "ABSTRACT_METADATA_REVIEWED_FULL_TEXT_REQUIRED",
     "assumptions": [
       "Confirm method-specific conditioned DEM; D8/D-infinity policy.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -2361,6 +2426,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-hydrology",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Hydrologic analysis sample applications",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/hydrologic-analysis-sample-applications.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Flow direction, accumulation, watershed and stream threshold workflow",
+        "use": "Operational method distinctions; no ArcGIS execution.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2373,8 +2451,21 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: accumulate contributing cells along strictly descending d8 paths."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "id": "ocallaghan-mark-1984",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "title": "The extraction of drainage networks from digital elevation data",
+        "doi": "10.1016/S0734-189X(84)80011-0",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0734189X84800110",
+        "access": "ABSTRACT_ONLY",
+        "locator": "Publisher bibliographic page; DOI independently matched in dblp",
+        "use": "Original DEM drainage network literature; no full-text algorithm audit.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
+    ],
+    "source_review_status": "ABSTRACT_METADATA_REVIEWED_FULL_TEXT_REQUIRED",
     "assumptions": [
       "Confirm method-specific DEM; metric grid; units.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -2406,6 +2497,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-hydrology",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Hydrologic analysis sample applications",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/hydrologic-analysis-sample-applications.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Flow direction, accumulation, watershed and stream threshold workflow",
+        "use": "Operational method distinctions; no ArcGIS execution.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2418,8 +2522,21 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: delineate upstream contributing catchment."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "id": "ocallaghan-mark-1984",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "title": "The extraction of drainage networks from digital elevation data",
+        "doi": "10.1016/S0734-189X(84)80011-0",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0734189X84800110",
+        "access": "ABSTRACT_ONLY",
+        "locator": "Publisher bibliographic page; DOI independently matched in dblp",
+        "use": "Original DEM drainage network literature; no full-text algorithm audit.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
+    ],
+    "source_review_status": "ABSTRACT_METADATA_REVIEWED_FULL_TEXT_REQUIRED",
     "assumptions": [
       "Confirm method-specific flow graph; verified outlet/snap; conditioned DEM.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -2453,6 +2570,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-hydrology",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Hydrologic analysis sample applications",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/hydrologic-analysis-sample-applications.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Flow direction, accumulation, watershed and stream threshold workflow",
+        "use": "Operational method distinctions; no ArcGIS execution.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2465,8 +2595,21 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: extract channels from accumulated drainage under explicit threshold."
     ],
-    "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "scientific_sources": [
+      {
+        "id": "ocallaghan-mark-1984",
+        "kind": "SCIENTIFIC_LITERATURE",
+        "title": "The extraction of drainage networks from digital elevation data",
+        "doi": "10.1016/S0734-189X(84)80011-0",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0734189X84800110",
+        "access": "ABSTRACT_ONLY",
+        "locator": "Publisher bibliographic page; DOI independently matched in dblp",
+        "use": "Original DEM drainage network literature; no full-text algorithm audit.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
+    ],
+    "source_review_status": "ABSTRACT_METADATA_REVIEWED_FULL_TEXT_REQUIRED",
     "assumptions": [
       "Confirm method-specific flow accumulation; area threshold.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -2499,6 +2642,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-hydrology",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Hydrologic analysis sample applications",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/hydrologic-analysis-sample-applications.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Flow direction, accumulation, watershed and stream threshold workflow",
+        "use": "Operational method distinctions; no ArcGIS execution.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -3337,7 +3493,7 @@
       "Use when the research question explicitly requires: estimate access under defined travel cost and eligibility."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific network, facilities, demand, cost.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -3369,6 +3525,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "esri-network-solvers",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Network Analyst solvers",
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/network-analyst-solver-types.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "OD cost matrix and service area descriptions",
+        "use": "Distinguish least-cost OD solver from service-area geometry.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -3688,7 +3857,7 @@
       "Use when the research question explicitly requires: compare seasons with appropriate variable aggregation."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific calendar, season definition, missingness.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -3720,6 +3889,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "noaa-seasons",
+        "kind": "OFFICIAL_GUIDANCE",
+        "title": "Meteorological Versus Astronomical Seasons",
+        "url": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Meteorological three-month season definitions",
+        "use": "DJF/MAM/JJA/SON grouping. SIRAG's strict completeness and January-year labeling are explicit local decisions, not attributed to NOAA.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -4096,7 +4278,7 @@
       "Use when the research question explicitly requires: compute explicitly defined patch and class metrics."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific categorical map, adjacency, pixel size, extent.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -4128,6 +4310,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "fragstats-adjacency",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Setting analysis parameters",
+        "url": "https://fragstats.org/index.php/running-via-the-graphical-user-interface/step-5-setting-analysis-parameters?highlight=WyJlIiwicGFuZSJd",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Four- and eight-cell neighbor rule",
+        "use": "Adjacency choice affects patch counts and configuration metrics.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -4141,7 +4336,7 @@
       "Use when the research question explicitly requires: quantify habitat/landscape division under defined class and adjacency."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific classified map, patch definition.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -4173,6 +4368,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "fragstats-adjacency",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Setting analysis parameters",
+        "url": "https://fragstats.org/index.php/running-via-the-graphical-user-interface/step-5-setting-analysis-parameters?highlight=WyJlIiwicGFuZSJd",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Four- and eight-cell neighbor rule",
+        "use": "Adjacency choice affects patch counts and configuration metrics.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -4186,7 +4394,7 @@
       "Use when the research question explicitly requires: assess structural or functional connectivity using declared model."
     ],
     "scientific_sources": [],
-    "source_review_status": "DISCOVERY_REQUIRED",
+    "source_review_status": "OPERATIONAL_REFERENCE_REVIEWED_SCIENTIFIC_SOURCE_REQUIRED",
     "assumptions": [
       "Confirm method-specific habitat, barriers/resistance, species if needed.",
       "Scientific and regional suitability not inferred from tool availability."
@@ -4218,6 +4426,19 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "id": "fragstats-adjacency",
+        "kind": "OPERATIONAL_GUIDANCE",
+        "title": "Setting analysis parameters",
+        "url": "https://fragstats.org/index.php/running-via-the-graphical-user-interface/step-5-setting-analysis-parameters?highlight=WyJlIiwicGFuZSJd",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Four- and eight-cell neighbor rule",
+        "use": "Adjacency choice affects patch counts and configuration metrics.",
+        "review_date": "2026-11-30",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
