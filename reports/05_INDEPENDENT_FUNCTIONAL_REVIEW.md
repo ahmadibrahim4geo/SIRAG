@@ -1,0 +1,3 @@
+# Functional review
+
+Single-agent functional review, not independent human or separate-agent certification. Examined explicit scope guard, unknown CRS behavior, duplicate citation identity, numeric protection, NoData, graph reachability, classification, archive paths, and source/package consistency. Residual defects: full native validation, true Track Changes, multi-format/OCR extraction, reference semantics and publisher correction checks, external code/license/security review, and complete platform acceptance. Python adapters have not been run against the repository files; code exists but remains unaccepted. Do not mark stage PASS based on this review.

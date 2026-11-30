@@ -15,14 +15,10 @@ def build(out):
     if safe("SKILL.md").read_text(encoding="utf-8")!=expected: raise ValueError("Root/standalone divergence")
     modes=re.findall(r"^- \*\*([a-z0-9-]+)\*\* —",source,re.M)
     if len(modes)!=54 or len(set(modes))!=54: raise ValueError("Invalid mode registry")
-    dirs=("skills","docs","core","knowledge","libraries","templates","integrations","scripts","tests","examples","workflows","plugins","assets")
-    allow_ext={".md",".json",".csv",".mjs",".py",".geojson",".svg"}
-    explicit=["SKILL.md","AGENTS.md","README.md","README.ar.md","NOTICE.md","SECURITY.md","CHANGELOG.md","standalone/SKILL.md"]
-    for d in dirs:
-        for p in (ROOT/d).rglob("*"):
-            if p.is_file() and p.suffix.lower() in allow_ext and not any(x.startswith(".") or x=="__pycache__" for x in p.relative_to(ROOT).parts):
-                explicit.append(p.relative_to(ROOT).as_posix())
-    explicit=sorted(set(explicit))
+    explicit=json.loads(safe("plugins/full-bundle-files.json").read_text(encoding="utf-8"))
+    if not isinstance(explicit,list) or len(explicit)!=len(set(explicit)): raise ValueError("Invalid explicit package manifest")
+    for n in explicit:
+        if not isinstance(n,str) or n.startswith("/") or "\\" in n or ".." in n.split("/") or ":" in n or Path(n).suffix.lower() not in {".md",".json",".csv",".mjs",".py",".geojson",".svg"}: raise ValueError("Unsafe manifest entry")
     portable=[("standalone/SKILL.md","SKILL.md"),("NOTICE.md","NOTICE.md")]
     full=[(n,n) for n in explicit]
     targets=[("sirag-standalone-dev.zip","sirag",portable),("sirag-framework-dev.zip","sirag",full)]

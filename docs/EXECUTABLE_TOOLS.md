@@ -1,3 +1,7 @@
 # Executable research helpers
 
 Node 20+, no external npm packages. Run `node scripts/sirag.mjs summary examples/rainfall.json` or `node scripts/sirag.mjs nearest examples/nearest-schools.json`. CLI reads explicitly supplied JSON; stdout is the result. Never treat synthetic coordinates as real schools. `crossref` requires an explicit network-authorized contract and sends only DOI, not a manuscript. Metadata lookup is not claim verification. Official endpoint documentation: https://www.crossref.org/documentation/retrieve-metadata/rest-api/ . Node CLI/live network not tested in this environment. Tests: `node --test tests/*.test.mjs`. Pure functions cover DOI metadata identity, citation matching, screening ledger, bounded explicit text edits, numeric token protection, spherical direct distances, NDVI, raster alignment, map classes, readiness, review severity and AHP approximations. Scientific engine validation remains pending.
+
+## Expanded tools
+
+`core/role-router/router.mjs` maps 29 user modes. `scripts/geoqa.mjs` checks GeoJSON coordinates and builds a synthetic point preview. `scripts/scientific.mjs` contains IDW, Moran I, slope, indices, grid overlay, trend and classification accuracy helpers. Python optional: [GIS](NATIVE_GIS.md), [DOCX](DOCUMENT_REVIEW.md), `python scripts/local_inventory.py <authorized-directory>`, `python scripts/inspect_engines.py`. All native/Python CLI tests remain unconfirmed in this execution. Sample and array checks do not replace real scientific validation.

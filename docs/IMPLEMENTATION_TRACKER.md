@@ -1,17 +1,17 @@
-# Development tracker
+# Implementation tracker — 0.2.0-dev
 
-| Stage | Status | Evidence / remaining work |
-|---|---|---|
-| P0-A | PARTIAL | Baseline, identity, bilingual README, section traceability; item-level mapping and owner license pending |
-| P0-B | PARTIAL | Scope rules, router, portable guidance, pure action guard; behavioral host tests pending |
-| P0-C | PARTIAL | Evidence guidance and access guard; live DOI and document mutation tests pending |
-| P0-D | PARTIAL | Join, weighted overlay, graph fixture, and offline CSV catalog parser tested on a 3-row pinned upstream sample; full file, CRS and GIS engine inspection pending |
-| P0-E | PARTIAL | Cartographic procedures only; no rendered map validation |
-| P1-A | PARTIAL | Pure numeric/fact checks; full reviewer workflow untested |
-| P1-B | NOT_RUN | Research guidance only, full workflow validation pending |
-| P1-C | PARTIAL | Graph/overlay fixtures; native GIS and scientific workflows pending |
-| P1-D | PARTIAL | 113 candidate references; priority metadata and selected excerpts reviewed for six repositories, commits pinned; full license/security and per-skill audit pending |
-| P2-A | NOT_RUN | Reproducibility and production guidance; native tool and output validation pending |
-| P2-B | PARTIAL | Portable source and allowlisted standalone/full archive builder; native host packaging and archive execution not tested, no release |
+| Stage | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P0-A | PARTIAL | Baseline, bilingual identity, architecture, source-line traceability | final branding/license and independent baseline review |
+| P0-B | PARTIAL | Scope rules, 29 mode router, contracts and 54 detailed specialists | actual agent host behavioral validation |
+| P0-C | PARTIAL | citation matching, DOI metadata adapter, evidence ledger, bounded text/DOCX edits | live DOI checks, full document OCR, actual Word rendering/Track Changes/comments |
+| P0-D | PARTIAL | local inventory, catalog adapter, readiness, direct/network/overlay, optional native GeoPackage/GeoTIFF adapter | native engine tests, full inventory format coverage, scientific sample validation |
+| P0-E | PARTIAL | map class checks, palette examples, style reference and synthetic SVG | native GIS layout, actual symbol licenses and visual Arabic output |
+| P1-A | PARTIAL | contradiction, table, numeric, peer review severity, statistical functions | full scientific review and inferential assumption tests |
+| P1-B | PARTIAL | literature, screening, gap, field and publication workflows and templates | end-to-end real study, bibliometrics/field ethics workflows |
+| P1-C | PARTIAL | IDW, Moran I, Horn slope, indices, grid overlay, trend, classification metrics | native advanced GIS, full hydrology/GeoAI/remote sensing models and independent samples |
+| P1-D | PARTIAL | 113 candidate links, six detailed metadata/excerpt checks and nine more owner metadata checks | per-skill review, complete licenses/security, adapters and tests |
+| P2-A | PARTIAL | reproducibility contracts, document and research templates, sample outputs | real reruns, publication-grade deliverables and platform-specific tool generation |
+| P2-B | PARTIAL | seven actual portable ZIPs, full framework builder, CI config | full Python builder run, native host testing, release license and security acceptance |
 
-No stage is fully accepted. Evidence: 9 core component checks plus 3 catalog checks executed in V8. Of 60 acceptance scenarios, 16 have partial component evidence and 44 are NOT_RUN; no full scenario accepted. Next: run Node and Python packaging suites, complete upstream license/security audits, add native GIS and document adapters, execute scientific and host acceptance gates.
+38 component checks PASS; 43/60 scenarios PARTIAL; 17/60 NOT_RUN. No full scenario PASS and no release-ready declaration. See reports/06_TEST_MATRIX_AND_EVIDENCE.md. Remote connector updates confirmed; terminal could not resolve GitHub and no native CI completion status was returned. Continue acceptance on supported local/native environments before marking complete.
