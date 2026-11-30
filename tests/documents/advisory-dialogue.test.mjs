@@ -18,7 +18,7 @@ test("numbering choices and reviewed style provenance",()=>{
  s=choosePagination(s,{basis:"researcher",profile:{continuous_pages:{start:0,cover:"hidden_counted"}}});
  assert.equal(s.pagination_choices[0].profile.continuous_pages.start,0);
  assert.throws(()=>choosePagination(s,{basis:"fallback",profile:{page_sections:{preliminary_format:"arabicAlpha",main_start:1}}}));
- const g={feature:"paragraph-function",guidance:"State result before explaining it",source_id:"T1",locator:"section 3",reviewed:true,access:"FULL_TEXT",kind:"academic-source"};
+ const g={feature:"paragraph-function",guidance:"State result before explaining it",source_id:"T1",locator:"section 3",reviewed:true,use_permitted:true,access:"FULL_TEXT",kind:"academic-source"};
  s=recordStyleGuidance(s,g);assert.equal(s.style_guidance.length,1);
  assert.throws(()=>recordStyleGuidance(s,{...g,access:"ABSTRACT_ONLY"}));
  assert.throws(()=>recordStyleGuidance(s,{...g,kind:"researcher-correction"}));
