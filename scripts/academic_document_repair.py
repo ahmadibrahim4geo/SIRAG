@@ -64,10 +64,28 @@ def inventory(source):
             if level:hints.append("semantic_heading")
             if fs:hints.append("live_fields")
             if hints:rows.append({"index":i,"text":value,"level":level,"hints":hints,"fields":fs,"protected":not plain(p)})
+        findings=[]
+        # Repeated caption labels/numbers are candidates, not certain errors:
+        # chapter numbering and separate approved sequences may legitimately repeat.
+        from collections import defaultdict
+        numbered=defaultdict(list)
+        for row in rows:
+            if "manual_caption_candidate" in row["hints"]:
+                m=re.match(r"^\s*(جدول|شكل|صورة|خريطة|رسم بياني|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix)\s*[\s(]*([\d]+(?:[.\-–][\d]+)*)",row["text"],re.I)
+                if m:
+                    number="".join(str(int(c)) if c.isdecimal() else c for c in m.group(2))
+                    numbered[(m.group(1).casefold(),number)].append(row["index"])
+        for (label,number),indices in numbered.items():
+            if len(indices)>1:findings.append({"code":"POSSIBLE_DUPLICATE_MANUAL_CAPTION","label":label,"number":number,"paragraph_indices":indices})
+        previous=0
+        for row in rows:
+            if row["level"]:
+                if row["level"]>previous+1:findings.append({"code":"HEADING_LEVEL_JUMP","paragraph_index":row["index"],"level":row["level"]})
+                previous=row["level"]
         native=[k for c in codes(root) if (k:=index_kind(c)) is not None]
         secs=[{"index":i,**section_state(s)} for i,s in enumerate(root.xpath(".//w:sectPr",namespaces=NS))]
         footer_fields={n:codes(xml(z,n)) for n in z.namelist() if re.fullmatch(r"word/(header|footer)\d+\.xml",n)}
-        result={"status":"PARTIAL","source_sha256":before,"candidates":rows,"native_indexes":native,
+        result={"status":"PARTIAL","source_sha256":before,"candidates":rows,"findings":findings,"native_indexes":native,
                 "duplicate_native_indexes":sorted({k for k in native if native.count(k)>1}),
                 "sections":secs,"header_footer_fields":footer_fields,
                 "tables":len(root.xpath(".//w:tbl",namespaces=NS)),"drawings":len(root.xpath(".//w:drawing",namespaces=NS)),
