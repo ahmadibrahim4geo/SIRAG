@@ -1,0 +1,18 @@
+{
+  "environment": "V8 isolate, original function and fixture bodies",
+  "results": [
+    {
+      "id": "known-catchment",
+      "status": "PASS"
+    },
+    {
+      "id": "nodata-and-flat",
+      "status": "PASS"
+    },
+    {
+      "id": "outlet-and-units-refusal",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic arrays only; no georeferenced catchment output, DEM conditioning, field validation, rainfall-runoff or flood model."
+}
