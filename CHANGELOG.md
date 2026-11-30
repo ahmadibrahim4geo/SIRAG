@@ -31,3 +31,9 @@ Initial identity, scope, portable guidance and candidate registry.
 - 101 method entries across 20 analysis families, dynamic lexical discovery, structural preflight.
 - Added 25 geographic domain equations, numeric terrain and spectral helpers, TOPSIS, sensitivity and validation.
 - Tested real synthetic NetCDF, raster alignment, Welch, polygon overlay/join and mixed-format metadata readers; added local provider adapters and reviewed official documentation.
+
+### Field, spatial services, climate and hydrology continuation
+
+- Added thirteen optional numeric CLI operations and sixteen tracked fixture cases, rechecked in V8.
+- Updated nineteen method index entries with bounded implementation paths and supplemental source references; 46 entries remain discovery-only.
+- Reconciled draft MethodCard source schema and updated specialist workflows, manifest, README and evidence reports. No full scenario or host acceptance claimed.
