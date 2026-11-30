@@ -1,0 +1,3 @@
+# SIRAG — codex
+
+Distribution: Project-local agent skill. Suggested staging path: `.agents/skills/sirag`. Official reference: https://developers.openai.com/plugins/concepts/skills. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.

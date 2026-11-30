@@ -1,0 +1,21 @@
+name: SIRAG offline validation
+on:
+  push:
+    branches: [main, "develop/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Runtime versions
+        run: node --version && python3 --version
+      - name: Node component tests
+        run: node --test tests/*.test.mjs
+      - name: Python unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build development packages
+        run: python3 scripts/build_skill_bundle.py --out "$RUNNER_TEMP/sirag-dist"

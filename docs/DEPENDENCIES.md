@@ -1,0 +1,3 @@
+# Runtime dependencies and rights
+
+Core guidance: Markdown-compatible agent; optional Node.js 20+ pure-function tools; Python 3.10+ inventory and archive builder; optional lxml for scoped DOCX; optional rasterio/pyogrio for native GIS metadata. No mandatory package download. Check actual installed versions via `python scripts/inspect_engines.py`; do not install on a user's system without permission. Native ArcGIS/QGIS/R/Word depend on their actual environments and licenses. Third-party package versions and transitive dependencies must be pinned per deployed environment, and license/security audit is not complete. No third-party code is vendored; final project license still pending.
