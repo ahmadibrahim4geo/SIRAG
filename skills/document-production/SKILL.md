@@ -38,3 +38,6 @@ For a full research paper, thesis, report, proposal or chapter, or authorized st
 
 ## Repair existing academic documents
 For authorized numbering/index repair, route to [existing document repair plan](../../docs/SIRAG_EXISTING_DOCUMENT_NUMBERING_REPAIR_PLAN.md), not new-document assembly. Use read-only inventory, source-hash-bound reviewed operations, preserved copy, native refresh and final independent evidence. Retain citations, equations, original assets and all nonauthorized content. Report-only remains read-only.
+
+## Selective advisory output
+Use the interactive advisory workflow and current source hash to apply only selected approved issues. For corrected paragraphs only, use scripts/advisory_paragraphs.py (DOCX/HTML/JSON) or equivalent supported host; color changed words alone, no unchanged paragraphs, and distinguish from actual Track Changes. Use native repair and validation after authorized layout changes.
