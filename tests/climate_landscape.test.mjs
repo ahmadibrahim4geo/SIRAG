@@ -1,0 +1,8 @@
+import test from "node:test";
+import {dailyClimate,categoricalChange,landscapePatches} from "../scripts/climate_landscape.mjs";
+function assert(x){if(!x)throw Error("assertion failed")}
+function rejects(f){try{f();return false}catch{return true}}
+test("leap-month-and-missing",()=>{const rows=Array.from({length:29},(_,i)=>({date:`2020-02-${String(i+1).padStart(2,"0")}`,value:2}));const opt={aggregation:"sum",unit:"mm",start:"2020-02-01",end:"2020-02-29"};assert(dailyClimate(rows,opt).groups[0].value===58);assert(dailyClimate(rows.slice(1),opt).groups[0].value===null);assert(rejects(()=>dailyClimate([...rows,rows[0]],opt)))});
+test("season-year-label",()=>{const start="2019-12-01",end="2020-02-29",rows=Array.from({length:91},(_,i)=>({date:new Date(Date.parse(start)+i*86400000).toISOString().slice(0,10),value:10}));const x=dailyClimate(rows,{aggregation:"mean",unit:"C",start,end,period:"season",threshold:9});assert(x.groups.length===1&&x.groups[0].period==="2020-DJF"&&x.groups[0].value===10&&x.groups[0].days_above_threshold===91);assert(dailyClimate(rows.slice(0,31),{aggregation:"mean",unit:"C",start,end:"2019-12-31",period:"season"}).groups[0].value===null)});
+test("class-transitions",()=>{const x=categoricalChange([[1,1],[2,null]],[[1,2],[1,2]],{alignedConfirmed:true,cellAreaM2:100});assert(x.compared_cells===3&&x.changed_cells===2&&x.excluded_nodata===1&&x.transitions.length===3)});
+test("patch-adjacency",()=>{const grid=[[1,null],[null,1]],x=landscapePatches(grid,{alignedMetricGridConfirmed:true,cellAreaM2:25}),y=landscapePatches(grid,{alignedMetricGridConfirmed:true,cellAreaM2:25,connectivity:8});assert(x.classes[0].patch_count===2&&y.classes[0].patch_count===1&&y.classes[0].area_m2===50)});
