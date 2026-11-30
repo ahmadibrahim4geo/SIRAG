@@ -31,3 +31,13 @@ All 178 explicit source URLs are represented; 65 previously omitted URLs added. 
 - §13: 25 domain equations plus descriptive correlation and guarded Welch inference, numeric known-answer checks.
 - §4/9: DataCite and POWER response parsers, scoped request planning, Landsat scaling; eight plan source records with official documentation evidence. Direct live Crossref JSON was inaccessible via the web tool, not certified.
 - Seven new Python tests (NetCDF/raster/Welch, vector and inventory) passed against actual synthetic files; earlier seven local tests reran successfully. Forty-five new V8 fixture cases (9 analysis, 29 equations, 4 provider, 3 method search) passed; actual index lookup also checked. No complete end-to-end scenario or licensed/native host certification promoted.
+
+## Field, spatial services, climate and hydrology continuation
+
+- 13 additional CLI operations: sample size, proportionate stratum allocation, codebook preflight, Cronbach alpha, directed OD costs, weak components, quadrat counts, descriptive local Moran, service coverage, complete Gregorian climate aggregation, categorical transitions, landscape patches and strict-downhill D8 catchments/stream masks.
+- All 16 new tracked JS fixture bodies rechecked in V8. No native Node runner or actual regional dataset execution claimed.
+- Method index: 101 entries, status counts {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":46,"NUMERIC_TESTED":29,"PARTIAL_COMPOSITION":15}. Discovery-only count decreased from 63 to 46; partial and numeric entries are not equivalent to complete scientific methods.
+- Nine supplemental method source records, three primary article metadata/abstract records and six official/operational references, kept separately from the 178 original-plan URLs. MethodCard draft schema reconciled with structured evidence and legacy fields. Full-text review remains required.
+- Full package manifest now contains 284 entries; actual full archive regeneration and host acceptance remain open.
+
+See `docs/FIELD_SPATIAL_CLIMATE.md`, `reports/field-spatial-climate-recheck.json`, `reports/method-index-coverage.json` and the individual test evidence. No full end-to-end acceptance scenario is promoted.
