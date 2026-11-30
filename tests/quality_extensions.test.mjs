@@ -12,3 +12,13 @@ test("authenticity-no-attribution",()=>{const s="This deliberately repeated sent
 test("unknown-method",()=>{const x=methodDiscovery("New spatial method",[],{networkAllowed:false});assert(x.status==="DISCOVERY_REQUIRED"&&!x.network_performed&&x.next.includes("BLOCKED")&&x.search_plan.length===2)});
 
 test("multilingual-author-profile",()=>{const p=profileWriting(["La pluie varie. La mesure reste précise.","Les données sont synthétiques."],{approved:true,local_only:true},{language:"fr-FR",scope:"fixture"});assert(p.language==="fr-FR"&&p.sample_count===2&&p.observed_patterns.sentence_count===3);const c=profileWriting(["降水量变化。数据为示例。"],{approved:true,local_only:true},{language:"zh-Hans",scope:"fixture"});assert(c.observed_patterns.sentence_count===2&&c.observed_patterns.mean_sentence_words>0);assert(reject(()=>profileWriting(["sample"],{approved:true,local_only:true},{language:"invalid language",scope:"fixture"})))})
+
+test("academic style profile uses inspected sources and consented abstract correction rules",async()=>{
+ const {academicStyleProfile}=await import("../scripts/quality_extensions.mjs");
+ const sample={source_id:"T1",locator:"chapter 2 paragraph 4",text:"توضح النتائج تباينًا مكانيًا. ويُفسر هذا التباين في ضوء العوامل المحلية.",genre:"geography thesis",kind:"thesis",access:"FULL_TEXT",reviewed:true,use_permitted:true,observations:[{feature:"paragraph-function",guidance:"Separate reporting from interpretation."}]};
+ const config={samples:[sample],language:"ar",scope:"results writing",consent:{approved:true,local_only:true},corrections:[{id:"L1",feature:"grammar",guidance:"Review prepositional agreement.",accepted:true,consent:true}]};
+ const p=academicStyleProfile(config);assert.equal(p.provenance[0].source_id,"T1");assert.equal(p.model_training,false);assert.ok(!JSON.stringify(p).includes(sample.text));
+ assert.throws(()=>academicStyleProfile({...config,samples:[{...sample,access:"ABSTRACT_ONLY"}]}));
+ assert.throws(()=>academicStyleProfile({...config,corrections:[{...config.corrections[0],consent:false}]}));
+ assert.throws(()=>academicStyleProfile({...config,samples:[{...sample,observations:[{feature:"paragraph-function",guidance:sample.text}]}]}));
+});
