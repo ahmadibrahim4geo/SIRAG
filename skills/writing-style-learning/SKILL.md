@@ -31,3 +31,6 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 
 ## Multilingual operation
 Respect independent research, source, search, review and output languages. See [multilingual policy](../../docs/MULTILINGUAL_RESEARCH.md). Do not force translation, discard non-English evidence or assume language-specific tool support. Preserve original references and verify terminology with relevant native-language sources.
+
+## Learning from academic literature
+Use `academicStyleProfile` in scripts/quality_extensions.mjs for inspected permitted theses, articles, manuals and consented researcher samples/correction rules. Record source locator and abstract rhetorical features, not copied passages; check genre and language, preserve researcher voice and scientific facts. Do not equate style with factual support or claim model training. Use session style_guidance events for reviewed abstract guidance.
