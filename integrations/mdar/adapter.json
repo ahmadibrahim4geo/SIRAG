@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-7",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/MDAR",
+  "purpose": "Coordinate transformation",
+  "skill": "skills/geospatial-data-inspection/SKILL.md",
+  "scientific_gate": "Require known source/target CRS, axis order and transform accuracy.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
+import {findCandidates} from "../../integrations/repository-discovery/resolve.mjs";import {integrationPreflight} from "../../integrations/compatibility-checks/preflight.mjs";
+test("candidate lookup does not grant execution",()=>{const r=JSON.parse(readFileSync(new URL("../../integrations/registry.json",import.meta.url)));const result=findCandidates(r,"MIRSAD");assert.equal(result.length,1);assert.equal(result[0].automatic_execution,false);assert.equal(integrationPreflight(r.find(x=>x.id===result[0].id),{url:result[0].url,commit:"a".repeat(40)}).status,"BLOCKED")});

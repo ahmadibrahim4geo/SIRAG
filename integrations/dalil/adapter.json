@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-8",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/DALIL",
+  "purpose": "Authorized service feature data",
+  "skill": "skills/data-source-discovery/SKILL.md",
+  "scientific_gate": "Check terms, consent, deduplication and coverage; no unapproved scraping.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

@@ -1,0 +1,2 @@
+# Symbol library resolver
+[GIS Style Collection](../../integrations/gis-style-collection/README.md), [FGDC candidates](../../integrations/gis-style-collection/fgdc-candidates.json), [crosswalk template](../../templates/symbol-crosswalk.csv). Use `symbolCrosswalk` in [quality helpers](../../scripts/quality_extensions.mjs) to match code, theme, scale, geometry, rights and native format. No proprietary assets vendored; unmatched and ambiguous codes remain explicit.

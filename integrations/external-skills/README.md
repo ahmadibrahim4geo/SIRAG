@@ -1,0 +1,2 @@
+# External skill candidates
+Canonical records: [registry](../registry.json), plan sections 19–20. Query via [repository discovery](../repository-discovery/resolve.mjs); use [compatibility gate](../compatibility-checks/preflight.mjs) before any reuse. No clone, install, copy or execution unless rights, commit, dependencies, security, user approval and local test are established. Reference-only is not an installed integration.

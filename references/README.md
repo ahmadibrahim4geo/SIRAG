@@ -1,0 +1,2 @@
+# Scientific references
+Use the [source record schema](../core/contracts/source-record.schema.json), [claim-evidence schema](../core/evidence-contracts/claim-evidence.schema.json), [method sources](../knowledge/methodologies/field-spatial-climate-sources.json) and [reference workflow](../docs/REFERENCE_WORKFLOWS.md). Store project-specific references outside this repository. Preserve original language and DOI; distinguish metadata, abstract, full text, correction/retraction and actual support. No bibliography automatically considered verified.

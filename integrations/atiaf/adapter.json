@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-6",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/ATIAF",
+  "purpose": "Spectral indices and surface temperature",
+  "skill": "skills/remote-sensing-analysis/SKILL.md",
+  "scientific_gate": "Verify product-specific bands, masks and scaling.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

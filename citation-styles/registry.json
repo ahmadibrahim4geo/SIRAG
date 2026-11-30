@@ -1,0 +1,32 @@
+[
+  {
+    "id": "apa-7",
+    "url": "https://apastyle.apa.org/",
+    "rendering": "NOT_RUN",
+    "require_user_or_journal_guideline": true
+  },
+  {
+    "id": "chicago",
+    "url": "https://www.chicagomanualofstyle.org/",
+    "rendering": "NOT_RUN",
+    "require_user_or_journal_guideline": true
+  },
+  {
+    "id": "ieee",
+    "url": "https://journals.ieeeauthorcenter.ieee.org/",
+    "rendering": "NOT_RUN",
+    "require_user_or_journal_guideline": true
+  },
+  {
+    "id": "vancouver",
+    "url": "https://www.icmje.org/",
+    "rendering": "NOT_RUN",
+    "require_user_or_journal_guideline": true
+  },
+  {
+    "id": "csl",
+    "url": "https://citationstyles.org/",
+    "rendering": "NOT_RUN",
+    "require_user_or_journal_guideline": true
+  }
+]

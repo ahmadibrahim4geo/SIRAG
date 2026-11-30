@@ -1,0 +1,2 @@
+# Data source entry point
+[Canonical local starter registry](../libraries/data-source-registry/starter.json), [source registry guide](../docs/SOURCE_REGISTRY.md), [external data catalog](../integrations/gis-data-repositories/README.md). Do not mirror all upstream data. Verify producer, coverage, temporal resolution, CRS, units, effective accuracy, version, rights, sample and policy. No network when LOCAL_ONLY or denied.

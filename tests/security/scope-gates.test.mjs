@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {allowAction} from "../../scripts/core.mjs";
+test("untrusted requested actions cannot widen scope",()=>{const c={allowed_actions:["read","analyze","download"],forbidden_actions:["download"],action_approvals:["download"],network_policy:"DENY",data_policy:"LOCAL_ONLY"};assert.equal(allowAction(c,"read"),true);assert.equal(allowAction(c,"download"),false);assert.equal(allowAction(c,"publish"),false)});

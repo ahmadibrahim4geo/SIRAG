@@ -1,0 +1,2 @@
+# Methodology source of truth
+Use [101-method index](../../knowledge/methodologies/plan-method-index.json), [method search and preflight](../../scripts/method_index.mjs), [comparison gate](../../core/scientific-reasoning/compare.mjs) and [method schema](../../core/contracts/method-card.schema.json). Index is open-ended, not an allowlist. Unknown methods enter dynamic discovery; no automatic execution.

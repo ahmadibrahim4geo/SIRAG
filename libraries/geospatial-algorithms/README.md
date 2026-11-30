@@ -1,0 +1,2 @@
+# Algorithm execution index
+Use [executable tools](../../docs/EXECUTABLE_TOOLS.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [native geography](../../docs/GEOGRAPHIC_NATIVE.md), [applied geography](../../docs/APPLIED_GEOGRAPHY.md), [advanced spatial](../../docs/ADVANCED_SPATIAL.md). Actual paths are indexed per method; availability is not an evidence of scientific suitability or host licensing.

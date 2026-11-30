@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {checkMethodCard} from "../../scripts/method_index.mjs";
+test("catalog is not scientific acceptance",()=>{const r=JSON.parse(readFileSync(new URL("../../knowledge/methodologies/plan-method-index.json",import.meta.url)));assert.equal(r.length,101);for(const m of r)assert.equal(checkMethodCard(m).auto_execute,false)});

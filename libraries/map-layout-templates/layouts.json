@@ -1,0 +1,59 @@
+[
+  {
+    "id": "thematic-a4-landscape",
+    "theme": "thematic map",
+    "page_mm": [
+      297,
+      210
+    ],
+    "elements": [
+      "title",
+      "map",
+      "legend",
+      "source",
+      "CRS",
+      "scale"
+    ],
+    "optional": [
+      "inset",
+      "north arrow",
+      "grid"
+    ],
+    "language": [
+      "ar",
+      "en"
+    ],
+    "min_dpi": 300,
+    "status": "DRAFT_SPEC_NOT_RENDERED"
+  },
+  {
+    "id": "comparative-series",
+    "theme": "time comparison",
+    "page_mm": [
+      297,
+      210
+    ],
+    "elements": [
+      "shared extent",
+      "common CRS",
+      "common class breaks",
+      "common legend",
+      "period labels",
+      "sources"
+    ],
+    "status": "DRAFT_SPEC_NOT_RENDERED"
+  },
+  {
+    "id": "profile",
+    "theme": "terrain cross section",
+    "elements": [
+      "distance axis",
+      "elevation axis",
+      "vertical units",
+      "exaggeration",
+      "source",
+      "datum"
+    ],
+    "status": "DRAFT_SPEC_NOT_RENDERED"
+  }
+]

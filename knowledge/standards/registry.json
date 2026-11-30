@@ -1,0 +1,66 @@
+[
+  {
+    "id": "COPE",
+    "url": "https://publicationethics.org/",
+    "purpose": "Publication ethics and disclosure",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "PRISMA",
+    "url": "https://www.prisma-statement.org/",
+    "purpose": "Systematic reviews when applicable",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "EQUATOR",
+    "url": "https://www.equator-network.org/",
+    "purpose": "Reporting guidance by design",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "FAIR",
+    "url": "https://www.go-fair.org/fair-principles/",
+    "purpose": "Research data stewardship",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "OGC",
+    "url": "https://www.ogc.org/standards/",
+    "purpose": "Geospatial interoperability",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "ISO-19115",
+    "url": "https://www.iso.org/",
+    "purpose": "Metadata; resolve specific part and edition",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "ISO-19157",
+    "url": "https://www.iso.org/",
+    "purpose": "Data quality; resolve specific part and edition",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  },
+  {
+    "id": "FGDC",
+    "url": "https://ngmdb.usgs.gov/fgdc_gds/",
+    "purpose": "Geologic symbol conventions",
+    "source": "master plan §21",
+    "edition_verified": false,
+    "compliance": "NOT_RUN"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-9",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/GeologicalCrossSectionToolbox",
+  "purpose": "Geological cross-sections",
+  "skill": "skills/scientific-visualization/SKILL.md",
+  "scientific_gate": "Require geology, elevations and vertical exaggeration; label interpretation.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

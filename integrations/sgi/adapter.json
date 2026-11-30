@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-4",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/SGI",
+  "purpose": "Scientific illustrations/geomorphology",
+  "skill": "skills/scientific-visualization/SKILL.md",
+  "scientific_gate": "No invented terrain; review geometry and labels.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

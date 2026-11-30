@@ -1,0 +1,44 @@
+[
+  {
+    "id": "geometry",
+    "checks": "validity, CRS, area/count accounting",
+    "domain": "vector",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "raster",
+    "checks": "grid alignment, NoData, resampling, analytic fixture",
+    "domain": "raster",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "spatial-cv",
+    "checks": "held-out spatial blocks, leakage, error metrics",
+    "domain": "prediction",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "network",
+    "checks": "direction, tie, unreachable, known distance",
+    "domain": "network",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "cartography",
+    "checks": "normalization, legend, visual, print, accessibility",
+    "domain": "map",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "document",
+    "checks": "scope, original hash, OOXML structure, actual host rendering",
+    "domain": "document",
+    "status": "REVIEW_REQUIRED"
+  },
+  {
+    "id": "evidence",
+    "checks": "identity, locator, access and semantic claim support",
+    "domain": "scientific source",
+    "status": "REVIEW_REQUIRED"
+  }
+]

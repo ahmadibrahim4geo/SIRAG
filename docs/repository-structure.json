@@ -1,0 +1,562 @@
+[
+  {
+    "path": "SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "AGENTS.md",
+    "kind": "file"
+  },
+  {
+    "path": "README.md",
+    "kind": "file"
+  },
+  {
+    "path": "README.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "LICENSE",
+    "kind": "file"
+  },
+  {
+    "path": "NOTICE.md",
+    "kind": "file"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "kind": "file"
+  },
+  {
+    "path": "SECURITY.md",
+    "kind": "file"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "kind": "file"
+  },
+  {
+    "path": ".gitignore",
+    "kind": "file"
+  },
+  {
+    "path": "docs",
+    "kind": "directory"
+  },
+  {
+    "path": "docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/REQUIREMENTS_TRACEABILITY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/IMPLEMENTATION_TRACKER.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/HOW_TO_USE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/HOW_TO_USE.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/CAPABILITY_MATRIX.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/adr",
+    "kind": "directory"
+  },
+  {
+    "path": "assets/brand",
+    "kind": "directory"
+  },
+  {
+    "path": "core",
+    "kind": "directory"
+  },
+  {
+    "path": "core/scope-contracts",
+    "kind": "directory"
+  },
+  {
+    "path": "core/role-router",
+    "kind": "directory"
+  },
+  {
+    "path": "core/capability-discovery",
+    "kind": "directory"
+  },
+  {
+    "path": "core/scientific-reasoning",
+    "kind": "directory"
+  },
+  {
+    "path": "core/evidence-contracts",
+    "kind": "directory"
+  },
+  {
+    "path": "core/quality-gates",
+    "kind": "directory"
+  },
+  {
+    "path": "skills",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-planning",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-feasibility",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/literature-review",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/systematic-review",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-gap-detection",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/bibliometrics",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/source-verification",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/claim-evidence-verification",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-document-intelligence",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-writing",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/arabic-geographic-academic-writing",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/writing-style-learning",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/arabic-proofreading",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/english-proofreading",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/academic-translation",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/academic-writing-authenticity",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-review",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/contradiction-detection",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/thesis-consistency",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/peer-review",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-defense",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/reviewer-response",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/field-research",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/statistical-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/equation-validation",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/data-source-discovery",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/local-geospatial-data-discovery",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/geospatial-data-inspection",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-data-quality",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/data-preparation",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/spatial-methodology-discovery",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/geographic-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/spatial-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/spatial-statistics",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/network-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/terrain-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/hydrological-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/multicriteria-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/remote-sensing-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/geospatial-engine-selection",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/map-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/table-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/chart-analysis",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-cartography",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/cartographic-color-science",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/cartographic-symbolization",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-map-production",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/geospatial-analysis-review",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/cartographic-quality-assurance",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/scientific-visualization",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-tool-generation",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/research-reproducibility",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/publication-ethics",
+    "kind": "directory"
+  },
+  {
+    "path": "skills/document-production",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/methodologies",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/equations",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/terminology",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/standards",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/disciplinary-guides",
+    "kind": "directory"
+  },
+  {
+    "path": "references",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/data-source-registry",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/analysis-methodologies",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/scientific-equations",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/geospatial-algorithms",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/cartographic-color-palettes",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/cartographic-symbols",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/map-layout-templates",
+    "kind": "directory"
+  },
+  {
+    "path": "libraries/scientific-validation-methods",
+    "kind": "directory"
+  },
+  {
+    "path": "data-sources",
+    "kind": "directory"
+  },
+  {
+    "path": "citation-styles",
+    "kind": "directory"
+  },
+  {
+    "path": "templates",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/registry.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/repository-discovery",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/compatibility-checks",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/gis-data-repositories",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/gis-development-skills",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/gis-style-collection",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/sgi",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/mirsad",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/atiaf",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/mdar",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/dalil",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/ofoq",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/geological-cross-section",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/flow-arrow",
+    "kind": "directory"
+  },
+  {
+    "path": "integrations/external-skills",
+    "kind": "directory"
+  },
+  {
+    "path": "scripts",
+    "kind": "directory"
+  },
+  {
+    "path": "workflows",
+    "kind": "directory"
+  },
+  {
+    "path": "tests",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/unit",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/integration",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/scientific",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/documents",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/cartography",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/security",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/packaging",
+    "kind": "directory"
+  },
+  {
+    "path": "tests/fixtures",
+    "kind": "directory"
+  },
+  {
+    "path": "examples",
+    "kind": "directory"
+  },
+  {
+    "path": "reports",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/portable",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/codex",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/chatgpt",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/claude-code",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/claude-ai",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/antigravity",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/cursor",
+    "kind": "directory"
+  },
+  {
+    "path": "standalone/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "dist",
+    "kind": "directory"
+  }
+]

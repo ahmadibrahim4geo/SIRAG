@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync,statSync} from "node:fs";import {fileURLToPath} from "node:url";import {join} from "node:path";
+const root=fileURLToPath(new URL("../../",import.meta.url));
+test("master plan structure exists except explicit owner/build gates",()=>{const rows=JSON.parse(readFileSync(join(root,"docs/repository-structure.json")));const exceptions=JSON.parse(readFileSync(join(root,"tests/fixtures/structure-exceptions.json")));for(const r of rows){if(Object.hasOwn(exceptions,r.path))continue;const s=statSync(join(root,r.path));assert.equal(r.kind==="directory"?s.isDirectory():s.isFile(),true,r.path)}});

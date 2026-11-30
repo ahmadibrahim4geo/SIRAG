@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-10",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/Create-FlowArrow-Tool",
+  "purpose": "Flow cartography",
+  "skill": "skills/scientific-map-production/SKILL.md",
+  "scientific_gate": "Check magnitude, direction, units and aggregation.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

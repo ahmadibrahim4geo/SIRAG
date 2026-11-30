@@ -1,0 +1,2 @@
+import {readdirSync} from "node:fs";import {join} from "node:path";import {spawnSync} from "node:child_process";
+const paths=[];function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())walk(p);else if(e.isFile()&&e.name.endsWith(".test.mjs"))paths.push(p)}}walk("tests");if(!paths.length)throw Error("No tests");const r=spawnSync(process.execPath,["--test",...paths.sort()],{stdio:"inherit"});process.exitCode=r.status??1;

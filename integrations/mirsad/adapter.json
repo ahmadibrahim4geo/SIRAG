@@ -1,0 +1,11 @@
+{
+  "registry_id": "candidate-5",
+  "canonical_url": "https://github.com/ahmadibrahim4geo/MIRSAD",
+  "purpose": "Climate and station series",
+  "skill": "skills/statistical-analysis/SKILL.md",
+  "scientific_gate": "Review calendars, units, station/model distinction and formula versions.",
+  "status": "REFERENCE_ONLY",
+  "pin": null,
+  "automatic_execution": false,
+  "fallback": "Use independently validated local methods or report BLOCKED"
+}

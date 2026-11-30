@@ -1,0 +1,10 @@
+{
+  "registry_id": null,
+  "canonical_url": null,
+  "purpose": "Terrain panorama, viewpoint and visibility",
+  "skill": "skills/terrain-analysis/SKILL.md",
+  "scientific_gate": "Verify DEM, datum, observer height, field of view and curvature policy",
+  "status": "DISCOVERY_REQUIRED",
+  "automatic_execution": false,
+  "fallback": "Use local sampled horizon with explicit limitations; no unverified URL."
+}
