@@ -1,0 +1,22 @@
+{
+  "environment": "V8 isolate; exact original function and test bodies",
+  "results": [
+    {
+      "id": "finite-population",
+      "status": "PASS"
+    },
+    {
+      "id": "stratified-allocation",
+      "status": "PASS"
+    },
+    {
+      "id": "codebook",
+      "status": "PASS"
+    },
+    {
+      "id": "alpha",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic examples only. No actual participant data, sampling, ethics approval or fieldwork."
+}
