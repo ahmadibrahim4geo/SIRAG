@@ -23,3 +23,7 @@ Novel method requires scientific sources, not just software documentation.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Additional validated component path
+Use `method` to structure discovery when the method is absent. It plans scientific and software searches separately; no live search or verified scientific method is implied. Respect local-only and network policies.
+See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.

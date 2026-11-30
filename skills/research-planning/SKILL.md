@@ -24,3 +24,7 @@ A request for one research question does not trigger a full proposal.
 
 ## Resources
 Detailed governing requirements: [master plan §3](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Additional validated component path
+For an explicitly requested full local descriptive project, `research_project.py` creates the plan §23 folder structure, computes actual numeric results and checksums outputs. For a small task do not create this structure.
+See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.

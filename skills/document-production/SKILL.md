@@ -28,3 +28,7 @@ Detailed governing requirements: [master plan §23](../../docs/SIRAG_MASTER_DEVE
 ## Tested local implementation path
 For eligible single-run replacements, `scripts/word_revisions.py` creates real `w:ins`/`w:del` markup on a new DOCX. Structural tests passed; native Word accept/reject and complex document support remain untested.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
+
+## Additional validated component path
+Use `review_modes.py` for classic comment, highlight, red, red-underline or clean scoped changes. Use `word_revisions.py` for tracked markup. Local fixtures passed; Word application acceptance remains untested.
+See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.

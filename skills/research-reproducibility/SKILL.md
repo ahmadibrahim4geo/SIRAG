@@ -23,3 +23,7 @@ Manifest cannot substitute for actual results.
 
 ## Resources
 Detailed governing requirements: [master plan §17](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Additional validated component path
+Use `research_project.py` for the bounded descriptive workflow and checksum manifest; `output` suggests unused versioned paths but filesystem writers must enforce exclusive creation. No scientific acceptance inferred from manifest existence.
+See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.

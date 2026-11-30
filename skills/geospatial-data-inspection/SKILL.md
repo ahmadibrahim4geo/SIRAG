@@ -23,3 +23,7 @@ No CRS assignment from coordinate numeric range alone.
 
 ## Resources
 Detailed governing requirements: [master plan §10](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Additional validated component path
+For DD/DMS and column-order preflight, use `node scripts/sirag.mjs coordinates authorized.json`. Specify longitude/latitude columns and verified EPSG:4326, explicitly confirm axis order before returning points. Never auto-swap or infer CRS from range.
+See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
