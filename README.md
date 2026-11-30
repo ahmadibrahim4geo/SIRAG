@@ -72,3 +72,7 @@ The [master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) remains the normat
 ## Scientific analysis resources
 
 Explore the [101-method discovery index](docs/METHOD_INDEX.md), [25 domain equations](docs/EQUATION_LIBRARY.md), [native scientific tools](docs/SCIENTIFIC_NATIVE.md), [analysis extensions](docs/ANALYSIS_EXTENSIONS.md) and [provider adapters](docs/PROVIDER_ADAPTERS.md). The method index records actual implementation status; catalog coverage does not mean every algorithm is implemented or scientifically validated.
+
+## Extended scientific workflows
+
+The [field research, spatial services, climate and hydrology guide](docs/FIELD_SPATIAL_CLIMATE.md) covers sample planning, survey consistency, directed OD networks, spatial counts, descriptive local Moran, threshold service coverage, complete daily climate aggregation, categorical change, landscape patch metrics, and strict downhill D8 catchments. See the [method index](docs/METHOD_INDEX.md) and [component evidence](reports/field-spatial-climate-recheck.json) for limits. These tools are bounded numeric components, not certified regional analyses.
