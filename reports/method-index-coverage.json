@@ -4,11 +4,11 @@
   "entry_count": 101,
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
-    "NATIVE_FIXTURE_TESTED": 9,
+    "NATIVE_FIXTURE_TESTED": 14,
     "DISCOVERY_REQUIRED": 31,
     "NUMERIC_TESTED": 32,
-    "PARTIAL_COMPOSITION": 27
+    "PARTIAL_COMPOSITION": 22
   },
-  "limitations": "Structural method index and bounded fixture results; many methods remain discovery-only or partial. No real-data, full-text, native host or scientific acceptance inferred. New geographic adapters are PARTIAL_COMPOSITION until CI confirmation.",
-  "latest_evidence": "reports/confirmed-native-ci.json"
+  "limitations": "Bounded fixtures and discovery cards only. Native geography fixture execution confirmed; primary full-text and independent real-data validation remain open.",
+  "latest_evidence": "reports/confirmed-geographic-ci.json"
 }

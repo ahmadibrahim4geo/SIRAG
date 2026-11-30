@@ -484,8 +484,8 @@
       "pyproj.Geod",
       "scripts/geographic_native.py#geodesic"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Antimeridian, polar and benchmark pairs"
     ],
@@ -496,7 +496,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://pyproj4.github.io/pyproj/stable/api/geod.html"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://pyproj4.github.io/pyproj/stable/api/geod.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "nearest-neighbor",
@@ -830,8 +837,8 @@
       "NetworkX",
       "scripts/geographic_native.py#centrality"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Known star/path graph, directed interpretation"
     ],
@@ -842,7 +849,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://networkx.org/documentation/stable/reference/algorithms/centrality.html"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/centrality.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "connectivity",
@@ -922,7 +936,7 @@
       "scripts/geographic_native.py#kernel_density"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Edge correction and integrated intensity"
     ],
@@ -933,7 +947,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://pro.arcgis.com/en/pro-app/3.3/tool-reference/spatial-analyst/how-kernel-density-works.htm"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://pro.arcgis.com/en/pro-app/3.3/tool-reference/spatial-analyst/how-kernel-density-works.htm",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "point-density",
@@ -1583,7 +1604,7 @@
       "scripts/geographic_native.py#rbf"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Overshoot and holdout error"
     ],
@@ -1594,7 +1615,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "rbf",
@@ -1629,8 +1657,8 @@
       "SciPy RBFInterpolator",
       "scripts/geographic_native.py#rbf"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Held-out error, numerical conditioning"
     ],
@@ -1641,7 +1669,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "cross-validation",
@@ -2088,7 +2123,7 @@
       "scripts/geographic_native.py#curvature"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Analytic surface and resolution sensitivity"
     ],
@@ -2283,8 +2318,8 @@
       "QGIS/GDAL/OFOQ",
       "scripts/geographic_native.py#profile"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Known transect and interpolation; vertical exaggeration"
     ],
@@ -3356,8 +3391,8 @@
       "Tobler/GIS",
       "scripts/geographic_native.py#areal_interpolation"
     ],
-    "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Mass conservation and independent data"
     ],
@@ -3368,7 +3403,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://gistbok-ltb.ucgis.org/current/concept/AM-02-040"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://gistbok-ltb.ucgis.org/current/concept/AM-02-040",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "service-indicators",
@@ -4145,7 +4187,7 @@
       "scripts/geographic_native.py#landsat_temperature"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Units, calibration and independent measurements"
     ],
@@ -4156,7 +4198,14 @@
       "input/output provenance",
       "actual requested results and validation evidence"
     ],
-    "operational_reference": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature"
+    "operational_sources": [
+      {
+        "title": "Operational method documentation",
+        "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature",
+        "access": "DOCUMENTATION_EXCERPT",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "viewshed",
@@ -4233,7 +4282,7 @@
       "scripts/geographic_native.py#sampled_los"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; execution pending new CI evidence. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
     "validation": [
       "Known ridge/occlusion; curvature/refraction policy"
     ],

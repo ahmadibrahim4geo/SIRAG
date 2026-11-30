@@ -32,3 +32,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 ## Expanded executable and methodology path
 Use `topsis` for explicitly directed vector-normalized alternatives and `sensitivity` for declared weight scenarios. No universal thresholds or probabilistic uncertainty inferred.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+## Additional native workflow routing
+Use [fuzzy overlay](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) only with justified membership functions and explicit operator/gamma; do not infer weights or membership calibration.

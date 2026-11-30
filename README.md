@@ -82,3 +82,5 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 [School accessibility project](docs/SCHOOL_ACCESSIBILITY_PROJECT.md): local GeoPackage, routes, CSV, SVG and reproducibility manifest. Development archives are produced by the CI workflow, not certified host installations.
 
 [Advanced native geography](docs/GEOGRAPHIC_NATIVE.md): ellipsoidal distance, centrality, quartic KDE, RBF, curvature, terrain profile, sampled LOS, areal weighting, and Landsat ST scaling. [Verified development CI](reports/confirmed-native-ci.json) records 137 Node and 24 native Python passes for the preceding commit.
+
+[PDF corpus coverage](docs/PDF_CORPUS.md): bounded local multi-document inventory and optional authorized local OCR; [native geography CI](reports/confirmed-geographic-ci.json) confirms 32 native tests for the preceding commit.

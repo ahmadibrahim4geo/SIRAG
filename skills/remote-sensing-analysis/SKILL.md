@@ -32,3 +32,6 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 ## Additional bounded scientific tools
 Use `categoricalChange` and `landscapePatches` for aligned equal-area class transitions and adjacency-based patch counts/areas; independently validate grid, legend, resolution and classification accuracy.
 See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
+
+## Additional native workflow routing
+Use the native [Landsat ST adapter](../../docs/GEOGRAPHIC_NATIVE.md) for local QA-screened Collection 2 Level-2 ST GeoTIFF only, not raw radiance inversion or air temperature.

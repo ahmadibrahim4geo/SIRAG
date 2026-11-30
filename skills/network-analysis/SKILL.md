@@ -31,3 +31,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 ## Additional bounded scientific tools
 Use `networkCosts` for directed OD cost and threshold-reachable nodes, `weakComponents` for weak connectivity, and `serviceCoverage` for population-share indicators. Do not equate reachable nodes with service-area geometry; null costs and cost units must be explicit.
 See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
+
+## Additional native workflow routing
+Use the [school accessibility project](../../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) for editable routes, table, map and manifest. For ellipsoidal direct comparison and centrality see [advanced native geography](../../docs/GEOGRAPHIC_NATIVE.md).

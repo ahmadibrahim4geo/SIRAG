@@ -26,3 +26,6 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Additional bounded scientific tools
 Use `quadrat` for rectangular full-cell counts and `localMoran` for descriptive local Moran statistics and quadrants. No significance claim; verify weights, study geometry, permutations and multiple comparisons before inference.
 See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
+
+## Additional native workflow routing
+Use [spatial weights extensions](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) for explicit weights, descriptive Gi* and observed nearest distances and [advanced geography](../../docs/GEOGRAPHIC_NATIVE.md) for KDE. No p-values or hotspot significance without inference design.

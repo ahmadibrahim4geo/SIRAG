@@ -28,3 +28,6 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Expanded executable and methodology path
 For bounded local polygon GeoPackage overlays, use `vector_native.py`: intersection, union, erase, dissolve and spatial join with validated geometry and metric projected CRS. No automatic geometry repair or silent aggregation.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+## Additional native workflow routing
+[Advanced native geography](../../docs/GEOGRAPHIC_NATIVE.md) covers geodesic distance, RBF, quartic KDE and area-weighted interpolation; [spatial weights](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) covers distance bands, observed neighbors, Gi* descriptive scores and fuzzy overlay.

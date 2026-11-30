@@ -31,3 +31,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 ## Expanded executable and methodology path
 Use `terrainCell` for Horn slope, aspect, TPI, Riley TRI and local hillshade on 3x3 projected metre windows. Raster-wide terrain outputs are still limited to the separate native adapter.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+## Additional native workflow routing
+Use [advanced native geography](../../docs/GEOGRAPHIC_NATIVE.md) for sampled DEM transect, Laplacian and short flat-earth sampled LOS; neither full viewshed nor safety decision.

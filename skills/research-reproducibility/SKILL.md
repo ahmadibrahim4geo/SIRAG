@@ -27,3 +27,6 @@ Detailed governing requirements: [master plan §17](../../docs/SIRAG_MASTER_DEVE
 ## Additional validated component path
 Use `research_project.py` for the bounded descriptive workflow and checksum manifest; `output` suggests unused versioned paths but filesystem writers must enforce exclusive creation. No scientific acceptance inferred from manifest existence.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Additional native workflow routing
+Use [school project](../../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) for repeated local network runs with checksummed editable artifacts and contract-shaped manifest.

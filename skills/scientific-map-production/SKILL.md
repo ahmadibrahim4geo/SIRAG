@@ -25,3 +25,6 @@ Detailed governing requirements: [master plan §15](../../docs/SIRAG_MASTER_DEVE
 ## Tested local implementation path
 Use `scripts/map_native.py` for a draft normalized polygon choropleth PNG, explicit breaks, source, units, grid scale and local licensed font. Arabic shaping and glyph checks tested on synthetic data; actual publication QA remains required.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
+
+## Additional native workflow routing
+For a local directed school network map and editable GeoPackage, use [school accessibility project](../../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) when requested. SVG is a draft requiring visual QA.

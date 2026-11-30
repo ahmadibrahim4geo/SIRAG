@@ -1,0 +1,22 @@
+{
+  "commit": "fe7d624058b578e135166031ca39362111046578",
+  "run_id": 46431848749,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46431848749",
+  "node_job_id": 141893379108,
+  "node_pass": 137,
+  "native_job_id": 141893378397,
+  "native_python_pass": 32,
+  "native_skipped": 0,
+  "advanced_test_bodies": 8,
+  "advanced_operations": 9,
+  "previous_failure": {
+    "run_id": 46431779610,
+    "reason": "Landsat expected benchmark wrong by 0.0009980599999721562 K; 302.62974494 K independently recalculated from USGS product scale, test corrected."
+  },
+  "artifact": {
+    "id": 15385315529,
+    "bytes": 528595,
+    "expired": false
+  },
+  "limitations": "Actual native tests on synthetic fixtures; no licensed app, agent host or regional scientific acceptance."
+}
