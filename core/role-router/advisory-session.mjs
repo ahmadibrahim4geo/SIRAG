@@ -48,7 +48,7 @@ export function answer(s,key,status,value=null){
  const n=next(s,"answer",{key,status});n.answers[key]={status,value:status==="known"?value:null};return n;
 }
 export function delegateUnknowns(s){
- const n=next(s,"delegate_unknowns");for(const k of fields)if(!Object.hasOwn(n.answers,k))n.answers[k]={status:"delegated",value:null};return n;
+ const n=next(s,"delegate_unknowns");for(const k of fields)if(!Object.hasOwn(n.answers,k))n.answers[k]={status:"delegated",value:null};for(const q of n.dialogue??[])if(q.version===n.active&&q.scope_revision===(n.scope_revision??0)&&["pending","asked"].includes(q.status)&&q.required!==true){q.status="delegated";q.answer=null;}return n;
 }
 export function questionPlan(s,maximum=1){
  if(!Number.isInteger(maximum)||maximum<1||maximum>3)throw Error("Ask at most three questions per round");
@@ -205,8 +205,9 @@ export function choosePagination(s,p){
 export function recordStyleGuidance(s,g){
  if(!s.categories.some(c=>["style","paragraph"].includes(c))&&s.mode!=="create")throw Error("Style scope required");
  for(const k of ["feature","guidance","source_id","locator"])str(g[k],k);
- if(g.reviewed!==true||!["FULL_TEXT","USER_PROVIDED"].includes(g.access))throw Error("Actual inspected text required");
+ if(g.reviewed!==true||g.use_permitted!==true||!["FULL_TEXT","USER_PROVIDED"].includes(g.access))throw Error("Actual inspected text required");
  if(g.kind==="researcher-correction"&&g.consent!==true)throw Error("Consent required to learn from researcher corrections");
  if(!["academic-source","researcher-correction","institution"].includes(g.kind))throw Error("Style source kind required");
+ if(g.guidance.length>500)throw Error("Store abstract guidance, not passages");
  const n=next(s,"style_guidance",{feature:g.feature});(n.style_guidance??=[]).push({feature:g.feature,guidance:g.guidance,source_id:g.source_id,locator:g.locator,kind:g.kind,access:g.access,version:s.active});return n;
 }
