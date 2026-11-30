@@ -1,0 +1,27 @@
+{
+  "points": [
+    {
+      "id": "v",
+      "coordinates": [
+        30,
+        30
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "a",
+      "coordinates": [
+        30.01,
+        30
+      ]
+    },
+    {
+      "id": "b",
+      "coordinates": [
+        30.04,
+        30
+      ]
+    }
+  ]
+}

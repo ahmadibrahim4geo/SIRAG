@@ -1,0 +1,97 @@
+{
+  "environment": "V8 isolate; exact function bodies exercised; native Node runner, LLM, ArcGIS/QGIS and live Crossref calls NOT_RUN",
+  "results": [
+    {
+      "id": "doi-identity",
+      "related": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "citation-matching",
+      "related": [
+        "T10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "screening-accounting",
+      "related": [
+        "T45"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "scoped-arabic-edit",
+      "related": [
+        "T01",
+        "T17"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "geographic-distance",
+      "related": [
+        "T28"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "spectral-index",
+      "related": [
+        "T47"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "raster-grid",
+      "related": [
+        "T24"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "map-classification",
+      "related": [
+        "T37",
+        "T38",
+        "T41"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "csv-injection",
+      "related": [
+        "T49",
+        "T51"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "readiness",
+      "related": [
+        "T25",
+        "T33"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "review-critical",
+      "related": [
+        "T46"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ahp",
+      "related": [
+        "T30",
+        "T31"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

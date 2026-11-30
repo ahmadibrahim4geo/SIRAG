@@ -1,0 +1,7 @@
+import {readFileSync,statSync} from "node:fs";
+import * as core from "./core.mjs";
+import * as research from "./research.mjs";
+import {fetchCrossref} from "./crossref.mjs";
+const [operation,path]=process.argv.slice(2);
+const operations={summary:a=>core.summarize(a.values),compare:a=>core.compareFacts(a.first,a.second),overlay:a=>core.weightedOverlay(a.values,a.weights),network:a=>core.shortestPath(a.edges,a.start,a.goals),join:a=>core.checkJoin(a.left,a.right),reference:a=>research.verifyReference(a.expected,a.record),crossref:a=>fetchCrossref(a.expected,a.contract),citations:a=>research.matchCitations(a.inText,a.bibliography),screening:a=>research.screenStudies(a.records),edits:a=>research.applyScopedEdits(a.text,a.edits,a.category),nearest:a=>research.nearestDirect(a.points,a.facilities),ndvi:a=>research.ndvi(a.nir,a.red),raster:a=>research.rasterAlign(a.first,a.second),classes:a=>research.classify(a.values,a.breaks),readiness:a=>research.checkReadiness(a.rows),ahp:a=>research.validateWeightsMatrix(a.matrix)};
+try{if(!Object.hasOwn(operations,operation)||!path)throw Error("Usage: node scripts/sirag.mjs <"+Object.keys(operations).join("|")+"> <authorized-input.json>");const s=statSync(path);if(!s.isFile()||s.size>20*1024*1024)throw Error("Expected regular input file <=20 MiB");const input=JSON.parse(readFileSync(path,"utf8"));console.log(JSON.stringify(await operations[operation](input),null,2));}catch(e){console.error(e.message);process.exitCode=1}
