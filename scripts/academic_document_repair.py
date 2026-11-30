@@ -55,7 +55,7 @@ def inventory(source):
         rows=[]
         for i,p in enumerate(body_paragraphs(root)):
             value=text(p);level=outline_level(p,levels);fs=codes(p)
-            visible="".join(p.xpath(".//w:t/text()|.//w:tab",namespaces=NS)[j] if isinstance(v,str) else "\t" for j,v in enumerate(p.xpath(".//w:t/text()|.//w:tab",namespaces=NS)))
+            visible="".join(v if isinstance(v,str) else "\t" for v in p.xpath(".//w:t/text()|.//w:tab",namespaces=NS))
             hints=[]
             if NUMBER.match(value):hints.append("manual_number_candidate")
             if CAPTION.match(value):hints.append("manual_caption_candidate")
@@ -98,7 +98,9 @@ def strict_plain(p):
 
 def trim_prefix(p,prefix):
     if not isinstance(prefix,str) or not text(p).startswith(prefix):raise ValueError("Exact manual prefix required")
-    if prefix and not any(c.isdecimal() for c in prefix):raise ValueError("Numeric prefix required; review word-number labels manually")
+    if prefix and not re.fullmatch(r"[\d.()\-–:\s]+",prefix):raise ValueError("Numeric prefix required; review word-number labels manually")
+    if prefix and not any(c.isdecimal() for c in prefix):raise ValueError("Numeric prefix required")
+    if p.xpath(".//w:tab",namespaces=NS):raise ValueError("Heading tabs require reviewed native repair")
     left=len(prefix)
     for t in p.xpath("./w:r/w:t",namespaces=NS):
         value=t.text or "";n=min(left,len(value));t.text=value[n:];left-=n
@@ -180,7 +182,7 @@ def repair(source,target,plan):
             if kind not in KINDS:raise ValueError("Unknown caption category")
             # Preserve caption label separately; only approved numeric substring is replaced.
             prefix=row["prefix"]
-            if not isinstance(prefix,str) or not prefix or not any(c.isdecimal() for c in prefix):raise ValueError("Exact numeric caption substring required")
+            if not isinstance(prefix,str) or not prefix or not re.fullmatch(r"[\d.\-–]+",prefix) or not any(c.isdecimal() for c in prefix):raise ValueError("Exact numeric caption substring required")
             label=row.get("label","")
             if not isinstance(label,str) or not label or not text(p).startswith(label+prefix):raise ValueError("Caption label and number must match")
             runs=p.findall(tag("r"))
@@ -217,7 +219,7 @@ def repair(source,target,plan):
             native.add(kind);changed.append({"operation":"index","kind":kind,"rows":indices})
         for row in refs:
             p=select(row);target_id=row["target"];mode=row["mode"];old_value=row["old"]
-            if target_id not in targets or mode not in ("number","page") or not isinstance(old_value,str) or not old_value or not any(c.isdecimal() for c in old_value):raise ValueError("Unknown target or nonnumeric reviewed reference")
+            if target_id not in targets or mode not in ("number","page") or not isinstance(old_value,str) or not old_value or not re.fullmatch(r"[\d.\-–]+",old_value) or not any(c.isdecimal() for c in old_value):raise ValueError("Unknown target or nonnumeric reviewed reference")
             if text(p).count(old_value)!=1:raise ValueError("Ambiguous reference text")
             runs=p.findall(tag("r"))
             if len(runs)!=1 or len(runs[0].findall(tag("t")))!=1 or runs[0].find(tag("tab")) is not None:raise ValueError("Complex reference run")
@@ -237,8 +239,20 @@ def repair(source,target,plan):
             if fmt not in PAGE_FORMATS or (start is not None and (type(start) is not int or not 1<=start<=9999)):raise ValueError("Invalid page format/start")
             if sec.find(tag("sectPrChange")) is not None:raise ValueError("Protected section")
             # Require explicit live page field in an existing header/footer part.
-            if not any(any(re.match(r"^\s*PAGE(?:\s|$)",c,re.I) for c in codes(xml(z,n))) for n in z.namelist() if re.fullmatch(r"word/(header|footer)\d+\.xml",n)):
-                raise ValueError("No existing live PAGE field; native footer repair required")
+            rels=xml(z,"word/_rels/document.xml.rels")
+            relmap={r.get("Id"):r.get("Target") for r in rels if r.get("TargetMode")!="External"}
+            effective={}
+            for earlier in sec_nodes[:i+1]:
+                for ref in earlier.xpath("./w:headerReference|./w:footerReference",namespaces=NS):
+                    effective[(etree.QName(ref).localname,ref.get(tag("type")))]=ref.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+            active=[]
+            for (kind,variant),rid in effective.items():
+                if variant!="default":continue
+                dest=relmap.get(rid,"")
+                name=dest.lstrip("/") if dest.startswith("/") else "word/"+dest
+                if re.fullmatch(r"word/(header|footer)\d+\.xml",name) and name in z.namelist():active.append(name)
+            if not any(any(re.match(r"^\s*PAGE(?:\s|$)",c,re.I) for c in codes(xml(z,n))) for n in active):
+                raise ValueError("No linked default live PAGE field; native footer repair required")
             node=setprop(sec,"pgNumType",{"fmt":fmt},SECT_ORDER)
             if start is None:node.attrib.pop(tag("start"),None)
             else:node.set(tag("start"),str(start))
