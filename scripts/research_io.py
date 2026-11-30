@@ -4,7 +4,9 @@ from pathlib import Path
 
 def digest(path):
     with Path(path).open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+        h=hashlib.sha256()
+        for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
+        return h.hexdigest()
 
 def bounded_zip(path):
     with zipfile.ZipFile(path) as z:
@@ -32,9 +34,10 @@ def extract(path, max_pages=100, max_rows=1000, max_chars=500000):
             if doc.needs_pass: raise ValueError('Encrypted PDF unsupported')
             count=len(doc); limit=min(count,max_pages)
             for i in range(limit):
+                if used>=max_chars or len(blocks)>=10000: break
                 text=doc[i].get_text('text')
                 add(f'PDF physical page {i+1}',text,access='EXTRACTED_TEXT' if text.strip() else 'OCR_REQUIRED_OR_BLANK')
-            coverage=dict(total_pages=count,inspected_pages=limit,ocr_performed=False)
+            coverage=dict(total_pages=count,inspected_pages=len(blocks),ocr_performed=False)
     elif suffix=='.docx':
         bounded_zip(p)
         from docx import Document
@@ -51,12 +54,14 @@ def extract(path, max_pages=100, max_rows=1000, max_chars=500000):
         from openpyxl import load_workbook
         w=load_workbook(p,read_only=True,data_only=False,keep_links=False)
         try:
+            inspected=0
             for sheet in w.worksheets[:max_pages]:
                 if used>=max_chars or len(blocks)>=10000: break
+                inspected+=1
                 for i,row in enumerate(sheet.iter_rows(max_row=min(sheet.max_row or max_rows,max_rows),max_col=min(sheet.max_column or 100,100),values_only=True)):
                     if used>=max_chars or len(blocks)>=10000: break
                     add(f'{sheet.title}!row {i+1}',json.dumps(row,ensure_ascii=False,default=str))
-            coverage=dict(total_sheets=len(w.worksheets),inspected_sheets=min(len(w.worksheets),max_pages),row_limit=max_rows,column_limit=100,formula_policy='Formulas are literal text, never evaluated')
+            coverage=dict(total_sheets=len(w.worksheets),inspected_sheets=inspected,row_limit=max_rows,column_limit=100,formula_policy='Formulas are literal text, never evaluated')
         finally: w.close()
     elif suffix in {'.txt','.md','.csv','.tsv'}:
         with p.open(encoding='utf-8-sig') as f:

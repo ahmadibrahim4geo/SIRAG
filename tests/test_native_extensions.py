@@ -1,19 +1,22 @@
-import sys, tempfile, unittest, zipfile
+import sys, tempfile, unittest, zipfile, importlib.util
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from research_io import extract, digest, bounded_zip
 class NativeExtensions(unittest.TestCase):
+    @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('fitz',)),'Optional dependencies unavailable')
     def test_pdf_coverage(self):
         import fitz
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'source.pdf'; doc=fitz.open(); doc.new_page().insert_text((30,30),'Measured rainfall 20 mm'); doc.new_page(); doc.save(p); doc.close()
             h=digest(p); r=extract(p,max_pages=1); self.assertEqual(r['coverage']['total_pages'],2); self.assertEqual(r['coverage']['inspected_pages'],1); self.assertIn('20 mm',r['blocks'][0]['text']); self.assertEqual(digest(p),h)
             self.assertEqual(extract(p)['blocks'][1]['access'],'OCR_REQUIRED_OR_BLANK')
+    @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('openpyxl',)),'Optional dependencies unavailable')
     def test_excel_formula(self):
         from openpyxl import Workbook
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'data.xlsx'; w=Workbook(); w.active.title='مناخ'; w.active.append(['rainfall','=1+2']); w.save(p); h=digest(p)
             r=extract(p); self.assertIn('=1+2',r['blocks'][0]['text']); self.assertEqual(digest(p),h)
+    @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('docx', 'lxml')),'Optional dependencies unavailable')
     def test_docx_real_package_and_track(self):
         from docx import Document
         from lxml import etree
@@ -31,6 +34,7 @@ class NativeExtensions(unittest.TestCase):
             p=Path(d)/'bad.zip'
             with zipfile.ZipFile(p,'w') as z:z.writestr('../outside','x')
             with self.assertRaises(ValueError): bounded_zip(p)
+    @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('numpy', 'rasterio', 'pyproj')),'Optional dependencies unavailable')
     def test_terrain_raster(self):
         import numpy as np, rasterio
         from rasterio.transform import from_origin
