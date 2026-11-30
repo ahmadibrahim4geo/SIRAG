@@ -1,0 +1,126 @@
+import {allowAction} from "../../scripts/core.mjs";
+import {resolveRoute} from "./router.mjs";
+
+const fields=["idea","purpose","discipline","geography","period","data","academic_level","guidelines","constraints","language"];
+const questions={
+ idea:"ما الموضوع أو المجال الذي يثير اهتمامك؟",
+ purpose:"ما نوع المخرج الذي تحتاجه: بحث، رسالة، تقرير، أم مقترح؟",
+ discipline:"ما التخصص أو المجال الذي تريد التركيز عليه؟",
+ geography:"هل توجد منطقة دراسة محددة؟",
+ period:"هل توجد فترة زمنية محددة؟",
+ data:"هل لديك بيانات بالفعل أم نبحث عن مصادر مناسبة؟",
+ academic_level:"ما المرحلة الأكاديمية؟",
+ guidelines:"هل توجد تعليمات للجامعة أو المجلة؟",
+ constraints:"ما القيود المهمة مثل الوقت والبرامج والموارد؟",
+ language:"ما لغة البحث المطلوبة؟"
+};
+const routes={
+ spelling:["proofreading"],grammar:["proofreading"],punctuation:["proofreading"],
+ style:["academic-editing"],paragraph:["academic-editing"],
+ structure:["document-formatting"],formatting:["document-formatting"],numbering:["document-formatting"],
+ sources:["reference-verification"],claims:["reference-verification"],
+ contradiction:["contradiction-detection"],science:["scientific-review"],
+ methodology:["scientific-review","research-planning"],statistics:["statistical-review"],data:["local-data-inspection"],
+ maps:["map-analysis"],charts:["chart-analysis"],tables:["table-analysis"],
+ idea:["research-planning","literature-review"],discovery:["source-discovery","data-discovery","research-planning","literature-review"]
+};
+const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","structure","formatting","numbering","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const factual=new Set(["sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const modes=new Set(["advise","review-only","propose","edit","create"]);
+const sha=/^[a-f0-9]{64}$/i;
+const copy=x=>structuredClone(x);
+function str(x,label){if(typeof x!=="string"||!x.trim())throw Error("Required "+label);return x;}
+function unique(a){return [...new Set(a)]}
+function has(s,c){return s.categories.includes(c)}
+function contractCheck(c){if(!c||typeof c.task_id!=="string"||!Array.isArray(c.allowed_actions)||!Array.isArray(c.forbidden_actions)||!["ALLOW","DENY"].includes(c.network_policy)||!["LOCAL_ONLY","SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(c.data_policy))throw Error("Locked TaskContract required")}
+function need(s,action){if(!allowAction(s.contract,action))throw Error("TaskContract denies "+action)}
+function validCategories(a){if(!Array.isArray(a)||!a.length||a.some(c=>!Object.hasOwn(routes,c)))throw Error("Explicit supported review categories required");return unique(a)}
+export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[]}){
+ contractCheck(contract);if(!modes.has(mode)||!["no-topic","idea","proposal","manuscript","revision"].includes(entry))throw Error("Explicit entry and mode required");
+ if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
+ if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
+ if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
+ return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],events:[]};
+}
+function next(s,type,data={}){const n=copy(s);n.revision++;n.events.push({revision:n.revision,type,...data});return n}
+export function answer(s,key,status,value=null){
+ if(!fields.includes(key)||!["known","unknown","delegated","not-applicable"].includes(status)||status==="known"&&(typeof value!=="string"||!value.trim()))throw Error("Invalid answer");
+ const n=next(s,"answer",{key,status});n.answers[key]={status,value:status==="known"?value:null};return n;
+}
+export function questionPlan(s,maximum=1){
+ if(!Number.isInteger(maximum)||maximum<1||maximum>3)throw Error("Ask at most three questions per round");
+ if(!["no-topic","idea","proposal"].includes(s.entry))return [];
+ return fields.filter(k=>!Object.hasOwn(s.answers,k)&&!s.asked.includes(k)).slice(0,maximum).map(k=>({key:k,question:questions[k]}));
+}
+export function markAsked(s,keys){
+ if(!Array.isArray(keys)||!keys.length||keys.length>3||keys.some(k=>!fields.includes(k)||Object.hasOwn(s.answers,k)||s.asked.includes(k)))throw Error("Do not repeat answered or asked questions");
+ const n=next(s,"asked",{keys:unique(keys)});n.asked.push(...unique(keys));return n;
+}
+export function addAssumption(s,key,value){if(!fields.includes(key)||s.answers[key]?.status==="known")throw Error("Do not override known answer");const n=next(s,"assumption",{key});n.assumptions.push({key,value:str(value,"assumption"),status:"PROVISIONAL"});return n}
+export function relevantSkills(s){return unique(s.categories.flatMap(c=>routes[c].flatMap(r=>resolveRoute(r,s.locale))))}
+export function discoveryPlan(s){
+ if(!s.categories.some(c=>["idea","discovery"].includes(c)))return [];
+ const network=allowAction(s.contract,"network");
+ const downloadable=network&&allowAction(s.contract,"download");
+ return [
+  {id:"literature",skills:["literature-review","source-verification","research-gap-detection"],needs:"Search actual sources; access, support, novelty limits"},
+  {id:"datasets",skills:["data-source-discovery","scientific-data-quality"],needs:"AOI, period, variables, resolution, CRS, license, suitability"},
+  {id:"methods",skills:["research-planning","research-feasibility","spatial-methodology-discovery"],needs:"Compare feasible methods and resources"},
+  {id:"visuals",skills:["scientific-cartography","scientific-visualization"],needs:"Relevant maps/images, provenance and license; conceptual vs measured"}
+ ].map(x=>({...x,status:network?"READY_FOR_AUTHORIZED_DISCOVERY":"BLOCKED_NETWORK",download_allowed:downloadable,execution:"NOT_RUN"}));
+}
+export function recordDiscovery(s,item){
+ if(!discoveryPlan(s).some(x=>x.id===item.id)||!["FOUND","NOT_FOUND","BLOCKED","PARTIAL"].includes(item.status))throw Error("Unknown discovery item");
+ if(["FOUND","NOT_FOUND","PARTIAL"].includes(item.status)){need(s,"network");str(item.query,"actual query");str(item.evidence,"actual evidence or search log");if(item.status==="FOUND")str(item.locator,"source locator")}
+ const n=next(s,"discovery",{id:item.id,status:item.status});n.discovery.push(copy(item));return n;
+}
+function inLocation(s,locator){return !s.locations.length||s.locations.includes(locator)}
+export function recordIssue(s,issue){
+ need(s,"analyze");if(!has(s,issue.category)||!inLocation(s,issue.locator))throw Error("Outside requested scope");
+ if(s.issues.some(x=>x.id===issue.id)||!["confirmed","potential","conflict","improvement","missing"].includes(issue.classification)||!["CRITICAL","MAJOR","MINOR","INFO"].includes(issue.severity))throw Error("Invalid issue");
+ for(const k of ["id","locator","original","explanation"])str(issue[k],k);
+ if(issue.classification==="confirmed"&&factual.has(issue.category)&&(!issue.evidence?.locator||issue.evidence?.reviewed!==true))throw Error("Confirmed factual issue requires reviewed evidence");
+ if(issue.proposed!==null&&issue.proposed!==undefined&&typeof issue.proposed!=="string")throw Error("Invalid proposed replacement");
+ const n=next(s,"issue",{id:issue.id});n.issues.push({...copy(issue),version:s.active,decision:"pending",proposal_revision:1,applied:false});return n;
+}
+export function decide(s,id,decision,replacement){
+ if(!["accepted","rejected","deferred","revised","reopened"].includes(decision))throw Error("Unknown decision");
+ const n=next(s,"decision",{id,decision});const x=n.issues.find(i=>i.id===id);
+ if(!x||x.version!==s.active||x.applied)throw Error("Stale or applied issue");
+ if(x.decision==="rejected"&&decision!=="reopened")throw Error("Rejected issue must explicitly reopen");
+ if(decision==="accepted"&&typeof x.proposed!=="string")throw Error("No concrete proposed edit");
+ if(decision==="revised"){x.proposed=str(replacement,"replacement");x.proposal_revision++;x.decision="pending"}
+ else x.decision=decision==="reopened"?"pending":decision;
+ return n;
+}
+export function setScope(s,{contract,mode,categories,locations=[]}){
+ contractCheck(contract);if(!modes.has(mode)||!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Invalid updated scope");
+ const n=next(s,"scope_changed");n.contract=copy(contract);n.mode=mode;n.categories=validCategories(categories);n.locations=unique(locations);
+ for(const x of n.issues)if(x.decision==="accepted"&&!x.applied)x.decision="pending";
+ return n;
+}
+export function coverage(s,{category,locator,status,evidence}){
+ need(s,"analyze");if(!has(s,category)||!inLocation(s,locator)||!["COMPLETE","PARTIAL","BLOCKED","NOT_RUN"].includes(status))throw Error("Invalid coverage");
+ if(status==="COMPLETE")str(evidence,"coverage evidence");
+ const n=next(s,"coverage",{category,locator,status});n.coverage.push({category,locator,status,evidence,version:s.active});return n;
+}
+export function approvedEdits(s,ids,currentSha){
+ if(s.mode!=="edit"||currentSha!==s.active||!sha.test(currentSha))throw Error("Edit mode and exact current source version required");
+ need(s,"create_copy");
+ if(!Array.isArray(ids)||!ids.length||unique(ids).length!==ids.length)throw Error("Unique selected IDs required");
+ return ids.map(id=>{
+  const i=s.issues.find(x=>x.id===id);
+  if(!i||i.decision!=="accepted"||i.applied||i.version!==currentSha||!has(s,i.category)||!editCategories.has(i.category)||!inLocation(s,i.locator)||typeof i.proposed!=="string")throw Error("Unapproved, stale or out-of-scope issue: "+id);
+  if(factual.has(i.category)&&(!i.evidence?.locator||i.evidence?.reviewed!==true||i.classification==="potential"||i.classification==="conflict"))throw Error("Unresolved factual change: "+id);
+  return {id:i.id,category:i.category,locator:i.locator,original:i.original,replacement:i.proposed,proposal_revision:i.proposal_revision,source_sha256:currentSha};
+ });
+}
+export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verification}){
+ if(!sha.test(sha256)||sha256===s.active||s.documents.some(d=>d.sha256===sha256)||!["STRUCTURAL_ONLY","RENDERED_VERIFIED","PARTIAL"].includes(verification))throw Error("New verified version identity required");
+ const selected=approvedEdits(s,applied_ids,source_sha256);
+ const n=next(s,"new_version",{id,sha256,applied_ids});n.documents.push({id:str(id,"version ID"),sha256,source_sha256,verification});n.active=sha256;
+ for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
+}
+export function sessionSummary(s){
+ return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions};
+}
