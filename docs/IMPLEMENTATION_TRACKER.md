@@ -108,3 +108,6 @@ Added actual blocked CV for five algorithms with separation, complete fold accou
 Run 46442141681: 166 Node passed, native 73 executed (one assertion failure and one error); all spatial CV fixtures passed. Natural Earth contains invalid polygon geometry; native reprojection rejected it. Added explicit, auditable repair on a copy and rejection tests; new CI pending. No raw source modified, no failure concealed.
 
 Run 46442561561: repair and actual cartography passed, but one real point containment assertion failed. Added read-only spatial consistency checking (Tripoli outside coarse Libya polygon), independent synthetic known-answer check; new CI pending. No data moved.
+
+## Arabic academic document production (owner continuation)
+Added six specialist skills, adaptable document outlines, configurable Arabic typography/page profile, mandatory full-document coverage policy and actual local DOCX structural audit/format-only copy with RTL, heading levels, table direction, page layout, genuine TOC field and source/content integrity guard. New tests and bundle count 60 specialists; CI pending. Native Word rendering, pagination, font checks and extra index fields remain separate.

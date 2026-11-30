@@ -1,0 +1,213 @@
+[
+  {
+    "id": "research-paper",
+    "status": "ADAPTABLE_GUIDANCE",
+    "sections": [
+      {
+        "role": "title",
+        "label_ar": "العنوان"
+      },
+      {
+        "role": "abstract",
+        "label_ar": "الملخص"
+      },
+      {
+        "role": "keywords",
+        "label_ar": "الكلمات المفتاحية"
+      },
+      {
+        "role": "introduction",
+        "label_ar": "المقدمة"
+      },
+      {
+        "role": "methods",
+        "label_ar": "المنهجية"
+      },
+      {
+        "role": "results",
+        "label_ar": "النتائج"
+      },
+      {
+        "role": "discussion",
+        "label_ar": "المناقشة"
+      },
+      {
+        "role": "conclusion",
+        "label_ar": "الخاتمة"
+      },
+      {
+        "role": "references",
+        "label_ar": "المراجع"
+      }
+    ],
+    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+  },
+  {
+    "id": "thesis",
+    "status": "ADAPTABLE_GUIDANCE",
+    "sections": [
+      {
+        "role": "title",
+        "label_ar": "العنوان"
+      },
+      {
+        "role": "abstract",
+        "label_ar": "الملخص"
+      },
+      {
+        "role": "contents",
+        "label_ar": "الفهرس"
+      },
+      {
+        "role": "introduction",
+        "label_ar": "المقدمة"
+      },
+      {
+        "role": "literature_review",
+        "label_ar": "الدراسات السابقة"
+      },
+      {
+        "role": "methods",
+        "label_ar": "المنهجية"
+      },
+      {
+        "role": "chapters",
+        "label_ar": "الفصول"
+      },
+      {
+        "role": "conclusion",
+        "label_ar": "الخاتمة"
+      },
+      {
+        "role": "references",
+        "label_ar": "المراجع"
+      },
+      {
+        "role": "appendices",
+        "label_ar": "الملاحق"
+      }
+    ],
+    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+  },
+  {
+    "id": "scientific-report",
+    "status": "ADAPTABLE_GUIDANCE",
+    "sections": [
+      {
+        "role": "title",
+        "label_ar": "العنوان"
+      },
+      {
+        "role": "executive_summary",
+        "label_ar": "الملخص التنفيذي"
+      },
+      {
+        "role": "scope",
+        "label_ar": "الهدف والنطاق"
+      },
+      {
+        "role": "data",
+        "label_ar": "البيانات"
+      },
+      {
+        "role": "methods",
+        "label_ar": "المنهجية"
+      },
+      {
+        "role": "findings",
+        "label_ar": "النتائج"
+      },
+      {
+        "role": "limitations",
+        "label_ar": "القيود"
+      },
+      {
+        "role": "conclusion",
+        "label_ar": "الخاتمة"
+      },
+      {
+        "role": "recommendations",
+        "label_ar": "التوصيات"
+      },
+      {
+        "role": "references",
+        "label_ar": "المراجع"
+      }
+    ],
+    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+  },
+  {
+    "id": "research-proposal",
+    "status": "ADAPTABLE_GUIDANCE",
+    "sections": [
+      {
+        "role": "title",
+        "label_ar": "العنوان"
+      },
+      {
+        "role": "problem",
+        "label_ar": "مشكلة البحث"
+      },
+      {
+        "role": "objectives",
+        "label_ar": "الأهداف"
+      },
+      {
+        "role": "questions",
+        "label_ar": "التساؤلات أو الفرضيات"
+      },
+      {
+        "role": "literature_review",
+        "label_ar": "الدراسات السابقة"
+      },
+      {
+        "role": "methods",
+        "label_ar": "المنهجية"
+      },
+      {
+        "role": "data",
+        "label_ar": "البيانات"
+      },
+      {
+        "role": "proposed_structure",
+        "label_ar": "الهيكل المقترح"
+      },
+      {
+        "role": "timeline",
+        "label_ar": "الجدول الزمني"
+      },
+      {
+        "role": "references",
+        "label_ar": "المراجع"
+      }
+    ],
+    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+  },
+  {
+    "id": "standalone-chapter",
+    "status": "ADAPTABLE_GUIDANCE",
+    "sections": [
+      {
+        "role": "title",
+        "label_ar": "العنوان"
+      },
+      {
+        "role": "introduction",
+        "label_ar": "المقدمة"
+      },
+      {
+        "role": "main_sections",
+        "label_ar": "المباحث والمحاور"
+      },
+      {
+        "role": "chapter_summary",
+        "label_ar": "خلاصة الفصل"
+      },
+      {
+        "role": "references",
+        "label_ar": "المراجع"
+      }
+    ],
+    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+  }
+]

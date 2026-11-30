@@ -28,3 +28,6 @@ Detailed governing requirements: [master plan §3](../../docs/SIRAG_MASTER_DEVEL
 ## Additional validated component path
 For an explicitly requested full local descriptive project, `research_project.py` creates the plan §23 folder structure, computes actual numeric results and checksums outputs. For a small task do not create this structure.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Full academic document route
+For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.

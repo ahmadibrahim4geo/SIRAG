@@ -1,0 +1,19 @@
+---
+name: academic-document-indexing
+description: "Create and review actual heading hierarchy, table of contents, lists of tables/figures/maps and internal references."
+metadata:
+  version: "0.3.0-dev"
+---
+# academic-document-indexing
+
+## Activation
+Only within locked TaskContract. Full-document creation or authorized formatting/structural review; spelling-only and report-only do not authorize additional changes.
+
+## Procedure
+Use semantic Word heading styles or outline levels and genuine TOC fields; no manually guessed page numbers. Index only authorized existing headings; no duplicate TOC. Captions and sequential numbering must preserve existing identifiers and live cross references; do not convert Zotero/Mendeley fields to plain text. Where lists of tables/figures/maps or section-specific numbering are requested, use actual host-supported fields/sections and validate on rendered pages. If field updates unavailable, report pending refresh and never claim page numbers are final.
+
+## Output contract
+Real fields or explicitly pending field refresh; list/cross-reference audit when requested.
+
+## Execution and limits
+See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md), [profiles](../../templates/academic-documents/profiles.json), [outline templates](../../templates/academic-documents/outlines.json) and [local DOCX adapter](../../scripts/academic_docx.py). Automated structural inspection is not native visual validation or scientific peer review.

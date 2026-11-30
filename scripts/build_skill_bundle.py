@@ -29,7 +29,7 @@ def build(out,root=ROOT):
     source=safe(root,'standalone/SKILL.md').read_text(encoding='utf-8')
     if safe(root,'SKILL.md').read_text(encoding='utf-8')!=root_skill(source):raise ValueError('Root/standalone divergence')
     modes=re.findall(r'^- \*\*([a-z0-9-]+)\*\* —',source,re.M)
-    if len(modes)!=54 or len(set(modes))!=54:raise ValueError('Invalid mode registry')
+    if len(modes)!=60 or len(set(modes))!=60:raise ValueError('Invalid mode registry')
     explicit=json.loads(safe(root,'plugins/full-bundle-files.json').read_text(encoding='utf-8'))
     if not isinstance(explicit,list) or any(not isinstance(n,str) for n in explicit) or len(explicit)!=len(set(explicit)):raise ValueError('Invalid explicit package manifest')
     mandatory={'SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/full-bundle-files.json','plugins/platforms.json'}

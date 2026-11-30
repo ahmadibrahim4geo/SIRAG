@@ -1,5 +1,9 @@
 const routing={
   "research-creation": [
+    "scientific-document-architecture",
+    "scientific-report-production",
+    "thesis-dissertation-structure",
+    "academic-document-quality-assurance",
     "research-planning",
     "research-feasibility",
     "scientific-writing",
@@ -94,9 +98,14 @@ const routing={
     "academic-translation"
   ],
   "document-formatting": [
-    "document-production"
+    "document-production",
+    "scientific-document-architecture",
+    "academic-document-indexing",
+    "academic-document-quality-assurance"
   ],
   "publication-preparation": [
+    "academic-document-quality-assurance",
+    "academic-document-indexing",
     "publication-ethics",
     "document-production",
     "reviewer-response"
@@ -112,5 +121,5 @@ const routing={
     "research-tool-generation"
   ]
 };
-export function resolveRoute(mode,locale){if(!Object.hasOwn(routing,mode))throw Error("Unknown mode; do not silently expand scope");const chosen=routing[mode];if(mode==="proofreading"){if(!locale)return chosen;let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};return lang==="ar"?["arabic-proofreading"]:lang==="en"?["english-proofreading"]:["academic-translation"];}return [...chosen]}
+export function resolveRoute(mode,locale){if(!Object.hasOwn(routing,mode))throw Error("Unknown mode; do not silently expand scope");const chosen=routing[mode];if(mode==="proofreading"){if(!locale)return chosen;let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};return lang==="ar"?["arabic-proofreading"]:lang==="en"?["english-proofreading"]:["academic-translation"];}if(["research-creation","document-formatting","publication-preparation"].includes(mode)&&locale){let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};if(lang==="ar")return [...chosen,"arabic-academic-formatting"];}return [...chosen]}
 export {routing};

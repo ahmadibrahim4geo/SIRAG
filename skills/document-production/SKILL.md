@@ -32,3 +32,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 ## Additional validated component path
 Use `review_modes.py` for classic comment, highlight, red, red-underline or clean scoped changes. Use `word_revisions.py` for tracked markup. Local fixtures passed; Word application acceptance remains untested.
 See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNANCE_EXTENSIONS.md), [Review modes](../../docs/REVIEW_MODES.md) and [Research project](../../docs/RESEARCH_PROJECT.md) as applicable. Fixtures are bounded; do not claim host acceptance.
+
+## Full academic document route
+For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.

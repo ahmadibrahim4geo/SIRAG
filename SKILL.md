@@ -28,6 +28,10 @@ metadata:
 ## Multilingual research policy
 Arabic and English have dedicated guidance, but research is not restricted to them. Honor the requested output language and separate source, search and review languages; use explicit BCP 47 locale tags where possible. Search credible native-language literature when relevant, log actual queries and coverage, preserve original titles, author names, citations, quotations, formulas and values, and label optional translations. Do not translate unless requested or necessary for explicitly authorized analysis. Apply scientific scope and evidence rules equally to all languages. Select language-specific or generic academic language review only when actual tools support the requested language; otherwise disclose limitations. Support RTL, LTR and mixed-script handling with verified fonts and native layout checks. Never claim universal proofreading, OCR, translation or rendering capabilities from language guidance alone.
 
+
+## Academic document production contract
+For full papers, theses, scientific reports, proposals and chapters, identify type, approved outline and institution guidelines before writing. Map each requested section to actual content and evidence; do not substitute a sample for a full requested document. For an uploaded document, audit actual heading hierarchy, missing/duplicate/out-of-order sections, captions, tables, figures and references. For authorized formatting use a configurable Arabic RTL profile, complex-script and Latin fonts, heading hierarchy, spacing, margins and real TOC fields; preserve existing text, numeric facts, citations, equations, and source. Never invent page numbers, missing results or institutional approval. Format-only does not authorize scientific rewriting; report-only does not edit. Open and visually check the actual final file, or mark rendering and field refresh NOT_RUN. Return actual requested file if tools permit, not just prose. For standalone use available host tools; no unsupported native execution claim.
+
 ## Mode selection
 - **research-planning** — Define question, goals, geography, time, feasibility and question–data–method–output–validation matrix; distinguish expected from measured results.
 - **research-feasibility** — Assess essential data, access, license, time, ethics and alternatives; mark missing prerequisites and effects.
@@ -83,6 +87,13 @@ Arabic and English have dedicated guidance, but research is not restricted to th
 - **research-reproducibility** — Record run IDs, hashes, versions, parameters, random seeds and validation; rerun where possible.
 - **publication-ethics** — Check consent, attribution, reuse rights, disclosure and institutional guidance; no fake plagiarism score or authorship.
 - **document-production** — Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs.
+
+- **scientific-document-architecture** — Design and audit a scientific outline for a complete research document, matching an approved table of contents and scope.
+- **arabic-academic-formatting** — Format Arabic scientific Word documents with configurable RTL, hierarchy, typography, paragraph spacing and page layout; preserve mixed-language content.
+- **thesis-dissertation-structure** — Plan and review the structure of theses and dissertations using institutional requirements and an approved chapter outline.
+- **scientific-report-production** — Produce complete scientific/technical reports, research proposals and standalone chapters with coherent evidence and professional layout.
+- **academic-document-indexing** — Create and review actual heading hierarchy, table of contents, lists of tables/figures/maps and internal references.
+- **academic-document-quality-assurance** — Review academic document completeness, Arabic layout and preservation before delivery.
 
 ## Framework resources
 Read only the relevant `skills/<mode>/SKILL.md`; detailed source specification is `docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md`. Optional executable validators: `scripts/core.mjs`; run `node --test tests/core.test.mjs`. Platform-specific runtime support remains unverified.

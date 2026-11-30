@@ -99,3 +99,6 @@ Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/4643885
 Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.
 
 [General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json).
+
+## Arabic academic document production
+Six dedicated specialists, adaptable outlines, Arabic academic profiles and local DOCX audit/formatting tools: [guide](docs/ARABIC_ACADEMIC_DOCUMENTS.md). Native rendering and final index pagination remain separate acceptance gates.

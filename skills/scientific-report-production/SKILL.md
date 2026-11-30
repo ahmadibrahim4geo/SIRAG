@@ -1,0 +1,19 @@
+---
+name: scientific-report-production
+description: "Produce complete scientific/technical reports, research proposals and standalone chapters with coherent evidence and professional layout."
+metadata:
+  version: "0.3.0-dev"
+---
+# scientific-report-production
+
+## Activation
+Only within locked TaskContract. Full-document creation or authorized formatting/structural review; spelling-only and report-only do not authorize additional changes.
+
+## Procedure
+Distinguish research paper, technical report, proposal, chapter and executive report. Derive outline from user goals, supplied contents, and official template; do not pad to requested pages with repetition. Make goals, data, methods, results, discussion, limitations, conclusion and references appropriate to type; proposals must not present anticipated results as observed. If user wants a complete file, deliver actual file rather than a few sample paragraphs. Cover all approved sections; use tables/maps only with verified content. Ensure title, metadata and meaningful headings, caption sources and final consistency.
+
+## Output contract
+Actual formatted document and explicit completeness/limitations; no invented information.
+
+## Execution and limits
+See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md), [profiles](../../templates/academic-documents/profiles.json), [outline templates](../../templates/academic-documents/outlines.json) and [local DOCX adapter](../../scripts/academic_docx.py). Automated structural inspection is not native visual validation or scientific peer review.
