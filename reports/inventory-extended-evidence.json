@@ -1,0 +1,19 @@
+{
+  "environment": "Local Python optional readers; synthetic real mixed files",
+  "results": [
+    {
+      "id": "test_format_recognition_and_limits",
+      "status": "PASS"
+    },
+    {
+      "id": "test_real_mixed_inventory",
+      "status": "PASS",
+      "details": "Arabic malformed CSV, two-sheet XLSX, two-layer GeoPackage, NetCDF and GeoTIFF metadata actually read."
+    }
+  ],
+  "verified_git_blobs": {
+    "scripts/inventory_extended.py": "5322c74dd7d88822a2212c9494b37469fb8e6171",
+    "tests/test_inventory_extended.py": "cd01668efb8bd5c36e9edaa771e9b226c29088d0"
+  },
+  "limitations": "Metadata only; format recognition is not read/write capability. File GDB, CAD, point-cloud and proprietary project reading not tested. Directory scanning is restricted to authorized scope."
+}
