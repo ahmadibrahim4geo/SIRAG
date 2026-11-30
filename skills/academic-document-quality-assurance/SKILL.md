@@ -20,3 +20,6 @@ See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md)
 
 ## Evidence-grounded academic production
 Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). Before full-document assembly, audit the actual outline, section text, claim-source locators, citation inventory and objective-method-result links using `academicEvidence` or equivalent reviewed ledger. Do not mark a structurally complete file as scientific acceptance; maintain multilingual support and narrow edit scopes.
+
+## Numbering acceptance
+Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXING_EXPANSION_PLAN.md). After final layout independently compare every requested index row and reference against actual rendered targets and printed labels. Run `scripts/academic_index_validator.py` where available. A refresh or render smoke test is not proof. Report missing, stale, duplicated, wrong, ambiguous and unverified items separately; invalidate on later changes.
