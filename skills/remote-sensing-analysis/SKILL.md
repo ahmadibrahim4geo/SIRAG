@@ -28,3 +28,7 @@ Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVE
 ## Expanded executable and methodology path
 Use `spectral` for the explicit 11 index IDs and `landsatScale` for product-specific C2 L2 reflectance/temperature scaling. Verify sensor bands, QA/masks, DN range and actual scene before interpretation.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+## Additional bounded scientific tools
+Use `categoricalChange` and `landscapePatches` for aligned equal-area class transitions and adjacency-based patch counts/areas; independently validate grid, legend, resolution and classification accuracy.
+See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
