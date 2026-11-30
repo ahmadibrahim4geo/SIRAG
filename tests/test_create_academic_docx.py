@@ -20,6 +20,37 @@ class CreateAcademicDocx(unittest.TestCase):
             with zipfile.ZipFile(p) as z:
                 x=load_main(z);i=x.xpath('.//w:instrText/text()',namespaces=NS);self.assertTrue(any('SEQ Map' in a for a in i));self.assertTrue(any('SEQ Table' in a for a in i));self.assertTrue(any('TOC' in a for a in i));self.assertTrue(any(b'PAGE' in z.read(n) for n in z.namelist() if n.startswith('word/footer') and n.endswith('.xml')))
             with self.assertRaises(ValueError):create_document(p,c)
+    def test_numbering_sections_bookmarks_and_references(self):
+        from create_academic_docx import create_document
+        from docx import Document
+        from docx_review import NS,load_main
+        from PIL import Image
+        from research_io import digest
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/'numbered.docx';asset=root/'chart.png';Image.new('RGB',(200,100),'white').save(asset)
+            c=self.config()
+            c['numbering']={'headings':True,'captions':'chapter','page_sections':{'preliminary_format':'lowerRoman','main_start':1}}
+            c['sections'][1]['blocks'][0]['id']='table-a'
+            c['sections'][0]['blocks'].append({'kind':'cross_reference','target':'table-a','mode':'page','prefix':'صفحة الجدول: ','direction':'rtl'})
+            c['sections'][1]['blocks'].append({'kind':'cross_reference','target':'table-a','mode':'number','prefix':'جدول ','direction':'rtl'})
+            c['expected_outline'].insert(2,{'id':'sub','title':'تحليل النتائج','level':2})
+            c['sections'].insert(2,{'id':'sub','status':'COMPLETE','content_reviewed':True,'source_ids':['S1'],'blocks':[{'kind':'paragraph','text':'Detailed analysis','direction':'ltr'}]})
+            c['approved_assets']=[{'id':'chart','path':str(asset),'sha256':digest(asset)}]
+            c['sections'][2]['blocks'].append({'kind':'chart','asset_id':'chart','width_cm':6,'caption':'رسم تجريبي','source':'S1','id':'chart-a'})
+            c['lists'].append('charts')
+            result=create_document(p,c)
+            self.assertEqual(result['field_refresh'],'REQUIRED_IN_WORD')
+            self.assertEqual(len(Document(p).sections),3)
+            with zipfile.ZipFile(p) as z:
+                x=load_main(z);instructions=x.xpath('.//w:instrText/text()',namespaces=NS)
+                self.assertEqual(x.xpath('.//w:pgNumType/@w:fmt',namespaces=NS),['lowerRoman','decimal'])
+                self.assertEqual(x.xpath('.//w:pgNumType/@w:start',namespaces=NS),['1','1'])
+                self.assertEqual(len(x.xpath('.//w:pPr/w:numPr',namespaces=NS)),4)
+                self.assertEqual(len(x.xpath('.//w:bookmarkStart',namespaces=NS)),6)
+                for token in ('STYLEREF 1','SEQ Table','SEQ Chart','PAGEREF SIRAG_','REF SIRAG_','TOC \\c "Chart"'):
+                    self.assertTrue(any(token in a for a in instructions),token)
+            c['sections'][0]['blocks'][-1]['target']='missing'
+            with self.assertRaises(ValueError):create_document(root/'invalid.docx',c)
     def test_incomplete_and_heading_only(self):
         from create_academic_docx import create_document
         with tempfile.TemporaryDirectory() as d:
