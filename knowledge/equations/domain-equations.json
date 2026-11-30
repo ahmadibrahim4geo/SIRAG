@@ -1,0 +1,681 @@
+[
+  {
+    "equation_id": "population-density",
+    "name_ar": "الكثافة السكانية",
+    "name_en": "Population density",
+    "definition": "Population density",
+    "formula": "P/A",
+    "variables": [
+      "population",
+      "area_km2"
+    ],
+    "units": "persons/km²",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Population boundary and period must match area."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "population": 1000,
+      "area_km2": 10
+    },
+    "expected_result": 100,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "population-growth-percent",
+    "name_ar": "نسبة النمو السكاني",
+    "name_en": "Population percentage change",
+    "definition": "Population percentage change",
+    "formula": "100(P1-P0)/P0",
+    "variables": [
+      "first_population",
+      "last_population"
+    ],
+    "units": "%",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Comparable boundaries and positive baseline."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "first_population": 100,
+      "last_population": 120
+    },
+    "expected_result": 20,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "population-annual-growth",
+    "name_ar": "معدل النمو السنوي المركب",
+    "name_en": "Compound annual population change",
+    "definition": "Compound annual population change",
+    "formula": "100((P1/P0)^(1/t)-1)",
+    "variables": [
+      "first_population",
+      "last_population",
+      "years"
+    ],
+    "units": "%/year",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Compound annual equivalent, not a continuous growth rate."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "first_population": 100,
+      "last_population": 121,
+      "years": 2
+    },
+    "expected_result": 10,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "natural-increase-rate",
+    "name_ar": "معدل الزيادة الطبيعية",
+    "name_en": "Natural increase rate",
+    "definition": "Natural increase rate",
+    "formula": "1000(B-D)/P",
+    "variables": [
+      "births",
+      "deaths",
+      "midyear_population"
+    ],
+    "units": "per 1000 persons per declared period",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Common period and population denominator; excludes migration."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "births": 50,
+      "deaths": 20,
+      "midyear_population": 1000
+    },
+    "expected_result": 30,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "crude-birth-rate",
+    "name_ar": "معدل المواليد الخام",
+    "name_en": "Crude birth rate",
+    "definition": "Crude birth rate",
+    "formula": "1000B/P",
+    "variables": [
+      "births",
+      "midyear_population"
+    ],
+    "units": "births/1000 persons per declared period",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Same period and population."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "births": 25,
+      "midyear_population": 1000
+    },
+    "expected_result": 25,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "crude-death-rate",
+    "name_ar": "معدل الوفيات الخام",
+    "name_en": "Crude death rate",
+    "definition": "Crude death rate",
+    "formula": "1000D/P",
+    "variables": [
+      "deaths",
+      "midyear_population"
+    ],
+    "units": "deaths/1000 persons per declared period",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Same period and population."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "deaths": 10,
+      "midyear_population": 1000
+    },
+    "expected_result": 10,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "service-per-thousand",
+    "name_ar": "مؤشر الخدمة لكل ألف نسمة",
+    "name_en": "Service units per thousand",
+    "definition": "Service units per thousand",
+    "formula": "1000S/P",
+    "variables": [
+      "services",
+      "population"
+    ],
+    "units": "service units/1000 persons",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Declare service count versus capacity."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "services": 10,
+      "population": 5000
+    },
+    "expected_result": 2,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "dependency-ratio",
+    "name_ar": "نسبة الإعالة",
+    "name_en": "Dependency ratio",
+    "definition": "Dependency ratio",
+    "formula": "100(Y+O)/W",
+    "variables": [
+      "young",
+      "old",
+      "working_age"
+    ],
+    "units": "dependents/100 working-age persons",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Age-group cutoffs must be declared."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "young": 20,
+      "old": 10,
+      "working_age": 60
+    },
+    "expected_result": 50,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "percentage-point-change",
+    "name_ar": "التغير بالنقاط المئوية",
+    "name_en": "Percentage-point change",
+    "definition": "Percentage-point change",
+    "formula": "p1-p0",
+    "variables": [
+      "first_percent",
+      "last_percent"
+    ],
+    "units": "percentage points",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Do not confuse percentage points with relative growth."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "first_percent": 20,
+      "last_percent": 25
+    },
+    "expected_result": 5,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "area-percent",
+    "name_ar": "النسبة المساحية",
+    "name_en": "Area share",
+    "definition": "Area share",
+    "formula": "100Apart/Atotal",
+    "variables": [
+      "part_km2",
+      "total_km2"
+    ],
+    "units": "%",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Consistent area units and boundaries."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "part_km2": 3,
+      "total_km2": 12
+    },
+    "expected_result": 25,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "drainage-density",
+    "name_ar": "كثافة التصريف",
+    "name_en": "Drainage density",
+    "definition": "Drainage density",
+    "formula": "L/A",
+    "variables": [
+      "stream_length_km",
+      "basin_area_km2"
+    ],
+    "units": "km/km²",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Stream delineation threshold and basin definition documented."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "stream_length_km": 50,
+      "basin_area_km2": 25
+    },
+    "expected_result": 2,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "stream-frequency",
+    "name_ar": "التكرار النهري",
+    "name_en": "Stream frequency",
+    "definition": "Stream frequency",
+    "formula": "N/A",
+    "variables": [
+      "stream_count",
+      "basin_area_km2"
+    ],
+    "units": "streams/km²",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Consistent stream counting and ordering rule."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "stream_count": 20,
+      "basin_area_km2": 10
+    },
+    "expected_result": 2,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "form-factor",
+    "name_ar": "معامل الشكل",
+    "name_en": "Basin form factor",
+    "definition": "Basin form factor",
+    "formula": "A/L²",
+    "variables": [
+      "basin_area_km2",
+      "basin_length_km"
+    ],
+    "units": "dimensionless",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Declare basin length definition."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "basin_area_km2": 25,
+      "basin_length_km": 10
+    },
+    "expected_result": 0.25,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "circularity-ratio",
+    "name_ar": "نسبة الاستدارة",
+    "name_en": "Circularity ratio",
+    "definition": "Circularity ratio",
+    "formula": "4πA/P²",
+    "variables": [
+      "basin_area_km2",
+      "perimeter_km"
+    ],
+    "units": "dimensionless",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Valid boundary and appropriate area/perimeter measurement."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "basin_area_km2": 3.141592653589793,
+      "perimeter_km": 6.283185307179586
+    },
+    "expected_result": 1,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "elongation-ratio",
+    "name_ar": "نسبة الاستطالة",
+    "name_en": "Elongation ratio",
+    "definition": "Elongation ratio",
+    "formula": "2sqrt(A/π)/L",
+    "variables": [
+      "basin_area_km2",
+      "basin_length_km"
+    ],
+    "units": "dimensionless",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Length definition and spatial scale documented."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "basin_area_km2": 3.141592653589793,
+      "basin_length_km": 2
+    },
+    "expected_result": 1,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "relief-ratio",
+    "name_ar": "نسبة التضرس",
+    "name_en": "Relief ratio",
+    "definition": "Relief ratio",
+    "formula": "(Hmax-Hmin)/(1000Lkm)",
+    "variables": [
+      "max_elev_m",
+      "min_elev_m",
+      "basin_length_km"
+    ],
+    "units": "dimensionless",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Common vertical datum and metric units."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "max_elev_m": 300,
+      "min_elev_m": 100,
+      "basin_length_km": 10
+    },
+    "expected_result": 0.02,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "bifurcation-ratio",
+    "name_ar": "نسبة التشعب",
+    "name_en": "Bifurcation ratio",
+    "definition": "Bifurcation ratio",
+    "formula": "Nu/Nu+1",
+    "variables": [
+      "lower_order_count",
+      "higher_order_count"
+    ],
+    "units": "dimensionless",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Adjacent stream orders from same ordering method."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "lower_order_count": 20,
+      "higher_order_count": 5
+    },
+    "expected_result": 4,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "runoff-volume",
+    "name_ar": "حجم الجريان",
+    "name_en": "Runoff volume from equivalent depth",
+    "definition": "Runoff volume from equivalent depth",
+    "formula": "depth_mm × area_km² × 1000",
+    "variables": [
+      "runoff_depth_mm",
+      "area_km2"
+    ],
+    "units": "m³",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Runoff depth is not rainfall depth without a runoff model."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "runoff_depth_mm": 10,
+      "area_km2": 2
+    },
+    "expected_result": 20000,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "temperature-celsius-kelvin",
+    "name_ar": "تحويل سلسيوس إلى كلفن",
+    "name_en": "Celsius to kelvin",
+    "definition": "Celsius to kelvin",
+    "formula": "C+273.15",
+    "variables": [
+      "celsius"
+    ],
+    "units": "K",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Absolute temperature, not a temperature difference."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "celsius": 0
+    },
+    "expected_result": 273.15,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "temperature-kelvin-celsius",
+    "name_ar": "تحويل كلفن إلى سلسيوس",
+    "name_en": "Kelvin to Celsius",
+    "definition": "Kelvin to Celsius",
+    "formula": "K-273.15",
+    "variables": [
+      "kelvin"
+    ],
+    "units": "°C",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Absolute temperature."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "kelvin": 273.15
+    },
+    "expected_result": 0,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "temperature-range",
+    "name_ar": "المدى الحراري",
+    "name_en": "Temperature range",
+    "definition": "Temperature range",
+    "formula": "Tmax-Tmin",
+    "variables": [
+      "max_c",
+      "min_c"
+    ],
+    "units": "°C difference",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Comparable period, definition and measurement."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "max_c": 30,
+      "min_c": 10
+    },
+    "expected_result": 20,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "rainfall-depth-from-volume",
+    "name_ar": "عمق المياه من الحجم",
+    "name_en": "Equivalent water depth",
+    "definition": "Equivalent water depth",
+    "formula": "V/(1000A)",
+    "variables": [
+      "volume_m3",
+      "area_km2"
+    ],
+    "units": "mm",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Volume corresponds to the declared area; no loss model implied."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "volume_m3": 20000,
+      "area_km2": 2
+    },
+    "expected_result": 10,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "gdp-per-capita",
+    "name_ar": "نصيب الفرد من الناتج المحلي",
+    "name_en": "GDP per capita",
+    "definition": "GDP per capita",
+    "formula": "GDP/P",
+    "variables": [
+      "gdp",
+      "population"
+    ],
+    "units": "declared currency/person",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Declare currency, prices, year and nominal/real/PPP basis."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "gdp": 100000,
+      "population": 100
+    },
+    "expected_result": 1000,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "slope-percent",
+    "name_ar": "الانحدار بالنسبة المئوية",
+    "name_en": "Percent grade",
+    "definition": "Percent grade",
+    "formula": "100rise/run",
+    "variables": [
+      "rise_m",
+      "run_m"
+    ],
+    "units": "%",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Signed rise, horizontal run; not path length."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "rise_m": 1,
+      "run_m": 2
+    },
+    "expected_result": 50,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  },
+  {
+    "equation_id": "slope-degrees",
+    "name_ar": "زاوية الانحدار",
+    "name_en": "Slope angle",
+    "definition": "Slope angle",
+    "formula": "atan2(rise,run)×180/π",
+    "variables": [
+      "rise_m",
+      "run_m"
+    ],
+    "units": "degrees",
+    "domain": "Bounded finite named values; positive denominators; operation-specific ranges",
+    "assumptions": [
+      "Signed rise and horizontal run; metric units."
+    ],
+    "edge_cases": [
+      "Reject invalid inputs and zero denominators; no silent substitution"
+    ],
+    "source": "Standard arithmetic or conventional domain definition; specific original scientific/official source and method variant must be verified for the study",
+    "source_status": "REQUIRES_DOMAIN_SOURCE_VERIFICATION",
+    "example_input": {
+      "rise_m": 1,
+      "run_m": 1
+    },
+    "expected_result": 45,
+    "verification": "scripts/equations.mjs safeEquation; synthetic fixture tested"
+  }
+]

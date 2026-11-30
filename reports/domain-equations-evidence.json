@@ -1,0 +1,172 @@
+{
+  "environment": "V8 numeric known-answer and rejection cases",
+  "results": [
+    {
+      "id": "population-density",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS"
+    },
+    {
+      "id": "population-growth-percent",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "population-annual-growth",
+      "actual": 10.000000000000009,
+      "expected": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "natural-increase-rate",
+      "actual": 30,
+      "expected": 30,
+      "status": "PASS"
+    },
+    {
+      "id": "crude-birth-rate",
+      "actual": 25,
+      "expected": 25,
+      "status": "PASS"
+    },
+    {
+      "id": "crude-death-rate",
+      "actual": 10,
+      "expected": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "service-per-thousand",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "dependency-ratio",
+      "actual": 50,
+      "expected": 50,
+      "status": "PASS"
+    },
+    {
+      "id": "percentage-point-change",
+      "actual": 5,
+      "expected": 5,
+      "status": "PASS"
+    },
+    {
+      "id": "area-percent",
+      "actual": 25,
+      "expected": 25,
+      "status": "PASS"
+    },
+    {
+      "id": "drainage-density",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "stream-frequency",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "form-factor",
+      "actual": 0.25,
+      "expected": 0.25,
+      "status": "PASS"
+    },
+    {
+      "id": "circularity-ratio",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "elongation-ratio",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "relief-ratio",
+      "actual": 0.02,
+      "expected": 0.02,
+      "status": "PASS"
+    },
+    {
+      "id": "bifurcation-ratio",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS"
+    },
+    {
+      "id": "runoff-volume",
+      "actual": 20000,
+      "expected": 20000,
+      "status": "PASS"
+    },
+    {
+      "id": "temperature-celsius-kelvin",
+      "actual": 273.15,
+      "expected": 273.15,
+      "status": "PASS"
+    },
+    {
+      "id": "temperature-kelvin-celsius",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "temperature-range",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "rainfall-depth-from-volume",
+      "actual": 10,
+      "expected": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "gdp-per-capita",
+      "actual": 1000,
+      "expected": 1000,
+      "status": "PASS"
+    },
+    {
+      "id": "slope-percent",
+      "actual": 50,
+      "expected": 50,
+      "status": "PASS"
+    },
+    {
+      "id": "slope-degrees",
+      "actual": 45,
+      "expected": 45,
+      "status": "PASS"
+    },
+    {
+      "id": "reject-population-density",
+      "status": "PASS"
+    },
+    {
+      "id": "reject-temperature-kelvin-celsius",
+      "status": "PASS"
+    },
+    {
+      "id": "reject-area-percent",
+      "status": "PASS"
+    },
+    {
+      "id": "reject-relief-ratio",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Arithmetic verification only, original scientific definitions, data quality, dimensions, method variants and local domain applicability not independently certified."
+}
