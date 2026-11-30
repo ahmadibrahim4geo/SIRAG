@@ -1,0 +1,13 @@
+{
+  "plan_section": "11.2",
+  "family_count": 20,
+  "entry_count": 101,
+  "status_counts": {
+    "NATIVE_CODE_PREEXISTING": 2,
+    "DISCOVERY_REQUIRED": 70,
+    "NUMERIC_TESTED": 17,
+    "NATIVE_FIXTURE_TESTED": 4,
+    "PARTIAL_COMPOSITION": 8
+  },
+  "limitations": "Structural index of plan methods, not full implementation, full formula coverage or source verification."
+}

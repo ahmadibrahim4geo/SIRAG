@@ -1,0 +1,4476 @@
+[
+  {
+    "method_id": "buffer",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Buffer",
+    "name_ar": "نطاق الحماية",
+    "definition": "Construct a fixed-distance zone around a geometry",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: construct a fixed-distance zone around a geometry."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific point/line/polygon; distance; suitable metric CRS.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "point/line/polygon",
+      "distance",
+      "suitable metric CRS"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/native_gis.py buffer"
+    ],
+    "implementation_status": "NATIVE_CODE_PREEXISTING",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Verify distance/units, geometry validity and dissolve policy"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "clip",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Clip",
+    "name_ar": "الاقتطاع",
+    "definition": "Keep input geometry inside an explicit mask",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: keep input geometry inside an explicit mask."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific input and polygon mask; matching CRS.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "input and polygon mask",
+      "matching CRS"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/native_gis.py clip"
+    ],
+    "implementation_status": "NATIVE_CODE_PREEXISTING",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Compare area/count and boundary intersections"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "intersect",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Intersect",
+    "name_ar": "التقاطع",
+    "definition": "Retain shared geometry and attributes",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: retain shared geometry and attributes."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific two compatible layers; explicit field policy.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "two compatible layers",
+      "explicit field policy"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known overlap area and cardinality"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "union",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Union",
+    "name_ar": "الاتحاد",
+    "definition": "Partition polygon coverage into shared and exclusive pieces",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: partition polygon coverage into shared and exclusive pieces."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific valid polygons; common CRS; precision policy.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "valid polygons",
+      "common CRS",
+      "precision policy"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Area conservation and no unintended overlaps"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "dissolve",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Dissolve",
+    "name_ar": "الإذابة المكانية",
+    "definition": "Merge geometry by a declared category",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: merge geometry by a declared category."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific polygon or line; grouping field.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "polygon or line",
+      "grouping field"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Group totals, multipart geometry and attributes"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-join",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Spatial Join",
+    "name_ar": "الربط المكاني",
+    "definition": "Associate records by a declared spatial predicate",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: associate records by a declared spatial predicate."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific two layers; predicate and cardinality.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "two layers",
+      "predicate and cardinality"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Boundary/tie and unmatched records"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "overlay",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Overlay",
+    "name_ar": "التراكب المكاني",
+    "definition": "Combine geometry by an explicit overlay operation",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: combine geometry by an explicit overlay operation."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific compatible layers and units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "compatible layers and units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Geometry validity and output attribute provenance"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "erase",
+    "family": "basic-operations",
+    "context": "vector geometry",
+    "name_en": "Erase",
+    "name_ar": "الطرح المكاني",
+    "definition": "Remove portions overlapping a mask",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: remove portions overlapping a mask."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific input and mask; CRS.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "input and mask",
+      "CRS"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known removed area and boundary behavior"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "near",
+    "family": "proximity",
+    "context": "distance",
+    "name_en": "Near",
+    "name_ar": "الأقرب",
+    "definition": "Identify closest eligible feature",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: identify closest eligible feature."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific targets; eligibility; distance metric.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "targets",
+      "eligibility",
+      "distance metric"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/research.mjs nearestDirect"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Ties, missing targets and sample distances"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "euclidean-distance",
+    "family": "proximity",
+    "context": "distance",
+    "name_en": "Euclidean Distance",
+    "name_ar": "المسافة الإقليدية",
+    "definition": "Compute straight-line planar distance",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compute straight-line planar distance."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific suitable projected CRS; coordinates.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "suitable projected CRS",
+      "coordinates"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/GeoPandas"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known distance and distortion"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "geodesic-distance",
+    "family": "proximity",
+    "context": "distance",
+    "name_en": "Geodesic Distance",
+    "name_ar": "المسافة الجيوديسية",
+    "definition": "Measure shortest path on a defined ellipsoid",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure shortest path on a defined ellipsoid."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific longitude/latitude; datum and ellipsoid.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "longitude/latitude",
+      "datum and ellipsoid"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "pyproj.Geod"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Antimeridian, polar and benchmark pairs"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "nearest-neighbor",
+    "family": "proximity",
+    "context": "distance",
+    "name_en": "Nearest Neighbor",
+    "name_ar": "الجار الأقرب",
+    "definition": "Characterize proximity or point pattern using explicit metric",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: characterize proximity or point pattern using explicit metric."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific points; area/edge policy; duplicates.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "points",
+      "area/edge policy",
+      "duplicates"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL / SciPy"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known neighbor distances; CSR assumptions if testing pattern"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "proximity",
+    "family": "proximity",
+    "context": "distance",
+    "name_en": "Proximity",
+    "name_ar": "القرب المكاني",
+    "definition": "Map distance to eligible source features",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: map distance to eligible source features."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific sources; extent; metric; mask.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "sources",
+      "extent",
+      "metric",
+      "mask"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GDAL/QGIS/ArcGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Compare direct sample distances and NoData"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "shortest-path",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "Shortest Path",
+    "name_ar": "أقصر مسار",
+    "definition": "Minimize additive cost on a directed graph",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: minimize additive cost on a directed graph."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific topology; nonnegative cost; start/end.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "topology",
+      "nonnegative cost",
+      "start/end"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/core.mjs shortestPath"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known graph, disconnected nodes, directions"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "closest-facility",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "Closest Facility",
+    "name_ar": "أقرب مرفق",
+    "definition": "Minimize network cost to eligible facilities",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: minimize network cost to eligible facilities."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific nodes/edges/villages/schools; projected metres.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "nodes/edges/villages/schools",
+      "projected metres"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/network_native.py"
+    ],
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Direct vs network counterexample, ties, unreachable"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "service-area",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "Service Area",
+    "name_ar": "منطقة الخدمة",
+    "definition": "Find network reachability under cost limit",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: find network reachability under cost limit."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific graph; cutoff; cost units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "graph",
+      "cutoff",
+      "cost units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/NetworkX"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Check one-way and unreachable edges; polygon approximation separately"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "od-cost-matrix",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "OD Cost Matrix",
+    "name_ar": "مصفوفة تكلفة المنشأ والوجهة",
+    "definition": "Compare costs for origin-destination pairs",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare costs for origin-destination pairs."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific origins, destinations, directed graph.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "origins, destinations, directed graph"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/NetworkX"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Pairs, ties, no path, resource limits"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "centrality",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "Centrality",
+    "name_ar": "المركزية الشبكية",
+    "definition": "Measure declared structural importance",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure declared structural importance."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific graph; centrality definition; weights.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "graph",
+      "centrality definition",
+      "weights"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "NetworkX"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known star/path graph, directed interpretation"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "connectivity",
+    "family": "networks",
+    "context": "transport and accessibility",
+    "name_en": "Connectivity",
+    "name_ar": "الاتصالية",
+    "definition": "Identify graph components and isolation",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: identify graph components and isolation."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific topology; direction.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "topology",
+      "direction"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "NetworkX"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Component membership and bridges"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "kernel-density",
+    "family": "density-pattern",
+    "context": "point pattern",
+    "name_en": "Kernel Density",
+    "name_ar": "الكثافة النواتية",
+    "definition": "Estimate intensity with a specified kernel and bandwidth",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate intensity with a specified kernel and bandwidth."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific points, weights, metric CRS, bandwidth.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "points, weights, metric CRS, bandwidth"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/PySAL"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Edge correction and integrated intensity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "point-density",
+    "family": "density-pattern",
+    "context": "point pattern",
+    "name_en": "Point Density",
+    "name_ar": "كثافة النقاط",
+    "definition": "Count weighted points per neighborhood area",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: count weighted points per neighborhood area."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific points; neighborhood; area units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "points",
+      "neighborhood",
+      "area units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Count preservation and boundary effects"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "quadrat",
+    "family": "density-pattern",
+    "context": "point pattern",
+    "name_en": "Quadrat Analysis",
+    "name_ar": "تحليل المربعات",
+    "definition": "Compare point counts across defined quadrats",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare point counts across defined quadrats."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific points; grid; window.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "points",
+      "grid",
+      "window"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Counts and sensitivity to grid origin"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "point-pattern",
+    "family": "density-pattern",
+    "context": "point pattern",
+    "name_en": "Point Pattern",
+    "name_ar": "النمط النقطي",
+    "definition": "Describe clustering against a justified spatial null",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: describe clustering against a justified spatial null."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific points; study window; null model.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "points",
+      "study window",
+      "null model"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL pointpats"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Simulation envelope, edge correction"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "moran-i",
+    "family": "spatial-statistics",
+    "context": "spatial dependence",
+    "name_en": "Moran's I",
+    "name_ar": "معامل موران",
+    "definition": "Compute global spatial autocorrelation",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compute global spatial autocorrelation."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific values; explicit weights; zero diagonal.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "values",
+      "explicit weights",
+      "zero diagonal"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs moranI"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known matrix; permutation inference separately"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "lisa",
+    "family": "spatial-statistics",
+    "context": "spatial dependence",
+    "name_en": "LISA",
+    "name_ar": "مؤشرات الارتباط المكاني المحلية",
+    "definition": "Locate local association using a specified weights matrix",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: locate local association using a specified weights matrix."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific observations; weights; null and correction.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "observations",
+      "weights",
+      "null and correction"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL ESDA"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Permutation distributions, multiple tests and isolates"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "getis-ord-gi-star",
+    "family": "spatial-statistics",
+    "context": "spatial dependence",
+    "name_en": "Getis-Ord Gi*",
+    "name_ar": "إحصاء جيتس أورد المحلي",
+    "definition": "Identify local high/low concentration under explicit null",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: identify local high/low concentration under explicit null."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific values; weights including self per method.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "values",
+      "weights including self per method"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL ESDA"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known weights, multiple testing and boundary effects"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-weights",
+    "family": "spatial-statistics",
+    "context": "spatial dependence",
+    "name_en": "Spatial Weights",
+    "name_ar": "الأوزان المكانية",
+    "definition": "Define neighborhood influence or adjacency",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: define neighborhood influence or adjacency."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific geometries; contiguity/distance rule.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "geometries",
+      "contiguity/distance rule"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "libpysal"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Symmetry, islands, row sums and sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-autocorrelation",
+    "family": "spatial-statistics",
+    "context": "spatial dependence",
+    "name_en": "Spatial Autocorrelation",
+    "name_ar": "الارتباط الذاتي المكاني",
+    "definition": "Assess dependency with appropriate spatial statistic",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assess dependency with appropriate spatial statistic."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific variable; weights; scale.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "variable",
+      "weights",
+      "scale"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PySAL"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Compare weight definitions and inference assumptions"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-regression",
+    "family": "spatial-modeling",
+    "context": "regression",
+    "name_en": "Spatial Regression",
+    "name_ar": "الانحدار المكاني",
+    "definition": "Estimate relationships accounting for spatial structure",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate relationships accounting for spatial structure."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific response, predictors, weights, sample design.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "response, predictors, weights, sample design"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "spreg"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Residual Moran, collinearity, model comparison"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "gwr-mgwr",
+    "family": "spatial-modeling",
+    "context": "regression",
+    "name_en": "GWR/MGWR",
+    "name_ar": "الانحدار الموزون جغرافيًا",
+    "definition": "Fit local or multiscale coefficients",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: fit local or multiscale coefficients."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific metric location, response, predictors, bandwidth.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "metric location, response, predictors, bandwidth"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "mgwr"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Local sample support, collinearity, leakage and diagnostics"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "model-diagnostics",
+    "family": "spatial-modeling",
+    "context": "regression",
+    "name_en": "Model Diagnostics",
+    "name_ar": "تشخيص النموذج",
+    "definition": "Inspect residuals, generalization and assumptions",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: inspect residuals, generalization and assumptions."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific fitted model; held-out observations; coordinates.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "fitted model",
+      "held-out observations",
+      "coordinates"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs validationErrors"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Residual structure and independent validation"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "idw",
+    "family": "interpolation",
+    "context": "surface estimation",
+    "name_en": "IDW",
+    "name_ar": "الترجيح بعكس المسافة",
+    "definition": "Interpolate from distance-weighted observed values",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: interpolate from distance-weighted observed values."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific metric points; power; target; coincident values policy.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "metric points",
+      "power",
+      "target",
+      "coincident values policy"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs idw"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial holdout and exact sample behavior"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "kriging",
+    "family": "interpolation",
+    "context": "surface estimation",
+    "name_en": "Kriging",
+    "name_ar": "الكريجنج",
+    "definition": "Estimate spatial surface using modeled covariance",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate spatial surface using modeled covariance."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific samples; variogram; domain and trend assumptions.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "samples",
+      "variogram",
+      "domain and trend assumptions"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GSTools/PyKrige"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial CV, variogram fit and uncertainty calibration"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spline",
+    "family": "interpolation",
+    "context": "surface estimation",
+    "name_en": "Spline",
+    "name_ar": "الاستيفاء الشريطي",
+    "definition": "Fit smooth surface under explicit smoothness constraints",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: fit smooth surface under explicit smoothness constraints."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific samples; tension/smoothing; target grid.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "samples",
+      "tension/smoothing",
+      "target grid"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/QGIS/SciPy"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Overshoot and holdout error"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "rbf",
+    "family": "interpolation",
+    "context": "surface estimation",
+    "name_en": "RBF",
+    "name_ar": "دوال الأساس الشعاعي",
+    "definition": "Estimate surface with radial basis function",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate surface with radial basis function."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific samples; kernel; shape/smoothing.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "samples",
+      "kernel",
+      "shape/smoothing"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "SciPy RBFInterpolator"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Held-out error, numerical conditioning"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "cross-validation",
+    "family": "interpolation",
+    "context": "surface estimation",
+    "name_en": "Cross-validation",
+    "name_ar": "التحقق المتقاطع",
+    "definition": "Assess predictions on excluded observations",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assess predictions on excluded observations."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific independent folds; observed/predicted values.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "independent folds",
+      "observed/predicted values"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs spatialValidation/validationErrors"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial blocks, buffer, RMSE/bias"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "ahp",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "AHP",
+    "name_ar": "التحليل الهرمي",
+    "definition": "Derive criteria weights from pairwise comparisons",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: derive criteria weights from pairwise comparisons."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific reciprocal matrix; scale and evidence.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "reciprocal matrix",
+      "scale and evidence"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/research.mjs validateWeightsMatrix"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Consistency and sensitivity; judgments reviewed"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "topsis",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "TOPSIS",
+    "name_ar": "ترتيب البدائل حسب القرب من الحل المثالي",
+    "definition": "Rank alternatives by relative ideal and anti-ideal proximity",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: rank alternatives by relative ideal and anti-ideal proximity."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://link.springer.com/book/10.1007/978-3-642-48318-9",
+        "access": "METADATA_ONLY",
+        "type": "foundational book identity verified; full method not read"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific matrix, benefit/cost directions, weights.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "matrix, benefit/cost directions, weights"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs topsis"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known ranking, ties and sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "weighted-overlay",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "Weighted Overlay",
+    "name_ar": "التراكب الموزون",
+    "definition": "Combine comparable normalized criteria",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: combine comparable normalized criteria."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific aligned grids; justified weights and masks.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "aligned grids",
+      "justified weights and masks"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py overlay"
+    ],
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Weight sum, NoData, independent validation"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "fuzzy-overlay",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "Fuzzy Overlay",
+    "name_ar": "التراكب الضبابي",
+    "definition": "Combine declared membership surfaces using a specified operator",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: combine declared membership surfaces using a specified operator."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific membership in [0,1]; calibrated transformation.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "membership in [0,1]",
+      "calibrated transformation"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/ArcGIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known operator output and sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "suitability",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "Suitability",
+    "name_ar": "الملاءمة المكانية",
+    "definition": "Identify areas satisfying constraints and ranked criteria",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: identify areas satisfying constraints and ranked criteria."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific constraints, criterion evidence, aligned inputs.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "constraints, criterion evidence, aligned inputs"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py overlay"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Hard exclusion and validation against use case"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "sensitivity",
+    "family": "multicriteria",
+    "context": "decision analysis",
+    "name_en": "Sensitivity",
+    "name_ar": "تحليل الحساسية",
+    "definition": "Evaluate output variation across declared parameter scenarios",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: evaluate output variation across declared parameter scenarios."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific normalized criteria; alternative scenarios.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "normalized criteria",
+      "alternative scenarios"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs overlaySensitivity"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Score change, ranking stability and ranges"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "horn-slope",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Slope",
+    "name_ar": "الانحدار",
+    "definition": "Estimate gradient magnitude from neighboring elevations",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate gradient magnitude from neighboring elevations."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference, not full scientific literature"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific projected metre DEM; vertical metres.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "projected metre DEM",
+      "vertical metres"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py slope"
+    ],
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known inclined plane and NoData"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "aspect",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Aspect",
+    "name_ar": "اتجاه الانحدار",
+    "definition": "Estimate downslope azimuth clockwise from grid north",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate downslope azimuth clockwise from grid north."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference, not full scientific literature"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific 3x3 DEM window and metric spacing.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "3x3 DEM window and metric spacing"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs terrainCell"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "West/east/north/south and flats"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "curvature",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Curvature",
+    "name_ar": "التقعر والتحدب",
+    "definition": "Estimate specified second derivative of elevation",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate specified second derivative of elevation."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; curvature type and unit convention.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "curvature type and unit convention"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/SAGA/QGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Analytic surface and resolution sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "tpi",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "TPI",
+    "name_ar": "مؤشر الموضع الطبوغرافي",
+    "definition": "Compare center elevation to neighborhood average",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare center elevation to neighborhood average."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference, not full scientific literature"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific DEM; neighborhood shape/scale.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "neighborhood shape/scale"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs terrainCell"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Plane and local summit"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "tri",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "TRI",
+    "name_ar": "مؤشر خشونة التضاريس",
+    "definition": "Measure elevation differences using explicit Riley or other variant",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure elevation differences using explicit riley or other variant."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference, not full scientific literature"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific DEM; formula variant and units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "formula variant and units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs terrainCell"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known neighborhood; compare algorithms"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "hillshade",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Hillshade",
+    "name_ar": "التظليل التضاريسي",
+    "definition": "Calculate local illumination from gradient and light direction",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: calculate local illumination from gradient and light direction."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference, not full scientific literature"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific DEM; sun azimuth/elevation.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "sun azimuth/elevation"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs terrainCell"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Flat and illuminated plane; no cast-shadow claim"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "profiles",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Terrain Profiles",
+    "name_ar": "القطاعات التضاريسية",
+    "definition": "Sample elevation along a defined line",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: sample elevation along a defined line."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; line; sample spacing and datum.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "line",
+      "sample spacing and datum"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "QGIS/GDAL/OFOQ"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known transect and interpolation; vertical exaggeration"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "geomorphometry",
+    "family": "terrain",
+    "context": "DEM derivatives",
+    "name_en": "Geomorphometry",
+    "name_ar": "القياس الجيومورفولوجي",
+    "definition": "Derive and interpret terrain descriptors",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: derive and interpret terrain descriptors."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; scale; landform definition.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "scale",
+      "landform definition"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/SAGA/WhiteboxTools"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known forms, field observations and multi-scale sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "fill-breach",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Fill/Breach",
+    "name_ar": "ملء المنخفضات أو اختراقها",
+    "definition": "Condition a DEM with documented depressions treatment",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: condition a dem with documented depressions treatment."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; sink policy; real depressions.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "sink policy",
+      "real depressions"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/WhiteboxTools/PySheds"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Elevation changes and drainage continuity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "flow-direction",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Flow Direction",
+    "name_ar": "اتجاه الجريان",
+    "definition": "Assign downstream direction using chosen algorithm",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assign downstream direction using chosen algorithm."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific conditioned DEM; D8/D-infinity policy.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "conditioned DEM",
+      "D8/D-infinity policy"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py flow"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Sinks, flats, ties, expected directions"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "flow-accumulation",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Flow Accumulation",
+    "name_ar": "تراكم الجريان",
+    "definition": "Accumulate contributing cells along strictly descending D8 paths",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: accumulate contributing cells along strictly descending d8 paths."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; metric grid; units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "metric grid",
+      "units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py flow"
+    ],
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known contributing counts, flats/sinks limitations"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "watershed",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Watershed",
+    "name_ar": "حوض التصريف",
+    "definition": "Delineate upstream contributing catchment",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: delineate upstream contributing catchment."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific flow graph; verified outlet/snap; conditioned DEM.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "flow graph",
+      "verified outlet/snap",
+      "conditioned DEM"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/QGIS/WhiteboxTools"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known basin and boundary, independent outlet checks"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "stream-extraction",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Stream Extraction",
+    "name_ar": "استخراج شبكة التصريف",
+    "definition": "Extract channels from accumulated drainage under explicit threshold",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: extract channels from accumulated drainage under explicit threshold."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific flow accumulation; area threshold.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "flow accumulation",
+      "area threshold"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/QGIS/WhiteboxTools"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Field/channel comparison and scale sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "drainage-morphometry",
+    "family": "hydrology",
+    "context": "drainage",
+    "name_en": "Drainage Morphometry",
+    "name_ar": "مورفومترية أحواض التصريف",
+    "definition": "Measure basin shape and network metrics",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure basin shape and network metrics."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific validated basins, streams, order and units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "validated basins, streams, order and units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/QGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Length/area consistency, definition and scale"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "flood",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Flood Analysis",
+    "name_ar": "تحليل السيول والفيضانات",
+    "definition": "Assess flow or inundation using a model appropriate to the question",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assess flow or inundation using a model appropriate to the question."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific terrain, rainfall/discharge, roughness, boundaries.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "terrain, rainfall/discharge, roughness, boundaries"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "ANUGA/HEC-RAS/GRASS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Calibrated hydraulic results; never infer depth from D8 count"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "landslide",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Landslide Susceptibility",
+    "name_ar": "قابلية الانهيارات الأرضية",
+    "definition": "Estimate relative propensity using evidence-backed criteria",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate relative propensity using evidence-backed criteria."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific regional factors, alignment, independent landslide inventory.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "regional factors, alignment, independent landslide inventory"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py overlay"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial holdout, sensitivity; distinguish hazard/exposure/risk"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "erosion",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Erosion",
+    "name_ar": "التعرية",
+    "definition": "Estimate erosion under a defined model and domain",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate erosion under a defined model and domain."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific rainfall erosivity, soil, topography, cover and management as applicable.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "rainfall erosivity, soil, topography, cover and management as applicable"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "R/Python/GIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Unit checks, calibration and observed erosion"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "desertification",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Desertification",
+    "name_ar": "التصحر",
+    "definition": "Assess dryland degradation with temporal and field evidence",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assess dryland degradation with temporal and field evidence."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific climate, vegetation, soil, land use and reference periods.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "climate, vegetation, soil, land use and reference periods"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/GEE"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Confounding, ground data and temporal consistency"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "drought",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Drought",
+    "name_ar": "الجفاف",
+    "definition": "Measure declared meteorological/agricultural/hydrological drought",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure declared meteorological/agricultural/hydrological drought."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific appropriate long record, variable, time scale.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "appropriate long record, variable, time scale"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Xclim/R/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Distribution fit, baseline, missingness"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "coastal-risk",
+    "family": "hazards",
+    "context": "environmental hazards",
+    "name_en": "Coastal Risk",
+    "name_ar": "مخاطر السواحل",
+    "definition": "Combine defined coastal hazard, exposure and vulnerability",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: combine defined coastal hazard, exposure and vulnerability."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific hazard scenarios, elevation datum, assets, vulnerability.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "hazard scenarios, elevation datum, assets, vulnerability"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/hydraulic model"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Local validation and uncertainty; no risk from susceptibility alone"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "urban-growth",
+    "family": "urban",
+    "context": "urban geography",
+    "name_en": "Urban Growth",
+    "name_ar": "النمو العمراني",
+    "definition": "Quantify comparable mapped urban extent through time",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: quantify comparable mapped urban extent through time."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific consistent land-cover dates, classifications, area CRS.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "consistent land-cover dates, classifications, area CRS"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Independent class accuracy and transition accounting"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "urban-sprawl",
+    "family": "urban",
+    "context": "urban geography",
+    "name_en": "Urban Sprawl",
+    "name_ar": "الزحف العمراني",
+    "definition": "Measure explicitly defined spread/compactness",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: measure explicitly defined spread/compactness."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific urban extent and definition; area; population if needed.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "urban extent and definition",
+      "area",
+      "population if needed"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Scale and boundary sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "land-use-transition",
+    "family": "urban",
+    "context": "urban geography",
+    "name_en": "Land Use Transition",
+    "name_ar": "تحول استخدام الأرض",
+    "definition": "Compare paired land-use classifications",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare paired land-use classifications."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific aligned maps and harmonized classes.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "aligned maps and harmonized classes"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Transition totals, missing mask, error propagation"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "urban-suitability",
+    "family": "urban",
+    "context": "urban geography",
+    "name_en": "Urban Suitability",
+    "name_ar": "الملاءمة العمرانية",
+    "definition": "Screen candidate land for a defined urban purpose",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: screen candidate land for a defined urban purpose."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific restrictions, evidence-backed criteria and weights.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "restrictions, evidence-backed criteria and weights"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/terrain_native.py overlay"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Constraints, sensitivity and planning review"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "population-density",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Population Density",
+    "name_ar": "الكثافة السكانية",
+    "definition": "Divide population by explicitly defined area",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: divide population by explicitly defined area."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific population period/boundary, area in appropriate units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "population period/boundary, area in appropriate units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/GIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Denominator consistency and totals"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "population-distribution",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Population Distribution",
+    "name_ar": "توزيع السكان",
+    "definition": "Describe population across comparable units",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: describe population across comparable units."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific population and consistent geography.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "population and consistent geography"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Coverage and MAUP"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "population-concentration",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Population Concentration",
+    "name_ar": "التركز السكاني",
+    "definition": "Calculate defined concentration index",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: calculate defined concentration index."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific counts, areas or comparison units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "counts, areas or comparison units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/R"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Definition, denominator, range and sensitivity"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "population-change",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Population Change",
+    "name_ar": "التغير السكاني",
+    "definition": "Compare harmonized counts and periods",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare harmonized counts and periods."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific two comparable populations; boundary harmonization.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "two comparable populations",
+      "boundary harmonization"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs temporalChange"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Zero baseline and period checks"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "areal-interpolation",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Areal Interpolation",
+    "name_ar": "الاستيفاء المساحي",
+    "definition": "Allocate extensive totals between zones with explicit assumptions",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: allocate extensive totals between zones with explicit assumptions."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific source and target polygons; weights/ancillary data.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "source and target polygons",
+      "weights/ancillary data"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Tobler/GIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Mass conservation and independent data"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "service-indicators",
+    "family": "population",
+    "context": "population geography",
+    "name_en": "Service Indicators",
+    "name_ar": "مؤشرات الخدمات",
+    "definition": "Relate eligible service capacity or count to population",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: relate eligible service capacity or count to population."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific facility and population period, units and denominators.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "facility and population period, units and denominators"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Capacity vs count, coverage, uncertainty"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "coverage",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Coverage",
+    "name_ar": "التغطية",
+    "definition": "Estimate population or area within declared service threshold",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate population or area within declared service threshold."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific eligible facilities, network or direct metric, target population.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "eligible facilities, network or direct metric, target population"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/NetworkX"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "No double counting, threshold and barriers"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "efficiency",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Service Efficiency",
+    "name_ar": "كفاءة الخدمة",
+    "definition": "Compare outputs and resources for defined service objective",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare outputs and resources for defined service objective."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific inputs/outputs, comparability and definition.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "inputs/outputs, comparability and definition"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Python/R"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Ratio/DEA assumptions, data quality"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "accessibility",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Accessibility",
+    "name_ar": "إمكانية الوصول",
+    "definition": "Estimate access under defined travel cost and eligibility",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate access under defined travel cost and eligibility."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific network, facilities, demand, cost.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "network, facilities, demand, cost"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/network_native.py"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Unreachable, speeds and direction; no fabricated time"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-equity",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Spatial Equity",
+    "name_ar": "العدالة المكانية",
+    "definition": "Compare service access across groups and places",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare service access across groups and places."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific group data, accessibility, ethical approval.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "group data, accessibility, ethical approval"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/R/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Small cells, uncertainty, relevant denominators"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "site-selection",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Site Selection",
+    "name_ar": "اختيار المواقع",
+    "definition": "Rank feasible sites under constraints and demand",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: rank feasible sites under constraints and demand."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific candidate sites, demand, cost and restrictions.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "candidate sites, demand, cost and restrictions"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "spopt/GIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Sensitivity, constraints and independent review"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "capacity",
+    "family": "services",
+    "context": "service geography",
+    "name_en": "Capacity",
+    "name_ar": "السعة الاستيعابية",
+    "definition": "Compare eligible demand with capacity",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare eligible demand with capacity."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific capacity units, demand, allocation rule.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "capacity units, demand, allocation rule"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/optimization"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Unserved demand, time/eligibility and double counting"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "climate-mean",
+    "family": "climate",
+    "context": "climate geography",
+    "name_en": "Climate Mean",
+    "name_ar": "المتوسط المناخي",
+    "definition": "Aggregate observations using variable semantics and time weighting",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: aggregate observations using variable semantics and time weighting."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific units, calendar, period and completeness.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "units, calendar, period and completeness"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Xarray/Xclim"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Missingness, time weights and baseline"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "climate-trend",
+    "family": "climate",
+    "context": "climate geography",
+    "name_en": "Climate Trend",
+    "name_ar": "الاتجاه المناخي",
+    "definition": "Estimate trend with temporal assumptions",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate trend with temporal assumptions."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific comparable time series; seasonality, autocorrelation.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "comparable time series",
+      "seasonality, autocorrelation"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs linearTrend"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Residuals, effect, uncertainty and independence"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "climate-extremes",
+    "family": "climate",
+    "context": "climate geography",
+    "name_en": "Climate Extremes",
+    "name_ar": "التطرفات المناخية",
+    "definition": "Calculate explicitly defined extreme indices",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: calculate explicitly defined extreme indices."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific daily or suitable records, baseline and threshold.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "daily or suitable records, baseline and threshold"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Xclim/R"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Completeness, calendar and benchmark calculation"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "climate-interpolation",
+    "family": "climate",
+    "context": "climate geography",
+    "name_en": "Climate Interpolation",
+    "name_ar": "الاستيفاء المناخي",
+    "definition": "Estimate climate field from samples and covariates",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate climate field from samples and covariates."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific stations, time, terrain if justified.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "stations, time, terrain if justified"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs idw"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial CV and representativeness"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "seasonal-comparison",
+    "family": "climate",
+    "context": "climate geography",
+    "name_en": "Seasonal Comparison",
+    "name_ar": "المقارنة الفصلية",
+    "definition": "Compare seasons with appropriate variable aggregation",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare seasons with appropriate variable aggregation."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific calendar, season definition, missingness.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "calendar, season definition, missingness"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Xarray/Xclim"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Cross-year season handling and equal periods"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "preprocessing",
+    "family": "remote-sensing",
+    "context": "earth observation",
+    "name_en": "Preprocessing",
+    "name_ar": "المعالجة الأولية",
+    "definition": "Prepare comparable EO products with verified band and QA semantics",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: prepare comparable eo products with verified band and qa semantics."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific sensor/product, calibration, scale, masks, grid.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "sensor/product, calibration, scale, masks, grid"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GDAL/GEE/Rasterio"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Product-specific QA and reproducibility"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spectral-indices",
+    "family": "remote-sensing",
+    "context": "earth observation",
+    "name_en": "Spectral Indices",
+    "name_ar": "المؤشرات الطيفية",
+    "definition": "Compute explicit named band formula on scaled reflectance",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compute explicit named band formula on scaled reflectance."
+    ],
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/landsat-missions/normalized-difference-moisture-index",
+        "access": "WEB_DOCUMENTATION",
+        "type": "official product reference"
+      },
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/raster-functions/band-arithmetic-function.html",
+        "access": "WEB_DOCUMENTATION",
+        "type": "operational reference"
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/abs/10.1080/01431160600589179",
+        "access": "ABSTRACT_ONLY",
+        "type": "MNDWI study; abstract inspected"
+      }
+    ],
+    "source_review_status": "REFERENCE_CHECKED_LIMITED",
+    "assumptions": [
+      "Confirm method-specific verified sensor mapping, masks, reflectance, denominator.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "verified sensor mapping, masks, reflectance, denominator"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs spectralIndex"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known values, NoData, no universal threshold"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "classification",
+    "family": "remote-sensing",
+    "context": "earth observation",
+    "name_en": "Classification",
+    "name_ar": "التصنيف",
+    "definition": "Assign land-cover labels using documented classifier",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assign land-cover labels using documented classifier."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific training labels, features, independent validation.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "training labels, features, independent validation"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scikit-learn/GEE/QGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Confusion matrix, spatial separation and sampling"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "change-detection",
+    "family": "remote-sensing",
+    "context": "earth observation",
+    "name_en": "Change Detection",
+    "name_ar": "كشف التغير",
+    "definition": "Compare comparable observations or classes across time",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compare comparable observations or classes across time."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific co-registered data, dates, masks and definitions.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "co-registered data, dates, masks and definitions"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python/GEE"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Independent verification and uncertainty"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "lst",
+    "family": "remote-sensing",
+    "context": "earth observation",
+    "name_en": "LST",
+    "name_ar": "درجة حرارة سطح الأرض",
+    "definition": "Estimate or retrieve surface temperature with product-specific method",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: estimate or retrieve surface temperature with product-specific method."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific thermal data, emissivity, atmosphere and scale.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "thermal data, emissivity, atmosphere and scale"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "USGS/GEE/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Units, calibration and independent measurements"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "viewshed",
+    "family": "visibility",
+    "context": "visibility and panorama",
+    "name_en": "Viewshed",
+    "name_ar": "مجال الرؤية",
+    "definition": "Determine visible terrain given observer and algorithm",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: determine visible terrain given observer and algorithm."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM, observer/target heights, curvature policy.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM, observer/target heights, curvature policy"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/QGIS/ArcGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known occlusion, distance and DEM quality"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "line-of-sight",
+    "family": "visibility",
+    "context": "visibility and panorama",
+    "name_en": "Line of Sight",
+    "name_ar": "خط الرؤية",
+    "definition": "Test obstruction along specified observer-target path",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: test obstruction along specified observer-target path."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM, elevations and sampling.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM, elevations and sampling"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GRASS/QGIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known ridge/occlusion; curvature/refraction policy"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "terrain-panorama",
+    "family": "visibility",
+    "context": "visibility and panorama",
+    "name_en": "Terrain Panorama",
+    "name_ar": "بانوراما التضاريس",
+    "definition": "Project observed terrain into an angular profile",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: project observed terrain into an angular profile."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific DEM; viewpoint, FOV, orientation, horizon and elevation.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "DEM",
+      "viewpoint, FOV, orientation, horizon and elevation"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "OFOQ/SGI"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known peaks and geometry; no photograph claim"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "landscape-metrics",
+    "family": "landscape",
+    "context": "landscape ecology",
+    "name_en": "Landscape Metrics",
+    "name_ar": "مقاييس المشهد الطبيعي",
+    "definition": "Compute explicitly defined patch and class metrics",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: compute explicitly defined patch and class metrics."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific categorical map, adjacency, pixel size, extent.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "categorical map, adjacency, pixel size, extent"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PyLandStats"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Known patches, units and edge effects"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "fragmentation",
+    "family": "landscape",
+    "context": "landscape ecology",
+    "name_en": "Fragmentation",
+    "name_ar": "تجزؤ المشهد",
+    "definition": "Quantify habitat/landscape division under defined class and adjacency",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: quantify habitat/landscape division under defined class and adjacency."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific classified map, patch definition.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "classified map, patch definition"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "PyLandStats"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Scale sensitivity and known patterns"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "landscape-connectivity",
+    "family": "landscape",
+    "context": "landscape ecology",
+    "name_en": "Landscape Connectivity",
+    "name_ar": "ترابط المشهد",
+    "definition": "Assess structural or functional connectivity using declared model",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: assess structural or functional connectivity using declared model."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific habitat, barriers/resistance, species if needed.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "habitat, barriers/resistance, species if needed"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "GIS/Python"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Sensitivity, calibration, structural vs functional distinction"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "space-time",
+    "family": "spatiotemporal",
+    "context": "space-time",
+    "name_en": "Space-Time Analysis",
+    "name_ar": "التحليل المكاني الزماني",
+    "definition": "Analyze events or variables across space and time",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: analyze events or variables across space and time."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific space/time keys, spatial support, comparable observations.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "space/time keys, spatial support, comparable observations"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "Xarray/PySAL/GIS"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Missingness, sampling and dependence"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "time-series",
+    "family": "spatiotemporal",
+    "context": "space-time",
+    "name_en": "Time Series",
+    "name_ar": "السلاسل الزمنية",
+    "definition": "Model temporally ordered values with calendar and frequency",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: model temporally ordered values with calendar and frequency."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific time index, units, gaps, seasonality.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "time index, units, gaps, seasonality"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "statsmodels/Xarray"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Residual autocorrelation and holdout"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "change-trend",
+    "family": "spatiotemporal",
+    "context": "space-time",
+    "name_en": "Change & Trend",
+    "name_ar": "التغير والاتجاه",
+    "definition": "Quantify comparable changes or slopes",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: quantify comparable changes or slopes."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific aligned definitions and time units.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "aligned definitions and time units"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs temporalChange/linearTrend"
+    ],
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Zero baseline, residuals, uncertainty"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "random-forest",
+    "family": "geoai",
+    "context": "machine learning",
+    "name_en": "Random Forest",
+    "name_ar": "الغابات العشوائية",
+    "definition": "Fit tree ensemble for declared classification/regression",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: fit tree ensemble for declared classification/regression."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific features, labels, blocks, parameters and seed.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "features, labels, blocks, parameters and seed"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scikit-learn"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial test split, baseline and calibration"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "xgboost",
+    "family": "geoai",
+    "context": "machine learning",
+    "name_en": "XGBoost",
+    "name_ar": "التعزيز التدرجي",
+    "definition": "Fit gradient-boosted model for specified task",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: fit gradient-boosted model for specified task."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific features, labels, tuning and independent test.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "features, labels, tuning and independent test"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "XGBoost"
+    ],
+    "implementation_status": "DISCOVERY_REQUIRED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial leakage, overfit, baseline and error"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "spatial-ml",
+    "family": "geoai",
+    "context": "machine learning",
+    "name_en": "Spatial ML",
+    "name_ar": "التعلم الآلي المكاني",
+    "definition": "Model spatial outcome with explicit dependence/leakage control",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: model spatial outcome with explicit dependence/leakage control."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific geo-linked samples, blocks and meaningful features.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "geo-linked samples, blocks and meaningful features"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/analysis_extensions.mjs spatialValidation"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Spatial split, buffer, geographic generalization"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  },
+  {
+    "method_id": "ml-classification-regression",
+    "family": "geoai",
+    "context": "machine learning",
+    "name_en": "ML Classification/Regression",
+    "name_ar": "التصنيف والانحدار بالتعلم الآلي",
+    "definition": "Evaluate predictions against independent observations",
+    "applicable_questions": [
+      "Use when the research question explicitly requires: evaluate predictions against independent observations."
+    ],
+    "scientific_sources": [],
+    "source_review_status": "DISCOVERY_REQUIRED",
+    "assumptions": [
+      "Confirm method-specific ground truth, features, task and sampling design.",
+      "Scientific and regional suitability not inferred from tool availability."
+    ],
+    "data_requirements": [
+      "ground truth, features, task and sampling design"
+    ],
+    "equations": null,
+    "units": "Declare actual variables and measurement units before execution",
+    "preprocessing": [
+      "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
+    ],
+    "parameters": [
+      "Declare all method-specific parameters; do not infer defaults from software name"
+    ],
+    "engine_mappings": [
+      "scripts/scientific.mjs confusionMatrix; scripts/analysis_extensions.mjs validationErrors"
+    ],
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "validation": [
+      "Confusion matrix or RMSE, calibration and independence"
+    ],
+    "example": null,
+    "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
+    "deliverables": [
+      "MethodCard",
+      "input/output provenance",
+      "actual requested results and validation evidence"
+    ]
+  }
+]

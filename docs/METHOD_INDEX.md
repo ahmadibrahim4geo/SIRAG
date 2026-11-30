@@ -1,0 +1,28 @@
+# Method discovery index — master plan §11.2
+
+101 named method entries across 20 families, each with an explicit definition, Arabic/English label, inputs, validation target and candidate engine or actual partial implementation path. The index is not a fully verified scientific encyclopedia: records with DISCOVERY_REQUIRED need original scientific sources, equations and actual execution validation; numerical and native fixture statuses remain bounded. It is deliberately not a whitelist. For new analyses search the literature and construct a new complete MethodCard.
+
+| Family | Entries |
+|---|---:|
+| basic-operations | 8 |
+| proximity | 5 |
+| networks | 6 |
+| density-pattern | 4 |
+| spatial-statistics | 5 |
+| spatial-modeling | 3 |
+| interpolation | 5 |
+| multicriteria | 6 |
+| terrain | 8 |
+| hydrology | 6 |
+| hazards | 6 |
+| urban | 4 |
+| population | 6 |
+| services | 6 |
+| climate | 5 |
+| remote-sensing | 5 |
+| visibility | 3 |
+| landscape | 3 |
+| spatiotemporal | 3 |
+| geoai | 4 |
+
+Use `plan-method-index.json` alongside the existing detailed example cards and the original plan. Do not misrepresent a candidate engine as installed. Operational links and source-access labels are separate from scientific method validation.
