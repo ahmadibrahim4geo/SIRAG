@@ -31,9 +31,9 @@ Use `plan-method-index.json` alongside the existing detailed example cards and t
 
 - NATIVE_CODE_PREEXISTING: 2
 - NATIVE_FIXTURE_TESTED: 14
-- DISCOVERY_REQUIRED: 8
+- DISCOVERY_REQUIRED: 0
 - NUMERIC_TESTED: 32
-- PARTIAL_COMPOSITION: 45
+- PARTIAL_COMPOSITION: 53
 
 For the supplemental primary and operational references, see `field-spatial-climate-sources.json`. The index is still a discovery aid; no method becomes scientifically accepted from a fixture or source metadata alone.
 
@@ -44,3 +44,5 @@ See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten inde
 [Applied geography](APPLIED_GEOGRAPHY.md) expands bounded component mappings; CI confirmed in run 46433932220.
 
 [Advanced spatial](ADVANCED_SPATIAL.md): five additional partial components; CI confirmed in run 46434590073.
+
+[Environmental and GeoAI components](ENVIRONMENT_AND_GEOAI.md) add bounded mappings for the remaining eight entries; new CI pending. The method index is not a completed scientific encyclopedia.

@@ -16,3 +16,5 @@ lxml==6.1.1
 fonttools==4.63.0
 pandas==2.2.3
 jsonschema==4.26.0
+scikit-learn==1.9.1
+xgboost-cpu==3.4.1

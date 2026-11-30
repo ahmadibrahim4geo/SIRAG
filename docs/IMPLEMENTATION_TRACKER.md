@@ -77,3 +77,6 @@ Run [46434590073](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/4643459
 
 ## Structure reconciliation
 Audited all 140 paths from master plan §22: 34 missing at baseline; 32 filled with actual core logic, canonical registries, integration descriptors or categorized tests. LICENSE requires owner approval; dist is generated. See `reports/STRUCTURE_AUDIT.md`. No functionality claim based on presence. New CI pending.
+
+## General workflow and remaining index entries
+Added general workflow composition, four domain examples, spatial error model with fixed lambda, actual random forest/XGBoost, supplied flood/coastal exposure and damage scenarios, dryland indicator screening and bounded viewshed. All 101 have at least one component mapping; full scientific acceptance is still open. New CI pending.

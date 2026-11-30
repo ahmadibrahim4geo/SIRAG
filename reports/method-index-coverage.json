@@ -5,10 +5,9 @@
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 14,
-    "PARTIAL_COMPOSITION": 45,
-    "NUMERIC_TESTED": 32,
-    "DISCOVERY_REQUIRED": 8
+    "PARTIAL_COMPOSITION": 53,
+    "NUMERIC_TESTED": 32
   },
-  "limitations": "Latest component fixture CI confirmed. 8 discovery-only methods; all 101 still require appropriate scientific source/assumption and scenario-specific acceptance before claiming full scientific execution.",
+  "limitations": "All 101 entries now map to at least a bounded component or preexisting code; new CI pending. No inference of complete method or scientific acceptance.",
   "latest_evidence": "reports/confirmed-advanced-spatial-ci.json"
 }

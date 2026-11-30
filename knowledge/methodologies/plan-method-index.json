@@ -1380,10 +1380,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "spreg"
+      "spreg",
+      "scripts/spatial_models_native.py#spatial_error"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Spatial error GLS conditional on fixed lambda, no inference. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Residual Moran, collinearity, model comparison"
     ],
@@ -2806,10 +2807,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "ANUGA/HEC-RAS/GRASS"
+      "ANUGA/HEC-RAS/GRASS",
+      "scripts/environment_native.py#flood_exposure"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Supplied flood depth and exposure scenario, no hydrodynamic model. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Calibrated hydraulic results; never infer depth from D8 count"
     ],
@@ -2936,10 +2938,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "Python/GEE"
+      "Python/GEE",
+      "scripts/environment_native.py#degradation_screen"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Reviewed dryland indicator categories only, not causal attribution. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Confounding, ground data and temporal consistency"
     ],
@@ -3023,10 +3026,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/hydraulic model"
+      "GIS/hydraulic model",
+      "scripts/environment_native.py#flood_exposure"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Supplied coastal depth/exposure/damage scenario, no probabilistic risk. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Local validation and uncertainty; no risk from susceptibility alone"
     ],
@@ -4141,10 +4145,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "scikit-learn/GEE/QGIS"
+      "scikit-learn/GEE/QGIS",
+      "scripts/spatial_models_native.py#fit_model"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Explicit spatial holdout classification of supplied features. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Confusion matrix, spatial separation and sampling"
     ],
@@ -4281,10 +4286,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GRASS/QGIS/ArcGIS"
+      "GRASS/QGIS/ArcGIS",
+      "scripts/environment_native.py#viewshed"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded piecewise-constant cell grid, short flat-earth model. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Known occlusion, distance and DEM quality"
     ],
@@ -4719,10 +4725,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "scikit-learn"
+      "scikit-learn",
+      "scripts/spatial_models_native.py#fit_model"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Actual random forest classifier/regressor; one spatial holdout. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Spatial test split, baseline and calibration"
     ],
@@ -4762,10 +4769,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "XGBoost"
+      "XGBoost",
+      "scripts/spatial_models_native.py#fit_model"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Actual CPU XGBoost classifier/regressor; one spatial holdout. CI pending; scientific and regional acceptance not established.",
     "validation": [
       "Spatial leakage, overfit, baseline and error"
     ],
