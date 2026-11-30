@@ -40,7 +40,7 @@ export function startSession({id,contract,mode,categories,locale="ar",entry,cons
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
- return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],events:[]};
+ return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[]};
 }
 function next(s,type,data={}){const n=copy(s);n.revision++;n.events.push({revision:n.revision,type,...data});return n}
 export function answer(s,key,status,value=null){
@@ -52,6 +52,8 @@ export function delegateUnknowns(s){
 }
 export function questionPlan(s,maximum=1){
  if(!Number.isInteger(maximum)||maximum<1||maximum>3)throw Error("Ask at most three questions per round");
+ const followups=(s.dialogue??[]).filter(q=>q.status==="pending"&&q.version===s.active&&q.scope_revision===(s.scope_revision??0));
+ if(followups.length)return followups.slice(0,maximum).map(q=>({key:q.id,question:q.question,stage:q.stage,reason:q.reason}));
  if(!["no-topic","idea","proposal"].includes(s.entry))return [];
  return fields.filter(k=>!Object.hasOwn(s.answers,k)&&!s.asked.includes(k)).slice(0,maximum).map(k=>({key:k,question:questions[k]}));
 }
@@ -98,7 +100,7 @@ export function decide(s,id,decision,replacement){
 }
 export function setScope(s,{contract,mode,categories,locations=[]}){
  contractCheck(contract);if(!modes.has(mode)||!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Invalid updated scope");
- const n=next(s,"scope_changed");n.contract=copy(contract);n.mode=mode;n.categories=validCategories(categories);n.locations=unique(locations);
+ const n=next(s,"scope_changed");n.scope_revision=(s.scope_revision??0)+1;n.contract=copy(contract);n.mode=mode;n.categories=validCategories(categories);n.locations=unique(locations);
  for(const x of n.issues)if(x.decision==="accepted"&&!x.applied)x.decision="pending";
  return n;
 }
@@ -125,7 +127,7 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s){
- return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery};
+ return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){
@@ -150,4 +152,61 @@ export function attachDocument(s,d){
  const n=next(s,"attach_document",{id:str(d.id,"document ID"),sha256:d.sha256});n.documents.push(copy(d));n.active=d.sha256;n.entry="manuscript";
  for(const x of n.issues)if(x.decision==="accepted"&&!x.applied)x.decision="pending";
  return n;
+}
+
+const stages=new Set(["intake","review","analysis","drafting","validation","delivery"]);
+export function recordUnderstanding(s,u){
+ need(s,"read");need(s,"analyze");
+ if(!s.active||u.version!==s.active||!["COMPLETE","PARTIAL","BLOCKED"].includes(u.status))throw Error("Actual current document version and coverage required");
+ for(const k of ["summary","coverage","instructions","evidence"])str(u[k],k);
+ const n=next(s,"understanding",{version:s.active,status:u.status});(n.understanding??=[]).push(copy(u));return n;
+}
+export function proposeQuestion(s,q){
+ if(!stages.has(q.stage)||!["clarify","viewpoint","choice","evidence","followup"].includes(q.kind))throw Error("Explicit question stage and purpose required");
+ for(const k of ["id","question","reason","topic"])str(q[k],k);
+ if(s.active&&!(s.understanding??[]).some(u=>u.version===s.active&&["COMPLETE","PARTIAL"].includes(u.status))&&q.kind!=="evidence")throw Error("Read and understand actual document before consultation");
+ if(q.kind==="viewpoint"&&!["advise","review-only","propose"].includes(s.mode)&&q.required!==true)throw Error("Do not delay clear edits with optional questions");
+ const history=s.dialogue??[];
+ if(history.some(x=>x.id===q.id))throw Error("Duplicate question ID");
+ if(history.some(x=>x.topic===q.topic&&x.version===s.active&&x.scope_revision===(s.scope_revision??0)))throw Error("Topic already asked; changed context required");
+ const n=next(s,"question",{id:q.id,stage:q.stage});(n.dialogue??=[]).push({...copy(q),version:s.active,scope_revision:s.scope_revision??0,status:"pending"});return n;
+}
+export function markDialogueAsked(s,ids){
+ if(!Array.isArray(ids)||!ids.length||ids.length>3||unique(ids).length!==ids.length)throw Error("One to three questions per round");
+ const n=next(s,"dialogue_asked",{ids});
+ for(const id of ids){const q=(n.dialogue??[]).find(x=>x.id===id);if(!q||q.status!=="pending"||q.version!==s.active||q.scope_revision!==(s.scope_revision??0))throw Error("Question stale or already asked");q.status="asked";}
+ return n;
+}
+export function answerDialogue(s,id,status,value=null){
+ if(!["known","unknown","delegated","not-applicable"].includes(status)||status==="known"&&(typeof value!=="string"||!value.trim()))throw Error("Invalid answer");
+ const n=next(s,"dialogue_answer",{id,status});const q=(n.dialogue??[]).find(x=>x.id===id);
+ if(!q||!["pending","asked"].includes(q.status)||q.version!==s.active||q.scope_revision!==(s.scope_revision??0))throw Error("Stale or answered question");
+ q.status=status;q.answer=status==="known"?value:null;return n;
+}
+export function recordViewpoint(s,v){
+ for(const k of ["topic","viewpoint"])str(v[k],k);
+ const n=next(s,"viewpoint",{topic:v.topic});(n.viewpoints??=[]).push({topic:v.topic,viewpoint:v.viewpoint,version:s.active,classification:"RESEARCHER_VIEW_NOT_VERIFIED_FACT"});return n;
+}
+export function paginationOptions(s){
+ if(!s.categories.some(c=>["numbering","formatting","structure"].includes(c)))return [];
+ return [{id:"continuous-0",profile:{continuous_pages:{start:0,cover:"visible"}}},{id:"continuous-1",profile:{continuous_pages:{start:1,cover:"visible"}}},...["arabicAbjad","arabicAlpha","lowerRoman","upperRoman","lowerLetter","upperLetter"].map(fmt=>({id:fmt,profile:{page_sections:{preliminary_format:fmt,main_start:1}}}))];
+}
+export function choosePagination(s,p){
+ if(!paginationOptions(s).length||!["institution","researcher","fallback"].includes(p.basis))throw Error("Numbering scope and policy basis required");
+ if(p.basis==="institution")str(p.locator,"institution guideline locator");
+ if(p.basis==="fallback"&&p.disclosed!==true)throw Error("Fallback must be disclosed");
+ const profile=p.profile;
+ if(!profile||Object.keys(profile).length!==1)throw Error("Choose one numbering profile");
+ if(profile.continuous_pages){const x=profile.continuous_pages;if(!Number.isInteger(x.start)||x.start<0||x.start>9999||!["visible","hidden_counted","excluded"].includes(x.cover))throw Error("Invalid continuous numbering");}
+ else if(profile.page_sections){const x=profile.page_sections;if(!["decimal","arabicAbjad","arabicAlpha","lowerRoman","upperRoman","lowerLetter","upperLetter"].includes(x.preliminary_format)||!Number.isInteger(x.main_start)||x.main_start<0||x.main_start>9999)throw Error("Invalid split numbering");}
+ else throw Error("Unknown numbering profile");
+ const n=next(s,"pagination_choice",{basis:p.basis});(n.pagination_choices??=[]).push({...copy(p),version:s.active,scope_revision:s.scope_revision??0});return n;
+}
+export function recordStyleGuidance(s,g){
+ if(!s.categories.some(c=>["style","paragraph"].includes(c))&&s.mode!=="create")throw Error("Style scope required");
+ for(const k of ["feature","guidance","source_id","locator"])str(g[k],k);
+ if(g.reviewed!==true||!["FULL_TEXT","USER_PROVIDED"].includes(g.access))throw Error("Actual inspected text required");
+ if(g.kind==="researcher-correction"&&g.consent!==true)throw Error("Consent required to learn from researcher corrections");
+ if(!["academic-source","researcher-correction","institution"].includes(g.kind))throw Error("Style source kind required");
+ const n=next(s,"style_guidance",{feature:g.feature});(n.style_guidance??=[]).push({feature:g.feature,guidance:g.guidance,source_id:g.source_id,locator:g.locator,kind:g.kind,access:g.access,version:s.active});return n;
 }
