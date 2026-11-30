@@ -5,3 +5,7 @@
 ## Local native extension
 
 `research_io.py` extracts limited read-only PDF/DOCX/XLSX/text content. `word_revisions.py` generates true OOXML `w:ins`/`w:del` markup for explicitly approved, eligible single-run replacements. Tested with a generated Arabic DOCX and table, structural verification, preserved formatting and unchanged original hash. Native Word UI and more complex documents remain untested. See [Native extensions](NATIVE_EXTENSIONS.md).
+
+## Five tested review modes
+
+See [REVIEW_MODES.md](REVIEW_MODES.md) for the new local `review_modes.py` adapter. It creates classic OOXML comments, highlighting, red replacement, red underlining or clean replacement while preserving untouched package parts. Actual generated DOCX fixtures reopened successfully. Native Word UI and complex markup remain untested.

@@ -9,3 +9,7 @@ Node 20+, no external npm packages. Run `node scripts/sirag.mjs summary examples
 ## Native extensions validated on local files
 
 Seven additional native fixture tests ran successfully. See [Native extensions](NATIVE_EXTENSIONS.md) for local document extraction, OOXML revisions, terrain, directed network and Arabic choropleth commands. Matching Git blob hashes are recorded in the evidence report.
+
+## Quality, governance and research delivery
+
+The CLI accepts `coordinates`, `style`, `symbols`, `palette`, `profile`, `authenticity`, `method`, `external`, `conflict`, `publication`, `privacy`, `output`, and `researchRun` via authorized JSON. See [Quality](QUALITY_EXTENSIONS.md) and [Governance](GOVERNANCE_EXTENSIONS.md) for limits. Native Python: [review modes](REVIEW_MODES.md) and [research project](RESEARCH_PROJECT.md). CLI dispatch wiring is new; native Node invocation has not been rerun in this batch.
