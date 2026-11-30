@@ -1,0 +1,102 @@
+[
+  {
+    "id": "candidate-15",
+    "repo": "yy/scholar-kit",
+    "readme_blob": "4633ef9772deeb266fb9c9030e256782cf79c85c",
+    "analysis": "Reference lookup, citation and symbolic-math verification; possible external manuscript/figure disclosure. Keep only reference until per-operation privacy review.",
+    "coverage": "reference-verification; equation-validation",
+    "license": "MIT",
+    "license_blob": "dd83e0356fba26e24839cb34b4096b5eab9128a4",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-16",
+    "repo": "vincenzoimp/academic-research-skills",
+    "readme_blob": "9ba925e71ef99a850c2d07894aa71bd1a9a72829",
+    "analysis": "Paper digests, citation graph and submission lifecycle; tightly coupled scaffold; SIRAG uses its own scope and folder contracts.",
+    "coverage": "literature-review; reviewer-response",
+    "license": "MIT",
+    "license_blob": "230b7cb69dd3e38bc98d2067649914db1deb30f4",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-17",
+    "repo": "Xuzhen-Li/literature-review-skills",
+    "readme_blob": "432633aa2ee06184ea4d228a9b2eb8b8482e3190",
+    "analysis": "Review protocol, explicit approval gates, identifier checks and reference exports; do not adopt automatic download without user permission.",
+    "coverage": "systematic-review; source-verification",
+    "license": "MIT",
+    "license_blob": "091fc3d306cb3d867cf9db99913877720f6617c7",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-18",
+    "repo": "ShaishavMaisuria/research-paper-lifecycle-skills",
+    "readme_blob": "5593a0cb089f2c56e5e1075e6e2e98b8a2f73d6c",
+    "analysis": "Venue-specific submission preparation and publication checks; submission always requires explicit authorization.",
+    "coverage": "publication-ethics; reviewer-response",
+    "license": "Apache-2.0",
+    "license_blob": "eb3828b3020dcbadce1a382b44aba04afd818b55",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-19",
+    "repo": "TerraLabAI/geoai-skills",
+    "readme_blob": "86da8c70e8103876f2429e396bdc5be59d2d53a8",
+    "analysis": "QGIS, spatial SQL, remote sensing, object detection and cartography; potential overlap with GIS Development Skills; native code remains unreviewed.",
+    "coverage": "geospatial-engine-selection; spatial-analysis; research-tool-generation",
+    "license": "MIT",
+    "license_blob": "1a163822c5020fc1a9919151283f8a7fe17e4cb4",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-21",
+    "repo": "junbolian/Academic-Humanizer",
+    "readme_blob": "dab384e6c7e3deae8f3e261df01cd733ad903cdd",
+    "analysis": "Editing protection for numeric, equation and citation tokens; no detector evasion and no removal of necessary reproducibility detail.",
+    "coverage": "academic-writing-authenticity; academic-editing",
+    "license": "MIT",
+    "license_blob": "3fb46d7daf2013c20dc5c3a41bacec9bf60296b8",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-22",
+    "repo": "Wang-Ruibin/paper-alchemist",
+    "readme_blob": "18c402b44b17364d852d939ba4cc626b0f670a78",
+    "analysis": "Section-level evidence and approved writing-profile guidance; no automatic install or transfer of author samples.",
+    "coverage": "writing-style-learning; scientific-writing",
+    "license": "MIT",
+    "license_blob": "92aa3ca964425e35a0eeccc1f7d4ae787149e107",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-23",
+    "repo": "blader/humanizer",
+    "readme_blob": "86dc45f76a5755a85c57013088b38c6dd2e73e18",
+    "analysis": "General repetitive wording review; lower priority than scientific correctness; no detector-evasion goals.",
+    "coverage": "academic-writing-authenticity",
+    "license": "MIT",
+    "license_blob": "625297fb778f32eb39d3a5b97e3e3b611b7304d6",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-24",
+    "repo": "WenyuChiou/academic-writing-skills",
+    "readme_blob": "12d8ca47fe51f995a34354be7faabeb1291e5f16",
+    "analysis": "Evidence-linked manuscript planning, review-only default, language-specific guidance; use only relevant language route.",
+    "coverage": "scientific-writing; scientific-review",
+    "license": "MIT",
+    "license_blob": "c71119323e8397ed3307004e4ecce4f0dca92908",
+    "license_path": "LICENSE"
+  },
+  {
+    "id": "candidate-25",
+    "repo": "Jason-Mar1/awesome-academic-research-skills",
+    "readme_blob": "1bf1e3b009090f9027ac22d74de2f72f2c6693a0",
+    "analysis": "Discovery index only, not validation, installation or license permission.",
+    "coverage": "research-tool-generation",
+    "license": "UNKNOWN",
+    "license_blob": "2500943bc8e7f4397c28589316d60c8526fa62b5",
+    "license_path": "LICENSE"
+  }
+]
