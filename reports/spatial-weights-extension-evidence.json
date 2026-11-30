@@ -1,0 +1,19 @@
+{
+  "base_commit": "0d39a420efdc18eddbf5099ed80074dc802cc362",
+  "execution": "V8 isolate; exact module and test bodies, imports removed and test registration replaced with synchronous runner",
+  "passed": 7,
+  "failed": 0,
+  "cases": [
+    "planar-known-and-crs",
+    "nearest-ties-and-coincidence",
+    "binary-band-and-islands",
+    "row-standardization-and-self",
+    "gi-star-known-and-degenerate",
+    "fuzzy-operators",
+    "fuzzy-endpoints-nodata-invalid"
+  ],
+  "native_node": "NOT_RUN",
+  "full_gis": "NOT_RUN",
+  "scientific_acceptance": "PARTIAL",
+  "reference_review": "Operational documentation search; not full-text scientific review"
+}

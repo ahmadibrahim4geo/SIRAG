@@ -17,3 +17,10 @@ Expanded scientific batch: 101-entry discovery index and 25 new numeric equation
 - Full package manifest now contains 284 entries; actual full archive regeneration and host acceptance remain open.
 
 See `docs/FIELD_SPATIAL_CLIMATE.md`, `reports/field-spatial-climate-recheck.json`, `reports/method-index-coverage.json` and the individual test evidence. No full end-to-end acceptance scenario is promoted.
+
+## Spatial weights and fuzzy overlay continuation
+
+- Five new bounded CLI operations for planar distance, observed nearest-neighbor distances, distance-band weights, analytical Gi* scores and fuzzy overlay.
+- 7 exact V8 fixture bodies passed; native Node, complete GIS execution, significance testing and scientific acceptance remain NOT_RUN.
+- Updated five method records; current statuses: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":41,"NUMERIC_TESTED":32,"PARTIAL_COMPOSITION":17}. No full scenario promoted. Full package allowlist updated; actual ZIP regeneration remains open.
+- See [guide](../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) and `reports/spatial-weights-extension-evidence.json`.

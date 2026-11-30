@@ -37,3 +37,10 @@ Initial identity, scope, portable guidance and candidate registry.
 - Added thirteen optional numeric CLI operations and sixteen tracked fixture cases, rechecked in V8.
 - Updated nineteen method index entries with bounded implementation paths and supplemental source references; 46 entries remain discovery-only.
 - Reconciled draft MethodCard source schema and updated specialist workflows, manifest, README and evidence reports. No full scenario or host acceptance claimed.
+
+## Spatial weights and fuzzy overlay continuation
+
+- Five new bounded CLI operations for planar distance, observed nearest-neighbor distances, distance-band weights, analytical Gi* scores and fuzzy overlay.
+- 7 exact V8 fixture bodies passed; native Node, complete GIS execution, significance testing and scientific acceptance remain NOT_RUN.
+- Updated five method records; current statuses: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":41,"NUMERIC_TESTED":32,"PARTIAL_COMPOSITION":17}. No full scenario promoted. Full package allowlist updated; actual ZIP regeneration remains open.
+- See [guide](../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) and `reports/spatial-weights-extension-evidence.json`.
