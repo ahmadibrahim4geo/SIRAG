@@ -1,0 +1,23 @@
+# SIRAG — Academic numbering and indexing expansion
+## Problem and mandatory policy
+Existing TOC, PAGE and SEQ fields are not proof of correct cached results. Inspect current implementation first, retain correct behavior, repair missing features and test actual final pages. Institution/journal template > explicit user profile > disclosed fallback. Preserve TaskContract, source hashes, scientific data, references, equations, media, Zotero/Mendeley/EndNote and tracked changes. Report-only never edits; proofreading-only never restructures. Work on copies; do not upload private manuscripts.
+## 1. Pagination
+Create a configurable section model for unnumbered cover (count or exclude), Roman/Arabic alphabetic preliminary pages, decimal main matter starting at approved number, continued or restarted appendix numbering, odd/even breaks, landscape and linked/unlinked headers/footers. Distinguish physical PDF page from printed academic label; never infer the latter from an offset. Support Arabic/Western digits and placement.
+## 2. Headings
+Bind actual Heading 1–9 to OOXML multilevel numbering (abstractNum/num/numPr). Stable IDs, configurable chapter/mabhath hierarchy, separators, excluded unnumbered headings, no duplicate typed prefixes; no unapproved reorder. Support RTL/LTR/mixed languages.
+## 3. Captions and sources
+Stable object IDs, independent or shared sequences for tables, figures, photos, maps, charts, equations, plates, appendices; global or chapter reset using native SEQ/STYLEREF. Place table caption above and figure below unless institutional rule overrides. Use approved source/year, never invent. Handle continuation and multi-page tables.
+## 4. Cross references and indexes
+Use stable bookmarks, REF/PAGEREF and hyperlinks; validate forward/backward refs and missing/duplicate/dangling targets after edits. Preserve existing citation-manager fields. Native TOC by approved semantic levels and separate lists by category, configurable dot leaders, RTL/LTR indentation, labels and clickable links. Abbreviations/glossary use their proper structures. Exclude index titles unless specifically requested.
+## 5. Synchronization
+Select actual host: Word via pywin32 for Windows; LibreOffice UNO alternative only after verified field fidelity; LaTeX/Pandoc output-specific adapters later. python-docx and lxml cannot paginate. Complete content/layout, update allowed number/cross-reference fields, repaginate, update all requested indexes, repaginate again, render from same host. Repeat with bounded iterations until target locations, index contents and page count stabilize. Detect oscillation, locked fields, unsupported fields and timeouts. Invalidate evidence after any layout-affecting edit.
+## 6. Acceptance gate
+Independently observe each actual rendered target and printed page label, compare each index row and cross-reference with approved inventory. Identify missing, duplicate, stale, out-of-order, incorrect number, wrong physical target and wrong printed label separately; repeated headings require unique target IDs. Record exact DOCX/PDF hashes, host/version, iterations, expected/observed coverage and issues. Require complete evidence for final acceptance; PARTIAL/BLOCKED/FAIL when absent or wrong. No guessed page numbers. PDF link destinations alone cannot prove printed labels; visually check RTL extraction ambiguity.
+## 7. Tests and distribution
+Fixtures: Arabic, English, mixed, two-page TOC, duplicate headings, cover/prelims/body/appendices, landscape, multi-page table, all categories, chapter reset, Roman and Arabic labels. Insert/delete/move headings and elements, rerender and verify every index entry and cross-reference. Negative tests: wrong page/target, missing/duplicate rows, stale hashes, malformed input, non-convergence, unavailable host, protected fields, citation preservation. CI synthetic only. Separate structural tests, actual renderer results, native Word acceptance and visual review. Update AGENTS.md, root and standalone SKILL.md, indexing/QA/document production, workflow docs, explicit package manifest and regenerate all platform archives via canonical builder. No release without approval.
+## Implementation phases
+1. Final evidence validator, mandatory delivery policy and guarded native refresh adapter.
+2. Configurable authoring, stable anchors, multi-section/multi-level numbering and caption categories.
+3. Automatic native evidence extraction and cross-format comparison.
+4. Full mutation fixtures, native verification, package regeneration.
+Track each phase separately. A plan, field presence, a command or a smoke test is never proof of completed pagination verification.
