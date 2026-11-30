@@ -27,3 +27,6 @@ Detailed governing requirements: [master plan §9](../../docs/SIRAG_MASTER_DEVEL
 ## Expanded implementation path
 Use official registry evidence, `powerRequest` for authorized request planning and `powerDaily` for user-provided local JSON; no automatic download.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
+
+## Expanded geographic discovery
+Use [geographic discovery workflow](../../docs/GEOGRAPHIC_DATA_DISCOVERY.md), owner's current catalog and GIS skills, bilingual candidate directory, and approved STAC metadata search. Distinguish catalog, original producer, dataset and asset; retain unknown rights/coverage/sample status; never fetch assets automatically. Use source-specific provenance template and compare scientific suitability.

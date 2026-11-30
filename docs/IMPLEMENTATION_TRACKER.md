@@ -123,3 +123,6 @@ Added 72 bounded orthography examples, contextual suggestions, protected-span re
 
 ## Academic writing and evidence depth §§6,7,23
 Added institution guidance and citation sources, full scientific section workflow, structured claim/citation/objective evidence audit, templates and four tests; linked to root/standalone/agent and document specialists. Removed two context-ambiguous Arabic examples; 70 exact lexical candidate pairs remain. CI pending. No scientific or institutional acceptance implied.
+
+## Geographic data discovery §§9–10
+Reviewed owner's catalog and GIS skills; added 32 candidate records, bilingual retrieval, three bounded STAC metadata adapters with exact query authorization, source provenance template, external reference candidates, four tests. No asset fetch, full catalog mirror, automatic integration or current license claim. CI pending. Additional provider protocols, native GIS and all remaining requirement-level scientific acceptance remain open.

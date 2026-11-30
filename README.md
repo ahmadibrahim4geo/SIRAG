@@ -102,3 +102,6 @@ Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and d
 
 ## Arabic academic document production
 Six dedicated specialists, adaptable outlines, Arabic academic profiles and local DOCX audit/formatting tools: [guide](docs/ARABIC_ACADEMIC_DOCUMENTS.md). Native rendering and final index pagination remain separate acceptance gates.
+
+## Expanded language, academic evidence and data discovery
+[Arabic review](docs/ARABIC_LANGUAGE_REVIEW.md), [academic evidence](docs/ACADEMIC_WRITING_EVIDENCE.md), [geographic data discovery](docs/GEOGRAPHIC_DATA_DISCOVERY.md). Exact-span DOCX corrections, structured evidence gate, bilingual catalog and bounded metadata search; independent scientific/host/live-provider checks remain separate.
