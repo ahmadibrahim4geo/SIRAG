@@ -23,3 +23,6 @@ Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXI
 
 ### Actual PDF evidence (linked index rows)
 Use `python scripts/academic_pdf_index_evidence.py locators.json final.docx final.pdf --ledger-out evidence.json` to extract printed labels and internal link destinations from actual PDF text regions using reviewed row/target locators. The script checks anchor text and compares physical destinations with independently located target pages, then validates the resulting ledger. It does not discover every row automatically; ambiguous RTL text, missing links and unsupported reference types require reviewed manual evidence. Do not treat this as native Word or visual acceptance.
+
+## Existing-document repair route
+Read [existing document repair plan](../../docs/SIRAG_EXISTING_DOCUMENT_NUMBERING_REPAIR_PLAN.md). Diagnose with `scripts/academic_document_repair.py source.docx`; prepare reviewed exact paragraph/section operations from actual context, repair a new copy and preserve all unrelated scientific content. Convert only identified manual indexes/captions/headings/references; do not duplicate live fields. Then refresh and independently verify all rendered index results. Report unresolved complex/protected elements.
