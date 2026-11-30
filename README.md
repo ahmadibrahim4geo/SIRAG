@@ -6,4 +6,6 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-A vendor-neutral geographic research agent skill and framework. Development is in progress; no claim of full implementation, platform certification or scientific validation is made. The owner has not approved the final license or visual identity.
+Vendor-neutral geographic research framework. Development snapshot 0.1.0-dev, not a validated release.
+
+Start with [SKILL.md](SKILL.md), [Arabic README](README.ar.md), [standalone skill](standalone/SKILL.md), and [implementation tracker](docs/IMPLEMENTATION_TRACKER.md). Optional core validators require Node.js 20+; `node --test tests/core.test.mjs`. No mandatory external packages. No license or visual identity selected; third-party integrations are candidates, not installed features.

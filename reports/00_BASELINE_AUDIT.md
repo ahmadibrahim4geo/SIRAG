@@ -1,0 +1,3 @@
+# Baseline audit — 2026-11-30
+
+GitHub repository metadata reported public visibility, size 0, default branch main and push permission; branch search returned no branches before initialization. Initial commit `9c17a69ca5b7d5712e4f33f3af7e71dfa77ee4a1` established README. Development branch `develop/sirag-foundation` created from that commit. No existing branch content overwritten. Remote connector used; local clone/git status not available in this execution. Identity KEEP; core BUILD; third-party audit and native integrations DEFER pending checks; license and visual identity BLOCKED pending approval.

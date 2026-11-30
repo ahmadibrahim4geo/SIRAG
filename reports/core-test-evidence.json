@@ -1,0 +1,75 @@
+{
+  "environment": "V8 JavaScript isolate; exact serialized pure functions and test bodies executed before commit; Node runner and external GIS/Word/agent clients not executed",
+  "results": [
+    {
+      "id": "scope-deny",
+      "related": [
+        "T01",
+        "T02",
+        "T25",
+        "T26",
+        "T27"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "rainfall",
+      "related": [
+        "T18"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "contradiction",
+      "related": [
+        "T12",
+        "T13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "percent-rounding",
+      "related": [
+        "T14"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zero-denominator",
+      "related": [
+        "T42"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "overlay",
+      "related": [
+        "T30"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "network",
+      "related": [
+        "T28",
+        "T29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "join",
+      "related": [
+        "T23"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "abstract-limit",
+      "related": [
+        "T09",
+        "T11"
+      ],
+      "status": "PASS"
+    }
+  ]
+}
