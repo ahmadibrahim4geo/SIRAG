@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
-import {startSession,answer,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,sessionSummary} from "../core/role-router/advisory-session.mjs";
+import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
 
 function privateDir(dir,create=false){
@@ -26,6 +26,7 @@ export function loadSession(dir,revision){
 export function applyEvent(s,e){
  switch(e.type){
  case "answer":return answer(s,e.key,e.status,e.value);
+ case "delegate_unknowns":return delegateUnknowns(s);
  case "asked":return markAsked(s,e.keys);
  case "assumption":return addAssumption(s,e.key,e.value);
  case "discovery":return recordDiscovery(s,e.item);
