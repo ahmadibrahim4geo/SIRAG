@@ -26,3 +26,6 @@ Status must distinguish implemented source, synthetic tests, live discovery and 
 
 ## Initial implementation status
 Implemented: advisory session core (scopes, questions/delegation, discovery permission/worklist, candidate directions, milestones, issue decisions, coverage, version identity), opt-in local snapshots/CLI, exact corrected-paragraph token coloring in DOCX/HTML/JSON, guarded bridge to existing single-run Word review adapters, agent/root/standalone and specialist integration. Tests added for session transitions and local persistence, selective application and Arabic token-level excerpt output. Live multi-turn agent research, source discovery, native Word rendering and comprehensive cross-run scientific/structural edit acceptance are not certified by these tests. The discovery worklist and recorded evidence must be executed/reviewed by the agent using existing tools; no autonomous search or document rewrite is implied. Manifest updated; binary archives require regeneration and verification.
+
+## Follow-up: exact span execution
+The selected advisory edit bridge now supports equivalent-format cross-run paragraph spans, preserving unaffected text/parts and rejecting protected or incompatible formatting. This extends actual scoped editing, not autonomous research or native host acceptance. New fixture tests pending CI.

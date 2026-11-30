@@ -22,6 +22,16 @@ def apply(source,target,records,mode,approved=False):
     if len(categories)!=1 or not categories<={"spelling","grammar","punctuation","style"}:
         raise ValueError("One supported language category per execution; re-review other edits against new version")
     category=next(iter(categories));ids=set();indices=set();edits=[]
+    if any(str(r.get("locator","")).startswith("paragraph:") for r in records):
+        if mode not in ("clean","red","red-underline","highlight"):raise ValueError("Paragraph span mode requires supported copy editor")
+        from cross_run_review import apply_spans
+        for r in records:
+            m=re.fullmatch(r"paragraph:(0|[1-9][0-9]*):(0|[1-9][0-9]*):(0|[1-9][0-9]*)",r.get("locator",""))
+            if not m or not isinstance(r.get("id"),str) or not r["id"] or r["id"] in ids or r.get("source_sha256")!=before or type(r.get("proposal_revision")) is not int or r["proposal_revision"]<1:raise ValueError("Mixed, stale or invalid reviewed paragraph locator")
+            ids.add(r["id"]);i,a,b=map(int,m.groups())
+            edits.append({"id":r["id"],"paragraph_index":i,"start":a,"end":b,"original":r["original"],"replacement":r["replacement"],"rationale":"Researcher-reviewed advisory selection revision "+str(r["proposal_revision"]),"meaning_reviewed":True})
+        result=apply_spans(source,target,{"approved":True,"source_sha256":before,"category":category,"mode":mode,"edits":edits})
+        return {**result,"selected_issue_ids":[r["id"] for r in records],"applied_ids":[r["id"] for r in records] if mode!="highlight" else [],"proposed_or_marked_ids":[r["id"] for r in records] if mode=="highlight" else [],"verification":"STRUCTURAL_ONLY","pagination":"RECHECK_REQUIRED"}
     for r in records:
         ident=r.get("id");loc=r.get("locator")
         m=re.fullmatch(r"run:(0|[1-9][0-9]*)",loc or "")

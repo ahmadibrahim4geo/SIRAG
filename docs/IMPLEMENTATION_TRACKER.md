@@ -147,3 +147,6 @@ Added live read-only tracking inventory and consolidated master/addenda backlog;
 
 ## Full owner catalog review
 Parsed actual 2659-row upstream index (43 categories) in execution harness, observed literal Arabic search gap, added bilingual lexical lookup and two tests; original index not copied or live-checked. New CI pending.
+
+## Cross-run Arabic review and advisory integration
+New reviewed exact paragraph-span copy editor for equivalent-format runs, numeric/protected-span guards, advisory selection bridge and three fixtures. Confirmed previous run 46501602521: 192 Node +109 native Python passed. New CI pending. Complex fields/different styles and native Word remain open.
