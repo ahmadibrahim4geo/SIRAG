@@ -1,0 +1,15 @@
+{
+  "commit": "83db2754264bbb678b0282811d97d26dca3ff04e",
+  "run_id": 46438197804,
+  "node_pass": 162,
+  "native_python_pass": 50,
+  "native_skipped": 0,
+  "offline_job_id": 141915781694,
+  "native_job_id": 141915782029,
+  "artifact": {
+    "id": 15387861423,
+    "bytes": 609855,
+    "framework_entries": 370
+  },
+  "notes": "All 101 working method cards and fixture locators checked; native buffer/clip/reprojection passed. No independent scientific review."
+}

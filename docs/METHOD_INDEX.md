@@ -29,8 +29,8 @@ Use `plan-method-index.json` alongside the existing detailed example cards and t
 
 ## Latest component coverage
 
-- NATIVE_CODE_PREEXISTING: 2
-- NATIVE_FIXTURE_TESTED: 14
+- NATIVE_CODE_PREEXISTING: 0
+- NATIVE_FIXTURE_TESTED: 16
 - DISCOVERY_REQUIRED: 0
 - NUMERIC_TESTED: 32
 - PARTIAL_COMPOSITION: 53
@@ -48,3 +48,5 @@ See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten inde
 [Environmental and GeoAI components](ENVIRONMENT_AND_GEOAI.md) add bounded mappings for the remaining eight entries; CI confirmed in run 46437153133. The method index is not a completed scientific encyclopedia.
 
 [Method card acceptance](METHOD_CARD_ACCEPTANCE.md): 101 working equations/algorithms, examples and related test locators; primary scientific review remains open.
+
+Buffer and clip native fixtures confirmed in run 46438197804. Related component fixtures now exist for all entries, not full method acceptance.

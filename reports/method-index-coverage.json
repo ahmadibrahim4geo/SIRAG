@@ -3,14 +3,14 @@
   "family_count": 20,
   "entry_count": 101,
   "status_counts": {
-    "NATIVE_CODE_PREEXISTING": 2,
-    "NATIVE_FIXTURE_TESTED": 14,
+    "NATIVE_CODE_PREEXISTING": 0,
+    "NATIVE_FIXTURE_TESTED": 16,
     "PARTIAL_COMPOSITION": 53,
     "NUMERIC_TESTED": 32,
     "DISCOVERY_REQUIRED": 0
   },
-  "limitations": "Related component CI confirmed for the preceding batch; native vector fixtures and card field checks pending current CI. Full scientific and regional acceptance not run.",
-  "latest_evidence": "reports/confirmed-structure-model-ci.json",
+  "limitations": "101 method cards have related executed fixture locators; many are bounded components only. Scientific primary review, regional validation and host acceptance remain open.",
+  "latest_evidence": "reports/confirmed-method-card-ci.json",
   "card_fields": {
     "total": 101,
     "formula_or_algorithm": 101,

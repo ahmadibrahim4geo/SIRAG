@@ -36,7 +36,7 @@
     "engine_mappings": [
       "scripts/native_gis.py buffer"
     ],
-    "implementation_status": "NATIVE_CODE_PREEXISTING",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
       "Verify distance/units, geometry validity and dissolve policy"
@@ -66,8 +66,8 @@
       "test_file": "tests/test_native_gis.py",
       "test_name": "test_buffer_clip_reproject",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46438197804,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -105,7 +105,7 @@
     "engine_mappings": [
       "scripts/native_gis.py clip"
     ],
-    "implementation_status": "NATIVE_CODE_PREEXISTING",
+    "implementation_status": "NATIVE_FIXTURE_TESTED",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
     "validation": [
       "Compare area/count and boundary intersections"
@@ -135,8 +135,8 @@
       "test_file": "tests/test_native_gis.py",
       "test_name": "test_buffer_clip_reproject",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46438197804,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {

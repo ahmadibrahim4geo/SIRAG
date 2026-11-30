@@ -2,13 +2,13 @@
   {
     "method_id": "buffer",
     "family": "basic-operations",
-    "component_status": "NATIVE_CODE_PREEXISTING",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_native_gis.py",
       "test_name": "test_buffer_clip_reproject",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46438197804,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -19,13 +19,13 @@
   {
     "method_id": "clip",
     "family": "basic-operations",
-    "component_status": "NATIVE_CODE_PREEXISTING",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_native_gis.py",
       "test_name": "test_buffer_clip_reproject",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46438197804,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",

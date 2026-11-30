@@ -83,3 +83,6 @@ Added general workflow composition, four domain examples, spatial error model wi
 
 ## Method card depth
 Run 46437153133: 161 Node and 49 native Python tests, no native skips. Enriched all 101 method cards with working formula/algorithm, method-specific units/parameters, illustrative example and related fixture locator. Added per-method acceptance matrix and native buffer/clip/reproject fixture. New CI pending. No primary scientific review or full regional acceptance inferred.
+
+## Confirmed card CI and native file workflow
+Run 46438197804 passed 162 JS and 50 native Python tests, zero native skips; buffer/clip/reprojection verified. Added 18-adapter general native file workflow and actual categorical raster change; new native CI pending. Primary scientific review/real regional data/host gates remain open.

@@ -4,3 +4,5 @@ Inventory → readiness → scientific method comparison → engine selection �
 
 ## General composition
 Use [general research workflow](../docs/GENERAL_RESEARCH_WORKFLOW.md) for chained authorized local numerical operations across disciplines. Use a reviewed MethodCard and actual native GIS tool for file-based work. Never substitute the school example for another phenomenon.
+
+For actual local GeoTIFF/GeoPackage steps use [general native workflow](../docs/NATIVE_RESEARCH_WORKFLOW.md). Chain only methodologically compatible operations with explicit parameters and authorization; preserve input and output hashes. The workflow is not a scientific method selector.
