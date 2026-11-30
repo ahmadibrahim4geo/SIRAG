@@ -17,3 +17,5 @@ The CLI accepts `coordinates`, `style`, `symbols`, `palette`, `profile`, `authen
 ## Multilingual and reference utilities
 
 CLI JSON operations: `languages`, `queries`, `translationCheck`, `referenceExport`, `citationNetwork`, `reviewLedger`. See [language policy](MULTILINGUAL_RESEARCH.md) and [reference workflows](REFERENCE_WORKFLOWS.md). V8 tests exercised functions; native CLI runner and live sources remain unconfirmed.
+
+Adaptive depth/impact planning and bounded recovery: [ADAPTIVE_PLANNING.md](ADAPTIVE_PLANNING.md). The core guard now requires explicit action approvals for protected operations; Crossref tests used a mock response and timeout shim. See [source registry](SOURCE_REGISTRY.md).

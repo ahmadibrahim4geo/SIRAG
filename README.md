@@ -67,4 +67,4 @@ No fabricated sources, results or citations. Preserve original inputs, enforce r
 
 ## Development and verification
 
-The [master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) remains the normative development specification. The prior JavaScript test bodies were rechecked from the tracked source; native fixture evidence and remaining acceptance gates are documented in [reports](reports/). Full native host and scientific acceptance remain outstanding. The project license and final visual identity await owner approval.
+The [master plan](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) remains the normative development specification. All 178 explicit source URLs in the original plan are indexed in the [source registry](docs/SOURCE_REGISTRY.md). The prior JavaScript test bodies were rechecked from the tracked source; native fixture evidence and remaining acceptance gates are documented in [reports](reports/), including the [prior-batch reconciliation](reports/prior-batches-reconciliation.md). Full native host and scientific acceptance remain outstanding. The project license and final visual identity await owner approval.
