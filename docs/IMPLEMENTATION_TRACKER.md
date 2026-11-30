@@ -132,3 +132,6 @@ Stable issue IDs; reviewer-approved custom single-run spans for grammar, style a
 
 ## Broader catalog and suitability gate
 Added bounded CMR collection and HDX CKAN package search, 35 candidate records, and essential-criteria evidence gate; four additional Node tests. The earlier 46450829007 passed 175 JS + 84 native Python and render smoke. New CI pending. Live provider assets and national geoportals require separate validation.
+
+## Consolidated plan continuation — academic indexing
+Baseline bae5f3e: 188 Node + 101 native tests, seven of eight LibreOffice footer policies matched; Abjad expected أ vs extracted ا, not normalized away. Added reviewed same-page anchor/title verification and equation/appendix caption/list blocks; tests pending. No native Word or final page-index acceptance claimed.

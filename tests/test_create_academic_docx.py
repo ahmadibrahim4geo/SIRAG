@@ -80,4 +80,17 @@ class CreateAcademicDocx(unittest.TestCase):
             c['allow_partial']=True;r=create_document(p,c);self.assertEqual(r['status'],'PARTIAL');self.assertFalse(r['all_declared_sections_complete'])
             c=self.config();c['sections'][0]['blocks']=[]
             with self.assertRaisesRegex(ValueError,'Heading-only'):create_document(Path(d)/'empty.docx',c)
+    def test_equation_appendix_sequences(self):
+        from create_academic_docx import create_document
+        from docx_review import NS,load_main
+        with tempfile.TemporaryDirectory() as d:
+            c=self.config();c['lists']=['contents','equations','appendices'];c['sections'][1]['blocks'].extend([
+                {'kind':'equation','id':'eq1','caption':'معادلة تجريبية','text':'A = B + C','direction':'ltr','source':'S1'},
+                {'kind':'appendix','id':'app1','caption':'ملحق تجريبي','text':'بيانات اختبار','direction':'rtl','source':'S1'}])
+            p=Path(d)/'out.docx';create_document(p,c)
+            with zipfile.ZipFile(p) as z:
+                x=load_main(z);codes=x.xpath('.//w:instrText/text()',namespaces=NS)
+                for s in ['SEQ Equation','SEQ Appendix','TOC \\\\c "Equation"','TOC \\\\c "Appendix"']:
+                    self.assertTrue(any(s in a for a in codes),s)
+                self.assertIn('A = B + C',x.xpath('.//w:t/text()',namespaces=NS))
 if __name__=='__main__':unittest.main()

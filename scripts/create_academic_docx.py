@@ -61,9 +61,9 @@ def create_document(target,c):
             if im.width*im.height>30_000_000:raise ValueError("Asset dimensions exceed cap")
             im.verify()
         assets[a["id"]]=(path,a["sha256"])
-    labels={"table":"جدول","figure":"شكل","map":"خريطة","photo":"صورة","chart":"رسم بياني","plate":"لوحة"}
-    keys={"table":"Table","figure":"Figure","map":"Map","photo":"Photo","chart":"Chart","plate":"Plate"}
-    list_types={"tables":"table","figures":"figure","maps":"map","photos":"photo","charts":"chart","plates":"plate"}
+    labels={"table":"جدول","figure":"شكل","map":"خريطة","photo":"صورة","chart":"رسم بياني","plate":"لوحة","equation":"معادلة","appendix":"ملحق"}
+    keys={"table":"Table","figure":"Figure","map":"Map","photo":"Photo","chart":"Chart","plate":"Plate","equation":"Equation","appendix":"Appendix"}
+    list_types={"tables":"table","figures":"figure","maps":"map","photos":"photo","charts":"chart","plates":"plate","equations":"equation","appendices":"appendix"}
     targets={i:"heading" for i in ids}
     for row in sections:
         for b in row["blocks"]:
@@ -97,6 +97,9 @@ def create_document(target,c):
                 require_text(b.get("caption"),"caption",500);require_text(b.get("source"),"asset source",1000)
                 if b.get("asset_id") not in assets:raise ValueError("Image not approved")
                 if not isinstance(b.get("width_cm"),(int,float)) or isinstance(b["width_cm"],bool) or not math.isfinite(b["width_cm"]) or not 1<=b["width_cm"]<=p["page_size_cm"][0]-p["page_margins_cm"]["left"]-p["page_margins_cm"]["right"]:raise ValueError("Image width outside page")
+            elif kind in ("equation","appendix"):
+                require_text(b.get("caption"),"caption",500);require_text(b.get("source"),"source",1000);require_text(b.get("text"),"approved block text")
+                if b.get("direction") not in ("rtl","ltr"):raise ValueError("Explicit block direction required")
             elif kind=="cross_reference":
                 if not isinstance(b.get("target"),str) or b["target"] not in targets or b.get("mode") not in ("page","number") or b.get("direction") not in ("rtl","ltr"):raise ValueError("Invalid cross-reference target or mode")
                 if b["mode"]=="number" and targets[b["target"]]=="heading" and not numbering.get("headings"):raise ValueError("Number reference requires numbered heading")
@@ -241,6 +244,8 @@ def create_document(target,c):
                         if i==0:
                             for run in q.runs:run_style(run,p["table_pt"],True)
                 paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+            elif kind in ("equation","appendix"):
+                paragraph(b["text"],b["direction"]);caption(b,kind)
             else:
                 q=paragraph("",align=WD_ALIGN_PARAGRAPH.CENTER);q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]));caption(b,kind)
     if any(digest(path)!=sha for path,sha in assets.values()):raise RuntimeError("Asset changed")

@@ -45,10 +45,13 @@ def extract(pdf_path, docx_path, locators):
                 raise ValueError("Empty PDF observation; visual review required")
             return value
         targets, observed = [], []
+        target_anchors={};link_diagnostics=[]
         for item in locators["targets"]:
             page = page_at(item["physical_page"])
             if region(page,item["anchor_rect"]) != clean(item["anchor_text"]):
                 raise ValueError("Target text mismatch; review locator: "+item["id"])
+            if item["id"] in target_anchors:raise ValueError("Duplicate target ID")
+            target_anchors[item["id"]]=(item["physical_page"],rect_at(page,item["anchor_rect"]))
             targets.append({"id":item["id"],"physical_page":item["physical_page"],
                             "printed_page":region(page,item["printed_page_rect"]),
                             "number":region(page,item.get("number_rect"),True)})
@@ -58,15 +61,31 @@ def extract(pdf_path, docx_path, locators):
             for field in ("printed_page_rect","number_rect"):
                 if row.get(field) is not None and not bounds.contains(rect_at(page,row[field])):
                     raise ValueError("Index label outside reviewed row")
-            destinations=set()
+            destinations=set();points=[]
+            if row.get("title_rect") is not None:
+                title_box=rect_at(page,row["title_rect"])
+                if not bounds.contains(title_box):raise ValueError("Index title outside row")
+                if region(page,row["title_rect"])!=clean(row["expected_title"]):link_diagnostics.append({"code":"INDEX_TITLE_MISMATCH","index":row["index"],"id":row["id"]})
             for link in page.get_links():
                 if not bounds.intersects(link["from"]):
                     continue
                 if link.get("kind") != pymupdf.LINK_GOTO or type(link.get("page")) is not int or link["page"] < 0:
                     raise ValueError("Unsupported index link; visual review required")
                 destinations.add(link["page"]+1)
+                point=link.get("to")
+                if isinstance(point,pymupdf.Point):points.append((link["page"]+1,point))
             if len(destinations)!=1:
                 raise ValueError("Missing or ambiguous linked row: "+row["id"])
+            if row.get("verify_anchor_destination") is True:
+                target=target_anchors.get(row["id"])
+                if not target:raise ValueError("Unknown anchor target")
+                pg,box=target
+                # A renderer may position the viewport immediately above the heading.
+                # Require explicitly reviewed tolerance, not merely the same page.
+                tolerance=row.get("destination_tolerance_pt",12)
+                if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or not 0<=tolerance<=36:raise ValueError("Invalid anchor tolerance")
+                expanded=pymupdf.Rect(box.x0-tolerance,box.y0-tolerance,box.x1+tolerance,box.y1+tolerance)
+                if not points or any(pp!=pg or not expanded.contains(point) for pp,point in points):link_diagnostics.append({"code":"ANCHOR_DESTINATION_MISMATCH","index":row["index"],"id":row["id"]})
             observed.append({"index":row["index"],"id":row["id"],
                              "physical_page":destinations.pop(),
                              "printed_page":region(page,row["printed_page_rect"]),
@@ -75,7 +94,12 @@ def extract(pdf_path, docx_path, locators):
                 "page_count":len(pdf),"independent_observation":True,
                 "observation_method":"actual PDF text and internal link destinations; reviewed locators",
                 "targets":targets,"expected":locators["expected"],"observed":observed}
-    return ledger,audit(ledger,digest(docx_path),digest(pdf_path),ledger["page_count"])
+    result=audit(ledger,digest(docx_path),digest(pdf_path),ledger["page_count"])
+    result["issues"].extend(link_diagnostics)
+    if link_diagnostics:result["status"]="FAIL"
+    result["anchor_destination_coverage"]=sum(row.get("verify_anchor_destination") is True for row in locators["rows"])
+    result["title_observation_coverage"]=sum(row.get("title_rect") is not None for row in locators["rows"])
+    return ledger,result
 
 
 def main():
