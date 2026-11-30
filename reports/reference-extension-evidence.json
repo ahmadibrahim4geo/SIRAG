@@ -1,0 +1,22 @@
+{
+  "environment": "V8; exact function and test bodies executed",
+  "results": [
+    {
+      "id": "multilingual-reference-export",
+      "status": "PASS"
+    },
+    {
+      "id": "unverified-and-retracted",
+      "status": "PASS"
+    },
+    {
+      "id": "bibliometric-network",
+      "status": "PASS"
+    },
+    {
+      "id": "screening-ledger",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic local metadata only. No live reference verification, manager import, CSL formatting engine, or complete systematic review."
+}
