@@ -51,6 +51,27 @@ class CreateAcademicDocx(unittest.TestCase):
                     self.assertTrue(any(token in a for a in instructions),token)
             c['sections'][0]['blocks'][-1]['target']='missing'
             with self.assertRaises(ValueError):create_document(root/'invalid.docx',c)
+    def test_researcher_pagination_options(self):
+        from create_academic_docx import create_document
+        from docx import Document
+        from docx_review import NS,load_main
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for i,(profile,formats,starts,count,hidden) in enumerate([
+                ({"continuous_pages":{"start":0,"cover":"visible"}},["decimal"],["0"],1,False),
+                ({"continuous_pages":{"start":1,"cover":"hidden_counted"}},["decimal"],["1"],1,True),
+                ({"continuous_pages":{"start":1,"cover":"excluded"}},["decimal"],["1"],2,False),
+                ({"page_sections":{"preliminary_format":"arabicAbjad","main_start":1}},["arabicAbjad","decimal"],["1","1"],3,False),
+                ({"page_sections":{"preliminary_format":"arabicAlpha","main_start":0}},["arabicAlpha","decimal"],["1","0"],3,False)
+            ]):
+                c=self.config();c["numbering"]=profile;p=root/(str(i)+".docx")
+                result=create_document(p,c);self.assertEqual(result["native_rendering"],"NOT_RUN")
+                doc=Document(p);self.assertEqual(len(doc.sections),count)
+                self.assertEqual(doc.sections[0].different_first_page_header_footer,hidden)
+                with zipfile.ZipFile(p) as z:
+                    x=load_main(z)
+                    self.assertEqual(x.xpath(".//w:pgNumType/@w:fmt",namespaces=NS),formats)
+                    self.assertEqual(x.xpath(".//w:pgNumType/@w:start",namespaces=NS),starts)
     def test_incomplete_and_heading_only(self):
         from create_academic_docx import create_document
         with tempfile.TemporaryDirectory() as d:
