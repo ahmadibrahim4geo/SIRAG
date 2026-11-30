@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-30",
+  "environment": "V8 isolate; exact function bodies and fixture assertions executed before commit",
+  "results": [
+    {
+      "id": "dd-dms-arabic",
+      "related": [
+        "T22"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "coordinate-ambiguity",
+      "related": [
+        "T22"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "style-format",
+      "related": [
+        "T36"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "symbol-match-and-unmatched",
+      "related": [
+        "T34",
+        "T35"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "palette-review",
+      "related": [
+        "T40"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "consented-author-profile",
+      "related": [
+        "T16"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "authenticity-no-attribution",
+      "related": [
+        "T59"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "unknown-method",
+      "related": [
+        "T32"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Synthetic fixtures; style assets not actual GIS Style Collection files; no native engine or CVD-user testing, no actual researcher profile, no live method discovery"
+}
