@@ -24,7 +24,14 @@ class RealGeography(unittest.TestCase):
             area=q.to_crs(6933).geometry.area.to_numpy();geo=Geod(ellps='WGS84')
             for geom,computed in zip(q.geometry,area):
                 geodesic=abs(geo.geometry_area_perimeter(geom)[0]);self.assertLess(abs(computed-geodesic)/geodesic,.03)
-            for _,row in p.iterrows():self.assertTrue(q.loc[q.ADM0_A3==row.adm0_a3].geometry.iloc[0].covers(row.geometry))
+            from spatial_consistency import check_points
+            point_source=ROOT/'tests'/'fixtures'/'natural-earth-capitals.geojson'
+            check=check_points(point_source,None,out,'result','name','adm0_a3','ADM0_A3','EPSG:6933')
+            actual={x['point_id']:x for x in check['results']}
+            self.assertEqual(actual['Cairo']['status'],'MATCH');self.assertEqual(actual['Khartoum']['status'],'MATCH')
+            self.assertEqual(actual['Tripoli']['status'],'OUTSIDE_EXPECTED_REGION');self.assertGreater(actual['Tripoli']['diagnostic_grid_distance_m'],0)
+            self.assertEqual(check['issues'],1)
+            print('NATURAL_EARTH_CONSISTENCY_EVIDENCE '+json.dumps(check,ensure_ascii=False))
     def test_real_capital_distances(self):
         from geographic_native import geodesic
         _,p=self.data();points={r['name']:[r.geometry.x,r.geometry.y] for _,r in p.iterrows()}

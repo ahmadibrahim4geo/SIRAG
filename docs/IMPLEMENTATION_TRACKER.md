@@ -106,3 +106,5 @@ Added actual blocked CV for five algorithms with separation, complete fold accou
 
 ## Real-data topology correction
 Run 46442141681: 166 Node passed, native 73 executed (one assertion failure and one error); all spatial CV fixtures passed. Natural Earth contains invalid polygon geometry; native reprojection rejected it. Added explicit, auditable repair on a copy and rejection tests; new CI pending. No raw source modified, no failure concealed.
+
+Run 46442561561: repair and actual cartography passed, but one real point containment assertion failed. Added read-only spatial consistency checking (Tripoli outside coarse Libya polygon), independent synthetic known-answer check; new CI pending. No data moved.
