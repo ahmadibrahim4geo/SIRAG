@@ -30,3 +30,6 @@ For a full research paper, thesis, report, proposal or chapter, or authorized st
 
 ## Arabic terminology and language gates
 Use [Arabic language review](../../docs/ARABIC_LANGUAGE_REVIEW.md) before final document assembly. Maintain a project glossary with term, definition, English equivalent, source, context and preferred form. Separate spelling/grammar from scientific meaning and preserve author style.
+
+## Evidence-grounded academic production
+Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). Before full-document assembly, audit the actual outline, section text, claim-source locators, citation inventory and objective-method-result links using `academicEvidence` or equivalent reviewed ledger. Do not mark a structurally complete file as scientific acceptance; maintain multilingual support and narrow edit scopes.

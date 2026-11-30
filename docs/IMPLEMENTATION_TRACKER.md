@@ -120,3 +120,6 @@ Run 46445020980: 167 JS and 81 native Python tests passed (248 distinct tests), 
 
 ## Arabic linguistic depth — owner continuation §§6–7
 Added 72 bounded orthography examples, contextual suggestions, protected-span report and explicitly approved exact-span DOCX formatting/correction, tests for scope, protected quotes, cross-run refusal and precise red/highlight marking. References reviewed at declared access levels; external models not installed. New CI pending.
+
+## Academic writing and evidence depth §§6,7,23
+Added institution guidance and citation sources, full scientific section workflow, structured claim/citation/objective evidence audit, templates and four tests; linked to root/standalone/agent and document specialists. Removed two context-ambiguous Arabic examples; 70 exact lexical candidate pairs remain. CI pending. No scientific or institutional acceptance implied.

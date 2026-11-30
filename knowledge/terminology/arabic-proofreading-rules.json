@@ -663,19 +663,6 @@
     "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
   },
   {
-    "id": "hamza-qat-52",
-    "category": "spelling",
-    "original": "اثار",
-    "replacement": "آثار",
-    "explanation": "همزة القطع في الاسم المعجمي المحدد",
-    "confidence": "HIGH_CANDIDATE",
-    "source_ids": [
-      "SIRAG-PLAN-7",
-      "KSAA-ORTHOGRAPHY"
-    ],
-    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
-  },
-  {
     "id": "hamza-medial-53",
     "category": "spelling",
     "original": "مسؤلية",
@@ -719,19 +706,6 @@
     "category": "spelling",
     "original": "هيءة",
     "replacement": "هيئة",
-    "explanation": "رسم الهمزة في كلمات محددة",
-    "confidence": "HIGH_CANDIDATE",
-    "source_ids": [
-      "SIRAG-PLAN-7",
-      "KSAA-ORTHOGRAPHY"
-    ],
-    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
-  },
-  {
-    "id": "hamza-medial-57",
-    "category": "spelling",
-    "original": "قراءه",
-    "replacement": "قراءة",
     "explanation": "رسم الهمزة في كلمات محددة",
     "confidence": "HIGH_CANDIDATE",
     "source_ids": [
