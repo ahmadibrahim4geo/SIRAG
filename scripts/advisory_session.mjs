@@ -1,0 +1,50 @@
+import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
+import {dirname,join,resolve,basename} from "node:path";
+import {startSession,answer,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,sessionSummary} from "../core/role-router/advisory-session.mjs";
+import {pathToFileURL} from "node:url";
+
+function privateDir(dir,create=false){
+ const target=resolve(dir),parent=realpathSync(dirname(target));
+ if(target!==join(parent,basename(target)))throw Error("Use real private directory path");
+ for(let p=parent;;p=dirname(p)){if(existsSync(join(p,".git")))throw Error("Private sessions cannot be stored in a Git checkout");if(p===dirname(p))break;}
+ if(create)mkdirSync(target,{mode:0o700});
+ if(lstatSync(target).isSymbolicLink()||!lstatSync(target).isDirectory()||existsSync(join(target,".git")))throw Error("Private real session directory required");
+ return target;
+}
+function filename(revision){if(!Number.isSafeInteger(revision)||revision<0)throw Error("Invalid session revision");return "session-"+String(revision).padStart(8,"0")+".json"}
+export function saveSession(dir,s,{create=false}={}){
+ if(s.consent!==true)throw Error("Persistence requires researcher opt-in");
+ const d=privateDir(dir,create);
+ if(!create){const previous=loadSession(d,s.revision-1);if(previous.id!==s.id)throw Error("Session ID mismatch");}
+ const p=join(d,filename(s.revision));writeFileSync(p,JSON.stringify(s,null,2)+"\n",{flag:"wx",mode:0o600});return p;
+}
+export function loadSession(dir,revision){
+ const p=join(privateDir(dir),filename(revision));const st=lstatSync(p);
+ if(st.isSymbolicLink()||!st.isFile()||st.size>20*1024*1024)throw Error("Invalid session snapshot");
+ const s=JSON.parse(readFileSync(p,"utf8"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error("Invalid snapshot");return s;
+}
+export function applyEvent(s,e){
+ switch(e.type){
+ case "answer":return answer(s,e.key,e.status,e.value);
+ case "asked":return markAsked(s,e.keys);
+ case "assumption":return addAssumption(s,e.key,e.value);
+ case "discovery":return recordDiscovery(s,e.item);
+ case "issue":return recordIssue(s,e.issue);
+ case "decision":return decide(s,e.id,e.decision,e.replacement);
+ case "scope":return setScope(s,e.scope);
+ case "coverage":return coverage(s,e.coverage);
+ case "version":return recordVersion(s,e.version);
+ default:throw Error("Unknown advisory event");
+ }
+}
+function json(path){return JSON.parse(readFileSync(path,"utf8"))}
+function main(args){
+ const [command,dir,rev,extra]=args;
+ if(command==="start"){const s=startSession(json(rev));saveSession(dir,s,{create:true});return sessionSummary(s);}
+ const s=loadSession(dir,Number(rev));
+ if(command==="summary")return sessionSummary(s);
+ if(command==="event"){const n=applyEvent(s,json(extra));saveSession(dir,n);return sessionSummary(n);}
+ if(command==="approved"){const e=json(extra);return approvedEdits(s,e.ids,e.sha256);}
+ throw Error("Commands: start DIR config.json | summary DIR REV | event DIR REV event.json | approved DIR REV selection.json");
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)console.log(JSON.stringify(main(process.argv.slice(2)),null,2));
