@@ -301,10 +301,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "QGIS/ArcGIS/GeoPandas"
+      "QGIS/ArcGIS/GeoPandas",
+      "scripts/vector_native.py#operate"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Geometry validity and output attribute provenance"
     ],
@@ -582,10 +583,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GDAL/QGIS/ArcGIS"
+      "GDAL/QGIS/ArcGIS",
+      "scripts/raster_operations.py#run"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Compare direct sample distances and NoData"
     ],
@@ -1333,10 +1335,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "PySAL"
+      "PySAL",
+      "scripts/scientific.mjs#moranI"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Compare weight definitions and inference assumptions"
     ],
@@ -2003,15 +2006,7 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: estimate gradient magnitude from neighboring elevations."
     ],
-    "scientific_sources": [
-      {
-        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference, not full scientific literature",
-        "title": "GDAL gdaldem documentation",
-        "scientific_support_reviewed": false
-      }
-    ],
+    "scientific_sources": [],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
     "assumptions": [
       "Confirm method-specific projected metre DEM; vertical metres.",
@@ -2043,6 +2038,15 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2055,15 +2059,7 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: estimate downslope azimuth clockwise from grid north."
     ],
-    "scientific_sources": [
-      {
-        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference, not full scientific literature",
-        "title": "GDAL gdaldem documentation",
-        "scientific_support_reviewed": false
-      }
-    ],
+    "scientific_sources": [],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
     "assumptions": [
       "Confirm method-specific 3x3 DEM window and metric spacing.",
@@ -2094,6 +2090,15 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2151,15 +2156,7 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: compare center elevation to neighborhood average."
     ],
-    "scientific_sources": [
-      {
-        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference, not full scientific literature",
-        "title": "GDAL gdaldem documentation",
-        "scientific_support_reviewed": false
-      }
-    ],
+    "scientific_sources": [],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
     "assumptions": [
       "Confirm method-specific DEM; neighborhood shape/scale.",
@@ -2191,6 +2188,15 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2203,15 +2209,7 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: measure elevation differences using explicit riley or other variant."
     ],
-    "scientific_sources": [
-      {
-        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference, not full scientific literature",
-        "title": "GDAL gdaldem documentation",
-        "scientific_support_reviewed": false
-      }
-    ],
+    "scientific_sources": [],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
     "assumptions": [
       "Confirm method-specific DEM; formula variant and units.",
@@ -2243,6 +2241,15 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2255,15 +2262,7 @@
     "applicable_questions": [
       "Use when the research question explicitly requires: calculate local illumination from gradient and light direction."
     ],
-    "scientific_sources": [
-      {
-        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference, not full scientific literature",
-        "title": "GDAL gdaldem documentation",
-        "scientific_support_reviewed": false
-      }
-    ],
+    "scientific_sources": [],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
     "assumptions": [
       "Confirm method-specific DEM; sun azimuth/elevation.",
@@ -2295,6 +2294,15 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://gdal.org/en/stable/programs/gdaldem.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -2373,10 +2381,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GRASS/SAGA/WhiteboxTools"
+      "GRASS/SAGA/WhiteboxTools",
+      "scripts/analysis_extensions.mjs#terrainCell"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Known forms, field observations and multi-scale sensitivity"
     ],
@@ -2418,10 +2427,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GRASS/WhiteboxTools/PySheds"
+      "GRASS/WhiteboxTools/PySheds",
+      "scripts/raster_operations.py#fill_depressions"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Elevation changes and drainage continuity"
     ],
@@ -2879,10 +2889,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "R/Python/GIS"
+      "R/Python/GIS",
+      "scripts/applied_geography.mjs#rusle"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Unit checks, calibration and observed erosion"
     ],
@@ -2965,10 +2976,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "Xclim/R/Python"
+      "Xclim/R/Python",
+      "scripts/applied_geography.mjs#precipitationAnomaly"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Distribution fit, baseline, missingness"
     ],
@@ -3051,10 +3063,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/Python"
+      "GIS/Python",
+      "scripts/applied_geography.mjs#urbanGrowth"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Independent class accuracy and transition accounting"
     ],
@@ -3139,10 +3152,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/Python"
+      "GIS/Python",
+      "scripts/climate_landscape.mjs#categoricalChange"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Transition totals, missing mask, error propagation"
     ],
@@ -3269,10 +3283,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/Python"
+      "GIS/Python",
+      "scripts/applied_geography.mjs#populationDistribution"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Coverage and MAUP"
     ],
@@ -3312,10 +3327,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "Python/R"
+      "Python/R",
+      "scripts/applied_geography.mjs#populationDistribution"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Definition, denominator, range and sensitivity"
     ],
@@ -3497,10 +3513,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/NetworkX"
+      "GIS/NetworkX",
+      "scripts/spatial_services.mjs#serviceCoverage"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "No double counting, threshold and barriers"
     ],
@@ -3540,10 +3557,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "Python/R"
+      "Python/R",
+      "scripts/applied_geography.mjs#efficiency"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Ratio/DEA assumptions, data quality"
     ],
@@ -3641,10 +3659,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/R/Python"
+      "GIS/R/Python",
+      "scripts/applied_geography.mjs#equityGroups"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Small cells, uncertainty, relevant denominators"
     ],
@@ -3684,10 +3703,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "spopt/GIS"
+      "spopt/GIS",
+      "scripts/applied_geography.mjs#singleSite"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Sensitivity, constraints and independent review"
     ],
@@ -3727,10 +3747,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GIS/optimization"
+      "GIS/optimization",
+      "scripts/applied_geography.mjs#capacityAllocation"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Unserved demand, time/eligibility and double counting"
     ],
@@ -4005,10 +4026,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "GDAL/GEE/Rasterio"
+      "GDAL/GEE/Rasterio",
+      "scripts/applied_geography.mjs#landsat89Quality"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Product-specific QA and reproducibility"
     ],
@@ -4031,20 +4053,6 @@
       "Use when the research question explicitly requires: compute explicit named band formula on scaled reflectance."
     ],
     "scientific_sources": [
-      {
-        "url": "https://www.usgs.gov/landsat-missions/normalized-difference-moisture-index",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "official product reference",
-        "title": "USGS Normalized Difference Moisture Index",
-        "scientific_support_reviewed": false
-      },
-      {
-        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/raster-functions/band-arithmetic-function.html",
-        "access": "DOCUMENTATION_EXCERPT",
-        "type": "operational reference",
-        "title": "Source identified by recorded URL",
-        "scientific_support_reviewed": false
-      },
       {
         "url": "https://www.tandfonline.com/doi/abs/10.1080/01431160600589179",
         "access": "ABSTRACT_ONLY",
@@ -4083,6 +4091,22 @@
       "MethodCard",
       "input/output provenance",
       "actual requested results and validation evidence"
+    ],
+    "operational_sources": [
+      {
+        "url": "https://www.usgs.gov/landsat-missions/normalized-difference-moisture-index",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "official product reference",
+        "title": "USGS Normalized Difference Moisture Index",
+        "scientific_support_reviewed": false
+      },
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/raster-functions/band-arithmetic-function.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference",
+        "title": "Source identified by recorded URL",
+        "scientific_support_reviewed": false
+      }
     ]
   },
   {
@@ -4558,10 +4582,11 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
-      "Xarray/PySAL/GIS"
+      "Xarray/PySAL/GIS",
+      "scripts/applied_geography.mjs#temporalPanel"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
     "validation": [
       "Missingness, sampling and dependence"
     ],

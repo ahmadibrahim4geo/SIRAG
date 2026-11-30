@@ -1,0 +1,19 @@
+{
+  "commit": "fd52fb55a3302710d9231cc58bdc3d5c1b92983b",
+  "run_id": 46433203107,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46433203107",
+  "node_pass": 137,
+  "native_python_pass": 36,
+  "native_skipped": 0,
+  "native_job_id": 141898146110,
+  "offline_job_id": 141898146537,
+  "corpus_fixture": "PASS (100 PDFs, including encrypted and image-only; OCR policy only)",
+  "schema_fixture": "PASS (10 schemas, 101 draft method cards)",
+  "prior_errors": "7 draft cards contained legacy source metadata; corrected in fd52fb55a3302710d9231cc58bdc3d5c1b92983b",
+  "artifact": {
+    "id": 15385306828,
+    "bytes": 538105,
+    "expired": false
+  },
+  "limitations": "OCR recognition not exercised; full scientific and commercial/agent host acceptance open."
+}

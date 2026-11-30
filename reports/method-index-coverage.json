@@ -5,10 +5,10 @@
   "status_counts": {
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 14,
-    "DISCOVERY_REQUIRED": 31,
+    "PARTIAL_COMPOSITION": 40,
     "NUMERIC_TESTED": 32,
-    "PARTIAL_COMPOSITION": 22
+    "DISCOVERY_REQUIRED": 13
   },
-  "limitations": "Bounded fixtures and discovery cards only. Native geography fixture execution confirmed; primary full-text and independent real-data validation remain open.",
-  "latest_evidence": "reports/confirmed-geographic-ci.json"
+  "limitations": "New component mappings pending CI; scientific and real-data validation remain open.",
+  "latest_evidence": "reports/confirmed-document-ci.json"
 }

@@ -84,3 +84,5 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 [Advanced native geography](docs/GEOGRAPHIC_NATIVE.md): ellipsoidal distance, centrality, quartic KDE, RBF, curvature, terrain profile, sampled LOS, areal weighting, and Landsat ST scaling. [Verified development CI](reports/confirmed-native-ci.json) records 137 Node and 24 native Python passes for the preceding commit.
 
 [PDF corpus coverage](docs/PDF_CORPUS.md): bounded local multi-document inventory and optional authorized local OCR; [native geography CI](reports/confirmed-geographic-ci.json) confirms 32 native tests for the preceding commit.
+
+[Applied geography](docs/APPLIED_GEOGRAPHY.md): bounded erosion, population, services, precipitation anomaly, class change, space-time, Landsat QA, raster proximity and depression fill. [Document CI](reports/confirmed-document-ci.json) confirms 36 native fixture passes for the preceding commit.
