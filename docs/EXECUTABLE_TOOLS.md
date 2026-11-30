@@ -13,3 +13,7 @@ Seven additional native fixture tests ran successfully. See [Native extensions](
 ## Quality, governance and research delivery
 
 The CLI accepts `coordinates`, `style`, `symbols`, `palette`, `profile`, `authenticity`, `method`, `external`, `conflict`, `publication`, `privacy`, `output`, and `researchRun` via authorized JSON. See [Quality](QUALITY_EXTENSIONS.md) and [Governance](GOVERNANCE_EXTENSIONS.md) for limits. Native Python: [review modes](REVIEW_MODES.md) and [research project](RESEARCH_PROJECT.md). CLI dispatch wiring is new; native Node invocation has not been rerun in this batch.
+
+## Multilingual and reference utilities
+
+CLI JSON operations: `languages`, `queries`, `translationCheck`, `referenceExport`, `citationNetwork`, `reviewLedger`. See [language policy](MULTILINGUAL_RESEARCH.md) and [reference workflows](REFERENCE_WORKFLOWS.md). V8 tests exercised functions; native CLI runner and live sources remain unconfirmed.

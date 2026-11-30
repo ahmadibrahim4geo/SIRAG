@@ -12,3 +12,7 @@ Metadata and selected content retrieved from GitHub. This is not a complete lice
 | [specailm5/arabic-academic-skill](https://github.com/specailm5/arabic-academic-skill/tree/3794abdded86edd816f980fca24dce7be1e64ef5) | `3794abdded86` | MIT | Repository metadata and license excerpt available; root SKILL.md returned 404, actual skill path not located. No integration. |
 
 Next gates: read full selected skills and references, reconcile overlap and conflicts, verify per-file licenses, dependencies and security, then execute target fixtures. No native GIS style conversion has been validated.
+
+## Section 19 review update
+
+All thirteen research agent candidate repositories have README-level review and license evidence or a recorded unknown. Ten additional repositories were inspected in this batch; the three P0 README excerpts were read at existing pinned commits. See `external-skill-documentation-review.json` and `external-p0-readme-review.md`. This is not full per-skill code, dependency, security or license clearance. No third-party code executed, installed or copied.

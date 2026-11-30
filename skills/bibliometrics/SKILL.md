@@ -25,3 +25,7 @@ Citation quantity does not measure research quality.
 
 ## Resources
 Detailed governing requirements: [master plan §5](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Reference management implementation
+Use `citationNetwork` to count observed work IDs and citation links, with explicit author identifiers. Missing database coverage must be disclosed.
+See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).

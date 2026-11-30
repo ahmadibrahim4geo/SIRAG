@@ -26,3 +26,7 @@ Detailed governing requirements: [master plan §5](../../docs/SIRAG_MASTER_DEVEL
 
 ## Multilingual operation
 Respect independent research, source, search, review and output languages. See [multilingual policy](../../docs/MULTILINGUAL_RESEARCH.md). Do not force translation, discard non-English evidence or assume language-specific tool support. Preserve original references and verify terminology with relevant native-language sources.
+
+## Reference management implementation
+Preserve source titles and authors in their original language; use the multilingual query ledger and local reference exports.
+See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).

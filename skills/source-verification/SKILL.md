@@ -23,3 +23,7 @@ Use scripts/sirag.mjs reference or crossref with authorized network; DOI match i
 
 ## Resources
 Detailed governing requirements: [master plan §4](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Reference management implementation
+Use `referenceExport` for supplied and reviewed reference records; exclude known retractions and mismatched identities. Draft RIS/BibTeX/CSL output is not source verification or citation-style rendering.
+See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).

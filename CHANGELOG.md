@@ -18,3 +18,10 @@ Initial identity, scope, portable guidance and candidate registry.
 - Added external integration preflight, conflict handling, publication screening, field privacy, safe output version suggestions and evidence-linked descriptive analysis.
 - Added and locally tested five DOCX review modes and preservation of classic comments; created and tested the 17-folder descriptive research project with 11 checksummed artifacts.
 - Inspected actual pinned FGDC style metadata without copying symbols/fonts. All 60 acceptance scenarios now have partial evidence; no end-to-end acceptance claimed.
+
+### 0.2.0-dev — prior-batch audit and multilingual research
+
+- Rechecked 50 tracked JS test bodies; corrected stale capability/usage guidance.
+- Rebuilt English README with bilingual opening identity; added independent research/source/search/review/output languages and regenerated portable packages.
+- Reviewed section-19 candidate README and root license indications; added local multilingual reference exports and screening/citation network helpers.
+- Updated bundle allowlist and specialist links. Full acceptance remains partial.
