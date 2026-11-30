@@ -1780,7 +1780,9 @@
       {
         "url": "https://link.springer.com/book/10.1007/978-3-642-48318-9",
         "access": "METADATA_ONLY",
-        "type": "foundational book identity verified; full method not read"
+        "type": "foundational book identity verified; full method not read",
+        "title": "Multiple Attribute Decision Making: Methods and Applications",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -2004,8 +2006,10 @@
     "scientific_sources": [
       {
         "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference, not full scientific literature"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -2054,8 +2058,10 @@
     "scientific_sources": [
       {
         "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference, not full scientific literature"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -2148,8 +2154,10 @@
     "scientific_sources": [
       {
         "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference, not full scientific literature"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -2198,8 +2206,10 @@
     "scientific_sources": [
       {
         "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference, not full scientific literature"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -2248,8 +2258,10 @@
     "scientific_sources": [
       {
         "url": "https://gdal.org/en/stable/programs/gdaldem.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference, not full scientific literature"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference, not full scientific literature",
+        "title": "GDAL gdaldem documentation",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
@@ -4021,18 +4033,24 @@
     "scientific_sources": [
       {
         "url": "https://www.usgs.gov/landsat-missions/normalized-difference-moisture-index",
-        "access": "WEB_DOCUMENTATION",
-        "type": "official product reference"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "official product reference",
+        "title": "USGS Normalized Difference Moisture Index",
+        "scientific_support_reviewed": false
       },
       {
         "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/raster-functions/band-arithmetic-function.html",
-        "access": "WEB_DOCUMENTATION",
-        "type": "operational reference"
+        "access": "DOCUMENTATION_EXCERPT",
+        "type": "operational reference",
+        "title": "Source identified by recorded URL",
+        "scientific_support_reviewed": false
       },
       {
         "url": "https://www.tandfonline.com/doi/abs/10.1080/01431160600589179",
         "access": "ABSTRACT_ONLY",
-        "type": "MNDWI study; abstract inspected"
+        "type": "MNDWI study; abstract inspected",
+        "title": "Source identified by recorded URL",
+        "scientific_support_reviewed": false
       }
     ],
     "source_review_status": "REFERENCE_CHECKED_LIMITED",
