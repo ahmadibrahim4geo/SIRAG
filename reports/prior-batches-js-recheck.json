@@ -1,0 +1,273 @@
+{
+  "environment": "V8 isolate; loaded exact tracked source and test function bodies from GitHub, removed ES module import/export syntax; substituted four strict assert helpers and synchronous test registration; not native Node test runner",
+  "snapshot": "3f2b9f75f3a21191d9b322ef984ffee88dd01c92",
+  "blobs": {
+    "scripts/core.mjs": "2712d45554a2eaf5201ca35404824e80372784a9",
+    "tests/core.test.mjs": "97c99f227cfa339c370886c436f5b8d27bef0a19",
+    "scripts/catalog.mjs": "37acbd21c0be89b15d469aa8bf17299cfea69acb",
+    "tests/catalog.test.mjs": "13b6b596a461ed6ec03baa485935f7b1f9a29eed",
+    "scripts/geoqa.mjs": "9fa8ae71d81f3c9ce9386d432acde02785d69bb9",
+    "core/role-router/router.mjs": "e755e1bab14db30c37e9cfd2f50442cddc19ec62",
+    "tests/geoqa.test.mjs": "19691fc3c9eea0319d8d03c27ff91e6fc3cb5bc1",
+    "scripts/research.mjs": "1aeffebbb52165c819cca6a6974167485f84eb00",
+    "tests/research.test.mjs": "c33fc13e7cd5dc3659f0b271fdcafb6d84f44d1b",
+    "scripts/scientific.mjs": "9447aaa0b779df059e6615fa0816e93fc62c5bb2",
+    "tests/scientific.test.mjs": "81ad8e1c58f5a414d95d1c804301b421e6d3212b",
+    "scripts/governance_extensions.mjs": "9de8976fb7e842f50ac6a790047d16552b30e1c4",
+    "tests/governance_extensions.test.mjs": "a4c32f6809ef1519c342412f43461e44a1e10f15",
+    "scripts/quality_extensions.mjs": "d2e4e69a63b00f068ae105a8fe9af618e6d1cf2e",
+    "tests/quality_extensions.test.mjs": "aa4d182868de4f2e0a0d1792e24269e41c9f0060"
+  },
+  "results": [
+    {
+      "file": "tests/core.test.mjs",
+      "id": "scope-deny",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "rainfall",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "contradiction",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "percent-rounding",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "zero-denominator",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "overlay",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "network",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "join",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "id": "abstract-limit",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/catalog.test.mjs",
+      "id": "Arabic quoted CSV and unverified status",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/catalog.test.mjs",
+      "id": "Malformed CSV fails closed",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/geoqa.test.mjs",
+      "id": "route scope",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/geoqa.test.mjs",
+      "id": "GeoJSON extent and unknown CRS",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/geoqa.test.mjs",
+      "id": "SVG two features and escaped title",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/geoqa.test.mjs",
+      "id": "archive traversal",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/geoqa.test.mjs",
+      "id": "delivery guard",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "doi-identity",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "citation-matching",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "screening-accounting",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "scoped-arabic-edit",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "geographic-distance",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "spectral-index",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "raster-grid",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "map-classification",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "csv-injection",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "readiness",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "review-critical",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/research.test.mjs",
+      "id": "ahp",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "idw",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "moran",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "slope",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "spectral",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "change",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "confusion",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "grid-overlay",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/scientific.test.mjs",
+      "id": "trend",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "external-rights-and-instructions",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "contract-conflict",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "publication-sensitive-data",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "field-aggregation-privacy",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "new-output",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/governance_extensions.test.mjs",
+      "id": "research-run-evidence",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "dd-dms-arabic",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "coordinate-ambiguity",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "style-format",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "symbol-match-and-unmatched",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "palette-review",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "consented-author-profile",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "authenticity-no-attribution",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/quality_extensions.test.mjs",
+      "id": "unknown-method",
+      "status": "PASS"
+    }
+  ]
+}
