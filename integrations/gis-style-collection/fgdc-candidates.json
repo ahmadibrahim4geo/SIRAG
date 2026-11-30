@@ -1,0 +1,46 @@
+{
+  "source_commit": "02e6c6d95737d281c89d3a90c5d45181347d5636",
+  "metadata_sources": [
+    {
+      "path": "USGS FGDC-GeMS - Standard Geologic Symbology/README.txt",
+      "blob": "e9dc1e5eed0aceb4d095c486119493b056d816fc"
+    },
+    {
+      "path": "USGS FGDC-GeMS - Standard Geologic Symbology/GSC_FGDC_GeologicMapSymbols_ArcMap/readme.txt",
+      "blob": "6e1de079f24ad5ec155105d6a6f7d8d79c679d07"
+    },
+    {
+      "path": "USGS FGDC Symbol Standard 2006 - Standard Documents/README.txt",
+      "blob": "7a26b695e9344d42c9f9863543cc1b48ec1020c5"
+    }
+  ],
+  "standard": "FGDC-STD-013-2006",
+  "official_reference": "https://ngmdb.usgs.gov/fgdc_gds/",
+  "candidates": [
+    {
+      "id": "gsc-fgdc-arcmap",
+      "format": "style",
+      "engine": "arcmap",
+      "directory": "USGS FGDC-GeMS - Standard Geologic Symbology/GSC_FGDC_GeologicMapSymbols_ArcMap",
+      "documented_content": "FGDC CMYK polygon fills and GSC point, line and text symbols; source README describes 1000 color entries and 689 point, 905 line, 280 text and 19 polygon fill symbols in its GSC component",
+      "rights_verified": false,
+      "use_permitted": false,
+      "asset_inspected": false,
+      "render_verified": false
+    },
+    {
+      "id": "gsc-fgdc-pro",
+      "format": "stylx",
+      "engine": "arcgis-pro",
+      "directory": "USGS FGDC-GeMS - Standard Geologic Symbology/GSC_FGDC_GeologicMapSymbols_ArcGISPro",
+      "rights_verified": false,
+      "use_permitted": false,
+      "asset_inspected": false,
+      "render_verified": false
+    }
+  ],
+  "font_dependency": "Documented FGDCGeoSym symbol fonts; no font copied or installed.",
+  "license_note": "Collection folder README labels USGS/FGDC material public domain. GSC contribution and individual fonts/assets require independent rights verification; do not treat a repository-level statement as clearance.",
+  "status": "DOCUMENTED_CANDIDATES_ONLY",
+  "limitation": "README files inspected at pinned commit; actual style database, code-to-symbol identity, scale and rendering not inspected. No automatic symbol assignment."
+}
