@@ -33,3 +33,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 ## Additional bounded scientific tools
 Use `d8Catchment` for bounded strict-downhill array directions, accumulation, outlet upstream membership and threshold stream masks. It does not fill or breach DEM depressions, route flats, snap outlets or predict discharge.
 See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
+
+## Actual raster products
+Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.

@@ -97,3 +97,6 @@ Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and d
 
 ## Inference depth continuation
 Added actual global/local Moran and Gi* permutation inference, multiple-testing correction, gamma SPI and six design-gated inferential test families. Nine native test bodies added; CI pending. Primary literature review and regional validation remain separate.
+
+## Native raster depth
+Added 7 terrain products, 12 spectral index variants, cost distance with barriers and D8 direction/accumulation/watershed/stream GeoTIFF outputs with flat routing. Four native workflow adapters and five new fixture bodies. CI pending. No commercial or regional scientific equivalence claimed.

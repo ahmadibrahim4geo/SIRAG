@@ -208,11 +208,11 @@
     "family": "proximity",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_raster_operations.py",
-      "test_name": "test_proximity_and_fill",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -735,11 +735,11 @@
     "family": "terrain",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -752,11 +752,11 @@
     "family": "terrain",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_curvature",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -769,11 +769,11 @@
     "family": "terrain",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -786,11 +786,11 @@
     "family": "terrain",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -803,11 +803,11 @@
     "family": "terrain",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -837,11 +837,11 @@
     "family": "terrain",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -871,11 +871,11 @@
     "family": "hydrology",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -888,11 +888,11 @@
     "family": "hydrology",
     "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -905,11 +905,11 @@
     "family": "hydrology",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -922,11 +922,11 @@
     "family": "hydrology",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1415,11 +1415,11 @@
     "family": "remote-sensing",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/applied_geography.test.mjs",
-      "test_name": "Landsat quality bits",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1432,11 +1432,11 @@
     "family": "remote-sensing",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spectral",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1585,11 +1585,11 @@
     "family": "landscape",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/climate_landscape.test.mjs",
-      "test_name": "patch-adjacency",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",

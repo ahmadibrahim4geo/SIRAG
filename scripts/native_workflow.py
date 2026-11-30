@@ -79,12 +79,24 @@ def _adapter(op,paths,out,p):
     if op=='choropleth':
         from map_native import render
         _keys(p,['layer','spec'],['layer','spec']);return render(paths[0],out,p['spec'],paths[1],_layer(p))
+    if op=='terrain-product':
+        from raster_science import terrain_product
+        _keys(p,['operation','vertical_metres','azimuth','altitude'],['operation','vertical_metres']);return terrain_product(paths[0],out,**p)
+    if op=='spectral-product':
+        from raster_science import spectral_product
+        _keys(p,['index','band_roles','qa_reviewed','savi_l'],['index','band_roles','qa_reviewed']);return spectral_product(paths,out,**p)
+    if op=='cost-distance':
+        from raster_science import cost_distance
+        _keys(p,['source_code','cost_unit_per_m','connectivity','forbid_corner_cutting'],['source_code','cost_unit_per_m']);return cost_distance(paths[0],paths[1],out,**p)
+    if op=='drainage-product':
+        from raster_science import drainage_product
+        _keys(p,['operation','vertical_metres','flat_policy','outlets','stream_threshold_cells'],['operation','vertical_metres','flat_policy']);return drainage_product(paths[0],out,**p)
     if op=='raster-change':
         from raster_products import categorical_change
         _keys(p,['harmonized_classes_confirmed'],['harmonized_classes_confirmed']);return categorical_change(paths[0],paths[1],out,**p)
     raise ValueError('Unknown adapter; discover and review a suitable implementation')
 # Number of named file inputs and formats, fixed output suffix. Overlay accepts >=2 TIFFs.
-OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif')}
+OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif'),'terrain-product':(['.tif'],'.tif'),'spectral-product':(None,'.tif'),'cost-distance':(['.tif','.tif'],'.tif'),'drainage-product':(['.tif'],'.tif')}
 
 def execute(spec,target):
     _keys(spec,['id','question','contract','inputs','steps'],['id','question','contract','inputs','steps'])
@@ -115,6 +127,8 @@ def execute(spec,target):
         expected,suffix=OPS[op];actual=[kinds[x] for x in args]
         if op=='overlay':
             if not 2<=len(args)<=20 or any(x!='.tif' for x in actual):raise ValueError('Overlay needs 2–20 TIFFs')
+        elif op=='spectral-product':
+            if not 2<=len(args)<=4 or any(x!='.tif' for x in actual):raise ValueError('Spectral product needs 2–4 TIFFs')
         elif len(actual)!=len(expected) or any(a!=e and not(e=='font' and a in ('.ttf','.otf')) for a,e in zip(actual,expected)):raise ValueError('Adapter input format mismatch')
         kinds[id]=suffix
     # Record the environment and exact scripts used; missing versions remain null.

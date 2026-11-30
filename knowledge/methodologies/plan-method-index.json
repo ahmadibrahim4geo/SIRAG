@@ -848,10 +848,11 @@
     ],
     "engine_mappings": [
       "GDAL/QGIS/ArcGIS",
-      "scripts/raster_operations.py#run"
+      "scripts/raster_operations.py#run",
+      "scripts/raster_science.py#cost_distance"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
+    "limitations": "Isotropic resistance-weighted distance on aligned raster; structural/cost model not validated functional ecology. Full scientific and regional acceptance required.",
     "validation": [
       "Compare direct sample distances and NoData"
     ],
@@ -867,11 +868,11 @@
       "actual requested results and validation evidence"
     ],
     "component_fixture": {
-      "test_file": "tests/test_raster_operations.py",
-      "test_name": "test_proximity_and_fill",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3034,10 +3035,11 @@
       "flat and NoData"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs terrainCell"
+      "scripts/analysis_extensions.mjs terrainCell",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "West/east/north/south and flats"
     ],
@@ -3062,11 +3064,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3103,10 +3105,11 @@
     ],
     "engine_mappings": [
       "GRASS/SAGA/QGIS",
-      "scripts/geographic_native.py#curvature"
+      "scripts/geographic_native.py#curvature",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded native adapter added; native fixture evidence confirmed in run 46431848749. See docs/GEOGRAPHIC_NATIVE.md.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "Analytic surface and resolution sensitivity"
     ],
@@ -3132,11 +3135,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/test_geographic_native.py",
-      "test_name": "test_curvature",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3172,10 +3175,11 @@
       "edges"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs terrainCell"
+      "scripts/analysis_extensions.mjs terrainCell",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "Plane and local summit"
     ],
@@ -3200,11 +3204,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3240,10 +3244,11 @@
       "resolution"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs terrainCell"
+      "scripts/analysis_extensions.mjs terrainCell",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "Known neighborhood; compare algorithms"
     ],
@@ -3268,11 +3273,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3309,10 +3314,11 @@
       "aspect"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs terrainCell"
+      "scripts/analysis_extensions.mjs terrainCell",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "Flat and illuminated plane; no cast-shadow claim"
     ],
@@ -3337,11 +3343,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3452,10 +3458,11 @@
     ],
     "engine_mappings": [
       "GRASS/SAGA/WhiteboxTools",
-      "scripts/analysis_extensions.mjs#terrainCell"
+      "scripts/analysis_extensions.mjs#terrainCell",
+      "scripts/raster_science.py#terrain_product"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
+    "limitations": "Native 3x3 GeoTIFF derivatives and directional horizontal second differences; undefined flats/edges remain NoData. Full scientific and regional acceptance required.",
     "validation": [
       "Known forms, field observations and multi-scale sensitivity"
     ],
@@ -3481,11 +3488,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "terrain-aspect",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3606,10 +3613,11 @@
     ],
     "engine_mappings": [
       "scripts/hydrology_extensions.mjs d8Catchment",
-      "scripts/terrain_native.py flow"
+      "scripts/terrain_native.py flow",
+      "scripts/raster_science.py#drainage_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
+    "limitations": "Native D8 output with optional flat drainage to lower cells; unresolved sinks, no external inflow or hydraulic model. Full scientific and regional acceptance required.",
     "validation": [
       "Sinks, flats, ties, expected directions",
       "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
@@ -3647,11 +3655,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3701,10 +3709,11 @@
       "external inflow"
     ],
     "engine_mappings": [
-      "scripts/terrain_native.py flow"
+      "scripts/terrain_native.py flow",
+      "scripts/raster_science.py#drainage_product"
     ],
     "implementation_status": "NATIVE_FIXTURE_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Native D8 output with optional flat drainage to lower cells; unresolved sinks, no external inflow or hydraulic model. Full scientific and regional acceptance required.",
     "validation": [
       "Known contributing counts, flats/sinks limitations"
     ],
@@ -3741,11 +3750,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3797,10 +3806,11 @@
     ],
     "engine_mappings": [
       "scripts/hydrology_extensions.mjs d8Catchment",
-      "GRASS/QGIS/WhiteboxTools"
+      "GRASS/QGIS/WhiteboxTools",
+      "scripts/raster_science.py#drainage_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
+    "limitations": "Native D8 output with optional flat drainage to lower cells; unresolved sinks, no external inflow or hydraulic model. Full scientific and regional acceptance required.",
     "validation": [
       "Known basin and boundary, independent outlet checks",
       "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
@@ -3838,11 +3848,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -3892,10 +3902,11 @@
     ],
     "engine_mappings": [
       "scripts/hydrology_extensions.mjs d8Catchment",
-      "GRASS/QGIS/WhiteboxTools"
+      "GRASS/QGIS/WhiteboxTools",
+      "scripts/raster_science.py#drainage_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Strict downhill D8 array kernel only, no fill/breach, flats, native layer output or field validation.",
+    "limitations": "Native D8 output with optional flat drainage to lower cells; unresolved sinks, no external inflow or hydraulic model. Full scientific and regional acceptance required.",
     "validation": [
       "Field/channel comparison and scale sensitivity",
       "Synthetic direction, accumulation, basin cell counts, stream threshold and missing-data fixtures: reports/hydrology-extension-evidence.json"
@@ -3933,11 +3944,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/hydrology_extensions.test.mjs",
-      "test_name": "known-catchment",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -5792,10 +5803,11 @@
     ],
     "engine_mappings": [
       "GDAL/GEE/Rasterio",
-      "scripts/applied_geography.mjs#landsat89Quality"
+      "scripts/applied_geography.mjs#landsat89Quality",
+      "scripts/raster_science.py#spectral_product"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
+    "limitations": "Twelve explicit spectral index choices on scaled QA-reviewed rasters; no automatic atmospheric correction or harmonization. Full scientific and regional acceptance required.",
     "validation": [
       "Product-specific QA and reproducibility"
     ],
@@ -5821,11 +5833,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/applied_geography.test.mjs",
-      "test_name": "Landsat quality bits",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -5869,10 +5881,11 @@
       "denominator"
     ],
     "engine_mappings": [
-      "scripts/analysis_extensions.mjs spectralIndex"
+      "scripts/analysis_extensions.mjs spectralIndex",
+      "scripts/raster_science.py#spectral_product"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Twelve explicit spectral index choices on scaled QA-reviewed rasters; no automatic atmospheric correction or harmonization. Full scientific and regional acceptance required.",
     "validation": [
       "Known values, NoData, no universal threshold"
     ],
@@ -5912,11 +5925,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/analysis_extensions.test.mjs",
-      "test_name": "spectral",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -6518,10 +6531,11 @@
     ],
     "engine_mappings": [
       "scripts/climate_landscape.mjs landscapePatches",
-      "GIS/Python"
+      "GIS/Python",
+      "scripts/raster_science.py#cost_distance"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Raster adjacency is not ecological connectivity.",
+    "limitations": "Isotropic resistance-weighted distance on aligned raster; structural/cost model not validated functional ecology. Full scientific and regional acceptance required.",
     "validation": [
       "Sensitivity, calibration, structural vs functional distinction",
       "Synthetic fixtures: reports/climate-landscape-evidence.json. Raster adjacency is not ecological connectivity."
@@ -6551,11 +6565,11 @@
       }
     ],
     "component_fixture": {
-      "test_file": "tests/climate_landscape.test.mjs",
-      "test_name": "patch-adjacency",
+      "test_file": "tests/test_raster_science.py",
+      "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {

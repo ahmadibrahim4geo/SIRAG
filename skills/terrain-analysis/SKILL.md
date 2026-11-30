@@ -34,3 +34,6 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 
 ## Additional native workflow routing
 Use [advanced native geography](../../docs/GEOGRAPHIC_NATIVE.md) for sampled DEM transect, Laplacian and short flat-earth sampled LOS; neither full viewshed nor safety decision.
+
+## Actual raster products
+Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.

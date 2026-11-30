@@ -35,3 +35,6 @@ See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_C
 
 ## Additional native workflow routing
 Use the native [Landsat ST adapter](../../docs/GEOGRAPHIC_NATIVE.md) for local QA-screened Collection 2 Level-2 ST GeoTIFF only, not raw radiance inversion or air temperature.
+
+## Actual raster products
+Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.

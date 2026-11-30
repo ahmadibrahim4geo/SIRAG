@@ -31,3 +31,6 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 
 ## Additional native workflow routing
 [Advanced native geography](../../docs/GEOGRAPHIC_NATIVE.md) covers geodesic distance, RBF, quartic KDE and area-weighted interpolation; [spatial weights](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) covers distance bands, observed neighbors, Gi* descriptive scores and fuzzy overlay.
+
+## Actual raster products
+Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.
