@@ -21,3 +21,9 @@ Fixtures: Arabic, English, mixed, two-page TOC, duplicate headings, cover/prelim
 3. Automatic native evidence extraction and cross-format comparison.
 4. Full mutation fixtures, native verification, package regeneration.
 Track each phase separately. A plan, field presence, a command or a smoke test is never proof of completed pagination verification.
+
+## Implementation status at initial rollout
+- Implemented: opt-in native OOXML multilevel headings, cover/preliminary/main section restart, chapter or continuous caption sequences, photo/chart/plate lists, stable heading/caption bookmarks and REF/PAGEREF blocks in create_academic_docx.py. Structural tests added. GitHub Actions for commit 73a4f38 completed successfully.
+- Implemented: guarded Word adapter, bounded field/layout snapshots, PDF export; native Windows Word execution remains NOT_RUN. Existing protected/citation-manager fields and external relationships are refused by this adapter rather than rewritten.
+- Implemented: ledger validator and reviewed-locator PDF extraction of actual printed labels and internal target links. Automatic discovery of all rows and independent native Word/PDF agreement remain open. Synthetic PDF tests added; check Actions on the latest revision for results.
+- Integrated: mandatory policy in agent/root/standalone/indexing/QA and workflow; source manifest updated. Generated binary platform archives have not been replaced. Full institutional profiles, equation/appendix numbering, existing-document repairs, LibreOffice UNO refresh, visual RTL and comprehensive native mutation tests are still open. Do not mark the complete expansion accepted.
