@@ -26,3 +26,7 @@ Detailed governing requirements: [master plan §13](../../docs/SIRAG_MASTER_DEVE
 ## Expanded implementation path
 Choose only relevant method index, numeric and native adapters; do not force all levels of analysis.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
+
+## Additional bounded scientific tools
+Use `dailyClimate` for complete Gregorian daily aggregation with explicit units and temporal definition; incomplete periods return null. Use `serviceCoverage` for population assigned to supplied costs. No causal or regional inference from the numeric helper alone.
+See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
