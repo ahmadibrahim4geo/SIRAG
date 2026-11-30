@@ -1,15 +1,16 @@
 {
-  "environment": "V8 isolate; byte generation and local header/CRC/EOCD checks",
+  "environment": "V8 isolate; local header/CRC/EOCD checks on freshly generated ZIP bytes",
+  "canonical_source_commit": "a17eb131c95348acc352482f62d1ac3681260b30",
   "packages": [
     {
       "id": "portable",
-      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
-      "size": 12251,
+      "sha": "fcbf6543d886e9919b1e3669efe950d11a44053c",
+      "size": 13219,
       "entries": [
         {
           "path": "sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": "sirag/NOTICE.md",
@@ -21,13 +22,13 @@
     },
     {
       "id": "codex",
-      "sha": "cb9cdca9e162ec55649fae21f39410106b7a5e76",
-      "size": 12311,
+      "sha": "00999d119dd1356dc2db1edfabf6b378987f851f",
+      "size": 13279,
       "entries": [
         {
           "path": ".agents/skills/sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": ".agents/skills/sirag/NOTICE.md",
@@ -39,13 +40,13 @@
     },
     {
       "id": "chatgpt",
-      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
-      "size": 12251,
+      "sha": "fcbf6543d886e9919b1e3669efe950d11a44053c",
+      "size": 13219,
       "entries": [
         {
           "path": "sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": "sirag/NOTICE.md",
@@ -57,13 +58,13 @@
     },
     {
       "id": "claude-code",
-      "sha": "34721abefad8872ba14c9f1ecefd98076931a0cd",
-      "size": 12311,
+      "sha": "8730d59a92b6d742f18b8e0e4864eabb34c26dd6",
+      "size": 13279,
       "entries": [
         {
           "path": ".claude/skills/sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": ".claude/skills/sirag/NOTICE.md",
@@ -75,13 +76,13 @@
     },
     {
       "id": "claude-ai",
-      "sha": "50fdc1556d5518ee4c7af684ced99bdf5064cb58",
-      "size": 12251,
+      "sha": "fcbf6543d886e9919b1e3669efe950d11a44053c",
+      "size": 13219,
       "entries": [
         {
           "path": "sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": "sirag/NOTICE.md",
@@ -93,13 +94,13 @@
     },
     {
       "id": "antigravity",
-      "sha": "cb9cdca9e162ec55649fae21f39410106b7a5e76",
-      "size": 12311,
+      "sha": "00999d119dd1356dc2db1edfabf6b378987f851f",
+      "size": 13279,
       "entries": [
         {
           "path": ".agents/skills/sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": ".agents/skills/sirag/NOTICE.md",
@@ -111,13 +112,13 @@
     },
     {
       "id": "cursor",
-      "sha": "0e6c89ab78f3b1681af710252bb5af67ad4c2592",
-      "size": 12311,
+      "sha": "d2f9781d53ad7c431b5dbe669df95ab0f3add3bd",
+      "size": 13279,
       "entries": [
         {
           "path": ".cursor/skills/sirag/SKILL.md",
-          "size": 11789,
-          "crc32": "cd7a30f6"
+          "size": 12757,
+          "crc32": "ed845893"
         },
         {
           "path": ".cursor/skills/sirag/NOTICE.md",
@@ -127,5 +128,6 @@
       ],
       "status": "BUILT_NOT_HOST_TESTED"
     }
-  ]
+  ],
+  "limitations": "Rebuilt with multilingual guidance; native platform loading and full framework archive remain unverified."
 }
