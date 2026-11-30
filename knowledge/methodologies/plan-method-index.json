@@ -871,8 +871,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -1657,8 +1657,8 @@
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -1762,8 +1762,8 @@
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_local_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -1841,8 +1841,8 @@
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_gi_star",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -1991,8 +1991,8 @@
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -2275,8 +2275,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -2350,8 +2350,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -2429,8 +2429,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -2509,8 +2509,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -2593,8 +2593,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3091,8 +3091,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3162,8 +3162,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3231,8 +3231,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3300,8 +3300,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3370,8 +3370,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3515,8 +3515,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3682,8 +3682,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3777,8 +3777,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3875,8 +3875,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -3971,8 +3971,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_drainage_flat_and_catchment",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -4377,8 +4377,8 @@
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_spi_gamma",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
     "operational_sources": [
       {
@@ -5709,8 +5709,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -5863,8 +5863,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -5955,8 +5955,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_spectral",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -6027,8 +6027,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -6597,8 +6597,8 @@
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_cost_barrier",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -6849,8 +6849,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -6922,8 +6922,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -7005,8 +7005,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   },
   {
@@ -7076,8 +7076,8 @@
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": null,
-      "status": "PENDING_CI"
+      "evidence_run": 46483876017,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     }
   }
 ]

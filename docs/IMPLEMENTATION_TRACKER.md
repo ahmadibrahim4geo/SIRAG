@@ -141,3 +141,6 @@ Added drainage graph Strahler ordering and basin morphometry, nested fixed-Gauss
 
 ## Literature and geographic service continuation
 Added PRISMA-inspired record/report/study flow reconciliation and local WMS/WFS/WCS/OGC Records/ArcGIS REST metadata inspection, with five new fixture test bodies. No complete PRISMA, live source or dataset approval implied. CI pending.
+
+## Consolidated acceptance tracking
+Added live read-only tracking inventory and consolidated master/addenda backlog; reconciled 30 pending method fixture pointers with confirmed baseline log. Fixed over-escaped new equation/appendix TOC test literal after run 46501006328; same-page target and new method fixtures already passed that run. New full CI pending. No requirement or scenario promoted solely by counting.

@@ -90,7 +90,7 @@ class CreateAcademicDocx(unittest.TestCase):
             p=Path(d)/'out.docx';create_document(p,c)
             with zipfile.ZipFile(p) as z:
                 x=load_main(z);codes=x.xpath('.//w:instrText/text()',namespaces=NS)
-                for s in ['SEQ Equation','SEQ Appendix','TOC \\\\c "Equation"','TOC \\\\c "Appendix"']:
+                for s in ['SEQ Equation','SEQ Appendix','TOC '+chr(92)+'c "Equation"','TOC '+chr(92)+'c "Appendix"']:
                     self.assertTrue(any(s in a for a in codes),s)
                 self.assertIn('A = B + C',x.xpath('.//w:t/text()',namespaces=NS))
 if __name__=='__main__':unittest.main()
