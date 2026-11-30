@@ -26,3 +26,6 @@ Detailed governing requirements: [master plan §13](../../docs/SIRAG_MASTER_DEVE
 ## Expanded implementation path
 Use `describe`, `pearson`, `inferentialDesign`, `validationErrors` and native `scientific_native.py welch` after actual review of study design, assumptions and spatial/temporal dependence.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
+
+## Extended statistical execution
+Use the design-gated local tests and randomization/SPI tools in [scientific inference](../../docs/DEEP_SCIENTIFIC_INFERENCE.md) when appropriate. Do not equate permutation significance or SPI with a causal conclusion or hazard certification.

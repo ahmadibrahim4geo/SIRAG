@@ -395,11 +395,11 @@
     "family": "spatial-statistics",
     "component_status": "NUMERIC_TESTED",
     "fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -412,11 +412,11 @@
     "family": "spatial-statistics",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/spatial_services.test.mjs",
-      "test_name": "local-moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_local_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -429,11 +429,11 @@
     "family": "spatial-statistics",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/spatial_weights_extensions.test.mjs",
-      "test_name": "gi-star-known-and-degenerate",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_gi_star",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -463,11 +463,11 @@
     "family": "spatial-statistics",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
@@ -1024,11 +1024,11 @@
     "family": "hazards",
     "component_status": "PARTIAL_COMPOSITION",
     "fixture": {
-      "test_file": "tests/applied_geography.test.mjs",
-      "test_name": "precipitation normal no SPI",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_spi_gamma",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",

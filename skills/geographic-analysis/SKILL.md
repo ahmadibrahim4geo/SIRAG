@@ -30,3 +30,6 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 ## Additional bounded scientific tools
 Use `dailyClimate` for complete Gregorian daily aggregation with explicit units and temporal definition; incomplete periods return null. Use `serviceCoverage` for population assigned to supplied costs. No causal or regional inference from the numeric helper alone.
 See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_CLIMATE.md) and the corresponding evidence reports. Activate only when requested; real-data and native engine validation remain separate.
+
+## Extended statistical execution
+Use the design-gated local tests and randomization/SPI tools in [scientific inference](../../docs/DEEP_SCIENTIFIC_INFERENCE.md) when appropriate. Do not equate permutation significance or SPI with a causal conclusion or hazard certification.

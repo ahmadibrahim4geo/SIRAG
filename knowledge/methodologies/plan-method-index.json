@@ -1616,10 +1616,11 @@
       "inference design"
     ],
     "engine_mappings": [
-      "scripts/scientific.mjs moranI"
+      "scripts/scientific.mjs moranI",
+      "scripts/spatial_inference.py#spatial_permutation"
     ],
     "implementation_status": "NUMERIC_TESTED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "Global unconditional randomization with explicit alternatives; no islands; exchangeability required. Scientific applicability and independent real-data validation required.",
     "validation": [
       "Known matrix; permutation inference separately"
     ],
@@ -1642,14 +1643,21 @@
         "scientific_support_reviewed": false,
         "kind": "operational_or_conceptual_reference",
         "locator": "public page description; not full-text scientific review"
+      },
+      {
+        "title": "Operational reference for moran-i",
+        "url": "https://pysal.org/esda/stable/user-guide/global_morans_i.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Public documentation on method and inference",
+        "scientific_support_reviewed": false
       }
     ],
     "component_fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -1701,10 +1709,11 @@
     ],
     "engine_mappings": [
       "scripts/spatial_services.mjs localMoran",
-      "PySAL ESDA"
+      "PySAL ESDA",
+      "scripts/spatial_inference.py#spatial_permutation"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Descriptive local Moran and quadrants, no significance.",
+    "limitations": "Conditional local Moran permutations, adjusted p values, descriptive quadrants and isolates. Scientific applicability and independent real-data validation required.",
     "validation": [
       "Permutation distributions, multiple tests and isolates",
       "Synthetic fixtures: reports/spatial-services-evidence.json. Descriptive local Moran and quadrants, no significance."
@@ -1739,14 +1748,21 @@
         "scientific_support_reviewed": false,
         "kind": "operational_or_conceptual_reference",
         "locator": "public page description; not full-text scientific review"
+      },
+      {
+        "title": "Operational reference for lisa",
+        "url": "https://pysal.org/esda/stable/user-guide/local_spatial_autocorrelation.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Public documentation on method and inference",
+        "scientific_support_reviewed": false
       }
     ],
     "component_fixture": {
-      "test_file": "tests/spatial_services.test.mjs",
-      "test_name": "local-moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_local_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -1784,10 +1800,11 @@
     ],
     "engine_mappings": [
       "PySAL ESDA",
-      "scripts/spatial_weights_extensions.mjs#giStar"
+      "scripts/spatial_weights_extensions.mjs#giStar",
+      "scripts/spatial_inference.py#spatial_permutation"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded V8 numeric fixture only; see docs/SPATIAL_WEIGHTS_EXTENSIONS.md. Scientific source and full GIS validation remain required.",
+    "limitations": "Conditional Gi* standardized weighted sum and adjusted p; not analytical normal null. Scientific applicability and independent real-data validation required.",
     "validation": [
       "Known weights, multiple testing and boundary effects"
     ],
@@ -1810,14 +1827,21 @@
         "scientific_support_reviewed": false,
         "kind": "operational_or_conceptual_reference",
         "locator": "public page description; not full-text scientific review"
+      },
+      {
+        "title": "Operational reference for getis-ord-gi-star",
+        "url": "https://pysal.org/esda/stable/generated/esda.G_Local.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Public documentation on method and inference",
+        "scientific_support_reviewed": false
       }
     ],
     "component_fixture": {
-      "test_file": "tests/spatial_weights_extensions.test.mjs",
-      "test_name": "gi-star-known-and-degenerate",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_gi_star",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -1926,10 +1950,11 @@
     ],
     "engine_mappings": [
       "PySAL",
-      "scripts/scientific.mjs#moranI"
+      "scripts/scientific.mjs#moranI",
+      "scripts/spatial_inference.py#spatial_permutation"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
+    "limitations": "Global and local conditional/unconditional randomization components; dependence diagnosis not causality. Scientific applicability and independent real-data validation required.",
     "validation": [
       "Compare weight definitions and inference assumptions"
     ],
@@ -1952,14 +1977,21 @@
         "scientific_support_reviewed": false,
         "kind": "operational_or_conceptual_reference",
         "locator": "public page description; not full-text scientific review"
+      },
+      {
+        "title": "Operational reference for spatial-autocorrelation",
+        "url": "https://pysal.org/esda/stable/user-guide/global_morans_i.html",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Public documentation on method and inference",
+        "scientific_support_reviewed": false
       }
     ],
     "component_fixture": {
-      "test_file": "tests/scientific.test.mjs",
-      "test_name": "moran",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_global_moran",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      "evidence_run": null,
+      "status": "PENDING_CI"
     }
   },
   {
@@ -4267,9 +4299,10 @@
       "appropriate long record, variable, time scale"
     ],
     "equations": [
-      "Descriptive anomaly=P−normal; percent normal=100P/normal; SPI/SPEI require separate distribution model"
+      "Descriptive anomaly=P−normal; percent normal=100P/normal; SPI/SPEI require separate distribution model",
+      "SPI=Φ⁻¹(q+(1−q)G(x)); zero uses q/2"
     ],
-    "units": "mm; %",
+    "units": "mm; percent; dimensionless SPI",
     "preprocessing": [
       "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
     ],
@@ -4277,14 +4310,19 @@
       "reference period",
       "completeness",
       "variable",
-      "drought definition"
+      "drought definition",
+      "accumulation scale",
+      "gamma MLE",
+      "calendar-month calibration",
+      "zero midpoint"
     ],
     "engine_mappings": [
       "Xclim/R/Python",
-      "scripts/applied_geography.mjs#precipitationAnomaly"
+      "scripts/applied_geography.mjs#precipitationAnomaly",
+      "scripts/climate_indices.py#spi_monthly"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded component, see docs/APPLIED_GEOGRAPHY.md and linked prior tested module; no complete scientific or real-data acceptance. New components pending CI.",
+    "limitations": "Calendar-month gamma SPI MLE, rolling precipitation, explicit zero midpoint and baseline; not SPEI or regional acceptance. Scientific applicability and independent real-data validation required.",
     "validation": [
       "Distribution fit, baseline, missingness"
     ],
@@ -4300,12 +4338,21 @@
       "actual requested results and validation evidence"
     ],
     "component_fixture": {
-      "test_file": "tests/applied_geography.test.mjs",
-      "test_name": "precipitation normal no SPI",
+      "test_file": "tests/test_deep_science.py",
+      "test_name": "test_spi_gamma",
       "relation": "RELATED_COMPONENT_ONLY",
-      "evidence_run": 46437153133,
-      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
-    }
+      "evidence_run": null,
+      "status": "PENDING_CI"
+    },
+    "operational_sources": [
+      {
+        "title": "Operational reference for drought",
+        "url": "https://climatedataguide.ucar.edu/climate-data/standardized-precipitation-index-spi",
+        "access": "DOCUMENTATION_EXCERPT",
+        "locator": "Public documentation on method and inference",
+        "scientific_support_reviewed": false
+      }
+    ]
   },
   {
     "method_id": "coastal-risk",

@@ -29,3 +29,6 @@ See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_C
 
 ## Additional native workflow routing
 Use [spatial weights extensions](../../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) for explicit weights, descriptive Gi* and observed nearest distances and [advanced geography](../../docs/GEOGRAPHIC_NATIVE.md) for KDE. No p-values or hotspot significance without inference design.
+
+## Extended statistical execution
+Use the design-gated local tests and randomization/SPI tools in [scientific inference](../../docs/DEEP_SCIENTIFIC_INFERENCE.md) when appropriate. Do not equate permutation significance or SPI with a causal conclusion or hazard certification.
