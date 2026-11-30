@@ -12,6 +12,7 @@ def create_document(target,c):
     from docx import Document
     from docx.shared import Pt,Cm
     from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.enum.section import WD_SECTION_START
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from PIL import Image
@@ -20,6 +21,15 @@ def create_document(target,c):
     if not isinstance(c,dict) or c.get("creation_approved") is not True or c.get("content_approved") is not True:raise ValueError("Explicit creation and supplied-content approval required")
     if c.get("document_type") not in ("research-paper","thesis","scientific-report","research-proposal","standalone-chapter"):raise ValueError("Explicit document type required")
     p=c["profile"];validate_profile(p);title=require_text(c["title"],"title",500)
+    numbering=c.get("numbering",{})
+    if not isinstance(numbering,dict) or set(numbering)-{"headings","captions","page_sections"} or type(numbering.get("headings",False)) is not bool or numbering.get("captions","continuous") not in ("continuous","chapter"):
+        raise ValueError("Invalid optional numbering profile")
+    chapter_captions=numbering.get("captions")=="chapter"
+    if chapter_captions and not numbering.get("headings"):raise ValueError("Chapter captions require numbered headings")
+    page_sections=numbering.get("page_sections")
+    if page_sections is not None:
+        if not isinstance(page_sections,dict) or set(page_sections)!={"preliminary_format","main_start"} or page_sections["preliminary_format"] not in ("lowerRoman","upperRoman","decimal","lowerLetter","upperLetter") or type(page_sections["main_start"]) is not int or not 1<=page_sections["main_start"]<=9999 or c.get("title_page") is not True or c.get("page_number_footer") is not True:
+            raise ValueError("Page sections require cover, footer, supported preliminary format and main start")
     expected=c["expected_outline"];sections=c["sections"]
     if not isinstance(expected,list) or not isinstance(sections,list) or not 1<=len(expected)<=300:raise ValueError("Approved ordered outline required")
     ids=[];outline=[]
@@ -46,6 +56,16 @@ def create_document(target,c):
             if im.width*im.height>30_000_000:raise ValueError("Asset dimensions exceed cap")
             im.verify()
         assets[a["id"]]=(path,a["sha256"])
+    labels={"table":"جدول","figure":"شكل","map":"خريطة","photo":"صورة","chart":"رسم بياني","plate":"لوحة"}
+    keys={"table":"Table","figure":"Figure","map":"Map","photo":"Photo","chart":"Chart","plate":"Plate"}
+    list_types={"tables":"table","figures":"figure","maps":"map","photos":"photo","charts":"chart","plates":"plate"}
+    targets={i:"heading" for i in ids}
+    for row in sections:
+        for b in row["blocks"]:
+            if isinstance(b,dict) and b.get("kind") in keys and "id" in b:
+                ident=b["id"]
+                if not isinstance(ident,str) or not ident or ident in targets:raise ValueError("Unique caption target ID required")
+                targets[ident]="caption"
     coverage=[];blocks_total=0
     for item in expected:
         row=seen.get(item["id"],{"status":"MISSING","blocks":[]})
@@ -68,10 +88,15 @@ def create_document(target,c):
                 rows=b.get("rows")
                 if not isinstance(rows,list) or not 2<=len(rows)<=200 or not isinstance(rows[0],list) or not 1<=len(rows[0])<=12 or any(not isinstance(x,list) or len(x)!=len(rows[0]) or any(not isinstance(y,str) or len(y)>1000 for y in x) for x in rows):raise ValueError("Rectangular bounded table with header required")
                 if type(b.get("rtl")) is not bool:raise ValueError("Explicit table direction required")
-            elif kind in ("figure","map"):
+            elif kind in ("figure","map","photo","chart","plate"):
                 require_text(b.get("caption"),"caption",500);require_text(b.get("source"),"asset source",1000)
                 if b.get("asset_id") not in assets:raise ValueError("Image not approved")
                 if not isinstance(b.get("width_cm"),(int,float)) or isinstance(b["width_cm"],bool) or not math.isfinite(b["width_cm"]) or not 1<=b["width_cm"]<=p["page_size_cm"][0]-p["page_margins_cm"]["left"]-p["page_margins_cm"]["right"]:raise ValueError("Image width outside page")
+            elif kind=="cross_reference":
+                if not isinstance(b.get("target"),str) or b["target"] not in targets or b.get("mode") not in ("page","number") or b.get("direction") not in ("rtl","ltr"):raise ValueError("Invalid cross-reference target or mode")
+                if b["mode"]=="number" and targets[b["target"]]=="heading" and not numbering.get("headings"):raise ValueError("Number reference requires numbered heading")
+                for part in ("prefix","suffix"):
+                    if not isinstance(b.get(part,""),str) or len(b.get(part,""))>10000:raise ValueError("Invalid reference text")
             else:raise ValueError("Unsupported block; do not silently omit")
     incomplete=[x["id"] for x in coverage if x["declared_status"]!="COMPLETE"]
     if incomplete and c.get("allow_partial") is not True:return {"status":"BLOCKED","reason":"Approved outline incomplete; no file created","coverage":coverage,"missing_or_partial":incomplete}
@@ -112,29 +137,87 @@ def create_document(target,c):
                 e=OxmlElement("w:fldChar");e.set(qn("w:fldCharType"),kind)
                 if kind=="begin":e.set(qn("w:dirty"),"true")
             rr.append(e)
+    def bookmark_name(ident):
+        return "SIRAG_"+hashlib.sha256(ident.encode("utf-8")).hexdigest()[:30]
+    bookmark_counter=0
+    def begin_bookmark(q,ident,before_text=False):
+        nonlocal bookmark_counter
+        bookmark_counter+=1
+        e=OxmlElement("w:bookmarkStart");e.set(qn("w:id"),str(bookmark_counter));e.set(qn("w:name"),bookmark_name(ident))
+        if before_text:q._p.insert(1 if q._p.pPr is not None else 0,e)
+        else:q._p.append(e)
+        return bookmark_counter
+    def end_bookmark(q,bid):
+        e=OxmlElement("w:bookmarkEnd");e.set(qn("w:id"),str(bid));q._p.append(e)
+    def heading_numbering():
+        n=d.part.numbering_part.element
+        aid=max([int(x.get(qn("w:abstractNumId"))) for x in n.findall(qn("w:abstractNum"))]+[-1])+1
+        nid=max([int(x.get(qn("w:numId"))) for x in n.findall(qn("w:num"))]+[0])+1
+        a=OxmlElement("w:abstractNum");a.set(qn("w:abstractNumId"),str(aid))
+        elem(a,"multiLevelType",{"val":"multilevel"})
+        for level in range(9):
+            l=OxmlElement("w:lvl");l.set(qn("w:ilvl"),str(level));a.append(l)
+            elem(l,"start",{"val":1});elem(l,"numFmt",{"val":"decimal"})
+            elem(l,"pStyle",{"val":"Heading"+str(level+1)})
+            elem(l,"lvlText",{"val":".".join("%"+str(i+1) for i in range(level+1))})
+            elem(l,"lvlJc",{"val":"right"})
+        first=n.find(qn("w:num"))
+        if first is None:n.append(a)
+        else:n.insert(n.index(first),a)
+        num=OxmlElement("w:num");num.set(qn("w:numId"),str(nid));elem(num,"abstractNumId",{"val":aid});n.append(num)
+        return nid
+    heading_num_id=heading_numbering() if numbering.get("headings") else None
     def caption(b,kind):
-        labels={"table":"جدول","figure":"شكل","map":"خريطة"};keys={"table":"Table","figure":"Figure","map":"Map"}
-        q=paragraph(labels[kind]+" (",size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER);field(q,"SEQ "+keys[kind]+" \\* ARABIC");r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
+        q=paragraph(labels[kind]+" (",size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        bid=begin_bookmark(q,b["id"]) if "id" in b else None
+        if chapter_captions:
+            field(q,"STYLEREF 1 \\s");q.add_run("-")
+        field(q,"SEQ "+keys[kind]+" \\* ARABIC"+(" \\s 1" if chapter_captions else ""))
+        if bid is not None:end_bookmark(q,bid)
+        r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
+        q.paragraph_format.keep_with_next=kind=="table"
         if kind!="table":paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+    def numbered_section(fmt,start):
+        d.add_section(WD_SECTION_START.NEW_PAGE)
+        section=d.sections[-1]
+        section.footer.is_linked_to_previous=False
+        section.different_first_page_header_footer=False
+        pg=section._sectPr.find(qn("w:pgNumType"))
+        if pg is None:
+            pg=OxmlElement("w:pgNumType")
+            section._sectPr.insert_element_before(pg,"w:cols","w:formProt","w:vAlign","w:noEndnote","w:titlePg","w:textDirection","w:bidi","w:rtlGutter","w:docGrid")
+        pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
+        q=section.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     q=d.add_paragraph(title,style="Title");para_style(q,"rtl",p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
-    if c.get("title_page") is True:d.add_page_break()
+    if c.get("title_page") is True and page_sections is None:d.add_page_break()
     requested_lists=c.get("lists",[])
-    if not isinstance(requested_lists,list) or len(set(requested_lists))!=len(requested_lists) or any(x not in ("contents","tables","figures","maps") for x in requested_lists):raise ValueError("Explicit supported list names required")
+    if not isinstance(requested_lists,list) or len(set(requested_lists))!=len(requested_lists) or any(x not in {"contents",*list_types} for x in requested_lists):raise ValueError("Explicit supported list names required")
+    if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     for k in requested_lists:
-        label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط"}[k]
+        label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات"}[k]
         paragraph(label,size=p["heading_pts"][0],align=WD_ALIGN_PARAGRAPH.CENTER)
-        q=paragraph("",align=WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+{"tables":"Table","figures":"Figure","maps":"Map"}[k]+'" \\h \\z')
-    if requested_lists:d.add_page_break()
-    if c.get("page_number_footer") is True:
+        q=paragraph("",align=WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+keys[list_types[k]]+'" \\h \\z')
+    if page_sections is not None:numbered_section("decimal",page_sections["main_start"])
+    elif requested_lists:d.add_page_break()
+    if c.get("page_number_footer") is True and page_sections is None:
         q=sec.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     for item in expected:
         row=seen.get(item["id"],{"status":"MISSING","blocks":[]});level=item["level"]
         q=d.add_heading(item["title"],level=level);para_style(q,"rtl",p["heading_pts"][level-1],heading=True)
+        if heading_num_id is not None:
+            numpr=q._p.get_or_add_pPr().get_or_add_numPr()
+            numpr.get_or_add_ilvl().val=level-1;numpr.get_or_add_numId().val=heading_num_id
+        bid=begin_bookmark(q,item["id"],True);end_bookmark(q,bid)
         if row["status"]!="COMPLETE":
             paragraph("تنبيه: هذا القسم غير مكتمل وفق سجل التغطية المعتمد.",size=p["caption_pt"])
         for b in row["blocks"]:
             kind=b["kind"]
             if kind=="paragraph":paragraph(b["text"],b["direction"])
+            elif kind=="cross_reference":
+                q=paragraph(b.get("prefix",""),b["direction"])
+                instruction=("PAGEREF " if b["mode"]=="page" else "REF ")+bookmark_name(b["target"])+" \\h"
+                if b["mode"]=="number" and targets[b["target"]]=="heading":instruction+=" \\n"
+                field(q,instruction);run_style(q.add_run(b.get("suffix","")),p["body_pt"])
             elif kind=="table":
                 caption(b,kind);table=d.add_table(rows=len(b["rows"]),cols=len(b["rows"][0]));table.style="Table Grid"
                 if b["rtl"]:elem(table._tbl.tblPr,"bidiVisual",{"val":1})
@@ -156,7 +239,7 @@ def create_document(target,c):
             safe_members(z)
             if z.testzip() is not None:raise RuntimeError("Invalid output package")
         with t.open("xb") as out,staged.open("rb") as src:shutil.copyfileobj(src,out)
-    return {"status":"PARTIAL","document_type":c["document_type"],"output_sha256":digest(t),"coverage":coverage,"missing_or_partial":incomplete,"all_declared_sections_complete":not incomplete,"outline":check,"field_refresh":"REQUIRED_IN_WORD" if requested_lists or c.get("page_number_footer") is True else "NOT_REQUESTED","native_rendering":"NOT_RUN","scientific_review":"NOT_RUN","limitations":"Assembled explicitly supplied content only; declarations and source IDs do not prove factual support. Actual fonts, page count, layout, lists and field results need Word/renderer verification."}
+    return {"status":"PARTIAL","document_type":c["document_type"],"output_sha256":digest(t),"coverage":coverage,"missing_or_partial":incomplete,"all_declared_sections_complete":not incomplete,"outline":check,"field_refresh":"REQUIRED_IN_WORD" if requested_lists or c.get("page_number_footer") is True or any(b.get("kind") in keys or b.get("kind")=="cross_reference" for row in sections for b in row["blocks"]) else "NOT_REQUESTED","native_rendering":"NOT_RUN","scientific_review":"NOT_RUN","limitations":"Assembled explicitly supplied content only; declarations and source IDs do not prove factual support. Actual fonts, page count, layout, lists and field results need Word/renderer verification."}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("config");p.add_argument("target");a=p.parse_args()
     f=Path(a.config).resolve(strict=True)
