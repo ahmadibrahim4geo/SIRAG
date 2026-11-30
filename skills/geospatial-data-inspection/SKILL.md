@@ -31,3 +31,5 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 ## Expanded executable and methodology path
 Use `inventory_extended.py --deep` for explicit local mixed-format metadata and `scientific_native.py netcdf` for CF attributes. Format recognition, metadata read, geometry validation and actual analysis are distinct.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
+
+See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISCOVERY.md). Distinguish declared record/report counts or service metadata from actual verified research and data access.

@@ -28,3 +28,5 @@ Detailed governing requirements: [master plan §5](../../docs/SIRAG_MASTER_DEVEL
 ## Reference management implementation
 Use `reviewLedger` for explicit screening decisions, duplicate originals, exclusion reasons, full-text review confirmation and pending counts. This simplified ledger is not a complete PRISMA flow.
 See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
+
+See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISCOVERY.md). Distinguish declared record/report counts or service metadata from actual verified research and data access.

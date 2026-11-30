@@ -138,3 +138,6 @@ Baseline bae5f3e: 188 Node + 101 native tests, seven of eight LibreOffice footer
 
 ## Method depth continuation
 Added drainage graph Strahler ordering and basin morphometry, nested fixed-Gaussian GWR spatial validation against training-only OLS; four test bodies. Added method mappings without promoting scientific acceptance. Corrected equation/appendix list labels. CI pending.
+
+## Literature and geographic service continuation
+Added PRISMA-inspired record/report/study flow reconciliation and local WMS/WFS/WCS/OGC Records/ArcGIS REST metadata inspection, with five new fixture test bodies. No complete PRISMA, live source or dataset approval implied. CI pending.
