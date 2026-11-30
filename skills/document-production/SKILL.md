@@ -24,3 +24,7 @@ If native rendering or document preservation cannot be verified, disclose limits
 
 ## Resources
 Detailed governing requirements: [master plan §23](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+For eligible single-run replacements, `scripts/word_revisions.py` creates real `w:ins`/`w:del` markup on a new DOCX. Structural tests passed; native Word accept/reject and complex document support remain untested.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.

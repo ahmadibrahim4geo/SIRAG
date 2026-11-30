@@ -21,3 +21,7 @@ SVG preview is not a native GIS project, publication quality or GeoPDF.
 
 ## Resources
 Detailed governing requirements: [master plan §15](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+Use `scripts/map_native.py` for a draft normalized polygon choropleth PNG, explicit breaks, source, units, grid scale and local licensed font. Arabic shaping and glyph checks tested on synthetic data; actual publication QA remains required.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.

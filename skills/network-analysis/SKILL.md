@@ -23,3 +23,7 @@ Spherical direct-distance and network graph cost are different methods.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+Use `scripts/network_native.py` with explicitly topologized local GeoPackage layers in projected metres. Return directed graph distances, ties and unreachable cases, not travel times without valid speeds.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.

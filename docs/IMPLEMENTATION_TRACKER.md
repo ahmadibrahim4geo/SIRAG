@@ -14,4 +14,4 @@
 | P2-A | PARTIAL | reproducibility contracts, document and research templates, sample outputs | real reruns, publication-grade deliverables and platform-specific tool generation |
 | P2-B | PARTIAL | seven actual portable ZIPs, full framework builder, CI config | full Python builder run, native host testing, release license and security acceptance |
 
-38 previous V8 checks plus seven native Python checks PASS (43/60 scenarios PARTIAL; 14/60 NOT_RUN). No full scenario PASS or release-ready declaration. Native fixture tests verified by matching exact Git blob hashes. See reports/06_TEST_MATRIX_AND_EVIDENCE.md and reports/native-extension-evidence.json. Full repository checkout and CI result unavailable; proprietary clients and live services remain untested.
+38 previous V8 checks plus seven native Python checks PASS (46/60 scenarios PARTIAL; 14/60 NOT_RUN). No full scenario PASS or release-ready declaration. Native fixture tests verified by matching exact Git blob hashes. See reports/06_TEST_MATRIX_AND_EVIDENCE.md and reports/native-extension-evidence.json. Full repository checkout and CI result unavailable; proprietary clients and live services remain untested.

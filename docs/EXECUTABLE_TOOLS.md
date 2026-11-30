@@ -5,3 +5,7 @@ Node 20+, no external npm packages. Run `node scripts/sirag.mjs summary examples
 ## Expanded tools
 
 `core/role-router/router.mjs` maps 29 user modes. `scripts/geoqa.mjs` checks GeoJSON coordinates and builds a synthetic point preview. `scripts/scientific.mjs` contains IDW, Moran I, slope, indices, grid overlay, trend and classification accuracy helpers. Python optional: [GIS](NATIVE_GIS.md), [DOCX](DOCUMENT_REVIEW.md), `python scripts/local_inventory.py <authorized-directory>`, `python scripts/inspect_engines.py`. All native/Python CLI tests remain unconfirmed in this execution. Sample and array checks do not replace real scientific validation.
+
+## Native extensions validated on local files
+
+Seven additional native fixture tests ran successfully. See [Native extensions](NATIVE_EXTENSIONS.md) for local document extraction, OOXML revisions, terrain, directed network and Arabic choropleth commands. Matching Git blob hashes are recorded in the evidence report.

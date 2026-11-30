@@ -24,3 +24,7 @@ Susceptibility cannot be labeled risk without exposure/vulnerability.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+Use `scripts/terrain_native.py overlay` with already aligned normalized criterion GeoTIFFs and explicit nonnegative weights summing to one. NoData propagates. Do not infer criterion normalization.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.

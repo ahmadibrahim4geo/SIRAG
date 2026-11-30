@@ -25,3 +25,7 @@ No claim of entire-document reading from sample or abstract.
 
 ## Resources
 Detailed governing requirements: [master plan §4](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+Use `scripts/research_io.py` for bounded local PDF text, DOCX body/table, XLSX and UTF-8 extraction. Inspect coverage and OCR-required flags; do not claim reading beyond the returned coverage.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.

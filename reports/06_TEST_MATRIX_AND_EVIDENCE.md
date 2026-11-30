@@ -1,14 +1,14 @@
 # Acceptance test matrix
 
-38 component checks previously executed in V8; seven additional native Python fixture tests executed successfully, no skips. Seven portable archives previously built and byte-checked. 43 of 60 scenarios have partial evidence; 14 NOT_RUN; zero complete end-to-end acceptance scenarios. No full repository suite, licensed Word/GIS clients, external sources or native platform installation confirmed. See the linked evidence reports.
+38 component checks previously executed in V8; seven additional native Python fixture tests executed successfully, no skips. Seven portable archives previously built and byte-checked. 46 of 60 scenarios have partial evidence; 14 NOT_RUN; zero complete end-to-end acceptance scenarios. No full repository suite, licensed Word/GIS clients, external sources or native platform installation confirmed. See the linked evidence reports.
 
 | ID | Scenario | Status | Partial evidence / missing gate |
 |---|---|---|---|
 | T01 | طلب تدقيق إملائي فقط في فقرة تحتوي خطأ علميًا | PARTIAL | reports/core-test-evidence.json: scope-deny; reports/research-test-evidence.json: scoped-arabic-edit; reports/geoqa-test-evidence.json: route-scope |
 | T02 | طلب تقرير أخطاء دون تعديل المستند | PARTIAL | reports/core-test-evidence.json: scope-deny |
-| T03 | Word عربي مع جداول وصور وحواشٍ واستشهادات حية | PARTIAL reports/native-extension-evidence.json: docx-track: Arabic bold run and table, not live citations/footnotes/images |
+| T03 | Word عربي مع جداول وصور وحواشٍ واستشهادات حية | PARTIAL | reports/native-extension-evidence.json: docx-track: Arabic bold run and table, not live citations/footnotes/images |
 | T04 | أوضاع Highlight/Red/Red underline/Comments/Clean | NOT_RUN | No execution evidence; run acceptance scenario from master plan |
-| T05 | Track Changes حقيقي | PARTIAL reports/native-extension-evidence.json: docx-track: real OOXML revisions; Microsoft Word accept/reject NOT_RUN |
+| T05 | Track Changes حقيقي | PARTIAL | reports/native-extension-evidence.json: docx-track: real OOXML revisions; Microsoft Word accept/reject NOT_RUN |
 | T06 | مرجع مختلق أو DOI غير موجود | PARTIAL | reports/research-test-evidence.json: doi-identity |
 | T07 | DOI صالح يعود لدراسة أخرى | PARTIAL | reports/research-test-evidence.json: doi-identity |
 | T08 | دراسة مسحوبة/مصححة، أو مرجع بلا DOI | PARTIAL | reports/research-test-evidence.json: doi-identity |
@@ -18,7 +18,7 @@
 | T12 | مساحة 12,500 مقابل 15,200 كم² لنفس التعريف | PARTIAL | reports/core-test-evidence.json: contradiction |
 | T13 | قيمة مختلفة بسبب عام أو حدود مختلفة | PARTIAL | reports/core-test-evidence.json: contradiction |
 | T14 | نسب 99.9% بسبب التقريب مقابل مجموع خاطئ جوهريًا | PARTIAL | reports/core-test-evidence.json: percent-rounding |
-| T15 | 100 PDF منها ملفات مصورة/محجوبة | PARTIAL reports/native-extension-evidence.json: pdf-coverage: two pages, not 100 or actual OCR |
+| T15 | 100 PDF منها ملفات مصورة/محجوبة | PARTIAL | reports/native-extension-evidence.json: pdf-coverage: two pages, not 100 or actual OCR |
 | T16 | تعلم أسلوب باحث من نماذج مصرح بها | NOT_RUN | No execution evidence; run acceptance scenario from master plan |
 | T17 | تحرير نص يحتوي أرقامًا ومراجع ومعادلات | PARTIAL | reports/research-test-evidence.json: scoped-arabic-edit; reports/native-extension-evidence.json: docx-track: numeric protection |
 | T18 | تحليل جدول أمطار افتراضي | PARTIAL | reports/core-test-evidence.json: rainfall |

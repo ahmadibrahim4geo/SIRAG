@@ -25,3 +25,7 @@ Do not infer flood depth from accumulation.
 
 ## Resources
 Detailed governing requirements: [master plan §11](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Tested local implementation path
+Use `scripts/terrain_native.py flow` for strict downhill D8 contributing cells. This implementation does not fill pits or route flats; never interpret it as discharge or inundation.
+See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
