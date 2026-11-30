@@ -35,3 +35,6 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 
 ## Full academic document route
 For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.
+
+## Repair existing academic documents
+For authorized numbering/index repair, route to [existing document repair plan](../../docs/SIRAG_EXISTING_DOCUMENT_NUMBERING_REPAIR_PLAN.md), not new-document assembly. Use read-only inventory, source-hash-bound reviewed operations, preserved copy, native refresh and final independent evidence. Retain citations, equations, original assets and all nonauthorized content. Report-only remains read-only.
