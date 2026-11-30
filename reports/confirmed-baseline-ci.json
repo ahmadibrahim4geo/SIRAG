@@ -1,0 +1,25 @@
+{
+  "base_commit": "2e8b47eb7cb5b978eaea9b8069523a0fddf8493a",
+  "run_id": 46430067622,
+  "job_id": 141887145234,
+  "node_version": "24.22.3",
+  "node": {
+    "passed": 137,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_version": "3.14.4",
+  "python": {
+    "discovered": 23,
+    "passed": 7,
+    "skipped": 16,
+    "failed": 0
+  },
+  "framework": {
+    "entries": 288,
+    "sha256": "c0361f895de201e3d84b137e22dee628ab442d353f7963a0de88c35d8ad48535",
+    "status": "BUILT_NOT_HOST_TESTED"
+  },
+  "new_batch": "CI_PENDING",
+  "host_install": "NOT_RUN"
+}

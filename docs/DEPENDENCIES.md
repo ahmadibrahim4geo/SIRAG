@@ -5,3 +5,5 @@ Core guidance: Markdown-compatible agent; optional Node.js 20+ pure-function too
 Native extensions optionally use PyMuPDF, python-docx, openpyxl, lxml, numpy, rasterio, pyproj, geopandas, networkx, shapely, pyogrio, pandas, Pillow with RAQM, and fontTools; a local appropriately licensed font with Arabic and Latin coverage is needed for Arabic maps. Tested library versions are recorded in reports/native-extension-evidence.json. Map fixture uses Pillow's get_flattened_data method; older Pillow versions may require upgrading in an isolated test environment. No external packages or fonts vendored.
 
 Scientific native additions: optional SciPy, Xarray, NumPy, Rasterio, GeoPandas, pyogrio, Shapely and openpyxl. Local fixture environment reported SciPy 1.17.0, Xarray 2026.4.0, Rasterio 1.5.0, NumPy 2.3.5. NetCDF fixture used scipy backend; netCDF4/h5netcdf were unavailable. No automatic installation or unsupported backend claim.
+
+The isolated native CI job uses requirements-ci.txt with pinned direct dependencies, not a complete transitive lock or rights audit. No install on the researcher's computer. Optional fixtures must not be skipped in that job.

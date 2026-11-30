@@ -44,3 +44,7 @@ Initial identity, scope, portable guidance and candidate registry.
 - 7 exact V8 fixture bodies passed; native Node, complete GIS execution, significance testing and scientific acceptance remain NOT_RUN.
 - Updated five method records; current statuses: {"NATIVE_CODE_PREEXISTING":2,"NATIVE_FIXTURE_TESTED":9,"DISCOVERY_REQUIRED":41,"NUMERIC_TESTED":32,"PARTIAL_COMPOSITION":17}. No full scenario promoted. Full package allowlist updated; actual ZIP regeneration remains open.
 - See [guide](../docs/SPATIAL_WEIGHTS_EXTENSIONS.md) and `reports/spatial-weights-extension-evidence.json`.
+
+## Full CI verification and school workflow continuation
+
+Baseline native CI confirmed: 137 Node PASS, Python 7 PASS/16 SKIP, framework 288 entries built (run 46430067622). Added local school accessibility project, known-answer tie/bridge/unreachable and rerun fixture, native CI job with explicit failure on skipped tests, and isolated package verification/artifact upload. New batch CI pending until verified. See [audit](../reports/continuation-audit-2026-11-30.md), [school workflow](../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) and baseline evidence JSON. Actual host, regional and scientific acceptance remain open.

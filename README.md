@@ -78,3 +78,5 @@ Explore the [101-method discovery index](docs/METHOD_INDEX.md), [25 domain equat
 The [field research, spatial services, climate and hydrology guide](docs/FIELD_SPATIAL_CLIMATE.md) covers sample planning, survey consistency, directed OD networks, spatial counts, descriptive local Moran, threshold service coverage, complete daily climate aggregation, categorical change, landscape patch metrics, and strict downhill D8 catchments. See the [method index](docs/METHOD_INDEX.md) and [component evidence](reports/field-spatial-climate-recheck.json) for limits. These tools are bounded numeric components, not certified regional analyses.
 
 Additional bounded operations: [spatial weights, point distances and fuzzy overlay](docs/SPATIAL_WEIGHTS_EXTENSIONS.md).
+
+[School accessibility project](docs/SCHOOL_ACCESSIBILITY_PROJECT.md): local GeoPackage, routes, CSV, SVG and reproducibility manifest. Development archives are produced by the CI workflow, not certified host installations.

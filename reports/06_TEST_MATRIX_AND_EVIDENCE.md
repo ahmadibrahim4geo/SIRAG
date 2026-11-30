@@ -70,3 +70,7 @@
 New reports: `analysis-extension-evidence.json` (terrain, statistical, sensitivity, spectral and leakage kernels), `domain-equations-evidence.json` (arithmetic and invalid-value checks), `provider-adapter-evidence.json` (synthetic provider responses and official documentation), `method-search-evidence.json` (index lookup and structural checks), `scientific-native-evidence.json` (T20/T24 and Welch), `vector-native-evidence.json` (polygon overlays and T23-related spatial join), `inventory-extended-evidence.json` (T20/T21 mixed format and sidecar checks). These extend evidence; no row is promoted to complete end-to-end PASS.
 
 Current continuation: 16 additional tracked JavaScript fixture bodies passed in V8, 13 CLI operations registered; no end-to-end scenario promoted. See field-spatial-climate-recheck.json.
+
+## Full CI verification and school workflow continuation
+
+Baseline native CI confirmed: 137 Node PASS, Python 7 PASS/16 SKIP, framework 288 entries built (run 46430067622). Added local school accessibility project, known-answer tie/bridge/unreachable and rerun fixture, native CI job with explicit failure on skipped tests, and isolated package verification/artifact upload. New batch CI pending until verified. See [audit](../reports/continuation-audit-2026-11-30.md), [school workflow](../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) and baseline evidence JSON. Actual host, regional and scientific acceptance remain open.
