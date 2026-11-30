@@ -1,0 +1,74 @@
+{
+  "environment": "V8 synthetic provider-shaped fixtures",
+  "results": [
+    {
+      "id": "datacite-metadata",
+      "status": "PASS"
+    },
+    {
+      "id": "power-coverage",
+      "status": "PASS"
+    },
+    {
+      "id": "power-request-scope",
+      "status": "PASS"
+    },
+    {
+      "id": "landsat-scale",
+      "status": "PASS"
+    }
+  ],
+  "checked_documentation": [
+    {
+      "url": "https://www.crossref.org",
+      "documentation": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "note": "Scholarly DOI metadata; distinct from claims, full text and peer review."
+    },
+    {
+      "url": "https://datacite.org",
+      "documentation": "https://support.datacite.org/docs/rest-api",
+      "note": "Dataset and other DOI metadata; rights and resource type are record-specific."
+    },
+    {
+      "url": "https://power.larc.nasa.gov",
+      "documentation": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "note": "Daily point API; time standard and parameter semantics must be recorded."
+    },
+    {
+      "url": "https://cds.climate.copernicus.eu",
+      "documentation": "https://climate.copernicus.eu/climate-reanalysis",
+      "note": "ERA5 reanalysis, product-specific grid and access terms; not direct station observations."
+    },
+    {
+      "url": "https://www.usgs.gov",
+      "documentation": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "note": "Collection 2 product-specific scale/offset, fill and QA."
+    },
+    {
+      "url": "https://www.worldpop.org",
+      "documentation": "https://www.worldpop.org/faq/",
+      "note": "Gridded estimates, product citation and license; not direct enumerated local census."
+    },
+    {
+      "url": "https://www.openstreetmap.org",
+      "documentation": "https://www.openstreetmap.org/copyright",
+      "note": "ODbL attribution and reuse conditions; completeness and topology vary."
+    },
+    {
+      "url": "https://overturemaps.org",
+      "documentation": "https://docs.overturemaps.org/attribution/",
+      "note": "License/attribution varies by theme and source."
+    }
+  ],
+  "failed_live_checks": [
+    {
+      "url": "https://api.crossref.org/works/10.1080/01431160600589179",
+      "status": "INACCESSIBLE_VIA_WEB_TOOL"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1007/978-3-642-48318-9",
+      "status": "INACCESSIBLE_VIA_WEB_TOOL"
+    }
+  ],
+  "limitations": "Official web documentation review and synthetic parsers only; no live provider payload obtained or data downloaded."
+}

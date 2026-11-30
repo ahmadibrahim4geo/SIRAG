@@ -1,0 +1,3 @@
+# Provider adapters
+
+DataCite local metadata normalization retains DOI, original title, language, authors, resource type and reported rights. NASA POWER daily local JSON parsing checks expected coordinates, calendar dates, fill values, time standard, parameter units and completeness. Request planning requires network and download permission but does not send a request. Landsat Collection 2 Level-2 scaling is product-specific and requires documented DN bounds; QA masks and atmospheric/emissivity checks remain separate. See the [evidence](../reports/provider-adapter-evidence.json) for official sources and unsuccessful live DOI API access. No dataset was downloaded, no reference full text read, no license cleared by these tests.
