@@ -26,3 +26,6 @@ Use `python scripts/academic_pdf_index_evidence.py locators.json final.docx fina
 
 ## Existing-document repair route
 Read [existing document repair plan](../../docs/SIRAG_EXISTING_DOCUMENT_NUMBERING_REPAIR_PLAN.md). Diagnose with `scripts/academic_document_repair.py source.docx`; prepare reviewed exact paragraph/section operations from actual context, repair a new copy and preserve all unrelated scientific content. Convert only identified manual indexes/captions/headings/references; do not duplicate live fields. Then refresh and independently verify all rendered index results. Report unresolved complex/protected elements.
+
+## Numbering policy choice
+Offer continuous decimal from 0/1, visible/hidden-counted/excluded cover, or Arabic abjad/alphabetic, Latin or Roman preliminary pages and restarted decimal main matter. Institution overrides preference; no mandatory fixed scheme. Use real page fields and actual native rendered evidence; Arabic-letter and zero-start OOXML tests do not prove Word display.
