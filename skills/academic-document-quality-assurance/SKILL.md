@@ -23,3 +23,6 @@ Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). B
 
 ## Numbering acceptance
 Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXING_EXPANSION_PLAN.md). After final layout independently compare every requested index row and reference against actual rendered targets and printed labels. Run `scripts/academic_index_validator.py` where available. A refresh or render smoke test is not proof. Report missing, stale, duplicated, wrong, ambiguous and unverified items separately; invalidate on later changes.
+
+## Existing document repair QA
+Compare the original and repaired copy; verify the exact approved changes, unchanged scientific text and protected package parts, no duplicate native indexes or dangling references. Apply the final numbering gate from the existing document repair plan. Report structural repair separately from actual page verification.
