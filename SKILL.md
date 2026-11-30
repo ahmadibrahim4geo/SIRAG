@@ -104,3 +104,6 @@ Read only the relevant `skills/<mode>/SKILL.md`; detailed source specification i
 
 ## Capability limits
 The portable rules supply operating guidance, not installed GIS engines, reference databases or native Word editing. Use only actual available tools and report execution status. No external file is required for the basic operating rules.
+
+## Mandatory academic numbering gate
+For authorized full-document or numbering/index repair, follow the academic numbering expansion plan. Use semantic stable targets, genuine fields and approved numbering profiles; distinguish physical PDF page from printed academic page. Complete layout, refresh and repaginate until stable, then independently compare every requested index row and cross-reference against final rendered targets and printed labels. Any layout change invalidates evidence. Field presence, refresh commands and PDF conversion are not proof of accurate page numbers. Use the local evidence validator and guarded native refresh adapter where available; otherwise disclose PARTIAL/BLOCKED and specific unverified items. Preserve scientific citations and narrow TaskContract scopes. Standalone hosts without scripts must use equivalent actual tools or report the limitation.
