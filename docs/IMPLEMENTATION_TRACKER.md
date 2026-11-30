@@ -114,3 +114,6 @@ Added six specialist skills, adaptable document outlines, configurable Arabic ty
 
 ## Actual new Arabic academic document assembly
 Added local DOCX assembler with approved section coverage, semantic heading hierarchy, bilingual direction, table and image blocks, SEQ captions, TOC/list/PAGE fields, incomplete-section blocking, and new-file protection. Tests pending CI. Actual field refresh and visual/host validation separate.
+
+## Confirmed Arabic document CI
+Run 46445020980: 167 JS and 81 native Python tests passed (248 distinct tests), no native skips; 413-entry bundle built. Added CI-only actual LibreOffice PDF rendering, font matching, page bounds and synthetic page artifacts; new CI pending. Native Word field update/visual review still not certified.

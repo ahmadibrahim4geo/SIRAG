@@ -1,0 +1,15 @@
+{
+  "commit": "56f66ea6eba2f62fac7368c98897061438661ae1",
+  "run_id": 46445020980,
+  "run_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46445020980",
+  "node_pass": 167,
+  "native_python_pass": 81,
+  "native_skipped": 0,
+  "framework_entries": 413,
+  "document_tests": "Formatting existing DOCX, outline mismatch, stale/unauthorized refusal, creation from approved sections, incomplete/heading-only refusal",
+  "limitations": [
+    "Actual DOCX files generated and reopened programmatically; Microsoft Word host and visual review NOT_RUN",
+    "Scientific source validation and final field refresh not established"
+  ],
+  "next": "Separate LibreOffice synthetic render smoke test pending"
+}

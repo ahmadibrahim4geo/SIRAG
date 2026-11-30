@@ -162,7 +162,7 @@ def format_document(source,target,config):
             for kind in ("begin","instruction","separate","end"):
                 rr=etree.SubElement(q,tag("r"))
                 if kind=="instruction":
-                    it=etree.SubElement(rr,tag("instrText"));it.set("{http://www.w3.org/XML/1998/namespace}space","preserve");it.text=' TOC \\o "1-3" \\h \\z \\u '
+                    it=etree.SubElement(rr,tag("instrText"));it.set("{http://www.w3.org/XML/1998/namespace}space","preserve");it.text=' TOC \\o "1-9" \\h \\z \\u '
                 else:
                     el=etree.SubElement(rr,tag("fldChar"));el.set(tag("fldCharType"),kind)
                     if kind=="begin":el.set(tag("dirty"),"true")

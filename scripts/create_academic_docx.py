@@ -2,7 +2,7 @@
 This is a document assembler, not a source verifier or scientific author."""
 import argparse,json,math,zipfile,hashlib,tempfile,shutil
 from pathlib import Path
-from academic_docx import validate_profile,audit,AR,LAT,norm
+from academic_docx import validate_profile,audit,AR,LAT,norm,P_ORDER,R_ORDER,T_ORDER,TR_ORDER,local
 from docx_review import digest,safe_members,load_main,NS
 
 def require_text(s,label,maxlen=100000):
@@ -79,7 +79,15 @@ def create_document(target,c):
     for k,v in p["page_margins_cm"].items():setattr(sec,k+"_margin",Cm(v))
     def elem(parent,name,attrs):
         q=parent.find(qn("w:"+name))
-        if q is None:q=OxmlElement("w:"+name);parent.append(q)
+        if q is None:
+            q=OxmlElement("w:"+name)
+            order={"pPr":P_ORDER,"rPr":R_ORDER,"tblPr":T_ORDER,"trPr":TR_ORDER}.get(local(parent),[])
+            if name in order:
+                rank=order.index(name)
+                for i,ch in enumerate(parent):
+                    if local(ch) in order and order.index(local(ch))>rank:parent.insert(i,q);break
+                else:parent.append(q)
+            else:parent.append(q)
         for k,v in attrs.items():q.set(qn("w:"+k),str(v))
         return q
     def run_style(run,size,bold=False):
@@ -107,7 +115,7 @@ def create_document(target,c):
     def caption(b,kind):
         labels={"table":"جدول","figure":"شكل","map":"خريطة"};keys={"table":"Table","figure":"Figure","map":"Map"}
         q=paragraph(labels[kind]+" (",size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER);field(q,"SEQ "+keys[kind]+" \\* ARABIC");r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
-        paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        if kind!="table":paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
     q=d.add_paragraph(title,style="Title");para_style(q,"rtl",p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
     if c.get("title_page") is True:d.add_page_break()
     requested_lists=c.get("lists",[])
@@ -136,6 +144,7 @@ def create_document(target,c):
                         cell=table.cell(i,j);cell.text=value;q=cell.paragraphs[0];para_style(q,"rtl" if AR.search(value) else "ltr",p["table_pt"])
                         if i==0:
                             for run in q.runs:run_style(run,p["table_pt"],True)
+                paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
             else:
                 q=paragraph("",align=WD_ALIGN_PARAGRAPH.CENTER);q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]));caption(b,kind)
     if any(digest(path)!=sha for path,sha in assets.values()):raise RuntimeError("Asset changed")

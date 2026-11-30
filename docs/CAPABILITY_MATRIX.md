@@ -15,3 +15,6 @@ Verified checkpoint: [run 46438859658](https://github.com/ahmadibrahim4geo/SIRAG
 | Distribution | Development archive build and isolated verification | Host installation, release approval and licensing |
 
 All 60 plan scenarios retain partial evidence; the 777 source-line requirement map is not a completion percentage. See [method matrix](../reports/METHOD_ACCEPTANCE_MATRIX.json), [structure audit](../reports/STRUCTURE_AUDIT.md), [acceptance report](../reports/08_FINAL_ACCEPTANCE_REPORT.md).
+
+### Arabic academic document extension
+Six additional specialists (60 total); actual structural formatting, new DOCX assembly, approved outline coverage, tables/figures/maps and genuine TOC/SEQ/PAGE fields verified in run 46445020980 (248 tests). Render-smoke job added separately; native Word, visual quality and final field refresh remain independent gates.
