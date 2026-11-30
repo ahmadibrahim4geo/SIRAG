@@ -80,3 +80,6 @@ Audited all 140 paths from master plan §22: 34 missing at baseline; 32 filled w
 
 ## General workflow and remaining index entries
 Added general workflow composition, four domain examples, spatial error model with fixed lambda, actual random forest/XGBoost, supplied flood/coastal exposure and damage scenarios, dryland indicator screening and bounded viewshed. All 101 have at least one component mapping; full scientific acceptance is still open. New CI pending.
+
+## Method card depth
+Run 46437153133: 161 Node and 49 native Python tests, no native skips. Enriched all 101 method cards with working formula/algorithm, method-specific units/parameters, illustrative example and related fixture locator. Added per-method acceptance matrix and native buffer/clip/reproject fixture. New CI pending. No primary scientific review or full regional acceptance inferred.

@@ -1,7 +1,7 @@
 """Optional local native GIS processing. No auto-install, no network, no overwrite.
 Requires geopandas for vector tasks, rasterio+numpy for raster tasks.
 Use only authorized local paths and scientifically approved parameters."""
-import argparse, json
+import argparse, json, math
 from pathlib import Path
 def output_path(path, inputs, suffix):
     p=Path(path)
@@ -13,10 +13,10 @@ def vector_operation(operation,source,target,*,layer=None,distance=None,crs=None
     path=output_path(target,[source]+([mask] if mask else []),".gpkg")
     g=gpd.read_file(source,layer=layer)
     if g.crs is None: raise ValueError("Unknown CRS")
-    if not g.geometry.notna().all() or not g.geometry.is_valid.all(): raise ValueError("Invalid or missing geometry; repair a copy first")
+    if g.empty or not g.geometry.notna().all() or g.geometry.is_empty.any() or not g.geometry.is_valid.all(): raise ValueError("Invalid or missing geometry; repair a copy first")
     if operation=="buffer":
         if not g.crs.is_projected or not all(abs(a.unit_conversion_factor-1)<1e-10 for a in g.crs.axis_info[:2]): raise ValueError("Projected meter CRS required for buffer")
-        if distance is None or distance<=0: raise ValueError("Positive buffer distance required")
+        if distance is None or not math.isfinite(distance) or distance<=0: raise ValueError("Positive buffer distance required")
         result=g.copy(); result.geometry=g.geometry.buffer(distance)
     elif operation=="reproject":
         if not crs: raise ValueError("Target CRS required")
@@ -25,7 +25,7 @@ def vector_operation(operation,source,target,*,layer=None,distance=None,crs=None
         if not mask: raise ValueError("Mask required")
         m=gpd.read_file(mask)
         if m.crs is None or m.crs!=g.crs: raise ValueError("Explicit matching CRS required")
-        if not m.geometry.is_valid.all(): raise ValueError("Invalid mask geometry")
+        if m.empty or not m.geometry.notna().all() or m.geometry.is_empty.any() or not m.geometry.is_valid.all(): raise ValueError("Invalid mask geometry")
         result=gpd.clip(g,m)
     else: raise ValueError("Unknown vector operation")
     if not result.geometry.is_valid.all(): raise ValueError("Output geometry failed validation")

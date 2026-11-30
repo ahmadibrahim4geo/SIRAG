@@ -6,8 +6,16 @@
     "NATIVE_CODE_PREEXISTING": 2,
     "NATIVE_FIXTURE_TESTED": 14,
     "PARTIAL_COMPOSITION": 53,
-    "NUMERIC_TESTED": 32
+    "NUMERIC_TESTED": 32,
+    "DISCOVERY_REQUIRED": 0
   },
-  "limitations": "All 101 entries now map to at least a bounded component or preexisting code; new CI pending. No inference of complete method or scientific acceptance.",
-  "latest_evidence": "reports/confirmed-advanced-spatial-ci.json"
+  "limitations": "Related component CI confirmed for the preceding batch; native vector fixtures and card field checks pending current CI. Full scientific and regional acceptance not run.",
+  "latest_evidence": "reports/confirmed-structure-model-ci.json",
+  "card_fields": {
+    "total": 101,
+    "formula_or_algorithm": 101,
+    "illustrative_example": 101,
+    "related_fixture_locator": 101,
+    "reviewed_primary_scientific_full_text": 0
+  }
 }

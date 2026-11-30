@@ -1,0 +1,1719 @@
+[
+  {
+    "method_id": "buffer",
+    "family": "basic-operations",
+    "component_status": "NATIVE_CODE_PREEXISTING",
+    "fixture": {
+      "test_file": "tests/test_native_gis.py",
+      "test_name": "test_buffer_clip_reproject",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": null,
+      "status": "PENDING_CI"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "clip",
+    "family": "basic-operations",
+    "component_status": "NATIVE_CODE_PREEXISTING",
+    "fixture": {
+      "test_file": "tests/test_native_gis.py",
+      "test_name": "test_buffer_clip_reproject",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": null,
+      "status": "PENDING_CI"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "intersect",
+    "family": "basic-operations",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_overlay_and_dissolve",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "union",
+    "family": "basic-operations",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_overlay_and_dissolve",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "dissolve",
+    "family": "basic-operations",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_overlay_and_dissolve",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-join",
+    "family": "basic-operations",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_join_cardinality_and_unmatched",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "overlay",
+    "family": "basic-operations",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_overlay_and_dissolve",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "erase",
+    "family": "basic-operations",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_vector_native.py",
+      "test_name": "test_overlay_and_dissolve",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "near",
+    "family": "proximity",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/research.test.mjs",
+      "test_name": "geographic-distance",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "euclidean-distance",
+    "family": "proximity",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_weights_extensions.test.mjs",
+      "test_name": "planar-known-and-crs",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "geodesic-distance",
+    "family": "proximity",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_geodesic",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "nearest-neighbor",
+    "family": "proximity",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_weights_extensions.test.mjs",
+      "test_name": "nearest-ties-and-coincidence",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "proximity",
+    "family": "proximity",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_raster_operations.py",
+      "test_name": "test_proximity_and_fill",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "shortest-path",
+    "family": "networks",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/core.test.mjs",
+      "test_name": "network",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "closest-facility",
+    "family": "networks",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_network_native.py",
+      "test_name": "test_directed_network_gpkg",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "service-area",
+    "family": "networks",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "od-directed",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "od-cost-matrix",
+    "family": "networks",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "od-directed",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "centrality",
+    "family": "networks",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_centrality",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "connectivity",
+    "family": "networks",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "connectivity",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "kernel-density",
+    "family": "density-pattern",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_kde",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "point-density",
+    "family": "density-pattern",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "quadrat-boundary",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "quadrat",
+    "family": "density-pattern",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "quadrat-boundary",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "point-pattern",
+    "family": "density-pattern",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_advanced_spatial.py",
+      "test_name": "test_pattern",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "moran-i",
+    "family": "spatial-statistics",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "moran",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "lisa",
+    "family": "spatial-statistics",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "local-moran",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "getis-ord-gi-star",
+    "family": "spatial-statistics",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_weights_extensions.test.mjs",
+      "test_name": "gi-star-known-and-degenerate",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-weights",
+    "family": "spatial-statistics",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_weights_extensions.test.mjs",
+      "test_name": "binary-band-and-islands",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-autocorrelation",
+    "family": "spatial-statistics",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "moran",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-regression",
+    "family": "spatial-modeling",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_spatial_models_native.py",
+      "test_name": "test_spatial_error",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "gwr-mgwr",
+    "family": "spatial-modeling",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_advanced_spatial.py",
+      "test_name": "test_regression",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "model-diagnostics",
+    "family": "spatial-modeling",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "validation-errors",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "idw",
+    "family": "interpolation",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "idw",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "kriging",
+    "family": "interpolation",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_advanced_spatial.py",
+      "test_name": "test_kriging",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spline",
+    "family": "interpolation",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_rbf",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "rbf",
+    "family": "interpolation",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_rbf",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "cross-validation",
+    "family": "interpolation",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "spatial-leakage",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "ahp",
+    "family": "multicriteria",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/research.test.mjs",
+      "test_name": "ahp",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "topsis",
+    "family": "multicriteria",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "topsis",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "weighted-overlay",
+    "family": "multicriteria",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "grid-overlay",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "fuzzy-overlay",
+    "family": "multicriteria",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_weights_extensions.test.mjs",
+      "test_name": "fuzzy-operators",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "suitability",
+    "family": "multicriteria",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "sensitivity",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "sensitivity",
+    "family": "multicriteria",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "sensitivity",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "horn-slope",
+    "family": "terrain",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "slope",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "aspect",
+    "family": "terrain",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "terrain-aspect",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "curvature",
+    "family": "terrain",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_curvature",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "tpi",
+    "family": "terrain",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "terrain-aspect",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "tri",
+    "family": "terrain",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "terrain-aspect",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "hillshade",
+    "family": "terrain",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "terrain-aspect",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "profiles",
+    "family": "terrain",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_profile_and_los",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "geomorphometry",
+    "family": "terrain",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "terrain-aspect",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "fill-breach",
+    "family": "hydrology",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_raster_operations.py",
+      "test_name": "test_proximity_and_fill",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "flow-direction",
+    "family": "hydrology",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/hydrology_extensions.test.mjs",
+      "test_name": "known-catchment",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "flow-accumulation",
+    "family": "hydrology",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/hydrology_extensions.test.mjs",
+      "test_name": "known-catchment",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "watershed",
+    "family": "hydrology",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/hydrology_extensions.test.mjs",
+      "test_name": "known-catchment",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "stream-extraction",
+    "family": "hydrology",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/hydrology_extensions.test.mjs",
+      "test_name": "known-catchment",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "drainage-morphometry",
+    "family": "hydrology",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/equations.test.mjs",
+      "test_name": "drainage-density",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "flood",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_environment_native.py",
+      "test_name": "test_flood_scenario_and_unknown",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "landslide",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "grid-overlay",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "erosion",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "rusle units and product",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "desertification",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_environment_native.py",
+      "test_name": "test_degradation",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "drought",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "precipitation normal no SPI",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "coastal-risk",
+    "family": "hazards",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_environment_native.py",
+      "test_name": "test_flood_scenario_and_unknown",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "urban-growth",
+    "family": "urban",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "urban growth paired support",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "urban-sprawl",
+    "family": "urban",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_advanced_spatial.py",
+      "test_name": "test_compactness",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "land-use-transition",
+    "family": "urban",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "class-transitions",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "urban-suitability",
+    "family": "urban",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/core.test.mjs",
+      "test_name": "overlay",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "population-density",
+    "family": "population",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/equations.test.mjs",
+      "test_name": "population-density",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "population-distribution",
+    "family": "population",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "population density and concentration",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "population-concentration",
+    "family": "population",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "population density and concentration",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "population-change",
+    "family": "population",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "change",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "areal-interpolation",
+    "family": "population",
+    "component_status": "NATIVE_FIXTURE_TESTED",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_areal",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "service-indicators",
+    "family": "population",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "service-coverage",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "coverage",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/spatial_services.test.mjs",
+      "test_name": "service-coverage",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "efficiency",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "service ratio with zero denominator",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "accessibility",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_network_native.py",
+      "test_name": "test_directed_network_gpkg",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-equity",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "aggregate equity suppression",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "site-selection",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "site selection ties and blocked costs",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "capacity",
+    "family": "services",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "allocation capacity and double count",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "climate-mean",
+    "family": "climate",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "leap-month-and-missing",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "climate-trend",
+    "family": "climate",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "trend",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "climate-extremes",
+    "family": "climate",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "leap-month-and-missing",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "climate-interpolation",
+    "family": "climate",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "idw",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "seasonal-comparison",
+    "family": "climate",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "season-year-label",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "preprocessing",
+    "family": "remote-sensing",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "Landsat quality bits",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spectral-indices",
+    "family": "remote-sensing",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "spectral",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "classification",
+    "family": "remote-sensing",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_spatial_models_native.py",
+      "test_name": "test_rf_classification_and_regression",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "change-detection",
+    "family": "remote-sensing",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "class-transitions",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "lst",
+    "family": "remote-sensing",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_lst",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "viewshed",
+    "family": "visibility",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_environment_native.py",
+      "test_name": "test_viewshed",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "line-of-sight",
+    "family": "visibility",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_geographic_native.py",
+      "test_name": "test_profile_and_los",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "terrain-panorama",
+    "family": "visibility",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_advanced_spatial.py",
+      "test_name": "test_horizon",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "landscape-metrics",
+    "family": "landscape",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "patch-adjacency",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "fragmentation",
+    "family": "landscape",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "patch-adjacency",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "landscape-connectivity",
+    "family": "landscape",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "patch-adjacency",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "space-time",
+    "family": "spatiotemporal",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/applied_geography.test.mjs",
+      "test_name": "space-time missing and duplicate",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "time-series",
+    "family": "spatiotemporal",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/climate_landscape.test.mjs",
+      "test_name": "leap-month-and-missing",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "change-trend",
+    "family": "spatiotemporal",
+    "component_status": "NUMERIC_TESTED",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "trend",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "random-forest",
+    "family": "geoai",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_spatial_models_native.py",
+      "test_name": "test_rf_classification_and_regression",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "xgboost",
+    "family": "geoai",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/test_spatial_models_native.py",
+      "test_name": "test_xgboost",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "spatial-ml",
+    "family": "geoai",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/analysis_extensions.test.mjs",
+      "test_name": "spatial-leakage",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  },
+  {
+    "method_id": "ml-classification-regression",
+    "family": "geoai",
+    "component_status": "PARTIAL_COMPOSITION",
+    "fixture": {
+      "test_file": "tests/scientific.test.mjs",
+      "test_name": "confusion",
+      "relation": "RELATED_COMPONENT_ONLY",
+      "evidence_run": 46437153133,
+      "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+    },
+    "primary_scientific_support": "REVIEW_REQUIRED",
+    "regional_validation": "NOT_RUN",
+    "host_acceptance": "NOT_RUN",
+    "full_method_acceptance": "NOT_RUN",
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+  }
+]

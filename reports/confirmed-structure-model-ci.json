@@ -1,0 +1,15 @@
+{
+  "commit": "47bd90542fe06e419be9b3add105d62f9b286b37",
+  "run_id": 46437153133,
+  "node_pass": 161,
+  "native_python_pass": 49,
+  "native_skipped": 0,
+  "offline_job_id": 141912080942,
+  "native_job_id": 141912081501,
+  "artifact": {
+    "id": 15387457703,
+    "bytes": 592291,
+    "framework_entries": 366
+  },
+  "notes": "New environmental and GeoAI fixtures passed; prior general composition and structure checks included. Scientific and host acceptance not run."
+}

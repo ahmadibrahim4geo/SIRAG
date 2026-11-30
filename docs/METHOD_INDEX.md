@@ -45,4 +45,6 @@ See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten inde
 
 [Advanced spatial](ADVANCED_SPATIAL.md): five additional partial components; CI confirmed in run 46434590073.
 
-[Environmental and GeoAI components](ENVIRONMENT_AND_GEOAI.md) add bounded mappings for the remaining eight entries; new CI pending. The method index is not a completed scientific encyclopedia.
+[Environmental and GeoAI components](ENVIRONMENT_AND_GEOAI.md) add bounded mappings for the remaining eight entries; CI confirmed in run 46437153133. The method index is not a completed scientific encyclopedia.
+
+[Method card acceptance](METHOD_CARD_ACCEPTANCE.md): 101 working equations/algorithms, examples and related test locators; primary scientific review remains open.
