@@ -47,6 +47,9 @@ export function answer(s,key,status,value=null){
  if(!fields.includes(key)||!["known","unknown","delegated","not-applicable"].includes(status)||status==="known"&&(typeof value!=="string"||!value.trim()))throw Error("Invalid answer");
  const n=next(s,"answer",{key,status});n.answers[key]={status,value:status==="known"?value:null};return n;
 }
+export function delegateUnknowns(s){
+ const n=next(s,"delegate_unknowns");for(const k of fields)if(!Object.hasOwn(n.answers,k))n.answers[k]={status:"delegated",value:null};return n;
+}
 export function questionPlan(s,maximum=1){
  if(!Number.isInteger(maximum)||maximum<1||maximum>3)throw Error("Ask at most three questions per round");
  if(!["no-topic","idea","proposal"].includes(s.entry))return [];
@@ -60,7 +63,7 @@ export function addAssumption(s,key,value){if(!fields.includes(key)||s.answers[k
 export function relevantSkills(s){return unique(s.categories.flatMap(c=>routes[c].flatMap(r=>resolveRoute(r,s.locale))))}
 export function discoveryPlan(s){
  if(!s.categories.some(c=>["idea","discovery"].includes(c)))return [];
- const network=allowAction(s.contract,"network");
+ const network=allowAction(s.contract,"network")&&s.contract.data_policy!=="LOCAL_ONLY";
  const downloadable=network&&allowAction(s.contract,"download");
  return [
   {id:"literature",skills:["literature-review","source-verification","research-gap-detection"],needs:"Search actual sources; access, support, novelty limits"},
@@ -71,7 +74,7 @@ export function discoveryPlan(s){
 }
 export function recordDiscovery(s,item){
  if(!discoveryPlan(s).some(x=>x.id===item.id)||!["FOUND","NOT_FOUND","BLOCKED","PARTIAL"].includes(item.status))throw Error("Unknown discovery item");
- if(["FOUND","NOT_FOUND","PARTIAL"].includes(item.status)){need(s,"network");str(item.query,"actual query");str(item.evidence,"actual evidence or search log");if(item.status==="FOUND")str(item.locator,"source locator")}
+ if(["FOUND","NOT_FOUND","PARTIAL"].includes(item.status)){if(s.contract.data_policy==="LOCAL_ONLY")throw Error("Local-only discovery");need(s,"network");str(item.query,"actual query");str(item.evidence,"actual evidence or search log");if(item.status==="FOUND")str(item.locator,"source locator")}
  const n=next(s,"discovery",{id:item.id,status:item.status});n.discovery.push(copy(item));return n;
 }
 function inLocation(s,locator){return !s.locations.length||s.locations.includes(locator)}
@@ -86,7 +89,7 @@ export function recordIssue(s,issue){
 export function decide(s,id,decision,replacement){
  if(!["accepted","rejected","deferred","revised","reopened"].includes(decision))throw Error("Unknown decision");
  const n=next(s,"decision",{id,decision});const x=n.issues.find(i=>i.id===id);
- if(!x||x.version!==s.active||x.applied)throw Error("Stale or applied issue");
+ if(!x||x.version!==s.active||x.applied||!has(s,x.category)||!inLocation(s,x.locator))throw Error("Stale, applied or out-of-scope issue");
  if(x.decision==="rejected"&&decision!=="reopened")throw Error("Rejected issue must explicitly reopen");
  if(decision==="accepted"&&typeof x.proposed!=="string")throw Error("No concrete proposed edit");
  if(decision==="revised"){x.proposed=str(replacement,"replacement");x.proposal_revision++;x.decision="pending"}
@@ -112,7 +115,7 @@ export function approvedEdits(s,ids,currentSha){
   const i=s.issues.find(x=>x.id===id);
   if(!i||i.decision!=="accepted"||i.applied||i.version!==currentSha||!has(s,i.category)||!editCategories.has(i.category)||!inLocation(s,i.locator)||typeof i.proposed!=="string")throw Error("Unapproved, stale or out-of-scope issue: "+id);
   if(factual.has(i.category)&&(!i.evidence?.locator||i.evidence?.reviewed!==true||i.classification==="potential"||i.classification==="conflict"))throw Error("Unresolved factual change: "+id);
-  return {id:i.id,category:i.category,locator:i.locator,original:i.original,replacement:i.proposed,proposal_revision:i.proposal_revision,source_sha256:currentSha};
+  return {id:i.id,category:i.category,locator:i.locator,original:i.original,replacement:i.proposed,proposal_revision:i.proposal_revision,source_sha256:currentSha,...(Number.isInteger(i.order)&&i.order>=0?{order:i.order}:{}),...(["rtl","ltr"].includes(i.direction)?{direction:i.direction}:{})};
  });
 }
 export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verification}){
