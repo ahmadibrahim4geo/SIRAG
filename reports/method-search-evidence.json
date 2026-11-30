@@ -1,0 +1,34 @@
+{
+  "environment": "V8 synthetic tests plus actual tracked 101-entry index lookup",
+  "results": [
+    {
+      "id": "arabic-method-index",
+      "status": "PASS"
+    },
+    {
+      "id": "unknown-method-dynamic",
+      "status": "PASS"
+    },
+    {
+      "id": "missing-method-fields",
+      "status": "PASS"
+    }
+  ],
+  "actual_index": {
+    "query": "الانحدار",
+    "matches": [
+      "spatial-regression",
+      "gwr-mgwr",
+      "horn-slope",
+      "aspect",
+      "ml-classification-regression"
+    ]
+  },
+  "provider_tests_reexecuted": [
+    "datacite-metadata",
+    "power-coverage",
+    "power-request-scope",
+    "landsat-scale"
+  ],
+  "limitations": "Lexical search and structural checks; no scientific source discovery or execution."
+}
