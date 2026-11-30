@@ -705,12 +705,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs networkCosts",
       "QGIS/ArcGIS/NetworkX"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Reachable nodes only, not service-area geometry.",
     "validation": [
-      "Check one-way and unreachable edges; polygon approximation separately"
+      "Check one-way and unreachable edges; polygon approximation separately",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Reachable nodes only, not service-area geometry."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -748,12 +750,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs networkCosts",
       "QGIS/ArcGIS/NetworkX"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Directed costs; no native layer validation.",
     "validation": [
-      "Pairs, ties, no path, resource limits"
+      "Pairs, ties, no path, resource limits",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Directed costs; no native layer validation."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -837,12 +841,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs weakComponents",
       "NetworkX"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Weak components only.",
     "validation": [
-      "Component membership and bridges"
+      "Component membership and bridges",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Weak components only."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -925,12 +931,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs quadratCounts",
       "QGIS/ArcGIS"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Counts and cell area only; no moving-window density.",
     "validation": [
-      "Count preservation and boundary effects"
+      "Count preservation and boundary effects",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Counts and cell area only; no moving-window density."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -970,12 +978,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs quadratCounts",
       "PySAL"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Rectangular full-cell count, no statistical significance.",
     "validation": [
-      "Counts and sensitivity to grid origin"
+      "Counts and sensitivity to grid origin",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Rectangular full-cell count, no statistical significance."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -1105,12 +1115,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs localMoran",
       "PySAL ESDA"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Descriptive local Moran and quadrants, no significance.",
     "validation": [
-      "Permutation distributions, multiple tests and isolates"
+      "Permutation distributions, multiple tests and isolates",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Descriptive local Moran and quadrants, no significance."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3205,12 +3217,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs serviceCoverage",
       "GIS/Python"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Threshold population share with explicit zone costs.",
     "validation": [
-      "Capacity vs count, coverage, uncertainty"
+      "Capacity vs count, coverage, uncertainty",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Threshold population share with explicit zone costs."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3334,12 +3348,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/spatial_services.mjs networkCosts",
       "scripts/network_native.py"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Graph-level OD/reachability, native topology and regional validation required.",
     "validation": [
-      "Unreachable, speeds and direction; no fabricated time"
+      "Unreachable, speeds and direction; no fabricated time",
+      "Synthetic fixtures: reports/spatial-services-evidence.json. Graph-level OD/reachability, native topology and regional validation required."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3506,12 +3522,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs dailyClimate",
       "Xarray/Xclim"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Daily complete Gregorian periods.",
     "validation": [
-      "Missingness, time weights and baseline"
+      "Missingness, time weights and baseline",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Daily complete Gregorian periods."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3593,12 +3611,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs dailyClimate",
       "Xclim/R"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Min/max/explicit threshold day counts; not ETCCDI indices.",
     "validation": [
-      "Completeness, calendar and benchmark calculation"
+      "Completeness, calendar and benchmark calculation",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Min/max/explicit threshold day counts; not ETCCDI indices."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3679,12 +3699,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs dailyClimate",
       "Xarray/Xclim"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Complete seasons, DJF January-year label.",
     "validation": [
-      "Cross-year season handling and equal periods"
+      "Cross-year season handling and equal periods",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Complete seasons, DJF January-year label."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -3867,12 +3889,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs categoricalChange",
       "GIS/Python/GEE"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Aligned categorical transition matrix only.",
     "validation": [
-      "Independent verification and uncertainty"
+      "Independent verification and uncertainty",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Aligned categorical transition matrix only."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -4083,12 +4107,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs landscapePatches",
       "PyLandStats"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "NUMERIC_TESTED",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Class and patch area/count; no edge or shape indices.",
     "validation": [
-      "Known patches, units and edge effects"
+      "Known patches, units and edge effects",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Class and patch area/count; no edge or shape indices."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -4126,12 +4152,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs landscapePatches",
       "PyLandStats"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Patch counts and areas only.",
     "validation": [
-      "Scale sensitivity and known patterns"
+      "Scale sensitivity and known patterns",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Patch counts and areas only."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -4169,12 +4197,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs landscapePatches",
       "GIS/Python"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Raster adjacency is not ecological connectivity.",
     "validation": [
-      "Sensitivity, calibration, structural vs functional distinction"
+      "Sensitivity, calibration, structural vs functional distinction",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Raster adjacency is not ecological connectivity."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
@@ -4255,12 +4285,14 @@
       "Declare all method-specific parameters; do not infer defaults from software name"
     ],
     "engine_mappings": [
+      "scripts/climate_landscape.mjs dailyClimate",
       "statsmodels/Xarray"
     ],
-    "implementation_status": "DISCOVERY_REQUIRED",
-    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution.",
+    "implementation_status": "PARTIAL_COMPOSITION",
+    "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Complete daily aggregation only.",
     "validation": [
-      "Residual autocorrelation and holdout"
+      "Residual autocorrelation and holdout",
+      "Synthetic fixtures: reports/climate-landscape-evidence.json. Complete daily aggregation only."
     ],
     "example": null,
     "interpretation": "Only interpret actually calculated and validated outputs; distinguish observations, modeled estimates and uncertainty.",
