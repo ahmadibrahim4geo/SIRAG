@@ -27,3 +27,6 @@ Detailed governing requirements: [master plan §4](../../docs/SIRAG_MASTER_DEVEL
 
 ## Evidence-grounded academic production
 Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). Before full-document assembly, audit the actual outline, section text, claim-source locators, citation inventory and objective-method-result links using `academicEvidence` or equivalent reviewed ledger. Do not mark a structurally complete file as scientific acceptance; maintain multilingual support and narrow edit scopes.
+
+## Integrated report evidence gate
+Map objectives, inspected source/data, method, actual output, visual and interpretation. Check each claim against exact source locator and temporal/spatial scope/units, including map captions and body discussion. Separate metadata, abstract and full-text access from actual support. Deliver actual verification counts and unresolved claims, not invented completeness. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
