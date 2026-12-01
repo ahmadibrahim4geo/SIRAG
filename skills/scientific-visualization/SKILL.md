@@ -23,3 +23,6 @@ No generated image presented as spatial measurement.
 
 ## Resources
 Detailed governing requirements: [master plan §16](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+
+## Full-document visual planning
+Assess objectives and actual data for maps, charts, diagrams, illustrations and tables; explain no-visual decisions. Allow researcher selection, named requests, notes, decline or delegation. Record title/ID, purpose, section, source, method, readiness and validation. Produce authorized feasible outputs, integrate into body/caption and requested index; report omissions explicitly. Do not present conceptual visuals as measured results. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
