@@ -26,3 +26,6 @@ Follow [numbering expansion plan](../../docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXI
 
 ## Existing document repair QA
 Compare the original and repaired copy; verify the exact approved changes, unchanged scientific text and protected package parts, no duplicate native indexes or dangling references. Apply the final numbering gate from the existing document repair plan. Report structural repair separately from actual page verification.
+
+## Final visual and decision QA
+Compare approved proposal versions and actual delivered maps/figures/tables. Check title, caption, sequential number, source, units, data values, body reference and interpretation, requested list entry and final printed page. Missing approved visual requires explicit status/reason/remedy, never PASS. Verify actual layout and font readability, source/claim counts and output profile, disclose structural-only vs rendered evidence. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
