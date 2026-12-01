@@ -31,3 +31,6 @@ Read docs/SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md. For a manuscript, rec
 
 ## Exact paragraph spans
 Approved selections may now use `paragraph:N:start:end` (zero-based paragraph in main-body including table cells; Python Unicode code-point offsets, end exclusive). The bridge supports clean/red/red-underline/highlight across runs with equivalent OOXML formatting, exact version and accepted ID, preserving other package parts. Do not mix locator types in one invocation; protected/complex runs and native comments/track require separate supported editor. Agent must recheck current scope and actual content before export and verify final file.
+
+## Researcher experience and visual decisions
+Apply [the interactive visualization and academic quality expansion](SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md). Confirm consequential outline/method/visual proposals; accept notes, user-specified maps or delegation. Use existing version-bound dialogue and decisions, show completed decisions rather than repeating controls; collapse only if the host supports it. Reopen affected dependencies when the proposal changes. No unapproved data access or analysis.
