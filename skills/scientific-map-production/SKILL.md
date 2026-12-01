@@ -28,3 +28,6 @@ See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limi
 
 ## Additional native workflow routing
 For a local directed school network map and editable GeoPackage, use [school accessibility project](../../docs/SCHOOL_ACCESSIBILITY_PROJECT.md) when requested. SVG is a draft requiring visual QA.
+
+## Researcher data, map selection and manuscript integration
+For full scientific production actively assess map need. Inspect actual authorized user layers/tables and readiness; offer named map choices, custom titles/notes or delegation. For feasible approved maps produce actual verified outputs, not suggestions. Confirm scientifically accurate title, objective, AOI/time, variable/units, data/method provenance and stable section/visual IDs. Link final caption, map number, in-text reference and interpretation, requested list entry/page. Revalidate on rename/layout change; report specific blocker and remedy for any missing map. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
