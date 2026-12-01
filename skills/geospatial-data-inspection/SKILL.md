@@ -33,3 +33,6 @@ Use `inventory_extended.py --deep` for explicit local mixed-format metadata and 
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md) as applicable.
 
 See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISCOVERY.md). Distinguish declared record/report counts or service metadata from actual verified research and data access.
+
+## Researcher-supplied data for maps
+For an authorized full report or map request, inventory actual supplied data before proposing maps; check coordinate fields/axis order, explicit CRS, coverage, time, units, missing values, duplicates, geometry, join keys, privacy, rights and readiness. Prefer sufficient verified supplied data, and seek missing external sources only within permissions. Link each usable dataset to objective, proposed map, method and exact limitations; never guess locations or CRS. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
