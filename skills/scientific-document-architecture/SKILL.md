@@ -20,3 +20,6 @@ See [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md)
 
 ## Evidence-grounded academic production
 Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). Before full-document assembly, audit the actual outline, section text, claim-source locators, citation inventory and objective-method-result links using `academicEvidence` or equivalent reviewed ledger. Do not mark a structurally complete file as scientific acceptance; maintain multilingual support and narrow edit scopes.
+
+## Approval and visual linkage
+Present outline and materially relevant changes for approval, free-text revision, discussion or delegation; honor clear instructions without redundant questions. Bind decisions to proposal and input versions. Associate each approved visual title/ID with objective, section, method, narrative, caption and requested list entry; no orphan visuals or invented findings. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
