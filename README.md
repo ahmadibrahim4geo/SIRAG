@@ -105,3 +105,6 @@ Six dedicated specialists, adaptable outlines, Arabic academic profiles and loca
 
 ## Expanded language, academic evidence and data discovery
 [Arabic review](docs/ARABIC_LANGUAGE_REVIEW.md), [academic evidence](docs/ACADEMIC_WRITING_EVIDENCE.md), [geographic data discovery](docs/GEOGRAPHIC_DATA_DISCOVERY.md). Exact-span DOCX corrections, structured evidence gate, bilingual catalog and bounded metadata search; independent scientific/host/live-provider checks remain separate.
+
+## Interactive researcher experience and scientific visualization
+The [researcher experience and visual integration expansion](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) governs complex full production: version-bound outline/visual approval, supplied-data readiness, custom maps or delegation, claim verification, narrative/caption/index linkage and evidence-based delivery. Portable source instructions are host-neutral; packaged ZIPs must be rebuilt and host behavior tested before claiming synchronization or native UI support.
