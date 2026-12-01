@@ -31,3 +31,6 @@ See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
 ## Expanded implementation path
 Use `datacite` to normalize explicit local DOI metadata; publisher identity, rights, publication state and claim support are separate checks.
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
+
+## Source audit at delivery
+Record identity, publisher/source type, access, correction/retraction, date accessed, locator, exact supported claims, period/units/scope, conflicts and support status separately. Summarize actual unique sources and claim counts by verified/partial/unverified definitions with unresolved reasons; no DOI-only verification. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
