@@ -29,3 +29,5 @@ Compare the original and repaired copy; verify the exact approved changes, uncha
 
 ## Final visual and decision QA
 Compare approved proposal versions and actual delivered maps/figures/tables. Check title, caption, sequential number, source, units, data values, body reference and interpretation, requested list entry and final printed page. Missing approved visual requires explicit status/reason/remedy, never PASS. Verify actual layout and font readability, source/claim counts and output profile, disclose structural-only vs rendered evidence. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
+
+For structural visual ledger validation, invoke `reviewVisualPlan` from `core/role-router/visual-delivery-gate.mjs` where available. Do not equate structural PASS with scientific verification or actual file inspection.
