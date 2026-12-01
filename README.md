@@ -108,3 +108,6 @@ Six dedicated specialists, adaptable outlines, Arabic academic profiles and loca
 
 ## Interactive researcher experience and scientific visualization
 The [researcher experience and visual integration expansion](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) governs complex full production: version-bound outline/visual approval, supplied-data readiness, custom maps or delegation, claim verification, narrative/caption/index linkage and evidence-based delivery. Portable source instructions are host-neutral; packaged ZIPs must be rebuilt and host behavior tested before claiming synchronization or native UI support.
+
+## Independent research methods
+Twenty task-specific protocols for discovery, review, evidence synthesis, gap analysis and reproducibility use authorized open sources and available host capabilities without mandatory paid research services. See [methodology addendum](docs/SIRAG_Independent_Advanced_Research_Methodology_Addendum.md). Live scientific and host validation remain separate from structural tests.

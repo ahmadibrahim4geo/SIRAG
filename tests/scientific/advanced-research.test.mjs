@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {tallyDirections,gapPreflight,claimPreflight} from "../../core/scientific-reasoning/advanced-research.mjs";
+const study=(id,direction,access="full_text")=>({study_id:id,direction,access,reviewed:true,direct:true,locator:"Results"});
+test("direction denominator uses independent reviewed evidence only",()=>{const r=tallyDirections([study("a","supports"),study("b","opposes"),study("c","mixed","metadata")]);assert.equal(r.denominator,2);assert.equal(r.excluded,1);assert.equal(r.percentages.supports,50);assert.equal(r.certainty,"NOT_ASSESSED");assert.throws(()=>tallyDirections([study("a","supports"),study("a","opposes")]));assert.equal(tallyDirections([]).percentages,null)});
+test("single search and provider failure never establish gap",()=>{const s={source:"index A",query:"UV Egypt",date:"2026-12-01",status:"completed",retrieved_count:0};assert.equal(gapPreflight([s,{...s,source:"index B",status:"failed"}]).status,"INSUFFICIENT_SEARCH_COVERAGE");assert.equal(gapPreflight([s,{...s,source:"index B"}]).gap_established,false)});
+test("citation access is not semantic support",()=>{const r={claim:"Synthetic UV claim",source_id:"fixture",locator:"Results",inspected:true};assert.equal(claimPreflight({...r,access:"metadata"}).status,"UNVERIFIED");assert.equal(claimPreflight({...r,access:"full_text"}).support_established,false)});
