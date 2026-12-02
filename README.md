@@ -10,7 +10,7 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-**[Arabic README / النسخة العربية](README.ar.md)** · **[Interactive Web Workbench (Pages)](index.html)** · **[Main Skill](SKILL.md)** · **[Standalone Skill](standalone/SKILL.md)**
+**[Arabic README / النسخة العربية](README.ar.md)** · **[Web workbench source](index.html)** · **[Main Skill](SKILL.md)** · **[Standalone Skill](standalone/SKILL.md)**
 
 SIRAG is a modular scientific research and geospatial analysis framework for researchers, students, GIS professionals and academic reviewers. It combines a portable agent skill, 60 specialized research workflows, evidence-aware scientific methods, optional executable utilities, and reproducibility-oriented project delivery.
 
@@ -115,7 +115,7 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 
 ## Current Verified Snapshot
 
-- **Local test evidence:** 223 Node cases passed. The document environment ran 71 of 133 Python cases and skipped 62. The [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) records native and scientific coverage separately.
+- **Local test evidence:** 223 Node cases passed. The document environment ran 72 of 134 Python cases and skipped 62. The [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) records native and scientific coverage separately.
 - **Traceability & acceptance:** 777 mapped requirement lines (`PARTIAL`), 60 acceptance scenarios (`PARTIAL`), 101 method cards (`16` native fixture-tested, `32` numeric-tested, `53` partial compositions; `0` full independent scientific acceptances), 47 tiered candidate data sources + 185 external integration records (`184` reference-only, `1` optional local dictionary), and 6 expansion addenda.
 - **Phase 4 Interactive Intelligence, Unified DOCX Redline & Multi-Platform Ecosystem:**
   - **Bidirectional Dialogue Engine (`Quick` / `Guided` / `Expert`):** Goal-First Understanding Card, mid-session Q&A, explicit delegation, and font/output negotiation (`knowledge/disciplinary-guides/interactive-research-dialogue-engine.md`, `core/role-router/advisory-session.mjs`, `scripts/advisory_session.mjs`).

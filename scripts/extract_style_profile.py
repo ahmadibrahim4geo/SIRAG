@@ -8,9 +8,6 @@ import json
 import re
 import zipfile
 from pathlib import Path
-from lxml import etree
-
-from docx_review import NS, safe_members, load_main, parser, digest
 
 KNOWN_FONTS = (
     "Traditional Arabic",
@@ -115,6 +112,9 @@ def extract_from_guide_text(text: str, source_label: str = "guide-text") -> dict
 
 
 def extract_from_docx_sample(path: str | Path) -> dict:
+    from lxml import etree
+    from docx_review import NS, safe_members, load_main, parser, digest
+
     p = Path(path).resolve(strict=True)
     if p.suffix.lower() != ".docx":
         raise ValueError("DOCX input required")

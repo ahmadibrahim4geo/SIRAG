@@ -13,7 +13,7 @@
 منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.4.0-dev`. تضم **60 مهارة متخصصة** و**101 بطاقة منهجية**، ومحركًا للمراجعة الأكاديمية، و**10 حزم منصات**، وخادم MCP يوفّر **17 أداة**. [مسارات البحث ومراجعة المستندات](docs/RESEARCH_PRODUCTION_ROUTES.md)
 
 - [دليل التثبيت والاستدعاء في الشات (عربي)](plugins/INSTALL_AR.md) · [English Install Guide](plugins/INSTALL_EN.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md)
-- [الواجهة التفاعلية للأداة (GitHub Pages)](index.html) · [English README](README.md)
+- [ملف واجهة الويب](index.html) · [English README](README.md)
 - [المهارة الرئيسية](SKILL.md) و[المستقلة](standalone/SKILL.md) · [مثبت المهارة المحلي](scripts/install_local_skill.py)
 - [حزم المنصات الـ10](plugins/packages/) و[دليل التوزيع](docs/SKILL_DISTRIBUTION.md) · [الهوية البصرية](SIRAG_Brand_Kit/README.md)
 - [أدوات التشغيل](docs/EXECUTABLE_TOOLS.md)، [GIS](docs/NATIVE_GIS.md)، [مراجعة Word الموحدة](scripts/unified_docx_review.py)
@@ -46,7 +46,7 @@
 
 ## الحالة الحالية الموثقة
 
-- **الاختبارات المحلية:** نجحت 223 حالة Node. شغّلت بيئة المستندات 71 من 133 اختبار Python وتخطت 62. [نتائج التحقق العلمي ودعم البرامج الأصلية](docs/IMPLEMENTATION_TRACKER.md)
+- **الاختبارات المحلية:** نجحت 223 حالة Node. شغّلت بيئة المستندات 72 من 134 اختبار Python وتخطت 62. [نتائج التحقق العلمي ودعم البرامج الأصلية](docs/IMPLEMENTATION_TRACKER.md)
 - **مخرجات المرحلة الرابعة:** إضافة محرك الحوار التفاعلي ([interactive-research-dialogue-engine.md](knowledge/disciplinary-guides/interactive-research-dialogue-engine.md)، [advisory-session.mjs](core/role-router/advisory-session.mjs))، ودمج قواعد البلاغة والنحو المشتركة في [arabic-rhetoric-syntax-rules.json](knowledge/terminology/arabic-rhetoric-syntax-rules.json) ومحرك مراجعة DOCX الأحمر والتعليقات الموحّد ([unified_docx_review.py](scripts/unified_docx_review.py))، و8 بروفايلات خطوط مع مستخلص الأدلة والعينات ([extract_style_profile.py](scripts/extract_style_profile.py))، وتوسيع خادم MCP إلى 10 أدوات ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)) وإضافات 10 منصات تشمل OpenCode وGitHub Copilot وGemini CLI مع إثبات مصفوفة القبول في [PHASE_04_FINAL_ACCEPTANCE.md](reports/PHASE_04_FINAL_ACCEPTANCE.md). تبقى مراجعة المنصات الخارجية نفسها في بيئات الطرف الثالث `NOT_RUN`.
 - **الجرد التتبعي والإضافات متعددة المنصات:** `777` سطر متطلب (`PARTIAL`)، و`60` سيناريو قبول (`PARTIAL`)، و`101` بطاقة منهجية، و`47` مصدر بيانات مرشح مصنّف حسب الإتاحة + `185` سجل تكامل، و`6` ملاحق تطويرية. يتضمن المشروع موصلات OpenAlex وDOAJ بجانب Crossref ([phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json))، وبوابة الصرامة الأكاديمية والنحو والصرف والبلاغة والتعلم من المصادر وتخطيط الصفحات ([arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)، [rigor_to_docx.py](scripts/rigor_to_docx.py))، وخادم MCP محلي ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)) ومواءمات لـ Antigravity وAnthropic Claude Code/Desktop وOpenAI Codex/ChatGPT Actions وCursor ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md))، ومولّد هياكل أوامر مرن في [index.html](index.html). لم يُعتمد أي سيناريو علمي كامل أو تشغيل فعلي داخل Word/ArcGIS/QGIS بعد.
 

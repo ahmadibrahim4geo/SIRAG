@@ -9,10 +9,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import rigor_to_docx as rtd  # noqa: E402
+HAS_DOCX = all(importlib.util.find_spec(module) for module in ("docx", "lxml"))
+if HAS_DOCX:
+    import rigor_to_docx as rtd  # noqa: E402
 
 
-@unittest.skipUnless(importlib.util.find_spec("docx"), "Optional python-docx unavailable")
+@unittest.skipUnless(HAS_DOCX, "Optional Word libraries unavailable")
 class RigorToDocxTests(unittest.TestCase):
     def test_author_name_and_approved_outline_are_bound_to_output(self):
         from docx import Document

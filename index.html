@@ -463,7 +463,7 @@
       <span data-i18n="statMethods">بطاقة منهجية جغرافية وإحصائية</span>
     </div>
     <div class="stat-card">
-      <strong>223 + 133</strong>
+      <strong>223 + 134</strong>
       <span data-i18n="statTests">اختبارات Node وPython المسجلة</span>
     </div>
     <div class="stat-card">
@@ -580,6 +580,8 @@
           <input type="text" id="wbGuide" oninput="queuePrompt()">
           <label for="wbOutline" data-ar="الخطة المعتمدة أو مسارها" data-en="Approved outline or its path">الخطة المعتمدة أو مسارها</label>
           <input type="text" id="wbOutline" oninput="queuePrompt()">
+          <label for="wbSectionScope" data-ar="الجزء المطلوب وفئات المراجعة" data-en="Requested sections and review categories">الجزء المطلوب وفئات المراجعة</label>
+          <input type="text" id="wbSectionScope" oninput="queuePrompt()">
           <label for="wbSourceFolder" data-ar="مجلد المصادر والمراجع المسموح بقراءته" data-en="Reference folder authorized for reading">مجلد المصادر والمراجع المسموح بقراءته</label>
           <input type="text" id="wbSourceFolder" oninput="queuePrompt()">
         </details>
@@ -1201,6 +1203,7 @@ function applyPattern(presetKey) {
     document.getElementById("wbMaxPages").value = "";
     wb.wbGuide.value = "";
     wb.wbOutline.value = "";
+    wb.wbSectionScope.value = "";
     wb.wbSourceFolder.value = "";
   };
   wb.wbWork.value = "create";
@@ -1282,6 +1285,7 @@ function composePromptText(forceBlank = false) {
   const work = wb.wbWork.value;
   const template = forceBlank ? "" : wb.wbGuide.value.trim();
   const outline = forceBlank ? "" : wb.wbOutline.value.trim();
+  const sectionScope = forceBlank ? "" : wb.wbSectionScope.value.trim();
   const sourceFolder = forceBlank ? "" : wb.wbSourceFolder.value.trim();
   const preset = taskPreset();
   const invokeTag = (HOST_PREFIX[host] || HOST_PREFIX.generic)[outLang === "en" ? "en" : "ar"];
@@ -1332,6 +1336,7 @@ function composePromptText(forceBlank = false) {
       `- الملفات أو المصادر المرفقة: ${pathSlot}`,
       ...(template ? [`- القالب أو دليل الجهة: ${template}`] : []),
       ...(outline ? [`- الخطة والعناوين المعتمدة: ${outline}`] : []),
+      ...(sectionScope ? [`- الجزء المطلوب وفئات المراجعة: ${sectionScope}`] : []),
       ...(sourceFolder ? [`- مجلد المصادر المأذون به: ${sourceFolder}. اجرده محليًا واربط الاستشهاد بموضعه في الملف.`] : []),
       `- بروفايل الخطوط الأكاديمي: ${fontProfile} | صيغة المخرج/DOCX: ${outMode}`,
       `- سياسة البيانات/الشبكة: ${policy} | لغة الصياغة: ${outLang === "bilingual" ? "العربية الفصحى مع تثبيت المصطلح الإنجليزي عند أول ورود" : "العربية الفصحى الأكاديمية الرصينة"} | التوثيق: ${cite}`,
@@ -1368,6 +1373,7 @@ function composePromptText(forceBlank = false) {
     `- Provided Files / Sources: ${pathSlot}`,
     ...(template ? [`- Template or institution guide: ${template}`] : []),
     ...(outline ? [`- Approved outline and headings: ${outline}`] : []),
+    ...(sectionScope ? [`- Requested sections and review categories: ${sectionScope}`] : []),
     ...(sourceFolder ? [`- Authorized reference folder: ${sourceFolder}. Inventory it locally and bind citations to locators in the files.`] : []),
     `- Typography Profile: ${fontProfile} | Output / DOCX Mode: ${outMode}`,
     `- Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}`,

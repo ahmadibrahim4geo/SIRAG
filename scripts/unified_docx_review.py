@@ -226,11 +226,14 @@ def _eligible_paragraphs(root):
     return paragraphs, eligible, excluded
 
 
-def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_indices=None, extra_findings=None):
+def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_indices=None, extra_findings=None,
+               paragraph_indices=None, expected_sha256=None):
     s = Path(source).resolve(strict=True)
     if s.suffix.lower() != ".docx":
         raise ValueError("DOCX input required")
     before = digest(s)
+    if expected_sha256 is not None and before != expected_sha256.lower():
+        raise ValueError("Source SHA-256 differs from the authorized review version")
     skip = set(skip_paragraph_indices or [])
     findings = []
     deferred_overlaps = []
@@ -238,6 +241,14 @@ def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_ind
         safe_members(z)
         root = load_main(z)
         paragraphs, eligible, excluded = _eligible_paragraphs(root)
+        if paragraph_indices is not None:
+            if (not isinstance(paragraph_indices, list) or not paragraph_indices
+                    or any(type(i) is not int or not 0 <= i < len(paragraphs) for i in paragraph_indices)
+                    or len(set(paragraph_indices)) != len(paragraph_indices)):
+                raise ValueError("Invalid authorized paragraph indices")
+            selected = set(paragraph_indices)
+            eligible = {i: paragraph for i, paragraph in eligible.items() if i in selected}
+            excluded = [row for row in excluded if row["paragraph_index"] in selected]
         if any(type(i) is not int or not 0 <= i < len(paragraphs) for i in skip):
             raise ValueError("Invalid skipped paragraph index")
         for idx in sorted(skip):
@@ -269,6 +280,7 @@ def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_ind
         "source_sha256": before,
         "paragraphs_total": len(paragraphs),
         "paragraphs_covered": len(eligible),
+        "authorized_paragraph_indices": paragraph_indices,
         "paragraphs_excluded": excluded,
         "unreviewed_parts": unreviewed_parts,
         "classification_counts": counts,
@@ -413,15 +425,21 @@ def run_unified_review(
     protected_terms=None,
     skip_paragraph_indices=None,
     extra_findings=None,
+    paragraph_indices=None,
+    expected_sha256=None,
 ):
     if mode not in ("audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"):
         raise ValueError(f"Unsupported review mode: {mode}")
+    if mode != "audit" and paragraph_indices is not None and expected_sha256 is None:
+        raise ValueError("A scoped output requires the SHA-256 of the reviewed source")
     audit = audit_docx(
         source,
         categories=categories,
         protected_terms=protected_terms,
         skip_paragraph_indices=skip_paragraph_indices,
         extra_findings=extra_findings,
+        paragraph_indices=paragraph_indices,
+        expected_sha256=expected_sha256,
     )
     if mode == "audit":
         return {"mode": "audit", **audit}
@@ -429,6 +447,8 @@ def run_unified_review(
     if target is None:
         raise ValueError("Target output path required for non-audit output mode")
     s = Path(source).resolve(strict=True)
+    if digest(s) != audit["source_sha256"]:
+        raise RuntimeError("Source changed after review audit")
     t = Path(target)
     if t.exists() or t.is_symlink() or t.resolve() == s:
         raise ValueError("New non-existing output path required; never overwrite original")
@@ -662,17 +682,20 @@ def main():
     p.add_argument("--include-style", action="store_true")
     p.add_argument("--approved", action="store_true")
     p.add_argument("--findings")
+    p.add_argument("--paragraph-indices", type=int, nargs="+")
+    p.add_argument("--expected-sha256")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     a = p.parse_args()
     if a.benchmark:
         source = Path(a.source)
-        if source.suffix.lower() != ".json" or source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings or a.mode != "audit":
+        if (source.suffix.lower() != ".json" or source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings
+                or a.paragraph_indices is not None or a.expected_sha256 is not None or a.mode != "audit"):
             p.error("Benchmark requires a bounded local JSON input and read-only mode")
         corpus = json.loads(source.read_text(encoding="utf-8"))
         print(json.dumps(evaluate_review_spans(corpus), ensure_ascii=False, indent=2))
         return
     if a.source == "-":
-        if a.mode != "audit" or a.target or a.findings:
+        if a.mode != "audit" or a.target or a.findings or a.paragraph_indices is not None or a.expected_sha256 is not None:
             p.error("Stdin supports read-only text audit")
         import sys
         text = sys.stdin.read(1_000_001)
@@ -690,6 +713,8 @@ def main():
         include_style=a.include_style,
         approved=a.approved,
         extra_findings=extra,
+        paragraph_indices=a.paragraph_indices,
+        expected_sha256=a.expected_sha256,
     )
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

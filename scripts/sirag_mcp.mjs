@@ -108,7 +108,10 @@ function runPythonScript(scriptName, args, input) {
     }
     if (res.error) throw res.error;
     if (res.status !== 0) {
-      throw Error((res.stderr || res.stdout || `${scriptName} exited ${res.status}`).trim());
+      const message = (res.stderr || res.stdout || `${scriptName} exited ${res.status}`).trim();
+      const error = Error(message);
+      if (/ModuleNotFoundError: No module named ['"](?:lxml|docx)['"]/u.test(message)) error.code = "SIRAG_DOCUMENT_DEPENDENCY_UNAVAILABLE";
+      throw error;
     }
     return JSON.parse(res.stdout);
   }
@@ -240,6 +243,8 @@ export const MCP_TOOLS = [
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_CATEGORIES } },
         include_style: { type: "boolean" },
+        paragraph_indices: { type: "array", minItems: 1, maxItems: 500, uniqueItems: true, items: { type: "integer", minimum: 0 } },
+        expected_sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
         write_approved: { type: "boolean" },
         edits_approved: { type: "boolean" },
         allow_temp: { type: "boolean" }
@@ -372,6 +377,7 @@ function handleReviewManuscript(args) {
   }
   if (typeof args.text === "string" && !args.source_path) {
     if (mode !== "audit") throw Error("Text-only input supports audit mode only; supply authorized DOCX for Word outputs");
+    if (args.paragraph_indices !== undefined || args.expected_sha256 !== undefined) throw Error("Paragraph indices and source SHA-256 apply to DOCX inputs");
     if (args.text.length > 1_000_000) throw Error("Text audit limit is 1,000,000 characters");
     const result = {
       status: "TEXT_AUDIT_ONLY", mode, categories,
@@ -381,7 +387,7 @@ function handleReviewManuscript(args) {
     try {
       return { ...result, ...runPythonScript("unified_docx_review.py", ["-", "--categories", ...categories], args.text), coverage: "LOCAL_RULES_ONLY" };
     } catch (err) {
-      if (err.code !== "SIRAG_PYTHON_UNAVAILABLE") throw err;
+      if (!["SIRAG_PYTHON_UNAVAILABLE", "SIRAG_DOCUMENT_DEPENDENCY_UNAVAILABLE"].includes(err.code)) throw err;
       return { ...result, status: args.categories ? "PARTIAL" : result.status, findings: [], coverage: "RHETORIC_RULES_ONLY", reason: err.message };
     }
   }
@@ -392,6 +398,16 @@ function handleReviewManuscript(args) {
   const cliArgs = [srcPath, "--mode", mode];
 
   cliArgs.push("--categories", ...categories);
+  if (args.paragraph_indices !== undefined) {
+    const indices = args.paragraph_indices;
+    if (!Array.isArray(indices) || !indices.length || indices.length > 500 || new Set(indices).size !== indices.length ||
+        indices.some(index => !Number.isSafeInteger(index) || index < 0)) throw Error("Expected unique non-negative paragraph indices");
+    cliArgs.push("--paragraph-indices", ...indices.map(String));
+  }
+  if (args.expected_sha256 !== undefined) {
+    if (typeof args.expected_sha256 !== "string" || !/^[0-9a-f]{64}$/iu.test(args.expected_sha256)) throw Error("Expected a valid SHA-256");
+    cliArgs.push("--expected-sha256", args.expected_sha256);
+  }
   if (args.include_style === true) {
     cliArgs.push("--include-style");
   }

@@ -63,7 +63,7 @@ def extract(path, max_pages=100, max_rows=1000, max_chars=500000):
                     add(f'{sheet.title}!row {i+1}',json.dumps(row,ensure_ascii=False,default=str))
             coverage=dict(total_sheets=len(w.worksheets),inspected_sheets=inspected,row_limit=max_rows,column_limit=100,formula_policy='Formulas are literal text, never evaluated')
         finally: w.close()
-    elif suffix in {'.txt','.md','.csv','.tsv'}:
+    elif suffix in {'.txt','.md','.csv','.tsv','.bib','.ris'}:
         with p.open(encoding='utf-8-sig') as f:
             for i,line in enumerate(f):
                 if i>=max_rows or used>=max_chars: break

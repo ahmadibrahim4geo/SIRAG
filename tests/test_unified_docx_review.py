@@ -8,10 +8,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from docx_review import NS, digest, load_main  # noqa: E402
-import unified_docx_review as udr  # noqa: E402
+HAS_LXML = importlib.util.find_spec("lxml") is not None
+if HAS_LXML:
+    from docx_review import NS, digest, load_main  # noqa: E402
+    import unified_docx_review as udr  # noqa: E402
 
 
+@unittest.skipUnless(HAS_LXML, "Optional lxml dependency unavailable")
 class UnifiedReviewUnitTests(unittest.TestCase):
     def test_arabic_grammar_preserves_valid_forms_and_quotes(self):
         text = "لم يكون التقدير ثابتًا. اعتمدت الدراسة على متغيّران في ثلاثة فقرات. لن يكون هذا عائقًا. قال الباحث: «لم يكون» وورد نموذجان."
@@ -70,6 +73,31 @@ class UnifiedReviewUnitTests(unittest.TestCase):
 
 @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ("docx", "lxml")), "Optional Word libraries unavailable")
 class UnifiedDocxPipelineTests(unittest.TestCase):
+    def test_review_honors_exact_paragraph_scope_and_source_version(self):
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source.docx"
+            target = root / "copy.docx"
+            doc = Document()
+            for text in ("لم يكون المتوسط متاحًا.", "لم يكون القياس متاحًا."):
+                doc.add_paragraph(text)
+            doc.save(source)
+            fingerprint = digest(source)
+            with self.assertRaisesRegex(ValueError, "authorized review version"):
+                udr.run_unified_review(source, paragraph_indices=[1], expected_sha256="a" * 64)
+            audit = udr.run_unified_review(source, categories=["grammar"], paragraph_indices=[1], expected_sha256=fingerprint)
+            self.assertEqual(audit["paragraphs_covered"], 1)
+            self.assertEqual([item["location"]["paragraph_index"] for item in audit["findings"]], [1])
+            with self.assertRaisesRegex(ValueError, "scoped output requires"):
+                udr.run_unified_review(source, mode="corrected-copy", target=target, approved=True, paragraph_indices=[1])
+            udr.run_unified_review(source, mode="corrected-copy", target=target, approved=True,
+                                   categories=["grammar"], paragraph_indices=[1], expected_sha256=fingerprint)
+            paragraphs = [paragraph.text for paragraph in Document(target).paragraphs]
+            self.assertEqual(paragraphs, ["لم يكون المتوسط متاحًا.", "لم يكن القياس متاحًا."])
+            self.assertEqual(digest(source), fingerprint)
+
     def _build_fixture(self, path: Path):
         from docx import Document
         from docx.oxml import OxmlElement

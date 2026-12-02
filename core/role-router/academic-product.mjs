@@ -132,8 +132,10 @@ const boardResponsibilities = {
 
 export function academicBoard(session, product) {
   const categories = new Set(session.categories);
-  const discovery = ["source-table", "source-report"].includes(product?.kind);
-  const writing = ["create", "continue"].includes(product?.work) && !discovery;
+  const creating = ["create", "continue"].includes(product?.work);
+  const discovery = creating && ["source-table", "source-report"].includes(product.kind);
+  const sourceReport = discovery && product.kind === "source-report";
+  const writing = creating && !discovery;
   const narrowLanguage = !writing && !discovery && [...categories].every(category => ["spelling","grammar","punctuation","style","paragraph"].includes(category));
   const has = (...names) => names.some(name => categories.has(name));
   const selection = new Set(["director"]);
@@ -147,9 +149,9 @@ export function academicBoard(session, product) {
   if (has("statistics")) selection.add("statistician");
   if (has("maps")) { selection.add("gis-analyst"); selection.add("cartographer"); }
   if (has("charts","tables")) selection.add("visualization-specialist");
-  if (writing || product?.kind === "source-report") selection.add("academic-writer");
-  if (writing || narrowLanguage || has("spelling","grammar","punctuation","style","paragraph")) selection.add("language-editor");
-  if (writing || has("science","methodology","statistics","contradiction","claims")) selection.add("scientific-reviewer");
+  if (writing || sourceReport) selection.add("academic-writer");
+  if (writing || sourceReport || narrowLanguage || has("spelling","grammar","punctuation","style","paragraph")) selection.add("language-editor");
+  if (writing || sourceReport || has("science","methodology","statistics","contradiction","claims")) selection.add("scientific-reviewer");
   if (writing || discovery || has("sources","claims","data","maps","science")) selection.add("integrity-reviewer");
   if (writing || product?.work === "format" || has("formatting","numbering","structure")) selection.add("document-specialist");
   selection.add("quality-assurance");
