@@ -10,7 +10,7 @@ MAX_TOTAL=150*1024*1024
 
 def canonical_bytes(path,n):
     data=path.read_bytes()
-    if Path(n).suffix.lower() in TEXT_EXT or n in {'requirements-ci.txt','.gitattributes','.nojekyll'}:
+    if Path(n).suffix.lower() in TEXT_EXT or n in {'LICENSE','requirements-ci.txt','.gitattributes','.nojekyll'}:
         return data.replace(b'\r\n',b'\n')
     return data
 
@@ -44,7 +44,7 @@ def build(out,root=ROOT):
     if not all('skills/'+n+'/SKILL.md' in explicit for n in modes):raise ValueError('Missing specialist in manifest')
     for n in explicit:
         parts=path_parts(n)
-        if (Path(n).suffix.lower() not in EXT and n not in {'requirements-ci.txt','.gitattributes','.nojekyll'}) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
+        if (Path(n).suffix.lower() not in EXT and n not in {'LICENSE','requirements-ci.txt','.gitattributes','.nojekyll'}) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
     # Read and inspect every allowed file before creating any archive.
     cache={};total=0
     for n in explicit:

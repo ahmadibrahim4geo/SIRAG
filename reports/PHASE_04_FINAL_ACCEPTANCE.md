@@ -2,7 +2,7 @@
 - Repository / branch / base commit / final commit: `https://github.com/ahmadibrahim4geo/SIRAG` / `main` / base `a5aa7cc` / final commit pending push verification
 - Environment and tool versions: Windows (`os.name == "nt"`), Node `v26.7.0`, Python `3.14.7` (with `python-docx`, `lxml`, `Pillow`, `pymupdf`, `pypdf`, `geopandas`, `shapely`; `pywin32` absent, `soffice`/LibreOffice absent, `WINWORD.EXE` present without COM automation package), Microsoft Edge (`msedge.exe`), Git `C:\Users\ahmad\AppData\Local\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe`
 - Push status and evidence: Pending final commit and `git push origin main` verification
-- Overall status: `PARTIAL` (Local interactive dialogue, unified DOCX redline/comment/track pipeline, 8 typography profiles, style extractor, 10-tool stdio MCP server, 10 platform bundles, and Edge UI checks pass on synthetic/structural suites; live external Word/LibreOffice visual rendering, third-party host UI runtime execution, live network retrieval, and final repository `LICENSE` selection remain open/`NOT_RUN`)
+- Overall status: `PARTIAL` (Local interactive dialogue, unified DOCX redline/comment/track pipeline, 8 typography profiles, style extractor, 10-tool stdio MCP server, 10 platform bundles, and Edge UI checks pass on synthetic/structural suites; live external Word/LibreOffice visual rendering, third-party host UI runtime execution, and live network retrieval remain open/`NOT_RUN`. Root `LICENSE` finalized as MIT by owner authorization.)
 
 ## Requirements traceability (`E01–E26`)
 | ID | Requirement | Decision | Changed files | Test / evidence | Status | Limitations |
@@ -67,7 +67,7 @@
 ## Security / licensing / privacy
 - Zero hardcoded tokens or secrets verified across bundle manifest (`SECRET` regex in `build_skill_bundle.py`).
 - All MCP subprocess calls use `shell: false`, workspace/temp path containment via `realpathSync`, and fail closed on unapproved writes or unauthorized network retrieval.
-- No proprietary fonts or external unlicensed scripts bundled; project-wide final `LICENSE` awaits owner choice.
+- No proprietary fonts or external unlicensed scripts bundled; root `LICENSE` added as open-source **MIT License** (`Copyright (c) 2026 Ahmad Ibrahim`) per owner authorization.
 
 ## Added, changed, removed files (with rationale)
 - Core & Dialogue: `standalone/SKILL.md`, `SKILL.md`, `.agents/skills/sirag/SKILL.md`, `knowledge/disciplinary-guides/interactive-research-dialogue-engine.md`, `core/role-router/advisory-session.mjs`, `scripts/advisory_session.mjs`, `skills/{arabic-proofreading,english-proofreading,research-planning,scientific-report-production,scientific-writing}/SKILL.md`, `tests/documents/advisory-dialogue.test.mjs`.
@@ -80,7 +80,6 @@
 ## Unresolved limitations and blockers
 - Native Word (`pywin32` COM) and LibreOffice (`soffice`) visual PDF rendering were `NOT_RUN` in this Windows test environment; native pagination & shaping require manual inspection or CI `native-fixtures` Linux job.
 - Third-party AI host installation/invocation (`Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot`, `OpenCode`, `ChatGPT`, `Claude Desktop`, `Antigravity` live UI) stays `NOT_RUN` locally and requires owner testing per platform.
-- Repository `LICENSE` awaits owner determination.
 
 ## Decisions made without explicit guidance
 - Added `opencode` as platform `#10` (`.opencode/skills/sirag` + `~/.config/opencode/skills/sirag` + `plugins/opencode/opencode.json`) per §7.2 verification of `https://opencode.ai/docs`.
