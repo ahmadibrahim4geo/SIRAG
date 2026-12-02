@@ -21,7 +21,7 @@
 
 ## البدء السريع وطريقة الاستدعاء في الشات
 - **التثبيت السريع:** `python scripts/install_local_skill.py --target workspace --force` (أو `--target opencode` / `claude-code` / `cursor` / `gemini-cli` / `github-copilot`).
-- **الاستدعاء الصريح:** `/sirag` في (Antigravity وClaude Code وCursor وCopilot وOpenCode)، و`$sirag` في (OpenAI Codex)، و`@standalone/SKILL.md` أو `#file:standalone/SKILL.md`.
+- **الاستدعاء الصريح** `/sirag` في Antigravity وClaude Code وCursor وCopilot، و`$sirag` في Codex، و`@sirag` في OpenCode v2. [دليل التثبيت](plugins/INSTALL_AR.md)
 - **أوضاع الحوار:** `[Mode: Guided]` للحوار الموجّه ثنائي الاتجاه (بطاقة فهم الهدف + سؤالان كحد أقصى في الجولة)، و`[Mode: Quick]` للتنفيذ السريع المقيد بالنطاق، و`[Mode: Expert]` للتحكيم والمنهجية العميقة.
 
 ### ابدأ من احتياجك الحالي

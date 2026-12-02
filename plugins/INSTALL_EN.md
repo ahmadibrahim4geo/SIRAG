@@ -17,7 +17,7 @@
 | **Cursor** | `.cursor/skills/sirag/` + `.cursor-plugin/marketplace.json` + `plugins/cursor/mcp.json` | `/sirag` or `@sirag` in Agent Chat | Discovers `.cursor/skills/sirag/SKILL.md` |
 | **Gemini CLI** | `.gemini/skills/sirag/` or `plugins/gemini-cli/gemini-extension.json` | `@sirag` + `activate_skill` / MCP tool call | Discovers `.gemini/skills/` or workspace extension |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` or `#file:standalone/SKILL.md` | Reads `.github/skills/sirag/SKILL.md` automatically |
-| **OpenCode** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `/sirag` or `skill("sirag")` | Discovers `.opencode/skills/`, `.claude/skills/`, or `.agents/skills/` |
+| **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows v2.4.3 recognized the project archive and connected to local MCP. [Native verification](opencode/README.md#windows-verification) |
 | **Portable / Agent Skills** | `sirag/` folder (`SKILL.md` + `NOTICE.md`) | Reference `@sirag/SKILL.md` or copy prompt from `index.html` | Depends on host Agent Skills support |
 
 ---

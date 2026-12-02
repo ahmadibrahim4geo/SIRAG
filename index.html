@@ -521,7 +521,7 @@
           <option value="cursor" data-ar="Cursor Agent — (/sirag أو @sirag)" data-en="Cursor Agent — (/sirag or @sirag)">Cursor Agent — (/sirag أو @sirag)</option>
           <option value="gemini-cli" data-ar="Gemini CLI — (@sirag + activate_skill / MCP)" data-en="Gemini CLI — (@sirag + activate_skill / MCP)">Gemini CLI — (@sirag + activate_skill / MCP)</option>
           <option value="github-copilot" data-ar="GitHub Copilot — (/sirag أو #file:standalone/SKILL.md)" data-en="GitHub Copilot — (/sirag or #file:standalone/SKILL.md)">GitHub Copilot — (/sirag أو #file:standalone/SKILL.md)</option>
-          <option value="opencode" data-ar="OpenCode — (/sirag أو skill('sirag') + MCP)" data-en="OpenCode — (/sirag or skill('sirag') + MCP)">OpenCode — (/sirag أو skill('sirag') + MCP)</option>
+          <option value="opencode" data-ar="OpenCode v2 — (@sirag + MCP المحلي)" data-en="OpenCode v2 — (@sirag + local MCP)">OpenCode v2 — (@sirag + MCP المحلي)</option>
           <option value="generic" data-ar="نموذج عام / بدون بادئة (توجيه صريح مباشر)" data-en="Generic AI Host — Direct SIRAG Contract">نموذج عام / بدون بادئة (توجيه صريح مباشر)</option>
         </select>
 
@@ -714,7 +714,7 @@
   <section class="tab-panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install">
     <div class="notice" data-i18n="invokeGuide">
       <strong>كيف يستدعي المحترفون مهارة سِرَاج داخل المحادثة؟</strong> لا تعتمد على التخمين التلقائي وحده؛ استخدم علامة الاستدعاء الصريحة لكل منصة:
-      <bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>OpenCode</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> أو <bdi><code>#file:standalone/SKILL.md</code></bdi> · راجع أيضًا <a href="plugins/INSTALL_AR.md">INSTALL_AR.md</a> و<a href="plugins/INSTALL_EN.md">INSTALL_EN.md</a> و<a href="docs/PLATFORM_COMPATIBILITY.md">مصفوفة التوافق الكاملة</a>.
+      <bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> في <strong>OpenCode v2</strong> · <a href="plugins/INSTALL_AR.md">دليل التثبيت</a> و<a href="docs/PLATFORM_COMPATIBILITY.md">مصفوفة التوافق</a>.
     </div>
     <div class="two-col">
       <div class="card">
@@ -788,11 +788,11 @@
                 <td>Manifest OK / Host <code>NOT_RUN</code></td>
               </tr>
               <tr>
-                <td>OpenCode</td>
-                <td><code>/sirag</code> · <code>skill("sirag")</code></td>
+                <td>OpenCode v2</td>
+                <td><code>@sirag</code></td>
                 <td><a href="plugins/opencode/opencode.json">opencode.json</a> · <a href="plugins/opencode/README.md">README</a></td>
                 <td><a href="plugins/packages/sirag-opencode-dev.zip" download>sirag-opencode-dev.zip</a></td>
-                <td>Manifest OK / Host <code>NOT_RUN</code></td>
+                <td data-ar="تم التعرّف على المهارة واتصال MCP في Windows v2.4.3" data-en="Skill discovery and MCP connection verified on Windows v2.4.3">تم التعرّف على المهارة واتصال MCP في Windows v2.4.3</td>
               </tr>
               <tr>
                 <td>Portable (Agent Skills)</td>
@@ -897,7 +897,7 @@ const I18N = {
     srcNote: "يُميز سِرَاج بين فهرس الاكتشاف (Index/Catalog) والمنتج الأصلي للبيانات (Producer/Portal). تبقى الإتاحة الحية والترخيص بحاجة للتحقق الفعلي عند الاستخدام.",
     mthTitle: "موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)",
     sklTitle: "المهارات المتخصصة الـ60 (skills/<mode>/SKILL.md)",
-    invokeGuide: "<strong>كيف يستدعي المحترفون مهارة سِرَاج داخل المحادثة؟</strong> لا تعتمد على التخمين التلقائي وحده؛ استخدم علامة الاستدعاء الصريحة لكل منصة: <bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>OpenCode</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> أو <bdi><code>#file:standalone/SKILL.md</code></bdi> · راجع أيضًا <a href='plugins/INSTALL_AR.md'>INSTALL_AR.md</a> و<a href='plugins/INSTALL_EN.md'>INSTALL_EN.md</a> و<a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق الكاملة</a>.",
+    invokeGuide: "<bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> في <strong>OpenCode v2</strong> · <a href='plugins/INSTALL_AR.md'>دليل التثبيت</a> و<a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a>.",
     pkgTitle: "الحزم والإضافات المتوافقة عبر المنصات الـ10 (plugins/)",
     thPlatform: "المنصة / النموذج",
     thInvoke: "الاستدعاء في الشات",
@@ -962,7 +962,7 @@ const I18N = {
     srcNote: "SIRAG separates Discovery Indexes/Catalogs from Original Data Producers. Live access, licensing, and sample quality remain UNVERIFIED until checked directly.",
     mthTitle: "Methodology Encyclopedia (101 Methods across 20 Families)",
     sklTitle: "60 Specialist Workflows (skills/<mode>/SKILL.md)",
-    invokeGuide: "<strong>How power users invoke SIRAG in chat:</strong> Invoke explicitly with <bdi><code>/sirag</code></bdi> in <strong>Antigravity / Claude Code / Cursor / OpenCode / Copilot</strong>, <bdi><code>$sirag</code></bdi> in <strong>OpenAI Codex</strong>, or <bdi><code>#file:standalone/SKILL.md</code></bdi> / <bdi><code>@sirag</code></bdi>. See <a href='plugins/INSTALL_EN.md'>INSTALL_EN.md</a>, <a href='plugins/INSTALL_AR.md'>INSTALL_AR.md</a> & <a href='docs/PLATFORM_COMPATIBILITY.md'>Compatibility Matrix</a>.",
+    invokeGuide: "Use <bdi><code>/sirag</code></bdi> in <strong>Antigravity, Claude Code, Cursor or Copilot</strong>, <bdi><code>$sirag</code></bdi> in <strong>OpenAI Codex</strong>, or <bdi><code>@sirag</code></bdi> in <strong>OpenCode v2</strong>. See the <a href='plugins/INSTALL_EN.md'>installation guide</a> and the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a>.",
     pkgTitle: "Cross-Platform Bundles, Marketplaces & MCP (10 Hosts)",
     thPlatform: "AI Host / Platform",
     thInvoke: "Chat Invocation",
@@ -984,7 +984,7 @@ const HOST_PREFIX = {
   cursor: { ar: "/sirag / @sirag", en: "/sirag / @sirag" },
   "gemini-cli": { ar: "@sirag + activate_skill / MCP", en: "@sirag + activate_skill / MCP" },
   "github-copilot": { ar: "/sirag (أو #file:standalone/SKILL.md)", en: "/sirag (or #file:standalone/SKILL.md)" },
-  opencode: { ar: "/sirag (أو skill('sirag'))", en: "/sirag (or skill('sirag'))" },
+  opencode: { ar: "@sirag (OpenCode v2)", en: "@sirag (OpenCode v2)" },
   generic: { ar: "توجيه سِرَاج (SIRAG)", en: "SIRAG Direct Contract" }
 };
 

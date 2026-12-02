@@ -19,7 +19,7 @@ SIRAG is a modular scientific research and geospatial analysis framework for res
 ## Quick Start & Chat Invocation (30 Seconds)
 
 - **Install locally:** `python scripts/install_local_skill.py --target workspace --force` (or `--target claude-code`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`). See [INSTALL_EN.md](plugins/INSTALL_EN.md) | [INSTALL_AR.md](plugins/INSTALL_AR.md).
-- **Explicit chat triggers:** `/sirag` (Antigravity, Claude Code, Cursor, Copilot, OpenCode) · `$sirag` (OpenAI Codex) · `@standalone/SKILL.md` / `#file:standalone/SKILL.md` · `SKILL.md` upload (Claude Web, ChatGPT).
+- **Explicit chat triggers** `/sirag` in Antigravity, Claude Code, Cursor or Copilot, `$sirag` in Codex, and `@sirag` in OpenCode v2. See the [installation guide](plugins/INSTALL_EN.md) for file references and uploads.
 - **Dialogue modes:** Start in `[Mode: Guided]` (default for open/ambiguous requests: Goal-First card + 1-2 targeted questions per round), `[Mode: Quick]` (direct scoped edits), or `[Mode: Expert]` (deep architectural/methodological review).
 - **Working routes:** The full framework offers 17 MCP tools. The workbench prepares prompts in the browser. Run local document operations and evidence checks with the framework. [Research and manuscript production](docs/RESEARCH_PRODUCTION_ROUTES.md)
 
@@ -60,7 +60,7 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 
 ## Distribution & Quick Local Install
 
-The repository contains 60 specialist workflows (`skills/`), 60 mode definitions (`SKILL.md`), and 29 top-level programmatic router modes (`core/role-router/router.mjs`). [Platform packages](plugins/packages/) provide **10 portable skill archives** for Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and portable Agent Skills hosts, alongside root marketplace manifests (`.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/`, `.github/plugin/`). The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds, and [index.html](index.html) provides the static GitHub Pages blueprint/discovery workbench. Platform staging layouts are not certified native plugins; external client runtime execution remains `NOT_RUN` until tested in each host.
+The repository includes 60 specialist workflows and 29 programmatic router modes. The 10 portable archives cover Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, Gemini CLI, GitHub Copilot, OpenCode and portable Agent Skills hosts. OpenCode Desktop v2.4.3 on Windows recognized the skill and connected to the local MCP server in an isolated project. Chat-model runs and host-specific results are tracked separately. [Platform packages](plugins/packages/) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench source](index.html)
 
 ```sh
 node scripts/run_node_tests.mjs

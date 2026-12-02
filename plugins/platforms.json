@@ -85,8 +85,8 @@
     "distribution": "OpenCode project/global skill + opencode.json local MCP",
     "staging_path": ".opencode/skills/sirag",
     "official_documentation": "https://opencode.ai/docs",
-    "host_test_status": "NOT_RUN",
+    "host_test_status": "PARTIAL",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Includes plugins/opencode/opencode.json + sirag-opencode-dev.zip (.opencode/skills/sirag & ~/.config/opencode/skills/sirag)"
+    "notes": "Windows OpenCode v2.4.3 registered and read the skill from the project archive and connected to its local MCP adapter. Chat model invocation and native plugin execution have not run."
   }
 ]

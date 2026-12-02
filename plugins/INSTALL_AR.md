@@ -17,7 +17,7 @@
 | **Cursor** | `.cursor/skills/sirag/` + `.cursor-plugin/marketplace.json` + `plugins/cursor/mcp.json` | `/sirag` أو `@sirag` داخل Agent Chat | يفعل تلقائيًا عند العمل داخل المشروع |
 | **Gemini CLI** | `.gemini/skills/sirag/` أو `gemini extensions install <repo-path>` مع `plugins/gemini-cli/gemini-extension.json` | `@sirag` أو تفعيل الامتداد + استدعاء أدوات MCP | يفعل عبر `activate_skill` تلقائيًا في المجلد |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` أو `#file:standalone/SKILL.md` أو `@workspace` | يتعرف تلقائيًا على `.github/skills/sirag/SKILL.md` |
-| **OpenCode** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `/sirag` أو `skill("sirag")` + خادم MCP المحلي | يحمّل تلقائيًا من `.opencode/skills/` أو `.agents/skills/` |
+| **OpenCode v2** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` أو أداة `skill` بالمعرّف `sirag` | تعرّف الإصدار 2.4.3 على حزمة المشروع في Windows واتصل بخادم MCP المحلي. [اختبار التوافق](opencode/README.md#windows-verification) |
 | **Portable / أي وكيل متوافق مع Agent Skills** | مجلد `sirag/` يحتوي على `SKILL.md` و`NOTICE.md` | ذكر `@sirag/SKILL.md` أو لصق الموجه من `index.html` | حسب دعم العميل لمعيار Agent Skills |
 
 ---
