@@ -24,6 +24,7 @@ const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
  classification:r.classification||"STYLE_SUGGESTION",
  confidence:r.confidence||"context_required",
  pattern:new RegExp(r.pattern,"g"+(r.flags||"").replace(/g/g,"")),
+ editGroup:r.edit_group??0,
  suggestion:r.suggestion
 }));
 
@@ -40,13 +41,17 @@ export function detectConversationalFluff(text){
 export function detectRhetoricAndSyntaxAlerts(text){
  if(typeof text!=="string"||!text.trim())return [];
  const alerts=[];
+ const protectedRanges=[...text.matchAll(/https?:\/\/\S+|10\.\d{4,9}\/\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|«[^»]*»|“[^”]*”|"[^"\n]*"|\([^()]*\)|\[[^\[\]]*\]/gu)]
+  .map(match=>[match.index,match.index+match[0].length]);
+ const visibleMatches=pattern=>[...text.matchAll(pattern)].filter(match=>
+  !protectedRanges.some(([start,end])=>match.index<end&&match.index+match[0].length>start));
  for(const rule of RHETORIC_AND_SYNTAX_ALERTS){
-  const m=text.match(rule.pattern);
-  if(m&&m.length)alerts.push({code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:m.slice(0,5),count:m.length,suggestion:rule.suggestion});
+  const matches=visibleMatches(rule.pattern);
+  if(matches.length)alerts.push({code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:matches.slice(0,5).map(match=>match[rule.editGroup]),count:matches.length,suggestion:rule.suggestion});
  }
- const addCount=(text.match(/بالإضافة إلى ذلك|علاوة على ذلك/g)||[]).length;
+ const addCount=visibleMatches(/بالإضافة إلى ذلك|علاوة على ذلك/g).length;
  if(addCount>=3)alerts.push({code:"AR_REPETITIVE_CONNECTOR",category:"style",classification:"STYLE_SUGGESTION",confidence:"context_required",matches:["بالإضافة/علاوة على ذلك"],count:addCount,suggestion:"نوّع أدوات الربط المنطقية بين الجمل والفقرات"});
- const moreoverCount=(text.match(/\b(?:moreover|furthermore)\b/gi)||[]).length;
+ const moreoverCount=visibleMatches(/\b(?:moreover|furthermore)\b/gi).length;
  if(moreoverCount>=3)alerts.push({code:"EN_REPETITIVE_CONNECTOR",category:"style",classification:"STYLE_SUGGESTION",confidence:"context_required",matches:["moreover/furthermore"],count:moreoverCount,suggestion:"Vary logical transitions rather than repeating mechanical connectors"});
  return alerts;
 }

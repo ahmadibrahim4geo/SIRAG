@@ -16,6 +16,14 @@ if HAS_LXML:
 
 @unittest.skipUnless(HAS_LXML, "Optional lxml dependency unavailable")
 class UnifiedReviewUnitTests(unittest.TestCase):
+    def test_arabic_context_fixture_spans_and_replacement_surfaces(self):
+        corpus = json.loads((ROOT / "tests/fixtures/arabic-syntax-context-cases.json").read_text(encoding="utf-8"))
+        result = udr.evaluate_review_spans(corpus)
+        self.assertEqual(result["cases"], 30)
+        self.assertEqual(result["by_category"]["grammar"], {"tp": 15, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0})
+        self.assertEqual(result["replacement_by_category"]["grammar"], {"expected": 15, "exact": 15, "wrong": 0, "undetected": 0})
+        self.assertEqual(result["replacement_by_category"]["style"]["exact"], 1)
+
     def test_arabic_grammar_preserves_valid_forms_and_quotes(self):
         text = "لم يكون التقدير ثابتًا. اعتمدت الدراسة على متغيّران في ثلاثة فقرات. لن يكون هذا عائقًا. قال الباحث: «لم يكون» وورد نموذجان."
         findings, _ = udr.analyze_paragraph_text(text, categories=["grammar"])
@@ -81,7 +89,7 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
             source = root / "source.docx"
             target = root / "copy.docx"
             doc = Document()
-            for text in ("لم يكون المتوسط متاحًا.", "لم يكون القياس متاحًا."):
+            for text in ("لم يكون المتوسط متاحًا.", "لن يفحصون القياس قبل المراجعة."):
                 doc.add_paragraph(text)
             doc.save(source)
             fingerprint = digest(source)
@@ -95,7 +103,7 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
             udr.run_unified_review(source, mode="corrected-copy", target=target, approved=True,
                                    categories=["grammar"], paragraph_indices=[1], expected_sha256=fingerprint)
             paragraphs = [paragraph.text for paragraph in Document(target).paragraphs]
-            self.assertEqual(paragraphs, ["لم يكون المتوسط متاحًا.", "لم يكن القياس متاحًا."])
+            self.assertEqual(paragraphs, ["لم يكون المتوسط متاحًا.", "لن يفحصوا القياس قبل المراجعة."])
             self.assertEqual(digest(source), fingerprint)
 
     def _build_fixture(self, path: Path):

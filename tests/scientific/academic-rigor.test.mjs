@@ -3,6 +3,14 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {auditSourceReport,auditAcademicText,detectRhetoricAndSyntaxAlerts,planPageBudget,buildSourceLearningMatrix} from "../../scripts/academic_rigor.mjs";
 
+test("Arabic alerts report only the unprotected target and preserve valid antecedents", () => {
+ const text="ورد «لن يفحصون» اقتباسًا. ولن يفحصون السجل. أرفقت ملخص الدراسة الذي تناولته في المناقشة. من الباحثون المشاركون؟";
+ const alerts=detectRhetoricAndSyntaxAlerts(text).filter(alert=>alert.category==="grammar");
+ assert.equal(alerts.length,1);
+ assert.equal(alerts[0].code,"AR_FIVE_VERBS_PLURAL_NUN");
+ assert.deepEqual(alerts[0].matches,["يفحصون"]);
+});
+
 test("aviation gold-standard source report passes rigor audit",()=>{
  const sample=JSON.parse(readFileSync(new URL("../../examples/aviation-source-report-sample.json",import.meta.url),"utf8"));
  const res=auditSourceReport(sample);

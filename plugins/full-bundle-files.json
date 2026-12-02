@@ -478,6 +478,7 @@
   "tests/fixtures/natural-earth-capitals.geojson",
   "tests/fixtures/arabic-academic-review-cases.json",
   "tests/fixtures/arabic-academic-review-holdout.json",
+  "tests/fixtures/arabic-syntax-context-cases.json",
   "tests/integration/academic-product.test.mjs",
   "tests/fixtures/natural-earth-countries.geojson",
   "tests/fixtures/natural-earth-provenance.json",

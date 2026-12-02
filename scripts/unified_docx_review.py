@@ -98,14 +98,17 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
             continue
         flags = re.IGNORECASE if "i" in rule.get("flags", "") else 0
         for m in re.finditer(rule["pattern"], text, flags):
-            s, e = m.start(), m.end()
-            if s >= e or any(s < b and e > a for a, b in protected):
+            s, e = m.span(rule.get("edit_group", 0))
+            if s < 0 or s >= e or any(m.start() < b and m.end() > a for a, b in protected):
                 continue
+            replacement = rule.get("replacement")
+            if "replacement_template" in rule:
+                replacement = m.expand(rule["replacement_template"])
             raw.append({
                 "start": s,
                 "end": e,
                 "original": text[s:e],
-                "suggestion": rule.get("replacement"),
+                "suggestion": replacement,
                 "category": cat,
                 "classification": rule.get("classification", "STYLE_SUGGESTION"),
                 "confidence": rule.get("confidence", "context_required"),
@@ -632,11 +635,12 @@ def evaluate_precision_recall(cases, categories=None):
 
 
 def evaluate_review_spans(cases):
-    """Measure exact category and span matches on an explicitly annotated corpus."""
+    """Measure exact span/category and optional correction matches on an annotated corpus."""
     categories = ("spelling", "grammar", "punctuation", "style")
     if not isinstance(cases, list) or not cases or len(cases) > 5000:
         raise ValueError("Expected 1–5000 annotated cases")
     totals = {category: {"tp": 0, "fp": 0, "fn": 0} for category in categories}
+    corrections = {category: {"expected": 0, "exact": 0, "wrong": 0, "undetected": 0} for category in categories}
     ids = set()
     details = []
     for case in cases:
@@ -645,6 +649,7 @@ def evaluate_review_spans(cases):
             raise ValueError("Unique case ID, text and explicit labels required")
         ids.add(ident)
         expected = set()
+        expected_corrections = {}
         for label in labels:
             fragment, category = label["text"], label["category"]
             occurrence = label.get("occurrence")
@@ -655,14 +660,35 @@ def evaluate_review_spans(cases):
                 occurrence = 1
             if type(occurrence) is not int or not 1 <= occurrence <= len(matches):
                 raise ValueError("An unambiguous annotated occurrence is required in " + ident)
-            expected.add((*matches[occurrence - 1].span(), category))
+            key = (*matches[occurrence - 1].span(), category)
+            if key in expected:
+                raise ValueError("Duplicate label in " + ident)
+            expected.add(key)
+            if "replacement" in label:
+                value = label["replacement"]
+                if value is not None and not isinstance(value, str):
+                    raise ValueError("A replacement must be a string or null")
+                expected_corrections[key] = value
         findings, _ = analyze_paragraph_text(text, categories=categories)
-        detected = {(row["location"]["start"], row["location"]["end"], row["category"]) for row in findings}
+        proposals = {(row["location"]["start"], row["location"]["end"], row["category"]): row["suggestion"] for row in findings}
+        detected = set(proposals)
+        mismatches = []
+        for span, replacement in expected_corrections.items():
+            a, b, category = span
+            counters = corrections[category]
+            counters["expected"] += 1
+            if span not in proposals:
+                counters["undetected"] += 1
+            elif proposals[span] == replacement:
+                counters["exact"] += 1
+            else:
+                counters["wrong"] += 1
+                mismatches.append({"start": a, "end": b, "category": category, "expected": replacement, "suggested": proposals[span]})
         parts = {"tp": expected & detected, "fp": detected - expected, "fn": expected - detected}
         for key, spans in parts.items():
             for _, _, category in spans:
                 totals[category][key] += 1
-        details.append({"id": ident, **{
+        details.append({"id": ident, "replacement_mismatches": mismatches, **{
             key: [{"start": a, "end": b, "category": cat, "text": text[a:b]} for a, b, cat in sorted(spans)]
             for key, spans in parts.items() if key != "tp"
         }})
@@ -670,7 +696,8 @@ def evaluate_review_spans(cases):
         tp, fp, fn = counts["tp"], counts["fp"], counts["fn"]
         counts["precision"] = round(tp / (tp + fp), 4) if tp + fp else None
         counts["recall"] = round(tp / (tp + fn), 4) if tp + fn else None
-    return {"status": "BENCHMARK_FIXTURE_ONLY", "cases": len(cases), "by_category": totals, "details": details}
+    return {"status": "BENCHMARK_FIXTURE_ONLY", "cases": len(cases), "by_category": totals,
+            "replacement_by_category": corrections, "details": details}
 
 
 def main():

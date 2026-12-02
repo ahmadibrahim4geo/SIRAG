@@ -45,7 +45,8 @@
     "category": "grammar",
     "classification": "LIKELY_ERROR",
     "confidence": "high",
-    "pattern": "(?<=بين )نموذجان(?![\\w\\u0621-\\u065f])",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:المقارنة|مقارنة|الفرق|فرق|التباين|تباين|اختلاف|ما)[ \\t]+بين[ \\t]+(نموذجان)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
     "replacement": "نموذجين",
     "suggestion": "يُجرّ المثنّى بالياء إذا وقع مضافًا إليه بعد «بين»."
   },
@@ -75,9 +76,64 @@
     "category": "grammar",
     "classification": "LIKELY_ERROR",
     "confidence": "high",
-    "pattern": "(?<=الدراسة )الذي(?= استندت| تناولت| أُجريت)",
+    "pattern": "(?<=هذه الدراسة )الذي(?= استندت| تناولت| أُجريت)",
     "replacement": "التي",
     "suggestion": "يطابق اسم الموصول مرجعه. راجع إسناد الجملة إلى «الدراسة» قبل اعتماد المؤنث «التي»."
+  },
+  {
+    "code": "AR_FIVE_VERBS_PLURAL_NUN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي)[ \\t]+((يستخدم|يحلل|يقارن|يشارك|يفحص|يتحقق|ترصد|تراجع)ون)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>وا",
+    "suggestion": "يحذف الجازم أو الناصب نون الأفعال الخمسة. تبقى واو الجماعة والألف الفارقة عندما لا يلحق الفعل ضمير."
+  },
+  {
+    "code": "AR_FIVE_VERBS_DUAL_NUN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي)[ \\t]+((يستخدم|يحلل|يقارن|يشارك|يفحص|يتحقق|ترصد|تراجع)ان)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ا",
+    "suggestion": "تحذف نون الفعل المضارع المتصل بألف الاثنين عند النصب أو الجزم، وتبقى ألف الاثنين."
+  },
+  {
+    "code": "AR_PLURAL_CASE_AFTER_PREPOSITION",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:عن|إلى|على|مع|(?:اختلاف|فرق|تباين|خلاف|المقارنة|مقارنة|ما)[ \\t]+بين|(?:ملاحظات|تعليقات|إجابات|ردود)(?:[ \\t]+(?:مستقلة|مكتوبة|مباشرة))?[ \\t]+من)[ \\t]+((الباحث|المراجع|المتخصص|المشارك|المستجيب)ون)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ين",
+    "suggestion": "يُجرّ جمع المذكر السالم بالياء. في هذه الصيغة وقع الاسم بعد حرف جر أو مضافًا إليه بعد ظرف."
+  },
+  {
+    "code": "AR_NASIKH_NOUN_CASE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:إنّ|أنّ|لكنّ|لعلّ?|ليت)[ \\t]+((الباحث|المشارك|المراجع|المتخصص|المستجيب)ون|(المؤشر|المصدر|متغيّ?ر|نموذج)ان)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>\\g<3>ين",
+    "suggestion": "تنصب إنّ وأخواتها الاسم. علامة نصب كل من المثنى وجمع المذكر السالم الياء في هذه الصيغة."
+  },
+  {
+    "code": "AR_DEMONSTRATIVE_NONHUMAN_PLURAL",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(هؤلاء)(?=[ \\t]+(?:النتائج|المؤشرات|المتغيرات|الأدوات)(?![\\w\\u0621-\\u065f]))",
+    "edit_group": 1,
+    "replacement": "هذه",
+    "suggestion": "يشار في هذا السياق إلى جمع غير العاقل باسم الإشارة المؤنث المفرد."
   },
   {
     "code": "AR_SCIENTIFIC_ABSOLUTE_CERTAINTY",
