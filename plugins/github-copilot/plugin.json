@@ -1,0 +1,7 @@
+{
+  "name": "sirag",
+  "version": "0.4.0-dev",
+  "description": "SIRAG bilingual scientific research, source & literature discovery, DOCX redlining & rhetoric auditing, and GIS QA plugin for GitHub Copilot.",
+  "skills": "../../standalone",
+  "mcp": "./mcp.json"
+}

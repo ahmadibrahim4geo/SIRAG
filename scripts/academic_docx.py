@@ -93,7 +93,7 @@ def validate_profile(p):
     if not isinstance(p,dict) or not required<=set(p):raise ValueError("Explicit academic profile required")
     for k in ("profile_id","arabic_font","latin_font","locale"):
         if not isinstance(p[k],str) or not p[k].strip() or len(p[k])>100:raise ValueError("Invalid profile string")
-    if not re.fullmatch(r"ar(?:-[A-Za-z0-9]+)*",p["locale"]) or p["body_alignment"] not in ("right","both"):raise ValueError("Arabic locale and body alignment required")
+    if not re.fullmatch(r"(?:ar|en)(?:-[A-Za-z0-9]+)*",p["locale"]) or p["body_alignment"] not in ("right","left","both"):raise ValueError("Supported locale (ar/en) and body alignment required")
     if not isinstance(p["heading_pts"],list) or len(p["heading_pts"])!=9:raise ValueError("Nine heading sizes required")
     for v in [p["body_pt"],p["caption_pt"],p["table_pt"],*p["heading_pts"]]:bounded(v,8,36)
     bounded(p["line_spacing"],1,2.5);bounded(p["space_after_pt"],0,24)

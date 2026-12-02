@@ -1,0 +1,14 @@
+{
+  "name": "sirag",
+  "version": "0.4.0-dev",
+  "description": "SIRAG bilingual scientific research, geodata/literature discovery, academic writing, DOCX redlining, and GIS QA extension for Gemini CLI.",
+  "contextFileName": "../../SKILL.md",
+  "mcpServers": {
+    "sirag": {
+      "command": "node",
+      "args": [
+        "scripts/sirag_mcp.mjs"
+      ]
+    }
+  }
+}

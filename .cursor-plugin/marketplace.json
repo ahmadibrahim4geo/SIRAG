@@ -1,0 +1,15 @@
+{
+  "name": "sirag-cursor-marketplace",
+  "owner": {
+    "name": "Ahmad Ibrahim",
+    "url": "https://github.com/ahmadibrahim4geo"
+  },
+  "plugins": [
+    {
+      "name": "sirag-cursor",
+      "source": "./plugins/cursor",
+      "description": "SIRAG bilingual academic research, manuscript redlining, and spatial analysis integration for Cursor.",
+      "version": "0.4.0-dev"
+    }
+  ]
+}

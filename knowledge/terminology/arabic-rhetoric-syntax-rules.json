@@ -1,0 +1,123 @@
+[
+  {
+    "code": "AR_CALQUE_IN_LIGHT_OF_FACT",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "في ضوء حقيقة أن",
+    "flags": "",
+    "replacement": "نظرًا إلى أن",
+    "suggestion": "ترجمة حرفية مألوفة (in light of the fact that)؛ يُفضّل أسلوبيًا «نظرًا إلى أن» أو «إذ إن»"
+  },
+  {
+    "code": "AR_CALQUE_PLAYS_ROLE",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "(?:يلعب|تلعب)\\s+دورًا\\s+(?:مهمًا|محوريًا|حيويًا|بارزًا)",
+    "flags": "",
+    "replacement": null,
+    "suggestion": "صيغة مترجمة شائعة؛ يمكن استبدالها في السياق بفعل علمي أدق مثل «يُسهم في» أو «يضبط» أو «يفسّر»"
+  },
+  {
+    "code": "AR_CALQUE_BY_PASSIVE",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "من\\s+قِ?بل\\s+(?:الباحثين|الدراسة|المؤلفين)",
+    "flags": "",
+    "replacement": null,
+    "suggestion": "تعبير جائز في الكتابة الحديثة، ويُفضّل في الفصحى العلمية بناء الفعل للمعلوم («درس الباحثون») إلا لضرورة بلاغية"
+  },
+  {
+    "code": "AR_PREPOSITION_TARAAWAH",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "تراوح(?:ت)?(?:\\s+\\S+){0,3}\\s+بين\\s+\\S+(?:\\s+\\S+){0,4}\\s+إلى\\s+",
+    "flags": "",
+    "replacement": null,
+    "suggestion": "راجع اقتران «بين ... إلى»؛ الأفصح نحويًا «تراوح بين ... و...» مع حفظ الأرقام والوحدات"
+  },
+  {
+    "code": "AR_PREPOSITION_ATHTHAR_ALA",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "(?:أثر|تأثر|أثرت|يؤثر|تؤثر)\\s+على\\s+",
+    "flags": "",
+    "replacement": null,
+    "suggestion": "الأفصح في الفصحى العلمية تعدية «أثّر بـ في» («أثّر في»)، وتُقبل «على» في بعض الاستعمالات المعاصرة بالتضمين؛ راجع السياق"
+  },
+  {
+    "code": "AR_VERB_SAAHAMA",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "(?:ساهم|ساهمت|يساهم|تساهم)\\s+في\\s+",
+    "flags": "",
+    "replacement": "أسهم في ",
+    "suggestion": "تحسين لفظي اختياري: الأدق في الدلالة المعجمية «أسهم في»؛ ويجوز «ساهم» إذا قُصدت المشاركة"
+  },
+  {
+    "code": "AR_WEAK_TAMMA_VERB",
+    "language": "ar",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "(?:تم|تمت)\\s+(?:دراسة|تحليل|تطبيق|فحص|رصد|جمع|تنفيذ)\\s+",
+    "flags": "",
+    "replacement": null,
+    "suggestion": "أسلوب إنشائي ثقيل شائع؛ يُستحسن أحيانًا استبداله بالفعل المباشر («دُرست/حللت الدراسة...»)"
+  },
+  {
+    "code": "EN_AI_CLICHE_PIVOTAL",
+    "language": "en",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "\\bplays?\\s+a\\s+pivotal\\s+role\\b",
+    "flags": "i",
+    "replacement": null,
+    "suggestion": "Replace generic cliché with direct functional or causal phrasing"
+  },
+  {
+    "code": "EN_AI_CLICHE_TAPESTRY",
+    "language": "en",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "\\btapestry\\s+of\\b",
+    "flags": "i",
+    "replacement": null,
+    "suggestion": "Replace metaphorical AI cliché with precise analytical terminology"
+  },
+  {
+    "code": "EN_FILLER_WORTH_NOTING",
+    "language": "en",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "\\bit\\s+is\\s+worth\\s+noting\\s+that\\b",
+    "flags": "i",
+    "replacement": null,
+    "suggestion": "Remove filler introducer and state the empirical observation directly"
+  },
+  {
+    "code": "EN_FILLER_NEEDLESS",
+    "language": "en",
+    "category": "style",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "\\bneedless\\s+to\\s+say\\b",
+    "flags": "i",
+    "replacement": null,
+    "suggestion": "Remove informal filler phrase in academic writing"
+  }
+]

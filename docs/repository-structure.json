@@ -578,5 +578,137 @@
   {
     "path": "SIRAG_Brand_Kit/README.md",
     "kind": "file"
+  },
+  {
+    "path": ".agents/plugins",
+    "kind": "directory"
+  },
+  {
+    "path": ".claude-plugin",
+    "kind": "directory"
+  },
+  {
+    "path": ".cursor-plugin",
+    "kind": "directory"
+  },
+  {
+    "path": ".github/plugin",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/claude-code/commands",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/cursor/.cursor-plugin",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/gemini-cli",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/github-copilot",
+    "kind": "directory"
+  },
+  {
+    "path": "plugins/opencode",
+    "kind": "directory"
+  },
+  {
+    "path": ".agents/plugins/marketplace.json",
+    "kind": "file"
+  },
+  {
+    "path": ".claude-plugin/marketplace.json",
+    "kind": "file"
+  },
+  {
+    "path": ".cursor-plugin/marketplace.json",
+    "kind": "file"
+  },
+  {
+    "path": ".github/plugin/marketplace.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/interactive-research-dialogue-engine.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/terminology/arabic-rhetoric-syntax-rules.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/INSTALL_AR.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/INSTALL_EN.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-code/commands/sirag-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-code/commands/sirag.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/cursor/.cursor-plugin/plugin.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/gemini-cli/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/gemini-cli/gemini-extension.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/github-copilot/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/github-copilot/mcp.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/github-copilot/plugin.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/opencode/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/opencode/opencode.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_04_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/extract_style_profile.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/unified_docx_review.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/documents/advisory-dialogue.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_extract_style_profile.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_unified_docx_review.py",
+    "kind": "file"
   }
 ]

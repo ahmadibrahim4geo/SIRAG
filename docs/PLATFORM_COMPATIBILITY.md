@@ -1,15 +1,31 @@
-# Platform compatibility
+# Platform Compatibility Matrix (SIRAG Phase 4)
 
-Official Agent Skills specification and platform documentation reviewed: https://agentskills.io/specification . Use lowercase folder name `sirag`. Native third-party host installation, UI loading, and live plugin execution remain `NOT_RUN`, while the stdio MCP server (`scripts/sirag_mcp.mjs`) passes local JSON-RPC 2.0 integration tests (`tests/integration/sirag-mcp.test.mjs`).
+> **Official documentation check date:** `2026-12-02`
+> **Baseline standard:** [Agent Skills Specification](https://agentskills.io/specification) — lowercase skill folder `sirag`.
+> **Honesty rule:** Local MCP (`scripts/sirag_mcp.mjs`), archive validation (`scripts/check_skill_archives.py`), and JSON manifest validation pass locally. Live execution inside third-party external hosts stays `NOT_RUN` until executed in each native environment.
 
-| Platform | Distribution / Staging | Native Adapter & MCP Files | Chat Invocation | Actual Host Test |
-|---|---|---|---|---|
-| portable / Gemini CLI | `sirag` (`sirag-portable-dev.zip`) | `plugins/portable/gemini-extension.json`, `scripts/sirag_mcp.mjs` | `SKILL.md` / MCP | `NOT_RUN` |
-| codex (OpenAI) | `.agents/skills/sirag` (`sirag-codex-dev.zip`) | `plugins/codex/plugin.json`, `plugins/codex/.mcp.json` | `$sirag` (`/plugins`) | `NOT_RUN` |
-| chatgpt (OpenAI) | `sirag-chatgpt-dev.zip` | `plugins/chatgpt/custom-gpt-instructions.md`, `plugins/chatgpt/openapi-actions.json` | `@sirag` / Custom GPT | `NOT_RUN` |
-| claude-code (Anthropic) | `.claude/skills/sirag` (`sirag-claude-code-dev.zip`) | `plugins/claude-code/.claude-plugin/plugin.json`, `plugins/claude-code/.mcp.json` | `/sirag` / `/sirag:sirag` | `NOT_RUN` |
-| claude-ai / Desktop (Anthropic) | `sirag-claude-ai-dev.zip` | `plugins/claude-ai/claude_desktop_config.json`, `scripts/sirag_mcp.mjs` | Custom Skill + MCP | `NOT_RUN` |
-| antigravity (Google) | `.agents/skills/sirag` (`sirag-antigravity-dev.zip`) | `plugins/antigravity/plugin.json`, `plugins/antigravity/mcp_config.json` | `/sirag` or `@standalone/SKILL.md` | `NOT_RUN` |
-| cursor | `.cursor/skills/sirag` (`sirag-cursor-dev.zip`) | `plugins/cursor/mcp.json`, `scripts/sirag_mcp.mjs` | `/sirag` or `@sirag` | `NOT_RUN` |
+## 5-Stage Compatibility Matrix
 
-Do not auto-install or publish to third-party marketplaces without owner authorization; review scope and `network_policy` gates before authorizing `sirag_discover_literature`.
+1. **documented** — official host docs verified (`2026-12-02`) and mapped to install/invocation steps ([INSTALL_EN.md](../plugins/INSTALL_EN.md), [INSTALL_AR.md](../plugins/INSTALL_AR.md)).
+2. **manifest_validated** — JSON/Markdown manifests and ZIP staging paths verified locally.
+3. **installed** — staged in project directories where configured (`.agents/skills/sirag`) or scripted via `scripts/install_local_skill.py`.
+4. **invoked** — live chat slash/mention invocation inside external client UI (`NOT_RUN` locally).
+5. **end_to_end_tested** — full round-trip workflow inside external client UI (`NOT_RUN` locally; local core/MCP/DOCX pipelines are verified by test suites).
+
+| Platform | Package / Staging Path | Native Adapter, Marketplace & MCP Files | Chat Invocation | Official Docs | `documented` | `manifest_validated` | `installed` | `invoked` | `end_to_end_tested` |
+|---|---|---|---|---|---|---|---|---|---|
+| **portable** | `sirag` (`sirag-portable-dev.zip`) | `plugins/portable/gemini-extension.json`, `plugins/portable/README.md`, `scripts/sirag_mcp.mjs` | `@sirag/SKILL.md` / prompt | [agentskills.io/specification](https://agentskills.io/specification) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **codex (OpenAI)** | `.agents/skills/sirag` (`sirag-codex-dev.zip`) | `.agents/plugins/marketplace.json`, `plugins/codex/plugin.json`, `plugins/codex/.mcp.json` | `$sirag` (`/skills`, `/plugins`) | [developers.openai.com/plugins/concepts/skills](https://developers.openai.com/plugins/concepts/skills) | PASS | PASS | PASS (workspace) | `NOT_RUN` | `NOT_RUN` |
+| **chatgpt (OpenAI)** | `sirag` (`sirag-chatgpt-dev.zip`) | `plugins/chatgpt/custom-gpt-instructions.md`, `plugins/chatgpt/openapi-actions.json` | `SIRAG` / Custom GPT | [learn.chatgpt.com/docs/build-skills](https://learn.chatgpt.com/docs/build-skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **claude-code (Anthropic)** | `.claude/skills/sirag` (`sirag-claude-code-dev.zip`) | `.claude-plugin/marketplace.json`, `plugins/claude-code/.claude-plugin/plugin.json`, `commands/{sirag,sirag-review}.md`, `.mcp.json` | `/sirag`, `/sirag:sirag`, `/sirag-review` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **claude-ai / Desktop** | `sirag` (`sirag-claude-ai-dev.zip`) | `plugins/claude-ai/claude_desktop_config.json`, `scripts/sirag_mcp.mjs` | Skill upload + MCP | [support.claude.com/en/articles/12512198](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **antigravity (Google)** | `.agents/skills/sirag` (`sirag-antigravity-dev.zip`) | `plugins/antigravity/plugin.json`, `plugins/antigravity/mcp_config.json` | `/sirag` or `@standalone/SKILL.md` | [antigravity.google/docs/skills](https://antigravity.google/docs/skills) | PASS | PASS | PASS (workspace) | `NOT_RUN` | `NOT_RUN` |
+| **cursor** | `.cursor/skills/sirag` (`sirag-cursor-dev.zip`) | `.cursor-plugin/marketplace.json`, `plugins/cursor/.cursor-plugin/plugin.json`, `plugins/cursor/mcp.json` | `/sirag` or `@sirag` | [cursor.com/docs/skills](https://cursor.com/docs/skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **gemini-cli (Google)** | `.gemini/skills/sirag` (`sirag-gemini-cli-dev.zip`) | `plugins/gemini-cli/gemini-extension.json`, `scripts/sirag_mcp.mjs` | `@sirag` / MCP + `activate_skill` | [geminicli.com/docs](https://geminicli.com/docs/) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **github-copilot (VS Code/CLI)** | `.github/skills/sirag` (`sirag-github-copilot-dev.zip`) | `.github/plugin/marketplace.json`, `plugins/github-copilot/plugin.json`, `plugins/github-copilot/mcp.json` | `/sirag` or `#file:standalone/SKILL.md` | [docs.github.com](https://docs.github.com/) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+| **opencode** | `.opencode/skills/sirag` (`sirag-opencode-dev.zip`) | `plugins/opencode/opencode.json`, `plugins/opencode/README.md`, `scripts/sirag_mcp.mjs` | `/sirag` or `skill("sirag")` | [opencode.ai/docs](https://opencode.ai/docs) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
+
+## Governance & Security Boundaries
+- Do not auto-install globally or publish to external registries/marketplaces without explicit owner authorization.
+- External `network_policy` stays denied by default; `sirag_discover_literature` requires explicit `network_policy: "ALLOW"` and approved public queries with zero private manuscript data.
+- `sirag_review_manuscript` writing modes and `sirag_build_formatted_docx` fail closed unless explicit `edits_approved` / `write_approved` boolean flags are passed, and refuse to overwrite source files.

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {startSession,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,questionPlan,recordViewpoint,setScope,choosePagination,paginationOptions,recordStyleGuidance} from "../../core/role-router/advisory-session.mjs";
+import {startSession,migrateSession,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,questionPlan,recordViewpoint,setScope,choosePagination,paginationOptions,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,delegateUnknowns,discoveryPlan,sessionSummary} from "../../core/role-router/advisory-session.mjs";
 const A="a".repeat(64),contract={task_id:"fixture",allowed_actions:["read","analyze","draft","create_copy"],forbidden_actions:[],network_policy:"DENY",data_policy:"LOCAL_ONLY"};
 const start=()=>startSession({id:"x",entry:"manuscript",mode:"advise",contract,categories:["style","numbering"],document:{id:"v1",sha256:A}});
 const q={id:"q1",topic:"purpose",kind:"viewpoint",stage:"review",question:"ما وجهة نظرك في تفسير النتائج؟",reason:"Clarify researcher perspective"};
@@ -13,7 +13,7 @@ test("read before open dialogue, later followups and no repetition",()=>{
  s=proposeQuestion(s,{...q,id:"q3",topic:"data provenance",stage:"validation",kind:"evidence"});s=answerDialogue(s,"q3","delegated");assert.deepEqual(questionPlan(s),[]);
  s=setScope(s,{contract,mode:"edit",categories:["style","numbering"]});assert.throws(()=>proposeQuestion(s,{...q,id:"q4"}));
 });
-test("numbering choices and reviewed style provenance",()=>{
+ test("numbering choices and reviewed style provenance",()=>{
  let s=start();assert.ok(paginationOptions(s).some(x=>x.id==="arabicAbjad"));
  s=choosePagination(s,{basis:"researcher",profile:{continuous_pages:{start:0,cover:"hidden_counted"}}});
  assert.equal(s.pagination_choices[0].profile.continuous_pages.start,0);
@@ -22,4 +22,30 @@ test("numbering choices and reviewed style provenance",()=>{
  s=recordStyleGuidance(s,g);assert.equal(s.style_guidance.length,1);
  assert.throws(()=>recordStyleGuidance(s,{...g,access:"ABSTRACT_ONLY"}));
  assert.throws(()=>recordStyleGuidance(s,{...g,kind:"researcher-correction"}));
+});
+
+test("E01-E04 & E23: dialogue modes, goal card, bidirectional mid-session turns, font choice, and migration",()=>{
+ let s=startSession({id:"phase4-conv",contract,entry:"idea",mode:"advise",categories:["idea","formatting"],dialogue_mode:"guided"});
+ assert.equal(s.dialogue_mode,"guided");
+ s=setDialogueMode(s,"quick");
+ assert.equal(s.dialogue_mode,"quick");
+ s=setDialogueMode(s,"guided");
+ s=recordGoalCard(s,{goal:"تقييم مصادر البيانات المائية في دلتا النيل",scope:"2015–2026",deliverables:["source-report"],constraints:["لا مراجع مختلقة"],missing_decisions:["font_profile"],status:"pending"});
+ assert.equal(s.goal_card.status,"pending");
+ s=recordGoalCard(s,{...s.goal_card,status:"approved"});
+ s=chooseFontProfile(s,{basis:"researcher",profile_id:"egyptian-thesis-traditional",overrides:{body_pt:16}});
+ assert.equal(s.font_profile.profile_id,"egyptian-thesis-traditional");
+ s=recordUserTurn(s,{role:"researcher",kind:"question",stage:"intake",content:"هل يتطلب التقرير إخراجًا بتنسيق Traditional Arabic 16pt؟"});
+ s=recordUserTurn(s,{role:"agent",kind:"answer",stage:"intake",content:"نعم، تم تثبيت ملف التعريف egyptian-thesis-traditional دون المساس بالأصل."});
+ assert.equal(s.exchange_log.length,2);
+ s=delegateUnknowns(s);
+ assert.equal(discoveryPlan(s)[0].status,"BLOCKED_NETWORK");
+ assert.equal(sessionSummary(s).goal_card.status,"approved");
+ s=chooseFontProfile(s,{basis:"fallback",profile_id:"sirag-ar-standard",disclosed:true});
+ assert.equal(s.font_profile.profile_id,"sirag-ar-standard");
+ const legacy={schema:1,id:"old",revision:0,contract,mode:"advise",categories:["idea"],locale:"ar",entry:"idea",consent:true,locations:[],answers:{},asked:[],assumptions:[],documents:[],active:null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[]};
+ const migrated=migrateSession(legacy);
+ assert.equal(migrated.dialogue_mode,"guided");
+ assert.equal(migrated.goal_card,null);
+ assert.deepEqual(migrated.exchange_log,[]);
 });

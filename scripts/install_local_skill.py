@@ -14,9 +14,14 @@ def target_dir(target: str) -> Path:
         "codex": ROOT / ".agents" / "skills" / "sirag",
         "claude-code": ROOT / ".claude" / "skills" / "sirag",
         "cursor": ROOT / ".cursor" / "skills" / "sirag",
+        "gemini-cli": ROOT / ".gemini" / "skills" / "sirag",
+        "github-copilot": ROOT / ".github" / "skills" / "sirag",
+        "opencode": ROOT / ".opencode" / "skills" / "sirag",
         "antigravity-global": home / ".gemini" / "config" / "skills" / "sirag",
+        "gemini-global": home / ".gemini" / "skills" / "sirag",
         "codex-global": home / ".agents" / "skills" / "sirag",
         "claude-global": home / ".claude" / "skills" / "sirag",
+        "opencode-global": home / ".config" / "opencode" / "skills" / "sirag",
     }
     if target not in mapping:
         raise ValueError(f"Unsupported target: {target}")
@@ -83,9 +88,14 @@ if __name__ == "__main__":
             "codex",
             "claude-code",
             "cursor",
+            "gemini-cli",
+            "github-copilot",
+            "opencode",
             "antigravity-global",
+            "gemini-global",
             "codex-global",
             "claude-global",
+            "opencode-global",
         ],
     )
     parser.add_argument("--force", action="store_true", help="Overwrite differing files")

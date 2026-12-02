@@ -27,6 +27,7 @@ const routes={
 const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","structure","formatting","numbering","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const factual=new Set(["sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const modes=new Set(["advise","review-only","propose","edit","create"]);
+const dialogueModes=new Set(["quick","guided","expert"]);
 const sha=/^[a-f0-9]{64}$/i;
 const copy=x=>structuredClone(x);
 function str(x,label){if(typeof x!=="string"||!x.trim())throw Error("Required "+label);return x;}
@@ -35,12 +36,22 @@ function has(s,c){return s.categories.includes(c)}
 function contractCheck(c){if(!c||typeof c.task_id!=="string"||!Array.isArray(c.allowed_actions)||!Array.isArray(c.forbidden_actions)||!["ALLOW","DENY"].includes(c.network_policy)||!["LOCAL_ONLY","SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(c.data_policy))throw Error("Locked TaskContract required")}
 function need(s,action){if(!allowAction(s.contract,action))throw Error("TaskContract denies "+action)}
 function validCategories(a){if(!Array.isArray(a)||!a.length||a.some(c=>!Object.hasOwn(routes,c)))throw Error("Explicit supported review categories required");return unique(a)}
-export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[]}){
+export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[],dialogue_mode="guided"}){
  contractCheck(contract);if(!modes.has(mode)||!["no-topic","idea","proposal","manuscript","revision"].includes(entry))throw Error("Explicit entry and mode required");
+ if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert) required");
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
- return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[]};
+ return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,dialogue_mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),goal_card:null,font_profile:null,exchange_log:[],answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[]};
+}
+export function migrateSession(raw){
+ if(!raw||typeof raw!=="object"||raw.schema!==1)throw Error("Unsupported session snapshot");
+ const s=copy(raw);
+ s.dialogue_mode=dialogueModes.has(s.dialogue_mode)?s.dialogue_mode:"guided";
+ if(!Object.hasOwn(s,"goal_card"))s.goal_card=null;
+ if(!Object.hasOwn(s,"font_profile"))s.font_profile=null;
+ if(!Array.isArray(s.exchange_log))s.exchange_log=[];
+ return s;
 }
 function next(s,type,data={}){const n=copy(s);n.revision++;n.events.push({revision:n.revision,type,...data});return n}
 export function answer(s,key,status,value=null){
@@ -127,7 +138,7 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s){
- return {revision:s.revision,mode:s.mode,categories:s.categories,active:s.active,skills:relevantSkills(s),next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
+ return {revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){
@@ -210,4 +221,43 @@ export function recordStyleGuidance(s,g){
  if(!["academic-source","researcher-correction","institution"].includes(g.kind))throw Error("Style source kind required");
  if(g.guidance.length>500)throw Error("Store abstract guidance, not passages");
  const n=next(s,"style_guidance",{feature:g.feature});(n.style_guidance??=[]).push({feature:g.feature,guidance:g.guidance,source_id:g.source_id,locator:g.locator,kind:g.kind,access:g.access,version:s.active});return n;
+}
+export function setDialogueMode(s,dialogueMode){
+ if(!dialogueModes.has(dialogueMode))throw Error("Valid dialogue mode (quick|guided|expert) required");
+ const n=next(s,"dialogue_mode",{dialogue_mode:dialogueMode});n.dialogue_mode=dialogueMode;return n;
+}
+export function recordGoalCard(s,card){
+ if(!card||typeof card!=="object")throw Error("Goal card object required");
+ str(card.goal,"goal");
+ const status=card.status??"pending";
+ if(!["pending","approved","modified","delegated","cancelled"].includes(status))throw Error("Valid goal card status required");
+ const n=next(s,"goal_card",{status});
+ n.goal_card={
+  goal:card.goal,
+  scope:typeof card.scope==="string"?card.scope:"",
+  deliverables:Array.isArray(card.deliverables)?copy(card.deliverables):[],
+  available_data:Array.isArray(card.available_data)?copy(card.available_data):[],
+  constraints:Array.isArray(card.constraints)?copy(card.constraints):[],
+  missing_decisions:Array.isArray(card.missing_decisions)?copy(card.missing_decisions):[],
+  status,
+  scope_revision:n.scope_revision??0
+ };
+ return n;
+}
+export function chooseFontProfile(s,choice){
+ if(!choice||typeof choice!=="object"||!["institution","researcher","fallback"].includes(choice.basis))throw Error("Font profile basis (institution|researcher|fallback) required");
+ str(choice.profile_id,"profile_id");
+ if(choice.basis==="institution")str(choice.locator,"institution guideline locator");
+ if(choice.basis==="fallback"&&choice.disclosed!==true)throw Error("Fallback font choice must be disclosed");
+ const n=next(s,"font_profile",{profile_id:choice.profile_id,basis:choice.basis});
+ n.font_profile={profile_id:choice.profile_id,basis:choice.basis,overrides:choice.overrides?copy(choice.overrides):null,locator:choice.locator??null,disclosed:choice.disclosed===true};
+ return n;
+}
+export function recordUserTurn(s,turn){
+ if(!turn||typeof turn!=="object"||!["researcher","agent"].includes(turn.role)||!["question","answer","note","clarification"].includes(turn.kind))throw Error("Valid turn role and kind required");
+ str(turn.content,"turn content");
+ if(turn.stage&&!stages.has(turn.stage))throw Error("Invalid turn stage");
+ const n=next(s,"user_turn",{role:turn.role,kind:turn.kind});
+ (n.exchange_log??=[]).push({revision:n.revision,role:turn.role,kind:turn.kind,content:turn.content,stage:turn.stage??"intake",active_document:s.active});
+ return n;
 }

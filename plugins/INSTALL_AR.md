@@ -1,0 +1,78 @@
+# دليل التثبيت والاستدعاء المتكامل لمهارة SIRAG (المرحلة الرابعة)
+
+> **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-02`
+> **حالة الاختبار الفعلية:** المهارة الأساسية وخادم MCP المحلي (`scripts/sirag_mcp.mjs`) وحزم التوزيع مختبرة محليًا، بينما تشغيل المنصات الخارجية نفسها يبقى `NOT_RUN` إلى أن يختبره المستخدم داخل كل بيئة.
+
+---
+
+## 1. كيف يستدعي المستخدم مهارة SIRAG داخل المحادثة؟
+
+| المنصة / العميل | مسار التثبيت المحلي أو المخصص | طريقة الاستدعاء الصريحة داخل الدردشة | الاستدعاء التلقائي بالسياق |
+|---|---|---|---|
+| **Antigravity** | `.agents/skills/sirag/` أو `~/.gemini/config/skills/sirag/` | `/sirag` أو الإشارة إلى الملف `@standalone/SKILL.md` | يفعل تلقائيًا عند ذكر البحث الأكاديمي أو التدقيق اللغوي أو تنسيق DOCX |
+| **Claude Code** | `.claude/skills/sirag/` + `.claude-plugin/marketplace.json` | `/sirag` أو `/sirag:sirag` أو `/sirag-review` | يفعل تلقائيًا حسب `description` في `SKILL.md` |
+| **Claude.ai / Claude Desktop** | رفع `sirag-claude-ai-dev.zip` في Settings -> Capabilities -> Skills، وإضافة MCP في `claude_desktop_config.json` | تفعيل المهارة في المحادثة أو ذكر `SIRAG` / `تحليل المخطوطة` | يتعرف تلقائيًا إذا كانت المهارة مفعّلة |
+| **OpenAI Codex CLI / App** | `.agents/skills/sirag/` أو `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (ومستعرض `/skills` أو `/plugins`) | يفعل تلقائيًا عند تطابق الوصف مع الطلب |
+| **ChatGPT (Web / Custom GPT)** | رفع `sirag-chatgpt-dev.zip` (مهارة محمولة) أو اختياريًا `plugins/chatgpt/custom-gpt-instructions.md` | ذكر اسم المهارة `SIRAG` أو البدء بوضع الحوار `[Mode: Guided]` | غير مضمون تلقائيًا إلا داخل المحادثة التي أُرفقت فيها المهارة |
+| **Cursor** | `.cursor/skills/sirag/` + `.cursor-plugin/marketplace.json` + `plugins/cursor/mcp.json` | `/sirag` أو `@sirag` داخل Agent Chat | يفعل تلقائيًا عند العمل داخل المشروع |
+| **Gemini CLI** | `.gemini/skills/sirag/` أو `gemini extensions install <repo-path>` مع `plugins/gemini-cli/gemini-extension.json` | `@sirag` أو تفعيل الامتداد + استدعاء أدوات MCP | يفعل عبر `activate_skill` تلقائيًا في المجلد |
+| **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` أو `#file:standalone/SKILL.md` أو `@workspace` | يتعرف تلقائيًا على `.github/skills/sirag/SKILL.md` |
+| **OpenCode** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `/sirag` أو `skill("sirag")` + خادم MCP المحلي | يحمّل تلقائيًا من `.opencode/skills/` أو `.agents/skills/` |
+| **Portable / أي وكيل متوافق مع Agent Skills** | مجلد `sirag/` يحتوي على `SKILL.md` و`NOTICE.md` | ذكر `@sirag/SKILL.md` أو لصق الموجه من `index.html` | حسب دعم العميل لمعيار Agent Skills |
+
+---
+
+## 2. أوامر التثبيت السريع من سطر الأوامر
+
+نفّذ من جذر المستودع `SIRAG`:
+
+```powershell
+# التثبيت في مساحة العمل (.agents/skills/sirag)
+python scripts/install_local_skill.py --target workspace --force
+
+# التحقق من تطابق التثبيت
+python scripts/install_local_skill.py --target workspace --check
+
+# تثبيت مباشر لمنصات أخرى:
+python scripts/install_local_skill.py --target claude-code --force
+python scripts/install_local_skill.py --target cursor --force
+python scripts/install_local_skill.py --target gemini-cli --force
+python scripts/install_local_skill.py --target github-copilot --force
+python scripts/install_local_skill.py --target opencode --force
+python scripts/install_local_skill.py --target opencode-global --force
+python scripts/install_local_skill.py --target antigravity-global --force
+```
+
+---
+
+## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)
+
+يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) بدون تبعيات خارجية، ويوفر **10 أدوات**:
+1. `sirag_discover_geodata` — البحث ثنائي اللغة في سجل مصادر البيانات المكانية والبيئية والطيران المصنف (`FREE_OPEN` / `FREEMIUM_CONDITIONAL` / `PAID_RESTRICTED`).
+2. `sirag_discover_literature` — البحث الببليوجرافي المفتوح عبر Crossref وOpenAlex وDOAJ (يفشل مغلقًا ما لم يُمرَّر `approve_network: true` و`query_contains_private_data: false`).
+3. `sirag_audit_source_report` — تدقيق تقارير المصادر للتفكيك الطبقي والتصنيف الثلاثي والقيود والتنبيهات البلاغية.
+4. `sirag_audit_academic_text` — تدقيق المخطوطة الأكاديمية (أقسام النوع العلمي، التوثيق، الحشو، وقواعد النحو والصرف والبلاغة).
+5. `sirag_plan_page_budget` — تخطيط ميزانية الكلمات والأقسام للأبحاث والتقارير ذات سقف الصفحات المحدد.
+6. `sirag_source_learning_plan` — بناء مصفوفة التعلّم من المصادر وفصل `FULL_TEXT/ABSTRACT` عن `METADATA_ONLY` واستبعاد `UNAVAILABLE`.
+7. `sirag_search_methods` — البحث في موسوعة البطاقات المنهجية الـ101 الجغرافية والإحصائية.
+8. `sirag_advisory_session` — إدارة حالة الحوار التفاعلي ثلاثي الأنماط (`start`, `summary`, `dialogue_mode`, `goal_card`, `answer`, `delegate`, `propose_question`, `mark_asked`, `answer_dialogue`, `font_profile`, `user_turn`, `viewpoint`, `decision`).
+9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (`audit` / `mark-red` / `red-comments` / `track` / `corrected-copy` / `corrected-paragraphs` مع اشتراط `write_approved: true` و`edits_approved: true` في أوضاع التعديل).
+10. `sirag_build_formatted_docx` — بناء ملف DOCX أكاديمي منسّق وفق بروفايل الخطوط المختار عبر `rigor_to_docx.py` (يتطلب `write_approved: true`).
+
+> ملاحظة: لاستخلاص بروفايل خطوط من ملف DOCX عينة أو دليل جامعة مكتوب، نفّذ الأداة المحلية `python scripts/extract_style_profile.py <file>` مباشرة.
+
+---
+
+## 4. أمثلة محادثات حقيقية متوقعة
+
+### مثال (أ): باحث لا يعرف موضوعًا محددًا (وضع الحوار الموجّه `[Mode: Guided]`)
+- **المستخدم:** `/sirag أنا باحث جغرافي أحتاج موضوعًا لرسالة ماجستير ولم أستقر على عنوان بعد.`
+- **SIRAG:** يعرض «بطاقة فهم الهدف» (Goal-First Understanding Card)، يقترح 3 مسارات بحثية قابلة للتنفيذ مع بيان الفجوات ومصادر البيانات المجانية، ثم يطرح سؤالًا واحدًا محوريًا في المرة الواحدة: التخصص الدقيق والنطاق المكاني المفضّل.
+
+### مثال (ب): تدقيق مخطوطة DOCX وتمييز الأخطاء باللون الأحمر دون تغيير النص الأصلي
+- **المستخدم:** `/sirag أفحص الملف manuscript.docx وميّز الأخطاء الإملائية والنحوية باللون الأحمر، واضبط الأسلوب مع الحفاظ على التوثيق.`
+- **SIRAG:** يشرح الفارق بين `CONFIRMED_ERROR` و`STYLE_SUGGESTION`، يطلب اختيار وضع المخرجات (`mark-red` أو `red-comments` أو `track` أو `corrected-copy` أو `corrected-paragraphs`)، ويحفظ النسخة الأصلية ببصمة SHA-256 قبل إنشاء النسخة المراجعة.
+
+### مثال (ج): تجميع مصادر الطيران المجانية والجزئية والمدفوعة في تقرير أكاديمي
+- **المستخدم:** `$sirag جهّز تقريرًا علميًا بمصادر تحميل بيانات المطارات والخطوط الجوية والمجالات الجوية مصنفة حسب المجانية والقيود.`
+- **SIRAG:** يطبّق `catalogCandidates` ويصنّف المصادر إلى `FREE_OPEN` و`FREEMIUM_CONDITIONAL` و`PAID_RESTRICTED` مع وسم التراخيص والتحديث غير المفحوص `UNVERIFIED` وعدم اختراع روابط، ويخرج التقرير بهيكل أكاديمي منضبط.

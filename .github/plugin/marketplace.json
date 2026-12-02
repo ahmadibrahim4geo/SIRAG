@@ -1,0 +1,15 @@
+{
+  "name": "sirag-copilot-plugins",
+  "owner": {
+    "name": "Ahmad Ibrahim",
+    "url": "https://github.com/ahmadibrahim4geo"
+  },
+  "plugins": [
+    {
+      "name": "sirag",
+      "source": "./plugins/github-copilot",
+      "description": "SIRAG bilingual scientific research, manuscript redlining, and geospatial workflows for GitHub Copilot CLI and VS Code Agent Customizations.",
+      "version": "0.4.0-dev"
+    }
+  ]
+}

@@ -26,6 +26,24 @@ class InstallLocalSkillTests(unittest.TestCase):
                 self.assertEqual(forced["status"], "INSTALLED_OR_UPDATED")
                 self.assertEqual(ils.install("workspace", check_only=True)["status"], "IN_SYNC")
 
+    def test_new_targets_opencode_gemini_and_copilot_resolve_paths_and_install(self):
+        for name, expected_parts in [
+            ("gemini-cli", (".gemini", "skills", "sirag")),
+            ("github-copilot", (".github", "skills", "sirag")),
+            ("opencode", (".opencode", "skills", "sirag")),
+            ("opencode-global", (".config", "opencode", "skills", "sirag")),
+        ]:
+            resolved = ils.target_dir(name)
+            self.assertEqual(resolved.parts[-len(expected_parts):], expected_parts)
+
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / ".opencode" / "skills" / "sirag"
+            with mock.patch.object(ils, "target_dir", return_value=dest):
+                res = ils.install("opencode")
+                self.assertEqual(res["status"], "INSTALLED_OR_UPDATED")
+                self.assertTrue((dest / "SKILL.md").is_file())
+                self.assertTrue((dest / "NOTICE.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

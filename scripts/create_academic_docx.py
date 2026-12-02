@@ -175,8 +175,9 @@ def create_document(target,c):
         num=OxmlElement("w:num");num.set(qn("w:numId"),str(nid));elem(num,"abstractNumId",{"val":aid});n.append(num)
         return nid
     heading_num_id=heading_numbering() if numbering.get("headings") else None
+    doc_dir="ltr" if c.get("direction")=="ltr" or p["locale"].startswith("en") else "rtl"
     def caption(b,kind):
-        q=paragraph(labels[kind]+" (",size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        q=paragraph(labels[kind]+" (",dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
         bid=begin_bookmark(q,b["id"]) if "id" in b else None
         if chapter_captions:
             field(q,"STYLEREF 1 \\s");q.add_run("-")
@@ -184,7 +185,7 @@ def create_document(target,c):
         if bid is not None:end_bookmark(q,bid)
         r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
         q.paragraph_format.keep_with_next=kind=="table"
-        if kind!="table":paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        if kind!="table":paragraph(("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"],dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
     def apply_page_number(section,fmt,start,hide_first=False):
         section.footer.is_linked_to_previous=False
         section.different_first_page_header_footer=hide_first
@@ -193,8 +194,8 @@ def create_document(target,c):
             pg=OxmlElement("w:pgNumType")
             section._sectPr.insert_element_before(pg,"w:cols","w:formProt","w:vAlign","w:noEndnote","w:titlePg","w:textDirection","w:bidi","w:rtlGutter","w:docGrid")
         pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
-        q=section.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
-    q=d.add_paragraph(title,style="Title");para_style(q,"rtl",p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
+        q=section.footer.paragraphs[0];para_style(q,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
+    q=d.add_paragraph(title,style="Title");para_style(q,doc_dir,p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
     if continuous is not None:
         if continuous["cover"]=="excluded":
             d.add_section(WD_SECTION_START.NEW_PAGE)
@@ -210,16 +211,17 @@ def create_document(target,c):
         apply_page_number(d.sections[-1],fmt,start)
     if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     for k in requested_lists:
-        label={"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات","equations":"قائمة المعادلات","appendices":"قائمة الملاحق"}[k]
-        paragraph(label,size=p["heading_pts"][0],align=WD_ALIGN_PARAGRAPH.CENTER)
-        q=paragraph("",align=WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+keys[list_types[k]]+'" \\h \\z')
+        label_map={"contents":"Table of Contents","tables":"List of Tables","figures":"List of Figures","maps":"List of Maps","photos":"List of Photos","charts":"List of Charts","plates":"List of Plates","equations":"List of Equations","appendices":"List of Appendices"} if doc_dir=="ltr" else {"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات","equations":"قائمة المعادلات","appendices":"قائمة الملاحق"}
+        label=label_map[k]
+        paragraph(label,dir=doc_dir,size=p["heading_pts"][0],align=WD_ALIGN_PARAGRAPH.CENTER)
+        q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.LEFT if doc_dir=="ltr" else WD_ALIGN_PARAGRAPH.RIGHT);field(q,'TOC \\o "1-9" \\h \\z \\u' if k=="contents" else 'TOC \\c "'+keys[list_types[k]]+'" \\h \\z')
     if page_sections is not None:numbered_section("decimal",page_sections["main_start"])
     elif requested_lists:d.add_page_break()
     if c.get("page_number_footer") is True and page_sections is None and continuous is None:
-        q=sec.footer.paragraphs[0];para_style(q,"rtl",p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
+        q=sec.footer.paragraphs[0];para_style(q,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     for item in expected:
         row=seen.get(item["id"],{"status":"MISSING","blocks":[]});level=item["level"]
-        q=d.add_heading(item["title"],level=level);para_style(q,"rtl",p["heading_pts"][level-1],heading=True)
+        q=d.add_heading(item["title"],level=level);para_style(q,doc_dir,p["heading_pts"][level-1],heading=True)
         if heading_num_id is not None:
             numpr=q._p.get_or_add_pPr().get_or_add_numPr()
             numpr.get_or_add_ilvl().val=level-1;numpr.get_or_add_numId().val=heading_num_id

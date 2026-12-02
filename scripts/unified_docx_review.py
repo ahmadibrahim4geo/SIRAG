@@ -1,0 +1,638 @@
+"""Unified Arabic/English academic manuscript audit and DOCX redline/comment/revision engine.
+
+Reuses docx_review, arabic_proofread, academic_docx, review_modes, cross_run_review,
+word_revisions, and advisory_paragraphs while adding cross-run #C00000 marking,
+word/comments.xml anchoring, shared rhetoric/syntax rules, overlap resolution,
+external AI contextual finding merging, and SHA-256 original-file protection.
+"""
+import argparse
+import copy
+import json
+import re
+import zipfile
+from pathlib import Path
+from lxml import etree
+
+from docx_review import NS, tag, safe_members, load_main, digest, parser
+from academic_docx import R_ORDER, setprop, props
+from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_ranges
+from cross_run_review import apply_spans
+from word_revisions import track as track_revisions, eligible as track_eligible
+import advisory_paragraphs as ap
+
+ROOT = Path(__file__).resolve().parents[1]
+RHETORIC_RULES_PATH = ROOT / "knowledge" / "terminology" / "arabic-rhetoric-syntax-rules.json"
+W_REL_COMMENTS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments"
+R_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
+
+CLASSIFICATIONS = ("CONFIRMED_ERROR", "LIKELY_ERROR", "STYLE_SUGGESTION", "SCIENTIFIC_REVIEW")
+CLASS_RANK = {"CONFIRMED_ERROR": 3, "LIKELY_ERROR": 2, "SCIENTIFIC_REVIEW": 2, "STYLE_SUGGESTION": 1}
+
+
+def load_shared_rhetoric_rules():
+    return json.loads(RHETORIC_RULES_PATH.read_text(encoding="utf-8"))
+
+
+def _fact_tokens(text):
+    return re.findall(r"https?://\S+|10\.\d{4,9}/\S+|[+\-−]?\d+(?:[.,٫٬]\d+)*(?:[%٪])?", text)
+
+
+def _merge_nonoverlapping(candidates):
+    ordered = sorted(
+        candidates,
+        key=lambda x: (
+            -CLASS_RANK.get(x["classification"], 0),
+            x["start"],
+            -(x["end"] - x["start"]),
+            x["rule_id"],
+        ),
+    )
+    chosen = []
+    deferred = []
+    for item in ordered:
+        s, e = item["start"], item["end"]
+        overlaps = [c for c in chosen if s < c["end"] and e > c["start"]]
+        if overlaps:
+            deferred.append({**item, "skipped_reason": f"overlaps:{overlaps[0]['rule_id']}"})
+        else:
+            chosen.append(item)
+    chosen.sort(key=lambda x: (x["start"], x["end"], x["rule_id"]))
+    return chosen, deferred
+
+
+def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=None, extra_findings=None):
+    if not isinstance(text, str):
+        raise ValueError("String text required")
+    cats = list(categories or ("spelling", "grammar", "punctuation", "style"))
+    supported_local = [c for c in cats if c in CATS]
+    protected = protect_ranges(text, [], protected_terms or [])
+    raw = []
+
+    if supported_local:
+        ortho = ortho_detect(text, supported_local, protected_terms=protected_terms or [])
+        for issue in ortho["issues"]:
+            conf = issue.get("confidence", "CONTEXT_REVIEW")
+            if issue["category"] in ("spelling", "punctuation") and conf == "HIGH_CANDIDATE":
+                classification, norm_conf = "CONFIRMED_ERROR", "high"
+            elif conf == "HIGH_CANDIDATE":
+                classification, norm_conf = "LIKELY_ERROR", "high"
+            else:
+                classification, norm_conf = "LIKELY_ERROR", "medium"
+            raw.append({
+                "start": issue["start"],
+                "end": issue["end"],
+                "original": issue["original"],
+                "suggestion": issue["suggestion"],
+                "category": issue["category"],
+                "classification": classification,
+                "confidence": norm_conf,
+                "rationale": issue["explanation"],
+                "detector": "arabic-orthography",
+                "rule_id": issue["rule_id"],
+            })
+
+    for rule in load_shared_rhetoric_rules():
+        cat = rule.get("category", "style")
+        if cat not in cats:
+            continue
+        flags = re.IGNORECASE if "i" in rule.get("flags", "") else 0
+        for m in re.finditer(rule["pattern"], text, flags):
+            s, e = m.start(), m.end()
+            if s >= e or any(s < b and e > a for a, b in protected):
+                continue
+            raw.append({
+                "start": s,
+                "end": e,
+                "original": text[s:e],
+                "suggestion": rule.get("replacement"),
+                "category": cat,
+                "classification": rule.get("classification", "STYLE_SUGGESTION"),
+                "confidence": rule.get("confidence", "context_required"),
+                "rationale": rule.get("suggestion", ""),
+                "detector": "rhetoric-shared",
+                "rule_id": rule["code"],
+            })
+
+    if "style" in cats:
+        for pattern, code, label, msg in (
+            (r"بالإضافة إلى ذلك|علاوة على ذلك", "AR_REPETITIVE_CONNECTOR", "ar", "تكرار متكرر لأدوات الربط؛ نوّع الصياغة بين الجمل"),
+            (r"\b(?:moreover|furthermore)\b", "EN_REPETITIVE_CONNECTOR", "en", "Repeated mechanical transition connector; vary scholarly transitions"),
+        ):
+            hits = [m for m in re.finditer(pattern, text, re.IGNORECASE) if not any(m.start() < b and m.end() > a for a, b in protected)]
+            if len(hits) >= 3:
+                for m in hits[2:]:
+                    raw.append({
+                        "start": m.start(),
+                        "end": m.end(),
+                        "original": text[m.start():m.end()],
+                        "suggestion": None,
+                        "category": "style",
+                        "classification": "STYLE_SUGGESTION",
+                        "confidence": "context_required",
+                        "rationale": msg,
+                        "detector": "rhetoric-shared",
+                        "rule_id": code,
+                    })
+
+    if "grammar" in cats:
+        for m in re.finditer(r"\b(the|and|of|in|to|for)\s+\1\b", text, re.IGNORECASE):
+            s, e = m.start(), m.end()
+            if not any(s < b and e > a for a, b in protected):
+                raw.append({
+                    "start": s,
+                    "end": e,
+                    "original": text[s:e],
+                    "suggestion": m.group(1),
+                    "category": "grammar",
+                    "classification": "LIKELY_ERROR",
+                    "confidence": "medium",
+                    "rationale": "Repeated consecutive English function word; verify typography/editing duplicate",
+                    "detector": "english-grammar",
+                    "rule_id": "EN_DUPLICATE_WORD",
+                })
+
+    for ext in (extra_findings or []):
+        loc = ext.get("location") or {}
+        if loc.get("paragraph_index") != p_index:
+            continue
+        s, e = loc.get("start"), loc.get("end")
+        if type(s) is not int or type(e) is not int or not 0 <= s < e <= len(text):
+            raise ValueError(f"Invalid external finding offset for paragraph {p_index}")
+        if ext.get("original") != text[s:e]:
+            raise ValueError(f"External finding mismatch at P{p_index:03d} [{s}:{e}]")
+        cls = ext.get("classification", "STYLE_SUGGESTION")
+        if cls not in CLASSIFICATIONS:
+            raise ValueError(f"Unsupported classification: {cls}")
+        raw.append({
+            "start": s,
+            "end": e,
+            "original": ext["original"],
+            "suggestion": ext.get("suggestion"),
+            "category": ext.get("category", "style"),
+            "classification": cls,
+            "confidence": ext.get("confidence", "context_required"),
+            "rationale": ext.get("rationale", "Contextual AI finding"),
+            "detector": ext.get("detector", "ai-contextual"),
+            "rule_id": ext.get("rule_id") or ext.get("finding_id") or "AI_CONTEXT",
+        })
+
+    active, deferred = _merge_nonoverlapping(raw)
+    findings = []
+    for k, item in enumerate(active, start=1):
+        findings.append({
+            "schema_version": "1.0",
+            "finding_id": f"P{p_index:03d}-F{k:03d}",
+            "location": {
+                "part": "document",
+                "paragraph_index": p_index,
+                "paragraph_id": f"P{p_index:03d}",
+                "start": item["start"],
+                "end": item["end"],
+            },
+            "original": item["original"],
+            "suggestion": item["suggestion"],
+            "category": item["category"],
+            "classification": item["classification"],
+            "confidence": item["confidence"],
+            "rationale": item["rationale"],
+            "detector": item["detector"],
+            "rule_id": item["rule_id"],
+            "decision": "pending",
+        })
+    return findings, deferred
+
+
+def _eligible_paragraphs(root):
+    paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+    eligible = {}
+    excluded = []
+    for i, p in enumerate(paragraphs):
+        if p.xpath(
+            "ancestor::w:sdt|ancestor::w:ins|ancestor::w:del|.//w:fldChar|.//w:instrText|"
+            ".//w:fldSimple|.//w:sdt|.//w:ins|.//w:del|.//w:hyperlink|.//w:drawing|"
+            ".//w:object|.//w:commentRangeStart|.//w:commentRangeEnd|.//w:commentReference|"
+            ".//w:bookmarkStart|.//w:bookmarkEnd|.//w:footnoteReference|.//w:endnoteReference|"
+            ".//*[local-name()='oMath' or local-name()='oMathPara']",
+            namespaces=NS,
+        ):
+            excluded.append({"paragraph_index": i, "reason": "protected_xml_construct"})
+            continue
+        runs = p.findall(tag("r"))
+        if any(len(r.findall(tag("t"))) != 1 or any(ch.tag not in (tag("rPr"), tag("t")) for ch in r) for r in runs) or any(ch.tag not in (tag("pPr"), tag("r")) for ch in p):
+            excluded.append({"paragraph_index": i, "reason": "complex_run_or_child"})
+            continue
+        eligible[i] = p
+    return paragraphs, eligible, excluded
+
+
+def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_indices=None, extra_findings=None):
+    s = Path(source).resolve(strict=True)
+    if s.suffix.lower() != ".docx":
+        raise ValueError("DOCX input required")
+    before = digest(s)
+    skip = set(skip_paragraph_indices or [])
+    findings = []
+    deferred_overlaps = []
+    with zipfile.ZipFile(s) as z:
+        safe_members(z)
+        root = load_main(z)
+        paragraphs, eligible, excluded = _eligible_paragraphs(root)
+        if any(type(i) is not int or not 0 <= i < len(paragraphs) for i in skip):
+            raise ValueError("Invalid skipped paragraph index")
+        for idx in sorted(skip):
+            if idx in eligible:
+                del eligible[idx]
+                excluded.append({"paragraph_index": idx, "reason": "explicitly_skipped"})
+        for p_idx in sorted(eligible):
+            p = eligible[p_idx]
+            text = "".join((r.find(tag("t")).text or "") for r in p.findall(tag("r")))
+            f_list, d_list = analyze_paragraph_text(
+                text,
+                p_index=p_idx,
+                categories=categories,
+                protected_terms=protected_terms,
+                extra_findings=extra_findings,
+            )
+            findings.extend(f_list)
+            for d in d_list:
+                deferred_overlaps.append({"paragraph_index": p_idx, **d})
+        unreviewed_parts = [n for n in z.namelist() if re.fullmatch(r"word/(?:header\d+|footer\d+|footnotes|endnotes|comments)\.xml", n)]
+
+    if digest(s) != before:
+        raise RuntimeError("Source file unexpectedly mutated during audit")
+
+    counts = {c: sum(1 for f in findings if f["classification"] == c) for c in CLASSIFICATIONS}
+    return {
+        "status": "PARTIAL",
+        "source_path": str(s),
+        "source_sha256": before,
+        "paragraphs_total": len(paragraphs),
+        "paragraphs_covered": len(eligible),
+        "paragraphs_excluded": excluded,
+        "unreviewed_parts": unreviewed_parts,
+        "classification_counts": counts,
+        "findings_count": len(findings),
+        "findings": findings,
+        "deferred_overlaps": deferred_overlaps,
+        "native_rendering": "NOT_RUN",
+        "limitations": (
+            "Unified rule, shared Arabic/English rhetoric/syntax screening, and optional contextual findings on main-body plain paragraphs "
+            "(including table cells). Protected fields, equations, footnotes, headers/footers, and quoted spans are preserved and reported explicitly."
+        ),
+    }
+
+
+def _clone_run_slice(run, value, mark_red=False):
+    r = copy.deepcopy(run)
+    t = r.find(tag("t"))
+    t.text = value
+    if value != value.strip():
+        t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    else:
+        t.attrib.pop("{http://www.w3.org/XML/1998/namespace}space", None)
+    if mark_red:
+        rp = props(r, "rPr")
+        c = setprop(rp, "color", {"val": "C00000"}, R_ORDER)
+        for k in list(c.attrib):
+            if k != tag("val"):
+                del c.attrib[k]
+    return r
+
+
+def _prepare_comments_part(z, namelist):
+    if any(re.search(r"word/comments(?:Extended|Extensible|Ids)|word/people", n, re.I) for n in namelist):
+        raise ValueError("Modern comment extensions present; preserve manually in native Word")
+    rels = etree.fromstring(z.read("word/_rels/document.xml.rels"), parser())
+    types = etree.fromstring(z.read("[Content_Types].xml"), parser())
+    rel_existing = [x for x in rels if x.get("Type") == W_REL_COMMENTS]
+    extra_parts = {}
+    if rel_existing:
+        if len(rel_existing) != 1 or rel_existing[0].get("Target") != "comments.xml" or rel_existing[0].get("TargetMode") == "External" or "word/comments.xml" not in namelist:
+            raise ValueError("Unsupported existing comments relationship")
+        comments = etree.fromstring(z.read("word/comments.xml"), parser())
+    else:
+        if "word/comments.xml" in namelist or any(x.get("PartName") == "/word/comments.xml" for x in types):
+            raise ValueError("Orphan comments part in DOCX")
+        comments = etree.Element(tag("comments"), nsmap=NS)
+        existing_ids = {x.get("Id") for x in rels}
+        n = 1
+        while f"rId{n}" in existing_ids:
+            n += 1
+        etree.SubElement(rels, f"{{{R_NS}}}Relationship", Id=f"rId{n}", Type=W_REL_COMMENTS, Target="comments.xml")
+        etree.SubElement(types, f"{{{CT_NS}}}Override", PartName="/word/comments.xml", ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml")
+        extra_parts["word/_rels/document.xml.rels"] = etree.tostring(rels, encoding="UTF-8", xml_declaration=True, standalone=True)
+        extra_parts["[Content_Types].xml"] = etree.tostring(types, encoding="UTF-8", xml_declaration=True, standalone=True)
+    cid = max([int(x) for x in comments.xpath("//@w:id", namespaces=NS) if x.isdigit()], default=-1) + 1
+    return comments, cid, extra_parts
+
+
+def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
+    orig_text = "".join((r.find(tag("t")).text or "") for r in p.findall(tag("r")))
+    limit = len(orig_text)
+    applied_ids = []
+    for f in sorted(spans, key=lambda x: x["location"]["start"], reverse=True):
+        s, e = f["location"]["start"], f["location"]["end"]
+        if e > limit or orig_text[s:e] != f["original"]:
+            raise ValueError(f"Stale or overlapping target span in finding {f['finding_id']}")
+        limit = s
+        runs = p.findall(tag("r"))
+        pos = 0
+        overlapping = []
+        for rr in runs:
+            t_el = rr.find(tag("t"))
+            if t_el is None:
+                continue
+            v = t_el.text or ""
+            end = pos + len(v)
+            if pos < e and end > s:
+                overlapping.append((rr, v, pos, end))
+            pos = end
+        if not overlapping:
+            raise ValueError(f"Unable to map runs for finding {f['finding_id']}")
+        insert_at = p.index(overlapping[0][0])
+        for rr, _, _, _ in overlapping:
+            p.remove(rr)
+
+        fragments = []
+        first_target_idx = None
+        last_target_idx = None
+        for rr, v, lo, hi in overlapping:
+            seg_start = max(lo, s) - lo
+            seg_end = min(hi, e) - lo
+            if seg_start > 0:
+                fragments.append(_clone_run_slice(rr, v[:seg_start], mark_red=False))
+            first_target_idx = len(fragments) if first_target_idx is None else first_target_idx
+            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=True))
+            last_target_idx = len(fragments) - 1
+            if seg_end < len(v):
+                fragments.append(_clone_run_slice(rr, v[seg_end:], mark_red=False))
+
+        nodes_to_insert = []
+        cid_used = None
+        if comments_el is not None:
+            cid_used = next_cid
+            next_cid += 1
+            k_attr = {tag("id"): str(cid_used)}
+            for idx_frag, frag in enumerate(fragments):
+                if idx_frag == first_target_idx:
+                    nodes_to_insert.append(etree.Element(tag("commentRangeStart"), k_attr))
+                nodes_to_insert.append(frag)
+                if idx_frag == last_target_idx:
+                    nodes_to_insert.append(etree.Element(tag("commentRangeEnd"), k_attr))
+                    ref_r = etree.Element(tag("r"))
+                    etree.SubElement(ref_r, tag("commentReference"), k_attr)
+                    nodes_to_insert.append(ref_r)
+            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): "SIRAG", tag("initials"): "S"})
+            cp = etree.SubElement(c_el, tag("p"))
+            cr = etree.SubElement(cp, tag("r"))
+            ct = etree.SubElement(cr, tag("t"))
+            sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") else ""
+            ct.text = f"[{f['classification']} | {f['category']}] {f['rationale']}{sug}"
+        else:
+            nodes_to_insert = fragments
+
+        for offset, node in enumerate(nodes_to_insert):
+            p.insert(insert_at + offset, node)
+        applied_ids.append(f["finding_id"])
+
+    after_text = "".join((r.find(tag("t")).text or "") for r in p.findall(tag("r")) if r.find(tag("t")) is not None)
+    if after_text != orig_text:
+        raise RuntimeError("mark-red / red-comments unexpectedly modified original wording")
+    return list(reversed(applied_ids)), next_cid
+
+
+def run_unified_review(
+    source,
+    mode="audit",
+    target=None,
+    categories=None,
+    finding_ids=None,
+    include_style=False,
+    approved=False,
+    protected_terms=None,
+    skip_paragraph_indices=None,
+    extra_findings=None,
+):
+    if mode not in ("audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"):
+        raise ValueError(f"Unsupported review mode: {mode}")
+    audit = audit_docx(
+        source,
+        categories=categories,
+        protected_terms=protected_terms,
+        skip_paragraph_indices=skip_paragraph_indices,
+        extra_findings=extra_findings,
+    )
+    if mode == "audit":
+        return {"mode": "audit", **audit}
+
+    if target is None:
+        raise ValueError("Target output path required for non-audit output mode")
+    s = Path(source).resolve(strict=True)
+    t = Path(target)
+    if t.exists() or t.is_symlink() or t.resolve() == s:
+        raise ValueError("New non-existing output path required; never overwrite original")
+
+    selected_set = set(finding_ids) if finding_ids is not None else None
+    eligible_findings = []
+    for f in audit["findings"]:
+        if selected_set is not None:
+            if f["finding_id"] in selected_set:
+                eligible_findings.append(f)
+        else:
+            if f["classification"] in ("CONFIRMED_ERROR", "LIKELY_ERROR") or (include_style and f["classification"] == "STYLE_SUGGESTION"):
+                eligible_findings.append(f)
+
+    if mode in ("mark-red", "red-comments"):
+        if t.suffix.lower() != ".docx":
+            raise ValueError("DOCX output path required")
+        with zipfile.ZipFile(s) as z:
+            safe_members(z)
+            root = load_main(z)
+            paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+            comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist()) if mode == "red-comments" else (None, 0, {})
+            by_para = {}
+            for f in eligible_findings:
+                by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
+            marked_ids = []
+            for p_idx in sorted(by_para):
+                ids_done, next_cid = _mark_paragraph_red_spans(paragraphs[p_idx], by_para[p_idx], comments_el, next_cid)
+                marked_ids.extend(ids_done)
+            doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
+            changed = {"word/document.xml": doc_bytes, **extra_parts}
+            if comments_el is not None:
+                changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
+            with zipfile.ZipFile(t, "x", compression=zipfile.ZIP_DEFLATED) as out:
+                for item in z.infolist():
+                    if item.filename not in changed:
+                        out.writestr(item, z.read(item.filename))
+                for fname, payload in changed.items():
+                    out.writestr(fname, payload)
+        with zipfile.ZipFile(t) as check_z:
+            if check_z.testzip() is not None:
+                raise RuntimeError("Invalid output DOCX package")
+        return {
+            "status": "PARTIAL",
+            "mode": mode,
+            "source_sha256": audit["source_sha256"],
+            "output_path": str(t),
+            "output_sha256": digest(t),
+            "original_text_preserved": True,
+            "marked_count": len(marked_ids),
+            "marked_finding_ids": marked_ids,
+            "unreviewed_parts": audit["unreviewed_parts"],
+            "paragraphs_excluded": audit["paragraphs_excluded"],
+            "native_rendering": "NOT_RUN",
+            "limitations": "Original text unchanged; #C00000 marking applied cleanly on copy. Visual rendering in Microsoft Word/LibreOffice requires separate inspection.",
+        }
+
+    if mode == "corrected-copy":
+        if approved is not True or t.suffix.lower() != ".docx":
+            raise ValueError("Explicit approved=True and new DOCX target required for corrected-copy")
+        replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
+        if not replaceable:
+            raise ValueError("No eligible replacement edits found within requested selection")
+        first_cat = replaceable[0]["category"]
+        if any(f["category"] != first_cat for f in replaceable):
+            raise ValueError("corrected-copy applies one category per pass for audit isolation")
+        edits_payload = [{
+            "id": f["finding_id"],
+            "paragraph_index": f["location"]["paragraph_index"],
+            "start": f["location"]["start"],
+            "end": f["location"]["end"],
+            "original": f["original"],
+            "replacement": f["suggestion"],
+            "rationale": f["rationale"],
+            "meaning_reviewed": True,
+        } for f in replaceable]
+        res = apply_spans(str(s), str(t), {
+            "approved": True,
+            "source_sha256": audit["source_sha256"],
+            "category": first_cat,
+            "mode": "clean",
+            "edits": edits_payload,
+        })
+        return {"mode": "corrected-copy", "applied_count": len(edits_payload), **res}
+
+    if mode == "track":
+        if approved is not True or t.suffix.lower() != ".docx":
+            raise ValueError("Explicit approved=True and new DOCX target required for track mode")
+        replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
+        if not replaceable:
+            raise ValueError("No single-category replacement findings for Track Changes")
+        first_cat = replaceable[0]["category"]
+        same_cat = [f for f in replaceable if f["category"] == first_cat]
+        with zipfile.ZipFile(s) as z:
+            safe_members(z)
+            root = load_main(z)
+            runs = track_eligible(root)
+            body_ps = root.xpath(".//w:body//w:p", namespaces=NS)
+            run_id_lookup = {id(r): idx for idx, r in enumerate(runs)}
+        edits = []
+        skipped_cross_run = []
+        used_run_indices = set()
+        for f in same_cat:
+            p = body_ps[f["location"]["paragraph_index"]]
+            p_runs = p.findall(tag("r"))
+            s_off, e_off = f["location"]["start"], f["location"]["end"]
+            pos = 0
+            hit = None
+            for rr in p_runs:
+                v = rr.find(tag("t")).text or ""
+                end = pos + len(v)
+                if pos <= s_off and e_off <= end:
+                    hit = (rr, v, pos)
+                    break
+                pos = end
+            if hit is None or id(hit[0]) not in run_id_lookup:
+                skipped_cross_run.append(f["finding_id"])
+                continue
+            r_idx = run_id_lookup[id(hit[0])]
+            if r_idx in used_run_indices:
+                skipped_cross_run.append(f["finding_id"])
+                continue
+            used_run_indices.add(r_idx)
+            rr, full_v, lo = hit
+            new_full = full_v[:s_off - lo] + f["suggestion"] + full_v[e_off - lo:]
+            edits.append({"index": r_idx, "original": full_v, "replacement": new_full, "category": first_cat})
+        if not edits:
+            raise ValueError("No eligible single-run edits available for Track Changes")
+        res = track_revisions(str(s), str(t), edits, first_cat)
+        return {"mode": "track", "skipped_cross_run_or_multi": skipped_cross_run, **res}
+
+    # corrected-paragraphs mode
+    if approved is not True or t.suffix.lower() not in (".docx", ".html", ".json"):
+        raise ValueError("Explicit approved=True and .docx/.html/.json target required for corrected-paragraphs")
+    with zipfile.ZipFile(s) as z:
+        body_ps = load_main(z).xpath(".//w:body//w:p", namespaces=NS)
+    by_p = {}
+    for f in eligible_findings:
+        if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]:
+            by_p.setdefault(f["location"]["paragraph_index"], []).append(f)
+    rows = []
+    for order_i, p_idx in enumerate(sorted(by_p)):
+        orig = "".join(body_ps[p_idx].xpath("./w:r/w:t/text()", namespaces=NS))
+        rep = orig
+        for f in sorted(by_p[p_idx], key=lambda x: x["location"]["start"], reverse=True):
+            a, b = f["location"]["start"], f["location"]["end"]
+            rep = rep[:a] + f["suggestion"] + rep[b:]
+        direction = "rtl" if re.search(r"[\u0600-\u06ff]", orig) else "ltr"
+        rows.append({"id": f"P{p_idx:03d}", "order": order_i, "category": "paragraph", "direction": direction, "original": orig, "replacement": rep})
+    prepared = ap.prepare(rows)
+    if t.suffix.lower() == ".docx":
+        ap.as_docx(prepared, t)
+    elif t.suffix.lower() == ".html":
+        with t.open("x", encoding="utf-8") as f_out:
+            f_out.write(ap.as_html(prepared))
+    else:
+        with t.open("x", encoding="utf-8") as f_out:
+            f_out.write(json.dumps(prepared, ensure_ascii=False, indent=2))
+    return {"status": "PARTIAL", "mode": "corrected-paragraphs", "source_sha256": audit["source_sha256"], "output_path": str(t), "paragraphs_written": len(prepared)}
+
+
+def evaluate_precision_recall(cases, categories=None):
+    """Evaluate labeled text fixtures cleanly without fabricating accuracy metrics."""
+    tp = fp = fn = 0
+    details = []
+    for case in cases:
+        text = case["text"]
+        expected = {(x["original"], x["classification"]) for x in case.get("expected", [])}
+        findings, _ = analyze_paragraph_text(text, p_index=0, categories=categories)
+        predicted = {(f["original"], f["classification"]) for f in findings}
+        case_tp = len(expected & predicted)
+        case_fp = len(predicted - expected)
+        case_fn = len(expected - predicted)
+        tp += case_tp
+        fp += case_fp
+        fn += case_fn
+        details.append({"id": case.get("id"), "tp": case_tp, "fp": sorted(predicted - expected), "fn": sorted(expected - predicted)})
+    precision = round(tp / (tp + fp), 4) if (tp + fp) else None
+    recall = round(tp / (tp + fn), 4) if (tp + fn) else None
+    return {"cases": len(cases), "tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "details": details}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source")
+    p.add_argument("--mode", default="audit", choices=("audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"))
+    p.add_argument("--target")
+    p.add_argument("--categories", nargs="+")
+    p.add_argument("--include-style", action="store_true")
+    p.add_argument("--approved", action="store_true")
+    p.add_argument("--findings")
+    a = p.parse_args()
+    extra = json.loads(Path(a.findings).read_text(encoding="utf-8")) if a.findings else None
+    out = run_unified_review(
+        a.source,
+        mode=a.mode,
+        target=a.target,
+        categories=a.categories,
+        include_style=a.include_style,
+        approved=a.approved,
+        extra_findings=extra,
+    )
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

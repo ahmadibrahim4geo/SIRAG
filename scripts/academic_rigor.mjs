@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const validUrl=u=>{if(typeof u!=="string")return false;try{const p=new URL(u.trim());return p.protocol==="https:"||p.protocol==="http:"}catch{return false}};
 
@@ -13,18 +15,17 @@ const FLUFF_PATTERNS=[
  /\bdelve into\b/i
 ];
 
-const RHETORIC_AND_SYNTAX_ALERTS=[
- {code:"AR_CALQUE_IN_LIGHT_OF_FACT",pattern:/في ضوء حقيقة أن/g,suggestion:"استبدل بـ «نظرًا إلى أن» أو «إذ إن»"},
- {code:"AR_CALQUE_PLAYS_ROLE",pattern:/(?:يلعب|تلعب)\s+دورًا\s+(?:مهمًا|محوريًا|حيويًا|بارزًا)/g,suggestion:"استبدل بفعل علمي مباشر مثل «يُسهم في» أو «يضبط» أو «يفسّر»"},
- {code:"AR_CALQUE_BY_PASSIVE",pattern:/من\s+قِ?بل\s+(?:الباحثين|الدراسة|المؤلفين)/g,suggestion:"يفضّل بناء الفعل للمعلوم في الفصحى العلمية («درس الباحثون»)"},
- {code:"AR_PREPOSITION_TARAAWAH",pattern:/تراوح(?:ت)?(?:\s+\S+){0,3}\s+بين\s+\S+(?:\s+\S+){0,4}\s+إلى\s+/g,suggestion:"الأفصح: «تراوح بين ... و...» لا «إلى»"},
- {code:"AR_PREPOSITION_ATHTHAR_ALA",pattern:/(?:أثر|تأثر|أثرت|يؤثر|تؤثر)\s+على\s+/g,suggestion:"الأفصح في التعدية العلمية: «أثّر في»"},
- {code:"AR_VERB_SAAHAMA",pattern:/(?:ساهم|ساهمت|يساهم|تساهم)\s+في\s+/g,suggestion:"الأدق للمعنى المقصود: «أسهم في»"},
- {code:"EN_AI_CLICHE_PIVOTAL",pattern:/\bplays?\s+a\s+pivotal\s+role\b/gi,suggestion:"Replace cliché with direct causal or functional phrasing"},
- {code:"EN_AI_CLICHE_TAPESTRY",pattern:/\btapestry\s+of\b/gi,suggestion:"Replace metaphorical AI cliché with precise analytical phrasing"},
- {code:"EN_FILLER_WORTH_NOTING",pattern:/\bit\s+is\s+worth\s+noting\s+that\b/gi,suggestion:"State the empirical observation directly"},
- {code:"EN_FILLER_NEEDLESS",pattern:/\bneedless\s+to\s+say\b/gi,suggestion:"Remove filler phrase"}
-];
+const SHARED_RHETORIC_RULES=JSON.parse(
+ readFileSync(new URL("../knowledge/terminology/arabic-rhetoric-syntax-rules.json",import.meta.url),"utf8")
+);
+const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
+ code:r.code,
+ category:r.category||"style",
+ classification:r.classification||"STYLE_SUGGESTION",
+ confidence:r.confidence||"context_required",
+ pattern:new RegExp(r.pattern,"g"+(r.flags||"").replace(/g/g,"")),
+ suggestion:r.suggestion
+}));
 
 export function detectConversationalFluff(text){
  if(typeof text!=="string"||!text.trim())return [];
@@ -41,12 +42,12 @@ export function detectRhetoricAndSyntaxAlerts(text){
  const alerts=[];
  for(const rule of RHETORIC_AND_SYNTAX_ALERTS){
   const m=text.match(rule.pattern);
-  if(m&&m.length)alerts.push({code:rule.code,matches:m.slice(0,5),count:m.length,suggestion:rule.suggestion});
+  if(m&&m.length)alerts.push({code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:m.slice(0,5),count:m.length,suggestion:rule.suggestion});
  }
  const addCount=(text.match(/بالإضافة إلى ذلك|علاوة على ذلك/g)||[]).length;
- if(addCount>=3)alerts.push({code:"AR_REPETITIVE_CONNECTOR",matches:["بالإضافة/علاوة على ذلك"],count:addCount,suggestion:"نوّع أدوات الربط المنطقية بين الجمل والفقرات"});
+ if(addCount>=3)alerts.push({code:"AR_REPETITIVE_CONNECTOR",category:"style",classification:"STYLE_SUGGESTION",confidence:"context_required",matches:["بالإضافة/علاوة على ذلك"],count:addCount,suggestion:"نوّع أدوات الربط المنطقية بين الجمل والفقرات"});
  const moreoverCount=(text.match(/\b(?:moreover|furthermore)\b/gi)||[]).length;
- if(moreoverCount>=3)alerts.push({code:"EN_REPETITIVE_CONNECTOR",matches:["moreover/furthermore"],count:moreoverCount,suggestion:"Vary logical transitions rather than repeating mechanical connectors"});
+ if(moreoverCount>=3)alerts.push({code:"EN_REPETITIVE_CONNECTOR",category:"style",classification:"STYLE_SUGGESTION",confidence:"context_required",matches:["moreover/furthermore"],count:moreoverCount,suggestion:"Vary logical transitions rather than repeating mechanical connectors"});
  return alerts;
 }
 

@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
-import {startSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,sessionSummary} from "../core/role-router/advisory-session.mjs";
+import {startSession,migrateSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
 
 function privateDir(dir,create=false){
@@ -21,7 +21,7 @@ export function saveSession(dir,s,{create=false}={}){
 export function loadSession(dir,revision){
  const p=join(privateDir(dir),filename(revision));const st=lstatSync(p);
  if(st.isSymbolicLink()||!st.isFile()||st.size>20*1024*1024)throw Error("Invalid session snapshot");
- const s=JSON.parse(readFileSync(p,"utf8"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error("Invalid snapshot");return s;
+ const s=JSON.parse(readFileSync(p,"utf8"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error("Invalid snapshot");return migrateSession(s);
 }
 export function applyEvent(s,e){
  switch(e.type){
@@ -46,6 +46,10 @@ export function applyEvent(s,e){
  case "viewpoint":return recordViewpoint(s,e.viewpoint);
  case "pagination_choice":return choosePagination(s,e.choice);
  case "style_guidance":return recordStyleGuidance(s,e.guidance);
+ case "dialogue_mode":return setDialogueMode(s,e.dialogue_mode);
+ case "goal_card":return recordGoalCard(s,e.goal_card);
+ case "font_profile":return chooseFontProfile(s,e.choice);
+ case "user_turn":return recordUserTurn(s,e.turn);
  default:throw Error("Unknown advisory event");
  }
 }

@@ -14,7 +14,13 @@
 
 SIRAG is a modular scientific research and geospatial analysis framework for researchers, students, GIS professionals and academic reviewers. It combines a portable agent skill, 60 specialized research workflows, evidence-aware scientific methods, optional executable utilities, and reproducibility-oriented project delivery.
 
-**Development snapshot: `0.2.0-dev`.** Not a production-certified scientific release. See the [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) and [acceptance matrix](reports/06_TEST_MATRIX_AND_EVIDENCE.md) for verified scope and outstanding work.
+**Development snapshot: `0.4.0-dev`.** Not a production-certified scientific release. See the [implementation tracker](docs/IMPLEMENTATION_TRACKER.md), [Phase 4 acceptance report](reports/PHASE_04_FINAL_ACCEPTANCE.md), and [acceptance matrix](reports/06_TEST_MATRIX_AND_EVIDENCE.md) for verified scope and outstanding work.
+
+## Quick Start & Chat Invocation (30 Seconds)
+
+- **Install locally:** `python scripts/install_local_skill.py --target workspace --force` (or `--target claude-code`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`). See [INSTALL_EN.md](plugins/INSTALL_EN.md) | [INSTALL_AR.md](plugins/INSTALL_AR.md).
+- **Explicit chat triggers:** `/sirag` (Antigravity, Claude Code, Cursor, Copilot, OpenCode) · `$sirag` (OpenAI Codex) · `@standalone/SKILL.md` / `#file:standalone/SKILL.md` · `SKILL.md` upload (Claude Web, ChatGPT).
+- **Dialogue modes:** Start in `[Mode: Guided]` (default for open/ambiguous requests: Goal-First card + 1-2 targeted questions per round), `[Mode: Quick]` (direct scoped edits), or `[Mode: Expert]` (deep architectural/methodological review).
 
 ## Research capabilities
 
@@ -43,7 +49,7 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 
 ## Distribution & Quick Local Install
 
-The repository contains 60 specialist workflows (`skills/`), 60 mode definitions (`SKILL.md`), and 29 top-level programmatic router modes (`core/role-router/router.mjs`). [Platform packages](plugins/packages/) provide portable skill archives for Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, and portable use. The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds, and [index.html](index.html) provides the repository's GitHub Pages interface and prompt/mode builder. Platform staging layouts are not certified native plugins; installation and invocation must be verified on each host.
+The repository contains 60 specialist workflows (`skills/`), 60 mode definitions (`SKILL.md`), and 29 top-level programmatic router modes (`core/role-router/router.mjs`). [Platform packages](plugins/packages/) provide **10 portable skill archives** for Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and portable Agent Skills hosts, alongside root marketplace manifests (`.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/`, `.github/plugin/`). The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds, and [index.html](index.html) provides the static GitHub Pages blueprint/discovery workbench. Platform staging layouts are not certified native plugins; external client runtime execution remains `NOT_RUN` until tested in each host.
 
 ```sh
 node scripts/run_node_tests.mjs
@@ -98,9 +104,13 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 
 ## Current Verified Snapshot
 
-- **Tests verified locally:** `215/215` Node tests (`node scripts/run_node_tests.mjs`) + `118` Python unit tests discovered (`101` pass locally, `17` skipped where optional native GIS/ML dependencies or local Arabic fonts are absent; CI job `native-fixtures` executes all without skips).
+- **Tests verified locally:** `216/216` Node tests (`node scripts/run_node_tests.mjs`) + `125` Python unit tests discovered (`108` pass locally, `17` skipped where optional native GIS/ML dependencies or local Arabic fonts are absent; CI job `native-fixtures` executes all without skips).
 - **Traceability & acceptance:** 777 mapped requirement lines (`PARTIAL`), 60 acceptance scenarios (`PARTIAL`), 101 method cards (`16` native fixture-tested, `32` numeric-tested, `53` partial compositions; `0` full independent scientific acceptances), 47 tiered candidate data sources + 185 external integration records (`184` reference-only, `1` optional local dictionary), and 6 expansion addenda.
-- **Open-science, research institute & cross-platform MCP/plugins (Phases 2–3):** Multi-provider literature discovery (`Crossref` + `OpenAlex` + `DOAJ`), live metadata benchmark ([phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json)), formal academic rigor, Arabic syntax/morphology/rhetoric screening, page-budget planning, and source-learning provenance (`scripts/academic_rigor.mjs`, [arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)), direct DOCX builder (`scripts/rigor_to_docx.py`, [phase3-institute-paper-fixture.json](examples/phase3-institute-paper-fixture.json)), zero-dependency stdio MCP server ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)), cross-platform adapters for Google Antigravity, Anthropic Claude Code/Desktop, OpenAI Codex/ChatGPT Actions (`OpenAPI 3.1`), Cursor, and Gemini CLI ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md)), and blank-template Prompt Blueprint Workbench ([index.html](index.html)). Final repository `LICENSE`, full-text E2E studies, and native ArcGIS/QGIS/Word client validation remain open.
+- **Phase 4 Interactive Intelligence, Unified DOCX Redline & Multi-Platform Ecosystem:**
+  - **Bidirectional Dialogue Engine (`Quick` / `Guided` / `Expert`):** Goal-First Understanding Card, mid-session Q&A, explicit delegation, and font/output negotiation (`knowledge/disciplinary-guides/interactive-research-dialogue-engine.md`, `core/role-router/advisory-session.mjs`, `scripts/advisory_session.mjs`).
+  - **Unified DOCX Redline & Rhetoric Engine:** Shared declarative Arabic rhetoric/syntax rules (`knowledge/terminology/arabic-rhetoric-syntax-rules.json`) + `scripts/unified_docx_review.py` separating `CONFIRMED_ERROR`, `LIKELY_ERROR`, `STYLE_SUGGESTION`, and `SCIENTIFIC_REVIEW` across `audit`, `mark-red` (`#C00000` cross-run without changing text), `red-comments` (`word/comments.xml`), `track` (`w:ins`/`w:del`), `corrected-copy`, and `corrected-paragraphs`, preserving original SHA-256.
+  - **Configurable Typography & Style Extractor:** 8 bilingual academic profiles (`templates/academic-documents/profiles.json`) + `--profile`, `font_overrides`, `font_availability_notice` in `scripts/rigor_to_docx.py`, LTR support in `create_academic_docx.py`, and `scripts/extract_style_profile.py` for university guides and sample DOCX files.
+  - **10-Tool Local MCP & 10 Platform Adapters:** Zero-dependency `scripts/sirag_mcp.mjs` (including `sirag_advisory_session`, `sirag_review_manuscript`, `sirag_build_formatted_docx`), root marketplaces + OpenCode, GitHub Copilot, Gemini CLI, Cursor, Claude Code/AI, Codex, ChatGPT, Antigravity, and Portable packages ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md), [PHASE_04_FINAL_ACCEPTANCE.md](reports/PHASE_04_FINAL_ACCEPTANCE.md)). Final repository `LICENSE`, external host client UI runtime execution (`NOT_RUN`), and live independent regional studies remain open.
 
 [General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json) · [Acceptance snapshot](scripts/acceptance_snapshot.mjs).
 

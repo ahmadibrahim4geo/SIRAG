@@ -1,57 +1,157 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
-test("sirag_mcp stdio server handles initialize, tools/list, and tool calls safely", async () => {
-  const child = spawn(process.execPath, ["scripts/sirag_mcp.mjs"], { stdio: ["pipe", "pipe", "pipe"] });
-  const responses = [];
-  let buf = "";
+test("sirag_mcp stdio server handles all 10 tools, dialogue state, DOCX actions, and security gates", async () => {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-e20-"));
+  try {
+    const child = spawn(process.execPath, ["scripts/sirag_mcp.mjs"], { stdio: ["pipe", "pipe", "pipe"] });
+    const responses = [];
+    let buf = "";
 
-  child.stdout.on("data", chunk => {
-    buf += chunk.toString("utf8");
-    const lines = buf.split("\n");
-    buf = lines.pop() ?? "";
-    for (const ln of lines) {
-      if (ln.trim()) responses.push(JSON.parse(ln));
+    child.stdout.on("data", chunk => {
+      buf += chunk.toString("utf8");
+      const lines = buf.split("\n");
+      buf = lines.pop() ?? "";
+      for (const ln of lines) {
+        if (ln.trim()) responses.push(JSON.parse(ln));
+      }
+    });
+
+    const send = obj => child.stdin.write(JSON.stringify(obj) + "\n");
+    const fixture = JSON.parse(readFileSync(new URL("../../examples/phase3-institute-paper-fixture.json", import.meta.url), "utf8"));
+    const docxOut = path.join(tmpDir, "mcp_generated.docx");
+    const redOut = path.join(tmpDir, "mcp_red.docx");
+
+    send({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } });
+    send({ jsonrpc: "2.0", method: "notifications/initialized" });
+    send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+    send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "sirag_discover_geodata", arguments: { query: "مناخ", access_tier: "FREE_OPEN", limit: 5 } } });
+    send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "sirag_plan_page_budget", arguments: { genre: "research-paper", max_pages: 6, language: "ar", visual_count: 1 } } });
+    send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "sirag_audit_academic_text", arguments: { doc: fixture } } });
+    send({ jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "sirag_discover_literature", arguments: { query: "Nile delta", approve_network: false } } });
+    send({ jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "sirag_search_methods", arguments: { query: "Kriging", limit: 3 } } });
+    send({
+      jsonrpc: "2.0",
+      id: 8,
+      method: "tools/call",
+      params: {
+        name: "sirag_advisory_session",
+        arguments: {
+          action: "start",
+          payload: {
+            id: "mcp-s1",
+            entry: "idea",
+            mode: "advise",
+            dialogue_mode: "guided",
+            categories: ["idea", "formatting"],
+            contract: { task_id: "t1", allowed_actions: ["read", "analyze", "draft"], forbidden_actions: [], network_policy: "DENY", data_policy: "LOCAL_ONLY" }
+          }
+        }
+      }
+    });
+    // E20 negative: path traversal rejected & unapproved write rejected
+    send({
+      jsonrpc: "2.0",
+      id: 9,
+      method: "tools/call",
+      params: {
+        name: "sirag_review_manuscript",
+        arguments: { source_path: "../outside_secret.docx", mode: "audit" }
+      }
+    });
+    send({
+      jsonrpc: "2.0",
+      id: 10,
+      method: "tools/call",
+      params: {
+        name: "sirag_build_formatted_docx",
+        arguments: { spec: fixture, profile_id: "egyptian-thesis-traditional", target_path: docxOut, write_approved: false, allow_temp: true }
+      }
+    });
+    // Raw text audit works without files
+    send({
+      jsonrpc: "2.0",
+      id: 11,
+      method: "tools/call",
+      params: {
+        name: "sirag_review_manuscript",
+        arguments: { text: "في ضوء حقيقة أن الطقس متقلب، تراوح المتوسط بين 10 إلى 20 درجة.", mode: "audit" }
+      }
+    });
+
+    // Authorized DOCX creation + redline audit over MCP when python-docx is available
+    const hasDocx = spawnSync(process.platform === "win32" ? "python" : "python3", ["-c", "import importlib.util,sys;sys.exit(0 if importlib.util.find_spec('docx') else 1)"]).status === 0;
+    if (hasDocx) {
+      send({
+        jsonrpc: "2.0",
+        id: 12,
+        method: "tools/call",
+        params: {
+          name: "sirag_build_formatted_docx",
+          arguments: { spec: fixture, profile_id: "egyptian-thesis-traditional", target_path: docxOut, write_approved: true, allow_temp: true }
+        }
+      });
+      send({
+        jsonrpc: "2.0",
+        id: 13,
+        method: "tools/call",
+        params: {
+          name: "sirag_review_manuscript",
+          arguments: { source_path: docxOut, mode: "mark-red", target_path: redOut, write_approved: true, allow_temp: true }
+        }
+      });
     }
-  });
 
-  const send = obj => child.stdin.write(JSON.stringify(obj) + "\n");
-  const fixture = JSON.parse(readFileSync(new URL("../../examples/phase3-institute-paper-fixture.json", import.meta.url), "utf8"));
+    child.stdin.end();
+    await new Promise((resolve, reject) => {
+      child.on("close", code => (code === 0 ? resolve() : reject(new Error("MCP exited with " + code))));
+      child.on("error", reject);
+    });
 
-  send({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } });
-  send({ jsonrpc: "2.0", method: "notifications/initialized" });
-  send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "sirag_discover_geodata", arguments: { query: "مناخ", access_tier: "FREE_OPEN", limit: 5 } } });
-  send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "sirag_plan_page_budget", arguments: { genre: "research-paper", max_pages: 6, language: "ar", visual_count: 1 } } });
-  send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "sirag_audit_academic_text", arguments: { doc: fixture } } });
-  send({ jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "sirag_discover_literature", arguments: { query: "Nile delta", approve_network: false } } });
-  send({ jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "sirag_search_methods", arguments: { query: "Kriging", limit: 3 } } });
-  child.stdin.end();
+    const byId = Object.fromEntries(responses.map(r => [r.id, r]));
+    assert.equal(byId[1].result.serverInfo.name, "sirag-mcp");
+    assert.equal(byId[2].result.tools.length, 10);
 
-  await new Promise((resolve, reject) => {
-    child.on("close", code => (code === 0 ? resolve() : reject(new Error("MCP exited with " + code))));
-    child.on("error", reject);
-  });
+    const geoOut = JSON.parse(byId[3].result.content[0].text);
+    assert.ok(geoOut.records.length >= 1);
+    assert.ok(geoOut.records.every(m => m.access_tier === "FREE_OPEN"));
 
-  const byId = Object.fromEntries(responses.map(r => [r.id, r]));
-  assert.equal(byId[1].result.serverInfo.name, "sirag-mcp");
-  assert.equal(byId[2].result.tools.length, 7);
+    const budgetOut = JSON.parse(byId[4].result.content[0].text);
+    assert.equal(budgetOut.status, "BUDGET_ALLOCATED");
 
-  const geoOut = JSON.parse(byId[3].result.content[0].text);
-  assert.ok(geoOut.records.length >= 1);
-  assert.ok(geoOut.records.every(m => m.access_tier === "FREE_OPEN"));
+    const auditOut = JSON.parse(byId[5].result.content[0].text);
+    assert.equal(auditOut.status, "PASS_STRUCTURAL_RIGOR");
 
-  const budgetOut = JSON.parse(byId[4].result.content[0].text);
-  assert.equal(budgetOut.status, "BUDGET_ALLOCATED");
+    const litBlocked = JSON.parse(byId[6].result.content[0].text);
+    assert.equal(litBlocked.status, "BLOCKED");
 
-  const auditOut = JSON.parse(byId[5].result.content[0].text);
-  assert.equal(auditOut.status, "PASS_STRUCTURAL_RIGOR");
+    const methodOut = JSON.parse(byId[7].result.content[0].text);
+    assert.ok(methodOut.matches.length >= 1);
 
-  const litBlocked = JSON.parse(byId[6].result.content[0].text);
-  assert.equal(litBlocked.status, "BLOCKED");
+    const advOut = JSON.parse(byId[8].result.content[0].text);
+    assert.equal(advOut.summary.dialogue_mode, "guided");
+    assert.ok(advOut.session_state.schema === 1);
 
-  const methodOut = JSON.parse(byId[7].result.content[0].text);
-  assert.ok(methodOut.matches.length >= 1);
+    assert.equal(byId[9].result.isError, true);
+    assert.equal(byId[10].result.isError, true);
+
+    const textAuditOut = JSON.parse(byId[11].result.content[0].text);
+    assert.equal(textAuditOut.status, "TEXT_AUDIT_ONLY");
+    assert.ok(textAuditOut.rhetoric_alerts.length >= 1);
+
+    if (hasDocx) {
+      const builtOut = JSON.parse(byId[12].result.content[0].text);
+      assert.equal(builtOut.status, "PARTIAL");
+      assert.equal(builtOut.font_availability_notice.requested_arabic_font, "Traditional Arabic");
+      const revOut = JSON.parse(byId[13].result.content[0].text);
+      assert.equal(revOut.mode, "mark-red");
+      assert.equal(revOut.original_text_preserved, true);
+    }
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
