@@ -51,8 +51,8 @@ export function detectRhetoricAndSyntaxAlerts(text){
  return alerts;
 }
 
-const VALID_TIERS=new Set(["FREE_OPEN","FREEMIUM_CONDITIONAL","PAID_RESTRICTED"]);
-const VALID_ROLES=new Set(["PRODUCER","CATALOG","REPOSITORY","PLATFORM"]);
+const VALID_TIERS=new Set(["FREE_OPEN","FREEMIUM_CONDITIONAL","PAID_RESTRICTED","FREE_NO_FEE","UNKNOWN"]);
+const VALID_ROLES=new Set(["PRODUCER","CATALOG","REPOSITORY","PLATFORM","API"]);
 const VALID_VERIFICATION=new Set(["VERIFIED_LIVE","DOCUMENTATION_REVIEWED","CATALOG_RECORD","UNVERIFIED_IN_SESSION"]);
 
 export function auditSourceReport(spec){
@@ -87,13 +87,15 @@ export function auditSourceReport(spec){
   if(!s||!nonempty(s.name))add("SOURCE_NAME",id,"Source name required");
   if(!validUrl(s?.url))add("INVALID_URL",id,"Valid http/https official URL required");
   else{
-   const normUrl=s.url.trim().toLowerCase();
+   const normalized=new URL(s.url);
+   normalized.hash="";
+   const normUrl=JSON.stringify([normalized.href,s.product??null]);
    if(seenUrls.has(normUrl))add("DUPLICATE_URL",id,"Duplicate source URL: "+s.url);
    seenUrls.add(normUrl);
   }
-  if(!VALID_TIERS.has(s?.tier))add("MISSING_ACCESS_TIER",id,"Explicit tier (FREE_OPEN, FREEMIUM_CONDITIONAL, PAID_RESTRICTED) required");
-  else tierCounts[s.tier]++;
-  if(!VALID_ROLES.has(s?.role))add("MISSING_ROLE",id,"Explicit role (PRODUCER, CATALOG, REPOSITORY, PLATFORM) required");
+  if(!VALID_TIERS.has(s?.tier))add("MISSING_ACCESS_TIER",id,"Explicit access tier or UNKNOWN required");
+  else tierCounts[s.tier]=(tierCounts[s.tier]??0)+1;
+  if(!VALID_ROLES.has(s?.role))add("MISSING_ROLE",id,"Explicit producer, catalog, repository, platform or API role required");
   if(!nonempty(s?.producer))add("MISSING_PRODUCER",id,"Producer or governing organization required");
   if(!nonempty(s?.subdomain))add("MISSING_SUBDOMAIN",id,"Mapped domain layer / subdomain required");
   if(!nonempty(s?.coverage))add("MISSING_COVERAGE",id,"Geographic and temporal coverage required");
@@ -107,7 +109,7 @@ export function auditSourceReport(spec){
    add("TIER_LICENSE_MISMATCH",id,"Source labeled FREE_OPEN contradicts restrictive/paid license text");
  }
 
- if(tierCounts.FREE_OPEN>0&&tierCounts.FREEMIUM_CONDITIONAL===0&&tierCounts.PAID_RESTRICTED===0&&spec.free_only_scope!==true)
+ if(tierCounts.FREE_OPEN>0&&tierCounts.FREEMIUM_CONDITIONAL===0&&tierCounts.PAID_RESTRICTED===0&&spec.free_only_scope!==true&&spec.comparison_limits_reviewed!==true)
   add("MISSING_TIER_COMPARISON","report","Include FREEMIUM_CONDITIONAL / PAID_RESTRICTED benchmarks or explicitly declare free_only_scope");
 
  const rhetoricAlerts=[
@@ -135,8 +137,18 @@ const GENRE_REQUIREMENTS={
  "thesis-chapter":["introduction","analysis","conclusion"],
  "research-proposal":["problem","objectives","methodology","feasibility","references"],
  "literature-review":["search_strategy","synthesis","gaps","references"],
- "scientific-review":["summary","major_issues","minor_issues","recommendation"]
+ "scientific-review":["summary","major_issues","minor_issues","recommendation"],
+ "book":["introduction","chapters","synthesis","references"],
+ "book-chapter":["introduction","analysis","conclusion"],
+ "masters-thesis":["introduction","methodology","analysis","discussion","references"],
+ "doctoral-dissertation":["introduction","methodology","analysis","discussion","references"],
+ "scientific-report":["objectives","methodology","results","limitations","references"],
+ "technical-report":["objectives","methodology","results","limitations","references"],
+ "conference-paper":["abstract","introduction","methodology","results","discussion","references"],
+ "case-study":["case_description","methodology","analysis","limitations","references"],
+ "systematic-review":["search_strategy","screening","appraisal","synthesis","limitations","references"]
 };
+export const ACADEMIC_GENRES=Object.keys(GENRE_REQUIREMENTS);
 
 export function auditAcademicText(doc){
  if(!doc||!Object.hasOwn(GENRE_REQUIREMENTS,doc.genre)||!nonempty(doc.title)||!Array.isArray(doc.sections))
@@ -166,7 +178,10 @@ export function auditAcademicText(doc){
  const cited=Array.isArray(doc.citations_in_text)?doc.citations_in_text.filter(nonempty).map(refKey):[];
  const citedSet=new Set(cited);
 
- for(const reqRole of GENRE_REQUIREMENTS[doc.genre]){
+ const approvedRoles=doc.approved_section_roles;
+ if(approvedRoles!==undefined&&(!Array.isArray(approvedRoles)||!approvedRoles.length||
+   approvedRoles.some(role=>!nonempty(role))||new Set(approvedRoles).size!==approvedRoles.length))throw Error("Explicit unique approved section roles required");
+ for(const reqRole of approvedRoles??GENRE_REQUIREMENTS[doc.genre]){
   if(reqRole==="references"&&refEntries.length>0)continue;
   if(!sectionRoles.has(reqRole))
    add("MISSING_GENRE_SECTION",reqRole,"Required structural section role missing for genre "+doc.genre);
@@ -201,9 +216,10 @@ const GENRE_PAGE_WEIGHTS={
  "literature-review":[["search_strategy",0.15],["synthesis",0.50],["gaps",0.20],["references",0.15]],
  "scientific-review":[["summary",0.15],["major_issues",0.45],["minor_issues",0.25],["recommendation",0.15]]
 };
+const GENRE_BUDGET_FALLBACKS={"book-chapter":"thesis-chapter", "conference-paper":"research-paper", "systematic-review":"literature-review"};
 
 export function planPageBudget(spec){
- if(!spec||!Object.hasOwn(GENRE_PAGE_WEIGHTS,spec.genre))
+ if(!spec||!Object.hasOwn(GENRE_REQUIREMENTS,spec.genre))
   throw Error("Valid academic genre required for page budget");
  const maxPages=spec.max_pages;
  if(typeof maxPages!=="number"||!Number.isFinite(maxPages)||maxPages<1||maxPages>500)
@@ -222,7 +238,9 @@ export function planPageBudget(spec){
   warnings.push("TIGHT_BUDGET: Tight page budget for "+spec.genre+"; preserve concise evidence and full citation ledger without padding or silent omissions");
 
  const totalTargetWords=Math.round(prosePages*wordsPerPage);
- const allocations=GENRE_PAGE_WEIGHTS[spec.genre].map(([role,weight])=>({
+ const weights=GENRE_PAGE_WEIGHTS[GENRE_BUDGET_FALLBACKS[spec.genre]??spec.genre]??
+   GENRE_REQUIREMENTS[spec.genre].map(role=>[role,1/GENRE_REQUIREMENTS[spec.genre].length]);
+ const allocations=weights.map(([role,weight])=>({
   role,
   share_percent:Math.round(weight*100),
   target_pages:Number((prosePages*weight).toFixed(2)),

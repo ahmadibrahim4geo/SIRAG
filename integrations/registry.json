@@ -323,10 +323,10 @@
     "license_evidence": "https://github.com/KalarisLabs/research-agent-skills/blob/28c7166961126d29363471e29d3bec9008997724/LICENSE",
     "license_scope": "Top-level evidence only; individual assets and dependencies not cleared",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Read README and license excerpt; individual skill dependencies and security not audited. Pinned README excerpt additionally inspected; per-skill files, dependencies, license scope and security still pending.",
+    "maintenance_notes": "Selected pinned skill excerpt inspected for search sensitivity, per-database query logs and screening. Dependencies, per-file rights, security and execution remain pending.",
     "readme_blob": "f2277a58665a59472992e6f840f371deb9a7140d",
-    "upstream_path": "README.md",
-    "intended_use": "Research lifecycle and verification workflows; compare duplication with K-Dense, no auto-install.",
+    "upstream_path": "skills/systematic-review-prisma/SKILL.md",
+    "intended_use": "Compare reference protocol with local systematic review flow and search-ledger tests.",
     "plan_locators": [
       {
         "section": "19",
@@ -485,9 +485,9 @@
     "license_evidence": "https://github.com/specailm5/arabic-academic-skill/blob/3794abdded86edd816f980fca24dce7be1e64ef5/LICENSE",
     "license_scope": "Top-level evidence only; individual assets and dependencies not cleared",
     "last_checked": "2026-11-30",
-    "maintenance_notes": "Repository metadata and license excerpt available; root SKILL.md returned 404, actual skill path not located. No integration. Pinned README excerpt additionally inspected; per-skill files, dependencies, license scope and security still pending.",
+    "maintenance_notes": "Selected pinned skill excerpt inspected for question design, genre and Arabic quality criteria. Dependencies, per-file rights, security and execution remain pending.",
     "readme_blob": "a7315951b3e842d3d3826f8824b73d9ad7ca3269",
-    "upstream_path": "README.md",
+    "upstream_path": "skills/arabic-academic-skill/SKILL.md",
     "intended_use": "Arabic research question, IMRaD, academic writing and quality review; use Arabic specialist with evidence and geographic context.",
     "plan_locators": [
       {

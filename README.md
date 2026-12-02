@@ -21,6 +21,17 @@ SIRAG is a modular scientific research and geospatial analysis framework for res
 - **Install locally:** `python scripts/install_local_skill.py --target workspace --force` (or `--target claude-code`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`). See [INSTALL_EN.md](plugins/INSTALL_EN.md) | [INSTALL_AR.md](plugins/INSTALL_AR.md).
 - **Explicit chat triggers:** `/sirag` (Antigravity, Claude Code, Cursor, Copilot, OpenCode) · `$sirag` (OpenAI Codex) · `@standalone/SKILL.md` / `#file:standalone/SKILL.md` · `SKILL.md` upload (Claude Web, ChatGPT).
 - **Dialogue modes:** Start in `[Mode: Guided]` (default for open/ambiguous requests: Goal-First card + 1-2 targeted questions per round), `[Mode: Quick]` (direct scoped edits), or `[Mode: Expert]` (deep architectural/methodological review).
+- **Working routes:** The full framework offers 17 MCP tools. The workbench prepares prompts in the browser. Run local document operations and evidence checks with the framework. [Research and manuscript production](docs/RESEARCH_PRODUCTION_ROUTES.md)
+
+### Start from what you have
+
+| Request | SIRAG workflow |
+|---|---|
+| “Continue this thesis chapter using my approved outline and reference folder.” | Capture the product, work mode and allowed sections. Use the authorized sources with file and passage locators, then validate the assembled document against its outline. |
+| “Review the grammar of these two paragraphs and show proposed edits.” | Scope Arabic review to those paragraphs and show exact spans, reasons and alternatives. Changes to claims require separate evidence and approval. |
+| “Find sources for free and paid elevation models in Egypt.” | Discover candidate products and review each provider’s coverage, price and usage rights. Choose a numbered source table or a full report ending in a linked site index. |
+
+The advisory session coordinates functional research roles and records evidence by role. It preserves the researcher’s decisions on structure and delivery. The framework can assemble a researcher-attributed document without a default skill stamp. [Arabic review](docs/ARABIC_LANGUAGE_REVIEW.md) · [Delivery and platform checks](docs/IMPLEMENTATION_TRACKER.md)
 
 ## Research capabilities
 
@@ -104,13 +115,13 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 
 ## Current Verified Snapshot
 
-- **Tests verified locally:** `216/216` Node tests (`node scripts/run_node_tests.mjs`) + `125` Python unit tests discovered (`108` pass locally, `17` skipped where optional native GIS/ML dependencies or local Arabic fonts are absent; CI job `native-fixtures` executes all without skips).
+- **Local test evidence:** 223 Node cases passed. The document environment ran 71 of 133 Python cases and skipped 62. The [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) records native and scientific coverage separately.
 - **Traceability & acceptance:** 777 mapped requirement lines (`PARTIAL`), 60 acceptance scenarios (`PARTIAL`), 101 method cards (`16` native fixture-tested, `32` numeric-tested, `53` partial compositions; `0` full independent scientific acceptances), 47 tiered candidate data sources + 185 external integration records (`184` reference-only, `1` optional local dictionary), and 6 expansion addenda.
 - **Phase 4 Interactive Intelligence, Unified DOCX Redline & Multi-Platform Ecosystem:**
   - **Bidirectional Dialogue Engine (`Quick` / `Guided` / `Expert`):** Goal-First Understanding Card, mid-session Q&A, explicit delegation, and font/output negotiation (`knowledge/disciplinary-guides/interactive-research-dialogue-engine.md`, `core/role-router/advisory-session.mjs`, `scripts/advisory_session.mjs`).
   - **Unified DOCX Redline & Rhetoric Engine:** Shared declarative Arabic rhetoric/syntax rules (`knowledge/terminology/arabic-rhetoric-syntax-rules.json`) + `scripts/unified_docx_review.py` separating `CONFIRMED_ERROR`, `LIKELY_ERROR`, `STYLE_SUGGESTION`, and `SCIENTIFIC_REVIEW` across `audit`, `mark-red` (`#C00000` cross-run without changing text), `red-comments` (`word/comments.xml`), `track` (`w:ins`/`w:del`), `corrected-copy`, and `corrected-paragraphs`, preserving original SHA-256.
   - **Configurable Typography & Style Extractor:** 8 bilingual academic profiles (`templates/academic-documents/profiles.json`) + `--profile`, `font_overrides`, `font_availability_notice` in `scripts/rigor_to_docx.py`, LTR support in `create_academic_docx.py`, and `scripts/extract_style_profile.py` for university guides and sample DOCX files.
-  - **10-Tool Local MCP & 10 Platform Adapters:** Zero-dependency `scripts/sirag_mcp.mjs` (including `sirag_advisory_session`, `sirag_review_manuscript`, `sirag_build_formatted_docx`), root marketplaces + OpenCode, GitHub Copilot, Gemini CLI, Cursor, Claude Code/AI, Codex, ChatGPT, Antigravity, and Portable packages ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md), [PHASE_04_FINAL_ACCEPTANCE.md](reports/PHASE_04_FINAL_ACCEPTANCE.md)). Open-source under [MIT License](LICENSE); external host client UI runtime execution (`NOT_RUN`) and live independent regional studies remain open.
+  - **Local MCP and 10 platform archives:** The Node server exposes `sirag_advisory_session`, `sirag_review_manuscript`, `sirag_build_formatted_docx` and the data-source products. Document operations require the documented Python dependencies. Native client and acceptance coverage is recorded in the [platform compatibility guide](docs/PLATFORM_COMPATIBILITY.md).
 
 [General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json) · [Acceptance snapshot](scripts/acceptance_snapshot.mjs).
 

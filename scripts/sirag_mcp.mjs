@@ -6,11 +6,23 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 import { catalogCandidates } from "./geodata_discovery.mjs";
+import { dataSourceProduct, discoverDataSourceProduct } from "./source_products.mjs";
 import { discoverLiteratureMulti } from "./literature_discovery.mjs";
-import { auditSourceReport, auditAcademicText, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
+import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
+import { academicEvidenceAudit } from "./academic_evidence.mjs";
+import { reviewFlow } from "./systematic_review_flow.mjs";
+import { exportReferences } from "./references.mjs";
+import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
 import {
   startSession,
+  setAcademicProduct,
+  proposeAcademicOutline,
+  decideAcademicOutline,
+  recordResearchRole,
+  markAsked,
+  setScope,
+  attachDocument,
   migrateSession,
   setDialogueMode,
   recordGoalCard,
@@ -39,7 +51,7 @@ function getMethodCards() {
   return cachedMethods;
 }
 
-function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false } = {}) {
+function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, directory = false } = {}) {
   if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
     throw Error("Valid non-empty relative or contained file path required");
   }
@@ -59,7 +71,7 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false } 
 
   if (mustExist) {
     const lst = lstatSync(abs);
-    if (lst.isSymbolicLink() || !lst.isFile()) throw Error("Symlink or non-regular file refused");
+    if (lst.isSymbolicLink() || !(directory ? lst.isDirectory() : lst.isFile())) throw Error("Expected a regular file or authorized directory without symlinks");
     const real = realpathSync(abs);
     if (!isAllowed(real)) throw Error("Path escapes authorized workspace boundary");
     return real;
@@ -73,20 +85,25 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false } 
   return path.join(parentReal, path.basename(abs));
 }
 
-function runPythonScript(scriptName, args) {
+const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style"];
+
+function runPythonScript(scriptName, args, input) {
   const scriptPath = path.join(REPO_ROOT, "scripts", scriptName);
-  const bins = process.platform === "win32" ? ["python", "python3"] : ["python3", "python"];
-  let lastErr = null;
-  for (const bin of bins) {
-    const res = spawnSync(bin, [scriptPath, ...args], {
+  const configured = process.env.SIRAG_PYTHON;
+  if (configured && !path.isAbsolute(configured)) throw Error("SIRAG_PYTHON must be an absolute executable path");
+  const bins = configured ? [[configured]] : process.platform === "win32" ? [["python"], ["py", "-3"], ["python3"]] : [["python3"], ["python"]];
+  const errors = [];
+  for (const [bin, ...launcherArgs] of bins) {
+    const res = spawnSync(bin, [...launcherArgs, "-B", "-X", "utf8", scriptPath, ...args], {
       cwd: REPO_ROOT,
       encoding: "utf8",
+      input,
       shell: false,
       timeout: 45000,
       maxBuffer: 10 * 1024 * 1024
     });
-    if (res.error && res.error.code === "ENOENT") {
-      lastErr = res.error;
+    if (res.error && ["ENOENT", "EACCES", "EPERM"].includes(res.error.code)) {
+      errors.push(res.error.code);
       continue;
     }
     if (res.error) throw res.error;
@@ -95,10 +112,25 @@ function runPythonScript(scriptName, args) {
     }
     return JSON.parse(res.stdout);
   }
-  throw Error(`Python runtime unavailable for ${scriptName}: ${lastErr?.message || "not found"}`);
+  throw Object.assign(Error(`Python unavailable for ${scriptName} (${errors.join(", ")}). Set SIRAG_PYTHON to the full path of an installed Python executable.`), { code: "SIRAG_PYTHON_UNAVAILABLE" });
 }
 
 export const MCP_TOOLS = [
+  {
+    name: "sirag_data_source_product",
+    description: "Assemble a numbered data-source table or an academic portal report ending in a linked index, from reviewed records. Does not fetch or download data.",
+    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["mode", "topic", "sources"] } }, required: ["spec"] }
+  },
+  {
+    name: "sirag_discover_data_sources",
+    description: "Find data-source candidates for multiple topics in a local registry and through explicitly authorized public catalog searches. Candidates need review before delivery.",
+    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["topics"] } }, required: ["spec"] }
+  },
+  {
+    name: "sirag_read_source_folder",
+    description: "Inventory an authorized workspace folder and optionally return bounded excerpts with exact local locators. Use only for a folder the researcher explicitly provided for inspection.",
+    inputSchema: { type: "object", properties: { folder: { type: "string" }, read_authorized: { type: "boolean" }, include_text: { type: "boolean" } }, required: ["folder", "read_authorized"] }
+  },
   {
     name: "sirag_discover_geodata",
     description: "Search SIRAG's bilingual candidate geodata & source registry across domains with optional access_tier filter.",
@@ -151,7 +183,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        genre: { type: "string", enum: ["source-report", "research-paper", "thesis-chapter", "research-proposal", "literature-review", "scientific-review"] },
+        genre: { type: "string", enum: ACADEMIC_GENRES },
         max_pages: { type: "number", minimum: 1, maximum: 500 },
         language: { type: "string", enum: ["ar", "en"] },
         visual_count: { type: "integer", minimum: 0 }
@@ -186,7 +218,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "decision"] },
+        action: { type: "string", enum: ["start", "summary", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "decision"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -206,7 +238,7 @@ export const MCP_TOOLS = [
         text: { type: "string" },
         mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"] },
         target_path: { type: "string" },
-        categories: { type: "array", items: { type: "string", enum: ["spelling", "grammar", "punctuation", "style"] } },
+        categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_CATEGORIES } },
         include_style: { type: "boolean" },
         write_approved: { type: "boolean" },
         edits_approved: { type: "boolean" },
@@ -228,7 +260,17 @@ export const MCP_TOOLS = [
       },
       required: ["spec", "target_path"]
     }
-  }
+  },
+  ...[
+    ["sirag_audit_academic_evidence", "Validate claim, paragraph, source and objective links in a supplied evidence ledger."],
+    ["sirag_review_flow", "Reconcile supplied systematic review searches, records, reports and studies."],
+    ["sirag_export_references", "Export supplied reference records as draft RIS, BibTeX and CSL JSON."],
+    ["sirag_verify_reference", "Verify a public DOI's metadata with Crossref when the supplied contract allows network access."]
+  ].map(([name, description]) => ({
+    name,
+    description,
+    inputSchema: { type: "object", properties: { spec: { type: "object" } }, required: ["spec"] }
+  }))
 ];
 
 function handleAdvisorySession(args) {
@@ -258,6 +300,27 @@ function handleAdvisorySession(args) {
   switch (action) {
     case "summary":
       return { summary: sessionSummary(state), session_state: state };
+    case "academic_product":
+      nextState = setAcademicProduct(state, payload);
+      break;
+    case "propose_outline":
+      nextState = proposeAcademicOutline(state, payload);
+      break;
+    case "decide_outline":
+      nextState = decideAcademicOutline(state, payload);
+      break;
+    case "record_role":
+      nextState = recordResearchRole(state, payload);
+      break;
+    case "scope":
+      nextState = setScope(state, payload);
+      break;
+    case "attach_document":
+      nextState = attachDocument(state, payload);
+      break;
+    case "mark_intake_asked":
+      nextState = markAsked(state, payload.keys);
+      break;
     case "dialogue_mode":
       nextState = setDialogueMode(state, payload.dialogue_mode);
       break;
@@ -303,18 +366,24 @@ function handleAdvisorySession(args) {
 
 function handleReviewManuscript(args) {
   const mode = args.mode || "audit";
+  const categories = args.categories ?? REVIEW_CATEGORIES;
+  if (!Array.isArray(categories) || !categories.length || categories.some(category => !REVIEW_CATEGORIES.includes(category)) || new Set(categories).size !== categories.length) {
+    throw Error("Supply unique supported review categories");
+  }
   if (typeof args.text === "string" && !args.source_path) {
     if (mode !== "audit") throw Error("Text-only input supports audit mode only; supply authorized DOCX for Word outputs");
-    const alerts = auditAcademicText({
-      genre: "source-report",
-      title: "Text Audit Fragment",
-      sections: [
-        { id: "text", role: "methodology", heading: "Text", body: args.text },
-        { id: "s", role: "sources", heading: "S", body: "Scope placeholder." },
-        { id: "l", role: "limitations", heading: "L", body: "Text fragment only." }
-      ]
-    });
-    return { status: "TEXT_AUDIT_ONLY", mode: "audit", rhetoric_alerts: alerts.rhetoric_alerts, word_count: alerts.word_count, note: "Raw text check completed without Python/DOCX binary manipulation." };
+    if (args.text.length > 1_000_000) throw Error("Text audit limit is 1,000,000 characters");
+    const result = {
+      status: "TEXT_AUDIT_ONLY", mode, categories,
+      rhetoric_alerts: detectRhetoricAndSyntaxAlerts(args.text).filter(alert => categories.includes(alert.category)),
+      word_count: args.text.trim() ? args.text.trim().split(/\s+/u).length : 0
+    };
+    try {
+      return { ...result, ...runPythonScript("unified_docx_review.py", ["-", "--categories", ...categories], args.text), coverage: "LOCAL_RULES_ONLY" };
+    } catch (err) {
+      if (err.code !== "SIRAG_PYTHON_UNAVAILABLE") throw err;
+      return { ...result, status: args.categories ? "PARTIAL" : result.status, findings: [], coverage: "RHETORIC_RULES_ONLY", reason: err.message };
+    }
   }
 
   if (!args.source_path) throw Error("source_path (.docx) or raw text required");
@@ -322,9 +391,7 @@ function handleReviewManuscript(args) {
   const srcPath = resolveContainedPath(args.source_path, { mustExist: true, allowTemp });
   const cliArgs = [srcPath, "--mode", mode];
 
-  if (args.categories?.length) {
-    cliArgs.push("--categories", ...args.categories);
-  }
+  cliArgs.push("--categories", ...categories);
   if (args.include_style === true) {
     cliArgs.push("--include-style");
   }
@@ -357,7 +424,18 @@ function handleBuildFormattedDocx(args) {
   const tempDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-docx-"));
   try {
     const specFile = path.join(tempDir, "spec.json");
-    writeFileSync(specFile, JSON.stringify(args.spec), "utf8");
+    const spec = { ...args.spec };
+    if (Array.isArray(spec.approved_assets)) {
+      spec.approved_assets = spec.approved_assets.map(asset => ({
+        ...asset, path: resolveContainedPath(asset.path, { mustExist: true, allowTemp })
+      }));
+    }
+    if (Array.isArray(spec.result_artifacts)) {
+      spec.result_artifacts = spec.result_artifacts.map(artifact => ({
+        ...artifact, path: resolveContainedPath(artifact.path, { mustExist: true, allowTemp })
+      }));
+    }
+    writeFileSync(specFile, JSON.stringify(spec), "utf8");
     const cliArgs = [specFile, tgtPath];
     if (args.profile_id) cliArgs.push("--profile", args.profile_id);
     return runPythonScript("rigor_to_docx.py", cliArgs);
@@ -368,6 +446,15 @@ function handleBuildFormattedDocx(args) {
 
 export async function callMcpTool(name, args = {}) {
   switch (name) {
+    case "sirag_data_source_product":
+      return dataSourceProduct(args.spec);
+    case "sirag_discover_data_sources":
+      return discoverDataSourceProduct(args.spec);
+    case "sirag_read_source_folder": {
+      if (args.read_authorized !== true) throw Error("Explicit researcher authorization to read the folder is required");
+      const folder = resolveContainedPath(args.folder, { mustExist: true, directory: true });
+      return runPythonScript("research_source_folder.py", args.include_text === true ? [folder, "--include-text"] : [folder]);
+    }
     case "sirag_discover_geodata":
       return catalogCandidates(args.query, args.limit ?? 20, { access_tier: args.access_tier });
     case "sirag_discover_literature": {
@@ -392,6 +479,14 @@ export async function callMcpTool(name, args = {}) {
       return planPageBudget(args);
     case "sirag_source_learning_plan":
       return buildSourceLearningMatrix(args.sources);
+    case "sirag_audit_academic_evidence":
+      return academicEvidenceAudit(args.spec);
+    case "sirag_review_flow":
+      return reviewFlow(args.spec);
+    case "sirag_export_references":
+      return exportReferences(args.spec.records, args.spec.options);
+    case "sirag_verify_reference":
+      return await fetchCrossref(args.spec.expected, args.spec.contract);
     case "sirag_search_methods":
       return searchMethods(getMethodCards(), args.query, { limit: args.limit ?? 12 });
     case "sirag_advisory_session":

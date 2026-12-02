@@ -383,7 +383,7 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
                     ref_r = etree.Element(tag("r"))
                     etree.SubElement(ref_r, tag("commentReference"), k_attr)
                     nodes_to_insert.append(ref_r)
-            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): "SIRAG", tag("initials"): "S"})
+            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): "Reviewer"})
             cp = etree.SubElement(c_el, tag("p"))
             cr = etree.SubElement(cp, tag("r"))
             ct = etree.SubElement(cr, tag("t"))
@@ -611,6 +611,48 @@ def evaluate_precision_recall(cases, categories=None):
     return {"cases": len(cases), "tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "details": details}
 
 
+def evaluate_review_spans(cases):
+    """Measure exact category and span matches on an explicitly annotated corpus."""
+    categories = ("spelling", "grammar", "punctuation", "style")
+    if not isinstance(cases, list) or not cases or len(cases) > 5000:
+        raise ValueError("Expected 1–5000 annotated cases")
+    totals = {category: {"tp": 0, "fp": 0, "fn": 0} for category in categories}
+    ids = set()
+    details = []
+    for case in cases:
+        ident, text, labels = case["id"], case["text"], case["labels"]
+        if not isinstance(ident, str) or not ident or ident in ids or not isinstance(text, str) or not isinstance(labels, list):
+            raise ValueError("Unique case ID, text and explicit labels required")
+        ids.add(ident)
+        expected = set()
+        for label in labels:
+            fragment, category = label["text"], label["category"]
+            occurrence = label.get("occurrence")
+            if not isinstance(fragment, str) or not fragment or category not in categories:
+                raise ValueError("A nonempty fragment and a supported category are required")
+            matches = list(re.finditer(re.escape(fragment), text))
+            if occurrence is None and len(matches) == 1:
+                occurrence = 1
+            if type(occurrence) is not int or not 1 <= occurrence <= len(matches):
+                raise ValueError("An unambiguous annotated occurrence is required in " + ident)
+            expected.add((*matches[occurrence - 1].span(), category))
+        findings, _ = analyze_paragraph_text(text, categories=categories)
+        detected = {(row["location"]["start"], row["location"]["end"], row["category"]) for row in findings}
+        parts = {"tp": expected & detected, "fp": detected - expected, "fn": expected - detected}
+        for key, spans in parts.items():
+            for _, _, category in spans:
+                totals[category][key] += 1
+        details.append({"id": ident, **{
+            key: [{"start": a, "end": b, "category": cat, "text": text[a:b]} for a, b, cat in sorted(spans)]
+            for key, spans in parts.items() if key != "tp"
+        }})
+    for counts in totals.values():
+        tp, fp, fn = counts["tp"], counts["fp"], counts["fn"]
+        counts["precision"] = round(tp / (tp + fp), 4) if tp + fp else None
+        counts["recall"] = round(tp / (tp + fn), 4) if tp + fn else None
+    return {"status": "BENCHMARK_FIXTURE_ONLY", "cases": len(cases), "by_category": totals, "details": details}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source")
@@ -620,7 +662,25 @@ def main():
     p.add_argument("--include-style", action="store_true")
     p.add_argument("--approved", action="store_true")
     p.add_argument("--findings")
+    p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     a = p.parse_args()
+    if a.benchmark:
+        source = Path(a.source)
+        if source.suffix.lower() != ".json" or source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings or a.mode != "audit":
+            p.error("Benchmark requires a bounded local JSON input and read-only mode")
+        corpus = json.loads(source.read_text(encoding="utf-8"))
+        print(json.dumps(evaluate_review_spans(corpus), ensure_ascii=False, indent=2))
+        return
+    if a.source == "-":
+        if a.mode != "audit" or a.target or a.findings:
+            p.error("Stdin supports read-only text audit")
+        import sys
+        text = sys.stdin.read(1_000_001)
+        if len(text) > 1_000_000:
+            p.error("Text audit limit is 1,000,000 characters")
+        findings, deferred = analyze_paragraph_text(text, categories=a.categories)
+        print(json.dumps({"findings": findings, "deferred": deferred}, ensure_ascii=False))
+        return
     extra = json.loads(Path(a.findings).read_text(encoding="utf-8")) if a.findings else None
     out = run_unified_review(
         a.source,

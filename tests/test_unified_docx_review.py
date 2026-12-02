@@ -13,6 +13,30 @@ import unified_docx_review as udr  # noqa: E402
 
 
 class UnifiedReviewUnitTests(unittest.TestCase):
+    def test_arabic_grammar_preserves_valid_forms_and_quotes(self):
+        text = "لم يكون التقدير ثابتًا. اعتمدت الدراسة على متغيّران في ثلاثة فقرات. لن يكون هذا عائقًا. قال الباحث: «لم يكون» وورد نموذجان."
+        findings, _ = udr.analyze_paragraph_text(text, categories=["grammar"])
+        self.assertEqual([(f["original"], f["suggestion"]) for f in findings], [
+            ("لم يكون", "لم يكن"), ("متغيّران", "متغيّرين"), ("ثلاثة فقرات", "ثلاث فقرات"),
+        ])
+        spelling, _ = udr.analyze_paragraph_text(text, categories=["spelling"])
+        self.assertFalse(any(f["category"] == "grammar" for f in spelling))
+
+    def test_arabic_scientific_certainty_remains_a_review(self):
+        findings, _ = udr.analyze_paragraph_text("تثبت النتائج بشكل قاطع أن القيمة 1250 كم².", categories=["style"])
+        issue = next(f for f in findings if f["rule_id"] == "AR_SCIENTIFIC_ABSOLUTE_CERTAINTY")
+        self.assertEqual(issue["classification"], "SCIENTIFIC_REVIEW")
+        self.assertIsNone(issue["suggestion"])
+
+    def test_review_benchmark_uses_exact_distinct_occurrences(self):
+        results=udr.evaluate_review_spans([
+            {"id":"sample","text":"وردت إمتداد ثم إمتداد في مثال اصطناعي.",
+             "labels":[{"text":"إمتداد","category":"spelling","occurrence":2}]}
+        ])
+        self.assertEqual(results["by_category"]["spelling"]["tp"],1)
+        self.assertEqual(results["by_category"]["spelling"]["fp"],1)
+        self.assertEqual(results["by_category"]["spelling"]["fn"],0)
+
     def test_e05_and_9_3_precision_recall_and_classification_separation(self):
         cases = [
             {
@@ -115,14 +139,15 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
                 self.assertEqual(p1_text, "تتحمل الجهات مسؤلية صيانة الأرصاد في عام 2025.")
                 self.assertEqual(Document(red_out).sections[0].header.paragraphs[0].text, "رأس محفوظ")
 
-            # 3. red-comments mode produces word/comments.xml authored by SIRAG
+            # 3. red-comments mode uses a neutral reviewer unless a name is supplied.
             rc_out = root / "red_comments.docx"
             res_rc = udr.run_unified_review(src, mode="red-comments", target=rc_out)
             self.assertGreaterEqual(res_rc["marked_count"], 3)
             with zipfile.ZipFile(rc_out) as z:
                 self.assertIn("word/comments.xml", z.namelist())
                 c_xml = z.read("word/comments.xml").decode("utf-8")
-                self.assertIn("SIRAG", c_xml)
+                self.assertIn('w:author="Reviewer"', c_xml)
+                self.assertNotIn("SIRAG", c_xml)
                 self.assertIn("CONFIRMED_ERROR", c_xml)
 
             # 4. corrected-copy replaces ONLY uniform cross-run & single-run approved spelling, preserves numbers/header

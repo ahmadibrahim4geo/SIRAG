@@ -1,7 +1,11 @@
 """Convert a structured SIRAG rigor manuscript/report JSON into an assembled Arabic/English DOCX."""
 import argparse
 import copy
+import hashlib
 import json
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,11 +17,19 @@ GENRE_TO_DOCTYPE = {
     "source-report": "scientific-report",
     "scientific-report": "scientific-report",
     "research-paper": "research-paper",
-    "literature-review": "research-paper",
+    "literature-review": "literature-review",
     "scientific-review": "scientific-report",
     "research-proposal": "research-proposal",
     "thesis-chapter": "standalone-chapter",
     "thesis": "thesis",
+    "masters-thesis": "thesis",
+    "doctoral-dissertation": "thesis",
+    "book": "book",
+    "book-chapter": "book-chapter",
+    "conference-paper": "research-paper",
+    "case-study": "research-paper",
+    "systematic-review": "literature-review",
+    "technical-report": "scientific-report",
 }
 
 OVERRIDABLE_KEYS = {
@@ -84,7 +96,7 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
     )
     direction = "ltr" if spec.get("language") == "en" or str(profile.get("locale", "")).startswith("en") else "rtl"
 
-    source_ids = list(dict.fromkeys(spec.get("source_ids") or ["SYNTHETIC-REVIEWED"]))
+    source_ids = spec.get("source_ids", [])
     expected_outline = []
     sections_out = []
     total_words = 0
@@ -105,6 +117,7 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
 
         for tbl in (sec.get("tables") or []):
             blocks.append({
+                **tbl,
                 "kind": "table",
                 "rtl": direction == "rtl",
                 "caption": tbl["caption"],
@@ -112,28 +125,38 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
                 "rows": tbl["rows"],
             })
 
-        sec_sources = sec.get("source_ids") or [source_ids[0]]
-        for s_ref in sec_sources:
-            if s_ref not in source_ids:
-                source_ids.append(s_ref)
+        for visual in sec.get("figures", []):
+            kind = visual.get("kind", "figure")
+            if kind not in ("figure", "map", "photo", "chart", "plate") or not visual.get("id"):
+                raise ValueError("Each figure needs a supported visual kind and stable ID")
+            blocks.append({**visual, "kind": kind})
+        if "blocks" in sec:
+            if any(key in sec for key in ("paragraphs", "body", "tables", "figures")):
+                raise ValueError("Use ordered blocks or legacy section fields, without mixing them")
+            blocks = sec["blocks"]
+            if not isinstance(blocks, list) or any(not isinstance(block, dict) for block in blocks):
+                raise ValueError("Ordered section blocks must be objects")
+            total_words += sum(len(block.get("text", "").split()) for block in blocks if block.get("kind") == "paragraph")
 
         sections_out.append({
             "id": sid,
-            "status": sec.get("status", "COMPLETE"),
-            "content_reviewed": sec.get("content_reviewed", True),
-            "source_ids": sec_sources,
+            "status": sec.get("status", "COMPLETE" if sec.get("content_reviewed") is True else "PARTIAL"),
+            "content_reviewed": sec.get("content_reviewed") is True,
+            "source_ids": sec.get("source_ids", []),
             "blocks": blocks,
         })
 
     refs = spec.get("references") or []
-    if refs and not any(s["id"] == "references" for s in expected_outline):
+    if refs and any(s["id"] == "references" for s in expected_outline):
+        raise ValueError("Supply bibliography once, as a section or a references list")
+    if refs:
         ref_heading = "References" if direction == "ltr" else "قائمة المراجع والمصادر"
         expected_outline.append({"id": "references", "title": ref_heading, "level": 1})
         sections_out.append({
             "id": "references",
-            "status": "COMPLETE",
-            "content_reviewed": True,
-            "source_ids": [source_ids[0]],
+            "status": "PARTIAL",
+            "content_reviewed": False,
+            "source_ids": [],
             "blocks": [{"kind": "paragraph", "direction": direction, "text": r} for r in refs],
         })
         total_words += sum(len(r.split()) for r in refs)
@@ -148,14 +171,24 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         "toc": spec.get("toc", True),
         "page_number_footer": spec.get("page_number_footer", True),
         "profile": profile,
-        "expected_outline": expected_outline,
+        "expected_outline": spec.get("approved_outline", expected_outline),
         "source_ids": source_ids,
         "sections": sections_out,
     }
+    if "author" in spec:
+        payload["author"] = spec["author"]
+    if "approved_outline" in spec:
+        ordered = payload["expected_outline"]
+        actual_ids = {row["id"] for row in expected_outline}
+        if (not isinstance(ordered, list) or any(not isinstance(section, dict) or "id" not in section for section in ordered)
+                or expected_outline != [section for section in ordered if section["id"] in actual_ids]):
+            raise ValueError("Supplied section headings or order differ from the approved outline")
     if "numbering" in spec:
         payload["numbering"] = spec["numbering"]
     if "approved_assets" in spec:
         payload["approved_assets"] = spec["approved_assets"]
+    if "lists" in spec or spec.get("toc") is True:
+        payload["lists"] = spec.get("lists", ["contents"])
 
     words_per_page = 450 if direction == "ltr" else 320
     est_pages = round(total_words / words_per_page, 2)
@@ -182,13 +215,123 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
     return payload, budget_info, font_notice
 
 
+def audit_final_delivery(spec: dict, payload: dict) -> dict:
+    evidence = spec.get("evidence")
+    if not isinstance(evidence, dict) or not isinstance(evidence.get("outline"), list) or not isinstance(evidence.get("sections"), list):
+        raise ValueError("Final delivery requires an approved outline and linked evidence")
+    if evidence.get("document_type") != payload["document_type"] or evidence["outline"] != payload["expected_outline"]:
+        raise ValueError("Evidence document type and approved outline must match the content")
+    actual = [
+        (section["id"], [block["text"] for block in section["blocks"] if block.get("kind") == "paragraph"])
+        for section in payload["sections"]
+    ]
+    reviewed = [(section["id"], [paragraph["text"] for paragraph in section["paragraphs"]]) for section in evidence["sections"]]
+    if actual != reviewed:
+        raise ValueError("Evidence must match the exact ordered paragraphs being assembled")
+    if not evidence.get("objectives"):
+        raise ValueError("Final delivery requires at least one explicit research objective")
+    if set(payload["source_ids"]) != {source["id"] for source in evidence.get("sources", [])}:
+        raise ValueError("Document source IDs must match the evidence inventory")
+    for section, review in zip(payload["sections"], evidence["sections"]):
+        section["source_ids"] = list(dict.fromkeys(
+            source for paragraph in review["paragraphs"] for source in paragraph.get("citation_ids", [])
+        ))
+    blocks = [block for section in payload["sections"] for block in section["blocks"]]
+    visuals = [block for block in blocks if block.get("kind") in ("figure", "map", "chart", "photo", "plate")]
+    references = {block.get("target") for block in blocks if block.get("kind") == "cross_reference"}
+    if any(not visual.get("id") or visual["id"] not in references for visual in visuals):
+        raise ValueError("Final visuals require a stable ID and a body cross-reference")
+    if {visual.get("asset_id") for visual in visuals} != {asset.get("id") for asset in payload.get("approved_assets", [])}:
+        raise ValueError("Final delivery must use every approved visual asset")
+    node = shutil.which("node")
+    if not node:
+        return {"status": "BLOCKED_REVIEW", "reason": "Node.js required for the evidence gate"}
+    audit = subprocess.run(
+        [node, "--input-type=module", "-e",
+         "import { academicEvidenceAudit } from './scripts/academic_evidence.mjs'; "
+         "import { readFileSync } from 'node:fs'; "
+         "process.stdout.write(JSON.stringify(academicEvidenceAudit(JSON.parse(readFileSync(0, 'utf8')))));"],
+        input=json.dumps(evidence), encoding="utf-8", capture_output=True, cwd=ROOT, timeout=30, check=False,
+    )
+    if audit.returncode:
+        raise ValueError("Academic evidence did not pass input validation")
+    result = json.loads(audit.stdout)
+    if result["status"] == "DECLARATIONS_CONSISTENT":
+        result["bound_result_runs"] = bind_result_artifacts(spec, evidence["claims"])
+    return result
+
+
+def bind_result_artifacts(spec, claims):
+    own_results = [claim for claim in claims if claim["kind"] == "own-result"]
+    artifacts = spec.get("result_artifacts", [])
+    if not isinstance(artifacts, list) or len(artifacts) > 50:
+        raise ValueError("Expected a bounded list of result artifacts")
+    by_id = {}
+    for artifact in artifacts:
+        if not isinstance(artifact, dict) or set(artifact) != {"run_id", "path", "sha256"}:
+            raise ValueError("Each result artifact requires run_id, path and sha256")
+        run_id = artifact["run_id"]
+        if not isinstance(run_id, str) or not run_id or run_id in by_id:
+            raise ValueError("Result artifact run IDs must be unique")
+        by_id[run_id] = artifact
+    runs = {}
+    for claim in own_results:
+        run_id = claim["run_id"]
+        if run_id not in runs:
+            if run_id not in by_id:
+                raise ValueError("Missing result artifact for " + run_id)
+            artifact = by_id[run_id]
+            path = Path(artifact["path"])
+            if path.is_symlink() or not path.is_file() or path.suffix.lower() != ".json" or path.stat().st_size > 20 * 1024 * 1024:
+                raise ValueError("Expected a bounded local JSON result artifact")
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != artifact["sha256"]:
+                raise ValueError("Result artifact SHA-256 mismatch")
+            document = json.loads(data)
+            if not isinstance(document, dict) or document.get("run_id") != run_id:
+                raise ValueError("Result artifact has a different run ID")
+            runs[run_id] = document
+        pointer = claim["result_locator"]
+        if not pointer.startswith("/") or re.search(r"~(?![01])", pointer):
+            raise ValueError("Own-result locators must be JSON Pointers")
+        value = runs[run_id]
+        try:
+            for key in pointer[1:].split("/"):
+                key = key.replace("~1", "/").replace("~0", "~")
+                if isinstance(value, list) and re.fullmatch(r"0|[1-9][0-9]*", key):
+                    value = value[int(key)]
+                elif isinstance(value, dict):
+                    value = value[key]
+                else:
+                    raise KeyError(key)
+        except (IndexError, KeyError):
+            raise ValueError("Result locator does not resolve: " + pointer) from None
+        if value is None:
+            raise ValueError("Result locator has no observed value: " + pointer)
+    return [{"run_id": run_id, "sha256": by_id[run_id]["sha256"]} for run_id in runs]
+
+
 def convert_to_docx(spec: dict, target_docx: Path, profile_id: str | None = None) -> dict:
     payload, budget_info, font_notice = build_docx_payload(spec, profile_id=profile_id)
+    delivery_mode = spec.get("delivery_mode", "draft")
+    if delivery_mode not in ("draft", "final"):
+        raise ValueError("Delivery mode must be draft or final")
+    evidence = None
+    if delivery_mode == "final":
+        evidence = audit_final_delivery(spec, payload)
+        if evidence["status"] != "DECLARATIONS_CONSISTENT":
+            return {"status": "BLOCKED", "evidence_gate": evidence}
+        for section in payload["sections"]:
+            section["status"] = "COMPLETE"
+            section["content_reviewed"] = True
+    payload["allow_partial"] = delivery_mode == "draft"
     res = cad.create_document(str(target_docx), payload)
     if res.get("status") == "BLOCKED":
         return res
     res["budget_check"] = budget_info
     res["font_availability_notice"] = font_notice
+    res["delivery_mode"] = delivery_mode
+    res["evidence_gate"] = evidence if evidence is not None else {"status": "NOT_RUN"}
     return res
 
 

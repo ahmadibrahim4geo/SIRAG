@@ -19,7 +19,7 @@ def create_document(target,c):
     t=Path(target)
     if t.suffix.lower()!=".docx" or t.exists() or t.is_symlink() or not t.parent.is_dir():raise ValueError("New DOCX path in existing authorized directory required")
     if not isinstance(c,dict) or c.get("creation_approved") is not True or c.get("content_approved") is not True:raise ValueError("Explicit creation and supplied-content approval required")
-    if c.get("document_type") not in ("research-paper","thesis","scientific-report","research-proposal","standalone-chapter"):raise ValueError("Explicit document type required")
+    if c.get("document_type") not in ("research-paper","thesis","scientific-report","research-proposal","standalone-chapter","book","book-chapter","literature-review"):raise ValueError("Explicit document type required")
     p=c["profile"];validate_profile(p);title=require_text(c["title"],"title",500)
     numbering=c.get("numbering",{})
     if not isinstance(numbering,dict) or set(numbering)-{"headings","captions","page_sections","continuous_pages"} or type(numbering.get("headings",False)) is not bool or numbering.get("captions","continuous") not in ("continuous","chapter"):
@@ -108,7 +108,12 @@ def create_document(target,c):
             else:raise ValueError("Unsupported block; do not silently omit")
     incomplete=[x["id"] for x in coverage if x["declared_status"]!="COMPLETE"]
     if incomplete and c.get("allow_partial") is not True:return {"status":"BLOCKED","reason":"Approved outline incomplete; no file created","coverage":coverage,"missing_or_partial":incomplete}
-    d=Document();sec=d.sections[0];sec.page_width=Cm(p["page_size_cm"][0]);sec.page_height=Cm(p["page_size_cm"][1])
+    d=Document()
+    author=c.get("author")
+    d.core_properties.author="" if author is None else require_text(author,"author",255)
+    d.core_properties.last_modified_by=""
+    d.core_properties.comments=""
+    sec=d.sections[0];sec.page_width=Cm(p["page_size_cm"][0]);sec.page_height=Cm(p["page_size_cm"][1])
     for k,v in p["page_margins_cm"].items():setattr(sec,k+"_margin",Cm(v))
     def elem(parent,name,attrs):
         q=parent.find(qn("w:"+name))
@@ -133,6 +138,8 @@ def create_document(target,c):
         fmt.keep_with_next=heading;fmt.keep_together=heading
         q.alignment=align if align is not None else WD_ALIGN_PARAGRAPH.JUSTIFY if direction=="rtl" and p["body_alignment"]=="both" and not heading else WD_ALIGN_PARAGRAPH.RIGHT if direction=="rtl" else WD_ALIGN_PARAGRAPH.LEFT
         pp=q._p.get_or_add_pPr();elem(pp,"bidi",{"val":int(direction=="rtl")})
+        if direction=="rtl" and q.alignment==WD_ALIGN_PARAGRAPH.RIGHT:
+            elem(pp,"jc",{"val":"start"})
         for run in q.runs:run_style(run,size,heading)
     def paragraph(s,dir="rtl",size=None,style=None,align=None):
         q=d.add_paragraph(s,style=style);para_style(q,dir,size or p["body_pt"],align);return q
@@ -167,6 +174,7 @@ def create_document(target,c):
             l=OxmlElement("w:lvl");l.set(qn("w:ilvl"),str(level));a.append(l)
             elem(l,"start",{"val":1});elem(l,"numFmt",{"val":"decimal"})
             elem(l,"pStyle",{"val":"Heading"+str(level+1)})
+            elem(l,"suff",{"val":"space"})
             elem(l,"lvlText",{"val":".".join("%"+str(i+1) for i in range(level+1))})
             elem(l,"lvlJc",{"val":"right"})
         first=n.find(qn("w:num"))
@@ -177,14 +185,18 @@ def create_document(target,c):
     heading_num_id=heading_numbering() if numbering.get("headings") else None
     doc_dir="ltr" if c.get("direction")=="ltr" or p["locale"].startswith("en") else "rtl"
     def caption(b,kind):
-        q=paragraph(labels[kind]+" (",dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        rtl_chapter = chapter_captions and doc_dir=="rtl"
+        label = (keys if doc_dir=="ltr" else labels)[kind]
+        q=paragraph(label+(" " if rtl_chapter else " ("),dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
         bid=begin_bookmark(q,b["id"]) if "id" in b else None
         if chapter_captions:
+            if rtl_chapter:run_style(q.add_run("\u202a"),p["caption_pt"])
             field(q,"STYLEREF 1 \\s");q.add_run("-")
         field(q,"SEQ "+keys[kind]+" \\* ARABIC"+(" \\s 1" if chapter_captions else ""))
+        if rtl_chapter:run_style(q.add_run("\u202c"),p["caption_pt"])
         if bid is not None:end_bookmark(q,bid)
-        r=q.add_run("): "+b["caption"]);run_style(r,p["caption_pt"])
-        q.paragraph_format.keep_with_next=kind=="table"
+        r=q.add_run((" — " if rtl_chapter else "): ")+b["caption"]);run_style(r,p["caption_pt"])
+        q.paragraph_format.keep_with_next=True
         if kind!="table":paragraph(("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"],dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
     def apply_page_number(section,fmt,start,hide_first=False):
         section.footer.is_linked_to_previous=False
@@ -196,6 +208,8 @@ def create_document(target,c):
         pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
         q=section.footer.paragraphs[0];para_style(q,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     q=d.add_paragraph(title,style="Title");para_style(q,doc_dir,p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
+    if author is not None and c.get("title_page") is True:
+        paragraph(author,dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER)
     if continuous is not None:
         if continuous["cover"]=="excluded":
             d.add_section(WD_SECTION_START.NEW_PAGE)
@@ -227,7 +241,8 @@ def create_document(target,c):
             numpr.get_or_add_ilvl().val=level-1;numpr.get_or_add_numId().val=heading_num_id
         bid=begin_bookmark(q,item["id"],True);end_bookmark(q,bid)
         if row["status"]!="COMPLETE":
-            paragraph("تنبيه: هذا القسم غير مكتمل وفق سجل التغطية المعتمد.",size=p["caption_pt"])
+            message="This section is incomplete according to the coverage record." if doc_dir=="ltr" else "تنبيه: هذا القسم غير مكتمل وفق سجل التغطية المعتمد."
+            paragraph(message,dir=doc_dir,size=p["caption_pt"])
         for b in row["blocks"]:
             kind=b["kind"]
             if kind=="paragraph":paragraph(b["text"],b["direction"])
@@ -245,11 +260,14 @@ def create_document(target,c):
                         cell=table.cell(i,j);cell.text=value;q=cell.paragraphs[0];para_style(q,"rtl" if AR.search(value) else "ltr",p["table_pt"])
                         if i==0:
                             for run in q.runs:run_style(run,p["table_pt"],True)
-                paragraph("المصدر: "+b["source"],size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+                paragraph(("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"],dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
             elif kind in ("equation","appendix"):
                 paragraph(b["text"],b["direction"]);caption(b,kind)
             else:
-                q=paragraph("",align=WD_ALIGN_PARAGRAPH.CENTER);q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]));caption(b,kind)
+                q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER)
+                q.paragraph_format.keep_with_next=True
+                q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]))
+                caption(b,kind)
     if any(digest(path)!=sha for path,sha in assets.values()):raise RuntimeError("Asset changed")
     with tempfile.TemporaryDirectory(dir=t.parent) as tmp:
         staged=Path(tmp)/"output.docx";d.save(staged)

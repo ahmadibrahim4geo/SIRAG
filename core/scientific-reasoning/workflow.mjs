@@ -3,7 +3,7 @@ import {allowAction} from "../../scripts/core.mjs";
 import {operations} from "../../scripts/operation_registry.mjs";
 // Explicit, audited pure operations only. This list governs executable adapters,
 // never the universe of possible research questions or scientific methods.
-export const LOCAL_OPERATIONS=Object.freeze(["summary","compare","overlay","network","join","nearest","ndvi","raster","classes","readiness","ahp","describe","pearson","inferentialDesign","terrainCell","topsis","sensitivity","spectral","spatialValidation","validationErrors","equation","datacite","powerDaily","landsatScale","sampleSize","allocateStrata","codebook","cronbachAlpha","networkCosts","weakComponents","quadrat","localMoran","serviceCoverage","dailyClimate","categoricalChange","landscapePatches","d8Catchment","planarDistance","nearestNeighbors","distanceBand","giStar","fuzzyOverlay","rusle","populationDistribution","serviceEfficiency","capacityAllocation","singleSite","equityGroups","precipitationAnomaly","urbanGrowth","temporalPanel","landsat89Quality"]);
+export const LOCAL_OPERATIONS=Object.freeze(["summary","compare","overlay","network","join","nearest","ndvi","raster","classes","readiness","ahp","describe","pearson","inferentialDesign","terrainCell","topsis","sensitivity","spectral","spatialValidation","validationErrors","equation","datacite","powerDaily","landsatScale","sampleSize","allocateStrata","codebook","cronbachAlpha","networkCosts","weakComponents","quadrat","localMoran","serviceCoverage","dailyClimate","categoricalChange","landscapePatches","d8Catchment","planarDistance","nearestNeighbors","distanceBand","giStar","fuzzyOverlay","rusle","populationDistribution","serviceEfficiency","capacityAllocation","singleSite","equityGroups","precipitationAnomaly","urbanGrowth","temporalPanel","landsat89Quality","systematicReviewFlow","academicEvidence","referenceExport"]);
 const safeName=s=>typeof s==="string"&&/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(s)&&!["constructor","prototype","__proto__"].includes(s);
 function serial(value){const s=JSON.stringify(value);if(typeof s!=="string"||Buffer.byteLength(s)>20*1024*1024)throw Error("Bounded JSON result required");return s}
 function hash(value){return createHash("sha256").update(serial(value)).digest("hex")}
@@ -21,7 +21,14 @@ export async function runWorkflow(spec){
  // Validate the entire operation/ID envelope before the first operation.
  for(const s of spec.steps){if(!s||!safeName(s.id)||ids.has(s.id)||!LOCAL_OPERATIONS.includes(s.operation)||typeof s.method_id!=="string"||!s.method_id||typeof s.purpose!=="string"||!s.purpose||!s.args||Array.isArray(s.args)||typeof s.args!=="object")throw Error("Unsupported operation or invalid step declaration; discover a suitable method rather than substitute one");ids.add(s.id)}
  for(const s of spec.steps){
-  try{const args=resolve(s.args,outputs,values);inspect(args);const result=await operations[s.operation](args);inspect(result);serial(result);outputs.set(s.id,result);records.push({step_id:s.id,operation:s.operation,method_id:s.method_id,purpose:s.purpose,status:"PARTIAL",input_sha256:hash(args),output_sha256:hash(result),result})}
+  try{
+   const args=resolve(s.args,outputs,values);inspect(args);
+   const result=await operations[s.operation](args);inspect(result);serial(result);
+   const blocked=s.operation==="academicEvidence"&&result.status==="BLOCKED_REVIEW";
+   records.push({step_id:s.id,operation:s.operation,method_id:s.method_id,purpose:s.purpose,status:blocked?"FAIL":"PARTIAL",input_sha256:hash(args),output_sha256:hash(result),result});
+   if(blocked)break;
+   outputs.set(s.id,result);
+  }
   catch(e){records.push({step_id:s.id,operation:s.operation,method_id:s.method_id,status:"FAIL",reason:String(e.message).slice(0,500)});break}
  }
  for(const s of spec.steps.slice(records.length))records.push({step_id:s.id,operation:s.operation,method_id:s.method_id,status:"NOT_RUN",reason:"Prior step failed"});

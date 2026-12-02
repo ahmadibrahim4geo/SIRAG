@@ -43,10 +43,10 @@ class DeepScience(unittest.TestCase):
         a=self.assumptions();a['no_unmodeled_spatial_temporal_dependence']=False;self.assertFalse(inference('paired-t',groups=[[1,2,3],[2,3,4]],assumptions=a)['test_executed'])
     def test_anova_rank(self):
         from statistical_inference import inference
-        from scipy.stats import f_oneway
+        from scipy.stats import f
         g=[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15]]
         r=inference('anova',groups=g,assumptions=self.assumptions());self.assertAlmostEqual(r['statistic'],50);self.assertAlmostEqual(r['effect']['value'],.8928571428571429)
-        r=inference('welch-anova',groups=g,assumptions=self.assumptions());self.assertAlmostEqual(r['statistic'],f_oneway(*g,equal_var=False).statistic)
+        r=inference('welch-anova',groups=g,assumptions=self.assumptions());self.assertAlmostEqual(r['statistic'],600/13);self.assertAlmostEqual(r['p_value'],f.sf(600/13,2,8))
         r=inference('mann-whitney',groups=g[:2],assumptions=self.assumptions());self.assertEqual(r['effect']['value'],-1.)
         self.assertGreater(inference('kruskal',groups=g,assumptions=self.assumptions())['statistic'],0)
     def test_chi_square(self):

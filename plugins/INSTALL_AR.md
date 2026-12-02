@@ -47,7 +47,8 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)
 
-يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) بدون تبعيات خارجية، ويوفر **10 أدوات**:
+يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **17 أداة**. تستخدم عمليات المستندات ومجلد المراجع بيئة Python المحلية.
+
 1. `sirag_discover_geodata` — البحث ثنائي اللغة في سجل مصادر البيانات المكانية والبيئية والطيران المصنف (`FREE_OPEN` / `FREEMIUM_CONDITIONAL` / `PAID_RESTRICTED`).
 2. `sirag_discover_literature` — البحث الببليوجرافي المفتوح عبر Crossref وOpenAlex وDOAJ (يفشل مغلقًا ما لم يُمرَّر `approve_network: true` و`query_contains_private_data: false`).
 3. `sirag_audit_source_report` — تدقيق تقارير المصادر للتفكيك الطبقي والتصنيف الثلاثي والقيود والتنبيهات البلاغية.
@@ -55,9 +56,16 @@ python scripts/install_local_skill.py --target antigravity-global --force
 5. `sirag_plan_page_budget` — تخطيط ميزانية الكلمات والأقسام للأبحاث والتقارير ذات سقف الصفحات المحدد.
 6. `sirag_source_learning_plan` — بناء مصفوفة التعلّم من المصادر وفصل `FULL_TEXT/ABSTRACT` عن `METADATA_ONLY` واستبعاد `UNAVAILABLE`.
 7. `sirag_search_methods` — البحث في موسوعة البطاقات المنهجية الـ101 الجغرافية والإحصائية.
-8. `sirag_advisory_session` — إدارة حالة الحوار التفاعلي ثلاثي الأنماط (`start`, `summary`, `dialogue_mode`, `goal_card`, `answer`, `delegate`, `propose_question`, `mark_asked`, `answer_dialogue`, `font_profile`, `user_turn`, `viewpoint`, `decision`).
+8. `sirag_advisory_session` — إدارة الحوار وقرارات المنتج والخطة وأدلة أدوار الهيئة البحثية. [خطوات التشغيل](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board)
 9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (`audit` / `mark-red` / `red-comments` / `track` / `corrected-copy` / `corrected-paragraphs` مع اشتراط `write_approved: true` و`edits_approved: true` في أوضاع التعديل).
 10. `sirag_build_formatted_docx` — بناء ملف DOCX أكاديمي منسّق وفق بروفايل الخطوط المختار عبر `rigor_to_docx.py` (يتطلب `write_approved: true`).
+11. `sirag_audit_academic_evidence` — فحص روابط الادعاءات والفقرات والمصادر والأهداف.
+12. `sirag_review_flow` — مطابقة سجلات الدراسات وأعداد المراجعة المنهجية.
+13. `sirag_export_references` — تصدير مراجع بصيغ RIS وBibTeX وCSL JSON.
+14. `sirag_verify_reference` — تحقق DOI عام عبر Crossref وفق إذن الشبكة.
+15. `sirag_discover_data_sources` — اكتشاف مرشحين لعدة موضوعات بيانات.
+16. `sirag_data_source_product` — تجميع جدول مرقم أو تقرير موسّع بفهرس روابط.
+17. `sirag_read_source_folder` — قراءة مجلد المراجع المحلي المأذون به وتحديد مواضع الاستخراج.
 
 > ملاحظة: لاستخلاص بروفايل خطوط من ملف DOCX عينة أو دليل جامعة مكتوب، نفّذ الأداة المحلية `python scripts/extract_style_profile.py <file>` مباشرة.
 

@@ -1,5 +1,6 @@
 import {allowAction} from "../../scripts/core.mjs";
 import {resolveRoute} from "./router.mjs";
+import {academicBoard,academicProductRoute,captureProduct,outlineSections} from "./academic-product.mjs";
 
 const fields=["idea","purpose","discipline","geography","period","data","academic_level","guidelines","constraints","language"];
 const questions={
@@ -36,13 +37,15 @@ function has(s,c){return s.categories.includes(c)}
 function contractCheck(c){if(!c||typeof c.task_id!=="string"||!Array.isArray(c.allowed_actions)||!Array.isArray(c.forbidden_actions)||!["ALLOW","DENY"].includes(c.network_policy)||!["LOCAL_ONLY","SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(c.data_policy))throw Error("Locked TaskContract required")}
 function need(s,action){if(!allowAction(s.contract,action))throw Error("TaskContract denies "+action)}
 function validCategories(a){if(!Array.isArray(a)||!a.length||a.some(c=>!Object.hasOwn(routes,c)))throw Error("Explicit supported review categories required");return unique(a)}
-export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[],dialogue_mode="guided"}){
+export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[],dialogue_mode="guided",product=null}){
  contractCheck(contract);if(!modes.has(mode)||!["no-topic","idea","proposal","manuscript","revision"].includes(entry))throw Error("Explicit entry and mode required");
  if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert) required");
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
- return {schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,dialogue_mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),goal_card:null,font_profile:null,exchange_log:[],answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[]};
+ const session={schema:1,id:str(id,"session ID"),revision:0,contract:copy(contract),mode,dialogue_mode,categories:validCategories(categories),locale,entry,consent:consent===true,locations:unique(locations),goal_card:null,font_profile:null,exchange_log:[],answers:{},asked:[],assumptions:[],documents:document?[copy(document)]:[],active:document?.sha256??null,issues:[],coverage:[],discovery:[],directions:[],chosen_direction:null,milestones:[],understanding:[],dialogue:[],viewpoints:[],pagination_choices:[],style_guidance:[],events:[],academic_product:null};
+ if(product!==null)session.academic_product={...captureProduct(product,session),intake_revision:0};
+ return session;
 }
 export function migrateSession(raw){
  if(!raw||typeof raw!=="object"||raw.schema!==1)throw Error("Unsupported session snapshot");
@@ -54,6 +57,58 @@ export function migrateSession(raw){
  return s;
 }
 function next(s,type,data={}){const n=copy(s);n.revision++;n.events.push({revision:n.revision,type,...data});return n}
+function currentProduct(s){
+ const product=s.academic_product;
+ return product?.scope_revision===(s.scope_revision??0)&&product.document_version===s.active?product:null;
+}
+export function setAcademicProduct(s,brief){
+ const n=next(s,"academic_product",{kind:brief?.kind});n.academic_product={...captureProduct(brief,s),intake_revision:n.revision};
+ return n;
+}
+export function proposeAcademicOutline(s,{sections,reason}){
+ const product=currentProduct(s);
+ if(!product||!["create","continue","edit"].includes(product.work))throw Error("Active writing product required");
+ const n=next(s,"academic_outline_proposed");
+ n.academic_product.outline_proposal={sections:outlineSections(sections),reason:str(reason,"reason"),revision:n.revision,decision:"pending"};
+ return n;
+}
+export function decideAcademicOutline(s,{revision,decision}){
+ const proposal=currentProduct(s)?.outline_proposal;
+ if(!proposal||proposal.revision!==revision||!["pending","deferred"].includes(proposal.decision)||!["accepted","rejected","deferred"].includes(decision))throw Error("Current outline proposal and explicit decision required");
+ const n=next(s,"academic_outline_decided",{revision,decision});
+ n.academic_product.outline_proposal.decision=decision;
+ return n;
+}
+function productSummary(s){
+ const product=currentProduct(s);
+ if(!product)return null;
+ const route=academicProductRoute(product,s.locale);
+ const proposal=product.outline_proposal;
+ route.guidance_response=s.answers.guidelines?.status??null;
+ if(Object.hasOwn(s.answers,"guidelines")||s.asked.includes("guidelines"))route.question=null;
+ return {...product,route,effective_outline:proposal?.decision==="accepted"?proposal.sections:product.outline?.sections??null};
+}
+
+function boardPlan(s){
+ const product=currentProduct(s);
+ return academicBoard(s,product).map(role=>{
+  const result=(s.board_evidence??[]).findLast(row=>row.id===role.id&&row.version===s.active&&
+    row.scope_revision===(s.scope_revision??0)&&row.intake_revision===(product?.intake_revision??null)&&
+    row.outline_revision===(product?.outline_proposal?.revision??null)&&row.outline_decision===(product?.outline_proposal?.decision??null));
+  return {...role,status:result?.status??"NOT_RUN",evidence:result?.evidence??null};
+ });
+}
+
+export function recordResearchRole(s,{id,status,evidence}){
+ if(!boardPlan(s).some(role=>role.id===id)||!["PASS","PARTIAL","FAIL","BLOCKED","NOT_APPLICABLE"].includes(status))throw Error("Scoped role and observed outcome required");
+ str(evidence,"role evidence locator or reason");
+ const product=currentProduct(s);
+ const n=next(s,"research_role_observation",{id,status});
+ (n.board_evidence??=[]).push({id,status,evidence,version:s.active,scope_revision:s.scope_revision??0,
+  intake_revision:product?.intake_revision??null,outline_revision:product?.outline_proposal?.revision??null,
+  outline_decision:product?.outline_proposal?.decision??null});
+ return n;
+}
 export function answer(s,key,status,value=null){
  if(!fields.includes(key)||!["known","unknown","delegated","not-applicable"].includes(status)||status==="known"&&(typeof value!=="string"||!value.trim()))throw Error("Invalid answer");
  const n=next(s,"answer",{key,status});n.answers[key]={status,value:status==="known"?value:null};return n;
@@ -65,6 +120,12 @@ export function questionPlan(s,maximum=1){
  if(!Number.isInteger(maximum)||maximum<1||maximum>3)throw Error("Ask at most three questions per round");
  const followups=(s.dialogue??[]).filter(q=>q.status==="pending"&&q.version===s.active&&q.scope_revision===(s.scope_revision??0));
  if(followups.length)return followups.slice(0,maximum).map(q=>({key:q.id,question:q.question,stage:q.stage,reason:q.reason}));
+ const product=currentProduct(s);
+ if(product){
+  const route=academicProductRoute(product,s.locale);
+  if(route.needs_guidance&&!Object.hasOwn(s.answers,"guidelines")&&!s.asked.includes("guidelines"))return [{key:"guidelines",question:route.question}];
+  if(product.work!=="discuss")return [];
+ }
  if(!["no-topic","idea","proposal"].includes(s.entry))return [];
  return fields.filter(k=>!Object.hasOwn(s.answers,k)&&!s.asked.includes(k)).slice(0,maximum).map(k=>({key:k,question:questions[k]}));
 }
@@ -73,7 +134,7 @@ export function markAsked(s,keys){
  const n=next(s,"asked",{keys:unique(keys)});n.asked.push(...unique(keys));return n;
 }
 export function addAssumption(s,key,value){if(!fields.includes(key)||s.answers[key]?.status==="known")throw Error("Do not override known answer");const n=next(s,"assumption",{key});n.assumptions.push({key,value:str(value,"assumption"),status:"PROVISIONAL"});return n}
-export function relevantSkills(s){return unique(s.categories.flatMap(c=>routes[c].flatMap(r=>resolveRoute(r,s.locale))))}
+export function relevantSkills(s){return unique([...s.categories.flatMap(c=>routes[c].flatMap(r=>resolveRoute(r,s.locale))),...(productSummary(s)?.route.skills??[])])}
 export function discoveryPlan(s){
  if(!s.categories.some(c=>["idea","discovery"].includes(c)))return [];
  const network=allowAction(s.contract,"network")&&s.contract.data_policy!=="LOCAL_ONLY";
@@ -138,7 +199,7 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s){
- return {revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
+ return {academic_product:productSummary(s),research_board:boardPlan(s),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){

@@ -1,7 +1,11 @@
 # التدقيق والتحرير العربي المتخصص
 
 ## مصادر مرجعية
+- [أساسيات نحوية وصرفية، جامعة الملك سعود](https://chss.ksu.edu.sa/ar/node/4997)، قسم إعراب المضارع. استُخدم لتمييز الجزم وصيغ حذف حرف العلة، مع أمثلة اختبار أصلية مثل «لم يكن» و«لم يدم» وحالة صحيحة مقابلة «لن يكون».
+- [تدريبات لغوية، جامعة أم القرى](https://drive.uqu.edu.sa/_/ayansari/files/tdribat.pdf#page=24)، قسم المثنّى. منه قاعدة التمييز بين الرفع بالألف والجر بالياء، مع إبقاء التصحيح في السياقات القابلة للتحديد.
+- [الدليل البحثي للدراسات العليا، جامعة الإمام عبد الرحمن بن فيصل](https://www.iau.edu.sa/sites/default/files/resources/research_guide_for_postgraduate_programs_second_edition.pdf#page=10)، قسم أسلوب الكتابة العلمية. استخدم الدقة والوضوح والموضوعية لمراجعة الحجة واللغة، وابقِ أحكام القوة السببية ضمن المراجعة العلمية. [توجيهات كتابة الإطار النظري، جامعة الملك سعود](https://faculty.ksu.edu.sa/ar/rkareem/blog/163914) لمراجعة ترتيب الفقرات وسلامة التحليل والتوليف.
 - SIRAG-PLAN-6/7: الخطة الأصلية، أقسام الكتابة والتدقيق.
+- CAIRO-WASL [همزة الوصل](https://www.arabicacademy.gov.eg/ar/items/همزة_الوصل)، مجمع اللغة العربية بالقاهرة. تستند أمثلة محددة إلى قاعدة كتابة الماضي والمصدر من الأفعال الخماسية والسداسية.
 - KSAA-ORTHOGRAPHY: [الإملاء في نظام الكتابة العربية](https://library.ksaa.gov.sa/links/epubs/aliimla_fi_nizam_alkitabat_alearabia.pdf)، مجمع الملك سلمان، 1446هـ. تمت مراجعة بيانات النشر ومقتطفات النص المستخرج؛ تعذر عرض صفحة PDF المصورة. حقوق إعادة النشر مقيدة؛ لا ننسخ الكتاب أو نوزع مادته. مرجع عام للقاعدة، وليس تحققًا معجميًا مستقلًا لكل مثال.
 - [QALB project](https://www.qatar.cmu.edu/projects/automatic-correction-of-standard-arabic-text-resource-and-system-development/) و[QALB shared task](https://aclanthology.org/W14-3605/): تصحيح النص العربي وبيانات التقييم. لا ندعي تشغيل corpus أو نتائجه ولا نعيد توزيعه.
 - [ARETA paper](https://aclanthology.org/2021.conll-1.47/) DOI 10.18653/v1/2021.conll-1.47: تصنيف آلي لأخطاء العربية الفصحى بناء على ALC؛ تمت مراجعة الملخص لا النص الكامل. [ARETA](https://github.com/CAMeL-Lab/arabic_error_type_annotation) تصنيف أخطاء وليس مصححًا شاملاً.

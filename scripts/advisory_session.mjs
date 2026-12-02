@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} 
 import {dirname,join,resolve,basename} from "node:path";
 import {startSession,migrateSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
+import {setAcademicProduct,proposeAcademicOutline,decideAcademicOutline,recordResearchRole} from "../core/role-router/advisory-session.mjs";
 
 function privateDir(dir,create=false){
  const target=resolve(dir),parent=realpathSync(dirname(target));
@@ -25,6 +26,10 @@ export function loadSession(dir,revision){
 }
 export function applyEvent(s,e){
  switch(e.type){
+ case "academic_product":return setAcademicProduct(s,e.product);
+ case "propose_outline":return proposeAcademicOutline(s,e.proposal);
+ case "decide_outline":return decideAcademicOutline(s,e.selection);
+ case "record_role":return recordResearchRole(s,e.observation);
  case "answer":return answer(s,e.key,e.status,e.value);
  case "delegate_unknowns":return delegateUnknowns(s);
  case "asked":return markAsked(s,e.keys);

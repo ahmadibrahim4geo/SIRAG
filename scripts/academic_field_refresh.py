@@ -1,10 +1,9 @@
-"""Opt-in local Word field refresh on a copy; not native acceptance proof.
-Windows + Word + pywin32 required. Refuses protected and unsupported fields.
-"""
+"""Opt-in local Word field refresh on a copy. Windows, Word and pywin32 required."""
 import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -15,7 +14,17 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 SUPPORTED = {"TOC", "SEQ", "REF", "PAGEREF", "STYLEREF", "PAGE", "NUMPAGES", "SECTIONPAGES"}
 
 
-def preflight(source):
+def internal_link(code):
+    return re.fullmatch(r'HYPERLINK\s+\\l\s+(?:"[\w]+"|[\w]+)', code.strip(), re.IGNORECASE) is not None
+
+
+def zotero_field(code):
+    parts = code.strip().split(maxsplit=3)
+    return parts[:3] == ["ADDIN", "ZOTERO_ITEM", "CSL_CITATION"] or parts[:2] == ["ADDIN", "ZOTERO_BIBL"]
+
+
+def preflight(source, preserve_zotero=False):
+    protected = []
     with zipfile.ZipFile(source) as z:
         names = z.namelist()
         if any("vbaproject" in n.lower() or n.startswith("word/embeddings/") for n in names):
@@ -30,31 +39,62 @@ def preflight(source):
             root = ET.fromstring(z.read(n))
             if any(e.tag in {W+"ins", W+"del", W+"moveFrom", W+"moveTo", W+"documentProtection"} for e in root.iter()):
                 raise ValueError("Tracked revisions or protection unsupported")
-            stack, codes = [], []
+            stack, fields = [], []
             for e in root.iter():
                 if e.tag == W+"fldSimple":
-                    codes.append(e.get(W+"instr", ""))
+                    fields.append((e.get(W+"instr", ""), None))
                 elif e.tag == W+"fldChar":
                     kind = e.get(W+"fldCharType")
                     if kind == "begin":
-                        stack.append([])
+                        stack.append({"code": [], "result": [], "separated": False})
+                    elif kind == "separate":
+                        if not stack or stack[-1]["separated"]:
+                            raise ValueError("Unbalanced field separator")
+                        stack[-1]["separated"] = True
                     elif kind == "end":
                         if not stack:
                             raise ValueError("Unbalanced field")
-                        codes.append("".join(stack.pop()))
+                        field = stack.pop()
+                        fields.append(("".join(field["code"]), "".join(field["result"])))
                 elif e.tag == W+"instrText":
                     if not stack:
                         raise ValueError("Unbalanced instruction")
-                    stack[-1].append(e.text or "")
+                    stack[-1]["code"].append(e.text or "")
+                elif e.tag == W+"t":
+                    for field in stack:
+                        if field["separated"]:
+                            field["result"].append(e.text or "")
             if stack:
                 raise ValueError("Unbalanced field")
-            for code in codes:
+            for code, result in fields:
                 token = code.strip().split()
-                if not token or token[0].upper() not in SUPPORTED:
-                    raise ValueError("Unsupported or protected field; refresh refused")
+                if token and token[0].upper() in SUPPORTED or internal_link(code):
+                    continue
+                if preserve_zotero and result is not None and zotero_field(code):
+                    protected.append((n, code.strip(), result))
+                    continue
+                raise ValueError("Unsupported or protected field; refresh refused")
+    return protected
 
 
-def refresh(source, target_dir, approved=False, max_iterations=6):
+def format_rtl_rows(field):
+    for paragraph in field.Result.Paragraphs:
+        tabs = str(paragraph.Range.Text).count("\t")
+        if not tabs:
+            continue
+        setup = paragraph.Range.Sections(1).PageSetup
+        width = float(setup.PageWidth - setup.LeftMargin - setup.RightMargin - setup.Gutter)
+        fmt = paragraph.Format
+        fmt.ReadingOrder = 0  # wdReadingOrderRtl
+        fmt.Alignment = 2  # wdAlignParagraphRight
+        fmt.TabStops.ClearAll()
+        if tabs > 1:
+            # Word inserts a separate tab between the automatic heading number and title.
+            fmt.TabStops.Add(max(36, float(fmt.RightIndent) + 36), 0, 0)
+        fmt.TabStops.Add(max(1, width - 1), 2, 1)  # right-aligned tab, dot leader
+
+
+def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=False, preserve_zotero=False):
     if approved is not True or os.name != "nt":
         raise RuntimeError("Explicit approval and Windows Word host required")
     if type(max_iterations) is not int or not 2 <= max_iterations <= 12:
@@ -62,7 +102,7 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
     s, t = Path(source), Path(target_dir)
     if s.suffix.lower() != ".docx" or s.is_symlink() or t.exists() or not s.is_file():
         raise ValueError("Existing DOCX and new output directory required")
-    preflight(s)
+    protected = preflight(s, preserve_zotero)
     from win32com.client import DispatchEx
     original = digest(s)
     t.mkdir()
@@ -91,9 +131,6 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
         def token(f):
             parts = str(f.Code.Text).strip().split()
             return parts[0].upper() if parts else ""
-        def internal_hyperlink(f):
-            code=str(f.Code.Text).strip()
-            return token(f)=="HYPERLINK" and code.upper().startswith("HYPERLINK \\L ")
         def snapshot():
             doc.Repaginate()
             records = []
@@ -118,16 +155,20 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
         for i in range(max_iterations):
             for f in list(fields()):
                 kind = token(f)
-                if internal_hyperlink(f):
-                    continue  # Word may create these inside refreshed TOCs.
+                code = str(f.Code.Text)
+                if internal_link(code) or preserve_zotero and zotero_field(code):
+                    continue
                 if kind not in SUPPORTED or f.Locked:
                     raise RuntimeError("Unsupported or locked field encountered")
                 if kind != "TOC" and not f.Update():
                     raise RuntimeError("Field update failed")
             doc.Repaginate()
             for f in list(fields()):
-                if token(f) == "TOC" and not f.Update():
-                    raise RuntimeError("Index update failed")
+                if token(f) == "TOC":
+                    if not f.Update():
+                        raise RuntimeError("Index update failed")
+                    if rtl_indexes:
+                        format_rtl_rows(f)
             current = snapshot()
             history.append({"iteration": i+1, "signature": current, "pages": int(doc.ComputeStatistics(2))})
             if current == previous:
@@ -137,12 +178,15 @@ def refresh(source, target_dir, approved=False, max_iterations=6):
         if not stable:
             raise RuntimeError("Field/layout snapshots did not converge")
         doc.Save()
+        if preflight(out, preserve_zotero) != protected:
+            raise RuntimeError("Protected citation field content changed")
         doc.ExportAsFixedFormat(str(pdf), 17)
         if not pdf.is_file() or not pdf.stat().st_size or digest(s) != original:
             raise RuntimeError("Missing output or changed original")
         result = {"status":"PARTIAL","refresh":"STABLE_SNAPSHOT","word_version":str(word.Version),
                   "iterations":history,"source_sha256":original,"docx_sha256":digest(out),
-                  "pdf_sha256":digest(pdf),"index_accuracy":"NOT_VERIFIED","visual_acceptance":"NOT_RUN"}
+                  "pdf_sha256":digest(pdf),"index_accuracy":"NOT_VERIFIED","visual_acceptance":"NOT_RUN",
+                  "rtl_indexes":rtl_indexes,"preserved_zotero_fields":len(protected)}
         (t/"refresh-evidence.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         return result
     except Exception as exc:
@@ -166,5 +210,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source"); p.add_argument("target_dir")
     p.add_argument("--approved", action="store_true")
+    p.add_argument("--rtl-indexes", action="store_true")
+    p.add_argument("--preserve-zotero", action="store_true")
     a = p.parse_args()
-    print(json.dumps(refresh(a.source, a.target_dir, a.approved), indent=2))
+    print(json.dumps(refresh(a.source, a.target_dir, a.approved, rtl_indexes=a.rtl_indexes,
+                             preserve_zotero=a.preserve_zotero), indent=2))

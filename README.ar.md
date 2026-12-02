@@ -10,7 +10,7 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.4.0-dev`. تضم **60 مهارة متخصصة** و**60 وضع تشغيل** (`29` وضع توجيه برمجي رئيسي)، و**101 بطاقة منهجية**، وأدوات الأدلة والمراجع والبيانات والتحليل، ومحرك الحوار التفاعلي ثلاثي الأنماط، ومحرّك مراجعة DOCX الأحمر والتعليقات الموحّد، و8 بروفايلات خطوط أكاديمية قابلة للاستخلاص والتخصيص، و**10 حزم منصات** مع خادم MCP من **10 أدوات**، وواجهة ويب ساكنة للتخطيط والموجهات في [index.html](index.html). ليست إصدارًا علميًا معتمدًا نهائيًا.
+منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.4.0-dev`. تضم **60 مهارة متخصصة** و**101 بطاقة منهجية**، ومحركًا للمراجعة الأكاديمية، و**10 حزم منصات**، وخادم MCP يوفّر **17 أداة**. [مسارات البحث ومراجعة المستندات](docs/RESEARCH_PRODUCTION_ROUTES.md)
 
 - [دليل التثبيت والاستدعاء في الشات (عربي)](plugins/INSTALL_AR.md) · [English Install Guide](plugins/INSTALL_EN.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md)
 - [الواجهة التفاعلية للأداة (GitHub Pages)](index.html) · [English README](README.md)
@@ -24,6 +24,16 @@
 - **الاستدعاء الصريح:** `/sirag` في (Antigravity وClaude Code وCursor وCopilot وOpenCode)، و`$sirag` في (OpenAI Codex)، و`@standalone/SKILL.md` أو `#file:standalone/SKILL.md`.
 - **أوضاع الحوار:** `[Mode: Guided]` للحوار الموجّه ثنائي الاتجاه (بطاقة فهم الهدف + سؤالان كحد أقصى في الجولة)، و`[Mode: Quick]` للتنفيذ السريع المقيد بالنطاق، و`[Mode: Expert]` للتحكيم والمنهجية العميقة.
 
+### ابدأ من احتياجك الحالي
+
+| مثال الطلب | مسار العمل |
+|---|---|
+| «استكمل فصل الرسالة من الخطة المعتمدة ومجلد المراجع» | تحديد الفصل ووضع العمل، وقراءة المصادر المأذون بها بمواضعها، والتحقق من مطابقة الوثيقة للخطة. |
+| «راجع نحو الفقرتين واعرض اقتراحاتك» | تحديد الموضع والبديل والسبب مع حفظ المعنى. أي مساس بادعاء علمي له مراجعة مستقلة وأدلة وقرار من الباحث. |
+| «اجمع مصادر نماذج ارتفاع لمصر» | فحص المنتج والتغطية والتكلفة والترخيص، ثم تسليم جدول مرقم أو تقرير علمي ينتهي بفهرس روابط مصنّف حسب المطلوب. |
+
+يوزّع نموذج الحوار الأدوار بحسب الطلب ويسجّل نتيجة كل دور، من التحقق من المراجع إلى التحرير وتدقيق النسخة النهائية. تُستخدم بيانات الباحث التي يزوّدها في الوثيقة. تعمل واجهة الويب كمُنشئ طلبات، وتُشغّل عمليات المستندات محليًا بأدوات الإطار. [دليل المراجعة العربية](docs/ARABIC_LANGUAGE_REVIEW.md) · [حالة الاختبارات](docs/IMPLEMENTATION_TRACKER.md)
+
 لا تُثبّت تبعيات تلقائيًا أو تفرض اشتراكًا. المشروع مفتوح المصدر ومتاح للتعديل والتطوير بحرية بموجب رخصة **MIT** ([LICENSE](LICENSE)).
 
 ## تحديث الأدوات المحلية
@@ -36,7 +46,7 @@
 
 ## الحالة الحالية الموثقة
 
-- **الاختبارات التحققية الحالية:** `216/216` اختبار Node ناجح (`node scripts/run_node_tests.mjs`) و`125` اختبار Python مكتشفًا (`108` ناجحًا و`17` متخطى محليًا عند غياب حزم GIS/ML الاختيارية أو الخطوط العربية، وتعمل كاملة دون تخطٍّ في مهمة `native-fixtures` على CI).
+- **الاختبارات المحلية:** نجحت 223 حالة Node. شغّلت بيئة المستندات 71 من 133 اختبار Python وتخطت 62. [نتائج التحقق العلمي ودعم البرامج الأصلية](docs/IMPLEMENTATION_TRACKER.md)
 - **مخرجات المرحلة الرابعة:** إضافة محرك الحوار التفاعلي ([interactive-research-dialogue-engine.md](knowledge/disciplinary-guides/interactive-research-dialogue-engine.md)، [advisory-session.mjs](core/role-router/advisory-session.mjs))، ودمج قواعد البلاغة والنحو المشتركة في [arabic-rhetoric-syntax-rules.json](knowledge/terminology/arabic-rhetoric-syntax-rules.json) ومحرك مراجعة DOCX الأحمر والتعليقات الموحّد ([unified_docx_review.py](scripts/unified_docx_review.py))، و8 بروفايلات خطوط مع مستخلص الأدلة والعينات ([extract_style_profile.py](scripts/extract_style_profile.py))، وتوسيع خادم MCP إلى 10 أدوات ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)) وإضافات 10 منصات تشمل OpenCode وGitHub Copilot وGemini CLI مع إثبات مصفوفة القبول في [PHASE_04_FINAL_ACCEPTANCE.md](reports/PHASE_04_FINAL_ACCEPTANCE.md). تبقى مراجعة المنصات الخارجية نفسها في بيئات الطرف الثالث `NOT_RUN`.
 - **الجرد التتبعي والإضافات متعددة المنصات:** `777` سطر متطلب (`PARTIAL`)، و`60` سيناريو قبول (`PARTIAL`)، و`101` بطاقة منهجية، و`47` مصدر بيانات مرشح مصنّف حسب الإتاحة + `185` سجل تكامل، و`6` ملاحق تطويرية. يتضمن المشروع موصلات OpenAlex وDOAJ بجانب Crossref ([phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json))، وبوابة الصرامة الأكاديمية والنحو والصرف والبلاغة والتعلم من المصادر وتخطيط الصفحات ([arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)، [rigor_to_docx.py](scripts/rigor_to_docx.py))، وخادم MCP محلي ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)) ومواءمات لـ Antigravity وAnthropic Claude Code/Desktop وOpenAI Codex/ChatGPT Actions وCursor ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md))، ومولّد هياكل أوامر مرن في [index.html](index.html). لم يُعتمد أي سيناريو علمي كامل أو تشغيل فعلي داخل Word/ArcGIS/QGIS بعد.
 

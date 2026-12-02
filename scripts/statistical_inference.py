@@ -1,5 +1,6 @@
 """Explicit design-gated tests with effect estimates and selected confidence intervals."""
 import argparse,json,math
+from inspect import signature
 from pathlib import Path
 
 def inference(method,groups=None,table=None,assumptions=None,confidence=.95):
@@ -31,7 +32,17 @@ def inference(method,groups=None,table=None,assumptions=None,confidence=.95):
         out.update(statistic=float(t),p_value=float(p),degrees_of_freedom=df,effect={'name':'mean paired difference','value':diff},confidence_interval=[float(diff-c*se),float(diff+c*se)])
     elif method in ('anova','welch-anova'):
         if any(a.var(ddof=1)==0 for a in arrays):raise ValueError('Constant group')
-        t,p=stats.f_oneway(*arrays,equal_var=method=='anova')
+        if method=='anova':
+            t,p=stats.f_oneway(*arrays)
+        elif 'equal_var' in signature(stats.f_oneway).parameters:
+            t,p=stats.f_oneway(*arrays,equal_var=False)
+        else:
+            try:
+                from statsmodels.stats.oneway import anova_oneway
+            except ImportError:
+                return {'status':'BLOCKED','test_executed':False,'reason':'Welch ANOVA requires SciPy >= 1.16 or statsmodels'}
+            welch=anova_oneway(arrays,use_var='unequal')
+            t,p=welch.statistic,welch.pvalue
         out.update(statistic=float(t),p_value=float(p),group_means=[float(a.mean()) for a in arrays])
         if method=='anova':
             allv=np.concatenate(arrays);ss=sum(len(a)*(a.mean()-allv.mean())**2 for a in arrays);total=np.sum((allv-allv.mean())**2)

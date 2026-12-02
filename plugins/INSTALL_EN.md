@@ -45,7 +45,8 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-Zero-dependency JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposing **10 workspace-guarded tools**:
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **17 tools**. Document and reference-folder operations use the local Python runtime.
+
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).
 3. `sirag_audit_source_report` — audits source portal reports for layer decomposition, 3-tier access classification, caveats, and rhetoric alerts.
@@ -53,9 +54,16 @@ Zero-dependency JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposing **10
 5. `sirag_plan_page_budget` — allocates word and section budgets for page-capped manuscripts.
 6. `sirag_source_learning_plan` — builds analytical source-learning matrices separating `FULL_TEXT/ABSTRACT` from `METADATA_ONLY` and excluding `UNAVAILABLE`.
 7. `sirag_search_methods` — searches SIRAG's 101 bilingual geographic and statistical method cards.
-8. `sirag_advisory_session` — bidirectional research dialogue state (`start`, `summary`, `dialogue_mode`, `goal_card`, `answer`, `delegate`, `propose_question`, `mark_asked`, `answer_dialogue`, `font_profile`, `user_turn`, `viewpoint`, `decision`).
+8. `sirag_advisory_session` — bidirectional research dialogue, product and outline decisions, and research-board role evidence. See the [dialogue actions](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board).
 9. `sirag_review_manuscript` — reviews raw text or `.docx` manuscripts (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs` with explicit approval flags for writing).
 10. `sirag_build_formatted_docx` — builds formatted academic DOCX manuscripts with profile fallback transparency (`write_approved: true` required).
+11. `sirag_audit_academic_evidence` — validates claim, paragraph, source and objective links in a structured ledger.
+12. `sirag_review_flow` — reconciles systematic review counts and relationships.
+13. `sirag_export_references` — exports draft RIS, BibTeX and CSL JSON.
+14. `sirag_verify_reference` — verifies public DOI metadata with Crossref under the network contract.
+15. `sirag_discover_data_sources` — searches candidates for multiple data topics.
+16. `sirag_data_source_product` — builds a numbered table or extended report with a linked index.
+17. `sirag_read_source_folder` — reads an authorized local reference folder with bounded locators.
 
 > Note: To extract typography rules from a university guide or sample DOCX, run `python scripts/extract_style_profile.py <path>`.
 

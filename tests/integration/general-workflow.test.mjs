@@ -7,3 +7,23 @@ test("urban, population, environmental and climate workflows",async()=>{for(cons
 test("unknown adapter does not substitute school or other method",async()=>{const spec=example("urban-change");spec.steps[0].operation="unlisted-method";await assert.rejects(runWorkflow(spec),/Unsupported operation/)});
 test("contract and reference failures stop execution",async()=>{const spec=example("urban-change");spec.contract.network_policy="ALLOW";await assert.rejects(runWorkflow(spec),/local-only/);spec.contract.network_policy="DENY";spec.steps[0].args.before={$ref:"step.future"};const r=await runWorkflow(spec);assert.equal(r.steps[0].status,"FAIL");assert.equal(r.steps[1].status,"NOT_RUN");assert.equal(r.status,"FAIL")});
 test("unsafe references fail closed",async()=>{const spec=example("population-services");spec.steps[0].args.rows={$ref:"input.population.constructor"};assert.equal((await runWorkflow(spec)).status,"FAIL");const polluted=JSON.parse('{"__proto__":{"polluted":true}}');await assert.rejects(runWorkflow(polluted),/Unsafe key/)});
+test("blocked evidence preserves audit output and prevents downstream bibliography generation", async()=>{
+ const spec=example("urban-change");
+ const evidence={document_type:"scientific-report",outline:[{id:"intro",title:"Introduction",level:1}],sections:[
+  {id:"intro",title:"Introduction",level:1,content_reviewed:false,paragraphs:[
+   {id:"p",text:"A synthetic introduction.",claim_ids:[],citation_ids:[],claim_inventory_reviewed:true}
+  ],objective_ids:[]}
+ ],sources:[],claims:[],objectives:[]};
+ spec.steps=[
+  {id:"audit",operation:"academicEvidence",method_id:"evidence",purpose:"Check approved evidence",args:evidence},
+  {id:"bibliography",operation:"referenceExport",method_id:"reference-export",purpose:"Export verified records only",
+   args:{records:[{id:"R1",title:"Synthetic book",authors:[{family:"Fixture"}],verification_status:"VERIFIED_METADATA"}]}}
+ ];
+ const refused=await runWorkflow(spec);
+ assert.equal(refused.steps[0].result.status,"BLOCKED_REVIEW");
+ assert.equal(refused.steps[1].status,"NOT_RUN");
+ evidence.sections[0].content_reviewed=true;
+ const reviewed=await runWorkflow(spec);
+ assert.equal(reviewed.steps[1].result.accepted[0].id,"R1");
+ assert.equal(reviewed.scientific_acceptance,"NOT_RUN");
+});

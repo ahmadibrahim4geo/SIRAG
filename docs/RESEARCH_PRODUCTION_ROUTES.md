@@ -1,0 +1,68 @@
+# Research and manuscript production routes
+
+This guide applies to the full framework. The standalone skill can guide the same decisions with the tools available in its host.
+
+## Runtime and inputs
+
+- Use Node.js for CLI and MCP tools. On Windows, set the MCP process variable `SIRAG_PYTHON` to the absolute path of an installed Python executable with the document dependencies. Without an override the server tries Python executables from the host. Run a read-only audit on a synthetic file to verify the selected interpreter.
+- Treat private inputs as local. Use explicitly approved public queries for network discovery. The DOI tool submits the DOI to Crossref under the supplied network contract.
+- Keep one task contract, evidence ledger, and approved outline for the project. Bind review decisions to the source file or paragraph version.
+
+## Researcher dialogue and research board
+
+1. In `sirag_advisory_session`, start with `payload.product` or use `academic_product` to set a `kind` and `work` separately. Set `extent: part` with specific `locations` for a partial request. `guidance` may identify a supplied template, official guide or common structure. A supplied versioned `outline` holds `sections` with `id`, `title`, `level`, plus `source_sha256`. `source_policy: provided-only` requires `network_policy: DENY` in the TaskContract.
+2. Review `summary.next_questions` and `research_board`. Ask only the declared unresolved question and use `mark_intake_asked` with its `keys`, followed by `answer` or `delegate`. Use `propose_outline` with candidate `sections` and `reason`. `decide_outline` accepts the current proposal `revision` and an explicit `decision`: `accepted`, `rejected` or `deferred`. The `effective_outline` is the approved headings to carry into assembly.
+3. For each selected role, carry out its scoped work and call `record_role` with `id`, `status` and `evidence` locator or reason. Observations are tied to the input and scope version. A research board is functional routing by the agent. Each role stays `NOT_RUN` until a result is recorded. Audit proof and author decisions before publication or delivery.
+4. For a named reference folder, use `sirag_read_source_folder` with `read_authorized: true`, or `python scripts/research_source_folder.py "<authorized-folder>" --include-text` for an authorized path outside the MCP workspace. By default it returns an inventory without excerpts. Supported reviewed extracts can be cited with exact locators, `local_source_id` and actual bibliographic identity. PDF page locators are physical page numbers. Missing parsing dependencies and truncation are reported in coverage.
+
+## Data-source table or expanded portal report
+
+Use `sirag_discover_data_sources` or `node scripts/sirag.mjs discoverDataSourceProduct query.json` with `topics`. Optional `provider_queries` carry the provider request and a contract authorizing that exact public query. Local matches, provider failures and incomplete access have distinct statuses. Check the originating product page and metadata or licensing terms before recommending any result.
+
+Use `sirag_data_source_product` or `node scripts/sirag.mjs dataSourceProduct sources.json` with `mode: table` or `mode: report`, `topic` and `sources`. Each entry records `name`, direct `url`, `role`, `product`, `subdomain`, `tier`, `commercial_use` and `verification_status`. `FREE_NO_FEE` expresses access without charge even if use rights are limited. For the expanded report add `subdomains_covered` or `single_layer_justified`, `methodology_text`, `limitations_text` and product details such as `producer`, `coverage`, `formats`, `license` and `caveats`. The returned Markdown ends with the grouped, linked website index for a report. Assembly applies a structural review and reports any unresolved fields. Its output carries no default SIRAG attribution.
+
+## Existing manuscript
+
+1. Inventory the actual DOCX and the requested range. Call `sirag_review_manuscript` with `mode: audit` and the requested categories. Use text input for a quick rules-based audit and a source path for Word coverage. Review the reported skipped content, protected passages, and fallback coverage.
+2. If the researcher authorized a new file, apply the specified output mode with a fresh target. Use `write_approved` for writing and `edits_approved` for modes that change wording. Compare the source SHA-256 and inspect protected facts, citations, and fields.
+3. For numbering repair, use the existing academic repair and field refresh adapters. Pass `--rtl-indexes` when the approved index profile puts titles on the right and printed labels on the left. Pass `--preserve-zotero` to leave supported citation and bibliography fields untouched and compare their code and cached text after native refresh. Other active or unsupported fields remain subject to preflight. Verify the final PDF's printed labels, targets and visible layout.
+
+## Evidence-led report
+
+1. Establish the research question, intended document, objectives, approved outline, data and limits. Run allowed discovery with `sirag_discover_literature` or `sirag_discover_geodata`. Keep returned search ledgers, record provider failures, and resolve possible duplicates during screening. DOI-less similarities are candidates for review.
+2. For each included report inspect accessible original evidence, use `sirag_verify_reference` for DOI metadata, and record any publication updates and exact claim locators. For systematic reviews, `sirag_review_flow` reconciles the supplied search records, reports and studies. Use `sirag_audit_academic_evidence` to check the paragraph, citation and objective relationships, and `sirag_export_references` for the draft bibliography exchange formats.
+3. These review, evidence and export operations may run in a local JSON workflow. Specify `systematicReviewFlow`, `academicEvidence` and `referenceExport` under the existing local-only contract. A blocked evidence step stops later steps and retains its findings.
+4. Call `sirag_build_formatted_docx` or `scripts/rigor_to_docx.py` with `delivery_mode: final` and the reviewed `evidence` object using the [evidence contract](ACADEMIC_WRITING_EVIDENCE.md). The supplied document type, outline, exact ordered prose and source IDs must match this object. Draft is the default for legacy inputs. For visuals, use ordered section `blocks` with `figure`, `map`, `chart`, `photo` or `plate`; supply an approved image hash, caption, source, stable ID, width and a body `cross_reference`. Specify lists separately when required.
+5. For each `own-result` claim supply a local JSON `result_artifacts` entry with `run_id`, `path` and `sha256`. Use a JSON Pointer as the claim's `result_locator`. The assembler checks the file hash, run ID and existence of the declared observed value. Check the scientific interpretation and any rounding against the actual value separately.
+6. Open the draft or evidence-gated file in the intended renderer, refresh fields, repaginate and inspect the pages. Verify the discussion and source behind each visual.
+
+## Reference catalogs and external specialists
+
+```powershell
+node scripts/sirag.mjs atlasCatalog "D:/My Software/Skills/SIRAG_Research_Academic_Skills/catalog.json" 01_Literature_and_Evidence
+```
+
+This reads a local Atlas JSON snapshot and filters by exact topic. Its candidate state grants no external execution. Review the original pinned path and license using the integration registry. The GIS data catalog adapter searches a separately authorized local CSV; validate the original publisher and dataset terms before use. Keep external specialist execution subject to its recorded scope, rights and tests.
+
+## Acceptance cases
+
+Use this set for before/after comparisons of task routing, questions, time to first useful result, evidence precision and requested output coverage. Keep model and fixture versions fixed. Component outcomes below describe this implementation batch and leave the end-to-end host evaluation open.
+
+| Case | Observed coverage | Next acceptance criterion |
+|---|---|---|
+| Source portal report | Existing bilingual catalog and source-report tests | Live producer, rights, coverage, and access check for each recommended data source |
+| Evidence-led report | Rendered two-page methods report from Natural Earth sample, with three checked values and a map with its caption | Broader scientific synthesis and publication review |
+| Proposal | Rejected a declared own result in an evidence-gated proposal | Approved question, feasible design and provenance through actual researcher interaction |
+| Literature review | Identified a known PRISMA DOI in live results from a three-provider search | Verify eligibility, conclusions and extracted data from a defined corpus |
+| Scientific review | Claim, citation and objective validation tests | Researcher-authorized review locating issues and checking actual methods and figures |
+| Raw Arabic spelling scope | 32-case calibration and separate 12-case synthetic evaluation by exact span/category | Larger research-domain corpus with independent expert labels |
+| Existing Arabic Word | Word passed tracked-change checks and preserved two seeded Zotero-compatible fields during the thesis refresh | Exercise the Zotero client and verify reformatting/round-trip compatibility |
+| DOI and updates | Crossref matched the known guideline DOI. A separate known retracted DOI returned a publication notice signal | Confirm the full notice from the publisher when needed |
+| Numbering and indexes | Word 16.0 verified ten index rows and three linked cross-references under Roman preliminaries and after an Abjad mutation that moved seven targets | Institutional templates, multi-page contents and further numbering profiles |
+| Spatial analysis | Verified Natural Earth sample from repaired geometries, independent area calculations and artifact-bound values to a Word/PDF report | Validate suitability for a specified study area and publication |
+| Provider failure | Simulated service response and partial coverage | Repeatable host observation of transient failures with a retained search ledger |
+| Missing data or evidence | Stale/missing evidence and stopped downstream execution tests | Researcher-facing recovery that distinguishes planned evidence from observed results |
+
+External providers, licensed models, datasets, specialized GIS and generalizations to complete theses each have their own acceptance evidence.
+
+Run the local Arabic span benchmark with `python scripts/unified_docx_review.py tests/fixtures/arabic-academic-review-holdout.json --benchmark`. Report precision and recall with their denominators. The bundled synthetic labels support repeatable regression checks and limited lexical calibration.

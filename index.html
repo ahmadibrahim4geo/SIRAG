@@ -221,7 +221,7 @@
       font-family: inherit;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .tab-btn:hover { border-color: var(--green-deep); color: var(--green-deep); }
     .tab-btn.active {
@@ -392,6 +392,20 @@
       align-items: center;
     }
     footer a { color: var(--gold-light); }
+    .tabs { gap: .5rem; }
+    .tab-btn, .card select, .card input, .card button { min-block-size: 44px; }
+    :is(button, input, select, a, summary):focus-visible { outline: 3px solid var(--green-deep); outline-offset: 3px; }
+    .two-col > * { min-inline-size: 0; }
+    .research-inputs { margin-block: 1rem; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: .75rem; }
+    .research-inputs summary { cursor: pointer; font-weight: 700; padding-block: .45rem; }
+    .prompt-box { overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: reduce) { .tab-btn { transition: none; } }
+    :is(#srcMore, #mthMore)[hidden] { display: none; }
+    :is(#srcMore, #mthMore) { margin-block-start: 1rem; }
+    @media (max-width: 580px) {
+      .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tab-btn { white-space: normal; padding-inline: .65rem; }
+    }
   </style>
 </head>
 <body>
@@ -426,7 +440,7 @@
           <span class="badge">v0.4.0-dev</span>
           <span class="badge" data-i18n="badgeSkills">60 مهارة متخصصة</span>
           <span class="badge" data-i18n="badgeMethods">101 بطاقة منهجية</span>
-          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 10 أدوات MCP</span>
+          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 17 أداة MCP</span>
           <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)</span>
         </div>
       </div>
@@ -449,28 +463,28 @@
       <span data-i18n="statMethods">بطاقة منهجية جغرافية وإحصائية</span>
     </div>
     <div class="stat-card">
-      <strong>216 + 125</strong>
-      <span data-i18n="statTests">اختبار Node + Python (محلي/CI)</span>
+      <strong>223 + 133</strong>
+      <span data-i18n="statTests">اختبارات Node وPython المسجلة</span>
     </div>
     <div class="stat-card">
       <strong>47 + 185</strong>
       <span data-i18n="statCatalogs">مصدر بيانات مرشح + سجل تكامل</span>
     </div>
     <div class="stat-card">
-      <strong>10 / 10</strong>
+      <strong>10 + 17</strong>
       <span data-i18n="statPlatforms">حزم منصات وأدوات MCP</span>
     </div>
   </section>
 
   <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="workbench" onclick="switchTab('workbench')" data-i18n="tabWorkbench">1. مولّد طلبات سِرَاج وموجه الأوضاع</button>
-    <button class="tab-btn" data-tab="sources" onclick="switchTab('sources')" data-i18n="tabSources">2. مستكشف مصادر البيانات الجغرافية</button>
-    <button class="tab-btn" data-tab="methods" onclick="switchTab('methods')" data-i18n="tabMethods">3. المناهج العلمية (101) والمهارات (60)</button>
-    <button class="tab-btn" data-tab="install" onclick="switchTab('install')" data-i18n="tabInstall">4. التثبيت والأدوات والشفافية</button>
+    <button class="tab-btn active" id="tab-workbench" role="tab" aria-controls="panel-workbench" aria-selected="true" data-tab="workbench" onclick="switchTab('workbench')" data-i18n="tabWorkbench">مولّد طلبات سِرَاج</button>
+    <button class="tab-btn" id="tab-sources" role="tab" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources" onclick="switchTab('sources')" data-i18n="tabSources">مصادر البيانات</button>
+    <button class="tab-btn" id="tab-methods" role="tab" aria-controls="panel-methods" aria-selected="false" tabindex="-1" data-tab="methods" onclick="switchTab('methods')" data-i18n="tabMethods">المناهج والمهارات</button>
+    <button class="tab-btn" id="tab-install" role="tab" aria-controls="panel-install" aria-selected="false" tabindex="-1" data-tab="install" onclick="switchTab('install')" data-i18n="tabInstall">التثبيت والأدوات</button>
   </div>
 
   <!-- TAB 1: WORKBENCH -->
-  <section class="tab-panel active" id="panel-workbench">
+  <section class="tab-panel active" id="panel-workbench" role="tabpanel" aria-labelledby="tab-workbench">
     <div class="notice" data-i18n="workbenchNotice">
       <strong>بوابة موجه الهياكل الاحترافية (Static Blueprint Portal):</strong> تولّد هذه الصفحة الساكنة في المتصفح هياكل أوامر دقيقة وأوامر CLI/MCP جاهزة دون تنفيذ تعديلات DOCX أو تنزيلات فعلية داخل المتصفح نفسه. املأ الخانات أو اتركها فارغة لتحصل على <strong>هيكل تعبئة <bdi><code>[ .... ]</code></bdi></strong> يُفعَّل عبر <bdi><code>/sirag</code></bdi> أو <bdi><code>$sirag</code></bdi> أو <bdi><code>@sirag</code></bdi>، ولتنفيذ تعديلات DOCX أو الجلسات التفاعلية محليًا شغّل <bdi><code>scripts/sirag_mcp.mjs</code></bdi> أو نصوص Python الموثقة.
     </div>
@@ -513,6 +527,7 @@
 
         <label for="wbIntent" data-i18n="lblIntent">نوع المهمة البحثية</label>
         <select id="wbIntent" onchange="buildPrompt()">
+          <option value="academic-product" data-ar="إنتاج أو مراجعة منتج أكاديمي" data-en="Produce or review an academic work">إنتاج أو مراجعة منتج أكاديمي</option>
           <option value="source-report" data-ar="تقرير علمي عن مصادر ومواقع البيانات لأي تخصص" data-en="Scientific report on data sources & portals (any domain)">تقرير علمي عن مصادر ومواقع البيانات لأي تخصص</option>
           <option value="research-paper" data-ar="إعداد ورقة بحثية / دراسة علمية متكاملة (IMRaD)" data-en="Integrated research paper / scientific study (IMRaD)">إعداد ورقة بحثية / دراسة علمية متكاملة (IMRaD)</option>
           <option value="lit-review" data-ar="دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية" data-en="Literature review, synthesis & research gap analysis">دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية</option>
@@ -524,25 +539,55 @@
         </select>
 
         <label for="wbTopic" data-i18n="lblTopic">المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)</label>
-        <input type="text" id="wbTopic" value="" placeholder="اكتب هنا موضوعك (مثل: مصادر الطاقة، التغير المناخي، التمدد العمراني، الملاحة...)" oninput="buildPrompt()">
+        <input type="text" id="wbTopic" value="" placeholder="اكتب هنا موضوعك (مثل: مصادر الطاقة، التغير المناخي، التمدد العمراني، الملاحة...)" oninput="queuePrompt()">
 
         <label for="wbScopeRegionTime" data-i18n="lblRegionTime">النطاق الجغرافي والفترة الزمنية (اختياري)</label>
-        <input type="text" id="wbScopeRegionTime" value="" placeholder="مثال: مصر / حوض النيل / عالمي (2015–2026) — أو اتركه فارغًا" oninput="buildPrompt()">
+        <input type="text" id="wbScopeRegionTime" value="" placeholder="مثال: مصر / حوض النيل / عالمي (2015–2026) — أو اتركه فارغًا" oninput="queuePrompt()">
 
         <label for="wbGenre" data-i18n="lblGenre">الشكل الأكاديمي المطلوب (Academic Genre)</label>
         <select id="wbGenre" onchange="buildPrompt()">
+          <option value="source-table" data-ar="جدول سريع لمصادر البيانات" data-en="Quick data-source table">جدول سريع لمصادر البيانات</option>
           <option value="source-report" data-ar="تقرير مصادر وبيانات علمي (تصنيف مجاني/جزئي/مدفوع)" data-en="Scientific Source & Portal Report (3-Tier Access)">تقرير مصادر وبيانات علمي (تصنيف مجاني/جزئي/مدفوع)</option>
-          <option value="research-paper" data-ar="ورقة بحثية علمية محكمة (IMRaD)" data-en="Peer-Reviewed Research Paper Format (IMRaD)">ورقة بحثية علمية محكمة (IMRaD)</option>
+          <option value="research-paper" selected data-ar="بحث علمي أصلي" data-en="Original research paper">بحث علمي أصلي</option>
+          <option value="conference-paper" data-ar="ورقة مؤتمر" data-en="Conference paper">ورقة مؤتمر</option>
+          <option value="case-study" data-ar="دراسة حالة" data-en="Case study">دراسة حالة</option>
+          <option value="book" data-ar="كتاب علمي" data-en="Academic book">كتاب علمي</option>
+          <option value="book-chapter" data-ar="فصل كتاب" data-en="Book chapter">فصل كتاب</option>
+          <option value="masters-thesis" data-ar="رسالة ماجستير" data-en="Master’s thesis">رسالة ماجستير</option>
+          <option value="doctoral-dissertation" data-ar="أطروحة دكتوراه" data-en="Doctoral dissertation">أطروحة دكتوراه</option>
+          <option value="scientific-report" data-ar="تقرير علمي" data-en="Scientific report">تقرير علمي</option>
+          <option value="technical-report" data-ar="تقرير فني" data-en="Technical report">تقرير فني</option>
           <option value="literature-review" data-ar="مراجعة نقدية للدراسات السابقة وفجوات البحث" data-en="Critical Literature Synthesis & Gap Review">مراجعة نقدية للدراسات السابقة وفجوات البحث</option>
+          <option value="systematic-review" data-ar="مراجعة منهجية" data-en="Systematic review">مراجعة منهجية</option>
           <option value="research-proposal" data-ar="خطة ومقترح بحث أكاديمي" data-en="Academic Research Proposal">خطة ومقترح بحث أكاديمي</option>
           <option value="thesis-chapter" data-ar="فصل رسالة ماجستير أو دكتوراه" data-en="Master's / Doctoral Thesis Chapter">فصل رسالة ماجستير أو دكتوراه</option>
           <option value="scientific-review" data-ar="تقرير تحكيم ومراجعة علمية" data-en="Scientific Audit / Peer-Review Report">تقرير تحكيم ومراجعة علمية</option>
         </select>
 
+        <label for="wbWork" data-ar="وضع العمل" data-en="Work mode">وضع العمل</label>
+        <select id="wbWork" onchange="buildPrompt()">
+          <option value="create" data-ar="إنشاء جديد" data-en="Create a new work">إنشاء جديد</option>
+          <option value="continue" data-ar="استكمال عمل قائم" data-en="Continue an existing work">استكمال عمل قائم</option>
+          <option value="discuss" data-ar="مناقشة واستشارة" data-en="Discuss and advise">مناقشة واستشارة</option>
+          <option value="review" data-ar="مراجعة وعرض مقترحات" data-en="Review and show suggestions">مراجعة وعرض مقترحات</option>
+          <option value="edit" data-ar="تطبيق تعديلات محددة" data-en="Apply scoped edits">تطبيق تعديلات محددة</option>
+          <option value="format" data-ar="تنسيق ضمن النطاق" data-en="Apply scoped formatting">تنسيق ضمن النطاق</option>
+        </select>
+
+        <details class="research-inputs" id="wbGuidanceFields">
+          <summary data-ar="قالب العمل وخطته ومراجعه (اختياري)" data-en="Template, outline and references (optional)">قالب العمل وخطته ومراجعه (اختياري)</summary>
+          <label for="wbGuide" data-ar="النموذج أو دليل الجهة" data-en="Template or institution guide">النموذج أو دليل الجهة</label>
+          <input type="text" id="wbGuide" oninput="queuePrompt()">
+          <label for="wbOutline" data-ar="الخطة المعتمدة أو مسارها" data-en="Approved outline or its path">الخطة المعتمدة أو مسارها</label>
+          <input type="text" id="wbOutline" oninput="queuePrompt()">
+          <label for="wbSourceFolder" data-ar="مجلد المصادر والمراجع المسموح بقراءته" data-en="Reference folder authorized for reading">مجلد المصادر والمراجع المسموح بقراءته</label>
+          <input type="text" id="wbSourceFolder" oninput="queuePrompt()">
+        </details>
+
         <label for="wbPolicy" data-i18n="lblPolicy">سياسة البيانات والشبكة</label>
         <select id="wbPolicy" onchange="buildPrompt()">
           <option value="ALLOW_VERIFIED_EXTERNAL">ALLOW_VERIFIED_EXTERNAL — بحث عميق في مصادر مفتوحة موثقة</option>
-          <option value="SUGGEST_MISSING">SUGGEST_MISSING — اقتراح المصادر وتقييمها دون تنزيل تلقائي</option>
+          <option value="SUGGEST_MISSING" selected>SUGGEST_MISSING — اقتراح المصادر وتقييمها دون تنزيل تلقائي</option>
           <option value="LOCAL_ONLY">LOCAL_ONLY — الاكتفاء بالملفات والمصادر المحلية فقط</option>
           <option value="REPORT_ONLY">REPORT_ONLY — تقرير ملاحظات وتحكيم دون تعديل الأصل</option>
         </select>
@@ -593,10 +638,10 @@
         </div>
 
         <label for="wbPath" data-i18n="lblPath">مسار الملفات أو المصادر المرفقة (اختياري)</label>
-        <input type="text" id="wbPath" placeholder="مثال: D:\Research\Data أو [لا يوجد — بحث مفتوح]" oninput="buildPrompt()">
+        <input type="text" id="wbPath" placeholder="مثال: D:\Research\Data أو [لا يوجد — بحث مفتوح]" oninput="queuePrompt()">
 
         <label for="wbMaxPages" data-i18n="lblMaxPages">الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)</label>
-        <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا لخانة اختيارية)" oninput="buildPrompt()">
+        <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا لخانة اختيارية)" oninput="queuePrompt()">
       </div>
 
       <div class="card">
@@ -606,7 +651,7 @@
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
           <button class="btn" onclick="copyPrompt()" data-i18n="btnCopy">نسخ الأمر المعروض</button>
           <button class="btn outline" onclick="copyBlankBlueprint()" data-i18n="btnCopyBlank">نسخ هيكل فارغ [____]</button>
-          <span id="copyStatus" style="font-size:0.86rem; font-weight:700; color:var(--green-deep);"></span>
+          <span id="copyStatus" role="status" style="font-size:0.86rem; font-weight:700; color:var(--green-deep);"></span>
         </div>
         <label style="margin-top:1rem;" data-i18n="lblCli">الأوامر المساعدة المحلية أو أدوات MCP ذات الصلة</label>
         <div class="prompt-box" style="background:#1F2924; font-size:0.82rem;" id="wbCliOutput"></div>
@@ -615,7 +660,7 @@
   </section>
 
   <!-- TAB 2: DATA SOURCES -->
-  <section class="tab-panel" id="panel-sources">
+  <section class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources">
     <div class="card">
       <h2 data-i18n="srcTitle">مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)</h2>
       <p style="margin-top:0; color:var(--text-muted);" data-i18n="srcNote">
@@ -633,13 +678,14 @@
           <option value="PAID_RESTRICTED">مدفوع/مقيد — PAID_RESTRICTED</option>
         </select>
       </div>
-      <div id="srcCount" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
+      <div id="srcCount" role="status" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
       <div class="item-grid" id="srcGrid"></div>
+      <button type="button" class="btn outline" id="srcMore" onclick="showMore('sources')" hidden data-ar="عرض المزيد" data-en="Show more">عرض المزيد</button>
     </div>
   </section>
 
   <!-- TAB 3: METHODS & SKILLS -->
-  <section class="tab-panel" id="panel-methods">
+  <section class="tab-panel" id="panel-methods" role="tabpanel" aria-labelledby="tab-methods">
     <div class="card">
       <h2 data-i18n="mthTitle">موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)</h2>
       <div class="catalog-controls">
@@ -651,8 +697,9 @@
           <option value="PARTIAL_COMPOSITION">PARTIAL_COMPOSITION (53)</option>
         </select>
       </div>
-      <div id="mthCount" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
+      <div id="mthCount" role="status" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
       <div class="item-grid" id="mthGrid"></div>
+      <button type="button" class="btn outline" id="mthMore" onclick="showMore('methods')" hidden data-ar="عرض المزيد" data-en="Show more">عرض المزيد</button>
     </div>
 
     <div class="card">
@@ -662,7 +709,7 @@
   </section>
 
   <!-- TAB 4: INSTALL & PACKAGES -->
-  <section class="tab-panel" id="panel-install">
+  <section class="tab-panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install">
     <div class="notice" data-i18n="invokeGuide">
       <strong>كيف يستدعي المحترفون مهارة سِرَاج داخل المحادثة؟</strong> لا تعتمد على التخمين التلقائي وحده؛ استخدم علامة الاستدعاء الصريحة لكل منصة:
       <bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>OpenCode</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> أو <bdi><code>#file:standalone/SKILL.md</code></bdi> · راجع أيضًا <a href="plugins/INSTALL_AR.md">INSTALL_AR.md</a> و<a href="plugins/INSTALL_EN.md">INSTALL_EN.md</a> و<a href="docs/PLATFORM_COMPATIBILITY.md">مصفوفة التوافق الكاملة</a>.
@@ -804,7 +851,7 @@ const I18N = {
     heroSub: "منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.",
     badgeSkills: "60 مهارة متخصصة",
     badgeMethods: "101 بطاقة منهجية",
-    badgePlatforms: "10 حزم منصات + 10 أدوات MCP",
+    badgePlatforms: "10 حزم منصات + 17 أداة MCP",
     badgePartial: "حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)",
     dlAntigravity: "حزمة Antigravity",
     viewSkill: "عرض SKILL.md المستقل",
@@ -813,10 +860,10 @@ const I18N = {
     statTests: "اختبار Node + Python (محلي/CI)",
     statCatalogs: "مصدر بيانات مرشح + سجل تكامل",
     statPlatforms: "حزم منصات وأدوات MCP",
-    tabWorkbench: "1. مولّد طلبات سِرَاج وموجه الأوضاع",
-    tabSources: "2. مستكشف مصادر البيانات الجغرافية",
-    tabMethods: "3. المناهج العلمية (101) والمهارات (60)",
-    tabInstall: "4. التثبيت والأدوات والشفافية",
+    tabWorkbench: "مولّد طلبات سِرَاج",
+    tabSources: "مصادر البيانات",
+    tabMethods: "المناهج والمهارات",
+    tabInstall: "التثبيت والأدوات",
     workbenchNotice: "<strong>بوابة موجه الهياكل الاحترافية (Static Blueprint Portal):</strong> تولّد هذه الصفحة الساكنة في المتصفح هياكل أوامر دقيقة وأوامر CLI/MCP جاهزة دون تنفيذ تعديلات DOCX أو تنزيلات فعلية داخل المتصفح نفسه. املأ الخانات أو اتركها فارغة لتحصل على <strong>هيكل تعبئة <bdi><code>[ .... ]</code></bdi></strong> يُفعَّل عبر <bdi><code>/sirag</code></bdi> أو <bdi><code>$sirag</code></bdi> أو <bdi><code>@sirag</code></bdi>، ولتنفيذ تعديلات DOCX أو الجلسات التفاعلية محليًا شغّل <bdi><code>scripts/sirag_mcp.mjs</code></bdi> أو نصوص Python الموثقة.",
     wbConfigTitle: "إعداد هيكل الأمر البحثي والحوار",
     lblPatterns: "أنماط سريعة للبداية (اختياري)",
@@ -869,19 +916,19 @@ const I18N = {
     heroSub: "Bilingual geographic scientific research skill and modular framework governing source & data discovery, verification, spatial analysis, cartography, academic writing, and reproducibility.",
     badgeSkills: "60 Specialist Skills",
     badgeMethods: "101 Method Cards",
-    badgePlatforms: "10 Host Bundles + 10 MCP Tools",
+    badgePlatforms: "10 platform packages and 17 MCP tools",
     badgePartial: "Acceptance Status: PARTIAL (Development Snapshot)",
     dlAntigravity: "Antigravity Bundle",
     viewSkill: "View Standalone SKILL.md",
     statSkills: "Specialist Skills & Modes",
     statMethods: "Geographic & Statistical Method Cards",
-    statTests: "Node + Python Tests (Local / CI)",
+    statTests: "Node and Python test cases",
     statCatalogs: "Candidate Data Sources + Integration Records",
     statPlatforms: "Host Bundles & MCP Tools",
-    tabWorkbench: "1. SIRAG Prompt & Mode Builder",
-    tabSources: "2. Geodata Discovery Explorer",
-    tabMethods: "3. 101 Method Cards & 60 Skills",
-    tabInstall: "4. Install, Packages & Governance",
+    tabWorkbench: "Prompt builder",
+    tabSources: "Data sources",
+    tabMethods: "Methods and skills",
+    tabInstall: "Installation and tools",
     workbenchNotice: "<strong>Static Prompt Blueprint Portal:</strong> This browser page composes research prompts and local CLI/MCP payloads only — it does not modify DOCX files or run downloads inside the browser. Fill fields or leave blanks for a <strong><bdi><code>[ .... ]</code></bdi> fill-in blueprint</strong> using <bdi><code>/sirag</code></bdi>, <bdi><code>$sirag</code></bdi>, or <bdi><code>@sirag</code></bdi>, and run <bdi><code>scripts/sirag_mcp.mjs</code></bdi> or Python pipelines locally for DOCX editing.",
     wbConfigTitle: "Research & Dialogue Blueprint Config",
     lblPatterns: "Quick Blueprint Presets (Optional)",
@@ -941,8 +988,8 @@ const HOST_PREFIX = {
 
 const GENRE_SECTIONS = {
   "source-report": {
-    ar: "ملخص تنفيذي، منهجية التفكيك والبحث العميق، جداول تقييم المصادر (FREE_OPEN / FREEMIUM_CONDITIONAL / PAID_RESTRICTED)، النقد المقارن والقيود، سجل الموثوقية والمراجع",
-    en: "Executive Summary, Domain Decomposition & Search Methodology, Tiered Comparative Source Tables (FREE_OPEN / FREEMIUM_CONDITIONAL / PAID_RESTRICTED), Critical Appraisal & Caveats, Verification Ledger & References"
+    ar: "الهدف والنطاق، منهج البحث، تقييم المنتجات والمقارنة والتوصيات والقيود، ثم فهرس مواقع ومصادر البيانات مصنّفًا بالأسماء والروابط المباشرة",
+    en: "Purpose and scope, search method, product assessment, comparison, recommendations and limitations, followed by a classified index of websites and direct links"
   },
   "research-paper": {
     ar: "الملخص، المقدمة والإشكالية، المنهجية والبيانات، النتائج المرصودة، المناقشة العلمية (مع ربط الأدبيات)، القيود، قائمة المراجع",
@@ -965,6 +1012,20 @@ const GENRE_SECTIONS = {
     en: "Review Summary, Major Issues with Exact Locators, Minor & Linguistic Notes, Evidence-Based Recommendation"
   }
 };
+
+const OUTLINE_ALIASES = {
+  "conference-paper": "research-paper",
+  "book-chapter": "thesis-chapter",
+  "doctoral-dissertation": "masters-thesis",
+  "technical-report": "scientific-report"
+};
+Object.assign(GENRE_SECTIONS, {
+  book: {ar: "غرض الكتاب، مقدمة، أبواب وفصول بحسب الخطة، خلاصة ومراجع وفهارس بحسب الحاجة", en: "Purpose, introduction, approved parts and chapters, synthesis, references, and required indexes"},
+  "masters-thesis": {ar: "صفحات وفهارس الجامعة، المقدمة والأهداف، الإطار العلمي والمنهج، الفصول والنتائج والمناقشة، المراجع والملاحق", en: "Institutional front matter and indexes, introduction and objectives, scholarly context and methods, chapters, findings and discussion, references and appendices"},
+  "scientific-report": {ar: "الهدف والنطاق والمنهج والنتائج ومناقشتها والقيود والتوصيات والمراجع", en: "Purpose, scope, methods, findings, discussion, limitations, recommendations and references"},
+  "case-study": {ar: "وصف الحالة وحدودها، اختيارها والمنهج ومصادر الأدلة، التحليل والقيود وقابلية التعميم", en: "Case definition and boundaries, selection and methods, evidence and analysis, limitations and transferability"},
+  "systematic-review": {ar: "سؤال البحث والبروتوكول، البحث والفرز، تقييم الجودة، التوليف والقيود والمراجع وفق إرشاد الإبلاغ الملائم", en: "Question and protocol, search and screening, appraisal, synthesis, limitations and references under the applicable reporting guidance"}
+});
 
 const ROUTE_PRESETS = {
   "source-report": {
@@ -1082,10 +1143,40 @@ const FALLBACK_METHODS = [
 let SOURCES_DATA = FALLBACK_SOURCES;
 let METHODS_DATA = FALLBACK_METHODS;
 
+const wb = Object.fromEntries([...document.querySelectorAll("#panel-workbench [id]")].map(el => [el.id, el]));
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+let activeTab = "workbench";
+let promptFrame = 0;
+
 function switchTab(id) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+  activeTab = id;
+  for (const tab of tabs) {
+    const selected = tab.dataset.tab === id;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).classList.toggle("active", selected);
+  }
+  if (id === "sources" || id === "methods") loadCatalog(id);
 }
+
+document.querySelector(".tabs").addEventListener("keydown", event => {
+  const current = tabs.indexOf(event.target);
+  if (current === -1) return;
+  const step = LANG === "ar" ? -1 : 1;
+  let next;
+  switch (event.key) {
+    case "ArrowRight": next = (current + step + tabs.length) % tabs.length; break;
+    case "ArrowLeft": next = (current - step + tabs.length) % tabs.length; break;
+    case "Home": next = 0; break;
+    case "End": next = tabs.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  const tab = tabs[next];
+  switchTab(tab.dataset.tab);
+  tab.focus();
+});
 
 function toggleLang() {
   LANG = LANG === "ar" ? "en" : "ar";
@@ -1096,24 +1187,10 @@ function toggleLang() {
     const key = el.dataset.i18n;
     if (I18N[LANG][key]) el.innerHTML = I18N[LANG][key];
   });
-  document.querySelectorAll("#wbDialogueMode option").forEach(opt => {
-    opt.textContent = opt.dataset[LANG] || opt.textContent;
-  });
-  document.querySelectorAll("#wbHost option").forEach(opt => {
-    opt.textContent = opt.dataset[LANG] || opt.textContent;
-  });
-  document.querySelectorAll("#wbIntent option").forEach(opt => {
-    opt.textContent = opt.dataset[LANG] || opt.textContent;
-  });
-  document.querySelectorAll("#wbGenre option").forEach(opt => {
-    opt.textContent = opt.dataset[LANG] || opt.textContent;
-  });
-  document.querySelectorAll("#wbOutputMode option").forEach(opt => {
-    opt.textContent = opt.dataset[LANG] || opt.textContent;
-  });
+  for (const el of document.querySelectorAll("[data-ar][data-en]")) el.textContent = el.dataset[LANG];
   buildPrompt();
-  renderSources();
-  renderMethods();
+  if (activeTab === "sources") renderSources();
+  if (activeTab === "methods") renderMethods();
 }
 
 function applyPattern(presetKey) {
@@ -1122,11 +1199,17 @@ function applyPattern(presetKey) {
     document.getElementById("wbScopeRegionTime").value = "";
     document.getElementById("wbPath").value = "";
     document.getElementById("wbMaxPages").value = "";
+    wb.wbGuide.value = "";
+    wb.wbOutline.value = "";
+    wb.wbSourceFolder.value = "";
   };
+  wb.wbWork.value = "create";
+  wb.wbPolicy.value = "SUGGEST_MISSING";
   if (presetKey === "blank") {
     clearAll();
   } else if (presetKey === "guided-topic") {
     clearAll();
+    wb.wbWork.value = "discuss";
     document.getElementById("wbDialogueMode").value = "Guided";
     document.getElementById("wbIntent").value = "planning";
     document.getElementById("wbGenre").value = "research-proposal";
@@ -1155,6 +1238,7 @@ function applyPattern(presetKey) {
     document.getElementById("wbOutputMode").value = "auto-research";
   } else if (presetKey === "docx-redline") {
     clearAll();
+    wb.wbWork.value = "review";
     document.getElementById("wbDialogueMode").value = "Guided";
     document.getElementById("wbIntent").value = "proofread";
     document.getElementById("wbGenre").value = "scientific-review";
@@ -1162,12 +1246,23 @@ function applyPattern(presetKey) {
     document.getElementById("wbOutputMode").value = "red-comments";
   } else if (presetKey === "docx-format") {
     clearAll();
+    wb.wbWork.value = "format";
     document.getElementById("wbDialogueMode").value = "Guided";
     document.getElementById("wbIntent").value = "docx-prod";
     document.getElementById("wbGenre").value = "thesis-chapter";
     document.getElementById("wbOutputMode").value = "auto-research";
   }
   buildPrompt();
+}
+
+function taskPreset() {
+  const key = wb.wbIntent.value;
+  const work = wb.wbWork.value;
+  if (key !== "academic-product" && key !== "source-report") return ROUTE_PRESETS[key];
+  if (["review", "edit"].includes(work)) return ROUTE_PRESETS.proofread;
+  if (work === "format") return ROUTE_PRESETS["docx-prod"];
+  if (work === "discuss") return ROUTE_PRESETS.planning;
+  return ROUTE_PRESETS["research-paper"];
 }
 
 function composePromptText(forceBlank = false) {
@@ -1184,11 +1279,41 @@ function composePromptText(forceBlank = false) {
   const policy = document.getElementById("wbPolicy").value;
   const outLang = document.getElementById("wbLang").value;
   const cite = document.getElementById("wbCite").value;
-  const preset = ROUTE_PRESETS[key] || ROUTE_PRESETS["source-report"];
+  const work = wb.wbWork.value;
+  const template = forceBlank ? "" : wb.wbGuide.value.trim();
+  const outline = forceBlank ? "" : wb.wbOutline.value.trim();
+  const sourceFolder = forceBlank ? "" : wb.wbSourceFolder.value.trim();
+  const preset = taskPreset();
   const invokeTag = (HOST_PREFIX[host] || HOST_PREFIX.generic)[outLang === "en" ? "en" : "ar"];
-  const sectionsGuide = GENRE_SECTIONS[genre] || GENRE_SECTIONS["research-paper"];
+  const sectionsGuide = GENRE_SECTIONS[OUTLINE_ALIASES[genre] || genre] || GENRE_SECTIONS["research-paper"];
+  const creating = work === "create" || work === "continue";
+  const sourceProduct = creating && (genre === "source-table" || genre === "source-report");
+  if (sourceProduct) {
+    const table = genre === "source-table";
+    const inputs = [rawTopic, rawGeo, sourceFolder].filter(Boolean).join(" | ");
+    const arFormat = table
+      ? "سلّم جدولًا مرقمًا ومصنفًا فقط: الرقم، التصنيف، اسم الموقع، الرابط المباشر، النوع، والبيانات المتاحة. أضف شروط الإتاحة المختصرة عند الحاجة."
+      : `سلّم تقريرًا أكاديميًا موسّعًا يتضمن ${sectionsGuide.ar}.`;
+    const enFormat = table
+      ? "Deliver a short numbered and classified table: number, category, website, direct link, role and available data. Include significant access conditions."
+      : `Deliver an expanded academic report with ${sectionsGuide.en}.`;
+    if (outLang !== "en") {
+      return [
+        `فعّل سِرَاج (${invokeTag}). اجمع مصادر البيانات للموضوع والنطاق: ${inputs || "[البيانات المطلوبة والنطاق]"}.`,
+        `سياسة البيانات: ${policy}. وسّع البحث المأذون به بمرادفات وموضوعات فرعية، وتحقق من المنتج الأصلي ورابطه وتغطيته. اسأل فقط عن النطاق المؤثر غير المحدد.`,
+        "افصل تكلفة الوصول والحصة المجانية وحقوق الاستخدام التجاري. سجّل حدود البحث والحالات التي تعذّر التحقق منها. لا تنزّل بيانات ولا ترسل ملفات محلية.",
+        arFormat, "استخدم هوية الباحث المقدّمة فقط، من غير ختم سِراج."
+      ].join("\n");
+    }
+    return [
+      `${invokeTag}. Find data sources for ${inputs || "[dataset topic and scope]"}.`,
+      `Data policy: ${policy}. Search authorized catalogs and original providers using synonyms and relevant subtopics. Ask only about consequential missing scope. Verify source roles, links and coverage.`,
+      "Separate access costs, free quotas and commercial rights. Mark gaps and unverified conditions. Do not download datasets or transmit local files.",
+      enFormat, "Use the researcher’s supplied identity only. Do not brand the deliverable."
+    ].join("\n");
+  }
 
-  if (LANG === "ar" && outLang !== "en") {
+  if (outLang !== "en") {
     const topicSlot = rawTopic || (key === "planning" && dMode === "Guided" ? "[لم يحدد الباحث موضوعًا بعد — ابدأ بحوار موجّه واقترح 3 خيارات بحثية قابلة للتنفيذ]" : "[اكتب هنا الموضوع البحثي أو مجال البيانات الدقيق ...]");
     const geoSlot = rawGeo || "[اكتب هنا النطاق الجغرافي والفترة الزمنية — مثل: مصر 2015–2026 ...]";
     const pagesSlot = rawPages ? `لا يتجاوز ${rawPages} صفحات (وزّع ميزانية الكلمات على الأقسام مسبقًا دون حشو أو بتر للمراجع والقيود)` : "[اختياري: اكتب الحد الأقصى للصفحات — مثل: لا يتجاوز 8 صفحات — أو اتركه مفتوحًا]";
@@ -1200,10 +1325,14 @@ function composePromptText(forceBlank = false) {
       `### أولًا: بطاقة نطاق البحث والتحكم بالصيغ (املأ أو عدّل الخانات التالية):`,
       `- وضع التفاعل: ${dMode} (${dMode === "Guided" ? "اعرض بطاقة فهم الهدف أولًا، واقبل التفويض عند غياب التفاصيل، واسأل 1–2 سؤالًا مركّزًا لكل جولة" : dMode === "Expert" ? "مراجعة معمّقة للأدلة والبنية والمنهجيات" : "تنفيذ مباشر منضبط بقفل النطاق"})`,
       `- المهمة المطلوبة: ${preset.arTask}`,
+      `- وضع العمل: ${work} | نوع المنتج: ${genre}.`,
       `- الموضوع / التخصص البحثي: ${topicSlot}`,
       `- النطاق الجغرافي والفترة الزمنية: ${geoSlot}`,
       `- الحد الأقصى للصفحات: ${pagesSlot}`,
       `- الملفات أو المصادر المرفقة: ${pathSlot}`,
+      ...(template ? [`- القالب أو دليل الجهة: ${template}`] : []),
+      ...(outline ? [`- الخطة والعناوين المعتمدة: ${outline}`] : []),
+      ...(sourceFolder ? [`- مجلد المصادر المأذون به: ${sourceFolder}. اجرده محليًا واربط الاستشهاد بموضعه في الملف.`] : []),
       `- بروفايل الخطوط الأكاديمي: ${fontProfile} | صيغة المخرج/DOCX: ${outMode}`,
       `- سياسة البيانات/الشبكة: ${policy} | لغة الصياغة: ${outLang === "bilingual" ? "العربية الفصحى مع تثبيت المصطلح الإنجليزي عند أول ورود" : "العربية الفصحى الأكاديمية الرصينة"} | التوثيق: ${cite}`,
       ``,
@@ -1215,7 +1344,8 @@ function composePromptText(forceBlank = false) {
       `2. استخلص المصطلحات والمناهج من المصادر المقروءة فعليًا (FULL_TEXT / ABSTRACT_AVAILABLE) بأسلوب علمي رصين يتفادى الركاكة والحشو والترجمة الحرفية، مع الحفاظ التام على الأرقام والاستشهادات والمعادلات.`,
       ``,
       `### رابعًا: الهيكل المعتمد وسجل الموثوقية:`,
-      `- الأقسام الإلزامية (${genre}): ${sectionsGuide.ar}.`,
+      creating ? `- اتبع القالب والخطة المقدمين وحافظ على العناوين وترتيبها. للمنتج الكامل، عند غياب خطة أو قالب ووجود قرار مؤثر، اسأل مرة واحدة عن دليل الجهة أو تفويض اختيار بنية مناسبة. بنية مقترحة عند التفويض: ${sectionsGuide.ar}.` : "- اعمل داخل النطاق المحدد، واعرض البديل وموضعه وسببه وأثره. نفّذ التغيير المطلوب فقط، واعرض أي توسيع للموافقة.",
+      "- سلّم باسم الباحث حسب البيانات المتاحة ومن غير ختم سِراج. حافظ على قراراته ما دامت المدخلات مطابقة للنسخة التي وافق عليها.",
       `- أظهر حالة التحقق لكل مصدر ورابط وتوافر الخطوط والقيود العلمية دون أي اختلاق.`
     ].join("\n");
   }
@@ -1231,10 +1361,14 @@ function composePromptText(forceBlank = false) {
     `### 1. Research, Dialogue & Typography Specification:`,
     `- Interaction Mode: ${dMode} (${dMode === "Guided" ? "Present a Goal-First Understanding Card, accept delegation when asked, and ask at most 1-2 focused questions per round" : dMode === "Expert" ? "Deep architectural, methodological and peer-review governance" : "Direct scoped execution"})`,
     `- Task Objective: ${preset.enTask}`,
+    `- Work mode: ${work} | Product: ${genre}.`,
     `- Topic / Discipline: ${topicSlot}`,
     `- Study Area & Time Period: ${geoSlot}`,
     `- Maximum Page Cap: ${pagesSlot}`,
     `- Provided Files / Sources: ${pathSlot}`,
+    ...(template ? [`- Template or institution guide: ${template}`] : []),
+    ...(outline ? [`- Approved outline and headings: ${outline}`] : []),
+    ...(sourceFolder ? [`- Authorized reference folder: ${sourceFolder}. Inventory it locally and bind citations to locators in the files.`] : []),
     `- Typography Profile: ${fontProfile} | Output / DOCX Mode: ${outMode}`,
     `- Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}`,
     ``,
@@ -1246,32 +1380,38 @@ function composePromptText(forceBlank = false) {
     `2. Synthesize methods and evidence strictly from inspected FULL_TEXT / ABSTRACT_AVAILABLE sources without extrapolating from METADATA_ONLY or inventing references, statistics, or unseen local renders.`,
     ``,
     `### 4. Required Genre Outline & Verification Ledger:`,
-    `- Required Sections (${genre}): ${sectionsGuide.en}.`,
+    creating ? `- Follow the supplied template and outline, preserving heading wording and order. For whole works, ask once when a consequential structure decision remains unresolved. If delegated, suggested structure: ${sectionsGuide.en}.` : "- Stay within the requested scope. Show the original, proposal, location, rationale and meaning impact. Apply the requested changes only and seek approval for any broader amendment.",
+    "- Use the supplied researcher identity without a SIRAG stamp. Preserve decisions while their approved inputs remain current.",
     `- Report verification status, font fallback notices, and honest limitations.`
   ].join("\n");
 }
 
+function queuePrompt() {
+  if (!promptFrame) promptFrame = requestAnimationFrame(buildPrompt);
+}
+
 function buildPrompt() {
-  const dMode = document.getElementById("wbDialogueMode").value;
-  const fontProfile = document.getElementById("wbFontProfile").value;
-  const key = document.getElementById("wbIntent").value;
-  const genre = document.getElementById("wbGenre").value;
-  const outLang = document.getElementById("wbLang").value;
-  const preset = ROUTE_PRESETS[key] || ROUTE_PRESETS["source-report"];
-
-  document.getElementById("wbModes").innerHTML = `<span class="pill status-partial">Mode: ${dMode}</span>` + preset.modes
-    .map(m => `<span class="pill status-tested">sirag:${m}</span>`)
-    .join("") + `<span class="pill">${genre}</span><span class="pill">${fontProfile}</span>`;
-
-  const outBox = document.getElementById("wbPromptOutput");
-  outBox.style.direction = (LANG === "en" || outLang === "en") ? "ltr" : "rtl";
-  outBox.textContent = composePromptText(false);
-  document.getElementById("wbCliOutput").textContent = preset.cli;
+  if (promptFrame) cancelAnimationFrame(promptFrame);
+  promptFrame = 0;
+  const genre = wb.wbGenre.value;
+  const isSource = ["source-table", "source-report"].includes(genre) && ["create", "continue"].includes(wb.wbWork.value);
+  const preset = isSource ? ROUTE_PRESETS["source-report"] : taskPreset();
+  const labels = [wb.wbWork.selectedOptions[0].textContent, wb.wbGenre.selectedOptions[0].textContent];
+  const modes = [...labels, ...preset.modes.map(mode => `sirag:${mode}`)].join(" · ");
+  if (wb.wbModes.textContent !== modes) wb.wbModes.textContent = modes;
+  const outBox = wb.wbPromptOutput;
+  outBox.dir = wb.wbLang.value === "en" ? "ltr" : "rtl";
+  const prompt = composePromptText();
+  if (outBox.textContent !== prompt) outBox.textContent = prompt;
+  const commands = isSource
+    ? "MCP: sirag_discover_data_sources, sirag_data_source_product\nCLI: node scripts/sirag.mjs discoverDataSourceProduct query.json\nCLI: node scripts/sirag.mjs dataSourceProduct sources.json"
+    : preset.cli;
+  if (wb.wbCliOutput.textContent !== commands) wb.wbCliOutput.textContent = commands;
 }
 
 function copyPrompt() {
-  const text = document.getElementById("wbPromptOutput").textContent;
-  navigator.clipboard?.writeText(text).then(() => {
+  buildPrompt();
+  copyText(wb.wbPromptOutput.textContent).then(() => {
     document.getElementById("copyStatus").textContent = LANG === "ar" ? "✓ تم النسخ" : "✓ Copied";
     setTimeout(() => document.getElementById("copyStatus").textContent = "", 2200);
   }).catch(() => {
@@ -1281,7 +1421,7 @@ function copyPrompt() {
 
 function copyBlankBlueprint() {
   const text = composePromptText(true);
-  navigator.clipboard?.writeText(text).then(() => {
+  copyText(text).then(() => {
     document.getElementById("copyStatus").textContent = LANG === "ar" ? "✓ تم نسخ الهيكل الفارغ" : "✓ Blank Skeleton Copied";
     setTimeout(() => document.getElementById("copyStatus").textContent = "", 2200);
   }).catch(() => {
@@ -1290,16 +1430,48 @@ function copyBlankBlueprint() {
   });
 }
 
+async function copyText(text) {
+  if (!navigator.clipboard?.writeText) throw Error("Clipboard unavailable");
+  await navigator.clipboard.writeText(text);
+}
+
+const catalogPaging = {sources: 30, methods: 30};
+const catalogLoads = new Map();
+const searchCache = new WeakMap();
+const htmlEscapes = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
+function escapeHtml(text) { return String(text ?? "").replace(/[&<>"']/g, character => htmlEscapes[character]); }
+
+function officialLink(value) {
+  try {
+    const url = new URL(value);
+    if (["http:", "https:"].includes(url.protocol) && !url.username && !url.password) return escapeHtml(url.href);
+  } catch {}
+  return "";
+}
+
+function matchSearch(record, query, keys) {
+  if (!query) return true;
+  if (!searchCache.has(record)) searchCache.set(record, keys.map(key => record[key]).join(" ").toLowerCase());
+  return searchCache.get(record).includes(query);
+}
+
+function showMore(id) {
+  catalogPaging[id] += 30;
+  if (id === "sources") renderSources(false);
+  else renderMethods(false);
+}
+
 function populateThemes() {
   const sel = document.getElementById("srcTheme");
   const current = sel.value;
   const themes = [...new Set(SOURCES_DATA.map(x => x.theme).filter(Boolean))].sort();
-  sel.innerHTML = `<option value="ALL">كل التصنيفات / All Themes (${SOURCES_DATA.length})</option>` +
-    themes.map(t => `<option value="${t}">${t}</option>`).join("");
+  sel.replaceChildren(new Option(`كل التصنيفات / All Themes (${SOURCES_DATA.length})`, "ALL"),
+    ...themes.map(theme => new Option(theme, theme)));
   if ([...sel.options].some(o => o.value === current)) sel.value = current;
 }
 
-function renderSources() {
+function renderSources(reset = true) {
+  if (reset) catalogPaging.sources = 30;
   const q = document.getElementById("srcSearch").value.trim().toLowerCase();
   const theme = document.getElementById("srcTheme").value;
   const tier = document.getElementById("srcTier").value;
@@ -1307,60 +1479,64 @@ function renderSources() {
     if (theme !== "ALL" && r.theme !== theme) return false;
     if (tier !== "ALL" && (r.access_tier || "FREEMIUM_CONDITIONAL") !== tier) return false;
     if (!q) return true;
-    return [r.id, r.title, r.theme, r.access_tier, r.tags, r.note, r.kind, r.url].join(" ").toLowerCase().includes(q);
+    return matchSearch(r, q, ["id", "title", "theme", "access_tier", "tags", "note", "kind", "url"]);
   });
-  document.getElementById("srcCount").textContent = (LANG === "ar" ? "النتائج المعروضة: " : "Showing sources: ") + rows.length;
-  document.getElementById("srcGrid").innerHTML = rows.map(r => {
+  const shown = rows.slice(0, catalogPaging.sources);
+  document.getElementById("srcCount").textContent = (LANG === "ar" ? "النتائج المعروضة: " : "Showing sources: ") + shown.length + " / " + rows.length;
+  document.getElementById("srcMore").hidden = shown.length === rows.length;
+  document.getElementById("srcGrid").innerHTML = shown.map(r => {
     const t = r.access_tier || "FREEMIUM_CONDITIONAL";
     const tCls = t === "FREE_OPEN" ? "status-tested" : (t === "FREEMIUM_CONDITIONAL" ? "status-partial" : "status-unverified");
+    const url = officialLink(r.url);
     return `
     <article class="item-card">
       <div>
         <div class="pill-list" style="margin-top:0;">
-          <span class="pill ${tCls}">${t}</span>
-          <span class="pill status-partial">${r.kind || "source"}</span>
-          <span class="pill">${r.theme || "general"}</span>
-          <span class="pill status-unverified">${r.access || "UNVERIFIED"}</span>
+          <span class="pill ${tCls}">${escapeHtml(t)}</span>
+          <span class="pill status-partial">${escapeHtml(r.kind || "source")}</span>
+          <span class="pill">${escapeHtml(r.theme || "general")}</span>
+          <span class="pill status-unverified">${escapeHtml(r.access || "UNVERIFIED")}</span>
         </div>
-        <h3>${r.title}</h3>
-        <p>${r.note || r.tags || ""}</p>
+        <h3>${escapeHtml(r.title)}</h3>
+        <p>${escapeHtml(r.note || r.tags)}</p>
       </div>
-      <div style="margin-top:0.4rem;">
-        <a href="${r.url}" target="_blank" rel="noopener" style="font-size:0.82rem; word-break:break-all;">${r.url}</a>
-      </div>
+      ${url ? `<div style="margin-top:0.4rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; overflow-wrap:anywhere;">${url}</a></div>` : ""}
     </article>
   `;
   }).join("");
 }
 
-function renderMethods() {
+function renderMethods(reset = true) {
+  if (reset) catalogPaging.methods = 30;
   const q = document.getElementById("mthSearch").value.trim().toLowerCase();
   const st = document.getElementById("mthStatus").value;
   const rows = METHODS_DATA.filter(r => {
     const status = r.implementation_status || r.component_status || r.status || "PARTIAL_COMPOSITION";
     if (st !== "ALL" && status !== st) return false;
     if (!q) return true;
-    return [r.method_id, r.title, r.name_ar, r.name_en, r.family, r.algorithm_or_formula, r.definition, ...(r.equations || [])].join(" ").toLowerCase().includes(q);
+    return matchSearch(r, q, ["method_id", "title", "name_ar", "name_en", "family", "algorithm_or_formula", "definition", "equations"]);
   });
-  document.getElementById("mthCount").textContent = (LANG === "ar" ? "البطاقات المعروضة: " : "Showing method cards: ") + rows.length + " / " + METHODS_DATA.length;
-  document.getElementById("mthGrid").innerHTML = rows.slice(0, 48).map(r => {
+  const shown = rows.slice(0, catalogPaging.methods);
+  document.getElementById("mthCount").textContent = (LANG === "ar" ? "البطاقات المعروضة: " : "Showing method cards: ") + shown.length + " / " + rows.length;
+  document.getElementById("mthMore").hidden = shown.length === rows.length;
+  document.getElementById("mthGrid").innerHTML = shown.map(r => {
     const status = r.implementation_status || r.component_status || "PARTIAL_COMPOSITION";
     const cls = status === "NATIVE_FIXTURE_TESTED" || status === "NUMERIC_TESTED" ? "status-tested" : "status-partial";
     const title = r.name_ar ? `${r.name_ar} — ${r.name_en || r.method_id}` : (r.title || r.method_id);
-    const desc = r.definition || r.algorithm_or_formula || "";
-    const eq = (r.equations && r.equations[0]) ? r.equations[0] : (r.algorithm_or_formula || "");
+    const desc = String(r.definition || r.algorithm_or_formula || "");
+    const eq = String(r.equations?.[0] || r.algorithm_or_formula || "");
     return `
       <article class="item-card">
         <div>
           <div class="pill-list" style="margin-top:0;">
-            <span class="pill ${cls}">${status}</span>
-            <span class="pill">${r.family || "geography"}</span>
+            <span class="pill ${cls}">${escapeHtml(status)}</span>
+            <span class="pill">${escapeHtml(r.family || "geography")}</span>
           </div>
-          <h3>${title}</h3>
-          <p>${desc.slice(0, 170)}</p>
-          ${eq ? `<p style="margin-top:0.35rem; font-size:0.78rem; color:var(--dark-support);"><code>${eq.slice(0, 110)}</code></p>` : ""}
+          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(desc.slice(0, 170))}</p>
+          ${eq ? `<p style="margin-top:0.35rem; font-size:0.78rem; color:var(--dark-support);"><code>${escapeHtml(eq.slice(0, 110))}</code></p>` : ""}
         </div>
-        <div style="font-size:0.78rem; color:var(--text-muted);"><code>${r.method_id}</code></div>
+        <div style="font-size:0.78rem; color:var(--text-muted);"><code>${escapeHtml(r.method_id)}</code></div>
       </article>
     `;
   }).join("");
@@ -1372,33 +1548,40 @@ function renderSkillsList() {
     .join("");
 }
 
-async function hydrateFromRepoJson() {
+async function readCatalog(id) {
+  if (location.protocol === "file:") return null;
+  const url = id === "sources" ? "./libraries/data-source-registry/discovery-candidates.json" : "./knowledge/methodologies/plan-method-index.json";
   try {
-    const res = await fetch("./libraries/data-source-registry/discovery-candidates.json");
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length) SOURCES_DATA = data;
-    }
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (Array.isArray(data) && data.length && data.every(row => row && typeof row === "object")) return data;
   } catch {}
-  populateThemes();
-  renderSources();
+  return null;
+}
 
-  try {
-    const res2 = await fetch("./knowledge/methodologies/plan-method-index.json");
-    if (res2.ok) {
-      const data2 = await res2.json();
-      if (Array.isArray(data2) && data2.length) METHODS_DATA = data2;
+function loadCatalog(id) {
+  if (id === "sources") {
+    populateThemes();
+    renderSources(false);
+  } else {
+    renderMethods(false);
+    if (!catalogLoads.has(id)) renderSkillsList();
+  }
+  if (catalogLoads.has(id)) return;
+  catalogLoads.set(id, readCatalog(id).then(data => {
+    if (!data) return;
+    if (id === "sources") {
+      SOURCES_DATA = data;
+      if (activeTab === id) { populateThemes(); renderSources(false); }
+    } else {
+      METHODS_DATA = data;
+      if (activeTab === id) renderMethods(false);
     }
-  } catch {}
-  renderMethods();
+  }));
 }
 
 buildPrompt();
-populateThemes();
-renderSources();
-renderMethods();
-renderSkillsList();
-hydrateFromRepoJson();
 </script>
 </body>
 </html>

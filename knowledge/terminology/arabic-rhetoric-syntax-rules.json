@@ -1,5 +1,95 @@
 [
   {
+    "code": "AR_JUSSIVE_LAM_YAKUN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])لم يكون(?![\\w\\u0621-\\u065f])",
+    "replacement": "لم يكن",
+    "suggestion": "يجزم حرف النفي «لم» المضارع، فتحذف الواو هنا: لم يكن."
+  },
+  {
+    "code": "AR_JUSSIVE_LAM_YAZAL",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])لم يزال(?![\\w\\u0621-\\u065f])",
+    "replacement": "لم يزل",
+    "suggestion": "يجزم حرف النفي «لم» المضارع، فتحذف الألف هنا: لم يزل."
+  },
+  {
+    "code": "AR_JUSSIVE_LAM_YADAAM",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])لم يدوم(?![\\w\\u0621-\\u065f])",
+    "replacement": "لم يدم",
+    "suggestion": "علامة الجزم في هذا الموضع السكون مع حذف حرف العلة من وسط الفعل: لم يدم."
+  },
+  {
+    "code": "AR_DUAL_AFTER_PREPOSITION_VARIABLE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<=على )متغيّ?ران(?![\\w\\u0621-\\u065f])",
+    "replacement": "متغيّرين",
+    "suggestion": "يُجرّ المثنّى بالياء بعد «على». راجع أن المقصود مثنّى وأن «على» حرف جر في هذا السياق."
+  },
+  {
+    "code": "AR_DUAL_AFTER_PREPOSITION_MODEL",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<=بين )نموذجان(?![\\w\\u0621-\\u065f])",
+    "replacement": "نموذجين",
+    "suggestion": "يُجرّ المثنّى بالياء إذا وقع مضافًا إليه بعد «بين»."
+  },
+  {
+    "code": "AR_DEMONSTRATIVE_THIS_STUDY",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])هذا الدراسة(?![\\w\\u0621-\\u065f])",
+    "replacement": "هذه الدراسة",
+    "suggestion": "اسم الإشارة «هذه» يطابق المشار إليه المؤنث المفرد «الدراسة»."
+  },
+  {
+    "code": "AR_NUMBER_AGREEMENT_PARAGRAPHS",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])ثلاثة فقرات(?![\\w\\u0621-\\u065f])",
+    "replacement": "ثلاث فقرات",
+    "suggestion": "أعداد الثلاثة إلى العشرة تخالف مفرد المعدود في التذكير والتأنيث. مفرد «فقرات» فقرة، والصيغة هنا «ثلاث فقرات»."
+  },
+  {
+    "code": "AR_RELATIVE_PRONOUN_STUDY",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<=الدراسة )الذي(?= استندت| تناولت| أُجريت)",
+    "replacement": "التي",
+    "suggestion": "يطابق اسم الموصول مرجعه. راجع إسناد الجملة إلى «الدراسة» قبل اعتماد المؤنث «التي»."
+  },
+  {
+    "code": "AR_SCIENTIFIC_ABSOLUTE_CERTAINTY",
+    "language": "ar",
+    "category": "style",
+    "classification": "SCIENTIFIC_REVIEW",
+    "confidence": "context_required",
+    "pattern": "بما لا يدع مجالًا للشك|تثبت النتائج بشكل قاطع",
+    "replacement": null,
+    "suggestion": "تحقق من أن تصميم الدراسة والأدلة المتاحة يسوغان درجة الجزم. ناقش حدود الادعاء قبل أي تغيير في معناه."
+  },
+  {
     "code": "AR_CALQUE_IN_LIGHT_OF_FACT",
     "language": "ar",
     "category": "style",
@@ -38,7 +128,7 @@
     "category": "grammar",
     "classification": "LIKELY_ERROR",
     "confidence": "high",
-    "pattern": "تراوح(?:ت)?(?:\\s+\\S+){0,3}\\s+بين\\s+\\S+(?:\\s+\\S+){0,4}\\s+إلى\\s+",
+    "pattern": "(?:(?<![\\w\\u0621-\\u065f])|(?<=^[وف])|(?<=[^\\w\\u0621-\\u065f][وف]))(?:تراوح(?:ت)?|يتراوح|تتراوح)(?:\\s+\\S+){0,3}\\s+بين\\s+\\S+(?:\\s+\\S+){0,4}\\s+إلى\\s+",
     "flags": "",
     "replacement": null,
     "suggestion": "راجع اقتران «بين ... إلى»؛ الأفصح نحويًا «تراوح بين ... و...» مع حفظ الأرقام والوحدات"

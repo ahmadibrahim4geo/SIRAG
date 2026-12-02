@@ -50,3 +50,21 @@ test("multi-provider discovery deduplicates across providers and tolerates parti
  assert.equal(shared.access_level,"ABSTRACT_AVAILABLE");
  assert.equal(shared.license,"CC BY");
 });
+
+test("retraction takes precedence and DOI-less matches go to review", async () => {
+ const fetcher = async url => new URL(url).hostname === "api.crossref.org"
+  ? {ok:true,json:async()=>({message:{items:[{DOI:"10.1000/same",title:["Study"],issued:{"date-parts":[[2024]]},"update-to":[{}]}]}})}
+  : {ok:true,json:async()=>({results:[
+    {id:"W1",doi:"https://doi.org/10.1000/same",title:"Study",publication_year:2024,is_retracted:true},
+    {id:"W2",title:"Study",publication_year:2024,authorships:[{author:{display_name:"Other author"}}]}
+   ]})};
+ const first = await discoverLiteratureMulti(q, contract, {fetcher, providers:["openalex","crossref"]});
+ const reversed = await discoverLiteratureMulti(q, contract, {fetcher, providers:["crossref","openalex"]});
+ for(const result of [first,reversed]){
+  assert.equal(result.records[0].publication_status,"RETRACTED_NOTICE");
+  assert.deepEqual(result.records[0].publication_signals.map(x=>x.status),["UPDATE_RELATION_REVIEW_REQUIRED","RETRACTED_NOTICE"]);
+  assert.equal(result.records.length,2);
+  assert.equal(result.possible_duplicates[0].status,"REVIEW_REQUIRED");
+  assert.equal(result.possible_duplicates[0].candidates.length,2);
+ }
+});

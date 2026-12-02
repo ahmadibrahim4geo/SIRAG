@@ -1,5 +1,6 @@
 import {allowAction} from "./core.mjs";
 import {normalizeDoi} from "./research.mjs";
+import {crossrefPublicationUpdates,reportsCrossrefRetraction} from "./crossref.mjs";
 import {createHash} from "node:crypto";
 
 const clean=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):null;
@@ -51,7 +52,8 @@ export async function discoverLiterature(query,contract,{fetcher=fetch,rows=10}=
   const seen=new Set(),records=[];
   for(const item of raw.message.items){const doi=normalizeDoi(item?.DOI),title=clean(item?.title?.[0]);if(!doi||!title||seen.has(doi))continue;seen.add(doi);
    const year=item.published?.["date-parts"]?.[0]?.[0]??item.issued?.["date-parts"]?.[0]?.[0];
-   records.push({doi,title,year:Number.isInteger(year)?year:null,authors:Array.isArray(item.author)?item.author.slice(0,50).map(a=>[clean(a?.given,100),clean(a?.family,100)].filter(Boolean).join(" ")).filter(Boolean):[],type:clean(item.type,100),journal:clean(item["container-title"]?.[0]),source_url:"https://doi.org/"+encodeURI(doi),access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:item["update-to"]?.length||item["updated-by"]?.length?"UPDATE_RELATION_REVIEW_REQUIRED":"UNVERIFIED",screening_decision:"PENDING"});
+   const hasRetraction=reportsCrossrefRetraction(crossrefPublicationUpdates(item));
+   records.push({doi,title,year:Number.isInteger(year)?year:null,authors:Array.isArray(item.author)?item.author.slice(0,50).map(a=>[clean(a?.given,100),clean(a?.family,100)].filter(Boolean).join(" ")).filter(Boolean):[],type:clean(item.type,100),journal:clean(item["container-title"]?.[0]),source_url:"https://doi.org/"+encodeURI(doi),access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:hasRetraction?"RETRACTED_NOTICE":item["update-to"]?.length||item["updated-by"]?.length?"UPDATE_RELATION_REVIEW_REQUIRED":"UNVERIFIED",screening_decision:"PENDING"});
   }
   return {status:"METADATA_CANDIDATES",ledger,records,discarded:raw.message.items.length-records.length,full_text_review:"NOT_RUN",completeness:"NOT_ESTABLISHED"};
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or malformed provider response",ledger,records:[]}}
@@ -163,33 +165,52 @@ export async function discoverLiteratureMulti(query,contract,{providers=["crossr
  const runners={crossref:discoverLiterature,openalex:discoverOpenAlex,doaj:discoverDoaj};
  const providerResults=[];
  const merged=new Map();
+ const identities=new Map();
  let totalRaw=0;
- for(const p of providers){
+ for(const p of Object.keys(runners).filter(name=>providers.includes(name))){
   const res=await runners[p](query,contract,{fetcher,rows});
-  providerResults.push({provider:p,status:res.status,http_status:res.http_status??null,returned:res.records?.length??0,reported_total:res.reported_total??null,reason:res.reason??null});
+  providerResults.push({provider:p,status:res.status,http_status:res.http_status??null,returned:res.records?.length??0,reported_total:res.reported_total??null,reason:res.reason??null,ledger:res.ledger??null});
   for(const rec of res.records??[]){
    totalRaw++;
-   const k=rec.doi?"doi:"+rec.doi:"ty:"+normalizeScholarTitle(rec.title)+"|"+(rec.year??"");
-   if(!merged.has(k)){
-    merged.set(k,{...rec,providers:[p]});
+   const title=normalizeScholarTitle(rec.title);
+   const workKey=title&&rec.year?JSON.stringify([title,rec.year]):null;
+   const key=rec.doi?"doi:"+rec.doi:JSON.stringify([p,rec.openalex_id??rec.doaj_id??totalRaw]);
+   if(workKey){
+    if(!identities.has(workKey))identities.set(workKey,new Set());
+    identities.get(workKey).add(key);
+   }
+   const signals=rec.publication_status==="UNVERIFIED"?[]:[{provider:p,status:rec.publication_status,source_url:rec.source_url,checked_at:res.ledger?.checked_at??null}];
+   if(!merged.has(key)){
+    merged.set(key,{...rec,providers:[p],publication_signals:signals});
    }else{
-    const ex=merged.get(k);
+    const ex=merged.get(key);
     if(!ex.providers.includes(p))ex.providers.push(p);
     if(!ex.abstract&&rec.abstract){ex.abstract=rec.abstract;ex.access_level="ABSTRACT_AVAILABLE";}
     if(!ex.oa_url&&rec.oa_url)ex.oa_url=rec.oa_url;
     if(rec.is_oa===true)ex.is_oa=true;
     if(!ex.license&&rec.license)ex.license=rec.license;
     if(ex.cited_by_count==null&&rec.cited_by_count!=null)ex.cited_by_count=rec.cited_by_count;
-    if(rec.publication_status==="RETRACTED_NOTICE"||rec.publication_status==="UPDATE_RELATION_REVIEW_REQUIRED")ex.publication_status=rec.publication_status;
+    ex.publication_signals.push(...signals);
    }
   }
  }
+ for(const rec of merged.values()){
+  rec.publication_status=["RETRACTED_NOTICE","UPDATE_RELATION_REVIEW_REQUIRED"].find(status=>rec.publication_signals.some(signal=>signal.status===status))??"UNVERIFIED";
+ }
+ const possibleDuplicates=[...identities.values()]
+  .filter(keys=>keys.size>1)
+  .map(keys=>[...keys].map(key=>merged.get(key)))
+  .filter(records=>records.some(record=>!record.doi))
+  .map(records=>({status:"REVIEW_REQUIRED",candidates:records.map(({doi,title,year,authors,source_url,providers})=>({doi,title,year,authors,source_url,providers}))}));
  const anyOk=providerResults.some(x=>x.status==="METADATA_CANDIDATES");
  return {
   status:anyOk?"METADATA_CANDIDATES":"UNVERIFIED",
+  approved_public_query:query,
   query_sha256:createHash("sha256").update(query).digest("hex"),
   checked_at:new Date().toISOString(),
   providers:providerResults,
+  coverage_status:providerResults.every(x=>x.status==="METADATA_CANDIDATES")?"ALL_REQUESTED_PROVIDERS_RESPONDED":anyOk?"PARTIAL":"UNAVAILABLE",
+  possible_duplicates:possibleDuplicates,
   total_raw_candidates:totalRaw,
   deduplicated_count:merged.size,
   records:[...merged.values()],

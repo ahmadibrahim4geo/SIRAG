@@ -1,0 +1,157 @@
+const products = Object.freeze({
+  book: ["scientific-writing", "scientific-document-architecture"],
+  "book-chapter": ["scientific-writing", "scientific-document-architecture"],
+  "masters-thesis": ["thesis-dissertation-structure", "academic-document-indexing"],
+  "doctoral-dissertation": ["thesis-dissertation-structure", "academic-document-indexing"],
+  "thesis-chapter": ["thesis-dissertation-structure", "scientific-writing"],
+  "research-paper": ["scientific-writing", "scientific-review"],
+  "conference-paper": ["scientific-writing", "scientific-review"],
+  "case-study": ["scientific-writing", "scientific-review"],
+  "literature-review": ["literature-review", "claim-evidence-verification"],
+  "systematic-review": ["systematic-review", "claim-evidence-verification"],
+  "research-proposal": ["research-planning", "research-feasibility"],
+  "scientific-report": ["scientific-report-production", "academic-document-quality-assurance"],
+  "technical-report": ["scientific-report-production", "academic-document-quality-assurance"],
+  "scientific-review": ["scientific-review", "claim-evidence-verification"],
+  "source-report": ["data-source-discovery", "source-verification", "scientific-report-production"],
+  "source-table": ["data-source-discovery", "source-verification"]
+});
+
+const workModes = {
+  discuss: ["advise", "propose"],
+  create: ["create", "propose"],
+  continue: ["create", "edit", "propose"],
+  review: ["review-only", "propose"],
+  edit: ["edit"],
+  format: ["edit", "propose"]
+};
+const sha = /^[a-f0-9]{64}$/iu;
+const requiredText = (value, name, limit) => {
+  if (typeof value !== "string" || !value.trim() || value.length > limit || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(value)) {
+    throw Error("Invalid " + name);
+  }
+  return value;
+};
+
+export function outlineSections(sections) {
+  if (!Array.isArray(sections) || !sections.length || sections.length > 300) throw Error("Expected 1–300 outline sections");
+  const ids = new Set();
+  let previous = 0;
+  return sections.map(section => {
+    const id = requiredText(section?.id, "section ID", 100);
+    const title = requiredText(section?.title, "section title", 500);
+    const level = section.level;
+    if (ids.has(id) || !Number.isInteger(level) || level < 1 || level > 9 || level > previous + 1) {
+      throw Error("Outline needs unique IDs and a valid heading hierarchy");
+    }
+    ids.add(id);
+    previous = level;
+    return {id, title, level};
+  });
+}
+
+export function captureProduct(brief, session) {
+  if (!brief || !Object.hasOwn(products, brief.kind) || !Object.hasOwn(workModes, brief.work) || !workModes[brief.work].includes(session.mode)) {
+    throw Error("Product and work mode must match the authorized session");
+  }
+  const input = brief.guidance ?? {};
+  const status = input.status ?? "unknown";
+  if (!["unknown", "supplied", "official", "common"].includes(status)) throw Error("Invalid guidance status");
+  const guidance = {status};
+  if (["supplied", "official"].includes(status)) {
+    guidance.locator = requiredText(input.locator, "guide locator", 2000);
+    if (status === "supplied" && !sha.test(input.sha256 ?? "")) throw Error("Supplied guide requires a SHA-256");
+    guidance.sha256 = input.sha256 ?? null;
+  }
+  const outline = brief.outline === undefined ? null : {
+    sections: outlineSections(brief.outline.sections),
+    source_sha256: brief.outline.source_sha256
+  };
+  if (outline && !sha.test(outline.source_sha256 ?? "")) throw Error("Supplied outline requires a SHA-256");
+  const sourcePolicy = brief.source_policy ?? "as-authorized";
+  if (!["as-authorized", "provided-only"].includes(sourcePolicy)) throw Error("Invalid source policy");
+  if (sourcePolicy === "provided-only" && session.contract.network_policy !== "DENY") {
+    throw Error("Provided-only sources require network DENY in the scoped TaskContract");
+  }
+  const sourceFolder = brief.source_folder === undefined ? null : requiredText(brief.source_folder, "source folder", 2000);
+  const extent = brief.extent ?? (session.locations.length ? "part" : "whole");
+  if (!["whole", "part"].includes(extent) || extent === "part" && !session.locations.length) {
+    throw Error("A partial product requires scoped locations");
+  }
+  return {
+    kind: brief.kind, work: brief.work, extent, guidance, outline, source_policy: sourcePolicy,
+    source_folder: sourceFolder, document_version: session.active,
+    scope_revision: session.scope_revision ?? 0, outline_proposal: null
+  };
+}
+
+export function academicProductRoute(product, locale) {
+  if (!product) return null;
+  const discovery = product.kind === "source-table" || product.kind === "source-report";
+  const creates = product.work === "create" || product.work === "continue";
+  const needsGuidance = creates && !discovery && product.extent === "whole" &&
+    product.guidance.status === "unknown" && !product.outline;
+  const question = locale.startsWith("ar")
+    ? "هل لديك قالب أو خطة معتمدة، أم أستخدم بنية مناسبة لنوع العمل وتخصصه؟"
+    : "Do you have an approved template or outline, or should I use a structure suited to this product and discipline?";
+  let stages = ["inspect-input", "review-scoped-content", "present-findings"];
+  if (discovery && creates) {
+    stages = ["define-topic", "discover-authorized-sources", "check-original-providers",
+      product.kind === "source-table" ? "deliver-numbered-table" : "deliver-report-and-source-index"];
+  } else if (creates) {
+    stages = ["resolve-structure", "inventory-permitted-sources", "inspect-claim-evidence", "draft-approved-sections", "verify-delivery"];
+  } else if (product.work === "edit" || product.work === "format") {
+    stages = ["inspect-input", "apply-authorized-changes", "verify-preservation"];
+  } else if (product.work === "discuss") {
+    stages = ["understand-request", "compare-options", "record-researcher-direction"];
+  }
+  return {stages, needs_guidance: needsGuidance, question: needsGuidance ? question : null,
+    skills: creates ? products[product.kind] : [], local_source_reader:product.source_folder ? "sirag_read_source_folder" : null,
+    discovery_tool:discovery && creates ? "sirag_discover_data_sources" : null,
+    delivery_tool:discovery && creates ? "sirag_data_source_product" : null, branding: "researcher-only"};
+}
+
+const boardResponsibilities = {
+  "director": ["intake", "Lock scope, approvals, product, dependencies and researcher decisions"],
+  "domain-specialist": ["review", "Check disciplinary interpretation and terminology against inspected evidence"],
+  "literature-researcher": ["evidence", "Search permitted literature, screen it and record access limits"],
+  "data-collector": ["evidence", "Inventory supplied data or discover authorized candidates with provenance and rights"],
+  "source-verifier": ["evidence", "Verify producer or bibliographic identity, publication status, access and claim locators"],
+  "methods-specialist": ["design", "Check objective–data–method relationships and reproducibility"],
+  "statistician": ["analysis", "Check calculations, assumptions, denominators and uncertainty with actual data"],
+  "gis-analyst": ["analysis", "Check spatial inputs, CRS, units and reproducible geoprocessing"],
+  "cartographer": ["visuals", "Review relevant map design and verify the visual against approved data"],
+  "visualization-specialist": ["visuals", "Check relevant figures and tables against their source values and narrative"],
+  "academic-writer": ["drafting", "Write only approved sections using the agreed structure and inspected evidence"],
+  "language-editor": ["language", "Review permitted language categories and inspect exact edits for meaning preservation"],
+  "scientific-reviewer": ["review", "Independently revisit claim support, design, results and limitations as a separate review pass"],
+  "integrity-reviewer": ["validation", "Check provenance, permissions, attribution, citations, privacy and disclosed limitations"],
+  "document-specialist": ["assembly", "Apply approved document styles, labels, fields and indices"],
+  "quality-assurance": ["delivery", "Read back the actual artifact and verify accepted scope and preservation"],
+};
+
+export function academicBoard(session, product) {
+  const categories = new Set(session.categories);
+  const discovery = ["source-table", "source-report"].includes(product?.kind);
+  const writing = ["create", "continue"].includes(product?.work) && !discovery;
+  const narrowLanguage = !writing && !discovery && [...categories].every(category => ["spelling","grammar","punctuation","style","paragraph"].includes(category));
+  const has = (...names) => names.some(name => categories.has(name));
+  const selection = new Set(["director"]);
+  if (writing || has("idea","science","claims","methodology","contradiction")) {
+    selection.add("domain-specialist");
+    selection.add("methods-specialist");
+  }
+  if (writing || !discovery && has("idea","discovery","sources")) selection.add("literature-researcher");
+  if (discovery || product?.source_folder || has("data","discovery")) selection.add("data-collector");
+  if (writing || discovery || product?.source_folder || has("sources","claims","discovery")) selection.add("source-verifier");
+  if (has("statistics")) selection.add("statistician");
+  if (has("maps")) { selection.add("gis-analyst"); selection.add("cartographer"); }
+  if (has("charts","tables")) selection.add("visualization-specialist");
+  if (writing || product?.kind === "source-report") selection.add("academic-writer");
+  if (writing || narrowLanguage || has("spelling","grammar","punctuation","style","paragraph")) selection.add("language-editor");
+  if (writing || has("science","methodology","statistics","contradiction","claims")) selection.add("scientific-reviewer");
+  if (writing || discovery || has("sources","claims","data","maps","science")) selection.add("integrity-reviewer");
+  if (writing || product?.work === "format" || has("formatting","numbering","structure")) selection.add("document-specialist");
+  selection.add("quality-assurance");
+  return Object.entries(boardResponsibilities).filter(([id]) => selection.has(id)).map(([id, [stage, responsibility]]) => ({id, stage, responsibility}));
+}

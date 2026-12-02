@@ -40,7 +40,7 @@ def track(source,target,edits,category):
             used.add(i); parent=r.getparent(); at=parent.index(r)
             timestamp=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
             for kind,value in [('del',old),('ins',new)]:
-                revision=etree.Element(w(kind),{w('id'):str(rev),w('author'):'SIRAG',w('date'):timestamp}); rev+=1
+                revision=etree.Element(w(kind),{w('id'):str(rev),w('author'):'Reviewer',w('date'):timestamp}); rev+=1
                 clone=copy.deepcopy(r); text=clone.find(w('t')); text.tag=w('delText' if kind=='del' else 't'); text.text=value
                 if value!=value.strip(): text.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
                 revision.append(clone); parent.insert(at,revision); at+=1

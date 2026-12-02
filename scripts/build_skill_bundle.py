@@ -78,11 +78,18 @@ def build(out,root=ROOT):
                 results.append({'path':str(out/name),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'entries':len(entries),'status':'BUILT_NOT_HOST_TESTED'})
             for name,_,_ in targets:
                 dest=out/name
-                # Exclusive creation, no overwrite. Hard-link same-filesystem staged ZIP.
-                os.link(temp/name,dest);published.append(dest)
+                staged=temp/name
+                identity=staged.stat()
+                # Windows rename refuses an existing destination and needs no hard link.
+                if os.name=='nt':os.rename(staged,dest)
+                else:os.link(staged,dest)
+                published.append((dest,identity))
         except Exception:
-            for p in published:
-                if p.exists() and os.path.samefile(p,temp/p.name):p.unlink()
+            for p,identity in published:
+                try:
+                    if os.path.samestat(p.lstat(),identity):p.unlink()
+                except FileNotFoundError:
+                    pass
             raise
     return results
 if __name__=='__main__':

@@ -1,3 +1,5 @@
 # Routing
 
 The 29 user-facing modes are mapped to specialist candidates in `router.mjs`. These are candidates, not automatic permission to perform all steps. The director restricts each specialist to the locked task; never activate publication or scientific edits for spelling-only. For mixed language select the requested passages. Modes with extra user authorization may combine routes. Simple requests stay inline. Roles are functional, not human credentials.
+
+`academic-product.mjs` adds product and work-mode routing for dialogue sessions. It chooses relevant research board roles, while `advisory-session.mjs` binds scope, reference folders, outline decisions and observed role results to the current input version. A narrow review only activates the relevant roles. Filing an observation gives the dialogue an evidence locator and status. The linked operation and actual artifact still determine whether a role was fulfilled. [Research production routes](../../docs/RESEARCH_PRODUCTION_ROUTES.md)

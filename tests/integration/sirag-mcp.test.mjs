@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-test("sirag_mcp stdio server handles all 10 tools, dialogue state, DOCX actions, and security gates", async () => {
+test("sirag_mcp stdio server advertises the tools and handles dialogue, DOCX and scope checks", async () => {
   const tmpDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-e20-"));
   try {
     const child = spawn(process.execPath, ["scripts/sirag_mcp.mjs"], { stdio: ["pipe", "pipe", "pipe"] });
@@ -82,6 +82,10 @@ test("sirag_mcp stdio server handles all 10 tools, dialogue state, DOCX actions,
         arguments: { text: "في ضوء حقيقة أن الطقس متقلب، تراوح المتوسط بين 10 إلى 20 درجة.", mode: "audit" }
       }
     });
+    send({jsonrpc:"2.0",id:14,method:"tools/call",params:{name:"sirag_review_manuscript",
+      arguments:{text:"بناءاً على ذلك يلعب دورًا محوريًا.",categories:["spelling"]}}});
+    send({jsonrpc:"2.0",id:15,method:"tools/call",params:{name:"sirag_verify_reference",
+      arguments:{spec:{expected:{doi:"10.1000/example"},contract:{network_policy:"DENY"}}}}});
 
     // Authorized DOCX creation + redline audit over MCP when python-docx is available
     const hasDocx = spawnSync(process.platform === "win32" ? "python" : "python3", ["-c", "import importlib.util,sys;sys.exit(0 if importlib.util.find_spec('docx') else 1)"]).status === 0;
@@ -114,7 +118,9 @@ test("sirag_mcp stdio server handles all 10 tools, dialogue state, DOCX actions,
 
     const byId = Object.fromEntries(responses.map(r => [r.id, r]));
     assert.equal(byId[1].result.serverInfo.name, "sirag-mcp");
-    assert.equal(byId[2].result.tools.length, 10);
+    const names = byId[2].result.tools.map(tool => tool.name);
+    assert.equal(names.length, 17);
+    for (const tool of ["sirag_data_source_product", "sirag_discover_data_sources", "sirag_read_source_folder"]) assert.ok(names.includes(tool));
 
     const geoOut = JSON.parse(byId[3].result.content[0].text);
     assert.ok(geoOut.records.length >= 1);
@@ -142,6 +148,10 @@ test("sirag_mcp stdio server handles all 10 tools, dialogue state, DOCX actions,
     const textAuditOut = JSON.parse(byId[11].result.content[0].text);
     assert.equal(textAuditOut.status, "TEXT_AUDIT_ONLY");
     assert.ok(textAuditOut.rhetoric_alerts.length >= 1);
+    const scoped = JSON.parse(byId[14].result.content[0].text);
+    assert.deepEqual(scoped.rhetoric_alerts, []);
+    assert.ok(scoped.findings.every(finding => finding.category === "spelling"));
+    assert.equal(JSON.parse(byId[15].result.content[0].text).status, "BLOCKED");
 
     if (hasDocx) {
       const builtOut = JSON.parse(byId[12].result.content[0].text);

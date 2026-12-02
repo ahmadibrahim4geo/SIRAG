@@ -1,4 +1,12 @@
 [
+  {"id":"hamza-wasl-extension","category":"spelling","original":"إمتداد","replacement":"امتداد","explanation":"مصدر امتدّ يبدأ بهمزة الوصل","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","CAIRO-WASL"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"hamza-wasl-test","category":"spelling","original":"الإختبار","replacement":"الاختبار","explanation":"مصدر اختبر يبدأ بهمزة الوصل بعد أل","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","CAIRO-WASL"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"hamza-wasl-decrease","category":"spelling","original":"إنخفض","replacement":"انخفض","explanation":"ماضي الفعل الخماسي انخفض يبدأ بهمزة الوصل","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","CAIRO-WASL"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"ta-marbuta-administration","category":"spelling","original":"الإداره","replacement":"الإدارة","explanation":"تاء مربوطة في اسم الإدارة","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","KSAA-ORTHOGRAPHY"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"ta-marbuta-result","category":"spelling","original":"نتيجه","replacement":"نتيجة","explanation":"تاء مربوطة في اسم نتيجة","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","KSAA-ORTHOGRAPHY"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"demonstrative-this-m","category":"spelling","original":"هاذا","replacement":"هذا","explanation":"الرسم القياسي لاسم الإشارة هذا","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","KSAA-ORTHOGRAPHY"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"demonstrative-this-f","category":"spelling","original":"هذة","replacement":"هذه","explanation":"الرسم القياسي لاسم الإشارة هذه","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","KSAA-ORTHOGRAPHY"],"provenance":"Original exact-token examples from the local benchmark"},
+  {"id":"tanween-construction","category":"spelling","original":"بنائاً","replacement":"بناءً","explanation":"تنوين النصب على الهمزة المسبوقة بألف","confidence":"HIGH_CANDIDATE","source_ids":["SIRAG-PLAN-7","KSAA-ORTHOGRAPHY"],"provenance":"Original exact-token examples from the local benchmark"},
   {
     "id": "hamza-wasl-1",
     "category": "spelling",

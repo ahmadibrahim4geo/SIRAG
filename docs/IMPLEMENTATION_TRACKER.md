@@ -1,6 +1,42 @@
 # Implementation tracker — 0.2.0-dev
 
-**Current status:** see the verified continuation checkpoint at the end; older batch totals below are historical.
+## Academic products and research board checkpoint
+
+| Area | Observed evidence | Remaining coverage |
+|---|---|---|
+| Researcher dialogue | MCP scenarios checked a new master's product, scoped Arabic review, applicable roles, and stale decisions after outline or document changes. Role observations are versioned. | Cross-host model evaluation on held-out natural-language tasks. |
+| Reference folders and academic output | Local tests checked authorized file identity, Arabic paths, exact line locators, excerpt limits and source preservation. Word 16.0 rendered a three-page Arabic test chapter with the supplied name on the cover. Independent final PDF readback checked two TOC rows, their printed labels and linked headings. An unspecified DOCX author remains blank. | Broader institutional formats, large corpora and thesis layout acceptance. |
+| Data-source products | Both outputs were assembled after consulting provider documents for an elevation example. The sample indexed three products, two with documentation reviewed and one explicitly unverified after a provider outage. Cost and commercial rights appeared separately. | Dataset download, area-specific completeness and reproducibility for scientific use. |
+| Arabic review | Regression tests covered jussive forms, dual inflection, number agreement, protected quotes and the distinction between causal certainty and grammar. References are cited in the review guide. | Independent expert labels at scale, and optional morphology model evaluation. |
+| Web workbench | Chrome 158 at 390 px and 1440 px exercised RTL/LTR, keyboard tab focus, product and scope controls, links and catalog search. No initial catalog JSON was fetched. Each data tab fetched its own catalog once. | Additional browser engines and measured field performance. |
+| Distribution and regression | 223 Node cases passed. The document Python environment passed 71 of 133 and skipped 62. The ArcGIS Pro Python environment passed 87 of 133 and skipped 46. The isolated standalone and framework archives passed extraction checks. The ten platform ZIPs matched their canonical skill bytes. | Platform-specific installation permissions, clients and dependencies where absent. |
+
+The [research production guide](RESEARCH_PRODUCTION_ROUTES.md) documents the 17 MCP tools and the new paths. The standalone workflow uses actual tools available on its host. Platform archive verification and native host capability are distinct checks.
+
+## Continuation acceptance checkpoint
+
+| Item | Executed evidence | Remaining acceptance |
+|---|---|---|
+| Arabic indexes and chapter numbers | Word 16.0 rendered the six-page sample with Roman preliminaries, ten checked index rows and three cross-references. A seven-page Abjad mutation moved seven destinations. All ten rows and three references were checked again, and the visible preliminary label was أ. | Institutional and multi-page list acceptance |
+| Citation preservation | Word refresh preserved two seeded Zotero-compatible citation and bibliography field codes and cached results in both runs. | Live Zotero and CSL import/formatting. Zotero was unavailable in the inspected installations. |
+| Scientific report | An open Natural Earth 2019 sample was processed to a GeoPackage, map and evidence-gated Word/PDF report. Independent geodesic area checks agreed within 0.1%. The three reported densities and the map's rendered placement were checked. | Broader domain applicability and publication review |
+| Arabic review | Local exact-span/category benchmark on 32 calibration cases and 12 separate synthetic cases. Calibration spelling retrieval improved from 2/10 to 10/10. The separate set retrieved 3/6 spelling labels. | Independently annotated research manuscripts and broader lexical coverage |
+| Public literature and metadata | Known PRISMA DOI recovered among live search candidates. Crossref matched its metadata. The known retracted example returned distinct correction and retraction DOIs and an explicit retraction signal. | Full-text review and synthesis for a specified research question |
+| Model host | Synthetic Codex CLI connection succeeded. A local pre-classified routing benchmark matched 12/12 cases in both the baseline and current router. | Model comparison was blocked by automatic review because it would transmit the local skill snapshots to the service. The local check covers routing of declared modes only. |
+
+The final local suites passed 220 Node tests. Python passed 67 of 129 cases in the document environment and 84 of 129 in the scientific environment, with the other cases skipped for their available dependencies and configuration. Evidence files are in `dist/sirag-continuation-proof` in the validating workspace.
+
+## Research production checkpoint
+
+Working tree based on `18d981e`. [Production routes and twelve acceptance cases](RESEARCH_PRODUCTION_ROUTES.md).
+
+- **Verified in fixtures.** Evidence-gated Word assembly binds the approved outline and exact paragraphs, rejects stale evidence and preserves explicit figures and references. The raw text and DOCX review paths honor selected categories. The discovery merge preserves retraction signals independently of provider order and flags DOI-less identity candidates. Windows built the full framework without hard links.
+- **Executed against live providers.** One public query returned two candidates each from Crossref, OpenAlex and DOAJ. Full-text evidence, pagination and research completeness remain outside that connectivity check.
+- **Executed in Word 16.0.** The Arabic report fixture stabilized in two refresh iterations, with three printed pages. Independent PDF readback checked five contents/table rows and their linked targets, and visual inspection confirmed the corrected RTL body headings. The built-in list layout still places entry titles on the left and page numbers on the right. A separate Arabic spelling fixture passed native acceptance and rejection of tracked revisions and preserved numeric tokens and source hashes.
+- **Component suites.** 219 Node tests passed. Out of 126 Python cases, the document environment passed 64 and skipped 62. The scientific Python environment bundled with ArcGIS Pro passed 79 and skipped 47. It exercised the school network known-answer fixture and Natural Earth consistency checks. It also exposed and confirmed the repair of a SciPy 1.14 ANOVA compatibility issue. The authorized Atlas snapshot produced 206 candidates, including 36 under literature and evidence. External skills remain reference-only.
+- **Outstanding.** Full host benchmarking, multi-section thesis acceptance, Arabic gold corpus calibration, live Zotero/CSL import verification, and a validated GIS-to-publication case remain partial or unrun.
+
+Earlier batches and totals below are historical.
 
 | Stage | Status | Implemented | Remaining acceptance |
 |---|---|---|---|

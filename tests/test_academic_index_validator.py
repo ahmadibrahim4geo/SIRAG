@@ -71,6 +71,29 @@ class IndexAuditTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         preflight(path)
 
+    def test_zotero_preservation_inventory_is_opt_in(self):
+        from xml.sax.saxutils import escape
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fixture.docx"
+            def make(instruction):
+                with zipfile.ZipFile(path, "w") as archive:
+                    archive.writestr("word/document.xml", (
+                        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                        '<w:body><w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                        f'<w:r><w:instrText>{escape(instruction)}</w:instrText></w:r>'
+                        '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>(Sample, 2020)</w:t></w:r>'
+                        '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:body></w:document>'
+                    ))
+            instruction = 'ADDIN ZOTERO_ITEM CSL_CITATION {"citationID":"fixture"}'
+            make(instruction)
+            with self.assertRaisesRegex(ValueError, "protected field"):
+                preflight(path)
+            self.assertEqual(preflight(path, preserve_zotero=True), [("word/document.xml", instruction, "(Sample, 2020)")])
+            make("ADDIN unrelated")
+            with self.assertRaisesRegex(ValueError, "protected field"):
+                preflight(path, preserve_zotero=True)
+
 
 if __name__ == "__main__":
     unittest.main()
