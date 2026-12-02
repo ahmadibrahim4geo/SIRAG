@@ -1,4 +1,9 @@
 import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {existsSync, mkdtempSync, readFileSync, rmSync} from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import {callMcpTool} from "../../scripts/sirag_mcp.mjs";
 
@@ -10,6 +15,9 @@ const contract = {
 const oldOutline = [{id:"m", title:"المنهج", level:1}];
 const changedOutline = [{id:"m", title:"المواد وطرائق البحث", level:1}];
 const act = (action, payload, session_state) => callMcpTool("sirag_advisory_session", {action, payload, session_state});
+const python = process.env.SIRAG_PYTHON || (process.platform === "win32" ? "python" : "python3");
+const hasDocx = () => spawnSync(python, ["-c","import docx, lxml"]).status === 0;
+const fingerprint = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 test("researcher decisions and functional roles bind to the current outline", async () => {
   let session = await act("start", {
@@ -31,6 +39,10 @@ test("researcher decisions and functional roles bind to the current outline", as
   session = await act("decide_outline", {revision,decision:"accepted"}, session.session_state);
   assert.deepEqual(session.summary.academic_product.effective_outline, changedOutline);
   assert.equal(session.summary.research_board[0].status, "NOT_RUN");
+  session = await act("propose_outline", {sections:oldOutline, reason:"A later optional revision"}, session.session_state);
+  assert.deepEqual(session.summary.academic_product.effective_outline, changedOutline);
+  session = await act("decide_outline", {revision:session.session_state.revision,decision:"rejected"}, session.session_state);
+  assert.deepEqual(session.summary.academic_product.effective_outline, changedOutline);
   session = await act("academic_product", {kind:"book",work:"create"}, session.session_state);
   await assert.rejects(act("decide_outline", {revision,decision:"accepted"}, session.session_state), /Current outline proposal/);
   assert.equal(session.summary.next_questions[0].key, "guidelines");
@@ -70,4 +82,158 @@ test("source table and final site index preserve distinct products, cost and use
   assert.equal(discovery.status, "REVIEW_SOURCES");
   assert.deepEqual(discovery.local.map(group=>group.topic), ["elevation","مناخ"]);
   assert.deepEqual(discovery.providers, []);
+});
+
+test("source discovery and delivery honor the current researcher product and network scope", async () => {
+  const input = {
+    id:"source-handoff", entry:"idea", mode:"create", categories:["discovery"],
+    contract:{...contract,allowed_actions:["read","analyze","draft"]},
+    product:{kind:"source-table",work:"create"}
+  };
+  let session = await act("start", input);
+  const topics = ["elevation","مناخ"];
+  const discover = spec => callMcpTool("sirag_discover_data_sources", {spec,session_state:session.session_state});
+  const deliver = spec => callMcpTool("sirag_data_source_product", {spec,session_state:session.session_state});
+  const discovery = await discover({topics});
+  assert.deepEqual(discovery.local.map(group=>group.topic), topics);
+  await assert.rejects(discover({topics,provider_queries:[{}]}), /local catalog discovery only/);
+  const networkRestricted = await act("start", {...input,contract:{...input.contract,data_policy:"SUGGEST_MISSING"}});
+  await assert.rejects(callMcpTool("sirag_discover_data_sources", {
+    spec:{topics,provider_queries:[{}]},session_state:networkRestricted.session_state
+  }), /TaskContract denies network/);
+  const supplied = await act("start", {...input,product:{...input.product,source_policy:"provided-only"}});
+  await assert.rejects(callMcpTool("sirag_discover_data_sources", {
+    spec:{topics},session_state:supplied.session_state
+  }), /does not authorize data-source discovery/);
+  const folder = await act("start", {...input,product:{...input.product,source_folder:"tests/fixtures"}});
+  await assert.rejects(callMcpTool("sirag_read_source_folder", {
+    folder:"docs",read_authorized:true,session_state:folder.session_state
+  }), /differs from current session folder/);
+
+  session = await act("record_role", {id:"data-collector",status:"PASS",evidence:"Two topics queried in the local fixture catalog"}, session.session_state);
+  const request = {topic:"Elevation", sources:[{
+    name:"Fixture producer",url:"https://example.invalid/elevation",role:"PRODUCER",product:"Terrain fixture",
+    subdomain:"Elevations",tier:"FREE_NO_FEE",commercial_use:"UNKNOWN",verification_status:"UNVERIFIED_IN_SESSION"
+  }]};
+  await assert.rejects(deliver({...request,mode:"report"}), /differs from session product/);
+  const table = await deliver({...request,mode:"table"});
+  assert.equal(table.rows[0].name, request.sources[0].name);
+  assert.equal(session.summary.research_board.find(role=>role.id==="data-collector").status, "PASS");
+});
+
+test("evidence-gated DOCX receives the current approved outline from the dialogue", async t => {
+  const dir = mkdtempSync(path.join(os.tmpdir(),"sirag-dialogue-docx-"));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const target_path = path.join(dir,"approved.docx");
+  const body = "يصف هذا القسم إجراءً مقترحًا لاختبار اتساق القياس.";
+  const spec = {
+    genre:"research-proposal",language:"ar",title:"مقترح بحثي تجريبي",
+    delivery_mode:"final",creation_approved:true,content_approved:true,
+    sections:[{id:"m",heading:changedOutline[0].title,body}],
+    evidence:{
+      document_type:"research-proposal",outline:changedOutline,sources:[],
+      sections:[{...changedOutline[0],content_reviewed:true,objective_ids:["o"],paragraphs:[
+        {id:"p",text:body,claim_ids:[],citation_ids:[],claim_inventory_reviewed:true}
+      ]}],
+      objectives:[{id:"o",text:"وصف طريقة اختبار اتساق القياس",method_section_ids:["m"]}],
+      claims:[]
+    }
+  };
+  const input = {
+    id:"docx-handoff",entry:"proposal",mode:"create",categories:["science"],
+    contract:{...contract,allowed_actions:["read","analyze","draft","create_output"]},
+    product:{kind:spec.genre,work:"create"}
+  };
+  let session = await act("start", input);
+  const build = (doc = spec, snapshot = session.session_state) => callMcpTool("sirag_build_formatted_docx", {
+    spec:doc,target_path,write_approved:true,allow_temp:true,session_state:snapshot
+  });
+  session = await act("propose_outline", {sections:changedOutline,reason:"Researcher review of proposal structure"}, session.session_state);
+  await assert.rejects(build(), /supplied or accepted outline required/);
+  session = await act("decide_outline", {revision:session.session_state.revision,decision:"accepted"}, session.session_state);
+  assert.deepEqual(session.summary.next_questions,[]);
+  await assert.rejects(build({...spec,approved_outline:oldOutline}), /differs from current session outline/);
+  await assert.rejects(build({...spec,genre:"scientific-report"}), /genre differs/);
+  const advisory = await act("start", {...input,mode:"propose"});
+  await assert.rejects(build(spec,advisory.session_state), /creation mode required/);
+  const revised = await act("attach_document", {id:"new-version",sha256:hash}, session.session_state);
+  await assert.rejects(build(spec,revised.session_state), /Current session writing product required/);
+  assert.equal(existsSync(target_path), false);
+
+  await t.test("assembles and reads back approved headings and reviewed text", async st => {
+    if (!hasDocx()) return st.skip("python-docx and lxml required");
+    const result = await build();
+    assert.equal(result.delivery_mode,"final");
+    assert.equal(result.evidence_gate.status,"DECLARATIONS_CONSISTENT");
+    const opened = spawnSync(python, ["-X","utf8","-c",
+      "import json, sys; from docx import Document; print(json.dumps([p.text for p in Document(sys.argv[1]).paragraphs]))",
+      target_path], {encoding:"utf8"});
+    assert.equal(opened.status,0,opened.stderr);
+    const paragraphs = JSON.parse(opened.stdout);
+    assert.ok(paragraphs.includes(changedOutline[0].title));
+    assert.ok(paragraphs.includes(body));
+    assert.ok(!paragraphs.includes(oldOutline[0].title));
+  });
+});
+
+test("the same advisory session limits manuscript review to its version, category and paragraph", async t => {
+  const dir = mkdtempSync(path.join(os.tmpdir(),"sirag-dialogue-review-"));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const source_path = path.join(dir,"source.docx");
+  const target_path = path.join(dir,"reviewed.docx");
+  const input = {
+    id:"review-handoff",entry:"manuscript",mode:"review-only",
+    contract:{...contract,allowed_actions:["read","analyze","create_copy"]},
+    categories:["grammar"],locations:["paragraph:1"],document:{id:"manuscript",sha256:hash},
+    product:{kind:"research-paper",work:"review"}
+  };
+  let session = await act("start", input);
+  const review = (args = {}) => callMcpTool("sirag_review_manuscript", {
+    source_path,allow_temp:true,session_state:session.session_state,...args
+  });
+  await assert.rejects(review({categories:["spelling"]}), /categories exceed session scope/);
+  await assert.rejects(review({paragraph_indices:[0,1]}), /paragraphs exceed session scope/);
+  await assert.rejects(review({expected_sha256:"b".repeat(64)}), /current session document version/);
+  await assert.rejects(review({mode:"corrected-copy",target_path,write_approved:true,edits_approved:true}), /Session edit mode required/);
+  assert.equal(existsSync(target_path), false);
+
+  const edits = {mode:"corrected-copy",target_path,write_approved:true,edits_approved:true};
+  session = await act("start", {...input,mode:"edit",locations:["paragraph:1:12:18"],
+    product:{...input.product,work:"edit"}});
+  session = await act("record_issue", {
+    id:"grammar-1",category:"grammar",classification:"confirmed",severity:"MINOR",
+    locator:session.session_state.locations[0],original:"يحللان",proposed:"يحللا",explanation:"حذف النون بعد لم"
+  }, session.session_state);
+  await assert.rejects(act("approved_edits", {sha256:hash,ids:["grammar-1"]}, session.session_state), /Unapproved/);
+  session = await act("decision", {id:"grammar-1",decision:"accepted"}, session.session_state);
+  const plan = await act("approved_edits", {sha256:hash,ids:["grammar-1"]}, session.session_state);
+  assert.equal(plan.approved_edits[0].replacement,"يحللا");
+  assert.equal(plan.approved_edits[0].source_sha256,hash);
+  await assert.rejects(review(edits), /exact approved issue export/);
+
+  await t.test("audits and corrects selected Arabic grammar in a new local copy", async st => {
+    if (!hasDocx()) return st.skip("python-docx and lxml required");
+    const before = ["المحللون لم يستخدمون القيم المقدَّرة في الفحص الأول.",
+      "الخبيران لم يحللان العينة في الجلسة الأولى."];
+    const created = spawnSync(python, ["-X","utf8","-c",
+      "from docx import Document; import sys; d=Document(); [d.add_paragraph(p) for p in sys.argv[2:]]; d.save(sys.argv[1])",
+      source_path,...before], {encoding:"utf8"});
+    assert.equal(created.status,0,created.stderr);
+    const sha256 = fingerprint(source_path);
+    session = await act("start", {...input,document:{...input.document,sha256}});
+    const audit = await review();
+    assert.deepEqual(audit.authorized_paragraph_indices,[1]);
+    assert.equal(audit.findings_count,1);
+    assert.equal(audit.findings[0].category,"grammar");
+    session = await act("start", {...input,mode:"edit",document:{...input.document,sha256},
+      product:{...input.product,work:"edit"}});
+    const corrected = await review({mode:"corrected-copy",target_path,write_approved:true,edits_approved:true});
+    assert.equal(corrected.applied_count,1);
+    const opened = spawnSync(python, ["-X","utf8","-c",
+      "import json, sys; from docx import Document; print(json.dumps([p.text for p in Document(sys.argv[1]).paragraphs]))",
+      target_path], {encoding:"utf8"});
+    assert.equal(opened.status,0,opened.stderr);
+    assert.deepEqual(JSON.parse(opened.stdout),[before[0],before[1].replace("يحللان","يحللا")]);
+    assert.equal(fingerprint(source_path),sha256);
+  });
 });

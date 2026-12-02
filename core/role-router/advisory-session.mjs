@@ -69,6 +69,10 @@ export function proposeAcademicOutline(s,{sections,reason}){
  const product=currentProduct(s);
  if(!product||!["create","continue","edit"].includes(product.work))throw Error("Active writing product required");
  const n=next(s,"academic_outline_proposed");
+ const previous=product.outline_proposal;
+ if(previous?.decision==="accepted"){
+  n.academic_product.accepted_outline={sections:copy(previous.sections),revision:previous.revision};
+ }
  n.academic_product.outline_proposal={sections:outlineSections(sections),reason:str(reason,"reason"),revision:n.revision,decision:"pending"};
  return n;
 }
@@ -79,14 +83,97 @@ export function decideAcademicOutline(s,{revision,decision}){
  n.academic_product.outline_proposal.decision=decision;
  return n;
 }
+function effectiveOutline(product){
+ const proposal=product.outline_proposal;
+ if(proposal?.decision==="accepted")return proposal.sections;
+ return product.accepted_outline?.sections??product.outline?.sections??null;
+}
 function productSummary(s){
  const product=currentProduct(s);
  if(!product)return null;
  const route=academicProductRoute(product,s.locale);
- const proposal=product.outline_proposal;
  route.guidance_response=s.answers.guidelines?.status??null;
  if(Object.hasOwn(s.answers,"guidelines")||s.asked.includes("guidelines"))route.question=null;
- return {...product,route,effective_outline:proposal?.decision==="accepted"?proposal.sections:product.outline?.sections??null};
+ return {...product,route,effective_outline:effectiveOutline(product)};
+}
+
+export function academicProductionHandoff(s,{operation,spec}){
+ contractCheck(s.contract);
+ const product=currentProduct(s);
+ if(!product||!["create","continue"].includes(product.work))throw Error("Current session writing product required");
+ if(!spec||typeof spec!=="object"||Array.isArray(spec))throw Error("Production spec required");
+ const sourceProduct=["source-table","source-report"].includes(product.kind);
+
+ if(operation==="discover"){
+  if(!sourceProduct||product.source_policy==="provided-only")throw Error("Session does not authorize data-source discovery");
+  need(s,"analyze");
+  if(spec.provider_queries?.length){
+   if(s.contract.data_policy==="LOCAL_ONLY")throw Error("Session allows local catalog discovery only");
+   need(s,"network");
+  }
+  return spec;
+ }
+
+ if(s.mode!=="create")throw Error("Session creation mode required for assembly");
+ need(s,"draft");
+ if(operation==="source-product"){
+  const expectedKind={table:"source-table",report:"source-report"}[spec.mode];
+  if(!sourceProduct||product.kind!==expectedKind)throw Error("Source delivery mode differs from session product");
+  return spec;
+ }
+ if(operation!=="docx"||sourceProduct||spec.genre!==product.kind)throw Error("DOCX genre differs from session product");
+ need(s,"create_output");
+ const outline=effectiveOutline(product);
+ if(!outline)throw Error("Current researcher-supplied or accepted outline required");
+ if(spec.approved_outline!==undefined&&JSON.stringify(outlineSections(spec.approved_outline))!==JSON.stringify(outline)){
+  throw Error("DOCX outline differs from current session outline");
+ }
+ return {...spec,approved_outline:outline};
+}
+
+export function manuscriptReviewHandoff(s,args,supportedCategories){
+ contractCheck(s.contract);
+ const product=currentProduct(s);
+ if(!product||!["review","edit"].includes(product.work))throw Error("Current session review or edit product required");
+ need(s,"read");
+ need(s,"analyze");
+ const mode=args.mode??"audit";
+ const changesWording=["corrected-copy","track","corrected-paragraphs"].includes(mode);
+ if(changesWording&&s.mode!=="edit"){
+  throw Error("Session edit mode required to change wording");
+ }
+ if(mode!=="audit")need(s,"create_copy");
+ const scopedCategories=s.categories.filter(category=>supportedCategories.includes(category));
+ const categories=args.categories??scopedCategories;
+ if(!Array.isArray(categories)||!categories.length||categories.some(category=>!scopedCategories.includes(category))||
+    args.include_style===true&&!scopedCategories.includes("style")){
+  throw Error("Review categories exceed session scope");
+ }
+ if(changesWording&&s.issues.some(issue=>issue.version===s.active&&categories.includes(issue.category))){
+  throw Error("Use the exact approved issue export for recorded review proposals");
+ }
+ if(!args.source_path||!sha.test(s.active??"")||
+    args.expected_sha256!==undefined&&String(args.expected_sha256).toLowerCase()!==s.active.toLowerCase()){
+  throw Error("DOCX source must match the current session document version");
+ }
+ const scopedIndices=s.locations.map(locator=>/^paragraph:(0|[1-9][0-9]*)$/u.exec(locator));
+ if(scopedIndices.some(match=>!match||!Number.isSafeInteger(Number(match[1])))){
+  throw Error("Session DOCX review requires zero-based paragraph:<index> locators");
+ }
+ const indices=scopedIndices.map(match=>Number(match[1]));
+ const paragraph_indices=args.paragraph_indices??(indices.length?indices:undefined);
+ if(indices.length&&(!Array.isArray(paragraph_indices)||paragraph_indices.some(index=>!indices.includes(index)))){
+  throw Error("Review paragraphs exceed session scope");
+ }
+ return {...args,categories,paragraph_indices,expected_sha256:s.active};
+}
+
+export function sessionSourceFolder(s){
+ contractCheck(s.contract);
+ need(s,"read");
+ const folder=currentProduct(s)?.source_folder;
+ if(!folder)throw Error("Current session requires an authorized source folder");
+ return folder;
 }
 
 function boardPlan(s){

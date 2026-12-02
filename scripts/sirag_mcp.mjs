@@ -20,6 +20,9 @@ import {
   proposeAcademicOutline,
   decideAcademicOutline,
   recordResearchRole,
+  academicProductionHandoff,
+  manuscriptReviewHandoff,
+  sessionSourceFolder,
   markAsked,
   setScope,
   attachDocument,
@@ -34,7 +37,9 @@ import {
   chooseFontProfile,
   recordUserTurn,
   recordViewpoint,
+  recordIssue,
   decide,
+  approvedEdits,
   sessionSummary
 } from "../core/role-router/advisory-session.mjs";
 import { saveSession, loadSession } from "./advisory_session.mjs";
@@ -122,17 +127,17 @@ export const MCP_TOOLS = [
   {
     name: "sirag_data_source_product",
     description: "Assemble a numbered data-source table or an academic portal report ending in a linked index, from reviewed records. Does not fetch or download data.",
-    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["mode", "topic", "sources"] } }, required: ["spec"] }
+    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["mode", "topic", "sources"] }, session_state: { type: "object" } }, required: ["spec"] }
   },
   {
     name: "sirag_discover_data_sources",
     description: "Find data-source candidates for multiple topics in a local registry and through explicitly authorized public catalog searches. Candidates need review before delivery.",
-    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["topics"] } }, required: ["spec"] }
+    inputSchema: { type: "object", properties: { spec: { type: "object", required: ["topics"] }, session_state: { type: "object" } }, required: ["spec"] }
   },
   {
     name: "sirag_read_source_folder",
     description: "Inventory an authorized workspace folder and optionally return bounded excerpts with exact local locators. Use only for a folder the researcher explicitly provided for inspection.",
-    inputSchema: { type: "object", properties: { folder: { type: "string" }, read_authorized: { type: "boolean" }, include_text: { type: "boolean" } }, required: ["folder", "read_authorized"] }
+    inputSchema: { type: "object", properties: { folder: { type: "string" }, read_authorized: { type: "boolean" }, include_text: { type: "boolean" }, session_state: { type: "object" } }, required: ["folder", "read_authorized"] }
   },
   {
     name: "sirag_discover_geodata",
@@ -221,7 +226,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "decision"] },
+        action: { type: "string", enum: ["start", "summary", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -238,6 +243,7 @@ export const MCP_TOOLS = [
       type: "object",
       properties: {
         source_path: { type: "string" },
+        session_state: { type: "object" },
         text: { type: "string" },
         mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"] },
         target_path: { type: "string" },
@@ -258,6 +264,7 @@ export const MCP_TOOLS = [
       type: "object",
       properties: {
         spec: { type: "object" },
+        session_state: { type: "object" },
         profile_id: { type: "string" },
         target_path: { type: "string" },
         write_approved: { type: "boolean" },
@@ -356,9 +363,14 @@ function handleAdvisorySession(args) {
     case "viewpoint":
       nextState = recordViewpoint(state, payload);
       break;
+    case "record_issue":
+      nextState = recordIssue(state, payload);
+      break;
     case "decision":
       nextState = decide(state, payload.id, payload.decision, payload.replacement);
       break;
+    case "approved_edits":
+      return { summary: sessionSummary(state), session_state: state, approved_edits: approvedEdits(state, payload.ids, payload.sha256) };
     default:
       throw Error(`Unsupported advisory action: ${action}`);
   }
@@ -431,16 +443,21 @@ function handleReviewManuscript(args) {
   return runPythonScript("unified_docx_review.py", cliArgs);
 }
 
+function handoffSpec(args, operation) {
+  if (args.session_state === undefined) return args.spec;
+  return academicProductionHandoff(migrateSession(args.session_state), { operation, spec: args.spec });
+}
+
 function handleBuildFormattedDocx(args) {
   if (args.write_approved !== true) {
     throw Error("Explicit write_approved=true required before assembling DOCX");
   }
+  const spec = { ...handoffSpec(args, "docx") };
   const allowTemp = args.allow_temp === true;
   const tgtPath = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
   const tempDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-docx-"));
   try {
     const specFile = path.join(tempDir, "spec.json");
-    const spec = { ...args.spec };
     if (Array.isArray(spec.approved_assets)) {
       spec.approved_assets = spec.approved_assets.map(asset => ({
         ...asset, path: resolveContainedPath(asset.path, { mustExist: true, allowTemp })
@@ -463,11 +480,17 @@ function handleBuildFormattedDocx(args) {
 export async function callMcpTool(name, args = {}) {
   switch (name) {
     case "sirag_data_source_product":
-      return dataSourceProduct(args.spec);
+      return dataSourceProduct(handoffSpec(args, "source-product"));
     case "sirag_discover_data_sources":
-      return discoverDataSourceProduct(args.spec);
+      return discoverDataSourceProduct(handoffSpec(args, "discover"));
     case "sirag_read_source_folder": {
       if (args.read_authorized !== true) throw Error("Explicit researcher authorization to read the folder is required");
+      if (args.session_state !== undefined) {
+        const authorized = sessionSourceFolder(migrateSession(args.session_state));
+        if (typeof args.folder !== "string" || path.relative(path.resolve(REPO_ROOT, authorized), path.resolve(REPO_ROOT, args.folder)) !== "") {
+          throw Error("Source folder differs from current session folder");
+        }
+      }
       const folder = resolveContainedPath(args.folder, { mustExist: true, directory: true });
       return runPythonScript("research_source_folder.py", args.include_text === true ? [folder, "--include-text"] : [folder]);
     }
@@ -508,7 +531,8 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_advisory_session":
       return handleAdvisorySession(args);
     case "sirag_review_manuscript":
-      return handleReviewManuscript(args);
+      return handleReviewManuscript(args.session_state === undefined ? args :
+        manuscriptReviewHandoff(migrateSession(args.session_state), args, REVIEW_CATEGORIES));
     case "sirag_build_formatted_docx":
       return handleBuildFormattedDocx(args);
     default:

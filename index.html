@@ -1091,8 +1091,8 @@ const ROUTE_PRESETS = {
     cli: "MCP: sirag_build_formatted_docx | sirag_advisory_session\nCLI: python scripts/extract_style_profile.py sample_or_guide.docx\nCLI: python scripts/rigor_to_docx.py draft.json out.docx --profile sirag-ar-standard",
     arTask: "تجميع أو تنسيق أو استخلاص بروفايل خطوط وبناء/إصلاح وثيقة أكاديمية (DOCX)",
     enTask: "Extract font profile, format, assemble, or repair live indexes in an academic DOCX",
-    arExtra: "طبّق بروفايل الخطوط المختار (أو المستخلص من دليل الجامعة/ملف عينة) دون إخفاء بدائل الخطوط غير المثبتة، واستخدم حقول TOC/SEQ/PAGE الحقيقية مع الفصل بين البناء البنيوي OOXML والمعاينة في Word.",
-    enExtra: "Apply the selected or extracted typography profile with transparent font availability notices, semantic headings, and real TOC/SEQ/PAGE fields."
+    arExtra: "مرّر حالة الجلسة الحالية إلى أداة تجميع Word لتطبيق آخر هيكل اعتمده الباحث. استخدم نمط التنسيق المعتمد، وحقول TOC/SEQ/PAGE الحقيقية، وتحقّق من الصفحات في Word.",
+    enExtra: "Pass the current session state to DOCX assembly to use the researcher's approved outline. Apply the selected typography and live TOC/SEQ/PAGE fields, then verify the rendered pages in Word."
   }
 };
 

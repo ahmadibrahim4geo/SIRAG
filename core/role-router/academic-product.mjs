@@ -89,8 +89,9 @@ export function academicProductRoute(product, locale) {
   if (!product) return null;
   const discovery = product.kind === "source-table" || product.kind === "source-report";
   const creates = product.work === "create" || product.work === "continue";
+  const hasOutline = product.outline || product.accepted_outline || product.outline_proposal?.decision === "accepted";
   const needsGuidance = creates && !discovery && product.extent === "whole" &&
-    product.guidance.status === "unknown" && !product.outline;
+    product.guidance.status === "unknown" && !hasOutline;
   const question = locale.startsWith("ar")
     ? "هل لديك قالب أو خطة معتمدة، أم أستخدم بنية مناسبة لنوع العمل وتخصصه؟"
     : "Do you have an approved template or outline, or should I use a structure suited to this product and discipline?";
