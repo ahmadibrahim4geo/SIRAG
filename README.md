@@ -28,7 +28,7 @@ SIRAG is a modular scientific research and geospatial analysis framework for res
 | Request | SIRAG workflow |
 |---|---|
 | “Continue this thesis chapter using my approved outline and reference folder.” | Capture the product, work mode and allowed sections. Use the authorized sources with file and passage locators, then validate the assembled document against its outline. |
-| “Review the grammar of these two paragraphs and show proposed edits.” | Scope Arabic review to those paragraphs and show exact spans, reasons and alternatives. Changes to claims require separate evidence and approval. |
+| “Review the grammar of these two paragraphs and show proposed edits.” | Audit the pasted excerpt or the selected Word paragraphs within the advisory session. Show exact spans, reasons and alternatives for the researcher’s decision. |
 | “Find sources for free and paid elevation models in Egypt.” | Discover candidate products and review each provider’s coverage, price and usage rights. Choose a numbered source table or a full report ending in a linked site index. |
 
 The advisory session coordinates functional research roles and records evidence by role. It preserves the researcher’s decisions on structure and delivery. The framework can assemble a researcher-attributed document without a default skill stamp. [Arabic review](docs/ARABIC_LANGUAGE_REVIEW.md) · [Delivery and platform checks](docs/IMPLEMENTATION_TRACKER.md)

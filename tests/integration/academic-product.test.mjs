@@ -237,3 +237,20 @@ test("the same advisory session limits manuscript review to its version, categor
     assert.equal(fingerprint(source_path),sha256);
   });
 });
+
+test("a pasted Arabic excerpt keeps its advisory scope without a Word document", async () => {
+  const text = "راجعنا أربعة خرائط، وعلى الباحثين أن يكونون حذرين.";
+  const sha256 = createHash("sha256").update(text,"utf8").digest("hex");
+  const {session_state} = await act("start", {
+    id:"excerpt-review",entry:"manuscript",mode:"review-only",contract,categories:["grammar"],
+    locations:["excerpt"],document:{id:"pasted-excerpt",sha256},
+    product:{kind:"research-paper",work:"review",extent:"part"}
+  });
+  const review = args => callMcpTool("sirag_review_manuscript", {text,session_state,...args});
+  const result = await review({});
+  assert.deepEqual(result.categories,["grammar"]);
+  assert.deepEqual(result.rhetoric_alerts.flatMap(alert=>alert.matches),["أربعة خرائط","يكونون"]);
+  await assert.rejects(review({text:text+" فقرة جديدة."}), /differs from the current session excerpt/);
+  await assert.rejects(review({categories:["spelling"]}), /categories exceed session scope/);
+  await assert.rejects(review({paragraph_indices:[0]}), /apply to DOCX inputs/);
+});

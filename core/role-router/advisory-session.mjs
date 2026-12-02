@@ -1,4 +1,5 @@
 import {allowAction} from "../../scripts/core.mjs";
+import {createHash} from "node:crypto";
 import {resolveRoute} from "./router.mjs";
 import {academicBoard,academicProductRoute,captureProduct,outlineSections} from "./academic-product.mjs";
 
@@ -151,6 +152,13 @@ export function manuscriptReviewHandoff(s,args,supportedCategories){
  }
  if(changesWording&&s.issues.some(issue=>issue.version===s.active&&categories.includes(issue.category))){
   throw Error("Use the exact approved issue export for recorded review proposals");
+ }
+ if(typeof args.text==="string"&&!args.source_path){
+  if(mode!=="audit")throw Error("Session text excerpts support audit mode");
+  if(s.locations.some(locator=>locator!=="excerpt"))throw Error("Review text exceeds the session excerpt scope");
+  const textHash=createHash("sha256").update(args.text,"utf8").digest("hex");
+  if(textHash!==s.active?.toLowerCase())throw Error("Pasted text differs from the current session excerpt");
+  return {...args,categories};
  }
  if(!args.source_path||!sha.test(s.active??"")||
     args.expected_sha256!==undefined&&String(args.expected_sha256).toLowerCase()!==s.active.toLowerCase()){

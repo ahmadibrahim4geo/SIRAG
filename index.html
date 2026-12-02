@@ -1085,11 +1085,11 @@ const ROUTE_PRESETS = {
   },
   "proofread": {
     modes: ["arabic-proofreading", "english-proofreading", "scientific-review", "contradiction-detection"],
-    cli: "MCP: sirag_review_manuscript | sirag_audit_academic_text\nCLI: python scripts/unified_docx_review.py input.docx --mode mark-red --out reviewed.docx\nCLI: python scripts/unified_docx_review.py input.docx --mode red-comments --out comments.docx",
+    cli: "MCP: sirag_review_manuscript | sirag_audit_academic_text\nCLI: python scripts/unified_docx_review.py input.docx --mode mark-red --target reviewed.docx\nCLI: python scripts/unified_docx_review.py input.docx --mode red-comments --target comments.docx",
     arTask: "مراجعة وتحكيم وتدقيق نص أو مخطوطة علمية (تمييز أحمر #C00000، تعليقات Word، نحو وصرف وبلاغة)",
     enTask: "Perform scoped proofreading (syntax, morphology, rhetoric/grammar, #C00000 DOCX redline & comments)",
-    arExtra: "التزم بقفل النطاق وحماية الأرقام والاستشهادات؛ وافصل بدقة بين CONFIRMED_ERROR وLIKELY_ERROR وSTYLE_SUGGESTION وSCIENTIFIC_REVIEW، وأنشئ نسخة مراجعة مستقلة مع حفظ بصمة الأصل SHA-256.",
-    enExtra: "Enforce strict scope lock protecting numbers/citations; distinguish CONFIRMED_ERROR, LIKELY_ERROR, STYLE_SUGGESTION and SCIENTIFIC_REVIEW; preserve original SHA-256 on separate output copies."
+    arExtra: "راجع النص الملصق أو الفقرات المختارة من نسخة Word المحددة في الجلسة. اذكر موضع الاقتراح وسببه، واحمِ الأرقام والمراجع. أنشئ نسخة مستقلة فقط عند طلبها.",
+    enExtra: "Review the pasted excerpt or selected Word paragraphs bound to the session. Report the span and reason for each suggestion. Preserve numbers and citations and create a separate copy when requested."
   },
   "docx-prod": {
     modes: ["scientific-document-architecture", "arabic-academic-formatting", "academic-document-indexing", "academic-document-quality-assurance"],

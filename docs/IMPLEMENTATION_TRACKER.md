@@ -19,6 +19,8 @@ GitHub Actions passed the offline, native fixture and academic-render jobs at `2
 
 On a targeted 30-case [Arabic syntax regression fixture](../tests/fixtures/arabic-syntax-context-cases.json), the published `58907b6` baseline identified 2 of 15 grammatical spans and flagged two valid phrases. The updated review identified all 15 spans, matched all 15 expected replacements and flagged no valid phrase in the fixture. It also retained the separate scientific review finding without a proposed rewrite. This synthetic comparison covers named constructions and boundary cases. Evaluation on independently annotated academic manuscripts remains open.
 
+The ZAEBUC student-essay test split yielded 40 exact orthographic suggestions, up from 9 at `b9b699f`. The A7’ta press calibration matched 8 of 237 corrected sentences, with no grammar alerts on their reference counterparts. The nine published geography PDF pages used for screening have no independent error annotations. A separate integration test bound a pasted excerpt to its dialogue version and rejected changed text or an expanded category. [Arabic evaluation and methods](ARABIC_LANGUAGE_REVIEW.md#مقارنة-خارجية-للقواعد)
+
 ## Continuation acceptance checkpoint
 
 | Item | Executed evidence | Remaining acceptance |

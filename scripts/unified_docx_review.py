@@ -700,6 +700,62 @@ def evaluate_review_spans(cases):
             "replacement_by_category": corrections, "details": details}
 
 
+def evaluate_m2_corpus(corpus):
+    """Compare local spelling and grammar proposals with single-annotator M2 edits."""
+    blocks = re.split(r"\n[ \t]*\n", corpus.strip())
+    if not 1 <= len(blocks) <= 5000:
+        raise ValueError("Expected 1–5000 M2 sentences or documents")
+    totals = {"tokens": 0, "reference_edits": 0}
+    by_category = {
+        name: {"exact": 0, "different": 0, "overlap": 0, "unmatched": 0}
+        for name in ("spelling", "grammar")
+    }
+    for block in blocks:
+        lines = block.splitlines()
+        if not lines or not lines[0].startswith("S "):
+            raise ValueError("Each M2 block must start with a source line")
+        text = lines[0][2:]
+        tokens = list(re.finditer(r"\S+", text))
+        reference = {}
+        annotators = set()
+        for line in lines[1:]:
+            fields = line.split("|||")
+            if len(fields) != 6 or not fields[0].startswith("A "):
+                raise ValueError("Invalid M2 annotation row")
+            offsets, kind, replacement, _, _, annotator = fields
+            if kind.lower() == "noop":
+                continue
+            start, end = map(int, offsets[2:].split())
+            if not 0 <= start <= end <= len(tokens):
+                raise ValueError("M2 token offsets outside source")
+            annotators.add(annotator)
+            totals["reference_edits"] += 1
+            if start == end:
+                continue
+            a, b = tokens[start].start(), tokens[end-1].end()
+            if (a, b) in reference:
+                raise ValueError("Only one reference edit per M2 span is supported")
+            reference[a, b] = "" if replacement == "-NONE-" else replacement
+        if len(annotators) > 1:
+            raise ValueError("Provide a single reference annotation per M2 block")
+        totals["tokens"] += len(tokens)
+        findings, _ = analyze_paragraph_text(text, categories=list(by_category))
+        for finding in findings:
+            candidate = finding["suggestion"]
+            if candidate is None:
+                continue
+            a, b = finding["location"]["start"], finding["location"]["end"]
+            span = (a, b)
+            if span in reference:
+                match = "exact" if candidate == reference[span] else "different"
+            elif any(a < end and start < b for start, end in reference):
+                match = "overlap"
+            else:
+                match = "unmatched"
+            by_category[finding["category"]][match] += 1
+    return {"status": "M2_EXACT_EDIT_COMPARISON", "blocks": len(blocks), **totals, "by_category": by_category}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source")
@@ -712,14 +768,18 @@ def main():
     p.add_argument("--paragraph-indices", type=int, nargs="+")
     p.add_argument("--expected-sha256")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
+    p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
     a = p.parse_args()
-    if a.benchmark:
+    if a.benchmark or a.m2_benchmark:
         source = Path(a.source)
-        if (source.suffix.lower() != ".json" or source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings
+        suffix = ".m2" if a.m2_benchmark else ".json"
+        if (a.benchmark and a.m2_benchmark or source.suffix.lower() != suffix or
+                source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings
                 or a.paragraph_indices is not None or a.expected_sha256 is not None or a.mode != "audit"):
-            p.error("Benchmark requires a bounded local JSON input and read-only mode")
-        corpus = json.loads(source.read_text(encoding="utf-8"))
-        print(json.dumps(evaluate_review_spans(corpus), ensure_ascii=False, indent=2))
+            p.error("Select one benchmark with a bounded local input and read-only mode")
+        corpus = source.read_text(encoding="utf-8-sig")
+        result = evaluate_m2_corpus(corpus) if a.m2_benchmark else evaluate_review_spans(json.loads(corpus))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if a.source == "-":
         if a.mode != "audit" or a.target or a.findings or a.paragraph_indices is not None or a.expected_sha256 is not None:

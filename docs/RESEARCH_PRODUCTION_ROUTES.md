@@ -32,6 +32,8 @@ For session-bound calls, discovery requires `analyze`, and public queries requir
 
 For a session-bound Word review, use `paragraph:N` locations for whole paragraphs, where `N` is the zero-based index in the inspector. The session supplies the allowed language categories, selected paragraphs and source SHA-256. The `create_copy` action is needed for file outputs. For individual suggestions, use `record_issue`, then `decision` and `approved_edits` in `sirag_advisory_session`. Pass only the selected approved issues and exact spans to the local [advisory edit adapter](INTERACTIVE_ADVISORY.md). A session with recorded proposals does not use automatic wording changes for those categories.
 
+For text pasted in a session, use `locations: ["excerpt"]` and record the SHA-256 of the exact UTF-8 text as `document.sha256`. Call `sirag_review_manuscript` with that same text and `session_state` in audit mode. A change to the text requires a new version. Return findings for the selected categories and leave wording decisions to the researcher.
+
 ## Evidence-led report
 
 1. Establish the research question, intended document, objectives, approved outline, data and limits. Run allowed discovery with `sirag_discover_literature` or `sirag_discover_geodata`. Keep returned search ledgers, record provider failures, and resolve possible duplicates during screening. DOI-less similarities are candidates for review.

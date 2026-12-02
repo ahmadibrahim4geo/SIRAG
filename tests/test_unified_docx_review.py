@@ -39,6 +39,34 @@ class UnifiedReviewUnitTests(unittest.TestCase):
         self.assertEqual(issue["classification"], "SCIENTIFIC_REVIEW")
         self.assertIsNone(issue["suggestion"])
 
+    def test_academic_count_agreement_and_subjunctive_keep_exact_scope(self):
+        text = (
+            "عرضنا أربعة خرائط وستة عينات، ثم فصلنا خمس فصول. ويجب أَنْ يكونون حذرين. "
+            "ولم يبقى أثر، ولم يمضي المؤتمر مبكرًا، ولم يدعو المنسقُ أحدًا. "
+            "استخدمنا أربعة نماذج وست عينات ولم يكن التحليل قصيرًا. ولم يدعوا الفريقَ. ونقلنا «خمس فصول» كما وردت."
+        )
+        findings, _ = udr.analyze_paragraph_text(text, categories=["grammar"])
+        self.assertEqual([(f["original"], f["suggestion"]) for f in findings], [
+            ("أربعة خرائط", "أربع خرائط"), ("ستة عينات", "ست عينات"),
+            ("خمس", "خمسة"), ("يكونون", "يكونوا"),
+            ("يبقى", "يبق"), ("يمضي", "يمض"), ("يدعو", "يدع"),
+        ])
+        for finding in findings:
+            span = finding["location"]
+            self.assertEqual(finding["original"], text[span["start"]:span["end"]])
+
+    def test_m2_counts_insertions_without_matching_a_spelling_or_grammar_edit_to_them(self):
+        result = udr.evaluate_m2_corpus(
+            "S تاثير في ثلاثة خرائط\n"
+            "A 0 1|||Replace|||تأثير|||REQUIRED|||-NONE-|||0\n"
+            "A 1 1|||Insert|||واضح|||REQUIRED|||-NONE-|||0\n"
+            "A 1 1|||Insert|||جدا|||REQUIRED|||-NONE-|||0\n"
+            "A 2 4|||Replace|||ثلاث خرائط|||REQUIRED|||-NONE-|||0"
+        )
+        self.assertEqual(result["reference_edits"], 4)
+        self.assertEqual(result["by_category"]["spelling"]["exact"], 1)
+        self.assertEqual(result["by_category"]["grammar"]["exact"], 1)
+
     def test_review_benchmark_uses_exact_distinct_occurrences(self):
         results=udr.evaluate_review_spans([
             {"id":"sample","text":"وردت إمتداد ثم إمتداد في مثال اصطناعي.",
