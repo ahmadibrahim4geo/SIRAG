@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sirag",
-      "source": "./plugins/github-copilot",
+      "source": "./dist/native/sirag-github-copilot-plugin",
       "description": "SIRAG bilingual scientific research, manuscript redlining, and geospatial workflows for GitHub Copilot CLI and VS Code Agent Customizations.",
       "version": "0.4.0-dev"
     }

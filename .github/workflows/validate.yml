@@ -18,9 +18,9 @@ jobs:
       - name: Python unit tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build development packages
-        run: python3 scripts/build_skill_bundle.py --out "$RUNNER_TEMP/sirag-dist" | tee "$RUNNER_TEMP/sirag-package-manifest.json"
+        run: python3 scripts/build_skill_bundle.py --native --out "$RUNNER_TEMP/sirag-dist" | tee "$RUNNER_TEMP/sirag-package-manifest.json"
       - name: Verify archives outside checkout
-        run: python3 scripts/check_skill_archives.py "$RUNNER_TEMP/sirag-dist"
+        run: python3 scripts/check_skill_archives.py "$RUNNER_TEMP/sirag-dist" --native
       - name: Store development packages (not release)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

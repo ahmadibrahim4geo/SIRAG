@@ -60,7 +60,7 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 
 ## Distribution & Quick Local Install
 
-The repository includes 60 specialist workflows and 29 programmatic router modes. The 10 portable archives cover Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, Gemini CLI, GitHub Copilot, OpenCode and portable Agent Skills hosts. OpenCode Desktop v2.4.3 on Windows recognized the skill and connected to the local MCP server in an isolated project. Chat-model runs and host-specific results are tracked separately. [Platform packages](plugins/packages/) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench source](index.html)
+The repository includes 60 specialist workflows and 29 programmatic router modes. Ten portable archives stage the skill. Six additional development packages bundle the skill and local MCP for Codex, Copilot CLI, Claude Code, Cursor, Antigravity and Gemini CLI. The Codex CLI installed its package and discovered the MCP tools in an isolated profile. OpenCode Desktop v2.4.3 recognized the skill and connected to local MCP. [Platform packages](plugins/packages/) · [Native installation](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench source](index.html)
 
 ```sh
 node scripts/run_node_tests.mjs

@@ -13,9 +13,9 @@
     "distribution": "Project-local agent skill + marketplace + plugin.json + MCP",
     "staging_path": ".agents/skills/sirag",
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
-    "host_test_status": "NOT_RUN",
-    "native_plugin_status": "NOT_RUN",
-    "notes": "Staged in .agents/skills/sirag + .agents/plugins/marketplace.json + plugins/codex/plugin.json + .mcp.json (invoke via $sirag)"
+    "host_test_status": "PARTIAL",
+    "native_plugin_status": "PARTIAL",
+    "notes": "Codex CLI 0.171.0-alpha.13.2 installed the generated local package. The app server discovered sirag:sirag and 17 tools and ran a local catalog lookup. Chat-model invocation remains untested."
   },
   {
     "id": "chatgpt",

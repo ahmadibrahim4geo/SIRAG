@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sirag",
-      "source": "./plugins/claude-code",
+      "source": "./dist/native/sirag-claude-code-plugin",
       "description": "SIRAG bilingual scientific research, source evaluation, Arabic/English redlining & rhetoric auditing, academic typography, and GIS verification.",
       "version": "0.4.0-dev"
     }

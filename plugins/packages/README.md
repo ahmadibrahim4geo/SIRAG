@@ -1,3 +1,5 @@
 # Built portable development archives
 
 Ten portable platform ZIP files generated from the same canonical standalone `SKILL.md` and `NOTICE.md`, with host-specific staging directories (`portable`, `codex`, `chatgpt`, `claude-code`, `claude-ai`, `antigravity`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`). ZIP local headers, CRC32 and end signatures were checked against exact canonical source bytes via `scripts/check_skill_archives.py`. Open-source under the MIT License (`LICENSE`); no external platform execution or third-party marketplace endorsement is implied. The full framework remains buildable from source via `scripts/build_skill_bundle.py`.
+
+For the six host-specific packages that include a local MCP runtime, use the `sirag-development-packages` artifact from a successful [GitHub Actions run](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml) or build locally with `python scripts/build_skill_bundle.py --native --out dist/native`. Their filenames end with `-plugin-dev.zip`. [Installation instructions](../INSTALL_EN.md#native-plugins-with-local-mcp)

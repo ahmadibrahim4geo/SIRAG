@@ -339,6 +339,7 @@
   "scripts/map_native.py",
   "scripts/map_series.py",
   "scripts/method_index.mjs",
+  "scripts/native_plugin_profiles.py",
   "scripts/multilingual.mjs",
   "scripts/native_gis.py",
   "scripts/native_workflow.py",

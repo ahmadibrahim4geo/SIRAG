@@ -757,7 +757,7 @@
                 <td><code>$sirag</code> · <code>/skills</code></td>
                 <td><a href=".agents/plugins/marketplace.json">marketplace.json</a> · <a href="plugins/codex/plugin.json">plugin.json</a> · <a href="plugins/codex/.mcp.json">.mcp.json</a></td>
                 <td><a href="plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td>
-                <td>Local Staged / Host <code>NOT_RUN</code></td>
+                <td data-i18n="codexHostStatus">تثبيت CLI واختبار MCP محلي</td>
               </tr>
               <tr>
                 <td>ChatGPT / Custom GPT</td>
@@ -816,12 +816,13 @@ python scripts/install_local_skill.py --target workspace --force
 python scripts/install_local_skill.py --target opencode --force
 python scripts/install_local_skill.py --target antigravity-global --force
 
-# 3. Verify tests, unified DOCX redline & build all 10 platform bundles
+# 3. Verify tests and build portable skills and native plugins
 node scripts/run_node_tests.mjs
 python -m unittest discover -s tests -p "test_*.py" -v
-python scripts/build_skill_bundle.py --out dist</pre>
+python scripts/build_skill_bundle.py --native --out dist/native</pre>
+        <p data-i18n="nativePluginGuide"><a href="plugins/INSTALL_AR.md#native-plugins">دليل الإضافات المستقلة وخادم MCP المحلي</a></p>
         <div class="notice" style="margin-bottom:0;" data-i18n="honestFooter">
-          <strong>بيان الشفافية العلمية:</strong> المشروع مفتوح المصدر ومتاح للجميع وفق رخصة <a href="LICENSE">MIT License</a>. جميع المكونات في إصدار <code>0.4.0-dev</code> اجتازت اختبارات البنية والمنطق والـMCP المحلي ومراجعة DOCX؛ بينما يظل القبول العلمي الكامل على دراسات خارجية، وتشغيل عملاء الطرف الثالث السحابي/المكتبي (<code>NOT_RUN</code>)، موثقًا دون ادعاء اختبار خارجي غير منفّذ.
+          المشروع مفتوح المصدر وفق رخصة <a href="LICENSE">MIT</a>. تعرض <a href="docs/PLATFORM_COMPATIBILITY.md">مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل.
         </div>
       </div>
     </div>
@@ -905,8 +906,10 @@ const I18N = {
     thFile: "الحزمة المحمولة",
     thStatus: "الاختبار الفعلي",
     instTitle: "التثبيت المحلي وتشغيل الاختبارات",
-    instDesc: "لتمكين اكتشاف Antigravity أو Claude Code أو Cursor أو Gemini CLI أو Copilot أو OpenCode لمهارة سِرَاج، استخدم المثبت الآمن المرفق:",
-    honestFooter: "<strong>بيان الشفافية العلمية:</strong> المشروع مفتوح المصدر ومتاح للجميع وفق رخصة <a href='LICENSE'>MIT License</a>. جميع المكونات في إصدار <code>0.4.0-dev</code> اجتازت اختبارات البنية والمنطق والـMCP المحلي ومراجعة DOCX؛ بينما يظل القبول العلمي الكامل على دراسات خارجية، وتشغيل عملاء الطرف الثالث السحابي/المكتبي (<code>NOT_RUN</code>)، موثقًا دون ادعاء اختبار خارجي غير منفّذ."
+    instDesc: "استخدم المثبّت لإضافة المهارة لمساحة العمل، أو ابنِ حزمة تجمع المهارة وخادم MCP المحلي.",
+    nativePluginGuide: "<a href='plugins/INSTALL_AR.md#native-plugins'>دليل الإضافات المستقلة وخادم MCP المحلي</a>",
+    codexHostStatus: "تثبيت CLI واختبار MCP محلي",
+    honestFooter: "المشروع مفتوح المصدر وفق رخصة <a href='LICENSE'>MIT</a>. تعرض <a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل."
   },
   en: {
     brandMini: "SIRAG | سِرَاج",
@@ -970,8 +973,10 @@ const I18N = {
     thFile: "Portable ZIP",
     thStatus: "Verification Status",
     instTitle: "Local Install & Verification Commands",
-    instDesc: "Stage or install SIRAG safely into Antigravity, Claude Code, Cursor, Gemini CLI, Copilot, or OpenCode:",
-    honestFooter: "<strong>Scientific Transparency:</strong> Open-source software under the <a href='LICENSE'>MIT License</a>. Release <code>0.4.0-dev</code> passes local structural, rhetoric, DOCX redline, profile extractor, and 10-tool MCP checks; third-party client runtime tests stay <code>NOT_RUN</code> and live external web checks remain gated."
+    instDesc: "Stage the skill in a workspace or build a package with the skill and local MCP server.",
+    nativePluginGuide: "<a href='plugins/INSTALL_EN.md#native-plugins-with-local-mcp'>Native plugins and local MCP setup</a>",
+    codexHostStatus: "CLI install and local MCP lookup verified",
+    honestFooter: "Open source under the <a href='LICENSE'>MIT license</a>. See the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a> for client installation and runtime results."
   }
 };
 

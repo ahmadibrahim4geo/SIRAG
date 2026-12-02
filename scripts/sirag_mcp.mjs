@@ -60,8 +60,8 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, d
   if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
     throw Error("Valid non-empty relative or contained file path required");
   }
-  const abs = path.isAbsolute(rawPath) ? path.resolve(rawPath) : path.resolve(REPO_ROOT, rawPath);
-  const rootReal = realpathSync(REPO_ROOT);
+  const rootReal = workspaceRoot();
+  const abs = path.resolve(rootReal, rawPath);
   const tmpReal = allowTemp ? realpathSync(os.tmpdir()) : null;
 
   const isAllowed = targetAbs => {
@@ -88,6 +88,15 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, d
     throw Error("Target path escapes authorized workspace boundary");
   }
   return path.join(parentReal, path.basename(abs));
+}
+
+function workspaceRoot() {
+  const configured = process.env.SIRAG_WORKSPACE_ROOT;
+  if (!configured) return realpathSync(REPO_ROOT);
+  if (!path.isAbsolute(configured)) throw Error("SIRAG_WORKSPACE_ROOT must be an authorized absolute workspace path");
+  const root = realpathSync(configured);
+  if (root === path.parse(root).root || !lstatSync(root).isDirectory()) throw Error("Expected a project workspace directory");
+  return root;
 }
 
 const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style"];
@@ -487,7 +496,8 @@ export async function callMcpTool(name, args = {}) {
       if (args.read_authorized !== true) throw Error("Explicit researcher authorization to read the folder is required");
       if (args.session_state !== undefined) {
         const authorized = sessionSourceFolder(migrateSession(args.session_state));
-        if (typeof args.folder !== "string" || path.relative(path.resolve(REPO_ROOT, authorized), path.resolve(REPO_ROOT, args.folder)) !== "") {
+        const root = workspaceRoot();
+        if (typeof args.folder !== "string" || path.relative(path.resolve(root, authorized), path.resolve(root, args.folder)) !== "") {
           throw Error("Source folder differs from current session folder");
         }
       }

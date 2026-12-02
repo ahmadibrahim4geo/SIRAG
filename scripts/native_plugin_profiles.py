@@ -1,0 +1,73 @@
+"""Layouts for the development packages that include SIRAG's local MCP runtime."""
+import json
+
+PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+SERVER_PATH = "framework/scripts/sirag_mcp.mjs"
+
+# Host-specific configuration files and the path variables each loader expands.
+PROFILES = {
+    "codex": ("mcp.json", "${PLUGIN_ROOT}"),
+    "github-copilot": ("mcp.json", "${PLUGIN_ROOT}"),
+    "claude-code": (".mcp.json", "${CLAUDE_PLUGIN_ROOT}"),
+    "cursor": ("mcp.json", "${CURSOR_PLUGIN_ROOT}"),
+    "antigravity": ("mcp_config.json", "${PLUGIN_ROOT}"),
+    "gemini-cli": ("gemini-extension.json", "${extensionPath}"),
+}
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def native_files(host, cache):
+    config_path, root_variable = PROFILES[host]
+    source_manifest = {
+        "codex": "plugin.json",
+        "github-copilot": "plugin.json",
+        "claude-code": ".claude-plugin/plugin.json",
+        "cursor": ".cursor-plugin/plugin.json",
+        "antigravity": "plugin.json",
+        "gemini-cli": "gemini-extension.json",
+    }[host]
+    source = json.loads(cache[f"plugins/{host}/{source_manifest}"])
+    manifest = {key: source[key] for key in ("name", "description", "version")}
+    server = {"command": "node", "args": [f"{root_variable}/{SERVER_PATH}"]}
+    files = {}
+
+    if host in {"codex", "github-copilot"}:
+        manifest.update({"$schema": PLUGIN_SCHEMA, "license": "MIT"})
+        if host == "codex":
+            manifest["extensions"] = {"com.openai": {"requires_local_executor": True}}
+        files["plugin.json"] = json_bytes(manifest)
+        server["type"] = "stdio"
+        files[config_path] = json_bytes({"$schema": MCP_SCHEMA, "mcpServers": {"sirag": server}})
+    elif host == "gemini-cli":
+        manifest["mcpServers"] = {"sirag": server}
+        files[config_path] = json_bytes(manifest)
+    else:
+        if host == "antigravity":
+            manifest.update({key: source[key] for key in ("displayName", "author", "homepage", "repository", "suggestedPrompts")})
+            manifest["$schema"] = "https://antigravity.google/schemas/v1/plugin.json"
+        elif host == "claude-code":
+            manifest["mcpServers"] = "./.mcp.json"
+            for command in ("sirag.md", "sirag-review.md"):
+                files[f"commands/{command}"] = cache[f"plugins/{host}/commands/{command}"]
+        files[source_manifest] = json_bytes(manifest)
+        files[config_path] = json_bytes({"mcpServers": {"sirag": server}})
+
+    files["skills/sirag/SKILL.md"] = cache["standalone/SKILL.md"]
+    files["skills/sirag/NOTICE.md"] = cache["NOTICE.md"]
+    files["LICENSE"] = cache["LICENSE"]
+    files["README.md"] = (
+        "# SIRAG local research plugin\n\n"
+        "This development package includes the SIRAG skill and its local Node MCP server. "
+        "Document and source-folder operations use Python and the documented document dependencies. "
+        "Set `SIRAG_WORKSPACE_ROOT` in the MCP process environment to the absolute path of the "
+        "project authorized for file operations. See the "
+        "[installation guide](framework/plugins/INSTALL_EN.md).\n"
+    ).encode("utf-8")
+    # Keep the framework outside the host's skill discovery directory. Use the
+    # same reviewed allowlist as the full bundle, including its runtime data.
+    files.update({f"framework/{name}": data for name, data in cache.items()})
+    return files

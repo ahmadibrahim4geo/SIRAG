@@ -6,8 +6,8 @@
   },
   "plugins": [
     {
-      "name": "sirag-cursor",
-      "source": "./plugins/cursor",
+      "name": "sirag",
+      "source": "./dist/native/sirag-cursor-plugin",
       "description": "SIRAG bilingual academic research, manuscript redlining, and spatial analysis integration for Cursor.",
       "version": "0.4.0-dev"
     }

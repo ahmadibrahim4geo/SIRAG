@@ -1,7 +1,7 @@
 # دليل التثبيت والاستدعاء المتكامل لمهارة SIRAG (المرحلة الرابعة)
 
 > **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-02`
-> **حالة الاختبار الفعلية:** المهارة الأساسية وخادم MCP المحلي (`scripts/sirag_mcp.mjs`) وحزم التوزيع مختبرة محليًا، بينما تشغيل المنصات الخارجية نفسها يبقى `NOT_RUN` إلى أن يختبره المستخدم داخل كل بيئة.
+> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر داخل كل عميل.
 
 ---
 
@@ -42,6 +42,20 @@ python scripts/install_local_skill.py --target opencode --force
 python scripts/install_local_skill.py --target opencode-global --force
 python scripts/install_local_skill.py --target antigravity-global --force
 ```
+
+<a id="native-plugins"></a>
+
+### الإضافات المستقلة مع خادم MCP المحلي
+
+نزّل مرفق `sirag-development-packages` من [تشغيل ناجح على GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml)، أو ابنِ الحزم من المستودع:
+
+```powershell
+python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native
+python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
+```
+
+اختر حزمة `sirag-<host>-plugin-dev.zip` المناسبة لـ Codex أو Copilot CLI أو Claude Code أو Cursor أو Antigravity أو Gemini CLI. فكّ الحزمة ووجّه العميل إلى مجلد `sirag-<host>-plugin`. يشير ملف الكتالوج في المستودع إلى هذا المجلد تحت `dist/native`. اضبط `SIRAG_WORKSPACE_ROOT` في بيئة خادم MCP على المسار المطلق لمجلد المشروع المصرّح به عند التعامل مع الملفات. عمليات المستندات تحتاج Python محليًا، ويمكن تحديد المفسّر عبر `SIRAG_PYTHON`. [أوامر التثبيت حسب العميل](INSTALL_EN.md#native-plugins-with-local-mcp)
 
 ---
 

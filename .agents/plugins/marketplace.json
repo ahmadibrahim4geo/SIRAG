@@ -1,21 +1,20 @@
 {
   "name": "sirag-agents-marketplace",
-  "owner": {
-    "name": "Ahmad Ibrahim",
-    "url": "https://github.com/ahmadibrahim4geo"
+  "interface": {
+    "displayName": "SIRAG Research"
   },
   "plugins": [
     {
       "name": "sirag",
-      "source": "./plugins/codex",
-      "description": "SIRAG — Bilingual scientific research, open-science discovery, Arabic/English DOCX redlining, and geospatial QA skill + MCP bundle.",
-      "version": "0.4.0-dev"
-    },
-    {
-      "name": "sirag-antigravity",
-      "source": "./plugins/antigravity",
-      "description": "SIRAG Antigravity plugin adapter exposing bidirectional research dialogue and MCP tools.",
-      "version": "0.4.0-dev"
+      "source": {
+        "source": "local",
+        "path": "./dist/native/sirag-codex-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

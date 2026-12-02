@@ -1,6 +1,10 @@
 """Build development archives from an explicit repository manifest; never publish."""
 import argparse, hashlib, json, os, re, tempfile, zipfile
 from pathlib import Path, PurePosixPath
+if __package__:
+    from .native_plugin_profiles import PROFILES, native_files
+else:
+    from native_plugin_profiles import PROFILES, native_files
 ROOT=Path(__file__).resolve().parents[1]
 EXT={'.md','.json','.csv','.mjs','.py','.geojson','.svg','.html'}
 TEXT_EXT=EXT
@@ -30,7 +34,7 @@ def safe(root,rel):
 def root_skill(source):
     return source.replace('## Capability limits','## Framework resources\nRead only the relevant `skills/<mode>/SKILL.md`; detailed source specification is `docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md`. Optional executable validators: `scripts/core.mjs`; run `node --test tests/core.test.mjs`. Platform-specific runtime support remains unverified.\n\n## Capability limits').replace('This standalone skill supplies','The portable rules supply')
 
-def build(out,root=ROOT):
+def build(out,root=ROOT,*,native=False):
     root=Path(root).resolve(strict=True); out=Path(out)
     if out.is_symlink() or out.exists() and not out.is_dir():raise ValueError('Invalid output directory')
     source=safe(root,'standalone/SKILL.md').read_text(encoding='utf-8')
@@ -61,6 +65,19 @@ def build(out,root=ROOT):
         name=profile['id'];prefix=profile['staging_path'];path_parts(prefix)
         if not isinstance(name,str) or not re.fullmatch(r'[a-z0-9-]+',name) or name in ids or name in ('standalone','framework'):raise ValueError('Invalid platform id')
         ids.add(name);targets.append(('sirag-'+name+'-dev.zip',prefix,portable))
+    if native:
+        framework_cache=cache.copy()
+        for host in PROFILES:
+            entries=native_files(host,framework_cache)
+            prefix=f'sirag-{host}-plugin'
+            relative_entries=[]
+            for dest,data in entries.items():
+                path_parts(dest)
+                key=f'{prefix}/{dest}'
+                if key in cache:raise ValueError('Native package entry collision: '+key)
+                cache[key]=data
+                relative_entries.append((key,dest))
+            targets.append((prefix+'-dev.zip',prefix,relative_entries))
     out.mkdir(parents=True,exist_ok=True)
     if any((out/name).exists() or (out/name).is_symlink() for name,_,_ in targets):raise FileExistsError('Existing archive; use a new output directory')
     results=[];published=[]
@@ -93,4 +110,4 @@ def build(out,root=ROOT):
             raise
     return results
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',default=str(ROOT/'dist'));a=p.parse_args();print(json.dumps(build(a.out),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--out',default=str(ROOT/'dist'));p.add_argument('--native',action='store_true');a=p.parse_args();print(json.dumps(build(a.out,native=a.native),indent=2))

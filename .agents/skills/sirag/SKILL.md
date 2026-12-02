@@ -1,8 +1,8 @@
 ---
 name: sirag
-description: "Geographic scientific research, structured source and data-portal reports, website/API evaluation, DOI/citation verification, literature reviews, Arabic/English academic writing, proofreading, GIS spatial analysis, cartography, and thesis production. بحث علمي، تقارير عن مصادر ومواقع البيانات، مراجعة أدبيات، تحقق من المراجع، كتابة أكاديمية، تدقيق، خرائط وتحليل مكاني، رسائل ماجستير ودكتوراه."
+description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "0.2.0-dev"
+  version: "0.4.0-dev"
 ---
 
 # SIRAG | سِرَاج

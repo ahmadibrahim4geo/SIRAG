@@ -1,6 +1,8 @@
 """Verify generated framework and standalone in isolated directories (not host install)."""
-import argparse,json,subprocess,sys,tempfile,zipfile
+import argparse,json,os,subprocess,sys,tempfile,zipfile
 from pathlib import Path,PurePosixPath
+from build_skill_bundle import canonical_bytes, safe
+from native_plugin_profiles import PROFILES, SERVER_PATH, native_files
 def verify(directory):
     root=Path(directory).resolve(strict=True);result=[]
     for name in ('sirag-standalone-dev.zip','sirag-framework-dev.zip'):
@@ -22,6 +24,10 @@ def verify(directory):
 def verify_tracked(repo):
     root=Path(repo).resolve(strict=True); packages=root/'plugins/packages'
     expected_files={'SKILL.md':(root/'standalone/SKILL.md').read_bytes().replace(b'\r\n',b'\n'),'NOTICE.md':(root/'NOTICE.md').read_bytes().replace(b'\r\n',b'\n')}
+    frontmatter = expected_files['SKILL.md'].decode('utf-8').split('---', 2)[1].splitlines()
+    descriptions = [line.removeprefix('description: ').strip('"') for line in frontmatter if line.startswith('description: ')]
+    if 'name: sirag' not in frontmatter or len(descriptions) != 1 or not 1 <= len(descriptions[0]) <= 200:
+        raise ValueError('Portable skill metadata must fit the Claude custom skill upload limit')
     profiles=json.loads((root/'plugins/platforms.json').read_text(encoding='utf-8'))
     expected_names={'sirag-'+p['id']+'-dev.zip' for p in profiles}
     if {p.name for p in packages.glob('*.zip')}!=expected_names:raise ValueError('Tracked package inventory mismatch')
@@ -35,7 +41,66 @@ def verify_tracked(repo):
         results.append({'archive':name,'status':'PASS_TRACKED_CANONICAL_BYTES','host_install':'NOT_RUN'})
     return results
 
+
+def verify_native(directory, repo):
+    """Start each exact packaged server from an unrelated workspace."""
+    root = Path(repo).resolve(strict=True)
+    names = json.loads((root/'plugins/full-bundle-files.json').read_text(encoding='utf-8'))
+    cache = {name: canonical_bytes(safe(root, name), name) for name in names}
+    results = []
+    for host, (config_file, root_variable) in PROFILES.items():
+        prefix = f'sirag-{host}-plugin'
+        filename = prefix + '-dev.zip'
+        expected = native_files(host, cache)
+        with tempfile.TemporaryDirectory(prefix='sirag plugin check ') as d, zipfile.ZipFile(Path(directory)/filename) as archive:
+            paths = {f'{prefix}/{name}' for name in expected}
+            if set(archive.namelist()) != paths or len(archive.namelist()) != len(paths) or archive.testzip() is not None:
+                raise ValueError(f'Native plugin inventory failed for {host}')
+            if any(archive.read(f'{prefix}/{name}') != data for name, data in expected.items()):
+                raise ValueError(f'Native plugin bytes differ from verified sources for {host}')
+            archive.extractall(d)
+            package = Path(d)/prefix
+            config = json.loads((package/config_file).read_text(encoding='utf-8'))
+            server = config['mcpServers']['sirag']
+            if server['command'] != 'node' or server['args'] != [f'{root_variable}/{SERVER_PATH}']:
+                raise ValueError(f'Unexpected native server command for {host}')
+            script = server['args'][0].replace(root_variable, str(package), 1)
+            project = Path(d)/'Authorized Project'
+            folder = project/'references'
+            folder.mkdir(parents=True)
+            (folder/'fixture.txt').write_text('Synthetic local reference.\n', encoding='utf-8')
+            outside = Path(d)/'outside'
+            outside.mkdir()
+
+            calls = [
+                ('initialize', {'protocolVersion':'2024-11-05'}),
+                ('tools/list', {}),
+                ('tools/call', {'name':'sirag_discover_data_sources', 'arguments':{'spec':{'topics':['elevation']}}}),
+                ('tools/call', {'name':'sirag_read_source_folder', 'arguments':{'folder':'references','read_authorized':True}}),
+                ('tools/call', {'name':'sirag_read_source_folder', 'arguments':{'folder':'../outside','read_authorized':True}}),
+            ]
+            requests = [{'jsonrpc':'2.0','method':method,'params':params,'id':index} for index,(method,params) in enumerate(calls)]
+            result = subprocess.run(
+                ['node',script], cwd=d, input=''.join(json.dumps(row)+'\n' for row in requests),
+                capture_output=True, encoding='utf-8', timeout=30, check=True,
+                env={**os.environ,'SIRAG_WORKSPACE_ROOT':str(project),'SIRAG_PYTHON':sys.executable},
+            )
+            replies = {row['id']: row['result'] for row in map(json.loads,result.stdout.splitlines())}
+            tools = {tool['name'] for tool in replies[1]['tools']}
+            if replies[0]['protocolVersion'] != '2024-11-05' or not {'sirag_advisory_session','sirag_read_source_folder'} <= tools:
+                raise ValueError(f'Native plugin handshake failed for {host}')
+            discovery = json.loads(replies[2]['content'][0]['text'])
+            inventory = json.loads(replies[3]['content'][0]['text'])
+            denied = json.loads(replies[4]['content'][0]['text'])
+            if (replies[2]['isError'] or discovery.get('local',[{}])[0].get('topic') != 'elevation' or
+                    replies[3]['isError'] or [file['path'] for file in inventory['files']] != ['fixture.txt'] or
+                    not replies[4]['isError'] or 'escapes authorized workspace' not in denied.get('error','')):
+                raise ValueError(f'Native plugin workspace or lookup failed for {host}')
+            results.append({'archive':filename,'status':'PASS_ISOLATED_WORKSPACE_AND_MCP_RUNTIME','host_install':'NOT_RUN'})
+    return results
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('directory');a=p.parse_args();verify(a.directory)
+    p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--native',action='store_true');a=p.parse_args();verify(a.directory)
     checkout=Path(__file__).resolve().parents[1]
     if (checkout/'.git').exists():print(json.dumps(verify_tracked(checkout),indent=2))
+    if a.native:print(json.dumps(verify_native(a.directory,checkout),indent=2))

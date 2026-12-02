@@ -1,12 +1,12 @@
 # Platform Compatibility Matrix (SIRAG Phase 4)
 
-> **Official documentation check date:** `2026-12-02`
+> **Official documentation check date:** `2026-12-03`
 > **Baseline standard:** [Agent Skills Specification](https://agentskills.io/specification) — lowercase skill folder `sirag`.
 > **Honesty rule:** Local MCP (`scripts/sirag_mcp.mjs`), archive validation (`scripts/check_skill_archives.py`), and JSON manifest validation pass locally. Live execution inside third-party external hosts stays `NOT_RUN` until executed in each native environment.
 
 ## 5-Stage Compatibility Matrix
 
-1. **documented** — official host docs verified (`2026-12-02`) and mapped to install/invocation steps ([INSTALL_EN.md](../plugins/INSTALL_EN.md), [INSTALL_AR.md](../plugins/INSTALL_AR.md)).
+1. **documented** — official host docs checked and mapped to install and invocation steps ([INSTALL_EN.md](../plugins/INSTALL_EN.md), [INSTALL_AR.md](../plugins/INSTALL_AR.md)).
 2. **manifest_validated** — JSON/Markdown manifests and ZIP staging paths verified locally.
 3. **installed** — staged in project directories where configured (`.agents/skills/sirag`) or scripted via `scripts/install_local_skill.py`.
 4. **invoked** — live chat slash/mention invocation inside external client UI (`NOT_RUN` locally).
@@ -15,7 +15,7 @@
 | Platform | Package / Staging Path | Native Adapter, Marketplace & MCP Files | Chat Invocation | Official Docs | `documented` | `manifest_validated` | `installed` | `invoked` | `end_to_end_tested` |
 |---|---|---|---|---|---|---|---|---|---|
 | **portable** | `sirag` (`sirag-portable-dev.zip`) | `plugins/portable/gemini-extension.json`, `plugins/portable/README.md`, `scripts/sirag_mcp.mjs` | `@sirag/SKILL.md` / prompt | [agentskills.io/specification](https://agentskills.io/specification) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
-| **codex (OpenAI)** | `.agents/skills/sirag` (`sirag-codex-dev.zip`) | `.agents/plugins/marketplace.json`, `plugins/codex/plugin.json`, `plugins/codex/.mcp.json` | `$sirag` (`/skills`, `/plugins`) | [developers.openai.com/plugins/concepts/skills](https://developers.openai.com/plugins/concepts/skills) | PASS | PASS | PASS (workspace) | `NOT_RUN` | `NOT_RUN` |
+| **codex (OpenAI)** | `.agents/skills/sirag` (`sirag-codex-dev.zip`) | `.agents/plugins/marketplace.json`, `sirag-codex-plugin-dev.zip` | `$sirag` (workspace), `sirag:sirag` (plugin skill) | [Codex packaging](https://developers.openai.com/plugins/build/plugins) | PASS | PASS | PASS (isolated CLI installation) | `NOT_RUN` | PARTIAL (local MCP call) |
 | **chatgpt (OpenAI)** | `sirag` (`sirag-chatgpt-dev.zip`) | `plugins/chatgpt/custom-gpt-instructions.md`, `plugins/chatgpt/openapi-actions.json` | `SIRAG` / Custom GPT | [learn.chatgpt.com/docs/build-skills](https://learn.chatgpt.com/docs/build-skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
 | **claude-code (Anthropic)** | `.claude/skills/sirag` (`sirag-claude-code-dev.zip`) | `.claude-plugin/marketplace.json`, `plugins/claude-code/.claude-plugin/plugin.json`, `commands/{sirag,sirag-review}.md`, `.mcp.json` | `/sirag`, `/sirag:sirag`, `/sirag-review` | [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
 | **claude-ai / Desktop** | `sirag` (`sirag-claude-ai-dev.zip`) | `plugins/claude-ai/claude_desktop_config.json`, `scripts/sirag_mcp.mjs` | Skill upload + MCP | [support.claude.com/en/articles/12512198](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | PASS | PASS | `NOT_RUN` | `NOT_RUN` | `NOT_RUN` |
@@ -26,6 +26,12 @@
 | **opencode** | `.opencode/skills/sirag` (`sirag-opencode-dev.zip`) | `plugins/opencode/opencode.json`, `plugins/opencode/README.md`, `scripts/sirag_mcp.mjs` | `@sirag` or `skill` with ID `sirag` on v2 | [OpenCode skills](https://opencode.ai/docs/skills/) | PASS | PASS | PASS (isolated workspace on Windows v2.4.3) | `NOT_RUN` | `NOT_RUN` |
 
 OpenCode Desktop's bundled v2.4.3 server registered the project skill, returned the current skill body through its local API and reported the SIRAG MCP server as connected. The check powered only an isolated loopback server, separate from the user's app instance and configured models. Chat-model invocation and full workflow acceptance remain `NOT_RUN`. [OpenCode adapter](../plugins/opencode/README.md) · [Local API routes](https://opencode.ai/docs/api)
+
+Codex CLI `0.171.0-alpha.13.2` installed the native package from an isolated local catalog on Windows and cached byte-identical skill content. The app server listed `sirag:sirag` in the installed plugin, discovered all 17 MCP tools and returned the local elevation catalog through `sirag_discover_data_sources`. The fixture used an ephemeral thread with no model turn.
+
+The generated plugin archives for Codex, Copilot CLI, Claude Code, Cursor, Antigravity and Gemini CLI each started the declared Node MCP command after extraction outside the checkout. Each exercised catalog lookup, inventoried a synthetic file in the authorized workspace, and rejected an outside path. These checks use resolved host path variables. For each client, see the table for actual loader evidence. [Native package installation](../plugins/INSTALL_EN.md#native-plugins-with-local-mcp)
+
+The portable skill description fits Claude's 200-character custom-skill limit. The ZIP retains the required `sirag` top-level directory. Upload and chat invocation remain untested. [Claude custom skill requirements](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 
 ## Governance & Security Boundaries
 - Do not auto-install globally or publish to external registries/marketplaces without explicit owner authorization.

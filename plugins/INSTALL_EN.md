@@ -1,7 +1,7 @@
 # SIRAG Multi-Platform Installation & Invocation Guide (Phase 4)
 
 > **Official documentation verification date:** `2026-12-02`
-> **Verification scope:** Canonical skill manifests, `install_local_skill.py`, stdio MCP (`scripts/sirag_mcp.mjs`), and all 10 platform bundles are validated locally. Actual execution inside third-party desktop/IDE clients remains `NOT_RUN`.
+> **Verification scope:** Ten portable skill archives and six plugins with local MCP are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for observed client behavior.
 
 ---
 
@@ -40,6 +40,29 @@ python scripts/install_local_skill.py --target opencode --force
 python scripts/install_local_skill.py --target opencode-global --force
 python scripts/install_local_skill.py --target antigravity-global --force
 ```
+
+### Native plugins with local MCP
+
+Download `sirag-development-packages` from a successful [GitHub Actions run](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml) or build from the repository. Each `sirag-<host>-plugin-dev.zip` contains the host manifest, one SIRAG skill and the framework runtime.
+
+```bash
+python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native
+python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
+```
+
+Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketplace files for Codex, Claude Code, Cursor and Copilot point to that folder under `dist/native`. Extract the corresponding ZIP there to use them.
+
+| Client | Plugin installation |
+|---|---|
+| Codex | Add the checkout as a marketplace and install `sirag@sirag-agents-marketplace`. The installed skill appears as `sirag:sirag`. [Codex packaging](https://developers.openai.com/plugins/build/plugins) |
+| GitHub Copilot CLI | Run `copilot plugin install ./dist/native/sirag-github-copilot-plugin`. [Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) |
+| Claude Code | Launch with `claude --plugin-dir ./dist/native/sirag-claude-code-plugin` for local development. [Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) |
+| Cursor / Grok Build | Install the extracted folder through the client’s local plugin directory. [Local plugin testing](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally) |
+| Antigravity CLI | Run `agy plugin validate ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
+| Gemini CLI | Run `gemini extensions install ./dist/native/sirag-gemini-cli-plugin`. [Gemini CLI extension reference](https://geminicli.com/docs/extensions/reference/) |
+
+The package executes Node locally. Configure the MCP process environment with `SIRAG_WORKSPACE_ROOT` set to the authorized project's absolute path for file operations, and `SIRAG_PYTHON` if the document interpreter needs an explicit path. Use a workspace-specific configuration for a different project. Relative file inputs resolve under the configured project and file paths escaping it are rejected. ChatGPT Web and Claude.ai use the portable skill workflow. OpenCode uses its workspace skill and `opencode.json` adapter.
 
 ---
 
