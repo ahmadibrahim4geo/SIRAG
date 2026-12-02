@@ -15,6 +15,8 @@ The [research production guide](RESEARCH_PRODUCTION_ROUTES.md) documents the 17 
 
 Six host-specific development packages now include the local MCP runtime. All six passed the isolated package smoke test with an explicit authorized research workspace. On Windows, the native Codex CLI installed SIRAG, recognized its packaged skill and ran the local elevation catalog tool through the host's MCP connection. [Compatibility matrix and limits](PLATFORM_COMPATIBILITY.md)
 
+Gemini CLI `0.72.0` installed the native extension in an isolated Windows profile, discovered the byte-identical canonical skill and connected to its bundled local MCP server. Model-driven invocation remains unverified. [Compatibility matrix](PLATFORM_COMPATIBILITY.md)
+
 GitHub Actions passed the offline, native fixture and academic-render jobs at `21ce6d5`. OpenCode Desktop v2.4.3 on Windows registered `sirag` from the shipped archive, read its current body and connected to the local MCP server in an isolated project. Model-driven execution remains unverified. [GitHub Actions run](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46935138048) · [Compatibility matrix](PLATFORM_COMPATIBILITY.md)
 
 On a targeted 30-case [Arabic syntax regression fixture](../tests/fixtures/arabic-syntax-context-cases.json), the published `58907b6` baseline identified 2 of 15 grammatical spans and flagged two valid phrases. The updated review identified all 15 spans, matched all 15 expected replacements and flagged no valid phrase in the fixture. It also retained the separate scientific review finding without a proposed rewrite. This synthetic comparison covers named constructions and boundary cases. Evaluation on independently annotated academic manuscripts remains open.
