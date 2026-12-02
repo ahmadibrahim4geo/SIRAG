@@ -1,3 +1,7 @@
-# SIRAG — claude-code
+# SIRAG — Anthropic Claude Code Adapter
 
-Distribution: Project-local skill. Suggested staging path: `.claude/skills/sirag`. Official reference: https://code.claude.com/docs/en/skills. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.
+- **Project-local Skill:** `.claude/skills/sirag/SKILL.md` — stage safely with `python scripts/install_local_skill.py --target claude-code` (or unzip `plugins/packages/sirag-claude-code-dev.zip`).
+- **Claude Code Plugin Layout:** [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) + [.mcp.json](./.mcp.json) wiring `node scripts/sirag_mcp.mjs` from repository root (adjust `args` to absolute path if loaded outside repo root).
+- **Chat Invocation:** Type `/sirag` in Claude Code (or `/sirag:sirag` when loaded as a namespaced plugin), or trigger via natural research prompts matching `SKILL.md`.
+- **Official Reference:** https://code.claude.com/docs/en/skills
+- **Verification Status:** `sirag_mcp.mjs` stdio protocol tested locally; live Anthropic Claude Code CLI host loading remains `NOT_RUN`.

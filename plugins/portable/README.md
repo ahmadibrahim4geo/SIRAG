@@ -1,3 +1,5 @@
-# SIRAG — portable
+# SIRAG — Portable / Agent Skills & Gemini CLI Adapter
 
-Distribution: Manual skill folder. Suggested staging path: `sirag`. Official reference: https://agentskills.io/specification. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.
+- **Open Agent Skills Bundle:** [sirag-portable-dev.zip](../packages/sirag-portable-dev.zip) (`sirag/SKILL.md` + `sirag/NOTICE.md`) conforms to https://agentskills.io/specification .
+- **Gemini CLI / Compatible Extension:** [gemini-extension.json](./gemini-extension.json) exposes `SKILL.md` and `scripts/sirag_mcp.mjs` stdio MCP tools (`mcpServers.sirag`).
+- **Verification Status:** Archive bytes and `sirag_mcp.mjs` stdio contract tested locally; third-party host installation remains `NOT_RUN`.

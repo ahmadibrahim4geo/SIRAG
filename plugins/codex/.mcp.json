@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "sirag": {
+      "command": "node",
+      "args": [
+        "scripts/sirag_mcp.mjs"
+      ]
+    }
+  }
+}

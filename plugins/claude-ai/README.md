@@ -1,3 +1,6 @@
-# SIRAG — claude-ai
+# SIRAG — Anthropic Claude AI & Claude Desktop Adapter
 
-Distribution: Custom skill ZIP upload where supported. Suggested staging path: `sirag`. Official reference: https://support.claude.com/en/articles/12512198-how-to-create-custom-skills. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.
+- **Claude.ai Web / Custom Skill Upload:** Upload [sirag-claude-ai-dev.zip](../packages/sirag-claude-ai-dev.zip) in Claude Capabilities / Custom Skills (where your plan supports Custom Skills).
+- **Claude Desktop MCP Integration:** Merge [claude_desktop_config.json](./claude_desktop_config.json) into your `claude_desktop_config.json` replacing `/ABSOLUTE/PATH/TO/SIRAG/scripts/sirag_mcp.mjs` with your local path to `scripts/sirag_mcp.mjs`.
+- **Official Reference:** https://support.claude.com/en/articles/12512198-how-to-create-custom-skills
+- **Verification Status:** ZIP bytes & `sirag_mcp.mjs` stdio protocol verified locally; Claude Desktop/Web upload & runtime execution remain `NOT_RUN`.

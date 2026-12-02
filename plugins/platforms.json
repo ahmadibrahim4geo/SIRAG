@@ -1,65 +1,65 @@
 [
   {
     "id": "portable",
-    "distribution": "Manual skill folder",
+    "distribution": "Manual skill folder + Gemini CLI extension + stdio MCP",
     "staging_path": "sirag",
     "official_documentation": "https://agentskills.io/specification",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Portable skill adapter (sirag-portable-dev.zip) + gemini-extension.json + scripts/sirag_mcp.mjs"
   },
   {
     "id": "codex",
-    "distribution": "Project-local agent skill",
+    "distribution": "Project-local agent skill + plugin.json + MCP",
     "staging_path": ".agents/skills/sirag",
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Staged in .agents/skills/sirag + plugins/codex/plugin.json + .mcp.json (invoke via $sirag)"
   },
   {
     "id": "chatgpt",
-    "distribution": "Portable skill upload or plugin workflow where account supports it",
+    "distribution": "Portable skill upload + Custom GPT Instructions + OpenAPI OpenAlex Action",
     "staging_path": "sirag",
     "official_documentation": "https://learn.chatgpt.com/docs/build-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Includes sirag-chatgpt-dev.zip, custom-gpt-instructions.md, and openapi-actions.json (invoke via @sirag)"
   },
   {
     "id": "claude-code",
-    "distribution": "Project-local skill",
+    "distribution": "Project-local skill + .claude-plugin/plugin.json + .mcp.json",
     "staging_path": ".claude/skills/sirag",
     "official_documentation": "https://code.claude.com/docs/en/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Anthropic Claude Code plugin manifest + stdio MCP server + /sirag skill bundle"
   },
   {
     "id": "claude-ai",
-    "distribution": "Custom skill ZIP upload where supported",
+    "distribution": "Custom skill ZIP upload + Claude Desktop MCP config",
     "staging_path": "sirag",
     "official_documentation": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Includes sirag-claude-ai-dev.zip + claude_desktop_config.json MCP snippet"
   },
   {
     "id": "antigravity",
-    "distribution": "Project-local skill",
+    "distribution": "Project-local skill + plugin.json + mcp_config.json",
     "staging_path": ".agents/skills/sirag",
     "official_documentation": "https://antigravity.google/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Staged in .agents/skills/sirag + plugins/antigravity/plugin.json + mcp_config.json (invoke via /sirag or @)"
   },
   {
     "id": "cursor",
-    "distribution": "Project-local skill",
+    "distribution": "Project-local skill + Cursor MCP config",
     "staging_path": ".cursor/skills/sirag",
     "official_documentation": "https://cursor.com/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable skill adapter; no automatic installation"
+    "notes": "Includes sirag-cursor-dev.zip + plugins/cursor/mcp.json (invoke via /sirag or @sirag)"
   }
 ]

@@ -1,3 +1,7 @@
-# SIRAG — cursor
+# SIRAG — Cursor Adapter
 
-Distribution: Project-local skill. Suggested staging path: `.cursor/skills/sirag`. Official reference: https://cursor.com/docs/skills. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.
+- **Project-local Skill:** `.cursor/skills/sirag/SKILL.md` — stage via `python scripts/install_local_skill.py --target cursor` (or extract [sirag-cursor-dev.zip](../packages/sirag-cursor-dev.zip)).
+- **Cursor MCP Integration:** Copy [mcp.json](./mcp.json) to `.cursor/mcp.json` to connect `scripts/sirag_mcp.mjs` tools inside Cursor Agent.
+- **Chat Invocation:** Type `/sirag` in Cursor Agent chat to run it once, or `@sirag` / `@SKILL.md` to attach its instructions as context.
+- **Official Reference:** https://cursor.com/docs/skills
+- **Verification Status:** `sirag_mcp.mjs` stdio test passes locally; Cursor desktop loading remains `NOT_RUN`.

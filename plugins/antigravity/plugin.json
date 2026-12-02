@@ -1,0 +1,20 @@
+{
+  "name": "sirag",
+  "displayName": "SIRAG — Scientific Research & GIS",
+  "version": "0.2.0-dev",
+  "description": "Integrated bilingual (Arabic/English) research institute skill and MCP tools for source & geodata discovery, open-science literature synthesis, domain-agnostic academic writing, syntax/morphology/rhetoric auditing, page-budget planning, and GIS verification.",
+  "author": {
+    "name": "Ahmad Ibrahim",
+    "url": "https://github.com/ahmadibrahim4geo"
+  },
+  "homepage": "https://github.com/ahmadibrahim4geo/SIRAG",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmadibrahim4geo/SIRAG"
+  },
+  "suggestedPrompts": [
+    "استخدم مهارة /sirag لإعداد تقرير علمي منظم عن المصادر المجانية والجزئية والمدفوعة لبيانات [اكتب المجال والمنطقة] مع التوثيق وحالة التحقق.",
+    "Use /sirag to conduct a bilingual literature review and research gap matrix on [specify topic & period], separating FULL_TEXT from METADATA_ONLY.",
+    "استخدم /sirag لإعداد ورقة علمية موجزة بحد أقصى [8] صفحات حول [الموضوع] مع ضبط النحو والصرف والبلاغة العلمية وإخراج DOCX."
+  ]
+}

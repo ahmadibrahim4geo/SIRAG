@@ -430,7 +430,7 @@
       <span data-i18n="statMethods">بطاقة منهجية جغرافية وإحصائية</span>
     </div>
     <div class="stat-card">
-      <strong>214 + 118</strong>
+      <strong>215 + 118</strong>
       <span data-i18n="statTests">اختبار Node + Python (محلي/CI)</span>
     </div>
     <div class="stat-card">
@@ -453,24 +453,49 @@
   <!-- TAB 1: WORKBENCH -->
   <section class="tab-panel active" id="panel-workbench">
     <div class="notice" data-i18n="workbenchNotice">
-      <strong>لماذا هذه الأداة؟</strong> صِغ طلبك هنا ليُفعِّل وكيل الذكاء الاصطناعي (Antigravity / Claude / Codex / Cursor) وضع سِرَاج المناسب فورًا مع بطاقات التحقق وحدود النطاق وسياسة البيانات، بدل الحصول على إجابة إنشائية عامة.
+      <strong>موجه الهياكل الاحترافية:</strong> لا تقتصر هذه الأداة على موضوع بعينه؛ املأ الخانات لتخصيص أمرك فورًا، أو اترك أي خانة فارغة لتحصل على <strong>هيكل أمر احترافي بخانات تعبئة <code>[ .... ]</code></strong> جاهز للصق مع <code>/sirag</code> أو <code>$sirag</code> أو <code>@sirag</code> لتفعيل العقل الأكاديمي لـ SIRAG كهيئة بحثية متكاملة.
     </div>
     <div class="two-col">
       <div class="card">
-        <h2 data-i18n="wbConfigTitle">إعداد الطلب البحثي</h2>
-        <label for="wbIntent" data-i18n="lblIntent">نوع المهمة المطلوبة</label>
+        <h2 data-i18n="wbConfigTitle">إعداد هيكل الأمر البحثي</h2>
+
+        <label data-i18n="lblPatterns">أنماط سريعة للبداية (اختياري)</label>
+        <div class="pill-list" style="margin-bottom:0.6rem;">
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('blank')" data-i18n="patBlank">هيكل فارغ للتعبئة [____]</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('sources')" data-i18n="patSources">نمط تقرير مصادر</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('paper')" data-i18n="patPaper">ورقة علمية بحد صفحات</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('review')" data-i18n="patReview">مراجعة أدبيات وفجوة</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('gis')" data-i18n="patGis">تحليل مكاني / خرائط</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('audit')" data-i18n="patAudit">تحكيم وتدقيق لغوي</button>
+        </div>
+
+        <label for="wbHost" data-i18n="lblHost">المنصة وطريقة الاستدعاء في الشات</label>
+        <select id="wbHost" onchange="buildPrompt()">
+          <option value="antigravity" data-ar="Antigravity — استدعاء صريح (/sirag أو @standalone/SKILL.md)" data-en="Antigravity — Explicit invoke (/sirag or @standalone/SKILL.md)">Antigravity — استدعاء صريح (/sirag أو @standalone/SKILL.md)</option>
+          <option value="claude-code" data-ar="Anthropic Claude Code — أمر (/sirag)" data-en="Anthropic Claude Code — Slash command (/sirag)">Anthropic Claude Code — أمر (/sirag)</option>
+          <option value="codex" data-ar="OpenAI Codex — إشارة ($sirag)" data-en="OpenAI Codex — Mention ($sirag)">OpenAI Codex — إشارة ($sirag)</option>
+          <option value="chatgpt" data-ar="OpenAI ChatGPT — إشارة (@sirag أو Custom GPT)" data-en="OpenAI ChatGPT — Mention (@sirag or Custom GPT)">OpenAI ChatGPT — إشارة (@sirag أو Custom GPT)</option>
+          <option value="cursor" data-ar="Cursor Agent — (/sirag أو @sirag)" data-en="Cursor Agent — (/sirag or @sirag)">Cursor Agent — (/sirag أو @sirag)</option>
+          <option value="generic" data-ar="نموذج عام / بدون بادئة (توجيه صريح مباشر)" data-en="Generic AI Host — Direct SIRAG Contract">نموذج عام / بدون بادئة (توجيه صريح مباشر)</option>
+        </select>
+
+        <label for="wbIntent" data-i18n="lblIntent">نوع المهمة البحثية</label>
         <select id="wbIntent" onchange="buildPrompt()">
-          <option value="source-report" data-ar="تقرير علمي عن مصادر ومواقع البيانات لموضوع محدد" data-en="Scientific report on data sources & portals for a topic">تقرير علمي عن مصادر ومواقع البيانات لموضوع محدد</option>
+          <option value="source-report" data-ar="تقرير علمي عن مصادر ومواقع البيانات لأي تخصص" data-en="Scientific report on data sources & portals (any domain)">تقرير علمي عن مصادر ومواقع البيانات لأي تخصص</option>
+          <option value="research-paper" data-ar="إعداد ورقة بحثية / دراسة علمية متكاملة (IMRaD)" data-en="Integrated research paper / scientific study (IMRaD)">إعداد ورقة بحثية / دراسة علمية متكاملة (IMRaD)</option>
           <option value="lit-review" data-ar="دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية" data-en="Literature review, synthesis & research gap analysis">دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية</option>
           <option value="planning" data-ar="تخطيط بحث / مقترح رسالة / مصفوفة أسئلة ومنهج" data-en="Research planning / proposal / Question-Data-Method matrix">تخطيط بحث / مقترح رسالة / مصفوفة أسئلة ومنهج</option>
           <option value="local-gis" data-ar="فحص بيانات محلية وتنفيذ تحليل مكاني (GIS)" data-en="Local data inspection & spatial analysis (GIS)">فحص بيانات محلية وتنفيذ تحليل مكاني (GIS)</option>
           <option value="cartography" data-ar="تصميم وإخراج أو نقد خريطة علمية" data-en="Scientific cartography, map production or map critique">تصميم وإخراج أو نقد خريطة علمية</option>
-          <option value="proofread" data-ar="تدقيق إملائي / لغوي / مراجعة علمية مقيدة النطاق" data-en="Scoped proofreading or report-only scientific review">تدقيق إملائي / لغوي / مراجعة علمية مقيدة النطاق</option>
+          <option value="proofread" data-ar="تدقيق نحوي وبلاغي وإملائي / مراجعة علمية مقيدة" data-en="Scoped grammar, rhetoric proofreading or scientific review">تدقيق نحوي وبلاغي وإملائي / مراجعة علمية مقيدة</option>
           <option value="docx-prod" data-ar="إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)" data-en="Academic document formatting, indexing or numbering repair (DOCX)">إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)</option>
         </select>
 
-        <label for="wbTopic" data-i18n="lblTopic">الموضوع / المنطقة الجغرافية / الفترة الزمنية</label>
-        <input type="text" id="wbTopic" value="مصادر البيانات الجغرافية لقطاع الطيران (المطارات، الممرات والمسارات الجوية، المجالات الجوية FIR، والتتبع ADS-B)" oninput="buildPrompt()">
+        <label for="wbTopic" data-i18n="lblTopic">المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)</label>
+        <input type="text" id="wbTopic" value="" placeholder="اكتب هنا موضوعك (مثل: مصادر الطاقة، التغير المناخي، التمدد العمراني، الملاحة...)" oninput="buildPrompt()">
+
+        <label for="wbScopeRegionTime" data-i18n="lblRegionTime">النطاق الجغرافي والفترة الزمنية (اختياري)</label>
+        <input type="text" id="wbScopeRegionTime" value="" placeholder="مثال: مصر / حوض النيل / عالمي (2015–2026) — أو اتركه فارغًا" oninput="buildPrompt()">
 
         <label for="wbGenre" data-i18n="lblGenre">الشكل الأكاديمي المطلوب (Academic Genre)</label>
         <select id="wbGenre" onchange="buildPrompt()">
@@ -484,16 +509,16 @@
 
         <label for="wbPolicy" data-i18n="lblPolicy">سياسة البيانات والشبكة</label>
         <select id="wbPolicy" onchange="buildPrompt()">
+          <option value="ALLOW_VERIFIED_EXTERNAL">ALLOW_VERIFIED_EXTERNAL — بحث عميق في مصادر مفتوحة موثقة</option>
           <option value="SUGGEST_MISSING">SUGGEST_MISSING — اقتراح المصادر وتقييمها دون تنزيل تلقائي</option>
-          <option value="LOCAL_ONLY">LOCAL_ONLY — الاكتفاء بالملفات المحلية المصرح بها فقط</option>
-          <option value="ALLOW_VERIFIED_EXTERNAL">ALLOW_VERIFIED_EXTERNAL — بحث موثق بمصادر مفتوحة ومصرح بها</option>
-          <option value="REPORT_ONLY">REPORT_ONLY — تقرير ملاحظات فقط دون تعديل الأصل</option>
+          <option value="LOCAL_ONLY">LOCAL_ONLY — الاكتفاء بالملفات والمصادر المحلية فقط</option>
+          <option value="REPORT_ONLY">REPORT_ONLY — تقرير ملاحظات وتحكيم دون تعديل الأصل</option>
         </select>
 
         <label for="wbLang" data-i18n="lblLang">لغة المخرجات ونمط التوثيق</label>
         <div style="display:flex; gap:0.6rem;">
           <select id="wbLang" onchange="buildPrompt()">
-            <option value="ar">العربية الأكاديمية (RTL)</option>
+            <option value="ar">العربية الفصحى الأكاديمية (RTL)</option>
             <option value="en">Academic English (LTR)</option>
             <option value="bilingual">ثنائي اللغة (عربي + مصطلحات إنجليزية)</option>
           </select>
@@ -506,22 +531,23 @@
           </select>
         </div>
 
-        <label for="wbPath" data-i18n="lblPath">مسار الملفات المحلية (اختياري)</label>
-        <input type="text" id="wbPath" placeholder="مثال: D:\Research\Data أو اتركه فارغًا" oninput="buildPrompt()">
+        <label for="wbPath" data-i18n="lblPath">مسار الملفات أو المصادر المرفقة (اختياري)</label>
+        <input type="text" id="wbPath" placeholder="مثال: D:\Research\Data أو [لا يوجد — بحث مفتوح]" oninput="buildPrompt()">
 
         <label for="wbMaxPages" data-i18n="lblMaxPages">الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)</label>
-        <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا)" oninput="buildPrompt()">
+        <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا لخانة اختيارية)" oninput="buildPrompt()">
       </div>
 
       <div class="card">
-        <h2 data-i18n="wbOutTitle">التوجيه والـPrompt الجاهز للاستخدام</h2>
+        <h2 data-i18n="wbOutTitle">هيكل الأمر الاحترافي الجاهز للاستخدام</h2>
         <div class="pill-list" id="wbModes"></div>
         <div class="prompt-box" id="wbPromptOutput"></div>
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
-          <button class="btn" onclick="copyPrompt()" data-i18n="btnCopy">نسخ الطلب الجاهز</button>
+          <button class="btn" onclick="copyPrompt()" data-i18n="btnCopy">نسخ الأمر المعروض</button>
+          <button class="btn outline" onclick="copyBlankBlueprint()" data-i18n="btnCopyBlank">نسخ هيكل فارغ [____]</button>
           <span id="copyStatus" style="font-size:0.86rem; font-weight:700; color:var(--green-deep);"></span>
         </div>
-        <label style="margin-top:1rem;" data-i18n="lblCli">الأوامر المساعدة المحلية ذات الصلة (اختياري عبر CLI)</label>
+        <label style="margin-top:1rem;" data-i18n="lblCli">الأوامر المساعدة المحلية أو أدوات MCP ذات الصلة</label>
         <div class="prompt-box" style="background:#1F2924; font-size:0.82rem;" id="wbCliOutput"></div>
       </div>
     </div>
@@ -576,25 +602,65 @@
 
   <!-- TAB 4: INSTALL & PACKAGES -->
   <section class="tab-panel" id="panel-install">
+    <div class="notice" data-i18n="invokeGuide">
+      <strong>كيف يستدعي المحترفون مهارة سِرَاج داخل المحادثة؟</strong> لا تعتمد على التخمين التلقائي وحده؛ استخدم علامة الاستدعاء الصريحة لكل منصة:
+      <code>/sirag</code> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> · <code>$sirag</code> في <strong>OpenAI Codex</strong> · <code>@sirag</code> أو <code>@standalone/SKILL.md</code> لإرفاقها في <strong>ChatGPT / Cursor / Antigravity</strong> · أو اربط خادم <code>scripts/sirag_mcp.mjs</code> عبر بروتوكول MCP.
+    </div>
     <div class="two-col">
       <div class="card">
-        <h2 data-i18n="pkgTitle">الحزم المحمولة للمنصات (plugins/packages/)</h2>
+        <h2 data-i18n="pkgTitle">الحزم والإضافات المتوافقة عبر المنصات (plugins/)</h2>
         <table>
           <thead>
             <tr>
-              <th data-i18n="thPlatform">المنصة</th>
-              <th data-i18n="thPath">مسار التثبيت المقترح</th>
-              <th data-i18n="thFile">الحزمة</th>
+              <th data-i18n="thPlatform">المنصة / النموذج</th>
+              <th data-i18n="thInvoke">الاستدعاء في الشات</th>
+              <th data-i18n="thManifest">ملفات الـPlugin وMCP</th>
+              <th data-i18n="thFile">الحزمة المحمولة</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Antigravity</td><td><code>.agents/skills/sirag</code> / <code>~/.gemini/config/skills/sirag</code></td><td><a href="plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td></tr>
-            <tr><td>Codex</td><td><code>.agents/skills/sirag</code></td><td><a href="plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td></tr>
-            <tr><td>Claude Code</td><td><code>.claude/skills/sirag</code></td><td><a href="plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td></tr>
-            <tr><td>Cursor</td><td><code>.cursor/skills/sirag</code></td><td><a href="plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td></tr>
-            <tr><td>Claude AI</td><td>Custom Skill ZIP Upload</td><td><a href="plugins/packages/sirag-claude-ai-dev.zip" download>sirag-claude-ai-dev.zip</a></td></tr>
-            <tr><td>ChatGPT</td><td>Portable Skill Upload</td><td><a href="plugins/packages/sirag-chatgpt-dev.zip" download>sirag-chatgpt-dev.zip</a></td></tr>
-            <tr><td>Portable</td><td><code>sirag/</code></td><td><a href="plugins/packages/sirag-portable-dev.zip" download>sirag-portable-dev.zip</a></td></tr>
+            <tr>
+              <td>Antigravity (Google)</td>
+              <td><code>/sirag</code> أو <code>@standalone/SKILL.md</code></td>
+              <td><a href="plugins/antigravity/plugin.json">plugin.json</a> · <a href="plugins/antigravity/mcp_config.json">mcp_config.json</a></td>
+              <td><a href="plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>Claude Code (Anthropic)</td>
+              <td><code>/sirag</code> أو <code>/sirag:sirag</code></td>
+              <td><a href="plugins/claude-code/.claude-plugin/plugin.json">.claude-plugin</a> · <a href="plugins/claude-code/.mcp.json">.mcp.json</a></td>
+              <td><a href="plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>Claude Desktop / Web</td>
+              <td>تفعيل Custom Skill + MCP</td>
+              <td><a href="plugins/claude-ai/claude_desktop_config.json">claude_desktop_config.json</a></td>
+              <td><a href="plugins/packages/sirag-claude-ai-dev.zip" download>sirag-claude-ai-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>Codex (OpenAI)</td>
+              <td><code>$sirag</code> (و<code>/plugins</code>)</td>
+              <td><a href="plugins/codex/plugin.json">plugin.json</a> · <a href="plugins/codex/.mcp.json">.mcp.json</a></td>
+              <td><a href="plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>ChatGPT / Custom GPT</td>
+              <td><code>@sirag</code> أو Custom GPT</td>
+              <td><a href="plugins/chatgpt/custom-gpt-instructions.md">Instructions</a> · <a href="plugins/chatgpt/openapi-actions.json">OpenAPI Action</a></td>
+              <td><a href="plugins/packages/sirag-chatgpt-dev.zip" download>sirag-chatgpt-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>Cursor</td>
+              <td><code>/sirag</code> أو <code>@sirag</code></td>
+              <td><a href="plugins/cursor/mcp.json">mcp.json</a></td>
+              <td><a href="plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td>Portable / Gemini CLI</td>
+              <td><code>SKILL.md</code> + MCP</td>
+              <td><a href="plugins/portable/gemini-extension.json">gemini-extension.json</a> · <a href="scripts/sirag_mcp.mjs">sirag_mcp.mjs</a></td>
+              <td><a href="plugins/packages/sirag-portable-dev.zip" download>sirag-portable-dev.zip</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -657,26 +723,38 @@ const I18N = {
     tabSources: "2. مستكشف مصادر البيانات الجغرافية",
     tabMethods: "3. المناهج العلمية (101) والمهارات (60)",
     tabInstall: "4. التثبيت والأدوات والشفافية",
-    workbenchNotice: "<strong>لماذا هذه الأداة؟</strong> صِغ طلبك هنا ليُفعِّل وكيل الذكاء الاصطناعي وضع سِرَاج المناسب فورًا مع بطاقات التحقق وحدود النطاق وسياسة البيانات، بدل الحصول على إجابة إنشائية عامة.",
-    wbConfigTitle: "إعداد الطلب البحثي",
-    lblIntent: "نوع المهمة المطلوبة",
-    lblTopic: "الموضوع / المنطقة الجغرافية / الفترة الزمنية",
+    workbenchNotice: "<strong>موجه الهياكل الاحترافية:</strong> لا تقتصر هذه الأداة على موضوع بعينه؛ املأ الخانات لتخصيص أمرك فورًا، أو اترك أي خانة فارغة لتحصل على <strong>هيكل أمر احترافي بخانات تعبئة <code>[ .... ]</code></strong> جاهز للصق مع <code>/sirag</code> أو <code>$sirag</code> أو <code>@sirag</code> لتفعيل العقل الأكاديمي لـ SIRAG كهيئة بحثية متكاملة.",
+    wbConfigTitle: "إعداد هيكل الأمر البحثي",
+    lblPatterns: "أنماط سريعة للبداية (اختياري)",
+    patBlank: "هيكل فارغ للتعبئة [____]",
+    patSources: "نمط تقرير مصادر",
+    patPaper: "ورقة علمية بحد صفحات",
+    patReview: "مراجعة أدبيات وفجوة",
+    patGis: "تحليل مكاني / خرائط",
+    patAudit: "تحكيم وتدقيق لغوي",
+    lblHost: "المنصة وطريقة الاستدعاء في الشات",
+    lblIntent: "نوع المهمة البحثية",
+    lblTopic: "المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)",
+    lblRegionTime: "النطاق الجغرافي والفترة الزمنية (اختياري)",
     lblGenre: "الشكل الأكاديمي المطلوب (Academic Genre)",
     lblPolicy: "سياسة البيانات والشبكة",
     lblLang: "لغة المخرجات ونمط التوثيق",
-    lblPath: "مسار الملفات المحلية (اختياري)",
-    lblMaxPages: "الحد الأقصى للصفحات (اختياري)",
-    wbOutTitle: "التوجيه والـPrompt الجاهز للاستخدام",
-    btnCopy: "نسخ الطلب الجاهز",
-    lblCli: "الأوامر المساعدة المحلية ذات الصلة (اختياري عبر CLI)",
+    lblPath: "مسار الملفات أو المصادر المرفقة (اختياري)",
+    lblMaxPages: "الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)",
+    wbOutTitle: "هيكل الأمر الاحترافي الجاهز للاستخدام",
+    btnCopy: "نسخ الأمر المعروض",
+    btnCopyBlank: "نسخ هيكل فارغ [____]",
+    lblCli: "الأوامر المساعدة المحلية أو أدوات MCP ذات الصلة",
     srcTitle: "مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)",
     srcNote: "يُميز سِرَاج بين فهرس الاكتشاف (Index/Catalog) والمنتج الأصلي للبيانات (Producer/Portal). تبقى الإتاحة الحية والترخيص بحاجة للتحقق الفعلي عند الاستخدام.",
     mthTitle: "موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)",
     sklTitle: "المهارات المتخصصة الـ60 (skills/<mode>/SKILL.md)",
-    pkgTitle: "الحزم المحمولة للمنصات (plugins/packages/)",
-    thPlatform: "المنصة",
-    thPath: "مسار التثبيت المقترح",
-    thFile: "الحزمة",
+    invokeGuide: "<strong>كيف يستدعي المحترفون مهارة سِرَاج داخل المحادثة؟</strong> لا تعتمد على التخمين التلقائي وحده؛ استخدم علامة الاستدعاء الصريحة لكل منصة: <code>/sirag</code> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> · <code>$sirag</code> في <strong>OpenAI Codex</strong> · <code>@sirag</code> أو <code>@standalone/SKILL.md</code> لإرفاقها في <strong>ChatGPT / Cursor / Antigravity</strong> · أو اربط خادم <code>scripts/sirag_mcp.mjs</code> عبر بروتوكول MCP.",
+    pkgTitle: "الحزم والإضافات المتوافقة عبر المنصات (plugins/)",
+    thPlatform: "المنصة / النموذج",
+    thInvoke: "الاستدعاء في الشات",
+    thManifest: "ملفات الـPlugin وMCP",
+    thFile: "الحزمة المحمولة",
     instTitle: "التثبيت المحلي وتشغيل الاختبارات",
     instDesc: "لتمكين اكتشاف Antigravity أو العملاء الآخرين لمهارة سِرَاج، استخدم المثبت الآمن المرفق:",
     honestFooter: "<strong>بيان الشفافية العلمية:</strong> جميع المكونات في إصدار <code>0.2.0-dev</code> اجتازت اختبارات البنية والمكونات الاصطناعية، بينما يظل القبول العلمي الكامل، والتشغيل الفعلي داخل Word/ArcGIS/QGIS، واعتماد الترخيص النهائي قيد الاستكمال."
@@ -703,88 +781,144 @@ const I18N = {
     tabSources: "2. Geodata Discovery Explorer",
     tabMethods: "3. 101 Method Cards & 60 Skills",
     tabInstall: "4. Install, Packages & Governance",
-    workbenchNotice: "<strong>Why use this workbench?</strong> Build an explicit, SIRAG-routed prompt so your AI host activates the exact specialist modes, source verification cards, and scope/data policies instead of generic chat prose.",
-    wbConfigTitle: "Research Task Configuration",
-    lblIntent: "Task Goal",
-    lblTopic: "Topic / Study Area / Time Period",
+    workbenchNotice: "<strong>Professional Prompt Blueprint Builder:</strong> Never locked to a single topic. Fill fields for your exact research project, or leave any field empty to copy a structured <strong>fill-in-the-blank <code>[ .... ]</code> blueprint</strong> that enforces SIRAG's Integrated Research Institute standards via <code>/sirag</code>, <code>$sirag</code>, or <code>@sirag</code>.",
+    wbConfigTitle: "Research Blueprint Configuration",
+    lblPatterns: "Quick Blueprint Presets (Optional)",
+    patBlank: "Blank Template [____]",
+    patSources: "Source Portal Report",
+    patPaper: "Page-Capped Paper",
+    patReview: "Lit Review & Gaps",
+    patGis: "Spatial / Cartography",
+    patAudit: "Grammar & Scientific Audit",
+    lblHost: "AI Host & Chat Invocation Syntax",
+    lblIntent: "Research Task Type",
+    lblTopic: "Research Topic / Discipline (leave blank for [fill-in] slot)",
+    lblRegionTime: "Study Area & Time Period (Optional)",
     lblGenre: "Target Academic Genre",
     lblPolicy: "Data & Network Policy",
     lblLang: "Output Language & Citation Style",
-    lblPath: "Authorized Local Data Path (Optional)",
-    lblMaxPages: "Maximum Page Cap (Optional)",
-    wbOutTitle: "Resolved Route & Copy-Ready Prompt",
+    lblPath: "Authorized Local Files or References (Optional)",
+    lblMaxPages: "Maximum Page Cap (Optional — e.g., 8 or 10)",
+    wbOutTitle: "Structured Research Institute Blueprint",
     btnCopy: "Copy Prompt",
-    lblCli: "Related Local CLI Helpers (Optional)",
+    btnCopyBlank: "Copy Blank [____] Skeleton",
+    lblCli: "Related Local CLI / MCP Tool Calls",
     srcTitle: "Candidate Geographic Data Sources Explorer",
     srcNote: "SIRAG separates Discovery Indexes/Catalogs from Original Data Producers. Live access, licensing, and sample quality remain UNVERIFIED until checked directly.",
     mthTitle: "Methodology Encyclopedia (101 Methods across 20 Families)",
     sklTitle: "60 Specialist Workflows (skills/<mode>/SKILL.md)",
-    pkgTitle: "Portable Platform Archives (plugins/packages/)",
-    thPlatform: "Platform",
-    thPath: "Suggested Staging Path",
-    thFile: "Archive",
+    invokeGuide: "<strong>How power users invoke SIRAG in chat:</strong> Do not rely on implicit matching alone—invoke explicitly with <code>/sirag</code> in <strong>Antigravity / Claude Code / Cursor</strong>, <code>$sirag</code> in <strong>OpenAI Codex</strong>, <code>@sirag</code> or <code>@standalone/SKILL.md</code> in <strong>ChatGPT / Cursor / Antigravity</strong>, or connect <code>scripts/sirag_mcp.mjs</code> via MCP.",
+    pkgTitle: "Cross-Platform Bundles, Manifests & MCP (plugins/)",
+    thPlatform: "AI Host / Platform",
+    thInvoke: "Chat Invocation",
+    thManifest: "Plugin / MCP / Action Files",
+    thFile: "Portable ZIP",
     instTitle: "Local Install & Verification Commands",
     instDesc: "Stage or install SIRAG safely into Antigravity or another Agent Skills host using the bundled installer:",
     honestFooter: "<strong>Scientific Transparency:</strong> Release <code>0.2.0-dev</code> passes structural and synthetic fixture checks; live external provider verification, native Word/ArcGIS/QGIS acceptance, full regional E2E studies, and final project <code>LICENSE</code> remain open."
   }
 };
 
+const HOST_PREFIX = {
+  antigravity: { ar: "/sirag (أو @standalone/SKILL.md)", en: "/sirag (or @standalone/SKILL.md)" },
+  "claude-code": { ar: "/sirag", en: "/sirag" },
+  codex: { ar: "$sirag", en: "$sirag" },
+  chatgpt: { ar: "@sirag", en: "@sirag" },
+  cursor: { ar: "/sirag / @sirag", en: "/sirag / @sirag" },
+  generic: { ar: "توجيه سِرَاج (SIRAG)", en: "SIRAG Direct Contract" }
+};
+
+const GENRE_SECTIONS = {
+  "source-report": {
+    ar: "ملخص تنفيذي، منهجية التفكيك والبحث العميق، جداول تقييم المصادر (FREE_OPEN / FREEMIUM_CONDITIONAL / PAID_RESTRICTED)، النقد المقارن والقيود، سجل الموثوقية والمراجع",
+    en: "Executive Summary, Domain Decomposition & Search Methodology, Tiered Comparative Source Tables (FREE_OPEN / FREEMIUM_CONDITIONAL / PAID_RESTRICTED), Critical Appraisal & Caveats, Verification Ledger & References"
+  },
+  "research-paper": {
+    ar: "الملخص، المقدمة والإشكالية، المنهجية والبيانات، النتائج المرصودة، المناقشة العلمية (مع ربط الأدبيات)، القيود، قائمة المراجع",
+    en: "Abstract, Introduction & Research Question, Methodology & Data, Observed Results, Discussion, Limitations, Verified References"
+  },
+  "literature-review": {
+    ar: "استراتيجية البحث وقواعد البيانات، مصفوفة الدراسات المقروءة (FULL_TEXT/ABSTRACT/METADATA)، التركيب التحليلي (الإجماع والتعارض)، الفجوات البحثية، المراجع",
+    en: "Search Strategy & Databases, Access-Level Matrix (FULL_TEXT/ABSTRACT/METADATA), Critical Thematic Synthesis, Research Gaps, References"
+  },
+  "research-proposal": {
+    ar: "مشكلة الدراسة، الأسئلة والأهداف، مصفوفة القابلية والتنفيذ (Question-Data-Method-Output-Validation)، المنهجية، الخطة الزمنية والقيود، المراجع",
+    en: "Problem Statement, Questions & Objectives, Feasibility & Q-D-M-O-V Matrix, Proposed Methodology, Limitations, References"
+  },
+  "thesis-chapter": {
+    ar: "تمهيد الفصل وأهدافه، التحليل والتفسير العلمي، خلاصة الفصل وربطه بسياق الرسالة، المراجع",
+    en: "Chapter Introduction, Analytical Body & Evidence Discussion, Chapter Conclusion, Verified References"
+  },
+  "scientific-review": {
+    ar: "ملخص التحكيم، الملاحظات الجوهرية (Major Issues بمواضع محددة)، الملاحظات الثانوية واللغوية، التوصية التحكيمية المبررة",
+    en: "Review Summary, Major Issues with Exact Locators, Minor & Linguistic Notes, Evidence-Based Recommendation"
+  }
+};
+
 const ROUTE_PRESETS = {
   "source-report": {
     modes: ["data-source-discovery", "source-verification", "scientific-report-production"],
-    cli: "node scripts/sirag.mjs geoCatalog query.json\nnode scripts/sirag.mjs stacPlan query.json\nnode scripts/sirag.mjs providerCatalogPlan query.json",
-    arTask: "أعدّ تقريرًا علميًا منظمًا عن مصادر البيانات والمواقع الخاصة بـ",
-    enTask: "Prepare a structured SIRAG scientific report evaluating data portals and websites for",
-    arExtra: "طبّق بروتوكول تقارير المصادر والمواقع في سِرَاج: ميّز المنتج الأصلي عن الفهارس، وقدّم جدول تقييم لكل موقع (الرابط الأصلي، الجهة، التغطية، الدقة، طبيعة البيانات مرصودة/نموذج/استشعار، الصيغ والوصول، الترخيص، ومستوى التحقق VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED) مع مقارنة الملاءمة والقيود.",
-    enExtra: "Apply SIRAG's Source & Portal Report Protocol: distinguish Original Producers from Discovery Catalogs, include a structured evaluation table per source (Official URL, Producer, Coverage, Resolution, Data Nature, Formats/API, License, Verification Level), compare suitability, and add a Transparency Ledger."
+    cli: "MCP: sirag_discover_geodata | sirag_audit_source_report\nCLI: node scripts/sirag.mjs geoCatalog query.json\nCLI: node scripts/sirag.mjs auditSourceReport report.json",
+    arTask: "إعداد تقرير علمي استقصائي عن مصادر ومواقع البيانات والبوابات المعرفية",
+    enTask: "Prepare a deep-search scientific report evaluating data portals, repositories, and open/paid sources",
+    arExtra: "فكّك المجال إلى طبقاته المكانية/الوظيفية أولًا، وافصل المنتج الأصلي للبيانات عن الفهارس، وصنّف كل مصدر صراحةً إلى [FREE_OPEN] و[FREEMIUM_CONDITIONAL] و[PAID_RESTRICTED] ضمن جدول علمي شامل (الجهة المنتجة، الرابط الأصلي، الطبقة، التغطية، الصيغ/API، الترخيص، القيود، ومستوى التحقق VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED).",
+    enExtra: "Decompose the domain into its functional/spatial layers first, separate Original Producers from Catalog Aggregators, and classify every source into [FREE_OPEN], [FREEMIUM_CONDITIONAL], or [PAID_RESTRICTED] with official URLs, coverage, formats/API, license caveats, and verification status."
+  },
+  "research-paper": {
+    modes: ["scientific-writing", "arabic-geographic-academic-writing", "source-verification", "claim-evidence-verification"],
+    cli: "MCP: sirag_plan_page_budget | sirag_source_learning_plan | sirag_audit_academic_text\nCLI: python scripts/rigor_to_docx.py draft.json out.docx",
+    arTask: "إعداد بحث علمي محكم متكامل البنية (IMRaD) قابل للإخراج الأكاديمي",
+    enTask: "Draft an integrated peer-review-grade research paper (IMRaD)",
+    arExtra: "ابنِ مصفوفة تعلّم تحليلي من المصادر المقروءة فعليًا (FULL_TEXT/ABSTRACT) لاستخلاص المصطلحات والمناهج دون نسخ أو استنتاج تفصيلي من METADATA_ONLY؛ واربط كل دعوى علمية بموضعها المرجعي.",
+    enExtra: "Construct a source-learning matrix from inspected FULL_TEXT/ABSTRACT sources (never extrapolate unseen findings from METADATA_ONLY), anchor every claim to an exact reference locator, and maintain objective scientific reasoning."
   },
   "lit-review": {
     modes: ["literature-review", "research-gap-detection", "source-verification"],
-    cli: "node scripts/sirag.mjs literatureDiscovery authorized-query.json\nnode scripts/sirag.mjs systematicReviewFlow flow.json",
-    arTask: "نفّذ مراجعة نقدية للدراسات السابقة واكتشاف الفجوات البحثية حول",
-    enTask: "Conduct a critical literature synthesis and research gap analysis on",
-    arExtra: "سجّل استعلامات البحث ثنائية اللغة، ومستوى الاطلاع لكل مرجع (نص كامل/ملخص/بيانات وصفية فقط)، وقارن المناهج والنتائج والقيود دون تلخيص سردي مكرر أو جزم غير مبرر بالأصالة.",
-    enExtra: "Log bilingual search queries, record access level per source (FULL_TEXT/ABSTRACT_ONLY/METADATA_ONLY), synthesize critically across methods/contexts/limitations, and qualify research gaps by search coverage."
+    cli: "MCP: sirag_discover_literature | sirag_source_learning_plan\nCLI: node scripts/sirag.mjs multiLiteratureDiscovery query.json\nCLI: node scripts/sirag.mjs systematicReviewFlow flow.json",
+    arTask: "إجراء مراجعة نقدية للدراسات السابقة وتحليل الفجوات البحثية",
+    enTask: "Conduct a critical literature synthesis and research gap analysis",
+    arExtra: "سجّل استعلامات البحث ثنائية اللغة، وفكّك النتائج وفق مستويات الوصول (FULL_TEXT / ABSTRACT_AVAILABLE / METADATA_ONLY)، وقارن المناهج والنتائج ونقاط الاتفاق والتعارض والقيود بدل التلخيص السردي المكرر.",
+    enExtra: "Log bilingual queries, separate FULL_TEXT/ABSTRACT_AVAILABLE/METADATA_ONLY, synthesize across methods/conflicts/limitations rather than serial summaries, and qualify gaps strictly by search coverage."
   },
   "planning": {
     modes: ["research-planning", "research-feasibility"],
-    cli: "node scripts/sirag.mjs academicEvidence inventory.json",
-    arTask: "صمّم خطة/مقترحًا بحثيًا متكاملًا لموضوع",
-    enTask: "Design a research plan and feasibility assessment for",
-    arExtra: "اربط المشكلة بالأسئلة والأهداف في مصفوفة Question–Data–Method–Output–Validation، وقيّم جاهزية البيانات والبدائل الممكنة دون اختلاق نتائج متوقعة على أنها منجزة.",
-    enExtra: "Build a Question-Data-Method-Output-Validation matrix, assess data feasibility and alternatives, and keep proposed expectations strictly separate from observed results."
+    cli: "MCP: sirag_discover_geodata | sirag_search_methods\nCLI: node scripts/sirag.mjs academicEvidence inventory.json",
+    arTask: "تصميم خطة ومقترح بحث أكاديمي متكامل الجدوى",
+    enTask: "Design an academic research plan and feasibility matrix",
+    arExtra: "اربط الإشكالية بالأسئلة والأهداف في مصفوفة Question–Data–Method–Output–Validation، وقيّم جاهزية البيانات والبدائل الممكنة دون طرح النتائج المتوقعة على أنها نتائج منفذة.",
+    enExtra: "Build a Question-Data-Method-Output-Validation matrix, assess data readiness and alternatives, and separate proposed outcomes from observed results."
   },
   "local-gis": {
     modes: ["local-geospatial-data-discovery", "geospatial-data-inspection", "scientific-data-quality", "spatial-analysis"],
-    cli: "python scripts/local_inventory.py <authorized-dir>\npython scripts/inspect_engines.py\nnode scripts/sirag.mjs methodSearch query.json",
-    arTask: "افحص البيانات المكانية المحلية المصرح بها ونفّذ التحليل الملائم لموضوع",
-    enTask: "Inspect authorized local geospatial datasets and execute an appropriate spatial workflow for",
-    arExtra: "ابدأ بجرد الطبقات الفعلية، وفحص نظام الإحداثيات CRS والوحدات وNoData والهندسة دون افتراض CRS مجهول، ثم قارن البدائل المنهجية قبل اختيار المحرك والتشغيل على نسخ منفصلة.",
-    enExtra: "Inventory actual layers first, verify CRS, units, NoData and geometry validity without guessing unknown CRS, compare method alternatives, and operate strictly on copies."
+    cli: "MCP: sirag_search_methods\nCLI: python scripts/local_inventory.py <authorized-dir>\nCLI: python scripts/inspect_engines.py",
+    arTask: "فحص البيانات المكانية المحلية وتنفيذ التحليل المكاني وفق الضوابط العلمية",
+    enTask: "Inspect authorized local geospatial datasets and execute spatial analysis",
+    arExtra: "ابدأ بجرد الطبقات الفعلية وفحص نظام الإحداثيات CRS والوحدات وNoData وصحة الهندسة دون افتراض CRS مجهول، ثم قارن البدائل المنهجية ونفّذ على نسخ مستقلة.",
+    enExtra: "Inventory real layers first, inspect CRS, units, NoData and geometry validity without guessing unknown CRS, compare method alternatives, and operate strictly on copies."
   },
   "cartography": {
     modes: ["scientific-cartography", "cartographic-color-science", "scientific-map-production", "cartographic-quality-assurance"],
-    cli: "node scripts/sirag.mjs palette colors.json\npython scripts/map_native.py --help",
-    arTask: "صمّم/راجع خريطة علمية احترافية لموضوع",
-    enTask: "Design or review a scientific cartographic layout for",
-    arExtra: "التزم بالتطبيع الصحيح (مثل Choropleth للكثافات والمعدلات لا الأعداد المطلقة)، وتدرج الألوان الملائم لعمى الألوان والطباعة، والترجمة العربية RTL، وتوثيق المصدر والإسقاط والمفتاح.",
-    enExtra: "Enforce normalization (rates for choropleth, proportional symbols for counts), accessible ColorBrewer/Crameri-style palettes, readable RTL/LTR labels, and verifiable legend/CRS/source provenance."
+    cli: "CLI: node scripts/sirag.mjs palette colors.json\nCLI: python scripts/map_native.py --help",
+    arTask: "تصميم أو نقد وإخراج خريطة موضوعاتية علمية",
+    enTask: "Design, produce, or audit a scientific cartographic layout",
+    arExtra: "التزم بالتطبيع الصحيح (Choropleth للمعدلات والكثافات، ورموز نسبية للأعداد)، وتدرج ألوان متوافق مع عمى الألوان، وعناوين عربية/لاتينية مضبوطة، وتوثيق المصدر والإسقاط.",
+    enExtra: "Enforce proper normalization (rates for choropleth, proportional symbols for counts), color-vision-accessible palettes, clean RTL/LTR labels, and verified CRS/legend/source provenance."
   },
   "proofread": {
-    modes: ["arabic-proofreading", "scientific-review", "contradiction-detection"],
-    cli: "python scripts/arabic_proofread.py input.docx --mode report-only\npython scripts/review_modes.py manuscript.docx",
-    arTask: "راجع النص أو المخطوطة التالية ضمن نطاق مقيد للموضوع",
-    enTask: "Perform a strictly scoped proofreading or review-only audit on",
-    arExtra: "التزم بقفل النطاق (لا تعدّل الحقائق أو الأرقام أو الاستشهادات عند طلب التدقيق اللغوي فقط)، واحفظ النسخة الأصلية للقراءة فقط، وقدّم سجل الملاحظات بمواضع محددة.",
-    enExtra: "Enforce strict scope lock (preserve numbers, citations, equations, and facts during language review), keep originals read-only, and provide exact issue locators."
+    modes: ["arabic-proofreading", "english-proofreading", "scientific-review", "contradiction-detection"],
+    cli: "MCP: sirag_audit_academic_text\nCLI: python scripts/arabic_proofread.py input.docx --mode report-only\nCLI: node scripts/sirag.mjs auditAcademicText draft.json",
+    arTask: "مراجعة وتحكيم وتدقيق نص أو مخطوطة علمية (لغةً ومنهجًا)",
+    enTask: "Perform scoped proofreading (syntax, morphology, rhetoric/grammar) or scientific review",
+    arExtra: "التزم بقفل النطاق (لا تعدّل الأرقام أو الاستشهادات أو الحقائق عند طلب التدقيق اللغوي فقط)، وافحص النحو والصرف والبلاغة العلمية أو الـGrammar الأجنبي وأبلغ عن المواضع بدقة.",
+    enExtra: "Enforce strict scope lock preserving numbers/citations/equations/facts, inspect Arabic syntax/morphology/rhetoric or English grammar, and locate every issue cleanly."
   },
   "docx-prod": {
     modes: ["scientific-document-architecture", "arabic-academic-formatting", "academic-document-indexing", "academic-document-quality-assurance"],
-    cli: "python scripts/academic_docx.py source.docx\npython scripts/academic_document_repair.py source.docx\npython scripts/create_academic_docx.py content.json out.docx",
-    arTask: "هيّئ ونسّق/أصلح ترقيم وفهارس الوثيقة الأكاديمية لموضوع",
-    enTask: "Format, assemble, or repair headings, numbering and indexes for an academic document on",
-    arExtra: "التزم بالملف العربي RTL وحقول TOC/SEQ/PAGE الحقيقية دون اختلاق أرقام صفحات، وافصل الفحص البنيوي عن تحديث الحقول والمعاينة الفعلية داخل Word.",
-    enExtra: "Apply RTL layout, semantic heading levels, live TOC/SEQ/PAGE fields without fabricated page numbers, and separate structural OOXML verification from native Word field refresh."
+    cli: "CLI: python scripts/rigor_to_docx.py draft.json out.docx\nCLI: python scripts/academic_document_repair.py source.docx\nCLI: python scripts/create_academic_docx.py content.json out.docx",
+    arTask: "تجميع أو تنسيق أو إصلاح ترقيم وفهارس وثيقة أكاديمية (DOCX)",
+    enTask: "Assemble, format, or repair numbering and live indexes in an academic DOCX",
+    arExtra: "طبّق التنسيق العربي RTL وحقول TOC/SEQ/PAGE الحقيقية دون اختلاق أرقام صفحات، مع فصل الفحص البنيوي OOXML عن التحديث الفعلي في Word.",
+    enExtra: "Apply RTL typography, semantic heading hierarchy, and real TOC/SEQ/PAGE fields without fabricated page numbers, distinguishing OOXML assembly from Word client verification."
   }
 };
 
@@ -851,6 +985,9 @@ function toggleLang() {
     const key = el.dataset.i18n;
     if (I18N[LANG][key]) el.innerHTML = I18N[LANG][key];
   });
+  document.querySelectorAll("#wbHost option").forEach(opt => {
+    opt.textContent = opt.dataset[LANG] || opt.textContent;
+  });
   document.querySelectorAll("#wbIntent option").forEach(opt => {
     opt.textContent = opt.dataset[LANG] || opt.textContent;
   });
@@ -862,44 +999,129 @@ function toggleLang() {
   renderMethods();
 }
 
-function buildPrompt() {
+function applyPattern(presetKey) {
+  const clearAll = () => {
+    document.getElementById("wbTopic").value = "";
+    document.getElementById("wbScopeRegionTime").value = "";
+    document.getElementById("wbPath").value = "";
+    document.getElementById("wbMaxPages").value = "";
+  };
+  if (presetKey === "blank") {
+    clearAll();
+  } else if (presetKey === "sources") {
+    clearAll();
+    document.getElementById("wbIntent").value = "source-report";
+    document.getElementById("wbGenre").value = "source-report";
+    document.getElementById("wbPolicy").value = "ALLOW_VERIFIED_EXTERNAL";
+  } else if (presetKey === "paper") {
+    clearAll();
+    document.getElementById("wbIntent").value = "research-paper";
+    document.getElementById("wbGenre").value = "research-paper";
+    document.getElementById("wbMaxPages").value = "8";
+  } else if (presetKey === "review") {
+    clearAll();
+    document.getElementById("wbIntent").value = "lit-review";
+    document.getElementById("wbGenre").value = "literature-review";
+  } else if (presetKey === "gis") {
+    clearAll();
+    document.getElementById("wbIntent").value = "local-gis";
+    document.getElementById("wbGenre").value = "research-paper";
+  } else if (presetKey === "audit") {
+    clearAll();
+    document.getElementById("wbIntent").value = "proofread";
+    document.getElementById("wbGenre").value = "scientific-review";
+    document.getElementById("wbPolicy").value = "REPORT_ONLY";
+  }
+  buildPrompt();
+}
+
+function composePromptText(forceBlank = false) {
+  const host = document.getElementById("wbHost").value;
   const key = document.getElementById("wbIntent").value;
   const genre = document.getElementById("wbGenre").value;
-  const topic = document.getElementById("wbTopic").value.trim() || (LANG === "ar" ? "[حدد الموضوع هنا]" : "[Specify topic]");
+  const rawTopic = forceBlank ? "" : document.getElementById("wbTopic").value.trim();
+  const rawGeo = forceBlank ? "" : document.getElementById("wbScopeRegionTime").value.trim();
+  const rawPath = forceBlank ? "" : document.getElementById("wbPath").value.trim();
+  const rawPages = forceBlank ? "" : document.getElementById("wbMaxPages").value.trim();
   const policy = document.getElementById("wbPolicy").value;
   const outLang = document.getElementById("wbLang").value;
   const cite = document.getElementById("wbCite").value;
-  const localPath = document.getElementById("wbPath").value.trim();
-  const maxPages = document.getElementById("wbMaxPages").value.trim();
-  const preset = ROUTE_PRESETS[key];
+  const preset = ROUTE_PRESETS[key] || ROUTE_PRESETS["source-report"];
+  const invokeTag = (HOST_PREFIX[host] || HOST_PREFIX.generic)[outLang === "en" ? "en" : "ar"];
+  const sectionsGuide = GENRE_SECTIONS[genre] || GENRE_SECTIONS["research-paper"];
+
+  if (LANG === "ar" && outLang !== "en") {
+    const topicSlot = rawTopic || "[اكتب هنا الموضوع البحثي أو مجال البيانات الدقيق ...]";
+    const geoSlot = rawGeo || "[اكتب هنا النطاق الجغرافي والفترة الزمنية — مثل: مصر 2015–2026 ...]";
+    const pagesSlot = rawPages ? `لا يتجاوز ${rawPages} صفحات (وزّع ميزانية الكلمات على الأقسام مسبقًا دون حشو أو بتر للمراجع والقيود)` : "[اختياري: اكتب الحد الأقصى للصفحات — مثل: لا يتجاوز 8 صفحات — أو اتركه مفتوحًا]";
+    const pathSlot = rawPath || "[اختياري: مسار الملفات المحلية / المراجع المرفقة / أو ابحث في المصادر المفتوحة الموثقة]";
+
+    return [
+      `تفعيل مهارة سِرَاج (${invokeTag}) — اعمل بصفتك «هيئة بحثية متكاملة» وفق الأوضاع [${preset.modes.join("، ")}] والشكل الأكاديمي [${genre}].`,
+      ``,
+      `### أولًا: بطاقة نطاق البحث (املأ أو عدّل الخانات التالية):`,
+      `- المهمة المطلوبة: ${preset.arTask}`,
+      `- الموضوع / التخصص البحثي: ${topicSlot}`,
+      `- النطاق الجغرافي والفترة الزمنية: ${geoSlot}`,
+      `- الحد الأقصى للصفحات: ${pagesSlot}`,
+      `- الملفات أو المصادر المرفقة: ${pathSlot}`,
+      `- سياسة البيانات/الشبكة: ${policy} | لغة الصياغة: ${outLang === "bilingual" ? "العربية الفصحى مع تثبيت المصطلح الإنجليزي عند أول ورود" : "العربية الفصحى الأكاديمية الرصينة"} | التوثيق: ${cite}`,
+      ``,
+      `### ثانيًا: المنهجية الإلزامية والتفكيك العلمي:`,
+      `${preset.arExtra}`,
+      ``,
+      `### ثالثًا: التعلّم المنهجي من المصادر وسلامة اللغة والأسلوب البشري:`,
+      `1. استخلص المصطلحات والمناهج وأوجه الاتفاق والاختلاف من المصادر المسترجعة والمقروءة فعليًا (FULL_TEXT / ABSTRACT_AVAILABLE) بأسلوبك التحليلي دون نسخ أو جزم بتفاصيل غير مقروءة من METADATA_ONLY.`,
+      `2. التزم بالصياغة العلمية البشرية الأصيلة وسلامة الإملاء والنحو (العدد والمعدود، المطابقة، *تراوح بين ... و...*، *أثّر في*، *أسهم في*) والصرف والبلاغة العلمية الوظيفية، مع منع الحشو والقوالب الآلية والترجمة الحرفية (*في ضوء حقيقة أن*، *يلعب دورًا محوريًا*، *من قِبل*).`,
+      ``,
+      `### رابعًا: الهيكل المعتمد للمخرج وسجل الموثوقية:`,
+      `- الأقسام الإلزامية (${genre}): ${sectionsGuide.ar}.`,
+      `- التزم بإبراز حالة التحقق لكل مصدر ورابط (VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED) وتفصيل القيود العلمية ومنع اختلاق أي مرجع أو رقم.`
+    ].join("\n");
+  }
+
+  const topicSlot = rawTopic || "[Enter exact research topic, domain, or dataset scope here ...]";
+  const geoSlot = rawGeo || "[Enter geographic scope & period — e.g., Egypt / Global, 2015–2026 ...]";
+  const pagesSlot = rawPages ? `<= ${rawPages} pages (allocate word budgets per section upfront with zero padding or omitted limitations/references)` : "[Optional: e.g., <= 8 pages, or uncapped]";
+  const pathSlot = rawPath || "[Optional: local file paths / provided references / open verified discovery]";
+
+  return [
+    `${invokeTag} — Activate SIRAG as an Integrated Research Institute using modes [${preset.modes.join(", ")}] and Target Genre [${genre}].`,
+    ``,
+    `### 1. Research Request Specification (Fill or edit placeholders):`,
+    `- Task Objective: ${preset.enTask}`,
+    `- Topic / Discipline: ${topicSlot}`,
+    `- Study Area & Time Period: ${geoSlot}`,
+    `- Maximum Page Cap: ${pagesSlot}`,
+    `- Provided Files / Sources: ${pathSlot}`,
+    `- Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}`,
+    ``,
+    `### 2. Required Domain & Methodological Execution:`,
+    `${preset.enExtra}`,
+    ``,
+    `### 3. Source-Driven Learning, Linguistic Rigor & Human Academic Style:`,
+    `1. Synthesize domain terminology, methods, and scholarly consensus/conflicts from genuinely inspected sources (FULL_TEXT / ABSTRACT_AVAILABLE) without copying sentences or extrapolating unseen claims from METADATA_ONLY.`,
+    `2. Deliver crisp, natural human academic prose with strict grammar, tense discipline, precise scientific hedging, and zero conversational fluff or AI clichés ("pivotal role", "tapestry of", "in today's fast-paced world").`,
+    ``,
+    `### 4. Required Genre Outline & Verification Ledger:`,
+    `- Required Sections (${genre}): ${sectionsGuide.en}.`,
+    `- Tag every URL and source with verification status (VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED), document domain caveats, and never fabricate citations or numeric values.`
+  ].join("\n");
+}
+
+function buildPrompt() {
+  const key = document.getElementById("wbIntent").value;
+  const genre = document.getElementById("wbGenre").value;
+  const outLang = document.getElementById("wbLang").value;
+  const preset = ROUTE_PRESETS[key] || ROUTE_PRESETS["source-report"];
 
   document.getElementById("wbModes").innerHTML = preset.modes
     .map(m => `<span class="pill status-tested">sirag:${m}</span>`)
     .join("") + `<span class="pill">${genre}</span>`;
 
-  let lines;
-  if (LANG === "ar" && outLang !== "en") {
-    lines = [
-      `استخدم مهارة سِرَاج (SIRAG) كهيئة بحثية متكاملة وفق الأوضاع: [${preset.modes.join("، ")}] والشكل الأكاديمي: [${genre}].`,
-      `المهمة: ${preset.arTask}: «${topic}».`,
-      `سياسة البيانات/الشبكة: ${policy} | لغة المخرجات: ${outLang === "bilingual" ? "العربية مع المصطلحات الإنجليزية" : "العربية الفصحى الأكاديمية الرصينة"} | نمط التوثيق: ${cite}.`,
-      maxPages ? `سقف الطول المطلوب: لا يتجاوز ${maxPages} صفحات (خطّط ميزانية الأقسام مسبقًا دون حشو أو بتر للمراجع والقيود).` : null,
-      localPath ? `المسار المحلي المصرح به: ${localPath}` : null,
-      `متطلبات العقل الأكاديمي لـ SIRAG: (1) فكّك المجال إلى طبقاته ونفّذ بحثًا عميقًا، وتعلّم المصطلحات والمنهجية من المصادر المسترجعة المقروءة فعليًا دون نسخ؛ (2) صنّف كل مصدر صراحةً إلى [FREE_OPEN]، [FREEMIUM_CONDITIONAL]، [PAID_RESTRICTED]؛ (3) التزم بالصياغة البشرية الأكاديمية وسلامة الإملاء والنحو والصرف والبلاغة العلمية (أو الـGrammar الأجنبي) دون ترجمة حرفية ركيكة أو حشو؛ (4) وسّم كل رابط بحالة التحقق (VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED).`,
-      `الضوابط التخصصية: ${preset.arExtra}`
-    ].filter(Boolean);
-  } else {
-    lines = [
-      `Activate SIRAG as an integrated research institute: modes [${preset.modes.join(", ")}] | Target Genre: [${genre}].`,
-      `Task: ${preset.enTask}: "${topic}".`,
-      `Data/Network Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}.`,
-      maxPages ? `Page Cap: <= ${maxPages} pages (allocate section budgets upfront with zero padding or omitted limitations/references).` : null,
-      localPath ? `Authorized Local Path: ${localPath}` : null,
-      `SIRAG Cognitive Rigor Gates: (1) Decompose the domain, run deep multi-route search, and extract terminology/methods from inspected sources without copying; (2) Classify every source into [FREE_OPEN], [FREEMIUM_CONDITIONAL], or [PAID_RESTRICTED]; (3) Enforce natural human academic prose with immaculate grammar, syntax, morphology, and zero AI clichés; (4) Tag every URL with verification status and domain caveats.`,
-      `Domain Requirements: ${preset.enExtra}`
-    ].filter(Boolean);
-  }
-  document.getElementById("wbPromptOutput").textContent = lines.join("\n");
+  const outBox = document.getElementById("wbPromptOutput");
+  outBox.style.direction = (LANG === "en" || outLang === "en") ? "ltr" : "rtl";
+  outBox.textContent = composePromptText(false);
   document.getElementById("wbCliOutput").textContent = preset.cli;
 }
 
@@ -910,6 +1132,17 @@ function copyPrompt() {
     setTimeout(() => document.getElementById("copyStatus").textContent = "", 2200);
   }).catch(() => {
     document.getElementById("copyStatus").textContent = LANG === "ar" ? "حدد النص وانسخه يدويًا" : "Select and copy manually";
+  });
+}
+
+function copyBlankBlueprint() {
+  const text = composePromptText(true);
+  navigator.clipboard?.writeText(text).then(() => {
+    document.getElementById("copyStatus").textContent = LANG === "ar" ? "✓ تم نسخ الهيكل الفارغ" : "✓ Blank Skeleton Copied";
+    setTimeout(() => document.getElementById("copyStatus").textContent = "", 2200);
+  }).catch(() => {
+    document.getElementById("wbPromptOutput").textContent = text;
+    document.getElementById("copyStatus").textContent = LANG === "ar" ? "تم عرض الهيكل الفارغ — انسخه يدويًا" : "Blank skeleton displayed — copy manually";
   });
 }
 

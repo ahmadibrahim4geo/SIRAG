@@ -1,0 +1,14 @@
+{
+  "name": "sirag",
+  "version": "0.2.0-dev",
+  "description": "SIRAG portable bilingual scientific research, source evaluation, academic writing, and GIS QA skill + MCP extension.",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "sirag": {
+      "command": "node",
+      "args": [
+        "scripts/sirag_mcp.mjs"
+      ]
+    }
+  }
+}

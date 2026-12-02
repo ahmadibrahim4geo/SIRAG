@@ -1,15 +1,15 @@
 # Platform compatibility
 
-Official Agent Skills specification and platform documentation reviewed 2026-11-30: https://agentskills.io/specification . Use lowercase folder name `sirag`. Native installation, loading, tool access and host behavior have not been executed.
+Official Agent Skills specification and platform documentation reviewed: https://agentskills.io/specification . Use lowercase folder name `sirag`. Native third-party host installation, UI loading, and live plugin execution remain `NOT_RUN`, while the stdio MCP server (`scripts/sirag_mcp.mjs`) passes local JSON-RPC 2.0 integration tests (`tests/integration/sirag-mcp.test.mjs`).
 
-| Platform | Distribution/staging | Official reference | Actual host test |
-|---|---|---|---|
-| portable | Manual skill folder: `sirag` | [Documentation](https://agentskills.io/specification) | NOT_RUN |
-| codex | Project-local agent skill: `.agents/skills/sirag` | [Documentation](https://developers.openai.com/plugins/concepts/skills) | NOT_RUN |
-| chatgpt | Portable skill upload or plugin workflow where account supports it: `sirag` | [Documentation](https://learn.chatgpt.com/docs/build-skills) | NOT_RUN |
-| claude-code | Project-local skill: `.claude/skills/sirag` | [Documentation](https://code.claude.com/docs/en/skills) | NOT_RUN |
-| claude-ai | Custom skill ZIP upload where supported: `sirag` | [Documentation](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | NOT_RUN |
-| antigravity | Project-local skill: `.agents/skills/sirag` | [Documentation](https://antigravity.google/docs/skills) | NOT_RUN |
-| cursor | Project-local skill: `.cursor/skills/sirag` | [Documentation](https://cursor.com/docs/skills) | NOT_RUN |
+| Platform | Distribution / Staging | Native Adapter & MCP Files | Chat Invocation | Actual Host Test |
+|---|---|---|---|---|
+| portable / Gemini CLI | `sirag` (`sirag-portable-dev.zip`) | `plugins/portable/gemini-extension.json`, `scripts/sirag_mcp.mjs` | `SKILL.md` / MCP | `NOT_RUN` |
+| codex (OpenAI) | `.agents/skills/sirag` (`sirag-codex-dev.zip`) | `plugins/codex/plugin.json`, `plugins/codex/.mcp.json` | `$sirag` (`/plugins`) | `NOT_RUN` |
+| chatgpt (OpenAI) | `sirag-chatgpt-dev.zip` | `plugins/chatgpt/custom-gpt-instructions.md`, `plugins/chatgpt/openapi-actions.json` | `@sirag` / Custom GPT | `NOT_RUN` |
+| claude-code (Anthropic) | `.claude/skills/sirag` (`sirag-claude-code-dev.zip`) | `plugins/claude-code/.claude-plugin/plugin.json`, `plugins/claude-code/.mcp.json` | `/sirag` / `/sirag:sirag` | `NOT_RUN` |
+| claude-ai / Desktop (Anthropic) | `sirag-claude-ai-dev.zip` | `plugins/claude-ai/claude_desktop_config.json`, `scripts/sirag_mcp.mjs` | Custom Skill + MCP | `NOT_RUN` |
+| antigravity (Google) | `.agents/skills/sirag` (`sirag-antigravity-dev.zip`) | `plugins/antigravity/plugin.json`, `plugins/antigravity/mcp_config.json` | `/sirag` or `@standalone/SKILL.md` | `NOT_RUN` |
+| cursor | `.cursor/skills/sirag` (`sirag-cursor-dev.zip`) | `plugins/cursor/mcp.json`, `scripts/sirag_mcp.mjs` | `/sirag` or `@sirag` | `NOT_RUN` |
 
-These are portable package layouts and instructions, not certified platform plugins. Do not upload to a marketplace, select a license, or auto-install. Some hosts require a particular account or permissions; check the current UI before using.
+Do not auto-install or publish to third-party marketplaces without owner authorization; review scope and `network_policy` gates before authorizing `sirag_discover_literature`.

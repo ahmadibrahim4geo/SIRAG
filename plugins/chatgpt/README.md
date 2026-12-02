@@ -1,3 +1,6 @@
-# SIRAG — chatgpt
+# SIRAG — OpenAI ChatGPT Adapter
 
-Distribution: Portable skill upload or plugin workflow where account supports it. Suggested staging path: `sirag`. Official reference: https://learn.chatgpt.com/docs/build-skills. Use the portable skill generated from `standalone/SKILL.md`, or full framework where the host supports accessible resources. No proprietary manifest fabricated. Account capabilities, versions, loading, actual invocation, local tool access and native plugin installation have NOT_RUN status. Do not auto-install or overwrite an existing skill. Review scope and permission gates in the host before running scripts. Package creation is not proof of successful installation.
+- **ChatGPT Agent Skills:** Upload [sirag-chatgpt-dev.zip](../packages/sirag-chatgpt-dev.zip) where ChatGPT custom skills are enabled, and invoke in chat with `@sirag`.
+- **ChatGPT Custom GPT / Projects (Web/App):** Paste [custom-gpt-instructions.md](./custom-gpt-instructions.md) into the Custom GPT or Project instructions, and optionally import [openapi-actions.json](./openapi-actions.json) in **Configure -> Actions** for live unauthenticated OpenAlex open-science metadata lookups (`https://api.openalex.org/works`).
+- **Official Reference:** https://learn.chatgpt.com/docs/build-skills
+- **Verification Status:** OpenAlex endpoint schema aligned to verified Phase 2 adapter (`scripts/literature_discovery.mjs`); live ChatGPT UI import remains `NOT_RUN`.

@@ -1,0 +1,7 @@
+{
+  "name": "sirag",
+  "version": "0.2.0-dev",
+  "description": "SIRAG — Integrated bilingual scientific research & GIS skill + MCP server for OpenAI Codex.",
+  "skills": "../../.agents/skills/sirag",
+  "mcpServers": "./.mcp.json"
+}

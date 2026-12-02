@@ -1,0 +1,12 @@
+{
+  "name": "sirag",
+  "version": "0.2.0-dev",
+  "description": "SIRAG bilingual scientific research & GIS framework for structured source reports, open-science literature synthesis, page-budgeted academic papers, Arabic/English rhetoric & grammar auditing, and geospatial QA.",
+  "author": {
+    "name": "Ahmad Ibrahim",
+    "url": "https://github.com/ahmadibrahim4geo"
+  },
+  "repository": "https://github.com/ahmadibrahim4geo/SIRAG",
+  "skills": "../../standalone",
+  "mcpServers": "./.mcp.json"
+}
