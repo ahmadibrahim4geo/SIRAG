@@ -30,3 +30,6 @@ Detailed governing requirements: [master plan §7](../../docs/SIRAG_MASTER_DEVEL
 Follow [Arabic language review](../../docs/ARABIC_LANGUAGE_REVIEW.md) and the curated orthography rule library. Run `arabic_proofread.py` in report-only mode first, screen all context, names, citations and quotations; explicitly approve individual issue IDs before making an exact-span copy. Contextual grammar, morphology, terminology and style require semantic review; do not claim model integration without actual execution. No manuscript sent externally. Do not convert acceptable variants into errors.
 
 Optional local dictionary screening via `arabic_dictionary.py`; unknown words are not confirmed errors. Reviewer-approved contextual edits can use exact-span `approved_custom_edits`; protect meaning, facts, citations and names. No automatic model install.
+
+## Syntax, Morphology & Scientific Rhetoric Screening
+Consult [Arabic syntax, morphology and scientific rhetoric](../../knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md) and screen translation calques, repetitive connectors, and preposition usage via `node scripts/sirag.mjs auditAcademicText <doc.json>`. Do not alter facts or style silently when scope is `spelling-only`.

@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries."
+description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries. مراجعة الأدبيات والدراسات السابقة وتحليلها نقديًا وببليومتريًا."
 metadata:
   version: "0.2.0-dev"
 ---

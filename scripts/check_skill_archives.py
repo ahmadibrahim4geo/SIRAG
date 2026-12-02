@@ -21,7 +21,7 @@ def verify(directory):
 
 def verify_tracked(repo):
     root=Path(repo).resolve(strict=True); packages=root/'plugins/packages'
-    expected_files={'SKILL.md':(root/'standalone/SKILL.md').read_bytes(),'NOTICE.md':(root/'NOTICE.md').read_bytes()}
+    expected_files={'SKILL.md':(root/'standalone/SKILL.md').read_bytes().replace(b'\r\n',b'\n'),'NOTICE.md':(root/'NOTICE.md').read_bytes().replace(b'\r\n',b'\n')}
     profiles=json.loads((root/'plugins/platforms.json').read_text(encoding='utf-8'))
     expected_names={'sirag-'+p['id']+'-dev.zip' for p in profiles}
     if {p.name for p in packages.glob('*.zip')}!=expected_names:raise ValueError('Tracked package inventory mismatch')

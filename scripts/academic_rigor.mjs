@@ -1,0 +1,306 @@
+const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+const validUrl=u=>{if(typeof u!=="string")return false;try{const p=new URL(u.trim());return p.protocol==="https:"||p.protocol==="http:"}catch{return false}};
+
+const FLUFF_PATTERNS=[
+ /بالتأكيد[!،.\s]/i,
+ /أتمنى (?:لك|لكم) التوفيق/i,
+ /في عالمنا المتسارع/i,
+ /مما لا شك فيه أن/i,
+ /هذه قائمة (?:رائعة|مميزة|مذهلة)/i,
+ /\bsure!\s+here\s+is\b/i,
+ /\bin today['’]s fast-paced world\b/i,
+ /\bgame-changer\b/i,
+ /\bdelve into\b/i
+];
+
+const RHETORIC_AND_SYNTAX_ALERTS=[
+ {code:"AR_CALQUE_IN_LIGHT_OF_FACT",pattern:/في ضوء حقيقة أن/g,suggestion:"استبدل بـ «نظرًا إلى أن» أو «إذ إن»"},
+ {code:"AR_CALQUE_PLAYS_ROLE",pattern:/(?:يلعب|تلعب)\s+دورًا\s+(?:مهمًا|محوريًا|حيويًا|بارزًا)/g,suggestion:"استبدل بفعل علمي مباشر مثل «يُسهم في» أو «يضبط» أو «يفسّر»"},
+ {code:"AR_CALQUE_BY_PASSIVE",pattern:/من\s+قِ?بل\s+(?:الباحثين|الدراسة|المؤلفين)/g,suggestion:"يفضّل بناء الفعل للمعلوم في الفصحى العلمية («درس الباحثون»)"},
+ {code:"AR_PREPOSITION_TARAAWAH",pattern:/تراوح(?:ت)?(?:\s+\S+){0,3}\s+بين\s+\S+(?:\s+\S+){0,4}\s+إلى\s+/g,suggestion:"الأفصح: «تراوح بين ... و...» لا «إلى»"},
+ {code:"AR_PREPOSITION_ATHTHAR_ALA",pattern:/(?:أثر|تأثر|أثرت|يؤثر|تؤثر)\s+على\s+/g,suggestion:"الأفصح في التعدية العلمية: «أثّر في»"},
+ {code:"AR_VERB_SAAHAMA",pattern:/(?:ساهم|ساهمت|يساهم|تساهم)\s+في\s+/g,suggestion:"الأدق للمعنى المقصود: «أسهم في»"},
+ {code:"EN_AI_CLICHE_PIVOTAL",pattern:/\bplays?\s+a\s+pivotal\s+role\b/gi,suggestion:"Replace cliché with direct causal or functional phrasing"},
+ {code:"EN_AI_CLICHE_TAPESTRY",pattern:/\btapestry\s+of\b/gi,suggestion:"Replace metaphorical AI cliché with precise analytical phrasing"},
+ {code:"EN_FILLER_WORTH_NOTING",pattern:/\bit\s+is\s+worth\s+noting\s+that\b/gi,suggestion:"State the empirical observation directly"},
+ {code:"EN_FILLER_NEEDLESS",pattern:/\bneedless\s+to\s+say\b/gi,suggestion:"Remove filler phrase"}
+];
+
+export function detectConversationalFluff(text){
+ if(typeof text!=="string"||!text.trim())return [];
+ const hits=[];
+ for(const rx of FLUFF_PATTERNS){
+  const m=text.match(rx);
+  if(m)hits.push(m[0]);
+ }
+ return hits;
+}
+
+export function detectRhetoricAndSyntaxAlerts(text){
+ if(typeof text!=="string"||!text.trim())return [];
+ const alerts=[];
+ for(const rule of RHETORIC_AND_SYNTAX_ALERTS){
+  const m=text.match(rule.pattern);
+  if(m&&m.length)alerts.push({code:rule.code,matches:m.slice(0,5),count:m.length,suggestion:rule.suggestion});
+ }
+ const addCount=(text.match(/بالإضافة إلى ذلك|علاوة على ذلك/g)||[]).length;
+ if(addCount>=3)alerts.push({code:"AR_REPETITIVE_CONNECTOR",matches:["بالإضافة/علاوة على ذلك"],count:addCount,suggestion:"نوّع أدوات الربط المنطقية بين الجمل والفقرات"});
+ const moreoverCount=(text.match(/\b(?:moreover|furthermore)\b/gi)||[]).length;
+ if(moreoverCount>=3)alerts.push({code:"EN_REPETITIVE_CONNECTOR",matches:["moreover/furthermore"],count:moreoverCount,suggestion:"Vary logical transitions rather than repeating mechanical connectors"});
+ return alerts;
+}
+
+const VALID_TIERS=new Set(["FREE_OPEN","FREEMIUM_CONDITIONAL","PAID_RESTRICTED"]);
+const VALID_ROLES=new Set(["PRODUCER","CATALOG","REPOSITORY","PLATFORM"]);
+const VALID_VERIFICATION=new Set(["VERIFIED_LIVE","DOCUMENTATION_REVIEWED","CATALOG_RECORD","UNVERIFIED_IN_SESSION"]);
+
+export function auditSourceReport(spec){
+ if(!spec||!nonempty(spec.topic)||!Array.isArray(spec.sources))
+  throw Error("Source report topic and sources array required");
+ const issues=[];
+ const add=(code,target,detail)=>issues.push({code,target,detail,severity:"BLOCKING"});
+
+ if(!Array.isArray(spec.subdomains_covered)||spec.subdomains_covered.length<2){
+  if(spec.single_layer_justified!==true)
+   add("DOMAIN_DECOMPOSITION","report","Deep-search source report must decompose the domain into >=2 sub-layers unless single_layer_justified is explicit");
+ }
+ if(!nonempty(spec.methodology_text))
+  add("MISSING_METHODOLOGY","report","Search & classification methodology section is required");
+ if(!nonempty(spec.limitations_text))
+  add("MISSING_LIMITATIONS","report","Explicit coverage and currency limitations section is required");
+
+ for(const [field,val] of [["methodology_text",spec.methodology_text],["limitations_text",spec.limitations_text],["summary_text",spec.summary_text]]){
+  const fluff=detectConversationalFluff(val??"");
+  if(fluff.length)add("CONVERSATIONAL_FLUFF",field,"Informal or promotional phrasing detected: "+fluff.join(", "));
+ }
+
+ if(!spec.sources.length)
+  add("EMPTY_SOURCES","report","At least one evaluated source is required");
+
+ const tierCounts={FREE_OPEN:0,FREEMIUM_CONDITIONAL:0,PAID_RESTRICTED:0};
+ const verificationCounts={VERIFIED_LIVE:0,DOCUMENTATION_REVIEWED:0,CATALOG_RECORD:0,UNVERIFIED_IN_SESSION:0};
+ const seenUrls=new Set();
+
+ for(let i=0;i<spec.sources.length;i++){
+  const s=spec.sources[i],id=s?.name||"source#"+i;
+  if(!s||!nonempty(s.name))add("SOURCE_NAME",id,"Source name required");
+  if(!validUrl(s?.url))add("INVALID_URL",id,"Valid http/https official URL required");
+  else{
+   const normUrl=s.url.trim().toLowerCase();
+   if(seenUrls.has(normUrl))add("DUPLICATE_URL",id,"Duplicate source URL: "+s.url);
+   seenUrls.add(normUrl);
+  }
+  if(!VALID_TIERS.has(s?.tier))add("MISSING_ACCESS_TIER",id,"Explicit tier (FREE_OPEN, FREEMIUM_CONDITIONAL, PAID_RESTRICTED) required");
+  else tierCounts[s.tier]++;
+  if(!VALID_ROLES.has(s?.role))add("MISSING_ROLE",id,"Explicit role (PRODUCER, CATALOG, REPOSITORY, PLATFORM) required");
+  if(!nonempty(s?.producer))add("MISSING_PRODUCER",id,"Producer or governing organization required");
+  if(!nonempty(s?.subdomain))add("MISSING_SUBDOMAIN",id,"Mapped domain layer / subdomain required");
+  if(!nonempty(s?.coverage))add("MISSING_COVERAGE",id,"Geographic and temporal coverage required");
+  if(!nonempty(s?.data_nature))add("MISSING_DATA_NATURE",id,"Data nature (observed/telemetry/vector/official-ais/model) required");
+  if(!nonempty(s?.formats))add("MISSING_FORMATS",id,"Available formats or API protocol required");
+  if(!nonempty(s?.license))add("MISSING_LICENSE",id,"License or access terms required");
+  if(!VALID_VERIFICATION.has(s?.verification_status))add("MISSING_VERIFICATION_STATUS",id,"Explicit verification status required");
+  else verificationCounts[s.verification_status]++;
+  if(!nonempty(s?.caveats))add("MISSING_CAVEATS",id,"Critical limitations or domain caveats required per source");
+  if(s?.tier==="FREE_OPEN"&&typeof s?.license==="string"&&/\b(?:commercial\s+only|paid|subscription\s+required|enterprise)\b/i.test(s.license))
+   add("TIER_LICENSE_MISMATCH",id,"Source labeled FREE_OPEN contradicts restrictive/paid license text");
+ }
+
+ if(tierCounts.FREE_OPEN>0&&tierCounts.FREEMIUM_CONDITIONAL===0&&tierCounts.PAID_RESTRICTED===0&&spec.free_only_scope!==true)
+  add("MISSING_TIER_COMPARISON","report","Include FREEMIUM_CONDITIONAL / PAID_RESTRICTED benchmarks or explicitly declare free_only_scope");
+
+ const rhetoricAlerts=[
+  ...detectRhetoricAndSyntaxAlerts(spec.methodology_text??""),
+  ...detectRhetoricAndSyntaxAlerts(spec.limitations_text??""),
+  ...detectRhetoricAndSyntaxAlerts(spec.summary_text??"")
+ ];
+
+ return {
+  status:issues.length?"BLOCKED_RIGOR_AUDIT":"PASS_RIGOR_AUDIT",
+  topic:spec.topic,
+  source_count:spec.sources.length,
+  subdomains_count:Array.isArray(spec.subdomains_covered)?spec.subdomains_covered.length:0,
+  tier_counts:tierCounts,
+  verification_counts:verificationCounts,
+  issues,
+  rhetoric_alerts:rhetoricAlerts,
+  limitations:"Structural and epistemic rigor check of declared source report metadata; does not confirm live HTTP reachability or legal licensing accuracy."
+ };
+}
+
+const GENRE_REQUIREMENTS={
+ "source-report":["methodology","sources","limitations"],
+ "research-paper":["abstract","introduction","methodology","results","discussion","limitations","references"],
+ "thesis-chapter":["introduction","analysis","conclusion"],
+ "research-proposal":["problem","objectives","methodology","feasibility","references"],
+ "literature-review":["search_strategy","synthesis","gaps","references"],
+ "scientific-review":["summary","major_issues","minor_issues","recommendation"]
+};
+
+export function auditAcademicText(doc){
+ if(!doc||!Object.hasOwn(GENRE_REQUIREMENTS,doc.genre)||!nonempty(doc.title)||!Array.isArray(doc.sections))
+  throw Error("Valid academic genre, title and sections array required");
+ const issues=[],rhetoricAlerts=[];
+ const add=(code,target,detail)=>issues.push({code,target,detail,severity:"MAJOR"});
+
+ const sectionRoles=new Set();
+ let totalWords=0;
+ for(const s of doc.sections){
+  if(!s||!nonempty(s.heading)||!nonempty(s.body)){
+   add("EMPTY_SECTION",s?.id||"section","Every academic section requires non-empty heading and body");
+   continue;
+  }
+  if(nonempty(s.role))sectionRoles.add(s.role);
+  totalWords+=s.body.trim().split(/\s+/).filter(Boolean).length;
+  const fluff=detectConversationalFluff(s.body);
+  if(fluff.length)add("REGISTER_FLUFF",s.id||s.heading,"Conversational or AI-cliché phrasing incompatible with academic prose: "+fluff.join(", "));
+  for(const alert of detectRhetoricAndSyntaxAlerts(s.body)){
+   rhetoricAlerts.push({section:s.id||s.heading,...alert});
+  }
+ }
+
+ const refEntries=Array.isArray(doc.references)?doc.references.filter(nonempty):[];
+ const refKey=s=>{const m=s.trim().match(/^(\[[^\]]+\])/);return m?m[1]:s.trim()};
+ const refKeys=new Set(refEntries.map(refKey));
+ const cited=Array.isArray(doc.citations_in_text)?doc.citations_in_text.filter(nonempty).map(refKey):[];
+ const citedSet=new Set(cited);
+
+ for(const reqRole of GENRE_REQUIREMENTS[doc.genre]){
+  if(reqRole==="references"&&refEntries.length>0)continue;
+  if(!sectionRoles.has(reqRole))
+   add("MISSING_GENRE_SECTION",reqRole,"Required structural section role missing for genre "+doc.genre);
+ }
+
+ if(doc.genre==="research-proposal"&&sectionRoles.has("observed_results"))
+  add("PROPOSAL_PREMATURE_RESULTS","observed_results","Research proposal must not report unexecuted results as observed");
+
+ for(const c of citedSet){
+  if(!refKeys.has(c))add("DANGLING_CITATION",c,"In-text citation missing from verified reference list");
+ }
+ for(const k of refKeys){
+  if(!citedSet.has(k))add("UNCITED_REFERENCE",k,"Reference entry never cited in manuscript body");
+ }
+
+ return {
+  status:issues.length?"NEEDS_REVISION":"PASS_STRUCTURAL_RIGOR",
+  genre:doc.genre,
+  checked_sections:doc.sections.length,
+  word_count:totalWords,
+  issues,
+  rhetoric_alerts:rhetoricAlerts,
+  limitations:"Structural academic genre, syntax/rhetoric screening, and citation reconciliation audit only; independent human linguistic and peer review remain separate."
+ };
+}
+
+const GENRE_PAGE_WEIGHTS={
+ "source-report":[["summary",0.12],["methodology",0.15],["sources",0.45],["limitations",0.18],["references",0.10]],
+ "research-paper":[["abstract",0.07],["introduction",0.15],["methodology",0.20],["results",0.25],["discussion",0.18],["limitations",0.07],["references",0.08]],
+ "thesis-chapter":[["introduction",0.15],["analysis",0.60],["conclusion",0.15],["references",0.10]],
+ "research-proposal":[["problem",0.18],["objectives",0.15],["methodology",0.35],["feasibility",0.20],["references",0.12]],
+ "literature-review":[["search_strategy",0.15],["synthesis",0.50],["gaps",0.20],["references",0.15]],
+ "scientific-review":[["summary",0.15],["major_issues",0.45],["minor_issues",0.25],["recommendation",0.15]]
+};
+
+export function planPageBudget(spec){
+ if(!spec||!Object.hasOwn(GENRE_PAGE_WEIGHTS,spec.genre))
+  throw Error("Valid academic genre required for page budget");
+ const maxPages=spec.max_pages;
+ if(typeof maxPages!=="number"||!Number.isFinite(maxPages)||maxPages<1||maxPages>500)
+  throw Error("max_pages between 1 and 500 required");
+ const lang=spec.language==="en"?"en":"ar";
+ const wordsPerPage=Number.isFinite(spec.words_per_page)&&spec.words_per_page>=150&&spec.words_per_page<=800
+  ?spec.words_per_page:(lang==="ar"?320:450);
+ const visualCount=Number.isInteger(spec.visual_count)&&spec.visual_count>=0?spec.visual_count:0;
+ const visualPages=Number.isFinite(spec.visual_pages_estimate)&&spec.visual_pages_estimate>=0
+  ?spec.visual_pages_estimate:(visualCount*0.45);
+ const prosePages=Math.max(0,maxPages-visualPages);
+ const warnings=[];
+ if(prosePages<Math.max(0.5,maxPages*0.35))
+  warnings.push("RISK_OVERFLOW_VISUALS: Requested visuals occupy too much of max_pages; condense tables or move extras to appendices without truncating limitations/references");
+ if(maxPages<3&&["research-paper","literature-review"].includes(spec.genre))
+  warnings.push("TIGHT_BUDGET: Tight page budget for "+spec.genre+"; preserve concise evidence and full citation ledger without padding or silent omissions");
+
+ const totalTargetWords=Math.round(prosePages*wordsPerPage);
+ const allocations=GENRE_PAGE_WEIGHTS[spec.genre].map(([role,weight])=>({
+  role,
+  share_percent:Math.round(weight*100),
+  target_pages:Number((prosePages*weight).toFixed(2)),
+  target_words:Math.max(40,Math.round(totalTargetWords*weight))
+ }));
+
+ return {
+  status:warnings.length?"BUDGET_WITH_WARNINGS":"BUDGET_ALLOCATED",
+  genre:spec.genre,
+  language:lang,
+  max_pages:maxPages,
+  words_per_page_assumption:wordsPerPage,
+  visual_count:visualCount,
+  estimated_visual_pages:Number(visualPages.toFixed(2)),
+  estimated_prose_pages:Number(prosePages.toFixed(2)),
+  estimated_total_words:totalTargetWords,
+  allocations,
+  warnings,
+  actual_rendered_pages_verified:false,
+  rules:["Never pad sparse evidence to hit a page target","Never silently drop limitations or citations to fit a page cap","Measure actual rendered pages in Word/LibreOffice after assembly"]
+ };
+}
+
+const LEARNABLE_ACCESS=new Set(["FULL_TEXT","USER_PROVIDED","ABSTRACT_AVAILABLE","ABSTRACT_ONLY","METADATA_ONLY"]);
+
+export function buildSourceLearningMatrix(sources){
+ if(!Array.isArray(sources)||!sources.length||sources.length>200)
+  throw Error("Non-empty bounded sources array required");
+ const warnings=[];
+ const glossary=[],methodsObserved=[],rhetoricalPatterns=[],conflicts=[],excludedIds=[];
+ let fullTextCount=0,abstractCount=0,metadataOnlyCount=0;
+ const seenTerms=new Set();
+
+ for(const s of sources){
+  const sid=s?.source_id||s?.doi||s?.title;
+  if(!nonempty(sid))throw Error("Each source requires source_id or title");
+  const access=s.access_level;
+  if(access==="UNAVAILABLE"||!LEARNABLE_ACCESS.has(access)){
+   excludedIds.push(sid);
+   continue;
+  }
+  if(access==="FULL_TEXT"||access==="USER_PROVIDED")fullTextCount++;
+  else if(access==="ABSTRACT_AVAILABLE"||access==="ABSTRACT_ONLY")abstractCount++;
+  else if(access==="METADATA_ONLY"){
+   metadataOnlyCount++;
+   warnings.push("METADATA_ONLY source "+sid+" may contribute bibliographic existence/title terms only, never unseen full-text findings");
+  }
+
+  for(const t of (Array.isArray(s.key_terms)?s.key_terms:[])){
+   if(t&&nonempty(t.term)){
+    const key=t.term.trim().toLowerCase();
+    if(!seenTerms.has(key)){
+     seenTerms.add(key);
+     glossary.push({term:t.term.trim(),equivalent:nonempty(t.equivalent)?t.equivalent.trim():null,source_id:sid,access_level:access});
+    }
+   }
+  }
+  if(access!=="METADATA_ONLY"){
+   for(const m of (Array.isArray(s.methods_observed)?s.methods_observed:[])){
+    if(nonempty(m))methodsObserved.push({method:m.trim(),source_id:sid,access_level:access});
+   }
+   for(const r of (Array.isArray(s.rhetorical_moves)?s.rhetorical_moves:[])){
+    if(nonempty(r))rhetoricalPatterns.push({pattern:r.trim(),source_id:sid});
+   }
+   for(const c of (Array.isArray(s.conflicts)?s.conflicts:[])){
+    if(nonempty(c))conflicts.push({note:c.trim(),source_id:sid});
+   }
+  }
+ }
+
+ return {
+  status:fullTextCount+abstractCount>0?"SOURCE_LEARNING_READY":"METADATA_LIMITED_ONLY",
+  inspected_counts:{full_text_or_user:fullTextCount,abstract_level:abstractCount,metadata_only:metadataOnlyCount,excluded_unavailable:excludedIds.length},
+  glossary,
+  methods_observed:methodsObserved,
+  rhetorical_patterns:rhetoricalPatterns,
+  conflicts,
+  excluded_ids:excludedIds,
+  warnings,
+  limitations:"Extracts abstract terminology, methods, and scholarly framing patterns without copying text; metadata-only items never support detailed empirical claims."
+ };
+}

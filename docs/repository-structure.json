@@ -558,5 +558,25 @@
   {
     "path": "dist",
     "kind": "directory"
+  },
+  {
+    "path": ".gitattributes",
+    "kind": "file"
+  },
+  {
+    "path": ".nojekyll",
+    "kind": "file"
+  },
+  {
+    "path": "index.html",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit",
+    "kind": "directory"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/README.md",
+    "kind": "file"
   }
 ]

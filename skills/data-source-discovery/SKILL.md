@@ -1,6 +1,6 @@
 ---
 name: data-source-discovery
-description: "Find original producers and metadata, coverage, access, license and resolution; no download without policy permission."
+description: "Find original producers and metadata, coverage, access, license and resolution; build structured source/portal/website evaluation reports; no download without policy permission. اكتشاف مصادر البيانات الجغرافية والمواقع والبوابات وتوثيقها وتقييمها."
 metadata:
   version: "0.2.0-dev"
 ---
@@ -32,3 +32,10 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 Use [geographic discovery workflow](../../docs/GEOGRAPHIC_DATA_DISCOVERY.md), owner's current catalog and GIS skills, bilingual candidate directory, and approved STAC metadata search. Distinguish catalog, original producer, dataset and asset; retain unknown rights/coverage/sample status; never fetch assets automatically. Use source-specific provenance template and compare scientific suitability.
 
 See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISCOVERY.md). Distinguish declared record/report counts or service metadata from actual verified research and data access.
+
+## Source & Portal Report Format (Deep Search + 3-Tier Access)
+Consult `knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md`. When the researcher asks for a report on data websites, portals, or sources for a specialized topic (e.g., aviation, climate, hydrology, transport):
+1. **Decompose the domain** into distinct geospatial/operational layers before searching (entities/nodes, networks/routes, zones/boundaries, live/historical telemetry, official statistics, basemaps).
+2. **Classify every source into 3 access tiers**: `FREE_OPEN` (completely free & open license), `FREEMIUM_CONDITIONAL` (free quota, registration, or non-commercial/academic conditional access), or `PAID_RESTRICTED` (enterprise/authority subscription; never present as free).
+3. **Separate roles**: **Original Producer** vs. **Metadata Catalog/Aggregator** vs. **Community/Research Repository**.
+4. Provide structured evaluation tables (Official URL, Producer, Layer, Coverage & Update Cycle, Data Nature, Formats & API, License, Verification Status `VERIFIED_LIVE` / `DOCUMENTATION_REVIEWED` / `CATALOG_RECORD` / `UNVERIFIED_IN_SESSION`) plus formal critical caveats and a transparent search ledger. Optional validator: `node scripts/sirag.mjs auditSourceReport <report.json>`.

@@ -1,6 +1,6 @@
 ---
 name: scientific-report-production
-description: "Produce complete scientific/technical reports, research proposals and standalone chapters with coherent evidence and professional layout."
+description: "Produce complete scientific/technical reports, source evaluation reports, research proposals and standalone chapters with coherent evidence and professional layout. إعداد التقارير العلمية وتقارير المصادر والمقترحات البحثية المتكاملة."
 metadata:
   version: "0.3.0-dev"
 ---
@@ -22,3 +22,6 @@ For a new authorized document, assemble supplied evidence-grounded section conte
 
 ## Integrated scientific production gate
 Use approved outline and objective–data–method–output–validation matrix. Assess visuals proactively; inspect authorized supplied data, accept exact user map requests or delegation, and produce feasible approved elements. Every delivered visual needs matching title/caption, actual narrative and cross-reference; report blockers for omitted requested elements. Source verification, document profiles, final rendered pagination and actual delivery counts follow [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
+
+## Academic Rigor & Genre Enforcement
+Apply [academic formats and scientific rigor guide](../../knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md) for all academic genres (`source-report`, `research-paper`, `thesis-chapter`, `research-proposal`, `literature-review`, `scientific-review`). Enforce formal Standard Arabic or Academic English without chatty openers or AI clichés, distinguish verified facts from documentation claims and unverified links, and validate structure optionally via `node scripts/sirag.mjs auditAcademicText <doc.json>`.

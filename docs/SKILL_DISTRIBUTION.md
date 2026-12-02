@@ -8,3 +8,6 @@ Development workflow verifies extracted framework/standalone structure in tempor
 
 ## Interactive visualization expansion
 Canonical root and standalone source instructions include the interactive visual gate. Rebuild and verify all existing archives with the manifest before redistributing; previously committed ZIP files are not updated by a text-source commit. Host UI behavior remains NOT_RUN unless actually tested.
+
+## Phase 1 trigger & packaging sync
+Updated canonical `standalone/SKILL.md` and `SKILL.md` with bilingual frontmatter triggers, quick intent-to-action routing, and the Source & Portal Report Protocol; added `.gitattributes` and LF byte normalization in `scripts/build_skill_bundle.py` and `scripts/check_skill_archives.py` so Windows and Linux generate reproducible archive bytes; added `scripts/install_local_skill.py` and staged `.agents/skills/sirag`; added GitHub Pages portal `index.html` + `.nojekyll`; rebuilt all seven tracked platform ZIPs in `plugins/packages/`. Host UI invocation outside the repo still requires user verification in each target client.

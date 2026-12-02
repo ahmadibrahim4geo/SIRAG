@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIRAG | سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</title>
+  <meta name="description" content="SIRAG — Scientific Intelligence for Research and Analysis in Geography. Interactive research workbench, source discovery catalog, 60 specialist skills, and 101 geospatial method cards.">
+  <link rel="icon" href="SIRAG_Brand_Kit/02_Icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="SIRAG_Brand_Kit/02_Icons/favicon-32.png">
+  <style>
+    :root {
+      --green-deep: #0B4D2C;
+      --green-banner: #062F28;
+      --dark-support: #1E2A24;
+      --gold: #C08A14;
+      --gold-light: #E7B94B;
+      --cream: #F8F5E9;
+      --cream-card: #FFFDF7;
+      --border: #D9D1BA;
+      --text-main: #18231D;
+      --text-muted: #4C5B53;
+      --shadow: 0 10px 28px rgba(6, 47, 40, 0.09);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+    html[dir="ltr"] body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+    a { color: var(--green-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .topbar {
+      background: var(--green-banner);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .brand-mini img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .nav-links a { color: #F5EED8; font-weight: 600; }
+    .nav-links a:hover { color: var(--gold-light); text-decoration: none; }
+    .lang-btn {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 0.32rem 0.9rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .lang-btn:hover { background: var(--gold-light); color: var(--green-banner); }
+
+    .hero {
+      background: linear-gradient(180deg, var(--green-banner) 0%, var(--green-deep) 100%);
+      color: #fff;
+      padding: 1.5rem 1.25rem 2.25rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .banner-frame {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(231, 185, 75, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      background: #042821;
+    }
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      aspect-ratio: 2172 / 724;
+      object-fit: contain;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 0.9rem 0.6rem 1.65rem; }
+      .banner-frame { border-radius: 6px; }
+    }
+    .hero-meta {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-title h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+      color: #fff;
+    }
+    .hero-title p {
+      margin: 0.35rem 0 0;
+      color: #E7DFC8;
+      max-width: 780px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(231, 185, 75, 0.45);
+      color: var(--gold-light);
+    }
+    .badge.warn {
+      background: rgba(192, 138, 20, 0.22);
+      color: #FFE4A3;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 3.5rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1.8rem;
+    }
+    .stat-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green-deep);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--green-deep);
+      line-height: 1.2;
+    }
+    .stat-card span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--cream-card);
+      color: var(--dark-support);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--green-deep); color: var(--green-deep); }
+    .tab-btn.active {
+      background: var(--green-deep);
+      color: #fff;
+      border-color: var(--green-deep);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--green-deep);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0.75rem 0 0.3rem;
+      color: var(--dark-support);
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid rgba(11, 77, 44, 0.25);
+      border-color: var(--green-deep);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.58rem 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--green-banner); text-decoration: none; }
+    .btn.gold { background: var(--gold); color: #111; }
+    .btn.gold:hover { background: var(--gold-light); }
+    .btn.outline {
+      background: transparent;
+      color: var(--green-deep);
+      border: 1px solid var(--green-deep);
+    }
+    .prompt-box {
+      background: #14221B;
+      color: #F4EFE0;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      border-inline-start: 4px solid var(--gold);
+      margin: 0.65rem 0 0.9rem;
+    }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.5rem 0; }
+    .pill {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: #EAE4D2;
+      color: var(--dark-support);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill.status-tested { background: #D9EFE2; color: #0B4D2C; }
+    .pill.status-partial { background: #F5E9C8; color: #7C5604; }
+    .pill.status-unverified { background: #ECEBE6; color: #4A524D; }
+
+    .catalog-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .catalog-controls input { flex: 2 1 250px; margin: 0; }
+    .catalog-controls select { flex: 1 1 180px; margin: 0; }
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.9rem;
+    }
+    .item-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .item-card h3 { margin: 0; font-size: 1rem; color: var(--green-deep); }
+    .item-card p { margin: 0; font-size: 0.87rem; color: var(--text-muted); }
+    .notice {
+      background: #FFF7DF;
+      border: 1px solid #E5C878;
+      border-inline-start: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.72rem;
+      text-align: start;
+      vertical-align: top;
+    }
+    th { background: #EFEAD8; color: var(--dark-support); font-weight: 700; }
+    footer {
+      background: var(--green-banner);
+      color: #DDD5BF;
+      padding: 1.5rem 1.25rem;
+      border-top: 3px solid var(--gold);
+      font-size: 0.88rem;
+    }
+    footer .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    footer a { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-mini" href="#top">
+      <img src="SIRAG_Brand_Kit/02_Icons/sirag-emblem-gold.svg" alt="SIRAG Emblem">
+      <span data-i18n="brandMini">سِرَاج | SIRAG</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#workbench" onclick="switchTab('workbench')" data-i18n="navWorkbench">موجه الطلبات</a>
+      <a href="#sources" onclick="switchTab('sources')" data-i18n="navSources">مصادر البيانات</a>
+      <a href="#methods" onclick="switchTab('methods')" data-i18n="navMethods">المناهج والمهارات</a>
+      <a href="#install" onclick="switchTab('install')" data-i18n="navInstall">التثبيت والحزم</a>
+      <a href="https://github.com/ahmadibrahim4geo/SIRAG" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">English</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="banner-frame">
+      <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png" width="2172" height="724" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='SIRAG_Brand_Kit/03_Banners/sirag-banner-vector.svg';" alt="SIRAG — Scientific Intelligence for Research and Analysis in Geography">
+    </div>
+    <div class="hero-meta">
+      <div class="hero-title">
+        <h1 data-i18n="heroTitle">سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</h1>
+        <p data-i18n="heroSub">منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.</p>
+        <div class="badge-row">
+          <span class="badge">v0.2.0-dev</span>
+          <span class="badge" data-i18n="badgeSkills">60 مهارة متخصصة</span>
+          <span class="badge" data-i18n="badgeMethods">101 بطاقة منهجية</span>
+          <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a class="btn gold" href="plugins/packages/sirag-antigravity-dev.zip" download data-i18n="dlAntigravity">حزمة Antigravity</a>
+        <a class="btn outline" style="color:#fff; border-color:#E7B94B;" href="standalone/SKILL.md" data-i18n="viewSkill">عرض SKILL.md المستقل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="stats-grid" aria-label="Verified repository metrics">
+    <div class="stat-card">
+      <strong>60</strong>
+      <span data-i18n="statSkills">مهارة متخصصة ووضع تشغيل</span>
+    </div>
+    <div class="stat-card">
+      <strong>101</strong>
+      <span data-i18n="statMethods">بطاقة منهجية جغرافية وإحصائية</span>
+    </div>
+    <div class="stat-card">
+      <strong>214 + 118</strong>
+      <span data-i18n="statTests">اختبار Node + Python (محلي/CI)</span>
+    </div>
+    <div class="stat-card">
+      <strong>47 + 185</strong>
+      <span data-i18n="statCatalogs">مصدر بيانات مرشح + سجل تكامل</span>
+    </div>
+    <div class="stat-card">
+      <strong>777</strong>
+      <span data-i18n="statReqs">متطلب متتبع في الخطة (+ 6 ملاحق)</span>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="workbench" onclick="switchTab('workbench')" data-i18n="tabWorkbench">1. مولّد طلبات سِرَاج وموجه الأوضاع</button>
+    <button class="tab-btn" data-tab="sources" onclick="switchTab('sources')" data-i18n="tabSources">2. مستكشف مصادر البيانات الجغرافية</button>
+    <button class="tab-btn" data-tab="methods" onclick="switchTab('methods')" data-i18n="tabMethods">3. المناهج العلمية (101) والمهارات (60)</button>
+    <button class="tab-btn" data-tab="install" onclick="switchTab('install')" data-i18n="tabInstall">4. التثبيت والأدوات والشفافية</button>
+  </div>
+
+  <!-- TAB 1: WORKBENCH -->
+  <section class="tab-panel active" id="panel-workbench">
+    <div class="notice" data-i18n="workbenchNotice">
+      <strong>لماذا هذه الأداة؟</strong> صِغ طلبك هنا ليُفعِّل وكيل الذكاء الاصطناعي (Antigravity / Claude / Codex / Cursor) وضع سِرَاج المناسب فورًا مع بطاقات التحقق وحدود النطاق وسياسة البيانات، بدل الحصول على إجابة إنشائية عامة.
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h2 data-i18n="wbConfigTitle">إعداد الطلب البحثي</h2>
+        <label for="wbIntent" data-i18n="lblIntent">نوع المهمة المطلوبة</label>
+        <select id="wbIntent" onchange="buildPrompt()">
+          <option value="source-report" data-ar="تقرير علمي عن مصادر ومواقع البيانات لموضوع محدد" data-en="Scientific report on data sources & portals for a topic">تقرير علمي عن مصادر ومواقع البيانات لموضوع محدد</option>
+          <option value="lit-review" data-ar="دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية" data-en="Literature review, synthesis & research gap analysis">دراسات سابقة ومقارنة أدبيات واكتشاف فجوة بحثية</option>
+          <option value="planning" data-ar="تخطيط بحث / مقترح رسالة / مصفوفة أسئلة ومنهج" data-en="Research planning / proposal / Question-Data-Method matrix">تخطيط بحث / مقترح رسالة / مصفوفة أسئلة ومنهج</option>
+          <option value="local-gis" data-ar="فحص بيانات محلية وتنفيذ تحليل مكاني (GIS)" data-en="Local data inspection & spatial analysis (GIS)">فحص بيانات محلية وتنفيذ تحليل مكاني (GIS)</option>
+          <option value="cartography" data-ar="تصميم وإخراج أو نقد خريطة علمية" data-en="Scientific cartography, map production or map critique">تصميم وإخراج أو نقد خريطة علمية</option>
+          <option value="proofread" data-ar="تدقيق إملائي / لغوي / مراجعة علمية مقيدة النطاق" data-en="Scoped proofreading or report-only scientific review">تدقيق إملائي / لغوي / مراجعة علمية مقيدة النطاق</option>
+          <option value="docx-prod" data-ar="إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)" data-en="Academic document formatting, indexing or numbering repair (DOCX)">إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)</option>
+        </select>
+
+        <label for="wbTopic" data-i18n="lblTopic">الموضوع / المنطقة الجغرافية / الفترة الزمنية</label>
+        <input type="text" id="wbTopic" value="مصادر البيانات الجغرافية لقطاع الطيران (المطارات، الممرات والمسارات الجوية، المجالات الجوية FIR، والتتبع ADS-B)" oninput="buildPrompt()">
+
+        <label for="wbGenre" data-i18n="lblGenre">الشكل الأكاديمي المطلوب (Academic Genre)</label>
+        <select id="wbGenre" onchange="buildPrompt()">
+          <option value="source-report" data-ar="تقرير مصادر وبيانات علمي (تصنيف مجاني/جزئي/مدفوع)" data-en="Scientific Source & Portal Report (3-Tier Access)">تقرير مصادر وبيانات علمي (تصنيف مجاني/جزئي/مدفوع)</option>
+          <option value="research-paper" data-ar="ورقة بحثية علمية محكمة (IMRaD)" data-en="Peer-Reviewed Research Paper Format (IMRaD)">ورقة بحثية علمية محكمة (IMRaD)</option>
+          <option value="literature-review" data-ar="مراجعة نقدية للدراسات السابقة وفجوات البحث" data-en="Critical Literature Synthesis & Gap Review">مراجعة نقدية للدراسات السابقة وفجوات البحث</option>
+          <option value="research-proposal" data-ar="خطة ومقترح بحث أكاديمي" data-en="Academic Research Proposal">خطة ومقترح بحث أكاديمي</option>
+          <option value="thesis-chapter" data-ar="فصل رسالة ماجستير أو دكتوراه" data-en="Master's / Doctoral Thesis Chapter">فصل رسالة ماجستير أو دكتوراه</option>
+          <option value="scientific-review" data-ar="تقرير تحكيم ومراجعة علمية" data-en="Scientific Audit / Peer-Review Report">تقرير تحكيم ومراجعة علمية</option>
+        </select>
+
+        <label for="wbPolicy" data-i18n="lblPolicy">سياسة البيانات والشبكة</label>
+        <select id="wbPolicy" onchange="buildPrompt()">
+          <option value="SUGGEST_MISSING">SUGGEST_MISSING — اقتراح المصادر وتقييمها دون تنزيل تلقائي</option>
+          <option value="LOCAL_ONLY">LOCAL_ONLY — الاكتفاء بالملفات المحلية المصرح بها فقط</option>
+          <option value="ALLOW_VERIFIED_EXTERNAL">ALLOW_VERIFIED_EXTERNAL — بحث موثق بمصادر مفتوحة ومصرح بها</option>
+          <option value="REPORT_ONLY">REPORT_ONLY — تقرير ملاحظات فقط دون تعديل الأصل</option>
+        </select>
+
+        <label for="wbLang" data-i18n="lblLang">لغة المخرجات ونمط التوثيق</label>
+        <div style="display:flex; gap:0.6rem;">
+          <select id="wbLang" onchange="buildPrompt()">
+            <option value="ar">العربية الأكاديمية (RTL)</option>
+            <option value="en">Academic English (LTR)</option>
+            <option value="bilingual">ثنائي اللغة (عربي + مصطلحات إنجليزية)</option>
+          </select>
+          <select id="wbCite" onchange="buildPrompt()">
+            <option value="APA 7">APA 7</option>
+            <option value="Chicago">Chicago</option>
+            <option value="IEEE">IEEE</option>
+            <option value="Vancouver">Vancouver</option>
+            <option value="Institutional">دليل الجامعة / المجلة</option>
+          </select>
+        </div>
+
+        <label for="wbPath" data-i18n="lblPath">مسار الملفات المحلية (اختياري)</label>
+        <input type="text" id="wbPath" placeholder="مثال: D:\Research\Data أو اتركه فارغًا" oninput="buildPrompt()">
+
+        <label for="wbMaxPages" data-i18n="lblMaxPages">الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)</label>
+        <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا)" oninput="buildPrompt()">
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="wbOutTitle">التوجيه والـPrompt الجاهز للاستخدام</h2>
+        <div class="pill-list" id="wbModes"></div>
+        <div class="prompt-box" id="wbPromptOutput"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+          <button class="btn" onclick="copyPrompt()" data-i18n="btnCopy">نسخ الطلب الجاهز</button>
+          <span id="copyStatus" style="font-size:0.86rem; font-weight:700; color:var(--green-deep);"></span>
+        </div>
+        <label style="margin-top:1rem;" data-i18n="lblCli">الأوامر المساعدة المحلية ذات الصلة (اختياري عبر CLI)</label>
+        <div class="prompt-box" style="background:#1F2924; font-size:0.82rem;" id="wbCliOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DATA SOURCES -->
+  <section class="tab-panel" id="panel-sources">
+    <div class="card">
+      <h2 data-i18n="srcTitle">مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)</h2>
+      <p style="margin-top:0; color:var(--text-muted);" data-i18n="srcNote">
+        يُميز سِرَاج بين <strong>فهرس الاكتشاف (Index/Catalog)</strong> و<strong>المنتج الأصلي للبيانات (Producer/Portal)</strong>. جميع الإدخالات هنا مرشحة وموثقة مبدئيًا، ويبقى الوصول الحي والترخيص وتغطية العينة بحاجة لتحقق فعلي عند الاستخدام.
+      </p>
+      <div class="catalog-controls">
+        <input type="text" id="srcSearch" placeholder="ابحث بالعربية أو الإنجليزية (مثال: طيران، مطارات، مناخ، مصر، sentinel، سكان)..." oninput="renderSources()">
+        <select id="srcTheme" onchange="renderSources()">
+          <option value="ALL">كل التصنيفات / All Themes</option>
+        </select>
+        <select id="srcTier" onchange="renderSources()">
+          <option value="ALL">كل مستويات الإتاحة / All Access Tiers</option>
+          <option value="FREE_OPEN">مجاني بالكامل — FREE_OPEN</option>
+          <option value="FREEMIUM_CONDITIONAL">مجاني جزئي/مشروط — FREEMIUM_CONDITIONAL</option>
+          <option value="PAID_RESTRICTED">مدفوع/مقيد — PAID_RESTRICTED</option>
+        </select>
+      </div>
+      <div id="srcCount" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
+      <div class="item-grid" id="srcGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: METHODS & SKILLS -->
+  <section class="tab-panel" id="panel-methods">
+    <div class="card">
+      <h2 data-i18n="mthTitle">موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)</h2>
+      <div class="catalog-controls">
+        <input type="text" id="mthSearch" placeholder="ابحث عن طريقة تحليلية (مثال: Kriging, Moran, AHP, D8, NDVI, TOPSIS)..." oninput="renderMethods()">
+        <select id="mthStatus" onchange="renderMethods()">
+          <option value="ALL">كل حالات المكونات / All Statuses</option>
+          <option value="NATIVE_FIXTURE_TESTED">NATIVE_FIXTURE_TESTED (16)</option>
+          <option value="NUMERIC_TESTED">NUMERIC_TESTED (32)</option>
+          <option value="PARTIAL_COMPOSITION">PARTIAL_COMPOSITION (53)</option>
+        </select>
+      </div>
+      <div id="mthCount" style="font-size:0.88rem; font-weight:700; margin-bottom:0.75rem; color:var(--green-deep);"></div>
+      <div class="item-grid" id="mthGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="sklTitle">المهارات المتخصصة الـ60 (skills/&lt;mode&gt;/SKILL.md)</h2>
+      <div class="pill-list" id="skillsDirectory"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INSTALL & PACKAGES -->
+  <section class="tab-panel" id="panel-install">
+    <div class="two-col">
+      <div class="card">
+        <h2 data-i18n="pkgTitle">الحزم المحمولة للمنصات (plugins/packages/)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thPlatform">المنصة</th>
+              <th data-i18n="thPath">مسار التثبيت المقترح</th>
+              <th data-i18n="thFile">الحزمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Antigravity</td><td><code>.agents/skills/sirag</code> / <code>~/.gemini/config/skills/sirag</code></td><td><a href="plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td></tr>
+            <tr><td>Codex</td><td><code>.agents/skills/sirag</code></td><td><a href="plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td></tr>
+            <tr><td>Claude Code</td><td><code>.claude/skills/sirag</code></td><td><a href="plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td></tr>
+            <tr><td>Cursor</td><td><code>.cursor/skills/sirag</code></td><td><a href="plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td></tr>
+            <tr><td>Claude AI</td><td>Custom Skill ZIP Upload</td><td><a href="plugins/packages/sirag-claude-ai-dev.zip" download>sirag-claude-ai-dev.zip</a></td></tr>
+            <tr><td>ChatGPT</td><td>Portable Skill Upload</td><td><a href="plugins/packages/sirag-chatgpt-dev.zip" download>sirag-chatgpt-dev.zip</a></td></tr>
+            <tr><td>Portable</td><td><code>sirag/</code></td><td><a href="plugins/packages/sirag-portable-dev.zip" download>sirag-portable-dev.zip</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="instTitle">التثبيت المحلي وتشغيل الاختبارات</h2>
+        <p style="margin-top:0; font-size:0.9rem;" data-i18n="instDesc">لتمكين اكتشاف Antigravity أو العملاء الآخرين لمهارة سِرَاج، استخدم المثبت الآمن المرفق:</p>
+        <pre class="prompt-box" style="font-size:0.82rem;"># 1. Install in workspace (.agents/skills/sirag)
+python scripts/install_local_skill.py --target workspace
+
+# 2. Or install globally for Antigravity (~/.gemini/config/skills/sirag)
+python scripts/install_local_skill.py --target antigravity-global
+
+# 3. Verify tests and archives
+node scripts/run_node_tests.mjs
+python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/build_skill_bundle.py --out dist</pre>
+        <div class="notice" style="margin-bottom:0;" data-i18n="honestFooter">
+          <strong>بيان الشفافية العلمية:</strong> جميع المكونات في إصدار <code>0.2.0-dev</code> اجتازت اختبارات البنية والمكونات الاصطناعية، بينما يظل القبول العلمي الكامل على دراسات حقيقية، والتشغيل الفعلي داخل Word/ArcGIS/QGIS، واختيار الترخيص النهائي (<code>LICENSE</code>) قيد الاستكمال.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>سِرَاج | SIRAG</strong> — Scientific Intelligence for Research and Analysis in Geography · <em>Illuminating Geographic Knowledge</em>
+    </div>
+    <div>
+      <a href="README.md">README (EN)</a> · <a href="README.ar.md">README (AR)</a> · <a href="docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md">Master Plan</a> · <a href="reports/08_FINAL_ACCEPTANCE_REPORT.md">Acceptance Report</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let LANG = "ar";
+
+const I18N = {
+  ar: {
+    brandMini: "سِرَاج | SIRAG",
+    navWorkbench: "موجه الطلبات",
+    navSources: "مصادر البيانات",
+    navMethods: "المناهج والمهارات",
+    navInstall: "التثبيت والحزم",
+    heroTitle: "سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي",
+    heroSub: "منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.",
+    badgeSkills: "60 مهارة متخصصة",
+    badgeMethods: "101 بطاقة منهجية",
+    badgePartial: "حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)",
+    dlAntigravity: "حزمة Antigravity",
+    viewSkill: "عرض SKILL.md المستقل",
+    statSkills: "مهارة متخصصة ووضع تشغيل",
+    statMethods: "بطاقة منهجية جغرافية وإحصائية",
+    statTests: "اختبار Node + Python (محلي/CI)",
+    statCatalogs: "مصدر بيانات مرشح + سجل تكامل",
+    statReqs: "متطلب متتبع في الخطة (+ 6 ملاحق)",
+    tabWorkbench: "1. مولّد طلبات سِرَاج وموجه الأوضاع",
+    tabSources: "2. مستكشف مصادر البيانات الجغرافية",
+    tabMethods: "3. المناهج العلمية (101) والمهارات (60)",
+    tabInstall: "4. التثبيت والأدوات والشفافية",
+    workbenchNotice: "<strong>لماذا هذه الأداة؟</strong> صِغ طلبك هنا ليُفعِّل وكيل الذكاء الاصطناعي وضع سِرَاج المناسب فورًا مع بطاقات التحقق وحدود النطاق وسياسة البيانات، بدل الحصول على إجابة إنشائية عامة.",
+    wbConfigTitle: "إعداد الطلب البحثي",
+    lblIntent: "نوع المهمة المطلوبة",
+    lblTopic: "الموضوع / المنطقة الجغرافية / الفترة الزمنية",
+    lblGenre: "الشكل الأكاديمي المطلوب (Academic Genre)",
+    lblPolicy: "سياسة البيانات والشبكة",
+    lblLang: "لغة المخرجات ونمط التوثيق",
+    lblPath: "مسار الملفات المحلية (اختياري)",
+    lblMaxPages: "الحد الأقصى للصفحات (اختياري)",
+    wbOutTitle: "التوجيه والـPrompt الجاهز للاستخدام",
+    btnCopy: "نسخ الطلب الجاهز",
+    lblCli: "الأوامر المساعدة المحلية ذات الصلة (اختياري عبر CLI)",
+    srcTitle: "مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)",
+    srcNote: "يُميز سِرَاج بين فهرس الاكتشاف (Index/Catalog) والمنتج الأصلي للبيانات (Producer/Portal). تبقى الإتاحة الحية والترخيص بحاجة للتحقق الفعلي عند الاستخدام.",
+    mthTitle: "موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)",
+    sklTitle: "المهارات المتخصصة الـ60 (skills/<mode>/SKILL.md)",
+    pkgTitle: "الحزم المحمولة للمنصات (plugins/packages/)",
+    thPlatform: "المنصة",
+    thPath: "مسار التثبيت المقترح",
+    thFile: "الحزمة",
+    instTitle: "التثبيت المحلي وتشغيل الاختبارات",
+    instDesc: "لتمكين اكتشاف Antigravity أو العملاء الآخرين لمهارة سِرَاج، استخدم المثبت الآمن المرفق:",
+    honestFooter: "<strong>بيان الشفافية العلمية:</strong> جميع المكونات في إصدار <code>0.2.0-dev</code> اجتازت اختبارات البنية والمكونات الاصطناعية، بينما يظل القبول العلمي الكامل، والتشغيل الفعلي داخل Word/ArcGIS/QGIS، واعتماد الترخيص النهائي قيد الاستكمال."
+  },
+  en: {
+    brandMini: "SIRAG | سِرَاج",
+    navWorkbench: "Prompt Workbench",
+    navSources: "Data Sources",
+    navMethods: "Methods & Skills",
+    navInstall: "Install & Packages",
+    heroTitle: "SIRAG — Scientific Intelligence for Research and Analysis in Geography",
+    heroSub: "Bilingual geographic scientific research skill and modular framework governing source & data discovery, verification, spatial analysis, cartography, academic writing, and reproducibility.",
+    badgeSkills: "60 Specialist Skills",
+    badgeMethods: "101 Method Cards",
+    badgePartial: "Acceptance Status: PARTIAL (Development Snapshot)",
+    dlAntigravity: "Antigravity Bundle",
+    viewSkill: "View Standalone SKILL.md",
+    statSkills: "Specialist Skills & Modes",
+    statMethods: "Geographic & Statistical Method Cards",
+    statTests: "Node + Python Tests (Local / CI)",
+    statCatalogs: "Candidate Data Sources + Integration Records",
+    statReqs: "Tracked Requirements (+ 6 Addenda)",
+    tabWorkbench: "1. SIRAG Prompt & Mode Builder",
+    tabSources: "2. Geodata Discovery Explorer",
+    tabMethods: "3. 101 Method Cards & 60 Skills",
+    tabInstall: "4. Install, Packages & Governance",
+    workbenchNotice: "<strong>Why use this workbench?</strong> Build an explicit, SIRAG-routed prompt so your AI host activates the exact specialist modes, source verification cards, and scope/data policies instead of generic chat prose.",
+    wbConfigTitle: "Research Task Configuration",
+    lblIntent: "Task Goal",
+    lblTopic: "Topic / Study Area / Time Period",
+    lblGenre: "Target Academic Genre",
+    lblPolicy: "Data & Network Policy",
+    lblLang: "Output Language & Citation Style",
+    lblPath: "Authorized Local Data Path (Optional)",
+    lblMaxPages: "Maximum Page Cap (Optional)",
+    wbOutTitle: "Resolved Route & Copy-Ready Prompt",
+    btnCopy: "Copy Prompt",
+    lblCli: "Related Local CLI Helpers (Optional)",
+    srcTitle: "Candidate Geographic Data Sources Explorer",
+    srcNote: "SIRAG separates Discovery Indexes/Catalogs from Original Data Producers. Live access, licensing, and sample quality remain UNVERIFIED until checked directly.",
+    mthTitle: "Methodology Encyclopedia (101 Methods across 20 Families)",
+    sklTitle: "60 Specialist Workflows (skills/<mode>/SKILL.md)",
+    pkgTitle: "Portable Platform Archives (plugins/packages/)",
+    thPlatform: "Platform",
+    thPath: "Suggested Staging Path",
+    thFile: "Archive",
+    instTitle: "Local Install & Verification Commands",
+    instDesc: "Stage or install SIRAG safely into Antigravity or another Agent Skills host using the bundled installer:",
+    honestFooter: "<strong>Scientific Transparency:</strong> Release <code>0.2.0-dev</code> passes structural and synthetic fixture checks; live external provider verification, native Word/ArcGIS/QGIS acceptance, full regional E2E studies, and final project <code>LICENSE</code> remain open."
+  }
+};
+
+const ROUTE_PRESETS = {
+  "source-report": {
+    modes: ["data-source-discovery", "source-verification", "scientific-report-production"],
+    cli: "node scripts/sirag.mjs geoCatalog query.json\nnode scripts/sirag.mjs stacPlan query.json\nnode scripts/sirag.mjs providerCatalogPlan query.json",
+    arTask: "أعدّ تقريرًا علميًا منظمًا عن مصادر البيانات والمواقع الخاصة بـ",
+    enTask: "Prepare a structured SIRAG scientific report evaluating data portals and websites for",
+    arExtra: "طبّق بروتوكول تقارير المصادر والمواقع في سِرَاج: ميّز المنتج الأصلي عن الفهارس، وقدّم جدول تقييم لكل موقع (الرابط الأصلي، الجهة، التغطية، الدقة، طبيعة البيانات مرصودة/نموذج/استشعار، الصيغ والوصول، الترخيص، ومستوى التحقق VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED) مع مقارنة الملاءمة والقيود.",
+    enExtra: "Apply SIRAG's Source & Portal Report Protocol: distinguish Original Producers from Discovery Catalogs, include a structured evaluation table per source (Official URL, Producer, Coverage, Resolution, Data Nature, Formats/API, License, Verification Level), compare suitability, and add a Transparency Ledger."
+  },
+  "lit-review": {
+    modes: ["literature-review", "research-gap-detection", "source-verification"],
+    cli: "node scripts/sirag.mjs literatureDiscovery authorized-query.json\nnode scripts/sirag.mjs systematicReviewFlow flow.json",
+    arTask: "نفّذ مراجعة نقدية للدراسات السابقة واكتشاف الفجوات البحثية حول",
+    enTask: "Conduct a critical literature synthesis and research gap analysis on",
+    arExtra: "سجّل استعلامات البحث ثنائية اللغة، ومستوى الاطلاع لكل مرجع (نص كامل/ملخص/بيانات وصفية فقط)، وقارن المناهج والنتائج والقيود دون تلخيص سردي مكرر أو جزم غير مبرر بالأصالة.",
+    enExtra: "Log bilingual search queries, record access level per source (FULL_TEXT/ABSTRACT_ONLY/METADATA_ONLY), synthesize critically across methods/contexts/limitations, and qualify research gaps by search coverage."
+  },
+  "planning": {
+    modes: ["research-planning", "research-feasibility"],
+    cli: "node scripts/sirag.mjs academicEvidence inventory.json",
+    arTask: "صمّم خطة/مقترحًا بحثيًا متكاملًا لموضوع",
+    enTask: "Design a research plan and feasibility assessment for",
+    arExtra: "اربط المشكلة بالأسئلة والأهداف في مصفوفة Question–Data–Method–Output–Validation، وقيّم جاهزية البيانات والبدائل الممكنة دون اختلاق نتائج متوقعة على أنها منجزة.",
+    enExtra: "Build a Question-Data-Method-Output-Validation matrix, assess data feasibility and alternatives, and keep proposed expectations strictly separate from observed results."
+  },
+  "local-gis": {
+    modes: ["local-geospatial-data-discovery", "geospatial-data-inspection", "scientific-data-quality", "spatial-analysis"],
+    cli: "python scripts/local_inventory.py <authorized-dir>\npython scripts/inspect_engines.py\nnode scripts/sirag.mjs methodSearch query.json",
+    arTask: "افحص البيانات المكانية المحلية المصرح بها ونفّذ التحليل الملائم لموضوع",
+    enTask: "Inspect authorized local geospatial datasets and execute an appropriate spatial workflow for",
+    arExtra: "ابدأ بجرد الطبقات الفعلية، وفحص نظام الإحداثيات CRS والوحدات وNoData والهندسة دون افتراض CRS مجهول، ثم قارن البدائل المنهجية قبل اختيار المحرك والتشغيل على نسخ منفصلة.",
+    enExtra: "Inventory actual layers first, verify CRS, units, NoData and geometry validity without guessing unknown CRS, compare method alternatives, and operate strictly on copies."
+  },
+  "cartography": {
+    modes: ["scientific-cartography", "cartographic-color-science", "scientific-map-production", "cartographic-quality-assurance"],
+    cli: "node scripts/sirag.mjs palette colors.json\npython scripts/map_native.py --help",
+    arTask: "صمّم/راجع خريطة علمية احترافية لموضوع",
+    enTask: "Design or review a scientific cartographic layout for",
+    arExtra: "التزم بالتطبيع الصحيح (مثل Choropleth للكثافات والمعدلات لا الأعداد المطلقة)، وتدرج الألوان الملائم لعمى الألوان والطباعة، والترجمة العربية RTL، وتوثيق المصدر والإسقاط والمفتاح.",
+    enExtra: "Enforce normalization (rates for choropleth, proportional symbols for counts), accessible ColorBrewer/Crameri-style palettes, readable RTL/LTR labels, and verifiable legend/CRS/source provenance."
+  },
+  "proofread": {
+    modes: ["arabic-proofreading", "scientific-review", "contradiction-detection"],
+    cli: "python scripts/arabic_proofread.py input.docx --mode report-only\npython scripts/review_modes.py manuscript.docx",
+    arTask: "راجع النص أو المخطوطة التالية ضمن نطاق مقيد للموضوع",
+    enTask: "Perform a strictly scoped proofreading or review-only audit on",
+    arExtra: "التزم بقفل النطاق (لا تعدّل الحقائق أو الأرقام أو الاستشهادات عند طلب التدقيق اللغوي فقط)، واحفظ النسخة الأصلية للقراءة فقط، وقدّم سجل الملاحظات بمواضع محددة.",
+    enExtra: "Enforce strict scope lock (preserve numbers, citations, equations, and facts during language review), keep originals read-only, and provide exact issue locators."
+  },
+  "docx-prod": {
+    modes: ["scientific-document-architecture", "arabic-academic-formatting", "academic-document-indexing", "academic-document-quality-assurance"],
+    cli: "python scripts/academic_docx.py source.docx\npython scripts/academic_document_repair.py source.docx\npython scripts/create_academic_docx.py content.json out.docx",
+    arTask: "هيّئ ونسّق/أصلح ترقيم وفهارس الوثيقة الأكاديمية لموضوع",
+    enTask: "Format, assemble, or repair headings, numbering and indexes for an academic document on",
+    arExtra: "التزم بالملف العربي RTL وحقول TOC/SEQ/PAGE الحقيقية دون اختلاق أرقام صفحات، وافصل الفحص البنيوي عن تحديث الحقول والمعاينة الفعلية داخل Word.",
+    enExtra: "Apply RTL layout, semantic heading levels, live TOC/SEQ/PAGE fields without fabricated page numbers, and separate structural OOXML verification from native Word field refresh."
+  }
+};
+
+const ALL_SKILLS = [
+  "research-planning","research-feasibility","literature-review","systematic-review","research-gap-detection","bibliometrics",
+  "source-verification","claim-evidence-verification","scientific-document-intelligence","scientific-writing","arabic-geographic-academic-writing",
+  "writing-style-learning","arabic-proofreading","english-proofreading","academic-translation","academic-writing-authenticity",
+  "scientific-review","contradiction-detection","thesis-consistency","peer-review","research-defense","reviewer-response",
+  "field-research","statistical-analysis","equation-validation","data-source-discovery","local-geospatial-data-discovery",
+  "geospatial-data-inspection","scientific-data-quality","data-preparation","spatial-methodology-discovery","geographic-analysis",
+  "spatial-analysis","spatial-statistics","network-analysis","terrain-analysis","hydrological-analysis","multicriteria-analysis",
+  "remote-sensing-analysis","geospatial-engine-selection","map-analysis","table-analysis","chart-analysis","scientific-cartography",
+  "cartographic-color-science","cartographic-symbolization","scientific-map-production","geospatial-analysis-review",
+  "cartographic-quality-assurance","scientific-visualization","research-tool-generation","research-reproducibility",
+  "publication-ethics","document-production","scientific-document-architecture","arabic-academic-formatting",
+  "thesis-dissertation-structure","scientific-report-production","academic-document-indexing","academic-document-quality-assurance"
+];
+
+const FALLBACK_SOURCES = [
+  {id:"ourairports",title:"OurAirports Open Data",url:"https://ourairports.com/data/",kind:"producer",theme:"aviation",access_tier:"FREE_OPEN",note:"Global crowdsourced airports, runways & frequencies (CC0/Public Domain); not official AIRAC",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"openflights",title:"OpenFlights Airports & Route Networks",url:"https://openflights.org/data.html",kind:"producer",theme:"aviation",access_tier:"FREE_OPEN",note:"Historical airline routes, airports & airlines (ODbL)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"faa-nasr",title:"FAA National Airspace System Resources (NASR)",url:"https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",kind:"producer",theme:"aviation",access_tier:"FREE_OPEN",note:"Official US 28-day AIRAC airspace, airways, fixes & airports (Public Domain)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"openaip",title:"openAIP Worldwide Aeronautical Data",url:"https://www.openaip.net/",kind:"portal",theme:"aviation",access_tier:"FREEMIUM_CONDITIONAL",note:"Airspaces, navaids & airports in GeoJSON/OpenAIR (CC BY-NC-SA non-commercial)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"opensky-network",title:"The OpenSky Network (ADS-B Telemetry)",url:"https://opensky-network.org/",kind:"portal",theme:"aviation",access_tier:"FREEMIUM_CONDITIONAL",note:"ADS-B/Mode-S trajectories; free for non-commercial academic research",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"eurocontrol-adrr",title:"EUROCONTROL ADRR & EAD",url:"https://www.eurocontrol.int/",kind:"producer",theme:"aviation",access_tier:"FREEMIUM_CONDITIONAL",note:"European research flight trajectories (ADRR conditional) & EAD institutional AIS",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"icao-api",title:"ICAO API Data Service (Doc 7910 / 8585 / 8643)",url:"https://www.icao.int/",kind:"producer",theme:"aviation",access_tier:"PAID_RESTRICTED",note:"Official UN civil aviation codes; small free trial, bulk data & API paid",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"openalex",title:"OpenAlex Open Scholarly Graph",url:"https://api.openalex.org/works",kind:"catalog",theme:"literature",access_tier:"FREE_OPEN",note:"Free open scholarly works, citations & open-access links",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"doaj",title:"DOAJ — Directory of Open Access Journals",url:"https://doaj.org/api/search/articles/",kind:"catalog",theme:"literature",access_tier:"FREE_OPEN",note:"Open-access peer-reviewed journal articles API",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"user-master",title:"GIS Data Repositories Professional 2026",url:"https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026",kind:"index",theme:"all",access_tier:"FREE_OPEN",note:"Owner curated master index (2,659+ rows); verify original producer",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"nasa-power",title:"NASA POWER",url:"https://power.larc.nasa.gov/",kind:"portal",theme:"climate",access_tier:"FREE_OPEN",note:"Solar, meteorology and agroclimatology gridded/point data",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"cdse",title:"Copernicus Data Space STAC",url:"https://documentation.dataspace.copernicus.eu/APIs/STAC.html",kind:"catalog",theme:"remote-sensing",access_tier:"FREEMIUM_CONDITIONAL",note:"Sentinel imagery metadata & authenticated assets",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"earth-search",title:"Element 84 Earth Search",url:"https://element84.com/earth-search/",kind:"catalog",theme:"remote-sensing",access_tier:"FREE_OPEN",note:"AWS Open Data STAC for Sentinel & Landsat",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"capmas",title:"CAPMAS Egypt",url:"https://www.capmas.gov.eg/",kind:"portal",theme:"egypt",access_tier:"FREEMIUM_CONDITIONAL",note:"Official Egyptian statistics & census agency",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"natural-earth",title:"Natural Earth Public Domain Map Data",url:"https://www.naturalearthdata.com/",kind:"producer",theme:"boundaries",access_tier:"FREE_OPEN",note:"Public Domain 1:10m/1:50m/1:110m airports & administrative boundaries",access:"UNVERIFIED",rights:"UNVERIFIED"}
+];
+
+const FALLBACK_METHODS = [
+  {method_id:"idw",family:"interpolation",title:"Inverse Distance Weighting (IDW)",component_status:"NUMERIC_TESTED",algorithm_or_formula:"z_hat(x0) = sum(w_i * z_i) / sum(w_i), w_i = d_i^-p"},
+  {method_id:"ordinary-kriging",family:"interpolation",title:"Ordinary Kriging",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"BLUE estimator using fitted empirical semivariogram & unbiasedness Lagrange multiplier"},
+  {method_id:"moran-i",family:"spatial-statistics",title:"Global Moran's I",component_status:"NUMERIC_TESTED",algorithm_or_formula:"I = (N / S0) * (e' W e) / (e' e) with permutation inference"},
+  {method_id:"getis-ord-gi-star",family:"spatial-statistics",title:"Getis-Ord Gi* Hot Spot Analysis",component_status:"NUMERIC_TESTED",algorithm_or_formula:"Local spatial clustering z-score including self-neighbor x_i"},
+  {method_id:"gwr",family:"spatial-modeling",title:"Geographically Weighted Regression (GWR)",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"Local weighted least squares with spatial kernel bandwidth & blocked CV"},
+  {method_id:"d8-watershed",family:"hydrology",title:"D8 Flow Direction & Catchment Delineation",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"Pit-filled steepest-descent 8-neighbor routing & outlet catchment mask"},
+  {method_id:"horn-slope",family:"terrain",title:"Horn (1981) Terrain Slope",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"3x3 weighted finite differences for dz/dx and dz/dy"},
+  {method_id:"ahp-weighted-overlay",family:"multicriteria",title:"AHP & Weighted Overlay",component_status:"NUMERIC_TESTED",algorithm_or_formula:"Pairwise comparison eigenvector consistency check (CR < 0.10) & normalized linear combination"},
+  {method_id:"ndvi",family:"remote-sensing",title:"Normalized Difference Vegetation Index (NDVI)",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"(NIR - Red) / (NIR + Red) on scaled surface reflectance"},
+  {method_id:"shortest-path-od",family:"network",title:"Directed Network Shortest Path & OD Matrix",component_status:"NATIVE_FIXTURE_TESTED",algorithm_or_formula:"Dijkstra on directed weighted graph with barrier & unreachable checks"}
+];
+
+let SOURCES_DATA = FALLBACK_SOURCES;
+let METHODS_DATA = FALLBACK_METHODS;
+
+function switchTab(id) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+}
+
+function toggleLang() {
+  LANG = LANG === "ar" ? "en" : "ar";
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.getElementById("langToggle").textContent = LANG === "ar" ? "English" : "العربية";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (I18N[LANG][key]) el.innerHTML = I18N[LANG][key];
+  });
+  document.querySelectorAll("#wbIntent option").forEach(opt => {
+    opt.textContent = opt.dataset[LANG] || opt.textContent;
+  });
+  document.querySelectorAll("#wbGenre option").forEach(opt => {
+    opt.textContent = opt.dataset[LANG] || opt.textContent;
+  });
+  buildPrompt();
+  renderSources();
+  renderMethods();
+}
+
+function buildPrompt() {
+  const key = document.getElementById("wbIntent").value;
+  const genre = document.getElementById("wbGenre").value;
+  const topic = document.getElementById("wbTopic").value.trim() || (LANG === "ar" ? "[حدد الموضوع هنا]" : "[Specify topic]");
+  const policy = document.getElementById("wbPolicy").value;
+  const outLang = document.getElementById("wbLang").value;
+  const cite = document.getElementById("wbCite").value;
+  const localPath = document.getElementById("wbPath").value.trim();
+  const maxPages = document.getElementById("wbMaxPages").value.trim();
+  const preset = ROUTE_PRESETS[key];
+
+  document.getElementById("wbModes").innerHTML = preset.modes
+    .map(m => `<span class="pill status-tested">sirag:${m}</span>`)
+    .join("") + `<span class="pill">${genre}</span>`;
+
+  let lines;
+  if (LANG === "ar" && outLang !== "en") {
+    lines = [
+      `استخدم مهارة سِرَاج (SIRAG) كهيئة بحثية متكاملة وفق الأوضاع: [${preset.modes.join("، ")}] والشكل الأكاديمي: [${genre}].`,
+      `المهمة: ${preset.arTask}: «${topic}».`,
+      `سياسة البيانات/الشبكة: ${policy} | لغة المخرجات: ${outLang === "bilingual" ? "العربية مع المصطلحات الإنجليزية" : "العربية الفصحى الأكاديمية الرصينة"} | نمط التوثيق: ${cite}.`,
+      maxPages ? `سقف الطول المطلوب: لا يتجاوز ${maxPages} صفحات (خطّط ميزانية الأقسام مسبقًا دون حشو أو بتر للمراجع والقيود).` : null,
+      localPath ? `المسار المحلي المصرح به: ${localPath}` : null,
+      `متطلبات العقل الأكاديمي لـ SIRAG: (1) فكّك المجال إلى طبقاته ونفّذ بحثًا عميقًا، وتعلّم المصطلحات والمنهجية من المصادر المسترجعة المقروءة فعليًا دون نسخ؛ (2) صنّف كل مصدر صراحةً إلى [FREE_OPEN]، [FREEMIUM_CONDITIONAL]، [PAID_RESTRICTED]؛ (3) التزم بالصياغة البشرية الأكاديمية وسلامة الإملاء والنحو والصرف والبلاغة العلمية (أو الـGrammar الأجنبي) دون ترجمة حرفية ركيكة أو حشو؛ (4) وسّم كل رابط بحالة التحقق (VERIFIED_LIVE / DOCUMENTATION_REVIEWED / UNVERIFIED).`,
+      `الضوابط التخصصية: ${preset.arExtra}`
+    ].filter(Boolean);
+  } else {
+    lines = [
+      `Activate SIRAG as an integrated research institute: modes [${preset.modes.join(", ")}] | Target Genre: [${genre}].`,
+      `Task: ${preset.enTask}: "${topic}".`,
+      `Data/Network Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}.`,
+      maxPages ? `Page Cap: <= ${maxPages} pages (allocate section budgets upfront with zero padding or omitted limitations/references).` : null,
+      localPath ? `Authorized Local Path: ${localPath}` : null,
+      `SIRAG Cognitive Rigor Gates: (1) Decompose the domain, run deep multi-route search, and extract terminology/methods from inspected sources without copying; (2) Classify every source into [FREE_OPEN], [FREEMIUM_CONDITIONAL], or [PAID_RESTRICTED]; (3) Enforce natural human academic prose with immaculate grammar, syntax, morphology, and zero AI clichés; (4) Tag every URL with verification status and domain caveats.`,
+      `Domain Requirements: ${preset.enExtra}`
+    ].filter(Boolean);
+  }
+  document.getElementById("wbPromptOutput").textContent = lines.join("\n");
+  document.getElementById("wbCliOutput").textContent = preset.cli;
+}
+
+function copyPrompt() {
+  const text = document.getElementById("wbPromptOutput").textContent;
+  navigator.clipboard?.writeText(text).then(() => {
+    document.getElementById("copyStatus").textContent = LANG === "ar" ? "✓ تم النسخ" : "✓ Copied";
+    setTimeout(() => document.getElementById("copyStatus").textContent = "", 2200);
+  }).catch(() => {
+    document.getElementById("copyStatus").textContent = LANG === "ar" ? "حدد النص وانسخه يدويًا" : "Select and copy manually";
+  });
+}
+
+function populateThemes() {
+  const sel = document.getElementById("srcTheme");
+  const current = sel.value;
+  const themes = [...new Set(SOURCES_DATA.map(x => x.theme).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="ALL">كل التصنيفات / All Themes (${SOURCES_DATA.length})</option>` +
+    themes.map(t => `<option value="${t}">${t}</option>`).join("");
+  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
+function renderSources() {
+  const q = document.getElementById("srcSearch").value.trim().toLowerCase();
+  const theme = document.getElementById("srcTheme").value;
+  const tier = document.getElementById("srcTier").value;
+  const rows = SOURCES_DATA.filter(r => {
+    if (theme !== "ALL" && r.theme !== theme) return false;
+    if (tier !== "ALL" && (r.access_tier || "FREEMIUM_CONDITIONAL") !== tier) return false;
+    if (!q) return true;
+    return [r.id, r.title, r.theme, r.access_tier, r.tags, r.note, r.kind, r.url].join(" ").toLowerCase().includes(q);
+  });
+  document.getElementById("srcCount").textContent = (LANG === "ar" ? "النتائج المعروضة: " : "Showing sources: ") + rows.length;
+  document.getElementById("srcGrid").innerHTML = rows.map(r => {
+    const t = r.access_tier || "FREEMIUM_CONDITIONAL";
+    const tCls = t === "FREE_OPEN" ? "status-tested" : (t === "FREEMIUM_CONDITIONAL" ? "status-partial" : "status-unverified");
+    return `
+    <article class="item-card">
+      <div>
+        <div class="pill-list" style="margin-top:0;">
+          <span class="pill ${tCls}">${t}</span>
+          <span class="pill status-partial">${r.kind || "source"}</span>
+          <span class="pill">${r.theme || "general"}</span>
+          <span class="pill status-unverified">${r.access || "UNVERIFIED"}</span>
+        </div>
+        <h3>${r.title}</h3>
+        <p>${r.note || r.tags || ""}</p>
+      </div>
+      <div style="margin-top:0.4rem;">
+        <a href="${r.url}" target="_blank" rel="noopener" style="font-size:0.82rem; word-break:break-all;">${r.url}</a>
+      </div>
+    </article>
+  `;
+  }).join("");
+}
+
+function renderMethods() {
+  const q = document.getElementById("mthSearch").value.trim().toLowerCase();
+  const st = document.getElementById("mthStatus").value;
+  const rows = METHODS_DATA.filter(r => {
+    const status = r.implementation_status || r.component_status || r.status || "PARTIAL_COMPOSITION";
+    if (st !== "ALL" && status !== st) return false;
+    if (!q) return true;
+    return [r.method_id, r.title, r.name_ar, r.name_en, r.family, r.algorithm_or_formula, r.definition, ...(r.equations || [])].join(" ").toLowerCase().includes(q);
+  });
+  document.getElementById("mthCount").textContent = (LANG === "ar" ? "البطاقات المعروضة: " : "Showing method cards: ") + rows.length + " / " + METHODS_DATA.length;
+  document.getElementById("mthGrid").innerHTML = rows.slice(0, 48).map(r => {
+    const status = r.implementation_status || r.component_status || "PARTIAL_COMPOSITION";
+    const cls = status === "NATIVE_FIXTURE_TESTED" || status === "NUMERIC_TESTED" ? "status-tested" : "status-partial";
+    const title = r.name_ar ? `${r.name_ar} — ${r.name_en || r.method_id}` : (r.title || r.method_id);
+    const desc = r.definition || r.algorithm_or_formula || "";
+    const eq = (r.equations && r.equations[0]) ? r.equations[0] : (r.algorithm_or_formula || "");
+    return `
+      <article class="item-card">
+        <div>
+          <div class="pill-list" style="margin-top:0;">
+            <span class="pill ${cls}">${status}</span>
+            <span class="pill">${r.family || "geography"}</span>
+          </div>
+          <h3>${title}</h3>
+          <p>${desc.slice(0, 170)}</p>
+          ${eq ? `<p style="margin-top:0.35rem; font-size:0.78rem; color:var(--dark-support);"><code>${eq.slice(0, 110)}</code></p>` : ""}
+        </div>
+        <div style="font-size:0.78rem; color:var(--text-muted);"><code>${r.method_id}</code></div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderSkillsList() {
+  document.getElementById("skillsDirectory").innerHTML = ALL_SKILLS
+    .map(s => `<a class="pill" href="skills/${s}/SKILL.md">${s}</a>`)
+    .join("");
+}
+
+async function hydrateFromRepoJson() {
+  try {
+    const res = await fetch("./libraries/data-source-registry/discovery-candidates.json");
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) SOURCES_DATA = data;
+    }
+  } catch {}
+  populateThemes();
+  renderSources();
+
+  try {
+    const res2 = await fetch("./knowledge/methodologies/plan-method-index.json");
+    if (res2.ok) {
+      const data2 = await res2.json();
+      if (Array.isArray(data2) && data2.length) METHODS_DATA = data2;
+    }
+  } catch {}
+  renderMethods();
+}
+
+buildPrompt();
+populateThemes();
+renderSources();
+renderMethods();
+renderSkillsList();
+hydrateFromRepoJson();
+</script>
+</body>
+</html>

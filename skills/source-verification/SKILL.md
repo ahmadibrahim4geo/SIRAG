@@ -1,6 +1,6 @@
 ---
 name: source-verification
-description: "Match title, authors, year, venue, identifiers and publisher; check correction/retraction, access and source type."
+description: "Match title, authors, year, venue, identifiers and publisher; verify websites, academic sources, DOI metadata, correction/retraction, access and source type. التحقق من المصادر والمراجع والمواقع والـDOI ومستوى الوصول."
 metadata:
   version: "0.2.0-dev"
 ---

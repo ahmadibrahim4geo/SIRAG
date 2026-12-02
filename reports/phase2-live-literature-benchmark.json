@@ -1,0 +1,320 @@
+{
+  "status": "METADATA_CANDIDATES",
+  "query_sha256": "ec8846456eb585059c2d9a2e240d28a4058c8dcb0123d340ba585cf6c3be567f",
+  "checked_at": "2026-12-02T00:42:37.427Z",
+  "providers": [
+    {
+      "provider": "crossref",
+      "status": "METADATA_CANDIDATES",
+      "http_status": null,
+      "returned": 5,
+      "reported_total": null,
+      "reason": null
+    },
+    {
+      "provider": "openalex",
+      "status": "METADATA_CANDIDATES",
+      "http_status": null,
+      "returned": 5,
+      "reported_total": 21259,
+      "reason": null
+    },
+    {
+      "provider": "doaj",
+      "status": "METADATA_CANDIDATES",
+      "http_status": null,
+      "returned": 5,
+      "reported_total": 32,
+      "reason": null
+    }
+  ],
+  "total_raw_candidates": 15,
+  "deduplicated_count": 12,
+  "records": [
+    {
+      "doi": "10.1016/s0038-092x(04)00014-3",
+      "title": "A study of ultraviolet solar radiation at Cairo urban area, Egypt",
+      "year": 2004,
+      "authors": [
+        "S ROBAA"
+      ],
+      "type": "journal-article",
+      "journal": "Solar Energy",
+      "source_url": "https://doi.org/10.1016/s0038-092x(04)00014-3",
+      "access_level": "METADATA_ONLY",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "crossref",
+        "openalex"
+      ],
+      "cited_by_count": 98
+    },
+    {
+      "doi": "10.21608/ejs.2001.150499",
+      "title": "Empirical Relationship for Ultraviolet Solar Radiation Over Egypt",
+      "year": 2001,
+      "authors": [],
+      "type": "journal-article",
+      "journal": "Egyptian Journal of Solids",
+      "source_url": "https://doi.org/10.21608/ejs.2001.150499",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "crossref",
+        "openalex"
+      ],
+      "abstract": "The ultraviolet component of solar radiation was measured in Egyptfor the last years by the Meteorological Authority of Egypt, in Cairo andAswan stations. Cairo represents the typical weather conditions for LowerEgypt and Aswan represents the typical weather conditions for Upper Egypt. Measured data of global and ultraviolet solar radiation in Cairo and Aswanfor the period (1990-1992) have been processed, arranged, discussed andused to investigate an empirical relationship with correlation coefficient96%. This empirical relationship was used in calculating the ultravioletcomponent of solar radiation in Cairo, Aswan and other selectedlocations(Matrough, Al-Arish, Bahtim and Al-Kharga) during other twoyears (1993 and 1994). The calculated values of ultraviolet radiation werecompared with the measured data at both Cairo and Aswan sites and werein a good agreement. This encourages the use of the empirical formula incalculating the components of ultraviolet solar radiation at any otherlocation over Egypt .",
+      "oa_url": "https://ejs.journals.ekb.eg/article_150499_b938969755d8a2d9253a5bffcc687350.pdf",
+      "is_oa": true,
+      "cited_by_count": 13
+    },
+    {
+      "doi": "10.1016/j.solener.2004.01.008",
+      "title": "A study of ultraviolet solar radiation at Cairo urban area, Egypt",
+      "year": 2004,
+      "authors": [
+        "S.M Robaa"
+      ],
+      "type": "journal-article",
+      "journal": "Solar Energy",
+      "source_url": "https://doi.org/10.1016/j.solener.2004.01.008",
+      "access_level": "METADATA_ONLY",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "crossref"
+      ]
+    },
+    {
+      "doi": "10.54302/mausam.v51i3.1786",
+      "title": "Analysis and correlation of ultraviolet solar radiation from routine meteorological measurements over Egypt",
+      "year": 2000,
+      "authors": [
+        "A. I. SALEM"
+      ],
+      "type": "journal-article",
+      "journal": "MAUSAM",
+      "source_url": "https://doi.org/10.54302/mausam.v51i3.1786",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "crossref",
+        "openalex"
+      ],
+      "abstract": "For three years (1990-92) measurements of the monthly average daily global, G, and ultraviolet, UV, solar radiation incident on a horizontal surface at Cairo (30°15'N, 31°17'E) and Aswan (23°58'N, 32°47'E) are presented. processed and analysed. It was found that the computed monthly average daily values for the obtained solar radiation components, G and UV, were (18.1 MJ/m2, 0.55 MJ/m2, for Cairo and (22.1 MJ/m2, 0.71 MJ/m2, for Aswan. The effect of atmospheric dust on the measured solar radiation components is also investigated and discussed. The ratio of the ultraviolet to global radiation (UV/G) are calculated and compared with other sites in the Arabian Peninsula. A regression analysis has been done to find a correlation between G and UV at the selected sites during the three year period and the recommended correlation equations have also been stated. Since the meteorological measurements of UV solar radiation are not available over Egypt. except at Cairo (Lower Egypt) and Aswan (Upper Egypt) stations, our correlation equations can be used to calculate this component from the available global solar radiation measurements at any site in the two zones of Upper and Lower Egypt.",
+      "oa_url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/download/1786/1599",
+      "is_oa": true,
+      "cited_by_count": 3
+    },
+    {
+      "doi": "10.1016/s0140-6701(05)80720-9",
+      "title": "05/00717 A study of ultraviolet solar radiation at Cairo urban area, Egypt",
+      "year": 2005,
+      "authors": [],
+      "type": "journal-article",
+      "journal": "Fuel and Energy Abstracts",
+      "source_url": "https://doi.org/10.1016/s0140-6701(05)80720-9",
+      "access_level": "METADATA_ONLY",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "crossref"
+      ]
+    },
+    {
+      "doi": null,
+      "openalex_id": "https://openalex.org/W2142946135",
+      "title": "Periodicity Study of Erythemal Ultraviolet-B Radiation Data over Egypt",
+      "year": 2006,
+      "authors": [
+        "A O Alamodi"
+      ],
+      "type": "article",
+      "journal": null,
+      "source_url": "https://openalex.org/W2142946135",
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 0,
+      "abstract": "Periodicity of the daily and mean monthly values of Erythemal UV-B radiation of the stations El-Arish, Aswan, Hurghada and South Valley has been examined. The harmonic analysis has been applied to study the variations of the daily and monthly time series of Erythemal UV-B radiation of these four stations. Results revealed that the dominant waves that appeared with the analysis of the daily time series of the four stations were 13, 13.5, 13.4, 13.4 months respectively. The analysis of the mean monthly values for the four stations showed that the dominant wave in these four time series was the annual wave with high statistically significant results. These annual waves were used in forecasting UV-B radiation for these stations.",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": null,
+      "openalex_id": "https://openalex.org/W2181503843",
+      "title": "Impact of Ultraviolet Radiation on the Genetic Background of Egyptian Freshwater Leech; Barbronia assiuti",
+      "year": 2011,
+      "authors": [
+        "Nasser A. El-Shimy",
+        "Z. El-Bakry",
+        "Hussein Sabit"
+      ],
+      "type": "article",
+      "journal": null,
+      "source_url": "https://openalex.org/W2181503843",
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 1,
+      "abstract": "ABSTRACT: Ultraviolet (UV), one of the components of solar radiation, is divided into UV-A (320–400 nm), UV-B (280–320•nm) and UV-C (200–280 nm). Under normal conditions, many vertebrates and invertebrates can protect themselves from UV by skin pigments or integuments, such as feathers, hairs or scales. Leeches are common in a wide range of fresh water habitat in Egypt. This makes them one of the most suitable bio-indicator organisms for testing UV-A. The present study aimed at elucidating the negative impact of UV-A on the histology and histopathology of the body wall, epidermis, muscles, pigments, botryoidal tissue and reproductive organs. Molecular genetic analysis was performed in order to assess the effects of UV-A on the genetic background of Barbronia assiuti. Key words: UV-A Barbronia Molecular fingerprinting",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.21608/jsrs.2026.485343.1378",
+      "doaj_id": "152ee9cc6bcc44da8d178d0663e9c728",
+      "title": "Gene expression of genes encoding indole acetic acid (IAA) in UV-treated  Rhizobium spp isolated from the root nodules of leguminous plants",
+      "year": 2026,
+      "authors": [
+        "Raghad Nawaf Gergees"
+      ],
+      "type": "journal-article",
+      "journal": "Journal of Scientific Research in Science",
+      "license": null,
+      "source_url": "https://doi.org/10.21608/jsrs.2026.485343.1378",
+      "oa_url": "https://jsrs.journals.ekb.eg/article_519894.html",
+      "is_oa": true,
+      "abstract": "Gram-negative bacteria called Rhizobium spp. develop symbiotic interactions with \r\nleguminous vegetation, contributing to biological nitrogen fixation and enhancing plant \r\ngrowth through indole-3-acetic acid (IAA) creation. However, IAA creation and the \r\nexpression of related genes vary among strains and are influenced by ecological elements \r\nsuch as ultraviolet (UV) radiation. This study aims to address several Supportable \r\nImprovement Aims: 1) Aim 2, Zero Hunger, by enhancing agricultural productivity using \r\nIAA-producing Rhizobium bacteria; 2) Aim 12, Responsible Consumption and Production, by \r\nreducing reliance on chemical fertilizers; and 3) Aim 15, Life on Land, by supporting soil \r\nhealth and the sustainability of agricultural ecosystems. IAA was extracted, purified, and \r\nmeasured using high-performance liquid chromatography (HPLC). Rhizobium isolates were \r\nexposed to UV radiation for different durations, and colony counts and optical density (OD) \r\nwere measured. Expression of PSN and PSV genes was quantitative real-time PCR analysis \r\n(qRT-PCR). The RhTg isolate produced the maximum IAA concentration (113 µg/mL) on \r\nYEM medium supplemented with 0.1% tryptophan after four days. The retention time of IAA \r\n(2.802 min) was comparable to that of the standard (2.842 min). The highest colony count \r\n(51) and optical density (2.87) were recorded after 20 min of UV exposure. Gene expression \r\nanalysis showed downregulation of PSV in RhTg (0.170), while the highest PSV expression \r\noccurred in RhMs2 (2.200). For PSN, the highest expression was in RhTp (2.948) and the \r\nlowest in RhTg (1.043). Among isolates, RhTg showed the highest expression (4.981, 1.701) \r\nand RhTp the lowest (0.448, 0.645) for PSN. The results demonstrated significant variation in \r\nIAA production and gene expression among Rhizobium isolates. UV radiation also influenced \r\nbacterial growth and the expression levels of IAA-related genes",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "doaj"
+      ]
+    },
+    {
+      "doi": "10.21608/aunj.2016.221446",
+      "doaj_id": "1b4e1afbe21240f9aa62434887912b7c",
+      "title": "IMPACT OF UV-A IRRADIATION ON THE INTESTINE OF FRESHWATER CRAYFISH PROCAMBARUS CLARKII.",
+      "year": 2016,
+      "authors": [],
+      "type": "journal-article",
+      "journal": "Assiut University Journal of Multidisciplinary Scientific Research",
+      "license": null,
+      "source_url": "https://doi.org/10.21608/aunj.2016.221446",
+      "oa_url": "https://aunj.journals.ekb.eg/article_221446_5b5913668225a913ab76dccf5ce1bc55.pdf",
+      "is_oa": true,
+      "abstract": "Procambarus clarkii is a freshwater crustacean which spread all over the River Nile. It has become an important crustacean model organism in research on animal behaviour, environmental stress, toxicity and its economic role. Ultraviolet radiation (UVR) has negative effects on aquatic organisms. The present study was designed to evaluate the effects of UV-A irradiation on the intestine of the crayfish Procambarus clarkii. To carry out the investigation, specimens were firstly adapted in the Lab, then classified into three groups. The first group was chosen as the control (untreated group) and the other two groups were the treated ones. The first treated group was irradiated for 15 minutes of UV-A for two weeks while the second treated group was irradiated for 30 minutes of UV-A for two weeks. Each treated group was lifted for two weeks for recovery after irradiation. After treatments, the intestine including circular and longitudinal muscles were examined. The structural integrity of the epithelium and myoepithelium of the intestine of the control and treated groups were assessed using histological, histochemical and electron microscopic techniques. The significance changes of histological and histochemical were observed in treated animal and discussed. The study revealed that after 15 min. of UV-A irradiation for two weeks, P. clarkii showed signs of damage of intestine and the damage increased with increasing the time of irradiation for 30 min. The damage included intestinal epithelial cells with cell membrane, irregular structure of cuticular layer and absence of organoids seen by electron microscopy. These necrotic effects of UV-A in intestinal cells in irradiated animals may cause lethal lesions. Incomplete recovery was observed in each group.",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "doaj"
+      ]
+    },
+    {
+      "doi": "10.21608/bfsa.2025.401912.2630",
+      "doaj_id": "1e1cd935527d448b8d0c76ae04d40c0a",
+      "title": "LUTEIN AS A MULTIFACETED THERAPEUTIC AGENT: A COMPREHENSIVE REVIEW OF PRECLINICAL AND CLINICAL EVIDENCE",
+      "year": 2025,
+      "authors": [
+        "Areej Abdelwahab",
+        "Mostafa Mostafa",
+        "Heba Habib",
+        "Gehan Heeba"
+      ],
+      "type": "journal-article",
+      "journal": "Bulletin of Pharmaceutical Sciences. Assiut University",
+      "license": null,
+      "source_url": "https://doi.org/10.21608/bfsa.2025.401912.2630",
+      "oa_url": "https://bpsa.journals.ekb.eg/article_449884_8ce7b707b28a13c983481fd6f1969692.pdf",
+      "is_oa": true,
+      "abstract": "Lutein, a prevalent dietary carotenoid found in fruits and vegetables, is a dihydroxy derivative of α-carotene characterized by two hydroxyl groups on its terminal rings that contribute to its biological activity. It is particularly vital for ocular health, offering protection against conditions such as age-related macular degeneration (AMD), separation of the retina, diabetic retinopathy, and conditions affecting the lens and uvea. Often referred to as the “eye vitamin,” lutein accumulates in the retina and lens in proportion to dietary intake, underscoring its importance in visual function maintenance.Beyond its ophthalmic benefits, lutein exhibits hepatoprotective, nephroprotective, neuroprotective, and cardioprotective effects, primarily due to its potent antioxidant and inflammation-modulating properties. Additionally, it supports skin health by shielding it from ultraviolet (UV) radiation and may help lower the risk of developing skin cancer. Emerging evidence also highlights lutein’s anti-carcinogenic potential, including the inhibition of Epstein–Barr virus activation and tumor suppression in experimental models. This review explores the preclinical and clinical evidence supporting lutein’s multifaceted therapeutic value.",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "doaj"
+      ]
+    },
+    {
+      "doi": "10.1038/s41598-025-23066-z",
+      "doaj_id": "1eede6f683da421b82a63b5ea2513aa1",
+      "title": "Global assessment of surface ultraviolet radiation and malignant skin melanoma incidence from 1990 to 2021",
+      "year": 2025,
+      "authors": [
+        "Fengliu Feng",
+        "Yuxia Ma",
+        "Yuhan Zhao",
+        "Ziyue Wan",
+        "Rentao Zhang",
+        "Sixu Yang"
+      ],
+      "type": "journal-article",
+      "journal": "Scientific Reports",
+      "license": null,
+      "source_url": "https://doi.org/10.1038/s41598-025-23066-z",
+      "oa_url": "https://doi.org/10.1038/s41598-025-23066-z",
+      "is_oa": true,
+      "abstract": "Abstract Climate change are altering ultraviolet (UV) radiation levels reaching the Earth’s surface. Enhanced UV radiation poses significant risks to human health, notably increasing the risk of skin cancer. Malignant skin melanoma (MM) is the most aggressive skin cancer, accounting for 75% of global skin cancer-related deaths. Over the last five decades, MM incidence has surged dramatically, with over 325,000 new cases reported worldwide in 2020, underscoring the urgent need to understand and address the health impacts of rising UV exposure. This study systematically quantified the risk of UV-induced MM, revealing critical spatial patterns, demographic vulnerabilities, and temporal trends. We used the Global Burden of Disease 2021 and ERA5 data sets to analyze MM incidence trends and UV radiation trends, the relationships between population-weighted UV radiation and MM incidence rates, and vulnerability patterns from 1990 to 2021 in 176 countries and 21 regions. Results revealed UV radiation exhibited a general upward trend globally, with significant regional disparities. North Africa, the Middle East, and Europe had the highest risks of MM, indicating a strong association between rising UV radiation and increased MM incidence in these regions. Among 176 countries, 49 showed significant associations, with the highest risks concentrated in countries such as Cabo Verde, Russia, Libya, Belarus, and Egypt. In Europe, subgroup analysis reveals that UV radiation significantly elevates MM risk across all genders and age groups over 15, with the highest vulnerability observed in males and individuals aged over 85. Our findings emphasize the urgency of targeted public health strategies to mitigate UV-related MM risk, particularly in the most affected regions.",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "doaj"
+      ]
+    },
+    {
+      "doi": "10.21608/ejh.2025.392314.2280",
+      "doaj_id": "36384f92f4f34d27a26d79ec9715c801",
+      "title": "The Possible Therapeutic Effect of Adipose Derived Mesenchymal Stem Cells` Exosomes versus Topically Applied Growth Factors on photoaged Skin in adult male Albino rat. A Histological study",
+      "year": 2025,
+      "authors": [
+        "Mai Hamed",
+        "Gehad Hammuda",
+        "Seham Abu-Nasef",
+        "Samar Ezzat"
+      ],
+      "type": "journal-article",
+      "journal": "The Egyptian Journal of Histology",
+      "license": null,
+      "source_url": "https://doi.org/10.21608/ejh.2025.392314.2280",
+      "oa_url": "https://ejh.journals.ekb.eg/article_433638.html",
+      "is_oa": true,
+      "abstract": "Background: Exosomes have various effects on the skin after exposure to ultraviolet (UV) rays. Growth factors are natural proteins that promote tissue growth and organization.Aim: investigate the possible therapeutic effect of exosomes from adipose mesenchymal stem cells (ADSC) versus topically applied growth factors on the histological structure of photoaged rat skin. Material: 45 young adult male rats were used. 10 rats were used for preparation of ADMSCs and isolation of exosomes. 35 were classified into 4 groups: Group (I): Control group 20 rats, Group (II) 5 rats: shaved back skin was exposed to UVA + UVB irradiation, for two weeks (5 days / week) and were left untreated for further one week then were sacrificed. Group (III) 5 rats: after UV exposure as in group II, rats were injected with one dose of purified exosome concentrate (300µg/rat) subcutaneously, then were sacrificed one week later. Group IV 5 rats, after UV exposure as in group II, rats were given topical growth factors gel (2ml) after micro-needling procedure for 3 times in 30 days (once every 10 days), then sacrificed one day later. Skin specimens were collected and subjected to histological studies. Morphometry and statistics were performed. Results:  group II showed vacuolated keratinocytes with pyknotic nuclei, indistinct dermo-epidermal junction, Rarified and disorganized hair follicles. Also, a decrease in mean epidermal thickness, CD-31 and collagen fibers were found with increase in mean count of KI-67. Groups III &amp; IV revealed a significant amelioration of the altered microscopic photoaging changes.   Conclusion:  When rats' skin was exposed to UV radiation, noticeable structural alterations occurred. Growth factors and exosomes significantly reduced the photoaging changes in the skin. Compared to exosomes, this effect was more noticeable when growth factors were administered topically.Keywords: skin aging, Ultraviolet, growth factors, exosomes, KI-67, CD-31.",
+      "access_level": "ABSTRACT_AVAILABLE",
+      "claim_support": "UNVERIFIED",
+      "peer_review": "UNVERIFIED",
+      "publication_status": "UNVERIFIED",
+      "screening_decision": "PENDING",
+      "providers": [
+        "doaj"
+      ]
+    }
+  ],
+  "full_text_review": "NOT_RUN",
+  "completeness": "NOT_ESTABLISHED",
+  "limitations": "Multi-provider open metadata synthesis only; failed providers do not establish absence; abstracts do not prove full-text claim support."
+}

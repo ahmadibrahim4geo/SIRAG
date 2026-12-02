@@ -78,3 +78,21 @@ Run [46434590073](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/4643459
 Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658) verified 162 Node and 53 native Python tests (215 distinct tests; 0 native skips). The full development bundle contained 375 entries. The offline job intentionally lacked native dependencies; the separate native job exercised all cases. Evidence: [confirmed-native-workflow-ci.json](reports/confirmed-native-workflow-ci.json).
 
 Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.
+
+## Phase 1 UX, triggering, branding & Pages portal — 2026-12-02
+
+- Enriched `standalone/SKILL.md`, `SKILL.md`, and five key sub-skills with bilingual triggers, Quick Intent-to-Action Routing, and the Source & Portal Report Protocol.
+- Added the approved banner (`SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png`) to the top of `README.md` and `README.ar.md`, and updated `assets/brand/README.md`.
+- Created the interactive GitHub Pages workbench (`index.html` + `.nojekyll`) using the official SIRAG palette and brand kit assets.
+- Added `.gitattributes`, deterministic LF normalization in `scripts/build_skill_bundle.py` and `scripts/check_skill_archives.py`, `scripts/install_local_skill.py`, workspace `.agents/skills/sirag` staging, 6-addenda tracking in `scripts/acceptance_snapshot.mjs`, updated manifests, and rebuilt all 7 tracked archives in `plugins/packages/`.
+
+## Phase 2 cognitive academic core & open-science discovery — 2026-12-02
+
+- Added `knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md` and `scripts/academic_rigor.mjs` (`auditSourceReport`, `auditAcademicText`), enforcing domain layer decomposition, 3-tier access classification, genre scaffolding, and anti-fluff academic register across `standalone/SKILL.md`, `SKILL.md`, and specialist skills.
+- Added `discoverOpenAlex`, `discoverDoaj`, and `discoverLiteratureMulti` in `scripts/literature_discovery.mjs` and executed live metadata benchmark (`reports/phase2-live-literature-benchmark.json`).
+- Expanded `libraries/data-source-registry/discovery-candidates.json` to 47 records with `access_tier` and aviation geospatial sources, added `examples/aviation-source-report-sample.json` + `docs/AVIATION_SOURCE_REPORT_GUIDE.md`, and upgraded `index.html` with Academic Genre and Access Tier filters.
+
+## Phase 3 integrated research institute, rhetoric/syntax & page budget — 2026-12-02
+
+- Added `knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md` and extended `scripts/academic_rigor.mjs` (`detectRhetoricAndSyntaxAlerts`, `planPageBudget`, `buildSourceLearningMatrix`) and `scripts/operation_registry.mjs` (`pageBudgetPlan`, `sourceLearningPlan`), wired into `standalone/SKILL.md`, `SKILL.md`, `skills/scientific-writing/SKILL.md`, `skills/arabic-proofreading/SKILL.md`, and `skills/english-proofreading/SKILL.md`.
+- Added `scripts/rigor_to_docx.py`, `tests/test_rigor_to_docx.py`, `examples/phase3-institute-paper-fixture.json`, and `wbMaxPages` max-page budget controls in `index.html`.

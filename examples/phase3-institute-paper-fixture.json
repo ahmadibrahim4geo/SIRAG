@@ -1,0 +1,117 @@
+{
+  "creation_approved": true,
+  "content_approved": true,
+  "genre": "research-paper",
+  "language": "ar",
+  "max_pages": 6,
+  "title": "نموذج ورقة علمية موجزة: دراسة مصادر الأدبيات المفتوحة حول الإشعاع الشمسي فوق البنفسجي في مصر",
+  "source_ids": [
+    "SRC-ROBAA-2004",
+    "SRC-EJS-2001",
+    "SRC-BENCHMARK-2026"
+  ],
+  "sections": [
+    {
+      "id": "abstract",
+      "role": "abstract",
+      "heading": "الملخص",
+      "level": 1,
+      "source_ids": [
+        "SRC-BENCHMARK-2026"
+      ],
+      "body": "يستعرض هذا النموذج التطبيقي آلية بناء ورقة بحثية عربية موجزة وفق ميثاق سِرَاج المؤسسي وبحد أقصى ست صفحات، استنادًا إلى بيانات وصفية حية مسترجعة من فهارس Crossref وOpenAlex وDOAJ حول الإشعاع الشمسي فوق البنفسجي في مصر. تُميّز الورقة صراحةً بين حدود المعرفة المستخلصة من البيانات الوصفية (METADATA_ONLY) وبين الدراسات التي تتطلب فحص النص الكامل، مع التزام الصياغة الفصحى السليمة نحويًا وبلاغيًا [SRC-BENCHMARK-2026]."
+    },
+    {
+      "id": "introduction",
+      "role": "introduction",
+      "heading": "1. المقدمة وإشكالية الدراسة",
+      "level": 1,
+      "source_ids": [
+        "SRC-ROBAA-2004",
+        "SRC-EJS-2001"
+      ],
+      "body": "يمثل رصد الإشعاع الشمسي فوق البنفسجي (Ultraviolet Solar Radiation — UV) محورًا رئيسًا في دراسات المناخ التطبيقي والبيئة الحضرية في مصر. وتُظهر سجلات الفهرسة الببليوجرافية وجود أبحاث مبكرة تناولت القاهرة ومصر عمومًا، مثل دراسة روبعا في منطقة القاهرة الحضرية [SRC-ROBAA-2004]، ودراسة العلاقات التجريبية للإشعاع فوق البنفسجي فوق مصر [SRC-EJS-2001]؛ غير أن الاكتفاء بالبيانات الوصفية المتاحة مجانًا لا يتيح التحقق من القيم القياسية التفصيلية داخل المتون المغلقة."
+    },
+    {
+      "id": "methodology",
+      "role": "methodology",
+      "heading": "2. المنهجية وحدود الميزانية الحجمية",
+      "level": 1,
+      "source_ids": [
+        "SRC-BENCHMARK-2026"
+      ],
+      "body": "اعتمدت الدراسة على تنفيذ استعلام موحّد عبر ثلاث قواعد بيانات مفتوحة هي Crossref وOpenAlex وDOAJ، ثم إزالة التكرار باستخدام المعرف الرقمي للوثيقة (DOI) وتطبيع العناوين. وخُططت الميزانية الحجمية للنص بحيث لا تتجاوز ست صفحات مطبوعة دون حشو لفظي أو اختزال للمراجع والقيود [SRC-BENCHMARK-2026].",
+      "tables": [
+        {
+          "caption": "ملخص استرجاع البيانات الوصفية عبر المزودات المفتوحة الثلاثة",
+          "source": "SRC-BENCHMARK-2026",
+          "rows": [
+            [
+              "المزود",
+              "عدد النتائج المسترجعة",
+              "مستوى الوصول الملاحظ"
+            ],
+            [
+              "Crossref",
+              "5",
+              "METADATA_ONLY"
+            ],
+            [
+              "OpenAlex",
+              "5",
+              "METADATA_ONLY / ABSTRACT"
+            ],
+            [
+              "DOAJ",
+              "5",
+              "METADATA_ONLY / ABSTRACT"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "role": "results",
+      "heading": "3. النتائج المرصودة",
+      "level": 1,
+      "source_ids": [
+        "SRC-BENCHMARK-2026",
+        "SRC-ROBAA-2004"
+      ],
+      "body": "أسفرت عملية الدمج وإزالة التكرار عن اثنتي عشرة وثيقة فريدة من أصل خمسة عشر سجلًا مسترجعًا، وبلغت استشهادات دراسة القاهرة الحضرية في سجل OpenAlex ثمانية وتسعين استشهادًا [SRC-ROBAA-2004] [SRC-BENCHMARK-2026]."
+    },
+    {
+      "id": "discussion",
+      "role": "discussion",
+      "heading": "4. المناقشة العلمية",
+      "level": 1,
+      "source_ids": [
+        "SRC-ROBAA-2004",
+        "SRC-EJS-2001",
+        "SRC-BENCHMARK-2026"
+      ],
+      "body": "تُبيّن هذه الحصيلة أن الاعتماد على مصدر واحد قد يُسقط دراسات محلية مفهرسة في قواعد أخرى؛ إذ انفردت OpenAlex بعدد الاستشهادات بينما وفرت Crossref بيانات التحديث، وتتكامل DOAJ في رصد الدوريات المفتوحة الوصول. ومع ذلك، يظل الحسم في دقة القياسات الأرضية مقارنة بالبيانات الفضائية مشروطًا بقراءة النصوص الكاملة لتلك الأبحاث [SRC-ROBAA-2004] [SRC-EJS-2001]."
+    },
+    {
+      "id": "limitations",
+      "role": "limitations",
+      "heading": "5. القيود والموثوقية",
+      "level": 1,
+      "source_ids": [
+        "SRC-BENCHMARK-2026"
+      ],
+      "body": "تقتصر نتائج هذا النموذج على البيانات الوصفية الحية المستخلصة في الجلسة البحثية دون فحص النصوص الكاملة المدفوعة أو تنفيذ نمذجة مناخية جديدة؛ ومن ثم لا تُستنتج منها قيم إشعاعية غير مرصودة [SRC-BENCHMARK-2026]."
+    }
+  ],
+  "citations_in_text": [
+    "[SRC-BENCHMARK-2026]",
+    "[SRC-ROBAA-2004]",
+    "[SRC-EJS-2001]"
+  ],
+  "references": [
+    "[SRC-ROBAA-2004] Robaa, S. (2004). A study of ultraviolet solar radiation at Cairo urban area, Egypt. Solar Energy. https://doi.org/10.1016/s0038-092x(04)00014-3 (METADATA_ONLY)",
+    "[SRC-EJS-2001] Empirical Relationship for Ultraviolet Solar Radiation Over Egypt (2001). Egyptian Journal of Solids. https://doi.org/10.21608/ejs.2001.150499 (METADATA_ONLY)",
+    "[SRC-BENCHMARK-2026] SIRAG Live Open-Science Metadata Benchmark (2026-12-02). reports/phase2-live-literature-benchmark.json"
+  ]
+}

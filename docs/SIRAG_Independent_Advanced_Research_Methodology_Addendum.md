@@ -10,7 +10,7 @@ The repository already contains 60 specialist skills and a portable skill, liter
 2. [x] Specify 20 independent task protocols with shared search, source, evidence, quality and fallback rules; install in root and standalone skill and governing AGENTS policy.
 3. [x] Add deterministic guard helpers for direction counts, gap coverage and source-support preflight; leave scientific judgment to reviewed evidence. Reuse existing reviewFlow and compareMethods, not substitute simplistic calculations.
 4. [x] Add offline fixtures and manifest entries; rebuild tracked portable package bytes from canonical standalone source. Existing CI is responsible for full regression and packaging checks; do not claim green status before actual checks.
-5. [ ] Live benchmark with actual authorized sources and known paper(s), multilingual searches and independently reviewed evidence. Host installation and user account compatibility NOT_RUN.
+5. [ ] Live benchmark with actual authorized sources and known paper(s), multilingual searches and independently reviewed evidence. Host installation and user account compatibility NOT_RUN. (Partial metadata milestone 2026-12-02: live `discoverLiteratureMulti` HTTP 200 across Crossref/OpenAlex/DOAJ for `"ultraviolet radiation Egypt"` recorded in `reports/phase2-live-literature-benchmark.json`; full-text screening, regional Arabic sources, and human-reviewed claim synthesis remain open.)
 
 ## Coverage matrix
 1. Academic Paper Search — baseline specialist: source-verification; expanded protocol in SKILL.md and standalone/SKILL.md; task-specific acceptance criterion: No relevance or peer-review claim from DOI alone; test duplicate and unavailable provider.

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png" alt="SIRAG — Scientific Intelligence for Research and Analysis in Geography" width="100%">
+</p>
+
 # SIRAG | سِرَاج
 
 **SIRAG — Scientific Intelligence for Research and Analysis in Geography.**
@@ -6,7 +10,9 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-SIRAG is a modular scientific research and geospatial analysis framework for researchers, students, GIS professionals and academic reviewers. It combines a portable agent skill, specialized research workflows, evidence-aware scientific methods, optional executable utilities, and reproducibility-oriented project delivery.
+**[Arabic README / النسخة العربية](README.ar.md)** · **[Interactive Web Workbench (Pages)](index.html)** · **[Main Skill](SKILL.md)** · **[Standalone Skill](standalone/SKILL.md)**
+
+SIRAG is a modular scientific research and geospatial analysis framework for researchers, students, GIS professionals and academic reviewers. It combines a portable agent skill, 60 specialized research workflows, evidence-aware scientific methods, optional executable utilities, and reproducibility-oriented project delivery.
 
 **Development snapshot: `0.2.0-dev`.** Not a production-certified scientific release. See the [implementation tracker](docs/IMPLEMENTATION_TRACKER.md) and [acceptance matrix](reports/06_TEST_MATRIX_AND_EVIDENCE.md) for verified scope and outstanding work.
 
@@ -35,14 +41,15 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 - For actual local execution, consult the [tool guide](docs/EXECUTABLE_TOOLS.md), [native extensions](docs/NATIVE_EXTENSIONS.md), and [dependency requirements](docs/DEPENDENCIES.md).
 - For a complete local descriptive project, follow [Research project delivery](docs/RESEARCH_PROJECT.md).
 
-## Distribution
+## Distribution & Quick Local Install
 
-The repository contains 54 specialist workflows and 29 top-level operating modes. [Platform packages](plugins/packages/) provide portable skill archives. The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds. Platform staging layouts are not certified native plugins; installation and invocation must be verified on each host.
+The repository contains 60 specialist workflows (`skills/`), 60 mode definitions (`SKILL.md`), and 29 top-level programmatic router modes (`core/role-router/router.mjs`). [Platform packages](plugins/packages/) provide portable skill archives for Antigravity, Codex, Claude Code, Claude AI, ChatGPT, Cursor, and portable use. The [distribution guide](docs/SKILL_DISTRIBUTION.md) describes standalone and full framework builds, and [index.html](index.html) provides the repository's GitHub Pages interface and prompt/mode builder. Platform staging layouts are not certified native plugins; installation and invocation must be verified on each host.
 
 ```sh
 node scripts/run_node_tests.mjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/build_skill_bundle.py --out dist
+python scripts/install_local_skill.py --target workspace
 ```
 
 Use optional dependencies only for the requested local tasks. No automatic installation, mandatory paid service, or unapproved network access is required.
@@ -89,16 +96,13 @@ Additional bounded operations: [spatial weights, point distances and fuzzy overl
 
 [Advanced spatial components](docs/ADVANCED_SPATIAL.md): ordinary kriging, local regression, rectangular CSR, compactness and sampled horizon. [Confirmed applied CI](reports/confirmed-applied-ci.json): 147 Node and 38 native Python tests.
 
-Latest verified development checkpoint: [147 Node and 43 native Python tests](reports/confirmed-advanced-spatial-ci.json). [Download CI development packages](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46434590073) (temporary GitHub Actions artifact; not a release).
+## Current Verified Snapshot
 
+- **Tests verified locally:** `214/214` Node tests (`node scripts/run_node_tests.mjs`) + `118` Python unit tests discovered (`101` pass locally, `17` skipped where optional native GIS/ML dependencies or local Arabic fonts are absent; CI job `native-fixtures` executes all without skips).
+- **Traceability & acceptance:** 777 mapped requirement lines (`PARTIAL`), 60 acceptance scenarios (`PARTIAL`), 101 method cards (`16` native fixture-tested, `32` numeric-tested, `53` partial compositions; `0` full independent scientific acceptances), 47 tiered candidate data sources + 185 external integration records (`184` reference-only, `1` optional local dictionary), and 6 expansion addenda.
+- **Open-science, cognitive rigor & research institute (Phases 2–3):** Multi-provider literature discovery (`Crossref` + `OpenAlex` + `DOAJ`), live metadata benchmark ([phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json)), formal academic rigor, Arabic syntax/morphology/rhetoric screening, page-budget planning, and source-learning provenance (`scripts/academic_rigor.mjs`, [arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)), direct DOCX builder (`scripts/rigor_to_docx.py`, [phase3-institute-paper-fixture.json](examples/phase3-institute-paper-fixture.json)), and aviation source-report guide ([AVIATION_SOURCE_REPORT_GUIDE.md](docs/AVIATION_SOURCE_REPORT_GUIDE.md)). Final repository `LICENSE`, full-text E2E studies, and native ArcGIS/QGIS/Word client validation remain open.
 
-## Verified continuation checkpoint — 2026-11-30
-
-Run [46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658) verified 162 Node and 53 native Python tests (215 distinct tests; 0 native skips). The full development bundle contained 375 entries. The offline job intentionally lacked native dependencies; the separate native job exercised all cases. Evidence: [confirmed-native-workflow-ci.json](reports/confirmed-native-workflow-ci.json).
-
-Structure: 140 planned entries, 138 present; LICENSE awaits owner approval and dist is generated/gitignored. All 54 specialists retained. Method cards: 101 have algorithm/formula, units, parameters, synthetic examples and related fixture pointers; 16 native fixture-tested, 32 numeric-tested, 53 partial compositions; no method classified solely as discovery-required, but scientific discovery and independent full-text review remain open. 0 full scientific scenario acceptances. General numeric workflows and 18 native GIS file adapters are not limited to schools. This checkpoint does not certify ArcGIS, QGIS, Word, external integrations or platform installation. Later commits require separate CI.
-
-[General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json).
+[General workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) · [Native file workflows](docs/NATIVE_RESEARCH_WORKFLOW.md) · [Literature discovery](docs/LITERATURE_DISCOVERY.md) · [Method acceptance matrix](reports/METHOD_ACCEPTANCE_MATRIX.json) · [Acceptance snapshot](scripts/acceptance_snapshot.mjs).
 
 ## Arabic academic document production
 Six dedicated specialists, adaptable outlines, Arabic academic profiles and local DOCX audit/formatting tools: [guide](docs/ARABIC_ACADEMIC_DOCUMENTS.md). Native rendering and final index pagination remain separate acceptance gates.

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png" alt="سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي | SIRAG" width="100%">
+</p>
+
 # سِرَاج | SIRAG
 
 **SIRAG — Scientific Intelligence for Research and Analysis in Geography.**
@@ -6,14 +10,15 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.2.0-dev`. تضم 54 مهارة متخصصة و29 وضع تشغيل، وأدوات الأدلة والمراجع والبيانات والتحليل، ومحولات محلية اختيارية، وسبع حزم ZIP محمولة للمنصات. ليست إصدارًا علميًا معتمدًا نهائيًا.
+منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.2.0-dev`. تضم **60 مهارة متخصصة** و**60 وضع تشغيل** (`29` وضع توجيه برمجي رئيسي)، و**101 بطاقة منهجية**، وأدوات الأدلة والمراجع والبيانات والتحليل، ومحولات محلية اختيارية، وسبع حزم ZIP محمولة للمنصات، وواجهة ويب تفاعلية في [index.html](index.html). ليست إصدارًا علميًا معتمدًا نهائيًا.
 
-- [المهارة الرئيسية](SKILL.md) و[المستقلة](standalone/SKILL.md)
-- [حزم المنصات](plugins/packages/) و[دليل التوزيع](docs/SKILL_DISTRIBUTION.md)
+- [الواجهة التفاعلية للأداة (GitHub Pages)](index.html) · [English README](README.md)
+- [المهارة الرئيسية](SKILL.md) و[المستقلة](standalone/SKILL.md) · [مثبت المهارة المحلي](scripts/install_local_skill.py)
+- [حزم المنصات](plugins/packages/) و[دليل التوزيع](docs/SKILL_DISTRIBUTION.md) · [الهوية البصرية](SIRAG_Brand_Kit/README.md)
 - [أدوات التشغيل](docs/EXECUTABLE_TOOLS.md)، [GIS](docs/NATIVE_GIS.md)، [مراجعة Word](docs/DOCUMENT_REVIEW.md)
 - [الخطة](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md)، [حالة التنفيذ](docs/IMPLEMENTATION_TRACKER.md)، [التقرير](reports/08_FINAL_ACCEPTANCE_REPORT.md)
 
-كان العدد التاريخي 62 فحصًا للمكونات على دفعات التطوير، مع فحص بنية الحزم. لم يكتمل اختبار القبول الشامل في بيئات GIS وWord والعملاء. لا تُثبّت تبعيات تلقائيًا أو تفرض اشتراكًا. الترخيص والهوية البصرية غير معتمدين بعد.
+لا تُثبّت تبعيات تلقائيًا أو تفرض اشتراكًا. الترخيص النهائي (`LICENSE`) ما زال بانتظار اعتماد المالك.
 
 ## تحديث الأدوات المحلية
 
@@ -25,7 +30,8 @@
 
 ## الحالة الحالية الموثقة
 
-نجح [التشغيل 46438859658](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/46438859658): 162 اختبار Node و53 اختبار Python أصليًا دون تخطٍّ في مهمة التبعيات الأصلية؛ 215 اختبارًا مميزًا. 138 من 140 بندًا هيكليًا موجودة (الترخيص مؤجل لاعتماد المالك وdist يولد محليًا). 101 بطاقة منهجية، منها 16 مختبرة ببيانات اصطناعية أصلية، و32 حسابية و53 تركيبًا جزئيًا. لم يعتمد أي سيناريو علمي كامل بعد. المحرك عام وغير محصور في المدارس.
+- **الاختبارات التحققية الحالية:** `214/214` اختبار Node ناجح (`node scripts/run_node_tests.mjs`) و`118` اختبار Python مكتشفًا (`101` ناجحًا و`17` متخطى محليًا عند غياب حزم GIS/ML الاختيارية أو الخطوط العربية، وتعمل كاملة دون تخطٍّ في مهمة `native-fixtures` على CI).
+- **الجرد التتبعي والمرحلتان الثانية والثالثة:** `777` سطر متطلب (`PARTIAL`)، و`60` سيناريو قبول (`PARTIAL`)، و`101` بطاقة منهجية، و`47` مصدر بيانات مرشح مصنّف حسب الإتاحة + `185` سجل تكامل، و`6` ملاحق تطويرية. تم تفعيل موصلات OpenAlex وDOAJ بجانب Crossref مع تجربة حية مسجلة في [phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json)، وبوابة الصرامة الأكاديمية وفحص النحو والصرف والبلاغة العلمية والتعلم المنهجي من المصادر وتخطيط الميزانية الحجمية ([academic-formats-and-scientific-rigor.md](knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md)، [arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)، [rigor_to_docx.py](scripts/rigor_to_docx.py)) ونموذج تقرير الطيران ([AVIATION_SOURCE_REPORT_GUIDE.md](docs/AVIATION_SOURCE_REPORT_GUIDE.md)). لم يُعتمد أي سيناريو علمي كامل أو تشغيل فعلي داخل Word/ArcGIS/QGIS بعد.
 
 [سير العمل العام](docs/GENERAL_RESEARCH_WORKFLOW.md) · [محرك الملفات](docs/NATIVE_RESEARCH_WORKFLOW.md) · [اكتشاف الأدبيات](docs/LITERATURE_DISCOVERY.md) · [مصفوفة المنهجيات](reports/METHOD_ACCEPTANCE_MATRIX.json).
 

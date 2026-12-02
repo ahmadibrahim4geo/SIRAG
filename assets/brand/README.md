@@ -6,4 +6,4 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-Visual identity, fonts and palette await owner approval.
+Visual assets (logos, icons, approved banner, palette `#0B4D2C` / `#C08A14` / `#F8F5E9`, and usage guidelines) are available in `SIRAG_Brand_Kit/`. Final project `LICENSE` still awaits owner approval.

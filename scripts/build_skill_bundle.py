@@ -2,10 +2,17 @@
 import argparse, hashlib, json, os, re, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
-EXT={'.md','.json','.csv','.mjs','.py','.geojson','.svg'}
+EXT={'.md','.json','.csv','.mjs','.py','.geojson','.svg','.html'}
+TEXT_EXT=EXT
 SECRET=re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
 MAX_FILE=20*1024*1024
 MAX_TOTAL=150*1024*1024
+
+def canonical_bytes(path,n):
+    data=path.read_bytes()
+    if Path(n).suffix.lower() in TEXT_EXT or n in {'requirements-ci.txt','.gitattributes','.nojekyll'}:
+        return data.replace(b'\r\n',b'\n')
+    return data
 
 def path_parts(rel):
     if not isinstance(rel,str) or not rel or '\\' in rel or ':' in rel or '\x00' in rel or any(x in ('','.','..') for x in rel.split('/')):
@@ -37,11 +44,11 @@ def build(out,root=ROOT):
     if not all('skills/'+n+'/SKILL.md' in explicit for n in modes):raise ValueError('Missing specialist in manifest')
     for n in explicit:
         parts=path_parts(n)
-        if (Path(n).suffix.lower() not in EXT and n!='requirements-ci.txt') or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
+        if (Path(n).suffix.lower() not in EXT and n not in {'requirements-ci.txt','.gitattributes','.nojekyll'}) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
     # Read and inspect every allowed file before creating any archive.
     cache={};total=0
     for n in explicit:
-        data=safe(root,n).read_bytes();total+=len(data)
+        data=canonical_bytes(safe(root,n),n);total+=len(data)
         if total>MAX_TOTAL:raise ValueError('Package size limit exceeded')
         if SECRET.search(data):raise ValueError('Potential secret in '+n)
         cache[n]=data

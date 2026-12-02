@@ -22,4 +22,4 @@ Issue list or scoped copy. Return only requested artifacts; record source and me
 A stylistic alternative is not necessarily an error.
 
 ## Resources
-Detailed governing requirements: [master plan §7](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
+Detailed governing requirements: [master plan §7](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md) and [scientific rhetoric & foreign grammar guide](../../knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md) and `node scripts/sirag.mjs auditAcademicText <doc.json>` for tense/cliché/citation screening. If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.

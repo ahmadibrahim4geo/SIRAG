@@ -1,7 +1,52 @@
-import test from "node:test";import assert from "node:assert/strict";import {discoverLiterature} from "../../scripts/literature_discovery.mjs";
+import test from "node:test";import assert from "node:assert/strict";import {discoverLiterature,discoverOpenAlex,discoverDoaj,discoverLiteratureMulti,decodeAbstractInvertedIndex,normalizeScholarTitle} from "../../scripts/literature_discovery.mjs";
 const q="geographical accessibility method comparison";
 const contract={allowed_actions:["network"],forbidden_actions:[],action_approvals:["network"],network_policy:"ALLOW",approved_public_search_query:q,query_contains_private_data:false};
 test("literature network and exact public query gates",async()=>{let calls=0;const fetcher=async()=>{calls++;throw Error("unexpected")};for(const c of [{...contract,network_policy:"DENY"},{...contract,approved_public_search_query:"another"},{...contract,query_contains_private_data:true}])assert.equal((await discoverLiterature(q,c,{fetcher})).status,"BLOCKED");assert.equal(calls,0)});
 test("literature candidate normalization and duplicate handling",async()=>{const row={DOI:"10.1000/example",title:["Synthetic metadata"],author:[{family:"Test"}],issued:{"date-parts":[[2020]]},"update-to":[{}]};const fetcher=async(url,opts)=>{assert.equal(new URL(url).hostname,"api.crossref.org");assert.equal(new URL(url).searchParams.get("query.bibliographic"),q);assert.equal(opts.redirect,"error");return {ok:true,json:async()=>({message:{items:[row,row,{title:["No DOI"]}]}})}};const x=await discoverLiterature(q,contract,{fetcher});assert.equal(x.records.length,1);assert.equal(x.discarded,2);assert.equal(x.records[0].access_level,"METADATA_ONLY");assert.equal(x.records[0].claim_support,"UNVERIFIED");assert.equal(x.records[0].publication_status,"UPDATE_RELATION_REVIEW_REQUIRED");assert.equal(x.full_text_review,"NOT_RUN")});
 test("literature failure is not absence of research",async()=>{const x=await discoverLiterature(q,contract,{fetcher:async()=>({ok:false,status:429})});assert.equal(x.status,"UNVERIFIED");assert.equal(x.http_status,429);assert.deepEqual(x.records,[])});
 test("literature malformed response fails closed",async()=>{const x=await discoverLiterature(q,contract,{fetcher:async()=>({ok:true,json:async()=>({message:{items:null}})})});assert.equal(x.status,"UNVERIFIED");assert.deepEqual(x.records,[])});
+
+test("OpenAlex abstract decoding, retraction guard, and DOAJ parsing",async()=>{
+ const txt=decodeAbstractInvertedIndex({Spatial:[0],aviation:[1],accessibility:[2]});
+ assert.equal(txt,"Spatial aviation accessibility");
+ assert.equal(normalizeScholarTitle("الإشعاع الشمسي في مصر"),normalizeScholarTitle("الاشعاع الشمسي في مصر"));
+ const oa=await discoverOpenAlex(q,contract,{fetcher:async(url)=>{
+  assert.equal(new URL(url).hostname,"api.openalex.org");
+  return {ok:true,json:async()=>({meta:{count:2},results:[
+   {id:"https://openalex.org/W1",doi:"https://doi.org/10.1000/oa1",title:"Solar UV Study",publication_year:2024,authorships:[{author:{display_name:"A. Author"}}],primary_location:{source:{display_name:"Geo Journal"}},open_access:{is_oa:true,oa_url:"https://example.org/oa1.pdf"},cited_by_count:12,abstract_inverted_index:{Solar:[0],UV:[1]},is_retracted:false},
+   {id:"https://openalex.org/W2",doi:"https://doi.org/10.1000/oa2",title:"Retracted Study",publication_year:2021,is_retracted:true}
+  ]})};
+ }});
+ assert.equal(oa.status,"METADATA_CANDIDATES");
+ assert.equal(oa.records[0].access_level,"ABSTRACT_AVAILABLE");
+ assert.equal(oa.records[0].abstract,"Solar UV");
+ assert.equal(oa.records[1].publication_status,"RETRACTED_NOTICE");
+
+ const dj=await discoverDoaj(q,contract,{fetcher:async(url)=>{
+  assert.equal(new URL(url).hostname,"doaj.org");
+  return {ok:true,json:async()=>({total:1,results:[{id:"d1",bibjson:{title:"Solar UV Study",year:"2024",identifier:[{type:"doi",id:"10.1000/oa1"}],journal:{title:"Geo Journal",license:[{type:"CC BY"}]},link:[{type:"fulltext",url:"https://example.org/dj1"}]}}]})};
+ }});
+ assert.equal(dj.status,"METADATA_CANDIDATES");
+ assert.equal(dj.records[0].license,"CC BY");
+});
+
+test("multi-provider discovery deduplicates across providers and tolerates partial failure",async()=>{
+ const fetcher=async(url)=>{
+  const host=new URL(url).hostname;
+  if(host==="api.crossref.org")return {ok:false,status:503};
+  if(host==="api.openalex.org")return {ok:true,json:async()=>({meta:{count:1},results:[{id:"W1",doi:"https://doi.org/10.1000/shared",title:"Shared Title",publication_year:2025,open_access:{is_oa:false}}]})};
+  if(host==="doaj.org")return {ok:true,json:async()=>({total:2,results:[
+   {id:"d1",bibjson:{title:"Shared Title",year:"2025",identifier:[{type:"doi",id:"10.1000/shared"}],abstract:"DOAJ abstract",journal:{title:"Open J",license:[{type:"CC BY"}]},link:[{type:"fulltext",url:"https://example.org/ft"}]}},
+   {id:"d2",bibjson:{title:"دراسة الإشعاع في مصر",year:"2025",journal:{title:"Arab J"}}}
+  ]})};
+  throw Error("unexpected host");
+ };
+ const res=await discoverLiteratureMulti(q,contract,{providers:["crossref","openalex","doaj"],fetcher});
+ assert.equal(res.status,"METADATA_CANDIDATES");
+ assert.equal(res.deduplicated_count,2);
+ assert.equal(res.providers.find(p=>p.provider==="crossref").status,"UNVERIFIED");
+ const shared=res.records.find(r=>r.doi==="10.1000/shared");
+ assert.deepEqual(shared.providers,["openalex","doaj"]);
+ assert.equal(shared.access_level,"ABSTRACT_AVAILABLE");
+ assert.equal(shared.license,"CC BY");
+});
