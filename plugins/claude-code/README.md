@@ -1,7 +1,15 @@
-# SIRAG — Anthropic Claude Code Adapter
+# SIRAG for Claude Code
 
-- **Project-local Skill:** `.claude/skills/sirag/SKILL.md` — stage safely with `python scripts/install_local_skill.py --target claude-code` (or unzip `plugins/packages/sirag-claude-code-dev.zip`).
-- **Claude Code Plugin Layout:** [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) + [.mcp.json](./.mcp.json) wiring `node scripts/sirag_mcp.mjs` from repository root (adjust `args` to absolute path if loaded outside repo root).
-- **Chat Invocation:** Type `/sirag` in Claude Code (or `/sirag:sirag` when loaded as a namespaced plugin), or trigger via natural research prompts matching `SKILL.md`.
-- **Official Reference:** https://code.claude.com/docs/en/skills
-- **Verification Status:** `sirag_mcp.mjs` stdio protocol tested locally; live Anthropic Claude Code CLI host loading remains `NOT_RUN`.
+Extract `sirag-claude-code-plugin-dev.zip` under `dist/native` in the repository, then register its local marketplace. [Native package guide](../INSTALL_EN.md#native-plugins-with-local-mcp) · [Claude Code installation](https://code.claude.com/docs/en/plugins/install)
+
+```powershell
+python -m zipfile -e dist/native/sirag-claude-code-plugin-dev.zip dist/native
+claude plugin marketplace add ./.claude-plugin/marketplace.json
+claude plugin install sirag@sirag-local-plugins
+claude plugin list --json
+claude mcp list
+```
+
+Use `/sirag:sirag` for the plugin skill or `/sirag:sirag-review` for the review command. To use the portable workspace skill, run `python scripts/install_local_skill.py --target claude-code` and use `/sirag`.
+
+Claude Code 2.1.335 on Windows installed the plugin from an isolated local marketplace and connected to the bundled MCP command. Native validation listed the skill and the dedicated review command. This check covered installation and the local server connection. [Compatibility evidence](../../docs/PLATFORM_COMPATIBILITY.md)

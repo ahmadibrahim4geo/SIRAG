@@ -10,7 +10,7 @@
 | المنصة / العميل | مسار التثبيت المحلي أو المخصص | طريقة الاستدعاء الصريحة داخل الدردشة | الاستدعاء التلقائي بالسياق |
 |---|---|---|---|
 | **Antigravity** | الإضافة الأصلية، أو حزمة المهارة المختصرة مع ملف `WORKFLOW.md` بجوارها | `/sirag` | [دليل التثبيت ونتيجة الاختبار](antigravity/README.md) |
-| **Claude Code** | `.claude/skills/sirag/` + `.claude-plugin/marketplace.json` | `/sirag` أو `/sirag:sirag` أو `/sirag-review` | يفعل تلقائيًا حسب `description` في `SKILL.md` |
+| **Claude Code** | `.claude/skills/sirag/` أو الإضافة الأصلية | `/sirag` لمهارة مساحة العمل. `/sirag:sirag` أو `/sirag:sirag-review` للإضافة | يفعل تلقائيًا حسب `description` في `SKILL.md` |
 | **Claude.ai / Claude Desktop** | رفع `sirag-claude-ai-dev.zip` في Settings -> Capabilities -> Skills، وإضافة MCP في `claude_desktop_config.json` | تفعيل المهارة في المحادثة أو ذكر `SIRAG` / `تحليل المخطوطة` | يتعرف تلقائيًا إذا كانت المهارة مفعّلة |
 | **OpenAI Codex CLI / App** | `.agents/skills/sirag/` أو `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (ومستعرض `/skills` أو `/plugins`) | يفعل تلقائيًا عند تطابق الوصف مع الطلب |
 | **ChatGPT (Web / Custom GPT)** | رفع `sirag-chatgpt-dev.zip` (مهارة محمولة) أو اختياريًا `plugins/chatgpt/custom-gpt-instructions.md` | ذكر اسم المهارة `SIRAG` أو البدء بوضع الحوار `[Mode: Guided]` | غير مضمون تلقائيًا إلا داخل المحادثة التي أُرفقت فيها المهارة |
@@ -58,6 +58,8 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 اختر حزمة `sirag-<host>-plugin-dev.zip` المناسبة لـ Codex أو Copilot CLI أو Claude Code أو Cursor أو Antigravity أو Gemini CLI. فكّ الحزمة ووجّه العميل إلى مجلد `sirag-<host>-plugin`. يشير ملف الكتالوج في المستودع إلى هذا المجلد تحت `dist/native`. اضبط `SIRAG_WORKSPACE_ROOT` في بيئة خادم MCP على المسار المطلق لمجلد المشروع المصرّح به عند التعامل مع الملفات. عمليات المستندات تحتاج Python محليًا، ويمكن تحديد المفسّر عبر `SIRAG_PYTHON`. [أوامر التثبيت حسب العميل](INSTALL_EN.md#native-plugins-with-local-mcp)
 
 في GitHub Copilot CLI، بعد فك حزمته في `dist/native`، شغّل `copilot plugin marketplace add .` من جذر المستودع، ثم `copilot plugin install sirag@sirag-copilot-plugins`. استخدم `copilot skill list` لاكتشاف المهارة و`copilot mcp get sirag` لفحص إعداد الخادم. [توثيق التثبيت والاختبار](github-copilot/README.md)
+
+في Claude Code، بعد فك حزمته في `dist/native`، شغّل `claude plugin marketplace add ./.claude-plugin/marketplace.json` من جذر المستودع، ثم `claude plugin install sirag@sirag-local-plugins`. يعرض `claude mcp list` حالة الاتصال. [توثيق Claude Code](claude-code/README.md)
 
 ---
 

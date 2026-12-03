@@ -740,10 +740,10 @@
               </tr>
               <tr>
                 <td>Claude Code (Anthropic)</td>
-                <td><code>/sirag</code> · <code>/sirag-review</code></td>
-                <td><a href=".claude-plugin/marketplace.json">marketplace.json</a> · <a href="plugins/claude-code/.claude-plugin/plugin.json">plugin.json</a> · <a href="plugins/claude-code/.mcp.json">.mcp.json</a></td>
+                <td><code>/sirag</code> · <code>/sirag:sirag-review</code></td>
+                <td><a href=".claude-plugin/marketplace.json">marketplace.json</a> · <a href="plugins/claude-code/README.md" data-ar="طريقة التثبيت" data-en="Installation guide">طريقة التثبيت</a></td>
                 <td><a href="plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td>
-                <td>Manifest OK / Host <code>NOT_RUN</code></td>
+                <td data-i18n="claudeCodeHostStatus">تثبيت الإضافة واتصال MCP في Claude Code v2.1.335</td>
               </tr>
               <tr>
                 <td>Claude Desktop / Web</td>
@@ -785,7 +785,7 @@
                 <td><code>/sirag</code> · <code>#file:standalone/SKILL.md</code></td>
                 <td><a href=".github/plugin/marketplace.json">marketplace.json</a> · <a href="plugins/github-copilot/README.md" data-ar="طريقة التثبيت" data-en="Installation guide">طريقة التثبيت</a></td>
                 <td><a href="plugins/packages/sirag-github-copilot-dev.zip" download>sirag-github-copilot-dev.zip</a></td>
-                <td data-i18n="copilotHostStatus">تثبيت المهارة وتسجيل خادم MCP في Copilot CLI v1.0.119</td>
+                <td data-i18n="copilotHostStatus">اختبار استدعاء أداة محلية في Copilot CLI v1.0.119</td>
               </tr>
               <tr>
                 <td>OpenCode v2</td>
@@ -911,7 +911,8 @@ const I18N = {
     codexHostStatus: "تثبيت CLI واختبار MCP محلي",
     antigravityHostStatus: "نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22",
     geminiHostStatus: "تثبيت الإضافة واتصال MCP في Windows v0.72.0",
-    copilotHostStatus: "تثبيت المهارة وتسجيل خادم MCP في Copilot CLI v1.0.119",
+    copilotHostStatus: "اختبار استدعاء أداة محلية في Copilot CLI v1.0.119",
+    claudeCodeHostStatus: "تثبيت الإضافة واتصال MCP في Claude Code v2.1.335",
     honestFooter: "المشروع مفتوح المصدر وفق رخصة <a href='LICENSE'>MIT</a>. تعرض <a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل."
   },
   en: {
@@ -981,7 +982,8 @@ const I18N = {
     codexHostStatus: "CLI install and local MCP lookup verified",
     antigravityHostStatus: "Strict validation and plugin installation verified on Windows v1.5.22",
     geminiHostStatus: "Extension installed and MCP connected on Windows v0.72.0",
-    copilotHostStatus: "Skill installed and MCP registered in Copilot CLI v1.0.119",
+    copilotHostStatus: "Local tool call tested in Copilot CLI v1.0.119",
+    claudeCodeHostStatus: "Plugin installed and MCP connected in Claude Code v2.1.335",
     honestFooter: "Open source under the <a href='LICENSE'>MIT license</a>. See the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a> for client installation and runtime results."
   }
 };

@@ -61,9 +61,10 @@ def native_files(host, cache):
             manifest.update({key: source[key] for key in ("displayName", "author", "homepage", "repository", "suggestedPrompts")})
             manifest["$schema"] = "https://antigravity.google/schemas/v1/plugin.json"
         elif host == "claude-code":
+            manifest["author"] = source["author"]
+            manifest["repository"] = source["repository"]
             manifest["mcpServers"] = "./.mcp.json"
-            for command in ("sirag.md", "sirag-review.md"):
-                files[f"commands/{command}"] = cache[f"plugins/{host}/commands/{command}"]
+            files["commands/sirag-review.md"] = cache[f"plugins/{host}/commands/sirag-review.md"]
         files[source_manifest] = json_bytes(manifest)
         files[config_path] = json_bytes({"mcpServers": {"sirag": server}})
 

@@ -58,6 +58,10 @@ def verify_native(directory, repo):
                 raise ValueError(f'Native plugin inventory failed for {host}')
             if any(archive.read(f'{prefix}/{name}') != data for name, data in expected.items()):
                 raise ValueError(f'Native plugin bytes differ from verified sources for {host}')
+            if host == 'claude-code':
+                commands = {name for name in paths if name.startswith(f'{prefix}/commands/')}
+                if commands != {f'{prefix}/commands/sirag-review.md'}:
+                    raise ValueError('Claude plugin needs one review command beside the canonical skill')
             archive.extractall(d)
             package = Path(d)/prefix
             config = json.loads((package/config_file).read_text(encoding='utf-8'))

@@ -10,7 +10,7 @@
 | Platform | Local / Plugin Staging | Explicit Chat Invocation | Automatic Activation |
 |---|---|---|---|
 | **Antigravity** | Native plugin or the compact workspace skill with `WORKFLOW.md` alongside it | `/sirag` | [Staging and host verification](antigravity/README.md) |
-| **Claude Code** | `.claude/skills/sirag/` + `.claude-plugin/marketplace.json` | `/sirag`, `/sirag:sirag`, or `/sirag-review` | Auto-invoked via `SKILL.md` frontmatter description |
+| **Claude Code** | `.claude/skills/sirag/` or the native plugin | `/sirag` for the workspace skill. `/sirag:sirag` or `/sirag:sirag-review` for the plugin | Auto-invoked via `SKILL.md` frontmatter description |
 | **Claude.ai / Claude Desktop** | Upload `sirag-claude-ai-dev.zip` in Capabilities -> Skills; register `plugins/claude-ai/claude_desktop_config.json` | Mention `SIRAG` / attach manuscript with `[Mode: Guided]` | Active whenever skill toggle is enabled |
 | **OpenAI Codex CLI / App** | `.agents/skills/sirag/` or `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (`/skills` or `/plugins`) | Matches task description automatically |
 | **ChatGPT (Web / Custom GPT)** | Upload `sirag-chatgpt-dev.zip` or use optional `plugins/chatgpt/custom-gpt-instructions.md` | Mention `SIRAG` or start with `[Mode: Guided]` / `[Mode: Expert]` | Active within uploaded chat or Custom GPT session |
@@ -57,7 +57,7 @@ Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketp
 |---|---|
 | Codex | Add the checkout as a marketplace and install `sirag@sirag-agents-marketplace`. The installed skill appears as `sirag:sirag`. [Codex packaging](https://developers.openai.com/plugins/build/plugins) |
 | GitHub Copilot CLI | From the checkout, run `copilot plugin marketplace add .` and then `copilot plugin install sirag@sirag-copilot-plugins`. The plugin must be extracted into `dist/native` first. [Copilot adapter](github-copilot/README.md) |
-| Claude Code | Launch with `claude --plugin-dir ./dist/native/sirag-claude-code-plugin` for local development. [Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) |
+| Claude Code | Run `claude plugin marketplace add ./.claude-plugin/marketplace.json` and `claude plugin install sirag@sirag-local-plugins` from the checkout after extraction. For one session, use `claude --plugin-dir ./dist/native/sirag-claude-code-plugin`. [Claude Code adapter](claude-code/README.md) |
 | Cursor / Grok Build | Install the extracted folder through the client’s local plugin directory. [Local plugin testing](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally) |
 | Antigravity CLI | Run `agy plugin validate --strict ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
 | Gemini CLI | Run `gemini extensions install ./dist/native/sirag-gemini-cli-plugin`. [Gemini CLI extension reference](https://geminicli.com/docs/extensions/reference/) |

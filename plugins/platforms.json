@@ -31,9 +31,9 @@
     "distribution": "Project-local skill + .claude-plugin/marketplace.json + commands + .mcp.json",
     "staging_path": ".claude/skills/sirag",
     "official_documentation": "https://code.claude.com/docs/en/skills",
-    "host_test_status": "NOT_RUN",
-    "native_plugin_status": "NOT_RUN",
-    "notes": "Anthropic Claude Code marketplace/plugin + /sirag and /sirag-review commands + stdio MCP"
+    "host_test_status": "PARTIAL",
+    "native_plugin_status": "PARTIAL",
+    "notes": "Claude Code 2.1.335 installed the native plugin from the isolated local marketplace and connected to MCP. Namespaced skill and review command validated."
   },
   {
     "id": "claude-ai",
@@ -78,7 +78,7 @@
     "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "Copilot CLI 1.0.119 installed from the local marketplace and registered the skill and enabled MCP configuration. VS Code and model-driven calls not run."
+    "notes": "Copilot CLI 1.0.119 installed from the local marketplace and completed a tool call with a scripted local provider. Free-form model behavior and VS Code not run."
   },
   {
     "id": "opencode",
