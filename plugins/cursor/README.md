@@ -12,4 +12,6 @@ Extract `sirag-cursor-plugin-dev.zip` from the [development package bundle](../I
 
 ## Windows verification
 
-Cursor CLI `2026.12.02-8b70b6c` approved the shipped project configuration, reported `sirag: ready` and listed 17 tools against the extracted runtime in an isolated Git project. The local plugin chat check stopped at Cursor authentication. Desktop plugin loading and skill invocation remain `NOT_RUN`. [Compatibility matrix](../../docs/PLATFORM_COMPATIBILITY.md)
+Cursor desktop `3.32.25` loaded the extracted plugin from `~/.cursor/plugins/local` in Windows Sandbox with networking disabled. The installed skill matched the published skill by SHA-256. `Cursor Plugins.log` reported one loaded plugin with zero failures, and the workbench registered `plugin-sirag-cursor-plugin-sirag` from the package. Opening the MCP connection failed at `api2.cursor.sh` in the offline guest, and chat showed the sign-in screen. Skill invocation and desktop tool execution remain unverified.
+
+Cursor CLI `2026.12.02-8b70b6c` approved the shipped project configuration, reported `sirag: ready` and listed 17 tools against the extracted runtime in an isolated Git project. The CLI plugin chat check stopped at Cursor authentication. [Compatibility matrix](../../docs/PLATFORM_COMPATIBILITY.md)
