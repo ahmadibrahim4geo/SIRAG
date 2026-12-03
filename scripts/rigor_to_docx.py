@@ -299,8 +299,10 @@ def audit_final_delivery(spec: dict, payload: dict) -> dict:
         [node, "--input-type=module", "-e",
          "import { academicEvidenceAudit } from './scripts/academic_evidence.mjs'; "
          "import { readFileSync } from 'node:fs'; "
-         "process.stdout.write(JSON.stringify(academicEvidenceAudit(JSON.parse(readFileSync(0, 'utf8')))));"],
-        input=json.dumps(evidence), encoding="utf-8", capture_output=True, cwd=ROOT, timeout=30, check=False,
+         "const {evidence, projectOutline} = JSON.parse(readFileSync(0, 'utf8')); "
+         "process.stdout.write(JSON.stringify(academicEvidenceAudit(evidence, projectOutline)));"],
+        input=json.dumps({"evidence": evidence, "projectOutline": spec.get("approved_project_outline")}),
+        encoding="utf-8", capture_output=True, cwd=ROOT, timeout=30, check=False,
     )
     if audit.returncode:
         raise ValueError("Academic evidence did not pass input validation")

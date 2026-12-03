@@ -13,6 +13,8 @@
 
 Word 16.0 independently opened a one-page Arabic proposal produced from the template route. It reported a 566.95 pt page width and 96.4 pt right margin, matching the 20 cm and 3.4 cm fixture. The exported PDF contained the approved heading and body, used Traditional Arabic for the Arabic text, and passed a visual inspection of that page. The fixture establishes the supported formatting settings for one single-section sample.
 
+One advisory-to-DOCX test extracted an approved Arabic chapter and three local heading levels from a larger outline. Actual DOCX readback matched the selected titles and excluded an out-of-scope chapter with a duplicate subheading. It blocked reordered material, unknown selections and a selection invalidated by a changed heading ID. The result chapter remained a separately labeled outline link, and an invented result locator failed the evidence gate. A separate Arabic fixture opened in Word 16.0 with headings at levels 1, 2 and 3. Its one-page PDF was visually inspected, and independent text extraction confirmed all three selected headings and the absence of the four excluded headings.
+
 The [research production guide](RESEARCH_PRODUCTION_ROUTES.md) documents the 17 MCP tools and the new paths. The standalone workflow uses actual tools available on its host. Platform archive verification and native host capability are distinct checks.
 
 Six host-specific development packages now include the local MCP runtime. All six passed the isolated package smoke test with an explicit authorized research workspace. On Windows, the native Codex CLI installed SIRAG, recognized its packaged skill and ran the local elevation catalog tool through the host's MCP connection. [Compatibility matrix and limits](PLATFORM_COMPATIBILITY.md)

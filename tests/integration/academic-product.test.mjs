@@ -227,6 +227,88 @@ test("evidence-gated DOCX receives the current approved outline from the dialogu
   });
 });
 
+test("a selected chapter uses its approved subtree without bringing other thesis sections into the DOCX", async t => {
+  const full = [
+    {id:"intro",title:"المقدمة",level:1},
+    {id:"part-two",title:"الباب الثاني",level:1},
+    {id:"chapter-two",title:"الفصل الثاني: منهج الدراسة",level:2},
+    {id:"sampling",title:"اختيار العينة",level:3},
+    {id:"validation",title:"التحقق من العينة",level:4},
+    {id:"chapter-three",title:"الفصل الثالث: النتائج",level:2},
+    {id:"third-sampling",title:"اختيار العينة",level:3},
+    {id:"conclusion",title:"الخاتمة",level:1}
+  ];
+  const expected=full.slice(2,5).map(section=>({...section,level:section.level-1}));
+  const input={id:"chapter-only",entry:"proposal",mode:"create",categories:["science"],
+    locations:["section-tree:chapter-two", "section:sampling"],
+    contract:{...contract,allowed_actions:["read","analyze","draft","create_output"]},
+    product:{kind:"thesis-chapter",work:"continue",extent:"part",outline:{sections:full,source_sha256:hash}}};
+  const session=await act("start",input);
+  assert.deepEqual(session.summary.academic_product.effective_outline,full);
+  assert.deepEqual(session.summary.academic_product.production_scope,{status:"READY",outline:expected});
+
+  const selected=await act("start",{...input,locations:["section:validation","section:chapter-two"]});
+  assert.deepEqual(selected.summary.academic_product.production_scope.outline,[expected[0],{...expected[2],level:2}]);
+  const exact=await act("start",{...input,locations:["section:chapter-two"]});
+  assert.deepEqual(exact.summary.academic_product.production_scope.outline,[expected[0]]);
+
+  const dir=mkdtempSync(path.join(os.tmpdir(),"sirag-partial-chapter-"));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const target_path=path.join(dir,"chapter-two.docx");
+  const contents=["يشرح الفصل منهج الدراسة المقترح.","يحدد هذا القسم طريقة اختيار العينة.","يوضح هذا القسم طريقة التحقق من العينة."];
+  const spec={genre:"thesis-chapter",language:"ar",title:expected[0].title,delivery_mode:"final",
+    title_page:false,toc:false,creation_approved:true,content_approved:true,
+    sections:expected.map(({id,title,level},i)=>({id,heading:title,level,body:contents[i]})),
+    evidence:{document_type:"standalone-chapter",outline:expected,sources:[],claims:[],
+      objectives:[{id:"objective",text:"وصف منهج الدراسة",method_section_ids:[expected[0].id],result_section_ids:["chapter-three"]}],
+      sections:expected.map((section,i)=>({...section,content_reviewed:true,objective_ids:["objective"],paragraphs:[
+        {id:"p"+i,text:contents[i],claim_ids:[],citation_ids:[],claim_inventory_reviewed:true}
+      ]}))}};
+  const build=(session_state,doc=spec)=>callMcpTool("sirag_build_formatted_docx",{spec:doc,target_path,
+    write_approved:true,allow_temp:true,session_state});
+  const unknown=await act("start",{...input,locations:["section-tree:chapter-two","الفصل الثالث"]});
+  assert.deepEqual(unknown.summary.academic_product.production_scope.unresolved_locations,["الفصل الثالث"]);
+  await assert.rejects(build(unknown.session_state),/requires authorized section/);
+  const whole=await act("start",{...input,product:{...input.product,extent:"whole"}});
+  await assert.rejects(build(whole.session_state),/Whole-document production conflicts/);
+  await assert.rejects(build(session.session_state,{...spec,approved_outline:full}),/differs from current session outline/);
+  await assert.rejects(build(session.session_state,{...spec,approved_project_outline:full}),/comes from the current session/);
+  assert.equal(existsSync(target_path),false);
+
+  const proposal=await act("propose_outline",{reason:"Restructure the chapter after the agreed draft",
+    sections:full.map(section=>section.id==="chapter-two"?{...section,id:"revised-chapter"}:section)},session.session_state);
+  assert.deepEqual(proposal.summary.academic_product.production_scope.outline,expected);
+  const accepted=await act("decide_outline",{revision:proposal.session_state.revision,decision:"accepted"},proposal.session_state);
+  assert.equal(accepted.summary.academic_product.production_scope.status,"SECTION_SELECTION_REQUIRED");
+  await assert.rejects(build(accepted.session_state),/requires authorized section/);
+
+  await t.test("final assembly preserves approved titles and levels and excludes duplicate titles outside scope", async st=>{
+    if(!hasDocx())return st.skip("python-docx and lxml required");
+    const outside={id:"chapter-three",heading:full[5].title,level:1,body:"مادة غير مأذون بها."};
+    await assert.rejects(build(session.session_state,{...spec,sections:[...spec.sections,outside]}),/section headings or order/);
+    await assert.rejects(build(session.session_state,{...spec,sections:[...spec.sections].reverse()}),/section headings or order/);
+    const stale=await build(session.session_state,{...spec,evidence:{...spec.evidence,
+      objectives:[{...spec.evidence.objectives[0],result_section_ids:["invented-result-chapter"]}]}});
+    assert.equal(stale.status,"BLOCKED");
+    assert.ok(stale.evidence_gate.issues.some(issue=>issue.code==="OBJECTIVE_CHAIN"));
+    assert.equal(existsSync(target_path),false);
+    const result=await build(session.session_state);
+    assert.equal(result.delivery_mode,"final",JSON.stringify(result));
+    assert.deepEqual(result.evidence_gate.external_objective_links,[{
+      objective_id:"objective",method_section_ids:[],outcome_section_ids:["chapter-three"],status:"OUTSIDE_DELIVERY_SCOPE"
+    }]);
+    const readback=spawnSync(python,["-X","utf8","-c",[
+      "import json, sys", "from docx import Document", "doc=Document(sys.argv[1])",
+      "print(json.dumps([[p.text,p.style.style_id] for p in doc.paragraphs]))"
+    ].join("\n"),target_path],{encoding:"utf8"});
+    assert.equal(readback.status,0,readback.stderr);
+    const paragraphs=JSON.parse(readback.stdout);
+    assert.deepEqual(paragraphs.filter(([,style])=>style.startsWith("Heading")),expected.map(row=>[row.title,"Heading"+row.level]));
+    assert.ok(contents.every(body=>paragraphs.some(([text])=>text===body)));
+    assert.ok(!paragraphs.some(([text])=>text===full[5].title));
+  });
+});
+
 test("the same advisory session limits manuscript review to its version, category and paragraph", async t => {
   const dir = mkdtempSync(path.join(os.tmpdir(),"sirag-dialogue-review-"));
   t.after(() => rmSync(dir,{recursive:true,force:true}));

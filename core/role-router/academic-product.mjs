@@ -50,6 +50,45 @@ export function outlineSections(sections) {
   });
 }
 
+const sectionLocation = /^(section|section-tree):(.+)$/su;
+
+export function writingOutlineScope(sections, extent, locations) {
+  if (!sections) return {status: "OUTLINE_REQUIRED", outline: null};
+  if (extent !== "part") {
+    return locations.length ? {status: "SECTION_SCOPE_CONFLICT", outline: null} : {status: "READY", outline: sections};
+  }
+
+  const known = new Set(sections.map(section => section.id));
+  const exact = new Set();
+  const trees = new Set();
+  const unresolved = [];
+  for (const locator of locations) {
+    const match = sectionLocation.exec(locator);
+    if (!match || !known.has(match[2])) {
+      unresolved.push(locator);
+      continue;
+    }
+    (match[1] === "section-tree" ? trees : exact).add(match[2]);
+  }
+  if (!locations.length || unresolved.length) {
+    return {status: "SECTION_SELECTION_REQUIRED", outline: null, unresolved_locations: unresolved};
+  }
+
+  const outline = [];
+  const ancestors = [];
+  for (const section of sections) {
+    while (ancestors.length && ancestors.at(-1).level >= section.level) ancestors.pop();
+    const inTree = trees.has(section.id) || ancestors.some(ancestor => trees.has(ancestor.id));
+    const selected = inTree || exact.has(section.id);
+    if (selected) {
+      const selectedDepth = ancestors.filter(ancestor => ancestor.selected).length;
+      outline.push({...section, level: selectedDepth + 1});
+    }
+    ancestors.push({...section, selected});
+  }
+  return {status: "READY", outline};
+}
+
 export function captureProduct(brief, session) {
   if (!brief || !Object.hasOwn(products, brief.kind) || !Object.hasOwn(workModes, brief.work) || !workModes[brief.work].includes(session.mode)) {
     throw Error("Product and work mode must match the authorized session");

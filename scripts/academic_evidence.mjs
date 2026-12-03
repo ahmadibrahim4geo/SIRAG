@@ -2,12 +2,23 @@ import {normalizeDoi} from "./research.mjs";
 const nonempty=x=>typeof x==="string"&&x.trim().length>0&&x.length<=200000;
 const documentTypes=new Set(["research-paper","thesis","scientific-report","research-proposal","standalone-chapter","book","book-chapter","literature-review"]);
 const expositionTypes=new Set(["book","book-chapter","literature-review"]);
-const locationsExist=(ids,sections)=>Array.isArray(ids)&&ids.length>0&&ids.every(id=>sections.has(id));
+const locationsExist=(ids,hasSection)=>Array.isArray(ids)&&ids.length>0&&ids.every(hasSection);
 function indexed(rows,label){if(!Array.isArray(rows)||rows.length>10000)throw Error("Explicit bounded "+label+" required");const m=new Map();for(const row of rows){if(!row||!nonempty(row.id)||m.has(row.id))throw Error("Unique "+label+" IDs required");m.set(row.id,row)}return m}
-export function academicEvidenceAudit(spec){
+export function academicEvidenceAudit(spec,approvedProjectOutline=null){
  if(!spec||!documentTypes.has(spec.document_type))throw Error("Explicit document type required");
  const outline=indexed(spec.outline,"outline"),sections=indexed(spec.sections,"section"),sources=indexed(spec.sources,"source"),claims=indexed(spec.claims,"claim"),objectives=indexed(spec.objectives,"objective");
  if(!outline.size||!sections.size)throw Error("Approved outline and actual section inventory required");
+ const external=new Set();
+ if(approvedProjectOutline!==null){
+  const project=indexed(approvedProjectOutline,"project outline");
+  for(const [id,heading] of outline){
+   if(project.get(id)?.title!==heading.title)throw Error("The scoped heading does not match the approved project outline");
+  }
+  for(const [id,heading] of project){
+   if(!nonempty(heading.title)||!Number.isInteger(heading.level)||heading.level<1||heading.level>9)throw Error("Invalid approved project heading");
+   if(!outline.has(id))external.add(id);
+  }
+ }
  const issues=[];const add=(code,id,detail)=>issues.push({code,id,detail,severity:"BLOCKING_REVIEW"});
  const order=[...sections.keys()];if(JSON.stringify(order)!==JSON.stringify([...outline.keys()].filter(x=>sections.has(x))))add("OUTLINE_ORDER","document","Section order differs from approved outline");
  const cited=new Set(),linkedClaims=new Set(),linkedObjectives=new Set(),coverage=[];
@@ -32,14 +43,23 @@ export function academicEvidenceAudit(spec){
  for(const id of sections.keys())if(!outline.has(id))add("UNAPPROVED_SECTION",id,"Not in approved outline");
  for(const id of claims.keys())if(!linkedClaims.has(id))add("ORPHAN_CLAIM",id,"Not linked to actual paragraph");
  for(const id of sources.keys())if(!cited.has(id))add("UNUSED_REFERENCE",id,"Not cited in paragraph inventory");
+ const projectLocations=id=>sections.has(id)||external.has(id);
+ const objectiveHandoffs=[];
  for(const [id,o] of objectives){
   const exposition=expositionTypes.has(spec.document_type);
   const methodRequired=!exposition||spec.document_type==="literature-review";
   const outcomeRequired=spec.document_type!=="research-proposal";
   const outcomeIds=exposition?o.synthesis_section_ids??o.result_section_ids:o.result_section_ids;
   if(!nonempty(o.text)||!linkedObjectives.has(id)||
-    ((methodRequired||o.method_section_ids!==undefined)&&!locationsExist(o.method_section_ids,sections))||
-    (outcomeRequired&&!locationsExist(outcomeIds,sections)))add("OBJECTIVE_CHAIN",id,"Objective-to-method and result or synthesis chain incomplete");
+    ((methodRequired||o.method_section_ids!==undefined)&&!locationsExist(o.method_section_ids,projectLocations))||
+    (outcomeRequired&&!locationsExist(outcomeIds,projectLocations))){
+   add("OBJECTIVE_CHAIN",id,"Objective-to-method and result or synthesis chain incomplete");
+   continue;
+  }
+  const methods=(o.method_section_ids??[]).filter(sectionId=>external.has(sectionId));
+  const outcomes=outcomeRequired?outcomeIds.filter(sectionId=>external.has(sectionId)):[];
+  if(methods.length||outcomes.length)objectiveHandoffs.push({objective_id:id,method_section_ids:methods,outcome_section_ids:outcomes,status:"OUTSIDE_DELIVERY_SCOPE"});
  }
- return {status:issues.length?"BLOCKED_REVIEW":"DECLARATIONS_CONSISTENT",coverage,issues,scientific_acceptance:"NOT_RUN",publication_allowed:false,limitations:"Audits structured author/reviewer declarations and exact claim locators; cannot discover every uncatalogued claim or independently verify source content, actual scientific truth or publication readiness. Review full prose and source originals."};
+ return {status:issues.length?"BLOCKED_REVIEW":"DECLARATIONS_CONSISTENT",coverage,issues,
+  ...(objectiveHandoffs.length?{external_objective_links:objectiveHandoffs}:{}),scientific_acceptance:"NOT_RUN",publication_allowed:false,limitations:"Audits structured author/reviewer declarations and exact claim locators; cannot discover every uncatalogued claim or independently verify source content, actual scientific truth or publication readiness. Approved project links outside this delivery are outline references only. Review full prose and source originals."};
 }

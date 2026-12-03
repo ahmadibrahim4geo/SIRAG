@@ -1,7 +1,7 @@
 import {allowAction} from "../../scripts/core.mjs";
 import {createHash} from "node:crypto";
 import {resolveRoute} from "./router.mjs";
-import {academicBoard,academicProductRoute,captureProduct,outlineSections} from "./academic-product.mjs";
+import {academicBoard,academicProductRoute,captureProduct,outlineSections,writingOutlineScope} from "./academic-product.mjs";
 
 const fields=["idea","purpose","discipline","geography","period","data","academic_level","guidelines","constraints","language"];
 const questions={
@@ -95,7 +95,10 @@ function productSummary(s){
  const route=academicProductRoute(product,s.locale);
  route.guidance_response=s.answers.guidelines?.status??null;
  if(Object.hasOwn(s.answers,"guidelines")||s.asked.includes("guidelines"))route.question=null;
- return {...product,route,effective_outline:effectiveOutline(product)};
+ const outline=effectiveOutline(product);
+ const writing=["create","continue"].includes(product.work)&&!["source-table","source-report"].includes(product.kind);
+ const production_scope=writing ? writingOutlineScope(outline,product.extent,s.locations) : null;
+ return {...product,route,effective_outline:outline,production_scope};
 }
 
 export function academicProductionHandoff(s,{operation,spec}){
@@ -124,11 +127,18 @@ export function academicProductionHandoff(s,{operation,spec}){
  }
  if(operation!=="docx"||sourceProduct||spec.genre!==product.kind)throw Error("DOCX genre differs from session product");
  need(s,"create_output");
- const outline=effectiveOutline(product);
- if(!outline)throw Error("Current researcher-supplied or accepted outline required");
+ const projectOutline=effectiveOutline(product);
+ const selection=writingOutlineScope(projectOutline,product.extent,s.locations);
+ if(selection.status==="OUTLINE_REQUIRED")throw Error("Current researcher-supplied or accepted outline required");
+ if(selection.status==="SECTION_SCOPE_CONFLICT")throw Error("Whole-document production conflicts with selected section locations");
+ if(selection.status!=="READY")throw Error("Partial DOCX production requires authorized section or section-tree IDs in the current approved outline");
+ const outline=selection.outline;
  if(spec.approved_outline!==undefined&&JSON.stringify(outlineSections(spec.approved_outline))!==JSON.stringify(outline)){
   throw Error("DOCX outline differs from current session outline");
  }
+ const assembly={...spec,approved_outline:outline};
+ if(spec.approved_project_outline!==undefined)throw Error("The project outline for partial DOCX production comes from the current session");
+ if(product.extent==="part")assembly.approved_project_outline=projectOutline;
  const guidance=product.guidance;
  if(guidance?.kind==="docx-template"){
   need(s,"read");
@@ -137,10 +147,10 @@ export function academicProductionHandoff(s,{operation,spec}){
      (spec.format_template?.path!==template.path||spec.format_template?.sha256!==template.sha256)){
    throw Error("DOCX formatting template differs from current session guidance");
   }
-  return {...spec,approved_outline:outline,format_template:template};
+  return {...assembly,format_template:template};
  }
  if(spec.format_template!==undefined)throw Error("Register the DOCX formatting template in the current session guidance");
- return {...spec,approved_outline:outline};
+ return assembly;
 }
 
 export function manuscriptReviewHandoff(s,args,supportedCategories){

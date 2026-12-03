@@ -462,6 +462,9 @@ function handleBuildFormattedDocx(args) {
     throw Error("Explicit write_approved=true required before assembling DOCX");
   }
   const spec = { ...handoffSpec(args, "docx") };
+  if (args.session_state === undefined && spec.approved_project_outline !== undefined) {
+    throw Error("A current advisory session is required for partial project evidence links");
+  }
   const allowTemp = args.allow_temp === true;
   const tgtPath = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
   const tempDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-docx-"));
