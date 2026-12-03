@@ -4,6 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+if __package__:
+    from .native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, skill_sources
+else:
+    from native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, skill_sources
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -17,6 +22,7 @@ def target_dir(target: str) -> Path:
         "gemini-cli": ROOT / ".gemini" / "skills" / "sirag",
         "github-copilot": ROOT / ".github" / "skills" / "sirag",
         "opencode": ROOT / ".opencode" / "skills" / "sirag",
+        "antigravity": ROOT / ".agents" / "skills" / "sirag",
         "antigravity-global": home / ".gemini" / "config" / "skills" / "sirag",
         "gemini-global": home / ".gemini" / "skills" / "sirag",
         "codex-global": home / ".agents" / "skills" / "sirag",
@@ -28,15 +34,18 @@ def target_dir(target: str) -> Path:
     return mapping[target]
 
 
-def canonical_payload() -> dict[str, bytes]:
-    skill = (ROOT / "standalone" / "SKILL.md").read_bytes().replace(b"\r\n", b"\n")
-    notice = (ROOT / "NOTICE.md").read_bytes().replace(b"\r\n", b"\n")
-    return {"SKILL.md": skill, "NOTICE.md": notice}
+def canonical_payload(target: str = "workspace") -> dict[str, bytes]:
+    host = "antigravity" if target in {"antigravity", "antigravity-global"} else target
+    paths = ["standalone/SKILL.md", "NOTICE.md"]
+    if host == "antigravity":
+        paths.append(ANTIGRAVITY_SKILL_PATH)
+    cache = {name: (ROOT / name).read_bytes().replace(b"\r\n", b"\n") for name in paths}
+    return {dest: cache[src] for dest, src in skill_sources(host, cache).items()}
 
 
 def install(target: str, force: bool = False, check_only: bool = False) -> dict:
     dest = target_dir(target)
-    payload = canonical_payload()
+    payload = canonical_payload(target)
     if check_only:
         matches = {
             name: (dest / name).is_file() and (dest / name).read_bytes() == data
@@ -50,7 +59,7 @@ def install(target: str, force: bool = False, check_only: bool = False) -> dict:
         }
 
     dest.mkdir(parents=True, exist_ok=True)
-    written = []
+    pending = {}
     unchanged = []
     for name, data in payload.items():
         out = dest / name
@@ -65,14 +74,16 @@ def install(target: str, force: bool = False, check_only: bool = False) -> dict:
                 raise FileExistsError(
                     f"Existing differing file at {out}; rerun with --force to update"
                 )
-        out.write_bytes(data)
-        written.append(name)
+        pending[name] = data
+
+    for name, data in pending.items():
+        (dest / name).write_bytes(data)
 
     return {
         "target": target,
         "path": str(dest),
-        "status": "INSTALLED_OR_UPDATED" if written else "ALREADY_CURRENT",
-        "written": written,
+        "status": "INSTALLED_OR_UPDATED" if pending else "ALREADY_CURRENT",
+        "written": list(pending),
         "unchanged": unchanged,
         "sha256": {k: hashlib.sha256(v).hexdigest() for k, v in payload.items()},
     }
@@ -91,6 +102,7 @@ if __name__ == "__main__":
             "gemini-cli",
             "github-copilot",
             "opencode",
+            "antigravity",
             "antigravity-global",
             "gemini-global",
             "codex-global",

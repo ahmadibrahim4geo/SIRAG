@@ -9,7 +9,7 @@
 
 | المنصة / العميل | مسار التثبيت المحلي أو المخصص | طريقة الاستدعاء الصريحة داخل الدردشة | الاستدعاء التلقائي بالسياق |
 |---|---|---|---|
-| **Antigravity** | `.agents/skills/sirag/` أو `~/.gemini/config/skills/sirag/` | `/sirag` أو الإشارة إلى الملف `@standalone/SKILL.md` | يفعل تلقائيًا عند ذكر البحث الأكاديمي أو التدقيق اللغوي أو تنسيق DOCX |
+| **Antigravity** | الإضافة الأصلية، أو حزمة المهارة المختصرة مع ملف `WORKFLOW.md` بجوارها | `/sirag` | [دليل التثبيت ونتيجة الاختبار](antigravity/README.md) |
 | **Claude Code** | `.claude/skills/sirag/` + `.claude-plugin/marketplace.json` | `/sirag` أو `/sirag:sirag` أو `/sirag-review` | يفعل تلقائيًا حسب `description` في `SKILL.md` |
 | **Claude.ai / Claude Desktop** | رفع `sirag-claude-ai-dev.zip` في Settings -> Capabilities -> Skills، وإضافة MCP في `claude_desktop_config.json` | تفعيل المهارة في المحادثة أو ذكر `SIRAG` / `تحليل المخطوطة` | يتعرف تلقائيًا إذا كانت المهارة مفعّلة |
 | **OpenAI Codex CLI / App** | `.agents/skills/sirag/` أو `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (ومستعرض `/skills` أو `/plugins`) | يفعل تلقائيًا عند تطابق الوصف مع الطلب |

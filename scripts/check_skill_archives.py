@@ -2,7 +2,7 @@
 import argparse,json,os,subprocess,sys,tempfile,zipfile
 from pathlib import Path,PurePosixPath
 from build_skill_bundle import canonical_bytes, safe
-from native_plugin_profiles import PROFILES, SERVER_PATH, native_files
+from native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, PROFILES, SERVER_PATH, native_files, skill_sources
 def verify(directory):
     root=Path(directory).resolve(strict=True);result=[]
     for name in ('sirag-standalone-dev.zip','sirag-framework-dev.zip'):
@@ -23,8 +23,8 @@ def verify(directory):
 
 def verify_tracked(repo):
     root=Path(repo).resolve(strict=True); packages=root/'plugins/packages'
-    expected_files={'SKILL.md':(root/'standalone/SKILL.md').read_bytes().replace(b'\r\n',b'\n'),'NOTICE.md':(root/'NOTICE.md').read_bytes().replace(b'\r\n',b'\n')}
-    frontmatter = expected_files['SKILL.md'].decode('utf-8').split('---', 2)[1].splitlines()
+    cache = {name: canonical_bytes(safe(root, name), name) for name in ('standalone/SKILL.md', 'NOTICE.md', ANTIGRAVITY_SKILL_PATH)}
+    frontmatter = cache['standalone/SKILL.md'].decode('utf-8').split('---', 2)[1].splitlines()
     descriptions = [line.removeprefix('description: ').strip('"') for line in frontmatter if line.startswith('description: ')]
     if 'name: sirag' not in frontmatter or len(descriptions) != 1 or not 1 <= len(descriptions[0]) <= 200:
         raise ValueError('Portable skill metadata must fit the Claude custom skill upload limit')
@@ -33,9 +33,9 @@ def verify_tracked(repo):
     if {p.name for p in packages.glob('*.zip')}!=expected_names:raise ValueError('Tracked package inventory mismatch')
     results=[]
     for profile in profiles:
-        name='sirag-'+profile['id']+'-dev.zip';prefix=profile['staging_path']
+        host=profile['id'];name='sirag-'+host+'-dev.zip';prefix=profile['staging_path']
         with zipfile.ZipFile(packages/name) as z:
-            expected={prefix+'/'+n:data for n,data in expected_files.items()}
+            expected={prefix+'/'+dest:cache[src] for dest,src in skill_sources(host,cache).items()}
             if len(z.namelist())!=len(expected) or set(z.namelist())!=set(expected) or z.testzip() is not None:raise ValueError('Tracked ZIP integrity failure: '+name)
             if any(z.read(n)!=data for n,data in expected.items()):raise ValueError('Stale canonical skill bytes: '+name)
         results.append({'archive':name,'status':'PASS_TRACKED_CANONICAL_BYTES','host_install':'NOT_RUN'})

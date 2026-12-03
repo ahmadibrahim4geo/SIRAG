@@ -30,6 +30,30 @@ class BundleTests(unittest.TestCase):
             (root/'plugins/full-bundle-files.json').write_text(json.dumps(names[:-1]))
             with self.assertRaises(ValueError):build(p/'dist',root)
             self.assertFalse((p/'dist').exists())
+    def test_antigravity_stages_the_short_entry_and_exact_full_workflow(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'repo';root.mkdir();names=self.setup_repo(root)
+            platforms=root/'plugins/platforms.json'
+            platform_specs=json.loads(platforms.read_text(encoding='utf-8'))
+            prefix='.agents/skills/sirag'
+            platform_specs.append({'id':'antigravity','staging_path':prefix})
+            platforms.write_text(json.dumps(platform_specs),encoding='utf-8')
+            entry_rel='plugins/antigravity/SKILL.md';entry=root/entry_rel
+            entry.parent.mkdir(parents=True)
+            entry_text='# SIRAG\n[Canonical workflow](WORKFLOW.md)\n'
+            entry.write_text(entry_text,encoding='utf-8',newline='\n')
+            (root/'plugins/full-bundle-files.json').write_text(json.dumps(names+[entry_rel]),encoding='utf-8')
+            out=Path(d)/'dist';build(out,root)
+            with zipfile.ZipFile(out/'sirag-antigravity-dev.zip') as archive:
+                self.assertEqual(set(archive.namelist()),{f'{prefix}/{name}' for name in ('SKILL.md','WORKFLOW.md','NOTICE.md')})
+                self.assertEqual(archive.read(f'{prefix}/SKILL.md'),entry_text.encode())
+                canonical=(root/'standalone/SKILL.md').read_bytes().replace(b'\r\n',b'\n')
+                self.assertEqual(archive.read(f'{prefix}/WORKFLOW.md'),canonical)
+            with zipfile.ZipFile(out/'sirag-codex-dev.zip') as archive:
+                self.assertEqual(archive.read(f'{prefix}/SKILL.md'),canonical)
+            entry.write_text(entry_text+'ع'*12_000,encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'load limit'):
+                build(Path(d)/'oversize',root)
     def test_symlink_ancestor_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);root=p/'repo';root.mkdir();self.setup_repo(root);old=root/'skills'/'skill-0';other=p/'outside';old.rename(other)

@@ -9,7 +9,7 @@
 
 | Platform | Local / Plugin Staging | Explicit Chat Invocation | Automatic Activation |
 |---|---|---|---|
-| **Antigravity** | `.agents/skills/sirag/` or `~/.gemini/config/skills/sirag/` | `/sirag` or `@standalone/SKILL.md` | Triggers on academic writing, DOCX proofreading, or geodata/literature discovery prompts |
+| **Antigravity** | Native plugin or the compact workspace skill with `WORKFLOW.md` alongside it | `/sirag` | [Staging and host verification](antigravity/README.md) |
 | **Claude Code** | `.claude/skills/sirag/` + `.claude-plugin/marketplace.json` | `/sirag`, `/sirag:sirag`, or `/sirag-review` | Auto-invoked via `SKILL.md` frontmatter description |
 | **Claude.ai / Claude Desktop** | Upload `sirag-claude-ai-dev.zip` in Capabilities -> Skills; register `plugins/claude-ai/claude_desktop_config.json` | Mention `SIRAG` / attach manuscript with `[Mode: Guided]` | Active whenever skill toggle is enabled |
 | **OpenAI Codex CLI / App** | `.agents/skills/sirag/` or `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (`/skills` or `/plugins`) | Matches task description automatically |
@@ -59,7 +59,7 @@ Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketp
 | GitHub Copilot CLI | Run `copilot plugin install ./dist/native/sirag-github-copilot-plugin`. [Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) |
 | Claude Code | Launch with `claude --plugin-dir ./dist/native/sirag-claude-code-plugin` for local development. [Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) |
 | Cursor / Grok Build | Install the extracted folder through the client’s local plugin directory. [Local plugin testing](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally) |
-| Antigravity CLI | Run `agy plugin validate ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
+| Antigravity CLI | Run `agy plugin validate --strict ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
 | Gemini CLI | Run `gemini extensions install ./dist/native/sirag-gemini-cli-plugin`. [Gemini CLI extension reference](https://geminicli.com/docs/extensions/reference/) |
 
 The package executes Node locally. Configure the MCP process environment with `SIRAG_WORKSPACE_ROOT` set to the authorized project's absolute path for file operations, and `SIRAG_PYTHON` if the document interpreter needs an explicit path. Use a workspace-specific configuration for a different project. Relative file inputs resolve under the configured project and file paths escaping it are rejected. ChatGPT Web and Claude.ai use the portable skill workflow. OpenCode uses its workspace skill and `opencode.json` adapter.

@@ -513,7 +513,7 @@
 
         <label for="wbHost" data-i18n="lblHost">المنصة وطريقة الاستدعاء في الشات</label>
         <select id="wbHost" onchange="buildPrompt()">
-          <option value="antigravity" data-ar="Antigravity — استدعاء صريح (/sirag أو @standalone/SKILL.md)" data-en="Antigravity — Explicit invoke (/sirag or @standalone/SKILL.md)">Antigravity — استدعاء صريح (/sirag أو @standalone/SKILL.md)</option>
+          <option value="antigravity">Antigravity — /sirag</option>
           <option value="claude-code" data-ar="Anthropic Claude Code — أمر (/sirag أو /sirag-review)" data-en="Anthropic Claude Code — Slash command (/sirag or /sirag-review)">Anthropic Claude Code — أمر (/sirag أو /sirag-review)</option>
           <option value="claude-ai" data-ar="Claude.ai / Desktop — Custom Skill + MCP" data-en="Claude.ai / Desktop — Custom Skill + MCP">Claude.ai / Desktop — Custom Skill + MCP</option>
           <option value="codex" data-ar="OpenAI Codex — إشارة ($sirag)" data-en="OpenAI Codex — Mention ($sirag)">OpenAI Codex — إشارة ($sirag)</option>
@@ -733,10 +733,10 @@
             <tbody>
               <tr>
                 <td>Antigravity (Google)</td>
-                <td><code>/sirag</code> · <code>@standalone/SKILL.md</code></td>
+                <td><code>/sirag</code></td>
                 <td><a href="plugins/antigravity/plugin.json">plugin.json</a> · <a href="plugins/antigravity/mcp_config.json">mcp_config.json</a></td>
                 <td><a href="plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td>
-                <td>Local Staged / Host <code>NOT_RUN</code></td>
+                <td data-i18n="antigravityHostStatus">نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22</td>
               </tr>
               <tr>
                 <td>Claude Code (Anthropic)</td>
@@ -909,6 +909,7 @@ const I18N = {
     instDesc: "استخدم المثبّت لإضافة المهارة لمساحة العمل، أو ابنِ حزمة تجمع المهارة وخادم MCP المحلي.",
     nativePluginGuide: "<a href='plugins/INSTALL_AR.md#native-plugins'>دليل الإضافات المستقلة وخادم MCP المحلي</a>",
     codexHostStatus: "تثبيت CLI واختبار MCP محلي",
+    antigravityHostStatus: "نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22",
     geminiHostStatus: "تثبيت الإضافة واتصال MCP في Windows v0.72.0",
     honestFooter: "المشروع مفتوح المصدر وفق رخصة <a href='LICENSE'>MIT</a>. تعرض <a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل."
   },
@@ -977,6 +978,7 @@ const I18N = {
     instDesc: "Stage the skill in a workspace or build a package with the skill and local MCP server.",
     nativePluginGuide: "<a href='plugins/INSTALL_EN.md#native-plugins-with-local-mcp'>Native plugins and local MCP setup</a>",
     codexHostStatus: "CLI install and local MCP lookup verified",
+    antigravityHostStatus: "Strict validation and plugin installation verified on Windows v1.5.22",
     geminiHostStatus: "Extension installed and MCP connected on Windows v0.72.0",
     honestFooter: "Open source under the <a href='LICENSE'>MIT license</a>. See the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a> for client installation and runtime results."
   }

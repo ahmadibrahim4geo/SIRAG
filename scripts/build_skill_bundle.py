@@ -2,9 +2,9 @@
 import argparse, hashlib, json, os, re, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 if __package__:
-    from .native_plugin_profiles import PROFILES, native_files
+    from .native_plugin_profiles import PROFILES, native_files, skill_sources
 else:
-    from native_plugin_profiles import PROFILES, native_files
+    from native_plugin_profiles import PROFILES, native_files, skill_sources
 ROOT=Path(__file__).resolve().parents[1]
 EXT={'.md','.json','.csv','.mjs','.py','.geojson','.svg','.html'}
 TEXT_EXT=EXT
@@ -64,7 +64,9 @@ def build(out,root=ROOT,*,native=False):
     for profile in profiles:
         name=profile['id'];prefix=profile['staging_path'];path_parts(prefix)
         if not isinstance(name,str) or not re.fullmatch(r'[a-z0-9-]+',name) or name in ids or name in ('standalone','framework'):raise ValueError('Invalid platform id')
-        ids.add(name);targets.append(('sirag-'+name+'-dev.zip',prefix,portable))
+        ids.add(name)
+        skill_entries=[(src,dest) for dest,src in skill_sources(name,cache).items()]
+        targets.append(('sirag-'+name+'-dev.zip',prefix,skill_entries))
     if native:
         framework_cache=cache.copy()
         for host in PROFILES:

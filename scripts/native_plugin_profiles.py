@@ -4,6 +4,8 @@ import json
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 SERVER_PATH = "framework/scripts/sirag_mcp.mjs"
+ANTIGRAVITY_SKILL_PATH = "plugins/antigravity/SKILL.md"
+ANTIGRAVITY_SKILL_BODY_LIMIT = 24_000
 
 # Host-specific configuration files and the path variables each loader expands.
 PROFILES = {
@@ -18,6 +20,15 @@ PROFILES = {
 
 def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def skill_sources(host, cache):
+    if host != "antigravity":
+        return {"SKILL.md": "standalone/SKILL.md", "NOTICE.md": "NOTICE.md"}
+    entry = cache[ANTIGRAVITY_SKILL_PATH]
+    if len(entry) > ANTIGRAVITY_SKILL_BODY_LIMIT or b"(WORKFLOW.md)" not in entry:
+        raise ValueError("Antigravity skill entry exceeds the load limit or lacks the bundled workflow link")
+    return {"WORKFLOW.md": "standalone/SKILL.md", "SKILL.md": ANTIGRAVITY_SKILL_PATH, "NOTICE.md": "NOTICE.md"}
 
 
 def native_files(host, cache):
@@ -56,8 +67,7 @@ def native_files(host, cache):
         files[source_manifest] = json_bytes(manifest)
         files[config_path] = json_bytes({"mcpServers": {"sirag": server}})
 
-    files["skills/sirag/SKILL.md"] = cache["standalone/SKILL.md"]
-    files["skills/sirag/NOTICE.md"] = cache["NOTICE.md"]
+    files.update({f"skills/sirag/{dest}": cache[source] for dest, source in skill_sources(host, cache).items()})
     files["LICENSE"] = cache["LICENSE"]
     files["README.md"] = (
         "# SIRAG local research plugin\n\n"

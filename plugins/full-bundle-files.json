@@ -193,6 +193,7 @@
   "plugins/INSTALL_AR.md",
   "plugins/INSTALL_EN.md",
   "plugins/antigravity/README.md",
+  "plugins/antigravity/SKILL.md",
   "plugins/antigravity/mcp_config.json",
   "plugins/antigravity/plugin.json",
   "plugins/chatgpt/README.md",

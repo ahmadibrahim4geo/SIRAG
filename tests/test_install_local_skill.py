@@ -7,6 +7,21 @@ import install_local_skill as ils
 
 
 class InstallLocalSkillTests(unittest.TestCase):
+    def test_antigravity_staging_preserves_both_files_and_requires_explicit_replacement(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest=Path(d)/'.agents'/'skills'/'sirag'
+            with mock.patch.object(ils,'target_dir',return_value=dest):
+                ils.install('codex')
+                canonical=(dest/'SKILL.md').read_bytes()
+                with self.assertRaises(FileExistsError):
+                    ils.install('antigravity')
+                self.assertFalse((dest/'WORKFLOW.md').exists())
+                self.assertEqual((dest/'SKILL.md').read_bytes(),canonical)
+                ils.install('antigravity',force=True)
+                self.assertEqual((dest/'WORKFLOW.md').read_bytes(),canonical)
+                self.assertIn(b'(WORKFLOW.md)',(dest/'SKILL.md').read_bytes())
+                self.assertEqual(ils.install('antigravity',check_only=True)['status'],'IN_SYNC')
+
     def test_install_check_and_refuse_overwrite(self):
         with tempfile.TemporaryDirectory() as d:
             dest = Path(d) / ".agents" / "skills" / "sirag"

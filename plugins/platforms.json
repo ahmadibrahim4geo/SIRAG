@@ -46,12 +46,12 @@
   },
   {
     "id": "antigravity",
-    "distribution": "Project-local skill + plugin.json + mcp_config.json",
+    "distribution": "Compact project-local skill with canonical WORKFLOW.md, plus native MCP plugin",
     "staging_path": ".agents/skills/sirag",
     "official_documentation": "https://antigravity.google/docs/skills",
-    "host_test_status": "NOT_RUN",
-    "native_plugin_status": "NOT_RUN",
-    "notes": "Staged in .agents/skills/sirag + plugins/antigravity/plugin.json + mcp_config.json (invoke via /sirag or @standalone/SKILL.md)"
+    "host_test_status": "PARTIAL",
+    "native_plugin_status": "PARTIAL",
+    "notes": "Antigravity CLI 1.5.22 passed strict validation and installed the compact skill and declared MCP server. Chat tool execution not run."
   },
   {
     "id": "cursor",
@@ -67,9 +67,9 @@
     "distribution": "Gemini CLI extension + skill bundle + stdio MCP",
     "staging_path": ".gemini/skills/sirag",
     "official_documentation": "https://geminicli.com/docs/",
-    "host_test_status": "NOT_RUN",
-    "native_plugin_status": "NOT_RUN",
-    "notes": "Includes plugins/gemini-cli/gemini-extension.json + sirag-gemini-cli-dev.zip + scripts/sirag_mcp.mjs"
+    "host_test_status": "PARTIAL",
+    "native_plugin_status": "PARTIAL",
+    "notes": "Gemini CLI 0.72.0 installed the extension, discovered the skill and connected to MCP in an isolated profile. Chat tool execution not run."
   },
   {
     "id": "github-copilot",
