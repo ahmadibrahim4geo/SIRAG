@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "sirag": {
+      "type": "stdio",
       "command": "node",
       "args": [
         "scripts/sirag_mcp.mjs"

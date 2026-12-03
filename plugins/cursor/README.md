@@ -1,7 +1,15 @@
 # SIRAG — Cursor Adapter
 
-- **Project-local Skill:** `.cursor/skills/sirag/SKILL.md` — stage via `python scripts/install_local_skill.py --target cursor` (or extract [sirag-cursor-dev.zip](../packages/sirag-cursor-dev.zip)).
-- **Cursor MCP Integration:** Copy [mcp.json](./mcp.json) to `.cursor/mcp.json` to connect `scripts/sirag_mcp.mjs` tools inside Cursor Agent.
-- **Chat Invocation:** Type `/sirag` in Cursor Agent chat to run it once, or `@sirag` / `@SKILL.md` to attach its instructions as context.
-- **Official Reference:** https://cursor.com/docs/skills
-- **Verification Status:** `sirag_mcp.mjs` stdio test passes locally; Cursor desktop loading remains `NOT_RUN`.
+## Project setup
+
+1. From the SIRAG checkout, stage the skill with `python scripts/install_local_skill.py --target cursor` or extract the [portable archive](../packages/sirag-cursor-dev.zip) into the project.
+2. Create `.cursor/mcp.json` in the checkout using [the project config](mcp.json). If that file exists, merge the `sirag` entry into `mcpServers` and keep the other entries. The relative Node argument resolves from the checkout root. Set `SIRAG_WORKSPACE_ROOT` in the server environment to the absolute path of the authorized research workspace for file operations.
+3. From the Git project root, run `agent mcp enable sirag`, `agent mcp list`, and `agent mcp list-tools sirag`. In desktop chat, use `/sirag` or attach the staged `SKILL.md`. [Project and user MCP configuration](https://docs.grok.com/build/agents-window/mcp#configuration-locations)
+
+## Native plugin
+
+Extract `sirag-cursor-plugin-dev.zip` from the [development package bundle](../INSTALL_EN.md#native-plugins-with-local-mcp). For desktop, follow the client's [local plugin instructions](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally). Cursor CLI `2026.12.02-8b70b6c` exposes `--plugin-dir <path>` for the extracted plugin folder. Its stock `mcp list` inspects project and user MCP configuration. Use the project setup above to verify a direct connection.
+
+## Windows verification
+
+Cursor CLI `2026.12.02-8b70b6c` approved the shipped project configuration, reported `sirag: ready` and listed 17 tools against the extracted runtime in an isolated Git project. The local plugin chat check stopped at Cursor authentication. Desktop plugin loading and skill invocation remain `NOT_RUN`. [Compatibility matrix](../../docs/PLATFORM_COMPATIBILITY.md)

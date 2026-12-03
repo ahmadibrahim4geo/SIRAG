@@ -14,7 +14,7 @@
 | **Claude.ai / Claude Desktop** | Upload `sirag-claude-ai-dev.zip` in Capabilities -> Skills; register `plugins/claude-ai/claude_desktop_config.json` | Mention `SIRAG` / attach manuscript with `[Mode: Guided]` | Active whenever skill toggle is enabled |
 | **OpenAI Codex CLI / App** | `.agents/skills/sirag/` or `~/.agents/skills/sirag/` + `.agents/plugins/marketplace.json` | `$sirag` (`/skills` or `/plugins`) | Matches task description automatically |
 | **ChatGPT (Web / Custom GPT)** | Upload `sirag-chatgpt-dev.zip` or use optional `plugins/chatgpt/custom-gpt-instructions.md` | Mention `SIRAG` or start with `[Mode: Guided]` / `[Mode: Expert]` | Active within uploaded chat or Custom GPT session |
-| **Cursor** | `.cursor/skills/sirag/` + `.cursor-plugin/marketplace.json` + `plugins/cursor/mcp.json` | `/sirag` or `@sirag` in Agent Chat | Discovers `.cursor/skills/sirag/SKILL.md` |
+| **Cursor** | `.cursor/skills/sirag/` or the native plugin, plus project MCP setup | `/sirag` or attach `SKILL.md` in desktop chat | [Project setup and verified CLI checks](cursor/README.md) |
 | **Gemini CLI** | `.gemini/skills/sirag/` or `plugins/gemini-cli/gemini-extension.json` | `@sirag` + `activate_skill` / MCP tool call | Discovers `.gemini/skills/` or workspace extension |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` or `#file:standalone/SKILL.md` | Reads `.github/skills/sirag/SKILL.md` automatically |
 | **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows v2.4.3 recognized the project archive and connected to local MCP. [Native verification](opencode/README.md#windows-verification) |
@@ -58,7 +58,7 @@ Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketp
 | Codex | Add the checkout as a marketplace and install `sirag@sirag-agents-marketplace`. The installed skill appears as `sirag:sirag`. [Codex packaging](https://developers.openai.com/plugins/build/plugins) |
 | GitHub Copilot CLI | From the checkout, run `copilot plugin marketplace add .` and then `copilot plugin install sirag@sirag-copilot-plugins`. The plugin must be extracted into `dist/native` first. [Copilot adapter](github-copilot/README.md) |
 | Claude Code | Run `claude plugin marketplace add ./.claude-plugin/marketplace.json` and `claude plugin install sirag@sirag-local-plugins` from the checkout after extraction. For one session, use `claude --plugin-dir ./dist/native/sirag-claude-code-plugin`. [Claude Code adapter](claude-code/README.md) |
-| Cursor / Grok Build | Install the extracted folder through the client’s local plugin directory. [Local plugin testing](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally) |
+| Cursor / Grok Build | Use the client's local plugin folder on desktop or `agent --plugin-dir <extracted-folder>` in Cursor CLI. See the [Cursor adapter](cursor/README.md) for the tested project MCP route and the native verification limits. |
 | Antigravity CLI | Run `agy plugin validate --strict ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
 | Gemini CLI | Run `gemini extensions install ./dist/native/sirag-gemini-cli-plugin`. [Gemini CLI extension reference](https://geminicli.com/docs/extensions/reference/) |
 
