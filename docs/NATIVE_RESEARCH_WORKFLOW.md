@@ -1,6 +1,6 @@
 # General native GIS workflow / سير عمل GIS على الملفات الفعلية
 
-The numerical workflow and school example are not the general native engine. This independent local runner composes 23 built-in file adapters: raster alignment, slope/flow, proximity, depression fill, normalized overlay, NDVI, Landsat ST, categorical change; vector buffer, clip, reproject, intersect, union, erase, dissolve, join; normalized polygon choropleth. Each output is a real file; each step and its upstream provenance, hash, parameters and status are recorded. No arbitrary shell or network; unknown methods trigger discovery or separately reviewed implementation.
+The local runner composes 24 built-in file adapters, including raster alignment, slope and flow, proximity, depression fill, normalized overlay, NDVI, Landsat ST, categorical change and viewshed. Vector operations include buffer, clip, reprojection, intersect, union, erase, dissolve, join and normalized polygon choropleth. The delivery manifest records each output, its upstream provenance, hash, parameters and status. The runner uses its built-in adapters. Unknown methods trigger discovery or separate review.
 
 ```sh
 python scripts/native_workflow.py /private/authorized-config.json /private/new-output-folder
@@ -15,6 +15,6 @@ Output IDs can serve as later inputs. Preflight checks all input names, order, f
 
 Known-answer tests: terrain slope and categorical change chained to proximity; vector clip chained to map; unauthorized file, unsupported operation and failed-step termination. Results only after CI. All examples synthetic, not regional measurements.
 
-See [raster science](RASTER_SCIENCE.md) for additional terrain, spectral, cost and drainage products.
+See [raster science](RASTER_SCIENCE.md) for terrain, spectral, cost, drainage and visibility products.
 
 Geometry repair is an explicit operation, never an implicit part of reprojection: `repair-polygons` with layer, ID field, recognized equal-area diagnostic CRS, max relative area change and explicit approval. See `scripts/geometry_repair.py`.

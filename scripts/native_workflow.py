@@ -85,6 +85,12 @@ def _adapter(op,paths,out,p):
     if op=='terrain-product':
         from raster_science import terrain_product
         _keys(p,['operation','vertical_metres','azimuth','altitude'],['operation','vertical_metres']);return terrain_product(paths[0],out,**p)
+    if op == 'viewshed':
+        from raster_science import viewshed_product
+        allowed = ['observer_xy', 'observer_height_m', 'target_height_m', 'max_distance_m',
+                   'vertical_metres', 'flat_earth_confirmed']
+        _keys(p, allowed, allowed)
+        return viewshed_product(paths[0], out, **p)
     if op=='spectral-product':
         from raster_science import spectral_product
         _keys(p,['index','band_roles','qa_reviewed','savi_l'],['index','band_roles','qa_reviewed']);return spectral_product(paths,out,**p)
@@ -100,6 +106,7 @@ def _adapter(op,paths,out,p):
     raise ValueError('Unknown adapter; discover and review a suitable implementation')
 # Number of named file inputs and formats, fixed output suffix. Overlay accepts >=2 TIFFs.
 OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif'),'repair-polygons':(['.gpkg'],'.gpkg'),'terrain-product':(['.tif'],'.tif'),'spectral-product':(None,'.tif'),'cost-distance':(['.tif','.tif'],'.tif'),'drainage-product':(['.tif'],'.tif')}
+OPS['viewshed'] = (['.tif'], '.tif')
 
 def execute(spec,target):
     _keys(spec,['id','question','contract','inputs','steps'],['id','question','contract','inputs','steps'])

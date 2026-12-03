@@ -22,7 +22,7 @@ def degradation_screen(land_cover,productivity,soil_carbon,dryland_mask,indicato
     out=np.full(a.shape,np.nan);out[eligible&complete]=0;out[eligible&complete&pos&~neg]=1;out[eligible&neg]=-1
     return {'status':'PARTIAL','categories':[[int(z) if np.isfinite(z) else None for z in row] for row in out],'counts':{'degraded':int((out==-1).sum()),'stable':int((out==0).sum()),'improved':int((out==1).sum()),'unknown_dryland':int((eligible&~np.isfinite(out)).sum()),'outside_dryland':int((mask==0).sum()),'unknown_mask':int((~np.isfinite(mask)).sum())},'limitations':'Screening only from externally assessed change categories. Does not calculate indicators, determine significance, attribute degradation to desertification or certify SDG reporting. Negative known indicator flags a cell even if another is missing; otherwise incomplete cells unknown.'}
 
-def viewshed(dem,dx_m,dy_m,observer_cell,observer_height_m,target_height_m,max_distance_m,vertical_metres,flat_earth_confirmed):
+def viewshed(dem,dx_m,dy_m,observer_cell,observer_height_m,target_height_m,max_distance_m,vertical_metres,flat_earth_confirmed,*,distinguish_outside=False):
     """Piecewise-constant cell terrain, centre rays, exact positive-length cell intervals."""
     import numpy as np
     a=np.asarray(dem,dtype=float)
@@ -33,7 +33,8 @@ def viewshed(dem,dx_m,dy_m,observer_cell,observer_height_m,target_height_m,max_d
     def ray(ty,tx):
         if (ty,tx)==(oy,ox):return 1
         vx=tx-ox;vy=ty-oy
-        if math.hypot(vx*dx_m,vy*dy_m)>max_distance_m or not np.isfinite(a[ty,tx]):return None
+        if math.hypot(vx*dx_m,vy*dy_m)>max_distance_m:return 2 if distinguish_outside else None
+        if not np.isfinite(a[ty,tx]):return None
         tz=float(a[ty,tx])+target_height_m
         x,y=ox,oy;sx=1 if vx>0 else -1;sy=1 if vy>0 else -1
         nx=.5/abs(vx) if vx else math.inf;ny=.5/abs(vy) if vy else math.inf
@@ -53,7 +54,7 @@ def viewshed(dem,dx_m,dy_m,observer_cell,observer_height_m,target_height_m,max_d
             if z>=low:return 0
         return None if unknown else 1
     grid=[[ray(y,x) for x in range(w)] for y in range(h)]
-    return {'status':'PARTIAL','visibility':grid,'visible_cells':sum(z==1 for row in grid for z in row),'blocked_cells':sum(z==0 for row in grid for z in row),'unknown_or_outside_cells':sum(z is None for row in grid for z in row),'limitations':'Cell-centre rays over piecewise-constant elevations, corner-only contacts ignored, grazing blocked; no curvature/refraction, buildings, vegetation or uncertainty. Observer/target cells excluded from obstruction. Not a field safety decision.'}
+    return {'status':'PARTIAL','visibility':grid,'visible_cells':sum(z==1 for row in grid for z in row),'blocked_cells':sum(z==0 for row in grid for z in row),'unknown_or_outside_cells':sum(z is None or z==2 for row in grid for z in row),'limitations':'Cell-centre rays over piecewise-constant elevations, corner-only contacts ignored, grazing blocked; no curvature/refraction, buildings, vegetation or uncertainty. Observer/target cells excluded from obstruction. Not a field safety decision.'}
 
 OPS={'flood-exposure':flood_exposure,'degradation-screen':degradation_screen,'viewshed':viewshed}
 if __name__=='__main__':

@@ -48,6 +48,63 @@ class NativeWorkflow(unittest.TestCase):
             s['contract']['input_paths']=[str(a),str(b)]
             with self.assertRaises(ValueError):execute(s,root/'unauthorized')
             self.assertFalse((root/'unauthorized').exists())
+    def test_viewshed_geotiff_preserves_scope_and_visibility_classes(self):
+        import numpy as np
+        import rasterio
+        from rasterio.transform import from_origin
+        from native_workflow import execute
+        from research_io import digest
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            dem = root / 'scenic-park.tif'
+            transform = from_origin(300000, 3300000, 10, 20)
+            elevations = np.array([[0, 0, 0, 0, 0], [0, 0, 10, 0, 0], [0, -9999, 0, 0, 0]], dtype='float64')
+            with rasterio.open(dem, 'w', driver='GTiff', width=5, height=3, count=1,
+                               dtype='float64', crs='EPSG:32636', transform=transform, nodata=-9999) as file:
+                file.write(elevations, 1)
+            source_hash = digest(dem)
+            parameters = {'observer_xy': [300004, 3299973], 'observer_height_m': 1, 'target_height_m': 1,
+                          'max_distance_m': 31, 'vertical_metres': True, 'flat_earth_confirmed': True}
+            steps = [('park_visibility', 'viewshed', ['dem'], parameters)]
+            target = root / 'provided-results'
+            manifest = execute(self.config({'dem': dem}, steps), target)
+            self.check(manifest, target)
+            observation = manifest['steps'][0]['result']
+            self.assertEqual(observation['observer_cell_row_col'], [1, 0])
+            self.assertEqual(observation['observer_model_xy'], [300005, 3299970])
+            self.assertEqual([observation[key] for key in ('visible_cells', 'blocked_cells', 'outside_range_cells', 'unknown_cells')],
+                             [7, 1, 5, 2])
+            with rasterio.open(target / 'park_visibility.tif') as file:
+                self.assertEqual(file.crs.to_epsg(), 32636)
+                self.assertEqual(file.transform, transform)
+                self.assertEqual(file.descriptions[0], 'viewshed')
+                expected = [[1, 1, 1, 2, 2], [1, 1, 1, 0, 2], [1, np.nan, np.nan, 2, 2]]
+                np.testing.assert_array_equal(file.read(1), expected)
+                np.testing.assert_array_equal(np.ma.getmaskarray(file.read(1, masked=True)), np.isnan(expected))
+            self.assertEqual(manifest['source_records']['dem']['sha256'], source_hash)
+            self.assertEqual(digest(dem), source_hash)
+
+            for name, change in [('outside', {'observer_xy': [299999, 3299973]}),
+                                 ('confirmation', {'flat_earth_confirmed': False})]:
+                with self.subTest(name=name):
+                    config = self.config({'dem': dem}, [('visibility', 'viewshed', ['dem'], {**parameters, **change})])
+                    failed = root / name
+                    rejection = execute(config, failed)
+                    self.assertEqual(rejection['status'], 'FAIL')
+                    self.assertEqual(rejection['artifacts'], [])
+                    self.assertFalse((failed / 'visibility.tif').exists())
+
+            geographic = root / 'degrees.tif'
+            with rasterio.open(geographic, 'w', driver='GTiff', width=5, height=3, count=1,
+                               dtype='float64', crs='EPSG:4326', transform=from_origin(30, 31, .01, .01),
+                               nodata=-9999) as file:
+                file.write(elevations, 1)
+            config = self.config({'dem': geographic}, steps)
+            rejection = execute(config, root / 'geographic-rejected')
+            self.assertIn('projected metre grid', rejection['steps'][0]['reason'])
+            self.assertEqual(rejection['artifacts'], [])
+
     def test_pipeline_rejects_unknown_and_failed_steps(self):
         import numpy as np,rasterio
         from rasterio.transform import from_origin

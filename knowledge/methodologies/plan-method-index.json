@@ -6186,12 +6186,12 @@
       "Scientific and regional suitability not inferred from tool availability."
     ],
     "data_requirements": [
-      "DEM, observer/target heights, curvature policy"
+      "North-up metre-projected DEM, observer coordinates in its CRS, elevation and heights in metres, range and an explicit curvature policy"
     ],
     "equations": [
       "For each target, compare line height over intersected cells with DEM elevation; classify visible/blocked/unknown"
     ],
-    "units": "binary/unknown grid",
+    "units": "categorical grid, 0 blocked, 1 visible, 2 outside range, NoData unknown in the GeoTIFF workflow",
     "preprocessing": [
       "Inventory inputs, preserve originals, check CRS/units/missingness and scope"
     ],
@@ -6203,12 +6203,13 @@
     ],
     "engine_mappings": [
       "GRASS/QGIS/ArcGIS",
-      "scripts/environment_native.py#viewshed"
+      "scripts/environment_native.py#viewshed",
+      "scripts/native_workflow.py#viewshed"
     ],
     "implementation_status": "PARTIAL_COMPOSITION",
     "limitations": "This catalog card is a discovery and routing entry, not a validated regional MethodCard. Complete equations, parameter definitions, sources and applicable assumptions before scientific execution. Bounded piecewise-constant cell grid, short flat-earth model. CI pending; scientific and regional acceptance not established.",
     "validation": [
-      "Known occlusion, distance and DEM quality"
+      "Check known occlusion, metric range, missing terrain, CRS and GeoTIFF readback on a rectangular-grid fixture"
     ],
     "example": {
       "type": "ILLUSTRATIVE_SYNTHETIC",

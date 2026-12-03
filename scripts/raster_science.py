@@ -61,6 +61,41 @@ def terrain_product(source,target,operation,vertical_metres,azimuth=315.,altitud
     valid=np.isfinite(np.stack(q)).all(axis=0);out=np.full(a.shape,np.nan);out[1:-1,1:-1]=np.where(valid,v,np.nan)
     return _write(out,p,[source],target,unit,operation,{'limitations':'3x3 complete neighborhood only; border and incomplete neighborhoods NoData; grid north; Riley TRI; curvature is directional horizontal second derivative, not a standardized profile/plan curvature convention; hillshade excludes cast shadows.'})
 
+def viewshed_product(source, target, observer_xy, observer_height_m, target_height_m,
+                     max_distance_m, vertical_metres, flat_earth_confirmed):
+    """Write the bounded cell-centre visibility model to the original metric grid."""
+    import numpy as np
+    from rasterio.transform import rowcol, xy
+    from environment_native import viewshed
+
+    if not isinstance(observer_xy, list) or len(observer_xy) != 2 or not all(
+        type(value) in (int, float) and math.isfinite(value)
+        for value in (*observer_xy, observer_height_m, target_height_m, max_distance_m)
+    ):
+        raise ValueError('Finite projected observer [x, y], heights and range required')
+    (dem,), profile = _read([source], limit=128 * 128)
+    dx, dy = metric_grid(profile)
+    transform = profile['transform']
+    row, col = map(int, rowcol(transform, *observer_xy, op=math.floor))
+    model = viewshed(dem, dx, dy, [row, col], observer_height_m, target_height_m,
+                     max_distance_m, vertical_metres, flat_earth_confirmed,
+                     distinguish_outside=True)
+    result = np.asarray(model['visibility'], dtype='float64')
+    outside = int(np.count_nonzero(result == 2))
+    return _write(result, profile, [source], target, 'class code', 'viewshed', {
+        'model': 'piecewise-constant-cell-centre',
+        'crs': profile['crs'].to_string(),
+        'class_codes': {'blocked': 0, 'visible': 1, 'outside_range': 2, 'unknown': None},
+        'observer_input_xy': observer_xy,
+        'observer_cell_row_col': [row, col],
+        'observer_model_xy': [float(coordinate) for coordinate in xy(transform, row, col)],
+        'visible_cells': model['visible_cells'],
+        'blocked_cells': model['blocked_cells'],
+        'outside_range_cells': outside,
+        'unknown_cells': model['unknown_or_outside_cells'] - outside,
+        'limitations': model['limitations'],
+    })
+
 # Band roles are explicit and supplied as scaled, QA-masked reflectance.
 SPECTRAL={'NDVI':['nir','red'],'NDMI':['nir','swir1'],'NBR':['nir','swir2'],'NBR2':['swir1','swir2'],'NDSI':['green','swir1'],'MNDWI':['green','swir1'],'NDWI-MCFEETERS':['green','nir'],'NDBI':['swir1','nir'],'SAVI':['nir','red'],'EVI':['nir','red','blue'],'MSAVI':['nir','red'],'BSI':['swir1','red','nir','blue']}
 def spectral_product(paths,target,index,band_roles,qa_reviewed,savi_l=None):
