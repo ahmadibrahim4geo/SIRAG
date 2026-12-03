@@ -9,6 +9,21 @@ test("Arabic alerts report only the unprotected target and preserve valid antece
  assert.equal(alerts.length,1);
  assert.equal(alerts[0].code,"AR_FIVE_VERBS_PLURAL_NUN");
  assert.deepEqual(alerts[0].matches,["يفحصون"]);
+ assert.equal(alerts[0].proposed_edits[0].replacement,"يفحصوا");
+});
+
+test("Arabic correction candidates keep exact offsets and preserve attached pronouns",()=>{
+ const text="🔎 كتب الباحث «لن يراجعونها». لن يراجعونها، ولم يفحصواها، وكي تراجعين نقترح العينة. لن يراجعو الجداول. پلان لن يفحصوا. پلانلن يراجعونها.";
+ const candidates=detectRhetoricAndSyntaxAlerts(text).flatMap(alert=>{
+  if(!alert.proposed_edits)return [];
+  assert.equal(alert.offset_unit,"utf16");
+  return alert.proposed_edits.map(edit=>({category:alert.category,...edit}));
+ });
+ assert.deepEqual(candidates.map(({category,original,replacement})=>[category,original,replacement]),[
+  ["grammar","يراجعونها","يراجعوها"],["grammar","تراجعين","تراجعي"],
+  ["spelling","يراجعو","يراجعوا"],["spelling","يفحصواها","يفحصوها"]
+ ]);
+ for(const {start,end,original} of candidates)assert.equal(text.slice(start,end),original);
 });
 
 test("aviation gold-standard source report passes rigor audit",()=>{

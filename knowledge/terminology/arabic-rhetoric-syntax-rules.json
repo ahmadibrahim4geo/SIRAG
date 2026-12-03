@@ -126,6 +126,61 @@
     "suggestion": "تحذف نون الفعل المضارع المتصل بألف الاثنين عند النصب أو الجزم، وتبقى ألف الاثنين."
   },
   {
+    "code": "AR_FIVE_VERBS_PLURAL_OBJECT_NUN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي|أَ?نْ?)[ \\t]+((يستخدم|يحلل|يراجع|يقارن|يفحص|يكتب|يرصد|يتابع|يقرأ|يستخرج|تحلل|تراجع|تكتب)ون(هما|هم|هنّ?|ها|ه|نا|ني|كم|ك))(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>و\\g<3>",
+    "suggestion": "تحذف نون الرفع بعد الناصب أو الجازم. يبقى ضمير المفعول به متصلًا بواو الجماعة."
+  },
+  {
+    "code": "AR_FIVE_VERBS_SECOND_PERSON_FEMININE_NUN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي|أَ?نْ?)[ \\t]+((تستخدم|تحلل|تراجع|تقارن|تفحص|تكتب|ترصد|تتابع|تتحقق|تستخرج)ين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ي",
+    "suggestion": "تحذف نون الرفع من المضارع المتصل بياء المخاطبة بعد الناصب أو الجازم، وتبقى ياء المخاطبة."
+  },
+  {
+    "code": "AR_PLURAL_WAW_MISSING_ALIF",
+    "language": "ar",
+    "category": "spelling",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي|أَ?نْ?)[ \\t]+((?:يستخدم|يحلل|يراجع|يقارن|يفحص|يكتب|يرصد|يتابع|يستخرج|تحلل|تراجع|تكتب)و)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<1>ا",
+    "suggestion": "تكتب الألف الفارقة بعد واو الجماعة إذا انتهى الفعل بها. يؤخذ الاقتراح هنا من صيغة الفعل وعامله."
+  },
+  {
+    "code": "AR_PLURAL_WAW_ALIF_BEFORE_PRONOUN",
+    "language": "ar",
+    "category": "spelling",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي|أَ?نْ?)[ \\t]+((يستخدم|يحلل|يراجع|يقارن|يفحص|يكتب|يرصد|يتابع|يستخرج|تحلل|تراجع|تكتب)وا(هما|هم|هنّ?|ها|ه|نا|ني|كم|ك))(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>و\\g<3>",
+    "suggestion": "تحذف الألف الفارقة عند اتصال ضمير المفعول بواو الجماعة."
+  },
+  {
+    "code": "AR_INNA_AFTER_REPORTED_SPEECH",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:قال|قالت|يقول|تقول|قيل|قلنا)(?:[ \\t]+(?:الباحث(?:ة)?|المؤلف(?:ة)?|المراجع(?:ة)?|الدكتور(?:ة)?|الفريق|المشاركون|الباحثون))?(?:[ \\t]*[:：][ \\t]*|[ \\t]+)(أ(ن(?:ّ(?:ه(?:ما|ا|م|ن)?|نا|ني|ما|ك(?:ما|م|ن)?)?|(?:ه(?:ما|ا|م|ن)?|نا|ني|ما|ك(?:ما|م|ن)?)|(?=[ \\t]+(?:هذا|هذه|ما|المراجعة|النتائج|العينة|البيانات|الفروق|الاختبار|التحليل|الأدلة)(?![\\w\\u0621-\\u065f])))))(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "إ\\g<2>",
+    "suggestion": "تكسر همزة «إن» في حكاية القول. راجع أن الفعل يحكي جملة خبرية قبل قبول التعديل."
+  },
+  {
     "code": "AR_PLURAL_CASE_AFTER_PREPOSITION",
     "language": "ar",
     "category": "grammar",

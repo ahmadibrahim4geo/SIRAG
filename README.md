@@ -21,7 +21,7 @@ SIRAG is a modular scientific research and geospatial analysis framework for res
 - **Install locally:** `python scripts/install_local_skill.py --target workspace --force` (or `--target claude-code`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`). See [INSTALL_EN.md](plugins/INSTALL_EN.md) | [INSTALL_AR.md](plugins/INSTALL_AR.md).
 - **Explicit chat triggers** `/sirag` in Antigravity, Claude Code, Cursor or Copilot, `$sirag` in Codex, and `@sirag` in OpenCode v2. See the [installation guide](plugins/INSTALL_EN.md) for file references and uploads.
 - **Dialogue modes:** Start in `[Mode: Guided]` (default for open/ambiguous requests: Goal-First card + 1-2 targeted questions per round), `[Mode: Quick]` (direct scoped edits), or `[Mode: Expert]` (deep architectural/methodological review).
-- **Working routes:** The full framework offers 17 MCP tools. The workbench prepares prompts in the browser. Local assembly can render an approved chapter from a larger outline and apply supported formatting from a versioned Word sample. [Research and manuscript production](docs/RESEARCH_PRODUCTION_ROUTES.md)
+- **Working routes:** The full framework offers 17 MCP tools. The workbench prepares prompts in the browser. Local assembly uses approved outlines and supported Word sample formatting. Arabic review can show the exact passage, proposed replacement and reason within the authorized category. [Research and manuscript production](docs/RESEARCH_PRODUCTION_ROUTES.md) · [Arabic review evidence](docs/ARABIC_LANGUAGE_REVIEW.md)
 
 ### Start from what you have
 

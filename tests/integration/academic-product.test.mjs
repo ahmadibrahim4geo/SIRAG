@@ -347,7 +347,7 @@ test("the same advisory session limits manuscript review to its version, categor
   await t.test("audits and corrects selected Arabic grammar in a new local copy", async st => {
     if (!hasDocx()) return st.skip("python-docx and lxml required");
     const before = ["المحللون لم يستخدمون القيم المقدَّرة في الفحص الأول.",
-      "الخبيران لم يحللان العينة في الجلسة الأولى."];
+      "قال الباحث أن النتائج أولية. لن يراجعونها الآن، ولن يراجعو الجداول قبل التحقق من 12 قيمة. ونقلوا «لم يفحصونها» كما وردت."];
     const created = spawnSync(python, ["-X","utf8","-c",
       "from docx import Document; import sys; d=Document(); [d.add_paragraph(p) for p in sys.argv[2:]]; d.save(sys.argv[1])",
       source_path,...before], {encoding:"utf8"});
@@ -356,17 +356,17 @@ test("the same advisory session limits manuscript review to its version, categor
     session = await act("start", {...input,document:{...input.document,sha256}});
     const audit = await review();
     assert.deepEqual(audit.authorized_paragraph_indices,[1]);
-    assert.equal(audit.findings_count,1);
-    assert.equal(audit.findings[0].category,"grammar");
+    assert.equal(audit.findings_count,2);
+    assert.ok(audit.findings.every(finding=>finding.category==="grammar"));
     session = await act("start", {...input,mode:"edit",document:{...input.document,sha256},
       product:{...input.product,work:"edit"}});
     const corrected = await review({mode:"corrected-copy",target_path,write_approved:true,edits_approved:true});
-    assert.equal(corrected.applied_count,1);
+    assert.equal(corrected.applied_count,2);
     const opened = spawnSync(python, ["-X","utf8","-c",
       "import json, sys; from docx import Document; print(json.dumps([p.text for p in Document(sys.argv[1]).paragraphs]))",
       target_path], {encoding:"utf8"});
     assert.equal(opened.status,0,opened.stderr);
-    assert.deepEqual(JSON.parse(opened.stdout),[before[0],before[1].replace("يحللان","يحللا")]);
+    assert.deepEqual(JSON.parse(opened.stdout),[before[0],before[1].replace("أن النتائج","إن النتائج").replace("يراجعونها","يراجعوها")]);
     assert.equal(fingerprint(source_path),sha256);
   });
 });
@@ -383,6 +383,7 @@ test("a pasted Arabic excerpt keeps its advisory scope without a Word document",
   const result = await review({});
   assert.deepEqual(result.categories,["grammar"]);
   assert.deepEqual(result.rhetoric_alerts.flatMap(alert=>alert.matches),["أربعة خرائط","يكونون"]);
+  assert.deepEqual(result.rhetoric_alerts.flatMap(alert=>alert.proposed_edits.map(edit=>edit.replacement)),["أربع خرائط","يكونوا"]);
   await assert.rejects(review({text:text+" فقرة جديدة."}), /differs from the current session excerpt/);
   await assert.rejects(review({categories:["spelling"]}), /categories exceed session scope/);
   await assert.rejects(review({paragraph_indices:[0]}), /apply to DOCX inputs/);

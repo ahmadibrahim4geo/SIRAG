@@ -19,9 +19,10 @@ class UnifiedReviewUnitTests(unittest.TestCase):
     def test_arabic_context_fixture_spans_and_replacement_surfaces(self):
         corpus = json.loads((ROOT / "tests/fixtures/arabic-syntax-context-cases.json").read_text(encoding="utf-8"))
         result = udr.evaluate_review_spans(corpus)
-        self.assertEqual(result["cases"], 30)
-        self.assertEqual(result["by_category"]["grammar"], {"tp": 15, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0})
-        self.assertEqual(result["replacement_by_category"]["grammar"], {"expected": 15, "exact": 15, "wrong": 0, "undetected": 0})
+        self.assertEqual(result["cases"], 44)
+        self.assertEqual(result["by_category"]["grammar"], {"tp": 20, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0})
+        self.assertEqual(result["replacement_by_category"]["grammar"], {"expected": 20, "exact": 20, "wrong": 0, "undetected": 0})
+        self.assertEqual(result["replacement_by_category"]["spelling"], {"expected": 2, "exact": 2, "wrong": 0, "undetected": 0})
         self.assertEqual(result["replacement_by_category"]["style"]["exact"], 1)
 
     def test_arabic_grammar_preserves_valid_forms_and_quotes(self):

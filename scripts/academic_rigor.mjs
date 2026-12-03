@@ -23,8 +23,10 @@ const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
  category:r.category||"style",
  classification:r.classification||"STYLE_SUGGESTION",
  confidence:r.confidence||"context_required",
- pattern:new RegExp(r.pattern,"g"+(r.flags||"").replace(/g/g,"")),
+ pattern:new RegExp(r.pattern.replaceAll("[\\w\\u0621-\\u065f]","[\\p{L}\\p{N}_\\u0621-\\u065f]"),"dgu"+(r.flags||"").replace(/[dgu]/g,"")),
  editGroup:r.edit_group??0,
+ replacement:r.replacement??null,
+ replacementTemplate:r.replacement_template,
  suggestion:r.suggestion
 }));
 
@@ -46,8 +48,20 @@ export function detectRhetoricAndSyntaxAlerts(text){
  const visibleMatches=pattern=>[...text.matchAll(pattern)].filter(match=>
   !protectedRanges.some(([start,end])=>match.index<end&&match.index+match[0].length>start));
  for(const rule of RHETORIC_AND_SYNTAX_ALERTS){
-  const matches=visibleMatches(rule.pattern);
-  if(matches.length)alerts.push({code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:matches.slice(0,5).map(match=>match[rule.editGroup]),count:matches.length,suggestion:rule.suggestion});
+  const matches=visibleMatches(rule.pattern).filter(match=>match.indices[rule.editGroup]?.[0]<match.indices[rule.editGroup]?.[1]);
+  if(!matches.length)continue;
+  const shown=matches.slice(0,5);
+  const alert={code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:shown.map(match=>match[rule.editGroup]),count:matches.length,suggestion:rule.suggestion};
+  if(rule.replacement!==null||rule.replacementTemplate!==undefined){
+   alert.offset_unit="utf16";
+   alert.proposed_edits=shown.map(match=>{
+    const [start,end]=match.indices[rule.editGroup];
+    const replacement=rule.replacementTemplate===undefined ? rule.replacement :
+     rule.replacementTemplate.replace(/\\g<(\d+)>/gu,(_,group)=>match[Number(group)]??"");
+    return {start,end,original:match[rule.editGroup],replacement};
+   });
+  }
+  alerts.push(alert);
  }
  const addCount=visibleMatches(/بالإضافة إلى ذلك|علاوة على ذلك/g).length;
  if(addCount>=3)alerts.push({code:"AR_REPETITIVE_CONNECTOR",category:"style",classification:"STYLE_SUGGESTION",confidence:"context_required",matches:["بالإضافة/علاوة على ذلك"],count:addCount,suggestion:"نوّع أدوات الربط المنطقية بين الجمل والفقرات"});
