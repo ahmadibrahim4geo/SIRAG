@@ -4,6 +4,8 @@ Never fabricates missing values: records exact source locators, distinction betw
 observed DOCX sample formatting and written institutional rules, confidence, and gaps.
 """
 import argparse
+import hashlib
+import io
 import json
 import re
 import zipfile
@@ -111,26 +113,36 @@ def extract_from_guide_text(text: str, source_label: str = "guide-text") -> dict
     }
 
 
-def extract_from_docx_sample(path: str | Path) -> dict:
+def extract_from_docx_sample(path: str | Path, *, expected_sha256: str | None = None) -> dict:
     from lxml import etree
-    from docx_review import NS, safe_members, load_main, parser, digest
+    from docx_review import NS, safe_members, load_main, parser, tag
 
     p = Path(path).resolve(strict=True)
     if p.suffix.lower() != ".docx":
         raise ValueError("DOCX input required")
-    sha = digest(p)
+    with p.open("rb") as docx_file:
+        data = docx_file.read(64 * 1024 * 1024 + 1)
+    if len(data) > 64 * 1024 * 1024:
+        raise ValueError("DOCX sample exceeds inspection limits")
+    sha = hashlib.sha256(data).hexdigest()
+    if expected_sha256 is not None and sha != expected_sha256.lower():
+        raise ValueError("Formatting template differs from the approved SHA-256")
     extracted = {}
     evidence = []
 
-    with zipfile.ZipFile(p) as z:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
         safe_members(z)
         root = load_main(z)
-        styles_root = etree.fromstring(z.read("word/styles.xml"), parser()) if "word/styles.xml" in z.namelist() else None
+        style_xml = z.read("word/styles.xml") if "word/styles.xml" in z.namelist() else None
+        if style_xml and b"<!DOCTYPE" in style_xml.upper():
+            raise ValueError("DTD not allowed")
+        styles_root = etree.fromstring(style_xml, parser()) if style_xml else None
 
         if styles_root is not None:
             for st in styles_root.findall(f"{{{NS['w']}}}style"):
-                if st.get(f"{{{NS['w']}}}styleId") == "Normal":
-                    rf = st.find(".//w:rFonts", NS)
+                style_id = st.get(tag("styleId"), "")
+                if style_id == "Normal":
+                    rf = st.find("./w:rPr/w:rFonts", NS)
                     if rf is not None:
                         cs = rf.get(f"{{{NS['w']}}}cs")
                         asc = rf.get(f"{{{NS['w']}}}ascii")
@@ -140,13 +152,42 @@ def extract_from_docx_sample(path: str | Path) -> dict:
                         if asc:
                             extracted["latin_font"] = asc
                             evidence.append({"field": "latin_font", "value": asc, "locator": "word/styles.xml:style[@styleId='Normal']", "confidence": "observed_from_docx_sample"})
-                    sz_cs = st.find(".//w:szCs", NS) or st.find(".//w:sz", NS)
+                    sz_cs = st.find("./w:rPr/w:szCs", NS)
+                    if sz_cs is None:
+                        sz_cs = st.find("./w:rPr/w:sz", NS)
                     if sz_cs is not None and sz_cs.get(f"{{{NS['w']}}}val", "").isdigit():
                         pt = round(int(sz_cs.get(f"{{{NS['w']}}}val")) / 2, 1)
                         extracted["body_pt"] = int(pt) if pt.is_integer() else pt
                         evidence.append({"field": "body_pt", "value": extracted["body_pt"], "locator": "word/styles.xml:style[@styleId='Normal']", "confidence": "observed_from_docx_sample"})
+                    spacing = st.find("./w:pPr/w:spacing", NS)
+                    if spacing is not None:
+                        line = spacing.get(tag("line"), "")
+                        after = spacing.get(tag("after"), "")
+                        settings = {}
+                        if line.isdigit() and spacing.get(tag("lineRule"), "auto") == "auto" and 240 <= int(line) <= 600:
+                            settings["line_spacing"] = int(line) / 240
+                        if after.isdigit() and int(after) <= 480 and not any(spacing.get(tag(a)) for a in ("afterLines", "afterAutospacing")):
+                            settings["space_after_pt"] = int(after) / 20
+                        for field, value in settings.items():
+                            extracted[field] = value
+                            evidence.append({"field": field, "value": value, "locator": "word/styles.xml:style[@styleId='Normal']/pPr/spacing", "confidence": "observed_from_docx_sample"})
+                elif expected_sha256 is not None and re.fullmatch(r"Heading[1-9]", style_id):
+                    size = st.find("./w:rPr/w:szCs", NS)
+                    if size is None:
+                        size = st.find("./w:rPr/w:sz", NS)
+                    raw = size.get(tag("val"), "") if size is not None else ""
+                    if raw.isdigit():
+                        level = style_id[-1]
+                        value = int(raw) / 2
+                        extracted.setdefault("heading_pts", {})[level] = value
+                        evidence.append({"field": f"heading_pts.{level}", "value": value,
+                                         "locator": f"word/styles.xml:style[@styleId='{style_id}']/rPr",
+                                         "confidence": "observed_from_docx_sample"})
 
-        for idx, para in enumerate(root.xpath(".//w:body//w:p", namespaces=NS)):
+        # An approved formatting pattern uses explicit normal-style declarations.
+        # A cover or arbitrary first run is only an observation in an independent audit.
+        paragraphs = [] if expected_sha256 is not None else root.xpath(".//w:body//w:p", namespaces=NS)
+        for idx, para in enumerate(paragraphs):
             rf = para.find(".//w:r/w:rPr/w:rFonts", NS)
             if rf is not None:
                 cs = rf.get(f"{{{NS['w']}}}cs")
@@ -157,7 +198,9 @@ def extract_from_docx_sample(path: str | Path) -> dict:
                 if asc and "latin_font" not in extracted:
                     extracted["latin_font"] = asc
                     evidence.append({"field": "latin_font", "value": asc, "locator": f"word/document.xml:p[{idx}]", "confidence": "observed_from_docx_sample"})
-            sz = para.find(".//w:r/w:rPr/w:szCs", NS) or para.find(".//w:r/w:rPr/w:sz", NS)
+            sz = para.find(".//w:r/w:rPr/w:szCs", NS)
+            if sz is None:
+                sz = para.find(".//w:r/w:rPr/w:sz", NS)
             if sz is not None and sz.get(f"{{{NS['w']}}}val", "").isdigit() and "body_pt" not in extracted:
                 pt = round(int(sz.get(f"{{{NS['w']}}}val")) / 2, 1)
                 extracted["body_pt"] = int(pt) if pt.is_integer() else pt
@@ -165,7 +208,8 @@ def extract_from_docx_sample(path: str | Path) -> dict:
             if "arabic_font" in extracted and "body_pt" in extracted:
                 break
 
-        sect = root.find(".//w:sectPr", NS)
+        sections = root.findall(".//w:sectPr", NS)
+        sect = sections[0] if sections and (expected_sha256 is None or len(sections) == 1) else None
         if sect is not None:
             pgsz = sect.find(f"{{{NS['w']}}}pgSz", NS)
             if pgsz is not None:

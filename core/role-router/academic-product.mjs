@@ -63,6 +63,10 @@ export function captureProduct(brief, session) {
     if (status === "supplied" && !sha.test(input.sha256 ?? "")) throw Error("Supplied guide requires a SHA-256");
     guidance.sha256 = input.sha256 ?? null;
   }
+  if (input.kind === "docx-template") {
+    if (status !== "supplied" || !/\.docx$/iu.test(guidance.locator)) throw Error("A DOCX template needs a supplied local path and SHA-256");
+    guidance.kind = input.kind;
+  }
   const outline = brief.outline === undefined ? null : {
     sections: outlineSections(brief.outline.sections),
     source_sha256: brief.outline.source_sha256

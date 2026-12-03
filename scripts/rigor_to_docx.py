@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import create_academic_docx as cad  # noqa: E402
+from extract_style_profile import extract_from_docx_sample  # noqa: E402
 
 GENRE_TO_DOCTYPE = {
     "source-report": "scientific-report",
@@ -77,6 +78,49 @@ def resolve_profile(profile_id: str | None = None, inline_profile: dict | None =
     return base
 
 
+def apply_format_template(profile: dict, template: dict, explicit_overrides: dict) -> dict:
+    expected = template.get("sha256") if isinstance(template, dict) else None
+    if (not isinstance(template, dict) or not isinstance(template.get("path"), str)
+            or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected)):
+        raise ValueError("A formatting template needs a local DOCX path and approved SHA-256")
+    observed = extract_from_docx_sample(template["path"], expected_sha256=expected)
+    applied = observed["extracted_settings"]
+    if not applied:
+        raise ValueError("No supported formatting settings could be verified in the supplied DOCX template")
+    fallback = [key for key in profile if key not in applied and key != "profile_id"]
+    for key, value in applied.items():
+        if key == "page_margins_cm":
+            overrides = explicit_overrides.get(key, {})
+            if any(side in overrides and overrides[side] != cm for side, cm in value.items()):
+                raise ValueError("A page margin override conflicts with the approved formatting template")
+            fallback.extend(f"page_margins_cm.{side}" for side in profile[key] if side not in value)
+            profile[key].update(value)
+            continue
+        if key == "heading_pts":
+            for index in range(9):
+                level = str(index + 1)
+                if level not in value:
+                    fallback.append(f"heading_pts.{level}")
+                    continue
+                if key in explicit_overrides and explicit_overrides[key][index] != value[level]:
+                    raise ValueError("A heading size override conflicts with the approved formatting template")
+                profile[key][index] = value[level]
+            continue
+        if key in explicit_overrides and explicit_overrides[key] != value:
+            raise ValueError("A formatting override conflicts with the approved template: " + key)
+        profile[key] = value
+    cad.validate_profile(profile)
+    return {
+        "source_type": observed["source_type"], "source_sha256": observed["source_sha256"],
+        "applied_settings": applied, "evidence": observed["evidence"], "fallback_fields": fallback,
+        "limitations": (
+            "Applied explicit normal-style formatting, heading sizes and single-section page settings where observed. "
+            "The sample's content, section layout, pagination, fields, reference style and other formatting were not transferred. "
+            "An example document does not establish an institutional mandate. Verify the rendered output separately."
+        ),
+    }
+
+
 def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict, dict, dict]:
     if not isinstance(spec, dict) or spec.get("creation_approved") is not True or spec.get("content_approved") is not True:
         raise ValueError("Explicit creation_approved=true and content_approved=true required")
@@ -94,6 +138,9 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         inline_profile=spec.get("profile"),
         overrides=spec.get("font_overrides"),
     )
+    template_evidence = None
+    if "format_template" in spec:
+        template_evidence = apply_format_template(profile, spec["format_template"], spec.get("font_overrides") or {})
     direction = "ltr" if spec.get("language") == "en" or str(profile.get("locale", "")).startswith("en") else "rtl"
 
     source_ids = spec.get("source_ids", [])
@@ -212,6 +259,8 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
             "verify actual installation and rendered layout in Word or LibreOffice."
         ),
     }
+    if template_evidence is not None:
+        font_notice["format_template"] = template_evidence
     return payload, budget_info, font_notice
 
 

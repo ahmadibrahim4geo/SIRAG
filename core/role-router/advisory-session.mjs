@@ -129,6 +129,17 @@ export function academicProductionHandoff(s,{operation,spec}){
  if(spec.approved_outline!==undefined&&JSON.stringify(outlineSections(spec.approved_outline))!==JSON.stringify(outline)){
   throw Error("DOCX outline differs from current session outline");
  }
+ const guidance=product.guidance;
+ if(guidance?.kind==="docx-template"){
+  need(s,"read");
+  const template={path:guidance.locator,sha256:guidance.sha256};
+  if(spec.format_template!==undefined&&
+     (spec.format_template?.path!==template.path||spec.format_template?.sha256!==template.sha256)){
+   throw Error("DOCX formatting template differs from current session guidance");
+  }
+  return {...spec,approved_outline:outline,format_template:template};
+ }
+ if(spec.format_template!==undefined)throw Error("Register the DOCX formatting template in the current session guidance");
  return {...spec,approved_outline:outline};
 }
 

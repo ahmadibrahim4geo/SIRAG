@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {existsSync, mkdtempSync, readFileSync, rmSync} from "node:fs";
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -173,6 +173,57 @@ test("evidence-gated DOCX receives the current approved outline from the dialogu
     assert.ok(paragraphs.includes(changedOutline[0].title));
     assert.ok(paragraphs.includes(body));
     assert.ok(!paragraphs.includes(oldOutline[0].title));
+  });
+
+  await t.test("reads the approved formatting template and rejects a changed file", async st => {
+    if (!hasDocx()) return st.skip("python-docx and lxml required");
+    const template = path.join(dir,"قالب القسم.docx");
+    const output = path.join(dir,"from-template.docx");
+    const create = spawnSync(python,["-X","utf8","-c",[
+      "import sys", "from docx import Document", "from docx.oxml import OxmlElement", "from docx.oxml.ns import qn", "from docx.shared import Cm, Pt",
+      "doc = Document()", "normal = doc.styles['Normal']", "normal.font.name = 'Liberation Serif'",
+      "normal.font.size = Pt(15)", "normal._element.get_or_add_rPr().get_or_add_rFonts().set(qn('w:cs'), 'Amiri')",
+      "normal.paragraph_format.line_spacing = 1.6", "normal.paragraph_format.space_after = Pt(10)",
+      "heading = doc.styles['Heading 1']", "heading.font.size = Pt(19)",
+      "rpr = heading._element.get_or_add_rPr()", "size = rpr.find(qn('w:szCs'))",
+      "if size is None:", "    size = OxmlElement('w:szCs')", "    rpr.append(size)", "size.set(qn('w:val'), '38')",
+      "doc.sections[0].right_margin = Cm(3.4)", "doc.sections[0].page_width = Cm(20)",
+      "doc.add_paragraph('نص من القالب لا ينتمي إلى المنتج')", "doc.save(sys.argv[1])"
+    ].join("\n"),template],{encoding:"utf8"});
+    assert.equal(create.status,0,create.stderr);
+    const templateHash = fingerprint(template);
+    const guidance = {status:"supplied",kind:"docx-template",locator:template,sha256:templateHash};
+    const templated = await act("start",{...input,product:{...input.product,guidance,
+      outline:{sections:changedOutline,source_sha256:hash}}});
+    const render = (target_path, changes = {}) => callMcpTool("sirag_build_formatted_docx", {
+      spec:{...spec,...changes},target_path,write_approved:true,allow_temp:true,session_state:templated.session_state
+    });
+    await assert.rejects(render(output,{format_template:{path:template,sha256:hash}}), /template differs from current session/);
+    await assert.rejects(render(output,{font_overrides:{body_pt:17}}), /formatting override conflicts/);
+    assert.equal(existsSync(output),false);
+    const result = await render(output);
+    const receipt = result.font_availability_notice.format_template;
+    assert.equal(receipt.source_sha256,templateHash);
+    assert.equal(receipt.applied_settings.heading_pts["1"],19);
+    assert.equal(receipt.applied_settings.body_pt,15);
+    assert.ok(receipt.fallback_fields.includes("caption_pt"));
+    const readback = spawnSync(python,["-X","utf8","-c",[
+      "import json, sys", "from docx import Document", "from docx.oxml.ns import qn",
+      "doc = Document(sys.argv[1])", "section = doc.sections[0]",
+      "para = next(p for p in doc.paragraphs if p.text == sys.argv[2])",
+      "heading = next(p for p in doc.paragraphs if p.text == sys.argv[3])",
+      "cs = para.runs[0]._r.rPr.rFonts.get(qn('w:cs'))",
+      "print(json.dumps([round(section.page_width.cm, 1), round(section.right_margin.cm, 1), para.runs[0].font.size.pt, heading.runs[0].font.size.pt, cs, para.paragraph_format.line_spacing, para.paragraph_format.space_after.pt, [p.text for p in doc.paragraphs]]))"
+    ].join("\n"),output,body,changedOutline[0].title],{encoding:"utf8"});
+    assert.equal(readback.status,0,readback.stderr);
+    const [width,margin,bodySize,headingSize,cs,lineSpacing,spaceAfter,text] = JSON.parse(readback.stdout);
+    assert.deepEqual([width,margin,bodySize,headingSize,cs,lineSpacing,spaceAfter],[20,3.4,15,19,"Amiri",1.6,10]);
+    assert.ok(!text.includes("نص من القالب لا ينتمي إلى المنتج"));
+    assert.equal(fingerprint(template),templateHash);
+    writeFileSync(template,"deliberately changed after approval");
+    const staleOutput = path.join(dir,"stale.docx");
+    await assert.rejects(render(staleOutput), /Formatting template differs from the approved SHA-256/);
+    assert.equal(existsSync(staleOutput),false);
   });
 });
 

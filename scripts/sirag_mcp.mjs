@@ -268,7 +268,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_build_formatted_docx",
-    description: "Assemble a formatted RTL/LTR academic DOCX using rigor_to_docx.py and configurable profiles. Requires write_approved=true and explicit creation_approved/content_approved inside spec.",
+    description: "Assemble a formatted RTL/LTR academic DOCX with profiles or a versioned local DOCX template. Requires write_approved=true and explicit creation_approved/content_approved inside spec.",
     inputSchema: {
       type: "object",
       properties: {
@@ -476,6 +476,11 @@ function handleBuildFormattedDocx(args) {
       spec.result_artifacts = spec.result_artifacts.map(artifact => ({
         ...artifact, path: resolveContainedPath(artifact.path, { mustExist: true, allowTemp })
       }));
+    }
+    if (spec.format_template !== undefined) {
+      spec.format_template = {
+        ...spec.format_template, path: resolveContainedPath(spec.format_template?.path, { mustExist: true, allowTemp })
+      };
     }
     writeFileSync(specFile, JSON.stringify(spec), "utf8");
     const cliArgs = [specFile, tgtPath];
