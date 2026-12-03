@@ -1314,6 +1314,7 @@ function composePromptText(forceBlank = false) {
       return [
         `فعّل سِرَاج (${invokeTag}). اجمع مصادر البيانات للموضوع والنطاق: ${inputs || "[البيانات المطلوبة والنطاق]"}.`,
         `سياسة البيانات: ${policy}. وسّع البحث المأذون به بمرادفات وموضوعات فرعية، وتحقق من المنتج الأصلي ورابطه وتغطيته. اسأل فقط عن النطاق المؤثر غير المحدد.`,
+        "خطّط للاستعلامات العامة قبل تشغيلها. استخدم DataCite للبيانات متعددة التخصصات أو كتالوجًا موضوعيًا مناسبًا. صنّف نتائج الفهرسة حسب ما تحقق فعليًا.",
         "افصل تكلفة الوصول والحصة المجانية وحقوق الاستخدام التجاري. سجّل حدود البحث والحالات التي تعذّر التحقق منها. لا تنزّل بيانات ولا ترسل ملفات محلية.",
         arFormat, "استخدم هوية الباحث المقدّمة فقط، من غير ختم سِراج."
       ].join("\n");
@@ -1321,6 +1322,7 @@ function composePromptText(forceBlank = false) {
     return [
       `${invokeTag}. Find data sources for ${inputs || "[dataset topic and scope]"}.`,
       `Data policy: ${policy}. Search authorized catalogs and original providers using synonyms and relevant subtopics. Ask only about consequential missing scope. Verify source roles, links and coverage.`,
+      "Plan public queries before execution. Use DataCite for cross-disciplinary discovery or a domain-specific catalog, and label catalog records by their actual verification status.",
       "Separate access costs, free quotas and commercial rights. Mark gaps and unverified conditions. Do not download datasets or transmit local files.",
       enFormat, "Use the researcher’s supplied identity only. Do not brand the deliverable."
     ].join("\n");

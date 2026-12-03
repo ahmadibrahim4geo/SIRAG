@@ -97,6 +97,9 @@ test("source discovery and delivery honor the current researcher product and net
   const discovery = await discover({topics});
   assert.deepEqual(discovery.local.map(group=>group.topic), topics);
   await assert.rejects(discover({topics,provider_queries:[{}]}), /local catalog discovery only/);
+  const planned=await discover({topics,plan_only:true,provider_queries:[{topic:"elevation",request:{provider:"datacite",keyword:"digital elevation",limit:5}}]});
+  assert.equal(planned.status,"PLAN_ONLY");
+  assert.equal(planned.providers[0].network_performed,false);
   const networkRestricted = await act("start", {...input,contract:{...input.contract,data_policy:"SUGGEST_MISSING"}});
   await assert.rejects(callMcpTool("sirag_discover_data_sources", {
     spec:{topics,provider_queries:[{}]},session_state:networkRestricted.session_state

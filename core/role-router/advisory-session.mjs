@@ -111,7 +111,7 @@ export function academicProductionHandoff(s,{operation,spec}){
  if(operation==="discover"){
   if(!sourceProduct||product.source_policy==="provided-only")throw Error("Session does not authorize data-source discovery");
   need(s,"analyze");
-  if(spec.provider_queries?.length){
+  if(spec.provider_queries?.length&&spec.plan_only!==true){
    if(s.contract.data_policy==="LOCAL_ONLY")throw Error("Session allows local catalog discovery only");
    need(s,"network");
   }

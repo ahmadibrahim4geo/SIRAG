@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {allowAction} from "./core.mjs";
+import {normalizeDataCite} from "./provider_adapters.mjs";
 const registry=JSON.parse(readFileSync(new URL("../libraries/data-source-registry/discovery-candidates.json",import.meta.url),"utf8"));
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const synonymGroups=["climate weather rainfall precipitation temperature مناخ طقس امطار حرارة ارصاد","population settlement urban built census سكان عمران تعداد مباني كثافة","hydrology rivers watershed water drainage مياه انهار احواض تصريف ري","terrain elevation dem lidar تضاريس ارتفاعات ليدار كنتور","remote sensing satellite imagery landsat sentinel مرئيات اقمار لاندسات سنتينل استشعار","soil soils carbon تربة كربون طين","road transport roads poi طرق نقل خدمات معالم","aviation airport airports airspace routes flight adsb طيران مطار مطارات خطوط جوية مجال جوي رحلات مسارات ملاحة","literature papers articles journals doi openalex doaj أبحاث دراسات مقالات دوريات مراجع","marine bathymetry ocean بحار اعماق محيط","geology mineral جيولوجيا معادن","biodiversity species تنوع حيوي انواع","boundary boundaries administrative حدود ادارية محافظات","agriculture crops زراعة محاصيل","egypt مصر","economy development اقتصاد تنمية"];
@@ -51,43 +52,76 @@ export async function searchStac(q,contract,{fetcher=fetch}={}){
 }
 
 export function providerCatalogPlan(q){
- if(!q||!["cmr","hdx"].includes(q.provider)||!safeString(q.keyword,200)||q.keyword.trim().length<2||/[\r\n\x00-\x1f]/.test(q.keyword)||!Number.isInteger(q.limit)||q.limit<1||q.limit>50)throw Error("Provider, bounded keyword and limit required");
+ if(!q||!["cmr","hdx","datacite"].includes(q.provider)||!safeString(q.keyword,200)||q.keyword.trim().length<2||/[\r\n\x00-\x1f]/.test(q.keyword)||!Number.isInteger(q.limit)||q.limit<1||q.limit>50)throw Error("Provider, bounded keyword and limit required");
+ if(q.query_scope!==undefined&&(q.provider!=="datacite"||q.query_scope!=="title"))throw Error("Title phrase search is available through DataCite");
  let url;
  if(q.provider==="cmr"){
   url=new URL("https://cmr.earthdata.nasa.gov/search/collections.json");url.searchParams.set("keyword",q.keyword);url.searchParams.set("page_size",String(q.limit));
   if(q.bbox!==undefined){if(!validBox(q.bbox))throw Error("Explicit WGS84 bbox required");url.searchParams.set("bounding_box",q.bbox.join(","))}
   if(q.start!==undefined||q.end!==undefined){if(!isDate(q.start)||!isDate(q.end)||q.start>q.end)throw Error("Both valid dates required");url.searchParams.set("temporal",q.start+"T00:00:00Z,"+q.end+"T23:59:59Z")}
- }else{
+ }else if(q.provider==="hdx"){
   if(q.bbox!==undefined||q.start!==undefined||q.end!==undefined)throw Error("HDX keyword search does not verify spatial/time overlap");
   url=new URL("https://data.humdata.org/api/3/action/package_search");url.searchParams.set("q",q.keyword);url.searchParams.set("rows",String(q.limit));
+ }else{
+  if(q.bbox!==undefined||q.start!==undefined||q.end!==undefined)throw Error("DataCite keyword search does not verify spatial/time overlap");
+  url=new URL("https://api.datacite.org/dois");
+  const query=q.query_scope==="title"?'titles.title:"'+q.keyword.trim().replace(/["\\]/g,"\\$&")+'"':q.keyword;
+  url.searchParams.set("query",query);
+  url.searchParams.set("resource-type-id","Dataset");
+  url.searchParams.set("page[size]",String(q.limit));
+  url.searchParams.set("fields[dois]","doi,titles,types,publicationYear,publisher,rightsList");
  }
  return {provider:q.provider,metadata_url:url.toString(),query_sha256:createHash("sha256").update(url.toString()).digest("hex"),network_performed:false,download_performed:false,limit:q.limit};
 }
+
+function dataCiteCatalogEntry(row,clean){
+ if(row?.type!=="dois"||row.attributes?.types?.resourceTypeGeneral!=="Dataset")return null;
+ let record;
+ try{record=normalizeDataCite({data:row});}catch{return null;}
+ if(!clean(record.title)||!clean(record.doi,300)||record.doi.split("/").some(part=>[".",".."].includes(part)))return null;
+ const doiUrl="https://doi.org/"+record.doi.split("/").map(encodeURIComponent).join("/");
+ return {id:record.doi,title:record.title,record_url:doiUrl,publisher:clean(record.publisher?.name??record.publisher),
+  publication_year:record.year,declared_rights:record.rights.slice(0,20).map(item=>clean(item.name)).filter(Boolean),
+  coverage:"DOI_METADATA_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"};
+}
+
 export async function providerCatalogSearch(q,contract,{fetcher=fetch}={}){
  const plan=providerCatalogPlan(q);
  if(!allowAction(contract,"network")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED"};
- const clean=(x,n=500)=>safeString(x,n)?x:null;
+ const clean=(x,n=500)=>safeString(x,n)?x.replace(/[\x00-\x1f\x7f]/gu," ").trim()||null:null;
  try{
  const response=await fetcher(plan.metadata_url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});
  const log={...plan,network_performed:true,checked_at:new Date().toISOString()};
  if(!response.ok)return {...log,status:"UNVERIFIED",http_status:response.status,records:[]};
  const data=await boundedJson(response);
- const raw=q.provider==="cmr"?data?.feed?.entry:data?.success===true?data.result?.results:null;
+ const raw=q.provider==="cmr"?data?.feed?.entry:q.provider==="datacite"?data?.data:data?.success===true?data.result?.results:null;
  if(!Array.isArray(raw)||raw.length>q.limit)throw Error("Unexpected provider response");
  const records=[],seen=new Set();
  for(const row of raw){
-  if(!safeString(row?.id,300)||seen.has(row.id))continue;
+  if(q.provider==="datacite"){
+   const record=dataCiteCatalogEntry(row,clean);
+   if(record&&!seen.has(record.id)){records.push(record);seen.add(record.id);}
+   continue;
+  }
+  if(!safeString(row?.id,300)||/[\x00-\x1f\x7f]/u.test(row.id)||seen.has(row.id))continue;
   if(q.provider==="cmr"){
    if(!/^C\d+-[A-Za-z0-9_-]+$/.test(row.id)||!clean(row.dataset_id??row.title))continue;
-   records.push({id:row.id,title:clean(row.dataset_id??row.title),short_name:clean(row.short_name),version:clean(row.version_id),producer_or_archive:clean(row.archive_center),start_datetime:clean(row.time_start),end_datetime:clean(row.time_end),coverage:"PROVIDER_COLLECTION_METADATA_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
+   const recordUrl=new URL("https://cmr.earthdata.nasa.gov/search/collections.json");
+   recordUrl.searchParams.set("concept_id",row.id);
+   records.push({id:row.id,title:clean(row.dataset_id??row.title),record_url:recordUrl.href,short_name:clean(row.short_name),version:clean(row.version_id),producer_or_archive:clean(row.archive_center),start_datetime:clean(row.time_start),end_datetime:clean(row.time_end),coverage:"PROVIDER_COLLECTION_METADATA_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
   }else{
    if(!clean(row.title)||row.private===true||row.state&&row.state!=="active")continue;
-   records.push({id:row.id,title:clean(row.title),name:clean(row.name),publisher:clean(row.organization?.title),metadata_modified:clean(row.metadata_modified),declared_license:clean(row.license_title??row.license_id),resource_formats:Array.isArray(row.resources)?[...new Set(row.resources.slice(0,100).map(x=>clean(x?.format,80)).filter(Boolean))]:[],coverage:"KEYWORD_MATCH_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
+   const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu;
+   const slug=typeof row.name==="string"&&/^[a-z0-9][a-z0-9_-]{0,200}$/.test(row.name)?row.name:null;
+   const recordKey=uuid.test(row.id)?row.id:slug;
+   const recordUrl=recordKey?"https://data.humdata.org/dataset/"+recordKey:null;
+   records.push({id:row.id,title:clean(row.title),record_url:recordUrl,name:clean(row.name),publisher:clean(row.organization?.title),metadata_modified:clean(row.metadata_modified),declared_license:clean(row.license_title??row.license_id),resource_formats:Array.isArray(row.resources)?[...new Set(row.resources.slice(0,100).map(x=>clean(x?.format,80)).filter(Boolean))]:[],coverage:"KEYWORD_MATCH_ONLY",rights:"UNVERIFIED",access:"UNVERIFIED",sample:"NOT_RUN"});
   }
   seen.add(row.id)
  }
- return {...log,status:"METADATA_CANDIDATES",records,rejected:raw.length-records.length,reported_total:q.provider==="hdx"&&Number.isInteger(data.result?.count)?data.result.count:null,limitations:"Collection/package discovery only. No resource links followed, no asset downloads, no proven dataset coverage or licensing. Search results are untrusted metadata."};
- }catch{return {...plan,network_performed:true,status:"UNVERIFIED",records:[],reason:"Network, timeout, size limit or malformed metadata"}}
+ const total=q.provider==="hdx"?data.result?.count:q.provider==="datacite"?data.meta?.total:null;
+ return {...log,status:"METADATA_CANDIDATES",records,rejected:raw.length-records.length,reported_total:Number.isSafeInteger(total)&&total>=0?total:null,limitations:"One page of catalog metadata. Data access, geographic/time coverage, quality and rights require direct provider review. No resource links followed or assets downloaded."};
+ }catch{return {...plan,network_performed:true,checked_at:new Date().toISOString(),status:"UNVERIFIED",records:[],reason:"Network, timeout, size limit or malformed metadata"}}
 }
 
 export function datasetSuitability(requirements,candidates){

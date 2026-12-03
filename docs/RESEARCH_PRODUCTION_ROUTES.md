@@ -32,6 +32,17 @@ The builder applies explicit Normal-style fonts, body size, supported line and p
 
 Use `sirag_discover_data_sources` or `node scripts/sirag.mjs discoverDataSourceProduct query.json` with `topics`. Optional `provider_queries` carry the provider request and a contract authorizing that exact public query. Local matches, provider failures and incomplete access have distinct statuses. Check the originating product page and metadata or licensing terms before recommending any result.
 
+Use DataCite for cross-disciplinary dataset DOI metadata, NASA CMR for Earth observation collections, and HDX for humanitarian catalog packages. For a DataCite phrase that must appear in the title, pass `query_scope: "title"`. Supply one entry per useful public query or language variant and identify its `topic` when there are multiple topics. `plan_only: true` returns exact request digests without executing provider requests. For example:
+
+```json
+{"topics":["Reading comprehension","Terrain"],"plan_only":true,"provider_queries":[
+  {"topic":"Reading comprehension","request":{"provider":"datacite","keyword":"reading comprehension","query_scope":"title","limit":10}},
+  {"topic":"Terrain","request":{"provider":"cmr","keyword":"NASADEM","limit":10}}
+]}
+```
+
+Run only the authorized requests using the unchanged provider parameters and each corresponding digest as `approved_geodata_query_sha256` in its query contract. `catalog_rows` can seed an exploratory table as `CATALOG_RECORD`, with access and commercial use unknown. The row retains the catalog ID and query digest in `catalog_refs` after assembly. To recommend a dataset, review its original provider and update the relevant fields from that evidence. For a mixed report, keep unresolved rows labeled individually. The result counts describe the submitted catalog queries. [DataCite API query syntax](https://support.datacite.org/docs/queries) · [NASA CMR API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html) · [HDX API](https://centre.humdata.org/ufaqs/about-the-humanitarian-data-exchange-api/)
+
 Use `sirag_data_source_product` or `node scripts/sirag.mjs dataSourceProduct sources.json` with `mode: table` or `mode: report`, `topic` and `sources`. Each entry records `name`, direct `url`, `role`, `product`, `subdomain`, `tier`, `commercial_use` and `verification_status`. `FREE_NO_FEE` expresses access without charge even if use rights are limited. For the expanded report add `subdomains_covered` or `single_layer_justified`, `methodology_text`, `limitations_text` and product details such as `producer`, `coverage`, `formats`, `license` and `caveats`. The returned Markdown ends with the grouped, linked website index for a report. Assembly applies a structural review and reports any unresolved fields. Its output carries no default SIRAG attribution.
 
 For session-bound calls, discovery requires `analyze`, and public queries require both session network permission and the individual query contract. A provided-only session uses reviewed records from its supplied sources. Assembly requires create mode and `draft`, and its table or report must match the current product.

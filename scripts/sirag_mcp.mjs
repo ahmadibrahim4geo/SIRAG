@@ -140,7 +140,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_discover_data_sources",
-    description: "Find data-source candidates for multiple topics in a local registry and through explicitly authorized public catalog searches. Candidates need review before delivery.",
+    description: "Plan or run authorized public dataset discovery across DataCite, NASA CMR and HDX, and search the local registry. Use plan_only for approval digests. Returned catalog rows identify metadata with access and rights unverified.",
     inputSchema: { type: "object", properties: { spec: { type: "object", required: ["topics"] }, session_state: { type: "object" } }, required: ["spec"] }
   },
   {
