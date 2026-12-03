@@ -57,6 +57,8 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 
 اختر حزمة `sirag-<host>-plugin-dev.zip` المناسبة لـ Codex أو Copilot CLI أو Claude Code أو Cursor أو Antigravity أو Gemini CLI. فكّ الحزمة ووجّه العميل إلى مجلد `sirag-<host>-plugin`. يشير ملف الكتالوج في المستودع إلى هذا المجلد تحت `dist/native`. اضبط `SIRAG_WORKSPACE_ROOT` في بيئة خادم MCP على المسار المطلق لمجلد المشروع المصرّح به عند التعامل مع الملفات. عمليات المستندات تحتاج Python محليًا، ويمكن تحديد المفسّر عبر `SIRAG_PYTHON`. [أوامر التثبيت حسب العميل](INSTALL_EN.md#native-plugins-with-local-mcp)
 
+في GitHub Copilot CLI، بعد فك حزمته في `dist/native`، شغّل `copilot plugin marketplace add .` من جذر المستودع، ثم `copilot plugin install sirag@sirag-copilot-plugins`. استخدم `copilot skill list` لاكتشاف المهارة و`copilot mcp get sirag` لفحص إعداد الخادم. [توثيق التثبيت والاختبار](github-copilot/README.md)
+
 ---
 
 ## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)

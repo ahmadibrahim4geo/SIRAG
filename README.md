@@ -60,7 +60,7 @@ SIRAG supports multilingual research workflows, including Arabic, English and ot
 
 ## Distribution & Quick Local Install
 
-The repository includes 60 specialist workflows and 29 programmatic router modes. Ten portable archives stage the skill. Six additional development packages bundle the skill and local MCP for Codex, Copilot CLI, Claude Code, Cursor, Antigravity and Gemini CLI. Codex CLI and Gemini CLI installed their packages and connected to MCP in isolated profiles. Antigravity CLI passed strict validation and installed its compact entry with the full workflow alongside it. OpenCode Desktop v2.4.3 loaded its workspace skill and connected to local MCP. [Platform packages](plugins/packages/) · [Native installation](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench source](index.html)
+The repository includes 60 specialist workflows, 29 programmatic router modes, ten portable archives and six native plugin packages. Codex CLI and Gemini CLI installed SIRAG and connected to local MCP in isolated profiles. Antigravity CLI passed strict validation. Copilot CLI installed SIRAG from the local marketplace and registered its MCP configuration. OpenCode Desktop v2.4.3 connected to MCP using its workspace adapter. [Platform packages](plugins/packages/) · [Native installation](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench source](index.html)
 
 ```sh
 node scripts/run_node_tests.mjs

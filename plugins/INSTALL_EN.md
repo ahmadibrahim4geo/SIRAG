@@ -56,7 +56,7 @@ Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketp
 | Client | Plugin installation |
 |---|---|
 | Codex | Add the checkout as a marketplace and install `sirag@sirag-agents-marketplace`. The installed skill appears as `sirag:sirag`. [Codex packaging](https://developers.openai.com/plugins/build/plugins) |
-| GitHub Copilot CLI | Run `copilot plugin install ./dist/native/sirag-github-copilot-plugin`. [Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) |
+| GitHub Copilot CLI | From the checkout, run `copilot plugin marketplace add .` and then `copilot plugin install sirag@sirag-copilot-plugins`. The plugin must be extracted into `dist/native` first. [Copilot adapter](github-copilot/README.md) |
 | Claude Code | Launch with `claude --plugin-dir ./dist/native/sirag-claude-code-plugin` for local development. [Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) |
 | Cursor / Grok Build | Install the extracted folder through the client’s local plugin directory. [Local plugin testing](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally) |
 | Antigravity CLI | Run `agy plugin validate --strict ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |

@@ -75,10 +75,10 @@
     "id": "github-copilot",
     "distribution": "GitHub Copilot CLI / VS Code Agent Plugin + .github/skills/sirag",
     "staging_path": ".github/skills/sirag",
-    "official_documentation": "https://docs.github.com/",
-    "host_test_status": "NOT_RUN",
-    "native_plugin_status": "NOT_RUN",
-    "notes": "Includes .github/plugin/marketplace.json + plugins/github-copilot/plugin.json + mcp.json + sirag-github-copilot-dev.zip"
+    "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+    "host_test_status": "PARTIAL",
+    "native_plugin_status": "PARTIAL",
+    "notes": "Copilot CLI 1.0.119 installed from the local marketplace and registered the skill and enabled MCP configuration. VS Code and model-driven calls not run."
   },
   {
     "id": "opencode",
