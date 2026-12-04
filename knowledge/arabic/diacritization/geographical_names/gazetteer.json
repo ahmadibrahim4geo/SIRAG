@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "abstention_policy": "NEVER invent vocalization for unfamiliar local villages, obscure toponyms, or personal names outside verified registries; abstain, preserve bare letters, and emit NAME_UNVERIFIED.",
+  "source_refs": ["UNGEGN_Arabic_Romanization", "Arab_Geographical_Toponyms_Verified"],
+  "entries": [
+    {"unvocalized": "القاهرة", "vocalized": "القَاهِرَة", "name_id": "GEO-EG-001", "country": "EG", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الإسكندرية", "vocalized": "الإِسْكَنْدَرِيَّة", "name_id": "GEO-EG-002", "country": "EG", "type": "city", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الأقصر", "vocalized": "الأُقْصُر", "name_id": "GEO-EG-003", "country": "EG", "type": "city", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "أسوان", "vocalized": "أَسْوَان", "name_id": "GEO-EG-004", "country": "EG", "type": "city", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الرياض", "vocalized": "الرِّيَاض", "name_id": "GEO-SA-001", "country": "SA", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "مكة", "vocalized": "مَكَّة", "name_id": "GEO-SA-002", "country": "SA", "type": "city", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "جدة", "vocalized": "جُدَّة", "name_id": "GEO-SA-003", "country": "SA", "type": "city", "valid_variants": ["جِدَّة"], "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "دمشق", "vocalized": "دِمَشْق", "name_id": "GEO-SY-001", "country": "SY", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "بغداد", "vocalized": "بَغْدَاد", "name_id": "GEO-IQ-001", "country": "IQ", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "النيل", "vocalized": "النِّيل", "name_id": "GEO-RIV-001", "country": "AFR", "type": "river", "pronunciation_source": "UNGEGN", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "دجلة", "vocalized": "دِجْلَة", "name_id": "GEO-RIV-002", "country": "IQ", "type": "river", "pronunciation_source": "UNGEGN", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الفرات", "vocalized": "الفُرَات", "name_id": "GEO-RIV-003", "country": "MENA", "type": "river", "pronunciation_source": "UNGEGN", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الرباط", "vocalized": "الرِّبَاط", "name_id": "GEO-MA-001", "country": "MA", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "عمان", "vocalized": "عَمَّان", "name_id": "GEO-JO-001", "country": "JO", "type": "capital", "note": "Distinguish عَمَّان (Jordan) from عُمَان (Sultanate of Oman)", "valid_variants": ["عُمَان"], "pronunciation_source": "official_arabic_gazetteer", "review_status": "AMBIGUOUS_TOPONYM"},
+    {"unvocalized": "صنعاء", "vocalized": "صَنْعَاء", "name_id": "GEO-YE-001", "country": "YE", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الخرطوم", "vocalized": "الخُرْطُوم", "name_id": "GEO-SD-001", "country": "SD", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "بيروت", "vocalized": "بَيْرُوت", "name_id": "GEO-LB-001", "country": "LB", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "تونس", "vocalized": "تُونُس", "name_id": "GEO-TN-001", "country": "TN", "type": "capital", "valid_variants": ["تُونِس"], "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الجزائر", "vocalized": "الجَزَائِر", "name_id": "GEO-DZ-001", "country": "DZ", "type": "capital", "pronunciation_source": "official_arabic_gazetteer", "review_status": "VERIFIED_LOCAL_LIST"},
+    {"unvocalized": "الدلتا", "vocalized": "الدِّلْتَا", "name_id": "GEO-REG-001", "country": "EG", "type": "landform", "pronunciation_source": "UNGEGN", "review_status": "VERIFIED_LOCAL_LIST"}
+  ]
+}

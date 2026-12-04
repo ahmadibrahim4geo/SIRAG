@@ -4,7 +4,7 @@ import {inspectGeoJSON,renderPointMap,guardArchiveNames,checkDelivery} from "../
 import {resolveRoute,routing} from "../core/role-router/router.mjs";
 const fixture={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"نقطة"},"geometry":{"type":"Point","coordinates":[30,29]}},{"type":"Feature","properties":{"name":"B"},"geometry":{"type":"Point","coordinates":[31,30]}}]};
 const spec={"crs":"EPSG:4326","title":"Synthetic & sample points","source":"Synthetic fixture, not observed locations","units":"Sample point","extent":[29,28,32,31]};
-test("route scope",()=>{assert.deepEqual(resolveRoute("proofreading","ar"),["arabic-proofreading"]);assert.equal(Object.keys(routing).length,29)});
+test("route scope",()=>{assert.deepEqual(resolveRoute("proofreading","ar"),["arabic-proofreading"]);assert.equal(Object.keys(routing).length,30)});
 test("GeoJSON extent and unknown CRS",()=>{assert.deepEqual(inspectGeoJSON(fixture,"EPSG:4326").extent,[30,29,31,30]);assert.equal(inspectGeoJSON(fixture,null).crs,null)});
 test("SVG two features and escaped title",()=>{const svg=renderPointMap(fixture.features.map(f=>({name:f.properties.name,coordinates:f.geometry.coordinates})),spec);assert.equal(svg.match(/<circle /g).length,2);assert.ok(svg.includes("Synthetic &amp; sample"))});
 test("archive traversal",()=>assert.throws(()=>guardArchiveNames(["../evil"])));

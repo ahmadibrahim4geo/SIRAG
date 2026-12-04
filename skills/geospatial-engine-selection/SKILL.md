@@ -10,12 +10,10 @@ metadata:
 MethodCard, installed software and resource limits. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Probe available engines
-2. verify actual algorithm, license and version
-3. compare alternatives scientifically
-4. choose free-first where feasible
-5. isolate environments
-6. log capabilities and failures.
+1. Select the method and required formats from the scientific question and requested output.
+2. Discover the local programming libraries relevant to those requirements. Verify actual algorithm, license and version.
+3. Compare scientifically equivalent candidates and choose among eligible tools, favoring open libraries.
+4. Probe one specified desktop backend when explicitly requested or required for a native deliverable. Log each checked capability and its evidence.
 
 ## Output contract
 Engine selection ADR and status. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

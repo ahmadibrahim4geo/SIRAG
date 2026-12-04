@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiacritizationBrief",
+  "type": "object",
+  "required": [
+    "brief_id",
+    "operation",
+    "mode",
+    "language",
+    "variety",
+    "scope",
+    "preserve_existing_marks",
+    "allow_mark_correction",
+    "allow_spelling_edits",
+    "protect_quotes",
+    "names_policy",
+    "ambiguity_policy",
+    "pause_policy",
+    "external_services_allowed",
+    "output",
+    "report"
+  ],
+  "properties": {
+    "brief_id": { "type": "string", "minLength": 1 },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "ADD",
+        "COMPLETE",
+        "REVIEW",
+        "CORRECT",
+        "REMOVE",
+        "COMPARE",
+        "EXPLAIN",
+        "PRONUNCIATION_GUIDE",
+        "CUSTOM_SCOPE"
+      ]
+    },
+    "mode": { "type": "string", "enum": ["D0", "D1", "D2", "D3", "D4", "D5"] },
+    "language": { "type": "string", "const": "ar" },
+    "variety": {
+      "type": "string",
+      "enum": ["msa_academic", "classical_quoted", "colloquial_separate", "poetry_separate", "mixed"]
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["whole_document", "selected_paragraphs", "selected_words", "terms_and_names", "tables_and_captions", "map_labels"]
+    },
+    "preserve_existing_marks": { "type": "boolean" },
+    "allow_mark_correction": { "type": "boolean" },
+    "allow_spelling_edits": { "type": "boolean" },
+    "protect_quotes": { "type": "boolean" },
+    "names_policy": { "type": "string", "enum": ["verified_only", "abstain_unknown", "user_glossary"] },
+    "ambiguity_policy": { "type": "string", "enum": ["abstain_or_query", "minimal_disambiguating_mark", "list_readings"] },
+    "pause_policy": { "type": "string", "enum": ["written_connected_form", "pause_form_guide", "both_separate"] },
+    "external_services_allowed": { "type": "boolean" },
+    "output": { "type": "string", "enum": ["new_copy", "report_only", "json_payload", "side_by_side"] },
+    "report": { "type": "string", "enum": ["summary", "detailed", "none"] },
+    "remove_policy": { "type": "string", "enum": ["all_standard", "keep_shadda", "keep_tanween", "custom_list"] },
+    "remove_custom_marks": { "type": "array", "items": { "type": "string" } },
+    "term_occurrence_policy": { "type": "string", "enum": ["first_occurrence", "every_occurrence", "ambiguity_only"] },
+    "tanween_style": { "type": "string", "enum": ["before_alif", "on_alif", "preserve_author"] },
+    "shadda_style": { "type": "string", "enum": ["shadda_plus_vowel", "preserve_author"] },
+    "custom_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "integer", "minimum": 0 },
+          "end": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

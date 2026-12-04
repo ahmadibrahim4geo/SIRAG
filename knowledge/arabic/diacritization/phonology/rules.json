@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "sun_letters": ["ت", "ث", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ل", "ن"],
+  "moon_letters": ["أ", "إ", "آ", "ا", "ب", "ج", "ح", "خ", "ع", "غ", "ف", "ق", "ك", "م", "ه", "و", "ي"],
+  "rules": [
+    {"id": "PHON-LAM-SHAMS", "description": "Sun letters after الـ carry Shadda on the assimilated consonant in D3/D4 connected reading; الـ has no sukun on lam.", "example": "الشَّمْس"},
+    {"id": "PHON-LAM-QAMAR", "description": "Moon letters after الـ carry sukun on lam (لْ) in D3/D4 without Shadda on the initial root letter.", "example": "الْقَمَر"},
+    {"id": "PHON-SHADDA-ORDER", "description": "Canonical Unicode ordering prefers base letter -> Shadda (U+0651) -> short vowel/tanwin (U+064B..U+0650). Both orders compare equivalent under NFC normalization for analysis, but writer emits Shadda before haraka.", "shadda_first": true},
+    {"id": "PHON-PAUSE-CONNECT", "description": "Written connected form vs pause reading (الوقف بالسكون): PRONUNCIATION_GUIDE annotates written pause vs connected forms without mutating scientific document spelling."}
+  ]
+}

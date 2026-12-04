@@ -8,13 +8,14 @@ else:
 ROOT=Path(__file__).resolve().parents[1]
 EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.geojson','.svg','.html'}
 TEXT_EXT=EXT
+SPECIAL_TEXT_FILES={'LICENSE','requirements-ci.txt','.gitattributes','.gitignore','.nojekyll'}
 SECRET=re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
 MAX_FILE=20*1024*1024
 MAX_TOTAL=150*1024*1024
 
 def canonical_bytes(path,n):
     data=path.read_bytes()
-    if Path(n).suffix.lower() in TEXT_EXT or n in {'LICENSE','requirements-ci.txt','.gitattributes','.nojekyll'}:
+    if Path(n).suffix.lower() in TEXT_EXT or n in SPECIAL_TEXT_FILES:
         return data.replace(b'\r\n',b'\n')
     return data
 
@@ -40,7 +41,7 @@ def build(out,root=ROOT,*,native=False):
     source=safe(root,'standalone/SKILL.md').read_text(encoding='utf-8')
     if safe(root,'SKILL.md').read_text(encoding='utf-8')!=root_skill(source):raise ValueError('Root/standalone divergence')
     modes=re.findall(r'^- \*\*([a-z0-9-]+)\*\* —',source,re.M)
-    if len(modes)!=60 or len(set(modes))!=60:raise ValueError('Invalid mode registry')
+    if len(modes)!=61 or len(set(modes))!=61:raise ValueError('Invalid mode registry')
     explicit=json.loads(safe(root,'plugins/full-bundle-files.json').read_text(encoding='utf-8'))
     if not isinstance(explicit,list) or any(not isinstance(n,str) for n in explicit) or len(explicit)!=len(set(explicit)):raise ValueError('Invalid explicit package manifest')
     mandatory={'SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/full-bundle-files.json','plugins/platforms.json'}
@@ -48,7 +49,7 @@ def build(out,root=ROOT,*,native=False):
     if not all('skills/'+n+'/SKILL.md' in explicit for n in modes):raise ValueError('Missing specialist in manifest')
     for n in explicit:
         parts=path_parts(n)
-        if (Path(n).suffix.lower() not in EXT and n not in {'LICENSE','requirements-ci.txt','.gitattributes','.nojekyll'}) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
+        if (Path(n).suffix.lower() not in EXT and n not in SPECIAL_TEXT_FILES) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
     # Read and inspect every allowed file before creating any archive.
     cache={};total=0
     for n in explicit:

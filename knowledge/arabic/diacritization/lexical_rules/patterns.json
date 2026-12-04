@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "clitics": {
+    "prefixes": [
+      {"form": "و", "vocalized": "وَ", "role": "conjunction"},
+      {"form": "ف", "vocalized": "فَ", "role": "conjunction"},
+      {"form": "ب", "vocalized": "بِ", "role": "preposition_bi"},
+      {"form": "ك", "vocalized": "كَ", "role": "preposition_ka"},
+      {"form": "ل", "vocalized": "لِ", "role": "preposition_li"},
+      {"form": "ال", "vocalized": "ال", "role": "definite_article"},
+      {"form": "بال", "vocalized": "بِال", "role": "preposition_plus_al"},
+      {"form": "كال", "vocalized": "كَال", "role": "preposition_plus_al"},
+      {"form": "لل", "vocalized": "لِل", "role": "li_plus_al"}
+    ],
+    "suffixes": ["ه", "ها", "هم", "هن", "هما", "ك", "كم", "نا", "ي"]
+  },
+  "orthography_safeguards": {
+    "tanwin_fath_alif_variants": "Both 'ًا' and 'اً' are valid existing orthographies; SIRAG preserves source order without rewriting.",
+    "never_strip_marks": ["\u0653", "\u0654", "\u0655", "\u0670", "\u06d6", "\u06d7", "\u06d8", "\u06d9", "\u06da", "\u06db", "\u06dc", "\u06df", "\u06e0", "\u06e1", "\u06e2", "\u06e3", "\u06e4", "\u06e5", "\u06e6", "\u06e7", "\u06e8", "\u06ea", "\u06eb", "\u06ec", "\u06ed"]
+  }
+}

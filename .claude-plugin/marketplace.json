@@ -8,7 +8,7 @@
     {
       "name": "sirag",
       "source": "./dist/native/sirag-claude-code-plugin",
-      "description": "SIRAG v4.1 bilingual scientific research, R/P/S/D/A/E workflows, Arabic/English redlining, GRI GIS intelligence, and 23 local MCP tools.",
+      "description": "SIRAG v4.1 bilingual scientific research, Scientific Translation (TR), Arabic Diacritization (DIA), Arabic/English redlining, GRI GIS intelligence, and 27 local MCP tools.",
       "version": "0.9.0-rc"
     }
   ]

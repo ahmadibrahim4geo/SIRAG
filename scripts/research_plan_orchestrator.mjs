@@ -3,6 +3,8 @@
  * SIRAG V4.1 Phases 18-20 (T6.1 N11, T6.4 N19, §21-§21.1).
  */
 
+import { verifyClaimSupport } from "./citation_integrity.mjs";
+
 export const P_STAGE_GATES = [
   "intake",
   "title",
@@ -126,36 +128,84 @@ export function buildLiteratureSynthesis({ search_queries = [], studies = [], de
 
 /**
  * T6.1 (N11) & T6.4 (N19) Constrained Writing + Analysis-Claim-Gate Enforcer.
- * Flags any empirical sentence lacking a matching claim_id/result_id/passage anchor as UNSUPPORTED_DRAFT.
+ * Check that the reviewed claim inventory is tied to exact sentences and declared evidence.
+ * The final evidence audit separately observes actual files, values and scientific support.
  */
 export function enforceAnalysisClaimGate(paragraphs, { claims_ledger = [], results_ledger = [] } = {}) {
   if (!Array.isArray(paragraphs)) throw new Error("paragraphs array required");
-  const validClaims = new Set(claims_ledger.filter(c => c.verified === true).map(c => c.claim_id));
-  const validResults = new Set(results_ledger.filter(r => r.qa_status === "PASS").map(r => r.result_id));
+  const hasText = value => typeof value === "string" && value.trim().length > 0;
+  const index = (rows, key) => {
+    const entries = new Map();
+    for (const row of rows) {
+      if (!hasText(row?.[key]) || entries.has(row[key])) throw new Error(`Unique ${key} required`);
+      entries.set(row[key], row);
+    }
+    return entries;
+  };
+  const claims = index(claims_ledger, "claim_id");
+  const results = index(results_ledger, "result_id");
+  const requiredQa = ["coverage", "resolution", "time", "comparability", "bias", "leakage", "uncertainty"];
+  const resultHasQa = result => result?.qa_status === "PASS" && hasText(result.run_id)
+    && hasText(result.result_locator) && /^[a-f0-9]{64}$/iu.test(result.artifact_sha256 ?? "")
+    && requiredQa.every(key => {
+      const check = result.review_checks?.[key];
+      return (check?.status === "PASS" && hasText(check.evidence_locator))
+        || (check?.status === "NOT_APPLICABLE" && hasText(check.reason));
+    });
+  const segmenter = new Intl.Segmenter("ar", { granularity: "sentence" });
+  const empiricalCue = /\p{N}|[%٪]|ارتف|انخفض|سجلت|بلغت|أظهر|تتركز|ارتبط|ارتباط|سبّ?ب|correlation|significant|rmse|p\s*[<>=]/iu;
 
   const checked = [];
   let unsupportedCount = 0;
 
   for (let i = 0; i < paragraphs.length; i++) {
-    const p = typeof paragraphs[i] === "string" ? { text: paragraphs[i], claim_ids: [], result_ids: [] } : paragraphs[i];
-    const hasEmpiricalCue = /\d+|%|ارتف|انخفض|سجلت|بلغت|أظهر|تتركز|correlation|significant|rmse|p\s*[<>=]/iu.test(p.text || "");
-    const cIds = (p.claim_ids || []).filter(id => validClaims.has(id));
-    const rIds = (p.result_ids || []).filter(id => validResults.has(id));
+    const p = typeof paragraphs[i] === "string" ? { text: paragraphs[i] } : paragraphs[i];
+    if (!hasText(p?.text)) throw new Error("Actual non-empty paragraph text required");
+    const sentences = new Set([...segmenter.segment(p.text)].map(({ segment }) => segment.trim()));
+    const cIds = p.claim_ids ?? [];
+    const rIds = p.result_ids ?? [];
+    if (!Array.isArray(cIds) || !Array.isArray(rIds)) throw new Error("Claim and result ID arrays required");
+    const issues = [];
+    if (p.claim_inventory_reviewed !== true) issues.push("CLAIM_INVENTORY_NOT_REVIEWED");
+    const covered = new Set();
+    const verifiedClaims = [];
+    const verifiedResults = [];
+    for (const id of cIds) {
+      const claim = claims.get(id);
+      if (!sentences.has(claim?.exact_claim) || verifyClaimSupport(claim.exact_claim, claim.evidence).status !== "SUPPORTED") {
+        issues.push(`CLAIM_EVIDENCE_REQUIRED:${id}`);
+        continue;
+      }
+      covered.add(claim.exact_claim);
+      verifiedClaims.push(id);
+    }
+    for (const id of rIds) {
+      const result = results.get(id);
+      if (!sentences.has(result?.exact_claim) || !resultHasQa(result)) {
+        issues.push(`ANALYSIS_QA_EVIDENCE_REQUIRED:${id}`);
+        continue;
+      }
+      covered.add(result.exact_claim);
+      verifiedResults.push(id);
+    }
+    const uncovered = [...sentences].filter(sentence => empiricalCue.test(sentence) && !covered.has(sentence));
+    if (uncovered.length) issues.push("EMPIRICAL_SENTENCE_WITHOUT_MATCH");
 
-    if (hasEmpiricalCue && cIds.length === 0 && rIds.length === 0) {
+    if (issues.length) {
       unsupportedCount++;
       checked.push({
         paragraph_index: i,
         status: "UNSUPPORTED_DRAFT",
         text: p.text,
-        reason: "Empirical assertion lacks a verified claim_id or QA-passed result_id; blocked from causal/quantitative final release."
+        issues,
+        uncovered_sentences: uncovered
       });
     } else {
       checked.push({
         paragraph_index: i,
-        status: "GROUNDED",
-        verified_claim_ids: cIds,
-        verified_result_ids: rIds
+        status: "EVIDENCE_DECLARATIONS_COMPLETE",
+        verified_claim_ids: verifiedClaims,
+        verified_result_ids: verifiedResults
       });
     }
   }
@@ -164,6 +214,7 @@ export function enforceAnalysisClaimGate(paragraphs, { claims_ledger = [], resul
     status: unsupportedCount > 0 ? "CLAIM_GATE_BLOCKED" : "CLAIM_GATE_PASSED",
     total_paragraphs: paragraphs.length,
     unsupported_count: unsupportedCount,
+    scientific_acceptance: "NOT_RUN",
     paragraphs: checked
   };
 }

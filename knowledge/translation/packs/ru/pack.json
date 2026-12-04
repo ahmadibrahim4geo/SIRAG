@@ -1,0 +1,301 @@
+{
+  "version": "1.0.0",
+  "language_code": "ru",
+  "language_name": "Russian",
+  "tier": "T2",
+  "directions": [
+    "ru-ar",
+    "ar-ru"
+  ],
+  "max_supported_assurance": "L2_CANDIDATE_PENDING_HUMAN_GATE",
+  "gold_gate_status": "BLOCKED (requires >=200 reviewed per direction for TR-G2)",
+  "punctuation_and_bidi": "Russian scientific prose uses decimal comma and em-dash copula; Cyrillic acronyms (ГИС, ДЗЗ) map explicitly.",
+  "sources": [
+    {
+      "id": "SRC-RU-01",
+      "name": "UNTERM Russian-Arabic",
+      "url": "https://unterm.un.org/",
+      "license_note": "Public UN terminology"
+    },
+    {
+      "id": "SRC-RU-02",
+      "name": "WMO Russian Terminology",
+      "url": "https://wmo.int/",
+      "license_note": "Public UN reference"
+    },
+    {
+      "id": "SRC-RU-03",
+      "name": "IPCC Russian Glossary",
+      "url": "https://www.ipcc.ch/",
+      "license_note": "Attribution required"
+    }
+  ],
+  "limits": "Direct RU↔AR audit works for deterministic invariants; human specialist Gold verification remains BLOCKED.",
+  "pitfall_count": 44,
+  "pitfalls": [
+    {
+      "id": "PIT-01",
+      "topic": "Causation vs correlation",
+      "rule": "Translate 'associated with'/'correlated' as يرتبط بـ, NEVER تسبب في.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-02",
+      "topic": "Statistical significance",
+      "rule": "Distinguish 'statistically significant' (دال إحصائيًا) from 'practically important' (مهم عمليًا).",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-03",
+      "topic": "Null result hedging",
+      "rule": "Translate 'no evidence was found' as لم يُعثر على دليل, NEVER نفيًا قاطعًا لوجود الظاهرة.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-04",
+      "topic": "Modal certainty",
+      "rule": "Keep may/might/suggests hedged (قد/يُحتمل/تشير); forbid يثبت قطعًا/يؤكد.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-05",
+      "topic": "Scope quantifiers",
+      "rule": "Preserve only/limited to/in this sample (فقط/مقتصر على/في هذه العينة); never generalize to جميع/كافة.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-06",
+      "topic": "Spatial resolution vs accuracy",
+      "rule": "Keep spatial resolution (التمييز/الاستبانة المكانية) distinct from positional accuracy (الدقة الموضعية).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-07",
+      "topic": "Accuracy vs precision",
+      "rule": "Distinguish accuracy (صحة/دقة القرب من الحقيقة) from precision (إحكام/تكرر القياس).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-08",
+      "topic": "Datum vs projection vs CRS",
+      "rule": "Do not collapse geodetic datum (الإسناد الجيوديسي) with projection (المسقط) or full CRS.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-09",
+      "topic": "Land cover vs land use",
+      "rule": "Keep land cover (غطاء الأرض الفيزيائي) distinct from land use (استخدامات الأرض الوظيفية).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-10",
+      "topic": "Hazard vs risk vs susceptibility vs exposure",
+      "rule": "Maintain strict UNDRR distinction: خطر vs مخاطر vs قابلية الحدوث vs تعرّض.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-11",
+      "topic": "Percent vs percentage points",
+      "rule": "Differentiate relative % change from absolute percentage points (نقطة مئوية).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-12",
+      "topic": "NoData vs zero",
+      "rule": "Never translate NoData/NA/missing values as صفر (0).",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-13",
+      "topic": "Euclidean vs network distance",
+      "rule": "Never translate Euclidean straight-line distance as زمن وصول أو مسافة طرق فعلية.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-14",
+      "topic": "DEM vs DTM vs DSM",
+      "rule": "Preserve distinction between bare-earth DTM/DEM and first-surface DSM.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-15",
+      "topic": "LST vs air temperature",
+      "rule": "Do not render satellite Land Surface Temperature (LST) as ambient 2m air temperature.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-16",
+      "topic": "Flow accumulation vs runoff volume",
+      "rule": "Do not translate upslope flow accumulation count as hydraulic flood discharge volume.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-17",
+      "topic": "Interpolation vs extrapolation",
+      "rule": "Distinguish within-hull interpolation (استيفاء) from beyond-hull extrapolation (استقراء خارج النطاق).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-18",
+      "topic": "Trend vs variability",
+      "rule": "Keep long-term trend (اتجاه عام) distinct from short-term variability (تذبذب/تباين).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-19",
+      "topic": "Catchment vs basin vs watershed",
+      "rule": "Keep locked project choice among حوض تصريف / حوض نهر / مستجمع مائي consistently.",
+      "severity": "MINOR"
+    },
+    {
+      "id": "PIT-20",
+      "topic": "Mean vs median",
+      "rule": "Never swap mean/average (المتوسط الحسابي) with median (الوسيط).",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-21",
+      "topic": "Effect size vs p-value",
+      "rule": "Preserve both p-value and effect-size magnitude; never equate small p with large effect.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-22",
+      "topic": "Confidence interval misinterpretation",
+      "rule": "Do not state '95% probability true parameter is in this single realized interval'.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-23",
+      "topic": "Ecological fallacy & MAUP",
+      "rule": "Keep aggregate census findings bound to the areal unit scale.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-24",
+      "topic": "Nearest-neighbor vs bilinear resampling",
+      "rule": "Preserve categorical vs continuous resampling method names without swapping.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-25",
+      "topic": "Hillshade vs calculated slope",
+      "rule": "Hillshade is shaded relief visualization only, not quantitative slope angle.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-26",
+      "topic": "Orthorectification vs affine shift",
+      "rule": "Distinguish terrain-corrected orthorectification (التقويم الفوتوغرامتري) from planar georeferencing.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-27",
+      "topic": "Weather vs climate",
+      "rule": "Preserve WMO >=30-year climate normal scope vs short-term weather.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-28",
+      "topic": "Reanalysis vs station gauge",
+      "rule": "Do not present ERA5 grid reanalysis cells as direct point rain-gauge observations.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-29",
+      "topic": "Unauthorized unit conversion",
+      "rule": "Never silently convert °C↔°F, km²↔hectare, m↔ft without explicit request and dual display.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-30",
+      "topic": "Entity-value swap",
+      "rule": "Bind every numeric value to its exact city/station/variable/year; never rely on number bag equality.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-31",
+      "topic": "EPSG/CRS codes",
+      "rule": "Never translate, localize digits in, or alter integer EPSG codes (e.g. EPSG:32636).",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-32",
+      "topic": "DOIs, URLs, ORCIDs",
+      "rule": "Keep DOIs, HTTP/S URLs, and ORCID identifiers byte-identical.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-33",
+      "topic": "LaTeX math & symbols",
+      "rule": "Keep $...$ equations, Greek symbols, ±, CI, and inequality signs exact.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-34",
+      "topic": "BiDi directional overrides",
+      "rule": "Isolate LTR codes/coordinates inside RTL prose safely without corrupting visual/logical order.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-35",
+      "topic": "Decimal/thousand separators",
+      "rule": "Normalize European/CJK/Arabic-Indic comma/point carefully without shifting 10^3 orders of magnitude.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-36",
+      "topic": "Negative signs & exponents",
+      "rule": "Check minus sign (- / −) and scientific exponents carefully across LTR↔RTL boundaries.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-37",
+      "topic": "Direct quotes & Scripture",
+      "rule": "Never silently paraphrase literal quotations «...» or sacred texts; preserve source citation.",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PIT-38",
+      "topic": "Author & toponym consistency",
+      "rule": "Preserve author spellings as published and follow UNGEGN/accepted Arabic-Latin forms.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-39",
+      "topic": "TM blind fuzzy copy",
+      "rule": "Never blindly paste a fuzzy TM match with different study year, sensor, or significance status.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-40",
+      "topic": "Implicit English pivot",
+      "rule": "NEVER translate T2↔AR through an undisclosed hidden English pivot; mark experimental fallback if forced.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-RU-41",
+      "topic": "Cyrillic geoscience acronyms (ГИС/ДЗЗ/ЦМР)",
+      "rule": "Map ДЗЗ (remote sensing) and ЦМР (DEM) cleanly to Arabic locked glossary.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-RU-42",
+      "topic": "Не / нет / отсутствует negation",
+      "rule": "Detect negative existential нет/не выявлено accurately.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-RU-43",
+      "topic": "Genitive case numerical agreement",
+      "rule": "Verify units like 'мм/год' do not lose time denominator.",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "PIT-RU-44",
+      "topic": "Aspect (совершенный/несовершенный)",
+      "rule": "Reflect completed measured observation vs ongoing trend accurately.",
+      "severity": "MAJOR"
+    }
+  ]
+}

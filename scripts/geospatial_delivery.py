@@ -7,15 +7,19 @@ and limitation in EXECUTION_GUIDE.ar.md comes directly from verified StepExecuti
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 GRI_10_DIRS = [
-    "00_Admin",
-    "01_Sources_and_Raw_Data/Inventory",
-    "02_Data_Readiness_and_Preprocessing",
+    "00_Project_Control",
+    "01_Original_Data",
+    "02_Data_Inventory",
     "03_Processed_Data/Vector",
     "03_Processed_Data/Raster",
     "03_Processed_Data/Tables",
+    "03_Processed_Data/Database",
+    "04_Spatial_Analysis/Models",
+    "04_Spatial_Analysis/Intermediate",
     "04_Spatial_Analysis/Results",
     "04_Spatial_Analysis/Validation",
     "05_GIS_Projects/ArcGIS_Desktop",
@@ -24,14 +28,24 @@ GRI_10_DIRS = [
     "06_Map_Layouts",
     "07_Final_Maps/PNG",
     "07_Final_Maps/PDF",
+    "07_Final_Maps/SVG",
+    "07_Final_Maps/TIFF",
     "08_Tables_and_Charts/Data_Tables",
+    "08_Tables_and_Charts/Chart_Source_Data",
     "08_Tables_and_Charts/Charts",
     "09_Scientific_Interpretation",
-    "10_Processing_Scripts",
+    "10_Processing_Scripts/config",
+    "10_Processing_Scripts/arcgis_desktop",
+    "10_Processing_Scripts/arcgis_pro",
+    "10_Processing_Scripts/qgis",
+    "10_Processing_Scripts/python",
+    "10_Processing_Scripts/sql",
+    "10_Processing_Scripts/environment",
+    "11_Quality_Control/render_previews",
     "11_Quality_Control/step_logs",
     "12_Metadata_and_Sources",
     "13_Final_Research_Document",
-    "14_Execution_Guide",
+    "14_Execution_Guide/screenshots",
 ]
 
 def _sha256(p: Path):
@@ -43,15 +57,27 @@ def _sha256(p: Path):
             h.update(c)
     return h.hexdigest()
 
+def _project_path(root: Path, value, *, allow_absolute=False) -> Path:
+    path = Path(value)
+    if ".." in path.parts or (path.anchor and not (allow_absolute and path.is_absolute())):
+        raise ValueError("Project path must stay inside the delivery root")
+    target = root / path
+    if not target.is_relative_to(root) or target.resolve() != target:
+        raise ValueError("Project path must stay inside the delivery root without links")
+    return target
+
 def create_gri_delivery_tree(root_dir: Path, *, lightweight_map_only: bool = False) -> Path:
+    root_dir = Path(root_dir)
+    resolved_root = root_dir.resolve()
     root_dir.mkdir(parents=True, exist_ok=True)
     dirs = [
-        "00_Admin", "01_Sources_and_Raw_Data/Inventory", "05_GIS_Projects/QGIS",
-        "07_Final_Maps/PNG", "07_Final_Maps/PDF", "10_Processing_Scripts",
-        "11_Quality_Control/step_logs", "14_Execution_Guide"
+        "00_Project_Control", "01_Original_Data", "02_Data_Inventory",
+        "05_GIS_Projects/QGIS", "07_Final_Maps/PNG", "07_Final_Maps/PDF",
+        "10_Processing_Scripts/config", "11_Quality_Control/step_logs", "14_Execution_Guide"
     ] if lightweight_map_only else GRI_10_DIRS
-    for d in dirs:
-        (root_dir / d).mkdir(parents=True, exist_ok=True)
+    directories = [_project_path(resolved_root, d) for d in dirs]
+    for directory in directories:
+        directory.mkdir(parents=True, exist_ok=True)
     return root_dir
 
 def render_execution_guide_ar(run_id: str, project_title: str, request_summary: str, aoi: str, period: str,
@@ -64,7 +90,7 @@ def render_execution_guide_ar(run_id: str, project_title: str, request_summary: 
         f"- **الطلب**: {request_summary}",
         f"- **منطقة الدراسة**: {aoi}",
         f"- **الفترة الزمنية**: {period}",
-        "- *ملاحظة أمانة تنفيذية*: أنشئ هذا الدليل آليًا من سجلات الخطوات الفعلية (`step_logs`) لا من التقدير؛ أي أداة غير مشغّلة موسومة صراحة بـ `NOT_RUN` أو `BLOCKED`.",
+        "- **المصدر**: سجلات الخطوات المرفقة في `step_logs`. تُعرض حالة كل خطوة كما سجلها منفذها.",
         "",
         "## ٢. البيئة والمحركات المستخدمة",
     ]
@@ -85,9 +111,9 @@ def render_execution_guide_ar(run_id: str, project_title: str, request_summary: 
         lines.append(f"- **المعاملات**: `{json.dumps(st.get('parameters', {}), ensure_ascii=False)}`")
         if st.get("outputs"):
             outs_txt = ", ".join(f"`{o['path']}` (`{str(o.get('sha256', ''))[:12]}...`)" for o in st["outputs"])
-            lines.append(f"- **المخرجات المحققة**: {outs_txt}")
+            lines.append(f"- **المخرجات المسجلة**: {outs_txt}")
         else:
-            lines.append("- **المخرجات المحققة**: لا يوجد ملف منتَج لهذه الخطوة.")
+            lines.append("- **المخرجات المسجلة**: لا توجد ملفات في السجل.")
         lines.append("")
 
     lines.extend([
@@ -106,42 +132,91 @@ def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, reque
                           aoi: str, period: str, engines_used: list, step_records: list,
                           rerun_cmd: str, limitations: list, expected_deliverables: list) -> dict:
     root_dir = Path(root_dir).resolve()
-    guide_path = root_dir / "14_Execution_Guide" / "EXECUTION_GUIDE.ar.md"
-    guide_path.parent.mkdir(parents=True, exist_ok=True)
-    guide_path.write_text(
-        render_execution_guide_ar(run_id, project_title, request_summary, aoi, period, engines_used, step_records, rerun_cmd, limitations),
-        encoding="utf-8",
-    )
+    guide_path = _project_path(root_dir, "14_Execution_Guide/EXECUTION_GUIDE.ar.md")
+    appendix_path = _project_path(root_dir, "14_Execution_Guide/APPENDIX_METHODS.md")
+    qa_report = _project_path(root_dir, "11_Quality_Control/qa_report.md")
+    repro_report = _project_path(root_dir, "11_Quality_Control/reproducibility_report.md")
+    readme_path = _project_path(root_dir, "README_AR.md")
+    manifest_path = _project_path(root_dir, "manifest.json")
+    log_paths = {}
+    log_mismatches = []
+    logged_outputs = set()
+    for step in step_records:
+        step_id = step.get("step_id")
+        if not isinstance(step_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", step_id) or step_id in log_paths:
+            raise ValueError("Step IDs must be unique filename-safe identifiers")
+        log_paths[step_id] = _project_path(root_dir, f"11_Quality_Control/step_logs/{step_id}.json")
+        if step["status"] != "PASS":
+            continue
+        if not step.get("command_or_api") or not step.get("engine_version") or not step.get("outputs"):
+            log_mismatches.append({"step_id": step_id, "reason": "Missing execution details or outputs"})
+        for output in step.get("outputs", ()):
+            target = _project_path(root_dir, output["path"], allow_absolute=True)
+            digest = _sha256(target)
+            relative = target.relative_to(root_dir).as_posix()
+            if digest is None or digest != output.get("sha256"):
+                log_mismatches.append({"step_id": step_id, "path": relative, "reason": "Output missing or checksum differs"})
+            else:
+                logged_outputs.add(relative)
+    document_paths = {guide_path, appendix_path, qa_report, repro_report, readme_path, manifest_path, *log_paths.values()}
+    deliverable_paths = [_project_path(root_dir, item["path"]) for item in expected_deliverables]
+    ids = [item["id"] for item in expected_deliverables]
+    if len(set(deliverable_paths)) != len(deliverable_paths) or len(set(ids)) != len(ids):
+        raise ValueError("Deliverable IDs and paths must be unique")
+    if document_paths.intersection(deliverable_paths):
+        raise ValueError("A deliverable path conflicts with a generated file")
+    if any(path.exists() or path.is_symlink() for path in document_paths):
+        raise FileExistsError("Delivery records already exist. Use a separate directory for the next run.")
 
-    appendix_path = root_dir / "14_Execution_Guide" / "APPENDIX_METHODS.md"
+    guide_path.parent.mkdir(parents=True, exist_ok=True)
+    def write_new(path, content):
+        with path.open("x", encoding="utf-8") as output:
+            output.write(content)
+
+    write_new(guide_path, render_execution_guide_ar(
+        run_id, project_title, request_summary, aoi, period, engines_used, step_records, rerun_cmd, limitations))
     app_lines = [f"# الملحق المنهجي — {project_title}", "", "## أ. سجل الخطوات والمعلمات الحقيقية", ""]
     for st in step_records:
         app_lines.append(f"- **{st['step_id']}** [`{st['engine']}`]: `{st.get('command_or_api')}` -> الحالة `{st['status']}`")
-    appendix_path.write_text("\n".join(app_lines) + "\n", encoding="utf-8")
+    write_new(appendix_path, "\n".join(app_lines) + "\n")
 
     # Save each StepExecutionRecord JSON inside 11_Quality_Control/step_logs
     logs_dir = root_dir / "11_Quality_Control" / "step_logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
     for st in step_records:
-        (logs_dir / f"{st['step_id']}.json").write_text(json.dumps(st, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_new(log_paths[st["step_id"]], json.dumps(st, ensure_ascii=False, indent=2) + "\n")
 
-    readme_path = root_dir / "00_Admin" / "README_AR.md"
-    readme_path.parent.mkdir(parents=True, exist_ok=True)
-    readme_path.write_text(
+    write_new(qa_report,
+        f"# تقرير ضبط الجودة — {project_title}\n\n"
+        f"- **Run ID**: `{run_id}`\n"
+        f"- **Logged steps**: {len(step_records)}\n"
+        f"- **Steps with execution or output discrepancies**: {len({m['step_id'] for m in log_mismatches})}\n"
+        f"- **Limitations**: {len(limitations)}\n",
+    )
+    write_new(repro_report,
+        f"# تقرير القابلية للإعادة — {project_title}\n\n"
+        f"- **Proposed rerun command**: `{rerun_cmd}`\n"
+        "- **Clean rerun by this builder**: `NOT_RUN`\n",
+    )
+
+    write_new(readme_path,
         f"# ابدأ من هنا — {project_title}\n\n"
         f"- **معرف التشغيل**: `{run_id}`\n"
+        f"- **البيان التنظيمي الرئيسي**: `manifest.json`\n"
+        f"- **البيانات الأولية والجرد**: `01_Original_Data/` و`02_Data_Inventory/`\n"
+        f"- **الخرائط والرسوم النهائية**: `07_Final_Maps/` و`08_Tables_and_Charts/`\n"
+        f"- **الأكواد والسكربتات**: `10_Processing_Scripts/`\n"
+        f"- **تقارير الجودة والإعادة**: `11_Quality_Control/qa_report.md` و`11_Quality_Control/reproducibility_report.md`\n"
         f"- **دليل التنفيذ الكامل**: `14_Execution_Guide/EXECUTION_GUIDE.ar.md`\n"
-        f"- **الملحق المنهجي**: `14_Execution_Guide/APPENDIX_METHODS.md`\n"
-        f"- **البيان التنظيمي (Manifest)**: `00_Admin/manifest.json`\n",
-        encoding="utf-8",
+        f"- **الملحق المنهجي**: `14_Execution_Guide/APPENDIX_METHODS.md`\n",
     )
 
     # Audit every non-metadata output file on disk against manifest to guarantee ZERO orphans & ZERO broken links!
     manifest_entries = []
     registered_rel = set()
     shp_companion_suffixes = (".shx", ".dbf", ".prj", ".cpg", ".sbn", ".sbx", ".shp.xml", ".qpj")
-    for d in expected_deliverables:
-        p = root_dir / d["path"]
+    explicit_paths = set(deliverable_paths)
+    for d, p in zip(expected_deliverables, deliverable_paths):
         exists = p.is_file()
         rel = p.relative_to(root_dir).as_posix()
         registered_rel.add(rel)
@@ -155,17 +230,21 @@ def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, reque
         if exists and p.suffix.lower() == ".shp":
             for suf in shp_companion_suffixes:
                 comp = p.parent / (p.stem + suf) if not suf.endswith(".shp.xml") else Path(str(p) + ".xml")
-                if comp.is_file():
+                if comp not in explicit_paths and comp.is_file():
                     crel = comp.relative_to(root_dir).as_posix()
+                    _project_path(root_dir, crel)
                     if crel not in registered_rel:
                         registered_rel.add(crel)
                         manifest_entries.append({"id": f"{d['id']}-{suf.strip('.')}", "purpose": f"Shapefile companion ({suf})", "path": crel, "status": "DELIVERED", "sha256": _sha256(comp)})
 
-    # Always register structural documentation files cleanly
+    # Always register structural documentation & QC files cleanly
     for doc_id, doc_path, purpose in [
         ("DOC-GUIDE-AR", guide_path, "Log-derived Arabic execution guide (GRI-11)"),
         ("DOC-APPENDIX", appendix_path, "Methodology appendix linked to step logs"),
         ("DOC-README-AR", readme_path, "Arabic start-here overview"),
+        ("QC-REPORT", qa_report, "Quality control summary report (GRI-10)"),
+        ("QC-REPRO", repro_report, "Reproducibility disclosure report (GRI-06/10)"),
+        *((f"LOG-{step_id}", log_path, "Step execution record") for step_id, log_path in log_paths.items()),
     ]:
         rel = doc_path.relative_to(root_dir).as_posix()
         registered_rel.add(rel)
@@ -183,22 +262,30 @@ def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, reque
                         orphan_outputs.append(r)
 
     broken_links = [m["path"] for m in manifest_entries if m["status"] != "DELIVERED"]
+    checked_steps = sum(step["status"] == "PASS" for step in step_records)
     manifest = {
         "run_id": run_id,
         "project_title": project_title,
         "geo_gates": {
-            "GEO_G0_INTENT_AND_FOLDER": True,
-            "GEO_G1_DATA_AND_CRS_READY": True,
-            "GEO_G2_METHOD_SUITABILITY": True,
-            "GEO_G3_EXECUTION_LOGGED": len(step_records) > 0,
-            "GEO_G4_VISUAL_QA_CHECKED": any(m["path"].startswith(("07_Final_Maps", "08_Tables_and_Charts")) and m["status"] == "DELIVERED" for m in manifest_entries),
-            "GEO_G5_STRUCTURE_NO_ORPHANS": len(orphan_outputs) == 0 and len(broken_links) == 0,
-            "GEO_G6_EXECUTION_GUIDE_MATCHES_LOGS": guide_path.is_file(),
+            "GEO-G0": "PARTIAL",
+            "GEO-G1": "NOT_RUN",
+            "GEO-G2": "NOT_RUN",
+            "GEO-G3": ("FAIL" if log_mismatches else "PARTIAL") if checked_steps else "NOT_RUN",
+            "GEO-G4": "NOT_RUN",
+            "GEO-G5": "NOT_RUN",
+            "GEO-G6": "FAIL" if orphan_outputs or broken_links or log_mismatches else "PARTIAL",
+            "GEO-G7": "NOT_RUN",
         },
-        "orphan_outputs": orphan_outputs,
+        "delivery_checks": {
+            "step_output_hashes": "FAIL" if log_mismatches else "PASS" if checked_steps else "NOT_RUN",
+            "present_and_hash_matched_step_outputs": sorted(logged_outputs),
+            "step_log_discrepancies": log_mismatches,
+            "artifact_structure": "FAIL" if orphan_outputs or broken_links else "PASS",
+            "clean_rerun": "NOT_RUN",
+        },
+        "orphan_outputs": sorted(orphan_outputs),
         "broken_links": broken_links,
         "deliverables": manifest_entries
     }
-    manifest_path = root_dir / "00_Admin" / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_new(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest

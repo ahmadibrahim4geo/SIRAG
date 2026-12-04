@@ -1,0 +1,2758 @@
+{
+  "version": 1,
+  "indexed_on": "2026-12-04",
+  "storage": "BIBLIOGRAPHY_AND_ORIGINAL_READING_NOTES_ONLY",
+  "selection": "Relevant titles within the retrieved results. Further selection requires verification of publication, rights, access and disciplinary context.",
+  "queries": [
+    {
+      "query_id": "natural-geography",
+      "provider": "Crossref",
+      "query": "geomorphology terrain river basin morphometric analysis",
+      "url": "https://api.crossref.org/works?query.bibliographic=geomorphology%20terrain%20river%20basin%20morphometric%20analysis&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 3910877,
+      "retrieved": 15,
+      "selected_ranks": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "query_id": "human-geography",
+      "provider": "Crossref",
+      "query": "human geography spatial accessibility public transit accessibility spatial inequality",
+      "url": "https://api.crossref.org/works?query.bibliographic=human%20geography%20spatial%20accessibility%20public%20transit%20accessibility%20spatial%20inequality&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 2553089,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "query_id": "climate",
+      "provider": "Crossref",
+      "query": "climate precipitation gridded data trend spatial variability",
+      "url": "https://api.crossref.org/works?query.bibliographic=climate%20precipitation%20gridded%20data%20trend%20spatial%20variability&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 1901825,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "query_id": "gis",
+      "provider": "Crossref",
+      "query": "geographic information systems reproducible spatial analysis open data",
+      "url": "https://api.crossref.org/works?query.bibliographic=geographic%20information%20systems%20reproducible%20spatial%20analysis%20open%20data&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 7540338,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "query_id": "remote-sensing",
+      "provider": "Crossref",
+      "query": "remote sensing Sentinel-2 land cover classification accuracy",
+      "url": "https://api.crossref.org/works?query.bibliographic=remote%20sensing%20Sentinel-2%20land%20cover%20classification%20accuracy&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 1230004,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "query_id": "planning",
+      "provider": "Crossref",
+      "query": "urban planning land use land cover change spatial models",
+      "url": "https://api.crossref.org/works?query.bibliographic=urban%20planning%20land%20use%20land%20cover%20change%20spatial%20models&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 3074166,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "query_id": "population",
+      "provider": "Crossref",
+      "query": "population spatial distribution gridded dasymetric density mapping",
+      "url": "https://api.crossref.org/works?query.bibliographic=population%20spatial%20distribution%20gridded%20dasymetric%20density%20mapping&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 1508901,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "query_id": "arabic-geography",
+      "provider": "Crossref",
+      "query": "التحليل المكاني نظم المعلومات الجغرافية",
+      "url": "https://api.crossref.org/works?query.bibliographic=%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 16175,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "query_id": "arabic-environment",
+      "provider": "Crossref",
+      "query": "الاستشعار عن بعد الغطاء الأرضي تغير المناخ",
+      "url": "https://api.crossref.org/works?query.bibliographic=%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%B9%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%B7%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%D9%8A%20%D8%AA%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE&filter=type:journal-article,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 23832,
+      "retrieved": 15,
+      "selected_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        15
+      ]
+    },
+    {
+      "query_id": "geography-theses",
+      "provider": "Crossref",
+      "query": "geography geographic information systems spatial analysis thesis",
+      "url": "https://api.crossref.org/works?query.bibliographic=geography%20geographic%20information%20systems%20spatial%20analysis%20thesis&filter=type:dissertation,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 0,
+      "retrieved": 0,
+      "selected_ranks": []
+    },
+    {
+      "query_id": "environmental-reports",
+      "provider": "Crossref",
+      "query": "United States Geological Survey water quality spatial assessment watershed",
+      "url": "https://api.crossref.org/works?query.bibliographic=United%20States%20Geological%20Survey%20water%20quality%20spatial%20assessment%20watershed&filter=type:report,from-pub-date:2010-01-01,until-pub-date:2026-12-04&rows=15",
+      "indexed_results": 61720,
+      "retrieved": 15,
+      "selected_ranks": [
+        2,
+        3,
+        4,
+        5,
+        13
+      ]
+    },
+    {
+      "query_id": "datacite-dissertations",
+      "provider": "DataCite",
+      "query": "types.resourceTypeGeneral:Dissertation AND (titles.title:\"spatial analysis\" OR titles.title:\"geographic information systems\" OR titles.title:\"remote sensing\") AND publicationYear:[2010 TO 2026]",
+      "url": "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADissertation%20AND%20%28titles.title%3A%22spatial%20analysis%22%20OR%20titles.title%3A%22geographic%20information%20systems%22%20OR%20titles.title%3A%22remote%20sensing%22%29%20AND%20publicationYear%3A%5B2010%20TO%202026%5D&page%5Bsize%5D=20",
+      "indexed_results": 764,
+      "retrieved": 20,
+      "selected_ranks": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        17
+      ]
+    }
+  ],
+  "exclusions_at_metadata_check": [
+    {
+      "query_id": "planning",
+      "rank": 4,
+      "doi": "10.18820/2415-0495/trp77i1.6",
+      "reason": "duplicate or incomplete bibliographic identity"
+    },
+    {
+      "query_id": "arabic-environment",
+      "rank": 8,
+      "doi": "10.53796/hnsj4720",
+      "reason": "duplicate or incomplete bibliographic identity"
+    },
+    {
+      "query_id": "environmental-reports",
+      "rank": 8,
+      "doi": "10.3133/twri09",
+      "reason": "duplicate or incomplete bibliographic identity"
+    }
+  ],
+  "records": [
+    {
+      "bibliographic_id": "10.53989/bu.ga.v13i1.10",
+      "doi": "10.53989/bu.ga.v13i1.10",
+      "url": "https://doi.org/10.53989/bu.ga.v13i1.10",
+      "title": "Hydrological Insights from Morphometric Analysis of the Mandovi River Basin: A Geospatial Approach",
+      "authors": [
+        "Sushant Sawant Anil",
+        "M Sasi"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Bangalore University",
+      "venue": "Geographical analysis",
+      "institutions": [
+        "Assistant Professor, School of Life Sciences, JSS Academy of Higher Education and Research, Mysuru, Karnataka, India",
+        "Research Scholar, School of Life Sciences, JSS Academy of Higher Education and Research, Mysuru, Karnataka, India"
+      ],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "natural-geography",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21275/art2020273",
+      "doi": "10.21275/art2020273",
+      "url": "https://doi.org/10.21275/art2020273",
+      "title": "Morphometric Analysis of Dibru River Basin, Assam using Geo-Spatial Tools",
+      "authors": [
+        "Sonowal Gulap",
+        "Thakuriah Gitika"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "International Journal of Science and Research",
+      "venue": "International Journal of Science and Research (IJSR)",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "natural-geography",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.geomorph.2013.04.042",
+      "doi": "10.1016/j.geomorph.2013.04.042",
+      "url": "https://doi.org/10.1016/j.geomorph.2013.04.042",
+      "title": "Morphometric analysis of a reactivated Variscan fault in the southern Bohemian Massif (Budějovice basin, Czech Republic)",
+      "authors": [
+        "Angelika Popotnig",
+        "Dana Tschegg",
+        "Kurt Decker"
+      ],
+      "year": 2013,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Geomorphology",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "natural-geography",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.15356/0435-4281-2010-4-80-85",
+      "doi": "10.15356/0435-4281-2010-4-80-85",
+      "url": "https://doi.org/10.15356/0435-4281-2010-4-80-85",
+      "title": "MORPHOMETRIC CHARACTERISTICS OF THE RIVER BASIN, FLOOD-PLAIN, AND CHANNEL, AND SEDIMENT TRANSPORT BY STREAMS",
+      "authors": [
+        "A. O. Pagin",
+        "N. B. Baryshnikov",
+        "Yu. V. Demidova",
+        "T. S. Selina"
+      ],
+      "year": 2015,
+      "document_type": "journal-article",
+      "publisher": "The Russian Academy of Sciences",
+      "venue": "Geomorphology RAS",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "natural-geography",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.geomorph.2023.108619",
+      "doi": "10.1016/j.geomorph.2023.108619",
+      "url": "https://doi.org/10.1016/j.geomorph.2023.108619",
+      "title": "Characteristics and formation of bedrock mega-grooves (BMGs) in glaciated terrain: 1 - morphometric analyses",
+      "authors": [
+        "Mihaela Newton",
+        "Chris R. Stokes",
+        "David H. Roberts",
+        "David J.A. Evans"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Geomorphology",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "natural-geography",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.geomorph.2019.106882",
+      "doi": "10.1016/j.geomorph.2019.106882",
+      "url": "https://doi.org/10.1016/j.geomorph.2019.106882",
+      "title": "Morphometric diversity of supply-limited and transport-limited river systems in the Himalayan foreland",
+      "authors": [
+        "Somil Swarnkar",
+        "Rajiv Sinha",
+        "Shivam Tripathi"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Geomorphology",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "natural-geography",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.30970/gpc.2021.2.3551",
+      "doi": "10.30970/gpc.2021.2.3551",
+      "url": "https://doi.org/10.30970/gpc.2021.2.3551",
+      "title": "ANALYSIS OF TEMPERATURE REGIME OF LAND SURFACE FOR BYSTRYTSIA RIVER BASIN AND THE INFLUENCE OF TERRAIN ATTRIBUTES USING LANDSAT 8 DATA",
+      "authors": [
+        "Alexander Mkrtchian",
+        "Ivan Kovalchuk"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "Ivan Franko National University of Lviv",
+      "venue": "PROBLEMS OF GEOMORPHOLOGY AND PALEOGEOGRAPHY OF THE UKRANIAN CARPATHIANS AND ADJACENT AREAS",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "natural-geography",
+      "index_rank": 11,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.geomorph.2016.03.020",
+      "doi": "10.1016/j.geomorph.2016.03.020",
+      "url": "https://doi.org/10.1016/j.geomorph.2016.03.020",
+      "title": "Landscape response to recent tectonic deformation in the SW Pannonian Basin: Evidence from DEM-based morphometric analysis of the Bilogora Mt. area, NE Croatia",
+      "authors": [
+        "Bojan Matoš",
+        "José Vicente Pérez-Peña",
+        "Bruno Tomljenović"
+      ],
+      "year": 2016,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Geomorphology",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "natural-geography",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1080/15715124.2021.1938091",
+      "doi": "10.1080/15715124.2021.1938091",
+      "url": "https://doi.org/10.1080/15715124.2021.1938091",
+      "title": "Assessment and analysis of morphometric characteristics of Lake Tana sub-basin, Upper Blue Nile Basin, Ethiopia",
+      "authors": [
+        "Bitew G. Tassew",
+        "Mulugeta A. Belete",
+        "K. Miegel"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "International Journal of River Basin Management",
+      "institutions": [
+        "Bahir Dar Institute of Technology, Bahir Dar University, Bahir Dar, Ethiopia",
+        "Faculty of Agricultural and Environmental Sciences, University of Rostock, Rostock, Germany"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "natural-geography",
+      "index_rank": 13,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.52293/wes.4.3.2531",
+      "doi": "10.52293/wes.4.3.2531",
+      "url": "https://doi.org/10.52293/wes.4.3.2531",
+      "title": "The Essential Concept for River Drainage Basin Research: A Review of Morphometric Analysis",
+      "authors": [
+        "SUKANTA MANDAL"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Forscher Publication",
+      "venue": "Water and Environmental Sustainability",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "natural-geography",
+      "index_rank": 15,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.apgeog.2026.104031",
+      "doi": "10.1016/j.apgeog.2026.104031",
+      "url": "https://doi.org/10.1016/j.apgeog.2026.104031",
+      "title": "Public transit accessibility equity in a transit-oriented development context: A spatial and socioeconomic assessment in shenzhen",
+      "authors": [
+        "Weiduo Tang",
+        "Chun Zhang",
+        "Liyu Pan"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Applied Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2020.102748",
+      "doi": "10.1016/j.jtrangeo.2020.102748",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2020.102748",
+      "title": "Transit-based job accessibility and urban spatial structure",
+      "authors": [
+        "Ruihong Huang"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.apgeog.2018.02.003",
+      "doi": "10.1016/j.apgeog.2018.02.003",
+      "url": "https://doi.org/10.1016/j.apgeog.2018.02.003",
+      "title": "Utilizing mobile phone-based floating population data to measure the spatial accessibility to public transit",
+      "authors": [
+        "Won Kyung Lee",
+        "So Young Sohn",
+        "Joon Heo"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Applied Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2024.104053",
+      "doi": "10.1016/j.jtrangeo.2024.104053",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2024.104053",
+      "title": "Assessing the impact of transit accessibility on employment density: A spatial analysis of gravity-based accessibility incorporating job matching, transit service types, and first/last mile modes",
+      "authors": [
+        "Seyedsoheil Sharifiasl",
+        "Subham Kharel",
+        "Qisheng Pan",
+        "Jianling Li"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.apgeog.2018.01.011",
+      "doi": "10.1016/j.apgeog.2018.01.011",
+      "url": "https://doi.org/10.1016/j.apgeog.2018.01.011",
+      "title": "Inequality of public health and its role in spatial accessibility to medical facilities in China",
+      "authors": [
+        "Chaohui Yin",
+        "Qingsong He",
+        "Yanfang Liu",
+        "Weiqiang Chen",
+        "Yuan Gao"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Applied Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2012.02.006",
+      "doi": "10.1016/j.jtrangeo.2012.02.006",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2012.02.006",
+      "title": "Accessibility to transit, by transit, and mode share: application of a logistic model with spatial filters",
+      "authors": [
+        "Md Moniruzzaman",
+        "Antonio Páez"
+      ],
+      "year": 2012,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1007/s12469-025-00412-y",
+      "doi": "10.1007/s12469-025-00412-y",
+      "url": "https://doi.org/10.1007/s12469-025-00412-y",
+      "title": "Towards fair transit: a toolbox for equity diagnostics in spatial accessibility",
+      "authors": [
+        "Jérémy Gelb",
+        "Hamzeh Alizadeh",
+        "Ludwig Desjardins"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Public Transport",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2017.12.005",
+      "doi": "10.1016/j.jtrangeo.2017.12.005",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2017.12.005",
+      "title": "Measure dynamic individual spatial-temporal accessibility by public transit: Integrating time-table and passenger departure time",
+      "authors": [
+        "Shaowu Cheng",
+        "Bing Xie",
+        "Yiming Bie",
+        "Yaping Zhang",
+        "Shen Zhang"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2021.103238",
+      "doi": "10.1016/j.jtrangeo.2021.103238",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2021.103238",
+      "title": "Measuring transit accessibility: A dispersion factor to recognise the spatial distribution of accessible opportunities",
+      "authors": [
+        "Samal Hama Salih",
+        "Jinwoo (Brian) Lee"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.jtrangeo.2020.102869",
+      "doi": "10.1016/j.jtrangeo.2020.102869",
+      "url": "https://doi.org/10.1016/j.jtrangeo.2020.102869",
+      "title": "Transit Deserts: Equity analysis of public transit accessibility",
+      "authors": [
+        "Javad Jomehpour Chahar Aman",
+        "Janille Smith-Colin"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Transport Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "human-geography",
+      "index_rank": 14,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1002/joc.3462",
+      "doi": "10.1002/joc.3462",
+      "url": "https://doi.org/10.1002/joc.3462",
+      "title": "Spatial variability of annual precipitation using globally gridded data sets from 1951 to 2000",
+      "authors": [
+        "Renata Sokol Jurković",
+        "Zoran Pasarić"
+      ],
+      "year": 2012,
+      "document_type": "journal-article",
+      "publisher": "Wiley",
+      "venue": "International Journal of Climatology",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/cli7050068",
+      "doi": "10.3390/cli7050068",
+      "url": "https://doi.org/10.3390/cli7050068",
+      "title": "Developing Gridded Climate Data Sets of Precipitation for Greece Based on Homogenized Time Series",
+      "authors": [
+        "Flora Gofa",
+        "Anna Mamara",
+        "Manolis Anadranistakis",
+        "Helena Flocas"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Climate",
+      "institutions": [
+        "Hellenic National Meteorological Service, Hellinikon GR-16777, Athens 16777, Greece",
+        "Division of Environmental Physics and Meteorology, Department of Physics, National & Kapodistrian University of Athens, Athens 15701, Greece"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 2,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.2166/wcc.2018.183",
+      "doi": "10.2166/wcc.2018.183",
+      "url": "https://doi.org/10.2166/wcc.2018.183",
+      "title": "Spatio-temporal trend and homogeneity analysis of gridded and gauge precipitation in Indravati River basin, India",
+      "authors": [
+        "Ch. Praveenkumar",
+        "V. Jothiprakash"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "IWA Publishing",
+      "venue": "Journal of Water and Climate Change",
+      "institutions": [
+        "Department of Civil Engineering, Indian Institute of Technology Bombay, Mumbai 400076, India"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs10122058",
+      "doi": "10.3390/rs10122058",
+      "url": "https://doi.org/10.3390/rs10122058",
+      "title": "Spatial and Temporal Analysis of Precipitation and Effective Rainfall Using Gauge Observations, Satellite, and Gridded Climate Data for Agricultural Water Management in the Upper Colorado River Basin",
+      "authors": [
+        "Mahyar Aboutalebi",
+        "Alfonso Torres-Rua",
+        "Niel Allen"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Department of Civil and Environmental Engineering, Utah State University, Logan, UT 84322, USA"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/f16050773",
+      "doi": "10.3390/f16050773",
+      "url": "https://doi.org/10.3390/f16050773",
+      "title": "Reconstructing Hydroclimatic Variability (1657 AD) Using Tree-Ring Time Series and Observed and Gridded Precipitation Data in Central Greece",
+      "authors": [
+        "Vasileios D. Sakalis",
+        "Aristeidis Kastridis"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Forests",
+      "institutions": [
+        "Northern Kynouria Municipal Water Supply and Sewerage Company, 220 01 Astros Arcadia, Greece",
+        "Laboratory of Mountainous Water Management and Control, School of Forestry and Natural Environment, Aristotle University of Thessaloniki, 541 24 Thessaloniki, Greece"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.ejrh.2021.100906",
+      "doi": "10.1016/j.ejrh.2021.100906",
+      "url": "https://doi.org/10.1016/j.ejrh.2021.100906",
+      "title": "Spatial variability of precipitation extremes over Italy using a fine-resolution gridded product",
+      "authors": [
+        "Benedetta Moccia",
+        "Simon Michael Papalexiou",
+        "Fabio Russo",
+        "Francesco Napolitano"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Journal of Hydrology: Regional Studies",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1007/s11600-021-00595-5",
+      "doi": "10.1007/s11600-021-00595-5",
+      "url": "https://doi.org/10.1007/s11600-021-00595-5",
+      "title": "Evaluation of different gridded precipitation products in trend analysis of precipitation features over Iran",
+      "authors": [
+        "Shahin Shobeiri",
+        "Ahmad Sharafati",
+        "Aminreza Neshat"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Acta Geophysica",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.5194/ascmo-6-1-2020",
+      "doi": "10.5194/ascmo-6-1-2020",
+      "url": "https://doi.org/10.5194/ascmo-6-1-2020",
+      "title": "Spatial trend analysis of gridded temperature data at varying spatial scales",
+      "authors": [
+        "Ola Haug",
+        "Thordis L. Thorarinsdottir",
+        "Sigrunn H. Sørbye",
+        "Christian L. E. Franzke"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "Copernicus GmbH",
+      "venue": "Advances in Statistical Climatology, Meteorology and Oceanography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/cli13120253",
+      "doi": "10.3390/cli13120253",
+      "url": "https://doi.org/10.3390/cli13120253",
+      "title": "Intercomparison of Gauge-Based, Reanalysis and Satellite Gridded Precipitation Datasets in High Mountain Asia: Insights from Observations and Discharge Data",
+      "authors": [
+        "Alessia Spezza",
+        "Guglielmina Adele Diolaiuti",
+        "Davide Fugazza",
+        "Maurizio Maugeri",
+        "Veronica Manara"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Climate",
+      "institutions": [
+        "Department of Environmental Science and Policy, University of Milan, Via Celoria 10, 20133 Milan, Italy",
+        "Environmental Sciences, Informatics and Statistics Department, Ca’ Foscari University, Via Torino 155, 30172 Mestre, Italy"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 11,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1007/s41976-022-00069-2",
+      "doi": "10.1007/s41976-022-00069-2",
+      "url": "https://doi.org/10.1007/s41976-022-00069-2",
+      "title": "Evaluation of Monthly Precipitation Data from Three Gridded Climate Data Products over Nigeria",
+      "authors": [
+        "Samuel T. Ogunjo",
+        "Christiana F. Olusegun",
+        "Ibiyinka A. Fuwape"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Remote Sensing in Earth Systems Sciences",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1175/jhm-d-20-0246.1",
+      "doi": "10.1175/jhm-d-20-0246.1",
+      "url": "https://doi.org/10.1175/jhm-d-20-0246.1",
+      "title": "Global evaluation of gridded satellite precipitation products from the NOAA Climate Data Record program",
+      "authors": [
+        "Olivier P. Prat",
+        "Brian R. Nelson",
+        "Elsa Nickl",
+        "Ronald D. Leeper"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "American Meteorological Society",
+      "venue": "Journal of Hydrometeorology",
+      "institutions": [
+        "1 Cooperative Institute for Satellite Earth System Studies (CISESS), North Carolina State University, Asheville, NC",
+        "2 Center for Weather and Climate, NOAA/NESDIS/NCEI, Asheville, NC",
+        "3 Department of Geography, University of Delaware, Newark, DE"
+      ],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "climate",
+      "index_rank": 13,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1175/jhm-d-17-0056.1",
+      "doi": "10.1175/jhm-d-17-0056.1",
+      "url": "https://doi.org/10.1175/jhm-d-17-0056.1",
+      "title": "Evaluating Seasonal Orographic Precipitation in the Interior Western United States Using Gauge Data, Gridded Precipitation Estimates, and a Regional Climate Simulation",
+      "authors": [
+        "Xiaoqin Jing",
+        "Bart Geerts",
+        "Yonggang Wang",
+        "Changhai Liu"
+      ],
+      "year": 2017,
+      "document_type": "journal-article",
+      "publisher": "American Meteorological Society",
+      "venue": "Journal of Hydrometeorology",
+      "institutions": [
+        "Department of Atmospheric Science, University of Wyoming, Laramie, Wyoming",
+        "Department of Geosciences, Texas Tech University, Lubbock, Texas",
+        "National Center for Atmospheric Research, Boulder, Colorado"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "climate",
+      "index_rank": 15,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.5194/isprs-archives-xlii-4-w6-81-2017",
+      "doi": "10.5194/isprs-archives-xlii-4-w6-81-2017",
+      "url": "https://doi.org/10.5194/isprs-archives-xlii-4-w6-81-2017",
+      "title": "INVESTIGATION OF SPATIAL DATA WITH OPEN SOURCE SOCIAL NETWORK ANALYSIS AND GEOGRAPHIC INFORMATION SYSTEMS APPLICATIONS",
+      "authors": [
+        "L. Sabah",
+        "M. Şimşek"
+      ],
+      "year": 2017,
+      "document_type": "journal-article",
+      "publisher": "Copernicus GmbH",
+      "venue": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1080/10095020.2019.1645508",
+      "doi": "10.1080/10095020.2019.1645508",
+      "url": "https://doi.org/10.1080/10095020.2019.1645508",
+      "title": "Modelling geographic accessibility to Primary Health Care Facilities: combining open data and geospatial analysis",
+      "authors": [
+        "Olanrewaju Lawal",
+        "Felix E. Anyiam"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "Geo-spatial Information Science",
+      "institutions": [
+        "Department of Geography and Environmental Management, Faculty of Social Sciences, University of Port Harcourt, Port Harcourt, Nigeria",
+        "Centre for Health and Development, University of Port Harcourt, Port Harcourt, Nigeria"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1136/tsaco-2024-001412",
+      "doi": "10.1136/tsaco-2024-001412",
+      "url": "https://doi.org/10.1136/tsaco-2024-001412",
+      "title": "Geographic information systems and spatial analysis: a statistical commentary",
+      "authors": [
+        "Molly P Jarman",
+        "James Byrne"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "BMJ",
+      "venue": "Trauma Surgery & Acute Care Open",
+      "institutions": [
+        "Center for Surgery and Public Health, Brigham and Women's Hospital, Boston, Massachusetts, USA",
+        "Surgery, Harvard Medical School, Boston, Massachusetts, USA",
+        "Division of Acute Care and Adult Trauma Surgery, Department of Surgery, Johns Hopkins School of Medicine, Baltimore, Maryland, USA"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1186/s40965-018-0053-8",
+      "doi": "10.1186/s40965-018-0053-8",
+      "url": "https://doi.org/10.1186/s40965-018-0053-8",
+      "title": "Spatial and temporal resolution of geographic information: an observation-based theory",
+      "authors": [
+        "Auriol Degbelo",
+        "Werner Kuhn"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Open Geospatial Data, Software and Standards",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 5,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.1080/15230406.2018.1512421",
+      "doi": "10.1080/15230406.2018.1512421",
+      "url": "https://doi.org/10.1080/15230406.2018.1512421",
+      "title": "In-depth examination of spatiotemporal figures in open reproducible research",
+      "authors": [
+        "Markus Konkol",
+        "Christian Kray"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "Cartography and Geographic Information Science",
+      "institutions": [
+        "Institute for Geoinformatics, University of Münster, Münster, Germany"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2174/1874829501407010001",
+      "doi": "10.2174/1874829501407010001",
+      "url": "https://doi.org/10.2174/1874829501407010001",
+      "title": "Evaluation of Geographic Information Systems-Based Spatial Interpolation Methods Using Ohio Indoor Radon Data",
+      "authors": [
+        "Ashok Kumar",
+        "Akhil Kadiyala",
+        "Dipsikha Sarmah"
+      ],
+      "year": 2014,
+      "document_type": "journal-article",
+      "publisher": "Bentham Science Publishers Ltd.",
+      "venue": "The Open Environmental Engineering Journal",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.61186/jsaeh.11.1.3",
+      "doi": "10.61186/jsaeh.11.1.3",
+      "url": "https://doi.org/10.61186/jsaeh.11.1.3",
+      "title": "Assessment of using artificial intelligence in completeness of Volunteer Geographic Information. A case study for Open Street Map (OSM) landuse data.",
+      "authors": [
+        "Javad Sadidi",
+        "Fatemeh tamnia",
+        "Hani rezaian"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Apex Publishing",
+      "venue": "Journal of Spatial Analysis Environmental Hazards",
+      "institutions": [],
+      "language": "fa",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.22146/ijg.112732",
+      "doi": "10.22146/ijg.112732",
+      "url": "https://doi.org/10.22146/ijg.112732",
+      "title": "Spatial Analysis of Developmental Population Data in Iraq Using Geographic Information Systems",
+      "authors": [
+        "Majid Saddam Salim",
+        "Basher Faisal Alsaadi"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Universitas Gadjah Mada",
+      "venue": "Indonesian Journal of Geography",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "gis",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/su13020612",
+      "doi": "10.3390/su13020612",
+      "url": "https://doi.org/10.3390/su13020612",
+      "title": "Spatial Analysis and Geographic Information Systems as Tools for Sustainability Research",
+      "authors": [
+        "Alexandre B. Gonçalves"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Sustainability",
+      "institutions": [
+        "CERIS, Instituto Superior Técnico, Universidade de Lisboa, Av. Rovisco Pais 1, 1049-001 Lisboa, Portugal"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 11,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1080/15230406.2024.2409208",
+      "doi": "10.1080/15230406.2024.2409208",
+      "url": "https://doi.org/10.1080/15230406.2024.2409208",
+      "title": "Replicable and extensible spatial data acquisition",
+      "authors": [
+        "Matthew Haffner"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "Cartography and Geographic Information Science",
+      "institutions": [
+        "University of Wisconsin – Eau Claire"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "gis",
+      "index_rank": 13,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs14112628",
+      "doi": "10.3390/rs14112628",
+      "url": "https://doi.org/10.3390/rs14112628",
+      "title": "PlanetScope, Sentinel-2, and Sentinel-1 Data Integration for Object-Based Land Cover Classification in Google Earth Engine",
+      "authors": [
+        "Marco Vizzari"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Department of Agricultural, Food and Environmental Sciences, University of Perugia, 06121 Perugia, Italy"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs15082027",
+      "doi": "10.3390/rs15082027",
+      "url": "https://doi.org/10.3390/rs15082027",
+      "title": "Efficient Deep Semantic Segmentation for Land Cover Classification Using Sentinel Imagery",
+      "authors": [
+        "Anastasios Tzepkenlis",
+        "Konstantinos Marthoglou",
+        "Nikos Grammalidis"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Centre for Research and Technology Hellas, Information Technologies Institute, 57001 Thessaloniki, Greece"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs13183600",
+      "doi": "10.3390/rs13183600",
+      "url": "https://doi.org/10.3390/rs13183600",
+      "title": "Land Use Land Cover Classification with U-Net: Advantages of Combining Sentinel-1 and Sentinel-2 Imagery",
+      "authors": [
+        "Jonathan V. Solórzano",
+        "Jean François Mas",
+        "Yan Gao",
+        "José Alberto Gallardo-Cruz"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Posgrado en Geografía, Centro de Investigaciones en Geografía Ambiental, Universidad Nacional Autónoma de México, Antigua Carretera a Pátzcuaro No. 8701, Col. Ex-Hacienda de San José de la Huerta, Morelia CP 58190, Mexico",
+        "Laboratorio de Análisis Espacial, Centro de Investigaciones en Geografía Ambiental, Universidad Nacional Autónoma de México, Antigua Carretera a Pátzcuaro No. 8701, Col. Ex-Hacienda de San José de la Huerta, Morelia CP 58190, Mexico",
+        "Centro Transdisciplinar Universitario para la Sustentabilidad, Universidad Iberoamericana Ciudad de México, Prolongación Paseo de la Reforma 880, Lomas de Santa Fe, Ciudad de México CP 01219, Mexico"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs14040989",
+      "doi": "10.3390/rs14040989",
+      "url": "https://doi.org/10.3390/rs14040989",
+      "title": "Can a Hierarchical Classification of Sentinel-2 Data Improve Land Cover Mapping?",
+      "authors": [
+        "Adam Waśniewski",
+        "Agata Hościło",
+        "Milena Chmielewska"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Centre of Applied Geomatics, Institute of Geodesy and Cartography, Modzelewskiego 27, 02-679 Warsaw, Poland",
+        "Department of Geoinformatics, Cartography and Remote Sensing, Faculty of Geography and Regional Studies, University of Warsaw, Krakowskie Przedmieście 30, 00-927 Warsaw, Poland"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs14133080",
+      "doi": "10.3390/rs14133080",
+      "url": "https://doi.org/10.3390/rs14133080",
+      "title": "Sentinel-2 Satellite Image Time-Series Land Cover Classification with Bernstein Copula Approach",
+      "authors": [
+        "Cristiano Tamborrino",
+        "Roberto Interdonato",
+        "Maguelonne Teisseire"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Dipartimento di Matematica, Università degli Studi di Bari Aldo Moro, Via Orabona, 4, 70125 Bari, Italy",
+        "Centre de Coopération Internationale en Recherche Agronomique pour le Développement (Cirad), Unité Mixte de Recherche Territoire Environnement Teledetection Information Spatiale (UMR TETIS), 34000 Montpellier, France",
+        "National Research Institute for Agriculture, Food and Environment (Inrae), Unité Mixte de Recherche Territoire Environnement Teledetection Information Spatiale (UMR TETIS), University of Montpellier, 34000 Montpellier, France"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs12010096",
+      "doi": "10.3390/rs12010096",
+      "url": "https://doi.org/10.3390/rs12010096",
+      "title": "Land Cover Classification of Nine Perennial Crops Using Sentinel-1 and -2 Data",
+      "authors": [
+        "James Brinkhoff",
+        "Justin Vardanega",
+        "Andrew J. Robson"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "Applied Agricultural Remote Sensing Centre, University of New England, Armidale, NSW 2351, Australia",
+        "Riverina Local Land Services, Hanwood, NSW 2680, Australia"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs12223798",
+      "doi": "10.3390/rs12223798",
+      "url": "https://doi.org/10.3390/rs12223798",
+      "title": "Uncertainty Analysis of Object-Based Land-Cover Classification Using Sentinel-2 Time-Series Data",
+      "authors": [
+        "Lei Ma",
+        "Michael Schmitt",
+        "Xiaoxiang Zhu"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "School of Geography and Ocean Science, Nanjing University, Nanjing 210023, China",
+        "Signal Processing in Earth Observation, Technical University of Munich (TUM), 80333 Munich, Germany",
+        "Department of Geoinformatics, Munich University for Applied Sciences, 80333 Munich, Germany",
+        "Remote Sensing Technology Institute, German Aerospace Center (DLR), 82234 Wessling, Germany"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 7,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.1080/01431161.2026.2770116",
+      "doi": "10.1080/01431161.2026.2770116",
+      "url": "https://doi.org/10.1080/01431161.2026.2770116",
+      "title": "Effects of training area-of-interest size on land use/land cover classification accuracy: an analysis using Landsat-8 and Sentinel-2",
+      "authors": [
+        "S.M Ariful Hossain",
+        "Md. Alamgir Hossen Bhuiyan",
+        "Marzia Sultana",
+        "Rezaul Roni"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "International Journal of Remote Sensing",
+      "institutions": [
+        "Jahangirnagar University",
+        "BGMEA University of Fashion & Technology (BUFT)"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/rs18142353",
+      "doi": "10.3390/rs18142353",
+      "url": "https://doi.org/10.3390/rs18142353",
+      "title": "Land Use/Land Cover Classification of the Qinghai Lake Basin Using Multitemporal Sentinel-1/2 Imagery",
+      "authors": [
+        "Nannan Yue",
+        "Shaojie Zhao",
+        "Linna Chai",
+        "Xiaoyan Li",
+        "Shaomin Liu"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [
+        "State Key Laboratory of Earth Surface Processes and Disaster Risk Reduction, Faculty of Geographical Science, Beijing Normal University, Beijing 100875, China"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 11,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.rsase.2023.101035",
+      "doi": "10.1016/j.rsase.2023.101035",
+      "url": "https://doi.org/10.1016/j.rsase.2023.101035",
+      "title": "The impact of selection of reference samples and DEM on the accuracy of land cover classification based on Sentinel-2 data",
+      "authors": [
+        "Adam Waśniewski",
+        "Agata Hościło",
+        "Linda Aune-Lundberg"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Remote Sensing Applications: Society and Environment",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "remote-sensing",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/su15097636",
+      "doi": "10.3390/su15097636",
+      "url": "https://doi.org/10.3390/su15097636",
+      "title": "100 Years of Land-Use and Land-Cover Data: What Has Been the Effect of Spatial Planning in Coastal Land-Use and Land-Cover Change?",
+      "authors": [
+        "Raquel Faria de Deus",
+        "José António Tenedório",
+        "Denise Pumain",
+        "Jorge Rocha",
+        "Margarida Pereira"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Sustainability",
+      "institutions": [
+        "Interdisciplinary Centre of Social Sciences (CICS.NOVA), School of Social Sciences and Humanities (NOVA FCSH), Universidade NOVA de Lisboa, Avenida de Berna, 26-C, 1069-061 Lisbon, Portugal",
+        "História, Territórios e Comunidades, History, Territories and Communities, Hub at NOVA FCSH for the Centre for Functional Ecology—Science for People & the Planet, Associate Laboratory TERRA, School of Social Sciences and Humanities (NOVA FCSH), Universidade NOVA de Lisboa, Avenida de Berna, 26-C, 1069-061 Lisbon, Portugal",
+        "Université Paris 1 Panthéon-Sorbonne, 191 rue Saint Jacques, 75005 Paris, France",
+        "Centre of Geographical Studies (CEG), Associate Laboratory TERRA, Institute of Geography and Spatial Planning (IGOT), Universidade de Lisboa, 1600-276 Lisbon, Portugal"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 1,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.1016/j.landurbplan.2014.11.015",
+      "doi": "10.1016/j.landurbplan.2014.11.015",
+      "url": "https://doi.org/10.1016/j.landurbplan.2014.11.015",
+      "title": "Land use and land cover changes explain spatial and temporal variations of the soil organic carbon stocks in a constructed urban park",
+      "authors": [
+        "Jeehwan Bae",
+        "Youngryel Ryu"
+      ],
+      "year": 2015,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Landscape and Urban Planning",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.landurbplan.2025.105302",
+      "doi": "10.1016/j.landurbplan.2025.105302",
+      "url": "https://doi.org/10.1016/j.landurbplan.2025.105302",
+      "title": "Land use and land cover conflict risk assessment model: Social and spatial impact of suburbanisation",
+      "authors": [
+        "Katarzyna Cegielska",
+        "Renata Różycka-Czas",
+        "Julia Gorzelany",
+        "Barbara Olczak"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Landscape and Urban Planning",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.landusepol.2021.105771",
+      "doi": "10.1016/j.landusepol.2021.105771",
+      "url": "https://doi.org/10.1016/j.landusepol.2021.105771",
+      "title": "The role of spatial planning in land change: An assessment of urban planning and nature conservation efficiency at the southeastern coast of Brazil",
+      "authors": [
+        "Ana Beatriz Pierri Daunt",
+        "Luis Inostroza",
+        "Anna M. Hersperger"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Land Use Policy",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.uclim.2024.101971",
+      "doi": "10.1016/j.uclim.2024.101971",
+      "url": "https://doi.org/10.1016/j.uclim.2024.101971",
+      "title": "Modeling the impact of land use/land cover (LULC) factors on diurnal and nocturnal Urban Heat Island (UHI) intensities using spatial regression models",
+      "authors": [
+        "Ghiwa Assaf",
+        "Rayan H. Assaad"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Urban Climate",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1080/21650020.2025.2592418",
+      "doi": "10.1080/21650020.2025.2592418",
+      "url": "https://doi.org/10.1080/21650020.2025.2592418",
+      "title": "Urban expansion and its impact on land use/land cover change and the surrounding community in intermediate Ethiopian towns",
+      "authors": [
+        "Tegegne Gebre Egziabher",
+        "Kassahun Gashu",
+        "Demis Mengist",
+        "Molla Maru"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "Urban, Planning and Transport Research",
+      "institutions": [
+        "Department of Geography and Environmental Studies, Addis Ababa University",
+        "Department of Geography and Environmental Studies, Bahir Dar University"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.landurbplan.2019.05.003",
+      "doi": "10.1016/j.landurbplan.2019.05.003",
+      "url": "https://doi.org/10.1016/j.landurbplan.2019.05.003",
+      "title": "Beyond the park and city dichotomy: Land use and land cover change in the northern coast of São Paulo (Brazil)",
+      "authors": [
+        "Ana Beatriz Pierri Daunt",
+        "Thiago Sanna Freire Silva"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Landscape and Urban Planning",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 8,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.3390/land10121317",
+      "doi": "10.3390/land10121317",
+      "url": "https://doi.org/10.3390/land10121317",
+      "title": "Optimizing Land Use and Land Cover Allocation for Flood Mitigation Using Land Use Change and Hydrological Models with Goal Programming, Chaiyaphum, Thailand",
+      "authors": [
+        "Athiwat Phinyoyang",
+        "Suwit Ongsomwang"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Land",
+      "institutions": [
+        "School of Geoinformatics, Institute of Science, Suranaree University of Technology, Nakhon Ratchasima 30000, Thailand"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.landurbplan.2012.12.003",
+      "doi": "10.1016/j.landurbplan.2012.12.003",
+      "url": "https://doi.org/10.1016/j.landurbplan.2012.12.003",
+      "title": "Monitoring land use and land cover change in mountain regions: An example in the Jalca grasslands of the Peruvian Andes",
+      "authors": [
+        "Carolina Tovar",
+        "Arie C. Seijmonsbergen",
+        "Joost F. Duivenvoorden"
+      ],
+      "year": 2013,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Landscape and Urban Planning",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "planning",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.envint.2018.06.021",
+      "doi": "10.1016/j.envint.2018.06.021",
+      "url": "https://doi.org/10.1016/j.envint.2018.06.021",
+      "title": "Modeling spatial distribution of population for environmental epidemiological studies: Comparing the exposure estimates using choropleth versus dasymetric mapping",
+      "authors": [
+        "Weeberb J. Requia",
+        "Petros Koutrakis",
+        "Altaf Arain"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Environment International",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1016/j.apgeog.2015.07.002",
+      "doi": "10.1016/j.apgeog.2015.07.002",
+      "url": "https://doi.org/10.1016/j.apgeog.2015.07.002",
+      "title": "Incorporating spatial non-stationarity to improve dasymetric mapping of population",
+      "authors": [
+        "Kasper Cockx",
+        "Frank Canters"
+      ],
+      "year": 2015,
+      "document_type": "journal-article",
+      "publisher": "Elsevier BV",
+      "venue": "Applied Geography",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.59954/stnv.712",
+      "doi": "10.59954/stnv.712",
+      "url": "https://doi.org/10.59954/stnv.712",
+      "title": "Building-Level Binary Dasymetric Mapping and Spatial-Statistical Analysis of Population Change in Rural Serbia",
+      "authors": [
+        "Ivan Potić"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Institute of Social Sciences",
+      "venue": "Stanovnistvo",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "population",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1038/s41597-022-01603-z",
+      "doi": "10.1038/s41597-022-01603-z",
+      "url": "https://doi.org/10.1038/s41597-022-01603-z",
+      "title": "Dasymetric population mapping based on US census data and 30-m gridded estimates of impervious surface",
+      "authors": [
+        "Rachel H. Swanwick",
+        "Quentin D. Read",
+        "Steven M. Guinn",
+        "Matthew A. Williamson",
+        "Kelly L. Hondula",
+        "Andrew J. Elmore"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Scientific Data",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.1080/10095020.2026.2717925",
+      "doi": "10.1080/10095020.2026.2717925",
+      "url": "https://doi.org/10.1080/10095020.2026.2717925",
+      "title": "A typology-based dasymetric mapping approach for plot-level population estimation Using residential building morphology",
+      "authors": [
+        "Youmei Peng",
+        "Jiwen Han",
+        "Li Bao"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Informa UK Limited",
+      "venue": "Geo-spatial Information Science",
+      "institutions": [
+        "Southeast University"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2298/spat1124045k",
+      "doi": "10.2298/spat1124045k",
+      "url": "https://doi.org/10.2298/spat1124045k",
+      "title": "Modelling the spatial distribution of Vojvodina’s population by using dasymetric method",
+      "authors": [
+        "Nikola Krunic",
+        "Branislav Bajat",
+        "Milan Kilibarda",
+        "Dragutin Tosic"
+      ],
+      "year": 2011,
+      "document_type": "journal-article",
+      "publisher": "National Library of Serbia",
+      "venue": "Spatium",
+      "institutions": [
+        "Institute of Architecture and Urban & Spatial Planning of Serbia, Belgrade",
+        "Faculty of Civil Engineering, Institute for Geodesy and Geoinformatics, Belgrade",
+        "Faculty of Geography, Belgrade"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.12672/ksis.2014.22.3.089",
+      "doi": "10.12672/ksis.2014.22.3.089",
+      "url": "https://doi.org/10.12672/ksis.2014.22.3.089",
+      "title": "Representation of Population Distribution based on Residential Building Types by using the Dasymetric Mapping in Seoul",
+      "authors": [
+        "Sukjoon Lee",
+        "Sang Wook Lee",
+        "Bo Yeong Hong",
+        "Hongmin Eom",
+        "Hyu-Seok Shin",
+        "Kyung-Min Kim"
+      ],
+      "year": 2014,
+      "document_type": "journal-article",
+      "publisher": "Korea Spatial Information Society",
+      "venue": "Journal of Korea Spatial Information Society",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2478/quageo-2019-0008",
+      "doi": "10.2478/quageo-2019-0008",
+      "url": "https://doi.org/10.2478/quageo-2019-0008",
+      "title": "Dasymetric Modelling of Population Distribution – Large Data Approach",
+      "authors": [
+        "Anna Dmowska"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "Adam Mickiewicz University Poznan",
+      "venue": "Quaestiones Geographicae",
+      "institutions": [
+        "Department of Geoinformation, Institute of Geoecology and Geoinformation , Adam Mickiewicz University in Poznań , Poland"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.26848/rbgf.v06.1.p037-048",
+      "doi": "10.26848/rbgf.v06.1.p037-048",
+      "url": "https://doi.org/10.26848/rbgf.v06.1.p037-048",
+      "title": "Mapeamento da Distribuição Espacial da População Utilizando o Método Dasimétrico: Exemplo de Caso no Sudeste do Brasil (Mapping the Spatial Distribution of Population by Using Dasymetric Method: a Case Study in Southeastern Brazil)",
+      "authors": [
+        "Ana Paula da Silva",
+        "Rubia Gomes Morato",
+        "Fernando Shinji Kawakubo"
+      ],
+      "year": 2013,
+      "document_type": "journal-article",
+      "publisher": "Revista Brasileira de Geografia Fisica",
+      "venue": "Revista Brasileira de Geografia Física",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "population",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.5194/essd-14-2833-2022",
+      "doi": "10.5194/essd-14-2833-2022",
+      "url": "https://doi.org/10.5194/essd-14-2833-2022",
+      "title": "Improving intelligent dasymetric mapping population density estimates at 30 m resolution for the conterminous United States by excluding uninhabited areas",
+      "authors": [
+        "Jeremy Baynes",
+        "Anne Neale",
+        "Torrin Hultgren"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "Copernicus GmbH",
+      "venue": "Earth System Science Data",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "population",
+      "index_rank": 13,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.36328/0833-000-027-010",
+      "doi": "10.36328/0833-000-027-010",
+      "url": "https://doi.org/10.36328/0833-000-027-010",
+      "title": "التحليل المكاني لنمط توزيع المراكز الحضرية في محافظة المثنى باستخدام نظم المعلومات الجغرافية GIS",
+      "authors": [
+        "رعد عبدالحسين محمد"
+      ],
+      "year": 2018,
+      "document_type": "journal-article",
+      "publisher": "University of Kufa",
+      "venue": "مجلة البحوث الجغرافية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/agj.2025.429803.1291",
+      "doi": "10.21608/agj.2025.429803.1291",
+      "url": "https://doi.org/10.21608/agj.2025.429803.1291",
+      "title": "التحليل المكاني لكفاءة خدمة الإنترنت بمحافظة الإسكندرية باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "محمود كامل محمد شرف الدين"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Egyptian Knowledge Bank",
+      "venue": "المجلة الجغرافية العربية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-geography",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/agj.2023.327635",
+      "doi": "10.21608/agj.2023.327635",
+      "url": "https://doi.org/10.21608/agj.2023.327635",
+      "title": "التحليل المكاني لخريطة مراكز الإطفاء في محافظة المنوفية باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "محمود فوزي محمود فرج"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "Egypts Presidential Specialized Council for Education and Scientific Research",
+      "venue": "المجلة الجغرافية العربية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-geography",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.33855/0905-028-999-007",
+      "doi": "10.33855/0905-028-999-007",
+      "url": "https://doi.org/10.33855/0905-028-999-007",
+      "title": "التحليل المكاني لخدمات السياحة الدينية في مدينتي النجف والكوفة باستخدام نظم المعلومات الجغرافية \"GIS\"",
+      "authors": [
+        "أحمد عبدالكريم كاظم النجم"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "University of Babylon - The College Of Education For Humanitarian Studies",
+      "venue": "مجلة العلوم الانسانية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/agj.2023.329399",
+      "doi": "10.21608/agj.2023.329399",
+      "url": "https://doi.org/10.21608/agj.2023.329399",
+      "title": "التحليل المكاني للمواقع الأثرية في منطقة حائل باستخدام نظم المعلومات الجغرافية(المملكة العربية السعودية)",
+      "authors": [
+        "إيمان عبدالعزيز محمد السيف"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "Egypts Presidential Specialized Council for Education and Scientific Research",
+      "venue": "المجلة الجغرافية العربية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-geography",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.66045/alqurtas.v7i28.1789",
+      "doi": "10.66045/alqurtas.v7i28.1789",
+      "url": "https://doi.org/10.66045/alqurtas.v7i28.1789",
+      "title": "التحليل المكاني لمواقع تجميع الخردة باستخدام تقنيات نظم المعلومات الجغرافية بمدينة الزاوية",
+      "authors": [
+        "فيصل ابراهيم الطاهر الشريف"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "Libyan Society for Education and Social Sciences",
+      "venue": "Al-Qurtas",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.36554/1796-002-001-003",
+      "doi": "10.36554/1796-002-001-003",
+      "url": "https://doi.org/10.36554/1796-002-001-003",
+      "title": "تطبيقات نظم المعلومات الجغرافية في التحليل المكاني للخدمات السياحية: دراسة تطبيقية مدينة أريحا",
+      "authors": [
+        "رائد صالح طلب الحلبي"
+      ],
+      "year": 2017,
+      "document_type": "journal-article",
+      "publisher": "Al-Istiqlal University Research Journal",
+      "venue": "مجلة جامعة الاستقلال للأبحاث",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/agj.2024.239211.1195",
+      "doi": "10.21608/agj.2024.239211.1195",
+      "url": "https://doi.org/10.21608/agj.2024.239211.1195",
+      "title": "التحليل المكاني للسكان كبار السن في محافظة بورسعيد باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "ولاء عادل على أبو جاد الله"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Egyptian Knowledge Bank",
+      "venue": "المجلة الجغرافية العربية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-geography",
+      "index_rank": 8,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.37375/1573-000-009-006",
+      "doi": "10.37375/1573-000-009-006",
+      "url": "https://doi.org/10.37375/1573-000-009-006",
+      "title": "التحليل المكاني للخدمات الصحية بطرابلس المركز باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "محمد المهدي الأسطى",
+        "سهام مفتاح بالحاج",
+        "خالد حسين اغليليب"
+      ],
+      "year": 2017,
+      "document_type": "journal-article",
+      "publisher": "Sirte University",
+      "venue": "مجلة أبحاث",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.35217/0048-042-165-002",
+      "doi": "10.35217/0048-042-165-002",
+      "url": "https://doi.org/10.35217/0048-042-165-002",
+      "title": "التحليل المكاني للنقل العام المستدام في حاضرة الدمام باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "حصة بنت محمد العتيبي",
+        "محمد بن إبراهيم الدغيري"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Journal of Social Affairs",
+      "venue": "شؤون اجتماعية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 11,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.35778/1749-000-012-003",
+      "doi": "10.35778/1749-000-012-003",
+      "url": "https://doi.org/10.35778/1749-000-012-003",
+      "title": "التحليل المكاني لتوزيع مدارس التعليم الأساسي بمدينة بني باستعمال تقنية نظم المعلومات الجغرافية",
+      "authors": [
+        "عقيلة سعد ميلاد محمد"
+      ],
+      "year": 2014,
+      "document_type": "journal-article",
+      "publisher": "Azzaytuna University",
+      "venue": "مجلة المنتدى الجامعي للدراسات الإنسانية والتطبيقية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-geography",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/agj.2023.301824",
+      "doi": "10.21608/agj.2023.301824",
+      "url": "https://doi.org/10.21608/agj.2023.301824",
+      "title": "التحليل المكاني لعمالة الاناث في محافظة بورسعيد دراسة في جغرافية السكان باستخدام نظم المعلومات الجغرافية",
+      "authors": [
+        "ولاء عادل على أبو جاد الله"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "Egypts Presidential Specialized Council for Education and Scientific Research",
+      "venue": "المجلة الجغرافية العربية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-geography",
+      "index_rank": 14,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.25130/jtuh.29.11.1.2022.12",
+      "doi": "10.25130/jtuh.29.11.1.2022.12",
+      "url": "https://doi.org/10.25130/jtuh.29.11.1.2022.12",
+      "title": "مراقبة تغير الغطاء الأرضي لقضاء الطوز باستخدام الاستشعار عن بعد للفترة 1990-2016",
+      "authors": [
+        "Manhal Abdullah Hammadi",
+        "Faeq Hassan Muhaimid"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "Tikrit University",
+      "venue": "Journal of Tikrit University for Humanities",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "publisher labels the PDF as Arabic",
+      "discovery_query": "arabic-environment",
+      "index_rank": 1,
+      "access": "ABSTRACT_AVAILABLE",
+      "access_url": "https://jtuh.org/index.php/jtuh/article/view/411",
+      "rights": "CC-BY-4.0_PUBLISHER_NOTICE"
+    },
+    {
+      "bibliographic_id": "10.36327/0829-014-027-008",
+      "doi": "10.36327/0829-014-027-008",
+      "url": "https://doi.org/10.36327/0829-014-027-008",
+      "title": "استخدام تقنيات الاستشعار عن بعد في تصنيف الغطاء الأرضي في قضاء الكوفة",
+      "authors": [
+        "رحيم حميد العبدان",
+        "مهند رياض سلمان الحمداني"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "University of Kufa",
+      "venue": "مجلة كلية التربية للبنات للعلوم الإنسانية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.35516/0211-009-003-001",
+      "doi": "10.35516/0211-009-003-001",
+      "url": "https://doi.org/10.35516/0211-009-003-001",
+      "title": "تغير الغطاء الأرضي واستعمالات الأراضي في قضاء الأزرق محافظة الزرقاء بين عامي 1978 - 2015 باستخدام نظم المعلومات الجغرافية والاستشعار عن بعد",
+      "authors": [
+        "دلال رزيقات"
+      ],
+      "year": 2016,
+      "document_type": "journal-article",
+      "publisher": "The University of Jordan",
+      "venue": "المجلة الأردنية للعلوم الاجتماعية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.12816/0019758",
+      "doi": "10.12816/0019758",
+      "url": "https://doi.org/10.12816/0019758",
+      "title": "تغير الغطاء الأرضي في محافظة جرش بين عامي 1952 - 2009 باستخدام نظم المعلومات الجغرافية و الاستشعار عن بعد = Land Cover Change in Jerash Governorate between 1952 - 2009 Using Geographic Information Systems ( GIS ) and Remote Sensing ( RS )",
+      "authors": [
+        "دلال زريقات"
+      ],
+      "year": 2014,
+      "document_type": "journal-article",
+      "publisher": "The University of Jordan",
+      "venue": "Jordan Journal of Social Sciences",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.12816/0057669",
+      "doi": "10.12816/0057669",
+      "url": "https://doi.org/10.12816/0057669",
+      "title": "تحليل أثر تغير المناخ على تدهور الغطاء النباتي في قضاء الفلوجة باستخدام نظم المعلومات الجغرافية والاستشعار عن بعد",
+      "authors": [
+        "جاسم ، خليل كاظم",
+        "مطلك ، عمار مجيد"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "TechKnowledge General Trading LLC",
+      "venue": "Bouhouth Magazine",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/jocr.2025.414610.1215",
+      "doi": "10.21608/jocr.2025.414610.1215",
+      "url": "https://doi.org/10.21608/jocr.2025.414610.1215",
+      "title": "تحليل ورسم خرائط تغيرات الغطاء الأرضي في مدينتي الرياض وتونس 1984 إلى 2024 باستخدام الاستشعار عن بعد ونظم المعلومات الجغرافية",
+      "authors": [
+        "خديجة يحيى فقيه"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "Egyptian Knowledge Bank",
+      "venue": "مجلة مرکز الخدمة للاستشارات البحثية واللغات",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-environment",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.36394/jhss/16/1a/2",
+      "doi": "10.36394/jhss/16/1a/2",
+      "url": "https://doi.org/10.36394/jhss/16/1a/2",
+      "title": "التغير في أنماط الغطاء الأرضي في لواء القصر – الأردن خلال الفترة ( 1986- 2016) من خلال تطبيق تقنيتي الاستشعار عن بعد ونظم المعلومات الجغرافية",
+      "authors": [
+        "طالب المصاروه"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "University Of Sharjah - Scientific Publishing Unit",
+      "venue": "مجلة جامعة الشارقة للعلوم الانسانية والاجتماعية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.21608/jartf.2024.394679",
+      "doi": "10.21608/jartf.2024.394679",
+      "url": "https://doi.org/10.21608/jartf.2024.394679",
+      "title": "\"كشف التغير في أنماط الغطاء الأرضي في سبخات رابغ في المملكة العربية السعودية خلال الفترة (2000 – 2022) عن طريق تطبيق تقنيتي الاستشعار عن بعد ونظم المعلومات الجغرافية.\"",
+      "authors": [
+        "لوله بنت عزيز الشهري",
+        "عبد الرازق بسيوني الكومى",
+        "فتحى عبد العزيز ابو راضى",
+        "سحر اسماعيل حسن"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "Egyptian Knowledge Bank",
+      "venue": "المجلة العلمية بکلية الآداب",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "index-metadata",
+      "discovery_query": "arabic-environment",
+      "index_rank": 9,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.53418/1726-017-001-018",
+      "doi": "10.53418/1726-017-001-018",
+      "url": "https://doi.org/10.53418/1726-017-001-018",
+      "title": "دراسة ومتابعة الغطاء النباتي في المنطقة السهبية لولاية برج بوعريريج \"الجزائر\" باستخدام تقنية الاستشعار عن بعد وأنظمة المعلومات الجغرافية",
+      "authors": [
+        "سفيان بن صفية"
+      ],
+      "year": 2020,
+      "document_type": "journal-article",
+      "publisher": "Journal of Arts and Social Sciences",
+      "venue": "مجلة الآداب والعلوم الإجتماعية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.36328/0833-000-029-021",
+      "doi": "10.36328/0833-000-029-021",
+      "url": "https://doi.org/10.36328/0833-000-029-021",
+      "title": "استخدام تقنيتي الاستشعار عن بعد ونظم المعلومات الجغرافية في رسم خريطة تغيرات الغطاء النباتي بين موسمين:, محافظة بابل أنموذجا",
+      "authors": [
+        "محمد عباس جابر الحميري"
+      ],
+      "year": 2019,
+      "document_type": "journal-article",
+      "publisher": "University of Kufa",
+      "venue": "مجلة البحوث الجغرافية",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.47372/ejua-hs.2026.2.536",
+      "doi": "10.47372/ejua-hs.2026.2.536",
+      "url": "https://doi.org/10.47372/ejua-hs.2026.2.536",
+      "title": "استخدام تقنيات الاستشعار عن بعد ونظم المعلومات الجغرافيا في رصد وتحليل تغيرات الغطاء الأرضي في شبه جزيرة عدن الصغرى (البريقة) خلال الفترة 1982م-2022م",
+      "authors": [
+        "سمية جميل نعمان ياسين",
+        "فواز عبدالله أحمد باحميش"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "University of Aden",
+      "venue": "Electronic Journal of University of Aden for Humanity and Social Sciences",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "Arabic-script title; text language pending",
+      "discovery_query": "arabic-environment",
+      "index_rank": 15,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2172/1441199",
+      "doi": "10.2172/1441199",
+      "url": "https://doi.org/10.2172/1441199",
+      "title": "A Multiscale Approach to Modeling Carbon and Nitrogen Cycling within a High Elevation Watershed",
+      "authors": [
+        "U.S. Geological Survey, Menlo Park, CA (United States)",
+        "Corey Lawrence",
+        "USDOE Office of Science (SC), Biological and Environmental Research (BER) (SC-23)"
+      ],
+      "year": 2018,
+      "document_type": "report",
+      "publisher": "Office of Scientific and Technical Information (OSTI)",
+      "venue": "",
+      "institutions": [
+        "U.S. Geological Survey, Menlo Park, CA (United States)"
+      ],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "environmental-reports",
+      "index_rank": 2,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.15760/mem.20",
+      "doi": "10.15760/mem.20",
+      "url": "https://doi.org/10.15760/mem.20",
+      "title": "Investigation and Evaluation of Current and Emerging Whole-Water Sampling Technologies for U.S. Geological Survey National Water Quality Assessment Program",
+      "authors": [
+        "Portland State University. Department of Environmental Science and Management",
+        "Keith Gareau"
+      ],
+      "year": 2011,
+      "document_type": "report",
+      "publisher": "Portland State University",
+      "venue": "",
+      "institutions": [],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "environmental-reports",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2172/1970458",
+      "doi": "10.2172/1970458",
+      "url": "https://doi.org/10.2172/1970458",
+      "title": "Coastal Wetland Carbon Processes in a Warmer Climate (Final Report)",
+      "authors": [
+        "United States Geological Survey",
+        "J. Megonigal"
+      ],
+      "year": 2020,
+      "document_type": "report",
+      "publisher": "Office of Scientific and Technical Information (OSTI)",
+      "venue": "",
+      "institutions": [
+        "Smithsonian Environmental Research Center, Edgewater, MD (United States)"
+      ],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "environmental-reports",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.2172/1439603",
+      "doi": "10.2172/1439603",
+      "url": "https://doi.org/10.2172/1439603",
+      "title": "Conceptual framework and trend analysis of water-level responses to hydrologic stresses, Pahute Mesa–Oasis Valley groundwater basin, Nevada, 1966-2016: U.S. Geological Survey Scientific Investigations Report 2018-5064",
+      "authors": [
+        "US Geological Survey, Reston, VA (United States)",
+        "Tracie Jackson",
+        "USDOE Office of Environmental Management (EM)",
+        "Joseph Fenelon"
+      ],
+      "year": 2018,
+      "document_type": "report",
+      "publisher": "Office of Scientific and Technical Information (OSTI)",
+      "venue": "",
+      "institutions": [
+        "US Geological Survey, Reston, VA (United States)"
+      ],
+      "language": null,
+      "language_basis": "not declared in index",
+      "discovery_query": "environmental-reports",
+      "index_rank": 5,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.52381/icop2024.156.1",
+      "doi": "10.52381/icop2024.156.1",
+      "url": "https://doi.org/10.52381/icop2024.156.1",
+      "title": "Permafrost monitoring and assessment in Nunavut, Canada",
+      "authors": [
+        "Caroline Duchesne",
+        "Sharon L. Smith",
+        "Marcus R. Phillips",
+        "Jason Chartrand"
+      ],
+      "year": 2024,
+      "document_type": "conference-paper",
+      "index_document_type": "report",
+      "publisher": "International Permafrost Association (IPA)",
+      "venue": "",
+      "institutions": [
+        "Geological Survey of Canada, Natural Resources Canada"
+      ],
+      "language": "en",
+      "language_basis": "publication inspected",
+      "discovery_query": "environmental-reports",
+      "index_rank": 13,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.7488/era/8156",
+      "doi": "10.7488/era/8156",
+      "url": "https://doi.org/10.7488/era/8156",
+      "title": "Assessing woodland condition through structural heterogeneity: integrating airborne LiDAR and satellite remote sensing on the Isle of Arran",
+      "authors": [
+        "Abbas, Madiha"
+      ],
+      "year": 2026,
+      "document_type": "dissertation",
+      "publisher": "My University",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 1,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.60713/pist-204682",
+      "doi": "10.60713/pist-204682",
+      "url": "https://doi.org/10.60713/pist-204682",
+      "title": "Assessment of groundwater quality in the Guenniche basin (Northeast Tunisia):A multi-dimensional analysis integrating remote sensing, GIS, geochemistry, and modeling",
+      "authors": [
+        "Troudi, Nizar",
+        "Zammouri, Mounira"
+      ],
+      "year": 2023,
+      "document_type": "dissertation",
+      "publisher": "Faculté des Sciences de Tunis, Tunis",
+      "venue": "",
+      "institutions": [
+        "Faculté des Sciences de Tunis"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 3,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.5282/edoc.38019",
+      "doi": "10.5282/edoc.38019",
+      "url": "https://doi.org/10.5282/edoc.38019",
+      "title": "Advancing freeze–thaw monitoring in permafrost landscapes through remote sensing and deep learning: from SAR to cross-sensor fusion",
+      "authors": [
+        "Chen, Yueli"
+      ],
+      "year": 2026,
+      "document_type": "dissertation",
+      "publisher": "Ludwig-Maximilians-Universität München",
+      "venue": "",
+      "institutions": [
+        "Ludwig-Maximilians-Universität München"
+      ],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 4,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.5075/epfl-thesis-6633",
+      "doi": "10.5075/epfl-thesis-6633",
+      "url": "https://doi.org/10.5075/epfl-thesis-6633",
+      "title": "Synergy of hyperspectral and microwave remote sensing data to derive bio- and geo-physical parameters for land applications",
+      "authors": [
+        "Stamenković, Jelena"
+      ],
+      "year": 2015,
+      "document_type": "dissertation",
+      "publisher": "Lausanne, EPFL",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 6,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.82348/our-archive.00544",
+      "doi": "10.82348/our-archive.00544",
+      "url": "https://doi.org/10.82348/our-archive.00544",
+      "title": "Remote sensing informs bird habitat restoration in braided river environments",
+      "authors": [
+        "Khan, Md Saiful Islam"
+      ],
+      "year": 2026,
+      "document_type": "dissertation",
+      "publisher": "University of Otago",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 7,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.82465/7552",
+      "doi": "10.82465/7552",
+      "url": "https://doi.org/10.82465/7552",
+      "title": "Improving Data Driven Canadian Waste Management Policy Using GIS, Remote Sensing, and Other Advanced Techniques",
+      "authors": [
+        "Richter, Amy Johanna"
+      ],
+      "year": 2021,
+      "document_type": "dissertation",
+      "publisher": "Faculty of Graduate Studies and Research, University of Regina",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 8,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.82465/6531",
+      "doi": "10.82465/6531",
+      "url": "https://doi.org/10.82465/6531",
+      "title": "Mapping Predictive Ambient Concentration Distribution of Particulate Matter and Sulfur Dioxide for Air Quality Monitoring Using Remote Sensing",
+      "authors": [
+        "Techarat, Pet"
+      ],
+      "year": 2013,
+      "document_type": "dissertation",
+      "publisher": "Faculty of Graduate Studies and Research, University of Regina",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 10,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.82465/4667",
+      "doi": "10.82465/4667",
+      "url": "https://doi.org/10.82465/4667",
+      "title": "The Geography of Crime: Examining the Distribution of Break and Enters Across Regina Neighbourhoods Using Geographic Information Systems (GIS)",
+      "authors": [
+        "Pieracci, Danielle Maria"
+      ],
+      "year": 2015,
+      "document_type": "dissertation",
+      "publisher": "Faculty of Graduate Studies and Research, University of Regina",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 12,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.7939/84449",
+      "doi": "10.7939/84449",
+      "url": "https://doi.org/10.7939/84449",
+      "title": "A global assessment of drought sensitivity of tree species and forest ecosystems using dendrochronology and remote sensing",
+      "authors": [
+        "Manvailer Goncalves, Vinicius"
+      ],
+      "year": 2026,
+      "document_type": "dissertation",
+      "publisher": "University of Alberta Library",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 13,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.7939/r3gx4597h",
+      "doi": "10.7939/r3gx4597h",
+      "url": "https://doi.org/10.7939/r3gx4597h",
+      "title": "Evaluating recent advances in active microwave remote sensing for Arctic sea ice monitoring",
+      "authors": [
+        "Casey, John A"
+      ],
+      "year": 2018,
+      "document_type": "dissertation",
+      "publisher": "University of Alberta Library",
+      "venue": "",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "index-metadata",
+      "discovery_query": "datacite-dissertations",
+      "index_rank": 17,
+      "access": "METADATA_ONLY",
+      "rights": "NOT_REVIEWED"
+    },
+    {
+      "bibliographic_id": "10.24042/albayan.v14i2.12144",
+      "doi": "10.24042/albayan.v14i2.12144",
+      "url": "https://ejournal.radenintan.ac.id/index.php/albayan/article/view/12144",
+      "title": "Hedges in English and Arabic Metadiscourse Utility in Academic Writing: A Contrastive Analysis",
+      "authors": [
+        "Kheryadi Kheryadi",
+        "Abdul Muin",
+        "Ahmad Habibi Syahid"
+      ],
+      "year": 2022,
+      "document_type": "journal-article",
+      "publisher": "",
+      "venue": "Jurnal Al Bayan",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publication inspected",
+      "discovery_query": "publisher-reading",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.5430/wjel.v5n2p1",
+      "doi": "10.5430/wjel.v5n2p1",
+      "url": "https://sciedupress.com/journal/index.php/wjel/article/view/6707",
+      "title": "Metadiscourse in Arabic and English Research Article Abstracts",
+      "authors": [
+        "Hmoud Alotaibi"
+      ],
+      "year": 2015,
+      "document_type": "journal-article",
+      "publisher": "",
+      "venue": "World Journal of English Language",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publication inspected",
+      "discovery_query": "publisher-reading",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "ekb-jartf:434604",
+      "doi": null,
+      "url": "https://jartf.journals.ekb.eg/article_434604_82901564bdeff36154d4d39be85123af.pdf",
+      "title": "تحليل التوزيع المكاني للفنادق وعلاقتها بالخدمات السياحية في مدينة الوجه باستخدام نظم المعلومات الجغرافية (GIS)",
+      "authors": [
+        "جميلة يحيى العمري"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "",
+      "venue": "المجلة العلمية بكلية الآداب، جامعة طنطا",
+      "institutions": [],
+      "language": "ar",
+      "language_basis": "publication inspected",
+      "discovery_query": "publisher-reading",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+"""Protected span detection (URLs, DOIs, EPSG/CRS, math, code, Quranic spans, literal quotes, numbers)."""
+import re
+
+PROTECT_PATTERNS = [
+    re.compile(r"```[\s\S]*?```"),
+    re.compile(r"`[^`\n]+`"),
+    re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$"),
+    re.compile(r"﴿[^﴾]+﴾"),
+    re.compile(r"https?://[^\s\)\]>»\"']+"),
+    re.compile(r"\b10\.\d{4,9}/[^\s,;\"'<>]+", re.IGNORECASE),
+    re.compile(r"\b(?:EPSG|CRS|ORCID)[:\s_-]*[0-9X-]{3,20}\b", re.IGNORECASE),
+    re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+    re.compile(r"[A-Za-z]:\\[^\s,;\"']+"),
+    re.compile(r"\b[A-Za-z_][A-Za-z0-9_/-]{1,}\b"),
+    re.compile(r"[-+]?\d+(?:[.,:/]\d+)*%?(?!\w)"),
+]
+QUOTE_PATTERNS = [
+    re.compile(r"«[^»]+»"),
+    re.compile(r'"[^"\n]+"'),
+]
+
+
+def _merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not ranges:
+        return []
+    ordered = sorted(ranges)
+    merged = [ordered[0]]
+    for s, e in ordered[1:]:
+        ps, pe = merged[-1]
+        if s <= pe:
+            merged[-1] = (ps, max(pe, e))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def find_protected_ranges(
+    text: str,
+    explicit_spans: list[str] | tuple[str, ...] = (),
+    protect_quotes: bool = True,
+) -> list[tuple[int, int]]:
+    """Return sorted non-overlapping (start, end) offsets of immutable text spans."""
+    ranges: list[tuple[int, int]] = []
+    for pat in PROTECT_PATTERNS:
+        for m in pat.finditer(text):
+            ranges.append((m.start(), m.end()))
+    if protect_quotes:
+        for pat in QUOTE_PATTERNS:
+            for m in pat.finditer(text):
+                ranges.append((m.start(), m.end()))
+    for span in explicit_spans:
+        if not span:
+            continue
+        start = 0
+        while True:
+            idx = text.find(span, start)
+            if idx < 0:
+                break
+            ranges.append((idx, idx + len(span)))
+            start = idx + len(span)
+    return _merge_ranges(ranges)
+
+
+def is_span_protected(start: int, end: int, ranges: list[tuple[int, int]]) -> bool:
+    for s, e in ranges:
+        if start < e and end > s:
+            return True
+    return False

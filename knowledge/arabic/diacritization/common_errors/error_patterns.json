@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "issue_types": [
+    {"type": "MISSING_MARK", "severity_default": "MINOR", "description": "Required disambiguating or requested mark absent."},
+    {"type": "WRONG_MARK", "severity_default": "MAJOR", "description": "Present haraka contradicts grammatical/lexical reading (may escalate to CRITICAL if semantic flip)."},
+    {"type": "EXCESSIVE_MARK", "severity_default": "MINOR", "description": "Unnecessary full vocalization added in D1 selective mode or outside requested density."},
+    {"type": "STRUCTURAL_MARK", "severity_default": "INFO", "description": "Base morphological structure mark misclassified as flexible case ending or altered."},
+    {"type": "CASE_ENDING", "severity_default": "MAJOR", "description": "Final syntactic i'rab mark mismatches governor or indeclinable/estimated status."},
+    {"type": "AMBIGUOUS_READING", "severity_default": "MAJOR", "description": "Multiple valid readings exist and context cannot safely disambiguate; abstained."},
+    {"type": "NAME_UNVERIFIED", "severity_default": "MAJOR", "description": "Proper name or local toponym unverified; vocalization withheld."},
+    {"type": "INVALID_UNICODE", "severity_default": "CRITICAL", "description": "Orphan combining mark, duplicate haraka, duplicate shadda, or conflicting vowels on same consonant."},
+    {"type": "PROTECTED_SPAN_CHANGED", "severity_default": "CRITICAL", "description": "Base letters, Quranic spans, literal quotes, URLs, DOI, EPSG, math, or numbers modified."},
+    {"type": "SOURCE_ERROR", "severity_default": "INFO", "description": "Suspected spelling/OCR error in source text reported separately without silent rewriting."},
+    {"type": "VALID_VARIANT", "severity_default": "INFO", "description": "Legitimate morphological/dialectical variant accepted (never counted as error)."}
+  ],
+  "never_flag_as_error": [
+    "Shadda (U+0651) combined with a single vowel/tanwin (U+064B..U+0650) on the same base Arabic consonant.",
+    "Orthographic variants in knowledge/arabic-academic/grammar/disputed-variants.json (e.g., مسؤول/مسئول, مئة/مائة).",
+    "Valid toponym pronunciation variants (e.g., جُدَّة/جِدَّة, تُونُس/تُونِس)."
+  ]
+}

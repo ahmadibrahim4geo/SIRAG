@@ -1,0 +1,100 @@
+"""Locked glossary manager with morphological inflection support (§3.6)."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+GLOSSARY_PATH = ROOT / "knowledge" / "translation" / "shared_glossary.json"
+_AR_PREFIXES = ("ال", "وال", "بال", "كال", "لل", "فال", "و", "ف", "ب", "ل", "ك")
+_HARAKAT_RE = re.compile(r"[\u064b-\u0652]")
+
+
+@lru_cache(maxsize=1)
+def load_shared_glossary() -> dict:
+    return json.loads(GLOSSARY_PATH.read_text(encoding="utf-8"))
+
+
+def _normalize_ar(s: str) -> str:
+    s = _HARAKAT_RE.sub("", s)
+    s = s.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+    return s.strip()
+
+
+def _ar_stem_tokens(text: str) -> set[str]:
+    norm = _normalize_ar(text)
+    words = re.findall(r"[\u0621-\u064a]+", norm)
+    stems = set(words)
+    for w in words:
+        base = w
+        for p in _AR_PREFIXES:
+            np = _normalize_ar(p)
+            if w.startswith(np) and len(w) > len(np) + 2:
+                base = w[len(np):]
+                stems.add(base)
+                break
+        if base.endswith("ات") and len(base) > 4:
+            stems.add(base[:-2])
+            stems.add(base[:-2] + "ه")
+    return stems
+
+
+def _approved_form_matches(form: str, target_text: str) -> bool:
+    if form in target_text or _normalize_ar(form) in _normalize_ar(target_text):
+        return True
+    f_words = _normalize_ar(form).split()
+    t_stems = _ar_stem_tokens(target_text)
+    if f_words and all(any(fw == ts or fw.rstrip("ه") == ts.rstrip("ه") or fw == ts + "ه" for ts in t_stems) for fw in f_words):
+        return True
+    return False
+
+
+def check_glossary_compliance(
+    source_text: str,
+    target_text: str,
+    project_glossary: list[dict] | None = None,
+    locked_entities: list[dict] | None = None,
+) -> list[dict]:
+    """Validate LOCKED/PROPOSED terminology permitting inflections while catching forbidden forms."""
+    issues: list[dict] = []
+    entries = list(project_glossary or [])
+    if not entries:
+        shared = load_shared_glossary().get("entries", [])
+        src_low = source_text.lower()
+        entries = [e for e in shared if e.get("status") == "LOCKED" and e.get("lemma", "").lower() in src_low]
+
+    src_low = source_text.lower()
+    for e in entries:
+        lemma = str(e.get("lemma", ""))
+        if lemma and lemma.lower() not in src_low and lemma.rstrip("s").lower() not in src_low:
+            continue
+        forbidden = e.get("forbidden_forms", [])
+        approved = e.get("approved_forms", [])
+        hit_forb = [f for f in forbidden if _normalize_ar(f) in _normalize_ar(target_text) or f.lower() in target_text.lower()]
+        hit_app = [a for a in approved if _approved_form_matches(a, target_text)]
+        if hit_forb and not hit_app:
+            issues.append({
+                "issue_id": f"TR-GLOSS-{e.get('term_id', 'TERM')}",
+                "category": "LOCKED_TERM_VIOLATION",
+                "mqm_type": "terminology",
+                "severity": "MAJOR",
+                "source_span": lemma,
+                "target_span": hit_forb[0],
+                "message": f"Forbidden rendering '{hit_forb[0]}' used for '{lemma}'; expected one of {approved}.",
+            })
+
+    for ent in locked_entities or []:
+        src_ent = str(ent.get("source", ""))
+        app_ent = list(ent.get("approved", []))
+        if src_ent and src_ent in source_text and app_ent:
+            if not any(a in target_text for a in app_ent):
+                issues.append({
+                    "issue_id": f"TR-ENT-{abs(hash(src_ent)) % 10000:04d}",
+                    "category": "NAME_OR_ENTITY_ERROR",
+                    "mqm_type": "terminology/proper_name",
+                    "severity": "MAJOR",
+                    "source_span": src_ent,
+                    "target_span": "",
+                    "message": f"Entity '{src_ent}' missing approved form ({app_ent}) in target.",
+                })
+    return issues

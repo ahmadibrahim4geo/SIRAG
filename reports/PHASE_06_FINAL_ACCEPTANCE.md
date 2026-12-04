@@ -1,5 +1,7 @@
 # SIRAG V4.1 Phase 06 Final Acceptance Report
 
+The [current holdout manifest](../knowledge/arabic-academic/evaluation/holdout-manifest.json) records the canonical UTF-8/LF hash and historical CRLF hash. It supersedes the digest printed below.
+
 - **Phase**: 06 — Error/Counterexample Bank & Frozen Held-Out Geographic Evaluation Corpus
 - **Status**: `FIXTURE_PASS`
 - **Date**: 2026-12-04

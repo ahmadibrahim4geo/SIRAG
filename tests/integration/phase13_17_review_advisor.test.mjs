@@ -45,6 +45,18 @@ test("Phase 13 & 16: Multi-layer L1-L5 review limits rounds <=10, verifies delta
   assert.ok(review.round_findings.length <= 10);
   assert.ok(review.counts_by_layer.L1 >= 1 && review.counts_by_layer.L3 >= 1 && review.counts_by_layer.L4 >= 1);
 
+  const numericResults = [{ status: "CONFIRMED_INCONSISTENCY", locator: "paragraph:1" }];
+  const l1Only = runMultiLayerReview(draft, { layers: ["L1"], numeric_results: numericResults });
+  assert.ok(l1Only.all_findings.length > 0 && l1Only.all_findings.every(f => f.layer === "L1"));
+  const l2Only = runMultiLayerReview(draft, { layers: ["L2"], numeric_results: numericResults });
+  assert.ok(l2Only.all_findings.some(f => f.subtype === "WP-07"));
+  assert.ok(l2Only.all_findings.every(f => f.layer === "L2"));
+  assert.deepEqual(l2Only.paragraph_health_map.flatMap(p => p.flags), ["WP-07"]);
+  const l3Only = runMultiLayerReview(draft, { layers: ["L3"], numeric_results: numericResults });
+  assert.ok(l3Only.all_findings.some(f => f.subtype === "AR_SCI_NOVELTY_UNSCOPED"));
+  assert.ok(l3Only.all_findings.some(f => f.subtype === "NUMERIC_INCONSISTENCY"));
+  assert.ok(l3Only.all_findings.every(f => f.layer === "L3"));
+
   // Delta check on untouched draft must NOT resolve findings
   const sameDelta = verifyPostEditDelta(review, draft);
   assert.equal(sameDelta.document_changed, false);
@@ -61,6 +73,15 @@ test("Phase 13 & 16: Multi-layer L1-L5 review limits rounds <=10, verifies delta
   const fixedDelta = verifyPostEditDelta(review, fixed);
   assert.equal(fixedDelta.document_changed, true);
   assert.ok(fixedDelta.resolved_count >= 2);
+
+  const movedDraft = "# النتائج\nأضيفت مقدمة لهذه الفقرة.\n" + draft.split("\n").slice(1).join("\n");
+  const moved = verifyPostEditDelta(review, movedDraft);
+  assert.equal(moved.resolved_count, 0);
+  const omittedLayer = verifyPostEditDelta(review, fixed, { layers: ["L4"] });
+  assert.ok(omittedLayer.unverified.some(issue => issue.id.startsWith("L1-")));
+  const numericReview = runMultiLayerReview(draft, { numeric_results: numericResults });
+  const noNumericRetest = verifyPostEditDelta(numericReview, fixed);
+  assert.ok(noNumericRetest.unverified.some(issue => issue.id.startsWith("L3-NUM-")));
 
   // MCP integration for N5 + multi-layer review
   const numMcp = await callMcpTool("sirag_numeric_consistency", {

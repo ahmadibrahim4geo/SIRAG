@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TranslationIssue",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "segment_id",
+    "locator",
+    "mqm_category",
+    "mqm_profile",
+    "severity",
+    "status"
+  ],
+  "properties": {
+    "issue_id": { "type": "string", "minLength": 1 },
+    "segment_id": { "type": "string", "minLength": 1 },
+    "locator": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "enum": ["T", "RV", "RW", "PR", "FV"] },
+    "original_source": { "type": ["string", "null"] },
+    "translated_text": { "type": ["string", "null"] },
+    "proposed_revision": { "type": ["string", "null"] },
+    "source_span": { "type": ["string", "null"] },
+    "target_span": { "type": ["string", "null"] },
+    "mqm_category": {
+      "type": "string",
+      "enum": [
+        "VALUE_CHANGED",
+        "VALUE_ENTITY_SWAPPED",
+        "UNIT_OR_DATE_ERROR",
+        "NEGATION_FLIPPED",
+        "CLAIM_STRENGTH_SHIFTED",
+        "HEDGING_OR_SCOPE_DROPPED",
+        "OMISSION",
+        "ADDITION",
+        "LOCKED_TERM_VIOLATION",
+        "NAME_OR_ENTITY_ERROR",
+        "STAT_SIGNIFICANCE_MISMATCH",
+        "FLUENCY_OR_GRAMMAR",
+        "BIDI_OR_FORMAT_CORRUPTION",
+        "CITATION_OR_PROTECTED_SPAN",
+        "AMBIGUOUS_SOURCE_READING",
+        "PIVOT_DOWNGRADE"
+      ]
+    },
+    "mqm_profile": { "type": "string", "enum": ["SIRAG-MQM-derived-1-5-10", "MQM-0-1-5-25"] },
+    "weight": { "type": "number", "minimum": 0 },
+    "severity": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"] },
+    "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNRESOLVED"] },
+    "evidence_ref": { "type": ["string", "null"] },
+    "rationale": { "type": ["string", "null"] },
+    "action": { "type": "string", "enum": ["FIX_NON_SEMANTIC", "REVIEW_SEMANTIC", "ESCALATE_TO_REVISER", "BLOCK_DELIVERY", "NO_CHANGE"] },
+    "user_decision": { "type": ["string", "null"], "enum": ["pending", "accepted", "rejected", "deferred", "revised", null] },
+    "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "BLOCKED", "DEFERRED", "FALSE_POSITIVE"] }
+  },
+  "additionalProperties": true
+}

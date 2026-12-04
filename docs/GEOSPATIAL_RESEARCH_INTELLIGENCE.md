@@ -1,6 +1,12 @@
 # Geospatial Research Intelligence (GRI-01 to GRI-18)
 
-Geospatial Research Intelligence unifies GIS runtime probing, directed acyclic task planning, multi-engine spatial execution, shapefile sidecar stewardship, cartographic quality validation, and zero-orphan academic integration.
+Geospatial Research Intelligence gives the agent a scientific workflow for choosing, executing and verifying geographic analyses, maps and tables. Start with the discipline, question and data. Select a reproducible method and use suitable local programming libraries.
+
+## Operating clarification for V4.1
+
+The project owner's clarification supersedes the default desktop-runtime assumptions in §0.1, Phase 22.1, GRI-04/04.1, GRI-T07/T09 and the execution instructions in §32. Routine requests use the library path. ArcMap, ArcGIS Pro and QGIS are scoped checks when the requester chooses that backend or when the approved output requires that native format. Their availability is a gate for that specific request. The scientific and cartographic acceptance criteria in GRI-17 continue to apply to all paths.
+
+Read the [scientific workflow](../workflows/geospatial-analysis.md) before choosing an engine. Define the quantity and units, inspect the source, and consider the appropriate analytical alternatives first. A normalized quantity can justify a choropleth, a count may need proportional symbols, and a table may be the entire requested output. Verify the produced classes, values, units, missingness and source against the delivered artifacts.
 
 ## 1. Strict Deliverable Intents (`classifyNaturalIntent`)
 
@@ -16,7 +22,7 @@ Geospatial Research Intelligence unifies GIS runtime probing, directed acyclic t
 
 ## 2. Architecture & Contracts
 
-- **Capability Probe (`scripts/geospatial_capabilities.py`):** Tests available engines (`ArcMap`, `ArcGIS Pro`, `QGIS`, Python stack) non-destructively before scheduling steps.
+- **Capability Probe (`scripts/geospatial_capabilities.py`):** The default command discovers libraries and their version metadata without starting a desktop backend. A discovered module remains a candidate until a method-specific check runs. Use `--desktop qgis`, `--desktop arcmap`, or `--desktop arcgis-pro` on an explicit backend request. A structured intent can pass `desktopBackend` after resolving that requirement.
 - **DAG Research Planner (`scripts/geo_research_plan.py` & `scripts/research_plan_orchestrator.mjs`):** Validates inputs/outputs against `core/contracts/geo-research-plan.schema.json` and rejects cycles or unverified CRS assumptions.
 - **Adapters (`adapters/geospatial/`):**
   - `arcmap_adapter.py` + `arcmap_worker_py27.py`: Python 2.7 IPC worker for `.mxd` inspection and `arcpy` vector tools.
@@ -27,3 +33,7 @@ Geospatial Research Intelligence unifies GIS runtime probing, directed acyclic t
   - Accounts automatically for mandatory shapefile sidecars (`.dbf`, `.shx`, `.prj`, `.cpg`, `.sbn`, `.sbx`).
   - Rejects orphan outputs not declared in `visual-spec.schema.json` or omitted from the manuscript/report.
   - Compiles `EXECUTION_GUIDE.ar.md` strictly from recorded `StepExecutionRecord` logs.
+
+## Claim and result validation
+
+The `claimGate` operation requires an explicitly reviewed sentence inventory and exact text in its claim or result records. External claims reference a reviewed source passage. An analysis claim needs a run ID, result locator and artifact SHA‑256 plus checks of coverage, resolution, period, comparability, bias, leakage and uncertainty. Record the locator for each passed check or a reason when the check is inapplicable. The gate checks the declaration and text binding. Verify the output artifact itself, the observed values and the scientific interpretation in the subsequent evidence audit.

@@ -18,11 +18,27 @@ test("Phase 18-19: Mode P enforces ordered 13-stage gates, N11/N19 analysis-clai
   assert.equal(blocked.unsupported_count, 1);
   assert.equal(blocked.paragraphs[0].status, "UNSUPPORTED_DRAFT");
 
-  const grounded = enforceAnalysisClaimGate(
-    [{ text: "سجلت المحطة 24 مم وفق مخرج التحليل الموثق.", claim_ids: ["CLM-1"], result_ids: ["RES-1"] }],
-    { claims_ledger: [{ claim_id: "CLM-1", verified: true }], results_ledger: [{ result_id: "RES-1", qa_status: "PASS" }] }
-  );
+  const statement = "سجلت المحطة 24 مم وفق مخرج التحليل الموثق.";
+  const paragraph = { text: statement, claim_inventory_reviewed: true, result_ids: ["RES-1"] };
+  const result = { result_id: "RES-1", exact_claim: statement, qa_status: "PASS", run_id: "RUN-1",
+    result_locator: "table:stations/row:1", artifact_sha256: "a".repeat(64),
+    review_checks: Object.fromEntries(["coverage", "resolution", "time", "comparability", "bias", "leakage", "uncertainty"]
+      .map(key => [key, { status: "PASS", evidence_locator: `qa:${key}` }])) };
+  const check = (rows, evidence = result) => enforceAnalysisClaimGate(rows, { results_ledger: [evidence] });
+  const grounded = check([paragraph]);
   assert.equal(grounded.status, "CLAIM_GATE_PASSED");
+  assert.equal(grounded.scientific_acceptance, "NOT_RUN");
+  assert.equal(check([{ ...paragraph, text: statement.replace("24", "29") }]).status, "CLAIM_GATE_BLOCKED");
+  assert.equal(check([{ ...paragraph, text: statement + " وانخفضت الأمطار 10 مم." }]).status, "CLAIM_GATE_BLOCKED");
+  assert.equal(check([paragraph], { ...result, review_checks: {} }).status, "CLAIM_GATE_BLOCKED");
+  assert.equal(check([paragraph], { ...result, review_checks: { ...result.review_checks, leakage: { status: "NOT_APPLICABLE" } } }).status, "CLAIM_GATE_BLOCKED");
+  const paperClaim = { claim_id: "CLM-1", exact_claim: statement, evidence: {
+    exact_claim: statement, access: "FULL_TEXT", reviewed: true, locator: "p.3", passage: statement,
+    evidence_summary: "The same station, measurement and unit match.", support_status: "SUPPORTED"
+  } };
+  const cited = { text: statement, claim_inventory_reviewed: true, claim_ids: ["CLM-1"] };
+  assert.equal(enforceAnalysisClaimGate([cited], { claims_ledger: [paperClaim] }).status, "CLAIM_GATE_PASSED");
+  assert.equal(enforceAnalysisClaimGate([cited], { claims_ledger: [{ ...paperClaim, evidence: { ...paperClaim.evidence, access: "ABSTRACT_ONLY" } }] }).status, "CLAIM_GATE_BLOCKED");
 
   // Phase 19 Literature synthesis flags English-only narrow searches and abstract-only limits
   const lit = buildLiteratureSynthesis({

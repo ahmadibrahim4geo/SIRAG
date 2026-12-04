@@ -1,5 +1,7 @@
 # SIRAG V4.1 Phase 15 Final Acceptance Report
 
+The [re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md#التصحيحات-والتحقق) supersedes the original N6–N8 evidence below. The current local fixture returns 30 matches, 10 mismatches, 3 retractions and 17 unresolved records. A simulated Crossref lookup checks provider-scoped results.
+
 - **Phase**: 15 — Citation Integrity (`N6`), Claim-Passage Support (`N7`), & Reporting Checklists (`N8`)
 - **Status**: `FIXTURE_PASS` (Offline fixture benchmark; live Crossref/DataCite/OpenAlex network remains gated by `SessionCharter`)
 - **Date**: 2026-12-04

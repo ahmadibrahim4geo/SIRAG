@@ -7,6 +7,8 @@ Covers:
   3. Complete Integrated Pipeline: P -> D/GIS -> R -> E -> Revision -> R+E -> Approved 12-20p DOCX + TOC + >=3 Visuals + >=3 Tables + GRI-10 Delivery + Clean Rerun + PDF Readback via fitz.
 """
 import hashlib
+import csv
+import importlib.util
 import json
 import subprocess
 import sys
@@ -18,20 +20,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import pymupdf
-import geopandas as gpd
-from shapely.geometry import box
-from docx import Document
-
-import create_academic_docx as cad
-import chart_generator
+import geospatial_capabilities
 import geospatial_delivery
-from adapters.geospatial import python_geo_adapter, qgis_adapter
+from adapters.geospatial import qgis_adapter
+
+HAS_E2E_DEPS = all(
+    importlib.util.find_spec(x) for x in ("pymupdf", "geopandas", "shapely", "matplotlib", "docx")
+)
+
 
 def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
+
 def _make_basin_shp(shp_path: Path):
+    import geopandas as gpd
+    from shapely.geometry import box
+
     polys = [box(310000 + i * 2500, 3005000, 310000 + (i + 1) * 2500, 3008000) for i in range(5)]
     gdf = gpd.GeoDataFrame(
         {
@@ -46,19 +51,29 @@ def _make_basin_shp(shp_path: Path):
     gdf.to_file(shp_path)
     return shp_path
 
+
+@unittest.skipUnless(HAS_E2E_DEPS, "Optional E2E GIS/DOCX libraries unavailable in offline mode")
 class TestPhases26To27E2EPipelines(unittest.TestCase):
     def test_01_lightweight_map_only_and_analysis_only_isolation(self):
+        import geopandas as gpd
+        from PIL import Image
+        from adapters.geospatial import python_geo_adapter
+        from matplotlib import ft2font
+
+        sample_label = "خريطة الكثافة GIS 2026"
+        if getattr(ft2font, "__libraqm_version__", None):
+            self.assertEqual(python_geo_adapter.shape_text(sample_label), sample_label)
+        elif python_geo_adapter.HAS_ARABIC_SHAPING:
+            self.assertNotEqual(python_geo_adapter.shape_text(sample_label), sample_label)
+
         with tempfile.TemporaryDirectory(prefix="sirag-e2e-light-") as td:
-            # 1. MAP_ONLY lightweight folder: NO thesis chapters, NO full 22-dir academic bloat
+            # 1. MAP_ONLY lightweight folder: NO thesis chapters, NO full academic bloat
             map_dir = Path(td) / "SIRAG_MapOnly"
             geospatial_delivery.create_gri_delivery_tree(map_dir, lightweight_map_only=True)
             self.assertFalse((map_dir / "13_Final_Research_Document").exists())
-            shp = _make_basin_shp(map_dir / "01_Sources_and_Raw_Data" / "basin.shp")
+            shp = _make_basin_shp(map_dir / "01_Original_Data" / "basin.shp")
             png_out = map_dir / "07_Final_Maps" / "PNG" / "MAP-001_locator.png"
-            step = python_geo_adapter.render_choropleth_matplotlib(
-                "STEP-MAP-ONLY",
-                str(shp),
-                {
+            map_spec = {
                     "title": "خريطة الكثافة الموضعية السريعة",
                     "field": "DENSITY",
                     "value_kind": "density",
@@ -68,42 +83,105 @@ class TestPhases26To27E2EPipelines(unittest.TestCase):
                     "breaks": [0, 150, 250, 350, 450],
                     "colors": ["#edf8e9", "#bae4b3", "#74c476", "#006d2c"],
                     "language": "ar",
-                },
-                str(png_out),
-            )
+            }
+            step = python_geo_adapter.render_choropleth_matplotlib("STEP-MAP-ONLY", str(shp), map_spec, str(png_out))
             self.assertEqual(step["status"], "PASS")
-            self.assertTrue(png_out.is_file())
+            self.assertEqual(step["class_counts"], [1, 2, 1, 1])
+            self.assertEqual(step["nodata_count"], 0)
+            with Image.open(png_out) as image:
+                self.assertEqual(image.format, "PNG")
+                image.verify()
+            edge_case = dict(map_spec, breaks=[110, 175, 240, 310, 390])
+            at_maximum = map_dir / "07_Final_Maps" / "PNG" / "inclusive-max.png"
+            interval_check = python_geo_adapter.render_choropleth_matplotlib("STEP-EDGE", str(shp), edge_case, str(at_maximum))
+            self.assertEqual(interval_check["class_counts"], [1, 1, 1, 2])
+            with self.assertRaisesRegex(ValueError, "classification bounds"):
+                python_geo_adapter.render_choropleth_matplotlib(
+                    "STEP-BOUNDS", str(shp), {**map_spec, "breaks": [0, 150, 250, 350, 380]},
+                    str(map_dir / "invalid.png"),
+                )
+            self.assertFalse((map_dir / "invalid.png").exists())
+
+            # A separate analysis-only delivery uses the library for measurements and returns a table.
+            analysis_dir = Path(td) / "SIRAG_AnalysisOnly"
+            analysis_dir.mkdir()
+            source_before = _sha(shp)
+            data = gpd.read_file(shp)
+            table = data[["SECTOR"]].assign(area_km2=data.geometry.area / 1_000_000)
+            csv_path = analysis_dir / "sector_areas.csv"
+            table.to_csv(csv_path, index=False)
+            with csv_path.open(encoding="utf-8", newline="") as result:
+                rows = list(csv.DictReader(result))
+            self.assertEqual([row["SECTOR"] for row in rows], ["S1", "S2", "S3", "S4", "S5"])
+            self.assertEqual([float(row["area_km2"]) for row in rows], [7.5] * 5)
+            self.assertEqual(_sha(shp), source_before)
+            self.assertEqual(list(analysis_dir.iterdir()), [csv_path])
 
     def test_02_full_integrated_research_gis_review_examiner_docx_pipeline(self):
+        import pymupdf
+        from docx import Document
+        import create_academic_docx as cad
+        import chart_generator
+        from adapters.geospatial import python_geo_adapter
+
+        caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("qgis",), timeout=12)
+        qgis_ready = caps["engines"]["qgis"]["status"] == "INITIALIZED"
+
         with tempfile.TemporaryDirectory(prefix="sirag-e2e-full-") as td:
             root = Path(td) / "SIRAG_FullResearch_Run01"
             geospatial_delivery.create_gri_delivery_tree(root)
-            shp = _make_basin_shp(root / "01_Sources_and_Raw_Data" / "subbasins.shp")
+            shp = _make_basin_shp(root / "01_Original_Data" / "subbasins.shp")
 
             # Generate 3 real distinct visual outputs (>= 3 visuals, with PDF + PNG!)
-            qgis_png = root / "07_Final_Maps" / "PNG" / "MAP-001_qgis_runoff.png"
-            qgis_pdf = root / "07_Final_Maps" / "PDF" / "MAP-001_qgis_runoff.pdf"
-            qgz_path = root / "05_GIS_Projects" / "QGIS" / "MAP-001_qgis_runoff.qgz"
-            s1 = qgis_adapter.execute_qgis_project_and_export(
-                "STEP-001",
-                {
-                    "input_path": str(shp),
-                    "field": "RUNOFF_MM",
-                    "breaks": [10, 20, 30, 40, 50],
-                    "colors": ["#eff3ff", "#bdd7e7", "#6baed6", "#08519c"],
-                    "title": "Basin Surface Runoff (QGIS 4.2.3)",
-                    "source": "SIRAG Basin Test | CRS EPSG:32636",
-                    "units": "mm",
-                    "qgz_out": str(qgz_path),
-                    "png_out": str(qgis_png),
-                    "pdf_out": str(qgis_pdf),
-                    "dpi": 300,
-                },
-            )
-            self.assertEqual(s1["status"], "PASS")
+            expected = []
+            if qgis_ready:
+                map1_png = root / "07_Final_Maps" / "PNG" / "MAP-001_qgis_runoff.png"
+                map1_pdf = root / "07_Final_Maps" / "PDF" / "MAP-001_qgis_runoff.pdf"
+                qgz_path = root / "05_GIS_Projects" / "QGIS" / "MAP-001_qgis_runoff.qgz"
+                s1 = qgis_adapter.execute_qgis_project_and_export(
+                    "STEP-001",
+                    {
+                        "input_path": str(shp),
+                        "field": "RUNOFF_MM",
+                        "breaks": [10, 20, 30, 40, 50],
+                        "colors": ["#eff3ff", "#bdd7e7", "#6baed6", "#08519c"],
+                        "title": "Basin Surface Runoff (QGIS)",
+                        "source": "SIRAG Basin Test | CRS EPSG:32636",
+                        "units": "mm",
+                        "qgz_out": str(qgz_path),
+                        "png_out": str(map1_png),
+                        "pdf_out": str(map1_pdf),
+                        "dpi": 300,
+                    },
+                )
+                self.assertEqual(s1["status"], "PASS")
+                expected.append({"id": "PROJ-QGZ", "purpose": "QGIS Project QGZ", "path": qgz_path.relative_to(root).as_posix()})
+            else:
+                q_honest = qgis_adapter.execute_qgis_project_and_export("STEP-001-QGIS", {"input_path": str(shp)})
+                self.assertEqual(q_honest["status"], "NOT_RUN")
+                map1_png = root / "07_Final_Maps" / "PNG" / "MAP-001_py_runoff.png"
+                map1_pdf = root / "07_Final_Maps" / "PDF" / "MAP-001_py_runoff.pdf"
+                s1 = python_geo_adapter.render_choropleth_matplotlib(
+                    "STEP-001",
+                    str(shp),
+                    {
+                        "title": "معدل الجريان السطحي بالأحواض الفرعية",
+                        "field": "RUNOFF_MM",
+                        "value_kind": "rate",
+                        "normalization": "mm per storm event",
+                        "units": "مم / الحدث",
+                        "source": "SIRAG E2E Fixture | EPSG:32636",
+                        "breaks": [10, 20, 30, 40, 50],
+                        "colors": ["#eff3ff", "#bdd7e7", "#6baed6", "#08519c"],
+                        "language": "ar",
+                    },
+                    str(map1_png),
+                    str(map1_pdf),
+                )
+                self.assertEqual(s1["status"], "PASS")
 
-            # Read back QGIS PDF with PyMuPDF to confirm real non-empty vector/layout page dimensions
-            with pymupdf.open(qgis_pdf) as pdf_doc:
+            # Read back Map 1 PDF with PyMuPDF to confirm real non-empty vector/layout page dimensions
+            with pymupdf.open(map1_pdf) as pdf_doc:
                 self.assertGreaterEqual(len(pdf_doc), 1)
                 self.assertGreater(pdf_doc[0].rect.width, 200)
 
@@ -173,7 +251,6 @@ class TestPhases26To27E2EPipelines(unittest.TestCase):
             # Build full structured 12-20p equivalent Arabic DOCX with TOC, List of Maps/Tables, >=3 Visuals, >=3 Tables & Appendix!
             profiles = json.loads((ROOT / "templates" / "academic-documents" / "profiles.json").read_text(encoding="utf-8"))
             prof = dict(profiles["fallback_ar"])
-            prof["arabic_font"] = "Arial"  # Verified installed locally on Windows!
             long_para = "تتناول هذه الفقرة التحليلية خصائص الأحواض الفرعية الخمسة وفق نظام الإسناد المتري الموحد EPSG:32636، مع الالتزام بعدم تعميم النتائج خارج النطاق الزمني والمكاني المحددين وفصل القابلية النسبية عن الخطر الهيدروليكي الكمي. " * 6
             docx_payload = {
                 "creation_approved": True,
@@ -188,7 +265,7 @@ class TestPhases26To27E2EPipelines(unittest.TestCase):
                 "profile": prof,
                 "source_ids": ["GRS-06", "GRS-10", "GRB-05"],
                 "approved_assets": [
-                    {"id": "ASSET-MAP1", "path": str(qgis_png), "sha256": _sha(qgis_png)},
+                    {"id": "ASSET-MAP1", "path": str(map1_png), "sha256": _sha(map1_png)},
                     {"id": "ASSET-MAP2", "path": str(ar_map_png), "sha256": _sha(ar_map_png)},
                     {"id": "ASSET-CH1", "path": str(chart_png), "sha256": _sha(chart_png)},
                 ],
@@ -255,16 +332,15 @@ class TestPhases26To27E2EPipelines(unittest.TestCase):
             self.assertGreaterEqual(len(doc_readback.inline_shapes), 3, "Must embed all 3 generated PNG visuals")
 
             # Finalize full GRI-10 directory & verify zero orphans
-            expected = [
-                {"id": "MAP-001-PNG", "purpose": "QGIS Runoff map PNG", "path": qgis_png.relative_to(root).as_posix()},
-                {"id": "MAP-001-PDF", "purpose": "QGIS Runoff map PDF", "path": qgis_pdf.relative_to(root).as_posix()},
-                {"id": "PROJ-QGZ", "purpose": "QGIS Project QGZ", "path": qgz_path.relative_to(root).as_posix()},
+            expected.extend([
+                {"id": "MAP-001-PNG", "purpose": "Runoff map PNG", "path": map1_png.relative_to(root).as_posix()},
+                {"id": "MAP-001-PDF", "purpose": "Runoff map PDF", "path": map1_pdf.relative_to(root).as_posix()},
                 {"id": "MAP-002-PNG", "purpose": "Arabic Choropleth PNG", "path": ar_map_png.relative_to(root).as_posix()},
                 {"id": "MAP-002-PDF", "purpose": "Arabic Choropleth PDF", "path": ar_map_pdf.relative_to(root).as_posix()},
                 {"id": "CHART-001-PNG", "purpose": "Runoff trend PNG", "path": chart_png.relative_to(root).as_posix()},
                 {"id": "CHART-001-CSV", "purpose": "Chart data CSV", "path": chart_csv.relative_to(root).as_posix()},
                 {"id": "DOC-FINAL", "purpose": "Assembled DOCX Report", "path": out_docx.relative_to(root).as_posix()},
-            ]
+            ])
             manifest = geospatial_delivery.finalize_gri_delivery(
                 root,
                 run_id="E2E-FULL-01",

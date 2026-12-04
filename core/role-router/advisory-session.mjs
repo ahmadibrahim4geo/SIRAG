@@ -24,9 +24,10 @@ const routes={
  contradiction:["contradiction-detection"],science:["scientific-review"],
  methodology:["scientific-review","research-planning"],statistics:["statistical-review"],data:["local-data-inspection"],
  maps:["map-analysis"],charts:["chart-analysis"],tables:["table-analysis"],
+ diacritization:["arabic-diacritization"],translation:["academic-translation"],
  idea:["research-planning","literature-review"],discovery:["source-discovery","data-discovery","research-planning","literature-review"]
 };
-const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","structure","formatting","numbering","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","structure","formatting","numbering","diacritization","translation","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const factual=new Set(["sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const modes=new Set(["advise","review-only","propose","edit","create"]);
 const dialogueModes=new Set(["quick","guided","expert"]);

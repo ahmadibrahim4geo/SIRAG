@@ -25,8 +25,10 @@ export async function fetchCrossref(expected,contract,{fetcher=fetch}={}){
   if(!response.ok)return {status:"UNVERIFIED",http_status:response.status,reason:"Crossref lookup failed; not proof of nonexistent DOI"};
   const raw=await response.json();
   const verified=verifyReference(expected,raw.message);
+  const authorFamilies=Array.isArray(raw.message?.author)
+   ?raw.message.author.slice(0,100).flatMap(author=>typeof author?.family==="string"?[author.family]:[]):[];
   const updates=crossrefPublicationUpdates(raw.message);
   return {...verified,publication_status:reportsCrossrefRetraction(updates)?"RETRACTED_NOTICE":verified.publication_status,
-   publication_updates:updates,source_url:url,checked_at:new Date().toISOString()};
+   publication_updates:updates,author_families:authorFamilies,source_url:url,checked_at:new Date().toISOString()};
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or invalid response"}}
 }

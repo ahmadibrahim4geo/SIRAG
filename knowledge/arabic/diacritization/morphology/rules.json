@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "source_policy": "Reuses SIRAG Arabic linguistic references (AR06, AR07, AR08, AR09) without duplicating grammar tables.",
+  "ordinary_diacritics": ["\u064b", "\u064c", "\u064d", "\u064e", "\u064f", "\u0650", "\u0651", "\u0652"],
+  "preserved_structural_letters_and_marks": [
+    "\u0623", "\u0625", "\u0622", "\u0621", "\u0624", "\u0626", "\u0627", "\u0649", "\u0629", "\u0647", "\u064a", "\u0640", "\u0670", "\u0653", "\u0654", "\u0655"
+  ],
+  "morphological_templates": [
+    {"id": "MORPH-V-PASS-PRES", "pattern": "يُفْعَلُ", "example": "يُعَدّ", "selective_marks": ["\u064f", "\u064e", "\u0651"], "role": "passive_present", "source_ref": "AR07/ShadhaAlArf"},
+    {"id": "MORPH-V-ACT-PRES-U", "pattern": "يَفْعُلُ", "example": "يَعُدّ", "selective_marks": ["\u064e", "\u064f", "\u0651"], "role": "active_present_count", "source_ref": "AR07/ShadhaAlArf"},
+    {"id": "MORPH-V-ACT-PRES-I", "pattern": "يَفْعِلُ", "example": "يَعِدُ", "selective_marks": ["\u064e", "\u0650"], "role": "active_present_promise", "source_ref": "AR07/ShadhaAlArf"},
+    {"id": "MORPH-V-PASS-PAST", "pattern": "فُعِلَ", "example": "حُسِبَ", "selective_marks": ["\u064f", "\u0650", "\u064e"], "role": "passive_past_triliteral", "source_ref": "AR07"},
+    {"id": "MORPH-V-PASS-PAST-II", "pattern": "فُعِّلَ", "example": "سُجِّلَ", "selective_marks": ["\u064f", "\u0651", "\u0650", "\u064e"], "role": "passive_past_geminate", "source_ref": "AR07"},
+    {"id": "MORPH-V-ACT-PAST", "pattern": "فَعَلَ", "example": "حَسَبَ", "selective_marks": ["\u064e"], "role": "active_past_triliteral", "source_ref": "AR07"},
+    {"id": "MORPH-V-ACT-PAST-II", "pattern": "فَعَّلَ", "example": "عَيَّنَ", "selective_marks": ["\u064e", "\u0651"], "role": "active_past_geminate", "source_ref": "AR07"},
+    {"id": "MORPH-N-MAF3UL-II", "pattern": "مُفَعَّل", "example": "مُعَدَّل", "selective_marks": ["\u064f", "\u064e", "\u0651"], "role": "passive_participle_rate", "source_ref": "AR06/AlWasit"},
+    {"id": "MORPH-N-FA3IL-II", "pattern": "مُفَعِّل", "example": "مُعَدِّل", "selective_marks": ["\u064f", "\u064e", "\u0651", "\u0650"], "role": "active_participle_modifier", "source_ref": "AR06/AlWasit"},
+    {"id": "MORPH-N-PLACE-MAF3AL", "pattern": "مَفْعَل", "example": "مَصَبّ", "selective_marks": ["\u064e", "\u0651"], "role": "noun_of_place", "source_ref": "AR06/AlWasit"},
+    {"id": "MORPH-N-MASDAR-TAF3IL", "pattern": "تَفْعِيل", "example": "تَحْلِيل", "selective_marks": ["\u064e", "\u0652", "\u0650"], "role": "masdar_form_ii", "source_ref": "AR07"},
+    {"id": "MORPH-N-MASDAR-TAFA3UL", "pattern": "تَفَعُّل", "example": "تَبَخُّر", "selective_marks": ["\u064e", "\u0651", "\u064f"], "role": "masdar_form_v", "source_ref": "AR07"},
+    {"id": "MORPH-N-MASDAR-IF3AL", "pattern": "إِفْعَال", "example": "إِرْسَاب", "selective_marks": ["\u0650", "\u0652", "\u064e"], "role": "masdar_form_iv", "source_ref": "AR07"},
+    {"id": "MORPH-N-NISBA", "pattern": "فَعْلِيّ", "example": "مَكَانِيّ", "selective_marks": ["\u0651"], "role": "relative_adjective", "source_ref": "AR08"}
+  ]
+}

@@ -1,7 +1,7 @@
 # SIRAG Multi-Platform Installation & Invocation Guide (Phase 4)
 
 > **Official documentation verification date:** `2026-12-04` (`0.9.0-rc`)
-> **Verification scope:** Ten portable skill archives and six plugins with local MCP (`23` tools) are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for exact host status vs isolated runtime checks.
+> **Verification scope:** Ten portable skill archives and six plugins with local MCP (`27` tools) are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for exact host status vs isolated runtime checks.
 
 ---
 
@@ -68,7 +68,7 @@ The package executes Node locally. Configure the MCP process environment with `S
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **23 tools**. Document and reference-folder operations use the local Python runtime.
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **27 tools**. Document, TR, DIA, Benchmark, and reference-folder operations use the local Python runtime.
 
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).
@@ -93,6 +93,10 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **23 tools**
 21. `sirag_numeric_consistency` — executes deterministic SciPy/GRIM test recomputation and abstract-table checks.
 22. `sirag_multi_layer_review` — runs layered manuscript review (`L1–L5` + `WP-01..10` weak-paragraph detector).
 23. `sirag_examiner_review` — executes standalone Academic Examiner (`Role E`), `RECONCILED_R_PLUS_E` merge, and viva defense safety checks.
+24. `sirag_diacritize_arabic` — runs Arabic Diacritization (`DIA`, `D0–D5`, `ADD..CUSTOM_SCOPE`) preserving base letters, hamza, Quranic spans, and unknown-name abstentions.
+25. `sirag_translate_audit` — runs `S0–S8` translation verification (entity–value swaps, units, claim strength, negation, glossary inflections, MQM, `S1b`/`S6b` DIA hooks).
+26. `sirag_translation_memory` — lookups and exports project-isolated TMX/CSV translation memories enforcing confidential project boundaries.
+27. `sirag_benchmark_status` — inspects `B0–B5` benchmark manifests, B4 targets vs local B0/B1 executed runs, and honest `BLOCKED` Gold gate status.
 
 > Note: To extract typography rules from a university guide or sample DOCX, run `python scripts/extract_style_profile.py <path>`.
 

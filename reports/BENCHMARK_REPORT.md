@@ -1,5 +1,7 @@
 # SIRAG v4.1 Benchmark & Quality Gate Report
 
+The [implementation re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md) supersedes the Phase 10, 15, 25 and 30 metrics below. It records the current denominators, corrected matching rules and evidence limits.
+
 ## Summary of Observed Benchmark Runs
 
 All metrics reported below come directly from deterministic benchmark runs executed on the current repository state.

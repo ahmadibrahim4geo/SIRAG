@@ -10,8 +10,8 @@ metadata:
 Verified layers, MapSpec and engine. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Build layout, readable labels, appropriate scale and north arrow, legend, source, projection, export and editable project when supported
-2. test output visually and numerically.
+1. Match the map type to the variable, measurement scale, aggregation and denominator. Use verified local libraries to render standard exports. Use a desktop backend for a required native project or explicit host request.
+2. Build a readable layout with appropriate labels, scale and orientation, legend, data source and CRS. Reopen the export and match its legend and classes to actual values.
 
 ## Output contract
 Map and project/artifacts if executed. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

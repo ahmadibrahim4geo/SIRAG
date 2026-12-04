@@ -1,7 +1,7 @@
 # دليل التثبيت والاستدعاء المتكامل لمهارة SIRAG (المرحلة الرابعة)
 
 > **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-04` (`0.9.0-rc`)
-> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا (`23` أداة) من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر محليًا وما لم يُشغَّل داخل كل عميل خارجي.
+> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا (`27` أداة) من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر محليًا وما لم يُشغَّل داخل كل عميل خارجي.
 
 ---
 
@@ -65,7 +65,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 
 ## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)
 
-يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **23 أداة**. تستخدم عمليات المستندات ومجلد المراجع بيئة Python المحلية.
+يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **27 أداة**. تستخدم عمليات المستندات والترجمة والتشكيل والاختبارات ومجلد المراجع بيئة Python المحلية.
 
 1. `sirag_discover_geodata` — البحث ثنائي اللغة في سجل مصادر البيانات المكانية والبيئية والطيران المصنف (`FREE_OPEN` / `FREEMIUM_CONDITIONAL` / `PAID_RESTRICTED`).
 2. `sirag_discover_literature` — البحث الببليوجرافي المفتوح عبر Crossref وOpenAlex وDOAJ (يفشل مغلقًا ما لم يُمرَّر `approve_network: true` و`query_contains_private_data: false`).
@@ -90,6 +90,10 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 21. `sirag_numeric_consistency` — التحقق الإحصائي الحتمي (`t`, `F`, `chi2`, `p`, `GRIM`) عبر SciPy.
 22. `sirag_multi_layer_review` — المراجعة متعددة الطبقات (`L1–L5` والفقرات الضعيفة `WP-01..10`).
 23. `sirag_examiner_review` — تشغيل المناقش العلمي المستقل (`Role E`) وتكامل `RECONCILED_R_PLUS_E` ورفض الدفاع المختلق.
+24. `sirag_diacritize_arabic` — تشغيل التشكيل العربي (`DIA`: `D0–D5` و9 عمليات مستقلة) مع صون الحروف الأصلية والمحميات والامتناع عن الأعلام غير الموثقة.
+25. `sirag_translate_audit` — فحص الترجمة العلمية (`S0–S8`) وتبديل القيم والوحدات وقوة الادعاء والنفي والمسرد و`MQM` وتكامل `DIA`.
+26. `sirag_translation_memory` — البحث والتصدير من ذاكرة ترجمة معزولة لكل مشروع (`TMX`/`CSV`).
+27. `sirag_benchmark_status` — فحص سلامة `B0–B5` وبوابة `Gold` وبيان الحالات المولدة مقابل المنفذة والـ `BLOCKED`.
 
 > ملاحظة: لاستخلاص بروفايل خطوط من ملف DOCX عينة أو دليل جامعة مكتوب، نفّذ الأداة المحلية `python scripts/extract_style_profile.py <file>` مباشرة.
 

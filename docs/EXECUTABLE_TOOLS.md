@@ -4,7 +4,7 @@ Node 20+, no external npm packages. Run `node scripts/sirag.mjs summary examples
 
 ## Expanded tools
 
-`core/role-router/router.mjs` maps 29 user modes. `scripts/geoqa.mjs` checks GeoJSON coordinates and builds a synthetic point preview. `scripts/scientific.mjs` contains IDW, Moran I, slope, indices, grid overlay, trend and classification accuracy helpers. Python optional: [GIS](NATIVE_GIS.md), [DOCX](DOCUMENT_REVIEW.md), `python scripts/local_inventory.py <authorized-directory>`, `python scripts/inspect_engines.py`. All native/Python CLI tests remain unconfirmed in this execution. Sample and array checks do not replace real scientific validation.
+`core/role-router/router.mjs` maps 30 user modes (including `diacritization`). `scripts/geoqa.mjs` checks GeoJSON coordinates and builds a synthetic point preview. `scripts/scientific.mjs` contains IDW, Moran I, slope, indices, grid overlay, trend and classification accuracy helpers. Python optional: [GIS](NATIVE_GIS.md), [DOCX](DOCUMENT_REVIEW.md), `python scripts/local_inventory.py <authorized-directory>`, `python scripts/inspect_engines.py`. All native/Python CLI tests remain unconfirmed in this execution. Sample and array checks do not replace real scientific validation.
 
 ## Native extensions validated on local files
 
@@ -25,6 +25,12 @@ Adaptive depth/impact planning and bounded recovery: [ADAPTIVE_PLANNING.md](ADAP
 CLI operations: `describe`, `pearson`, `inferentialDesign`, `terrainCell`, `topsis`, `sensitivity`, `spectral`, `spatialValidation`, `validationErrors`, `equation`, `datacite`, `powerDaily`, `powerRequest`, `landsatScale`, `methodSearch`, `methodCard`, `effort`, `approvalGate`, `recovery`. Native commands in [Scientific native](SCIENTIFIC_NATIVE.md); [Method index](METHOD_INDEX.md), [Equation library](EQUATION_LIBRARY.md), [Provider adapters](PROVIDER_ADAPTERS.md). CLI wiring is not a native Node acceptance result.
 
 ## Reviewed academic rule lookup
+
+Run `node scripts/sirag.mjs knowledgeLookup examples/v41-academic-knowledge-query.json` or use the TR/DIA/Benchmark CLIs:
+- `python -m scripts.diacritization.cli --op ADD --mode D1 --text "يعد البعد المكاني مؤشرا."`
+- `python -m scripts.translation.cli --source "..." --target "..." --direction en-ar --dia-mode D1`
+- `python scripts/sirag_bench.py inventory --manifest benchmarks/manifests/b0_manifest.json`
+- MCP server (`scripts/sirag_mcp.mjs`) exposes `27` tools adding `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, and `sirag_benchmark_status`.
 
 ```sh
 node scripts/sirag.mjs knowledgeLookup examples/v41-academic-knowledge-query.json

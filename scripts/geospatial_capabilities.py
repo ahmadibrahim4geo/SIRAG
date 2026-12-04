@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Geospatial Runtime & Engine Capability Probe (SIRAG V4.1 Phase 21 / GRI-04).
-Builds on inspect_engines.probe() to cleanly separate ArcMap 10.x (Python 2.7 / arcpy.mapping),
-ArcGIS Pro (Python 3 / arcpy.mp), QGIS Desktop / PyQGIS, Python Open-Source Geo stack,
-R-spatial, GRASS, SAGA, WhiteboxTools, GDAL CLI, and PostGIS.
+Discover local GIS libraries. Initialize a desktop backend only when explicitly requested.
 """
 import argparse
-import importlib.util
 import json
 import os
 import shutil
@@ -17,6 +13,11 @@ from inspect_engines import probe as base_probe, probe_esri_runtime
 
 DEFAULT_ARCMAP_PY = Path(r"C:\Python27\ArcGIS10.8\python.exe")
 DEFAULT_PRO_PY = Path(r"C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe")
+DESKTOP_ENGINES = ("arcmap", "arcgis-pro", "qgis")
+GEO_LIBRARIES = (
+    "numpy", "scipy", "pandas", "geopandas", "shapely", "pyogrio", "pyproj",
+    "osgeo", "rasterio", "xarray", "networkx", "matplotlib", "PIL", "psycopg",
+)
 
 def find_qgis_python():
     env_q = os.environ.get("SIRAG_QGIS_PYTHON")
@@ -48,49 +49,56 @@ def probe_qgis_runtime(timeout=20):
             return {"engine": "qgis", "status": "TIMED_OUT", "executable": str(qpath)}
     return {"engine": "qgis", "status": "DISCOVERED_CLI", "executable": str(qpath)}
 
-def probe_all_geospatial_engines(*, check_esri=True, arcmap_python=None, pro_python=None, timeout=18):
-    base = base_probe()
-    mod_map = {m["module"]: m for m in base.get("modules", [])}
+def probe_all_geospatial_engines(*, check_esri=False, arcmap_python=None, pro_python=None,
+                                 timeout=18, desktop_engines=()):
+    requested = set(desktop_engines)
+    if not requested.issubset(DESKTOP_ENGINES):
+        raise ValueError("Unknown desktop engine")
+    if check_esri:
+        requested.update(("arcmap", "arcgis-pro"))
+    if arcmap_python:
+        requested.add("arcmap")
+    if pro_python:
+        requested.add("arcgis-pro")
 
-    arcmap_exec = Path(arcmap_python) if arcmap_python else (DEFAULT_ARCMAP_PY if DEFAULT_ARCMAP_PY.is_file() else None)
-    pro_exec = Path(pro_python) if pro_python else (DEFAULT_PRO_PY if DEFAULT_PRO_PY.is_file() else None)
-
-    if check_esri and arcmap_exec and arcmap_exec.is_file():
-        arcmap_res = probe_esri_runtime("arcmap", str(arcmap_exec), timeout=timeout)
-        arcmap_res["executable"] = str(arcmap_exec)
-    else:
-        arcmap_res = {"engine": "arcmap", "status": "NOT_CHECKED" if not check_esri else "INTERPRETER_UNAVAILABLE"}
-
-    if check_esri and pro_exec and pro_exec.is_file():
-        pro_res = probe_esri_runtime("arcgis-pro", str(pro_exec), timeout=min(timeout, 12))
-        pro_res["executable"] = str(pro_exec)
-    else:
-        pro_res = {"engine": "arcgis-pro", "status": "NOT_CHECKED" if not check_esri else "INTERPRETER_UNAVAILABLE"}
-
-    qgis_res = probe_qgis_runtime(timeout=min(timeout, 20))
+    base = base_probe(modules=GEO_LIBRARIES, commands=("gdalinfo", "Rscript", "grass", "whitebox_tools"))
+    mod_map = {m["module"]: m for m in base["modules"]}
+    local_modules_found = any(row["discoverable"] for name, row in mod_map.items() if name != "psycopg")
+    desktop = {}
+    for name, executable, wait in (
+        ("arcmap", arcmap_python or DEFAULT_ARCMAP_PY, timeout),
+        ("arcgis-pro", pro_python or DEFAULT_PRO_PY, min(timeout, 12)),
+    ):
+        desktop[name] = (probe_esri_runtime(name, str(executable), timeout=wait) if name in requested
+                         else {"engine": name, "status": "NOT_REQUESTED"})
+        if name in requested and desktop[name]["status"] != "INTERPRETER_UNAVAILABLE":
+            desktop[name]["executable"] = str(executable)
 
     engines = {
         "python_geo": {
-            "status": "INITIALIZED" if (mod_map.get("geopandas", {}).get("discoverable") and mod_map.get("pyproj", {}).get("discoverable")) else "UNAVAILABLE",
+            "status": "DISCOVERABLE" if local_modules_found else "UNAVAILABLE",
             "geopandas": mod_map.get("geopandas", {}).get("distribution_version"),
             "rasterio": mod_map.get("rasterio", {}).get("distribution_version"),
             "pyproj": mod_map.get("pyproj", {}).get("distribution_version"),
             "scipy": mod_map.get("scipy", {}).get("distribution_version"),
-            "matplotlib_available": importlib.util.find_spec("matplotlib") is not None,
+            "matplotlib_available": mod_map["matplotlib"]["discoverable"],
         },
-        "arcmap_10x": arcmap_res,
-        "arcgis_pro": pro_res,
-        "qgis": qgis_res,
-        "gdal_cli": {"status": "INITIALIZED" if base["commands"].get("gdalinfo") else "UNAVAILABLE"},
-        "r_spatial": {"status": "INITIALIZED" if base["commands"].get("Rscript") else "UNAVAILABLE"},
-        "grass": {"status": "INITIALIZED" if base["commands"].get("grass") else "UNAVAILABLE"},
-        "whitebox_tools": {"status": "INITIALIZED" if base["commands"].get("whitebox_tools") else "UNAVAILABLE"},
-        "postgis": {"status": "DISCOVERABLE" if importlib.util.find_spec("psycopg") else "UNAVAILABLE"},
+        "arcmap_10x": desktop["arcmap"],
+        "arcgis_pro": desktop["arcgis-pro"],
+        "qgis": probe_qgis_runtime(timeout=min(timeout, 20)) if "qgis" in requested else {"engine": "qgis", "status": "NOT_REQUESTED"},
+        "gdal_cli": {"status": "DISCOVERABLE" if base["commands"]["gdalinfo"] else "UNAVAILABLE"},
+        "r_spatial": {"status": "DISCOVERABLE" if base["commands"]["Rscript"] else "UNAVAILABLE"},
+        "grass": {"status": "DISCOVERABLE" if base["commands"]["grass"] else "UNAVAILABLE"},
+        "whitebox_tools": {"status": "DISCOVERABLE" if base["commands"]["whitebox_tools"] else "UNAVAILABLE"},
+        "postgis": {"status": "DISCOVERABLE" if mod_map["psycopg"]["discoverable"] else "UNAVAILABLE"},
     }
 
     ready_engines = [k for k, v in engines.items() if v.get("status") == "INITIALIZED"]
     return {
         "status": "CAPABILITY_PROBE_COMPLETE",
+        "execution_strategy": "REQUESTED_DESKTOP_CHECK" if requested else "LIBRARY_FIRST",
+        "requested_desktop_engines": sorted(requested),
+        "libraries": base["modules"],
         "ready_engines": ready_engines,
         "engines": engines,
         "strict_separation_note": "ArcMap 10.x (Python 2.7 + arcpy.mapping + MXD/MDB) is strictly isolated from ArcGIS Pro (Python 3 + arcpy.mp + APRX) and QGIS/Python Geo."
@@ -98,7 +106,10 @@ def probe_all_geospatial_engines(*, check_esri=True, arcmap_python=None, pro_pyt
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--no-esri", action="store_true", help="Skip live Esri COM/ArcPy checks")
+    p.add_argument("--desktop", action="append", choices=DESKTOP_ENGINES, default=[],
+                   help="Initialize only this requested desktop backend; repeat for specific backends")
+    p.add_argument("--no-esri", action="store_true", help="Suppress Esri checks when selecting desktop backends")
     p.add_argument("--timeout", type=int, default=15)
     a = p.parse_args()
-    print(json.dumps(probe_all_geospatial_engines(check_esri=not a.no_esri, timeout=a.timeout), ensure_ascii=False, indent=2))
+    requested = [engine for engine in a.desktop if not a.no_esri or engine == "qgis"]
+    print(json.dumps(probe_all_geospatial_engines(desktop_engines=requested, timeout=a.timeout), ensure_ascii=False, indent=2))

@@ -43,7 +43,6 @@ export async function discoverLiterature(query,contract,{fetcher=fetch,rows=10}=
  if(gate)return gate;
  const url=new URL("https://api.crossref.org/works");
  url.searchParams.set("query.bibliographic",query);url.searchParams.set("rows",String(rows));
- url.searchParams.set("select","DOI,title,author,published,issued,type,container-title,update-to,updated-by");
  const ledger={provider:"Crossref",query_sha256:createHash("sha256").update(query).digest("hex"),requested_rows:rows,checked_at:new Date().toISOString(),coverage:"bounded metadata search, not systematic review"};
  try{
   const response=await fetcher(url.toString(),{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});

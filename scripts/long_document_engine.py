@@ -30,6 +30,8 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
     limit = len(chapters) if max_batches_to_read is None else min(len(chapters), max(1, int(max_batches_to_read)))
     read_chapters = chapters[:limit]
     unread_chapters = chapters[limit:]
+    if any(not isinstance(chapter.get("text"), str) or not chapter["text"].strip() for chapter in read_chapters):
+        raise ValueError("Every inspected chapter must contain actual non-empty text")
 
     state_summary = {
         "profile_id": profile_id,
@@ -82,35 +84,42 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
                 state_summary["in_text_citations"].setdefault(m.group(1), []).append(cid)
 
     # Cross-chapter defect checks across ONLY inspected batches
-    def add_defect(did, kind, locator, detail):
-        state_summary["findings"].append({"defect_id": did, "kind": kind, "locator": locator, "detail": detail})
+    def add_defect(did, kind, locator, detail, *, requires_context=False):
+        state_summary["findings"].append({"defect_id": did, "kind": kind, "locator": locator, "detail": detail,
+                                          "basis": "REVIEW_REQUIRED" if requires_context else "STRUCTURAL_CHECK"})
 
     # 1. Abstract vs Chapter Sample-Size mismatches
     all_body_ns = set().union(*state_summary["chapter_sample_sizes"].values()) if state_summary["chapter_sample_sizes"] else set()
     for n_abs in sorted(state_summary["abstract_sample_sizes"]):
-        if all_body_ns and n_abs not in all_body_ns:
-            add_defect(f"LD-SAMPLE-{n_abs}", "ABSTRACT_SAMPLE_MISMATCH", "abstract", f"Abstract n={n_abs} absent from inspected body sample sizes {sorted(all_body_ns)}.")
+        if not unread_chapters and all_body_ns and n_abs not in all_body_ns:
+            add_defect(f"LD-SAMPLE-{n_abs}", "ABSTRACT_SAMPLE_MISMATCH", "abstract",
+                       f"Abstract n={n_abs} absent from inspected body sample sizes {sorted(all_body_ns)}.", requires_context=True)
 
     # 2. Cross-chapter temporal period contradictions
     unique_periods = set().union(*state_summary["chapter_periods"].values()) if state_summary["chapter_periods"] else set()
     if len(unique_periods) > 1:
-        add_defect("LD-PERIOD-DRIFT", "CROSS_CHAPTER_PERIOD_CONFLICT", ",".join(state_summary["chapter_periods"].keys()), f"Conflicting study time periods across chapters: {sorted(unique_periods)}.")
+        add_defect("LD-PERIOD-DRIFT", "CROSS_CHAPTER_PERIOD_CONFLICT", ",".join(state_summary["chapter_periods"].keys()),
+                   f"Multiple period references: {sorted(unique_periods)}. Check whether they refer to the same analysis.", requires_context=True)
 
     # 3. Cross-chapter CRS contradictions
     unique_crs = set().union(*state_summary["crs_mentions"].values()) if state_summary["crs_mentions"] else set()
     if len(unique_crs) > 1:
-        add_defect("LD-CRS-DRIFT", "CROSS_CHAPTER_CRS_CONFLICT", ",".join(state_summary["crs_mentions"].keys()), f"Conflicting EPSG CRS codes reported across chapters: {sorted(unique_crs)}.")
+        add_defect("LD-CRS-DRIFT", "CROSS_CHAPTER_CRS_CONFLICT", ",".join(state_summary["crs_mentions"].keys()),
+                   f"Multiple EPSG codes: {sorted(unique_crs)}. Check the role of each CRS in the workflow.", requires_context=True)
 
     # 4. Dropped objectives (declared in intro, never answered in results/conclusion; inapplicable to research_proposal)
-    if profile_id != "research_proposal" and any(c.get("role") in ("results", "conclusion", "discussion") for c in read_chapters):
+    if not unread_chapters and profile_id != "research_proposal" and any(c.get("role") in ("results", "conclusion", "discussion") for c in read_chapters):
         results_text = "\n".join(c.get("text", "") for c in read_chapters if c.get("role") in ("results", "conclusion", "discussion"))
+        mentioned_objectives = set(re.findall(r"(?:Objective|الهدف)\s*(\d+)\b", results_text, re.I))
         for obj in state_summary["declared_objectives"]:
-            if f"Objective {obj['obj_num']}" not in results_text and f"الهدف {obj['obj_num']}" not in results_text:
-                add_defect(f"LD-OBJ-{obj['obj_num']}", "ORPHAN_OBJECTIVE", obj["chapter"], f"Declared Objective {obj['obj_num']} ('{obj['text']}') lacks explicit tracking in inspected results/conclusion.")
+            if obj["obj_num"] not in mentioned_objectives:
+                add_defect(f"LD-OBJ-{obj['obj_num']}", "ORPHAN_OBJECTIVE", obj["chapter"],
+                           f"Declared Objective {obj['obj_num']} ('{obj['text']}') lacks explicit numbering in inspected results/conclusion.",
+                           requires_context=True)
 
     # 5. Dangling citations (only check against bibliography if references chapter was actually read!)
     refs_read = any(c.get("role") == "references" for c in read_chapters)
-    if refs_read:
+    if refs_read and not unread_chapters:
         for cite_key, locs in sorted(state_summary["in_text_citations"].items()):
             if cite_key not in state_summary["bibliography_entries"]:
                 add_defect(f"LD-MISS-BIB-{cite_key}", "MISSING_BIBLIOGRAPHY_ENTRY", locs[0], f"Citation [{cite_key}] used in {locs} missing from reference list.")
@@ -130,7 +139,8 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
         "chapters_total": state_summary["chapters_total"],
         "chapters_read": state_summary["chapters_read_count"],
         "unread_chapters": state_summary["unread_chapters"],
-        "total_pages_inspected": sum(int(c.get("pages_estimate", 1)) for c in read_chapters),
+        "total_pages_inspected": None,
+        "estimated_pages_represented": sum(int(c.get("pages_estimate", 1)) for c in read_chapters),
         "profile_applied": profile["profile_id"],
         "not_penalized_for": profile["not_penalized_for"],
         "defects_found": len(state_summary["findings"]),

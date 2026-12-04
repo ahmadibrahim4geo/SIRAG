@@ -8,7 +8,7 @@ class BundleTests(unittest.TestCase):
     def setup_repo(self,root):
         def write(n,s):
             p=root/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf-8')
-        skills=[f'skill-{i}' for i in range(60)]
+        skills=[f'skill-{i}' for i in range(61)]
         source='# Synthetic skill\n'+'\n'.join(f'- **{n}** — fixture' for n in skills)+'\n## Capability limits\nThis standalone skill supplies test guidance.\n'
         write('standalone/SKILL.md',source);write('SKILL.md',root_skill(source));write('NOTICE.md','fixture')
         names=['SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/platforms.json','plugins/full-bundle-files.json','knowledge/sample.jsonl']

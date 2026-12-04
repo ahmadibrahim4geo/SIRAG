@@ -919,10 +919,147 @@
     "replacement": "النتيجة",
     "explanation": "التاء المربوطة في كلمات محددة؛ راجع احتمال الاسم العلم أو الاقتباس",
     "confidence": "HIGH_CANDIDATE",
-    "source_ids": [
-      "SIRAG-PLAN-7",
-      "KSAA-ORTHOGRAPHY"
-    ],
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-73",
+    "category": "spelling",
+    "original": "المنطقه",
+    "replacement": "المنطقة",
+    "explanation": "التاء المربوطة في الاسم المؤنث",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-74",
+    "category": "spelling",
+    "original": "خريطه",
+    "replacement": "خريطة",
+    "explanation": "التاء المربوطة في الاسم المؤنث",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-75",
+    "category": "spelling",
+    "original": "الشاذه",
+    "replacement": "الشاذة",
+    "explanation": "التاء المربوطة في الصفة المؤنثة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-76",
+    "category": "spelling",
+    "original": "هامه",
+    "replacement": "هامة",
+    "explanation": "التاء المربوطة في الصفة المؤنثة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-77",
+    "category": "spelling",
+    "original": "ملحه",
+    "replacement": "ملحة",
+    "explanation": "التاء المربوطة في الصفة المؤنثة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "taa-78",
+    "category": "spelling",
+    "original": "الزمنيه",
+    "replacement": "الزمنية",
+    "explanation": "التاء المربوطة في الصفة المؤنثة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-42",
+    "category": "spelling",
+    "original": "الى",
+    "replacement": "إلى",
+    "explanation": "همزة القطع المكسورة في حرف الجر إلى",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-43",
+    "category": "spelling",
+    "original": "هدا",
+    "replacement": "هذا",
+    "explanation": "الذال المعجمة في اسم الإشارة هذا",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-44",
+    "category": "spelling",
+    "original": "النتايج",
+    "replacement": "النتائج",
+    "explanation": "الهمزة المتوسطة المكسورة على نبرة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-45",
+    "category": "spelling",
+    "original": "الاداء",
+    "replacement": "الأداء",
+    "explanation": "همزة القطع المفتوحة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-46",
+    "category": "spelling",
+    "original": "التاكد",
+    "replacement": "التأكد",
+    "explanation": "الهمزة المتوسطة المفتوحة بعد فتح على ألف",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-qat-47",
+    "category": "spelling",
+    "original": "بناءاً",
+    "replacement": "بناءً",
+    "explanation": "منع زيادة ألف بعد الهمزة المتطرفة المسبوقة بألف",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "hamza-wasl-istibana",
+    "category": "spelling",
+    "original": "إستبانة",
+    "replacement": "استبانة",
+    "explanation": "همزة الوصل في المصدر السداسي",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
+    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+  },
+  {
+    "id": "ya-nisba-01",
+    "category": "spelling",
+    "original": "بيئى",
+    "replacement": "بيئي",
+    "explanation": "ياء النسب المنقوطة لا الألف المقصورة",
+    "confidence": "HIGH_CANDIDATE",
+    "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
     "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
   }
 ]

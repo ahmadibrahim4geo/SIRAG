@@ -6,7 +6,7 @@
     "official_documentation": "https://agentskills.io/specification",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable Agent Skills adapter (sirag-portable-dev.zip v0.9.0-rc) + gemini-extension.json + scripts/sirag_mcp.mjs (23 tools). Archive integrity verified; external host chat NOT_RUN."
+    "notes": "Portable Agent Skills adapter (sirag-portable-dev.zip v0.9.0-rc) + gemini-extension.json + scripts/sirag_mcp.mjs (27 tools). Archive integrity verified; external host chat NOT_RUN."
   },
   {
     "id": "codex",
@@ -15,7 +15,7 @@
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-codex-plugin-dev.zip) passes isolated MCP stdio handshake & 23-tool verification; Codex CLI 0.171.0-alpha.13.2 previously installed v0.4.0-dev and ran catalog lookup. Live chat-model invocation remains NOT_RUN."
+    "notes": "v0.9.0-rc native plugin (sirag-codex-plugin-dev.zip) passes isolated MCP stdio handshake & 27-tool verification (incl. TR/DIA/Benchmark); Codex CLI 0.171.0-alpha.13.2 previously installed v0.4.0-dev and ran catalog lookup. Live chat-model invocation remains NOT_RUN."
   },
   {
     "id": "chatgpt",
@@ -33,7 +33,7 @@
     "official_documentation": "https://code.claude.com/docs/en/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-claude-code-plugin-dev.zip) passes isolated 23-tool MCP handshake & command checks; Claude Code 2.1.335 previously installed v0.4.0-dev from marketplace. Live v0.9.0-rc chat invocation remains NOT_RUN."
+    "notes": "v0.9.0-rc native plugin (sirag-claude-code-plugin-dev.zip) passes isolated 27-tool MCP handshake & command checks; Claude Code 2.1.335 previously installed v0.4.0-dev from marketplace. Live v0.9.0-rc chat invocation remains NOT_RUN."
   },
   {
     "id": "claude-ai",
@@ -51,7 +51,7 @@
     "official_documentation": "https://antigravity.google/docs/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin passes isolated 23-tool MCP & compact SKILL.md (<24KB) + canonical WORKFLOW.md validation; Antigravity CLI 1.5.22 previously passed strict validation on v0.4.0-dev; workspace .agents/skills/sirag verified IN_SYNC."
+    "notes": "v0.9.0-rc native plugin passes isolated 27-tool MCP & compact SKILL.md (<24KB) + canonical WORKFLOW.md validation; Antigravity CLI 1.5.22 previously passed strict validation on v0.4.0-dev; workspace .agents/skills/sirag verified IN_SYNC."
   },
   {
     "id": "cursor",
@@ -60,7 +60,7 @@
     "official_documentation": "https://cursor.com/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-cursor-plugin-dev.zip) passes isolated 23-tool MCP checks; Cursor CLI 2026.12.02-8b70b6c / Desktop 3.32.25 previously loaded v0.4.0-dev with offline/sign-in boundary. Live chat remains NOT_RUN."
+    "notes": "v0.9.0-rc native plugin (sirag-cursor-plugin-dev.zip) passes isolated 27-tool MCP checks; Cursor CLI 2026.12.02-8b70b6c / Desktop 3.32.25 previously loaded v0.4.0-dev with offline/sign-in boundary. Live chat remains NOT_RUN."
   },
   {
     "id": "gemini-cli",
@@ -69,7 +69,7 @@
     "official_documentation": "https://geminicli.com/docs/",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native extension (sirag-gemini-cli-plugin-dev.zip) passes isolated 23-tool MCP checks; Gemini CLI 0.72.0 previously installed v0.4.0-dev in isolated profile. Live chat invocation remains NOT_RUN."
+    "notes": "v0.9.0-rc native extension (sirag-gemini-cli-plugin-dev.zip) passes isolated 27-tool MCP checks; Gemini CLI 0.72.0 previously installed v0.4.0-dev in isolated profile. Live chat invocation remains NOT_RUN."
   },
   {
     "id": "github-copilot",
@@ -78,7 +78,7 @@
     "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-github-copilot-plugin-dev.zip) passes isolated 23-tool MCP checks; Copilot CLI 1.0.119 previously ran v0.4.0-dev catalog lookup in scripted session. VS Code UI & live v0.9.0-rc chat NOT_RUN."
+    "notes": "v0.9.0-rc native plugin (sirag-github-copilot-plugin-dev.zip) passes isolated 27-tool MCP checks; Copilot CLI 1.0.119 previously ran v0.4.0-dev catalog lookup in scripted session. VS Code UI & live v0.9.0-rc chat NOT_RUN."
   },
   {
     "id": "opencode",

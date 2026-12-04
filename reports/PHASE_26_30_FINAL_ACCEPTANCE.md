@@ -1,5 +1,7 @@
 # SIRAG v4.1 — Phases 26–30 Final Acceptance Report
 
+The [re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md) supersedes Phase 30 scores below. The 60-defect text fixture reached 95.83% L1 precision, 92% L1 recall, and 73.33% L3 precision and recall. Physical pagination and independent review remain open.
+
 ## Summary
 
 Phases 26–30 (E2E Document + GRI Pipeline, Workbench Dialogue Updates, Cross-Role Behavioral Suite >= 40, and 50-Page 60-Defect Multi-Layer Benchmark + Blind `R` vs `R+E`) have been executed and verified.

@@ -19,6 +19,10 @@ function normAr(text) {
 const CITATION_RE = /\([^)]*(?:19|20)\d{2}[^)]*\)|\[[0-9,\s–-]+\]|جدول\s*\d+|الشكل\s*\d+|خريطة\s*\d+|table\s*\d+|fig(?:ure)?\.?\s*\d+|map\s*\d+/iu;
 const NUMBER_UNIT_RE = /\b\d+(?:\.\d+)?\s?(?:°?[cm]|km²?|م²?|هكتار|نسمة|%|pp|rmse|mae|df|r\s*=|p\s*[<>=])/iu;
 
+export function weakParagraphLayer(subtype) {
+  return subtype === "WP-03" || subtype === "WP-07" ? "L2" : "L3";
+}
+
 /**
  * Inspect paragraphs and emit structured WP-01..WP-10 findings cleanly.
  */
@@ -42,7 +46,7 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
     const pushFlag = ({ subtype, category = "SCIENTIFIC_REVIEW", severity = "MAJOR", confidence = "MEDIUM", basis = "METHOD_JUDGMENT", why, missing, proposalText, requiresAuthorInput = true }) => {
       const f = {
         id: `WP-F-${idx}-${subtype}`,
-        layer: "L3",
+        layer: weakParagraphLayer(subtype),
         category,
         subtype,
         location: { locator, section: sec },
@@ -153,7 +157,6 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
         !/(?:مقارنة|تباين|تفسر|يعزى|على النقيض|بيد ان|في حين|قيد)/iu.test(norm)) {
       pushFlag({
         subtype: "WP-03",
-        layer: "L2",
         category: "STYLE_SUGGESTION",
         basis: "STYLE_PREFERENCE",
         requiresAuthorInput: false,
@@ -167,7 +170,6 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
     if (/(?:من خلال ما سبق ذكره اعلاه|في حقيقة الامر فان|مما لا شك فيه ان|في عالمنا المتسارع|delve into|game-changer|needless to say)/iu.test(norm)) {
       pushFlag({
         subtype: "WP-07",
-        layer: "L2",
         category: "STYLE_SUGGESTION",
         basis: "STYLE_PREFERENCE",
         severity: "MINOR",

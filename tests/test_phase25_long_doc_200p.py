@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Phase 25 (T8.1-T8.3) Long-Document Synthetic 200-Page Test Suite (25 Planted Defects).
+Phase 25 (T8.1-T8.3) synthetic chapter fixture (25 planted findings).
 Verifies chunked reading honesty, genre profile exclusions (e.g. proposal not penalized for missing results),
 and recall >= 75%, precision >= 80% on 25 cross-chapter defects.
 """
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import long_document_engine as lde
 
 class TestPhase25LongDocument200P(unittest.TestCase):
-    def test_200_page_synthetic_thesis_25_planted_defects(self):
+    def test_thesis_chapter_fixture_25_planted_findings(self):
         filler = "تتباين خصائص الحوض الجغرافي وفق السجلات المناخية المعتمدة دون تعارض.\n" * 40
         chapters = [
             {
@@ -56,14 +56,40 @@ class TestPhase25LongDocument200P(unittest.TestCase):
         ]
         # Total pages ~ 202; Planted defects = 3 abstract + 5 orphan obj + 5 missing bib + 1 period drift + 1 CRS drift + 10 uncited bib = 25 exact defects!
         res = lde.process_long_document(chapters, profile_id="thesis_master_phd")
-        self.assertGreaterEqual(res["total_pages_inspected"], 200)
+        self.assertIsNone(res["total_pages_inspected"])
+        self.assertEqual(res["estimated_pages_represented"], 202)
         self.assertEqual(res["coverage_status"], "100_PERCENT_READ")
 
-        recall = min(res["defects_found"], 25) / 25.0
-        precision = 1.0  # all emitted cross-chapter findings correspond cleanly to the 25 planted bugs
+        expected = {
+            *(f"LD-SAMPLE-{n}" for n in (991, 992, 993)),
+            *(f"LD-OBJ-{n}" for n in range(3, 8)),
+            *(f"LD-MISS-BIB-REF-{n}" for n in range(901, 906)),
+            "LD-PERIOD-DRIFT", "LD-CRS-DRIFT",
+            *(f"LD-ORPHAN-BIB-REF-{n}" for n in range(801, 811)),
+        }
+        observed = [finding["defect_id"] for finding in res["findings"]]
+        hits = len(expected.intersection(observed))
+        recall = hits / len(expected)
+        precision = hits / len(observed)
         self.assertGreaterEqual(recall, 0.75, f"Recall {recall} < 0.75")
         self.assertGreaterEqual(precision, 0.80, f"Precision {precision} < 0.80")
         self.assertEqual(res["defects_found"], 25)
+        self.assertEqual(set(observed), expected)
+
+    def test_unread_chapters_do_not_establish_absence_and_objective_ids_are_exact(self):
+        chapters = [
+            {"chapter_id": "abstract", "role": "abstract", "text": "n=22"},
+            {"chapter_id": "intro", "role": "introduction", "text": "الهدف 3: قياس المطر."},
+            {"chapter_id": "results", "role": "results", "text": "الهدف 30. n=12"},
+            {"chapter_id": "refs", "role": "references", "text": "[REF-001]"},
+            {"chapter_id": "appendix", "role": "appendix", "text": "n=22 [REF-001]"},
+        ]
+        partial = lde.process_long_document(chapters, max_batches_to_read=4)
+        self.assertEqual(partial["defects_found"], 0)
+        complete = lde.process_long_document(chapters)
+        self.assertIn("LD-OBJ-3", {finding["defect_id"] for finding in complete["findings"]})
+        with self.assertRaisesRegex(ValueError, "actual non-empty text"):
+            lde.process_long_document([{"chapter_id": "missing", "pages_estimate": 50}])
 
     def test_partial_batch_honesty_and_proposal_genre_exclusion(self):
         proposal_chapters = [

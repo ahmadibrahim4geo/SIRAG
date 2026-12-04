@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TranslationBrief",
+  "type": "object",
+  "required": [
+    "brief_id",
+    "source_language",
+    "target_language"
+  ],
+  "properties": {
+    "brief_id": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string" },
+    "source_language": { "type": "string", "minLength": 2 },
+    "target_language": { "type": "string", "minLength": 2 },
+    "direction": { "type": "string", "pattern": "^[a-z]{2,3}-[a-z]{2,3}$" },
+    "pair_tier": { "type": "string", "enum": ["T1", "T2", "T3"] },
+    "assurance_level": { "type": "string", "enum": ["L0", "L1", "L2", "L3"] },
+    "translation_scope": {
+      "type": "string",
+      "enum": ["full_document", "section_range", "paragraphs", "tables", "slides", "maps_gis", "abstract", "excerpts"]
+    },
+    "target_diacritization_mode": {
+      "type": "string",
+      "enum": ["D0", "D1", "D2", "D3", "D4", "D5"]
+    },
+    "source_ambiguity_analysis": { "type": "boolean" },
+    "source_register": {
+      "type": "string",
+      "enum": ["msa_academic", "colloquial", "mixed", "interview_research", "classical_quote"]
+    },
+    "memory_policy": {
+      "type": "string",
+      "enum": ["off", "read_only", "project_local_approved"]
+    },
+    "terminology_inflection_policy": {
+      "type": "string",
+      "enum": ["exact_identity_allow_inflection", "strict_surface", "first_occurrence_bilingual"]
+    },
+    "numeric_context_policy": {
+      "type": "string",
+      "enum": ["strict_contextual_entity_unit_period", "no_unauthorized_conversion"]
+    },
+    "approval_policy": {
+      "type": "string",
+      "enum": ["batch_nonsemantic_separate_semantic", "every_issue", "report_only"]
+    },
+    "mqm_profile": {
+      "type": "string",
+      "enum": ["SIRAG-MQM-derived-1-5-10", "MQM-0-1-5-25"]
+    },
+    "pivot_disallowed": { "type": "boolean" },
+    "glossary_id": { "type": ["string", "null"] },
+    "project_id": { "type": ["string", "null"] },
+    "external_services_allowed": { "type": "boolean" },
+    "privacy_policy": { "type": "string", "enum": ["local_private", "anonymized_only", "public"] },
+    "deliverable_format": { "type": "string", "enum": ["text", "json", "docx", "markdown", "tmx", "xliff", "bilingual_table"] }
+  },
+  "additionalProperties": true
+}

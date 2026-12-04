@@ -1,0 +1,173 @@
+{
+  "version": "1.0.0",
+  "status": "ILLUSTRATIVE_AND_DIAGNOSTIC_SEEDS_NOT_GOLD",
+  "seeds_count": 19,
+  "items": [
+    {
+      "base": "علم",
+      "ambiguity_class": "lexical_morphological",
+      "readings": [
+        {"vocalized": "عِلْم", "minimal_selective": "عِلْم", "pos": "noun", "meaning": "science / discipline", "context_triggers": ["الخرائط", "الجغرافيا", "المناخ", "النبات", "الحديث", "المنهج", "يوضح", "أسس"]},
+        {"vocalized": "عَلَم", "minimal_selective": "عَلَم", "pos": "noun", "meaning": "flag / proper name / marker", "context_triggers": ["فوق", "القمة", "ارتفع", "مرفوع", "بلاد", "اسم", "المحطة"]},
+        {"vocalized": "عَلِمَ", "minimal_selective": "عَلِمَ", "pos": "verb_active", "meaning": "knew", "context_triggers": ["الباحث", "الفريق", "أنه"]},
+        {"vocalized": "عُلِمَ", "minimal_selective": "عُلِمَ", "pos": "verb_passive", "meaning": "was known", "context_triggers": ["بأن", "أن"]}
+      ]
+    },
+    {
+      "base": "كتب",
+      "ambiguity_class": "syntactic_lexical",
+      "readings": [
+        {"vocalized": "كَتَبَ", "minimal_selective": "كَتَبَ", "pos": "verb_active", "meaning": "wrote", "context_triggers": ["الباحث", "المؤلف", "المهندس"]},
+        {"vocalized": "كُتِبَ", "minimal_selective": "كُتِبَ", "pos": "verb_passive", "meaning": "was written", "context_triggers": ["التقرير", "البحث", "النص", "استنادا", "على"]},
+        {"vocalized": "كُتُب", "minimal_selective": "كُتُب", "pos": "noun_plural", "meaning": "books", "context_triggers": ["إلى", "في", "من", "المراجعة", "الجغرافيا", "المرجعية"]}
+      ]
+    },
+    {
+      "base": "يعد",
+      "ambiguity_class": "passive_vs_active",
+      "readings": [
+        {"vocalized": "يُعَدّ", "minimal_selective": "يُعَدّ", "pos": "verb_passive", "meaning": "is considered / is prepared", "context_triggers": ["البعد", "النظام", "التحليل", "مؤشرا", "أداة", "خط", "عاملا", "جزءا", "أساسيا", "مهما"]},
+        {"vocalized": "يَعُدّ", "minimal_selective": "يَعُدّ", "pos": "verb_active", "meaning": "counts / prepares", "context_triggers": ["الباحث", "الفريق", "المحلل", "المحطات", "العينات"]},
+        {"vocalized": "يَعِدُ", "minimal_selective": "يَعِد", "pos": "verb_active", "meaning": "promises", "context_triggers": ["المشروع", "بتحقيق"]}
+      ]
+    },
+    {
+      "base": "عد",
+      "ambiguity_class": "passive_vs_active_imperative",
+      "readings": [
+        {"vocalized": "عُدَّ", "minimal_selective": "عُدَّ", "pos": "verb_passive", "meaning": "was considered", "context_triggers": ["المؤشر", "النموذج", "التغير", "خط"]},
+        {"vocalized": "عَدَّ", "minimal_selective": "عَدَّ", "pos": "verb_active", "meaning": "counted / considered", "context_triggers": ["الباحث", "الفريق", "العينات", "المحطات"]},
+        {"vocalized": "عُدْ", "minimal_selective": "عُدْ", "pos": "verb_imperative", "meaning": "return", "context_triggers": ["إلى"]}
+      ]
+    },
+    {
+      "base": "بعد",
+      "ambiguity_class": "lexical_semantic",
+      "readings": [
+        {"vocalized": "بَعْدَ", "minimal_selective": "بَعْد", "pos": "adverb_time", "meaning": "after", "context_triggers": ["العاصفة", "السقوط", "التحليل", "ذلك", "الفترة", "عام", "الهطول"]},
+        {"vocalized": "بُعْد", "minimal_selective": "بُعْد", "pos": "noun", "meaning": "distance / dimension", "context_triggers": ["المكاني", "الزماني", "المسافة", "الجغرافي", "البصري"]}
+      ]
+    },
+    {
+      "base": "ضمن",
+      "ambiguity_class": "preposition_vs_verb",
+      "readings": [
+        {"vocalized": "ضِمْنَ", "minimal_selective": "ضِمْن", "pos": "preposition", "meaning": "within / inside", "context_triggers": ["النطاق", "الإطار", "الحوض", "المجال", "حدود", "دراسة"]},
+        {"vocalized": "ضَمِنَ", "minimal_selective": "ضَمِنَ", "pos": "verb_active", "meaning": "guaranteed", "context_triggers": ["الباحث", "النظام", "التصحيح"]},
+        {"vocalized": "ضُمِّنَ", "minimal_selective": "ضُمِّنَ", "pos": "verb_passive", "meaning": "was embedded / included", "context_triggers": ["المتغير", "الجدول", "النموذج", "في"]}
+      ]
+    },
+    {
+      "base": "حسب",
+      "ambiguity_class": "passive_vs_active_preposition",
+      "readings": [
+        {"vocalized": "حُسِبَ", "minimal_selective": "حُسِبَ", "pos": "verb_passive", "meaning": "was calculated", "context_triggers": ["المتوسط", "المؤشر", "التباين", "الانحدار", "المعدل", "الارتفاع"]},
+        {"vocalized": "حَسَبَ", "minimal_selective": "حَسَبَ", "pos": "verb_active", "meaning": "calculated (or according to)", "context_triggers": ["الباحث", "الفريق", "المحلل", "البرنامج"]},
+        {"vocalized": "حَسْبُ", "minimal_selective": "حَسْب", "pos": "noun_sufficient", "meaning": "only / sufficient", "context_triggers": ["فحسب"]}
+      ]
+    },
+    {
+      "base": "سجل",
+      "ambiguity_class": "verb_vs_noun",
+      "readings": [
+        {"vocalized": "سُجِّلَ", "minimal_selective": "سُجِّلَ", "pos": "verb_passive", "meaning": "was recorded", "context_triggers": ["ارتفاع", "انخفاض", "هطول", "درجة", "في"]},
+        {"vocalized": "سَجَّلَ", "minimal_selective": "سَجَّلَ", "pos": "verb_active", "meaning": "recorded", "context_triggers": ["المقياس", "الباحث", "المحطة", "المستشعر"]},
+        {"vocalized": "سِجِلّ", "minimal_selective": "سِجِلّ", "pos": "noun", "meaning": "log / registry", "context_triggers": ["البيانات", "يحفظ", "فحص", "الرصد", "التعديلات"]}
+      ]
+    },
+    {
+      "base": "شكل",
+      "ambiguity_class": "noun_vs_verb",
+      "readings": [
+        {"vocalized": "شَكْل", "minimal_selective": "شَكْل", "pos": "noun", "meaning": "shape / morphology / figure", "context_triggers": ["التضاريس", "الحوض", "المقطع", "يوضح", "توزيع"]},
+        {"vocalized": "شَكَّلَ", "minimal_selective": "شَكَّلَ", "pos": "verb_active", "meaning": "formed", "context_triggers": ["الباحث", "المحلل", "طبقة", "العامل"]},
+        {"vocalized": "شُكِّلَ", "minimal_selective": "شُكِّلَ", "pos": "verb_passive", "meaning": "was formed / diacritized", "context_triggers": ["النص", "الفريق", "المضلع"]}
+      ]
+    },
+    {
+      "base": "قدر",
+      "ambiguity_class": "passive_vs_active_noun",
+      "readings": [
+        {"vocalized": "قُدِّرَ", "minimal_selective": "قُدِّرَ", "pos": "verb_passive", "meaning": "was estimated", "context_triggers": ["الانحدار", "الحجم", "العمق", "عند", "بنحو"]},
+        {"vocalized": "قَدَّرَ", "minimal_selective": "قَدَّرَ", "pos": "verb_active", "meaning": "estimated", "context_triggers": ["النموذج", "الباحث", "المحلل"]},
+        {"vocalized": "قَدْر", "minimal_selective": "قَدْر", "pos": "noun", "meaning": "amount / magnitude", "context_triggers": ["الإشعاع", "مع", "بـ", "من"]}
+      ]
+    },
+    {
+      "base": "حد",
+      "ambiguity_class": "noun_vs_verb",
+      "readings": [
+        {"vocalized": "حَدّ", "minimal_selective": "حَدّ", "pos": "noun", "meaning": "boundary / limit", "context_triggers": ["الحوض", "يمثل", "الحدود", "الفاصل", "الأقصى", "الأدنى"]},
+        {"vocalized": "حَدَّ", "minimal_selective": "حَدَّ", "pos": "verb_active", "meaning": "delimited / curbed", "context_triggers": ["السد", "من"]}
+      ]
+    },
+    {
+      "base": "مد",
+      "ambiguity_class": "noun_vs_verb",
+      "readings": [
+        {"vocalized": "مَدّ", "minimal_selective": "مَدّ", "pos": "noun", "meaning": "tide / extension", "context_triggers": ["البحر", "ظاهرة", "الساحلي", "والجزر"]},
+        {"vocalized": "مَدَّ", "minimal_selective": "مَدَّ", "pos": "verb_active", "meaning": "extended", "context_triggers": ["المساح", "الخط"]},
+        {"vocalized": "مُدَّ", "minimal_selective": "مُدَّ", "pos": "verb_passive", "meaning": "was extended", "context_triggers": ["الخط", "المسار"]}
+      ]
+    },
+    {
+      "base": "مسح",
+      "ambiguity_class": "verb_vs_noun",
+      "readings": [
+        {"vocalized": "مَسْح", "minimal_selective": "مَسْح", "pos": "noun", "meaning": "survey / scan", "context_triggers": ["أجرى", "الميدان", "الميداني", "طوبوغرافي", "جوي"]},
+        {"vocalized": "مَسَحَ", "minimal_selective": "مَسَحَ", "pos": "verb_active", "meaning": "surveyed / scanned", "context_triggers": ["الفريق", "المهندس", "المستشعر"]},
+        {"vocalized": "مُسِحَ", "minimal_selective": "مُسِحَ", "pos": "verb_passive", "meaning": "was surveyed", "context_triggers": ["الإقليم", "الحوض", "بالليدار"]}
+      ]
+    },
+    {
+      "base": "ورد",
+      "ambiguity_class": "verb_vs_noun",
+      "readings": [
+        {"vocalized": "وَرَدَ", "minimal_selective": "وَرَدَ", "pos": "verb_active", "meaning": "appeared / was mentioned", "context_triggers": ["ذكر", "في", "النص", "المعادلة", "الجدول", "التقرير"]},
+        {"vocalized": "وَرْد", "minimal_selective": "وَرْد", "pos": "noun", "meaning": "rose", "context_triggers": ["نبات"]}
+      ]
+    },
+    {
+      "base": "معدل",
+      "ambiguity_class": "participle_rate_vs_modifier",
+      "readings": [
+        {"vocalized": "مُعَدَّل", "minimal_selective": "مُعَدَّل", "pos": "noun_passive_participle", "meaning": "rate / average / adjusted", "context_triggers": ["التصحر", "الهطول", "التبخر", "النمو", "التعرية", "ارتفع", "تغير"]},
+        {"vocalized": "مُعَدِّل", "minimal_selective": "مُعَدِّل", "pos": "noun_active_participle", "meaning": "modifier / regulator", "context_triggers": ["جهاز", "أداة", "إشارة"]}
+      ]
+    },
+    {
+      "base": "مصب",
+      "ambiguity_class": "noun_of_place",
+      "readings": [
+        {"vocalized": "مَصَبّ", "minimal_selective": "مَصَبّ", "pos": "noun_place", "meaning": "river mouth / estuary", "context_triggers": ["النهر", "الدلتا", "الساحل", "عند"]}
+      ]
+    },
+    {
+      "base": "جزر",
+      "ambiguity_class": "plural_islands_vs_low_tide",
+      "readings": [
+        {"vocalized": "جُزُر", "minimal_selective": "جُزُر", "pos": "noun_plural", "meaning": "islands", "context_triggers": ["الدلتا", "البحر", "النهرية", "تتأثر"]},
+        {"vocalized": "جَزْر", "minimal_selective": "جَزْر", "pos": "noun_singular", "meaning": "ebb / low tide", "context_triggers": ["المد", "والجزر", "اليومي", "ظاهرة"]},
+        {"vocalized": "جَزَر", "minimal_selective": "جَزَر", "pos": "noun", "meaning": "carrot", "context_triggers": ["محصول", "زراعة"]}
+      ]
+    },
+    {
+      "base": "رصد",
+      "ambiguity_class": "verb_vs_noun",
+      "readings": [
+        {"vocalized": "رُصِدَ", "minimal_selective": "رُصِدَ", "pos": "verb_passive", "meaning": "was observed / monitored", "context_triggers": ["تغير", "انخفاض", "ارتفاع", "تحول", "في"]},
+        {"vocalized": "رَصَدَ", "minimal_selective": "رَصَدَ", "pos": "verb_active", "meaning": "observed / monitored", "context_triggers": ["الباحث", "الفريق", "القمر", "المستشعر"]},
+        {"vocalized": "رَصْد", "minimal_selective": "رَصْد", "pos": "noun", "meaning": "observation / monitoring", "context_triggers": ["محطة", "عملية", "نظام", "بيانات"]}
+      ]
+    },
+    {
+      "base": "عين",
+      "ambiguity_class": "verb_vs_spring_eye",
+      "readings": [
+        {"vocalized": "عَيَّنَ", "minimal_selective": "عَيَّنَ", "pos": "verb_active", "meaning": "specified / located / appointed", "context_triggers": ["المهندس", "الباحث", "موقع", "إحداثيات"]},
+        {"vocalized": "عُيِّنَ", "minimal_selective": "عُيِّنَ", "pos": "verb_passive", "meaning": "was located / appointed", "context_triggers": ["الموقع", "المركز"]},
+        {"vocalized": "عَيْن", "minimal_selective": "عَيْن", "pos": "noun", "meaning": "water spring / eye", "context_triggers": ["المياه", "الجوفية", "ماء", "طبيعية"]}
+      ]
+    }
+  ]
+}

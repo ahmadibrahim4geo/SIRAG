@@ -1,0 +1,413 @@
+{
+  "report_version": "1.0",
+  "generated_at": "2026-12-04T16:09:44Z",
+  "commit_hash": "c5d7fd4",
+  "os_platform": "Windows 11 (AMD64)",
+  "python_version": "3.14.7",
+  "skill_version": "0.9.0-rc",
+  "dataset_version": "v1.0",
+  "dataset_hash": "cdf865895fe0328215877bfbaa55f9690bf6c704f8f6e58f2c15d7f475e1bda2",
+  "seed": 20261204,
+  "split_policy_ref": "benchmarks/split_policy.md",
+  "run": {
+    "suite": "smoke",
+    "task": "both",
+    "status": "PASS",
+    "offline": true,
+    "engine_modes": [
+      "sirag_dia_engine_v1",
+      "sirag_tr_engine_v1"
+    ],
+    "unique_case_count": 79,
+    "executed_count": 79,
+    "passed_count": 79,
+    "failed_count": 0,
+    "skipped_count": 0,
+    "not_run_count": 0,
+    "blocked_count": 0,
+    "test_executions": 79,
+    "elapsed_seconds": 0.3801,
+    "p50_ms": 1.7774,
+    "p95_ms": 3.1896,
+    "peak_memory_mb": 10.952,
+    "by_domain": {
+      "gis": {
+        "executed": 19,
+        "passed": 19,
+        "failed": 0
+      },
+      "academic": {
+        "executed": 19,
+        "passed": 19,
+        "failed": 0
+      },
+      "statistics": {
+        "executed": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "hydrology": {
+        "executed": 9,
+        "passed": 9,
+        "failed": 0
+      },
+      "climate": {
+        "executed": 11,
+        "passed": 11,
+        "failed": 0
+      },
+      "geomorphology": {
+        "executed": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "remote_sensing": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "special_text": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "names": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "security": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "epidemiology": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "geography": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    },
+    "by_family": {
+      "seed-yad": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-ilm": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-kutub": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-ad": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-bad": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-dimn": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-hasab": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-sajal": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-shakl": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-qadr": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-had": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-mad": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-mash": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-warad": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-muaddal": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-masabb": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-juzur": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "seed-rasad": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "seed-ayn": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-mode-d0": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-mode-d2": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-mode-d3": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-mode-d4": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-mode-d5": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-complete": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-review": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-correct": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-remove-all": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-remove-shadda": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-remove-tanwin": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-compare": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-explain": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-pron": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-op-scope": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-prot-gis": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-prot-quran": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-abstain-name": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-d1-clean": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-adversarial": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-val-change": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "fam-val-swap": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "fam-unit": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-negation": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "fam-claim": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "fam-hedge": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-omit": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-add": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-glossary": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "fam-name": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-stat": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-fluency": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-bidi": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-prot": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-ar-en": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-fr": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-fr-err": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-es": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-de": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-ru": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t2-zh": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-t3-tr": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "fam-sec-inject": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    "critical_failures": [],
+    "gold_status": "BLOCKED (synthetic/diagnostic execution only; Gold requires human adjudication)"
+  },
+  "external_resources": [
+    "none_required_offline"
+  ]
+}

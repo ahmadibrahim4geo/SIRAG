@@ -3,7 +3,9 @@
   "status": "FROZEN_HELD_OUT",
   "policy": "STRICT ISOLATION: Never use holdout-corpus.jsonl items to select, tune, or refine deterministic rules or regexes.",
   "file": "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl",
-  "sha256": "1117b239225adb4d29b04812363d72105858762daaaa248d80797c1a400727b2",
+  "sha256": "a6a00056a23c23d6382877c51b63a9bf23e6922d40fd650d19c704f24eac6b7a",
+  "hash_basis": "UTF-8 with CRLF line endings normalized to LF",
+  "historical_crlf_sha256": "1117b239225adb4d29b04812363d72105858762daaaa248d80797c1a400727b2",
   "total_items": 300,
   "unique_text_count": 300,
   "label_distribution": {

@@ -36,3 +36,6 @@ Read [academic writing and evidence](../../docs/ACADEMIC_WRITING_EVIDENCE.md). B
 
 ## Arabic academic style acquisition
 Inspect relevant accessible Arabic theses and articles; learn paragraph functions, argument transitions, precise terminology, evidence integration and interpretation of tables/maps. Use reviewed style profiles and accepted correction rules without copying passages; keep factual verification separate. Respect researcher preference and institutional conventions. Enforce formal Standard Arabic and anti-fluff discipline per [academic formats and scientific rigor](../../knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md).
+
+## Selective Arabic Diacritization Support
+When vocalizing geographic manuscripts or specialized scientific terms is requested, apply `D1` (Smart Selective) via `arabic-diacritization` (`scripts/diacritization/operations.py`) using `knowledge/arabic/diacritization/scientific_terms/terms_500.json` and `geographical_names/gazetteer.json` while keeping base letters, coordinates, DOIs, and unverified place names untouched.

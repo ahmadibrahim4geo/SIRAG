@@ -7,28 +7,31 @@ Scientific Chart Generator, GeoResearchPlan DAG validation, Organized GRI-10 Del
 Log-Derived Execution Guide, and Clean Rerun determinism.
 """
 import hashlib
+import importlib.util
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import geopandas as gpd
-from shapely.geometry import box
-
 import geo_research_plan
 import geospatial_capabilities
 import geospatial_delivery
-from adapters.geospatial import arcmap_adapter, arcgis_pro_adapter, qgis_adapter, python_geo_adapter
-import chart_generator
+from adapters.geospatial import arcmap_adapter, arcgis_pro_adapter, qgis_adapter
+
+HAS_NATIVE_GEO_DEPS = all(importlib.util.find_spec(x) for x in ("geopandas", "shapely", "matplotlib"))
 
 
 def _build_synthetic_projected_districts(shp_path: Path):
     """Create a synthetic UTM Zone 36N polygon shapefile with non-overlapping census rates."""
+    import geopandas as gpd
+    from shapely.geometry import box
+
     polys = [box(300000 + i * 2000, 3000000, 300000 + (i + 1) * 2000, 3002000) for i in range(4)]
     gdf = gpd.GeoDataFrame(
         {
@@ -43,7 +46,50 @@ def _build_synthetic_projected_districts(shp_path: Path):
     return shp_path
 
 
-class TestPhases20To22GRI(unittest.TestCase):
+class TestPhases20To22OfflinePlan(unittest.TestCase):
+    def test_library_first_probe_does_not_launch_desktop_and_respects_explicit_backend(self):
+        qgis_evidence = {"engine": "qgis", "status": "INITIALIZED", "version": "fixture"}
+        with patch.object(geospatial_capabilities, "probe_esri_runtime") as esri, \
+             patch.object(geospatial_capabilities, "probe_qgis_runtime", return_value=qgis_evidence) as qgis:
+            standard = geospatial_capabilities.probe_all_geospatial_engines()
+            self.assertEqual(standard["execution_strategy"], "LIBRARY_FIRST")
+            for desktop in ("arcmap_10x", "arcgis_pro", "qgis"):
+                self.assertEqual(standard["engines"][desktop]["status"], "NOT_REQUESTED")
+            self.assertNotIn("python_geo", standard["ready_engines"])
+            esri.assert_not_called()
+            qgis.assert_not_called()
+            chosen = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("qgis",))
+            self.assertEqual(chosen["ready_engines"], ["qgis"])
+            qgis.assert_called_once()
+            esri.assert_not_called()
+
+    def test_delivery_discloses_unverified_gates_and_preserves_existing_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = geospatial_delivery.create_gri_delivery_tree(Path(tmp) / "run")
+            relative_path = "04_Spatial_Analysis/Results/observed.txt"
+            artifact = root / relative_path
+            artifact.write_bytes(b"Observed readback")
+            step = {
+                "step_id": "STEP-001", "engine": "fixture", "engine_version": "1.0",
+                "command_or_api": "fixture", "status": "PASS",
+                "outputs": [{"path": relative_path, "sha256": hashlib.sha256(b"Original output").hexdigest()}],
+            }
+            args = (root, "RUN-01", "Fixture", "Record results", "Sample area", "2026", [], [step],
+                    "fixture", [], [{"id": "RESULT-001", "purpose": "Output", "path": relative_path}])
+            manifest = geospatial_delivery.finalize_gri_delivery(*args)
+            self.assertEqual(manifest["geo_gates"]["GEO-G1"], "NOT_RUN")
+            self.assertEqual(manifest["geo_gates"]["GEO-G3"], "FAIL")
+            self.assertEqual(manifest["geo_gates"]["GEO-G6"], "FAIL")
+            self.assertEqual(manifest["delivery_checks"]["artifact_structure"], "PASS")
+            self.assertEqual(manifest["delivery_checks"]["step_output_hashes"], "FAIL")
+            self.assertEqual(manifest["delivery_checks"]["step_log_discrepancies"][0]["path"], relative_path)
+            self.assertIn("11_Quality_Control/step_logs/STEP-001.json",
+                          {item["path"] for item in manifest["deliverables"]})
+            snapshot = (root / "manifest.json").read_bytes()
+            with self.assertRaises(FileExistsError):
+                geospatial_delivery.finalize_gri_delivery(*args)
+            self.assertEqual((root / "manifest.json").read_bytes(), snapshot)
+
     def test_01_dag_validator_enforces_topology_and_metric_crs(self):
         good_plan = {
             "plan_id": "GRP-01",
@@ -57,44 +103,62 @@ class TestPhases20To22GRI(unittest.TestCase):
             "status": "PLANNED",
         }
         v_ok = geo_research_plan.validate_geo_research_plan(good_plan)
-        self.assertEqual(v_ok["status"], "VALIDATED_READY")
+        has_crs_verifier = importlib.util.find_spec("pyproj") is not None
+        self.assertEqual(v_ok["status"], "VALIDATED_READY" if has_crs_verifier else "BLOCKED")
+        if not has_crs_verifier:
+            self.assertTrue(all(i["crs_status"] == "CRS_VERIFIER_UNAVAILABLE" for i in v_ok["issues"]))
         self.assertEqual(v_ok["execution_order"], ["STEP-001", "STEP-002"])
 
-        bad_crs = json.loads(json.dumps(good_plan))
-        bad_crs["aoi"]["crs"] = "EPSG:4326"
-        bad_crs["steps"][0]["parameters"]["crs"] = "EPSG:4326"
-        v_bad = geo_research_plan.validate_geo_research_plan(bad_crs)
-        self.assertEqual(v_bad["status"], "BLOCKED")
+        for code in ("EPSG:4326", "EPSG:4269", "EPSG:2263", "EPSG:999999"):
+            with self.subTest(crs=code):
+                bad_crs = json.loads(json.dumps(good_plan))
+                bad_crs["steps"][0]["parameters"]["crs"] = code
+                self.assertEqual(geo_research_plan.validate_geo_research_plan(bad_crs)["status"], "BLOCKED")
+        no_qa = json.loads(json.dumps(good_plan))
+        no_qa["steps"][0]["qa_checks"] = []
+        self.assertEqual(geo_research_plan.validate_geo_research_plan(no_qa)["status"], "BLOCKED")
 
         cycle_plan = json.loads(json.dumps(good_plan))
         cycle_plan["steps"][0]["depends_on"] = ["STEP-002"]
         with self.assertRaisesRegex(ValueError, "cycle"):
             geo_research_plan.validate_geo_research_plan(cycle_plan)
 
+
+@unittest.skipUnless(HAS_NATIVE_GEO_DEPS, "Optional geopandas/shapely/matplotlib dependencies unavailable in offline mode")
+class TestPhases20To22GRI(unittest.TestCase):
     def test_02_capability_probe_and_isolated_pro_honesty(self):
-        caps = geospatial_capabilities.probe_all_geospatial_engines(check_esri=True, timeout=12)
+        caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("arcmap", "arcgis-pro", "qgis"), timeout=12)
         self.assertEqual(caps["status"], "CAPABILITY_PROBE_COMPLETE")
-        self.assertIn("python_geo", caps["ready_engines"])
-        self.assertIn("qgis", caps["ready_engines"])
-        self.assertIn("arcmap_10x", caps["ready_engines"])
-        # Pro must either pass OR honestly mark TIMED_OUT/INITIALIZATION_FAILED (never fake PASS)
+        self.assertEqual(caps["engines"]["python_geo"]["status"], "DISCOVERABLE")
+        # Desktop engines must match actual host capability cleanly without spoofing
+        for eng_key in ("qgis", "arcmap_10x"):
+            st = caps["engines"][eng_key]["status"]
+            if st == "INITIALIZED":
+                self.assertIn(eng_key, caps["ready_engines"])
+            else:
+                self.assertNotIn(eng_key, caps["ready_engines"])
+        # Pro must either pass OR honestly mark BLOCKED / NOT_RUN (never fake PASS)
         pro_res = arcgis_pro_adapter.probe_pro_isolation(timeout=8)
         self.assertIn(pro_res["status"], ("PASS", "BLOCKED", "NOT_RUN"))
         if caps["engines"]["arcgis_pro"]["status"] != "INITIALIZED":
             self.assertNotEqual(pro_res["status"], "PASS")
 
     def test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun(self):
+        from adapters.geospatial import python_geo_adapter
+        import chart_generator
+
+        caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("qgis",), timeout=12)
         with tempfile.TemporaryDirectory(prefix="sirag-gri-e2e-") as td:
             root = Path(td) / "SIRAG_Delta_Run01"
             geospatial_delivery.create_gri_delivery_tree(root)
 
-            raw_shp = _build_synthetic_projected_districts(root / "01_Sources_and_Raw_Data" / "districts.shp")
+            raw_shp = _build_synthetic_projected_districts(root / "01_Original_Data" / "districts.shp")
             step_logs = []
             expected_deliverables = []
 
-            # 1. Live ArcGIS Desktop / ArcMap 10.x Buffer (strictly Python 2.7 + arcpy.mapping!)
+            # 1. ArcGIS Desktop / ArcMap 10.x (Python 2.7 + arcpy.mapping): live if present, else NOT_RUN
+            arc_buf = root / "03_Processed_Data" / "Vector" / "arcmap_buf.shp"
             if arcmap_adapter.DEFAULT_ARCMAP_PYTHON.is_file():
-                arc_buf = root / "03_Processed_Data" / "Vector" / "arcmap_buf.shp"
                 arc_res = arcmap_adapter.execute_arcmap_step(
                     "STEP-001",
                     {"action": "buffer", "input_path": str(raw_shp), "output_path": str(arc_buf), "distance_str": "100 Meters"},
@@ -106,8 +170,15 @@ class TestPhases20To22GRI(unittest.TestCase):
                     p = arc_buf.with_suffix(ext)
                     if p.is_file():
                         expected_deliverables.append({"id": f"DATA-ARC-{ext[1:]}", "purpose": "ArcMap buffer output", "path": p.relative_to(root).as_posix()})
+            else:
+                arc_res = arcmap_adapter.execute_arcmap_step(
+                    "STEP-001",
+                    {"action": "buffer", "input_path": str(raw_shp), "output_path": str(arc_buf), "distance_str": "100 Meters"},
+                )
+                self.assertEqual(arc_res["status"], "NOT_RUN")
+                step_logs.append(arc_res)
 
-            # 2. Live QGIS 4.2.3 Headless Project (.qgz + .qml + 300-DPI PrintLayout PNG)
+            # 2. QGIS Desktop Headless Project (.qgz + .qml + 300-DPI PrintLayout PNG/PDF) if initialized, else honest NOT_RUN
             qgz_p = root / "05_GIS_Projects" / "QGIS" / "MAP-001_density.qgz"
             qml_p = root / "05_GIS_Projects" / "QGIS" / "MAP-001_density.qml"
             qgis_png = root / "07_Final_Maps" / "PNG" / "MAP-001_qgis_density.png"
@@ -120,7 +191,7 @@ class TestPhases20To22GRI(unittest.TestCase):
                     "field": "DENSITY",
                     "breaks": [0, 150, 300, 400, 500],
                     "colors": ["#ffffd9", "#41b6c4", "#225ea8", "#081d58"],
-                    "title": "Districts Density (QGIS 4.2.3)",
+                    "title": "Districts Density (QGIS)",
                     "source": "SIRAG Synthetic Fixture | Units: persons/km2",
                     "units": "persons/km2",
                     "qgz_out": str(qgz_p),
@@ -130,15 +201,19 @@ class TestPhases20To22GRI(unittest.TestCase):
                     "dpi": 300,
                 },
             )
-            self.assertEqual(q_res["status"], "PASS", f"QGIS failed: {q_res}")
-            self.assertTrue(qgz_p.is_file() and qgis_png.is_file() and qgis_pdf.is_file())
+            qgis_ready = caps["engines"]["qgis"]["status"] == "INITIALIZED"
+            if qgis_ready:
+                self.assertEqual(q_res["status"], "PASS", f"QGIS failed: {q_res}")
+                self.assertTrue(qgz_p.is_file() and qgis_png.is_file() and qgis_pdf.is_file())
+                expected_deliverables.extend([
+                    {"id": "PROJ-QGZ", "purpose": "Editable QGIS project", "path": qgz_p.relative_to(root).as_posix()},
+                    {"id": "STYLE-QML", "purpose": "QGIS vector layer style", "path": qml_p.relative_to(root).as_posix()},
+                    {"id": "MAP-QGIS-PNG", "purpose": "QGIS PrintLayout 300-DPI PNG", "path": qgis_png.relative_to(root).as_posix()},
+                    {"id": "MAP-QGIS-PDF", "purpose": "QGIS PrintLayout PDF", "path": qgis_pdf.relative_to(root).as_posix()},
+                ])
+            else:
+                self.assertEqual(q_res["status"], "NOT_RUN")
             step_logs.append(q_res)
-            expected_deliverables.extend([
-                {"id": "PROJ-QGZ", "purpose": "Editable QGIS project", "path": qgz_p.relative_to(root).as_posix()},
-                {"id": "STYLE-QML", "purpose": "QGIS vector layer style", "path": qml_p.relative_to(root).as_posix()},
-                {"id": "MAP-QGIS-PNG", "purpose": "QGIS PrintLayout 300-DPI PNG", "path": qgis_png.relative_to(root).as_posix()},
-                {"id": "MAP-QGIS-PDF", "purpose": "QGIS PrintLayout PDF", "path": qgis_pdf.relative_to(root).as_posix()},
-            ])
 
             # 3. Python Geo Arabic Choropleth (PNG + PDF with RTL Arabic shaping)
             py_png_1 = root / "07_Final_Maps" / "PNG" / "MAP-002_ar_density.png"
@@ -196,18 +271,32 @@ class TestPhases20To22GRI(unittest.TestCase):
                 period="2024",
                 engines_used=[{"engine": s["engine"], "status": s["status"], "version": s["engine_version"]} for s in step_logs],
                 step_records=step_logs,
-                rerun_cmd="python -B scripts/run_pipeline.py --config 10_Processing_Scripts/config.json",
+                rerun_cmd="python -B scripts/run_pipeline.py --config 10_Processing_Scripts/config/run.json",
                 limitations=["ArcGIS Pro runtime TIMED_OUT/BLOCKED on test host; skipped with honest notice."],
                 expected_deliverables=expected_deliverables,
             )
+            self.assertTrue((root / "README_AR.md").is_file())
+            self.assertTrue((root / "manifest.json").is_file())
+            self.assertTrue((root / "11_Quality_Control" / "qa_report.md").is_file())
+            self.assertTrue((root / "11_Quality_Control" / "reproducibility_report.md").is_file())
             self.assertEqual(manifest["orphan_outputs"], [], f"Orphan outputs found: {manifest['orphan_outputs']}")
             self.assertEqual(manifest["broken_links"], [], f"Broken links found: {manifest['broken_links']}")
-            self.assertTrue(all(manifest["geo_gates"].values()), f"Some GEO gates failed: {manifest['geo_gates']}")
+            self.assertEqual(set(manifest["geo_gates"]), {f"GEO-G{i}" for i in range(8)})
+            self.assertEqual(manifest["geo_gates"]["GEO-G3"], "PARTIAL")
+            self.assertEqual(manifest["geo_gates"]["GEO-G5"], "NOT_RUN")
+            self.assertEqual(manifest["geo_gates"]["GEO-G6"], "PARTIAL")
+            self.assertEqual(manifest["delivery_checks"]["step_output_hashes"], "PASS")
+            self.assertEqual(manifest["delivery_checks"]["artifact_structure"], "PASS")
+            self.assertEqual(manifest["delivery_checks"]["clean_rerun"], "NOT_RUN")
 
-            # Verify log-derived EXECUTION_GUIDE.ar.md contains real step IDs & versions
+            # Verify log-derived EXECUTION_GUIDE.ar.md contains real step IDs
             guide_text = (root / "14_Execution_Guide" / "EXECUTION_GUIDE.ar.md").read_text(encoding="utf-8")
             self.assertIn("STEP-002", guide_text)
-            self.assertIn("4.2.3", guide_text)
+            self.assertIn("STEP-003", guide_text)
+            if qgis_ready:
+                self.assertIn("STEP-002` | `qgis` | `PASS`", guide_text)
+            else:
+                self.assertIn("NOT_RUN", guide_text)
 
             # 5. Clean-environment deterministic rerun check on Chart CSV & Choropleth
             rerun_csv = Path(td) / "clean_rerun_source.csv"

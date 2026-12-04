@@ -21,6 +21,23 @@ const SHARED_RHETORIC_RULES=JSON.parse(
 const ARABIC_PHRASE_FRAMES=JSON.parse(
  readFileSync(new URL("../knowledge/disciplinary-guides/arabic-academic-phrase-frames.json",import.meta.url),"utf8")
 );
+let referenceGuidance;
+function getReviewedReferenceGuidance() {
+ if (referenceGuidance) return referenceGuidance;
+ const sourceRecords = JSON.parse(readFileSync(
+  new URL("../knowledge/arabic-academic/sources/source-registry.json",import.meta.url),"utf8"
+ )).sources;
+ const registeredSources = new Set(sourceRecords.map(record=>record.source_id));
+ const ledger = readFileSync(new URL("../knowledge/arabic-academic/sources/extraction-ledger.jsonl",import.meta.url),"utf8");
+ referenceGuidance = ledger.split(/\r?\n/u).filter(line=>line.trim()).map(line=>JSON.parse(line)).filter(card=>
+  card.review_state === "REVIEWED_GUIDANCE" && card.access_state === "SECTION_REVIEWED" &&
+  card.allowed_use === "REFERENCE_AND_ORIGINAL_NOTES_ONLY" && card.auto_apply === false &&
+  registeredSources.has(card.source_id) && validUrl(card.source_url) &&
+  nonempty(card.source_locator) && nonempty(card.rights_state) &&
+  nonempty(card.evidence_note) && nonempty(card.own_example) && nonempty(card.counterexample)
+ );
+ return referenceGuidance;
+}
 const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
  code:r.code,
  category:r.category||"style",
@@ -66,17 +83,38 @@ export function lookupAcademicKnowledge(query) {
   condition:frame.condition,
   source_locator:{source_id:frame.source_id,...ARABIC_PHRASE_FRAMES.sources[frame.source_id]}
  })) : [];
+ const guidance = getReviewedReferenceGuidance().filter(card=>
+  allowedSources.has(card.source_id) && card.language === language &&
+  card.rhetorical_function === query.rhetorical_function &&
+  (!card.sections || card.sections.includes(query.section)) &&
+  (!card.research_design || card.research_design === query.research_design)
+ ).map(card=>({
+  extraction_id:card.extraction_id,
+  rule_id:card.rule_id,
+  topic:card.topic,
+  recommendation:card.evidence_note,
+  example:card.own_example,
+  counterexample:card.counterexample,
+  source_locator:{source_id:card.source_id,url:card.source_url,locator:card.source_locator,
+   access_level:card.access_state,source_language:card.source_language,
+   rights_state:card.rights_state,rights_url:card.rights_url},
+  relation:card.relation,
+  allowed_use:card.allowed_use,
+  review_state:card.review_state,
+  auto_apply:false
+ }));
+ const hasCandidates = rules.length || phraseFrames.length || guidance.length;
  const coverage_gaps = [];
- if (!rules.length && !phraseFrames.length) {
-  coverage_gaps.push("No reviewed rule or phrase frame matched the context and authorized sources.");
+ if (!hasCandidates) {
+  coverage_gaps.push("No reviewed rule, phrase frame or reference guidance matched the context and authorized sources.");
  }
  if (query.institutional_profile_id || query.researcher_profile_ref) {
   coverage_gaps.push("Institution and researcher profiles are outside this local rule lookup.");
  }
  return structuredClone({
   query_id:query.query_id,
-  status:rules.length||phraseFrames.length?"CONTEXTUAL_CANDIDATES":"NO_MATCH",
-  rules, phrase_frames:phraseFrames, coverage_gaps, auto_apply:false
+  status:hasCandidates?"CONTEXTUAL_CANDIDATES":"NO_MATCH",
+  rules, phrase_frames:phraseFrames, reference_guidance:guidance, coverage_gaps, auto_apply:false
  });
 }
 

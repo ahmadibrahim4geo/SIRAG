@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BenchmarkManifest",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "benchmark_stage",
+    "dataset_version",
+    "dataset_hash",
+    "split_policy_ref",
+    "seed",
+    "sources",
+    "unique_source_count",
+    "unique_case_count",
+    "generated_count",
+    "reviewed_count",
+    "executed_count",
+    "passed_count",
+    "failed_count",
+    "skipped_count",
+    "not_run_count",
+    "blocked_count",
+    "test_executions",
+    "source_families",
+    "coverage_by_type"
+  ],
+  "properties": {
+    "manifest_version": { "type": "string", "minLength": 1 },
+    "benchmark_stage": { "type": "string", "enum": ["B0", "B1", "B2", "B3", "B4", "B5"] },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "dataset_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit_hash": { "type": ["string", "null"] },
+    "skill_version": { "type": "string" },
+    "engine_version": { "type": "string" },
+    "split_policy_ref": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id", "title", "url", "retrieval_date", "version",
+          "license_code", "license_data", "license_weights",
+          "permitted_use", "redistribution_allowed", "attribution",
+          "document_hash", "domain", "language", "quality_notes",
+          "split", "reviewer", "review_date"
+        ]
+      }
+    },
+    "unique_source_count": { "type": "integer", "minimum": 0 },
+    "unique_case_count": { "type": "integer", "minimum": 0 },
+    "generated_count": { "type": "integer", "minimum": 0 },
+    "reviewed_count": { "type": "integer", "minimum": 0 },
+    "executed_count": { "type": "integer", "minimum": 0 },
+    "passed_count": { "type": "integer", "minimum": 0 },
+    "failed_count": { "type": "integer", "minimum": 0 },
+    "skipped_count": { "type": "integer", "minimum": 0 },
+    "not_run_count": { "type": "integer", "minimum": 0 },
+    "blocked_count": { "type": "integer", "minimum": 0 },
+    "test_executions": { "type": "integer", "minimum": 0 },
+    "source_families": { "type": "integer", "minimum": 0 },
+    "coverage_by_type": { "type": "object" },
+    "tier_breakdown": { "type": "object" },
+    "gold_status": { "type": "string" },
+    "limitations": { "type": "string" }
+  },
+  "additionalProperties": true
+}

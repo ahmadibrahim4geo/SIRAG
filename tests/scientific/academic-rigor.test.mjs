@@ -92,6 +92,89 @@ test("Arabic phrase frames match purpose, section, evidence state and authorized
  }
 });
 
+test("reference-guidance-source-scope",()=>{
+ const rows=readFileSync(new URL("../../knowledge/arabic-academic/sources/extraction-ledger.jsonl",import.meta.url),"utf8")
+  .trim().split(/\r?\n/u).map(line=>JSON.parse(line));
+ const registry=JSON.parse(readFileSync(new URL("../../knowledge/arabic-academic/sources/source-registry.json",import.meta.url),"utf8"));
+ const registeredIds=new Set(registry.sources.map(source=>source.source_id));
+ const reviewed=rows.filter(row=>row.review_state==="REVIEWED_GUIDANCE");
+ const ruleIds=new Set();
+ assert.ok(reviewed.length>=26);
+ for(const row of reviewed){
+  assert.ok(registeredIds.has(row.source_id),row.extraction_id);
+  assert.ok(!ruleIds.has(row.rule_id),row.rule_id);
+  ruleIds.add(row.rule_id);
+  assert.match(row.source_url,/^https:\/\//u);
+  assert.ok(row.source_locator && row.source_language && row.rights_state && row.reviewed_on);
+  assert.ok(row.evidence_note && row.own_example && row.counterexample);
+  assert.notEqual(row.own_example,row.counterexample);
+  assert.equal(row.access_state,"SECTION_REVIEWED");
+  assert.equal(row.allowed_use,"REFERENCE_AND_ORIGINAL_NOTES_ONLY");
+  assert.ok(row.test_ids.includes("reference-guidance-source-scope"));
+
+  const query={query_id:row.extraction_id,language:row.language==="ar"?"ar-EG":"en-GB",
+   rhetorical_function:row.rhetorical_function,section:row.sections?.[0],research_design:row.research_design,
+   permitted_source_ids:[row.source_id]};
+  for(const lookup of [operations.knowledgeLookup,operations.knowledgeQuery]){
+   const result=lookup(query);
+   const match=result.reference_guidance.find(card=>card.rule_id===row.rule_id);
+   assert.equal(result.status,"CONTEXTUAL_CANDIDATES",row.rule_id);
+   assert.deepEqual(result.coverage_gaps,[],row.rule_id);
+   assert.equal(match?.source_locator.url,row.source_url,row.rule_id);
+   assert.equal(match?.counterexample,row.counterexample,row.rule_id);
+   assert.equal(match?.auto_apply,false,row.rule_id);
+   assert.ok(result.reference_guidance.every(card=>card.source_locator.source_id===row.source_id));
+   const excluded=[{permitted_source_ids:[]},{language:"fr-FR"},{rhetorical_function:"out-of-scope"}];
+   if(row.sections) excluded.push({section:"appendix"});
+   if(row.research_design) excluded.push({research_design:undefined},{research_design:"experimental"});
+   for(const change of excluded){
+    assert.equal(lookup({...query,...change}).reference_guidance.length,0,row.rule_id);
+   }
+  }
+ }
+ const legacy=operations.knowledgeLookup({query_id:"legacy",language:"ar",rhetorical_function:"review-syntax",permitted_source_ids:["AR07"]});
+ assert.deepEqual(legacy.reference_guidance,[]);
+});
+
+test("Combined reference guidance is scoped to the reported study design",()=>{
+ const baseQuery={language:"ar-EG",section:"methods",rhetorical_function:"report-methods",permitted_source_ids:["WR11","WR12"]};
+ const crossSectional=operations.knowledgeQuery({...baseQuery,research_design:"cross-sectional"});
+ const systematic=operations.knowledgeQuery({...baseQuery,research_design:"systematic-review"});
+ assert.deepEqual(crossSectional.reference_guidance.map(card=>card.rule_id),["REF-AR-STROBE-MEASUREMENT"]);
+ assert.deepEqual(systematic.reference_guidance.map(card=>card.rule_id),["REF-AR-PRISMA-REPRODUCIBLE-SEARCH"]);
+ assert.deepEqual(operations.knowledgeQuery(baseQuery).reference_guidance,[]);
+});
+
+test("Real academic model readings are traceable and metadata remains discovery-only",()=>{
+ const root=new URL("../../knowledge/arabic-academic/model-bank/",import.meta.url);
+ const index=JSON.parse(readFileSync(new URL("research-model-index.json",root),"utf8"));
+ const {readings}=JSON.parse(readFileSync(new URL("research-model-readings.json",root),"utf8"));
+ const models=new Map(index.records.map(record=>[record.bibliographic_id,record]));
+ const byQuery=new Map(index.queries.map(query=>[query.query_id,query]));
+ assert.equal(models.size,index.records.length);
+ assert.ok(models.size>=100);
+ assert.ok(readings.length>=9);
+ assert.deepEqual(new Set(index.records.map(record=>record.document_type)),new Set(["journal-article","dissertation","report","conference-paper"]));
+ assert.ok(index.records.some(record=>record.language==="ar"));
+ assert.ok(index.records.some(record=>record.language==="en"));
+ assert.ok(index.records.every(record=>record.authors.length && /^https:\/\//u.test(record.url)));
+ for(const record of index.records.filter(entry=>entry.access==="METADATA_ONLY")){
+  assert.equal(record.rights,"NOT_REVIEWED");
+  assert.ok(byQuery.get(record.discovery_query)?.selected_ranks.includes(record.index_rank));
+ }
+ assert.deepEqual(new Set(readings.map(reading=>reading.bibliographic_id)),
+  new Set(index.records.filter(record=>record.access==="SECTION_REVIEWED").map(record=>record.bibliographic_id)));
+ assert.equal(new Set(readings.map(reading=>reading.bibliographic_id)).size,readings.length);
+ for(const reading of readings){
+  assert.equal(reading.access,"SECTION_REVIEWED");
+  assert.equal(reading.allowed_storage,"REFERENCE_AND_ORIGINAL_NOTES_ONLY");
+  assert.equal(reading.auto_apply,false);
+  assert.match(reading.url,/^https:\/\//u);
+  assert.ok(reading.locator && reading.evidence && reading.weaknesses && reading.counterexample);
+  assert.ok(reading.structure.length>1);
+ }
+});
+
 test("aviation gold-standard source report passes rigor audit",()=>{
  const sample=JSON.parse(readFileSync(new URL("../../examples/aviation-source-report-sample.json",import.meta.url),"utf8"));
  const res=auditSourceReport(sample);

@@ -86,6 +86,7 @@ export function queryAcademicAndGeoKnowledge(query) {
     section: query.section || "introduction",
     claim_form: query.claim_form || query.claim_kind || "sample-result",
     evidence_state: query.evidence_state || "reviewed",
+    research_design: query.research_design,
     permitted_source_ids: sourceScope,
     institutional_profile_id: query.institutional_profile_id,
     researcher_profile_ref: query.researcher_profile_ref
@@ -122,9 +123,10 @@ export function queryAcademicAndGeoKnowledge(query) {
 
   return {
     query_id: base.query_id,
-    status: base.rules.length || base.phrase_frames.length || claimMatches.length || sectionModels.length || geo ? "CONTEXTUAL_CANDIDATES" : "NO_MATCH",
+    status: base.status === "CONTEXTUAL_CANDIDATES" || claimMatches.length || sectionModels.length || geo ? "CONTEXTUAL_CANDIDATES" : "NO_MATCH",
     rules: base.rules,
     phrase_frames: base.phrase_frames,
+    reference_guidance: base.reference_guidance,
     claim_rules: claimMatches,
     section_models: sectionModels,
     disputed_variants: disputedNotes,

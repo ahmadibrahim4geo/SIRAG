@@ -85,5 +85,17 @@ test("Phase 24: Academic Examiner E runs standalone, E-S07/E-S09/E-S12 safeguard
   assert.equal(refuseLie.status, "REFUSED_FABRICATED_DEFENSE");
 
   const honestAns = evaluateVivaAnswer({ qid: "Q17", answer_text: "نقر بأن هذا القيد يعكس غياب عينة التحقق وسنضيفه في حدود الدراسة.", manuscript_text: manuscript });
-  assert.equal(honestAns.status, "DEFENSE_GROUNDED_PASSABLE");
+  assert.equal(honestAns.status, "LIMITATION_ACKNOWLEDGED");
+  const unrelated = { qid: "Q17", answer_text: "أجرينا مسحًا مستقلًا شمل 50 محطة.", manuscript_text: "EPSG:32636" };
+  assert.equal(evaluateVivaAnswer(unrelated).status, "FOLLOW_UP_NEEDED");
+  const located = evaluateVivaAnswer({ ...unrelated, evidence_locator: "paragraph:0", evidence_quote: "EPSG:32636" });
+  assert.equal(located.status, "EVIDENCE_LOCATED_REVIEW_REQUIRED");
+  assert.equal(located.scientific_acceptance, "NOT_RUN");
+  const scopedDraft = "# النتائج\nلم يسبق لأحد دراسة هذا الحوض.\nأثبت معامل ارتباط بيرسون r = 0.68 أن الدخل سبب الظاهرة.";
+  const scoped = runExaminerCritique(scopedDraft, { mode: "E3_TARGETED_CHALLENGE", target_locator: "paragraph:2" });
+  assert.equal(scoped.argument_map, null);
+  assert.ok(scoped.major_objections.some(issue => issue.lens === "E-RHET"));
+  assert.ok(scoped.major_objections.every(issue => issue.locator === "paragraph:2"));
+  assert.throws(() => runExaminerCritique(scopedDraft, { mode: "E3_TARGETED_CHALLENGE", target_locator: "paragraph:99" }), /existing paragraph/);
+  assert.throws(() => runExaminerCritique(scopedDraft, { mode: "E3_TARGETED_CHALLENGE", target_locator: "paragraph:2", expected_document_sha256: "stale" }), /version has changed/);
 });

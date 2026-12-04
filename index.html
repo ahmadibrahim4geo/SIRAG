@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIRAG | سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</title>
-  <meta name="description" content="SIRAG — Scientific Intelligence for Research and Analysis in Geography. Interactive research workbench, source discovery catalog, 60 specialist skills, and 101 geospatial method cards.">
+  <meta name="description" content="SIRAG — Scientific Intelligence for Research and Analysis in Geography. Interactive prompt workbench, source catalog, 61 specialist skills (with Arabic Diacritization & Scientific Translation), 101 method cards, and 27 MCP tools.">
   <link rel="icon" href="SIRAG_Brand_Kit/02_Icons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="SIRAG_Brand_Kit/02_Icons/favicon-32.png">
   <style>
@@ -437,11 +437,11 @@
         <h1 data-i18n="heroTitle">سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</h1>
         <p data-i18n="heroSub">منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.</p>
         <div class="badge-row">
-          <span class="badge">v0.4.0-dev</span>
-          <span class="badge" data-i18n="badgeSkills">60 مهارة متخصصة</span>
-          <span class="badge" data-i18n="badgeMethods">101 بطاقة منهجية</span>
-          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 17 أداة MCP</span>
-          <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)</span>
+          <span class="badge">v0.9.0-rc</span>
+          <span class="badge" data-i18n="badgeSkills">61 مهارة متخصصة</span>
+          <span class="badge" data-i18n="badgeMethods">101 بطاقة منهجية + 51 وصفة</span>
+          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 27 أداة MCP</span>
+          <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (Gold البشري: BLOCKED)</span>
         </div>
       </div>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
@@ -455,23 +455,23 @@
 <main>
   <section class="stats-grid" aria-label="Verified repository metrics">
     <div class="stat-card">
-      <strong>60</strong>
+      <strong>61</strong>
       <span data-i18n="statSkills">مهارة متخصصة ووضع تشغيل</span>
     </div>
     <div class="stat-card">
-      <strong>101</strong>
-      <span data-i18n="statMethods">بطاقة منهجية جغرافية وإحصائية</span>
+      <strong>101 + 51</strong>
+      <span data-i18n="statMethods">بطاقة منهجية + وصفة تشغيل</span>
     </div>
     <div class="stat-card">
-      <strong>224 + 135</strong>
-      <span data-i18n="statTests">اختبارات Node وPython المسجلة</span>
+      <strong>218,079</strong>
+      <span data-i18n="statTests">حالة B0+B1 منفذة آليًا (Gold: BLOCKED)</span>
     </div>
     <div class="stat-card">
       <strong>47 + 185</strong>
       <span data-i18n="statCatalogs">مصدر بيانات مرشح + سجل تكامل</span>
     </div>
     <div class="stat-card">
-      <strong>10 + 17</strong>
+      <strong>10 + 27</strong>
       <span data-i18n="statPlatforms">حزم منصات وأدوات MCP</span>
     </div>
   </section>
@@ -502,6 +502,8 @@
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('gis')" data-i18n="patGis">تحليل مكاني / خرائط</button>
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('docx-redline')" data-i18n="patDocxRedline">تدقيق DOCX وتمييز أحمر</button>
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('docx-format')" data-i18n="patDocxFormat">بناء وتنسيق DOCX</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('translate')" data-i18n="patTranslate">ترجمة علمية وضبط (TR+DIA)</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('diacritize')" data-i18n="patDiacritize">تشكيل عربي انتقائي (DIA)</button>
         </div>
 
         <label for="wbDialogueMode" data-i18n="lblDialogueMode">نمط التفاعل والحوار البحثي (Dialogue Mode)</label>
@@ -537,6 +539,8 @@
           <option value="cartography" data-ar="تصميم وإخراج أو نقد خريطة علمية" data-en="Scientific cartography, map production or map critique">تصميم وإخراج أو نقد خريطة علمية</option>
           <option value="proofread" data-ar="تدقيق نحوي وبلاغي وإملائي / مراجعة علمية مقيدة" data-en="Scoped grammar, rhetoric proofreading or scientific review">تدقيق نحوي وبلاغي وإملائي / مراجعة علمية مقيدة</option>
           <option value="docx-prod" data-ar="إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)" data-en="Academic document formatting, indexing or numbering repair (DOCX)">إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)</option>
+          <option value="tr-dia" data-ar="ترجمة علمية دقيقة وفحص أرقام/ادعاءات مع ضبط عربي (TR+DIA)" data-en="Scientific translation & MQM/numeric audit with optional Arabic DIA">ترجمة علمية دقيقة وفحص أرقام/ادعاءات مع ضبط عربي (TR+DIA)</option>
+          <option value="diacritize" data-ar="تشكيل وضبط عربي (D1 انتقائي، جزئي، كامل، مراجعة أو إزالة — Mode DIA)" data-en="Arabic diacritization & review (D0–D5, ADD..REMOVE — Mode DIA)">تشكيل وضبط عربي (D1 انتقائي، جزئي، كامل، مراجعة أو إزالة — Mode DIA)</option>
         </select>
 
         <label for="wbTopic" data-i18n="lblTopic">المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)</label>
@@ -660,6 +664,49 @@
         <div class="prompt-box" style="background:#1F2924; font-size:0.82rem;" id="wbCliOutput"></div>
       </div>
     </div>
+
+    <div class="card" aria-labelledby="trDiaHeading">
+      <h2 id="trDiaHeading" data-i18n="trDiaTitle">نماذج توضيحية ثابتة للترجمة العلمية والتشكيل العربي (TR &amp; DIA) وحالة المعايير</h2>
+      <div class="notice" style="margin-bottom:0.9rem;" data-i18n="trDiaDisclosure">
+        <strong>إفصاح الصدق (Static Illustrations Only):</strong> العينات أدناه مأخوذة من اختبارات سِرَاج المحلية ولا تشغّل محرك تشكيل أو ترجمة سحابيًا داخل المتصفح؛ للتنفيذ الفعلي شغّل <bdi><code>python -m scripts.diacritization.cli</code></bdi> أو <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="diaShowcaseSub">مستويات التشكيل العربي (`D0–D5` — أمثلة ثابتة قبل/بعد)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mode</th><th data-i18n="thDiaOutput">الناتج التوضيحي (RTL)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>D0</code></td><td dir="rtl">يعد البعد المكاني مؤشرا رئيسيا في التحليل.</td></tr>
+                <tr><td><code>D1 (Default)</code></td><td dir="rtl">يُعَدّ البُعْد المكاني مؤشرا رئيسيا في التحليل.</td></tr>
+                <tr><td><code>D2</code></td><td dir="rtl">تُعَدّ نُظُم المَعْلُومات الجُغْرافِيّة أداة مُهِمّة.</td></tr>
+                <tr><td><code>D4 (Full)</code></td><td dir="rtl">تُعَدُّ نُظُمُ الْمَعْلُومَاتِ الْجُغْرَافِيَّةِ أَدَاةً مُهِمَّةً.</td></tr>
+                <tr><td><code>D5 (Case)</code></td><td dir="rtl">تعدُّ نظمُ المعلوماتِ الجغرافيةِ أداةً مهمةً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="benchShowcaseSub">حالة منظومة الاختبارات (Target vs Executed vs Gold BLOCKED)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Stage</th><th data-i18n="thTarget">المستهدف</th><th data-i18n="thExec">المنفّذ محليًا</th><th data-i18n="thGold">حالة Gold</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>B0 Diag (smoke)</code></td><td>79</td><td><strong>79 / 79 PASS</strong></td><td>Diagnostic (NOT Gold)</td></tr>
+                <tr><td><code>B0 Synthetic</code></td><td>18,000</td><td><strong>18,000 / 18,000 PASS</strong></td><td>Synthetic invariants</td></tr>
+                <tr><td><code>B1 Synthetic</code></td><td>200,000</td><td><strong>200,000 / 200,000 PASS</strong></td><td>Parquet &lt;23MB RAM</td></tr>
+                <tr><td><code>B4 / B5 Target</code></td><td>2.24M / 10.24M+</td><td><code>NOT_RUN</code> (architecture ready)</td><td><strong>BLOCKED</strong> (40k human)</td></tr>
+                <tr><td><code>Word 16 COM</code></td><td>DOCX→PDF</td><td><strong>PASS</strong> (WINWORD.EXE)</td><td>LibreOffice/OCR <code>NOT_RUN</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: DATA SOURCES -->
@@ -706,7 +753,7 @@
     </div>
 
     <div class="card">
-      <h2 data-i18n="sklTitle">المهارات المتخصصة الـ60 (skills/&lt;mode&gt;/SKILL.md)</h2>
+      <h2 data-i18n="sklTitle">المهارات المتخصصة الـ61 (skills/&lt;mode&gt;/SKILL.md)</h2>
       <div class="pill-list" id="skillsDirectory"></div>
     </div>
   </section>
@@ -827,6 +874,49 @@ python scripts/build_skill_bundle.py --native --out dist/native</pre>
         </div>
       </div>
     </div>
+
+    <div class="card" aria-labelledby="trDiaHeading">
+      <h2 id="trDiaHeading" data-i18n="trDiaTitle">نماذج توضيحية ثابتة للترجمة العلمية والتشكيل العربي (TR &amp; DIA) وحالة المعايير</h2>
+      <div class="notice" style="margin-bottom:0.9rem;" data-i18n="trDiaDisclosure">
+        <strong>إفصاح الصدق (Static Illustrations Only):</strong> العينات أدناه مأخوذة من اختبارات سِرَاج المحلية ولا تشغّل محرك تشكيل أو ترجمة سحابيًا داخل المتصفح؛ للتنفيذ الفعلي شغّل <bdi><code>python -m scripts.diacritization.cli</code></bdi> أو <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="diaShowcaseSub">مستويات التشكيل العربي (`D0–D5` — أمثلة ثابتة قبل/بعد)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mode</th><th data-i18n="thDiaOutput">الناتج التوضيحي (RTL)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>D0</code></td><td dir="rtl">يعد البعد المكاني مؤشرا رئيسيا في التحليل.</td></tr>
+                <tr><td><code>D1 (Default)</code></td><td dir="rtl">يُعَدّ البُعْد المكاني مؤشرا رئيسيا في التحليل.</td></tr>
+                <tr><td><code>D2</code></td><td dir="rtl">تُعَدّ نُظُم المَعْلُومات الجُغْرافِيّة أداة مُهِمّة.</td></tr>
+                <tr><td><code>D4 (Full)</code></td><td dir="rtl">تُعَدُّ نُظُمُ الْمَعْلُومَاتِ الْجُغْرَافِيَّةِ أَدَاةً مُهِمَّةً.</td></tr>
+                <tr><td><code>D5 (Case)</code></td><td dir="rtl">تعدُّ نظمُ المعلوماتِ الجغرافيةِ أداةً مهمةً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="benchShowcaseSub">حالة منظومة الاختبارات (Target vs Executed vs Gold BLOCKED)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Stage</th><th data-i18n="thTarget">المستهدف</th><th data-i18n="thExec">المنفّذ محليًا</th><th data-i18n="thGold">حالة Gold</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>B0 Diag (smoke)</code></td><td>79</td><td><strong>79 / 79 PASS</strong></td><td>Diagnostic (NOT Gold)</td></tr>
+                <tr><td><code>B0 Synthetic</code></td><td>18,000</td><td><strong>18,000 / 18,000 PASS</strong></td><td>Synthetic invariants</td></tr>
+                <tr><td><code>B1 Synthetic</code></td><td>200,000</td><td><strong>200,000 / 200,000 PASS</strong></td><td>Parquet &lt;23MB RAM</td></tr>
+                <tr><td><code>B4 / B5 Target</code></td><td>2.24M / 10.24M+</td><td><code>NOT_RUN</code> (architecture ready)</td><td><strong>BLOCKED</strong> (40k human)</td></tr>
+                <tr><td><code>Word 16 COM</code></td><td>DOCX→PDF</td><td><strong>PASS</strong> (WINWORD.EXE)</td><td>LibreOffice/OCR <code>NOT_RUN</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -836,7 +926,7 @@ python scripts/build_skill_bundle.py --native --out dist/native</pre>
       <strong>سِرَاج | SIRAG</strong> — Scientific Intelligence for Research and Analysis in Geography · <em>Illuminating Geographic Knowledge</em>
     </div>
     <div>
-      <a href="LICENSE">MIT License</a> · <a href="README.md">README (EN)</a> · <a href="README.ar.md">README (AR)</a> · <a href="plugins/INSTALL_AR.md">Install Guide (AR)</a> · <a href="docs/PLATFORM_COMPATIBILITY.md">Platforms</a> · <a href="reports/PHASE_04_FINAL_ACCEPTANCE.md">Phase 4 Acceptance</a>
+      <a href="LICENSE">MIT License</a> · <a href="README.md">README (EN)</a> · <a href="README.ar.md">README (AR)</a> · <a href="docs/KNOWLEDGE_INDEX.md">Knowledge Index</a> · <a href="docs/BENCHMARKS_AND_QUALITY.md">Benchmarks &amp; Gold Gate</a> · <a href="reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md">TR/DIA Acceptance</a> · <a href="docs/PLATFORM_COMPATIBILITY.md">Platforms</a>
     </div>
   </div>
 </footer>
@@ -853,15 +943,15 @@ const I18N = {
     navInstall: "التثبيت والحزم",
     heroTitle: "سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي",
     heroSub: "منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.",
-    badgeSkills: "60 مهارة متخصصة",
-    badgeMethods: "101 بطاقة منهجية",
-    badgePlatforms: "10 حزم منصات + 17 أداة MCP",
-    badgePartial: "حالة القبول: PARTIAL (غير معتمد للنشر النهائي بعد)",
+    badgeSkills: "61 مهارة متخصصة",
+    badgeMethods: "101 بطاقة منهجية + 51 وصفة",
+    badgePlatforms: "10 حزم منصات + 27 أداة MCP",
+    badgePartial: "حالة القبول: PARTIAL (Gold البشري: BLOCKED)",
     dlAntigravity: "حزمة Antigravity",
     viewSkill: "عرض SKILL.md المستقل",
     statSkills: "مهارة متخصصة ووضع تشغيل",
-    statMethods: "بطاقة منهجية جغرافية وإحصائية",
-    statTests: "اختبار Node + Python (محلي/CI)",
+    statMethods: "بطاقة منهجية + وصفة تشغيل",
+    statTests: "حالة B0+B1 منفذة آليًا (Gold: BLOCKED)",
     statCatalogs: "مصدر بيانات مرشح + سجل تكامل",
     statPlatforms: "حزم منصات وأدوات MCP",
     tabWorkbench: "مولّد طلبات سِرَاج",
@@ -879,6 +969,8 @@ const I18N = {
     patGis: "تحليل مكاني / خرائط",
     patDocxRedline: "تدقيق DOCX وتمييز أحمر",
     patDocxFormat: "بناء وتنسيق DOCX",
+    patTranslate: "ترجمة علمية وضبط (TR+DIA)",
+    patDiacritize: "تشكيل عربي انتقائي (DIA)",
     lblDialogueMode: "نمط التفاعل والحوار البحثي (Dialogue Mode)",
     lblHost: "المنصة وطريقة الاستدعاء في الشات",
     lblIntent: "نوع المهمة البحثية",
@@ -898,7 +990,15 @@ const I18N = {
     srcTitle: "مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)",
     srcNote: "يُميز سِرَاج بين فهرس الاكتشاف (Index/Catalog) والمنتج الأصلي للبيانات (Producer/Portal). تبقى الإتاحة الحية والترخيص بحاجة للتحقق الفعلي عند الاستخدام.",
     mthTitle: "موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)",
-    sklTitle: "المهارات المتخصصة الـ60 (skills/<mode>/SKILL.md)",
+    sklTitle: "المهارات المتخصصة الـ61 (skills/<mode>/SKILL.md)",
+    trDiaTitle: "نماذج توضيحية ثابتة للترجمة العلمية والتشكيل العربي (TR & DIA) وحالة المعايير",
+    trDiaDisclosure: "<strong>إفصاح الصدق (Static Illustrations Only):</strong> العينات أدناه مأخوذة من اختبارات سِرَاج المحلية ولا تشغّل محرك تشكيل أو ترجمة سحابيًا داخل المتصفح؛ للتنفيذ الفعلي شغّل <bdi><code>python -m scripts.diacritization.cli</code></bdi> أو <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.",
+    diaShowcaseSub: "مستويات التشكيل العربي (D0–D5 — أمثلة ثابتة قبل/بعد)",
+    benchShowcaseSub: "حالة منظومة الاختبارات (Target vs Executed vs Gold BLOCKED)",
+    thDiaOutput: "الناتج التوضيحي (RTL)",
+    thTarget: "المستهدف",
+    thExec: "المنفّذ محليًا",
+    thGold: "حالة Gold",
     invokeGuide: "<bdi><code>/sirag</code></bdi> في <strong>Antigravity</strong> و<strong>Claude Code</strong> و<strong>Cursor</strong> و<strong>Copilot</strong> · <bdi><code>$sirag</code></bdi> في <strong>OpenAI Codex</strong> · <bdi><code>@sirag</code></bdi> في <strong>OpenCode v2</strong> · <a href='plugins/INSTALL_AR.md'>دليل التثبيت</a> و<a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a>.",
     pkgTitle: "الحزم والإضافات المتوافقة عبر المنصات الـ10 (plugins/)",
     thPlatform: "المنصة / النموذج",
@@ -925,15 +1025,15 @@ const I18N = {
     navInstall: "Install & Packages",
     heroTitle: "SIRAG — Scientific Intelligence for Research and Analysis in Geography",
     heroSub: "Bilingual geographic scientific research skill and modular framework governing source & data discovery, verification, spatial analysis, cartography, academic writing, and reproducibility.",
-    badgeSkills: "60 Specialist Skills",
-    badgeMethods: "101 Method Cards",
-    badgePlatforms: "10 platform packages and 17 MCP tools",
-    badgePartial: "Acceptance Status: PARTIAL (Development Snapshot)",
+    badgeSkills: "61 Specialist Skills",
+    badgeMethods: "101 Methods & 51 Recipes",
+    badgePlatforms: "10 Platform Packages + 27 MCP Tools",
+    badgePartial: "Status: PARTIAL (Human Gold Gate: BLOCKED)",
     dlAntigravity: "Antigravity Bundle",
     viewSkill: "View Standalone SKILL.md",
     statSkills: "Specialist Skills & Modes",
-    statMethods: "Geographic & Statistical Method Cards",
-    statTests: "Node and Python test cases",
+    statMethods: "Method Cards & Executable Recipes",
+    statTests: "B0+B1 Executed Cases (Gold: BLOCKED)",
     statCatalogs: "Candidate Data Sources + Integration Records",
     statPlatforms: "Host Bundles & MCP Tools",
     tabWorkbench: "Prompt builder",
@@ -951,6 +1051,8 @@ const I18N = {
     patGis: "Spatial / Cartography",
     patDocxRedline: "DOCX Redline & Rhetoric",
     patDocxFormat: "DOCX Layout & Fonts",
+    patTranslate: "Translation + DIA Audit",
+    patDiacritize: "Arabic Diacritization (DIA)",
     lblDialogueMode: "Interaction & Dialogue Mode",
     lblHost: "AI Host & Chat Invocation Syntax",
     lblIntent: "Research Task Type",
@@ -970,7 +1072,15 @@ const I18N = {
     srcTitle: "Candidate Geographic Data Sources Explorer",
     srcNote: "SIRAG separates Discovery Indexes/Catalogs from Original Data Producers. Live access, licensing, and sample quality remain UNVERIFIED until checked directly.",
     mthTitle: "Methodology Encyclopedia (101 Methods across 20 Families)",
-    sklTitle: "60 Specialist Workflows (skills/<mode>/SKILL.md)",
+    sklTitle: "61 Specialist Workflows (skills/<mode>/SKILL.md)",
+    trDiaTitle: "Static Scientific Translation (TR) & Arabic Diacritization (DIA) Showcase & Benchmark Status",
+    trDiaDisclosure: "<strong>Honesty Notice (Static Illustrations Only):</strong> These samples show local engine fixtures and do NOT call a browser-side vocalizer or external API; execute locally via <bdi><code>python -m scripts.diacritization.cli</code></bdi> or <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.",
+    diaShowcaseSub: "Arabic Diacritization Levels (D0–D5 Static Before/After)",
+    benchShowcaseSub: "Benchmark Gate Ledger (Target vs. Executed vs. Gold BLOCKED)",
+    thDiaOutput: "Illustrative Output (RTL)",
+    thTarget: "Target",
+    thExec: "Executed Locally",
+    thGold: "Gold / Gate Status",
     invokeGuide: "Use <bdi><code>/sirag</code></bdi> in <strong>Antigravity, Claude Code, Cursor or Copilot</strong>, <bdi><code>$sirag</code></bdi> in <strong>OpenAI Codex</strong>, or <bdi><code>@sirag</code></bdi> in <strong>OpenCode v2</strong>. See the <a href='plugins/INSTALL_EN.md'>installation guide</a> and the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a>.",
     pkgTitle: "Cross-Platform Bundles, Marketplaces & MCP (10 Hosts)",
     thPlatform: "AI Host / Platform",
@@ -1109,13 +1219,29 @@ const ROUTE_PRESETS = {
     enTask: "Extract font profile, format, assemble, or repair live indexes in an academic DOCX",
     arExtra: "مرّر حالة الجلسة الحالية إلى أداة تجميع Word لتطبيق آخر هيكل اعتمده الباحث. استخدم نمط التنسيق المعتمد، وحقول TOC/SEQ/PAGE الحقيقية، وتحقّق من الصفحات في Word.",
     enExtra: "Pass the current session state to DOCX assembly to use the researcher's approved outline. Apply the selected typography and live TOC/SEQ/PAGE fields, then verify the rendered pages in Word."
+  },
+  "tr-dia": {
+    modes: ["academic-translation", "arabic-diacritization", "claim-evidence-verification"],
+    cli: "MCP: sirag_translate_audit | sirag_diacritize_arabic | sirag_translation_memory\nCLI: python -m scripts.translation.cli --source \"...\" --target \"...\" --direction en-ar --dia-mode D1",
+    arTask: "ترجمة علمية دقيقة عبر خط S0–S8 مع حفظ الأرقام في سياقها وقوة الادعاء وضبط الهدف العربي (D1)",
+    enTask: "Scientific translation audit (S0–S8) verifying contextual numbers, entity swaps, claim strength, locked glossary inflections, MQM, and optional S6b Arabic DIA",
+    arExtra: "تأكد من عدم تبديل القيم بين الكيانات، واحفظ المصطلحات المقفلة مع قبول التصريف، وامنع الوسيط الإنجليزي الخفي، واستعمل D1 للهدف العربي عند الحاجة.",
+    enExtra: "Verify entity-bound numerical parity, allow valid inflections in locked glossaries, prohibit hidden English pivots on T2 pairs, and invoke DIA D1 cleanly post-proofreading."
+  },
+  "diacritize": {
+    modes: ["arabic-diacritization", "arabic-proofreading"],
+    cli: "MCP: sirag_diacritize_arabic | sirag_benchmark_status\nCLI: python -m scripts.diacritization.cli --op ADD --mode D1 --text \"يعد البعد المكاني مؤشرا.\"",
+    arTask: "تشكيل وضبط عربي انتقائي (D1) أو جزئي (D2) أو صرفي (D3) أو كامل (D4) أو مراجعة/إزالة (Mode DIA)",
+    enTask: "Arabic diacritization (D0–D5) across ADD, COMPLETE, REVIEW, CORRECT, REMOVE, COMPARE, EXPLAIN, PRONUNCIATION_GUIDE, and CUSTOM_SCOPE",
+    arExtra: "حافظ 100% على الحروف الأصلية والهمزات والآيات ﴿...﴾ والمحميات (EPSG/DOI/URL/$math$)؛ وامتنع عن تخمين الأعلام غير الموثقة (NAME_UNVERIFIED).",
+    enExtra: "Operate strictly on U+064B..U+0652 outside protected spans; keep base letters unchanged and abstain with NAME_UNVERIFIED on unverified geographical or personal names."
   }
 };
 
 const ALL_SKILLS = [
   "research-planning","research-feasibility","literature-review","systematic-review","research-gap-detection","bibliometrics",
   "source-verification","claim-evidence-verification","scientific-document-intelligence","scientific-writing","arabic-geographic-academic-writing",
-  "writing-style-learning","arabic-proofreading","english-proofreading","academic-translation","academic-writing-authenticity",
+  "writing-style-learning","arabic-proofreading","english-proofreading","academic-translation","arabic-diacritization","academic-writing-authenticity",
   "scientific-review","contradiction-detection","thesis-consistency","peer-review","research-defense","reviewer-response",
   "field-research","statistical-analysis","equation-validation","data-source-discovery","local-geospatial-data-discovery",
   "geospatial-data-inspection","scientific-data-quality","data-preparation","spatial-methodology-discovery","geographic-analysis",
@@ -1270,6 +1396,22 @@ function applyPattern(presetKey) {
     document.getElementById("wbIntent").value = "docx-prod";
     document.getElementById("wbGenre").value = "thesis-chapter";
     document.getElementById("wbOutputMode").value = "auto-research";
+  } else if (presetKey === "translate") {
+    clearAll();
+    wb.wbWork.value = "create";
+    document.getElementById("wbDialogueMode").value = "Guided";
+    document.getElementById("wbIntent").value = "tr-dia";
+    document.getElementById("wbGenre").value = "research-paper";
+    document.getElementById("wbLang").value = "bilingual";
+    document.getElementById("wbOutputMode").value = "audit";
+  } else if (presetKey === "diacritize") {
+    clearAll();
+    wb.wbWork.value = "edit";
+    document.getElementById("wbDialogueMode").value = "Quick";
+    document.getElementById("wbIntent").value = "diacritize";
+    document.getElementById("wbGenre").value = "scientific-report";
+    document.getElementById("wbLang").value = "ar";
+    document.getElementById("wbOutputMode").value = "corrected-copy";
   }
   buildPrompt();
 }

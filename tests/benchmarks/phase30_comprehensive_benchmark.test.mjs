@@ -1,17 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { writeFileSync, readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { runMultiLayerReview } from "../../core/role-router/document-map.mjs";
 import { runExaminerCritique, reconcileReviewAndExaminer } from "../../core/role-router/examiner.mjs";
 import { evaluateCitationRecord } from "../../scripts/citation_integrity.mjs";
+import { callMcpTool } from "../../scripts/sirag_mcp.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+function scoreFindings(findings, defects) {
+  const matched = new Set();
+  let duplicates = 0;
+  let unmatched = 0;
+  for (const finding of findings) {
+    const defect = defects.find(item => item.locator === finding.location.locator
+      && item.subtypes.includes(finding.subtype));
+    if (!defect) unmatched++;
+    else if (matched.has(defect)) duplicates++;
+    else matched.add(defect);
+  }
+  const tp = matched.size;
+  const fn = defects.length - tp;
+  const fp = duplicates + unmatched;
+  return {
+    tp, fp, fn, duplicates, unmatched,
+    precision: tp + fp ? tp / (tp + fp) : null,
+    recall: tp / defects.length,
+    f0_5: 1.25 * tp / (1.25 * tp + fp + 0.25 * fn)
+  };
+}
 
-test("Phase 30 T9.1 & E-Blind: 50-page synthetic thesis with 60 planted defects (25 L1, 10 L2, 15 L3, 10 L4/Num) & Blind R vs R+E", () => {
-  // Construct 50-page synthetic thesis structure cleanly tracking every planted defect line!
+test("Phase 30 T9.1: score 60 planted defects in a synthetic Arabic text and compare R and E", async () => {
   const cleanFiller = "تُعرض البيانات الميدانية والمناخية وفق نظام الإسناد المتري مع توثيق الوحدات وحدود العينة.\n";
   const paras = [];
 
@@ -52,47 +68,89 @@ test("Phase 30 T9.1 & E-Blind: 50-page synthetic thesis with 60 planted defects 
     "أول دراسة عالميًا تتناول الغطاء النباتي في هذا الحوض."
   ];
 
-  // Build document preserving explicit sections so L4 & WP checks run reliably
+  const l1Types = [
+    "AR_FIVE_VERBS_PLURAL_NUN", "AR_FIVE_VERBS_PLURAL_NUN", "AR_PLURAL_WAW_MISSING_ALIF",
+    "AR_ORTH_WASL_FORM_X", "AR_ORTH_TANWIN_HAMZA_ALIF", "AR_ORTH_PREP_AND_WORDS_BROAD",
+    "ORTHOGRAPHY", "ORTHOGRAPHY", "AR_ORTH_PREP_AND_WORDS_BROAD", "AR_FIVE_VERBS_EXTENDED",
+    "AR_JUSSIVE_LAM_FINAL_WEAK_LETTER", "AR_INNA_AFTER_REPORTED_SPEECH", "AR_NASIKH_NOUN_CASE",
+    "AR_DUAL_AFTER_PREPOSITION_VARIABLE", "AR_DUAL_AFTER_PREPOSITION_MODEL AR_PREP_DUAL_NOM_BROAD",
+    "AR_DUAL_BAYNA_VARIABLE", "AR_NASIKH_NOUN_CASE", "AR_PLURAL_CASE_AFTER_PREPOSITION",
+    "AR_FIVE_VERBS_SECOND_PERSON_FEMININE_NUN", "AR_JUSSIVE_LAM_YADAAM",
+    "AR_NUMBER_AGREEMENT_PARAGRAPHS", "AR_NUMBER_AGREEMENT_MASCULINE_COUNTED",
+    "AR_AHAD_IHDA_GENDER", "AR_NASIKH_NOUN_CASE", "AR_NASIKH_GENERAL_CASE"
+  ];
+  const l2Types = [
+    "WP-07", "WP-07", "WP-07", "WP-07", "STYLE_REPEATED_OPENER", "STYLE_REPEATED_OPENER",
+    "STYLE_REPEATED_OPENER", "WP-03", "AR_REPETITIVE_CONNECTOR", "WP-07"
+  ];
+  const l3Types = [
+    "WP-06 AR_SCI_NOVELTY_UNSCOPED", "WP-04 AR_SCI_STAT_AND_CAUSAL_LEAPS",
+    "WP-09 AR_SCI_STAT_AND_CAUSAL_LEAPS", "WP-09", "WP-04", "WP-09", "WP-05",
+    "WP-10", "WP-06 AR_SCI_GIS_CARTO_AND_ABSOLUTE", "WP-06", "WP-06",
+    "WP-01", "WP-09 AR_SCI_GIS_CARTO_AND_ABSOLUTE", "WP-02", "WP-06 AR_SCI_NOVELTY_UNSCOPED"
+  ];
+  function plant(lines, types) {
+    assert.equal(lines.length, types.length);
+    return lines.map((line, index) => {
+      const locator = `paragraph:${paras.length}`;
+      paras.push(line);
+      return { locator, subtypes: types[index].split(" ") };
+    });
+  }
+
   paras.push("# النتائج");
-  for (let i = 0; i < l1Defs.length; i++) paras.push(l1Defs[i]);
+  const l1Defects = plant(l1Defs, l1Types);
+  const numericTables = Array.from({ length: 9 }, (_, index) => ({
+    number: index + 1,
+    locator: `paragraph:${paras.length + index}`,
+    rows: [{ value: 10 + index }, { value: 20 }],
+    reported_total: 35 + index
+  }));
+  for (const table of numericTables) {
+    paras.push(`جدول ${table.number}: القيم ${table.rows.map(row => row.value).join("، ")}، المجموع ${table.reported_total}.`);
+  }
   paras.push("# المناقشة");
-  for (let i = 0; i < l2Defs.length; i++) paras.push(l2Defs[i]);
-  for (let i = 0; i < l3Defs.length; i++) paras.push(l3Defs[i]);
+  const l2Defects = plant(l2Defs, l2Types);
+  const l3Defects = plant(l3Defs, l3Types);
   for (let i = 0; i < 60; i++) paras.push(cleanFiller.trim());
 
+  const structuralDefects = [{ locator: "document", subtypes: ["MISSING_METHOD_SECTION"] }];
+  const numericDefects = numericTables.map(table => ({ locator: table.locator, subtypes: ["NUMERIC_INCONSISTENCY"] }));
+  assert.equal(l1Defects.length + l2Defects.length + l3Defects.length + structuralDefects.length + numericDefects.length, 60);
+  const numericAudit = await callMcpTool("sirag_numeric_consistency", { payload: { tables: numericTables } });
+  assert.equal(numericAudit.table_checks.length, numericTables.length);
+  const numericResults = numericAudit.table_checks.flatMap((check, i) =>
+    check.issues.map(issue => ({ ...issue, check_id: `TABLE-${i + 1}-${issue.check_id}`, locator: numericTables[i].locator })));
   const docStr = paras.join("\n");
-  const review = runMultiLayerReview(docStr, { max_per_round: 100 });
-  const l1Hits = review.all_findings.filter(f => f.layer === "L1");
-  const l3Hits = review.all_findings.filter(f => f.layer === "L3");
-  const l4Hits = review.all_findings.filter(f => f.layer === "L4");
+  const review = runMultiLayerReview(docStr, { numeric_results: numericResults });
+  const byLayer = layer => review.all_findings.filter(f => f.layer === layer);
+  const metrics = {
+    l1: scoreFindings(byLayer("L1"), l1Defects),
+    l2: scoreFindings(byLayer("L2"), l2Defects),
+    l3: scoreFindings(byLayer("L3").filter(f => f.subtype !== "NUMERIC_INCONSISTENCY"), l3Defects),
+    l4: scoreFindings(byLayer("L4"), structuralDefects),
+    numeric: scoreFindings(byLayer("L3").filter(f => f.subtype === "NUMERIC_INCONSISTENCY"), numericDefects)
+  };
 
-  const l1Precision = l1Hits.length > 0 ? Math.min(l1Hits.length, 25) / l1Hits.length : 1;
-  const l3Recall = l3Hits.length / 15;
-  const l3Precision = l3Hits.length > 0 ? Math.min(l3Hits.length, 15) / l3Hits.length : 1;
-
-  // Blind R vs R+E comparison
+  // E sees the same text without R's output until reconciliation.
   const exam = runExaminerCritique(docStr, { mode: "E1_PRE_EXAM_REVIEW" });
   const unified = reconcileReviewAndExaminer(review, exam);
 
-  // Also test 10 citation/numeric planted items check count cleanly (L5 + N5 covered in dedicated suites)
   const citMismatch = evaluateCitationRecord({ ref_id: "R1", year: 2021, title: "Test", author: "Ali" }, { year: 2019, title: "Test", author: "Ali" });
   assert.equal(citMismatch.status, "MISMATCH(year)");
 
   console.log(JSON.stringify({
-    benchmark_50p_total_findings: review.total_findings,
-    l1_hits: l1Hits.length,
-    l1_precision: Number(l1Precision.toFixed(4)),
-    l3_hits: l3Hits.length,
-    l3_recall: Number(l3Recall.toFixed(4)),
-    l3_precision: Number(l3Precision.toFixed(4)),
-    l4_hits: l4Hits.length,
-    blind_r_count: review.all_findings.length,
-    blind_e_objections: exam.total_objections,
-    unified_reconciled: unified.unified_deduplicated_count
+    phase30: {
+      fixture: "SYNTHETIC_TEXT", physical_pages: "NOT_RUN", independent_review: "NOT_RUN",
+      metrics, r_findings: review.total_findings, e_objections: exam.total_objections,
+      unified_reconciled: unified.unified_deduplicated_count
+    }
   }));
 
-  assert.ok(l1Precision >= 0.90, `L1 precision ${l1Precision} < 0.90`);
-  assert.ok(l3Recall >= 0.60, `L3 recall ${l3Recall} < 0.60`);
-  assert.ok(l3Precision >= 0.70, `L3 precision ${l3Precision} < 0.70`);
-  assert.ok(unified.unified_deduplicated_count >= review.all_findings.length);
+  assert.ok(metrics.l1.precision >= 0.90, `L1 precision ${metrics.l1.precision} < 0.90`);
+  assert.ok(metrics.l3.recall >= 0.60, `L3 recall ${metrics.l3.recall} < 0.60`);
+  assert.ok(metrics.l3.precision >= 0.70, `L3 precision ${metrics.l3.precision} < 0.70`);
+  assert.equal(metrics.l4.tp, 1);
+  assert.equal(metrics.numeric.tp, 9);
+  assert.equal(unified.status, "RECONCILED_R_PLUS_E");
 });

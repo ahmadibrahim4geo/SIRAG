@@ -22,3 +22,5 @@
 | "حلل بدون خرائط / spatial stats only / charts only" | `D` | `spatial-analysis-execution` / `chart-analysis` (`ANALYSIS_ONLY`) | Execute analysis/stats deterministically without forcing maps |
 | "تنفيذ خطة بحث كاملة / من الداتا للنص ودليل التنفيذ" | `P -> D -> R` | `research-creation` (`RESEARCH_EXECUTION`) | Run `GeoResearchPlan` DAG + delivery folder + `R+E` audit |
 | "اشرح الخطوات فقط / step-by-step guide without running" | `A + D` | `spatial-analysis-execution` (`GUIDE_ONLY`) | Produce version-accurate guide marked `NOT_RUN` |
+| "شكّل / اضبط بالحركات / أواخر الكلمات / منع اللبس / صحح التشكيل / أزل التشكيل" | `R` (`Mode DIA` / `intent=diacritization`) | `arabic-diacritization` | Keep Role `D` for GIS; protect spans & original letters; default `D1` when diacritization is requested (`شكل الخريطة` stays `map-production`) |
+| "ترجم واضبط" / "translate and diacritize" | `P` (`TR -> Mode DIA`) | `academic-translation` + `arabic-diacritization` | Preserve strict order: S0–S6 translation first, then S6b DIA (`D0–D5`) and S7 numeric/meaning verification |

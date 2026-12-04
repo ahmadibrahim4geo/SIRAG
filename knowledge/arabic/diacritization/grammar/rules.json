@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "shared_sirag_refs": ["AR-SYN-001", "AR-SYN-002", "AR-SYN-003", "AR-SYN-004", "AR-SYN-005", "AR-SYN-006", "VAR-HAMZA-MASOOL", "VAR-KILTA-AGREEMENT"],
+  "case_and_mood_rules": [
+    {"id": "GRAM-NOM-01", "role": "nominative_subject_or_naib", "mark": "\u064f", "tanwin": "\u064c", "triggers": ["مبتدأ", "خبر", "فاعل", "نائب فاعل", "اسم كان"], "source_ref": "AR07/AlNahwAlWafi"},
+    {"id": "GRAM-ACC-01", "role": "accusative_object_hal_tamyiz", "mark": "\u064e", "tanwin": "\u064b", "triggers": ["مفعول به", "حال", "تمييز", "اسم إن", "خبر كان", "مفعول مطلق"], "source_ref": "AR07/AlNahwAlWafi"},
+    {"id": "GRAM-GEN-01", "role": "genitive_preposition_or_idafa", "mark": "\u0650", "tanwin": "\u064d", "triggers_prepositions": ["في", "من", "إلى", "عن", "على", "بـ", "لـ", "كـ", "عبر", "خلال", "عند", "بين", "حول", "ضمن", "بعد", "قبل"], "source_ref": "AR07/JamiAlDurus"},
+    {"id": "GRAM-JUSS-01", "role": "jussive_verb", "mark": "\u0652", "triggers_particles": ["لم", "لما", "لام الأمر", "لا الناهية"], "source_ref": "AR07"},
+    {"id": "GRAM-SUBJ-01", "role": "subjunctive_verb", "mark": "\u064e", "triggers_particles": ["أن", "لن", "كي", "حتى", "لام التعليل"], "source_ref": "AR07"},
+    {"id": "GRAM-MABNI-01", "role": "indeclinable_fixed_endings", "tokens": {"من": "مِنْ", "في": "فِي", "إلى": "إِلَى", "عن": "عَنْ", "على": "عَلَى", "حيث": "حَيْثُ", "منذ": "مُنْذُ", "التي": "الَّتِي", "الذي": "الَّذِي", "هذا": "هَذَا", "هذه": "هَذِهِ"}, "note": "Final mark is structural (بنيوي), never dropped blindly in D3 nor synthesized as variable i'rab."},
+    {"id": "GRAM-SUB-EXCEP-01", "role": "estimated_and_subordinate_endings", "cases": ["المقصور (تُقدّر الحركات على الألف)", "المنقوص (تُقدّر الضمة والكسرة عند التعريف)", "المثنى والجمع السالم (علامات فرعية بالألف/الياء/الواو؛ النون مفتوحة في الجمع ومكسورة في المثنى)"], "note": "Do not invent vocalic case marks where inflection is structural, sub-letteral, or estimated."}
+  ]
+}

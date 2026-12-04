@@ -1,5 +1,7 @@
 # SIRAG V4.1 Phase 10 Final Acceptance Report
 
+The [current fixture metrics](KNOWLEDGE_GATE_METRICS.json) supersede the initial screening baseline below and include category denominators and F0.5. Independent language acceptance remains open.
+
 - **Phase**: 10 — Knowledge Core Gate G1/G2 & Unified Retrieval Router (`AcademicKnowledgeQuery` + Geospatial Visual/Method Router)
 - **Status**: `FIXTURE_PASS` (with explicit deterministic recall & human validation caveats below)
 - **Date**: 2026-12-04

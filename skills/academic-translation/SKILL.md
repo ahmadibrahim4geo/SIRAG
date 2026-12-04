@@ -26,3 +26,6 @@ Detailed governing requirements: [master plan §6](../../docs/SIRAG_MASTER_DEVEL
 
 ## Multilingual operation
 Respect independent research, source, search, review and output languages. See [multilingual policy](../../docs/MULTILINGUAL_RESEARCH.md). Do not force translation, discard non-English evidence or assume language-specific tool support. Preserve original references and verify terminology with relevant native-language sources.
+
+## Scientific Translation Pipeline & DIA Hooks
+Follow [translation engine architecture](../../docs/TRANSLATION_ENGINE.md) and [translation limits](../../docs/TRANSLATION_LIMITS.md) (`S0→S1→S1b→S2→S3→S3b→S4(RV)→S5(RW)→S6(PR)→S6b(DIA)→S7(FV)→S8`). Apply independent assurance levels (`L0–L3`, labeling L3 as "Ready for final human review" only — never human certification) per direction across `T1 (AR↔EN)`, `T2 (AR↔FR/ES/DE/RU/ZH)`, and `T3` (capped at `L0–L1` experimental); avoid hidden English pivots. Enforce contextual entity–value–unit parity, claim-strength fidelity, project-isolated TMX/XLIFF memory (`scripts/translation/translation_memory.py`), morphological inflection tolerance on locked glossaries (`scripts/translation/glossary.py`), and optional `S1b`/`S6b` Arabic diacritization via `arabic-diacritization` / `scripts/translation/pipeline.py`. Recipes: `workflows/recipes/translation/TR01..TR20.md`.

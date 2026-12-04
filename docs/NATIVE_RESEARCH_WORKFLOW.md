@@ -1,10 +1,10 @@
 # General native GIS workflow / سير عمل GIS على الملفات الفعلية
 
-The local runner composes 24 built-in file adapters, including raster alignment, slope and flow, proximity, depression fill, normalized overlay, NDVI, Landsat ST, categorical change and viewshed. Vector operations include buffer, clip, reprojection, intersect, union, erase, dissolve, join and normalized polygon choropleth. The delivery manifest records each output, its upstream provenance, hash, parameters and status. The runner uses its built-in adapters. Unknown methods trigger discovery or separate review.
+The local runner composes built-in programming-library adapters, including raster alignment, slope and flow, proximity, depression fill, normalized overlay, NDVI, Landsat ST, categorical change and viewshed. Vector operations include buffer, clip, reprojection, intersect, union, erase, dissolve, join and normalized polygon choropleth. The delivery manifest records each output, its upstream provenance, hash, parameters and status. Unknown methods trigger method discovery or review. Select a desktop backend only when the project format or explicit request requires it.
 
 ## Host inspection
 
-`python scripts/inspect_engines.py` lists discoverable libraries and executables. Pass `--arcmap-python <trusted-Python-2.7-path>` or `--pro-python <trusted-Python-3-path>` to initialize the selected ArcPy runtime in a bounded subprocess and read its version, mapping namespace and product license. Run operation-specific checks before selecting it for a workflow. [ArcMap ProductInfo](https://desktop.arcgis.com/en/arcmap/latest/analyze/arcpy-functions/productinfo.htm) · [ArcGIS Pro ProductInfo](https://doc.esri.com/en/arcgis-pro/latest/arcpy/functions/productinfo.html)
+`python scripts/geospatial_capabilities.py` discovers the local library candidates. Check only the libraries needed for the selected method before execution. For a separate, explicit ArcPy job, `scripts/inspect_engines.py` accepts `--arcmap-python <trusted-Python-2.7-path>` or `--pro-python <trusted-Python-3-path>` to initialize the selected runtime in a bounded subprocess and read its version and product license.
 
 ```sh
 python scripts/native_workflow.py /private/authorized-config.json /private/new-output-folder

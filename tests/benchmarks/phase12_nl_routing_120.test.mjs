@@ -8,6 +8,19 @@ import { classifyNaturalIntent } from "../../core/role-router/router.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+test("routine Arabic GIS requests use libraries and preserve the requested delivery scope", () => {
+  const map = classifyNaturalIntent("اعمل خريطة للمنطقة من البيانات المحلية من غير برامج سطح المكتب");
+  assert.equal(map.gri_intent, "MAP_ONLY");
+  assert.deepEqual(map.execution, { strategy: "LIBRARY_FIRST", desktop_backend: null });
+  const analysis = classifyNaturalIntent("حلل بياناتي المكانية وطلع جدول للنتائج");
+  assert.equal(analysis.gri_intent, "ANALYSIS_ONLY");
+  assert.equal(analysis.execution.strategy, "LIBRARY_FIRST");
+  const project = classifyNaturalIntent("اعمل خريطة موقع بصيغة QGZ", { desktopBackend: "qgis" });
+  assert.deepEqual(project.execution, { strategy: "DESKTOP_REQUESTED", desktop_backend: "qgis" });
+  const guide = classifyNaturalIntent("اشرح لي خطوات تنفيذ التحليل في QGIS دون تشغيل", { desktopBackend: "qgis" });
+  assert.equal(guide.execution.strategy, "PLAN_ONLY");
+});
+
 test("Phase 12 T5.1 / T9.2: natural-language router achieves >= 90% accuracy across 120 ar/ar-EG/en/ar-en prompts (vs 0/120 baseline)", () => {
   const fixture = JSON.parse(readFileSync(path.join(ROOT, "tests/fixtures/routing-baseline-120.json"), "utf8"));
   assert.equal(fixture.cases.length, 120);

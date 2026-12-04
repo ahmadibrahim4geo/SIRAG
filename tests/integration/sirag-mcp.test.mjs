@@ -5,6 +5,22 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+test("MCP returns reviewed Arabic reference guidance without changing the text",()=>{
+  const query={language:"ar-EG",rhetorical_function:"disambiguate-pronunciation",permitted_source_ids:["B07"]};
+  const request={jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"sirag_lookup_knowledge",arguments:{query}}};
+  const rpc=spawnSync(process.execPath,["scripts/sirag_mcp.mjs"],{input:JSON.stringify(request)+"\n",encoding:"utf8"});
+  assert.equal(rpc.status,0,rpc.stderr);
+  const reply=JSON.parse(rpc.stdout);
+  assert.equal(reply.result.isError,false);
+  const result=JSON.parse(reply.result.content[0].text);
+  assert.equal(result.status,"CONTEXTUAL_CANDIDATES");
+  assert.equal(result.auto_apply,false);
+  assert.deepEqual(result.reference_guidance.map(card=>card.rule_id),[
+    "REF-AR-SELECTIVE-DIACRITICS","REF-AR-PLACE-NAME-DIACRITICS"
+  ]);
+  assert.ok(result.reference_guidance.every(card=>card.source_locator.source_id==="B07"));
+});
+
 test("sirag_mcp stdio server advertises the tools and handles dialogue, DOCX and scope checks", async () => {
   const tmpDir = mkdtempSync(path.join(os.tmpdir(), "sirag-mcp-e20-"));
   try {
@@ -149,7 +165,8 @@ test("sirag_mcp stdio server advertises the tools and handles dialogue, DOCX and
     assert.equal(textAuditOut.status, "TEXT_AUDIT_ONLY");
     assert.ok(textAuditOut.rhetoric_alerts.length >= 1);
     const scoped = JSON.parse(byId[14].result.content[0].text);
-    assert.deepEqual(scoped.rhetoric_alerts, []);
+    assert.ok(scoped.rhetoric_alerts.every(alert => alert.category === "spelling"));
+    assert.equal(scoped.rhetoric_alerts.some(alert => alert.code === "AR_CALQUE_PLAYS_ROLE"), false);
     assert.ok(scoped.findings.every(finding => finding.category === "spelling"));
     assert.equal(JSON.parse(byId[15].result.content[0].text).status, "BLOCKED");
 

@@ -1,6 +1,20 @@
 # Changelog
 
-**Current release candidate:** `0.9.0-rc` (V4.1 Core completed and verified prior to Stage 2 multi-platform package rebuilds). Older historical checkpoints remain below.
+**Current release candidate:** `0.9.0-rc`. The [V4.1 implementation re-audit](reports/V41_IMPLEMENTATION_REAUDIT.ar.md) records partial acceptance and the worktree changes since the candidate checkpoint.
+
+## Library-first geographic execution and scientific review reconciliation (local)
+
+- Default GIS capability discovery now uses local libraries. Desktop initialization requires a selected backend.
+- Validated choropleth class bounds and retained class counts for comparison with underlying values.
+- Bound analysis claims to exact sentences and reviewed evidence, scoped targeted examiner critiques to a paragraph, and kept moved or insufficiently retested findings open.
+- Recorded each reviewed acceptance condition in the [V4.1 requirement crosswalk](reports/V41_REQUIREMENT_CROSSWALK.ar.md).
+
+## V4.1 implementation re-audit (local)
+
+- Standardized the frozen Arabic sample hash across operating systems and added sentence-level F0.5 with category denominators.
+- Enforced selected review layers and tightened citation, claim-support, and checklist evidence gates.
+- Verified metric CRS definitions, protected existing GIS delivery records, and replaced inferred approval with file-backed checks and explicit gate statuses.
+- Corrected Phase 25 pagination claims and Phase 30 defect matching.
 
 ## 0.9.0-rc (V4.1 Core & Stage 2 Plugins Complete) — 2026-12-04
 

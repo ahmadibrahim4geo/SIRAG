@@ -97,6 +97,9 @@ const routing={
   "academic-translation": [
     "academic-translation"
   ],
+  "arabic-diacritization": [
+    "arabic-diacritization"
+  ],
   "document-formatting": [
     "document-production",
     "scientific-document-architecture",
@@ -144,8 +147,9 @@ function normPrompt(text){
  * Natural-language multilingual intent & GRI classifier (Phase 12 / §5.2 & §18.1).
  * Handles MSA Arabic (ar), Egyptian Colloquial (ar-EG), English (en), and mixed (ar-en).
  */
-export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false}={}){
+export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,desktopBackend=null}={}){
  if(typeof prompt!=="string"||!prompt.trim())throw Error("Non-empty prompt required");
+ if(desktopBackend!==null&&!["arcmap","arcgis-pro","qgis"].includes(desktopBackend))throw Error("Unknown requested desktop backend");
  const raw=prompt.trim();
  const p=normPrompt(raw);
  const has=rx=>rx.test(p)||rx.test(raw);
@@ -161,8 +165,24 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false}
  let roles=["R"];
  let mode="scientific-review";
  let gri_intent=null;
+ let subroute=null;
+ let extraSkills=[];
 
- if(has(/(?:نفذ|تنفيذ)\s*خطة البحث|execute\s+(?:the\s+)?approved\s+full\s+research\s+plan|استخدم بياناتي.*لتنفيذ خطة البحث/iu)){
+ const wantsTranslation=has(/(?:^|[\s،.])(?:ترجم|تَرْجِم|ترجمة|translate|translation|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه]|tmx|xliff)/iu);
+ const explicitMapShape=has(/شكل\s+(?:ال)?خريط[ةه]|شكل\s+خرائط|map\s+layout|map\s+form/iu)&&!has(/(?:تشكيل|حركات|diacrit|tashkeel|vocaliz|أواخر الكلمات)/iu);
+ const wantsDiacritization=!explicitMapShape&&(
+  /(?:شَكِّل|شكّل|تَشْكِيل)/u.test(raw)||
+  has(/(?:تشكيل|ب?الحركات|اواخر الكلمات|منع اللبس|صحح التشكيل|ازل التشكيل|ازال[ةه]\s+التشكيل|اضبط\s+(?:النص|الفقر[ةه]|الجمل[ةه]|الكلمات|اواخر|التسميات|المصطلحات)|ضبط\s+(?:العربي[ةه]|النص|الكلمات|الأعلام|المصطلحات)|اضبطها|diacritiz|vocaliz|tashkeel|case\s+endings)/iu)
+ );
+
+ if(wantsTranslation&&wantsDiacritization){
+  roles=["P"];mode="academic-translation";
+  subroute={mode_code:"Mode DIA",intent:"diacritization",order:["translation","diacritization"]};
+  extraSkills=["arabic-diacritization"];
+ } else if(wantsDiacritization&&!has(/(?:خريط[ةه]\s+موقع|spatial analysis|تحليل مكاني)/iu)){
+  roles=["R"];mode="arabic-diacritization";
+  subroute={mode_code:"Mode DIA",intent:"diacritization"};
+ } else if(has(/(?:نفذ|تنفيذ)\s*خطة البحث|execute\s+(?:the\s+)?approved\s+full\s+research\s+plan|استخدم بياناتي.*لتنفيذ خطة البحث/iu)){
   roles=["P","D","R"];mode="research-creation";gri_intent="RESEARCH_EXECUTION";
  } else if(has(/(?:دون تشغيل|من غير ما تنفذ|without executing|guide only|اشرح لي خطوات تنفيذ|step-by-step.*guide|compare two gis engines)/iu)){
   roles=has(/compare two gis engines/iu)?["D"]:["A","D"];mode="spatial-analysis-execution";gri_intent="GUIDE_ONLY";
@@ -176,12 +196,16 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false}
   roles=["D"];mode="map-production";gri_intent="MAP_ONLY";
  } else if(has(/(?:time series charts|wind rose).*(?:بدون خرائط|(?:no|without)\s+maps?)|بدون خرائط|دون اخراج خرائط|من غير خرائط|without generating maps|compute slope and drainage|\bslope and drainage\b/iu)){
   roles=["D"];mode=has(/wind rose|charts/iu)?"chart-analysis":"spatial-analysis-execution";gri_intent="ANALYSIS_ONLY";
- } else if(has(/(?:spatial analysis|تحليل مكاني|ملاءمة المواقع|بياناتي المكانية|بيانات المحطات|محطات المناخية|محطات المطر|flood susceptibility|idw.*kriging|benchmark.*lst|landsat.*qa mask)/iu)&&(has(/(?:خرائط|خريطة|\bmaps?\b|qgis)/iu)||has(/lst|cross-validation/iu))){
+ } else if(has(/(?:spatial analysis|تحليل مكاني|ملاءمة المواقع|بياناتي المكانية|بيانات المحطات|محطات المناخية|محطات المطر|flood susceptibility|idw.*kriging|benchmark.*lst|landsat.*qa mask)/iu)&&(has(/(?:خرائط|خريطة|\bmaps?\b)/iu)||has(/lst|cross-validation/iu))){
   roles=["D"];mode="spatial-analysis-execution";gri_intent="ANALYSIS_AND_MAPS";
  } else if(has(/(?:تحليل ملاءمة|ارتباط ذاتي|spatial autocorrelation).*(?:دون|بدون|without)/iu)){
   roles=["D"];mode="spatial-analysis-execution";gri_intent="ANALYSIS_ONLY";
  } else if(has(/(?:جرد|فولدر|مجلد|shapefile|\.prj|personal gdb|geospatial folder).*(?:بيانات|شيب فايل|طبقات|إسقاط|schemas|mdb|فحص|قراءة فقط|vector)/iu)&&!has(/خريطة|\bmaps?\b/iu)){
   roles=["D"];mode="local-data-inspection";
+ } else if(has(/(?:اعمل|ارسم|انتج|صمم|جهز|طلع|\b(?:make|create|draw|render|export)\b)[^.؟\n]*(?:خريط[ةه]|خرائط|\bmaps?\b)/iu)){
+  roles=["D"];mode="map-production";gri_intent="MAP_ONLY";
+ } else if(has(/(?:تحليل مكاني|حلل.*(?:مكاني|جغرافي)|spatial analysis|(?:analyze|analyse).*spatial data)/iu)){
+  roles=["D"];mode="spatial-analysis-execution";gri_intent="ANALYSIS_ONLY";
  } else if(has(/(?:تقرير.*عن مصادر بيانات|مواقع تنزيل بيانات|data-source and portal report|stac api metadata)/iu)){
   roles=has(/stac api/iu)?["D"]:["P","D"];mode="data-discovery";
  } else if(has(/(?:عرض الشرائح للمناقشة|مناقشة الماجستير|لجنة المناقشة|ناقشني في الرسالة|ناقشني في هذه الرسالة|لجنة تحكيم|academic examiner|mock viva|الدفاع الشفهي|e1_pre_exam|اختبر دفاعي|جاهزية رسالة|challenge my dissertation)/iu)&&!has(/(?:ردودي على ملاحظات|peer reviewers|التعديلات المفتوحة|فقط)/iu)){
@@ -216,7 +240,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false}
   roles=["P","D"];mode="field-research";
  } else if(has(/(?:فجوات البحث|الدراسات السابقة|literature review|synthesize literature|prisma systematic)/iu)){
   roles=["P"];mode="literature-review";
- } else if(has(/(?:ترجم هذه الفقرة)/iu)){
+ } else if(has(/(?:ترجم هذه الفقرة|ترجم\s+(?:هذا|هذه|النص|الفصل|المقال|الملخص)|translate\s+(?:this|the)\s+(?:text|paragraph|abstract|section|paper)|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه])/iu)){
   roles=["P"];mode="academic-translation";
  } else if(has(/(?:ملفي الاسلوبي|style profile|preferred terminology.*consent)/iu)){
   roles=["P"];mode="style-learning";
@@ -236,13 +260,19 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false}
   roles=["A"];mode="research-planning";
  }
 
- const skills=Object.hasOwn(routing,mode)?resolveRoute(mode,locale==="auto"?undefined:locale):[];
+ const skills=Object.hasOwn(routing,mode)?[...new Set([...resolveRoute(mode,locale==="auto"?undefined:locale),...extraSkills])]:[];
+ const execution = gri_intent || mode==="local-data-inspection"
+  ? {strategy:["GUIDE_ONLY","RESEARCH_PLAN"].includes(gri_intent)?"PLAN_ONLY":desktopBackend?"DESKTOP_REQUESTED":"LIBRARY_FIRST",
+     desktop_backend:desktopBackend}
+  : null;
  return {
   primary_role:roles[0],
   roles,
   mode,
+  ...(subroute?{subroute}:{}),
   gri_intent,
   gri_logical_roles,
+  ...(execution?{execution}:{}),
   autonomy,
   skills,
   max_clarifying_questions:2,

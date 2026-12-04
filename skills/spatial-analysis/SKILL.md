@@ -10,11 +10,11 @@ metadata:
 MethodCard and readiness results. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Select authorized engine
-2. log CRS, units, extent, parameters and inputs
-3. use appropriate operations
-4. test fixtures and compare output geometry/counts
-5. return data and code.
+1. Define the question, input support, units, time, spatial dependence, assumptions and uncertainty.
+2. Compare applicable methods and select a verified local library or file adapter. A native backend applies to explicitly requested desktop work.
+3. Record CRS, units, extent, parameters and inputs. Check a known result before using the method on the study data.
+4. Reopen the outputs and compare geometry, sampled values, counts and missingness against the input and validation design.
+5. Return only requested results, interpretation limits and reproducibility evidence.
 
 ## Output contract
 AnalysisRun and requested outputs. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

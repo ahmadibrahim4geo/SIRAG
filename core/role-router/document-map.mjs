@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { detectRhetoricAndSyntaxAlerts } from "../../scripts/academic_rigor.mjs";
 import { checkTermConsistency } from "../../scripts/multilingual.mjs";
 import { detectRepetitionAndCliches } from "../knowledge-router/adaptive-profile.mjs";
-import { detectWeakParagraphs } from "./weak-paragraph-detector.mjs";
+import { detectWeakParagraphs, weakParagraphLayer } from "./weak-paragraph-detector.mjs";
 
 /**
  * Build an immutable document map with SHA-256 and stable `paragraph:N` locators.
@@ -98,7 +98,7 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
   for (const p of docMap.paragraphs) {
     if (p.is_heading) continue;
     // L1 & partial L2/L3 regex rules
-    if (layers.includes("L1") || layers.includes("L2")) {
+    if (layers.includes("L1") || layers.includes("L2") || layers.includes("L3")) {
       const alerts = detectRhetoricAndSyntaxAlerts(p.text);
       for (const a of alerts) {
         const layer = a.category === "grammar" || a.category === "spelling" || a.category === "punctuation" ? "L1" : (a.classification === "SCIENTIFIC_REVIEW" ? "L3" : "L2");
@@ -128,12 +128,14 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
     }
 
     // L1 N14 Term Consistency per paragraph/document
-    if (layers.includes("L1")) {
+    if (layers.includes("L1") || layers.includes("L3")) {
       const tRes = checkTermConsistency(p.text, preferred_terms);
       for (const ti of tRes.issues) {
+        const layer = ti.classification === "SCIENTIFIC_REVIEW" ? "L3" : "L1";
+        if (!layers.includes(layer)) continue;
         findings.push({
           id: `L1-TERM-${p.locator}-${ti.issue_id}`,
-          layer: ti.classification === "SCIENTIFIC_REVIEW" ? "L3" : "L1",
+          layer,
           category: ti.classification,
           subtype: ti.issue_id,
           location: { document_sha256: docMap.document_sha256, locator: p.locator, section: p.section },
@@ -175,11 +177,16 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
 
   // L3 Weak Paragraphs WP-01..WP-10
   let wpResult = { paragraph_health_map: [], findings: [] };
-  if (layers.includes("L3")) {
+  if (layers.includes("L2") || layers.includes("L3")) {
     wpResult = detectWeakParagraphs(docMap.paragraphs.filter(p => !p.is_heading), { objectives: docMap.objectives });
     for (const wf of wpResult.findings) {
+      if (!layers.includes(wf.layer)) continue;
       findings.push({ ...wf, round, location: { ...wf.location, document_sha256: docMap.document_sha256 } });
     }
+    wpResult.paragraph_health_map = wpResult.paragraph_health_map.flatMap(entry => {
+      const flags = entry.flags.filter(flag => layers.includes(weakParagraphLayer(flag)));
+      return flags.length ? [{ ...entry, flags, flag_count: flags.length }] : [];
+    });
   }
 
   // L4 Structural alignment check (Introduction <-> Objectives <-> Methods <-> Results <-> Conclusion)
@@ -226,7 +233,7 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
       }
     }
   }
-  if (Array.isArray(numeric_results)) {
+  if (layers.includes("L3") && Array.isArray(numeric_results)) {
     for (const nr of numeric_results) {
       if (nr.status === "CONFIRMED_INCONSISTENCY") {
         findings.push({
@@ -258,6 +265,7 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
   return {
     status: findings.length ? "REVIEW_FINDINGS_READY" : "CLEAN_NO_FLAGS",
     document_sha256: docMap.document_sha256,
+    reviewed_layers: [...layers],
     paragraph_count: docMap.paragraph_count,
     counts_by_layer: countsByLayer,
     total_findings: findings.length,
@@ -275,17 +283,29 @@ export function runMultiLayerReview(input, { layers = ["L1", "L2", "L3", "L4", "
  */
 export function verifyPostEditDelta(previousReview, revisedInput, options = {}) {
   const afterReview = runMultiLayerReview(revisedInput, options);
-  const afterMap = new Map(afterReview.all_findings.map(f => [f.subtype + "@" + f.location.locator, f]));
+  const findingKey = f => `${f.layer}:${f.subtype}@${f.location.locator}`;
+  const findingContent = f => JSON.stringify([f.layer, f.subtype, f.quote]);
+  const afterKeys = new Set(afterReview.all_findings.map(findingKey));
+  const afterContent = new Set(afterReview.all_findings.map(findingContent));
   const prevDocChanged = previousReview.document_sha256 !== afterReview.document_sha256;
 
   const resolved = [];
   const remaining = [];
+  const unverified = [];
   const prevKeys = new Set();
+  const prevContent = new Set();
 
   for (const f of previousReview.all_findings) {
-    const key = f.subtype + "@" + f.location.locator;
+    const key = findingKey(f);
     prevKeys.add(key);
-    if (!afterMap.has(key) && prevDocChanged) {
+    prevContent.add(findingContent(f));
+    const noRetest = !afterReview.reviewed_layers.includes(f.layer)
+      || f.layer === "L5" || f.subtype === "NUMERIC_INCONSISTENCY";
+    if (afterKeys.has(key) || afterContent.has(findingContent(f))) {
+      remaining.push({ id: f.id, locator: f.location.locator, status: "REMAINING" });
+    } else if (noRetest) {
+      unverified.push({ id: f.id, locator: f.location.locator, status: "RECHECK_REQUIRED" });
+    } else if (prevDocChanged) {
       resolved.push({ id: f.id, locator: f.location.locator, status: "VERIFIED_RESOLVED" });
     } else {
       remaining.push({ id: f.id, locator: f.location.locator, status: "REMAINING" });
@@ -293,7 +313,7 @@ export function verifyPostEditDelta(previousReview, revisedInput, options = {}) 
   }
 
   const newFindings = afterReview.all_findings
-    .filter(f => !prevKeys.has(f.subtype + "@" + f.location.locator))
+    .filter(f => !prevKeys.has(findingKey(f)) && !prevContent.has(findingContent(f)))
     .map(f => ({ id: f.id, locator: f.location.locator, status: "NEW_FINDING" }));
 
   return {
@@ -302,9 +322,11 @@ export function verifyPostEditDelta(previousReview, revisedInput, options = {}) 
     document_changed: prevDocChanged,
     resolved_count: resolved.length,
     remaining_count: remaining.length,
+    unverified_count: unverified.length,
     new_count: newFindings.length,
     resolved,
     remaining,
+    unverified,
     new_findings: newFindings
   };
 }

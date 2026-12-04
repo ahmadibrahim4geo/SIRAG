@@ -12,9 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import numeric_consistency as nc
 
 class TestNumericConsistencyBenchmark(unittest.TestCase):
-    def test_scipy_available(self):
-        self.assertTrue(nc.HAS_SCIPY, "scipy must be available in default Python environment")
+    def test_pure_python_grim_table_and_abstract_checks_work_offline(self):
+        # GRIM, table sums, and abstract-body checks never depend on scipy
+        self.assertEqual(nc.check_grim(2.50, 10, 2)["status"], "CONSISTENT")
+        self.assertEqual(nc.check_grim(2.55, 10, 2)["status"], "CONFIRMED_INCONSISTENCY")
+        self.assertEqual(nc.check_table_sums({"rows": [{"v": 10}, {"v": 15}], "column": "v", "reported_total": 30})["status"], "CONFIRMED_INCONSISTENCY")
+        self.assertEqual(nc.check_abstract_body_match([31.2, 145], [31.2, 120])["status"], "CONFIRMED_INCONSISTENCY")
 
+    @unittest.skipUnless(nc.HAS_SCIPY, "scipy optional in offline CI mode")
     def test_64_known_answer_statistical_grim_and_table_cases(self):
         # 24 consistent exact / rounded statistical expressions across t, F, chi2, r, z
         consistent_cases = [

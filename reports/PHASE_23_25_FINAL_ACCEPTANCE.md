@@ -1,5 +1,7 @@
 # SIRAG v4.1 — Phases 23–25 Final Acceptance Report
 
+The [re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md) supersedes the Phase 25 pagination claim. The fixture matched 25 IDs in chapter excerpts with a 202-page estimate. Physical pages inspected: `NOT_RUN`.
+
 ## Scope & Observed Verification
 
 - **Phase 23 — Supervision Workspace (`core/role-router/supervision.mjs`, N18):**

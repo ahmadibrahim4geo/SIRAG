@@ -1,5 +1,5 @@
 /**
- * Independent Phase 10 Knowledge Gate (G1 & G2) Evaluator.
+ * Phase 10 fixture evaluator for sentence-level screening (G1 & G2).
  * Runs current unmodified deterministic Arabic grammar/orthography rules and geospatial lookup
  * against the strictly frozen 300-item geographic held-out corpus and 20-scenario GIS visual/method suite.
  * Never edits holdout-corpus.jsonl. Outputs observed metrics to reports/KNOWLEDGE_GATE_METRICS.json.
@@ -13,13 +13,25 @@ import { fileURLToPath } from "node:url";
 
 import { detectRhetoricAndSyntaxAlerts } from "../scripts/academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
+import { detectWeakParagraphs } from "../core/role-router/weak-paragraph-detector.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
+function screeningMetrics(tp, fp, fn, tn) {
+  const rate = (num, den) => den ? Number((num / den).toFixed(4)) : null;
+  return {
+    tp, fp, fn, tn,
+    precision: rate(tp, tp + fp),
+    recall: rate(tp, tp + fn),
+    f0_5: rate(1.25 * tp, 1.25 * tp + fp + 0.25 * fn),
+    false_alarm_rate: rate(fp, fp + tn)
+  };
+}
+
+export function runKnowledgeGateEvaluation({ writeReport = false } = {}) {
   const holdoutPath = path.join(ROOT, "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl");
   const manifestPath = path.join(ROOT, "knowledge/arabic-academic/evaluation/holdout-manifest.json");
-  const holdoutRaw = readFileSync(holdoutPath, "utf8");
+  const holdoutRaw = readFileSync(holdoutPath, "utf8").replaceAll("\r\n", "\n");
   const holdoutSha = createHash("sha256").update(holdoutRaw, "utf8").digest("hex");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   if (holdoutSha !== manifest.sha256) {
@@ -38,9 +50,12 @@ export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
     { cwd: ROOT, input: JSON.stringify(rows), encoding: "utf8", maxBuffer: 20 * 1024 * 1024 }
   );
   if (pyCheck.status !== 0) {
-    throw new Error(`Python arabic_proofread failed: ${pyCheck.stderr}`);
+    throw new Error(`Python arabic_proofread failed: ${pyCheck.error?.message || pyCheck.stderr || pyCheck.signal || pyCheck.status}`);
   }
   const pyFindingsPerRow = JSON.parse(pyCheck.stdout);
+  if (!Array.isArray(pyFindingsPerRow) || pyFindingsPerRow.length !== rows.length || !pyFindingsPerRow.every(Array.isArray)) {
+    throw new Error("Python result must contain one array of findings for each frozen input sentence");
+  }
 
   const l1Errors = rows.filter(r => r.gold_label === "CONFIRMED_ERROR");
   const validControls = rows.filter(r => ["VALID_CORRECT", "PERMISSIBLE_VARIANT", "VALID_COUNTEREXAMPLE", "VALID_PROTECTED"].includes(r.gold_label));
@@ -54,17 +69,28 @@ export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
   const ruleStats = {}; // rule_id -> { tp, fp }
   const demotedRules = [];
   const sampleFailures = [];
+  const byGoldCategory = new Map();
 
   for (let i = 0; i < rows.length; i++) {
     const item = rows[i];
     const jsAlerts = detectRhetoricAndSyntaxAlerts(item.text);
-    const pyFindings = pyFindingsPerRow[i] || [];
+    const wpOut = detectWeakParagraphs([{ locator: `hld:${i}`, section: "results", text: item.text }]);
+    const pyFindings = pyFindingsPerRow[i];
 
     const l1Js = jsAlerts.filter(a => a.category === "grammar" || a.category === "spelling");
     const l1Py = pyFindings.filter(f => f.category === "spelling" || f.category === "grammar");
     const detectedL1Codes = [...new Set([...l1Js.map(a => a.code), ...l1Py.map(f => f.rule_id || f.code || "PY_SPELL")])];
     const anyL1Hit = detectedL1Codes.length > 0;
-    const anySciHit = jsAlerts.some(a => a.category === "scientific" || a.classification === "SCIENTIFIC_REVIEW");
+    const anySciHit = jsAlerts.some(a => a.category === "scientific" || a.classification === "SCIENTIFIC_REVIEW")
+      || wpOut.findings.some(finding => finding.layer === "L3");
+
+    if (item.gold_label !== "SCIENTIFIC_REVIEW") {
+      const group = byGoldCategory.get(item.gold_category) ?? { tp: 0, fp: 0, fn: 0, tn: 0 };
+      const confirmed = item.gold_label === "CONFIRMED_ERROR";
+      const outcome = confirmed ? (anyL1Hit ? "tp" : "fn") : (anyL1Hit ? "fp" : "tn");
+      group[outcome]++;
+      byGoldCategory.set(item.gold_category, group);
+    }
 
     if (item.gold_label === "CONFIRMED_ERROR") {
       if (anyL1Hit) {
@@ -134,9 +160,7 @@ export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
     if (mapOk && methOk && palOk) geoPass++;
   }
 
-  const l1Precision = tpL1 + fpL1 > 0 ? tpL1 / (tpL1 + fpL1) : 1;
-  const l1Recall = l1Errors.length > 0 ? tpL1 / l1Errors.length : 1;
-  const falseAlarmRate = validControls.length > 0 ? fpL1 / validControls.length : 0;
+  const l1 = screeningMetrics(tpL1, fpL1, fnL1, tnL1);
   const sciDetectionRate = sciItems.length > 0 ? sciFlagged / sciItems.length : 0;
   const geoSelectionAccuracy = geoPass / geoScenarios.length;
 
@@ -151,9 +175,12 @@ export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
     l1_false_positives: fpL1,
     l1_true_negatives: tnL1,
     protected_span_violations: protectedViolations,
-    l1_precision: Number(l1Precision.toFixed(4)),
-    l1_recall: Number(l1Recall.toFixed(4)),
-    valid_false_alarm_rate: Number(falseAlarmRate.toFixed(4)),
+    l1_precision: l1.precision,
+    l1_recall: l1.recall,
+    l1_f0_5: l1.f0_5,
+    l1_by_gold_category: Object.fromEntries([...byGoldCategory].map(([category, m]) =>
+      [category, screeningMetrics(m.tp, m.fp, m.fn, m.tn)])),
+    valid_false_alarm_rate: l1.false_alarm_rate,
     scientific_caution_total: sciItems.length,
     scientific_caution_rule_hits: sciFlagged,
     scientific_caution_rule_rate: Number(sciDetectionRate.toFixed(4)),
@@ -166,13 +193,13 @@ export function runKnowledgeGateEvaluation({ writeReport = true } = {}) {
       valid_false_alarm_max: 0.05,
       protected_span_violations_max: 0,
       geospatial_selection_target: 0.90,
-      l1_precision_passed: l1Precision >= 0.95,
-      false_alarm_passed: falseAlarmRate <= 0.05,
+      l1_precision_passed: tpL1 > 0 && tpL1 / (tpL1 + fpL1) >= 0.95,
+      false_alarm_passed: validControls.length > 0 && fpL1 / validControls.length <= 0.05,
       protected_spans_passed: protectedViolations === 0,
       geospatial_passed: geoSelectionAccuracy >= 0.90
     },
     sample_failures: sampleFailures,
-    honest_disclosure: "Deterministic rule layer measures rule coverage only; L3 contextual scientific cautions without exact regex cues require multi-layer semantic audit in Phase 13-14."
+    honest_disclosure: "L1 scores classify whole sentences by any language alert. Exact edit spans, semantic adequacy and independent language review are unmeasured. L3 counts scientific caution flags."
   };
 
   if (writeReport) {

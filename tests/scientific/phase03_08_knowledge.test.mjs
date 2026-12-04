@@ -79,7 +79,7 @@ test("Phase 06: curated error-correction bank (E01-E80, X01-X40, G01-G40) and fr
   const ids = new Set(errs.map(r => r.id));
   assert.ok(ids.has("E01") && ids.has("E80") && ids.has("X01") && ids.has("X40") && ids.has("G01") && ids.has("G40"));
 
-  const holdoutRaw = readFileSync(path.join(ROOT, "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl"), "utf8");
+  const holdoutRaw = readFileSync(path.join(ROOT, "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl"), "utf8").replaceAll("\r\n", "\n");
   const holdoutSha = createHash("sha256").update(holdoutRaw, "utf8").digest("hex");
   const manifest = readJson("knowledge/arabic-academic/evaluation/holdout-manifest.json");
   assert.equal(manifest.status, "FROZEN_HELD_OUT");

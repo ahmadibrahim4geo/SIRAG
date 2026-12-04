@@ -16,7 +16,12 @@ def verify(directory):
             else:
                 manifest=json.loads((p/'plugins/full-bundle-files.json').read_text(encoding='utf-8'))
                 if set(names)!={'sirag/'+x for x in manifest}:raise ValueError('Manifest mismatch')
-                subprocess.run(['node','--test','tests/core.test.mjs'],cwd=p,check=True,capture_output=True,text=True)
+                node_tests = subprocess.run(
+                    ['node', 'scripts/run_node_tests.mjs'], cwd=p, capture_output=True, encoding='utf-8',
+                    env={**os.environ, 'SIRAG_PYTHON': sys.executable}, timeout=120,
+                )
+                if node_tests.returncode:
+                    raise ValueError('Packaged Node suite failed:\n' + '\n'.join(node_tests.stdout.splitlines()[-40:]) + node_tests.stderr)
                 subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_build_skill_bundle.py'],cwd=p,check=True,capture_output=True,text=True)
             result.append({'archive':name,'entries':len(names),'status':'PASS_ISOLATED_STRUCTURE_AND_CORE_FIXTURE','host_install':'NOT_RUN'})
     print(json.dumps(result,indent=2));return result
@@ -82,6 +87,12 @@ def verify_native(directory, repo):
                 ('tools/call', {'name':'sirag_discover_data_sources', 'arguments':{'spec':{'topics':['elevation']}}}),
                 ('tools/call', {'name':'sirag_read_source_folder', 'arguments':{'folder':'references','read_authorized':True}}),
                 ('tools/call', {'name':'sirag_read_source_folder', 'arguments':{'folder':'../outside','read_authorized':True}}),
+                ('tools/call', {'name':'sirag_lookup_knowledge', 'arguments':{'query':{
+                    'language':'ar-EG', 'rhetorical_function':'disambiguate-pronunciation', 'permitted_source_ids':['B07'],
+                }}}),
+                ('tools/call', {'name':'sirag_diacritize_arabic', 'arguments':{'text':'يعد البعد المكاني مؤشرا.', 'operation':'ADD', 'mode':'D1'}}),
+                ('tools/call', {'name':'sirag_translate_audit', 'arguments':{'source_text':'Cairo 31.2 °C and Luxor 21.3 °C.', 'target_text':'سجلت القاهرة 21.3 °C والأقصر 31.2 °C.', 'direction':'en-ar'}}),
+                ('tools/call', {'name':'sirag_benchmark_status', 'arguments':{'check_gate':'gold_release', 'task':'both'}}),
             ]
             requests = [{'jsonrpc':'2.0','method':method,'params':params,'id':index} for index,(method,params) in enumerate(calls)]
             result = subprocess.run(
@@ -91,7 +102,7 @@ def verify_native(directory, repo):
             )
             replies = {row['id']: row['result'] for row in map(json.loads,result.stdout.splitlines())}
             tools = {tool['name'] for tool in replies[1]['tools']}
-            if replies[0]['protocolVersion'] != '2024-11-05' or not {'sirag_advisory_session','sirag_read_source_folder'} <= tools:
+            if replies[0]['protocolVersion'] != '2024-11-05' or not {'sirag_advisory_session','sirag_read_source_folder','sirag_diacritize_arabic','sirag_translate_audit','sirag_benchmark_status'} <= tools or len(tools) != 27:
                 raise ValueError(f'Native plugin handshake failed for {host}')
             discovery = json.loads(replies[2]['content'][0]['text'])
             inventory = json.loads(replies[3]['content'][0]['text'])
@@ -100,6 +111,18 @@ def verify_native(directory, repo):
                     replies[3]['isError'] or [file['path'] for file in inventory['files']] != ['fixture.txt'] or
                     not replies[4]['isError'] or 'escapes authorized workspace' not in denied.get('error','')):
                 raise ValueError(f'Native plugin workspace or lookup failed for {host}')
+            knowledge = json.loads(replies[5]['content'][0]['text'])
+            expected_reference_ids = {'REF-AR-SELECTIVE-DIACRITICS', 'REF-AR-PLACE-NAME-DIACRITICS'}
+            if (replies[5]['isError'] or knowledge.get('auto_apply') is not False or
+                    {row['rule_id'] for row in knowledge.get('reference_guidance', [])} != expected_reference_ids):
+                raise ValueError(f'Native plugin reference guidance failed for {host}')
+            dia_out = json.loads(replies[6]['content'][0]['text'])
+            tr_out = json.loads(replies[7]['content'][0]['text'])
+            bench_out = json.loads(replies[8]['content'][0]['text'])
+            if (replies[6]['isError'] or 'يُعَدّ' not in dia_out.get('output_text', '') or
+                    replies[7]['isError'] or tr_out.get('s7_status') != 'FAIL' or
+                    replies[8]['isError'] or bench_out.get('gate_check', {}).get('status') != 'BLOCKED'):
+                raise ValueError(f'Native plugin TR/DIA/Benchmark check failed for {host}')
             results.append({'archive':filename,'status':'PASS_ISOLATED_WORKSPACE_AND_MCP_RUNTIME','host_install':'NOT_RUN'})
     return results
 

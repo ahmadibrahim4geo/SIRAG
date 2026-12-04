@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiacritizationIssue",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "segment_id",
+    "locator",
+    "span_start",
+    "span_end",
+    "original_text",
+    "proposed_forms",
+    "accepted_form",
+    "issue_type",
+    "linguistic_basis",
+    "evidence_ref",
+    "severity",
+    "confidence",
+    "action",
+    "user_decision",
+    "status"
+  ],
+  "properties": {
+    "issue_id": { "type": "string", "minLength": 1 },
+    "segment_id": { "type": "string", "minLength": 1 },
+    "locator": { "type": "string", "minLength": 1 },
+    "span_start": { "type": "integer", "minimum": 0 },
+    "span_end": { "type": "integer", "minimum": 0 },
+    "original_text": { "type": "string" },
+    "proposed_forms": { "type": "array", "items": { "type": "string" } },
+    "accepted_form": { "type": ["string", "null"] },
+    "issue_type": {
+      "type": "string",
+      "enum": [
+        "MISSING_MARK",
+        "WRONG_MARK",
+        "EXCESSIVE_MARK",
+        "STRUCTURAL_MARK",
+        "CASE_ENDING",
+        "AMBIGUOUS_READING",
+        "NAME_UNVERIFIED",
+        "INVALID_UNICODE",
+        "PROTECTED_SPAN_CHANGED",
+        "SOURCE_ERROR",
+        "VALID_VARIANT"
+      ]
+    },
+    "linguistic_basis": { "type": "string", "minLength": 1 },
+    "evidence_ref": { "type": ["string", "null"] },
+    "severity": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"] },
+    "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNRESOLVED"] },
+    "action": { "type": "string", "enum": ["APPLY", "ABSTAIN", "QUERY_USER", "REVIEW_REQUIRED", "BLOCK", "NO_OP"] },
+    "user_decision": { "type": ["string", "null"], "enum": ["pending", "accepted", "rejected", "deferred", "revised", null] },
+    "status": { "type": "string", "enum": ["OPEN", "APPLIED", "ABSTAINED", "BLOCKED", "VALID_VARIANT_ACCEPTED", "RESOLVED"] }
+  },
+  "additionalProperties": true
+}

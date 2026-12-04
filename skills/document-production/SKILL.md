@@ -41,3 +41,6 @@ For authorized numbering/index repair, route to [existing document repair plan](
 
 ## Selective advisory output
 Use the interactive advisory workflow and current source hash to apply only selected approved issues. For corrected paragraphs only, use scripts/advisory_paragraphs.py (DOCX/HTML/JSON) or equivalent supported host; color changed words alone, no unchanged paragraphs, and distinguish from actual Track Changes. Use native repair and validation after authorized layout changes.
+
+## Translation & Arabic Diacritization File Protection
+For translated or diacritized academic DOCX/CSV/XLSX/MD/HTML deliverables, route through `scripts/diacritization/doc_adapter.py` and `scripts/translation/doc_pipeline.py` on a new atomic output copy; preserve runs, hyperlinks, fields, equations, formulas, coordinates, and `SHA-256` original provenance, and emit explicit OCR warnings on scanned PDFs.

@@ -774,5 +774,3301 @@
   {
     "path": "reports/FINAL_V41_ACCEPTANCE_REPORT.md",
     "kind": "file"
+  },
+  {
+    "path": ".agents/skills/sirag/NOTICE.md",
+    "kind": "file"
+  },
+  {
+    "path": ".agents/skills/sirag/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-horizontal-dark.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-horizontal.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-mono-black.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-mono-gold.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-mono-green.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-mono-white.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-primary-dark.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/01_Logos/sirag-primary.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-app-icon.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-emblem-black.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-emblem-gold.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-emblem-green.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-emblem-white.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/02_Icons/sirag-emblem.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/03_Banners/sirag-banner-vector.svg",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/04_Guidelines/brand-guidelines.md",
+    "kind": "file"
+  },
+  {
+    "path": "SIRAG_Brand_Kit/04_Guidelines/palette.json",
+    "kind": "file"
+  },
+  {
+    "path": "adapters/geospatial/arcgis_pro_adapter.py",
+    "kind": "file"
+  },
+  {
+    "path": "adapters/geospatial/arcmap_adapter.py",
+    "kind": "file"
+  },
+  {
+    "path": "adapters/geospatial/arcmap_worker_py27.py",
+    "kind": "file"
+  },
+  {
+    "path": "adapters/geospatial/python_geo_adapter.py",
+    "kind": "file"
+  },
+  {
+    "path": "adapters/geospatial/qgis_adapter.py",
+    "kind": "file"
+  },
+  {
+    "path": "assets/brand/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/data_cards/dia_synthetic_b0_b5.md",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/data_cards/gold_status_card.md",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/data_cards/tr_synthetic_b0_b5.md",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/fixtures/dia_b0_diagnostic.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/fixtures/tr_b0_diagnostic.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/generators/__init__.py",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/generators/b0_diagnostics.py",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/manifests/b0_manifest.json",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/manifests/b4_target_manifest.json",
+    "kind": "file"
+  },
+  {
+    "path": "benchmarks/split_policy.md",
+    "kind": "file"
+  },
+  {
+    "path": "citation-styles/registry.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/behavior/intake-router.md",
+    "kind": "file"
+  },
+  {
+    "path": "core/behavior/message-templates.md",
+    "kind": "file"
+  },
+  {
+    "path": "core/capability-discovery/select.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/analysis-run.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/benchmark-case.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/benchmark-manifest.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/dataset-record.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/delivery-manifest.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/diacritization-brief.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/diacritization-issue.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/geo-research-plan.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/glossary-entry.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/map-spec.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/method-card.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/research-project-memory.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/review-issue.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/source-record.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/step-execution-record.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/translation-brief.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/translation-issue.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/contracts/visual-spec.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/evidence-contracts/claim-evidence.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/knowledge-router/adaptive-profile.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/knowledge-router/lookup.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/quality-gates/delivery.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/academic-product.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/adaptive-planning.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/advisory-session.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/document-map.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/examiner.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/router.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/supervision.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/visual-delivery-gate.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/role-router/weak-paragraph-detector.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/scientific-reasoning/advanced-research.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/scientific-reasoning/compare.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/scientific-reasoning/workflow.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "core/scope-contracts/session-charter.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "core/scope-contracts/task-contract.schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "data-sources/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ACADEMIC_WRITING_EVIDENCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ADAPTIVE_PLANNING.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ADVANCED_SPATIAL.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ANALYSIS_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/APPLIED_GEOGRAPHY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARABIC_ACADEMIC_DOCUMENTS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARABIC_DIACRITIZATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARABIC_LANGUAGE_REVIEW.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARABIC_PRECISION_LIMITS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/AVIATION_SOURCE_REPORT_GUIDE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/BENCHMARKS_AND_QUALITY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/CONSOLIDATED_ACCEPTANCE_BACKLOG.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/DEEP_SCIENTIFIC_INFERENCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/DEPENDENCIES.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/DIACRITIZATION_LIMITS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/DOCUMENT_REVIEW.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ENVIRONMENT_AND_GEOAI.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/EQUATION_LIBRARY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/EXECUTABLE_TOOLS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/FIELD_SPATIAL_CLIMATE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/GENERAL_RESEARCH_WORKFLOW.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/GEOGRAPHIC_DATA_DISCOVERY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/GEOGRAPHIC_NATIVE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/GOVERNANCE_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/INTERACTIVE_ADVISORY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/KNOWLEDGE_INDEX.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/LITERATURE_DISCOVERY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/METHOD_CARD_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/METHOD_COMPLETION_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/METHOD_INDEX.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/MULTILINGUAL_RESEARCH.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/NATIVE_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/NATIVE_GIS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/NATIVE_RESEARCH_WORKFLOW.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/PDF_CORPUS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/PLAN_V3_RECONCILIATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/PLATFORM_COMPATIBILITY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/PROVIDER_ADAPTERS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/QUALITY_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/RASTER_SCIENCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/REFERENCE_WORKFLOWS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/RELEASE_AND_PLATFORM_SUPPORT.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/RESEARCH_PRODUCTION_ROUTES.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/RESEARCH_PROJECT.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/REVIEW_AND_SERVICE_DISCOVERY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/REVIEW_MODES.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SCHOOL_ACCESSIBILITY_PROJECT.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SCIENTIFIC_NATIVE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_ACADEMIC_NUMBERING_AND_INDEXING_EXPANSION_PLAN.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_ACADEMIC_PRODUCTS_AND_ARABIC_REVIEW_EXPANSION.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_EXISTING_DOCUMENT_NUMBERING_REPAIR_PLAN.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_INTERACTIVE_RESEARCH_ADVISORY_EXPANSION_PLAN.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SIRAG_Independent_Advanced_Research_Methodology_Addendum.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SKILL_DISTRIBUTION.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SOURCE_REGISTRY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SPATIAL_VALIDATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/SPATIAL_WEIGHTS_EXTENSIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/TRANSLATION_ENGINE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/TRANSLATION_LIMITS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/adr/0001-foundation.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/adr/0002-local-adapters.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/adr/0003-structure-and-test-organization.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/repository-structure.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/academic-report-content.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/aviation-source-report-sample.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/nearest-schools.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/phase3-institute-paper-fixture.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/rainfall.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/synthetic-map-spec.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/synthetic-point-map.svg",
+    "kind": "file"
+  },
+  {
+    "path": "examples/synthetic-points.geojson",
+    "kind": "file"
+  },
+  {
+    "path": "examples/task-contract.local-only.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/v41-academic-knowledge-query.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/v41-claim-strength.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/workflows/climate-anomaly.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/workflows/environmental-suitability.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/workflows/population-services.json",
+    "kind": "file"
+  },
+  {
+    "path": "examples/workflows/urban-change.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/atiaf/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/compatibility-checks/preflight.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/dalil/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/external-skills/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/external-skills/easi-evaluation-ledger.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/external-skills/easi-v41-staging.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/flow-arrow/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/geological-cross-section/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/gis-data-repositories/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/gis-development-skills/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/gis-style-collection/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/gis-style-collection/fgdc-candidates.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/mdar/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/mirsad/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/ofoq/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/repository-discovery/resolve.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "integrations/sgi/adapter.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/academic-examiner/lenses.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/academic-examiner/viva-questions.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/evaluation/annotation-guide.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/evaluation/holdout-manifest.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/examples/error-correction.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/examples/paragraph-rewrites.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/examples/valid-counterexamples.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/grammar/disputed-variants.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/grammar/orthography-rules.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/grammar/syntax-and-agreement.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/model-bank/documents.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/model-bank/research-model-index.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/model-bank/research-model-readings.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/model-bank/sections-and-paragraphs.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/profiles/academic-style-schema.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/protocols/advisory.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/protocols/learning-and-feedback.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/protocols/source-grounding.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/protocols/thesis-defense-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/rhetoric/argumentation-and-cohesion.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/rhetoric/claim-strength-rules.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/rhetoric/communicative-functions.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/sources/extraction-ledger.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/sources/license-manifest.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/sources/reading-guides.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/sources/source-registry.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/terminology/concepts.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic-academic/terminology/institutional-variants.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/ambiguity/seeds_and_pairs.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/common_errors/error_patterns.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/geographical_names/gazetteer.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/grammar/rules.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/lexical_rules/patterns.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/morphology/rules.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/phonology/rules.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/scientific_terms/build_terms_500.py",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/scientific_terms/terms_500.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/sources/resource_evaluations.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/academic-writing.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/arabic-academic-phrase-frames.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/arabic-academic-style-observations.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/cartography.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/data-inspection.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/data-provenance.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/engine-selection.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/ethics.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/literature-methods.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/map-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/reproducibility.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/research-design.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/scientific-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/scoped-editing.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/source-evidence.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/spatial-methods.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/statistics-fieldwork.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/disciplinary-guides/visualization.md",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/equations/basic.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/equations/domain-equations.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/cartographic-error-bank.jsonl",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/classification-projection-guide.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/layout-templates-index.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/map-type-bank.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/method-cards-guidance.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/palette-bank.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/geospatial-research/sources/geospatial-sources.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/methodologies/catalog.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/methodologies/field-spatial-climate-sources.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/methodologies/landslide-susceptibility.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/methodologies/nearest-school.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/methodologies/plan-method-index.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/standards/registry.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/terminology/arabic-proofreading-rules.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/terminology/geographic-ar-en.csv",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/build_packs.py",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/build_shared_glossary.py",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/de/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/en/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/es/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/fr/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/ru/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/t3_experimental/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/packs/zh/pack.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/shared_glossary.json",
+    "kind": "file"
+  },
+  {
+    "path": "knowledge/translation/sources/resource_evaluations.json",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/analysis-methodologies/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/cartographic-color-palettes/starter.json",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/cartographic-symbols/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/data-source-registry/discovery-candidates.json",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/data-source-registry/starter.json",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/geospatial-algorithms/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/map-layout-templates/layouts.json",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/scientific-equations/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "libraries/scientific-validation-methods/registry.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/antigravity/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/antigravity/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/antigravity/mcp_config.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/antigravity/plugin.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/chatgpt/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/chatgpt/custom-gpt-instructions.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/chatgpt/openapi-actions.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-ai/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-ai/claude_desktop_config.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-code/.claude-plugin/plugin.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-code/.mcp.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/claude-code/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/codex/.mcp.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/codex/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/codex/plugin.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/cursor/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/cursor/mcp.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/full-bundle-files.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/packages/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/platforms.json",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/portable/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "plugins/portable/gemini-extension.json",
+    "kind": "file"
+  },
+  {
+    "path": "references/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/00_BASELINE_AUDIT.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/01_ARCHITECTURE_AND_DECISIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/02_REQUIREMENTS_COVERAGE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/04_IMPLEMENTATION_REPORT.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/05_INDEPENDENT_FUNCTIONAL_REVIEW.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/07_PLATFORM_COMPATIBILITY_AND_PACKAGING.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/08_FINAL_ACCEPTANCE_REPORT.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/ACADEMIC_EXAMINER_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/EXTERNAL_ACADEMIC_SKILLS_EVALUATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/KNOWLEDGE_GATE_METRICS.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/METHOD_ACCEPTANCE_MATRIX.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_00_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_01_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_02_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_03_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_05_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_06_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_07_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_08_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_09_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_10_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_11_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_12_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_13_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_14_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_15_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_16_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_17_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_18_22_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_23_25_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_26_30_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_32_33_FINAL_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/PHASE_34_CORE_ACCEPTANCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/SKILL_AUDIT.csv",
+    "kind": "file"
+  },
+  {
+    "path": "reports/SKILL_AUDIT_SUMMARY.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/STRUCTURE_AUDIT.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/V41_IMPLEMENTATION_REAUDIT.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/V41_REFERENCE_LIBRARY_CONTINUATION.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/V41_REQUIREMENT_CROSSWALK.ar.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/adaptive-planning-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/additional-upstream-metadata.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/analysis-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/authorization-recheck-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_diagnostic_latest.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_diagnostic_latest.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_synthetic_dia.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_synthetic_dia.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_synthetic_tr.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b0_synthetic_tr.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b1_synthetic_dia.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b1_synthetic_dia.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b1_synthetic_tr.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/b1_synthetic_tr.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/gold_gate_status.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/gold_gate_status.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/human_eval_status.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/benchmarks/human_eval_status.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/bundle-builder-native-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/catalog-test-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/climate-landscape-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-academic-docx-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-advanced-spatial-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-applied-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-baseline-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-document-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-geographic-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-method-card-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-native-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-native-workflow-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/confirmed-structure-model-ci.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/continuation-audit-2026-11-30.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/core-test-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/diacritization/DIA_ENGINE_BASELINE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/diacritization/WORD_COM_VERIFICATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/domain-equations-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/external-p0-readme-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/external-skill-documentation-review.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/external-skill-documentation-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/external-skill-metadata-recheck.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/fgdc-reference-evidence.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/field-research-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/field-spatial-climate-recheck.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/geoqa-test-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/gis-development-skills-p0-crosswalk.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/governance-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/hydrology-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/inventory-extended-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/method-index-coverage.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/method-search-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/multilingual-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/multilingual-routing-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/native-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/owner-catalog-full-index-audit.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/package-byte-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/phase2-live-literature-benchmark.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/plan-source-coverage.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/prior-batches-js-recheck.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/prior-batches-reconciliation.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/provider-adapter-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/quality-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/reference-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/research-project-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/research-test-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/review-modes-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/scientific-native-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/scientific-test-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/spatial-services-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/spatial-weights-extension-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/translation/PH00_INVENTORY_AND_BASELINE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/translation/SECTION7_RESOURCE_EVALUATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/translation/TR_ENGINE_BASELINE.md",
+    "kind": "file"
+  },
+  {
+    "path": "reports/v41-easi-priority-inspection.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/v41-easi-upstream-scan.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/v41-plan-index.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/v41-reference-probe.json",
+    "kind": "file"
+  },
+  {
+    "path": "reports/vector-native-evidence.json",
+    "kind": "file"
+  },
+  {
+    "path": "requirements-ci.txt",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_document_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_evidence.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_field_refresh.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_footer_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_index_validator.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_pdf_index_evidence.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/academic_rigor.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/acceptance_snapshot.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/advanced_spatial.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/advisor_engine.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/advisory_apply.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/advisory_paragraphs.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/advisory_session.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/analysis_extensions.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/anti_stub_scan.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/applied_geography.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/arabic_dictionary.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/arabic_proofread.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/basin_morphometry.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/__init__.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/__main__.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/cli.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/generators.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/manifest.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/report.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/benchmark/runner.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/build_skill_bundle.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/build_source_registries.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/catalog.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/chart_generator.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/check_arabic_dictionary_fixture.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/check_skill_archives.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/citation_integrity.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/climate_indices.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/climate_landscape.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/core.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/create_academic_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/cross_run_review.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/crossref.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/__init__.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/cli.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/doc_adapter.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/evaluator.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/morph_syntax_analyzer.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/operations.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/protected_spans.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/reviewer.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/selective_engine.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/diacritization/unicode_contract.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/docx_review.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/environment_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/equations.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/evaluate_knowledge_gate.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/field_research.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geo_research_plan.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geodata_discovery.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geographic_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geometry_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geoqa.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geospatial_capabilities.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/geospatial_delivery.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/governance_extensions.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/gwr_validation.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/hydrology_extensions.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/inspect_engines.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/install_local_skill.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/inventory_extended.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/literature_discovery.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/local_inventory.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/long_document_engine.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/map_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/map_series.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/method_index.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/multilingual.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/native_gis.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/native_plugin_profiles.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/native_workflow.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/network_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/numeric_consistency.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/operation_registry.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/pdf_corpus.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/probe_easi_upstream.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/probe_reference_urls.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/provider_adapters.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/quality_extensions.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/query_catalog.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/raster_operations.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/raster_products.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/raster_science.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/references.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/render_academic_fixture.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/render_pagination_fixture.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/research.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/research_io.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/research_plan_orchestrator.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/research_project.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/research_source_folder.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/review_modes.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/rigor_to_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/run_native_tests.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/run_node_tests.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/run_workflow.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/school_project.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/scientific.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/scientific_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/service_metadata.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/sirag.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/sirag_bench.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/sirag_mcp.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/source_products.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_consistency.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_cross_validation.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_inference.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_models_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_services.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/spatial_weights_extensions.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/statistical_inference.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/systematic_review_flow.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/terrain_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/tr_dia_mcp_bridge.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/__init__.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/claim_and_numbers.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/cli.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/doc_pipeline.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/evaluator.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/glossary.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/pipeline.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/translation/translation_memory.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/v41_easi_scan.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/v41_plan_inventory.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/vector_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "scripts/word_revisions.py",
+    "kind": "file"
+  },
+  {
+    "path": "skills/academic-document-indexing/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/academic-document-quality-assurance/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/academic-translation/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/academic-writing-authenticity/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/arabic-academic-formatting/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/arabic-diacritization/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/arabic-geographic-academic-writing/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/arabic-proofreading/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/bibliometrics/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/cartographic-color-science/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/cartographic-quality-assurance/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/cartographic-symbolization/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/chart-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/claim-evidence-verification/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/contradiction-detection/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/data-preparation/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/data-source-discovery/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/document-production/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/english-proofreading/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/equation-validation/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/field-research/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/geographic-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/geospatial-analysis-review/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/geospatial-data-inspection/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/geospatial-engine-selection/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/hydrological-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/literature-review/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/local-geospatial-data-discovery/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/map-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/multicriteria-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/network-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/peer-review/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/publication-ethics/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/remote-sensing-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-defense/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-feasibility/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-gap-detection/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-planning/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-reproducibility/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/research-tool-generation/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/reviewer-response/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-cartography/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-data-quality/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-document-architecture/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-document-intelligence/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-map-production/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-report-production/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-review/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-visualization/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/scientific-writing/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/source-verification/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/spatial-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/spatial-methodology-discovery/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/spatial-statistics/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/statistical-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/systematic-review/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/table-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/terrain-analysis/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/thesis-consistency/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/thesis-dissertation-structure/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/writing-style-learning/SKILL.md",
+    "kind": "file"
+  },
+  {
+    "path": "templates/academic-documents/arabic-geographic-glossary.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/academic-documents/outlines.json",
+    "kind": "file"
+  },
+  {
+    "path": "templates/academic-documents/profiles.json",
+    "kind": "file"
+  },
+  {
+    "path": "templates/academic-documents/section-evidence.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/author-profile.md",
+    "kind": "file"
+  },
+  {
+    "path": "templates/claim-evidence.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/data-inventory.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/dataset-provenance.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/document-profiles/profiles.json",
+    "kind": "file"
+  },
+  {
+    "path": "templates/fact-ledger.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/peer-review.md",
+    "kind": "file"
+  },
+  {
+    "path": "templates/question-data-method.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/research-proposal.md",
+    "kind": "file"
+  },
+  {
+    "path": "templates/review-issues.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/reviewer-response.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/screening-log.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/study-matrix.csv",
+    "kind": "file"
+  },
+  {
+    "path": "templates/symbol-crosswalk.csv",
+    "kind": "file"
+  },
+  {
+    "path": "tests/adaptive-planning.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/analysis_extensions.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/applied_geography.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/benchmarks/phase00_baseline_routing.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/benchmarks/phase10_knowledge_gate.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/benchmarks/phase12_nl_routing_120.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/benchmarks/phase15_citations_60.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/benchmarks/phase30_comprehensive_benchmark.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/cartography/map-gates.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/catalog.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/climate_landscape.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/core.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/crossref.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/documents/academic-routing.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/documents/advisory-session.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/documents/document-scope.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/documents/visual-delivery-gate.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/equations.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/field_research.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/arabic-academic-review-cases.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/arabic-academic-review-holdout.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/arabic-syntax-context-cases.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/natural-earth-capitals.geojson",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/natural-earth-countries.geojson",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/natural-earth-provenance.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/routing-baseline-120.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/fixtures/structure-exceptions.json",
+    "kind": "file"
+  },
+  {
+    "path": "tests/geoqa.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/governance_extensions.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/hydrology_extensions.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/academic-product.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/acceptance-snapshot.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/adaptive-profile.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/bilingual-catalog.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/general-workflow.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/geodata-discovery.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/geodata-providers.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/integration-gates.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/literature-discovery.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/phase13_17_review_advisor.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/phase18_20_research_flow.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/phase23_24_supervision_examiner.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/sirag-mcp.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/tr_dia_mcp.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/integration/v41-structured-routes.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/method_index.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/multilingual.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/packaging/structure.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/provider_adapters.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/quality_extensions.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/references.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/research.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scenarios/examiner_60.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scenarios/phase12_behaviour_20.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scenarios/phase29_behaviour_40.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/academic-evidence.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/academic-rigor.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/advanced-research.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/method-evidence.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/method-status.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/phase03_08_knowledge.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/scientific/systematic-review-flow.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/security/scope-gates.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/spatial_services.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/spatial_weights_extensions.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_academic_document_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_academic_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_academic_footer_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_academic_index_validator.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_academic_pdf_index_evidence.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_advanced_spatial.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_advisory_apply.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_advisory_paragraphs.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_anti_stub_scan.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_arabic_proofread.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_benchmark_scaffold.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_build_skill_bundle.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_contracts.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_create_academic_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_cross_run_review.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_deep_science.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_diacritization_engine.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_docx_review.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_environment_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_geographic_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_geometry_repair.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_inspect_engines.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_install_local_skill.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_inventory.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_inventory_extended.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_map_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_map_series.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_method_completion.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_native_extensions.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_native_gis.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_native_workflow.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_network_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_numeric_consistency.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_pdf_corpus.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_phase01_02_sources.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_phase18_22_gri_engines.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_phase25_long_doc_200p.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_phase26_27_e2e_pipeline.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_raster_operations.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_raster_science.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_real_geography.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_research_project.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_research_source_folder.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_review_modes.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_rigor_to_docx.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_school_project.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_scientific_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_service_metadata.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_spatial_consistency.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_spatial_cv.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_spatial_models_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_tr_dia_contracts.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_tr_dia_documents.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_tr_dia_security.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_translation_engine.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_vector_native.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/unit/core-gates.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "tests/unit/tr_dia_contracts.test.mjs",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/geospatial-analysis.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/E1-standalone-examiner.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/E2-viva-prep.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/E3-reviewer-rebuttal.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/E4-defense-brief.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/G1-map-only-from-folder.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/G2-spatial-analysis-dag.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/P1-research-proposal.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/P2-technical-report.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/P3-data-to-figures.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/R1-review-whole-document.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/R2-language-only.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/R3-weak-paragraphs.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/R4-revision-check.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/S1-supervision-round.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA01-selective-d1.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA02-partial-d2.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA03-full-d4.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA04-morphological-d3.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA05-case-endings-d5.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA06-review-explain.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA07-correct.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA08-complete.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA09-remove.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA10-custom-scope.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA11-terms-names.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA12-pronunciation-guide.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA13-compare-readings.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA14-document-dia.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA15-translation-integration.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA16-researcher-profile.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/DIA17-ambiguity-analysis.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/diacritization/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/README.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR01.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR02.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR03.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR04.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR05.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR06.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR07.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR08.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR09.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR10.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR11.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR12.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR13.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR14.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR15.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR16.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR17.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR18.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR19.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/recipes/translation/TR20.md",
+    "kind": "file"
+  },
+  {
+    "path": "workflows/research-lifecycle.md",
+    "kind": "file"
+  },
+  {
+    "path": "skills/arabic-diacritization",
+    "kind": "directory"
+  },
+  {
+    "path": "benchmarks",
+    "kind": "directory"
+  },
+  {
+    "path": "benchmarks/manifests",
+    "kind": "directory"
+  },
+  {
+    "path": "benchmarks/generators",
+    "kind": "directory"
+  },
+  {
+    "path": "benchmarks/fixtures",
+    "kind": "directory"
+  },
+  {
+    "path": "benchmarks/data_cards",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/arabic/diacritization",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/translation",
+    "kind": "directory"
+  },
+  {
+    "path": "workflows/recipes/diacritization",
+    "kind": "directory"
+  },
+  {
+    "path": "workflows/recipes/translation",
+    "kind": "directory"
+  },
+  {
+    "path": "scripts/diacritization",
+    "kind": "directory"
+  },
+  {
+    "path": "scripts/translation",
+    "kind": "directory"
+  },
+  {
+    "path": "scripts/benchmark",
+    "kind": "directory"
+  },
+  {
+    "path": "reports/benchmarks",
+    "kind": "directory"
+  },
+  {
+    "path": "reports/diacritization",
+    "kind": "directory"
+  },
+  {
+    "path": "reports/translation",
+    "kind": "directory"
   }
 ]

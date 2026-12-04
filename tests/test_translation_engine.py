@@ -1,0 +1,89 @@
+"""Comprehensive unit & diagnostic tests for SIRAG Scientific Translation Engine (TR)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from benchmarks.generators.b0_diagnostics import build_tr_b0_cases
+from scripts.translation.evaluator import compute_chrf_plus_plus, compute_mqm_score, evaluate_tr_benchmark_case
+from scripts.translation.glossary import check_glossary_compliance
+from scripts.translation.pipeline import audit_translation_pair
+from scripts.translation.translation_memory import TranslationMemoryStore
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestTranslationEngine(unittest.TestCase):
+    def test_all_7_language_packs_have_40_plus_pitfalls_and_sources(self):
+        for lang in ("en", "fr", "es", "de", "ru", "zh", "t3_experimental"):
+            p = ROOT / "knowledge" / "translation" / "packs" / lang / "pack.json"
+            self.assertTrue(p.exists(), f"Missing pack {p}")
+            data = json.loads(p.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(data["pitfall_count"], 44)
+            self.assertGreaterEqual(len(data["sources"]), 3)
+            if lang == "zh":
+                self.assertIn("CJK", data["tokenization_policy"])
+            if lang == "t3_experimental":
+                self.assertEqual(data["max_supported_assurance"], "L1_EXPERIMENTAL_ONLY")
+
+    def test_all_28_b0_tr_diagnostic_cases_14_error_types(self):
+        cases = build_tr_b0_cases()
+        failures = []
+        for c in cases:
+            ev = evaluate_tr_benchmark_case(c)
+            if not ev["passed"]:
+                failures.append((c["case_id"], ev["issues"], ev["categories_found"]))
+        self.assertEqual(failures, [], f"TR B0 diagnostic failures: {failures}")
+
+    def test_glossary_inflection_tolerance_vs_forbidden(self):
+        gloss = [{"term_id": "T-RES", "lemma": "spatial resolution", "approved_forms": ["الاستبانة المكانية"], "forbidden_forms": ["الدقة الموضعية"]}]
+        # Plural inflection accepted without false alarm
+        ok = check_glossary_compliance("Spatial resolution across bands", "الاستبانات المكانية عبر النطاقات", gloss)
+        self.assertEqual(ok, [])
+        # Forbidden conflation caught
+        bad = check_glossary_compliance("Spatial resolution is 10 m", "الدقة الموضعية 10 م", gloss)
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0]["category"], "LOCKED_TERM_VIOLATION")
+
+    def test_tm_tmx_xliff_project_isolation_and_xxe_safety(self):
+        tm = TranslationMemoryStore()
+        tmx_ok = b'<?xml version="1.0"?><tmx version="1.4"><body><tu><tuv xml:lang="en"><seg>Basin area is 10 km2.</seg></tuv><tuv xml:lang="ar"><seg>\xd9\x85\xd8\xb3\xd8\xa7\xd8\xad\xd8\xa9 \xd8\xa7\xd9\x84\xd8\xad\xd9\x88\xd8\xb6 10 \xd9\x83\xd9\x852.</seg></tuv></tu></body></tmx>'
+        n = tm.import_tmx(tmx_ok, project_id="proj-A", direction="en-ar")
+        self.assertEqual(n, 1)
+        # Same project finds exact match; confidential proj-A blocked from proj-B!
+        tm.records[0]["confidential"] = True
+        self.assertEqual(len(tm.lookup("Basin area is 10 km2.", "proj-A", "en-ar")), 1)
+        self.assertEqual(len(tm.lookup("Basin area is 10 km2.", "proj-B", "en-ar", allow_cross_project=True)), 0)
+
+        xlf_ok = b'<?xml version="1.0"?><xliff version="1.2"><body><trans-unit id="1"><source>Mean slope</source><target>\xd9\x85\xd8\xaa\xd9\x88\xd8\xb3\xd8\xb7 \xd8\xa7\xd9\x84\xd8\xa7\xd9\x86\xd8\xad\xd8\xaf\xd8\xa7\xd8\xb1</target></trans-unit></body></xliff>'
+        self.assertEqual(tm.import_xliff(xlf_ok, project_id="proj-B", direction="en-ar"), 1)
+        self.assertIn("Mean slope", tm.export_csv("proj-B"))
+
+    def test_mqm_profiles_and_cjk_tokenization_and_chrf(self):
+        issues = [{"severity": "CRITICAL"}, {"severity": "MAJOR"}]
+        m1 = compute_mqm_score(issues, "كلمة واحدة اثنتان ثلاث أربع", "ar", "SIRAG-MQM-derived-1-5-10")
+        m2 = compute_mqm_score(issues, "كلمة واحدة اثنتان ثلاث أربع", "ar", "MQM-0-1-5-25")
+        self.assertEqual(m1["weighted_error_points"], 15)
+        self.assertEqual(m2["weighted_error_points"], 30)
+        zh = compute_mqm_score([], "植被覆盖度明显上升", "zh", "SIRAG-MQM-derived-1-5-10")
+        self.assertEqual(zh["denominator_unit"], "cjk_characters")
+        self.assertEqual(zh["denominator"], 9)
+        self.assertEqual(compute_chrf_plus_plus("hello world", "hello world"), 100.0)
+
+    def test_s1b_s6b_integration_t3_cap_and_no_pivot(self):
+        # AR->EN invokes S1b internal analysis while leaving Arabic source immutable
+        res_ar_en = audit_translation_pair("يعد البعد المكاني مؤشرا.", "Spatial distance is considered an indicator.", direction="ar-en")
+        self.assertTrue(res_ar_en["source_immutable"])
+        self.assertFalse(res_ar_en["hidden_pivot_used"])
+        self.assertTrue(res_ar_en["source_ambiguity_s1b"])
+        # EN->AR with D1 applies S6b + S7 re-check cleanly
+        res_en_ar = audit_translation_pair("Spatial distance (15 m) is key.", "يعد البعد المكاني (15 m) أساسيا.", direction="en-ar", target_diacritization_mode="D1")
+        self.assertIn("يُعَدّ", res_en_ar["target_text"])
+        self.assertEqual(res_en_ar["s7_status"], "PASS")
+        # T3 cannot exceed L1
+        res_t3 = audit_translation_pair("Alan 10 km2.", "المساحة 10 km2.", direction="tr-ar", requested_level="L3")
+        self.assertEqual(res_t3["effective_assurance_level"], "L1")
+
+
+if __name__ == "__main__":
+    unittest.main()

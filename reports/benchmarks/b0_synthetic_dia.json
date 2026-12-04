@@ -1,0 +1,132 @@
+{
+  "report_version": "1.0",
+  "generated_at": "2026-12-04T16:10:14Z",
+  "commit_hash": "c5d7fd4",
+  "os_platform": "Windows 11 (AMD64)",
+  "python_version": "3.14.7",
+  "skill_version": "0.9.0-rc",
+  "dataset_version": "v1.0",
+  "dataset_hash": "cdbbeba8e8e7dfb4b007d1794d3278612b23e3918b2757f0b0f6cf402dfb81f4",
+  "seed": 20261204,
+  "split_policy_ref": "benchmarks/split_policy.md",
+  "run": {
+    "suite": "scale",
+    "task": "dia",
+    "status": "PASS",
+    "offline": true,
+    "engine_modes": [
+      "sirag_dia_engine_v1"
+    ],
+    "unique_case_count": 9000,
+    "executed_count": 9000,
+    "passed_count": 9000,
+    "failed_count": 0,
+    "skipped_count": 0,
+    "not_run_count": 0,
+    "blocked_count": 0,
+    "test_executions": 9000,
+    "elapsed_seconds": 24.9446,
+    "p50_ms": 2.5362,
+    "p95_ms": 4.9299,
+    "peak_memory_mb": 1.933,
+    "by_domain": {
+      "climate_hydrology": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "human_geography": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "cartography_gis": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "remote_sensing": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "statistics_methods": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "academic_writing": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "interdisciplinary_science": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      },
+      "geomorphology": {
+        "executed": 1125,
+        "passed": 1125,
+        "failed": 0
+      }
+    },
+    "by_family": {
+      "preserve_base_and_protected": {
+        "executed": 1800,
+        "passed": 1800,
+        "failed": 0
+      },
+      "diacritic_mutations": {
+        "executed": 1440,
+        "passed": 1440,
+        "failed": 0
+      },
+      "morphology_templates": {
+        "executed": 1080,
+        "passed": 1080,
+        "failed": 0
+      },
+      "case_endings": {
+        "executed": 900,
+        "passed": 900,
+        "failed": 0
+      },
+      "context_contrastive_pairs": {
+        "executed": 900,
+        "passed": 900,
+        "failed": 0
+      },
+      "mode_selection_and_removal": {
+        "executed": 900,
+        "passed": 900,
+        "failed": 0
+      },
+      "unicode_order_and_bidi": {
+        "executed": 720,
+        "passed": 720,
+        "failed": 0
+      },
+      "names_terms_gis_numbers": {
+        "executed": 540,
+        "passed": 540,
+        "failed": 0
+      },
+      "long_context_chunking_resume": {
+        "executed": 450,
+        "passed": 450,
+        "failed": 0
+      },
+      "adversarial_injection_malformed": {
+        "executed": 270,
+        "passed": 270,
+        "failed": 0
+      }
+    },
+    "critical_failures": [],
+    "gold_status": "BLOCKED (synthetic/diagnostic execution only; Gold requires human adjudication)"
+  },
+  "external_resources": [
+    "none_required_offline"
+  ]
+}

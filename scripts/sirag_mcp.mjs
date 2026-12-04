@@ -55,7 +55,7 @@ import {
 import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs";
 
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "sirag-mcp", version: "0.4.0-dev" };
+const SERVER_INFO = { name: "sirag-mcp", version: "0.9.0-rc" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -241,7 +241,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_lookup_knowledge",
-    description: "Retrieve verified Arabic grammar, phrase frames, claim-strength rules, section models, bilingual concepts, and GRI cartographic/method guidance for AcademicKnowledgeQuery.",
+    description: "Retrieve contextual grammar, phrase frames, source-reviewed reference guidance, claim-strength rules, section models, bilingual concepts, and GRI cartographic/method guidance for AcademicKnowledgeQuery.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "object" } },
@@ -303,6 +303,8 @@ export const MCP_TOOLS = [
         qid: { type: "string" },
         answer_text: { type: "string" },
         manuscript_text: { type: "string" },
+        evidence_locator: { type: "string" },
+        evidence_quote: { type: "string" },
         r_output: { type: "object" },
         e_output: { type: "object" }
       },
@@ -361,6 +363,70 @@ export const MCP_TOOLS = [
         allow_temp: { type: "boolean" }
       },
       required: ["spec", "target_path"]
+    }
+  },
+  {
+    name: "sirag_diacritize_arabic",
+    description: "Run SIRAG Arabic Diacritization Engine (DIA) across modes D0-D5 and all 9 operations (ADD, COMPLETE, REVIEW, CORRECT, REMOVE, COMPARE, EXPLAIN, PRONUNCIATION_GUIDE, CUSTOM_SCOPE) preserving base letters and protected spans.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string" },
+        operation: { type: "string", enum: ["ADD", "COMPLETE", "REVIEW", "CORRECT", "REMOVE", "COMPARE", "EXPLAIN", "PRONUNCIATION_GUIDE", "CUSTOM_SCOPE"] },
+        mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5"] },
+        protected_spans: { type: "array", items: { type: "string" } },
+        remove_policy: { type: "string", enum: ["all", "keep_shadda", "keep_tanwin", "custom"] },
+        allow_mark_correction: { type: "boolean" },
+        custom_scope: { type: "object" },
+        brief: { type: "object" }
+      },
+      required: ["text"]
+    }
+  },
+  {
+    name: "sirag_translate_audit",
+    description: "Run SIRAG Scientific Translation S0-S8 audit (contextual numbers/entity swaps, units, claim strength, negation, locked glossary inflections, BiDi, MQM scoring, and optional S6b DIA).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        source_text: { type: "string" },
+        target_text: { type: "string" },
+        direction: { type: "string" },
+        protected_spans: { type: "array", items: { type: "string" } },
+        project_glossary: { type: "array", items: { type: "object" } },
+        locked_entities: { type: "array", items: { type: "object" } },
+        requested_level: { type: "string", enum: ["L0", "L1", "L2", "L3"] },
+        target_diacritization_mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5"] },
+        mqm_profile: { type: "string", enum: ["SIRAG-MQM-derived-1-5-10", "MQM-0-1-5-25"] }
+      },
+      required: ["source_text", "target_text"]
+    }
+  },
+  {
+    name: "sirag_translation_memory",
+    description: "Lookup or export project-isolated Translation Memory (TMX/CSV) enforcing strict confidential project boundaries.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        sub_action: { type: "string", enum: ["lookup", "export_tmx", "export_csv"] },
+        project_id: { type: "string" },
+        direction: { type: "string" },
+        query: { type: "string" },
+        domain: { type: "string" },
+        allow_cross_project: { type: "boolean" },
+        units: { type: "array", items: { type: "object" } }
+      }
+    }
+  },
+  {
+    name: "sirag_benchmark_status",
+    description: "Inspect SIRAG DIA/TR benchmark manifest integrity, B4 target vs executed status, and honest Gold/human gate availability.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        check_gate: { type: "string", enum: ["gold_release", "human_eval"] },
+        task: { type: "string", enum: ["both", "dia", "tr"] }
+      }
     }
   },
   ...[
@@ -660,6 +726,14 @@ export async function callMcpTool(name, args = {}) {
         manuscriptReviewHandoff(migrateSession(args.session_state), args, REVIEW_CATEGORIES));
     case "sirag_build_formatted_docx":
       return handleBuildFormattedDocx(args);
+    case "sirag_diacritize_arabic":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "dia", args }));
+    case "sirag_translate_audit":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "tr_audit", args }));
+    case "sirag_translation_memory":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "tm", args }));
+    case "sirag_benchmark_status":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "benchmark_status", args }));
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });
   }

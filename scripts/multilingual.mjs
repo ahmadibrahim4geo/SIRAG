@@ -43,3 +43,41 @@ export function checkTermConsistency(text,preferredTerms={}){
  }
  return {status:issues.length?"TERM_CONSISTENCY_REVIEW":"TERM_CONSISTENCY_OK",issues,protected_spans_preserved:true,auto_apply:false};
 }
+
+export function diacritizePolicyContract(input = {}) {
+ const mode = String(input.mode ?? "D1").toUpperCase();
+ const operation = String(input.operation ?? "ADD").toUpperCase();
+ if (!["D0", "D1", "D2", "D3", "D4", "D5"].includes(mode)) throw Error(`Unsupported DIA mode: ${mode}`);
+ if (!["ADD", "COMPLETE", "REVIEW", "CORRECT", "REMOVE", "COMPARE", "EXPLAIN", "PRONUNCIATION_GUIDE", "CUSTOM_SCOPE"].includes(operation)) {
+  throw Error(`Unsupported DIA operation: ${operation}`);
+ }
+ return {
+  mode,
+  operation,
+  preserve_existing_marks: input.preserve_existing_marks ?? (operation !== "CORRECT"),
+  allow_mark_correction: input.allow_mark_correction ?? (operation === "CORRECT"),
+  protect_quotes: input.protect_quotes ?? true,
+  external_services_allowed: false,
+  base_text_immutable: true,
+  engine_entrypoint: "scripts/diacritization/operations.py"
+ };
+}
+
+export function translationPipelineContract(input = {}) {
+ const direction = String(input.direction ?? "en-ar").toLowerCase();
+ const requested = String(input.assurance_level ?? "L2").toUpperCase();
+ const t1 = new Set(["en-ar", "ar-en"]);
+ const t2 = new Set(["fr-ar", "ar-fr", "es-ar", "ar-es", "de-ar", "ar-de", "ru-ar", "ar-ru", "zh-ar", "ar-zh"]);
+ const tier = t1.has(direction) ? "T1" : t2.has(direction) ? "T2" : "T3";
+ const effective = tier === "T3" && (requested === "L2" || requested === "L3") ? "L1" : requested;
+ return {
+  direction,
+  language_tier: tier,
+  requested_level: requested,
+  effective_assurance_level: effective,
+  hidden_pivot_allowed: false,
+  target_diacritization_mode: String(input.target_diacritization_mode ?? "D0").toUpperCase(),
+  mqm_profile: input.mqm_profile ?? "SIRAG-MQM-derived-1-5-10",
+  engine_entrypoint: "scripts/translation/pipeline.py"
+ };
+}

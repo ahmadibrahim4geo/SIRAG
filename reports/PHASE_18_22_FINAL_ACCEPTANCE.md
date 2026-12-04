@@ -1,5 +1,7 @@
 # SIRAG V4.1 Phases 18–22.3 Final Acceptance Report
 
+The [re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md) supersedes the aggregate GEO gate claim below. Current logs and hashes prove only their bounded file-backed checks.
+
 - **Phases**: 18 (Mode P), 19 (Literature/Gaps), 20 (GeoResearchPlan DAG), 21 (Engine Probe & Inventory), 22.1 (ArcMap/Pro/QGIS/Python Execution), 22.2 (Scientific Cartography & Charts), 22.3 (GRI-10 Delivery & Log-Derived Execution Guide)
 - **Status**: `FIXTURE_PASS` (with live ArcGIS Desktop/ArcMap 10.9.1 ArcInfo & QGIS 4.2.3 verification; ArcGIS Pro `TIMED_OUT` / `BLOCKED` honestly recorded)
 - **Date**: 2026-12-04

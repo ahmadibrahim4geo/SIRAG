@@ -2,10 +2,27 @@
 """
 GeoResearchPlan DAG Compiler, Cycle & Prerequisite Validator (SIRAG V4.1 Phase 20 / GRI-06).
 """
+from collections import deque
+from functools import lru_cache
 import json
-from pathlib import Path
 
 METRIC_AREA_METHODS = {"buffer", "kde", "choropleth", "density", "slope", "watershed", "d8_catchment", "rusle"}
+
+@lru_cache(maxsize=64)
+def metric_crs_status(crs: str) -> str:
+    try:
+        from pyproj import CRS
+        from pyproj.exceptions import CRSError
+    except ImportError:
+        return "CRS_VERIFIER_UNAVAILABLE"
+    try:
+        parsed = CRS.from_user_input(crs)
+    except CRSError:
+        return "UNKNOWN_OR_INVALID_CRS"
+    axes = parsed.axis_info[:2]
+    if not parsed.is_projected or len(axes) != 2 or any(axis.unit_conversion_factor != 1.0 for axis in axes):
+        return "NON_METRIC_PROJECTED_CRS"
+    return "VALID_METRIC_PROJECTED_CRS"
 
 def validate_geo_research_plan(plan: dict) -> dict:
     """Topologically validate DAG steps, CRS suitability for metric area/distance methods, and QA gates."""
@@ -30,10 +47,10 @@ def validate_geo_research_plan(plan: dict) -> dict:
             adj[dep].append(sid)
             indeg[sid] += 1
 
-    queue = [sid for sid, d in indeg.items() if d == 0]
+    queue = deque(sid for sid, d in indeg.items() if d == 0)
     order = []
     while queue:
-        cur = queue.pop(0)
+        cur = queue.popleft()
         order.append(cur)
         for nxt in adj[cur]:
             indeg[nxt] -= 1
@@ -50,16 +67,19 @@ def validate_geo_research_plan(plan: dict) -> dict:
         st = by_id[sid]
         method = str(st.get("method_id", "")).lower()
         step_crs = str(st.get("parameters", {}).get("crs", crs)).upper()
-        if method in METRIC_AREA_METHODS and step_crs in ("EPSG:4326", "WGS84", "CRS84", "GEOGRAPHIC", ""):
-            issues.append({
-                "step_id": sid,
-                "severity": "BLOCKING",
-                "reason": f"Method '{method}' requires an explicit metric projected CRS rather than '{step_crs or 'UNKNOWN'}'."
-            })
+        if method in METRIC_AREA_METHODS:
+            crs_status = metric_crs_status(step_crs)
+            if crs_status != "VALID_METRIC_PROJECTED_CRS":
+                issues.append({
+                    "step_id": sid,
+                    "severity": "BLOCKING",
+                    "reason": f"Method '{method}' requires a verified projected CRS with metre axes.",
+                    "crs_status": crs_status
+                })
         if not st.get("qa_checks"):
             issues.append({
                 "step_id": sid,
-                "severity": "MAJOR",
+                "severity": "BLOCKING",
                 "reason": f"Step '{sid}' is missing explicit qa_checks."
             })
 

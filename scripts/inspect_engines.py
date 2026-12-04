@@ -66,15 +66,19 @@ def probe_esri_runtime(engine, interpreter, *, timeout=30):
     return {**result, **evidence}
 
 
-def probe():
+def probe(*, modules=None, commands=None):
+    if modules is None:
+        modules = ("arcpy", "qgis", "osgeo", "rasterio", "pyogrio", "geopandas", "pyproj", "numpy", "scipy", "networkx", "xarray", "docx")
+    if commands is None:
+        commands = ("qgis", "gdalinfo", "Rscript", "grass", "whitebox_tools", "node")
     result=[]
-    for name in ("arcpy","qgis","osgeo","rasterio","pyogrio","geopandas","pyproj","numpy","scipy","networkx","xarray","docx"):
+    for name in modules:
         try: found=importlib.util.find_spec(name) is not None
         except (ImportError,ValueError): found=False
         try: version=importlib.metadata.version(name)
         except PackageNotFoundError: version=None
         result.append({"module":name,"discoverable":found,"distribution_version":version,"license_status":"UNVERIFIED","algorithm_status":"NOT_RUN"})
-    return {"python":sys.version,"modules":result,"commands":{x:bool(shutil.which(x)) for x in ("qgis","gdalinfo","Rscript","grass","whitebox_tools","node")},"limitations":"Discovery only; native initialization, tool availability and licensing require independent checks."}
+    return {"python":sys.version,"modules":result,"commands":{x:bool(shutil.which(x)) for x in commands},"limitations":"Discovery only; native initialization, tool availability and licensing require independent checks."}
 
 
 def main():

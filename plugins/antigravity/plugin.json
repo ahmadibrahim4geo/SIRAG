@@ -2,7 +2,7 @@
   "name": "sirag",
   "displayName": "SIRAG — Scientific Research & GIS",
   "version": "0.9.0-rc",
-  "description": "Integrated bilingual (Arabic/English) research institute skill, 14 workflows/recipes, Role E examiner, Geospatial Research Intelligence (GRI), and 23 local MCP tools.",
+  "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, 51 recipes (TR01-20 & DIA01-17), Arabic Diacritization (DIA), Scientific Translation, Role E, GRI GIS, and 27 MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"
@@ -15,6 +15,7 @@
   "suggestedPrompts": [
     "استخدم مهارة /sirag لإعداد تقرير علمي منظم عن المصادر المجانية والجزئية والمدفوعة لبيانات [اكتب المجال والمنطقة] مع التوثيق وحالة التحقق.",
     "Use /sirag to conduct a bilingual literature review and research gap matrix on [specify topic & period], separating FULL_TEXT from METADATA_ONLY.",
-    "استخدم /sirag لإعداد ورقة علمية موجزة بحد أقصى [8] صفحات حول [الموضوع] مع ضبط النحو والصرف والبلاغة العلمية وإخراج DOCX."
+    "استخدم /sirag لإعداد ورقة علمية موجزة بحد أقصى [8] صفحات حول [الموضوع] مع ضبط النحو والصرف والبلاغة العلمية وإخراج DOCX.",
+    "استخدم /sirag لتشكيل النص العربي تشكيلاً انتقائياً ذكياً (Mode DIA D1) أو لمراجعة ترجمة علمية بالضوابط العددية والمصطلحية (TR18)."
   ]
 }

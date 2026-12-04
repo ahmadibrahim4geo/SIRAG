@@ -1,5 +1,7 @@
 # SIRAG v4.1 — Final Master Acceptance Report (`0.9.0-rc`)
 
+**Acceptance after re-audit: PARTIAL.** The sections below record the historical release-candidate checkpoint. The [V4.1 re-audit](V41_IMPLEMENTATION_REAUDIT.ar.md) supersedes its aggregate completion, scoring, and acceptance claims. The published checkpoint CI [reported two failed jobs](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/47307271772).
+
 ## 1. Two-Stage Release Summary
 
 - **Stage 1 — Core Skill (`b28e08e` on `main`):** Completed Phases `00–30`, `32–34` across Arabic/English academic rigor, shared knowledge banks, `14` deterministic recipes, `R/P/S/D/A/E` intent & session routing, Examiner `E`, Supervision `S`, `202`-page stress verification, Geospatial Research Intelligence (`GRI-01..18` with live ArcMap `10.9.1`, QGIS `4.2.3`, and Python stack runs), security audit, documentation (`README.md` `<= 150` lines), local workspace sync (`.agents/skills/sirag`), and pushed cleanly to `origin/main`.
