@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VisualSpec Contract Schema (GRI-07)",
+  "type": "object",
+  "required": ["visual_id", "type_id", "title", "palette", "crs", "units", "elements", "source_attribution"],
+  "properties": {
+    "visual_id": { "type": "string" },
+    "type_id": { "type": "string" },
+    "title": { "type": "string" },
+    "palette": { "type": "string" },
+    "classification_method": { "type": "string" },
+    "breaks": { "type": "array", "items": { "type": "number" } },
+    "crs": { "type": "string" },
+    "units": { "type": "string" },
+    "elements": { "type": "array", "items": { "type": "string" } },
+    "source_attribution": { "type": "string" },
+    "approved_sha256": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["PROPOSED", "RENDERED", "QA_PASSED", "DELIVERED"] }
+  }
+}

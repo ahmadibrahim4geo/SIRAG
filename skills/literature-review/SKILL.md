@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries. مراجعة الأدبيات والدراسات السابقة وتحليلها نقديًا وببليومتريًا."
+description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries. مراجعة الأدبيات والدراسات السابقة وتحليلها نقديًا وببليومتريًا. DO NOT use as a substitute for strict systematic PRISMA protocols when a full review protocol was absent (use systematic-review)."
 metadata:
   version: "0.2.0-dev"
 ---

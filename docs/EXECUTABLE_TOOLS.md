@@ -24,6 +24,24 @@ Adaptive depth/impact planning and bounded recovery: [ADAPTIVE_PLANNING.md](ADAP
 
 CLI operations: `describe`, `pearson`, `inferentialDesign`, `terrainCell`, `topsis`, `sensitivity`, `spectral`, `spatialValidation`, `validationErrors`, `equation`, `datacite`, `powerDaily`, `powerRequest`, `landsatScale`, `methodSearch`, `methodCard`, `effort`, `approvalGate`, `recovery`. Native commands in [Scientific native](SCIENTIFIC_NATIVE.md); [Method index](METHOD_INDEX.md), [Equation library](EQUATION_LIBRARY.md), [Provider adapters](PROVIDER_ADAPTERS.md). CLI wiring is not a native Node acceptance result.
 
+## Reviewed academic rule lookup
+
+```sh
+node scripts/sirag.mjs knowledgeLookup examples/v41-academic-knowledge-query.json
+```
+
+Supply a query ID, BCP 47 language, function and explicit `permitted_source_ids`. Current functions cover `case-marking`, `agreement` and `verb-mood` in a small Arabic rule set. Results include recommendations, reviewed source locators, original examples and counterexamples. An empty source scope or unsupported language/function yields `NO_MATCH`. The operation uses bundled rules offline. Institutional and researcher profiles, scientific claim evaluation and editing require their own workflows.
+
+To retrieve an Arabic phrase frame, supply `section`, `rhetorical_function`, `claim_form`, `evidence_state` and the reference ID permitted by the query. For example, `discussion`, `propose-explanation`, `possible-explanation`, `partial` and `WR02` retrieve original frames for a possible interpretation. Fill a placeholder only from inspected evidence. The tagged frames and source locators are in the [phrase bank](../knowledge/disciplinary-guides/arabic-academic-phrase-frames.json).
+
+### Claim strength
+
+```sh
+node scripts/sirag.mjs claimStrength examples/v41-claim-strength.json
+```
+
+The caller supplies the exact claim, its epistemic form and its evidence state. The preflight identifies missing scope or support, incomplete literature coverage and screening counts, unreviewed causal identification, missing effect magnitude and uncertainty, missing scenario conditions or limits of detection. Its results guide a separate scientific review. No rewrites are applied. [Cautious scientific wording](https://www.phrasebank.manchester.ac.uk/using-cautious-language/) · [ASA principles on interpreting p-values](https://www.amstat.org/docs/default-source/amstat-documents/p-valuestatement.pdf)
+
 ## Field, services, climate and hydrology
 
 13 additional operations are exposed by the JSON CLI. See [field, spatial and climate tools](FIELD_SPATIAL_CLIMATE.md). The tracked source/test bodies passed 16 fixture checks in V8; native Node invocation, regional validation and host acceptance remain open.

@@ -1,4 +1,23 @@
-# Implementation tracker — 0.2.0-dev
+# Implementation tracker — 0.9.0-rc
+
+## V4.1 Stage 1 Core Acceptance — 4 December 2026
+
+- **Phases 00–30 Completed & Verified:** Knowledge banks (`arabic-academic`, `geospatial-research`, `academic-examiner`), `14` recipes (`workflows/recipes/`), `23` MCP tools (`scripts/sirag_mcp.mjs`), NL router (`119/120` = `99.17%`), Phase 10 G1/G2 holdout (`300` items: `l1_precision: 1.0`, `l1_recall: 0.23`, `valid_false_alarm_rate: 0.0`, `protected_span_violations: 0`, `geo: 20/20`), SciPy+GRIM `numeric_consistency.py` (`64/64`), `60`-ref citation benchmark (`N6–N8`), long-doc `202`-page stress test (`25/25`), Phase 29 cross-role scenarios (`41/42` = `97.62%`), and Phase 30 `50`-page `60`-defect + Blind `R` vs `R+E` benchmark (`35` findings, `l1_precision: 1.0`, `l3_recall: 1.0`, `unified_reconciled: 36`).
+- **GRI Runtime Verification:** Real execution passed on ArcMap `10.9.1` (`arcpy` Python 2.7), QGIS `4.2.3-Belém do Pará` (`Qt6`), and Python `3.14.7` (`geopandas`/`matplotlib`/`pymupdf`/`python-docx`) with shapefile sidecars and zero-orphan manifest (`scripts/geospatial_delivery.py`). `ArcGIS Pro` timed out (`BLOCKED`); native LibreOffice/Word COM conversion stayed `NOT_RUN` (`soffice: None`, `win32com: False`).
+- **Core Sync & Documentation:** Regenerated `SKILL.md` (`v0.9.0-rc`) from `standalone/SKILL.md`, refreshed `README.md` (`<= 150` lines), `README.ar.md`, and `docs/{LIMITATIONS,GEOSPATIAL_RESEARCH_INTELLIGENCE,ARCGIS_DESKTOP_COMPATIBILITY,EXECUTION_GUIDE_GENERATION}.md`. See [BENCHMARK_REPORT.md](../reports/BENCHMARK_REPORT.md).
+- **Stage 2 Platform Packages:** Multi-platform manifest updates and rebuilt native/portable ZIPs follow immediately after the Core push to `main`.
+
+## V4.1 — development checkpoint, 4 December 2026
+
+The current development specification is the owner-supplied V4.1 plan, identified by its SHA-256 in the [Phase 00 audit](../reports/PHASE_00_FINAL_ACCEPTANCE.md). Local baseline and GitHub `main` matched at `d01d534`. The [capability crosswalk](PLAN_V3_RECONCILIATION.md) and [reference review](../reports/PHASE_01_FINAL_ACCEPTANCE.md) record partial coverage. Existing acceptance obligations remain in force.
+
+- Inventoried 60 skill files, 29 router modes and 206 discovery-only Atlas entries. Kept the existing catalog resolver and recorded exact discovery links and possible name overlaps. Atlas access, upstream review and license coverage remain partial.
+- Corrected narrow grammar review routing and gated research-board PASS on a readable, hash-bound result scoped to the active input. Legacy free-text role observations remain inspectable as partial.
+- Expanded two Arabic grammar cases in the shared rules and added source-located lookup, a claim-strength preflight, and eight original phrase frames with explicit evidence conditions. Added exact-span F0.5 and clean-case false-alarm reporting. [Evidence through Phase 06](../reports/PHASE_06_FINAL_ACCEPTANCE.md)
+- Ran native synthetic metric buffer checks through ArcMap 10.9.1 and QGIS 4.2.3. Current evidence covers these specific processing tools, with further native integration and cartographic acceptance open.
+- Passed 254 Node tests and all 144 checks of the strict local Python fixture runner without skips. Visually inspected the synthetic Arabic choropleth. ArcGIS Pro ArcPy initialization failed on the Windows host.
+- Regenerated the root skill from the standalone source and verified an in-sync installation in the project's Skills folder.
+- Core acceptance and publication remain pending. Independent language evidence, remaining sources and the later research, document and GIS workflows require their own gates. Platform package rebuilding and compatibility runs follow the accepted core push.
 
 ## Academic products and research board checkpoint
 

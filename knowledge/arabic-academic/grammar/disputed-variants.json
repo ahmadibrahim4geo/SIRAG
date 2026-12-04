@@ -1,0 +1,86 @@
+{
+  "version": "v4.1-phase03",
+  "policy": "T5.3.2 Grammarian dispute & permissible variant catalog. Never flag entries marked PERMISSIBLE_VARIANT or GRAMMARIAN_DISPUTE as CONFIRMED_ERROR; explain accepted options neutrally.",
+  "variants": [
+    {
+      "id": "VAR-HAMZA-MASOOL",
+      "forms": ["مسؤول", "مسئول"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "رسم «مسؤول» يوافق قاعدة القوة الإملائية (ضمّ الهمزة بعد سكون)، ورسم «مسئول» يجيزه مجمع القاهرة في الأسلوب المصري/المطبعي لتفادي توالي واوين. يُحافظ على الاختيار مع توحيد الاتساق داخل الوثيقة الواحدة.",
+      "source_ids": ["AR06", "AR12"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-HAMZA-SHUOUN",
+      "forms": ["شؤون", "شئون"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "يجوز الرسم على الواو أو النبرة وفق قرار مجمع اللغة العربية بالقاهرة ومذهب المؤسسة؛ يُطلب الاتساق داخل الملف فقط.",
+      "source_ids": ["AR06", "AR12"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-NUMBER-MIAAH",
+      "forms": ["مئة", "مائة"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "«مئة» هو الرسم القياسي المعاصر المفضّل، و«مائة» وجه مألوف تقليديًا. لا يُصنّف أحدهما خطأً نحويًا.",
+      "source_ids": ["AR09", "AR12"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-KILTA-AGREEMENT",
+      "forms": ["كلتا المحطتين سجّلت", "كلتا المحطتين سجّلتا"],
+      "status": "GRAMMARIAN_DISPUTE",
+      "rule_note": "مراعاة اللفظ (المفرد: سجّلت) أفصح عند إضافتها إلى الظاهر، ومراعاة المعنى (التثنية: سجّلتا) جائزة عند جمهرة من النحاة.",
+      "source_ids": ["AR07", "B04"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-TAMMA-PASSIVE",
+      "forms": ["تم جمع البيانات", "جُمعت البيانات"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "«تمّ + مصدر» تركيب شائع جائز نحوًا، بينما يُعدّ البناء للمجهول أو المعلوم المباشر («جُمعت» أو «جمع الباحث») أوجز بلاغيًا؛ يظل اختيارًا أسلوبيًا لا خطأً.",
+      "source_ids": ["AR01", "AR03"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-ATHARA-PREP",
+      "forms": ["أثّر في", "أثّر على"],
+      "status": "GRAMMARIAN_DISPUTE",
+      "rule_note": "«أثّر في» هي التعدية القياسية التراثية، وأجاز معجميون معاصرون «أثّر على» على معنى الضغط والتسلط أو التضمين.",
+      "source_ids": ["AR06", "B01"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-SAAHAMA-ASHAMA",
+      "forms": ["أسهم في", "ساهم في"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "«أسهم» أدق معجميًا في معنى المشاركة بالبناء والنصيب، وأجاز مجمع القاهرة استعمال «ساهم» بالمعنى ذاته في الفصحى المعاصرة.",
+      "source_ids": ["AR06", "B01"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-AUTHOR-VOICE",
+      "forms": ["درس الباحث", "قمنا بدراسة", "دُرست الظاهرة"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "صوت الكاتب (الغائب، المتكلم الجمعي، المبني للمجهول) يتبع دليل المؤسسة وتقاليد التخصص، ولا يُمنع المتكلم مطلقًا.",
+      "source_ids": ["AR02", "WR03"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-TANWIN-ALIF-HAMZA",
+      "forms": ["شيئًا", "شيئاً"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "موضع رسم علامة التنوين (على الهمزة أو على الألف) اصطلاح طباعي تختلف فيه المجامع والمطابع؛ لا يُعدّ خطأً نحويًا.",
+      "source_ids": ["AR12", "XB01"],
+      "auto_replace": false
+    },
+    {
+      "id": "VAR-NADIRAN-FREQUENCY",
+      "forms": ["نادرًا", "قليلًا"],
+      "status": "PERMISSIBLE_VARIANT",
+      "rule_note": "كلاهما لفظ فصيح للحكم على التواتر؛ الإشكال في ادعاء الندرة أو القلة هو افتقاده سجل حصر الأدبيات لا سلامة اللفظ.",
+      "source_ids": ["WR02"],
+      "auto_replace": false
+    }
+  ]
+}

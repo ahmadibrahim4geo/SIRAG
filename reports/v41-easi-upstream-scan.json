@@ -1,0 +1,3994 @@
+{
+  "status": "DISCOVERY_ONLY",
+  "source": {
+    "catalog": "ClaudSkills Open Catalog",
+    "repository": "https://github.com/claudskills/catalog-public",
+    "license": "CC-BY-4.0",
+    "revision": "34a2bb28b3358f2e755c3df4d170a2448a3d0b1f",
+    "asset": "skills.parquet",
+    "sha256": "5a17130c5e9df51584b191e1d8ebcdc62bdf770e63e0873b9bdc237372bef256",
+    "attribution": "ClaudSkills.com. Selected columns and title matches extracted by SIRAG."
+  },
+  "rows_scanned": 179054,
+  "category_counts": {
+    "ads": 502,
+    "content": 8423,
+    "engineering": 26081,
+    "general": 104988,
+    "growth": 4280,
+    "product": 6319,
+    "sales": 2696,
+    "science": 9499,
+    "security": 9700,
+    "tools": 6566
+  },
+  "title_queries": {
+    "academic-ar": "\u0643\u062a\u0627\u0628\u0629\\s+\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629|\u0628\u0644\u0627\u063a\u0629\\s+\u0639\u0644\u0645\u064a\u0629|\u062a\u062f\u0642\u064a\u0642\\s+(?:\u0644\u063a\u0648\u064a|\u0639\u0631\u0628\u064a)|\u0646\u062d\u0648\\s+\u0639\u0631\u0628\u064a",
+    "academic-en": "academic (?:prose|writing|editing|style)|scientific (?:writing|clarity)|literature (?:review|matrix)",
+    "defense-ar": "\u0645\u0646\u0627\u0642\u0634\u0629\\s+(?:\u0627\u0644\u0631\u0633\u0627\u0644\u0629|\u0627\u0644\u0623\u0637\u0631\u0648\u062d\u0629)|\u062a\u062d\u0643\u064a\u0645\\s+\u0639\u0644\u0645\u064a",
+    "defense-en": "thesis defense|dissertation defense|academic examiner|viva voce|peer review",
+    "gis-ar": "\u062e\u0631\u0627\u0626\u0637\\s+\u0639\u0644\u0645\u064a\u0629|\u062a\u062d\u0644\u064a\u0644\\s+\u0645\u0643\u0627\u0646\u064a|\u0627\u0633\u062a\u0634\u0639\u0627\u0631\\s+\u0639\u0646\\s+\u0628\u0639\u062f|\u0646\u0638\u0645\\s+\u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a\\s+\u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a\u0629",
+    "gis-en": "scientific map|cartograph|geospatial|arcmap|qgis|spatial analysis|remote sensing",
+    "rigor-ar": "\u062a\u062d\u0642\u0642\\s+\u0625\u062d\u0635\u0627\u0626\u064a|\u0625\u0639\u0627\u062f\u0629\\s+\u0627\u0644\u0625\u0646\u062a\u0627\u062c|\u0633\u0646\u062f\\s+\u0627\u0644\u0627\u062f\u0639\u0627\u0621",
+    "rigor-en": "statistic(?:s|al) verif|research reproducib|evidence synthesi|claim evidence"
+  },
+  "title_query_counts": {
+    "academic-ar": 0,
+    "academic-en": 67,
+    "defense-ar": 0,
+    "defense-en": 29,
+    "gis-ar": 0,
+    "gis-en": 36,
+    "rigor-ar": 0,
+    "rigor-en": 6
+  },
+  "atlas_snapshot_sha256": "9ad2284c39062c6f9996b4ec2c7e78911c3af81ea7600eb591cdb71f1067a5f3",
+  "atlas_title_candidates": {
+    "ec5bf0d2721f76cc99922b24": {
+      "matches": 15,
+      "shown": [
+        {
+          "slug": "literature-review",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review/",
+          "author": "kocakburhan",
+          "author_url": "https://github.com/kocakburhan",
+          "source_url": "https://github.com/kocakburhan/asiye/blob/HEAD/.agents/skills/literature-review/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "literature-review--skills-k-dense-ai",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/literature-review__skills-k-dense-ai-literature-review/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "literature-review-2",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-2/",
+          "author": "ndesv21",
+          "author_url": "https://github.com/ndesv21",
+          "source_url": "https://github.com/ndesv21/openclaw-master-skills/blob/HEAD/skills/literature-review-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-danieldekay-copilot-config-promp",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-danieldekay-copilot-config-promp/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-danieldekay-copilot-config-promp/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-fabioc-aloha-youtube-mcp-vscode",
+          "name": "Literature Review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-fabioc-aloha-youtube-mcp-vscode/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-fabioc-aloha-youtube-mcp-vscode/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-jlaws-dotfiles",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-jlaws-dotfiles/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-jlaws-dotfiles/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-k-dense-ai-claude-scientific-sk",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-k-dense-ai-claude-scientific-sk/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-k-dense-ai-claude-scientific-sk/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-k-dense-ai-claude-scientific-wr-2",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-k-dense-ai-claude-scientific-wr-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-k-dense-ai-claude-scientific-wr-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-k-dense-ai-scientific-agent-ski-2",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-k-dense-ai-scientific-agent-ski-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-k-dense-ai-scientific-agent-ski-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-multidb",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-multidb/",
+          "author": "fabioc-aloha",
+          "author_url": "https://github.com/fabioc-aloha",
+          "source_url": "https://github.com/fabioc-aloha/Alex_Skill_Mall/blob/HEAD/plugins/academic-research/literature-review-multidb/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-ovachiever-droid-tings",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-ovachiever-droid-tings/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-ovachiever-droid-tings/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-review-sologa-codex-pipeline",
+          "name": "literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-sologa-codex-pipeline/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-review-sologa-codex-pipeline/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "c424eea944396e353ad2c9c7": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "cfe-literature-review",
+          "name": "cfe-literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/cfe-literature-review/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Awesome-Journal-Skills/blob/HEAD/Journal-of-Finance-and-Economics-Skills/skills/cfe-literature-review/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "a6d5e92c5d4e7b1675cee40d": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "conducting-literature-reviews-systematic",
+          "name": "conducting-literature-reviews-systematic",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/conducting-literature-reviews-systematic/",
+          "author": "CaseMark",
+          "author_url": "https://github.com/CaseMark",
+          "source_url": "https://github.com/CaseMark/skills/blob/HEAD/skills/med/conducting-literature-reviews-systematic/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "2aa6114a8b36182bd7cad346": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-search",
+          "name": "academic-search",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-search/",
+          "author": "claude-office-skills",
+          "author_url": "https://github.com/claude-office-skills",
+          "source_url": "https://github.com/claude-office-skills/skills/blob/9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11/academic-search/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "22a3441a33fc3ffb195db9cb": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-review-builder",
+          "name": "literature-review-builder",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-builder/",
+          "author": "mohitagw15856",
+          "author_url": "https://github.com/mohitagw15856",
+          "source_url": "https://github.com/mohitagw15856/pm-claude-skills/blob/HEAD/exports/openclaw/literature-review-builder/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "196f9c80da0d2f40e5bf0cf7": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-reviewer",
+          "name": "literature-reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-reviewer/",
+          "author": "OpenSourcePharmaFoundation",
+          "author_url": "https://github.com/OpenSourcePharmaFoundation",
+          "source_url": "https://github.com/OpenSourcePharmaFoundation/ospf-ayurveda-kg/blob/c5224ae1ef3a49d7bc12401f47c2141b2c9ecf52/.claude/skills/literature-reviewer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "49aaedf8f6255c7944129627": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-review-planner",
+          "name": "literature-review-planner",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-planner/",
+          "author": "travisjneuman",
+          "author_url": "https://github.com/travisjneuman",
+          "source_url": "https://github.com/travisjneuman/.claude/blob/HEAD/skills/literature-review-planner/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "729800f215aefd9c93c212d2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-review-writing",
+          "name": "literature-review-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-review-writing/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/composition/literature-review-writing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "0c71ec459a328dab43e4fc9a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "find-literature",
+          "name": "find-literature",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/find-literature/",
+          "author": "allenai",
+          "author_url": "https://github.com/allenai",
+          "source_url": "https://github.com/allenai/asta-plugins/blob/3424f3f09891d9f40e53d4dc49b766290278ce3f/plugins/asta-preview/skills/find-literature/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "c7cec1f49ea5866d819dd364": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-analyst",
+          "name": "literature-analyst",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-analyst/",
+          "author": "gqy20",
+          "author_url": "https://github.com/gqy20",
+          "source_url": "https://github.com/gqy20/IssueLab/blob/9e920be18ef919db5ba48b2e7e0fe73c11f8b11d/agents/gqy20/.claude/skills/literature-analyst/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "40b6020ef4269cae08981d9d": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "literature-researcher",
+          "name": "literature-researcher",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-researcher/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-researcher/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "literature-researcher-dangeles-claude",
+          "name": "literature-researcher",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-researcher-dangeles-claude/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-researcher-dangeles-claude/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "d5ba7de9a88876342fd3472f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-search-arxiv",
+          "name": "literature-search-arxiv",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-search-arxiv/",
+          "author": "google-deepmind",
+          "author_url": "https://github.com/google-deepmind",
+          "source_url": "https://github.com/google-deepmind/science-skills/blob/HEAD/skills/literature_search_arxiv/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "509e8a35ade847380b87942a": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "systematic-literature-review",
+          "name": "systematic-literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/systematic-literature-review/",
+          "author": "M4F-S",
+          "author_url": "https://github.com/M4F-S",
+          "source_url": "https://github.com/M4F-S/Ultimate-Claude-Skills/blob/e97e16991259fcf2649aa3ba071dd1efed7348af/Agents/deer-flow/skills/public/systematic-literature-review/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "systematic-literature-review-huangwb8-chineseresearchlatex-3",
+          "name": "systematic-literature-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/systematic-literature-review-huangwb8-chineseresearchlatex-3/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/systematic-literature-review-huangwb8-chineseresearchlatex-3/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "bc9d9e370d6a056c54eea5e0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "deep-literature-search",
+          "name": "deep-literature-search",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/deep-literature-search/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/literature/search/deep-literature-search/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e0b05d9e1b4c3a85f2ccf5f6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-matrix",
+          "name": "literature-matrix",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-matrix/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/literature-matrix/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "25500365d806397d86e6b620": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-note",
+          "name": "literature-note",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-note/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/29-quarcs-lab-project20XXy/dot-claude/skills/literature-note/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "aa85416ebd831a40a9f8a187": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "literature-tracker",
+          "name": "literature-tracker",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/literature-tracker/",
+          "author": "igptai",
+          "author_url": "https://github.com/igptai",
+          "source_url": "https://github.com/igptai/skills/blob/HEAD/plugins/igpt-research/skills/literature-tracker/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "208bb963b459121aa7688794": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-nature-nature-literature-pipeline",
+          "name": "nature-literature-pipeline",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-nature-nature-literature-pipeline/",
+          "author": "\u5341\u4e94 (JL Lab)",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-nature-nature-literature-pipeline/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "nature-literature-pipeline",
+          "name": "nature-literature-pipeline",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/nature-literature-pipeline/",
+          "author": "\u5341\u4e94 (JL Lab)",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/awesome-skills/nature-literature-pipeline/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "3777ac6f0a5c255b72779b63": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-with-citations",
+          "name": "research-with-citations",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-with-citations/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-with-citations/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "6a7e2e16c49ef0c29d8e2ea9": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "litreview-citation-chain",
+          "name": "litreview-citation-chain",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/litreview-citation-chain/",
+          "author": "KunanonJ",
+          "author_url": "https://github.com/KunanonJ",
+          "source_url": "https://github.com/KunanonJ/codex-skills-hub/blob/HEAD/skills/litreview-citation-chain/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "62ca80d270f1414431ede767": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-and-synthesis",
+          "name": "research-and-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-and-synthesis/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-and-synthesis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "dafaf1dc75b6483c05c6e32a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "comparative-synthesis",
+          "name": "comparative-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/comparative-synthesis/",
+          "author": "Alex0nder",
+          "author_url": "https://github.com/Alex0nder",
+          "source_url": "https://github.com/Alex0nder/awesome-codex-plugins/blob/HEAD/plugins/papersflow-ai/papersflow-codex-plugin/skills/comparative-synthesis/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "956d9e291bf9ba94a7b2894b": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "meta-analysis",
+          "name": "meta-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/meta-analysis/",
+          "author": "Aperivue",
+          "author_url": "https://github.com/Aperivue",
+          "source_url": "https://github.com/Aperivue/medsci-skills/blob/HEAD/skills/meta-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d0f16173eb7483f6d22d0e65": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-nature-nature-academic-search",
+          "name": "nature-academic-search",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-nature-nature-academic-search/",
+          "author": "hamzabellouch",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-nature-nature-academic-search/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "nature-academic-search",
+          "name": "nature-academic-search",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/nature-academic-search/",
+          "author": "Community contribution, refactored into static/dynamic layers",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/awesome-skills/nature-academic-search/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5a31854d16d8c2749faa23d0": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "design-research-synthesis",
+          "name": "research-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/design-research-synthesis/",
+          "author": "alo-exp",
+          "author_url": "https://github.com/alo-exp",
+          "source_url": "https://github.com/alo-exp/silver-bullet/blob/HEAD/forge/skills/design-research-synthesis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "research-synthesis",
+          "name": "research-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-synthesis/",
+          "author": "jacob-balslev",
+          "author_url": "https://github.com/jacob-balslev",
+          "source_url": "https://github.com/jacob-balslev/skill-graph/blob/HEAD/marketplace/skills/research-synthesis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "7be70aa1ced3bb3292e6daae": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "evidence-synthesis",
+          "name": "evidence-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/evidence-synthesis/",
+          "author": "SylphxAI",
+          "author_url": "https://github.com/SylphxAI",
+          "source_url": "https://github.com/SylphxAI/skills/blob/HEAD/skills/evidence-synthesis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "59ee8a883b35c494ff4a3766": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-synthesis-engine",
+          "name": "research-synthesis-engine",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-synthesis-engine/",
+          "author": "r-irbe",
+          "author_url": "https://github.com/r-irbe",
+          "source_url": "https://github.com/r-irbe/proof-skills/blob/HEAD/skills/research-synthesis-engine/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "8a8ff467e56a5e8846bc71d5": {
+      "matches": 3,
+      "shown": [
+        {
+          "slug": "knowledge-synthesis",
+          "name": "knowledge-synthesis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/knowledge-synthesis/",
+          "author": "FreedomIntelligence",
+          "author_url": "https://github.com/FreedomIntelligence",
+          "source_url": "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/blob/HEAD/skills/knowledge-synthesis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "knowledge-synthesis-duc01226-easy-claude",
+          "name": "knowledge-synthesis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/knowledge-synthesis-duc01226-easy-claude/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/knowledge-synthesis-duc01226-easy-claude/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "knowledge-synthesis-fabioc-aloha-airs-data-analysis",
+          "name": "knowledge-synthesis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/knowledge-synthesis-fabioc-aloha-airs-data-analysis/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/knowledge-synthesis-fabioc-aloha-airs-data-analysis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "63cfae56259bdd942931ad6a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "synthesis-frameworks",
+          "name": "synthesis-frameworks",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/synthesis-frameworks/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/a9dde03250f2a2e4b45a3af84ba5d81a032637e9/skills/product/synthesis-frameworks/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "1704ddff4ebe76c3dae61d99": {
+      "matches": 4,
+      "shown": [
+        {
+          "slug": "openalex-database",
+          "name": "openalex-database",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/openalex-database/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "CC0-1.0"
+        },
+        {
+          "slug": "openalex-database--skills-k-dense-ai",
+          "name": "openalex-database",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/openalex-database--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/openalex-database__skills-k-dense-ai-openalex-database/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "openalex-database-2e727022",
+          "name": "openalex-database",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/openalex-database-2e727022/",
+          "author": "tools-only",
+          "author_url": "https://github.com/tools-only",
+          "source_url": "https://github.com/tools-only/X-Skills/blob/efb931b2e3f5d32b229105a9364b072ac5f51d85/research/115-openalex-database_2e727022/skill.md",
+          "license": ""
+        },
+        {
+          "slug": "openalex-database-davila7-claude-code-template",
+          "name": "openalex-database",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/openalex-database-davila7-claude-code-template/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/openalex-database-davila7-claude-code-template/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e64b45ee449b3b7961b9b751": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "openalex",
+          "name": "openalex",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/openalex/",
+          "author": "mvanhorn",
+          "author_url": "https://github.com/mvanhorn",
+          "source_url": "https://github.com/mvanhorn/printing-press-library/blob/HEAD/library/other/openalex/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "openalex-wanshuiyin-auto-claude-code-res",
+          "name": "openalex",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/openalex-wanshuiyin-auto-claude-code-res/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/openalex-wanshuiyin-auto-claude-code-res/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "f4644337de871d8e1a575968": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "arxiv-analysis",
+          "name": "arxiv-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/arxiv-analysis/",
+          "author": "diegosouzapw",
+          "author_url": "https://github.com/diegosouzapw",
+          "source_url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/a6b3c3005cedf056a48b084671c6282426d6e9fc/skills/tools/arxiv-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "0e5358b73d5897655e95a9a9": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "arxiv-research",
+          "name": "arxiv-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/arxiv-research/",
+          "author": "phamlongh230-lgtm",
+          "author_url": "https://github.com/phamlongh230-lgtm",
+          "source_url": "https://github.com/phamlongh230-lgtm/yamtam-engine/blob/HEAD/.claude/skills/arxiv-research/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "60a3d63f92c9e6d4135c5b71": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "aminer-academic-search",
+          "name": "aminer-academic-search",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/aminer-academic-search/",
+          "author": "lm203688",
+          "author_url": "https://github.com/lm203688",
+          "source_url": "https://github.com/lm203688/atex/blob/HEAD/skills/aminer-academic-search/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "3c2396d6ae982e2c19020d20": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-paper-search",
+          "name": "web-search-advanced-research-paper",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-paper-search/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-paper-search/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "aefbe5e48127f8a1c46171d3": {
+      "matches": 4,
+      "shown": [
+        {
+          "slug": "scientific-thinking-scientific-writing",
+          "name": "scientific-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-scientific-writing/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-scientific-writing/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-writing",
+          "name": "scientific-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "MIT license"
+        },
+        {
+          "slug": "scientific-writing--skills-k-dense-ai",
+          "name": "scientific-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/scientific-writing__skills-k-dense-ai-scientific-writing/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "scientific-writing-sickn33-antigravity-awesome",
+          "name": "scientific-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing-sickn33-antigravity-awesome/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/162117a5cbfd8a536f672c1f15cdcfc11dddacd3/skills/writing/scientific-writing-sickn33-antigravity-awesome/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "acf42c415ebe3cd3c7b741da": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-writing-wrapper",
+          "name": "scientific-writing-wrapper",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing-wrapper/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/composition/scientific-writing-wrapper/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "25b7b9883ec0daa636b5b4a8": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-drafting-skill",
+          "name": "academic-paper-drafting-skill",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-drafting-skill/",
+          "author": "kinqsradiollc",
+          "author_url": "https://github.com/kinqsradiollc",
+          "source_url": "https://github.com/kinqsradiollc/BrainRouter/blob/HEAD/packages/core/profile-plugins/research/skills/academic-paper-drafting-skill/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "1734179d63b9a203d8c2f5b4": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-language-sentence-frame-generator",
+          "name": "academic-language-sentence-frame-generator",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-language-sentence-frame-generator/",
+          "author": "Alex0nder",
+          "author_url": "https://github.com/Alex0nder",
+          "source_url": "https://github.com/Alex0nder/awesome-codex-plugins/blob/HEAD/plugins/GarethManning/education-agent-skills/skills/eal-language-development/academic-language-sentence-frame-generator/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "7fee28d958fd4e2f5ca94106": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "manuscript-pipeline",
+          "name": "manuscript-pipeline",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/manuscript-pipeline/",
+          "author": "jakebrownscombe",
+          "author_url": "https://github.com/jakebrownscombe",
+          "source_url": "https://github.com/jakebrownscombe/science-lab-AI-framework/blob/HEAD/skills/workflows/manuscript-pipeline/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "9b267c0049e11e57c9c618b2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "manuscript-typography",
+          "name": "manuscript-typography",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/manuscript-typography/",
+          "author": "Mathews-Tom",
+          "author_url": "https://github.com/Mathews-Tom",
+          "source_url": "https://github.com/Mathews-Tom/armory/blob/HEAD/skills/manuscript-typography/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "7fbd840c392e30007c3e21b2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-reviser",
+          "name": "academic-reviser",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-reviser/",
+          "author": "joshua-zyy",
+          "author_url": "https://github.com/joshua-zyy",
+          "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/HEAD/skills/academic-reviser/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e291f199f3213dab14028e5e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-style",
+          "name": "academic-style",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-style/",
+          "author": "Nugkta",
+          "author_url": "https://github.com/Nugkta",
+          "source_url": "https://github.com/Nugkta/paper-writer/blob/HEAD/skills/academic-style/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "399c0d1a3bc539f08220551a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-writing-guide",
+          "name": "scientific-writing-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/composition/scientific-writing-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "42e018cba7bb6ae5ac92aef5": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-writing-publication",
+          "name": "academic-writing-publication",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-writing-publication/",
+          "author": "a5c-ai",
+          "author_url": "https://github.com/a5c-ai",
+          "source_url": "https://github.com/a5c-ai/babysitter/blob/d97a2e46a84cbc3ca4589050a9bddbcbf792a785/library/specializations/domains/social-sciences-humanities/social-sciences/skills/academic-writing-publication/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "96bf3bde89e56cc8e4c2046b": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-writing-resources",
+          "name": "scientific-writing-resources",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-writing-resources/",
+          "author": "wentor-community",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/composition/scientific-writing-resources/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c1bd25ddf4ec94f4f156be5e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-drafting",
+          "name": "academic-paper-drafting",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-drafting/",
+          "author": "fabioc-aloha",
+          "author_url": "https://github.com/fabioc-aloha",
+          "source_url": "https://github.com/fabioc-aloha/Alex_ACT_Extension/blob/590fffc92fe3c0ae5aa8fcc62d789214c26b08dd/brain/skills/academic-paper-drafting/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "6f05a073a68c06aefe577b83": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "manuscript-writing",
+          "name": "manuscript-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/manuscript-writing/",
+          "author": "jakebrownscombe",
+          "author_url": "https://github.com/jakebrownscombe",
+          "source_url": "https://github.com/jakebrownscombe/science-lab-AI-framework/blob/HEAD/skills/simple/manuscript-writing/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "37669d093b89d27b1129e67b": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-manuscript",
+          "name": "scientific-manuscript",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-manuscript/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/awesome-skills/scientific-manuscript/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "b0807bf134dd9b92dba35411": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-writing-editor",
+          "name": "academic-writing-editor",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/academic-writing-editor/",
+          "author": "CHENyiru3",
+          "author_url": "https://github.com/CHENyiru3",
+          "source_url": "https://github.com/CHENyiru3/AI-Skills-Collections/blob/HEAD/skills-market/writing/academic/academic-writing-editor/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "691d80b1c8c87fe7ed996bf0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "awesome-grammar-check",
+          "name": "awesome-grammar-check",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/awesome-grammar-check/",
+          "author": "khasky",
+          "author_url": "https://github.com/khasky",
+          "source_url": "https://github.com/khasky/awesome-agent-skills/blob/HEAD/skills/awesome-grammar-check/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "2031350fafefbaebfa3a02de": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "copy-editor",
+          "name": "copy-editor",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/copy-editor/",
+          "author": "atrislabs",
+          "author_url": "https://github.com/atrislabs",
+          "source_url": "https://github.com/atrislabs/atris-plugins/blob/HEAD/plugins/atris-workspace/skills/copy-editor/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "923abc9bf44e910095ac8987": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "copy-editor-assistant",
+          "name": "copy-editor-assistant",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/copy-editor-assistant/",
+          "author": "ur-grue",
+          "author_url": "https://github.com/ur-grue",
+          "source_url": "https://github.com/ur-grue/autopunk-media-skills/blob/HEAD/skills/magazine-journalism/editing/copy-editor-assistant/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "f49dfc9275f35e7c4272bec0": {
+      "matches": 3,
+      "shown": [
+        {
+          "slug": "grammar-cheatsheet",
+          "name": "grammar-cheatsheet",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/grammar-cheatsheet/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "grammar-cheatsheet-panagoa-kbd-translate",
+          "name": "grammar-cheatsheet",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/grammar-cheatsheet-panagoa-kbd-translate/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "grammar-cheatsheet-panagoa-kbd-translate-e2351baf",
+          "name": "grammar-cheatsheet",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/grammar-cheatsheet-panagoa-kbd-translate-e2351baf/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/ef926663574f5f7a0c19b0429b2540373279ed45/skills/devops/grammar-cheatsheet-panagoa-kbd-translate-e2351baf/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "aea77f6c56b9088196a2bd43": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "grammar-checker-guide",
+          "name": "grammar-checker-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/grammar-checker-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/polish/grammar-checker-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4b7e1a5072d594bf5c09109f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "proofread",
+          "name": "proofread",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/proofread/",
+          "author": "Junhyunny",
+          "author_url": "https://github.com/Junhyunny",
+          "source_url": "https://github.com/Junhyunny/skills/blob/HEAD/proofread/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "bcad0c0f653e1697255277af": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-composer",
+          "name": "academic-paper-composer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-composer/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/awesome-skills/academic-paper-composer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d52477b240dce3f113079e72": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-research-writing",
+          "name": "academic-research-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-writing/",
+          "author": "diegosouzapw",
+          "author_url": "https://github.com/diegosouzapw",
+          "source_url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/a6b3c3005cedf056a48b084671c6282426d6e9fc/skills/communication/academic-research-writing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4296cbddd8c19be531a4230a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-prose-audit",
+          "name": "academic-prose-audit",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-prose-audit/",
+          "author": "Poisoneddiety",
+          "author_url": "https://github.com/Poisoneddiety",
+          "source_url": "https://github.com/Poisoneddiety/claude-skills-for-humanities/blob/HEAD/skills/academic-prose-audit/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "a7fbec975da9e85f75bf69a9": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-clarity-checker",
+          "name": "scientific-clarity-checker",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-clarity-checker/",
+          "author": "lyndonkl",
+          "author_url": "https://github.com/lyndonkl",
+          "source_url": "https://github.com/lyndonkl/claude/blob/HEAD/skills/scientific-clarity-checker/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "69305d7ff300a12a60c6a730": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-style",
+          "name": "scientific-style",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-style/",
+          "author": "shandley",
+          "author_url": "https://github.com/shandley",
+          "source_url": "https://github.com/shandley/prose-check/blob/cd0a9e029d2c05bb8e01fde88b3dbbe4fef60fa6/.claude/skills/scientific-style/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "668aefb20de6acee9e3dd484": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-humanizer",
+          "name": "academic-humanizer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-humanizer/",
+          "author": "dongshuyan",
+          "author_url": "https://github.com/dongshuyan",
+          "source_url": "https://github.com/dongshuyan/compass-skills/blob/HEAD/skills/academic-humanizer/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "459af6fc59d8c735d5e72ee3": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "matsuikentaro1-humanizer-academic",
+          "name": "humanizer_academic",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/matsuikentaro1-humanizer-academic/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/44-matsuikentaro1-humanizer_academic/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "50f33d35dbc61168719966fc": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "college-academic-writing",
+          "name": "college-academic-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/college-academic-writing/",
+          "author": "zhongwei",
+          "author_url": "https://github.com/zhongweiv",
+          "source_url": "https://github.com/zhongweiv/hermes-edu-skills/blob/HEAD/skills/reading-writing/college-academic-writing/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "7fa4428d20705e6a2d63d008": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "run-nature-style-academic-writing-and-figure-workflows-with-natu",
+          "name": "Run Nature-style academic writing and figure workflows with Nature Skills",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/run-nature-style-academic-writing-and-figure-workflows-with-natu/",
+          "author": "Yizhe Yuan",
+          "author_url": "https://github.com/agentskillexchange",
+          "source_url": "https://github.com/agentskillexchange/skills/blob/HEAD/skills/run-nature-style-academic-writing-and-figure-workflows-with-nature-skills/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "c1f1f57c8828b5c72890454a": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-academic-paper-reviewer",
+          "name": "academic-paper-reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-academic-paper-reviewer/",
+          "author": "hamzabellouch",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-academic-paper-reviewer/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-paper-reviewer",
+          "name": "academic-paper-reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-reviewer/",
+          "author": "Imbad0202",
+          "author_url": "https://github.com/Imbad0202",
+          "source_url": "https://github.com/Imbad0202/academic-research-skills/blob/HEAD/academic-paper-reviewer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "7c653377155dea99feda2b16": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-review-skill",
+          "name": "academic-paper-review-skill",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-review-skill/",
+          "author": "kinqsradiollc",
+          "author_url": "https://github.com/kinqsradiollc",
+          "source_url": "https://github.com/kinqsradiollc/BrainRouter/blob/HEAD/packages/core/profile-plugins/research/skills/academic-paper-review-skill/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "f3f288cf8bc00e55611418ca": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-review",
+          "name": "academic-paper-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-review/",
+          "author": "M4F-S",
+          "author_url": "https://github.com/M4F-S",
+          "source_url": "https://github.com/M4F-S/Ultimate-Claude-Skills/blob/e97e16991259fcf2649aa3ba071dd1efed7348af/Agents/deer-flow/skills/public/academic-paper-review/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "b8ac4d7f7d50bc1942ceacdb": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-paper-review",
+          "name": "research-paper-review",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-paper-review/",
+          "author": "onfire7777",
+          "author_url": "https://github.com/onfire7777",
+          "source_url": "https://github.com/onfire7777/universal-ai-skills-library/blob/HEAD/skills/research-paper-review/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "b919aec0a3ee5fc4d780f09f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "critique-manuscript",
+          "name": "critique-manuscript",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/critique-manuscript/",
+          "author": "yy",
+          "author_url": "https://github.com/yy",
+          "source_url": "https://github.com/yy/claude-scholar/blob/HEAD/skills/critique-manuscript/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "1c8ec817fc93ad3f59aea1fe": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "peer-review-protocol",
+          "name": "peer-review-protocol",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/peer-review-protocol/",
+          "author": "Nugkta",
+          "author_url": "https://github.com/Nugkta",
+          "source_url": "https://github.com/Nugkta/paper-writer/blob/HEAD/skills/peer-review-protocol/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5408fd407f19ab382fd8bf42": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "peer-reviewer",
+          "name": "Peer Reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/peer-reviewer/",
+          "author": "ID8Labs",
+          "author_url": "https://github.com/eddiebelaval",
+          "source_url": "https://github.com/eddiebelaval/squire/blob/HEAD/skills/peer-reviewer/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "166656da8a2a8605a8802b7e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "peer-review-guide",
+          "name": "peer-review-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/peer-review-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/research/paper-review/peer-review-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "52e1d1f0ac04f6de8bbd2a2f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "cc-peer-review-revision",
+          "name": "cc-peer-review-revision",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/cc-peer-review-revision/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Awesome-Journal-Skills/blob/HEAD/Cancer-Cell-Skills/skills/cc-peer-review-revision/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "6e9e8d11051b0d44d953e9f8": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "paper-verification",
+          "name": "academic-paper-verify",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/paper-verification/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/27-dariia-m-my_claude_skills/paper_verification/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4f6bb06f3e3dd2fc1a1154d2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-verify",
+          "name": "academic-verify",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-verify/",
+          "author": "garrytan",
+          "author_url": "https://github.com/garrytan",
+          "source_url": "https://github.com/garrytan/gbrain/blob/HEAD/skills/academic-verify/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e4a812d5c3a576c7a9a02509": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-validation",
+          "name": "scientific-validation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-validation/",
+          "author": "akaszubski",
+          "author_url": "https://github.com/akaszubski",
+          "source_url": "https://github.com/akaszubski/autonomous-dev/blob/HEAD/plugins/autonomous-dev/skills/scientific-validation/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "09cccddbfd4612f5c633cc0b": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-academic-paper-reviewer",
+          "name": "academic-paper-reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-academic-paper-reviewer/",
+          "author": "hamzabellouch",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-academic-paper-reviewer/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-paper-reviewer",
+          "name": "academic-paper-reviewer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-reviewer/",
+          "author": "Imbad0202",
+          "author_url": "https://github.com/Imbad0202",
+          "source_url": "https://github.com/Imbad0202/academic-research-skills/blob/HEAD/academic-paper-reviewer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "f931774dea4072750ca038b3": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "analyzing-research-papers",
+          "name": "analyzing-research-papers",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/analyzing-research-papers/",
+          "author": "diegosouzapw",
+          "author_url": "https://github.com/diegosouzapw",
+          "source_url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/a6b3c3005cedf056a48b084671c6282426d6e9fc/skills/development/analyzing-research-papers/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c78e8c7b037dc1224abf9bd5": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "arguing-research-papers",
+          "name": "arguing-research-papers",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/arguing-research-papers/",
+          "author": "fuyutarow",
+          "author_url": "https://github.com/fuyutarow",
+          "source_url": "https://github.com/fuyutarow/dotfiles/blob/1797937708ba177dacb40842b2f815d01ccd10c3/agents/skills/arguing-research-papers/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5674e97ff1e9fb22af94ad9f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-impact-assessment",
+          "name": "scientific-impact-assessment",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-impact-assessment/",
+          "author": "fmschulz",
+          "author_url": "https://github.com/fmschulz",
+          "source_url": "https://github.com/fmschulz/omics-skills/blob/HEAD/skills/scientific-impact-assessment/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "b9cb9f39449d2a16c0ff6b81": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "experiment-design",
+          "name": "experiment-design",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/experiment-design/",
+          "author": "growthenginenowoslawski",
+          "author_url": "https://github.com/growthenginenowoslawski",
+          "source_url": "https://github.com/growthenginenowoslawski/coldoutboundskills/blob/HEAD/skills/experiment-design/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "b440f44005d594594721b4d5": {
+      "matches": 8,
+      "shown": [
+        {
+          "slug": "hypothesis-generation",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-generation/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "MIT license"
+        },
+        {
+          "slug": "hypothesis-generation--skills-k-dense-ai",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-generation--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/hypothesis-generation__skills-k-dense-ai-hypothesis-generation/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "hypothesis-generation-foryourhealth111-pix-vibe-skills",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-generation-foryourhealth111-pix-vibe-skills/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/hypothesis-generation-foryourhealth111-pix-vibe-skills/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "hypothesis-generation-ovachiever-droid-tings",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-generation-ovachiever-droid-tings/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "hypothesis-generation-ovachiever-droid-tings-10ca31f2",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-generation-ovachiever-droid-tings-10ca31f2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/hypothesis-generation-ovachiever-droid-tings-10ca31f2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "sci-hypothesis-generation",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/sci-hypothesis-generation/",
+          "author": "anubhavg-icpl",
+          "author_url": "https://github.com/anubhavg-icpl",
+          "source_url": "https://github.com/anubhavg-icpl/vibe/blob/222e2e7ff3b73623ee0f4977b18003217f05d31a/skills/sci-hypothesis-generation/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "scientific-hypothesis-generation",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-hypothesis-generation/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-hypothesis-generation/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-thinking-hypothesis-generation",
+          "name": "hypothesis-generation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-hypothesis-generation/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-hypothesis-generation/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "69c0cb10bb0131c1f504a7ee": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "experiment-design-basics",
+          "name": "experiment-design-basics",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/experiment-design-basics/",
+          "author": "Amey-Thakur",
+          "author_url": "https://github.com/Amey-Thakur",
+          "source_url": "https://github.com/Amey-Thakur/AI-SKILLS/blob/HEAD/skills/research-thinking/experiment-design-basics/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "64d21930c54ce5873c7db054": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-experiments",
+          "name": "academic-experiments",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-experiments/",
+          "author": "joshua-zyy",
+          "author_url": "https://github.com/joshua-zyy",
+          "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/HEAD/skills/academic-experiments/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3c689828d50dd860ece401c6": {
+      "matches": 3,
+      "shown": [
+        {
+          "slug": "research-methodology",
+          "name": "research-methodology",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-methodology/",
+          "author": "vstorm-co",
+          "author_url": "https://github.com/vstorm-co",
+          "source_url": "https://github.com/vstorm-co/pydantic-deepagents/blob/HEAD/apps/deepresearch/skills/research-methodology/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "research-methodology-nickcrew-claude-cortex",
+          "name": "research-methodology",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-methodology-nickcrew-claude-cortex/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-methodology-nickcrew-claude-cortex/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "research-methodology-terrytong-git-astrabashcontrol-bac",
+          "name": "research-methodology",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-methodology-terrytong-git-astrabashcontrol-bac/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-methodology-terrytong-git-astrabashcontrol-bac/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "9062b5e044dc48ae6f6f7b49": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "meta-methodology-research-methodology",
+          "name": "meta-methodology-research-methodology",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/meta-methodology-research-methodology/",
+          "author": "agents-inc",
+          "author_url": "https://github.com/agents-inc",
+          "source_url": "https://github.com/agents-inc/skills/blob/HEAD/dist/plugins/meta-methodology-research-methodology/skills/meta-methodology-research-methodology/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "941617dc98a1e3a6cbaaeaad": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "meta-research-research-methodology",
+          "name": "meta-research-research-methodology",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/meta-research-research-methodology/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/meta-research-research-methodology/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "84144c029630c2759e1b67d6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "hypothesis-testing",
+          "name": "hypothesis-testing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/hypothesis-testing/",
+          "author": "foryourhealth111-pixel",
+          "author_url": "https://github.com/foryourhealth111-pixel",
+          "source_url": "https://github.com/foryourhealth111-pixel/Vibe-Skills/blob/HEAD/bundled/skills/hypothesis-testing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c63e2f3c9188f4df4af81c58": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "experiment-designer",
+          "name": "experiment-designer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/experiment-designer/",
+          "author": "mohitagw15856",
+          "author_url": "https://github.com/mohitagw15856",
+          "source_url": "https://github.com/mohitagw15856/pm-claude-skills/blob/HEAD/plugins/pm-advanced/skills/experiment-designer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "360f5b1d99cc5b50a8e769e4": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "educational-research-methods",
+          "name": "educational-research-methods",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/educational-research-methods/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/domains/education/educational-research-methods/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "aff8e25bf301f515dab3423a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "empirical-research-methods",
+          "name": "empirical-research-methods",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/empirical-research-methods/",
+          "author": "Citrus-bit",
+          "author_url": "https://github.com/Citrus-bit",
+          "source_url": "https://github.com/Citrus-bit/Anaxa/blob/HEAD/skills/public/empirical-research-methods/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e33f0eddac80cc806d1d5c1f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "social-research-methods",
+          "name": "social-research-methods",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/social-research-methods/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/domains/social-science/social-research-methods/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e0551b2f57343b17f3d68cbe": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "sociology-research-methods",
+          "name": "sociology-research-methods",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/sociology-research-methods/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/domains/social-science/sociology-research-methods/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d7f355c982a0d1f5cdc2412c": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-problem-selection",
+          "name": "scientific-problem-selection",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-problem-selection/",
+          "author": "anthropics",
+          "author_url": "https://github.com/anthropics",
+          "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/HEAD/bio-research/skills/scientific-problem-selection/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "8ac135a66099ca60e8569046": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-task-formulation",
+          "name": "scientific-task-formulation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-task-formulation/",
+          "author": "HolobiomicsLab",
+          "author_url": "https://github.com/HolobiomicsLab",
+          "source_url": "https://github.com/HolobiomicsLab/asb-skill-collections/blob/HEAD/collections/metabolomics/v1/skills/scientific-task-formulation/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "713ea785bd18a93825a13bba": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-thinking",
+          "name": "scientific_thinking",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking/",
+          "author": "Jamie-BitFlight",
+          "author_url": "https://github.com/Jamie-BitFlight",
+          "source_url": "https://github.com/Jamie-BitFlight/claude_skills/blob/HEAD/plugins/scientific-method/skills/scientific-thinking/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "27712545076e6733dd4a892f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "citation-format",
+          "name": "citation-format",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-format/",
+          "author": "ThomasMoreAI",
+          "author_url": "https://github.com/ThomasMoreAI",
+          "source_url": "https://github.com/ThomasMoreAI/legal-skills-open/blob/HEAD/us/general/skills/citation-format/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "f407c6f69c7004f22fecffb9": {
+      "matches": 7,
+      "shown": [
+        {
+          "slug": "citation-management",
+          "name": "citation-management",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/citation-management/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "slug": "citation-management--skills-k-dense-ai",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-management--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/citation-management__skills-k-dense-ai-citation-management/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "citation-management-aselimc-agents-and-skills",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-management-aselimc-agents-and-skills/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/a9dde03250f2a2e4b45a3af84ba5d81a032637e9/skills/analysis/citation-management-aselimc-agents-and-skills/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "citation-management-k-dense-ai-claude-scientific-sk",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-management-k-dense-ai-claude-scientific-sk/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/citation-management-k-dense-ai-claude-scientific-sk/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "citation-management-k-dense-ai-claude-scientific-wr",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-management-k-dense-ai-claude-scientific-wr/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/citation-management-k-dense-ai-claude-scientific-wr/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "citation-management-k-dense-ai-claude-scientific-wr-2",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-management-k-dense-ai-claude-scientific-wr-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/citation-management-k-dense-ai-claude-scientific-wr-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "kdense-citation-management",
+          "name": "citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/kdense-citation-management/",
+          "author": "boisenoise",
+          "author_url": "https://github.com/boisenoise",
+          "source_url": "https://github.com/boisenoise/skills-collections/blob/703d2a420a19a9743e8bf8462495a0d126aa5c03/skills/kdense-citation-management/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "0fb6dee3ecd3293acc05ef4b": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "citation-network-builder",
+          "name": "citation-network-builder",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-network-builder/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/tools/knowledge-graph/citation-network-builder/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "f9b8fbf71d454eec26aa92c4": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "reference-manager-comparison",
+          "name": "reference-manager-comparison",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/reference-manager-comparison/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/citation/reference-manager-comparison/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "ee658f03522bc6093c535e57": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-citation-management",
+          "name": "scientific-citation-management",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-citation-management/",
+          "author": "AxiomOrient",
+          "author_url": "https://github.com/AxiomOrient",
+          "source_url": "https://github.com/AxiomOrient/skillsPlugin/blob/bb9ba96cfe79d459383e379bd77a5fca748d52c1/plugins/scientific-literature/skills/scientific-citation-management/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "86b57204619bfcd3b2eae35c": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-citation",
+          "name": "academic-citation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-citation/",
+          "author": "joshua-zyy",
+          "author_url": "https://github.com/joshua-zyy",
+          "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/HEAD/skills/academic-citation/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3974af9fb9c308ec102e2a81": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "paper-spine-citation",
+          "name": "paper-spine-citation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/paper-spine-citation/",
+          "author": "WUBING2023",
+          "author_url": "https://github.com/WUBING2023",
+          "source_url": "https://github.com/WUBING2023/PaperSpine/blob/HEAD/dist/claude/skills/paper-spine-citation/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "80d1ce500634738048512342": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-citation-manager",
+          "name": "academic-citation-manager",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-citation-manager/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/citation/academic-citation-manager/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5e155d452f5ed71e9158130d": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-nature-nature-citation",
+          "name": "nature-citation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-nature-nature-citation/",
+          "author": "Yuan1z skill, refactored into static/dynamic layers",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-nature-nature-citation/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "nature-citation",
+          "name": "nature-citation",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/nature-citation/",
+          "author": "Yang1Bai",
+          "author_url": "https://github.com/Yang1Bai",
+          "source_url": "https://github.com/Yang1Bai/nature-paper-hub/blob/HEAD/skills/nature-citation/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5559498982bbd8e03087401d": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "apa-style-citation",
+          "name": "apa-style-citation",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/apa-style-citation/",
+          "author": "romanmesicek",
+          "author_url": "https://github.com/romanmesicek",
+          "source_url": "https://github.com/romanmesicek/agent-skills/blob/f8a62a4018a77356f55cb7f0ad8b771bf674a9ba/apa-style-citation/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "67c9f747a08dbfb004445332": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "zotero-paper-import",
+          "name": "zotero-paper-import",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/zotero-paper-import/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/zotero-paper-import/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "bfef96a26b6b4147f5d641b6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "zotero-better-notes-guide",
+          "name": "zotero-better-notes-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/zotero-better-notes-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/citation/zotero-better-notes-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "31bde84d3ceea6055799be97": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "zotero-gpt-guide",
+          "name": "zotero-gpt-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/zotero-gpt-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/citation/zotero-gpt-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "86621af74f7cce261cd9f3a3": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "zotero-obsidian-bridge",
+          "name": "zotero-obsidian-bridge",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/zotero-obsidian-bridge/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/33-Galaxy-Dawn-claude-scholar/skills/zotero-obsidian-bridge/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "584c476ed08f6ca8782a9f78": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "zotero-pdf-translate-guide",
+          "name": "zotero-pdf-translate-guide",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/zotero-pdf-translate-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/tools/ocr-translate/zotero-pdf-translate-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d2eb231878e64cbce529bdfc": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "search-and-analyze-zotero-research-libraries-through-mcp",
+          "name": "Search and analyze Zotero research libraries through MCP",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/search-and-analyze-zotero-research-libraries-through-mcp/",
+          "author": "54yyyu",
+          "author_url": "https://github.com/agentskillexchange",
+          "source_url": "https://github.com/agentskillexchange/skills/blob/HEAD/skills/search-and-analyze-zotero-research-libraries-through-mcp/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "ed18cc6ec8f13a3eb1853cda": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "ground-research-agents-in-zotero-libraries-with-llm-for-zotero",
+          "name": "Ground research agents in Zotero libraries with LLM for Zotero",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/ground-research-agents-in-zotero-libraries-with-llm-for-zotero/",
+          "author": "yilewang",
+          "author_url": "https://github.com/agentskillexchange",
+          "source_url": "https://github.com/agentskillexchange/skills/blob/HEAD/skills/ground-research-agents-in-zotero-libraries-with-llm-for-zotero/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3fdf9b5d61fb864e190abcac": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "deprecated",
+          "name": "bibliography-updater",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/deprecated/",
+          "author": "jordanelias",
+          "author_url": "https://github.com/jordanelias",
+          "source_url": "https://github.com/jordanelias/guidebook/blob/cb901ea8b9a9002acdfcbe8ac859f7611e9e6f1c/skills/deprecated/bibliography-updater_SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "42a6736ed8e9cd33deffca48": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "citation-sync",
+          "name": "citation-sync",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/citation-sync/",
+          "author": "shimo4228",
+          "author_url": "https://github.com/shimo4228",
+          "source_url": "https://github.com/shimo4228/claude-harness/blob/HEAD/skills/citation-sync/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "64933b872a3579d8b490c891": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "agent-research-lab",
+          "name": "agent-research-lab",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/agent-research-lab/",
+          "author": "Amey-Thakur",
+          "author_url": "https://github.com/Amey-Thakur",
+          "source_url": "https://github.com/Amey-Thakur/AI-SKILLS/blob/HEAD/skills/multi-agent-teams/agent-research-lab/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3a05c7b4083dd0a16c260ef3": {
+      "matches": 5,
+      "shown": [
+        {
+          "slug": "academic-research",
+          "name": "academic-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research/",
+          "author": "tdimino",
+          "author_url": "https://github.com/tdimino",
+          "source_url": "https://github.com/tdimino/claude-code-minoan/blob/498fbd05cce262ab7fc059cae24523d12ee9af01/skills/research/academic-research/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-research-joshuaroll-research-skills-2",
+          "name": "academic-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-joshuaroll-research-skills-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/academic-research-joshuaroll-research-skills-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-research-joshuaroll-research-skills-3",
+          "name": "academic-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-joshuaroll-research-skills-3/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/academic-research-joshuaroll-research-skills-3/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-research-joshuaroll-research-skills-4",
+          "name": "academic-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-joshuaroll-research-skills-4/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/academic-research-joshuaroll-research-skills-4/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-research-tdimino-claude-code-minoan",
+          "name": "academic-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-tdimino-claude-code-minoan/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/academic-research-tdimino-claude-code-minoan/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "074955a6aba8556c48800ed9": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-research-suite",
+          "name": "academic-research-suite",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-suite/",
+          "author": "M-24rjgc",
+          "author_url": "https://github.com/M-24rjgc",
+          "source_url": "https://github.com/M-24rjgc/research-workbench/blob/HEAD/.codex/skills/academic-research-suite/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "5e663f8d252fc067a5e70040": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-advisor",
+          "name": "academic-advisor",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-advisor/",
+          "author": "lonlydwolf",
+          "author_url": "https://github.com/lonlydwolf",
+          "source_url": "https://github.com/lonlydwolf/skills/blob/HEAD/skills/faculty/academic-advisor/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "cd359fe2c9cbace81ca2e36c": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-academic-pipeline",
+          "name": "academic-pipeline",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-academic-pipeline/",
+          "author": "hamzabellouch",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-academic-pipeline/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-pipeline",
+          "name": "academic-pipeline",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-pipeline/",
+          "author": "Imbad0202",
+          "author_url": "https://github.com/Imbad0202",
+          "source_url": "https://github.com/Imbad0202/academic-research-skills/blob/HEAD/academic-pipeline/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d0fb6b5b86df1e5f4bbc6829": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-paper-summarizer",
+          "name": "academic-paper-summarizer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-paper-summarizer/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/literature/metadata/academic-paper-summarizer/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "f25618296b2c4288a17f5f60": {
+      "matches": 4,
+      "shown": [
+        {
+          "slug": "research-assistant",
+          "name": "research_assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-assistant/",
+          "author": "Workshop Team",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "research-assistant-alchimie-di-circe-extractor-desktop-ap",
+          "name": "research_assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-assistant-alchimie-di-circe-extractor-desktop-ap/",
+          "author": "Workshop Team",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-assistant-alchimie-di-circe-extractor-desktop-ap/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "research-assistant-wynterjones-openpaw",
+          "name": "research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-assistant-wynterjones-openpaw/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-assistant-wynterjones-openpaw/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "research-assistant-zhiruifeng-localagentcrew-3",
+          "name": "research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-assistant-zhiruifeng-localagentcrew-3/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/research-assistant-zhiruifeng-localagentcrew-3/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "bb26b72108b4306b801d9b23": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-deep-research",
+          "name": "academic-deep-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-deep-research/",
+          "author": "Citrus-bit",
+          "author_url": "https://github.com/Citrus-bit",
+          "source_url": "https://github.com/Citrus-bit/Anaxa/blob/HEAD/skills/public/academic-deep-research/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "academic-deep-research-1-0-0",
+          "name": "academic-deep-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-deep-research-1-0-0/",
+          "author": "ndesv21",
+          "author_url": "https://github.com/ndesv21",
+          "source_url": "https://github.com/ndesv21/openclaw-master-skills/blob/HEAD/skills/academic-deep-research-1-0-0/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "cfdd0c1bae9a9c193341255c": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-researcher",
+          "name": "Academic Researcher",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-researcher/",
+          "author": "your-repo",
+          "author_url": "https://github.com/your-repo",
+          "source_url": "https://github.com/your-repo/paper-search-mcp-nodejs",
+          "license": ""
+        }
+      ]
+    },
+    "a9282c3563301ad0078aff2c": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "web-research-assistant",
+          "name": "web-research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/web-research-assistant/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "web-research-assistant-browser-act-skills-2",
+          "name": "web-research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/web-research-assistant-browser-act-skills-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/web-research-assistant-browser-act-skills-2/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "ba0124f2d2aab9d8297badfb": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-research-journal-skill",
+          "name": "academic-research-journal",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-research-journal-skill/",
+          "author": "oghie",
+          "author_url": "https://github.com/oghie",
+          "source_url": "https://github.com/oghie/skillsets/blob/HEAD/academic_research_journal_skill/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "93f55323068f95e86f053773": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "claude-academic-workflow-guide",
+          "name": "claude-academic-workflow-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/claude-academic-workflow-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/research/automation/claude-academic-workflow-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "b4add3fb0c4badc51e3e4364": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "claude-scientific-guide",
+          "name": "claude-scientific-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/claude-scientific-guide/",
+          "author": "wentor-community",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/research/methodology/claude-scientific-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "ddf72cbbb2a17983c6bc63e8": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "claude-scientific-skills",
+          "name": "claude-scientific-skills",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/claude-scientific-skills/",
+          "author": "phamlongh230-lgtm",
+          "author_url": "https://github.com/phamlongh230-lgtm",
+          "source_url": "https://github.com/phamlongh230-lgtm/yamtam-engine/blob/HEAD/core/skills/claude-scientific-skills/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c5bb8ba36d5f168fa5d136c2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "llm-scientific-discovery-guide",
+          "name": "llm-scientific-discovery-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/llm-scientific-discovery-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/research/deep-research/llm-scientific-discovery-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "714b3ff5b2781869a3bd993a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-research-assistant",
+          "name": "scientific-research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-research-assistant/",
+          "author": "thcjp",
+          "author_url": "https://github.com/thcjp",
+          "source_url": "https://github.com/thcjp/hermes-skills/blob/HEAD/opensource-skills/packaged/scientific-research-assistant/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "dd5a9610f0465fcb02cc4611": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-research",
+          "name": "scientific-research",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-research/",
+          "author": "Xopoko",
+          "author_url": "https://github.com/Xopoko",
+          "source_url": "https://github.com/Xopoko/plug-n-skills/blob/HEAD/plugins/scientific-research/skills/scientific-research/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "0ca08cbd7309857b1b2e2a1e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-agent-skills",
+          "name": "scientific-agent-skills",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-agent-skills/",
+          "author": "Ntizar",
+          "author_url": "https://github.com/Ntizar",
+          "source_url": "https://github.com/Ntizar/NtizarBrainMasterMind/blob/9e018bbca089f6d7a8d40d64837e5661a82bae9a/skills/ia/scientific-agent-skills/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "79f9ee2f84f3c1b45a8398af": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-paper-summarizer",
+          "name": "scientific-paper-summarizer",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-paper-summarizer/",
+          "author": "ur-grue",
+          "author_url": "https://github.com/ur-grue",
+          "source_url": "https://github.com/ur-grue/autopunk-media-skills/blob/HEAD/skills/research/academic/scientific-paper-summarizer/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "272147af9c08d2bf6d1f4622": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-consensus-brief",
+          "name": "scientific-consensus-brief",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-consensus-brief/",
+          "author": "ur-grue",
+          "author_url": "https://github.com/ur-grue",
+          "source_url": "https://github.com/ur-grue/autopunk-media-skills/blob/HEAD/skills/research/academic/scientific-consensus-brief/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "c773b79eb5b377cc59b3155e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "run-human-in-the-loop-academic-research-workflows-with-academic-",
+          "name": "Run human-in-the-loop academic research workflows with Academic Research Skills",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/run-human-in-the-loop-academic-research-workflows-with-academic-/",
+          "author": "Imbad0202",
+          "author_url": "https://github.com/agentskillexchange",
+          "source_url": "https://github.com/agentskillexchange/skills/blob/HEAD/skills/run-human-in-the-loop-academic-research-workflows-with-academic-research-skills/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "77a075a04d266d6ece906732": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "paper-research-assistant",
+          "name": "paper-research-assistant",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/paper-research-assistant/",
+          "author": "dvcrn",
+          "author_url": "https://github.com/dvcrn",
+          "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/67b1c2373b5ad4a345051bc48b47ca2a5d8f933c/plugins/limax666--paper-research-assistant/skills/paper-research-assistant/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4c94c2828e100a4d8300bed2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "research-workflow-automation",
+          "name": "research-workflow-automation",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/research-workflow-automation/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/research/automation/research-workflow-automation/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5b6103502d63c552a48d5eaf": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-pdf-to-gfm",
+          "name": "academic-pdf-to-gfm",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-pdf-to-gfm/",
+          "author": "terrylica",
+          "author_url": "https://github.com/terrylica",
+          "source_url": "https://github.com/terrylica/cc-skills/blob/HEAD/plugins/doc-tools/skills/academic-pdf-to-gfm/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "416e383108a4acd05f1ca7a1": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "document-summarization",
+          "name": "document-summarization",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/document-summarization/",
+          "author": "firelex",
+          "author_url": "https://github.com/ThomasMoreAI",
+          "source_url": "https://github.com/ThomasMoreAI/legal-skills-open/blob/HEAD/general/general/skills/document-summarization/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "86f26eb655d6f9da35bee20a": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "local-pdf-extraction",
+          "name": "local-pdf-extraction",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/local-pdf-extraction/",
+          "author": "HKUDS",
+          "author_url": "https://github.com/HKUDS",
+          "source_url": "https://github.com/HKUDS/OpenSpace/blob/HEAD/gdpval_bench/skills/local-pdf-extraction/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "ed0131930d7d89a15b103b97": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "pdf-extraction-guide",
+          "name": "pdf-extraction-guide",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/pdf-extraction-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/tools/document/pdf-extraction-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e028625af84d71fb0c73aac2": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-article-pdf",
+          "name": "scientific-article-pdf",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/scientific-article-pdf/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/writing/templates/scientific-article-pdf/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "684e31be6d3fd9204a91e4d0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "markdown-academic-guide",
+          "name": "markdown-academic-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/markdown-academic-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/tools/document/markdown-academic-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4c8075217e52c3da8254e43e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "thesis-outline",
+          "name": "thesis-outline",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/thesis-outline/",
+          "author": "mohitagw15856",
+          "author_url": "https://github.com/mohitagw15856",
+          "source_url": "https://github.com/mohitagw15856/pm-claude-skills/blob/HEAD/exports/openclaw/thesis-outline/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "71f69d5a757d15854c28f64e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "dissertation-writing",
+          "name": "dissertation-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/dissertation-writing/",
+          "author": "ransomjam",
+          "author_url": "https://github.com/ransomjam",
+          "source_url": "https://github.com/ransomjam/Afrodocs/blob/33d5463f49e4302e7ddbd08d1dab6e0329874d1b/.github/skills/dissertation-writing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "26acbdfbabb8893a1a440810": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "rice-thesis-writing",
+          "name": "rice-thesis-writing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/rice-thesis-writing/",
+          "author": "lianglunping",
+          "author_url": "https://github.com/lianglunping",
+          "source_url": "https://github.com/lianglunping/rice-research-skills/blob/4dc91de0af9b9e545404e3a8bdf7e254325bbfa0/skills/writing/rice-thesis-writing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "ccc6e781c353831388774ed6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "thesis-report",
+          "name": "thesis-report",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/thesis-report/",
+          "author": "anhnt2003",
+          "author_url": "https://github.com/anhnt2003",
+          "source_url": "https://github.com/anhnt2003/document-research/blob/b2aeeedcf9be14de5a60cfe54a4bbcc867842361/.claude/skills/thesis-report/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "846ee03915c7f0a56cd1fce8": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "latex-paper-en",
+          "name": "latex-paper-en",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/latex-paper-en/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/35-bahayonghang-academic-writing-skills/skills/latex-paper-en/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "282ea0bd2cc823eea9669cc0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "latex-thesis-zh",
+          "name": "latex-thesis-zh",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/latex-thesis-zh/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/35-bahayonghang-academic-writing-skills/skills/latex-thesis-zh/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c47dfab380fe185e51f41c23": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "paper-spine-latex",
+          "name": "paper-spine-latex",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/paper-spine-latex/",
+          "author": "WUBING2023",
+          "author_url": "https://github.com/WUBING2023",
+          "source_url": "https://github.com/WUBING2023/PaperSpine/blob/HEAD/dist/claude/skills/paper-spine-latex/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "134b7cb7afea66588d3a4d91": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "typesetting-latex",
+          "name": "typesetting-latex",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/typesetting-latex/",
+          "author": "cosmicstack-labs",
+          "author_url": "https://github.com/cosmicstack-labs",
+          "source_url": "https://github.com/cosmicstack-labs/mercury-agent-skills/blob/HEAD/categories/pdf-generation/typesetting-latex/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "9fbba590b129630c0f44d063": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-latex-layout",
+          "name": "academic-latex-layout",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-latex-layout/",
+          "author": "joshua-zyy",
+          "author_url": "https://github.com/joshua-zyy",
+          "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/HEAD/skills/academic-latex-layout/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "07bbf665ff0686950f6cf040": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-pptx",
+          "name": "academic-pptx",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-pptx/",
+          "author": "iatosh",
+          "author_url": "https://github.com/iatosh",
+          "source_url": "https://github.com/iatosh/dotfiles/blob/072eee5d4dba7e3a24b375560ecb31332b86b133/agents/.agents/skills/academic-pptx/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "fcedb54ab886e59444b0cbed": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "officecli-academic-paper",
+          "name": "officecli-academic-paper",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/officecli-academic-paper/",
+          "author": "Astro-Han",
+          "author_url": "https://github.com/Astro-Han",
+          "source_url": "https://github.com/Astro-Han/pawwork/blob/9af78a937ae649fca1eca7248d7ff8cfd2a3ddff/skills/officecli-academic-paper/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "b37a32cc7b0f70fce1d2877a": {
+      "matches": 9,
+      "shown": [
+        {
+          "slug": "data-statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-statistical-analysis/",
+          "author": "evolution-foundation",
+          "author_url": "https://github.com/evolution-foundation",
+          "source_url": "https://github.com/evolution-foundation/evo-nexus/blob/HEAD/.claude/skills/data-statistical-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "scientific-thinking-statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-statistical-analysis/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-statistical-analysis/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-thinking-statistical-analysis-jackspace-claudeskillz",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-statistical-analysis-jackspace-claudeskillz/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-thinking-statistical-analysis-jackspace-claudeskillz-/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "MIT license"
+        },
+        {
+          "slug": "statistical-analysis--skills-k-dense-ai",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/statistical-analysis__skills-k-dense-ai-statistical-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "statistical-analysis-hxk622-tokendance",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-hxk622-tokendance/",
+          "author": "K-Dense Inc.",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-hxk622-tokendance/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-jlaws-dotfiles",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-jlaws-dotfiles/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-jlaws-dotfiles/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-k-dense-ai-scientific-agent-ski-2",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-k-dense-ai-scientific-agent-ski-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-k-dense-ai-scientific-agent-ski-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-yongjianwan-agentskill",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-yongjianwan-agentskill/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-yongjianwan-agentskill/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "28cbe5bc403304051e737ad6": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "statistical-analysis-advisor",
+          "name": "statistical-analysis-advisor",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-advisor/",
+          "author": "aipoch",
+          "author_url": "https://github.com/aipoch",
+          "source_url": "https://github.com/aipoch/medical-research-skills",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-advisor-aipoch-medical-research-ski",
+          "name": "statistical-analysis-advisor",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-advisor-aipoch-medical-research-ski/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-advisor-aipoch-medical-research-ski/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e37ce6e66e31074d52e86a8c": {
+      "matches": 5,
+      "shown": [
+        {
+          "slug": "exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "slug": "exploratory-data-analysis--skills-k-dense-ai",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/exploratory-data-analysis__skills-k-dense-ai-exploratory-data-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "exploratory-data-analysis-foryourhealth111-pix-vibe-skills",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis-foryourhealth111-pix-vibe-skills/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/exploratory-data-analysis-foryourhealth111-pix-vibe-skills/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-exploratory-data-analysis/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-exploratory-data-analysis/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-thinking-exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-exploratory-data-analysis/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-exploratory-data-analysis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "ec80c8b0efda691d53e600ed": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "data-cleaning-pipeline",
+          "name": "Data Cleaning Pipeline",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/data-cleaning-pipeline/",
+          "author": "aj-geddes",
+          "author_url": "https://github.com/aj-geddes",
+          "source_url": "https://github.com/aj-geddes/useful-ai-prompts/blob/HEAD/skills/data-cleaning-pipeline/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "fded40d4b78279185e341333": {
+      "matches": 4,
+      "shown": [
+        {
+          "slug": "csv-data-summarizer-claude-skill",
+          "name": "csv-data-summarizer",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/csv-data-summarizer-claude-skill/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "csv-data-summarizer-claude-skill-coffeefuelbump",
+          "name": "csv-data-summarizer",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/csv-data-summarizer-claude-skill-coffeefuelbump/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/csv-data-summarizer-claude-skill_coffeefuelbump/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "csv-data-summarizer-claude-skill-main",
+          "name": "csv-data-summarizer",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/csv-data-summarizer-claude-skill-main/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "csv-summarizer",
+          "name": "csv-data-summarizer",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/csv-summarizer/",
+          "author": "lifangda",
+          "author_url": "https://github.com/lifangda",
+          "source_url": "https://github.com/lifangda/claude-plugins/blob/HEAD/cli-tool/skills-library/data-analysis/csv-summarizer/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "69e6c276f0d2045e2db149fb": {
+      "matches": 6,
+      "shown": [
+        {
+          "slug": "data-analysis",
+          "name": "data-analysis",
+          "category": "content",
+          "catalog_url": "https://claudskills.com/skills/data-analysis/",
+          "author": "AnyGenIO",
+          "author_url": "https://github.com/AnyGenIO",
+          "source_url": "https://github.com/AnyGenIO/anygen-skills/blob/HEAD/data-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "data-analysis--skills-bohuyeshan-apb",
+          "name": "data-analysis",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/data-analysis--skills-bohuyeshan-apb/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/data-analysis__skills-bohuyeshan-apb-data-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "data-analysis--skills-supercent-io",
+          "name": "data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-analysis--skills-supercent-io/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/data-analysis__skills-supercent-io-data-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "data-analysis-notque-vexjoy-agent",
+          "name": "data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-analysis-notque-vexjoy-agent/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/data-analysis-notque-vexjoy-agent/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "data-analysis-skill",
+          "name": "data-analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/data-analysis-skill/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": ""
+        },
+        {
+          "slug": "data-analysis-skill-scientiacapital-skills-2",
+          "name": "data-analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/data-analysis-skill-scientiacapital-skills-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/data-analysis-skill-scientiacapital-skills-2/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "a2d5c047bc210073073d8e11": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "data-validation-first",
+          "name": "data-validation-first",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/data-validation-first/",
+          "author": "patchy631",
+          "author_url": "https://github.com/patchy631",
+          "source_url": "https://github.com/patchy631/MetaClaw/blob/HEAD/memory_data/skills/data-validation-first/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e56a3033c95c80a8b3919459": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "excel-generator",
+          "name": "excel-generator",
+          "category": "tools",
+          "catalog_url": "https://claudskills.com/skills/excel-generator/",
+          "author": "EvezArt",
+          "author_url": "https://github.com/EvezArt",
+          "source_url": "https://github.com/EvezArt/evez-skills/blob/HEAD/skills/excel-generator/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "88bee9da979e7c6ef26a6e65": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "academic-nature-nature-statistics",
+          "name": "nature-statistics",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-nature-nature-statistics/",
+          "author": "hamzabellouch",
+          "author_url": "https://github.com/hamzabellouch",
+          "source_url": "https://github.com/hamzabellouch/agent-skills/blob/HEAD/Academic and Scientific Research/academic-nature-nature-statistics/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "nature-statistics",
+          "name": "nature-statistics",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/nature-statistics/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/awesome-skills/nature-statistics/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "5741a9490976157064b83155": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "review-data-analysis",
+          "name": "review-data-analysis",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/review-data-analysis/",
+          "author": "pjt222",
+          "author_url": "https://github.com/pjt222",
+          "source_url": "https://github.com/pjt222/agent-almanac/blob/HEAD/i18n/caveman-lite/skills/review-data-analysis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "30ea5b2417f5f4d417b330ab": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "validate-statistical-output",
+          "name": "validate-statistical-output",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/validate-statistical-output/",
+          "author": "pjt222",
+          "author_url": "https://github.com/pjt222",
+          "source_url": "https://github.com/pjt222/agent-almanac/blob/HEAD/i18n/caveman-lite/skills/validate-statistical-output/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "083a4412ce3e8d3461f2b963": {
+      "matches": 9,
+      "shown": [
+        {
+          "slug": "data-statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-statistical-analysis/",
+          "author": "evolution-foundation",
+          "author_url": "https://github.com/evolution-foundation",
+          "source_url": "https://github.com/evolution-foundation/evo-nexus/blob/HEAD/.claude/skills/data-statistical-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "scientific-thinking-statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-statistical-analysis/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-statistical-analysis/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-thinking-statistical-analysis-jackspace-claudeskillz",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-statistical-analysis-jackspace-claudeskillz/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-thinking-statistical-analysis-jackspace-claudeskillz-/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "MIT license"
+        },
+        {
+          "slug": "statistical-analysis--skills-k-dense-ai",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/statistical-analysis__skills-k-dense-ai-statistical-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "statistical-analysis-hxk622-tokendance",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-hxk622-tokendance/",
+          "author": "K-Dense Inc.",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-hxk622-tokendance/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-jlaws-dotfiles",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-jlaws-dotfiles/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-jlaws-dotfiles/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-k-dense-ai-scientific-agent-ski-2",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-k-dense-ai-scientific-agent-ski-2/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-k-dense-ai-scientific-agent-ski-2/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "statistical-analysis-yongjianwan-agentskill",
+          "name": "statistical-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-analysis-yongjianwan-agentskill/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/statistical-analysis-yongjianwan-agentskill/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "f9859b9bce44e870bc70d830": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "super-data-analysis",
+          "name": "super-data-analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/super-data-analysis/",
+          "author": "Lord1Egypt",
+          "author_url": "https://github.com/Lord1Egypt",
+          "source_url": "https://github.com/Lord1Egypt/RA-Skills/blob/5e191a97a50508b0672b5615b810fb8e9f4646dd/skills/community/clawhub/s/super-data-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d98e3cd15ea9d6e4c7d30265": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "data-analysis-sql",
+          "name": "data-analysis-sql",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-analysis-sql/",
+          "author": "luokai0",
+          "author_url": "https://github.com/luokai0",
+          "source_url": "https://github.com/luokai0/ai-agent-skills-by-luo-kai/blob/HEAD/ai-agent-skills/22-clawhub-skills/data-analysis-sql/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "cd3ee44429977d691ac831b6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "statistics-math",
+          "name": "statistics-math",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistics-math/",
+          "author": "foryourhealth111-pixel",
+          "author_url": "https://github.com/foryourhealth111-pixel",
+          "source_url": "https://github.com/foryourhealth111-pixel/Vibe-Skills/blob/HEAD/bundled/skills/statistics-math/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "6158f52007a0351d38db90dc": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "statistics-verifier",
+          "name": "statistics-verifier",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistics-verifier/",
+          "author": "travisjneuman",
+          "author_url": "https://github.com/travisjneuman",
+          "source_url": "https://github.com/travisjneuman/.claude/blob/HEAD/skills/statistics-verifier/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "79a5d3f2fc40fb9679367013": {
+      "matches": 5,
+      "shown": [
+        {
+          "slug": "exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "slug": "exploratory-data-analysis--skills-k-dense-ai",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/exploratory-data-analysis__skills-k-dense-ai-exploratory-data-analysis/SKILL.md",
+          "license": ""
+        },
+        {
+          "slug": "exploratory-data-analysis-foryourhealth111-pix-vibe-skills",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/exploratory-data-analysis-foryourhealth111-pix-vibe-skills/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/exploratory-data-analysis-foryourhealth111-pix-vibe-skills/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-exploratory-data-analysis/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-exploratory-data-analysis/SKILL.md",
+          "license": "MIT"
+        },
+        {
+          "slug": "scientific-thinking-exploratory-data-analysis",
+          "name": "exploratory-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-thinking-exploratory-data-analysis/",
+          "author": "jackspace",
+          "author_url": "https://github.com/jackspace",
+          "source_url": "https://github.com/jackspace/ClaudeSkillz/blob/HEAD/skills/scientific-thinking-exploratory-data-analysis/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "fd95db3685edc376bb5d1b23": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "statistics",
+          "name": "statistics-skills",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistics/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/analysis/statistics/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "c68a8b5e060a98d419a5916e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "pandas-data-analysis",
+          "name": "Pandas Data Analysis",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/pandas-data-analysis/",
+          "author": "midudev",
+          "author_url": "https://github.com/midudev",
+          "source_url": "https://github.com/midudev/autoskills/blob/HEAD/packages/autoskills/skills-registry/pandas-data-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "ee71de9b7512bc1de53280d0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "python-data-analysis",
+          "name": "python-data-analysis",
+          "category": "engineering",
+          "catalog_url": "https://claudskills.com/skills/python-data-analysis/",
+          "author": "m4ll0k",
+          "author_url": "https://github.com/m4ll0k",
+          "source_url": "https://github.com/m4ll0k/a-evolve/blob/HEAD/artifacts/tb2_clawcode_opus46/skills/python-data-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "39ea802a54273b4f2c0cbc02": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "statistical-testing",
+          "name": "statistical-testing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/statistical-testing/",
+          "author": "npbuilds",
+          "author_url": "https://github.com/npbuilds",
+          "source_url": "https://github.com/npbuilds/skill-library/blob/HEAD/skills/data-science/statistical-analysis/statistical-testing/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3dbcf44dbf106d8382e728f7": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "kaggle-data-analysis",
+          "name": "kaggle-data-analysis",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/kaggle-data-analysis/",
+          "author": "mayank953",
+          "author_url": "https://github.com/mayank953",
+          "source_url": "https://github.com/mayank953/Youtube/blob/HEAD/Claude Code Crash Course/ClaudeCode/SKILLS-DEMO/.claude/skills/kaggle-data-analysis/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "1850eaa746f9252b0077ba31": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-analysis-architect",
+          "name": "scientific-analysis-architect",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-analysis-architect/",
+          "author": "majiayu000",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/analysis/scientific-analysis-architect/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "2bb12ae4fc9e1770a149321e": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-eda",
+          "name": "scientific-eda",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-eda/",
+          "author": "ericmjl",
+          "author_url": "https://github.com/ericmjl",
+          "source_url": "https://github.com/ericmjl/skills/blob/d0c360957d223fef9343415a4f48997be66ba56b/skills/scientific-eda/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "615ee0c24086636cea650cd6": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-data-preprocessing",
+          "name": "scientific-data-preprocessing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-data-preprocessing/",
+          "author": "foryourhealth111-pixel",
+          "author_url": "https://github.com/foryourhealth111-pixel",
+          "source_url": "https://github.com/foryourhealth111-pixel/Vibe-Skills/blob/HEAD/bundled/skills/scientific-data-preprocessing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e3e5fd8aa33ac7df02342289": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "python-scientific-computing",
+          "name": "python-scientific-computing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/python-scientific-computing/",
+          "author": "workspace-hub",
+          "author_url": "https://github.com/majiayu000",
+          "source_url": "https://github.com/majiayu000/claude-skill-registry/blob/HEAD/skills/ai-ml/python-scientific-computing/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "70a632b009722d8be44ab882": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-computing",
+          "name": "scientific-computing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-computing/",
+          "author": "m4ll0k",
+          "author_url": "https://github.com/m4ll0k",
+          "source_url": "https://github.com/m4ll0k/a-evolve/blob/HEAD/artifacts/tb2_clawcode_opus46/skills/scientific-computing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e9e3d2b193ab57ef1a54465b": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-figure",
+          "name": "academic-figure",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-figure/",
+          "author": "joshua-zyy",
+          "author_url": "https://github.com/joshua-zyy",
+          "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/HEAD/skills/academic-figure/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "831abd06280b40657920b4c0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-figure-prompt",
+          "name": "Academic Figure Prompt",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-figure-prompt/",
+          "author": "gretamutualist474",
+          "author_url": "https://github.com/gretamutualist474",
+          "source_url": "https://github.com/gretamutualist474/academic-skills/blob/HEAD/academic-figure-prompt/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "2e769d14d13ad881dd9d26e0": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-figure",
+          "name": "scientific-figure",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-figure/",
+          "author": "neuromechanist",
+          "author_url": "https://github.com/neuromechanist",
+          "source_url": "https://github.com/neuromechanist/research-skills/blob/HEAD/plugins/figures/skills/scientific-figure/SKILL.md",
+          "license": "BSD-3-Clause"
+        }
+      ]
+    },
+    "cb3e4a994c689b5f029f3919": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-figure-workflow",
+          "name": "Academic Figure Workflow Orchestrator",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-figure-workflow/",
+          "author": "Azhi-ss",
+          "author_url": "https://github.com/Azhi-ss",
+          "source_url": "https://github.com/Azhi-ss/academic-figure-skills/blob/18ff32fd8f8c4551f1858780a739718dcb8bcf2d/academic-figure-workflow/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "ff3574c535226de4e883805c": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "bigdata-viz",
+          "name": "bigdata-visualization",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/bigdata-viz/",
+          "author": "MARUCIE",
+          "author_url": "https://github.com/MARUCIE",
+          "source_url": "https://github.com/MARUCIE/openclaw-foundry/blob/HEAD/web/public/packs/data-analyst/skills/bigdata-viz/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "3d31647a4ac8f6dea34ed87f": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "advanced-data-visualization",
+          "name": "advanced-data-visualization",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/advanced-data-visualization/",
+          "author": "Hack23",
+          "author_url": "https://github.com/Hack23",
+          "source_url": "https://github.com/Hack23/riksdagsmonitor/blob/HEAD/.github/skills/advanced-data-visualization/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "870cd260c1b2ca17fceef1a5": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "data-visualization-from-tabulated-results",
+          "name": "data-visualization-from-tabulated-results",
+          "category": "general",
+          "catalog_url": "https://claudskills.com/skills/data-visualization-from-tabulated-results/",
+          "author": "HolobiomicsLab",
+          "author_url": "https://github.com/HolobiomicsLab",
+          "source_url": "https://github.com/HolobiomicsLab/asb-skill-collections/blob/HEAD/packs/metabolomics/lc-ms/skills/data-visualization-from-tabulated-results/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "5b23f82e6822b4ab70ad7472": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "geospatial-project-setup",
+          "name": "geospatial-project-setup",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/geospatial-project-setup/",
+          "author": "DataXquad-HQ",
+          "author_url": "https://github.com/DataXquad-HQ",
+          "source_url": "https://github.com/DataXquad-HQ/hermes-ai-colleague-package/blob/66f3153cfc3160d4ecd0e3ea34458ddc0f5b5a32/agents/steve/planning/geospatial-project-setup/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "82234ac566d6f7605cd90c01": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "geospatial-viz-guide",
+          "name": "geospatial-viz-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/geospatial-viz-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/analysis/dataviz/geospatial-viz-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "abfe408c8587707e752b5d76": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "gis-remote-sensing-guide",
+          "name": "gis-remote-sensing-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/gis-remote-sensing-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/domains/geoscience/gis-remote-sensing-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "68e85173b7e6cb5b83018087": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "satellite-remote-sensing",
+          "name": "satellite-remote-sensing",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/satellite-remote-sensing/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/domains/geoscience/satellite-remote-sensing/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "e7e77e17f1d345d00707b7f7": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "remote-sensing-scientist",
+          "name": "remote-sensing-scientist",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/remote-sensing-scientist/",
+          "author": "wonsukchoi",
+          "author_url": "https://github.com/wonsukchoi",
+          "source_url": "https://github.com/wonsukchoi/domain-experts/blob/HEAD/roles/remote-sensing-scientist/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "df1efedb86696fad279ec0bf": {
+      "matches": 2,
+      "shown": [
+        {
+          "slug": "scientific-schematics",
+          "name": "scientific-schematics",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-schematics/",
+          "author": "",
+          "author_url": "",
+          "source_url": "",
+          "license": "MIT license"
+        },
+        {
+          "slug": "scientific-schematics--skills-k-dense-ai",
+          "name": "scientific-schematics",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-schematics--skills-k-dense-ai/",
+          "author": "bg-szy",
+          "author_url": "https://github.com/bg-szy",
+          "source_url": "https://github.com/bg-szy/TOP-SKILLS/blob/HEAD/skills/marketplace/scientific-schematics__skills-k-dense-ai-scientific-schematics/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "42b546d914d8010875d47606": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "scientific-image-prompting",
+          "name": "scientific-image-prompting",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/scientific-image-prompting/",
+          "author": "Citrus-bit",
+          "author_url": "https://github.com/Citrus-bit",
+          "source_url": "https://github.com/Citrus-bit/Anaxa/blob/HEAD/skills/public/scientific-image-prompting/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "e88d76a372ffbf4a4c7356be": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "r-reproducibility-guide",
+          "name": "r-reproducibility-guide",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/r-reproducibility-guide/",
+          "author": "brycewang-stanford",
+          "author_url": "https://github.com/brycewang-stanford",
+          "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/HEAD/skills/43-wentorai-research-plugins/skills/tools/code-exec/r-reproducibility-guide/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "d4002b8fe14d3a9bc6ca7c47": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "reproducibility-skill",
+          "name": "wb-reproducibility-package",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/reproducibility-skill/",
+          "author": "worldbank",
+          "author_url": "https://github.com/worldbank",
+          "source_url": "https://github.com/worldbank/wb-reproducible-research-repository/blob/c510dec1bda13c2732c759742d59df6af722b8cf/ai-skills/reproducibility-skill/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "123812f1bfbdf0b8d859d622": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "academic-repro",
+          "name": "academic-repro",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/academic-repro/",
+          "author": "AlyciaBHZ",
+          "author_url": "https://github.com/AlyciaBHZ",
+          "source_url": "https://github.com/AlyciaBHZ/autoforge/blob/44fc9d353edc96d037df8c88c809e0d4118ab09d/plugins/autoforge/skills/academic-repro/SKILL.md",
+          "license": "MIT"
+        }
+      ]
+    },
+    "c3a93e5fd5a53a66d767ace4": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "data-reproducibility",
+          "name": "data-reproducibility",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/data-reproducibility/",
+          "author": "omer-metin",
+          "author_url": "https://github.com/omer-metin",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/HEAD/skills/data-reproducibility/SKILL.md",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "f9b1fa6218447fc94c824f91": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "reproducibility",
+          "name": "reproducibility",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/reproducibility/",
+          "author": "pkjaslam",
+          "author_url": "https://github.com/pkjaslam",
+          "source_url": "https://github.com/pkjaslam/Cambium_AI/blob/HEAD/skills/reproducibility/SKILL.md",
+          "license": ""
+        }
+      ]
+    },
+    "4bff47537ec212f05582b757": {
+      "matches": 1,
+      "shown": [
+        {
+          "slug": "reproducibility-checklist",
+          "name": "reproducibility-checklist",
+          "category": "science",
+          "catalog_url": "https://claudskills.com/skills/reproducibility-checklist/",
+          "author": "karimali03",
+          "author_url": "https://github.com/karimali03",
+          "source_url": "https://github.com/karimali03/Bassera/blob/94e750a86c2557bc4ffdb201cd2479c8a00180bf/.claude/skills/reproducibility-checklist/SKILL.md",
+          "license": ""
+        }
+      ]
+    }
+  },
+  "limits": "Normalized title matches are leads. Upstream identity, permissions and actual capabilities require review. At most 12 leads per distinct title are shown. Queries cover titles only. Individual skill licenses are unverified."
+}

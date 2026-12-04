@@ -1,6 +1,6 @@
 ---
 name: local-geospatial-data-discovery
-description: "Inventory only authorized paths and exclude symlink escapes; distinguish files, datasets and layers."
+description: "Inventory only authorized paths and exclude symlink escapes; distinguish files, datasets and layers. DO NOT use for querying online STAC/DataCite APIs (use data-source-discovery)."
 metadata:
   version: "0.2.0-dev"
 ---

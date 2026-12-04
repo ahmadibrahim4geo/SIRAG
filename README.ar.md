@@ -2,61 +2,40 @@
   <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png" alt="سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي | SIRAG" width="100%">
 </p>
 
-# سِرَاج | SIRAG
+# سِرَاج | SIRAG (`0.9.0-rc`)
 
-**SIRAG — Scientific Intelligence for Research and Analysis in Geography.**
+**سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**  
+*SIRAG — Scientific Intelligence for Research and Analysis in Geography.*
 
-**سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**
+منظومة بحثية مفتوحة المصدر (رخصة **MIT**) تجمع بين **60 مهارة تخصصية**، و**101 بطاقة منهجية**، و**14 وصفة تشغيل (`workflows/recipes/`)**، و**23 أداة خادم MCP محلي (`sirag_mcp.mjs`)**، ومحركات للتحقق العربي والمكاني والإحصائي عبر ستة أدوار واضحة: **المراجع (R)**، **المخطط/المنتِج (P)**، **المشرف (S)**، **المنفذ المكاني/البياني (D)**، **المستشار (A)**، و**المناقش العلمي (E)**.
 
-*Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
+[English README](README.md) · [دليل التثبيت](plugins/INSTALL_AR.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md) · [القيود الصريحة](docs/LIMITATIONS.md) · [واجهة الويب](index.html) · [تقرير المعايير](reports/BENCHMARK_REPORT.md)
 
-منظومة مساعدة للبحث الجغرافي والتحليل العلمي، النسخة التطويرية `0.4.0-dev`. تضم **60 مهارة متخصصة** و**101 بطاقة منهجية**، ومحركًا للمراجعة الأكاديمية، و**10 حزم منصات**، وخادم MCP يوفّر **17 أداة**. [مسارات البحث ومراجعة المستندات](docs/RESEARCH_PRODUCTION_ROUTES.md)
+## التثبيت والتشغيل المباشر في مجلد المهارات
 
-- [دليل التثبيت والاستدعاء في الشات (عربي)](plugins/INSTALL_AR.md) · [English Install Guide](plugins/INSTALL_EN.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md)
-- [ملف واجهة الويب](index.html) · [English README](README.md)
-- [المهارة الرئيسية](SKILL.md) و[المستقلة](standalone/SKILL.md) · [مثبت المهارة المحلي](scripts/install_local_skill.py)
-- [حزم المنصات الـ10](plugins/packages/) و[دليل التوزيع](docs/SKILL_DISTRIBUTION.md) · [الهوية البصرية](SIRAG_Brand_Kit/README.md)
-- [أدوات التشغيل](docs/EXECUTABLE_TOOLS.md)، [GIS](docs/NATIVE_GIS.md)، [مراجعة Word الموحدة](scripts/unified_docx_review.py)
-- [الخطة](docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md)، [حالة التنفيذ](docs/IMPLEMENTATION_TRACKER.md)، [تقرير القبول النهائي للمرحلة 4](reports/PHASE_04_FINAL_ACCEPTANCE.md)
+```sh
+python scripts/install_local_skill.py --target workspace --force
+python scripts/install_local_skill.py --target workspace --check
+node scripts/run_node_tests.mjs
+python -m unittest discover -s tests -p 'test_*.py' -v
+python scripts/anti_stub_scan.py
+```
 
-## البدء السريع وطريقة الاستدعاء في الشات
-- **التثبيت السريع:** `python scripts/install_local_skill.py --target workspace --force` (أو `--target opencode` / `claude-code` / `cursor` / `gemini-cli` / `github-copilot`).
-- **الاستدعاء الصريح** `/sirag` في Antigravity وClaude Code وCursor وCopilot، و`$sirag` في Codex، و`@sirag` في OpenCode v2. [دليل التثبيت](plugins/INSTALL_AR.md)
-- **أوضاع الحوار:** `[Mode: Guided]` للحوار الموجّه ثنائي الاتجاه (بطاقة فهم الهدف + سؤالان كحد أقصى في الجولة)، و`[Mode: Quick]` للتنفيذ السريع المقيد بالنطاق، و`[Mode: Expert]` للتحكيم والمنهجية العميقة.
+الاستدعاء في الشات: `/sirag` (Antigravity، Claude Code، Cursor، Copilot)، `$sirag` (Codex CLI)، `@sirag` (OpenCode).
 
-### ابدأ من احتياجك الحالي
+## بنوك المعرفة المشتركة والذكاء الجغرافي (`V4.1`)
 
-| مثال الطلب | مسار العمل |
-|---|---|
-| «استكمل الفصل الثاني من خطة الرسالة والقالب ومجلد المراجع» | اختيار الفصل من الخطة الكاملة بمعرّفه وعناوينه، وقراءة المراجع المأذون بها، وتطبيق إعدادات قالب Word المدعومة. |
-| «راجع نحو الفقرتين واعرض اقتراحاتك» | تحديد النص والموضع والبديل والسبب ضمن النحو المطلوب. تُعرض الملاحظات الأسلوبية أو العلمية فقط في نطاقها المأذون. |
-| «اجمع مصادر نماذج ارتفاع لمصر أو مجموعات بيانات في تخصص آخر» | البحث في الفهارس المناسبة مثل NASA CMR وDataCite، والتحقق من الجهة الأصلية والإتاحة والترخيص. التسليم جدول مرقّم أو تقرير علمي بفهرس روابط مصنّف. |
+- **البنك المعرفي العربي الأكاديمي (`knowledge/arabic-academic/`):** `76` وظيفة تداولية، و`309` عبارة أكاديمية أصلية، و`160` زوج خطأ وتصويب مع أمثلة مضادة صحيحة، و`300` جملة اختبارية محجوزة مستقلة (`sha256: 1117b239...0727b2`)، و`291` مفهومًا جغرافيًا ثنائي اللغة، ونماذج فقرات ورسائل كاملة، مع صون النص المحمي (`﴿...﴾`، المعادلات، الأكواد، الاستشهادات، `EPSG:\d+`).
+- **بنك الخرائط والمحاكمة العلمية (`knowledge/geospatial-research/`, `knowledge/academic-examiner/`):** `30` نوع خريطة، و`20` لوحة ألوان آمنة لعمى الألوان، و`60` قاعدة خطأ كارتوجرافي، وإرشادات لـ`101` منهجية مكانية، وعدسات `Examiner E` لمحاكاة المناقشة وكشف الفجوات والردود غير المسندة.
+- **الذكاء البحثي الجغرافي (`GRI-01..18`):** فصل صارم بين `analyze_only` و`map_only` و`analysis_and_maps` و`research_execution`، مع موصلات فعلية لـ**ArcMap 10.9.1** (`arcpy` بايثون 2.7) و**QGIS 4.2.3** (`PyQt6`) و**Python Geo Stack**، ومحاسبة مرفقات Shapefile، وحظر الملفات اليتيمة عبر `scripts/geospatial_delivery.py`، وتوليد `EXECUTION_GUIDE.ar.md` من السجلات الفعلية فقط.
 
-يوزّع نموذج الحوار الأدوار بحسب الطلب ويسجّل نتيجة كل دور، من التحقق من المراجع إلى التحرير وتدقيق النسخة النهائية. تُستخدم بيانات الباحث التي يزوّدها في الوثيقة. تعمل واجهة الويب كمُنشئ طلبات، وتُشغّل عمليات المستندات محليًا بأدوات الإطار. [دليل المراجعة العربية](docs/ARABIC_LANGUAGE_REVIEW.md) · [حالة الاختبارات](docs/IMPLEMENTATION_TRACKER.md)
+## مؤشرات الجودة المقاسة (`0.9.0-rc`)
 
-لا تُثبّت تبعيات تلقائيًا أو تفرض اشتراكًا. المشروع مفتوح المصدر ومتاح للتعديل والتطوير بحرية بموجب رخصة **MIT** ([LICENSE](LICENSE)).
+- **بوابة المعرفة المستقلة (`300` عنصر + `20` سيناريو مكاني):** دقة قواعد `L1`: `1.0` (`0` إنذار كاذب على الجمل السليمة، `0` تعديل في النطاقات المحمية، دقة اختيار الخرائط/اللوحات `20/20 = 1.0`، واسترجاع القواعد المغلقة المحافظ `0.23`).
+- **التوجيه الطبيعي والسلوك (`120` طلبًا + `42` سيناريو):** مطابقة الدور `119/120` (`99.17%`)، النمط `117/120` (`97.50%`)، نوايا GRI `39/39` (`100%`)، وسيناريوهات الأدوار المتداخلة `41/42` (`97.62%`).
+- **المعايير الإحصائية والمرجعية والطول:** `64/64` فحص إحصائي و`GRIM` عبر SciPy، ومعيار `60` مرجعًا (`N6–N8`)، واكتشاف `25/25` عيبًا في مخطوطة من `202` صفحة، وتكامل `Blind R + E` في مخطوطة `50` صفحة (`l1_precision: 1.0`، `l3_recall: 1.0`، `l3_precision: 1.0`).
 
-## تحديث الأدوات المحلية
+## القيود الصريحة
 
-نجحت سبعة اختبارات محلية إضافية على ملفات اصطناعية فعلية: PDF وDOCX وXLSX وGeoTIFF وGeoPackage، بما في ذلك تعقب التغييرات بنيويًا وإخراج خريطة عربية. [دليل الاستخدام](docs/NATIVE_EXTENSIONS.md) · [أدلة الاختبارات](reports/native-extension-evidence.json).
-
-## أدوات البحث والحوكمة
-
-[فحص الإحداثيات والرموز والأسلوب](docs/QUALITY_EXTENSIONS.md) · [حماية الخصوصية](docs/GOVERNANCE_EXTENSIONS.md) · [أوضاع مراجعة Word](docs/REVIEW_MODES.md) · [إنشاء مشروع بحثي محلي](docs/RESEARCH_PROJECT.md). لكل سيناريو من الستين أدلة جزئية، ولم يُعتمد أي سيناريو قبول شامل بعد. العدد التاريخي: 62 (52 JavaScript و10 Python).
-
-## الحالة الحالية الموثقة
-
-- **الاختبارات المحلية:** نجحت 235 حالة Node. نجح 77 من 139 اختبار Python في بيئة المستندات وتُخطيت 62 حالة. [نتائج التحقق العلمي ودعم البرامج الأصلية](docs/IMPLEMENTATION_TRACKER.md)
-- **توزيع المهارة** تتوفر عشر حزم محمولة وست إضافات ترفق خادم MCP المحلي. تحقّق الاتصال في Codex CLI وGemini CLI وClaude Code وOpenCode Desktop. حمّل تطبيق Cursor إضافة سِراج، وعرض Cursor CLI الأدوات الـ17 عبر إعداد MCP للمشروع. واجتاز Antigravity CLI الفحص الصارم. وحمّل Copilot CLI المهارة وشغّل أداة مصادر البيانات في جلسة اختبار محلية بردود اصطناعية. [دليل التثبيت](plugins/INSTALL_AR.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md)
-- **الجرد التتبعي والإضافات متعددة المنصات:** `777` سطر متطلب (`PARTIAL`)، و`60` سيناريو قبول (`PARTIAL`)، و`101` بطاقة منهجية، و`47` مصدر بيانات مرشح مصنّف حسب الإتاحة + `185` سجل تكامل، و`6` ملاحق تطويرية. يتضمن المشروع موصلات OpenAlex وDOAJ بجانب Crossref ([phase2-live-literature-benchmark.json](reports/phase2-live-literature-benchmark.json))، وبوابة الصرامة الأكاديمية والنحو والصرف والبلاغة والتعلم من المصادر وتخطيط الصفحات ([arabic-rhetoric-syntax-morphology.md](knowledge/disciplinary-guides/arabic-rhetoric-syntax-morphology.md)، [rigor_to_docx.py](scripts/rigor_to_docx.py))، وخادم MCP محلي ([sirag_mcp.mjs](scripts/sirag_mcp.mjs)) ومواءمات لـ Antigravity وAnthropic Claude Code/Desktop وOpenAI Codex/ChatGPT Actions وCursor ([PLATFORM_COMPATIBILITY.md](docs/PLATFORM_COMPATIBILITY.md))، ومولّد هياكل أوامر مرن في [index.html](index.html). لم يُعتمد أي سيناريو علمي كامل أو تشغيل فعلي داخل Word/ArcGIS/QGIS بعد.
-
-[سير العمل العام](docs/GENERAL_RESEARCH_WORKFLOW.md) · [محرك الملفات](docs/NATIVE_RESEARCH_WORKFLOW.md) · [اكتشاف الأدبيات](docs/LITERATURE_DISCOVERY.md) · [مصفوفة المنهجيات](reports/METHOD_ACCEPTANCE_MATRIX.json).
-
-## إنتاج الوثائق العلمية العربية
-أضيفت ست مهارات متخصصة للهيكل العلمي والتنسيق العربي والرسائل والتقارير والفهارس وضمان الجودة، مع أداة Word محلية للنسخ المنسقة وحماية المحتوى. [دليل إعداد الوثائق العربية](docs/ARABIC_ACADEMIC_DOCUMENTS.md). لا يدّعي الإخراج المرئي أو ترقيم الفهرس قبل الفحص والتحديث داخل Word.
-
-## التدقيق العربي والكتابة العلمية والبيانات
-[التدقيق العربي المتخصص](docs/ARABIC_LANGUAGE_REVIEW.md) · [الكتابة الأكاديمية الموثقة](docs/ACADEMIC_WRITING_EVIDENCE.md) · [اكتشاف البيانات الجغرافية](docs/GEOGRAPHIC_DATA_DISCOVERY.md). تدقيق محلي محدد النطاق ومرجعيات عربية، بوابة أدلة، وفهرس مرشحين واستعلام metadata؛ لا اعتماد علمي أو تحميل تلقائي.
-
-## المنهجيات البحثية المستقلة
-يدعم سراج 20 مسارًا منهجيًا للبحث والمراجعة والتحقق واكتشاف الفجوات باستخدام المصادر المفتوحة والإمكانات المتاحة، دون اشتراك بحثي مدفوع إلزامي. [ملحق المنهجية](docs/SIRAG_Independent_Advanced_Research_Methodology_Addendum.md). لا تعد إرشادات البحث دليلًا على تنفيذ بحث فعلي.
+- **ArcGIS Pro:** فشل تهيئة `arcgispro-py3` بانتهاء المهلة على جهاز الاختبار (`BLOCKED`)؛ موثق في [ARCGIS_DESKTOP_COMPATIBILITY.md](docs/ARCGIS_DESKTOP_COMPATIBILITY.md).
+- **التصيير المكتبي التلقائي لـ Word/LibreOffice:** غير متوافر على جهاز التحقق (`soffice: None`, `win32com: False`) فيظل تحويل `.docx -> PDF` بالواجهة المكتبية مسجلًا كـ `NOT_RUN` في [LIMITATIONS.md](docs/LIMITATIONS.md).

@@ -1,0 +1,2522 @@
+{
+  "format": "sirag-easi-staging-v1",
+  "source": {
+    "file": "SIRAG_MASTER_INTEGRATED_DEVELOPMENT_PLAN_v4.1.md",
+    "sha256": "9ad2284c39062c6f9996b4ec2c7e78911c3af81ea7600eb591cdb71f1067a5f3",
+    "lines": 2978
+  },
+  "comparison": "Exact discovery URL and normalized name only. No upstream identity or functional equivalence inferred.",
+  "attribution": {
+    "listing_provider": "Agent Skills Atlas",
+    "directory_terms": "https://agentskillsatlas.com/licenses/",
+    "metadata_origin": "ClaudSkills.com — Open Catalog",
+    "metadata_origin_url": "https://github.com/claudskills/catalog-public",
+    "metadata_license": "https://creativecommons.org/licenses/by/4.0/",
+    "selection": "The project supplied the listing selection and topic assignments. SIRAG extracted the titles, IDs, links and locators and added its own overlap and review fields."
+  },
+  "registry_records": 185,
+  "sirag_names": 60,
+  "gis_names": 37,
+  "defaults": {
+    "upstream_url": null,
+    "upstream_path": null,
+    "pinned_revision": null,
+    "source_access": "DISCOVERY_RECORD_ONLY",
+    "license_code": "UNVERIFIED",
+    "license_text_and_assets": "UNVERIFIED",
+    "security_review": "NOT_RUN",
+    "utility": null,
+    "language": null,
+    "host_dependencies": null,
+    "cost": null,
+    "decision": "REFERENCE_ONLY",
+    "rationale": "Catalog discovery record. Upstream identity, rights and behavior require review.",
+    "target_requirement": "EASI-01",
+    "extracted_knowledge_ids": [],
+    "tests": [],
+    "acceptance": "NOT_RUN",
+    "checked_at": null
+  },
+  "candidates": [
+    {
+      "atlas_id": "ec5bf0d2721f76cc99922b24",
+      "title": "Literature Review",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ec5bf0d2721f76cc99922b24",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2536,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [
+          "literature-review"
+        ],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c424eea944396e353ad2c9c7",
+      "title": "Cfe Literature Review",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c424eea944396e353ad2c9c7",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2537,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "a6d5e92c5d4e7b1675cee40d",
+      "title": "Conducting Literature Reviews Systematic",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=a6d5e92c5d4e7b1675cee40d",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2538,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "2aa6114a8b36182bd7cad346",
+      "title": "Academic Search",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=2aa6114a8b36182bd7cad346",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2539,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "22a3441a33fc3ffb195db9cb",
+      "title": "Literature Review Builder",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=22a3441a33fc3ffb195db9cb",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2540,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "196f9c80da0d2f40e5bf0cf7",
+      "title": "Literature Reviewer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=196f9c80da0d2f40e5bf0cf7",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2541,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "49aaedf8f6255c7944129627",
+      "title": "Literature Review Planner",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=49aaedf8f6255c7944129627",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2542,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "729800f215aefd9c93c212d2",
+      "title": "Literature Review Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=729800f215aefd9c93c212d2",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2543,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "0c71ec459a328dab43e4fc9a",
+      "title": "Find Literature",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=0c71ec459a328dab43e4fc9a",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2544,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c7cec1f49ea5866d819dd364",
+      "title": "Literature Analyst",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c7cec1f49ea5866d819dd364",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2545,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "40b6020ef4269cae08981d9d",
+      "title": "Literature Researcher",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=40b6020ef4269cae08981d9d",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2546,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d5ba7de9a88876342fd3472f",
+      "title": "Literature Search Arxiv",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d5ba7de9a88876342fd3472f",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2547,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "509e8a35ade847380b87942a",
+      "title": "Systematic Literature Review",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=509e8a35ade847380b87942a",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2548,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "bc9d9e370d6a056c54eea5e0",
+      "title": "Deep Literature Search",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=bc9d9e370d6a056c54eea5e0",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2549,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e0b05d9e1b4c3a85f2ccf5f6",
+      "title": "Literature Matrix",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e0b05d9e1b4c3a85f2ccf5f6",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2550,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "25500365d806397d86e6b620",
+      "title": "Literature Note",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=25500365d806397d86e6b620",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2551,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "aa85416ebd831a40a9f8a187",
+      "title": "Literature Tracker",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=aa85416ebd831a40a9f8a187",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2552,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "208bb963b459121aa7688794",
+      "title": "Nature Literature Pipeline",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=208bb963b459121aa7688794",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2553,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3777ac6f0a5c255b72779b63",
+      "title": "Research with Citations",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3777ac6f0a5c255b72779b63",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2554,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "6a7e2e16c49ef0c29d8e2ea9",
+      "title": "Litreview Citation Chain",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=6a7e2e16c49ef0c29d8e2ea9",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2555,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "62ca80d270f1414431ede767",
+      "title": "Research and Synthesis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=62ca80d270f1414431ede767",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2556,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "dafaf1dc75b6483c05c6e32a",
+      "title": "Comparative Synthesis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=dafaf1dc75b6483c05c6e32a",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2557,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "956d9e291bf9ba94a7b2894b",
+      "title": "Meta Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=956d9e291bf9ba94a7b2894b",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2558,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d0f16173eb7483f6d22d0e65",
+      "title": "Nature Academic Search",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d0f16173eb7483f6d22d0e65",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2559,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5a31854d16d8c2749faa23d0",
+      "title": "Research Synthesis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5a31854d16d8c2749faa23d0",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2560,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7be70aa1ced3bb3292e6daae",
+      "title": "Evidence Synthesis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7be70aa1ced3bb3292e6daae",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2561,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "59ee8a883b35c494ff4a3766",
+      "title": "Research Synthesis Engine",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=59ee8a883b35c494ff4a3766",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2562,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "6a9ad0a0a3d9cd6c38952abb",
+      "title": "Systematic Review Pipeline Orchestrator",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=6a9ad0a0a3d9cd6c38952abb",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2563,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "8a8ff467e56a5e8846bc71d5",
+      "title": "Knowledge Synthesis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=8a8ff467e56a5e8846bc71d5",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2564,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "63cfae56259bdd942931ad6a",
+      "title": "Synthesis Frameworks",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=63cfae56259bdd942931ad6a",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2565,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "1704ddff4ebe76c3dae61d99",
+      "title": "Openalex Database",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=1704ddff4ebe76c3dae61d99",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2566,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e64b45ee449b3b7961b9b751",
+      "title": "Openalex",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e64b45ee449b3b7961b9b751",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2567,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f4644337de871d8e1a575968",
+      "title": "Arxiv Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f4644337de871d8e1a575968",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2568,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "0e5358b73d5897655e95a9a9",
+      "title": "Arxiv Research",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=0e5358b73d5897655e95a9a9",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2569,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "60a3d63f92c9e6d4135c5b71",
+      "title": "Aminer Academic Search",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=60a3d63f92c9e6d4135c5b71",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2570,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3c2396d6ae982e2c19020d20",
+      "title": "Web Search Advanced Research Paper",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3c2396d6ae982e2c19020d20",
+      "topic": "01_Literature_and_Evidence",
+      "origin_line": 2571,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "aefbe5e48127f8a1c46171d3",
+      "title": "Scientific Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=aefbe5e48127f8a1c46171d3",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2577,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [
+          "scientific-writing"
+        ],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "acf42c415ebe3cd3c7b741da",
+      "title": "Scientific Writing Wrapper",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=acf42c415ebe3cd3c7b741da",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2578,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "25b7b9883ec0daa636b5b4a8",
+      "title": "Academic Paper Drafting Skill",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=25b7b9883ec0daa636b5b4a8",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2579,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "1734179d63b9a203d8c2f5b4",
+      "title": "Academic Language Sentence Frame Generator",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=1734179d63b9a203d8c2f5b4",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2580,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7fee28d958fd4e2f5ca94106",
+      "title": "Manuscript Pipeline",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7fee28d958fd4e2f5ca94106",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2581,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "9b267c0049e11e57c9c618b2",
+      "title": "Manuscript Typography",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=9b267c0049e11e57c9c618b2",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2582,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7fbd840c392e30007c3e21b2",
+      "title": "Academic Reviser",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7fbd840c392e30007c3e21b2",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2583,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e291f199f3213dab14028e5e",
+      "title": "Academic Style",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e291f199f3213dab14028e5e",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2584,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "399c0d1a3bc539f08220551a",
+      "title": "Scientific Writing Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=399c0d1a3bc539f08220551a",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2585,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "42e018cba7bb6ae5ac92aef5",
+      "title": "Academic Writing Publication",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=42e018cba7bb6ae5ac92aef5",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2586,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "96bf3bde89e56cc8e4c2046b",
+      "title": "Scientific Writing Resources",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=96bf3bde89e56cc8e4c2046b",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2587,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c1bd25ddf4ec94f4f156be5e",
+      "title": "Academic Paper Drafting",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c1bd25ddf4ec94f4f156be5e",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2588,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "6f05a073a68c06aefe577b83",
+      "title": "Manuscript Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=6f05a073a68c06aefe577b83",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2589,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "37669d093b89d27b1129e67b",
+      "title": "Scientific Manuscript",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=37669d093b89d27b1129e67b",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2590,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b0807bf134dd9b92dba35411",
+      "title": "Academic Writing Editor",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b0807bf134dd9b92dba35411",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2591,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "691d80b1c8c87fe7ed996bf0",
+      "title": "Awesome Grammar Check",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=691d80b1c8c87fe7ed996bf0",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2592,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "2031350fafefbaebfa3a02de",
+      "title": "Copy Editor",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=2031350fafefbaebfa3a02de",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2593,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "923abc9bf44e910095ac8987",
+      "title": "Copy Editor Assistant",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=923abc9bf44e910095ac8987",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2594,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f49dfc9275f35e7c4272bec0",
+      "title": "Grammar Cheatsheet",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f49dfc9275f35e7c4272bec0",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2595,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "aea77f6c56b9088196a2bd43",
+      "title": "Grammar Checker Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=aea77f6c56b9088196a2bd43",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2596,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4b7e1a5072d594bf5c09109f",
+      "title": "Proofread",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4b7e1a5072d594bf5c09109f",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2597,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "bcad0c0f653e1697255277af",
+      "title": "Academic Paper Composer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=bcad0c0f653e1697255277af",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2598,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d52477b240dce3f113079e72",
+      "title": "Academic Research Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d52477b240dce3f113079e72",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2599,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4296cbddd8c19be531a4230a",
+      "title": "Academic Prose Audit",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4296cbddd8c19be531a4230a",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2600,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "a7fbec975da9e85f75bf69a9",
+      "title": "Scientific Clarity Checker",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=a7fbec975da9e85f75bf69a9",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2601,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "69305d7ff300a12a60c6a730",
+      "title": "Scientific Style",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=69305d7ff300a12a60c6a730",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2602,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "668aefb20de6acee9e3dd484",
+      "title": "Academic Humanizer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=668aefb20de6acee9e3dd484",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2603,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "459af6fc59d8c735d5e72ee3",
+      "title": "Humanizer Academic",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=459af6fc59d8c735d5e72ee3",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2604,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "50f33d35dbc61168719966fc",
+      "title": "College Academic Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=50f33d35dbc61168719966fc",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2605,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "2c73590547d833149652b405",
+      "title": "VS Enhanced Academic Style Auditor",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=2c73590547d833149652b405",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2606,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7fa4428d20705e6a2d63d008",
+      "title": "Run Nature Style Academic Writing and Figure Workflows with Nature Skills",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7fa4428d20705e6a2d63d008",
+      "topic": "02_Academic_Writing_Editing",
+      "origin_line": 2607,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c1f1f57c8828b5c72890454a",
+      "title": "Academic Paper Reviewer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c1f1f57c8828b5c72890454a",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2613,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7c653377155dea99feda2b16",
+      "title": "Academic Paper Review Skill",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7c653377155dea99feda2b16",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2614,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f3f288cf8bc00e55611418ca",
+      "title": "Academic Paper Review",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f3f288cf8bc00e55611418ca",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2615,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b8ac4d7f7d50bc1942ceacdb",
+      "title": "Research Paper Review",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b8ac4d7f7d50bc1942ceacdb",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2616,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b919aec0a3ee5fc4d780f09f",
+      "title": "Critique Manuscript",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b919aec0a3ee5fc4d780f09f",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2617,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "1c8ec817fc93ad3f59aea1fe",
+      "title": "Peer Review Protocol",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=1c8ec817fc93ad3f59aea1fe",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2618,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5408fd407f19ab382fd8bf42",
+      "title": "Peer Reviewer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5408fd407f19ab382fd8bf42",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2619,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "166656da8a2a8605a8802b7e",
+      "title": "Peer Review Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=166656da8a2a8605a8802b7e",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2620,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "52e1d1f0ac04f6de8bbd2a2f",
+      "title": "Cc Peer Review Revision",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=52e1d1f0ac04f6de8bbd2a2f",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2621,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "6e9e8d11051b0d44d953e9f8",
+      "title": "Academic Paper Verify",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=6e9e8d11051b0d44d953e9f8",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2622,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4f6bb06f3e3dd2fc1a1154d2",
+      "title": "Academic Verify",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4f6bb06f3e3dd2fc1a1154d2",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2623,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e4a812d5c3a576c7a9a02509",
+      "title": "Scientific Validation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e4a812d5c3a576c7a9a02509",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2624,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "09cccddbfd4612f5c633cc0b",
+      "title": "Academic Paper Reviewer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=09cccddbfd4612f5c633cc0b",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2625,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f931774dea4072750ca038b3",
+      "title": "Analyzing Research Papers",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f931774dea4072750ca038b3",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2626,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c78e8c7b037dc1224abf9bd5",
+      "title": "Arguing Research Papers",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c78e8c7b037dc1224abf9bd5",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2627,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5674e97ff1e9fb22af94ad9f",
+      "title": "Scientific Impact Assessment",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5674e97ff1e9fb22af94ad9f",
+      "topic": "03_Peer_Review_Quality",
+      "origin_line": 2628,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b9cb9f39449d2a16c0ff6b81",
+      "title": "Experiment Design",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b9cb9f39449d2a16c0ff6b81",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2634,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b440f44005d594594721b4d5",
+      "title": "Hypothesis Generation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b440f44005d594594721b4d5",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2635,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "69c0cb10bb0131c1f504a7ee",
+      "title": "Experiment Design Basics",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=69c0cb10bb0131c1f504a7ee",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2636,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "64d21930c54ce5873c7db054",
+      "title": "Academic Experiments",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=64d21930c54ce5873c7db054",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2637,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3c689828d50dd860ece401c6",
+      "title": "Research Methodology",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3c689828d50dd860ece401c6",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2638,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "9062b5e044dc48ae6f6f7b49",
+      "title": "Meta Methodology Research Methodology",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=9062b5e044dc48ae6f6f7b49",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2639,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "941617dc98a1e3a6cbaaeaad",
+      "title": "Meta Research Research Methodology",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=941617dc98a1e3a6cbaaeaad",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2640,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "84144c029630c2759e1b67d6",
+      "title": "Hypothesis Testing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=84144c029630c2759e1b67d6",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2641,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c63e2f3c9188f4df4af81c58",
+      "title": "Experiment Designer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c63e2f3c9188f4df4af81c58",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2642,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "360f5b1d99cc5b50a8e769e4",
+      "title": "Educational Research Methods",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=360f5b1d99cc5b50a8e769e4",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2643,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "aff8e25bf301f515dab3423a",
+      "title": "Empirical Research Methods",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=aff8e25bf301f515dab3423a",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2644,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e33f0eddac80cc806d1d5c1f",
+      "title": "Social Research Methods",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e33f0eddac80cc806d1d5c1f",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2645,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e0551b2f57343b17f3d68cbe",
+      "title": "Sociology Research Methods",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e0551b2f57343b17f3d68cbe",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2646,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d7f355c982a0d1f5cdc2412c",
+      "title": "Scientific Problem Selection",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d7f355c982a0d1f5cdc2412c",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2647,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "8ac135a66099ca60e8569046",
+      "title": "Scientific Task Formulation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=8ac135a66099ca60e8569046",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2648,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "713ea785bd18a93825a13bba",
+      "title": "Scientific Thinking",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=713ea785bd18a93825a13bba",
+      "topic": "04_Research_Design_Methodology",
+      "origin_line": 2649,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "27712545076e6733dd4a892f",
+      "title": "Citation Format",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=27712545076e6733dd4a892f",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2655,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f407c6f69c7004f22fecffb9",
+      "title": "Citation Management",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f407c6f69c7004f22fecffb9",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2656,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "0fb6dee3ecd3293acc05ef4b",
+      "title": "Citation Network Builder",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=0fb6dee3ecd3293acc05ef4b",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2657,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f9b8fbf71d454eec26aa92c4",
+      "title": "Reference Manager Comparison",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f9b8fbf71d454eec26aa92c4",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2658,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ee658f03522bc6093c535e57",
+      "title": "Scientific Citation Management",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ee658f03522bc6093c535e57",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2659,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "86b57204619bfcd3b2eae35c",
+      "title": "Academic Citation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=86b57204619bfcd3b2eae35c",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2660,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3974af9fb9c308ec102e2a81",
+      "title": "Paper Spine Citation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3974af9fb9c308ec102e2a81",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2661,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "80d1ce500634738048512342",
+      "title": "Academic Citation Manager",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=80d1ce500634738048512342",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2662,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5e155d452f5ed71e9158130d",
+      "title": "Nature Citation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5e155d452f5ed71e9158130d",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2663,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5559498982bbd8e03087401d",
+      "title": "Apa Style Citation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5559498982bbd8e03087401d",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2664,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "67c9f747a08dbfb004445332",
+      "title": "Zotero Paper Import",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=67c9f747a08dbfb004445332",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2665,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "bfef96a26b6b4147f5d641b6",
+      "title": "Zotero Better Notes Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=bfef96a26b6b4147f5d641b6",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2666,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "31bde84d3ceea6055799be97",
+      "title": "Zotero Gpt Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=31bde84d3ceea6055799be97",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2667,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "86621af74f7cce261cd9f3a3",
+      "title": "Zotero Obsidian Bridge",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=86621af74f7cce261cd9f3a3",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2668,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "584c476ed08f6ca8782a9f78",
+      "title": "Zotero PDF Translate Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=584c476ed08f6ca8782a9f78",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2669,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d2eb231878e64cbce529bdfc",
+      "title": "Search and Analyze Zotero Research Libraries Through MCP",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d2eb231878e64cbce529bdfc",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2670,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ed18cc6ec8f13a3eb1853cda",
+      "title": "Ground Research Agents in Zotero Libraries with LLM for Zotero",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ed18cc6ec8f13a3eb1853cda",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2671,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3fdf9b5d61fb864e190abcac",
+      "title": "Bibliography Updater",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3fdf9b5d61fb864e190abcac",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2672,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "42a6736ed8e9cd33deffca48",
+      "title": "Citation Sync",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=42a6736ed8e9cd33deffca48",
+      "topic": "05_Citation_Reference_Management",
+      "origin_line": 2673,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "64933b872a3579d8b490c891",
+      "title": "Agent Research Lab",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=64933b872a3579d8b490c891",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2679,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3a05c7b4083dd0a16c260ef3",
+      "title": "Academic Research",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3a05c7b4083dd0a16c260ef3",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2680,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "074955a6aba8556c48800ed9",
+      "title": "Academic Research Suite",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=074955a6aba8556c48800ed9",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2681,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5e663f8d252fc067a5e70040",
+      "title": "Academic Advisor",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5e663f8d252fc067a5e70040",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2682,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "cd359fe2c9cbace81ca2e36c",
+      "title": "Academic Pipeline",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=cd359fe2c9cbace81ca2e36c",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2683,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d0fb6b5b86df1e5f4bbc6829",
+      "title": "Academic Paper Summarizer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d0fb6b5b86df1e5f4bbc6829",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2684,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f25618296b2c4288a17f5f60",
+      "title": "Research Assistant",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f25618296b2c4288a17f5f60",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2685,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "bb26b72108b4306b801d9b23",
+      "title": "Academic Deep Research",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=bb26b72108b4306b801d9b23",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2686,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "cfdd0c1bae9a9c193341255c",
+      "title": "Academic Researcher",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=cfdd0c1bae9a9c193341255c",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2687,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "a9282c3563301ad0078aff2c",
+      "title": "Web Research Assistant",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=a9282c3563301ad0078aff2c",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2688,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ba0124f2d2aab9d8297badfb",
+      "title": "Academic Research Journal",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ba0124f2d2aab9d8297badfb",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2689,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "93f55323068f95e86f053773",
+      "title": "Claude Academic Workflow Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=93f55323068f95e86f053773",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2690,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b4add3fb0c4badc51e3e4364",
+      "title": "Claude Scientific Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b4add3fb0c4badc51e3e4364",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2691,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ddf72cbbb2a17983c6bc63e8",
+      "title": "Claude Scientific Skills",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ddf72cbbb2a17983c6bc63e8",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2692,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c5bb8ba36d5f168fa5d136c2",
+      "title": "LLM Scientific Discovery Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c5bb8ba36d5f168fa5d136c2",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2693,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "714b3ff5b2781869a3bd993a",
+      "title": "Scientific Research Assistant",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=714b3ff5b2781869a3bd993a",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2694,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "dd5a9610f0465fcb02cc4611",
+      "title": "Scientific Research",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=dd5a9610f0465fcb02cc4611",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2695,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "0ca08cbd7309857b1b2e2a1e",
+      "title": "Scientific Agent Skills",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=0ca08cbd7309857b1b2e2a1e",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2696,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "79f9ee2f84f3c1b45a8398af",
+      "title": "Scientific Paper Summarizer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=79f9ee2f84f3c1b45a8398af",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2697,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "272147af9c08d2bf6d1f4622",
+      "title": "Scientific Consensus Brief",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=272147af9c08d2bf6d1f4622",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2698,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c773b79eb5b377cc59b3155e",
+      "title": "Run Human in the Loop Academic Research Workflows with Academic Research Skills",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c773b79eb5b377cc59b3155e",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2699,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "77a075a04d266d6ece906732",
+      "title": "Paper Research Assistant",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=77a075a04d266d6ece906732",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2700,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4c94c2828e100a4d8300bed2",
+      "title": "Research Workflow Automation",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4c94c2828e100a4d8300bed2",
+      "topic": "06_Research_Agents_and_Workflows",
+      "origin_line": 2701,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5b6103502d63c552a48d5eaf",
+      "title": "Academic PDF to Gfm",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5b6103502d63c552a48d5eaf",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2707,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "416e383108a4acd05f1ca7a1",
+      "title": "Document Summarization",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=416e383108a4acd05f1ca7a1",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2708,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "86f26eb655d6f9da35bee20a",
+      "title": "Local PDF Extraction",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=86f26eb655d6f9da35bee20a",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2709,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ed0131930d7d89a15b103b97",
+      "title": "PDF Extraction Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ed0131930d7d89a15b103b97",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2710,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e028625af84d71fb0c73aac2",
+      "title": "Scientific Article PDF",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e028625af84d71fb0c73aac2",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2711,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "684e31be6d3fd9204a91e4d0",
+      "title": "Markdown Academic Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=684e31be6d3fd9204a91e4d0",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2712,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "7ef2c1b754c74f05f83858a4",
+      "title": "Markdown to PDF Academic",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=7ef2c1b754c74f05f83858a4",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2713,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4c8075217e52c3da8254e43e",
+      "title": "Thesis Outline",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4c8075217e52c3da8254e43e",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2714,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "71f69d5a757d15854c28f64e",
+      "title": "Dissertation Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=71f69d5a757d15854c28f64e",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2715,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "26acbdfbabb8893a1a440810",
+      "title": "Rice Thesis Writing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=26acbdfbabb8893a1a440810",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2716,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ccc6e781c353831388774ed6",
+      "title": "Thesis Report",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ccc6e781c353831388774ed6",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2717,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "846ee03915c7f0a56cd1fce8",
+      "title": "Latex Paper En",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=846ee03915c7f0a56cd1fce8",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2718,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "282ea0bd2cc823eea9669cc0",
+      "title": "Latex Thesis Zh",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=282ea0bd2cc823eea9669cc0",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2719,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c47dfab380fe185e51f41c23",
+      "title": "Paper Spine Latex",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c47dfab380fe185e51f41c23",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2720,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "134b7cb7afea66588d3a4d91",
+      "title": "Typesetting Latex",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=134b7cb7afea66588d3a4d91",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2721,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "9fbba590b129630c0f44d063",
+      "title": "Academic Latex Layout",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=9fbba590b129630c0f44d063",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2722,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "07bbf665ff0686950f6cf040",
+      "title": "Academic Pptx",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=07bbf665ff0686950f6cf040",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2723,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "fcedb54ab886e59444b0cbed",
+      "title": "Officecli Academic Paper",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=fcedb54ab886e59444b0cbed",
+      "topic": "07_Thesis_Documents_Typesetting",
+      "origin_line": 2724,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "b37a32cc7b0f70fce1d2877a",
+      "title": "Statistical Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=b37a32cc7b0f70fce1d2877a",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2730,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [
+          "statistical-analysis"
+        ],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "28cbe5bc403304051e737ad6",
+      "title": "Statistical Analysis Advisor",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=28cbe5bc403304051e737ad6",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2731,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e37ce6e66e31074d52e86a8c",
+      "title": "Exploratory Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e37ce6e66e31074d52e86a8c",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2732,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ec80c8b0efda691d53e600ed",
+      "title": "Data Cleaning Pipeline",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ec80c8b0efda691d53e600ed",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2733,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "fded40d4b78279185e341333",
+      "title": "CSV Data Summarizer",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=fded40d4b78279185e341333",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2734,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "69e6c276f0d2045e2db149fb",
+      "title": "Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=69e6c276f0d2045e2db149fb",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2735,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "a2d5c047bc210073073d8e11",
+      "title": "Data Validation First",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=a2d5c047bc210073073d8e11",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2736,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e56a3033c95c80a8b3919459",
+      "title": "Excel Generator",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e56a3033c95c80a8b3919459",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2737,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "88bee9da979e7c6ef26a6e65",
+      "title": "Nature Statistics",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=88bee9da979e7c6ef26a6e65",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2738,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5741a9490976157064b83155",
+      "title": "Review Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5741a9490976157064b83155",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2739,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "30ea5b2417f5f4d417b330ab",
+      "title": "Validate Statistical Output",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=30ea5b2417f5f4d417b330ab",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2740,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "083a4412ce3e8d3461f2b963",
+      "title": "Statistical Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=083a4412ce3e8d3461f2b963",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2741,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [
+          "statistical-analysis"
+        ],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f9859b9bce44e870bc70d830",
+      "title": "Super Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f9859b9bce44e870bc70d830",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2742,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d98e3cd15ea9d6e4c7d30265",
+      "title": "Data Analysis SQL",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d98e3cd15ea9d6e4c7d30265",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2743,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "cd3ee44429977d691ac831b6",
+      "title": "Statistics Math",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=cd3ee44429977d691ac831b6",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2744,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "6158f52007a0351d38db90dc",
+      "title": "Statistics Verifier",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=6158f52007a0351d38db90dc",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2745,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "79a5d3f2fc40fb9679367013",
+      "title": "Exploratory Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=79a5d3f2fc40fb9679367013",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2746,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "fd95db3685edc376bb5d1b23",
+      "title": "Statistics Skills",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=fd95db3685edc376bb5d1b23",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2747,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c68a8b5e060a98d419a5916e",
+      "title": "Pandas Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c68a8b5e060a98d419a5916e",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2748,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ee71de9b7512bc1de53280d0",
+      "title": "Python Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ee71de9b7512bc1de53280d0",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2749,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "39ea802a54273b4f2c0cbc02",
+      "title": "Statistical Testing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=39ea802a54273b4f2c0cbc02",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2750,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3dbcf44dbf106d8382e728f7",
+      "title": "Kaggle Data Analysis",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3dbcf44dbf106d8382e728f7",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2751,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "1850eaa746f9252b0077ba31",
+      "title": "Scientific Analysis Architect",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=1850eaa746f9252b0077ba31",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2752,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "2bb12ae4fc9e1770a149321e",
+      "title": "Scientific Eda",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=2bb12ae4fc9e1770a149321e",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2753,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "615ee0c24086636cea650cd6",
+      "title": "Scientific Data Preprocessing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=615ee0c24086636cea650cd6",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2754,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e3e5fd8aa33ac7df02342289",
+      "title": "Python Scientific Computing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e3e5fd8aa33ac7df02342289",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2755,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "70a632b009722d8be44ab882",
+      "title": "Scientific Computing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=70a632b009722d8be44ab882",
+      "topic": "08_Statistics_Data",
+      "origin_line": 2756,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e9e3d2b193ab57ef1a54465b",
+      "title": "Academic Figure",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e9e3d2b193ab57ef1a54465b",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2762,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "831abd06280b40657920b4c0",
+      "title": "Academic Figure Prompt",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=831abd06280b40657920b4c0",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2763,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "2e769d14d13ad881dd9d26e0",
+      "title": "Scientific Figure",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=2e769d14d13ad881dd9d26e0",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2764,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "cb3e4a994c689b5f029f3919",
+      "title": "Academic Figure Workflow Orchestrator",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=cb3e4a994c689b5f029f3919",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2765,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "ff3574c535226de4e883805c",
+      "title": "Bigdata Visualization",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=ff3574c535226de4e883805c",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2766,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "3d31647a4ac8f6dea34ed87f",
+      "title": "Advanced Data Visualization",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=3d31647a4ac8f6dea34ed87f",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2767,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "870cd260c1b2ca17fceef1a5",
+      "title": "Data Visualization from Tabulated Results",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=870cd260c1b2ca17fceef1a5",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2768,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "5b23f82e6822b4ab70ad7472",
+      "title": "Geospatial Project Setup",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=5b23f82e6822b4ab70ad7472",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2769,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "82234ac566d6f7605cd90c01",
+      "title": "Geospatial Viz Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=82234ac566d6f7605cd90c01",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2770,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "abfe408c8587707e752b5d76",
+      "title": "Gis Remote Sensing Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=abfe408c8587707e752b5d76",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2771,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "68e85173b7e6cb5b83018087",
+      "title": "Satellite Remote Sensing",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=68e85173b7e6cb5b83018087",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2772,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e7e77e17f1d345d00707b7f7",
+      "title": "Remote Sensing Scientist",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e7e77e17f1d345d00707b7f7",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2773,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "df1efedb86696fad279ec0bf",
+      "title": "Scientific Schematics",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=df1efedb86696fad279ec0bf",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2774,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "42b546d914d8010875d47606",
+      "title": "Scientific Image Prompting",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=42b546d914d8010875d47606",
+      "topic": "09_Figures_GIS_Visualization",
+      "origin_line": 2775,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "e88d76a372ffbf4a4c7356be",
+      "title": "R Reproducibility Guide",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=e88d76a372ffbf4a4c7356be",
+      "topic": "10_Reproducibility",
+      "origin_line": 2781,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "d4002b8fe14d3a9bc6ca7c47",
+      "title": "Wb Reproducibility Package",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=d4002b8fe14d3a9bc6ca7c47",
+      "topic": "10_Reproducibility",
+      "origin_line": 2782,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "123812f1bfbdf0b8d859d622",
+      "title": "Academic Repro",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=123812f1bfbdf0b8d859d622",
+      "topic": "10_Reproducibility",
+      "origin_line": 2783,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "c3a93e5fd5a53a66d767ace4",
+      "title": "Data Reproducibility",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=c3a93e5fd5a53a66d767ace4",
+      "topic": "10_Reproducibility",
+      "origin_line": 2784,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "f9b1fa6218447fc94c824f91",
+      "title": "Reproducibility",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=f9b1fa6218447fc94c824f91",
+      "topic": "10_Reproducibility",
+      "origin_line": 2785,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    },
+    {
+      "atlas_id": "4bff47537ec212f05582b757",
+      "title": "Reproducibility Checklist",
+      "discovery_url": "https://agentskillsatlas.com/skill/?id=4bff47537ec212f05582b757",
+      "topic": "10_Reproducibility",
+      "origin_line": 2786,
+      "overlap_ids": {
+        "registry_same_discovery_url": [],
+        "sirag_same_normalized_name": [],
+        "gis_same_normalized_name": []
+      }
+    }
+  ]
+}

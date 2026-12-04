@@ -1,6 +1,6 @@
 ---
 name: spatial-methodology-discovery
-description: "Find credible scientific methods, compare assumptions and alternatives, create reproducible execution and validation plan."
+description: "Find credible scientific methods, compare assumptions and alternatives, create reproducible execution and validation plan. DO NOT use as a replacement for local data inspection (route to geospatial-data-inspection once inputs are verified)."
 metadata:
   version: "0.2.0-dev"
 ---

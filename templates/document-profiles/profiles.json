@@ -1,0 +1,47 @@
+{
+  "version": "v4.1-phase25-t8.3",
+  "profiles": [
+    {
+      "profile_id": "thesis_master_phd",
+      "name": "Master Thesis / PhD Dissertation",
+      "expected": ["title_page", "abstract_ar_en", "introduction", "objectives_questions", "literature_review", "methodology", "results", "discussion", "conclusion_recommendations", "references", "appendices"],
+      "not_penalized_for": ["institutional_preliminaries_roman_or_abjad_numbering", "extensive_literature_synthesis", "appendix_method_logs"]
+    },
+    {
+      "profile_id": "peer_reviewed_paper",
+      "name": "Peer-Reviewed Journal Article",
+      "expected": ["title", "abstract", "keywords", "introduction", "methods", "results", "discussion", "conclusions", "references", "disclosures"],
+      "not_penalized_for": ["omitting_multi_chapter_table_of_contents", "word_limit_concise_literature_section"]
+    },
+    {
+      "profile_id": "technical_gis_report",
+      "name": "Technical Geospatial Report",
+      "expected": ["executive_summary", "purpose_scope", "data_inventory_crs", "methods_parameters", "results_maps_charts", "qa_validation", "limitations", "execution_guide"],
+      "not_penalized_for": ["omitting_theoretical_literature_chapter", "operational_code_appendices"]
+    },
+    {
+      "profile_id": "institutional_report",
+      "name": "Institutional Policy / Technical Dossier",
+      "expected": ["executive_summary", "mandate", "evidence_tables", "actionable_options", "feasibility_constraints"],
+      "not_penalized_for": ["omitting_doctoral_originality_claim", "condensed_statistical_appendix"]
+    },
+    {
+      "profile_id": "scholarly_monograph_book",
+      "name": "Academic Monograph / Book",
+      "expected": ["preface", "chapters", "thematic_index_or_toc", "cumulative_bibliography"],
+      "not_penalized_for": ["narrative_thematic_structure_instead_of_IMRaD"]
+    },
+    {
+      "profile_id": "edited_book_chapter",
+      "name": "Chapter in an Edited Volume",
+      "expected": ["chapter_title", "introduction", "focused_analysis", "conclusion", "chapter_references"],
+      "not_penalized_for": ["no_global_book_abstract", "self_contained_scope_without_volume_toc"]
+    },
+    {
+      "profile_id": "research_proposal",
+      "name": "Master/PhD Research Proposal",
+      "expected": ["title", "problem_statement", "significance_bounds", "questions_objectives_hypotheses", "preliminary_literature", "proposed_methodology_data", "timeline_ethics"],
+      "not_penalized_for": ["absence_of_empirical_results_and_conclusions"]
+    }
+  ]
+}

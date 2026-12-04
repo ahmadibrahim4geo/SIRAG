@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -19,11 +20,27 @@ class UnifiedReviewUnitTests(unittest.TestCase):
     def test_arabic_context_fixture_spans_and_replacement_surfaces(self):
         corpus = json.loads((ROOT / "tests/fixtures/arabic-syntax-context-cases.json").read_text(encoding="utf-8"))
         result = udr.evaluate_review_spans(corpus)
-        self.assertEqual(result["cases"], 44)
-        self.assertEqual(result["by_category"]["grammar"], {"tp": 20, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0})
-        self.assertEqual(result["replacement_by_category"]["grammar"], {"expected": 20, "exact": 20, "wrong": 0, "undetected": 0})
+        self.assertEqual(result["cases"], 53)
+        self.assertEqual(result["by_category"]["grammar"], {"tp": 25, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0})
+        self.assertEqual(result["replacement_by_category"]["grammar"], {"expected": 25, "exact": 25, "wrong": 0, "undetected": 0})
         self.assertEqual(result["replacement_by_category"]["spelling"], {"expected": 2, "exact": 2, "wrong": 0, "undetected": 0})
         self.assertEqual(result["replacement_by_category"]["style"]["exact"], 1)
+        findings, _ = udr.analyze_paragraph_text("اختبرنا العلاقة بين متغيِّران، ولم يدرسون بقية العينة.", categories=["grammar"])
+        self.assertEqual([finding["rule_reference"]["source_id"] for finding in findings], ["AR07", "AR07"])
+
+    def test_exact_span_f0_5_weights_false_alarms_and_keeps_empty_classes_undefined(self):
+        cases = [
+            {"id":"match","text":"one","labels":[{"text":"one","category":"grammar"}]},
+            {"id":"false-positive","text":"two","labels":[]},
+            {"id":"miss","text":"red","labels":[{"text":"red","category":"grammar"}]},
+            {"id":"clean","text":"sky","labels":[]},
+        ]
+        detected = [{"location":{"start":0,"end":3},"category":"grammar","suggestion":None}]
+        with patch.object(udr,"analyze_paragraph_text",side_effect=[(detected,[]),(detected,[]),([],[]),([],[])]):
+            result = udr.evaluate_review_spans(cases)
+        self.assertEqual(result["exact_span_f0_5_by_category"]["grammar"], 0.5)
+        self.assertIsNone(result["exact_span_f0_5_by_category"]["punctuation"])
+        self.assertEqual(result["clean_case_evaluation"], {"cases":2,"cases_with_alerts":1,"rate":0.5})
 
     def test_arabic_grammar_preserves_valid_forms_and_quotes(self):
         text = "لم يكون التقدير ثابتًا. اعتمدت الدراسة على متغيّران في ثلاثة فقرات. لن يكون هذا عائقًا. قال الباحث: «لم يكون» وورد نموذجان."
@@ -39,6 +56,13 @@ class UnifiedReviewUnitTests(unittest.TestCase):
         issue = next(f for f in findings if f["rule_id"] == "AR_SCIENTIFIC_ABSOLUTE_CERTAINTY")
         self.assertEqual(issue["classification"], "SCIENTIFIC_REVIEW")
         self.assertIsNone(issue["suggestion"])
+        scarcity = "لم تُدرس هذه الظاهرة إلا نادرًا."
+        findings, _ = udr.analyze_paragraph_text(scarcity, categories=["style"])
+        self.assertEqual([(item["rule_id"],item["classification"],item["suggestion"]) for item in findings], [
+            ("AR_LITERATURE_SCARCITY","SCIENTIFIC_REVIEW",None),
+        ])
+        grammar, _ = udr.analyze_paragraph_text(scarcity, categories=["grammar"])
+        self.assertEqual(grammar, [])
 
     def test_academic_count_agreement_and_subjunctive_keep_exact_scope(self):
         text = (

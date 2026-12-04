@@ -1,6 +1,6 @@
 ---
 name: scientific-map-production
-description: "Build map from real layers, source, legend, appropriate scale, layout and editable project; verify rendered export."
+description: "Build map from real layers, source, legend, appropriate scale, layout and editable project; verify rendered export. DO NOT use to invent synthetic spatial layers when authorized GIS inputs are missing."
 metadata:
   version: "0.2.0-dev"
 ---

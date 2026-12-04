@@ -1,6 +1,6 @@
 ---
 name: cartographic-color-science
-description: "Choose ordered, divergent, categorical or cyclic palette; test contrast, grayscale and color accessibility."
+description: "Choose ordered, divergent, categorical or cyclic palette; test contrast, grayscale and color accessibility. DO NOT use for plain boundary location insets with zero thematic variable mapping."
 metadata:
   version: "0.2.0-dev"
 ---

@@ -1,0 +1,12 @@
+# SIRAG v4.1 Honest Limitations & Environment Constraints
+
+SIRAG never hides missing capabilities, unexecuted checks, or runtime boundaries behind generic success claims. The following observed limits govern `0.9.0-rc`:
+
+| Component / Gate | Observed Status | Technical Cause & Mitigation |
+| --- | --- | --- |
+| **L1 Closed-Vocab Arabic Regex Recall** | `PARTIAL` (`precision: 1.0`, `recall: 0.23` on `300`-item holdout) | Deterministic regex patterns intentionally require zero false alarms (`valid_false_alarm_rate: 0.0`, `0` protected-span violations). Context-sensitive syntax and semantic inflection beyond closed rules are handled via `R`/`A` language-model review within explicit user scope. |
+| **ArcGIS Pro Runtime (`arcgispro-py3`)** | `BLOCKED` (`TIMED_OUT`) | On the validation Windows host, `arcgispro-py3` timed out during `arcpy` probe initialization. Workloads route automatically to verified `ArcMap 10.9.1` (`arcpy` 2.7), `QGIS 4.2.3-Belém do Pará` (`PyQt6`), or the Python geospatial stack (`geopandas`/`shapely`/`rasterio`), while logging `ArcGIS Pro` honestly as `BLOCKED`. |
+| **Automated Desktop Word / LibreOffice Conversion** | `NOT_RUN` (`soffice: None`, `win32com: False`) | Automated `.docx -> .pdf` conversion and native Word TOC/page-number field refresh cannot execute headlessly when neither LibreOffice `soffice` nor COM Word automation is reachable. Structural OOXML tests (`python-docx`) and rendered chart/map PDF verification (`pymupdf`) execute independently and report Word field refresh honestly as `NOT_RUN`. |
+| **Hosted Cloud / Proprietary IDE UIs** | `PARTIAL` / `NOT_RUN` by platform | Archive structures and local MCP servers are tested directly (`build_skill_bundle.py`, `check_skill_archives.py --native`, MCP stdio loopback), whereas web/proprietary UIs without local headless automation (e.g., ChatGPT web, Claude.ai web, interactive Desktop UIs) are marked clearly in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md). |
+| **Unindexed Regional Journals & Closed Paywalls** | `UNAVAILABLE` / `METADATA_ONLY` | Citations without DOI or open metadata cannot be promoted to `VERIFIED` or `FULL_TEXT`. SIRAG labels them honestly rather than fabricating DOI support or abstract inference. |
+| **Live Network API Quotas** | Conditional (`FREE_OPEN` / `FREEMIUM_CONDITIONAL`) | External literature and spatial APIs (Crossref, OpenAlex, DOAJ, DataCite, NASA CMR) depend on explicit scope authorization and upstream rate limits. |

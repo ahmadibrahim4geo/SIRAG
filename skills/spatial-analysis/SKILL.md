@@ -1,6 +1,6 @@
 ---
 name: spatial-analysis
-description: "Define method, data, CRS, units, engine parameters and validation; distinguish executed output from guidance."
+description: "Define method, data, CRS, units, engine parameters and validation; distinguish executed output from guidance. DO NOT use unprojected lat/lon degrees for planar areas, distances, buffers, or KDE."
 metadata:
   version: "0.2.0-dev"
 ---

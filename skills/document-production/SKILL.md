@@ -1,6 +1,6 @@
 ---
 name: document-production
-description: "Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs."
+description: "Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs. DO NOT use when no formatted document or report artifact was requested (avoid bloat on map-only or simple questions)."
 metadata:
   version: "0.2.0-dev"
 ---

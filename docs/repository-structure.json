@@ -710,5 +710,61 @@
   {
     "path": "tests/test_unified_docx_review.py",
     "kind": "file"
+  },
+  {
+    "path": "docs/LIMITATIONS.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/ARCGIS_DESKTOP_COMPATIBILITY.md",
+    "kind": "file"
+  },
+  {
+    "path": "docs/EXECUTION_GUIDE_GENERATION.md",
+    "kind": "file"
+  },
+  {
+    "path": "core/behavior",
+    "kind": "directory"
+  },
+  {
+    "path": "core/contracts",
+    "kind": "directory"
+  },
+  {
+    "path": "core/knowledge-router",
+    "kind": "directory"
+  },
+  {
+    "path": "workflows/recipes",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/arabic-academic",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/geospatial-research",
+    "kind": "directory"
+  },
+  {
+    "path": "knowledge/academic-examiner",
+    "kind": "directory"
+  },
+  {
+    "path": "adapters/geospatial",
+    "kind": "directory"
+  },
+  {
+    "path": "templates/document-profiles",
+    "kind": "directory"
+  },
+  {
+    "path": "reports/BENCHMARK_REPORT.md",
+    "kind": "file"
   }
 ]

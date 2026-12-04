@@ -1,0 +1,336 @@
+{
+  "version": "v4.1-phase07-gri",
+  "total_palettes": 20,
+  "palettes": [
+    {
+      "palette_id": "PAL-01",
+      "name": "viridis",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#440154",
+        "#3b528b",
+        "#21918c",
+        "#5ec962",
+        "#fde725"
+      ],
+      "recommended_use": "Continuous rates/densities/rasters; perceptually uniform and colorblind-safe",
+      "source_id": "GRS-18"
+    },
+    {
+      "palette_id": "PAL-02",
+      "name": "cividis",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#00204d",
+        "#414d6b",
+        "#7c7b78",
+        "#b5a86d",
+        "#ffea46"
+      ],
+      "recommended_use": "Elevation/thermal/general quantitative; optimized for deuteranomaly & print",
+      "source_id": "GRS-18"
+    },
+    {
+      "palette_id": "PAL-03",
+      "name": "YlGnBu",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#ffffd9",
+        "#c7e9b4",
+        "#41b6c4",
+        "#225ea8",
+        "#081d58"
+      ],
+      "recommended_use": "Hydrology, precipitation, water/population intensity",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-04",
+      "name": "YlOrRd",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#ffffb2",
+        "#fecc5c",
+        "#fd8d3c",
+        "#f03b20",
+        "#bd0026"
+      ],
+      "recommended_use": "Heat, fire susceptibility, dry anomalies (never imply significance from dark red alone)",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-05",
+      "name": "Blues",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#eff3ff",
+        "#bdd7e7",
+        "#6baed6",
+        "#3182bd",
+        "#08519c"
+      ],
+      "recommended_use": "Precipitation depth, flood frequency, confusion matrix cells",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-06",
+      "name": "Greens",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#edf8e9",
+        "#bae4b3",
+        "#74c476",
+        "#31a354",
+        "#006d2c"
+      ],
+      "recommended_use": "Vegetation cover %, forest density",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-07",
+      "name": "BuPu",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#edf8fb",
+        "#b3cde3",
+        "#8c96c6",
+        "#8856a7",
+        "#810f7c"
+      ],
+      "recommended_use": "Uncertainty surfaces, standard error, service coverage ratios",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-08",
+      "name": "Greys",
+      "kind": "sequential",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#f7f7f7",
+        "#cccccc",
+        "#969696",
+        "#636363",
+        "#252525"
+      ],
+      "recommended_use": "Grayscale-safe quantitative layers, shaded context",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-09",
+      "name": "RdBu",
+      "kind": "diverging",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#b2182b",
+        "#ef8a62",
+        "#f7f7f7",
+        "#67a9cf",
+        "#2166ac"
+      ],
+      "recommended_use": "Bipolar anomalies/temperature deviation around meaningful zero",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-10",
+      "name": "BrBG",
+      "kind": "diverging",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#8c510a",
+        "#d8b365",
+        "#f5f5f5",
+        "#5ab4ac",
+        "#01665e"
+      ],
+      "recommended_use": "Aridity/NDVI gains vs losses (colorblind alternative to Red-Green)",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-11",
+      "name": "PiYG",
+      "kind": "diverging",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#c51b7d",
+        "#e9a3c9",
+        "#f7f7f7",
+        "#a1d76a",
+        "#4d9221"
+      ],
+      "recommended_use": "Diverging vegetation vs urban expansion without red-green confusion",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-12",
+      "name": "PuOr",
+      "kind": "diverging",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#b35806",
+        "#f1a340",
+        "#f7f7f7",
+        "#998ec3",
+        "#542788"
+      ],
+      "recommended_use": "Population gain/loss, hydrological balance surplus/deficit",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-13",
+      "name": "RdYlBu",
+      "kind": "diverging",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#d73027",
+        "#fc8d59",
+        "#ffffbf",
+        "#91bfdb",
+        "#4575b4"
+      ],
+      "recommended_use": "Gi* hotspot significance classes (hot/not-sig/cold)",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-14",
+      "name": "Okabe-Ito",
+      "kind": "categorical",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#e69f00",
+        "#56b4e9",
+        "#009e73",
+        "#f0e442",
+        "#0072b2",
+        "#d55e00",
+        "#cc79a7",
+        "#000000"
+      ],
+      "recommended_use": "Multi-series charts & nominal GIS vector categories (gold standard colorblind-safe)",
+      "source_id": "GRS-18"
+    },
+    {
+      "palette_id": "PAL-15",
+      "name": "Set2",
+      "kind": "categorical",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#66c2a5",
+        "#fc8d62",
+        "#8da0cb",
+        "#e78ac3",
+        "#a6d854",
+        "#ffd92f"
+      ],
+      "recommended_use": "Up to 6 nominal polygon classes with soft pastel fill",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-16",
+      "name": "Paired",
+      "kind": "categorical",
+      "colorblind_safe": false,
+      "print_greyscale_safe": false,
+      "hex_colors": [
+        "#a6cee3",
+        "#1f78b4",
+        "#b2df8a",
+        "#33a02c",
+        "#fb9a99",
+        "#e31a1c"
+      ],
+      "recommended_use": "Paired thematic categories (base vs sub-type); avoid if strict deuteranopia safety needed",
+      "source_id": "GRS-17"
+    },
+    {
+      "palette_id": "PAL-17",
+      "name": "LandCover-Standard",
+      "kind": "categorical",
+      "colorblind_safe": false,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#1f78b4",
+        "#33a02c",
+        "#b2df8a",
+        "#e31a1c",
+        "#fdbf6f",
+        "#9e9ac8"
+      ],
+      "recommended_use": "Domain semantic map: Water/Forest/Cropland/Urban/Barren/Wetland",
+      "source_id": "GRS-07"
+    },
+    {
+      "palette_id": "PAL-18",
+      "name": "Hydrology-Focus",
+      "kind": "categorical",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#08519c",
+        "#3182bd",
+        "#9ecae1",
+        "#deebf7",
+        "#636363"
+      ],
+      "recommended_use": "Basin outline, perennial/intermittent stream orders, contextual muted hillshade",
+      "source_id": "GRS-07"
+    },
+    {
+      "palette_id": "PAL-19",
+      "name": "Bivariate-3x3-CB",
+      "kind": "bivariate",
+      "colorblind_safe": true,
+      "print_greyscale_safe": true,
+      "hex_colors": [
+        "#e8e8e8",
+        "#ace4e4",
+        "#5ac8c8",
+        "#dfb0d6",
+        "#a5add3",
+        "#5698b9",
+        "#be64ac",
+        "#8c62aa",
+        "#3b4994"
+      ],
+      "recommended_use": "3x3 bivariate choropleth color matrix preserving luminance separation",
+      "source_id": "GRS-18"
+    },
+    {
+      "palette_id": "PAL-20",
+      "name": "AntiPattern-Forbidden-Jet",
+      "kind": "anti_pattern",
+      "colorblind_safe": false,
+      "print_greyscale_safe": false,
+      "hex_colors": [
+        "#00008f",
+        "#00ffff",
+        "#ffff00",
+        "#ff0000",
+        "#800000"
+      ],
+      "recommended_use": "FORBIDDEN rainbow jet scale: creates false perceptual bands and breaks grayscale/colorblind legibility",
+      "source_id": "GRS-18"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepExecutionRecord Provenance Schema (GRI-04 / GRI-11)",
+  "type": "object",
+  "required": ["step_id", "engine", "engine_version", "command_or_api", "inputs", "outputs", "status"],
+  "properties": {
+    "step_id": { "type": "string" },
+    "objective": { "type": "string" },
+    "engine": { "type": "string", "enum": ["arcmap_10x", "arcgis_pro", "qgis", "python_geo", "r_spatial", "grass", "saga", "gdal_cli", "postgis", "node_js", "manual_gui_guide"] },
+    "engine_version": { "type": "string" },
+    "command_or_api": { "type": "string" },
+    "parameters": { "type": "object" },
+    "inputs": { "type": "array", "items": { "type": "object", "required": ["path"], "properties": { "path": { "type": "string" }, "sha256": { "type": ["string", "null"] } } } },
+    "outputs": { "type": "array", "items": { "type": "object", "required": ["path"], "properties": { "path": { "type": "string" }, "sha256": { "type": ["string", "null"] } } } },
+    "qa_result": { "type": "object" },
+    "elapsed_ms": { "type": "number" },
+    "status": { "type": "string", "enum": ["PLANNED", "PASS", "FAIL", "BLOCKED", "NOT_RUN", "GUI_NOT_RUN"] },
+    "notes": { "type": "string" }
+  }
+}

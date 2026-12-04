@@ -1,6 +1,6 @@
 ---
 name: scientific-report-production
-description: "Produce complete scientific/technical reports, source evaluation reports, research proposals and standalone chapters with coherent evidence and professional layout. إعداد التقارير العلمية وتقارير المصادر والمقترحات البحثية المتكاملة."
+description: "Produce complete scientific/technical reports, source evaluation reports, research proposals and standalone chapters with coherent evidence and professional layout. إعداد التقارير العلمية وتقارير المصادر والمقترحات البحثية المتكاملة. DO NOT use when the user asked strictly for a standalone single map or code snippet without a multi-section report."
 metadata:
   version: "0.3.0-dev"
 ---

@@ -1,6 +1,6 @@
 ---
 name: chart-analysis
-description: "Check axes, origin, units and log scale; distinguish approximate visual readings from exact data."
+description: "Check axes, origin, units and log scale; distinguish approximate visual readings from exact data. DO NOT use for geographic maps (use map-analysis) or extracting exact digital raw points by visual guesswork."
 metadata:
   version: "0.2.0-dev"
 ---

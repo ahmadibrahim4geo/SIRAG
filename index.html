@@ -509,6 +509,7 @@
           <option value="Guided" data-ar="Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)" data-en="Guided — Two-way structured dialogue (Goal-First card + 1-2 focused questions)">Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)</option>
           <option value="Quick" data-ar="Quick — تنفيذ مباشر للطلبات الواضحة مع احترام قفل النطاق" data-en="Quick — Direct scoped execution for explicit narrow requests">Quick — تنفيذ مباشر للطلبات الواضحة مع احترام قفل النطاق</option>
           <option value="Expert" data-ar="Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة" data-en="Expert — Deep architectural, methodological & peer-review governance">Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة</option>
+          <option value="Delegated" data-ar="Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية" data-en="Delegated — Autonomous execution with explicit assumptions log & mandatory safety stop gates">Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية</option>
         </select>
 
         <label for="wbHost" data-i18n="lblHost">المنصة وطريقة الاستدعاء في الشات</label>
@@ -1381,7 +1382,7 @@ function composePromptText(forceBlank = false) {
     `${invokeTag} — [Mode: ${dMode}] Activate SIRAG as an Integrated Research Institute using modes [${preset.modes.join(", ")}] and Target Genre [${genre}].`,
     ``,
     `### 1. Research, Dialogue & Typography Specification:`,
-    `- Interaction Mode: ${dMode} (${dMode === "Guided" ? "Present a Goal-First Understanding Card, accept delegation when asked, and ask at most 1-2 focused questions per round" : dMode === "Expert" ? "Deep architectural, methodological and peer-review governance" : "Direct scoped execution"})`,
+    `- Interaction Mode: ${dMode} (${dMode === "Guided" ? "Present a Goal-First Understanding Card, accept delegation when asked, and ask at most 1-2 focused questions per round" : dMode === "Delegated" ? "Execute bounded plan within SessionCharter, log every assumption in assumptions.log.md, and halt on safety/license/conflict stop gates" : dMode === "Expert" ? "Deep architectural, methodological and peer-review governance" : "Direct scoped execution"})`,
     `- Task Objective: ${preset.enTask}`,
     `- Work mode: ${work} | Product: ${genre}.`,
     `- Topic / Discipline: ${topicSlot}`,

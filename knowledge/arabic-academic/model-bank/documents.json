@@ -1,0 +1,319 @@
+{
+  "version": "v4.1-phase07",
+  "total_templates": 12,
+  "templates": [
+    {
+      "template_id": "DOC01",
+      "name_ar": "خطة بحث / مقترح ماجستير أو دكتوراه",
+      "document_type": "thesis-proposal",
+      "required_structure": [
+        "العنوان",
+        "المقدمة ومشكلة الدراسة",
+        "أهمية الدراسة وأصالتها المقيدة",
+        "أهداف وأسئلة وفرضيات",
+        "الإطار النظري والدراسات السابقة",
+        "المنهجية ومصادر البيانات وخطة العمل",
+        "حدود الدراسة",
+        "المخطط المبدئي للفصول",
+        "قائمة المراجع"
+      ],
+      "special_tests": [
+        "objective-method-alignment-check",
+        "no-fabricated-results-in-proposal",
+        "data-feasibility-check"
+      ],
+      "layout_requirements": "LTR/RTL + TOC + مصفوفة ترابط؛ يُحظر وضع نتائج غير منفذة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC02",
+      "name_ar": "رسالة ماجستير متكاملة",
+      "document_type": "master-thesis",
+      "required_structure": [
+        "صفحات التمهيد (حسب دليل الجامعة)",
+        "الفصل التمهيدي: الإطار العام والمنهجية",
+        "الإطار النظري والدراسات السابقة",
+        "منطقة الدراسة والبيانات والإسقاط",
+        "التحليل المكاني/الإحصائي والنتائج",
+        "المناقشة والاستنتاجات والتوصيات",
+        "قائمة المراجع",
+        "الملاحق المنهجية ودليل التنفيذ"
+      ],
+      "special_tests": [
+        "institutional-guide-priority",
+        "cross-chapter-argument-map",
+        "field-toc-page-numbering-verification",
+        "arabic-contextual-rigor"
+      ],
+      "layout_requirements": "ترقيم مقدمات حسب الدليل + متن عشري + قوائم أشكال وخرائط وجداول + إحالات متبادلة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC03",
+      "name_ar": "أطروحة دكتوراه",
+      "document_type": "phd-dissertation",
+      "required_structure": [
+        "التقديم والمستخلصان العربي والإنجليزي",
+        "مشكلة البحث وأصالته المقيدة",
+        "النظرية والتوليف النقدي للأدبيات",
+        "التصميم المنهجي المتعدد والموثوقية",
+        "فصول النتائج المكانية والكمية",
+        "المناقشة التركيبية والقيود",
+        "الخاتمة والمساهمة",
+        "المراجع والملاحق وإعادة الإنتاج"
+      ],
+      "special_tests": [
+        "qualified-originality-check",
+        "cross-chapter-consistency",
+        "independent-examiner-E-review",
+        "no-official-degree-prediction"
+      ],
+      "layout_requirements": "يتبع دليل الجامعة؛ فحص اتساق عابر للفصول وتقارير R+E منفصلة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC04",
+      "name_ar": "ورقة بحثية محكّمة",
+      "document_type": "journal-paper",
+      "required_structure": [
+        "العنوان",
+        "المستخلص والكلمات المفتاحية",
+        "المقدمة والفجوة",
+        "المنهجية والبيانات والتحقق",
+        "النتائج",
+        "المناقشة",
+        "الاستنتاجات",
+        "الإفصاحات والإسناد",
+        "المراجع"
+      ],
+      "special_tests": [
+        "word-count-budget",
+        "citation-style-check",
+        "data-software-availability-disclosure",
+        "statistical-numeric-consistency"
+      ],
+      "layout_requirements": "يتبع تعليمات المجلة الصريحة دون فرض قالب واحد.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC05",
+      "name_ar": "مراجعة سردية للأدبيات",
+      "document_type": "narrative-review",
+      "required_structure": [
+        "نطاق المراجعة",
+        "مصادر القراءة المستخلصة",
+        "التوليف الموضوعي",
+        "أوجه التعارض والنقد المنهجي",
+        "الحدود والفجوات المقترحة",
+        "المراجع"
+      ],
+      "special_tests": [
+        "no-prisma-falsification",
+        "separate-fulltext-abstract-unavailable"
+      ],
+      "layout_requirements": "يحظر ادعاء المراجعة المنهجية الشاملة دون بروتوكول منفذ.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC06",
+      "name_ar": "مراجعة منهجية للأدبيات",
+      "document_type": "systematic-review",
+      "required_structure": [
+        "البروتوكول والمساءلة",
+        "سجل استراتيجية البحث (قواعد + سلاسل + تواريخ)",
+        "مسار الفرز والإدراج والاستبعاد",
+        "جدول استخلاص الأدلة وتقييم جودتها",
+        "التوليف المنهجي",
+        "المناقشة والقيود",
+        "المراجع والملاحق"
+      ],
+      "special_tests": [
+        "search-ledger-completeness",
+        "prisma-s-reporting-checklist-if-applicable",
+        "dual-language-indexing"
+      ],
+      "layout_requirements": "توثيق الاستعلامات والتواريخ والإدراج والاستبعاد والأدبيات العربية غير المفهرسة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC07",
+      "name_ar": "تقرير فني مكاني / GIS",
+      "document_type": "geospatial-technical-report",
+      "required_structure": [
+        "الملخص التنفيذي",
+        "الغرض ونطاق العمل",
+        "مصادر البيانات والإسناد والجاهزية",
+        "منهجية المعالجة والتحليل والـCRS",
+        "الخرائط والجداول والتحقق الجيومتري",
+        "النتائج والقيود",
+        "دليل التنفيذ والأكواد والمسارات النسبية"
+      ],
+      "special_tests": [
+        "data-provenance-lineage",
+        "crs-unit-qa",
+        "clean-rerun-reproducibility",
+        "gri-folder-manifest-check"
+      ],
+      "layout_requirements": "مربوط بحزمة GRI-10 ودليل التنفيذ الفعلي GRI-11 بدون مخرجات يتيمة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC08",
+      "name_ar": "دراسة حالة جغرافية",
+      "document_type": "geographic-case-study",
+      "required_structure": [
+        "سياق المنطقة والحدود الإدارية/الطبيعية",
+        "الإطار المفاهيمي",
+        "مصادر البيانات ومقياس التجميع",
+        "التحليل والنمط المكاني",
+        "النتائج وحدود التعميم",
+        "المراجع"
+      ],
+      "special_tests": [
+        "non-representative-sample-generalization-guard",
+        "maup-and-ecological-fallacy-check"
+      ],
+      "layout_requirements": "إبراز حدود التعميم ومنع إسقاط نتائج الحالة المفردة على الدولة كلها.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC09",
+      "name_ar": "تقرير مناخي أو بيئي",
+      "document_type": "climate-environmental-report",
+      "required_structure": [
+        "تعريف المؤشرات والمعايير المعتمدة",
+        "المحطات والمنتجات الفضائية وإعادة التحليل",
+        "قواعد الاكتمال والفقد والجودة",
+        "المقارنات الزمنية والاتجاهات",
+        "النتائج وعدم اليقين",
+        "المراجع"
+      ],
+      "special_tests": [
+        "weather-vs-climate-guard",
+        "missingness-vs-zero-guard",
+        "observed-vs-projected-separation",
+        "unit-preservation"
+      ],
+      "layout_requirements": "وحدات حرارية ومطرية دقيقة وعدم حساب نسب مئوية مضللة للسلسيوس.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC10",
+      "name_ar": "تقرير تحكيم / فحص مناقش",
+      "document_type": "examiner-critique-report",
+      "required_structure": [
+        "بيانات الوثيقة وSHA-256 ونطاق القراءة",
+        "ملخص موضوعي ونقاط القوة",
+        "خريطة الحجة والتراصف",
+        "قضايا جوهرية (موضع + سند + أثر + سؤال + بديل)",
+        "ملاحظات لغوية وأسلوبية مفصولة",
+        "أسئلة المناقشة والمتابعات",
+        "الحدود وعناصر تعذر الفحص"
+      ],
+      "special_tests": [
+        "no-official-verdict",
+        "finding-deduplication-with-R",
+        "every-claim-location-bound"
+      ],
+      "layout_requirements": "يربط التقرير عدسة المناقش E بمخرجات المراجعة R مع تصريح حدود المحاكاة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC11",
+      "name_ar": "سجل إشراف ومتابعة وتعديلات",
+      "document_type": "supervision-log",
+      "required_structure": [
+        "بطاقة المشروع والإصدارات",
+        "سجل القرارات والافتراضات",
+        "خريطة البنود المفتوحة action_items",
+        "نتائج مراجعة التعديلات مع diff فعلي",
+        "الجاهزية والاختبارات"
+      ],
+      "special_tests": [
+        "require-diff-for-verified-addressed",
+        "no-silent-skip",
+        "researcher-data-isolation"
+      ],
+      "layout_requirements": "ربط الحالات `OPEN / ADDRESSED_CLAIMED / VERIFIED_ADDRESSED` بفرق حقيقي.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    },
+    {
+      "template_id": "DOC12",
+      "name_ar": "عرض دفاع علمي للمناقشة",
+      "document_type": "defense-presentation",
+      "required_structure": [
+        "سؤال البحث والإشكالية",
+        "المساهمة المحدودة",
+        "تصميم المنهج والبيانات",
+        "أبرز النتائج والخرائط المعتمدة",
+        "القيود والإجابات المشروطة للأسئلة المتوقعة"
+      ],
+      "special_tests": [
+        "numbers-match-thesis-strict",
+        "no-fabricated-answers"
+      ],
+      "layout_requirements": "تطابق تام للأرقام والوحدات والخرائط مع ملف الرسالة المعتمدة.",
+      "rtl_ltr_support": [
+        "ar-RTL",
+        "en-LTR",
+        "mixed-bilingual"
+      ],
+      "institutional_policy": "Always prioritize explicit institutional/journal guidelines over generic templates."
+    }
+  ]
+}

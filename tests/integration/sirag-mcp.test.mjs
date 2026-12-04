@@ -119,8 +119,8 @@ test("sirag_mcp stdio server advertises the tools and handles dialogue, DOCX and
     const byId = Object.fromEntries(responses.map(r => [r.id, r]));
     assert.equal(byId[1].result.serverInfo.name, "sirag-mcp");
     const names = byId[2].result.tools.map(tool => tool.name);
-    assert.equal(names.length, 17);
-    for (const tool of ["sirag_data_source_product", "sirag_discover_data_sources", "sirag_read_source_folder"]) assert.ok(names.includes(tool));
+    assert.ok(names.length >= 19);
+    for (const tool of ["sirag_data_source_product", "sirag_discover_data_sources", "sirag_read_source_folder", "sirag_lookup_knowledge", "sirag_term_consistency", "sirag_session_charter", "sirag_numeric_consistency", "sirag_multi_layer_review", "sirag_examiner_review"]) assert.ok(names.includes(tool));
 
     const geoOut = JSON.parse(byId[3].result.content[0].text);
     assert.ok(geoOut.records.length >= 1);

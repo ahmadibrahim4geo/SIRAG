@@ -1,6 +1,6 @@
 ---
 name: geospatial-analysis-review
-description: "Recheck algorithm, assumptions, CRS, input coverage, parameters, samples and output values; record failed validation."
+description: "Recheck algorithm, assumptions, CRS, input coverage, parameters, samples and output values; record failed validation. DO NOT use to produce finished graphic map layouts (use scientific-map-production or cartographic-quality-assurance)."
 metadata:
   version: "0.2.0-dev"
 ---

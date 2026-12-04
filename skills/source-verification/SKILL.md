@@ -1,6 +1,6 @@
 ---
 name: source-verification
-description: "Match title, authors, year, venue, identifiers and publisher; verify websites, academic sources, DOI metadata, correction/retraction, access and source type. التحقق من المصادر والمراجع والمواقع والـDOI ومستوى الوصول."
+description: "Match title, authors, year, venue, identifiers and publisher; verify websites, academic sources, DOI metadata, correction/retraction, access and source type. التحقق من المصادر والمراجع والمواقع والـDOI ومستوى الوصول. DO NOT use NOT_FOUND/NOT_INDEXED status from Crossref alone as proof that an Arabic/regional source is fabricated."
 metadata:
   version: "0.2.0-dev"
 ---

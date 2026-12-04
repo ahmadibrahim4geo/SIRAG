@@ -1,6 +1,6 @@
 ---
 name: scientific-review
-description: "Review question, methods, evidence and inference; report location, severity, impact and proposed correction without silently editing."
+description: "Review question, methods, evidence and inference; report location, severity, impact and proposed correction without silently editing. DO NOT use as an automated spellchecker or silent rewriter (use arabic-proofreading for typos only)."
 metadata:
   version: "0.2.0-dev"
 ---

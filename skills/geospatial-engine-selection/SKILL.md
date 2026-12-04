@@ -1,6 +1,6 @@
 ---
 name: geospatial-engine-selection
-description: "Detect engines, versions, algorithms and licenses; choose scientific equivalent only with documented differences."
+description: "Detect engines, versions, algorithms and licenses; choose scientific equivalent only with documented differences. DO NOT use to fabricate ArcMap/ArcGIS Pro execution when those runtimes are absent or broken."
 metadata:
   version: "0.2.0-dev"
 ---

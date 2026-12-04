@@ -1,6 +1,6 @@
 ---
 name: english-proofreading
-description: "Apply requested spelling or grammar scope, UK/US where specified, preserving technical facts and formatting."
+description: "Apply requested spelling or grammar scope, UK/US where specified, preserving technical facts and formatting. DO NOT use for Arabic manuscripts (use arabic-proofreading) or translation."
 metadata:
   version: "0.2.0-dev"
 ---

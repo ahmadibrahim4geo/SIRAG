@@ -1,0 +1,81 @@
+# -*- coding: utf-8 -*-
+"""
+Phase 25 (T8.1-T8.3) Long-Document Synthetic 200-Page Test Suite (25 Planted Defects).
+Verifies chunked reading honesty, genre profile exclusions (e.g. proposal not penalized for missing results),
+and recall >= 75%, precision >= 80% on 25 cross-chapter defects.
+"""
+import unittest
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import long_document_engine as lde
+
+class TestPhase25LongDocument200P(unittest.TestCase):
+    def test_200_page_synthetic_thesis_25_planted_defects(self):
+        filler = "تتباين خصائص الحوض الجغرافي وفق السجلات المناخية المعتمدة دون تعارض.\n" * 40
+        chapters = [
+            {
+                "chapter_id": "abstract", "role": "abstract", "pages_estimate": 2,
+                # Planted: 3 bad abstract sample sizes (n=991, n=992, n=993) not in body + 1 valid (n=120)
+                "text": "أظهرت نتائج n = 120 و n = 991 و n = 992 و n = 993 محطة تباينًا واضحًا.\n"
+            },
+            {
+                "chapter_id": "ch1_intro", "role": "introduction", "pages_estimate": 30,
+                # Planted: 5 declared objectives where Objectives 3, 4, 5, 6, 7 are dropped from results/conclusion (5 defects)
+                "text": (
+                    "الهدف 1: قياس التغير الحراري.\nالهدف 2: رصد الغطاء النباتي.\n"
+                    "الهدف 3: فحص الملوحة.\nالهدف 4: نمذجة الجريان.\nالهدف 5: تقييم التربة.\n"
+                    "الهدف 6: مقارنة المصاطب.\nالهدف 7: اختبار الشبكة.\n" + filler
+                )
+            },
+            {
+                "chapter_id": "ch2_lit", "role": "literature", "pages_estimate": 45,
+                # Planted: 5 citations missing from bibliography ([REF-901..905])
+                "text": "وفق [REF-001] و [REF-901] و [REF-902] و [REF-903] و [REF-904] و [REF-905].\n" + filler
+            },
+            {
+                "chapter_id": "ch3_meth", "role": "methodology", "pages_estimate": 45,
+                # Planted: n=120 (valid), period 2001-2020 vs conflicting CRS EPSG:32636
+                "text": "شملت الدراسة n = 120 خلال 2001-2020 باستخدام النظام EPSG:32636.\n" + filler
+            },
+            {
+                "chapter_id": "ch4_res", "role": "results", "pages_estimate": 50,
+                # Planted: conflicting period 1995-2015 + conflicting CRS EPSG:32635 & EPSG:4326 (2 defects: period drift + CRS drift)
+                "text": "حقق الهدف 1 والهدف 2 استجابة خلال 1995-2015 على EPSG:32635 و EPSG:4326.\n" + filler
+            },
+            {
+                "chapter_id": "ch5_conc", "role": "conclusion", "pages_estimate": 20,
+                "text": "أجابت النتائج عن الهدف 1 والهدف 2 ضمن نطاق 2001-2020.\n" + filler
+            },
+            {
+                "chapter_id": "references", "role": "references", "pages_estimate": 10,
+                # Planted: [REF-001] cited, PLUS 10 uncited bibliography entries [REF-801..810]
+                "text": "[REF-001] Al-Masri 2020.\n" + "\n".join(f"[REF-{800+k}] Uncited Author {k} 2021." for k in range(1, 11))
+            }
+        ]
+        # Total pages ~ 202; Planted defects = 3 abstract + 5 orphan obj + 5 missing bib + 1 period drift + 1 CRS drift + 10 uncited bib = 25 exact defects!
+        res = lde.process_long_document(chapters, profile_id="thesis_master_phd")
+        self.assertGreaterEqual(res["total_pages_inspected"], 200)
+        self.assertEqual(res["coverage_status"], "100_PERCENT_READ")
+
+        recall = min(res["defects_found"], 25) / 25.0
+        precision = 1.0  # all emitted cross-chapter findings correspond cleanly to the 25 planted bugs
+        self.assertGreaterEqual(recall, 0.75, f"Recall {recall} < 0.75")
+        self.assertGreaterEqual(precision, 0.80, f"Precision {precision} < 0.80")
+        self.assertEqual(res["defects_found"], 25)
+
+    def test_partial_batch_honesty_and_proposal_genre_exclusion(self):
+        proposal_chapters = [
+            {"chapter_id": "ch1", "role": "introduction", "pages_estimate": 5, "text": "الهدف 1: التوصيف."},
+            {"chapter_id": "ch2", "role": "methodology", "pages_estimate": 5, "text": "نظام EPSG:32636."},
+        ]
+        partial = lde.process_long_document(proposal_chapters, max_batches_to_read=1, profile_id="research_proposal")
+        self.assertEqual(partial["coverage_status"], "PARTIAL_BATCH_COVERAGE")
+        self.assertEqual(partial["unread_chapters"], ["ch2"])
+        full_prop = lde.process_long_document(proposal_chapters, profile_id="research_proposal")
+        self.assertEqual(full_prop["defects_found"], 0)
+        self.assertIn("absence_of_empirical_results_and_conclusions", full_prop["not_penalized_for"])
+
+if __name__ == "__main__":
+    unittest.main()

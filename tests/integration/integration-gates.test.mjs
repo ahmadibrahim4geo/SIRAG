@@ -11,3 +11,13 @@ test("local Atlas records remain candidates and malformed listings fail closed",
  assert.throws(()=>inspectAtlasCatalog([row,row]),/unique/);
  assert.throws(()=>inspectAtlasCatalog([{...row,atlas_url:"https://example.invalid"}]),/URL/);
 });
+test("V4.1 staged Atlas records use the existing read-only lookup",()=>{
+ const staging=JSON.parse(readFileSync(new URL("../../integrations/external-skills/easi-v41-staging.json",import.meta.url)));
+ const result=inspectAtlasCatalog(staging,{topic:"01_Literature_and_Evidence"});
+ assert.equal(result.total,206);
+ assert.equal(Object.keys(result.topic_counts).length,10);
+ assert.equal(result.candidates.length,36);
+ assert.ok(result.candidates.every(row=>!row.automatic_execution&&!row.source_verified&&!row.license_verified));
+ staging.candidates[0].discovery_url="https://example.invalid/skill";
+ assert.throws(()=>inspectAtlasCatalog(staging),/Unexpected Atlas listing URL/);
+});

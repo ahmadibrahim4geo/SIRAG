@@ -1,0 +1,756 @@
+{
+  "version": "v4.1-phase07-gri",
+  "total_layouts": 30,
+  "layouts": [
+    {
+      "layout_id": "LAY-01-A4_PORTRAIT_AR_CHOROPLETH",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-02-A4_PORTRAIT_AR_INSET_STUDYAREA",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-03-A4_PORTRAIT_AR_ATLAS_4PANEL",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-04-A4_PORTRAIT_EN_CHOROPLETH",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "en-LTR",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "left",
+      "legend_anchor": "bottom_right",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": false
+    },
+    {
+      "layout_id": "LAY-05-A4_PORTRAIT_BILINGUAL_DUAL",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "bilingual",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-06-A4_PORTRAIT_AR_CHART_FIGURE",
+      "page_size_mm": [
+        210,
+        297
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-07-A4_LANDSCAPE_AR_CHOROPLETH",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-08-A4_LANDSCAPE_AR_INSET_STUDYAREA",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-09-A4_LANDSCAPE_AR_ATLAS_4PANEL",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-10-A4_LANDSCAPE_EN_CHOROPLETH",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "en-LTR",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "left",
+      "legend_anchor": "bottom_right",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": false
+    },
+    {
+      "layout_id": "LAY-11-A4_LANDSCAPE_BILINGUAL_DUAL",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "bilingual",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-12-A4_LANDSCAPE_AR_CHART_FIGURE",
+      "page_size_mm": [
+        297,
+        210
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-13-A3_LANDSCAPE_AR_CHOROPLETH",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-14-A3_LANDSCAPE_AR_INSET_STUDYAREA",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-15-A3_LANDSCAPE_AR_ATLAS_4PANEL",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-16-A3_LANDSCAPE_EN_CHOROPLETH",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "en-LTR",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "left",
+      "legend_anchor": "bottom_right",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": false
+    },
+    {
+      "layout_id": "LAY-17-A3_LANDSCAPE_BILINGUAL_DUAL",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "bilingual",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-18-A3_LANDSCAPE_AR_CHART_FIGURE",
+      "page_size_mm": [
+        420,
+        297
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-19-B5_PORTRAIT_AR_CHOROPLETH",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-20-B5_PORTRAIT_AR_INSET_STUDYAREA",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-21-B5_PORTRAIT_AR_ATLAS_4PANEL",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-22-B5_PORTRAIT_EN_CHOROPLETH",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "en-LTR",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "left",
+      "legend_anchor": "bottom_right",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": false
+    },
+    {
+      "layout_id": "LAY-23-B5_PORTRAIT_BILINGUAL_DUAL",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "bilingual",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-24-B5_PORTRAIT_AR_CHART_FIGURE",
+      "page_size_mm": [
+        176,
+        250
+      ],
+      "orientation": "portrait",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "arcmap_mxd_adapter"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-25-PANEL_HALF_LANDSCAPE_AR_CHOROPLETH",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-26-PANEL_HALF_LANDSCAPE_AR_INSET_STUDYAREA",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-27-PANEL_HALF_LANDSCAPE_AR_ATLAS_4PANEL",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-28-PANEL_HALF_LANDSCAPE_EN_CHOROPLETH",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "en-LTR",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "left",
+      "legend_anchor": "bottom_right",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": false
+    },
+    {
+      "layout_id": "LAY-29-PANEL_HALF_LANDSCAPE_BILINGUAL_DUAL",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "bilingual",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": true
+    },
+    {
+      "layout_id": "LAY-30-PANEL_HALF_LANDSCAPE_AR_CHART_FIGURE",
+      "page_size_mm": [
+        180,
+        120
+      ],
+      "orientation": "landscape",
+      "language_mode": "ar-RTL",
+      "margins_mm": {
+        "top": 12,
+        "bottom": 12,
+        "left": 12,
+        "right": 12
+      },
+      "title_alignment": "right",
+      "legend_anchor": "bottom_left",
+      "min_label_pt": 8,
+      "export_dpi": 300,
+      "supported_engines": [
+        "matplotlib",
+        "qgis_print_layout",
+        "matplotlib"
+      ],
+      "arabic_shaping_required": true
+    }
+  ]
+}

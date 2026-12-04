@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: "Produce simulated major/minor review and justified recommendation; critical defects block positive recommendations."
+description: "Produce simulated major/minor review and justified recommendation; critical defects block positive recommendations. DO NOT use when scoped strictly to typo-only/spelling-only checks (use arabic-proofreading or english-proofreading)."
 metadata:
   version: "0.2.0-dev"
 ---

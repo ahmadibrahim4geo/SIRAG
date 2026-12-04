@@ -1,6 +1,6 @@
 ---
 name: scientific-data-quality
-description: "Classify essential/recommended/optional inputs and readiness; report impact of missing or unsuitable data."
+description: "Classify essential/recommended/optional inputs and readiness; report impact of missing or unsuitable data. DO NOT use for bibliographic reference verification (use source-verification)."
 metadata:
   version: "0.2.0-dev"
 ---

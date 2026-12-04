@@ -1,6 +1,6 @@
 ---
 name: scientific-document-intelligence
-description: "Inventory pages, text, tables and figures; OCR only where needed; report unreadable coverage."
+description: "Inventory pages, text, tables and figures; OCR only where needed; report unreadable coverage. DO NOT use for editing DOCX tracked changes cleanly when native python-docx XML paths exist."
 metadata:
   version: "0.2.0-dev"
 ---

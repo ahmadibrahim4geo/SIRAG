@@ -1,6 +1,6 @@
 ---
 name: contradiction-detection
-description: "Compare fact records after matching geography, time, definition, units and denominator; flag potential conflict, not automatic replacement."
+description: "Compare fact records after matching geography, time, definition, units and denominator; flag potential conflict, not automatic replacement. DO NOT use to resolve contradictions by altering numerical data without primary source authority."
 metadata:
   version: "0.2.0-dev"
 ---

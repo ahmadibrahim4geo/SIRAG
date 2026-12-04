@@ -1,6 +1,6 @@
 ---
 name: research-feasibility
-description: "Assess essential data, access, license, time, ethics and alternatives; mark missing prerequisites and effects."
+description: "Assess essential data, access, license, time, ethics and alternatives; mark missing prerequisites and effects. DO NOT use to replace the full study outline or method execution steps."
 metadata:
   version: "0.2.0-dev"
 ---

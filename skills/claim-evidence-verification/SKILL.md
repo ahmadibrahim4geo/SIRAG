@@ -1,6 +1,6 @@
 ---
 name: claim-evidence-verification
-description: "Record exact claim, source locator, access and support status; distinguish topical relevance from actual support."
+description: "Record exact claim, source locator, access and support status; distinguish topical relevance from actual support. DO NOT use when no reference text or local locator exists (mark CANNOT_VERIFY instead of verifying blindly)."
 metadata:
   version: "0.2.0-dev"
 ---

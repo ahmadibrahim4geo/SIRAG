@@ -1,5 +1,7 @@
 # Requirements traceability
 
+For the V4.1 continuation, see the [capability reconciliation](PLAN_V3_RECONCILIATION.md) and the [V4.1 source locator index](../reports/v41-plan-index.json). The mappings below remain the original plan backlog.
+
 777 source-line requirement/definition mappings from the owner-authored master plan, with responsible component family and related acceptance scenario. The plan remains normative; truncated excerpts are navigational, not replacement requirements. Mapping a component is not evidence of fulfillment. All individual requirements await detailed acceptance review; scenarios with actual partial evidence are listed separately in the test matrix. Owner approval is still needed for license/visual brand, and external/native support must be tested.
 
 | Requirement ID | Source locator and excerpt | Responsible component(s) | Related tests | Status |

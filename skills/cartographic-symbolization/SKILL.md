@@ -1,6 +1,6 @@
 ---
 name: cartographic-symbolization
-description: "Match theme, code, geometry, scale and original standard; check license and engine compatibility; flag unmatched symbols."
+description: "Match theme, code, geometry, scale and original standard; check license and engine compatibility; flag unmatched symbols. DO NOT use for chart-only tabular visualizations (use scientific-visualization)."
 metadata:
   version: "0.2.0-dev"
 ---

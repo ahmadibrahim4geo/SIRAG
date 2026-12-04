@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SIRAG Session Charter Schema (T5.1.3 / §5.3)",
+  "type": "object",
+  "required": ["charter_id", "allowed_read_dirs", "allowed_write_dirs", "network_mode", "write_mode", "autonomy_mode", "language", "charter_sha256"],
+  "properties": {
+    "charter_id": { "type": "string", "minLength": 1 },
+    "allowed_read_dirs": { "type": "array", "items": { "type": "string" } },
+    "allowed_write_dirs": { "type": "array", "items": { "type": "string" } },
+    "network_mode": { "type": "string", "enum": ["OFF", "METADATA_ONLY", "DOWNLOAD_APPROVED"] },
+    "allowed_domains": { "type": "array", "items": { "type": "string" } },
+    "max_download_mb": { "type": "number", "minimum": 0, "maximum": 5000 },
+    "write_mode": { "type": "string", "enum": ["NEW_COPY_ONLY", "TRACK_CHANGES", "READ_ONLY_DENY_EDIT"] },
+    "autonomy_mode": { "type": "string", "enum": ["Quick", "Guided", "Expert", "Delegated"] },
+    "language": { "type": "string", "minLength": 2 },
+    "register": { "type": "string", "enum": ["formal_msa", "academic_english", "bilingual_parallel"] },
+    "institutional_guide_id": { "type": ["string", "null"] },
+    "stop_gates_active": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["conflicting_sources", "unclear_license", "scope_or_size_exceeded", "unexpected_diagnostic_shock"] }
+    },
+    "charter_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

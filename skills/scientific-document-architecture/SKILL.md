@@ -1,6 +1,6 @@
 ---
 name: scientific-document-architecture
-description: "Design and audit a scientific outline for a complete research document, matching an approved table of contents and scope."
+description: "Design and audit a scientific outline for a complete research document, matching an approved table of contents and scope. DO NOT use for localized sentence proofreading or isolated map tasks."
 metadata:
   version: "0.3.0-dev"
 ---

@@ -1,0 +1,1071 @@
+{
+  "version": "v4.1-phase07",
+  "total_models": 28,
+  "models": [
+    {
+      "model_id": "M01",
+      "document_type": "thesis-master",
+      "section": "introduction",
+      "rhetorical_function": "frame-problem",
+      "discipline": "geography",
+      "level": "master",
+      "language": "ar",
+      "inputs_required": [
+        "context_scope",
+        "topic",
+        "verified_source",
+        "research_question"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-intro",
+        "AR01"
+      ],
+      "structure": "سياق جغرافي -> مفارقة/مشكلة -> حدود النطاق -> سؤال وهدف",
+      "original_seed": "يتصل موضوع [الموضوع] بتباين [المتغير] بين [الوحدات المكانية]، وتشير [الأدلة المقروءة] إلى أن [الحالة الموثقة]؛ غير أن المقارنة تتطلب فحص [القيد] باستخدام [المنهج].",
+      "acceptable_variants": [
+        "يتصل موضوع [الموضوع] بتباين [المتغير] بين [الوحدات المكانية]، وتبرز الإشكالية من تفاوت [المؤشر] وفق [الأدلة المقروءة]. ومن ثم تستهدف الدراسة فحص [السؤال] عبر [المنهج].",
+        "ورغم اتساع الرصد العام لـ[الظاهرة] في [النطاق]، تظل العلاقة بين [المتغير أ] و[المتغير ب] غير مختبرة على مستوى [وحدة التحليل]؛ لذلك يركز البحث على اختبار [الفرضية/السؤال]."
+      ],
+      "negative_cases": [
+        "البدء بسياق إنشائي عام لا يرتبط بمنطقة الدراسة أو سؤال البحث",
+        "الزعم بوجود فجوة من الأدبيات دون ذكر سجل قراءة"
+      ],
+      "protection_constraints": [
+        "حفظ الأرقام والوحدات والنطاق الفعلي",
+        "منع الأولية المطلقة بلا مسح"
+      ],
+      "assessment_rubric": "Verify all required inputs ['context_scope', 'topic', 'verified_source', 'research_question'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M01-POS",
+        "TEST-M01-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M02",
+      "document_type": "proposal",
+      "section": "problem-statement",
+      "rhetorical_function": "gap-framing",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "phenomenon",
+        "observed_gap",
+        "empirical_cue"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-intro",
+        "WR02"
+      ],
+      "structure": "وصف مفارقة موثقة -> سؤال قابل للفحص",
+      "original_seed": "تظهر المفارقة العلمية في أن [التقدير الشائع] لا يتوافق مع [النمط الموثق في العينة]؛ مما يطرح تساؤلًا بحثيًا قابلًا للاختبار حول أثر [المتغير].",
+      "acceptable_variants": [
+        "ضمن الأدبيات المحصورة في [الفهارس] خلال [المدة]، تركزت الأعمال في [المجال] ولم يظهر اختبار يجمع بين [العنصر أ] و[ب]؛ ولا يمتد هذا الاستنتاج خارج الاستراتيجية المنفذة.",
+        "عند غياب حصر منهجي، تُصاغ المشكلة كسؤال استكشافي: تتطلب معرفة مدى تفسير [المتغير] لـ[الظاهرة] قياسًا ميدانيًا ومكانيًا منضبطًا."
+      ],
+      "negative_cases": [
+        "مشكلة مصطنعة لا تنبثق عن تناقض أو نقص معرفي حقيقي",
+        "تعميم ندرة مطلقة بلا حصر"
+      ],
+      "protection_constraints": [
+        "تقييد نطاق الفجوة بالفهارس والتاريخ"
+      ],
+      "assessment_rubric": "Verify all required inputs ['phenomenon', 'observed_gap', 'empirical_cue'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M02-POS",
+        "TEST-M02-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M03",
+      "document_type": "proposal",
+      "section": "significance",
+      "rhetorical_function": "define-contribution",
+      "discipline": "geography",
+      "level": "master-phd",
+      "language": "ar",
+      "inputs_required": [
+        "knowledge_need",
+        "literature_contrast",
+        "beneficiary"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-intro",
+        "WR02"
+      ],
+      "structure": "قيمة معرفية (منهجية/تفسيرية) منفصلة عن القيمة التطبيقية (محدودة القابلية)",
+      "original_seed": "تنحصر المساهمة المعرفية في اختبار حساسية [المؤشر] عبر [وحدة التحليل]، بينما توفر المخرجات التطبيقية أساسًا أوليًا لـ[الجهة] عند مراجعة [القرار] دون ضمان نتائج حتمية.",
+      "acceptable_variants": [
+        "تضيف الدراسة مقارنة معيارية بين [أسلوبين] على بيانات حقيقية موثقة، وتُفيد نتائجها جهات التخطيط الإقليمي في توجيه أولويات التحقق الميداني.",
+        "على المستوى التطبيقي، تتيح المصفوفة خريطة أساس محدثة قابلة للإعادة، مع إبقاء قرارات التنفيذ رهينة اختبار الجدوى المحلي."
+      ],
+      "negative_cases": [
+        "وعود تطبيقية مضخمة مثل القضاء التام على المشكلة",
+        "خلط المساهمة العلمية بأمنيات عامة"
+      ],
+      "protection_constraints": [
+        "عدم التنبؤ باعتماد أكاديمي رسمي"
+      ],
+      "assessment_rubric": "Verify all required inputs ['knowledge_need', 'literature_contrast', 'beneficiary'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M03-POS",
+        "TEST-M03-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M04",
+      "document_type": "proposal",
+      "section": "objectives",
+      "rhetorical_function": "decompose-question",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "research_question",
+        "variables",
+        "analysis_unit",
+        "method"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRB-05",
+        "WR01-intro"
+      ],
+      "structure": "مصفوفة ترابط: سؤال <- هدف <- متغير <- بيانات <- طريقة <- تحقق",
+      "original_seed": "يهدف البحث أولًا إلى قياس التباين المكاني لـ[المتغير] عبر [الوحدات] باستخدام [الطريقة]، ثم اختبار ارتباطه بـ[العامل] وفق [الاختبار الإحصائي].",
+      "acceptable_variants": [
+        "صُمم كل هدف فرعي ليقابل سؤالًا بحثيًا واحدًا ومصدر بيانات محددًا، مع تحديد وحدة القياس ومعيار التحقق المسبق.",
+        "يتدرج البناء من التوصيف الكمي للنمط الأساس إلى النمذجة التفسيرية ثم تحليل الحساسية للقيود المكانية."
+      ],
+      "negative_cases": [
+        "فرضية غير قابلة للاختبار بالبيانات المتاحة",
+        "هدف عام لا يقابله متغير أو أداة في المنهجية"
+      ],
+      "protection_constraints": [
+        "تطابق تام بين الأهداف والمنهجية والخاتمة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['research_question', 'variables', 'analysis_unit', 'method'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M04-POS",
+        "TEST-M04-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M05",
+      "document_type": "thesis-master",
+      "section": "scope-and-limits",
+      "rhetorical_function": "justify-scope",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "spatial_bounds",
+        "temporal_bounds",
+        "thematic_limits"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR02",
+        "GRB-05"
+      ],
+      "structure": "الحدود المكانية والزمنية والموضوعية + مبرر البيانات الفعلي",
+      "original_seed": "يتحدد النطاق المكاني بـ[الإقليم المعتمد] والفترة [من–إلى] تبعًا لاكتمال السجلات، ويقتصر التحليل موضوعيًا على [المتغيرات المقاسة] دون التوسع إلى ما يتجاوزها.",
+      "acceptable_variants": [
+        "اقتُصر في الإطار الزمني على سنوات التغطية المتناظرة تفاديًا لتحيز اختلاف فترات الاستشعار، ورُفع ما نقص عن عتبة الاكتمال.",
+        "حدّ غياب البيانات التفصيلية على مستوى الأسرة من الاستدلال، فأُبقي مستوى التحليل مقتصرًا على الوحدة الإدارية المعلنة."
+      ],
+      "negative_cases": [
+        "ذكر بيانات غير مملوكة للباحث",
+        "تبرير الحدود بعبارات إنشائية مثل لضيق الوقت فقط بلا سند علمي"
+      ],
+      "protection_constraints": [
+        "حفظ حدود الـ CRS والأعوام الدقيقة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['spatial_bounds', 'temporal_bounds', 'thematic_limits'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M05-POS",
+        "TEST-M05-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M06",
+      "document_type": "thesis-master",
+      "section": "framework",
+      "rhetorical_function": "delimit-definition",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "source_id",
+        "conceptual_definition",
+        "operational_indicator"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRB-05",
+        "WR01-lit"
+      ],
+      "structure": "تفريق التعريف المفاهيمي النظري عن المؤشر الإجرائي القابل للقياس",
+      "original_seed": "يُعرّف [المفهوم] مفاهيميًا وفق [المرجع] بأنه [التعريف]، ويُقاس إجرائيًا في هذا العمل من خلال [المؤشر] بوحدة [الوحدة] المحسوبة من [البيانات].",
+      "acceptable_variants": [
+        "لغايات التحليل المكاني، فُصل مفهوم القابلية النسبية للتأثر عن مفهوم الخطر الهيدروليكي الكمي، وعُبّر عن كل منهما بمؤشر مستقل.",
+        "يمثل التعريف الإجرائي المعتمد هنا تبسيطًا قياسيًا يغطي الأبعاد المتاحة في السجلات مع الإقرار بما يخرج عن نطاق المؤشر."
+      ],
+      "negative_cases": [
+        "استعمال اللفظ بمعنيين متعارضين بين الإطار النظري والنتائج",
+        "إهمال وحدة القياس في التعريف الإجرائي"
+      ],
+      "protection_constraints": [
+        "حماية المصطلحات التقنية القياسية"
+      ],
+      "assessment_rubric": "Verify all required inputs ['source_id', 'conceptual_definition', 'operational_indicator'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M06-POS",
+        "TEST-M06-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M07",
+      "document_type": "paper",
+      "section": "literature-review",
+      "rhetorical_function": "synthesize-literature",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "read_texts",
+        "evidence_matrix"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-lit",
+        "WR02"
+      ],
+      "structure": "مقارنة اتجاهات موضوعية -> أوجه اختلاف منهجية -> قيود مشتركة -> فجوة مشروطة",
+      "original_seed": "تختلف المقاربات المراجعة في وحدة التحليل: تعتمد المجموعة الأولى [وحدة]، فيما تتناول الثانية [وحدة أخرى]؛ مما يحد من المقارنة المباشرة ويبرز الحاجة لتوحيد المقياس.",
+      "acceptable_variants": [
+        "اتجهت الدراسات الحديثة نحو النمذجة الشبكية مقارنة بالمسح الإداري التقليدي، غير أن تباين دقة المدخلات يفسر جانبًا من اختلاف معاملات التحديد المعلنة.",
+        "يتكرر في النصوص المقروءة الاعتماد على الارتباط الخطي البسيط دون اختبار الارتباط الذاتي المكاني للبواقي."
+      ],
+      "negative_cases": [
+        "رصّ أسماء المؤلفين في جمل متكررة مثل درس فلان... ودرس علان...",
+        "الادعاء بأن المراجعة شملت الأدبيات غير المقروءة"
+      ],
+      "protection_constraints": [
+        "التمييز بين النص الكامل والملخص فقط"
+      ],
+      "assessment_rubric": "Verify all required inputs ['read_texts', 'evidence_matrix'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M07-POS",
+        "TEST-M07-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M08",
+      "document_type": "review",
+      "section": "systematic-review-methods",
+      "rhetorical_function": "protocol-reporting",
+      "discipline": "geography",
+      "level": "phd",
+      "language": "ar",
+      "inputs_required": [
+        "protocol",
+        "search_queries",
+        "screening_flow"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-methods",
+        "WR02"
+      ],
+      "structure": "سجل بحث متعدد القواعد -> معايير الإدراج والاستبعاد -> مسار الفرز الفعلي -> حدود التوليف",
+      "original_seed": "نُفذ البحث وفق بروتوكول موثق في [قواعد البيانات الفعلية] حتى [التاريخ]، وفرزت السجلات في مرحلتي العنوان ثم النص الكامل مع إثبات أسباب الاستبعاد لكل مجموعة.",
+      "acceptable_variants": [
+        "استُبعدت [العدد] دراسة في مرحلة القراءة الكاملة لغياب الإسناد المكاني أو عدم الإفصاح عن وحدة القياس، وبقيت [العدد] دراسة صالحة للتوليف.",
+        "التزامًا بحدود الإتاحة، أُفردت الأعمال غير المفهرسة إلكترونيًا في مسار تحقق تكميلي مستقل دون وسمها بالعدم."
+      ],
+      "negative_cases": [
+        "تطبيق تسمية PRISMA 2020 دون تنفيذ خطواتها أو إرفاق سجل الاستعلامات"
+      ],
+      "protection_constraints": [
+        "ذكر الأعداد الفعلية دون تقريب مضلل"
+      ],
+      "assessment_rubric": "Verify all required inputs ['protocol', 'search_queries', 'screening_flow'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M08-POS",
+        "TEST-M08-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M09",
+      "document_type": "thesis-phd",
+      "section": "theoretical-framework",
+      "rhetorical_function": "present-theoretical-frame",
+      "discipline": "geography",
+      "level": "phd",
+      "language": "ar",
+      "inputs_required": [
+        "theories",
+        "concepts",
+        "mechanisms"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-intro",
+        "GRB-05"
+      ],
+      "structure": "ترتيب الحجة النظرية -> روابط المفاهيم -> فروض قابلة للرفض والتنقيح",
+      "original_seed": "يبني الإطار النظري العلاقة المتوقعة بين [البنية المكانية] و[الظاهرة] انطلاقًا من أطروحات [الاتجاه النظري]، مع تحديد الشروط التي قد يختلف فيها السلوك الإقليمي.",
+      "acceptable_variants": [
+        "يقارن الإطار بين تفسيرين متنافسين لتركّز النشاط، محددًا المؤشرات الميدانية التي ترجح أحد المسارين في سياق المنطقة.",
+        "لا تُعرض النظرية كعقيدة ثابتة بل كفرض مرشد يختبر البحث مدى ملاءمته لبيانات الحوض."
+      ],
+      "negative_cases": [
+        "حشو نظريات كلاسيكية لا ترتبط بأي متغير مقاس في الفصل المنهجي",
+        "الاستشهاد بإحالة لم تُقرأ"
+      ],
+      "protection_constraints": [
+        "تطابق الاقتباس النظري مع المرجع الفعلي"
+      ],
+      "assessment_rubric": "Verify all required inputs ['theories', 'concepts', 'mechanisms'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M09-POS",
+        "TEST-M09-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M10",
+      "document_type": "paper",
+      "section": "methodology",
+      "rhetorical_function": "report-test-statistic",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "sample",
+        "variables",
+        "statistical_test",
+        "assumptions"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-methods",
+        "WR15"
+      ],
+      "structure": "تعريف العينة والوحدة -> المتغيرات ووحداتها -> الاختبار وفحص افتراضاته -> معاملات الضبط",
+      "original_seed": "اعتمد التحليل الكمي على [العدد] مشاهدة بعد فحص القيم المفقودة، وطُبق اختبار [الاسم] بعد التحقق من التوزيع والاستقلال المكاني للبواقي، مع حساب حجم الأثر وفترة الثقة.",
+      "acceptable_variants": [
+        "نظرًا لوجود ارتباط ذاتي مكاني دال في بواقي الانحدار العادي (Moran's I)، استُبدل بالنموذج انحدار خطأ مكاني مضبوط الأوزان.",
+        "قُورنت بدائل المعايرة دون إدخال عينة التحقق المحجوزة في خطوة تقدير المعاملات."
+      ],
+      "negative_cases": [
+        "ادعاء تشغيل اختبارات افتراضية لم تُفحص",
+        "إغفال فحص الاستقلال في العينات المكانية المتجاورة"
+      ],
+      "protection_constraints": [
+        "إحالة كل حساب إحصائي إلى المحرك الحتمي"
+      ],
+      "assessment_rubric": "Verify all required inputs ['sample', 'variables', 'statistical_test', 'assumptions'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M10-POS",
+        "TEST-M10-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M11",
+      "document_type": "thesis-master",
+      "section": "qualitative-methods",
+      "rhetorical_function": "document-search-strategy",
+      "discipline": "human-geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "cases",
+        "selection_logic",
+        "coding_strategy",
+        "ethics"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-methods"
+      ],
+      "structure": "مبرر اختيار الحالات -> أداة جمع البيانات وأخلاقياتها -> خطوات الترميز -> حدود المصداقية",
+      "original_seed": "اختيرت الحالات قصديًا لتمثيل التباين المكاني بين المركز والأطراف، وجُمعت الإفادات بعد أخذ الموافقة المستنيرة وتعمية الهويات، ثم رُمزت موضوعيًا وفق مصفوفة التحقق.",
+      "acceptable_variants": [
+        "حُفظت المقابلات المسجلة محليًا مع تعمية أسماء المشاركين، واقتصر الاقتباس النصي على ما أُذن بنشره من العبارات الدالة.",
+        "تُقرّ الدراسة بحدود التعميم الكمي من الحالات النوعية وتقترن بها بيانات مسحية موازية عند التفسير."
+      ],
+      "negative_cases": [
+        "اختلاق اقتباسات مشاركين أو أرقام تشبّع نظري غير منفذة",
+        "كشف هويات مشاركين في مناطق حساسة"
+      ],
+      "protection_constraints": [
+        "التزام الصرامة الأخلاقية وحماية الخصوصية"
+      ],
+      "assessment_rubric": "Verify all required inputs ['cases', 'selection_logic', 'coding_strategy', 'ethics'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M11-POS",
+        "TEST-M11-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M12",
+      "document_type": "report",
+      "section": "gis-methods",
+      "rhetorical_function": "specify-crs-projection",
+      "discipline": "geomatics-rs",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "sources",
+        "crs",
+        "accuracy",
+        "dag_method"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRS-11",
+        "GRS-08"
+      ],
+      "structure": "جرد المصادر والإصدار -> توحيد CRS وفحص الهندسة -> تنفيذ الخطوات بمعلماتها -> تحقق المخرجات",
+      "original_seed": "اعتمد التحليل على [البيانات والإصدار]، ووُحد الإسناد المكاني إلى [CRS متري] مع توثيق التحويل، ثم نُفذت عمليات [الأداة] وفق المعايير المثبتة في سجل النسب.",
+      "acceptable_variants": [
+        "قُيست ملاءمة الشبكة والهندسة قبل التقاطع بفحص التقاطعات الذاتية وسجلات الربط، وحُفظت جميع المدخلات الخام دون تعديل.",
+        "أُعيد تشغيل السلسلة برمجيًا من سجل الخطوات الفعلي للتحقق من مطابقة النتائج الهندسية والجدولية."
+      ],
+      "negative_cases": [
+        "نسبة خطوات معالجة لم تُنفذ",
+        "تجاهل اختلاف CRS عند حساب المساحات والكثافات"
+      ],
+      "protection_constraints": [
+        "حماية معرفات EPSG وأسماء الحقول"
+      ],
+      "assessment_rubric": "Verify all required inputs ['sources', 'crs', 'accuracy', 'dag_method'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M12-POS",
+        "TEST-M12-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M13",
+      "document_type": "paper",
+      "section": "remote-sensing-methods",
+      "rhetorical_function": "harmonize-resolution",
+      "discipline": "geomatics-rs",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "sensor",
+        "product_level",
+        "dates",
+        "qa_masking"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRS-27",
+        "GRS-10"
+      ],
+      "structure": "توصيف المستشعر والمنتج -> أقنعة السحب والجودة -> معاملات القياس والمعايرة -> تفسير مقيد للمؤشر",
+      "original_seed": "استُخدمت مشاهد [المستشعر] للفترة [الفترة] من المنتج [المستوى والإصدار]، وطُبق قناع السحب وفق نطاق الجودة المرفق، مع حصر تفسير [المؤشر] في دلالته الطيفية دون تعميم فيزيائي بلا معايرة.",
+      "acceptable_variants": [
+        "استُبعدت المشاهد التي تجاوزت فيها نسبة السحب [العتبة]، وثُبتت معاملات التحويل الحراري لدرجة حرارة السطح مع التمييز عن حرارة الهواء.",
+        "اعتمدت دقة التصنيف على نقاط تحقق مستقلة مفصولة مكانيًا عن عينات التدريب."
+      ],
+      "negative_cases": [
+        "مساواة LST بحرارة الهواء أو NDVI بالكتلة الحيوية بلا معايرة",
+        "تجاهل تفاوت التواريخ والفصول بين المشاهد"
+      ],
+      "protection_constraints": [
+        "حفظ معاملات المعايرة القياسية"
+      ],
+      "assessment_rubric": "Verify all required inputs ['sensor', 'product_level', 'dates', 'qa_masking'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M13-POS",
+        "TEST-M13-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M14",
+      "document_type": "paper",
+      "section": "results-tables",
+      "rhetorical_function": "interpret-table-accurately",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "table_id",
+        "verified_values",
+        "units"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-results",
+        "WR15"
+      ],
+      "structure": "قراءة القيمة ووحدتها -> المقارنة الحسابية الموثقة -> تقييد النطاق",
+      "original_seed": "بلغ [المؤشر] في [الوحدة أ] [قيمة ووحدة] مقابل [قيمة ووحدة] في [الوحدة ب]، ويبين الجدول [رقم] أن الفرق [مقدار محسوب] ضمن نطاق [العينة/الفترة].",
+      "acceptable_variants": [
+        "تتطابق المجاميع والنسب الواردة في النص حرفيًا مع أعمدة الجدول [رقم] مع إبقاء عدد الخانات العشرية موحدًا.",
+        "يُفصل الفرق المطلق عن معدل التغير النسبي في عرض القيم النسبية لتفادي لبس النقاط المئوية."
+      ],
+      "negative_cases": [
+        "اختلاق نسب أو مجاميع غير موجودة في الجدول",
+        "الاعتماد على حساب ذهني غير مفحوص"
+      ],
+      "protection_constraints": [
+        "تطابق تام للأرقام مع الجدول المصدري"
+      ],
+      "assessment_rubric": "Verify all required inputs ['table_id', 'verified_values', 'units'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M14-POS",
+        "TEST-M14-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M15",
+      "document_type": "paper",
+      "section": "results-maps",
+      "rhetorical_function": "describe-spatial-pattern",
+      "discipline": "cartography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "map_id",
+        "crs",
+        "classification_method",
+        "attribution"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRB-06",
+        "GRS-06"
+      ],
+      "structure": "وصف النمط المرئي وفواصل التصنيف -> فصل السببية والدلالة الإحصائية -> إسناد المصدر",
+      "original_seed": "تُظهر الخريطة [رقم] تركز الفئات الأعلى من [المتغير] في [القطاع] وفق تصنيف [الطريقة]؛ ولا يكفي النمط اللوني لإثبات تجمع دال دون اختبار إحصائي مكاني مناسب.",
+      "acceptable_variants": [
+        "تتوزع القيم عبر الوحدات الإدارية بمقياس موحد لكثافة الظاهرة، ويحمل هامش اللوحة مصدر البيانات وتاريخها ونظام الإسقاط.",
+        "اقترن عرض الخريطة ببيان الحدود الفئوية وحالات غياب البيانات المستقلة عن فئة الصفر."
+      ],
+      "negative_cases": [
+        "تسمية اللون الداكن بؤرة ساخنة دالة دون اختبار Gi*/Moran",
+        "تعميم سبب التوزيع من مجرد التراكب البصري"
+      ],
+      "protection_constraints": [
+        "ربط الخريطة بمعرفها الثابت وقائمة الأشكال"
+      ],
+      "assessment_rubric": "Verify all required inputs ['map_id', 'crs', 'classification_method', 'attribution'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M15-POS",
+        "TEST-M15-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M16",
+      "document_type": "paper",
+      "section": "discussion",
+      "rhetorical_function": "propose-mechanism",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "finding",
+        "literature_comparison",
+        "proposed_mechanism",
+        "alternative"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR02",
+        "WR01-disc"
+      ],
+      "structure": "مقارنة بالدراسات المراجعة -> آلية تفسيرية مشروطة -> تفسيرات بديلة -> قيود التصميم",
+      "original_seed": "تتسق النتيجة المتعلقة بـ[المتغير] مع ما رصدته [الدراسة المتحققة] من حيث الاتجاه العام، لكنها تختلف في [المقياس/الفترة]؛ وقد يرتبط ذلك بـ[آلية محتملة] دون عزل حاسم في التصميم الحالي.",
+      "acceptable_variants": [
+        "بخلاف الدراسات الحضرية السابقة، سُجلت هنا علاقة أضعف في النطاق الريفي مما يستدعي اختبار دور كثافة الرصد المحلي.",
+        "إذا كان المرجع المقارن متاحًا بملخصه فقط، صُرّح بحدود الاطلاع دون نسب تفاصيل منهجية غير مفحوصة."
+      ],
+      "negative_cases": [
+        "تكرار أرقام النتائج فقط في فصل المناقشة",
+        "إخفاء النتائج المخالفة للتوقع أو المراجع المتعارضة"
+      ],
+      "protection_constraints": [
+        "الالتزام بحدود النص المقروء فعليًا"
+      ],
+      "assessment_rubric": "Verify all required inputs ['finding', 'literature_comparison', 'proposed_mechanism', 'alternative'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M16-POS",
+        "TEST-M16-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M17",
+      "document_type": "paper",
+      "section": "discussion-unexpected",
+      "rhetorical_function": "handle-contradictory-results",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "hypothesis",
+        "unexpected_result",
+        "diagnostic_check"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR02",
+        "WR15"
+      ],
+      "structure": "وصف التعارض صراحة -> فحص عدم كفاية الدليل أو التفسيرات البديلة -> حدود التعميم",
+      "original_seed": "لم يبلغ الاختبار مستوى الدلالة المحدد سلفًا في [النطاق]، ولا يعني ذلك انتفاء العلاقة أو فشل الإجراء؛ بل يوضح ضرورة مراعاة حجم الأثر وفترة الثقة وقدرة التصميم.",
+      "acceptable_variants": [
+        "خالفت النتيجة الفرضية الأولية في القطاع الجنوبي، ويرجح فحص البواقي أن تباين خصائص التربة المحلية غطى على أثر المتغير المناخي المفحوص.",
+        "سُجلت هذه الحالة المخالفة بشفافية مع إرفاق قياس الحساسية دون تعديل الفرضية بأثر رجعي كما لو كانت متوقعة."
+      ],
+      "negative_cases": [
+        "إخفاء النتيجة غير الدالة أو تعديل الفرضية بعد النتيجة سرًا"
+      ],
+      "protection_constraints": [
+        "ذكر الإحصاءة وفاصل الثقة الفعليين"
+      ],
+      "assessment_rubric": "Verify all required inputs ['hypothesis', 'unexpected_result', 'diagnostic_check'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M17-POS",
+        "TEST-M17-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M18",
+      "document_type": "thesis-master",
+      "section": "conclusion",
+      "rhetorical_function": "link-objective-to-result",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "objectives",
+        "documented_findings"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-conc",
+        "WR02"
+      ],
+      "structure": "إجابة صريحة لكل هدف/سؤال من نتائج مثبتة + قيود حاكمة دون إدخال أدلة جديدة",
+      "original_seed": "تجيب النتائج عن السؤال الأول بتحديد تركز [المتغير]، وعن الثاني بإثبات ارتباط [العاملين] ضمن حدود [النطاق والفترة]، مع بقاء تعميمها مقيدًا بتغطية العينة.",
+      "acceptable_variants": [
+        "جُمعت الاستنتاجات الختامية بحيث تستند كل فقرة منها مباشرة إلى رقم نتيجة أو خريطة سابقة دون استحضار دراسات أو أرقام جديدة.",
+        "أُقفل ملخص الإنجاز ببيان صريح للفجوات التي ظلت خارج متناول التصميم الراهن."
+      ],
+      "negative_cases": [
+        "إدخال مراجع أو جداول جديدة لم تناقش في المتن",
+        "ادعاء نسب نجاح رقمية للأهداف"
+      ],
+      "protection_constraints": [
+        "التطابق التام مع أسئلة البحث الأولى"
+      ],
+      "assessment_rubric": "Verify all required inputs ['objectives', 'documented_findings'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M18-POS",
+        "TEST-M18-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M19",
+      "document_type": "report",
+      "section": "recommendations",
+      "rhetorical_function": "state-scoped-recommendation",
+      "discipline": "planning",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "finding",
+        "feasibility_constraint",
+        "target_actor"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR02",
+        "WR01-conc"
+      ],
+      "structure": "فعل إجرائي + مستفيد محدد + سند تجريبي من الدراسة + شرط جدوى وتحقق",
+      "original_seed": "في ضوء [النتيجة الموثقة]، يُقترح أن تختبر [الجهة المعنية] تطبيق [الإجراء] في [النطاق ذي الأولوية]، مع ربط التوسع بتقييم الجدوى الميدانية ورصد [المؤشر].",
+      "acceptable_variants": [
+        "توصي المخرجات بتحديث شبكة الرصد في الأجزاء الطرفية التي سجلت أعلى عدم يقين تقديري، كخطوة تمهيدية قبل أي قرار استثماري.",
+        "تمتنع التوصيات عن تقديم وصفات سياسية مطلقة لا تسندها متغيرات التكلفة أو التنفيذ في البيانات."
+      ],
+      "negative_cases": [
+        "إلزام مؤسسة أو وعد بقضاء تام على المشكلة",
+        "توصيات مقطوعة الصلة بنتائج الدراسة"
+      ],
+      "protection_constraints": [
+        "ربط كل توصية برقم النتيجة الداعمة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['finding', 'feasibility_constraint', 'target_actor'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M19-POS",
+        "TEST-M19-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M20",
+      "document_type": "paper",
+      "section": "abstract",
+      "rhetorical_function": "report-direct-finding",
+      "discipline": "geography",
+      "level": "all",
+      "language": "bilingual",
+      "inputs_required": [
+        "final_results",
+        "methodology",
+        "objective",
+        "limit"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR01-intro",
+        "AR02"
+      ],
+      "structure": "مشكلة وهدف -> بيانات وطريقة فعلية -> نتائج رقمية محققة -> قيد رئيس",
+      "original_seed": "تتناول الدراسة [المشكلة] وتهدف إلى [الهدف] اعتمادًا على [البيانات والمنهج]؛ وأظهرت النتائج [القيم الفعلية بالوحدات]، وتقتصر صلاحية التعميم على [القيد الرئيس].",
+      "acceptable_variants": [
+        "في المستخلص الإنجليزي الموازي، تُحفظ القيم الرقمية والوحدات ومعرفات CRS والفترات الزمنية مطابقة حرفيًا للمستخلص العربي، مع مراعاة طول الكلمات المقرر في الدليل.",
+        "إذا كانت الوثيقة مقترحًا بحثيًا لم يُنفذ بعد، يُكتب المستخلص بصيغة مستقبلية تخلو تمامًا من أي نتائج."
+      ],
+      "negative_cases": [
+        "كتابة نتائج متخيّلة في مستخلص مقترح",
+        "اختلاف الأرقام أو الوحدات بين المستخلص العربي والإنجليزي"
+      ],
+      "protection_constraints": [
+        "عدم الإحالة في المستخلص إلى أرقام نتائج غير موجودة في الفصل"
+      ],
+      "assessment_rubric": "Verify all required inputs ['final_results', 'methodology', 'objective', 'limit'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M20-POS",
+        "TEST-M20-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M21",
+      "document_type": "review",
+      "section": "reviewer-response",
+      "rhetorical_function": "respond-to-critic-neutrally",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "comment_text",
+        "decision",
+        "verified_edit_locator"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "XEX01",
+        "WR01-disc"
+      ],
+      "structure": "اعتراف بالملاحظة -> تحقيق فعلي -> تعديل مثبت مع موضعه ورقم النسخة (أو تبرير الرفض)",
+      "original_seed": "نشكر المناقش على لفت الانتباه إلى [المسألة]؛ تبيّن من الفحص [النتيجة الفعلية]، وعُدّل [الموضع في النسخة كذا] لتقييد الاستنتاج بالحدود المرصودة دون مساس بالبيانات.",
+      "acceptable_variants": [
+        "قبل تنفيذ التعديل على الملف الفعلي، تُكتب الصياغة في جدول الاستجابة بصيغة مقترحة («يُقترح تعديل…») لا بوصفها منفذة.",
+        "عند رفض تعديل يخلّ بالمعنى أو القاعدة اللغوية الجائزة، يُذكر السبب والمرجع العلمي بهدوء دون مصادرة."
+      ],
+      "negative_cases": [
+        "الزعم بإغلاق ملاحظة لم تتأكد بفرق diff في النسخة المنقحة"
+      ],
+      "protection_constraints": [
+        "فصل ملاحظات اللجنة الحقيقية عن المحاكاة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['comment_text', 'decision', 'verified_edit_locator'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M21-POS",
+        "TEST-M21-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M22",
+      "document_type": "proposal",
+      "section": "method-justification",
+      "rhetorical_function": "compare-method-alternatives",
+      "discipline": "geomatics-rs",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "alternatives",
+        "selection_criterion",
+        "data_reality"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRB-05",
+        "WR01-methods"
+      ],
+      "structure": "مقارنة موضوعية لبدائل منهجية وفق طبيعة البيانات والافتراضات لا أفضلية مطلقة",
+      "original_seed": "تتيح الطريقة الأولى [ميزة] بينما تتطلب الثانية [شرطًا إضافيًا لا توفره البيانات الحالية]؛ ومن ثم رُجّحت الأولى استنادًا إلى معيار [كثافة العينات/خطأ التحقق] مع اختبار الحساسية.",
+      "acceptable_variants": [
+        "في تحليل الاستيفاء، جرت مقارنة IDW وKriging عبر التحقق المتقاطع واختيار الأقل خطأ RMSE مع توثيق معامل المسافة والأزواج.",
+        "إذا تعذر تشغيل البديل لغياب أداة أو ترخيص، يُذكر ذلك التقييد صراحة في التبرير المنهجي."
+      ],
+      "negative_cases": [
+        "استعمال عبارة وهي الطريقة الأدق والأفضل عالميًا بلا اختبار ولا مرجع"
+      ],
+      "protection_constraints": [
+        "ذكر القيود المشتركة في التبرير"
+      ],
+      "assessment_rubric": "Verify all required inputs ['alternatives', 'selection_criterion', 'data_reality'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M22-POS",
+        "TEST-M22-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M23",
+      "document_type": "paper",
+      "section": "uncertainty",
+      "rhetorical_function": "state-uncertainty",
+      "discipline": "climate",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "error_sources",
+        "measurements",
+        "ci_or_bounds"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "WR02",
+        "GRS-10"
+      ],
+      "structure": "تصنيف مصادر عدم اليقين (البيانات، المقياس، النموذج) دون تخمين أرقام غير محسوبة",
+      "original_seed": "ينبع عدم اليقين الأساسي في التقديرات من [توزيع المحطات/دقة الخلية/تغير الفترات]، وتُعرض النتائج مقترنة بـ[فاصل الثقة/خطأ التحقق المحسوب] مع بيان مواضع الانخفاض المكاني للموثوقية.",
+      "acceptable_variants": [
+        "عند غياب بيانات مرجعية أرضية في قطاع محدد، يُكتفى بالإقرار النوعي بضعف التغطية دون تقدير هامش خطأ رقمي مصطنع.",
+        "يفحص التحليل أثر تعديل عتبات الفقد ومقياس التجميع في استقرار المخرجات النهائية."
+      ],
+      "negative_cases": [
+        "ذكر نسبة هامش خطأ رقمية غير ناتجة عن حساب إحصائي"
+      ],
+      "protection_constraints": [
+        "إبقاء الأرقام المحسوبة مطابقة لسجلات البرمجيات"
+      ],
+      "assessment_rubric": "Verify all required inputs ['error_sources', 'measurements', 'ci_or_bounds'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M23-POS",
+        "TEST-M23-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M24",
+      "document_type": "paper",
+      "section": "mca-results",
+      "rhetorical_function": "report-sensitivity",
+      "discipline": "planning",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "criteria",
+        "weights_reference",
+        "constraints",
+        "sensitivity_check"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRB-05",
+        "WR01-methods"
+      ],
+      "structure": "تبرير المعايير والقيود -> شفافية مصفوفة الأوزان واختبار الاتساق -> تحليل الحساسية",
+      "original_seed": "استند ترجيح المعايير الخمسة إلى [السند المرجعي/استشارة الخبراء الموثقة] مع معامل اتساق CR بلغ [القيمة المحسوبة أقل من 0.1]، وأظهر تحليل الحساسية ثبات المناطق الأعلى أولوية ضمن [المدى].",
+      "acceptable_variants": [
+        "عُرضت طبقة القيود المطلقة (المناطق المحمية/المائية) معزولة عن الترجيح المرجح قبل إنتاج خريطة الملاءمة النهائية.",
+        "تنص الصياغة على أن المخرجات تمثل ترتيبًا نسبيًا داعمًا للقرار لا ضمانًا موضوعيًا مطلقًا."
+      ],
+      "negative_cases": [
+        "تقديم أوزان مخترعة بدون مرجع أو فحص CR",
+        "وصف الملاءمة النسبية كحقيقة مطلقة"
+      ],
+      "protection_constraints": [
+        "التمييز بين مؤشر الملاءمة والجدوى الفعلية"
+      ],
+      "assessment_rubric": "Verify all required inputs ['criteria', 'weights_reference', 'constraints', 'sensitivity_check'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M24-POS",
+        "TEST-M24-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M25",
+      "document_type": "defense",
+      "section": "oral-defense-brief",
+      "rhetorical_function": "defend-choice-conditionally",
+      "discipline": "geography",
+      "level": "master-phd",
+      "language": "ar",
+      "inputs_required": [
+        "actual_thesis",
+        "core_points",
+        "verified_limits"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "XEX01"
+      ],
+      "structure": "ملخص المساهمة المحدودة -> تبرير المنهج من النص الفعلي -> إقرار بالقيود -> ما يلزم مستقبلًا",
+      "original_seed": "اخترنا [الطريقة] لما أثبته الفصل الثالث من ملاءمتها لتوزيع البيانات المدروس، غير أن [القيد المعلن] يحد من التعميم خارج النطاق؛ وقد اختبرنا الحساسية في [الموضع] ويبقى التوسيع بحاجة إلى [المعطى الإضافي].",
+      "acceptable_variants": [
+        "في بطاقة التدريب على الدفاع، يُفصل بين ما يثبته النص الفعلي وبين ما ينبغي الاعتراف بنقصه أمام اللجنة بصدق علمي.",
+        "تمتنع البطاقة عن تلقين الباحث الادعاء بإجراء تحليل أو فحص لم يرد في الرسالة."
+      ],
+      "negative_cases": [
+        "اختلاق مبررات دفاع غير مسنودة في نص الرسالة",
+        "التهرب من إقرار القيود الحقيقية"
+      ],
+      "protection_constraints": [
+        "مطابقة الأرقام والخرائط للرسالة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['actual_thesis', 'core_points', 'verified_limits'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M25-POS",
+        "TEST-M25-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M26",
+      "document_type": "review",
+      "section": "independent-review-report",
+      "rhetorical_function": "present-legitimate-objection",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "document_version",
+        "evidence_findings",
+        "boundaries"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "XEX01",
+        "AR01"
+      ],
+      "structure": "تحديد النسخة ونطاق القراءة -> فصل القضايا العلمية والبنيوية عن اللغوية والأسلوبية",
+      "original_seed": "تفصل هذه المراجعة المستندة إلى النسخة [SHA/رقم] بين الأخطاء اللغوية المؤكدة، والتفضيلات الأسلوبية الجائزة، والتنبيهات العلمية المربوطة بمواضع النص، مع تعيين كل عنصر تعذر التحقق منه.",
+      "acceptable_variants": [
+        "تُجمع الملاحظات المتقاطعة بين المراجعة اللغوية والفحص النقدي في قائمة موحدة تمنع التكرار وتحدد المسؤول عن القرار.",
+        "لا تتضمن المراجعة حكمًا نهائيًا بالقبول أو الرفض المؤسسي وتقتصر على حدود المحاكاة."
+      ],
+      "negative_cases": [
+        "خلط تفضيل أسلوبي مع خطأ نحوي",
+        "إغفال إعلان حدود الفحص"
+      ],
+      "protection_constraints": [
+        "توثيق SHA-256 النسخة المفحوصة"
+      ],
+      "assessment_rubric": "Verify all required inputs ['document_version', 'evidence_findings', 'boundaries'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M26-POS",
+        "TEST-M26-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M27",
+      "document_type": "supervision",
+      "section": "revision-plan",
+      "rhetorical_function": "confirm-verified-edit",
+      "discipline": "geography",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "questions",
+        "decisions",
+        "verification_target"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "XEX01"
+      ],
+      "structure": "أولويات التعديل -> الموضع الدقيق -> المسؤول -> دليل التحقق المطلوب (diff) -> إعادة الفحص",
+      "original_seed": "تُرتب بنود خطة التعديل وفق الأثر العلمي من القضايا الجوهرية للادعاءات ثم الإسناد ثم الصياغة، ولا يُغلق أي بند بوصفه معالَجًا إلا بعد التحقق من فرق النسخة الفعلي وإعادة فحص الإحالات.",
+      "acceptable_variants": [
+        "تظل البنود المحتاجة إلى بيانات أو مراجع غير موجودة في حالة بانتظار مدخل الباحث حتى يوفرها بنفسه.",
+        "يحفظ سجل الجولات تاريخ القرارات السابقة ولا يكرر اقتراح تعديل رفضه الباحث بأسلوب آخر دون سبب مستجد."
+      ],
+      "negative_cases": [
+        "تحديث حالة بند إلى مغلق بمجرد قول تم التعديل دون diff"
+      ],
+      "protection_constraints": [
+        "الاحتفاظ بالنسخ المرقمة والقرارات"
+      ],
+      "assessment_rubric": "Verify all required inputs ['questions', 'decisions', 'verification_target'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M27-POS",
+        "TEST-M27-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "model_id": "M28",
+      "document_type": "technical-report",
+      "section": "executive-summary",
+      "rhetorical_function": "credit-data-and-software",
+      "discipline": "geomatics-rs",
+      "level": "all",
+      "language": "ar",
+      "inputs_required": [
+        "purpose",
+        "audience",
+        "verified_data",
+        "actual_outputs"
+      ],
+      "evidence_level": "reviewed",
+      "source_ids": [
+        "GRS-06",
+        "GRS-10"
+      ],
+      "structure": "ملخص تنفيذي -> المدخلات والبيئة -> المنهج والنتائج الفعلية -> المخاطر والقيود -> دليل التنفيذ",
+      "original_seed": "يلخص التقرير الفني هدف التكليف، ومصادر البيانات الموثقة وتراخيصها، ومنهجية المعالجة المنفذة، والنتائج الرقمية والخرائط المرفقة، مع فصل القيود التشغيلية وخطوات إعادة الإنتاج الموثقة في الدليل المستقل.",
+      "acceptable_variants": [
+        "يُرفق في التقرير الفني مسار السكربتات والمجلدات المنظمة بحيث يتاح التحقق من كل مخرج وإعادة توليده في البيئة الموافقة.",
+        "تُميّز المخاطر المحسوبة والفرضيات المقيدة عن التوصيات التشغيلية القابلة للتنفيذ الفوري."
+      ],
+      "negative_cases": [
+        "دفن النتائج في نصوص طويلة أو إخفاء فشل أداة في البيئة",
+        "تضمين مفاتيح وصول أو مسارات سرية"
+      ],
+      "protection_constraints": [
+        "إسناد صريح للبيانات والبرمجيات"
+      ],
+      "assessment_rubric": "Verify all required inputs ['purpose', 'audience', 'verified_data', 'actual_outputs'] are genuine; block placeholder fabrication.",
+      "test_ids": [
+        "TEST-M28-POS",
+        "TEST-M28-MISSING-INPUT"
+      ],
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    }
+  ]
+}

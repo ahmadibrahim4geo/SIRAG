@@ -1,6 +1,20 @@
 # Changelog
 
-**Current status:** see the verified continuation checkpoint at the end; older batch totals below are historical.
+**Current release candidate:** `0.9.0-rc` (V4.1 Core completed and verified prior to Stage 2 multi-platform package rebuilds). Older historical checkpoints remain below.
+
+## 0.9.0-rc (V4.1 Core Completion) — 2026-12-04
+
+- **Phases 03–10 (Knowledge Banks & Holdout Gate):** Built Arabic academic rhetoric functions (`76`), phrasebank (`309` original items), Arabic phrase frames (`84`), error-correction & valid counterexample pairs (`160` + `160`), frozen `300`-item geographic holdout (`sha256: 1117b239225adb4d29b04812363d72105858762daaaa248d80797c1a400727b2`), geospatial model/layout/palette/map/error banks, bilingual geo concept dictionary (`291` concepts + `294` CSV terms), `checkTermConsistency`, `queryAcademicAndGeoKnowledge`, and independent G1/G2 gate (`l1_precision: 1.0`, `l1_recall: 0.23`, `valid_false_alarm_rate: 0.0`, `protected_span_violations: 0`, `geospatial_selection_accuracy: 1.0`).
+- **Phases 11–12 (Skills, Recipes, NL Routing & Session Charter):** Added explicit `DO NOT use` boundaries across all `60` `skills/*/SKILL.md` descriptors, created `14` deterministic task recipes (`workflows/recipes/`), `SessionCharter` + GRI schemas, and `classifyNaturalIntent` (`119/120` = `99.17%` role accuracy, `117/120` = `97.50%` mode accuracy, `39/39` = `100%` GRI intent accuracy, `20/20` charter scenarios).
+- **Phases 13–17 (Multi-Layer `L1–L5`, Numerics, Citations, Advisor):** Added `WP-01..10` weak-paragraph detection, `citation_integrity.mjs` (`60`-ref `N6` + `N7–N8` gates), SciPy+GRIM `numeric_consistency.py` (`64/64` cases), `advisor_engine.mjs`, and 6 new MCP tools (`sirag_lookup_knowledge`, `sirag_term_consistency`, `sirag_session_charter`, `sirag_numeric_consistency`, `sirag_multi_layer_review`, `sirag_examiner_review` — `23` total declared MCP tools in `scripts/sirag_mcp.mjs`).
+- **Phases 18–27 (GRI, Desktop GIS, Supervision S, Examiner E, Long Docs, E2E DOCX):** Added real desktop adapters running isolated checks on ArcMap `10.9.1` (`ArcInfo`, Py `2.7.18` -> `PASS`), QGIS `4.2.3-Belém do Pará` (`Qt6` -> `PASS`), and Python `GeoPandas`/`SciPy`/`PyMuPDF` (`PASS`), with `ArcGIS Pro` honestly blocked (`TIMED_OUT`), zero-orphan `geospatial_delivery.py` (shapefile sidecars + log-derived `EXECUTION_GUIDE.ar.md`), Supervision `S`, Examiner `E` (`RECONCILED_R_PLUS_E`), `202`-page `25`-defect stress test, and assembled Arabic DOCX+PDF E2E verification (`soffice: None`, `win32com: False` -> native Word conversion stays `NOT_RUN`).
+- **Phases 28–33 (Workbench, Cross-Role Suite, 50p Benchmark, Core Docs):** Updated `index.html` (`wbDialogueMode` + `Delegated`), verified `41/42` (`97.62%`) on Phase 29 cross-role scenarios + viva defense refusal, verified Phase 30 `50`-page `60`-defect benchmark + Blind `R` vs `R+E`, synced `standalone/SKILL.md` -> `SKILL.md` (`0.9.0-rc`), and updated `README.md` (`<= 150` lines), `README.ar.md`, and Phase 33 guides.
+
+## V4.1 core development in progress
+
+- Scoped grammar-only advisory sessions to the applicable research roles and required version-bound local evidence for a research role to report PASS.
+- Extended shared Arabic grammar candidates for a dual noun after the locative `بين` and for `يدرسون` after `لم`, with source locators and regression examples.
+- Indexed the supplied plan and staged 206 Atlas discovery records for comparison with the existing integration catalog. Review status and native fixture evidence appear in the implementation tracker.
 
 ## 0.2.0-dev — 2026-11-30
 Expanded 54 specialist procedures and 29-mode router; shared research contracts; local catalog, scientific functions, optional DOCX/GIS adapters; domain guides, templates and examples; seven generated portable ZIPs; initial CI and traceability. Acceptance remains partial.

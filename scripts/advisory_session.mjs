@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync,openSync,fstatSync,readSync,closeSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
 import {startSession,migrateSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
@@ -24,12 +24,34 @@ export function loadSession(dir,revision){
  if(st.isSymbolicLink()||!st.isFile()||st.size>20*1024*1024)throw Error("Invalid session snapshot");
  const s=JSON.parse(readFileSync(p,"utf8"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error("Invalid snapshot");return migrateSession(s);
 }
-export function applyEvent(s,e){
+export function readRoleResult(file) {
+ const pathStat = lstatSync(file);
+ if (pathStat.isSymbolicLink() || !pathStat.isFile()) throw Error("Role result must be a regular file");
+ const fd = openSync(file,"r");
+ try {
+  const stat = fstatSync(fd);
+  const maxBytes = 2 * 1024 * 1024;
+  if (!stat.isFile() || stat.size > maxBytes) throw Error("Expected a role result file no larger than 2 MiB");
+  const bytes = Buffer.alloc(stat.size + 1);
+  let used = 0;
+  while (used < bytes.length) {
+   const count = readSync(fd,bytes,used,bytes.length-used,null);
+   if (count === 0) break;
+   used += count;
+  }
+  if (used !== stat.size) throw Error("Role result changed during read");
+  return bytes.subarray(0,used);
+ } finally {
+  closeSync(fd);
+ }
+}
+
+export function applyEvent(s,e,readEvidence){
  switch(e.type){
  case "academic_product":return setAcademicProduct(s,e.product);
  case "propose_outline":return proposeAcademicOutline(s,e.proposal);
  case "decide_outline":return decideAcademicOutline(s,e.selection);
- case "record_role":return recordResearchRole(s,e.observation);
+ case "record_role":return recordResearchRole(s,e.observation,readEvidence);
  case "answer":return answer(s,e.key,e.status,e.value);
  case "delegate_unknowns":return delegateUnknowns(s);
  case "asked":return markAsked(s,e.keys);
@@ -63,8 +85,8 @@ function main(args){
  const [command,dir,rev,extra]=args;
  if(command==="start"){const s=startSession(json(rev));saveSession(dir,s,{create:true});return sessionSummary(s);}
  const s=loadSession(dir,Number(rev));
- if(command==="summary")return sessionSummary(s);
- if(command==="event"){const n=applyEvent(s,json(extra));saveSession(dir,n);return sessionSummary(n);}
+ if(command==="summary")return sessionSummary(s,readRoleResult);
+ if(command==="event"){const n=applyEvent(s,json(extra),readRoleResult);saveSession(dir,n);return sessionSummary(n,readRoleResult);}
  if(command==="approved"){const e=json(extra);return approvedEdits(s,e.ids,e.sha256);}
  throw Error("Commands: start DIR config.json | summary DIR REV | event DIR REV event.json | approved DIR REV selection.json");
 }

@@ -6,7 +6,7 @@ if __package__:
 else:
     from native_plugin_profiles import PROFILES, native_files, skill_sources
 ROOT=Path(__file__).resolve().parents[1]
-EXT={'.md','.json','.csv','.mjs','.py','.geojson','.svg','.html'}
+EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.geojson','.svg','.html'}
 TEXT_EXT=EXT
 SECRET=re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
 MAX_FILE=20*1024*1024

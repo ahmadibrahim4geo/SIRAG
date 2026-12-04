@@ -1,0 +1,1603 @@
+{
+  "sources": {
+    "WR01-results": {
+      "url": "https://www.phrasebank.manchester.ac.uk/reporting-results/",
+      "locator": "Reporting results: introductory paragraphs and the table/figure reporting headings",
+      "usage": "Rhetorical functions; Arabic frames were authored for SIRAG."
+    },
+    "WR02": {
+      "url": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/",
+      "locator": "Being cautious: explanations, interpreting results, recommendations and future conditions",
+      "usage": "Rhetorical functions; Arabic frames were authored for SIRAG."
+    },
+    "WR01-intro": {
+      "url": "https://www.phrasebank.manchester.ac.uk/introducing-work/",
+      "locator": "Introducing work",
+      "usage": "Rhetorical function taxonomy; original Arabic phrases authored for SIRAG."
+    },
+    "WR01-lit": {
+      "url": "https://www.phrasebank.manchester.ac.uk/referring-to-sources/",
+      "locator": "Referring to literature",
+      "usage": "Rhetorical function taxonomy; original Arabic phrases authored for SIRAG."
+    },
+    "WR01-methods": {
+      "url": "https://www.phrasebank.manchester.ac.uk/describing-methods/",
+      "locator": "Describing methods",
+      "usage": "Rhetorical function taxonomy; original Arabic phrases authored for SIRAG."
+    },
+    "WR01-disc": {
+      "url": "https://www.phrasebank.manchester.ac.uk/discussing-findings/",
+      "locator": "Discussing findings",
+      "usage": "Rhetorical function taxonomy; original Arabic phrases authored for SIRAG."
+    },
+    "WR01-conc": {
+      "url": "https://www.phrasebank.manchester.ac.uk/writing-conclusions/",
+      "locator": "Writing conclusions",
+      "usage": "Rhetorical function taxonomy; original Arabic phrases authored for SIRAG."
+    },
+    "WR15": {
+      "url": "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf",
+      "locator": "ASA 2016 Statement Principles 1-6",
+      "usage": "Statistical reporting & p-value limitations."
+    },
+    "AR01": {
+      "url": "https://www.alukah.net/literature_language/",
+      "locator": "Academic Arabic writing conventions & rhetoric",
+      "usage": "Reviewed Arabic discourse guidance."
+    },
+    "AR02": {
+      "url": "https://www.diwan-arabic.com/",
+      "locator": "Institutional formatting vs grammar boundary",
+      "usage": "Reviewed institutional guidelines."
+    },
+    "GRB-05": {
+      "url": "https://www.esri.com/en-us/industries/education/schools/gis-dictionary",
+      "locator": "Spatial units, scale, MAUP, methodology",
+      "usage": "GIS scientific concepts."
+    },
+    "GRB-06": {
+      "url": "https://www.gislounge.com/",
+      "locator": "Spatial autocorrelation & ecological fallacy principles",
+      "usage": "GIS scientific principles."
+    },
+    "GRS-06": {
+      "url": "https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/composer.html",
+      "locator": "PyQGIS composer & cartographic attribution",
+      "usage": "Technical GIS documentation."
+    },
+    "GRS-08": {
+      "url": "https://gdal.org/en/stable/drivers/vector/openfilegdb.html",
+      "locator": "GDAL OpenFileGDB & geometry QA",
+      "usage": "Technical GIS documentation."
+    },
+    "GRS-10": {
+      "url": "https://gdal.org/",
+      "locator": "GDAL raster warping, resampling, and reproducibility",
+      "usage": "Technical GIS documentation."
+    },
+    "GRS-11": {
+      "url": "https://proj.org/",
+      "locator": "PROJ / EPSG coordinate systems & area preservation",
+      "usage": "Technical CRS documentation."
+    },
+    "GRS-27": {
+      "url": "https://earthdata.nasa.gov/",
+      "locator": "Remote sensing product & proxy calibration limits",
+      "usage": "RS metadata standards."
+    },
+    "XEX01": {
+      "url": "https://www.ukcge.ac.uk/",
+      "locator": "Examination feedback & revision closure standards",
+      "usage": "Examiner lens taxonomy."
+    }
+  },
+  "frames": [
+    {
+      "id": "AR-PF-OBSERVED-LEVEL",
+      "section": "results",
+      "rhetorical_function": "report-result",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "بلغت قيمة [المؤشر] في [مجموعة الرصد] [القيمة والوحدة] خلال [الفترة].",
+        "من أصل [عدد الحالات المؤهلة] حالة، استوفت [عدد الحالات المطابقة] حالة [معيار القياس]."
+      ],
+      "condition": "استخدم قيمة ووحدة ومقامًا موثقة من سجل النتائج، وأبقِ حدود التغطية في الجملة أو بجوارها."
+    },
+    {
+      "id": "AR-PF-OBSERVED-VISUAL",
+      "section": "results",
+      "rhetorical_function": "read-visual",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "تتركز الفئة [اسم الفئة] في [الموضع المحدد بالشكل] بحسب الحدود المبيّنة في المفتاح.",
+        "تبيّن المقارنة في [معرّف الجدول] أن الفرق بين [المجموعتين] بلغ [القيمة والوحدة] عند اعتماد [أساس المقارنة]."
+      ],
+      "condition": "تحقق من القيم الكامنة ومعرّف المرئية ومقياسها. استخدم الصيغة المكانية لنتيجة جغرافية فعلية."
+    },
+    {
+      "id": "AR-PF-ASSOCIATION",
+      "section": "results",
+      "rhetorical_function": "report-association",
+      "claim_form": "association",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "سجّل تحليل [العينة] ارتباطًا [اتجاه الارتباط] بين [المتغيرين]، وقدّره [المقياس] بقيمة [النتيجة].",
+        "ترافقت القيم الأعلى لـ[المتغير الأول] مع [النمط المرصود للمتغير الثاني] ضمن [النطاق والفترة]."
+      ],
+      "condition": "اذكر مقياس الارتباط والنطاق وعدم اليقين بحسب ما تدعمه النتائج. تستعمل الصيغة الثانية إذا تطابق وصف النمط مع القيم."
+    },
+    {
+      "id": "AR-PF-NON-DETECTION",
+      "section": "results",
+      "rhetorical_function": "report-non-detection",
+      "claim_form": "absence",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "خلال [فترة الرصد]، لم يسجّل [البروتوكول] حالات تستوفي [عتبة الكشف] في [النطاق].",
+        "عند دقة [أداة القياس]، بقي الفرق القابل للرصد بين [المجموعتين] دون [الحد المحدد]."
+      ],
+      "condition": "أثبت أن الرصد وقع ووثّق عتبة الكشف. الصيغة الثانية تتطلب سندًا لحد الفرق من البيانات أو التصميم."
+    },
+    {
+      "id": "AR-PF-POSSIBLE-MECHANISM",
+      "section": "discussion",
+      "rhetorical_function": "propose-explanation",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "يتسق [النمط المرصود] مع تفسير يقوم على [الآلية المقترحة]، ويبقى اختبار الآلية مرهونًا بتوافر [الدليل الفاصل].",
+        "قد يسهم [العامل المحتمل] في تفسير [النتيجة]، خصوصًا عند [الشرط الذي تدعمه الملاحظات]."
+      ],
+      "condition": "اربط التفسير بالملاحظة الفعلية واذكر التفسيرات المنافسة حين تكون معقولة."
+    },
+    {
+      "id": "AR-PF-CONFLICT",
+      "section": "discussion",
+      "rhetorical_function": "reconcile-conflict",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "اختلف اتجاه العلاقة بين [المصدرين]. وتحتاج المقارنة إلى مراعاة [فرق النطاق أو القياس المثبت].",
+        "يتغير الاستنتاج باختلاف [الفرضية أو تعريف المتغير]. وتوضح [وثيقة الدليل] موضع هذا الاختلاف."
+      ],
+      "condition": "حدد النتائج المتعارضة وسياقها، واذكر أن تفسير الاختلاف مقترح إذا بقي دون تحقق."
+    },
+    {
+      "id": "AR-PF-FORECAST",
+      "section": "discussion",
+      "rhetorical_function": "qualify-prediction",
+      "claim_form": "conditional-prediction",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "إذا استمر [فرض السيناريو] حتى [الأفق الزمني]، يشير النموذج إلى [مجال النتيجة المتوقعة].",
+        "تختلف توقعات [المؤشر] باختلاف [الفرض المؤثر]؛ وتبيّن نتائج السيناريوهات [مدى التغير المحسوب]."
+      ],
+      "condition": "اذكر النموذج والسيناريو والاستجابة عند تغيّر الفرض. استعمل الصيغة الثانية بعد تشغيل المقارنة."
+    },
+    {
+      "id": "AR-PF-RECOMMENDATION",
+      "section": "conclusion",
+      "rhetorical_function": "qualify-recommendation",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "إذا أسفرت [خطوة التحقق] عن تأييد [النتيجة]، يمكن تجربة [الإجراء] في [السياق] ومتابعة [المؤشر].",
+        "تُدرس ملاءمة [الخيار] بعد التحقق من [الشرط]، وربط القرار بحدود [النتيجة المستند إليها]."
+      ],
+      "condition": "اربط الإجراء بدليل الدراسة وشروط التطبيق. عيّن الاختبار الذي يفصل في إمكانية التوصية."
+    },
+    {
+      "id": "P01",
+      "section": "introduction",
+      "rhetorical_function": "frame-problem",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-intro",
+      "variants": [
+        "تتحدد الإشكالية البحثية عند تقاطع [الظاهرة أ] و[الظاهرة ب] في سياق [النطاق الجغرافي].",
+        "تنشأ الحاجة إلى هذا البحث من التباين المسجّل بين [التقدير النظري] و[الواقع المرصود في المنطقة].",
+        "ورغم اتساع الدراسات الوصفية لـ[الموضوع]، تظل آلية [العلاقة المحددة] بحاجة إلى اختبار مقارن.",
+        "يطرح التغير المتسارع في [المتغير] تساؤلًا منهجيًا حول صلاحية [المقياس المتداول] محليًا."
+      ],
+      "avoid_when": "غابت الأدبيات أو لم تتوافر بيانات أساسية",
+      "condition": "إظهار المشكلة استنادًا إلى تباين فعلي دون تضخيم أو تعميم مطلق."
+    },
+    {
+      "id": "P02",
+      "section": "introduction",
+      "rhetorical_function": "define-contribution",
+      "claim_form": "novelty-qualified",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "variants": [
+        "تتمثل الإضافة المقترحة في اختبار [المتغير] على مستوى [وحدة التحليل] باستخدام [البيانات الفعلية].",
+        "يختلف هذا العمل عن الأعمال المراجعة في جمعه بين [المصدر المكاني] و[التحقق الميداني الموثق].",
+        "تسعى الدراسة إلى سد الفجوة الجزئية المتعلقة بـ[الجانب] ضمن حدود [النطاق والمدة].",
+        "تنحصر مساهمة البحث في مقارنة [طريقتين] عبر مقياس مشترك للموثوقية المكانية."
+      ],
+      "avoid_when": "عدم وجود مراجعة أدبيات موثقة",
+      "condition": "مقارنة موثقة مع الدراسات المراجعة دون ادعاء أولية مطلقة."
+    },
+    {
+      "id": "P03",
+      "section": "introduction",
+      "rhetorical_function": "decompose-question",
+      "claim_form": "inquiry-structuring",
+      "evidence_states": [
+        "reviewed",
+        "partial",
+        "none"
+      ],
+      "source_id": "WR01-intro",
+      "variants": [
+        "ينقسم السؤال الرئيس إلى ثلاثة محاور مترابطة تبدأ بتوصيف [النمط] ثم قياس [العلاقة].",
+        "يستلزم الإجابة عن التساؤل الرئيس فحص [الشرط الأول] قبل اختبار أثر [المتغير الثاني].",
+        "تتفرع أسئلة الدراسة تبعًا لتدرج التحليل من المستوى الإقليمي إلى مستوى الوحدة المحلية.",
+        "صيغت الأسئلة الفرعية بحيث يقابل كل سؤال منها متغيرًا قابلًا للقياس ومصدر بيانات محددًا."
+      ],
+      "avoid_when": "تفريع أسئلة لا يخدمها التصميم",
+      "condition": "تتطلب وجود علاقة فرعية حقيقية بين السؤال الرئيس والمحاور."
+    },
+    {
+      "id": "P04",
+      "section": "methodology",
+      "rhetorical_function": "justify-scope",
+      "claim_form": "scope-defense",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "اختير هذا النطاق الزمني لارتباطه بتوافر سلاسل الرصد المكتملة لدى [الجهة].",
+        "حُددت المدة الزمنية بما تسمح به مواءمة السجلات المكانية والجدولية دون فجوات تعطل المقارنة.",
+        "اقتصر النطاق المكاني على [الحدود] نظرًا لتجانس الإطار التنظيمي للبيانات في هذه الوحدات.",
+        "يعكس اختيار فترة [البداية–النهاية] تغطية مرحلة التحول المراد فحصها قبل وبعد [الحدث]."
+      ],
+      "avoid_when": "تسويغ نطاق بدوافع لم تُتحقق",
+      "condition": "لا يجوز اختلاق دوافع لا تستند إلى الواقع البحثي أو إتاحة البيانات."
+    },
+    {
+      "id": "P05",
+      "section": "methodology",
+      "rhetorical_function": "define-analysis-unit",
+      "claim_form": "operationalization",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "GRB-05",
+      "variants": [
+        "اتُّخذت [الوحدة المكانية] أساسًا للمقارنة مع الإقرار بتفاوت مساحاتها في التفسير.",
+        "تمثل كل مشاهدة في مصفوفة التحليل [وحدة القياس] خلال [الفترة المحددة].",
+        "جُمعَت البيانات عند مستوى [الخليّة/القسم] تجنبًا لإسقاط خصائص الكل على الأفراد.",
+        "ثُبّتت حدود الوحدات الإدارية على إصدار [السنة] لضمان ثبات المقام عبر فترات المقارنة."
+      ],
+      "avoid_when": "الخلط بين وحدة التجميع ووحدة الاستنتاج",
+      "condition": "يجب تحديد وحدة التحليل والسكان أو المساحة المرجعية بوضوح."
+    },
+    {
+      "id": "P06",
+      "section": "methodology",
+      "rhetorical_function": "operationalize-variable",
+      "claim_form": "operationalization",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "variants": [
+        "عُبّر عن [المفهوم] إجرائيًا بمؤشر [الاسم] مقاسًا بوحدة [الوحدة] من مصدر [البيانات].",
+        "قيس [المتغير] باستخدام المتوسط الموزون لـ[العناصر] بعد التحقق من اتساق الوحدات.",
+        "حُسبت الكثافة بقسمة [العدد الفعلي] على [المساحة المحسوبة بنظام الإحداثيات المتري].",
+        "فُصل بين [المفهوم أ] بوصفه تعرّضًا و[المفهوم ب] بوصفه قابلية تأثر عند بناء المؤشر."
+      ],
+      "avoid_when": "ترك المتغير بمفهوم نظري غامض بلا وحدة",
+      "condition": "يلزم تعريف إجرائي ووحدة قياس صريحة."
+    },
+    {
+      "id": "P07",
+      "section": "framework",
+      "rhetorical_function": "delimit-definition",
+      "claim_form": "conceptual-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "variants": [
+        "يختلف المقصود بـ[المصطلح] في هذا البحث عن استعماله الإداري في [الوثيقة الأخرى].",
+        "لا يشمل التعريف الإجرائي المعتمد هنا [الحالة المستبعدة] التزامًا بإطار [المرجع].",
+        "يُستعمل لفظ [التمييز المكاني] للدلالة على حجم البكسل لا على دقة الموقع الجغرافي.",
+        "ينبغي التمييز في قراءة النتائج بين درجة حرارة السطح المقاسة فضائيًا وحرارة الهواء الرصدية."
+      ],
+      "avoid_when": "دمج تعريفين متعارضين في مؤشر واحد",
+      "condition": "يمنع خلط المصطلحات بين أطر علمية متباينة دون تنبيه."
+    },
+    {
+      "id": "P08",
+      "section": "framework",
+      "rhetorical_function": "present-theoretical-frame",
+      "claim_form": "theoretical-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "variants": [
+        "يوفر إطار [اسم الإطار] عدسة تحليلية لتفسير التباين بين [المتغير أ] و[المتغير ب].",
+        "تُقرأ العلاقات المكانية في هذه الدراسة في ضوء فرضيات [المدرسة النظرية] مع اختبار حدودها محليًا.",
+        "تستعير الدراسة من نموذج [المرجع] آلية التصنيف مع تكييف الأوزان لبيئة الدراسة.",
+        "لا يُفترض تطابق التنبؤ النظري مع الواقع الإقليمي بل يُختبر مدى اتفاقه مع البيانات الفعلية."
+      ],
+      "avoid_when": "استيراد نظرية لمجرد التزيين دون توظيفها",
+      "condition": "يجب التحقق من المرجع النظري وملاءمته لسؤال الدراسة."
+    },
+    {
+      "id": "P09",
+      "section": "literature",
+      "rhetorical_function": "contrast-definitions",
+      "claim_form": "conceptual-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "يتباين التعريفان في معيار [العتبة]؛ إذ يشترط الأول [الشرط أ] بينما يكتفي الثاني بـ[الشرط ب].",
+        "يتفق المصدران في الإطار العام لـ[المفهوم] ويختلفان في حدود إدراج [الفئة الفرعية].",
+        "يرجع اختلاف التقديرات المنشورة جزئيًا إلى تبنّي تعريف أضيق للظاهرة في دراسات [الفترة].",
+        "يقتضي التوليف الحفاظ على تعريف كل دراسة عند عرض أرقامها قبل المقارنة المعيارية."
+      ],
+      "avoid_when": "افتراض خلاف اصطلاحي غير موجود في المصدر",
+      "condition": "يشترط توفر نصّي التعريفين الموثقين."
+    },
+    {
+      "id": "P10",
+      "section": "literature",
+      "rhetorical_function": "synthesize-literature",
+      "claim_form": "literature-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "تلتقي الأعمال المراجعة حول ارتباط [المتغير أ] بـ[ب] رغم اختلاف المقاييس الزمنية المستخدمة.",
+        "يمكن ردّ نتائج الدراسات المقروءة إلى اتجاهين رئيسين يتمايزان بحسب منهج القياس.",
+        "تكشف مقارنة مصفوفة الأدلة أن الدراسات المعتمدة على الرصد الأرضي سجلت قيمًا أقل تشتتًا.",
+        "يتكرر في معظم الدراسات المراجعة إغفال اختبار الحساسية لتغير حدود الوحدات المكانية."
+      ],
+      "avoid_when": "سرد أسماء المؤلفين فقرة بعد أخرى بلا رابط",
+      "condition": "يشترط الاعتماد على مصفوفة أدلة مقروءة لا سردًا متتابعًا لملخصات."
+    },
+    {
+      "id": "P11",
+      "section": "literature",
+      "rhetorical_function": "highlight-contradiction",
+      "claim_form": "conflict-analysis",
+      "evidence_states": [
+        "reviewed",
+        "conflicting"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "لا تسير التقديرات المنشورة في اتجاه واحد؛ فقد سجلت [دراسة أ] ارتباطًا موجبًا مقابل سلب في [دراسة ب].",
+        "يختلف اتجاه العلاقة المبلّغ عنها باختلاف المقياس المكاني المعتمد بين الدراستين.",
+        "يبرز تعارض ظاهر بين نتائج [المجموعة الأولى] و[الثانية] يستدعي فحص تعريف العينة فيهما.",
+        "تظل دلالة الاختلاف بين الدراستين غير محسومة لتفاوت فترات الرصد وعدم نشر فترات الثقة."
+      ],
+      "avoid_when": "تضخيم تعارض ناتج عن اختلاف وحدة القياس فقط",
+      "condition": "تحقق من تكافؤ وحدات المقارنة قبل إعلان التعارض."
+    },
+    {
+      "id": "P12",
+      "section": "literature",
+      "rhetorical_function": "explain-literature-variance",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "قد يرتبط التباين بين نتائج الدراستين باختلاف دقة الشبكة المستخدمة ونظام التجميع.",
+        "لا يُستبعد أثر اختلاف فترة الرصد في تفسير ارتفاع التقديرات لدى [الدراسة الأحدث].",
+        "يُحتمل أن يكون لاختلاف طرق معالجة القيم الشاذة دور في تباعد معاملات الانحدار المعلنة.",
+        "تتطلب تصفية هذا التباين إعادة تحليل على أساس تعريفي ومكاني موحد."
+      ],
+      "avoid_when": "الجزم بسبب اختلاف الدراسات دون تحليل ثانوي",
+      "condition": "عرض الأسباب بوصفها احتمالات مقيدة لا جزمًا بتفسيرات لم تُختبر."
+    },
+    {
+      "id": "P13",
+      "section": "literature",
+      "rhetorical_function": "critique-sample-scope",
+      "claim_form": "methodological-critique",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "تقتصر قابلية مقارنة نتائج [الدراسة] على [النطاق الحضري] ولا تمتد إلى الأقاليم الريفية.",
+        "لا تسمح تغطية العينة المحدودة بـ[العدد] بتعميم التقدير على كامل الإقليم دون تحفظ.",
+        "يعكس التصميم المقطعي في تلك الدراسة لقطة زمنية واحدة مما يحد من تتبع التغير.",
+        "تبقى دقة النتائج مشروطة بجودة المحطات المتاحة خلال فترة التسجيل المذكورة."
+      ],
+      "avoid_when": "استخدام ألفاظ تحقيرية مثل دراسة ضعيفة أو فاشلة",
+      "condition": "نقد موضوعي منصب على حدود التصميم لا التقليل من جهد الباحثين."
+    },
+    {
+      "id": "P14",
+      "section": "literature",
+      "rhetorical_function": "identify-measurement-gap",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "لم تتضح في الدراسات المراجعة قابلية مقارنة المؤشر عند تحويل المقاييس من محلي إلى إقليمي.",
+        "يبقى قياس [المتغير] بدقة زمنية موسمية موضع تحقق ضمن العينة التي شملها المسح.",
+        "اعتمدت الدراسات المفحوصة على بدائل تقريبية دون اختبار الملاءمة مع قياس مباشر.",
+        "تفتقر الأعمال المراجعة في [الفهارس المحددة] إلى نشر مؤشرات التحقق المكاني مع الخرائط."
+      ],
+      "avoid_when": "تعميم نقص القياس على أدبيات لم تُمسح",
+      "condition": "يستند إلى مسح محدد الأدوات والفترة لا إلى ادعاء انعدام مطلق."
+    },
+    {
+      "id": "P15",
+      "section": "literature",
+      "rhetorical_function": "identify-application-gap",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "variants": [
+        "لم تختبر الأعمال المحددة ضمن استراتيجية البحث تطبيق [المنهج] في بيئة [المنطقة].",
+        "لا تتوافر في العينة المراجعة تقديرات محدثة للفترة اللاحقة لـ[السنة المرجعية].",
+        "ظلت الدراسات المنشورة ضمن القواعد المفحوصة تركز على [الإقليم أ] مقارنة بـ[الإقليم ب].",
+        "تمثل هذه الفجوة التطبيقية مبررًا لفحص مدى استجابة النموذج في نطاق الدراسة الحالي."
+      ],
+      "avoid_when": "الادعاء بأن المنطقة لم تُدرس مطلقًا",
+      "condition": "يلزم سجل بحث موثق بالكلمات المفتاحية والفهارس."
+    },
+    {
+      "id": "P16",
+      "section": "literature",
+      "rhetorical_function": "state-inclusion-criteria",
+      "claim_form": "protocol-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "أُدرجت الدراسات التي استوفت وجود بيانات مكانية صريحة وفترة تغطية لا تقل عن [المدة].",
+        "استُبعدت الأعمال التي افتقدت تعريف المتغير أو اقتصرت على عرض عام دون نتائج رقمية.",
+        "شملت المراجعة الدراسات المنشورة بالعربية والإنجليزية ضمن الفهارس المعلنة فقط.",
+        "تُعرض حالات الاستبعاد وأسبابها في سجل الفرز المرفق بالملحق."
+      ],
+      "avoid_when": "كتابة معايير PRISMA نموذجية دون تنفيذها",
+      "condition": "لا تُذكر إلا المعايير التي طُبقت فعليًا في الفرز."
+    },
+    {
+      "id": "P17",
+      "section": "literature",
+      "rhetorical_function": "document-search-strategy",
+      "claim_form": "protocol-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "أُجري البحث في [الفهارس الفعلية] حتى [التاريخ] باستخدام سلاسل بحث عربية وإنجليزية متكافئة.",
+        "حُصرت الاستعلامات في الكلمات المفتاحية [القائمة]، وأزيلت السجلات المكررة قبل الفحص.",
+        "سُجل كل استعلام بتاريخه وعدد نتائجه الأولية في جدول استراتيجية البحث الموثق.",
+        "لم يتسن الوصول إلى النص الكامل لـ[عدد] دراسة فأُبقيت في فئة المراجع ذات الملخص فقط."
+      ],
+      "avoid_when": "كتابة استراتيجية بحث مختلقة بأرقام وهمية",
+      "condition": "حظر ادعاء استعلام فهارس أو تواريخ لم يُنفذ فيها البحث."
+    },
+    {
+      "id": "P18",
+      "section": "literature",
+      "rhetorical_function": "declare-retrieval-limits",
+      "claim_form": "limitation-disclosure",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "تقتصر هذه المراجعة على النصوص المتاحة عبر القنوات الموثقة، وربما لا تمثل كامل الأدبيات غير المفهرسة.",
+        "قد تظل رسائل جامعية وتقارير إقليمية عربية خارج نطاق القواعد الدولية التي شملها البحث.",
+        "حالة عدم التحقق لبعض المصادر تعكس حدود الفهرسة الإلكترونية لا نفي أصالتها.",
+        "جُمعت قيود التغطية الزمنية واللغوية بوصفها محددًا أساسًا لتأويل الفجوة المقترحة."
+      ],
+      "avoid_when": "مساواة غير المفهرس أو غير المتاح بانعدام وجوده",
+      "condition": "تصريح صادق بحدود الإتاحة وعدم تمثيل العينة للكون البحثي كله."
+    },
+    {
+      "id": "P19",
+      "section": "methodology",
+      "rhetorical_function": "justify-data-selection",
+      "claim_form": "data-provenance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "variants": [
+        "رُجّح المصدر [الاسم] لتوافر تغطية زمنية متصلة وترخيص يسمح بإعادة التحليل البحثي.",
+        "استُخدم المنتج [الاسم والإصدار] نظرًا لملاءمة استبانته لطبيعة الظاهرة المدروسة.",
+        "قورنت البدائل البيانية المتاحة قبل الاعتماد وفق معايير الاكتمال والدقة وسهولة التحقق.",
+        "حُفظت بصمة التحقق لكل ملف خام مع توثيق جهة النشر وتاريخ السحب."
+      ],
+      "avoid_when": "إخفاء عيوب المصدر أو إغفال الترخيص",
+      "condition": "يجب ذكر المصدر والإصدار والترخيص وسبب الترجيح."
+    },
+    {
+      "id": "P20",
+      "section": "methodology",
+      "rhetorical_function": "align-temporal-windows",
+      "claim_form": "data-hygiene",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "variants": [
+        "جرى توحيد نافذة المقارنة على الفترات المتناظرة بين [المصدر أ] و[المصدر ب].",
+        "استُبعدت سنة [السنة] من حساب الاتجاه نظرًا لنقص أشهر الرصد عن الحد الأدنى المعتمد.",
+        "روعي اختلاف توقيت التقاط المرئية الفضائية مع بيانات التعداد بتثبيت هامش الفرق الزمني في التفسير.",
+        "أُبقي العرض الزمني منفصلًا بين فترات القياس المباشر وفترات إعادة التحليل."
+      ],
+      "avoid_when": "دمج سنوات مختلفة في طبقة مقارنة واحدة بلا تنبيه",
+      "condition": "توافق الزمن بين السلاسل وعدم التلفيق لتغطية فجوات."
+    },
+    {
+      "id": "P21",
+      "section": "methodology",
+      "rhetorical_function": "harmonize-resolution",
+      "claim_form": "spatial-preprocessing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "variants": [
+        "وُحّدت الطبقات الشبكية على شبكة مرجعية بدقة [القيمة] مع التذكير بأن ذلك لا يرفع الدقة الأصلية للطبقة الأخشن.",
+        "حُفظت الدقة المكانية الأصلية في الحسابات المستقلة، واقتصر التوحيد على خطوة التراكب.",
+        "اعتُمدت طريقة أقرب جار للطبقات الفئوية حفاظًا على القيم التصنيفية دون وسط حسابي مصطنع.",
+        "اختُير التجميع الثنائي الخطي للمتغيرات المستمرة مع تسجيل انحراف القيم قبل وبعد التشكيل."
+      ],
+      "avoid_when": "زعم تحسين الدقة بمجرد تقليل حجم الخلية في Resampling",
+      "condition": "لا تدّع أن إعادة التشكيل ترفع الدقة الأصلية للبيانات."
+    },
+    {
+      "id": "P22",
+      "section": "methodology",
+      "rhetorical_function": "specify-crs-projection",
+      "claim_form": "spatial-provenance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-11",
+      "variants": [
+        "حُسبت المساحات والأطوال بعد إعادة الإسقاط إلى نظام متري حافظ للمساحة [معرّف CRS].",
+        "عولجت الإحداثيات ضمن [EPSG] مع توثيق معامل التحويل المرجعي المستخدم في البرمجية.",
+        "تم التحقق من تطابق أنظمة الإحداثيات بين جميع الطبقات قبل تشغيل عمليات التقاطع والنطاق.",
+        "عُدّل الإسقاط في الإخراج الكارتوجرافي بما يتسق مع امتداد المنطقة دون تشويه مساحي مضلل."
+      ],
+      "avoid_when": "حساب المساحات أو الكثافات على نظام إحداثيات جغرافي بالدرجات",
+      "condition": "يجب تحديد CRS المعرفي والنظام المتري لحساب المساحات والأطوال."
+    },
+    {
+      "id": "P23",
+      "section": "methodology",
+      "rhetorical_function": "describe-quality-control",
+      "claim_form": "qa-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-08",
+      "variants": [
+        "فُحصت القيم الشاذة وفق قاعدة [المعيار]، واحتُفظ بالبيانات المصنفة صحيحة مع اختبار الحساسية.",
+        "روجعت سلامة الهندسة المكانية لإزالة التقاطعات الذاتية والانحرافات الطوبولوجية قبل الحساب.",
+        "سُجلت نتائج التطابق في ربط الجداول مع إحصاء المفاتيح غير المتطابقة بدل إسقاطها صمتًا.",
+        "طُبقت قواعد التنقية على نسخة معالَجة مع حفظ البيانات الأصلية ببصمتها كاملة."
+      ],
+      "avoid_when": "حذف نقاط لتضخيم معامل التحديد R2 دون سبب",
+      "condition": "توثيق قواعد كشف القيم الشاذة والهندسة دون حذف انتقائي غير معلن."
+    },
+    {
+      "id": "P24",
+      "section": "methodology",
+      "rhetorical_function": "report-missing-data",
+      "claim_form": "qa-reporting",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "بلغت نسبة القيم المفقودة [النسبة]، وبقيت مرمّزة كفقد مستقل دون تحويلها إلى صفر.",
+        "عولج الفقد في السلسلة بتقييد حساب المتوسط على الأشهر المكتملة وفق العتبة المعلنة.",
+        "تُستبعد الوحدات ذات النقص الحرج من حساب الارتباط مع تثبيتها في خريطة التغطية للشفافية.",
+        "يُحتمل أن يؤثر تركّز الفقد في [النطاق] على دقة التقدير المكاني في تلك الجهة."
+      ],
+      "avoid_when": "استبدال القيم المفقودة بالصفر في الحساب المكاني",
+      "condition": "بيان نسبة الفقد وطريقة معالجته وعدم معاملته كصفر."
+    },
+    {
+      "id": "P25",
+      "section": "methodology",
+      "rhetorical_function": "report-sensitivity",
+      "claim_form": "validation-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "اختُبر تغير النتائج عند تعديل عتبة [المعامل] بنسبة [القيمة] فبقي الترتيب النسبي للوحدات مستقرًا.",
+        "أظهر تبديل نظام التصنيف بين الفواصل الطبيعية والفواصل المتساوية تغيرًا في [الفئة الوسطى].",
+        "أُجري التحقق من حساسية الأوزان في التحليل متعدد المعايير برصد تحولات المرتبة الأولى.",
+        "تشير نتائج الحساسية إلى أن التصنيف النهائي أكثر اعتمادًا على [المتغير] مقارنة ببقية المدخلات."
+      ],
+      "avoid_when": "وصف النموذج بالمستقر دون اختبار تبديل أي معامل",
+      "condition": "عرض اختبار الحساسية الحقيقي عند تغير المعاملات أو الحدود."
+    },
+    {
+      "id": "P26",
+      "section": "methodology",
+      "rhetorical_function": "justify-parameters",
+      "claim_form": "method-justification",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "حُدد [نصف القطر/المعامل] بالاستناد إلى التوصيف المرجعي في [المصدر] وتجربة المسافات البديلة.",
+        "قورنت قيم المعاملات باستخدام التقييم المتقاطع واختير الأقل خطأً معماريًا في العينة.",
+        "تُعرض القيم الافتراضية المعتمدة في الخوارزمية صراحة في جدول المعاملات بالملحق.",
+        "لم تتوافر بيانات معايرة محلية لهذا المعامل، ومن ثم اعتُمِد النطاق القياسي مع إعلان القيد."
+      ],
+      "avoid_when": "وضع أوزان أو نصف قطر نطاق دون مرجع أو تجربة",
+      "condition": "عدم اختلاق مبررات معايرة غير منفذة."
+    },
+    {
+      "id": "P27",
+      "section": "methodology",
+      "rhetorical_function": "report-validation-split",
+      "claim_form": "validation-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "variants": [
+        "خُصصت عينة تحقق مستقلة لم تدخل في ضبط المعاملات أو تدريب المصنّف.",
+        "اعتُمد التحقق المتقاطع الكتلي مكانيًا للحد من تضخم الدقة الناتج عن الارتباط الذاتي بين النقاط المتجاورة.",
+        "حُسب خطأ الجذر التربيعي المتوسط على مجموعة الاختبار المحجوزة قبل التعديل النهائي.",
+        "يُقر التقييم بأن صغر حجم عينة التحقق يوسع هامش التباين في مصفوفة الالتباس."
+      ],
+      "avoid_when": "استخدام نقاط التدريب نفسها في حساب دقة التصنيف النهائية",
+      "condition": "منع تسرب بيانات التدريب إلى عينة التحقق وتوضيح آلية الفصل."
+    },
+    {
+      "id": "P28",
+      "section": "results",
+      "rhetorical_function": "state-uncertainty",
+      "claim_form": "uncertainty-reporting",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "يحيط بالتقدير عدم يقين ناجم عن تباعد المحطات في الأطراف [الشمالية/الجنوبية] من الإقليم.",
+        "يقع التقدير ضمن فاصل ثقة [الحد الأدنى–الحد الأعلى] المحسوب في المخرج الإحصائي.",
+        "ينخفض يقين الاستيفاء المكاني كلما ابتعد التقدير عن نطاق نقاط القياس الفعلية.",
+        "لا ينبغي قراءة الفروق الضئيلة دون مستوى خطأ القياس بوصفها تغيرًا حقيقيًا."
+      ],
+      "avoid_when": "حذف هامش الخطأ لإظهار نتيجة مصطنعة اليقين",
+      "condition": "عدم اختلاق فترات ثقة أو حدود خطأ لم تُحسب."
+    },
+    {
+      "id": "P29",
+      "section": "results",
+      "rhetorical_function": "report-direct-finding",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "بلغ المؤشر [القيمة والوحدة] في [المنطقة] خلال [الفترة] استنادًا إلى السجلات المعتمدة.",
+        "سجلت الوحدة [الاسم] أعلى قيمة في العينة بمقدار [القيمة] مقابل [القيمة] في بقية الوحدات.",
+        "أظهرت البيانات ارتفاعًا في [المتغير] بمقدار [القيمة المطلقة] بين نقطتي القياس.",
+        "تفيد القيم المرصودة بتفاوت النطاق بين [الحد الأدنى] و[الحد الأقصى] عبر وحدات الدراسة."
+      ],
+      "avoid_when": "إضافة «ربما» لقيمة مرصودة ثابتة في الجدول",
+      "condition": "نتيجة مباشرة لا تُضعف بتحوط زائد ولا تُوسّع خارج نطاقها."
+    },
+    {
+      "id": "P30",
+      "section": "results",
+      "rhetorical_function": "describe-spatial-pattern",
+      "claim_form": "spatial-reading",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-06",
+      "variants": [
+        "تتركز الفئات الأعلى للمتغير بصريًا في الوحدات [الجهة] كما يوضح التوزيع الفئوي بالخريطة.",
+        "تتدرج القيم من [النطاق المنخفض] في الوسط إلى [المرتفع] باتجاه الأطراف حسب فواصل الخريطة.",
+        "يعكس التوزيع المسجّل تباينًا مكانيًا مبدئيًا، ويُحسم مدى تجانسه أو عنقدته باختبار الإحصاء المكاني.",
+        "تظهر المحافظة [الاسم] ضمن الفئة العليا للتصنيف مع تذكير بضرورة قراءة التوزيع مع وحدة الكثافة."
+      ],
+      "avoid_when": "استنتاج وجود بؤرة ساخنة دالة بمجرد رؤية لون داكن",
+      "condition": "فصل وصف النمط البصري عن الدلالة الإحصائية للعنقود."
+    },
+    {
+      "id": "P31",
+      "section": "results",
+      "rhetorical_function": "present-temporal-change",
+      "claim_form": "temporal-comparison",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "تغير المتوسط من [قيمة ١] في الفترة الأولى إلى [قيمة ٢] في الفترة الثانية بفارق [الفرق].",
+        "سجلت الفترة اللاحقة فرقًا مقداره [القيمة والوحدة] مقارنة بفترة الأساس المرجعية.",
+        "يتطلب الحكم بوجود اتجاه زمني متواصل اختبار سلسلة أطول من مجرد المقارنة الثنائية الموصوفة هنا.",
+        "تبين السلسلة تذبذبًا واضحًا حول المتوسط العام دون مسار خطي رتيب."
+      ],
+      "avoid_when": "تعميم تغير نقطتين زمنيتين على مسار مناخي ممتد",
+      "condition": "فرق بين فترتين لا يُسمى اتجاهًا طويل المدى دون اختبار اتجاه."
+    },
+    {
+      "id": "P32",
+      "section": "results",
+      "rhetorical_function": "distinguish-relative-absolute",
+      "claim_form": "quantitative-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "variants": [
+        "بلغ الفرق المطلق [القيمة]، وهو ما يمثل زيادة نسبية قدرها [النسبة المحسوبة]% قياسًا بسنة الأساس.",
+        "ارتفعت الحصة من 20% إلى 25% بزيادة قدرها خمس نقاط مئوية، أي 25% زيادة نسبية.",
+        "في القيم الحرارية السلسيوس، يُبلّغ التغير بالدرجة المئوية المطلقة تفاديًا لالتباس النسبة الصفرية.",
+        "تعرض الجداول القيمة المطلقة ومعدل التغير النسبي في عمودين منفصلين حفظًا لدقة القراءة."
+      ],
+      "avoid_when": "كتابة ارتفاع من 20% إلى 30% يساوي زيادة 10% مئوية",
+      "condition": "استدعاء الحساب الحتمي والتفريق الصارم بين النسبة المئوية والنقطة المئوية."
+    },
+    {
+      "id": "P33",
+      "section": "results",
+      "rhetorical_function": "report-test-statistic",
+      "claim_form": "statistical-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "variants": [
+        "بلغت إحصاءة الاختبار [الرمز والقيمة] عند درجات حرية [df] وبقيمة [p] وحجم أثر [القيمة].",
+        "تشير النتيجة المحسوبة ضمن العينة إلى [النتيجة] مع تحقق شرط [الافتراض الأساسي للاختبار].",
+        "تُقرأ القيمة الإحصائية مقترنة بفاصل الثقة المرفق في جدول المخرجات الحتمية.",
+        "خضع حساب الدلالة لتصحيح المقارنات المتعددة وفق [الطريقة] درءًا لتضخم الخطأ من النوع الأول."
+      ],
+      "avoid_when": "تخمين قيمة p أو حذف درجات الحرية",
+      "condition": "ذكر اسم الاختبار والإحصاءة ودرجات الحرية وقيمة p وحجم الأثر بدقة حتمية."
+    },
+    {
+      "id": "P34",
+      "section": "results",
+      "rhetorical_function": "assess-practical-significance",
+      "claim_form": "effect-importance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "variants": [
+        "رغم بلوغ الدلالة الإحصائية، ظل حجم الأثر محدودًا عند [القيمة] مما يضيق وزنه التطبيقي.",
+        "تتوقف الأهمية العملية للفرق البالغ [القيمة] على معايير [التخصص/العتبة التشغيلية].",
+        "لا يثبت عدم بلوغ العتبة الإحصائية انتفاء الفرق، لا سيما مع تواضع حجم العينة.",
+        "يستلزم التفسير الجمع بين مقدار التغير الفعلي وعدم اليقين المرافق له."
+      ],
+      "avoid_when": "عدم وجود فرق لأن p > 0.05 أو أثر خطير لأن p < 0.001",
+      "condition": "عدم مساواة الدلالة الإحصائية p بالأهمية العملية أو الجغرافية."
+    },
+    {
+      "id": "P35",
+      "section": "discussion",
+      "rhetorical_function": "acknowledge-insufficient-evidence",
+      "claim_form": "absence",
+      "evidence_states": [
+        "reviewed",
+        "partial",
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "لا تكفي النتائج الحالية لترجيح أحد التفسيرين البديلين في ظل تداخل العوامل المرصودة.",
+        "لا يسمح التصميم الوصفي المعتمد بعزل أثر [المتغير] عن أثر [المتغير المرافق].",
+        "يفيد السجل المتاح بعدم القدرة على الحسم عند مستوى الدقة المكانية الحالي.",
+        "يبقى اختبار هذا الافتراض معلقًا إلى حين توافر قياسات تفصيلية مستقلة."
+      ],
+      "avoid_when": "الجزم بعدم صحة الظاهرة لنقص البيانات",
+      "condition": "عدم كفاية الدليل لا تعني إثبات العدم أو رفض الفرضية نهائيًا."
+    },
+    {
+      "id": "P36",
+      "section": "results",
+      "rhetorical_function": "separate-observed-from-projected",
+      "claim_form": "conditional-prediction",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "variants": [
+        "تخص القيم المرصودة فترة السجل التاريخي [الفترة]، أما الإسقاطات فتستند إلى فروض [السيناريو].",
+        "يُمثل التقدير المستقبلي استجابة مشروطة للنموذج ولا يعد تنبؤًا حتميًا بمسار الإقليم.",
+        "فُصلت نتائج الرصد عن منحنيات السيناريوهات في الشكل المرافق بمفتاح خطي مميز.",
+        "تتبدل حدود الإسقاط المبين بمجرد تغير افتراضات النمو أو السياسات المكانية."
+      ],
+      "avoid_when": "عرض نتائج السيناريوهات المستقبلية كحقائق واقعة",
+      "condition": "الفصل الصارم بين المرصود في السجلات والإسقاط المشروط بالنماذج."
+    },
+    {
+      "id": "P37",
+      "section": "discussion",
+      "rhetorical_function": "propose-mechanism",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "يمكن أن تسهم آلية [الآلية] في تفسير هذا التدرج، غير أن إثباتها يتطلب قياس [الوسيط].",
+        "يتسق الارتفاع المسجل مع فرضية [العامل] التي طرحتها دراسات إقليمية مماثلة.",
+        "تُطرح هذه العلاقة بوصفها مسارًا تفسيريًا محتملًا يستوجب اختبارًا ضابطًا للمتغيرات المتداخلة.",
+        "ينسجم السلوك المكاني مع تغير [الغطاء/النشاط]، مع بقاء التفسيرات المنافسة قائمة."
+      ],
+      "avoid_when": "صياغة الفرضية كحقيقة سببية مثبتة",
+      "condition": "الآلية المقترحة فرضية تفسيرية مشروطة بقياسها المستقبلي."
+    },
+    {
+      "id": "P38",
+      "section": "discussion",
+      "rhetorical_function": "interpret-spatial-pattern",
+      "claim_form": "spatial-interpretation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "GRB-06",
+      "variants": [
+        "يُحتمل ارتباط التدرج المكاني لـ[المتغير] بعامل القرب من [المحور] ضمن النطاق المدروس.",
+        "يتعذر عزل الأثر المستقل لعامل الموقع عن أثر السياسات التخطيطية في التصميم الحالي.",
+        "تشير كثافة القيم في القطاع الشرقي إلى تركز يستحق نمذجة تفسيرية مضبوطة المتغيرات.",
+        "ينبغي قراءة النمط المرئي في حدود وحدة التجميع الإداري المرسومة."
+      ],
+      "avoid_when": "ادعاء أن الطرق سببت العمران من مجرد خريطة تراكب",
+      "condition": "منع القفز من التوزيع أو القرب المكاني إلى السببية."
+    },
+    {
+      "id": "P39",
+      "section": "discussion",
+      "rhetorical_function": "note-maup-limitation",
+      "claim_form": "scale-limitation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "variants": [
+        "قد يتأثر تقدير الارتباط والمعاملات بتحديد حدود الوحدات المساحية المستعملة في التجميع.",
+        "تستلزم مقارنة هذه الأرقام مع أقاليم أخرى اختبار حساسية تغير المقياس والحدود.",
+        "يعكس التحليل بنية التجمع على مستوى [المستوى الإداري] وقد تختلف صورته على مستوى الشبكة.",
+        "أُدرج قيد الوحدات القابلة للتعديل عند تفسير بؤر التركز الحدودية."
+      ],
+      "avoid_when": "إغفال أثر حجم الأحياء أو المحافظات غير المتكافئة",
+      "condition": "تحديد أثر تعديل الوحدات المساحية MAUP إذا تغيرت المخرجات بتبدل المقياس."
+    },
+    {
+      "id": "P40",
+      "section": "discussion",
+      "rhetorical_function": "guard-ecological-fallacy",
+      "claim_form": "scale-limitation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-06",
+      "variants": [
+        "تخص العلاقة المرصودة الوحدات المكانية المجمعة، ولا يلزم انطباقها على مستوى الأفراد أو الأسر.",
+        "ينحصر الاستنتاج في التباين بين الأقاليم دون الجزم بدوافع السلوك الفردي داخل كل إقليم.",
+        "يستلزم التحقق من المستوى الفردي بيانات عينية مصنفة على مستوى الوحدة السكنية أو الشخص.",
+        "صيغت التفسيرات على مستوى الحي تفاديًا للوقوع في المغالطة البيئية."
+      ],
+      "avoid_when": "التحدث عن سلوك المواطن الفرد من متوسط الإحصاء الإداري",
+      "condition": "منع نقل العلاقات المسجلة على مستوى الجماعات والأقاليم إلى الأفراد."
+    },
+    {
+      "id": "P41",
+      "section": "discussion",
+      "rhetorical_function": "handle-contradictory-results",
+      "claim_form": "conflict-handling",
+      "evidence_states": [
+        "reviewed",
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "تدعم نتائج [المتغير أ] التفسير الأول، بينما تحد مخرجات [الاختبار ب] من تعميمه.",
+        "لا تحسم الأدلة المجمعة الترجيح النهائي لوجود تباين غير مفسر في قطاع [النطاق].",
+        "تُبرز هذه النتيجة المخالفة للتوقع محدودية النموذج في الظروف [المحددة].",
+        "يفسح تعارض القرائن المجال لاختبار فرضيات فرعية أدق في الأعمال اللاحقة."
+      ],
+      "avoid_when": "حذف الحالات غير المتوافقة مع الفرضية من المناقشة",
+      "condition": "عرض الأدلة المؤيدة والمخالفة بأمانة دون إخفاء الاستثناءات."
+    },
+    {
+      "id": "P42",
+      "section": "discussion",
+      "rhetorical_function": "state-instrument-limitation",
+      "claim_form": "limitation-disclosure",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "تتعلق دقة القياس بخصائص المستشعر وحدود التمييز المكاني والزمني للمنتج المستعمل.",
+        "قد يتعذر تمييز الوحدات العمرانية المتداخلة بهذه الاستبانة دون دمج بيانات أعلى تفصيلًا.",
+        "حدّ الغطاء السحابي المتكرر في فصل [الفصل] من عدد المشاهد الصالحة للمقارنة.",
+        "تُقرأ مخرجات التحليل ضمن هامش الدقة التقنية المعلن لبيانات المصدر."
+      ],
+      "avoid_when": "إخفاء قيود المستشعر أو تغطية الغيوم أو فجوات المحطة",
+      "condition": "القيود التقنية لا تبرر التزوير وتنبع من مواصفات الأداة الفعلية."
+    },
+    {
+      "id": "P43",
+      "section": "discussion",
+      "rhetorical_function": "bound-generalization",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "تخص هذه النتائج النطاق المكاني والفترة الزمنية قيد الدراسة، ويحتاج تعميمها إلى اختبار مستقل.",
+        "قد تختلف استجابة المؤشر في بيئات مناخية أو تنظيمية مغايرة لما تمت دراسته.",
+        "يقتصر الحكم المستخلص على العينة المعتمدة ولا يُسحب تلقائيًا على غيرها من الفئات.",
+        "يتطلب نقل النموذج إلى حوض آخر إعادة معايرة للمتغيرات المحلية."
+      ],
+      "avoid_when": "كتابة وتنطبق هذه النتيجة على جميع المناطق العربية",
+      "condition": "منع تعميم نتائج إقليم أو فترة على الدولة أو العالم كله."
+    },
+    {
+      "id": "P44",
+      "section": "discussion",
+      "rhetorical_function": "compare-with-theory",
+      "claim_form": "theoretical-evaluation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "تتسق النتيجة المسجلة مع التوقع النظري القائل بـ[التوقع]، وإن لم يكفِ ذلك لإثبات النظرية وحدها.",
+        "تنسجم اتجاهات البيانات مع إطار [المرجع] باستثناء الفئة [س] التي أبدت انحرافًا جزئيًا.",
+        "يفسر النموذج النظري جانبًا من التباين بينما تظل بقيته رهينة عوامل محلية إضافية.",
+        "تسهم هذه الحالة في تنقيح شروط انطباق الفرضية النظرية في البيئات الشبيهة."
+      ],
+      "avoid_when": "إعلان ثبوت صحة النظرية العالمية من دراسة حالة",
+      "condition": "الاتساق مع النظرية لا يعني إثباتها القاطع بل عدم دحضها في العينة."
+    },
+    {
+      "id": "P45",
+      "section": "conclusion",
+      "rhetorical_function": "link-objective-to-result",
+      "claim_form": "conclusion-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-conc",
+      "variants": [
+        "تجيب النتائج عن السؤال الأول من خلال رصد تباين [المؤشر] عبر وحدات الإقليم.",
+        "تحقق الهدف الخاص بـ[تحديد النمط] في حدود البيانات المعتمدة ومع الإقرار بقيود التحليل.",
+        "تجمع الخاتمة بين الحصيلة القياسية للإجابة عن الأسئلة وحدود التفسير العلمي.",
+        "لا تُقحم في الخاتمة أرقام أو مراجع لم يسبق عرضها وفحصها في النتائج والمناقشة."
+      ],
+      "avoid_when": "تأليف نسب مئوية لإنجاز أهداف الرسالة",
+      "condition": "ربط صريح لكل هدف بالنتيجة الداعمة دون نسب مئوية وهمية للإنجاز."
+    },
+    {
+      "id": "P46",
+      "section": "conclusion",
+      "rhetorical_function": "state-scoped-recommendation",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "يُقترح أن تختبر [الجهة المعنية] تطبيق [الإجراء المحدد] أولًا في [النطاق التجريبي].",
+        "يمكن إعطاء أولوية لـ[التدخل] في المناطق التي سجلت أعلى تركز، بعد استيفاء التحقق الميداني.",
+        "تتوقف جدوى هذا المقترح على توافر الموارد التشغيلية ومراعاة التباين المحلي الموصوف.",
+        "تُبنى التوصيات على النتائج المرصودة وحدها مع ترك قرار التنفيذ لصناع السياسات المختصين."
+      ],
+      "avoid_when": "التوصية بسياسة شاملة تقضي على المشكلة تمامًا",
+      "condition": "ذكر الإجراء والمستفيد والقيد وقابلية التنفيذ بلا وعود جازمة."
+    },
+    {
+      "id": "P47",
+      "section": "conclusion",
+      "rhetorical_function": "propose-future-research",
+      "claim_form": "future-work",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-conc",
+      "variants": [
+        "تستدعي النتيجة اختبارًا طويل المدى يشمل سلاسل زمنية أحدث وقياسًا مباشرًا لـ[المتغير].",
+        "يمكن تقليل عدم اليقين الحالي بجمع بيانات ميدانية مستقلة تغطي الأطراف غير الممثلة.",
+        "يوصى في بحوث قادمة بتطبيق تصميم سببي شبه تجريبي لفصل أثر [العامل].",
+        "تمهد المصفوفة المتاحة هنا لبناء نماذج مقارنة بين أكثر من إقليم وفق تعريف موحد."
+      ],
+      "avoid_when": "سرد أمنيات بحثية عامة لا صلة لها بقيود العمل",
+      "condition": "يرتبط البحث المستقبلي بنقص معرفي محدد ثبت في الدراسة."
+    },
+    {
+      "id": "P48",
+      "section": "results",
+      "rhetorical_function": "introduce-figure-map",
+      "claim_form": "visual-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "يعرض الشكل [رقم] توزيع [المتغير] على مستوى [الوحدة] وفق فواصل التصنيف المبينة في المفتاح.",
+        "يبين الرسم البياني [رقم] المسار الزمني للمؤشر بين [السنة] و[السنة] مقترنًا بحدود التباين.",
+        "توضح الخريطة المرفقة مناطق الارتفاع النسبي للمؤشر مع تثبيت المصدر ونظام الإحداثيات في ذيل اللوحة.",
+        "تُقرأ قراءات الخريطة بالاقتران مع الجدول [رقم] الذي يثبت القيم الرقمية الدقيقة."
+      ],
+      "avoid_when": "إحالة إلى خريطة مفقودة أو وصف لون غير مطابق للقيمة",
+      "condition": "يتطلب إحالة فعلية لمعرف الشكل الحقيقي وتطابق الأوصاف مع قيمه."
+    },
+    {
+      "id": "P49",
+      "section": "results",
+      "rhetorical_function": "interpret-table-accurately",
+      "claim_form": "table-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "variants": [
+        "توضح المقارنة بين العمودين في الجدول [رقم] تفاوت المتوسطات مع إبقاء الوحدات كما أُنتجت.",
+        "تشير القيم المبوّبة إلى تركز الحصة الكبرى ضمن الفئة الأولى بنسبة [القيمة]% من الإجمالي.",
+        "يُلخص الجدول مقاييس النزعة المركزية والتشتت لكل وحدة تمهيدًا لاختبار الفروق.",
+        "نُقلت الأرقام إلى النص بنفس دقة التقريب المعروضة في الجدول تفاديًا للتضارب الحسابي."
+      ],
+      "avoid_when": "ذكر نسبة أو إجمالي في المتن يناقض مجموع العمود بالجدول",
+      "condition": "اتساق مجاميع الجدول ووحداته وتطابق النص معه تمامًا."
+    },
+    {
+      "id": "P50",
+      "section": "review",
+      "rhetorical_function": "respond-to-critic-neutrally",
+      "claim_form": "rebuttal-dialogue",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-disc",
+      "variants": [
+        "نشكر المحكم على لفت الانتباه إلى [النقطة]؛ ونقر بصحة الملاحظة ضمن حدود [الموضع].",
+        "تتعلق الملاحظة بحدود التفسير؛ وقد أُوضح القيد في [القسم] دون توسيع الادعاء.",
+        "نوافق على إعادة صياغة العبارة المقترحة لرفع دقة الإحالة إلى عينة الدراسة الفعلية.",
+        "تُربط الاستجابة برقم الملاحظة وموضع التعديل المنفذ وبصمة النسخة المحدّثة."
+      ],
+      "avoid_when": "الاعتذار العام مع تجاهل تعديل الموضع المذكور",
+      "condition": "يُمنع ادعاء إغلاق الملاحظة قبل تحقق التعديل والفرق الحقيقي."
+    },
+    {
+      "id": "P51",
+      "section": "review",
+      "rhetorical_function": "acknowledge-limitation-honestly",
+      "claim_form": "transparency",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "لم يتسن اختبار [الفرضية] باستخدام البيانات المتاحة حاليًا، ومن ثم قُيّد الاستنتاج بالمتغيرات المرصودة.",
+        "نقر بأن فترة السجل لا تسمح ببناء استنتاج مناخي متكامل، وقد أُثبت ذلك في حدود البحث.",
+        "تعذر استكمال التغطية الميدانية للقطاع [ص] لأسباب إجرائية، فأُخرج من حساب المقارنة.",
+        "يحول هذا التصريح دون تحميل المخرجات ما لا تحتمله بياناتها الأصلية."
+      ],
+      "avoid_when": "تغطية النقص بعبارة فضفاضة بلا تقييد للاستنتاج",
+      "condition": "الصدق مع حدود البيانات وعدم تزييف قدرات لتجاوز الاعتراض."
+    },
+    {
+      "id": "P52",
+      "section": "review",
+      "rhetorical_function": "confirm-verified-edit",
+      "claim_form": "revision-closure",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "variants": [
+        "أُعيدت صياغة العبارة في [الموضع] لتقييد الاستنتاج بالعينة الفعلية وفق التعديل المثبت.",
+        "أُضيف توضيح منهجي في القسم [رقم] بشأن اختيار نظام الإحداثيات وحدود الدقة.",
+        "صُححت القيمة الإحصائية في المتن لتتطابق مع مخرجات الجدول المحدّثة.",
+        "خضعت النسخة المنقحة لمراجعة ثانية أكدت اتساق الإحالات بعد تنفيذ التعديل."
+      ],
+      "avoid_when": "كتابة تم التعديل بينما الفقرة بقيت كما هي",
+      "condition": "لا تُقال عبارة عُدّل النص إلا بعد وجود فرق diff فعلي على النسخة."
+    },
+    {
+      "id": "P53",
+      "section": "examiner",
+      "rhetorical_function": "present-legitimate-objection",
+      "claim_form": "examiner-critique",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "XEX01",
+      "variants": [
+        "يمكن الاعتراض منهجيًا بأن التعميم المذكور يتجاوز حدود العينة المختارة ما لم يتوافر ضبط بديل.",
+        "يظل التساؤل قائمًا حول مدى استقرار معاملات النموذج عند تغيير وحدة التجميع المكانية.",
+        "يحتاج الربط بين النتيجة والتوصية هنا إلى حلقة دليلية إضافية تشرح قابلية التطبيق.",
+        "هذه ملاحظة فاحصة تهدف إلى تقوية حجج الدفاع دون أن تمثل تقييمًا رسميًا للدرجة."
+      ],
+      "avoid_when": "تحريف كلام الباحث لنقده أو تقمص قرار اللجنة الرسمي",
+      "condition": "نقد موضوعي لا يقوم على رجل قش ولا يصدر حكم نجاح رسميًا."
+    },
+    {
+      "id": "P54",
+      "section": "examiner",
+      "rhetorical_function": "defend-choice-conditionally",
+      "claim_form": "defense-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "variants": [
+        "يستند هذا الاختيار إلى المبرر المثبت في القسم [رقم] المتعلق بطبيعة توزيع البيانات.",
+        "مع التسليم بقيد التغطية، ظل استخدام هذا المعيار أنسب الخيارات الموثقة مقارنة بالبدائل المتاحة.",
+        "لا يدحض هذا الدفاع الحاجة إلى اختبار إضافي، غير أنه يوضح حدود صلاحيته ضمن السؤال المطروح.",
+        "إذا طُرح هذا الاعتراض في المناقشة، يُنصح بالإشارة أولًا إلى مواضع القيد المصرح بها في الفصل الثالث."
+      ],
+      "avoid_when": "تلقين الباحث تبريرًا لعمل لم ينفذه في رسالته",
+      "condition": "لا دفاع ملفق، والاستناد يكون فقط إلى ما في الرسالة والملفات."
+    },
+    {
+      "id": "P55",
+      "section": "methodology",
+      "rhetorical_function": "compare-method-alternatives",
+      "claim_form": "method-comparison",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "variants": [
+        "تتيح الطريقة الأولى [الميزة] بينما تتطلب الثانية [الشرط الإضافي من البيانات].",
+        "يُرجَّح اختيار [الطريقة] هنا استنادًا إلى كثافة العينات وتوفر الافتراضات القياسية.",
+        "تتفوق الطريقة البديلة عند غياب التجانس المكاني، إلا أن بياناتها المطلوبة غير متوافرة محليًا.",
+        "عُرضت نتائج المقارنة المحدودة لتبيان أثر اختيار المنهج على تصنيف الوحدات الحدية."
+      ],
+      "avoid_when": "وصف خوارزمية واحدة بأنها الأفضل عالميًا لكل البيئات",
+      "condition": "المقارنة الموضوعية تذكر شروط الملاءمة لكل بديل لا أفضلية مطلقة."
+    },
+    {
+      "id": "P56",
+      "section": "cohesion",
+      "rhetorical_function": "insert-internal-crossref",
+      "claim_form": "cross-reference",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "يتصل هذا الإجراء الموصوف بما عُرض من ضوابط جودة في القسم [رقم القسم الفعلي].",
+        "تُناقش الآثار التفسيرية لهذا الفارق عند ربطه بنتائج الجدول [رقم] في فصل المناقشة.",
+        "توضح الخريطة [معرّف الخريطة] الأبعاد المكانية للظاهرة التي لخصتها البيانات المرجعية سابقًا.",
+        "رجعت جميع الإحالات الداخلية في الوثيقة إلى مواضعها المستقرة بعد التنسيق النهائي."
+      ],
+      "avoid_when": "الإحالة إلى قسم غير موجود أو تغير رقمه بعد الحذف",
+      "condition": "يجب التحقق من تطابق رقم القسم والجدول والشكل وعنوانه الفعلي."
+    },
+    {
+      "id": "P57",
+      "section": "methodology",
+      "rhetorical_function": "introduce-appendix",
+      "claim_form": "reproducibility-link",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "variants": [
+        "يوفر الملحق [الرمز] تفاصيل المعاملات الكاملة اللازمة لإعادة تنفيذ التحليل.",
+        "أُدرجت في ملحق الطرق أوامر المعالجة والتثبيت البرمجي كما وردت في سجل التنفيذ الفعلي.",
+        "يقتصر متن الدراسة على عرض المنطق العلمي للخطوات مع ترك السكربتات التفصيلية للملحق المنظم.",
+        "يُمكن للقارئ تتبع نسب كل نتيجة رقمية من خلال المراجع المثبتة في قائمة الملاحق."
+      ],
+      "avoid_when": "وعد بملحق أكواد أو بيانات لم يُنشأ",
+      "condition": "يُشترط وجود الملحق والبيانات الفعلية قبل الإحالة إليهما."
+    },
+    {
+      "id": "P58",
+      "section": "cohesion",
+      "rhetorical_function": "resolve-guide-conflict",
+      "claim_form": "institutional-compliance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR02",
+      "variants": [
+        "تتطلب لائحة الجهة اعتماد صيغة الغائب؛ لذا حُوّل الإسناد الأسلوبي مع حفظ دقة المعنى والأرقام.",
+        "يُحافظ على الصياغة الفصيحة المتفق عليها مع تطبيق القيد الشكلي الخاص بنظام التوثيق المعتمد.",
+        "يختلف دليل النشر في موضع علامات الترقيم؛ وقد اعتُمِد التنسيق الموثق لدى المجلة هنا.",
+        "عولج التعارض بين النمط المؤسسي والتفضيل الشخصي بإبقاء القاعدة العلمية وتطويع الشكل."
+      ],
+      "avoid_when": "الاحتجاج بدليل الجامعة لتبرير أخطاء علمية أو نحوية صريحة",
+      "condition": "الحفاظ على السلامة العلمية والنحوية عند الالتزام بضوابط دليل الجهة."
+    },
+    {
+      "id": "P59",
+      "section": "advisor",
+      "rhetorical_function": "compare-phrasings",
+      "claim_form": "stylistic-comparison",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "العبارتان سليمتان نحويًا؛ الأولى أدق إذا أُريد إبراز الفاعل، والثانية أوجز في العرض الوصفي.",
+        "يظل استخدام «تمّ + المصدر» جائزًا لغويًا، وإن كان البناء للمجهول هنا أخف إيقاعًا.",
+        "يتوقف الاختيار بين البديلين على ما إذا كانت الجملة تقرر نتيجة ثابتة أم تفسيرًا محتملًا.",
+        "تُعرض الصيغتان للمؤلف مع بيان فرق النبرة وحجم الإيجاز دون فرض بديل واحد."
+      ],
+      "avoid_when": "تخطئة تركيب صحيح مثل تمّ بناءً على تفضيل شخصي",
+      "condition": "لا تصنيف للتفضيلات البلاغية المتكافئة كأخطاء نحوية."
+    },
+    {
+      "id": "P60",
+      "section": "examiner",
+      "rhetorical_function": "formulate-conditional-viva-answer",
+      "claim_form": "viva-coaching",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "XEX01",
+      "variants": [
+        "يمكن الدفاع عن هذا الخيار من خلال ما أُثبت في المنهجية بشأن قيود الدقة المتاحة.",
+        "إذا نُوقش غياب المتغير [س]، تكون الإجابة السليمة هي الإقرار بالحد وبيان أثره المتوقع في النتائج.",
+        "يلزم قبل اعتماد هذه الإجابة مراجعة جدول المخرجات الفعلي للتأكد من تطابق الأرقام المعلنة.",
+        "تُبنى الإجابة المقترحة من وقائع الرسالة المثبتة مع فصل التبرير الموثق عن التوصية المستقبلية."
+      ],
+      "avoid_when": "تحضير إجابة تتظاهر بإجراء تحليل لم يُجرَ",
+      "condition": "لا يجوز تلفيق دفاع عن جانب غير موجود في الدراسة."
+    },
+    {
+      "id": "P61",
+      "section": "results",
+      "rhetorical_function": "report-null-finding",
+      "claim_form": "null-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "variants": [
+        "لم يرصد التحليل فرقًا يجاوز العتبة المحددة بين المجموعتين وفق المعطيات الحالية.",
+        "لا تتيح القدرة الإحصائية المتاحة نفي وجود فروق دقيقة دون الحجم [الحد الأدنى القابل للكشف].",
+        "تُسجل النتيجة غير الدالة بنفس الوضوح المنهجي حفاظًا على أمانة الإبلاغ وتقليل التحيز للنشر.",
+        "ينبغي عرض تقدير الفارق وفاصل ثقته رغم ارتفاع قيمة p عن العتبة التقليدية."
+      ],
+      "avoid_when": "اختصار النتيجة غير الدالة بأن المتغيرين متطابقان تمامًا",
+      "condition": "النتيجة السلبية تفيد عدم الكشف فوق قدرة التصميم لا إثبات التطابق التام."
+    },
+    {
+      "id": "P62",
+      "section": "results",
+      "rhetorical_function": "distinguish-proxy-from-construct",
+      "claim_form": "construct-validity",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-27",
+      "variants": [
+        "يخص المؤشر [القيمة الفضائية للعمود] لا التركيز الأرضي المباشر؛ لذا تُقرأ القيمة بوصفها مؤشرًا بديلًا.",
+        "يقيس مؤشر [NDVI] كثافة الخضرة الطيفية لا الكتلة الحيوية الحقيقية إلا بعد معايرة ميدانية.",
+        "يمثل هذا القياس تقريبًا مكانيًا للمفهوم العام ويجب الإشارة إلى ذلك عند ترجمة النتائج لمتخذي القرار.",
+        "حُفظ اسم المؤشر الدقيق في جميع عناوين الخرائط والجداول منعًا للالتباس المفاهيمي."
+      ],
+      "avoid_when": "تسمية مؤشر فضائي بتركيز هواء تنفسي مباشر",
+      "condition": "فصل المؤشر البديل (مثل عمود NO2 الفضائي) عن المفهوم الأوسع (التركيز السطحي)."
+    },
+    {
+      "id": "P63",
+      "section": "results",
+      "rhetorical_function": "describe-spatiotemporal-shift",
+      "claim_form": "spatiotemporal-analysis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "variants": [
+        "تغيّر النمط المكاني للمؤشر بين الفترتين، مع تركز الزيادة الصافية في وحدات [الجهة].",
+        "أُجريت المقارنة على فئات تصنيف موحدة وحدود ثابتة لضمان عزل التغير الحقيقي عن أثر تغير الفواصل.",
+        "تكشف مصفوفة الانتقال أن معظم التحول قد حدث بين فئة [أ] وفئة [ب].",
+        "ينخفض اتساق التغير في الأطراف حيث تتأثر الإحصاءات بتبدل حساسية الرصد بين الفترتين."
+      ],
+      "avoid_when": "مقارنة خريطتين بفئات غير متطابقة ووصفها كتغير فعلي",
+      "condition": "تتطلب المقارنة الزمانية المكانية خرائط متكافئة الوحدة والمقياس والفواصل."
+    },
+    {
+      "id": "P64",
+      "section": "methodology",
+      "rhetorical_function": "report-reproducibility",
+      "claim_form": "reproducibility-statement",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "variants": [
+        "أُعيد تشغيل سلسلة المعالجة من بيئة نظيفة، وتطابقت المخرجات الرقمية والهندسية ضمن الهامش الموثق.",
+        "ثُبتت البذور العشوائية وإصدارات المكتبات المستخدمة في ملف البيئة المرفق بحزمة التسليم.",
+        "أُرفق دليل الخطوات التنفيذية المستمد من السجلات الفعلية لتمكين فحص كل مرحلة.",
+        "تُوضّح المواضع التي تعتمد على مخرجات وسيطة أو خدمات خارجية غير حتمية بصراحة تامة."
+      ],
+      "avoid_when": "ادعاء القابلية للإعادة دون اختبار إعادة التشغيل",
+      "condition": "يُشترط تشغيل فعلي نظيف وهامش تطابق موثق."
+    },
+    {
+      "id": "P65",
+      "section": "methodology",
+      "rhetorical_function": "credit-data-and-software",
+      "claim_form": "attribution",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "variants": [
+        "استُخدمت برمجية [الاسم والإصدار الفعلي] في المعالجة، وتتاح السكربتات في مجلد الأكواد.",
+        "تعود ملكية البيانات الأساسية إلى [الجهة المنتجة] وفق شروط الترخيص [نوع الترخيص].",
+        "أُثبت إسناد الخرائط الأساس وطبقات الحدود في هامش كل خريطة وسجل المصادر المرفق.",
+        "تُفصل في التقارير مسؤولية معالجة الباحث عن حدود دقة المصدر الأصلي للبيانات."
+      ],
+      "avoid_when": "نسبة البيانات والمنصات للباحث دون إسناد جهاتها",
+      "condition": "ذكر اسم الإصدار والترخيص الفعلي للبرمجية ومزود البيانات."
+    },
+    {
+      "id": "T01",
+      "section": "cohesion",
+      "rhetorical_function": "transition-addition",
+      "claim_form": "rhetorical-addition",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "فضلًا عن النمط المسجّل في الإقليم الشمالي، كشف التحليل عن تباين موازٍ في القطاع الساحلي.",
+        "ويُضاف إلى ما سبق ما أظهرته اختبارات الحساسية من تأثر النتائج بتبدل المقياس.",
+        "ويشمل التقييم كذلك مقارنة الفترتين الزمنيتين باستخدام معيار التصنيف الموحد."
+      ],
+      "avoid_when": "تكرار المعنى ذاته بربط إضافي مثل بالإضافة إلى ذلك",
+      "condition": "تضاف المعلومة حين تقدم بعدًا جديدًا لا مجرد إعادة صياغة."
+    },
+    {
+      "id": "T02",
+      "section": "cohesion",
+      "rhetorical_function": "transition-elaboration",
+      "claim_form": "rhetorical-elaboration",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "ويتضح ذلك التفاوت على مستوى الوحدات الحضرية الفرعية مقارنة بالمتوسط العام للمركز.",
+        "ويمكن تمييز مسارين متباينين داخل هذه الفئة تبعًا لكثافة شبكة النقل.",
+        "وعلى وجه الخصوص، سجلت المناطق الطرفية أعلى معدل تغير نسبي خلال المدة نفسها."
+      ],
+      "avoid_when": "حشو وتكرار الجملة السابقة بألفاظ مطولة",
+      "condition": "تفصيل موثق يضيف تفسيرًا مقياسيًا أو موقعيًا."
+    },
+    {
+      "id": "T03",
+      "section": "cohesion",
+      "rhetorical_function": "transition-example",
+      "claim_form": "rhetorical-example",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "ويتجلى ذلك النمط بوضوح في حالة محطة [الاسم] التي سجلت أعلى انحراف خلال [السنة].",
+        "ومن أمثلة هذا التباين ما يظهر في الشكل [رقم] بين وحدتي [أ] و[ب].",
+        "ويظهر مثال دال على أثر التدرج في بيانات الفترة اللاحقة لـ[التاريخ]."
+      ],
+      "avoid_when": "ضرب أمثلة مختلقة غير موثقة",
+      "condition": "يجب أن يكون المثال حقيقيًا وموجودًا في بيانات البحث أو أدبياته."
+    },
+    {
+      "id": "T04",
+      "section": "cohesion",
+      "rhetorical_function": "transition-causality-reason",
+      "claim_form": "methodological-rationale",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "نظرًا إلى تباين مساحات الوحدات الإدارية، اعتُمدت الكثافة لكل كيلومتر مربع أساسًا للتمثيل.",
+        "يعود اختيار هذا الفاصل الزمني إلى توافر تغطية متصلة وخالية من السحب.",
+        "يستند هذا القرار التصنيفي إلى توزيع التكرارات المنحرف المبين في الرسم البياني."
+      ],
+      "avoid_when": "التعليل السببي بلا سند",
+      "condition": "الربط التعليلي يستند إلى سبب بحثي أو قياسي موثق."
+    },
+    {
+      "id": "T05",
+      "section": "cohesion",
+      "rhetorical_function": "transition-section-shift",
+      "claim_form": "structural-transition",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "وبعد عرض خصائص التوزيع الوصفي، ينتقل التحليل إلى فحص الارتباط المكاني بين المتغيرات.",
+        "يتيح هذا الوصف المرجعي الانتقال إلى تقييم مدى توافق التقديرات مع خط الأساس.",
+        "يتناول القسم التالي إجراءات ضبط الجودة وأثرها على ثبات النماذج النهائية."
+      ],
+      "avoid_when": "عبارات انتقال آلية محفوظة مثل ومن الجدير بالذكر",
+      "condition": "ربط موضوعي حقيقي يمهد للقسم التالي."
+    },
+    {
+      "id": "T06",
+      "section": "cohesion",
+      "rhetorical_function": "transition-synthesis-summary",
+      "claim_form": "section-summary",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "يتبين من مقارنة الأنماط الثلاثة اشتراكها في الارتفاع المحدود مع تفاوت في مدى التشتت.",
+        "ويمكن إجمال نتائج هذا المحور في نقطتين رئيستين تسبقان مناقشة القيود.",
+        "تُظهر المحاور السابقة أن التباين المكاني يظل العنصر الأبرز في البنية المرصودة."
+      ],
+      "avoid_when": "إضافة رقم أو مرجع جديد في فقرة الخلاصة الفرعية",
+      "condition": "تلخيص النتائج المثبتة دون إدخال معطيات أو ادعاءات جديدة."
+    },
+    {
+      "id": "T07",
+      "section": "conclusion",
+      "rhetorical_function": "transition-final-finding",
+      "claim_form": "conclusion-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-conc",
+      "variants": [
+        "خلصت الدراسة ضمن نطاقها المعلن إلى ارتباط [المتغير أ] بـ[ب] في حدود العينة.",
+        "تجيب النتائج مجتمعةً عن التساؤل الرئيس من خلال إثبات تفاوت الاستجابة المكانية.",
+        "أظهر التحليل في مجمله ضرورة مراعاة الفروق المقياسية عند تفسير الخرائط الفئوية."
+      ],
+      "avoid_when": "نتيجة نهائية منقطعة عن أسئلة الدراسة",
+      "condition": "ربط مباشر بالهدف والدليل الداعم."
+    },
+    {
+      "id": "T08",
+      "section": "conclusion",
+      "rhetorical_function": "transition-recommendation-bridge",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "variants": [
+        "يُقترح بناءً على التركز المرصود توجيه فحوص المتابعة نحو المناطق المصنفة ضمن الفئة العليا.",
+        "يوصى بدراسة إمكان توسيع شبكة القياس في الأطراف التي أظهرت أعلى هامش لعدم اليقين.",
+        "قد يسهم تحديث السجلات المكانية سنويًا في تحسين قابلية مقارنة المؤشرات لاحقًا."
+      ],
+      "avoid_when": "توصية مقطوعة الصلة بما ثبت في النتائج",
+      "condition": "نتيجة داعمة وقابلية تنفيذ واضحة."
+    },
+    {
+      "id": "T09",
+      "section": "conclusion",
+      "rhetorical_function": "transition-future-bridge",
+      "claim_form": "future-work",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-conc",
+      "variants": [
+        "يستحق هذا التباين غير المفسر تحققًا إضافيًا باستخدام قياسات أرضية متزامنة.",
+        "يمكن اختبار ثبات المعاملات المستخلصة في نطاق إقليمي أوسع عبر دراسات مقارنة.",
+        "يتطلب تعميم النتيجة فحص سلاسل زمنية أطول تضبط التقلبات الدورية."
+      ],
+      "avoid_when": "خاتمة عمومية لا تشير إلى نقص معين",
+      "condition": "يرتبط بنقص معرفي محدد وثابت في حدود الدراسة."
+    },
+    {
+      "id": "T10",
+      "section": "review",
+      "rhetorical_function": "transition-reviewer-reply",
+      "claim_form": "rebuttal-dialogue",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "variants": [
+        "نشكر المحكم على هذه الملاحظة الدقيقة المتعلقة بحدود الاستيفاء.",
+        "أُوضح نطاق العينة وفترتها صراحة في الموضع المحدد من فصل المنهجية.",
+        "عُدّل النص لتمييز التقدير الفضائي عن القياس الأرضي التزامًا بملاحظة التحقق."
+      ],
+      "avoid_when": "عبارات شكر مفرطة دون تحديد الموضع والتغيير",
+      "condition": "عدم ادعاء تعديل لم يُنفذ فعليًا."
+    },
+    {
+      "id": "T11",
+      "section": "advisor",
+      "rhetorical_function": "transition-linguistic-consult",
+      "claim_form": "linguistics-consultation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "variants": [
+        "الصياغة الأولى سليمة من حيث الإعراب والمطابقة وتوافق سياق العرض الموجز.",
+        "البديل الثاني أدق علميًا إذا كان المقصود التمييز بين الزيادة النسبية والنقطة المئوية.",
+        "يتوقف ترجيح أحد التعبيرين على قواعد دليل النشر المعتمد وما يسنده الدليل العلمي."
+      ],
+      "avoid_when": "حكم قطعي على تركيبين كلاهما جائز في العربية",
+      "condition": "شرح مرجعي موضوعي يفرق بين الخطأ والتفضيل."
+    }
+  ]
+}

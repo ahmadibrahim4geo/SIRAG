@@ -1,0 +1,13 @@
+{
+  "version": "v4.1-phase01",
+  "policy": "No bulk copying of copyrighted websites, phrasebanks, or books. No automatic redistribution of corpora (QALB/ZAEBUC/ALC) or proprietary styles/fonts.",
+  "tiers": {
+    "bibliographic_metadata_only": 41,
+    "bibliographic_metadata_and_original_notes_only": 155
+  },
+  "probe_summary": {
+    "web_verified_200": 115,
+    "non_200_or_timeout": 15,
+    "books_metadata_only": 41
+  }
+}

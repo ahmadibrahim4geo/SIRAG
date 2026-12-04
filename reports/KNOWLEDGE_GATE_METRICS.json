@@ -1,0 +1,125 @@
+{
+  "version": "v4.1-phase10-gate",
+  "holdout_sha256": "1117b239225adb4d29b04812363d72105858762daaaa248d80797c1a400727b2",
+  "total_holdout_items": 300,
+  "l1_error_total": 100,
+  "l1_true_positives": 23,
+  "l1_false_negatives": 77,
+  "valid_controls_total": 100,
+  "l1_false_positives": 0,
+  "l1_true_negatives": 100,
+  "protected_span_violations": 0,
+  "l1_precision": 1,
+  "l1_recall": 0.23,
+  "valid_false_alarm_rate": 0,
+  "scientific_caution_total": 100,
+  "scientific_caution_rule_hits": 0,
+  "scientific_caution_rule_rate": 0,
+  "geospatial_scenarios_total": 20,
+  "geospatial_selection_passed": 20,
+  "geospatial_selection_accuracy": 1,
+  "demoted_rules": [],
+  "gate_g1_g2_thresholds": {
+    "l1_precision_target": 0.95,
+    "valid_false_alarm_max": 0.05,
+    "protected_span_violations_max": 0,
+    "geospatial_selection_target": 0.9,
+    "l1_precision_passed": true,
+    "false_alarm_passed": true,
+    "protected_spans_passed": true,
+    "geospatial_passed": true
+  },
+  "sample_failures": [
+    {
+      "id": "HLD-0001",
+      "kind": "L1_MISSED",
+      "text": "إن المرصدان المستخدمين في دراسة دلتا النيل أظهرا تباينًا واضحًا.",
+      "reason": "اسم إن المثنى يجب نصبه بالياء"
+    },
+    {
+      "id": "HLD-0002",
+      "kind": "L1_MISSED",
+      "text": "اعتمد التحليل المكاني داخل دلتا النيل على مرصدان تم التحقق منهما ميدانيًا.",
+      "reason": "جر المثنى بالياء بعد حرف الجر على"
+    },
+    {
+      "id": "HLD-0003",
+      "kind": "L1_MISSED",
+      "text": "لم يقيسون بيانات دلتا النيل قبل توحيد النظام المرجعي.",
+      "reason": "جزم الأفعال الخمسة يحذف النون وتزاد ألف فارقة"
+    },
+    {
+      "id": "HLD-0005",
+      "kind": "L1_MISSED",
+      "text": "في تقييم دلتا النيل ظهر الخطأ التالي: كلا الشبكتين المائيتين.",
+      "reason": "خطأ نحوي في العدد أو التثنية أو الجنس أو الجزم"
+    },
+    {
+      "id": "HLD-0006",
+      "kind": "L1_MISSED",
+      "text": "إن النموذجان المستخدمين في دراسة حوض وادي قنا أظهرا تباينًا واضحًا.",
+      "reason": "اسم إن المثنى يجب نصبه بالياء"
+    },
+    {
+      "id": "HLD-0007",
+      "kind": "L1_MISSED",
+      "text": "اعتمد التحليل المكاني داخل حوض وادي قنا على نموذجان تم التحقق منهما ميدانيًا.",
+      "reason": "جر المثنى بالياء بعد حرف الجر على"
+    },
+    {
+      "id": "HLD-0008",
+      "kind": "L1_MISSED",
+      "text": "لم يرسمون بيانات حوض وادي قنا قبل توحيد النظام المرجعي.",
+      "reason": "جزم الأفعال الخمسة يحذف النون وتزاد ألف فارقة"
+    },
+    {
+      "id": "HLD-0011",
+      "kind": "L1_MISSED",
+      "text": "إن المؤشران المستخدمين في دراسة السهل الساحلي الشمالي أظهرا تباينًا واضحًا.",
+      "reason": "اسم إن المثنى يجب نصبه بالياء"
+    },
+    {
+      "id": "HLD-0012",
+      "kind": "L1_MISSED",
+      "text": "اعتمد التحليل المكاني داخل السهل الساحلي الشمالي على مؤشران تم التحقق منهما ميدانيًا.",
+      "reason": "جر المثنى بالياء بعد حرف الجر على"
+    },
+    {
+      "id": "HLD-0013",
+      "kind": "L1_MISSED",
+      "text": "لم يحسبون بيانات السهل الساحلي الشمالي قبل توحيد النظام المرجعي.",
+      "reason": "جزم الأفعال الخمسة يحذف النون وتزاد ألف فارقة"
+    },
+    {
+      "id": "HLD-0016",
+      "kind": "L1_MISSED",
+      "text": "إن القطاعان المستخدمين في دراسة الظهير الصحراوي الشرقي أظهرا تباينًا واضحًا.",
+      "reason": "اسم إن المثنى يجب نصبه بالياء"
+    },
+    {
+      "id": "HLD-0017",
+      "kind": "L1_MISSED",
+      "text": "اعتمد التحليل المكاني داخل الظهير الصحراوي الشرقي على قطاعان تم التحقق منهما ميدانيًا.",
+      "reason": "جر المثنى بالياء بعد حرف الجر على"
+    },
+    {
+      "id": "HLD-0021",
+      "kind": "L1_MISSED",
+      "text": "إن المقياسان المستخدمين في دراسة الإقليم الجبلي الجنوبي أظهرا تباينًا واضحًا.",
+      "reason": "اسم إن المثنى يجب نصبه بالياء"
+    },
+    {
+      "id": "HLD-0022",
+      "kind": "L1_MISSED",
+      "text": "اعتمد التحليل المكاني داخل الإقليم الجبلي الجنوبي على مقياسان تم التحقق منهما ميدانيًا.",
+      "reason": "جر المثنى بالياء بعد حرف الجر على"
+    },
+    {
+      "id": "HLD-0024",
+      "kind": "L1_MISSED",
+      "text": "تم تطبيق إستبانة لمتغيرات الدراسة في نطاق الإقليم الجبلي الجنوبي بعد ضبط الدقة.",
+      "reason": "خطأ إملائي قياسي (إستبانة -> استبانة)"
+    }
+  ],
+  "honest_disclosure": "Deterministic rule layer measures rule coverage only; L3 contextual scientific cautions without exact regex cues require multi-layer semantic audit in Phase 13-14."
+}

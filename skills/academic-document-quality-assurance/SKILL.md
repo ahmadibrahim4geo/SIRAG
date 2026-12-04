@@ -1,6 +1,6 @@
 ---
 name: academic-document-quality-assurance
-description: "Review academic document completeness, Arabic layout and preservation before delivery."
+description: "Review academic document completeness, Arabic layout and preservation before delivery. DO NOT use to generate new scientific content or inspect raw GIS layers."
 metadata:
   version: "0.3.0-dev"
 ---

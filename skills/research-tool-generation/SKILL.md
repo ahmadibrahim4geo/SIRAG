@@ -1,6 +1,6 @@
 ---
 name: research-tool-generation
-description: "Create parameterized scripts/tools only for supported engines; record versions, inputs, errors and known-answer fixtures."
+description: "Create parameterized scripts/tools only for supported engines; record versions, inputs, errors and known-answer fixtures. DO NOT use to build unverified scripts for engines unavailable on the host without declaring NOT_RUN status."
 metadata:
   version: "0.2.0-dev"
 ---

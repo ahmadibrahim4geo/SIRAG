@@ -1,0 +1,642 @@
+{
+  "version": "v4.1-phase07-gri",
+  "total_types": 30,
+  "visual_types": [
+    {
+      "type_id": "MAP-01",
+      "kind": "map",
+      "name_en": "Study Area Location & Inset Map",
+      "name_ar": "خريطة موقع منطقة الدراسة",
+      "required_data_type": "vector",
+      "when_to_use": "When orienting the reader to study boundaries within national/regional context.",
+      "when_not_to_use": "Never present a plain inset map as an analytical or causal result map.",
+      "required_normalization": "none (nominal boundaries)",
+      "color_rule": "Qualitative distinct fill for AOI + muted context",
+      "crs_rule": "Preserve regional shape/area (UTM/Equal-Area)",
+      "mandatory_elements": [
+        "title",
+        "legend",
+        "scale_bar",
+        "north_arrow",
+        "inset",
+        "crs_note",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "inferring density or hazard from boundary outlines"
+      ]
+    },
+    {
+      "type_id": "MAP-02",
+      "kind": "map",
+      "name_en": "Normalized Choropleth Map",
+      "name_ar": "خريطة الكوروبلث المعيارية",
+      "required_data_type": "polygon-with-rates",
+      "when_to_use": "Normalized rates, densities, percentages per area/capita across administrative zones.",
+      "when_not_to_use": "NEVER map raw absolute counts on unequally sized polygons.",
+      "required_normalization": "ratio / density / rate denominator required",
+      "color_rule": "Sequential monotonic palette (viridis/YlGnBu)",
+      "crs_rule": "Equal-area projection MANDATORY (Albers/Equal-Earth/UTM)",
+      "mandatory_elements": [
+        "title",
+        "unit_in_legend",
+        "breaks_method",
+        "nodata_class",
+        "crs_note",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "claiming statistical hotspots solely from dark color classes"
+      ]
+    },
+    {
+      "type_id": "MAP-03",
+      "kind": "map",
+      "name_en": "Proportional Symbol Map",
+      "name_ar": "خريطة الرموز النسبية",
+      "required_data_type": "point-or-centroid-counts",
+      "when_to_use": "Raw magnitude counts (population, facilities, volume) where polygon area varies wildly.",
+      "when_not_to_use": "Avoid extreme symbol overlapping without transparency/scaling notes.",
+      "required_normalization": "raw count mapped visually to area (Flannery/square-root scaling)",
+      "color_rule": "Single hue or hue-per-category with clear border",
+      "crs_rule": "Equal-area recommended",
+      "mandatory_elements": [
+        "title",
+        "proportional_scale_legend",
+        "unit",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "linear diameter scaling instead of symbol area scaling"
+      ]
+    },
+    {
+      "type_id": "MAP-04",
+      "kind": "map",
+      "name_en": "Dasymetric Density Map",
+      "name_ar": "خريطة الكثافة الداسيمترية",
+      "required_data_type": "polygons-plus-ancillary-mask",
+      "when_to_use": "Refining population/attribute distribution using inhabited/urban land-cover masks.",
+      "when_not_to_use": "Never invent ancillary weights without documented reference rule.",
+      "required_normalization": "redistributed rate constrained to inhabited mask",
+      "color_rule": "Sequential monotonic",
+      "crs_rule": "Equal-area MANDATORY",
+      "mandatory_elements": [
+        "title",
+        "ancillary_mask_source",
+        "legend",
+        "crs_note"
+      ],
+      "prohibited_misinterpretations": [
+        "claiming census enumeration at pixel accuracy"
+      ]
+    },
+    {
+      "type_id": "MAP-05",
+      "kind": "map",
+      "name_en": "Diverging Anomaly Choropleth",
+      "name_ar": "خريطة الانحراف المتباينة",
+      "required_data_type": "rates-around-meaningful-zero",
+      "when_to_use": "Positive vs negative change, anomaly from mean/baseline, gains vs losses.",
+      "when_not_to_use": "Never use diverging palette when values lack a meaningful midpoint zero/baseline.",
+      "required_normalization": "difference or z-score centered on zero",
+      "color_rule": "Colorblind-safe diverging (RdBu / BrBG / PiYG) with neutral midpoint",
+      "crs_rule": "Equal-area MANDATORY",
+      "mandatory_elements": [
+        "title",
+        "zero_midpoint_legend",
+        "baseline_period",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "asymmetric color breaks hiding bias around midpoint"
+      ]
+    },
+    {
+      "type_id": "MAP-06",
+      "kind": "map",
+      "name_en": "Getis-Ord Gi* / LISA Cluster Map",
+      "name_ar": "خريطة البؤر الساخنة والعناقيد المكانية",
+      "required_data_type": "spatial-stat-significance",
+      "when_to_use": "Statistically tested spatial clusters with explicit weights and p/z significance.",
+      "when_not_to_use": "NEVER generate this map type unless Gi* or Local Moran was actually computed.",
+      "required_normalization": "z-score / FDR-adjusted p-value categories",
+      "color_rule": "Diverging categorical (Hot 99%/95%/90% Red, Not Sig Gray, Cold Blue)",
+      "crs_rule": "Metric projected CRS",
+      "mandatory_elements": [
+        "title",
+        "spatial_weights_spec",
+        "confidence_levels",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "labeling unadjusted raw values as hotspots"
+      ]
+    },
+    {
+      "type_id": "MAP-07",
+      "kind": "map",
+      "name_en": "Kernel Density Estimation (KDE) Surface",
+      "name_ar": "خريطة الكثافة النواتية",
+      "required_data_type": "event-points",
+      "when_to_use": "Visualizing continuous spatial intensity of point events with documented bandwidth.",
+      "when_not_to_use": "Never interpret KDE smooth surface as a hypothesis test or across boundaries without edge notes.",
+      "required_normalization": "events per area unit (documented bandwidth & edge method)",
+      "color_rule": "Sequential perceptual monotonic",
+      "crs_rule": "Metric CRS MANDATORY (never degrees)",
+      "mandatory_elements": [
+        "title",
+        "bandwidth_meters",
+        "density_unit",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "publishing private household coordinates instead of aggregated surface"
+      ]
+    },
+    {
+      "type_id": "MAP-08",
+      "kind": "map",
+      "name_en": "Bivariate Thematic Map",
+      "name_ar": "خريطة ثنائية المتغيرات",
+      "required_data_type": "two-normalized-variables",
+      "when_to_use": "Simultaneous spatial co-variation of 2 normalized indicators (3x3 grid maximum).",
+      "when_not_to_use": "Avoid >3x3 bins or unnormalized raw counts.",
+      "required_normalization": "3x3 quantile or defined bins for two normalized indicators",
+      "color_rule": "3x3 Bivariate tested color matrix",
+      "crs_rule": "Equal-area",
+      "mandatory_elements": [
+        "title",
+        "3x3_matrix_legend",
+        "variable_units",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "claiming causal proof from two co-varying layers"
+      ]
+    },
+    {
+      "type_id": "MAP-09",
+      "kind": "map",
+      "name_en": "Categorical Land-Use / Land-Cover Map",
+      "name_ar": "خريطة غطاء واستخدام الأرض الفئوية",
+      "required_data_type": "categorical-raster-or-polygon",
+      "when_to_use": "Discrete nominal classes (urban, cropland, water, barren, wetland).",
+      "when_not_to_use": "NEVER assign a continuous rainbow gradient or ordinal progression to nominal classes.",
+      "required_normalization": "discrete class codes verified from domain/metadata",
+      "color_rule": "Nominal domain-matched palette (water blue, vegetation green, urban red/gray)",
+      "crs_rule": "Equal-area for area summaries",
+      "mandatory_elements": [
+        "title",
+        "class_legend",
+        "accuracy_note_or_metadata",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "interpolating between discrete integer class IDs"
+      ]
+    },
+    {
+      "type_id": "MAP-10",
+      "kind": "map",
+      "name_en": "DEM Elevation & Shaded Relief Map",
+      "name_ar": "خريطة الارتفاع والتظليل التضاريسي",
+      "required_data_type": "continuous-elevation-raster",
+      "when_to_use": "Topography with verified Z-units and vertical datum.",
+      "when_not_to_use": "Avoid misleading jet rainbow color ramps or unstated datum.",
+      "required_normalization": "meters above verified vertical datum",
+      "color_rule": "Cividis / elevation hypsometric + subtle hillshade",
+      "crs_rule": "Metric CRS",
+      "mandatory_elements": [
+        "title",
+        "elevation_ramp_units",
+        "vertical_datum",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "calculating terrain derivatives from geographic Lat/Lon degrees without Z-factor"
+      ]
+    },
+    {
+      "type_id": "MAP-11",
+      "kind": "map",
+      "name_en": "Slope / Aspect / Topographic Derivative Map",
+      "name_ar": "خريطة الانحدار أو الاتجاه",
+      "required_data_type": "dem-derivative-raster",
+      "when_to_use": "Terrain steepness (degrees or percent) or compass azimuth after CRS projection.",
+      "when_not_to_use": "Never blend percent slope and degree slope labels interchangeably.",
+      "required_normalization": "degrees (0-90) or percent rise",
+      "color_rule": "Sequential YlOrRd for slope / cyclic twilight for aspect",
+      "crs_rule": "Metric equal-area/conformal grid",
+      "mandatory_elements": [
+        "title",
+        "unit_deg_or_pct",
+        "dem_source_resolution",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "ignoring cell resolution smoothing effects on steep cliffs"
+      ]
+    },
+    {
+      "type_id": "MAP-12",
+      "kind": "map",
+      "name_en": "Hydrological Catchment & Stream Order",
+      "name_ar": "خريطة الأحواض وشبكة التصريف",
+      "required_data_type": "hydro-dem-vector",
+      "when_to_use": "Watershed delineation, Strahler stream hierarchy, pour points after depression handling.",
+      "when_not_to_use": "Never imply flood volume/depth from geometric stream order alone.",
+      "required_normalization": "Strahler order / drainage area km²",
+      "color_rule": "Ordered blues + crisp watershed boundary",
+      "crs_rule": "Metric projected CRS",
+      "mandatory_elements": [
+        "title",
+        "dem_source",
+        "pour_point_note",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "equating flow accumulation count directly with flood discharge"
+      ]
+    },
+    {
+      "type_id": "MAP-13",
+      "kind": "map",
+      "name_en": "Interpolated Surface + Cross-Validation Map",
+      "name_ar": "خريطة الاستيفاء المكاني مع نقاط التحقق",
+      "required_data_type": "station-measurements",
+      "when_to_use": "IDW/Kriging interpolated environmental surface accompanied by station points and CV error.",
+      "when_not_to_use": "NEVER hide station distribution or extrapolate reliably outside point hull without warning.",
+      "required_normalization": "native measurement units + CV RMSE metadata",
+      "color_rule": "Sequential or diverging + station symbols + hull/uncertainty overlay",
+      "crs_rule": "Metric CRS",
+      "mandatory_elements": [
+        "title",
+        "interpolation_method",
+        "cv_rmse_mae",
+        "station_count",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "reporting extrapolated corner values as exact observations"
+      ]
+    },
+    {
+      "type_id": "MAP-14",
+      "kind": "map",
+      "name_en": "Uncertainty / Standard Error Surface",
+      "name_ar": "خريطة عدم اليقين والخطأ المعياري",
+      "required_data_type": "prediction-variance-raster",
+      "when_to_use": "Paired companion map showing kriging variance, confidence width, or missing-data coverage.",
+      "when_not_to_use": "Never omit when interpolations have uneven sparse margins.",
+      "required_normalization": "standard error in measurement units",
+      "color_rule": "Sequential BuPu / Greys",
+      "crs_rule": "Matching CRS of primary map",
+      "mandatory_elements": [
+        "title",
+        "error_metric_unit",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "treating high-error sparse zones identically to dense zones"
+      ]
+    },
+    {
+      "type_id": "MAP-15",
+      "kind": "map",
+      "name_en": "Network Service-Area / Isochrone Map",
+      "name_ar": "خريطة نطاق الخدمة الشبكي (الإيزوكرون)",
+      "required_data_type": "road-network-impedance",
+      "when_to_use": "True travel time or distance catchment calculated along road topology and speed/direction.",
+      "when_not_to_use": "NEVER confuse Euclidean circular buffer output with network service area.",
+      "required_normalization": "minutes or km along road network",
+      "color_rule": "Stepped sequential thresholds (5, 10, 15 min)",
+      "crs_rule": "Metric projected CRS",
+      "mandatory_elements": [
+        "title",
+        "impedance_rule",
+        "network_source",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "claiming travel time accessibility from straight-line radii"
+      ]
+    },
+    {
+      "type_id": "MAP-16",
+      "kind": "map",
+      "name_en": "Satellite Spectral Index (NDVI / NDBI / NDWI)",
+      "name_ar": "خريطة المؤشر الطيفي الفضائي",
+      "required_data_type": "calibrated-rs-imagery",
+      "when_to_use": "Normalized spectral indices computed post cloud masking and scaling.",
+      "when_not_to_use": "Never claim NDVI=biomass without field calibration; never compare cloudy/mismatched dates.",
+      "required_normalization": "dimensionless [-1, +1] masked for clouds/QA",
+      "color_rule": "BrBG / RdYlGn (with colorblind alternative check) + cloud mask class",
+      "crs_rule": "UTM metric grid",
+      "mandatory_elements": [
+        "title",
+        "sensor_date_product",
+        "cloud_mask_rule",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "mixing raw DN values with surface reflectance"
+      ]
+    },
+    {
+      "type_id": "MAP-17",
+      "kind": "map",
+      "name_en": "Land Surface Temperature (LST) Thermal Map",
+      "name_ar": "خريطة درجة حرارة السطح الحرارية",
+      "required_data_type": "thermal-rs-product",
+      "when_to_use": "Satellite thermal infrared surface temperature in Celsius or Kelvin.",
+      "when_not_to_use": "MUST explicitly distinguish Skin LST from station Air Temperature.",
+      "required_normalization": "°C or K (surface skin temp)",
+      "color_rule": "Cividis or Infernal/YlOrRd monotonic",
+      "crs_rule": "UTM projected",
+      "mandatory_elements": [
+        "title",
+        "acquisition_time_utc",
+        "lst_vs_air_disclaimer",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "evaluating urban thermal comfort using raw midday skin LST alone"
+      ]
+    },
+    {
+      "type_id": "MAP-18",
+      "kind": "map",
+      "name_en": "Multi-Temporal Small Multiples Atlas",
+      "name_ar": "سلسلة خرائط التغير متعدد الفترات",
+      "required_data_type": "aligned-time-panels",
+      "when_to_use": "Comparable maps across dates/scenarios sharing IDENTICAL classification breaks, extent, and palette.",
+      "when_not_to_use": "NEVER alter class boundaries between year panels while making visual comparisons.",
+      "required_normalization": "shared global legend across all panels",
+      "color_rule": "Consistent palette across panels + gray panel if date missing",
+      "crs_rule": "Identical CRS and extent",
+      "mandatory_elements": [
+        "global_title",
+        "shared_legend",
+        "panel_dates",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "hiding missing observation years silently"
+      ]
+    },
+    {
+      "type_id": "MAP-19",
+      "kind": "map",
+      "name_en": "Land-Cover Change Transition Map",
+      "name_ar": "خريطة التحولات المكانية لغطاء الأرض",
+      "required_data_type": "aligned-categorical-grids",
+      "when_to_use": "Explicit from->to transitions or gain/loss classes across aligned equal-area dates.",
+      "when_not_to_use": "Never compute pixel transition counts across unaligned grid origins or different resolutions without documented resampling.",
+      "required_normalization": "categorical transition matrix km²",
+      "color_rule": "High-contrast categorical highlights for key transitions, neutral gray for persistent",
+      "crs_rule": "Equal-area grid MANDATORY",
+      "mandatory_elements": [
+        "title",
+        "transition_legend",
+        "period_dates",
+        "alignment_note",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "confusing seasonal phenology variation with permanent urbanization"
+      ]
+    },
+    {
+      "type_id": "MAP-20",
+      "kind": "map",
+      "name_en": "Wind Vector & Rose Map",
+      "name_ar": "خريطة متجهات الرياح ووردة الاتجاه",
+      "required_data_type": "u-v-wind-components",
+      "when_to_use": "Spatial wind vectors/barbs accompanied by frequency-speed wind rose with explicit convention.",
+      "when_not_to_use": "Always clarify Meteorological 'FROM' vs Oceanographic 'TO' angle convention and calm threshold.",
+      "required_normalization": "m/s or knots + directional convention",
+      "color_rule": "Wind speed hue/length + directional arrows",
+      "crs_rule": "Conformal or local tangent plane preserving direction",
+      "mandatory_elements": [
+        "title",
+        "from_to_convention",
+        "calm_threshold",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "inverting direction arrows by 180 degrees"
+      ]
+    },
+    {
+      "type_id": "CHART-01",
+      "kind": "chart",
+      "name_en": "Time-Series Trend & Anomaly Line Chart",
+      "name_ar": "رسم السلسلة الزمنية والانحراف",
+      "required_data_type": "temporal-series",
+      "when_to_use": "Chronological series clearly separating observed records, missing gaps (broken line), and scenario projections.",
+      "when_not_to_use": "Never connect lines blindly across multi-month missing gaps or hide break points.",
+      "required_normalization": "native unit vs time; dashed for projections",
+      "color_rule": "High-contrast accessible hues (Okabe-Ito)",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "y_axis_unit",
+        "missing_gap_style",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "visualizing nominal non-temporal categories as a continuous line"
+      ]
+    },
+    {
+      "type_id": "CHART-02",
+      "kind": "chart",
+      "name_en": "Regression Scatter + Residual Plot",
+      "name_ar": "شكل الانتشار والانحدار مع البواقي",
+      "required_data_type": "bivariate-continuous",
+      "when_to_use": "Showing individual observation dispersion, fitted model, confidence band, and companion residual pattern.",
+      "when_not_to_use": "Always accompany R2 with sample size n and avoid implying causality from trend slope.",
+      "required_normalization": "explicit X/Y units + CI",
+      "color_rule": "Muted scatter dots + solid fit line + dashed 95% CI",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "axis_units",
+        "equation_metrics_n",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "hiding influential outliers or nonlinear curvature"
+      ]
+    },
+    {
+      "type_id": "CHART-03",
+      "kind": "chart",
+      "name_en": "Boxplot / Violin Distribution Comparison",
+      "name_ar": "مقارنة التوزيعات (صندوقي/كمان)",
+      "required_data_type": "grouped-continuous",
+      "when_to_use": "Comparing medians, IQR spread, skewness, and outliers across regions or periods instead of bar-chart-of-means.",
+      "when_not_to_use": "Avoid showing distribution summaries when n < 5 per group (show raw strip points instead).",
+      "required_normalization": "native unit + annotated group n",
+      "color_rule": "Neutral muted fills + distinct median line",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "y_unit",
+        "group_counts_n",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "hiding bimodal distributions behind plain bar heights"
+      ]
+    },
+    {
+      "type_id": "CHART-04",
+      "kind": "chart",
+      "name_en": "Ranked Cleveland Dot / Horizontal Bar Plot",
+      "name_ar": "مخطط الترتيب المقارن",
+      "required_data_type": "categorical-magnitudes",
+      "when_to_use": "Clean horizontal ranking of regions/stations especially with long Arabic labels.",
+      "when_not_to_use": "Bar charts of quantities MUST start the value axis at zero unless displaying residuals.",
+      "required_normalization": "zero-baseline magnitude or rate",
+      "color_rule": "Single muted neutral hue + highlighted focus category",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "zero_baseline_axis",
+        "value_unit",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "truncating the bar axis to exaggerate tiny differences"
+      ]
+    },
+    {
+      "type_id": "CHART-05",
+      "kind": "chart",
+      "name_en": "Confusion Matrix / Classification Accuracy Heatmap",
+      "name_ar": "مصفوفة الالتباس ودقة التصنيف",
+      "required_data_type": "validation-matrix",
+      "when_to_use": "Presenting producer's accuracy, user's accuracy, overall accuracy, and F1/Kappa from independent test set.",
+      "when_not_to_use": "NEVER report training-set accuracy inside a validation confusion matrix caption.",
+      "required_normalization": "counts or row/col normalized percentages",
+      "color_rule": "Sequential single-hue matrix (Blues)",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "independent_sample_n",
+        "metrics_summary",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "hiding misclassified rare classes"
+      ]
+    },
+    {
+      "type_id": "CHART-06",
+      "kind": "chart",
+      "name_en": "Stacked Change / Transition Area & Bar Chart",
+      "name_ar": "مخطط التركيب الزمني والتغير النسبي",
+      "required_data_type": "compositional-shares",
+      "when_to_use": "Showing relative composition sums across time or transitions (with companion absolute values).",
+      "when_not_to_use": "Never plot stacked shares across unordered categories or omit underlying absolute totals.",
+      "required_normalization": "% share (summing to 100%) + n note",
+      "color_rule": "Okabe-Ito or Set2 categorical",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "axis_units",
+        "absolute_totals_note",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "misreading middle stacked layers' trends visually"
+      ]
+    },
+    {
+      "type_id": "CHART-07",
+      "kind": "chart",
+      "name_en": "Walter-Lieth Climate Diagram / Climograph",
+      "name_ar": "مخطط المناخ (حرارة وأمطار)",
+      "required_data_type": "monthly-precip-temp",
+      "when_to_use": "Standard monthly temperature (°C) paired with precipitation (mm) at 1:2 climatic scale for station characterization.",
+      "when_not_to_use": "Avoid dual-Y arbitrary scales for unrelated variables.",
+      "required_normalization": "standard 1°C = 2mm climatic convention",
+      "color_rule": "Red temp line + Blue precip bars",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "station_period_missingness",
+        "units",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "merging unstandardized incomplete months"
+      ]
+    },
+    {
+      "type_id": "CHART-08",
+      "kind": "chart",
+      "name_en": "Topographic Elevation Cross-Section Profile",
+      "name_ar": "قطاع تضاريسي عرضي",
+      "required_data_type": "dem-transect",
+      "when_to_use": "Showing elevation relief along a transect line mapped back to a reference locator.",
+      "when_not_to_use": "MUST explicitly state vertical exaggeration factor and X/Y metric scales.",
+      "required_normalization": "meters elevation vs meters/km distance",
+      "color_rule": "Neutral terrain profile fill + marked landmarks",
+      "crs_rule": "Metric transect distance",
+      "mandatory_elements": [
+        "title",
+        "vertical_exaggeration",
+        "transect_start_end",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "omitting exaggeration ratio making gentle hills look like cliffs"
+      ]
+    },
+    {
+      "type_id": "CHART-09",
+      "kind": "chart",
+      "name_en": "Cumulative Distribution / Lorenz Spatial Concentration",
+      "name_ar": "منحنى التوزيع التراكمي / لورنز",
+      "required_data_type": "ranked-shares",
+      "when_to_use": "Measuring inequality/concentration of population or services across spatial zones (Gini link).",
+      "when_not_to_use": "Always define whether weights are population-based or area-based.",
+      "required_normalization": "cumulative % (0-100%)",
+      "color_rule": "Diagonal equality line + solid Lorenz curve",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "axis_shares",
+        "gini_value_if_computed",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "comparing non-aligned spatial partition levels"
+      ]
+    },
+    {
+      "type_id": "CHART-10",
+      "kind": "chart",
+      "name_en": "Sensitivity Tornado / Weight-Perturbation Chart",
+      "name_ar": "مخطط تحليل حساسية الأوزان",
+      "required_data_type": "mca-sensitivity",
+      "when_to_use": "Visualizing output rank shift or area change under +/- criterion weight or parameter perturbation.",
+      "when_not_to_use": "Never hide unstable rankings when top priority flips under modest perturbation.",
+      "required_normalization": "rank shift or % area delta",
+      "color_rule": "Diverging around baseline parameter",
+      "crs_rule": "N/A",
+      "mandatory_elements": [
+        "title",
+        "perturbation_range",
+        "baseline_ref",
+        "source"
+      ],
+      "prohibited_misinterpretations": [
+        "claiming unconditional robustness without showing unstable criteria"
+      ]
+    }
+  ]
+}

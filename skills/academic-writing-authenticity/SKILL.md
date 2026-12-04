@@ -1,6 +1,6 @@
 ---
 name: academic-writing-authenticity
-description: "Review repetition, unsupported claims and attribution; no detector evasion, certainty scores or authorship claims."
+description: "Review repetition, unsupported claims and attribution; no detector evasion, certainty scores or authorship claims. DO NOT use to evade AI detectors, produce AI probability percentages, or fabricate style corpora."
 metadata:
   version: "0.2.0-dev"
 ---

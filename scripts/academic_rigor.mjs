@@ -18,6 +18,9 @@ const FLUFF_PATTERNS=[
 const SHARED_RHETORIC_RULES=JSON.parse(
  readFileSync(new URL("../knowledge/terminology/arabic-rhetoric-syntax-rules.json",import.meta.url),"utf8")
 );
+const ARABIC_PHRASE_FRAMES=JSON.parse(
+ readFileSync(new URL("../knowledge/disciplinary-guides/arabic-academic-phrase-frames.json",import.meta.url),"utf8")
+);
 const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
  code:r.code,
  category:r.category||"style",
@@ -27,8 +30,55 @@ const RHETORIC_AND_SYNTAX_ALERTS=SHARED_RHETORIC_RULES.map(r=>({
  editGroup:r.edit_group??0,
  replacement:r.replacement??null,
  replacementTemplate:r.replacement_template,
+ ruleReference:r.rule_reference,
  suggestion:r.suggestion
 }));
+
+export function lookupAcademicKnowledge(query) {
+ if (!query || !nonempty(query.query_id) || !nonempty(query.language) || !nonempty(query.rhetorical_function) ||
+     !Array.isArray(query.permitted_source_ids) || query.permitted_source_ids.length > 200 ||
+     !query.permitted_source_ids.every(nonempty)) {
+  throw Error("Query ID, language, function and a bounded list of permitted source IDs are required");
+ }
+ const language = new Intl.Locale(query.language).language;
+ const allowedSources = new Set(query.permitted_source_ids);
+ const rules = SHARED_RHETORIC_RULES.filter(rule =>
+  rule.language === language &&
+  rule.rule_reference?.access_level === "SECTION_REVIEWED" &&
+  allowedSources.has(rule.rule_reference.source_id) &&
+  rule.knowledge_context?.functions.includes(query.rhetorical_function)
+ ).map(rule => ({
+  rule_id:rule.code,
+  recommendation:rule.suggestion,
+  source_locator:rule.rule_reference,
+  examples:rule.knowledge_context.examples,
+  accepted_variants:rule.knowledge_context.accepted_variants,
+  contraindications:rule.knowledge_context.contraindications,
+  review_state:"RULE_CANDIDATE_WITH_REVIEWED_SECTION"
+ }));
+ const phraseFrames = language === "ar" ? ARABIC_PHRASE_FRAMES.frames.filter(frame =>
+  frame.section === query.section && frame.rhetorical_function === query.rhetorical_function &&
+  frame.claim_form === query.claim_form && frame.evidence_states.includes(query.evidence_state) &&
+  allowedSources.has(frame.source_id)
+ ).map(frame => ({
+  frame_id:frame.id,
+  variants:frame.variants,
+  condition:frame.condition,
+  source_locator:{source_id:frame.source_id,...ARABIC_PHRASE_FRAMES.sources[frame.source_id]}
+ })) : [];
+ const coverage_gaps = [];
+ if (!rules.length && !phraseFrames.length) {
+  coverage_gaps.push("No reviewed rule or phrase frame matched the context and authorized sources.");
+ }
+ if (query.institutional_profile_id || query.researcher_profile_ref) {
+  coverage_gaps.push("Institution and researcher profiles are outside this local rule lookup.");
+ }
+ return structuredClone({
+  query_id:query.query_id,
+  status:rules.length||phraseFrames.length?"CONTEXTUAL_CANDIDATES":"NO_MATCH",
+  rules, phrase_frames:phraseFrames, coverage_gaps, auto_apply:false
+ });
+}
 
 export function detectConversationalFluff(text){
  if(typeof text!=="string"||!text.trim())return [];
@@ -43,7 +93,7 @@ export function detectConversationalFluff(text){
 export function detectRhetoricAndSyntaxAlerts(text){
  if(typeof text!=="string"||!text.trim())return [];
  const alerts=[];
- const protectedRanges=[...text.matchAll(/https?:\/\/\S+|10\.\d{4,9}\/\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|«[^»]*»|“[^”]*”|"[^"\n]*"|\([^()]*\)|\[[^\[\]]*\]/gu)]
+ const protectedRanges=[...text.matchAll(/https?:\/\/\S+|10\.\d{4,9}\/\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|«[^»]*»|﴿[^﴾]*﴾|“[^”]*”|"[^"\n]*"|`[^`\n]*`|\$\$[\s\S]*?\$\$|\$[^\n$]+\$|EPSG:\d+|CRS:[A-Za-z0-9:_-]+|\([^()]*\)|\[[^\[\]]*\]/gu)]
   .map(match=>[match.index,match.index+match[0].length]);
  const visibleMatches=pattern=>[...text.matchAll(pattern)].filter(match=>
   !protectedRanges.some(([start,end])=>match.index<end&&match.index+match[0].length>start));
@@ -52,6 +102,7 @@ export function detectRhetoricAndSyntaxAlerts(text){
   if(!matches.length)continue;
   const shown=matches.slice(0,5);
   const alert={code:rule.code,category:rule.category,classification:rule.classification,confidence:rule.confidence,matches:shown.map(match=>match[rule.editGroup]),count:matches.length,suggestion:rule.suggestion};
+  if(rule.ruleReference)alert.rule_reference=structuredClone(rule.ruleReference);
   if(rule.replacement!==null||rule.replacementTemplate!==undefined){
    alert.offset_unit="utf16";
    alert.proposed_edits=shown.map(match=>{

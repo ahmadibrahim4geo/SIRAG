@@ -200,25 +200,83 @@ export function manuscriptReviewHandoff(s,args,supportedCategories){
 export function sessionSourceFolder(s){
  contractCheck(s.contract);
  need(s,"read");
- const folder=currentProduct(s)?.source_folder;
+ const product=currentProduct(s);
+ const folder=product?.source_folder;
  if(!folder)throw Error("Current session requires an authorized source folder");
+ if(!academicBoard(s,product).some(role=>role.id==="source-verifier")){
+  throw Error("Source folder reading exceeds the current session scope");
+ }
  return folder;
 }
 
-function boardPlan(s){
+function roleInputHash(s, product){
+ const binding = [
+  s.id, s.active, s.contract, s.mode, s.categories, s.locations, s.scope_revision??0,
+  product?.kind??null, product?.work??null, product?.extent??null, product?.source_policy??null,
+  product?.intake_revision??null, product?.outline??null,
+  product?.outline_proposal??null, product?.guidance??null, product?.source_folder??null
+ ];
+ return createHash("sha256").update(JSON.stringify(binding)).digest("hex");
+}
+
+function verifyRoleResult(result, inputHash, readRoleResult){
+ const {evidence,id,status} = result;
+ if (evidence?.kind !== "local-json-result" || !sha.test(evidence.sha256??"") ||
+     evidence.input_sha256 !== inputHash || typeof evidence.locator !== "string" ||
+     !/^(?:\/(?:[^~/]|~[01])*)+$/u.test(evidence.locator) || evidence.locator.length > 1000 ||
+     typeof evidence.path !== "string" || !/\.json$/iu.test(evidence.path) || !readRoleResult) {
+  throw Error("Role PASS requires a current local JSON result with SHA-256 and JSON Pointer");
+ }
+ const bytes = readRoleResult(evidence.path);
+ if (createHash("sha256").update(bytes).digest("hex") !== evidence.sha256.toLowerCase()) {
+  throw Error("Role evidence SHA-256 mismatch");
+ }
+ let located = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+ for (const component of evidence.locator.slice(1).split("/")) {
+  const key = component.replace(/~1/gu,"/").replace(/~0/gu,"~");
+  if (!located || typeof located !== "object" || !Object.hasOwn(located,key)) {
+   throw Error("Role evidence JSON Pointer does not exist");
+  }
+  located = located[key];
+ }
+ if (located?.role_id !== id || located.status !== status || located.input_sha256 !== inputHash ||
+     typeof located.run_id !== "string" || !located.run_id.trim()) {
+  throw Error("Role, run ID, outcome or input version does not match the local result");
+ }
+}
+
+function boardPlan(s,readRoleResult){
  const product=currentProduct(s);
+ const input_sha256=roleInputHash(s,product);
  return academicBoard(s,product).map(role=>{
   const result=(s.board_evidence??[]).findLast(row=>row.id===role.id&&row.version===s.active&&
     row.scope_revision===(s.scope_revision??0)&&row.intake_revision===(product?.intake_revision??null)&&
     row.outline_revision===(product?.outline_proposal?.revision??null)&&row.outline_decision===(product?.outline_proposal?.decision??null));
-  return {...role,status:result?.status??"NOT_RUN",evidence:result?.evidence??null};
+  let status=result?.status??"NOT_RUN";
+  if(status==="PASS"){
+   try{
+    need(s,"read");
+    verifyRoleResult(result,input_sha256,readRoleResult);
+   }catch{
+    status="PARTIAL";
+   }
+  }
+  return {...role,status,input_sha256,evidence:result?.evidence??null};
  });
 }
 
-export function recordResearchRole(s,{id,status,evidence}){
- if(!boardPlan(s).some(role=>role.id===id)||!["PASS","PARTIAL","FAIL","BLOCKED","NOT_APPLICABLE"].includes(status))throw Error("Scoped role and observed outcome required");
- str(evidence,"role evidence locator or reason");
+export function recordResearchRole(s,{id,status,evidence},readRoleResult){
  const product=currentProduct(s);
+ if(!academicBoard(s,product).some(role=>role.id===id)||!["PASS","PARTIAL","FAIL","BLOCKED","NOT_APPLICABLE"].includes(status))throw Error("Scoped role and observed outcome required");
+ if(status==="PASS" && typeof evidence==="string") {
+  str(evidence,"role evidence locator or reason");
+  status="PARTIAL";
+ } else if(status==="PASS") {
+  need(s,"read");
+  verifyRoleResult({id,status,evidence},roleInputHash(s,product),readRoleResult);
+ } else {
+  str(evidence,"role evidence locator or reason");
+ }
  const n=next(s,"research_role_observation",{id,status});
  (n.board_evidence??=[]).push({id,status,evidence,version:s.active,scope_revision:s.scope_revision??0,
   intake_revision:product?.intake_revision??null,outline_revision:product?.outline_proposal?.revision??null,
@@ -314,8 +372,8 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  const n=next(s,"new_version",{id,sha256,applied_ids});n.documents.push({id:str(id,"version ID"),sha256,source_sha256,verification});n.active=sha256;
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
-export function sessionSummary(s){
- return {academic_product:productSummary(s),research_board:boardPlan(s),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
+export function sessionSummary(s,readRoleResult){
+ return {academic_product:productSummary(s),research_board:boardPlan(s,readRoleResult),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){
@@ -437,4 +495,73 @@ export function recordUserTurn(s,turn){
  const n=next(s,"user_turn",{role:turn.role,kind:turn.kind});
  (n.exchange_log??=[]).push({revision:n.revision,role:turn.role,kind:turn.kind,content:turn.content,stage:turn.stage??"intake",active_document:s.active});
  return n;
+}
+
+const VALID_NET_MODES=new Set(["OFF","METADATA_ONLY","DOWNLOAD_APPROVED"]);
+const VALID_WRITE_MODES=new Set(["NEW_COPY_ONLY","TRACK_CHANGES","READ_ONLY_DENY_EDIT"]);
+const VALID_AUTONOMY=new Set(["Quick","Guided","Expert","Delegated"]);
+const STOP_GATE_REASONS=new Set(["conflicting_sources","unclear_license","scope_or_size_exceeded","unexpected_diagnostic_shock","outside_charter_dir","network_disallowed"]);
+
+/**
+ * Bind an explicit SessionCharter (T5.1.3 / §5.3) to an advisory session with canonical SHA-256 digest.
+ */
+export function setSessionCharter(s,input={}){
+ const net=input.network_mode??(s.contract?.network_policy==="ALLOW"?"DOWNLOAD_APPROVED":"OFF");
+ const write=input.write_mode??"NEW_COPY_ONLY";
+ const auto=input.autonomy_mode??"Guided";
+ if(!VALID_NET_MODES.has(net))throw Error("Invalid charter network_mode (OFF|METADATA_ONLY|DOWNLOAD_APPROVED)");
+ if(!VALID_WRITE_MODES.has(write))throw Error("Invalid charter write_mode");
+ if(!VALID_AUTONOMY.has(auto))throw Error("Invalid charter autonomy_mode");
+ const base={
+  charter_id:input.charter_id??`charter-${s.id}`,
+  allowed_read_dirs:Array.isArray(input.allowed_read_dirs)?copy(input.allowed_read_dirs):copy(s.locations??[]),
+  allowed_write_dirs:Array.isArray(input.allowed_write_dirs)?copy(input.allowed_write_dirs):[],
+  network_mode:net,
+  allowed_domains:Array.isArray(input.allowed_domains)?copy(input.allowed_domains):[],
+  max_download_mb:Number(input.max_download_mb??50),
+  write_mode:write,
+  autonomy_mode:auto,
+  language:input.language??s.locale??"ar",
+  register:input.register??"formal_msa",
+  institutional_guide_id:input.institutional_guide_id??null,
+  stop_gates_active:["conflicting_sources","unclear_license","scope_or_size_exceeded","unexpected_diagnostic_shock"]
+ };
+ const digest=createHash("sha256").update(JSON.stringify(base),"utf8").digest("hex");
+ const charter={...base,charter_sha256:digest};
+ const n=next(s,"session_charter_set",{charter_id:charter.charter_id,autonomy_mode:charter.autonomy_mode,network_mode:charter.network_mode});
+ n.session_charter=charter;
+ return n;
+}
+
+export function getSessionCharter(s){
+ return {charter:s.session_charter?copy(s.session_charter):null,assumptions:copy(s.assumptions??[])};
+}
+
+export function recordDelegatedAssumption(s,{assumption,rationale,risk="low"}){
+ str(assumption,"assumption");
+ str(rationale,"rationale");
+ const n=next(s,"delegated_assumption",{assumption});
+ (n.assumptions??=[]).push({assumption,rationale,risk,revision:n.revision});
+ return n;
+}
+
+/**
+ * Evaluate mandatory stop gates under Delegated (and other) modes (T5.1.4).
+ */
+export function checkDelegatedStopGate(s,signal={}){
+ const charter=s.session_charter;
+ const triggered=[];
+ if(signal.reason&&STOP_GATE_REASONS.has(signal.reason))triggered.push(signal.reason);
+ if(signal.conflicting_sources)triggered.push("conflicting_sources");
+ if(signal.unclear_license)triggered.push("unclear_license");
+ if(signal.download_mb&&charter&&signal.download_mb>charter.max_download_mb)triggered.push("scope_or_size_exceeded");
+ if(signal.requires_network&&charter?.network_mode==="OFF")triggered.push("network_disallowed");
+ if(signal.target_dir&&charter&&charter.allowed_read_dirs.length&&!charter.allowed_read_dirs.some(d=>signal.target_dir.startsWith(d)))triggered.push("outside_charter_dir");
+ const uniqueReasons=unique(triggered);
+ return {
+  status:uniqueReasons.length?"STOP_GATE_TRIGGERED":"PROCEED_WITH_ASSUMPTIONS_LOGGED",
+  reasons:uniqueReasons,
+  requires_user_decision:uniqueReasons.length>0,
+  assumptions_logged:Array.isArray(s.assumptions)?s.assumptions.length:0
+ };
 }

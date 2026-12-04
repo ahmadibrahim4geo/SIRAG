@@ -115,6 +115,7 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
                 "rationale": rule.get("suggestion", ""),
                 "detector": "rhetoric-shared",
                 "rule_id": rule["code"],
+                **({"rule_reference": rule["rule_reference"]} if "rule_reference" in rule else {}),
             })
 
     if "style" in cats:
@@ -201,6 +202,7 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
             "rationale": item["rationale"],
             "detector": item["detector"],
             "rule_id": item["rule_id"],
+            **({"rule_reference": item["rule_reference"]} if "rule_reference" in item else {}),
             "decision": "pending",
         })
     return findings, deferred
@@ -641,6 +643,8 @@ def evaluate_review_spans(cases):
         raise ValueError("Expected 1–5000 annotated cases")
     totals = {category: {"tp": 0, "fp": 0, "fn": 0} for category in categories}
     corrections = {category: {"expected": 0, "exact": 0, "wrong": 0, "undetected": 0} for category in categories}
+    clean_cases = 0
+    clean_cases_with_alerts = 0
     ids = set()
     details = []
     for case in cases:
@@ -672,6 +676,9 @@ def evaluate_review_spans(cases):
         findings, _ = analyze_paragraph_text(text, categories=categories)
         proposals = {(row["location"]["start"], row["location"]["end"], row["category"]): row["suggestion"] for row in findings}
         detected = set(proposals)
+        if not expected:
+            clean_cases += 1
+            clean_cases_with_alerts += bool(detected)
         mismatches = []
         for span, replacement in expected_corrections.items():
             a, b, category = span
@@ -692,11 +699,20 @@ def evaluate_review_spans(cases):
             key: [{"start": a, "end": b, "category": cat, "text": text[a:b]} for a, b, cat in sorted(spans)]
             for key, spans in parts.items() if key != "tp"
         }})
-    for counts in totals.values():
+    f0_5_by_category = {}
+    for category, counts in totals.items():
         tp, fp, fn = counts["tp"], counts["fp"], counts["fn"]
         counts["precision"] = round(tp / (tp + fp), 4) if tp + fp else None
         counts["recall"] = round(tp / (tp + fn), 4) if tp + fn else None
+        weighted = 5 * tp + 4 * fp + fn
+        f0_5_by_category[category] = round(5 * tp / weighted, 4) if weighted else None
     return {"status": "BENCHMARK_FIXTURE_ONLY", "cases": len(cases), "by_category": totals,
+            "exact_span_f0_5_by_category": f0_5_by_category,
+            "clean_case_evaluation": {
+                "cases": clean_cases,
+                "cases_with_alerts": clean_cases_with_alerts,
+                "rate": round(clean_cases_with_alerts / clean_cases, 4) if clean_cases else None,
+            },
             "replacement_by_category": corrections, "details": details}
 
 

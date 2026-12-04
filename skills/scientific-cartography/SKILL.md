@@ -1,6 +1,6 @@
 ---
 name: scientific-cartography
-description: "Select representation by measurement scale and purpose; document normalization, classification and comparative scale."
+description: "Select representation by measurement scale and purpose; document normalization, classification and comparative scale. DO NOT use to skip data readiness and normalization (choropleths never shade raw unnormalized counts on uneven polygons)."
 metadata:
   version: "0.2.0-dev"
 ---

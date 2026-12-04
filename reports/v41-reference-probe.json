@@ -1,0 +1,2388 @@
+{
+  "total_checked": 143,
+  "http_200": 115,
+  "non_200": 15,
+  "unavailable": 13,
+  "results": [
+    {
+      "source_id": "AR01",
+      "plan_line": 391,
+      "url": "https://hbku-qa.libguides.com/c.php?g=717272&p=5209432",
+      "http_status": 200,
+      "final_url": "https://hbku-qa.libguides.com/c.php?g=717272&p=5209432",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "الكتابة الأكاديمية- خصائصها ومتطلباتها اللغوية - مركز الكتابة الجامعي - LibGuides at Hamad Bin Khalifa University",
+      "headings": [
+        "مركز الكتابة الجامعي: الكتابة الأكاديمية- خصائصها ومتطلباتها اللغوية",
+        "الكتابة الأكاديمية- خصائصها ومتطلباتها اللغوية",
+        "مهارات الكتابة العربية"
+      ],
+      "checked_at": "2026-12-04T08:30:55Z"
+    },
+    {
+      "source_id": "AR02",
+      "plan_line": 392,
+      "url": "https://hbku-qa.libguides.com/c.php?g=717272&p=5413258",
+      "http_status": 200,
+      "final_url": "https://hbku-qa.libguides.com/c.php?g=717272&p=5413258",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "خصائص الكتابة الأكاديمية - مركز الكتابة الجامعي - LibGuides at Hamad Bin Khalifa University",
+      "headings": [
+        "مركز الكتابة الجامعي: خصائص الكتابة الأكاديمية",
+        "خصائص الكتابة الأكاديمية",
+        "تعريف الكتابة الأكاديمية",
+        "خصائص الكتابة الأكاديمية",
+        "ال موضوعية",
+        "المسؤولية العلمية",
+        "الاستشهاد العلمي: هو إدراج الشاهد في مكانه المناسب من الفكرة في سياق البرهنة والاستدلال بما يدعم الفكرة ويساعد في توضيحه",
+        "ال توثي ق العلمي"
+      ],
+      "checked_at": "2026-12-04T08:30:55Z"
+    },
+    {
+      "source_id": "AR03",
+      "plan_line": 393,
+      "url": "https://chss.ksu.edu.sa/ar/node/4988",
+      "http_status": 200,
+      "final_url": "https://chss.ksu.edu.sa/ar/node/4988",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "أساسيات الكتابة الأكاديمية | كلية العلوم اﻹنسانية واﻻجتماعية",
+      "headings": [
+        "User menu",
+        "Main navigation",
+        "أساسيات الكتابة الأكاديمية",
+        "شارك هذه الصفحة",
+        "Footer"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "AR04",
+      "plan_line": 394,
+      "url": "https://ksaa.gov.sa/ar",
+      "http_status": 200,
+      "final_url": "https://ksaa.gov.sa/ar",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "مجمع الملك سلمان العالمي للغة العربية",
+      "headings": [
+        "مجمع الملك سلمان العالمي للغة العربية",
+        "الاقتراحات والتعليقات"
+      ],
+      "checked_at": "2026-12-04T08:30:57Z"
+    },
+    {
+      "source_id": "AR05",
+      "plan_line": 395,
+      "url": "https://dictionary.ksaa.gov.sa/about",
+      "http_status": 200,
+      "final_url": "https://dictionary.ksaa.gov.sa/about",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "عن المعجم",
+      "headings": [
+        "عن المعجم",
+        "تعريفه",
+        "ويهدف معجم الرياض إلى:",
+        "بناؤه:",
+        "مزايا الإصدار الحالي:",
+        "الأسئلة الشائعة",
+        "عام",
+        "روابط مهمة"
+      ],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR06",
+      "plan_line": 396,
+      "url": "https://www.arabicacademy.gov.eg/ar",
+      "http_status": 200,
+      "final_url": "https://www.arabicacademy.gov.eg/ar",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "مجمع اللغة العربية بالقاهرة",
+      "headings": [
+        "تاريخه .. أهدافه .. إنجازاته",
+        "أعضاء المجمع",
+        "محرك البحث",
+        "قانون إنشاء المجمع",
+        "الفتاوى اللغوية"
+      ],
+      "checked_at": "2026-12-04T08:30:55Z"
+    },
+    {
+      "source_id": "AR07",
+      "plan_line": 397,
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "http_status": 200,
+      "final_url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "أساسيات نحوية وصرفية | كلية العلوم اﻹنسانية واﻻجتماعية",
+      "headings": [
+        "User menu",
+        "Main navigation",
+        "أساسيات نحوية وصرفية",
+        "شارك هذه الصفحة",
+        "Footer"
+      ],
+      "checked_at": "2026-12-04T08:30:57Z"
+    },
+    {
+      "source_id": "AR08",
+      "plan_line": 398,
+      "url": "https://chss.ksu.edu.sa/ar/node/5060",
+      "http_status": 200,
+      "final_url": "https://chss.ksu.edu.sa/ar/node/5060",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "مواضع كسر همزة (إن) وفتحها | كلية العلوم اﻹنسانية واﻻجتماعية",
+      "headings": [
+        "User menu",
+        "Main navigation",
+        "مواضع كسر همزة (إن) وفتحها",
+        "شارك هذه الصفحة",
+        "Footer"
+      ],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR09",
+      "plan_line": 399,
+      "url": "https://chss.ksu.edu.sa/en/node/5243",
+      "http_status": 200,
+      "final_url": "https://chss.ksu.edu.sa/en/node/5243",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "العدد وأحكامه | College of Humanities and Social Sciences",
+      "headings": [
+        "User menu",
+        "Main navigation",
+        "العدد وأحكامه",
+        "شارك هذه الصفحة",
+        "Footer"
+      ],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR10",
+      "plan_line": 400,
+      "url": "https://drive.uqu.edu.sa/_/ayansari/files/tdribat.pdf",
+      "http_status": 200,
+      "final_url": "https://drive.uqu.edu.sa/_/ayansari/files/tdribat.pdf",
+      "content_type": "application/pdf",
+      "access_state": "PDF_HEAD_OR_BINARY_CHECKED",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR11",
+      "plan_line": 401,
+      "url": "https://www.iau.edu.sa/sites/default/files/resources/research_guide_for_postgraduate_programs_second_edition.pdf",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectTimeout",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:05Z"
+    },
+    {
+      "source_id": "AR12",
+      "plan_line": 402,
+      "url": "https://library.ksaa.gov.sa/links/epubs/aliimla_fi_nizam_alkitabat_alearabia.pdf",
+      "http_status": 200,
+      "final_url": "https://library.ksaa.gov.sa/links/epubs/aliimla_fi_nizam_alkitabat_alearabia.pdf",
+      "content_type": "application/pdf, application/pdf",
+      "access_state": "PDF_HEAD_OR_BINARY_CHECKED",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR13",
+      "plan_line": 403,
+      "url": "https://www.lis.edu.eg/مصادر-التعلم/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectionError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR14",
+      "plan_line": 404,
+      "url": "https://artsportal.cu.edu.eg/uploads/pages/1_69ea386e0aed2.pdf",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "SSLError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:56Z"
+    },
+    {
+      "source_id": "AR15",
+      "plan_line": 405,
+      "url": "https://khzanah.com/books/7517/text/ar/1",
+      "http_status": 200,
+      "final_url": "https://khzanah.com/books/7517/text/ar/1",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "معجم الصواب اللغوي — 1 | الخزانة",
+      "headings": [
+        "معجم الصواب اللغوي — 1 | الخزانة"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "AR16",
+      "plan_line": 406,
+      "url": "https://www.arabic-keyboard.info/books/ar/read-book/معجم-الصواب-اللغوي",
+      "http_status": 200,
+      "final_url": "https://www.arabic-keyboard.info/books/ar/read-book/%D9%85%D8%B9%D8%AC%D9%85-%D8%A7%D9%84%D8%B5%D9%88%D8%A7%D8%A8-%D8%A7%D9%84%D9%84%D8%BA%D9%88%D9%8A",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "كتاب معجم الصواب اللغوي",
+      "headings": [
+        "معجم الصواب اللغوي",
+        "أحمد مختار عمر",
+        "المقدمة",
+        "8 - التوسع في فكرة تعدد المتعلقات مما سمح بعدم التقيد بظرف معين أو حرف معين مع الفعل المعين. وبناء عليه صوبنا جملا مثل: ",
+        "منهجنا في المعجم",
+        "فصيحة- صحيحة- مقبولة- فصيحة مهملة",
+        "الاختصارات والرموز",
+        "الهمزة"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "AR17",
+      "plan_line": 407,
+      "url": "https://www.arabicacademy.gov.eg/ar/items/همزة_الوصل",
+      "http_status": 200,
+      "final_url": "https://www.arabicacademy.gov.eg/ar/items/%D9%87%D9%85%D8%B2%D8%A9_%D8%A7%D9%84%D9%88%D8%B5%D9%84",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "همزة الوصل",
+      "headings": [
+        "همزة الوصل",
+        "الردود والإجابات"
+      ],
+      "checked_at": "2026-12-04T08:30:57Z"
+    },
+    {
+      "source_id": "AR18",
+      "plan_line": 408,
+      "url": "https://faculty.ksu.edu.sa/ar/rkareem/blog/163914",
+      "http_status": 200,
+      "final_url": "https://faculty.ksu.edu.sa/ar/rkareem/blog/163914",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "توجيهات لكتابة فصل الإطار النظري في الرسالة العلمية | مواقع أعضاء هيئة التدريس",
+      "headings": [
+        "login-logout",
+        "Website Navigation",
+        "login-logout",
+        "أ. د. راشد بن حسين العبد الكريم",
+        "توجيهات لكتابة فصل الإطار النظري في الرسالة العلمية"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "AR19",
+      "plan_line": 409,
+      "url": "https://dsd.ksu.edu.sa/en/node/4805",
+      "http_status": 200,
+      "final_url": "https://dsd.ksu.edu.sa/en/node/4805",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "مهارات الكتابة الأكاديمية | Deanship of Skills Development",
+      "headings": [
+        "navigation main menu",
+        "مهارات الكتابة الأكاديمية",
+        "Topics",
+        "Objectives",
+        "Contact and support",
+        "Follow us on",
+        "Accessibility tools"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "WR01",
+      "plan_line": 432,
+      "url": "https://www.phrasebank.manchester.ac.uk/",
+      "http_status": 200,
+      "final_url": "https://www.phrasebank.manchester.ac.uk/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Academic Phrasebank | The University of Manchester",
+      "headings": [
+        "General Functions",
+        "Home page"
+      ],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "WR02",
+      "plan_line": 433,
+      "url": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/",
+      "http_status": 200,
+      "final_url": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Academic Phrasebank | Being cautious",
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "WR03",
+      "plan_line": 434,
+      "url": "https://www.sussex.ac.uk/languages/files/awg/stage3.html",
+      "http_status": 200,
+      "final_url": "https://www.sussex.ac.uk/languages/files/awg/stage3.html",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Academic Writing Guide",
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "WR04",
+      "plan_line": 435,
+      "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=51386&section=10",
+      "http_status": 403,
+      "final_url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=51386&section=10",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:58Z"
+    },
+    {
+      "source_id": "WR05",
+      "plan_line": 436,
+      "url": "https://doi.org/10.24042/albayan.v14i2.12144",
+      "http_status": 403,
+      "final_url": "https://ejournal.radenintan.ac.id/index.php/albayan/article/view/12144",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR06",
+      "plan_line": 437,
+      "url": "https://sciedupress.com/journal/index.php/wjel/article/view/6707",
+      "http_status": 200,
+      "final_url": "https://sciedupress.com/journal/index.php/wjel/article/view/6707",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Metadiscourse in Arabic and English Research Article Abstracts | Alotaibi | World Journal of English Language",
+      "headings": [
+        "World Journal of English Language",
+        "Metadiscourse in Arabic and English Research Article Abstracts"
+      ],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR10",
+      "plan_line": 441,
+      "url": "https://www.equator-network.org/",
+      "http_status": 200,
+      "final_url": "https://equator-network.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Reporting Guidelines | Home Page – EQUATOR Network",
+      "headings": [
+        "Write research with clarity and confidence using reporting guidelines :",
+        "Most commonly used reporting guidelines",
+        "Reporting guidelines: Recommendations to help write up research clearly",
+        "Writing manuscripts",
+        "Checking manuscripts",
+        "Writing applications",
+        "People use reporting guidelines in many ways and for many reasons.",
+        "Researchers"
+      ],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR11",
+      "plan_line": 442,
+      "url": "https://equator-network.org/reporting-guidelines/strobe/",
+      "http_status": 200,
+      "final_url": "https://equator-network.org/reporting-guidelines/strobe/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: guidelines for reporting observational studies – EQUATOR Network",
+      "headings": [
+        "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: guidelines for reporting ob",
+        "On this page",
+        "Reporting guidelines are recommendations to help write up research clearly.",
+        "Reporting guidelines are neither design nor quality appraisal tools.",
+        "Key information",
+        "Bibliographic reference",
+        "Additional information",
+        "Related reporting guidelines"
+      ],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR12",
+      "plan_line": 443,
+      "url": "https://www.prisma-statement.org/",
+      "http_status": 200,
+      "final_url": "https://www.prisma-statement.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "PRISMA statement",
+      "headings": [
+        "Welcome to the PRISMA website",
+        "Key PRISMA 2020 documents"
+      ],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR13",
+      "plan_line": 444,
+      "url": "https://apastyle.apa.org/style-grammar-guidelines/references/basic-principles",
+      "http_status": 200,
+      "final_url": "https://apastyle.apa.org/style-grammar-guidelines/references/basic-principles",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "WR14",
+      "plan_line": 445,
+      "url": "https://schema.datacite.org/",
+      "http_status": 200,
+      "final_url": "https://schema.datacite.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "DataCite Schema",
+      "headings": [
+        "DataCite Metadata Schema",
+        "Metadata Schema 4.7",
+        "Metadata Working Group",
+        "Feedback",
+        "About Us",
+        "Work With Us",
+        "Membership",
+        "Resources"
+      ],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "NLP01",
+      "plan_line": 452,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6305806/",
+      "http_status": 403,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6305806/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "403",
+      "headings": [],
+      "checked_at": "2026-12-04T08:30:59Z"
+    },
+    {
+      "source_id": "NLP02",
+      "plan_line": 453,
+      "url": "https://github.com/iwan-rg/A-Monolingual-Arabic-Parallel-Corpus-",
+      "http_status": 200,
+      "final_url": "https://github.com/iwan-rg/A-Monolingual-Arabic-Parallel-Corpus-",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - iwan-rg/A-Monolingual-Arabic-Parallel-Corpus- · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks",
+        "Latest commit"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP03",
+      "plan_line": 454,
+      "url": "https://www.qatar.cmu.edu/projects/automatic-correction-of-standard-arabic-text-resource-and-system-development/",
+      "http_status": 200,
+      "final_url": "https://www.qatar.cmu.edu/projects/automatic-correction-of-standard-arabic-text-resource-and-system-development/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Automatic correction of standard Arabic text: Resource and system development - Carnegie Mellon University Qatar",
+      "headings": [
+        "Automatic correction of standard Arabic text: Resource and system development"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP04",
+      "plan_line": 455,
+      "url": "https://aclanthology.org/L14-1721/",
+      "http_status": 200,
+      "final_url": "https://aclanthology.org/L14-1721/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Large Scale Arabic Error Annotation: Guidelines and Framework - ACL Anthology",
+      "headings": [
+        "Large Scale A rabic Error Annotation: Guidelines and Framework"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP05",
+      "plan_line": 456,
+      "url": "https://aclanthology.org/W14-3605/",
+      "http_status": 200,
+      "final_url": "https://aclanthology.org/W14-3605/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "The First QALB Shared Task on Automatic Text Correction for Arabic - ACL Anthology",
+      "headings": [
+        "The First QALB Shared Task on Automatic Text Correction for A rabic"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP06",
+      "plan_line": 457,
+      "url": "https://www.arabiclearnercorpus.com/",
+      "http_status": 200,
+      "final_url": "https://www.arabiclearnercorpus.com/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "HOME | arabiclearnercorpus",
+      "headings": [
+        "NEW",
+        "Welcome to the Arabic Learner Corpus website",
+        "SEARCH THE CORPUS",
+        "on the following websites"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP07",
+      "plan_line": 458,
+      "url": "https://aclanthology.org/2022.lrec-1.9/",
+      "http_status": 200,
+      "final_url": "https://aclanthology.org/2022.lrec-1.9/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ZAEBUC: An Annotated Arabic-English Bilingual Writer Corpus - ACL Anthology",
+      "headings": [
+        "ZAEBUC : An Annotated A rabic- E nglish Bilingual Writer Corpus"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP08",
+      "plan_line": 459,
+      "url": "https://www.zaebuc.org/",
+      "http_status": 200,
+      "final_url": "https://www.zaebuc.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ZAEBUC",
+      "headings": [
+        "ZAEBUC زئـــــــــبق",
+        "Mission: an open bilingual user corpus for research",
+        "ZAEBUC * Corpus",
+        "ZAEBUC Written Corpus",
+        "ZAEBUC Spoken Corpus"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP09",
+      "plan_line": 460,
+      "url": "https://aclanthology.org/2021.conll-1.47/",
+      "http_status": 200,
+      "final_url": "https://aclanthology.org/2021.conll-1.47/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Automatic Error Type Annotation for Arabic - ACL Anthology",
+      "headings": [
+        "Automatic Error Type Annotation for A rabic"
+      ],
+      "checked_at": "2026-12-04T08:31:01Z"
+    },
+    {
+      "source_id": "NLP10",
+      "plan_line": 461,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12190623/",
+      "http_status": 403,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12190623/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "403",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP11",
+      "plan_line": 462,
+      "url": "https://github.com/CAMeL-Lab/camel_tools",
+      "http_status": 200,
+      "final_url": "https://github.com/CAMeL-Lab/camel_tools",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - CAMeL-Lab/camel_tools: A suite of Arabic natural language processing tools developed by the CAMeL Lab at New York University Abu Dhabi. · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Topics",
+        "Resources",
+        "Contributing",
+        "Stars",
+        "Watchers"
+      ],
+      "checked_at": "2026-12-04T08:31:01Z"
+    },
+    {
+      "source_id": "NLP12",
+      "plan_line": 463,
+      "url": "https://camel-guidelines.readthedocs.io/en/latest/",
+      "http_status": 200,
+      "final_url": "https://camel-guidelines.readthedocs.io/en/latest/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "CAMeL Lab Guidelines",
+      "headings": [
+        "CAMeL Lab Guidelines ¶"
+      ],
+      "checked_at": "2026-12-04T08:31:00Z"
+    },
+    {
+      "source_id": "NLP13",
+      "plan_line": 464,
+      "url": "https://github.com/CAMeL-Lab/camel_morph",
+      "http_status": 200,
+      "final_url": "https://github.com/CAMeL-Lab/camel_morph",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - CAMeL-Lab/camel_morph: Camel Morph’s goal is to build large open-source morphological models for Arabic and its dialects across many genres and domains. · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks",
+        "Latest commit"
+      ],
+      "checked_at": "2026-12-04T08:31:01Z"
+    },
+    {
+      "source_id": "NLP14",
+      "plan_line": 465,
+      "url": "https://github.com/CAMeL-Lab/arabic-gec",
+      "http_status": 200,
+      "final_url": "https://github.com/CAMeL-Lab/arabic-gec",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - CAMeL-Lab/arabic-gec: Code, models, and data for \"Advancements in Arabic Grammatical Error Detection and Correction: An Empirical Investigation\". EMNLP 2023. · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Topics",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks"
+      ],
+      "checked_at": "2026-12-04T08:31:01Z"
+    },
+    {
+      "source_id": "NLP15",
+      "plan_line": 466,
+      "url": "https://github.com/hunspell/hunspell",
+      "http_status": 200,
+      "final_url": "https://github.com/hunspell/hunspell",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - hunspell/hunspell: The most popular spellchecking library. · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Topics",
+        "Resources",
+        "Security policy",
+        "Stars",
+        "Watchers"
+      ],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "NLP16",
+      "plan_line": 467,
+      "url": "https://github.com/linuxscout/ayaspell",
+      "http_status": 200,
+      "final_url": "https://github.com/linuxscout/ayaspell",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - linuxscout/ayaspell: AyaSpell Arabic Dictionary for Hunspell Spellchecker · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks",
+        "Latest commit"
+      ],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR01",
+      "plan_line": 553,
+      "url": "https://ksaa.gov.sa/ar/news/مجمع-الملك-سلمان-العالمي-للغة-العربية-يُطلق-منصة-فلك-للمدونات-اللغوية",
+      "http_status": 200,
+      "final_url": "https://ksaa.gov.sa/ar/news/%D9%85%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D8%B3%D9%84%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%8A%D9%8F%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%81%D9%84%D9%83-%D9%84%D9%84%D9%85%D8%AF%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D9%88%D9%8A%D8%A9",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "تفاصيل الخبر | مجمع الملك سلمان العالمي للغة العربية",
+      "headings": [
+        "تفاصيل الخبر",
+        "لا يتوفر بيانات في هذه الصفحة حاليا",
+        "الاقتراحات والتعليقات"
+      ],
+      "checked_at": "2026-12-04T08:31:01Z"
+    },
+    {
+      "source_id": "XAR02",
+      "plan_line": 554,
+      "url": "https://library.ksaa.gov.sa/",
+      "http_status": 200,
+      "final_url": "https://library.ksaa.gov.sa/index",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Ø§ÙÙ ÙØªØ¨Ø© Ø§ÙØ±ÙÙ ÙØ© - Ù Ø¬Ù Ø¹ Ø§ÙÙ ÙÙ Ø³ÙÙ Ø§Ù Ø§ÙØ¹Ø§ÙÙ Ù ÙÙØºØ© Ø§ÙØ¹Ø±Ø¨ÙØ©",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR03",
+      "plan_line": 555,
+      "url": "https://dictionary.ksaa.gov.sa/",
+      "http_status": 200,
+      "final_url": "https://dictionary.ksaa.gov.sa/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "معجم الرياض للغة العربية المعاصرة",
+      "headings": [
+        "معجم الرياض",
+        "أحـدث الكلمات",
+        "كلمة اليوم",
+        "كلمة العام 2026",
+        "عام",
+        "روابط مهمة",
+        "الاتصال والدعم",
+        "تواصل معنا"
+      ],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR04",
+      "plan_line": 556,
+      "url": "https://www.arabacademy.gov.sy/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "SSLError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR05",
+      "plan_line": 557,
+      "url": "https://www.almoajam.org/",
+      "http_status": 200,
+      "final_url": "https://www.almoajam.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "معجم البابطين لشعراء العربية في القرنين التاسع عشر و العشرين",
+      "headings": [
+        "فهارس المعجم"
+      ],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR06",
+      "plan_line": 558,
+      "url": "https://www.alecso.org/",
+      "http_status": 200,
+      "final_url": "https://www.alecso.org/nsite/ar/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "الرئيسية",
+      "headings": [
+        "ما الذي تبحث عنه؟",
+        "فوز الأستاذ يوسف بن عثمان بجائزة ابن خلدون- سنغور للترجمة لعام 2026",
+        "الألكسو تعلن عن نتائج مسابقة الدورة الخامسة من أولمبياد الرياضيات العربي",
+        "الألكسو تهنئ دولة الإمارات العربية المتحدة بعيد الاتحاد الوطني",
+        "دعوة للمشاركة في المؤتمر الدولي العربي الثالث للذكاء الاصطناعي في التعليم -\" من الذكاء الاصطناعي التوليدي إلى الذكاء الا",
+        "المدير العام للألكسو ووزير الثقافة المغربي يفتتحان مشروع إعادة تهيئة عدد من دور الثقافة بالعاصمة الرباط",
+        "تسجيل ملف العربي المشترك العود في قائمة اليونسكو للتراث الثقافي غير المادي",
+        "الألكسو تشارك في الاجتماع الإقليمي الثالث عشر للجان الوطنية لليونسكو في أنقرة"
+      ],
+      "checked_at": "2026-12-04T08:31:04Z"
+    },
+    {
+      "source_id": "XAR07",
+      "plan_line": 559,
+      "url": "https://www.arabization.org.ma/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "SSLError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:04Z"
+    },
+    {
+      "source_id": "XAR08",
+      "plan_line": 560,
+      "url": "https://artsportal.cu.edu.eg/القطاعات/دراســات-عليـا/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "SSLError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR09",
+      "plan_line": 561,
+      "url": "https://artsportal.cu.edu.eg/القطاعات/دراســات-عليـا/نماذج/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "SSLError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:02Z"
+    },
+    {
+      "source_id": "XAR10",
+      "plan_line": 562,
+      "url": "https://scu.eg/en/eksc_units/digital-libraries-unit/",
+      "http_status": 200,
+      "final_url": "https://scu.eg/en/eksc_units/digital-libraries-unit/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Digital Libraries Unit - Supreme Council of Universities",
+      "headings": [
+        "Digital Libraries Unit",
+        "Digital Libraries Unit",
+        "كيف تتجنب النشر في المجلات المفترسة والمزيفة؟",
+        "تقرير الأداء البحثي في مصر 2013-2022",
+        "قوائم المجلات المتخصصة",
+        "نموذج توحيد صياغات أسماء الباحثين",
+        "استمارة طلب الحصول على مؤشر h_index",
+        "استمارة التقدم للحصول على خدمات المكتبات الرقمية"
+      ],
+      "checked_at": "2026-12-04T08:31:04Z"
+    },
+    {
+      "source_id": "XAR11",
+      "plan_line": 563,
+      "url": "https://www.eulc.edu.eg/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectionError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:12Z"
+    },
+    {
+      "source_id": "XAR12",
+      "plan_line": 564,
+      "url": "https://www.qnl.qa/ar",
+      "http_status": 200,
+      "final_url": "https://www.qnl.qa/ar",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Home | مكتبة قطر الوطنية",
+      "headings": [
+        "حلقة الكتابة الإبداعية: الثلاثاء الأول من كل شهر. اضغط هنا للتفاصيل .",
+        "المكتبة بين يديك سارع بتنزيل تطبيق المكتبة اليوم!",
+        "آب ستور جوجل بلاي",
+        "زيارتك لنا أسهل عبر الخط الأخضر لمترو الدوحة",
+        "الشطرنج للجميع: الخميس من كل أسبوع اضغط هنا لمزيد من التفاصيل",
+        "خيوط إبداعية: الخميس من كل أسبوع اضغط هنا لمزيد من التفاصيل",
+        "سلسلة محاضرات عن تاريخ الخليج: برترام توماس – عبر الربع الخالي للتفاصيل، اضغط هنا",
+        "تبادل اللغات: الأربعاء الثاني و الرابع من كل شهر اضغط هنا لمزيد من التفاصيل"
+      ],
+      "checked_at": "2026-12-04T08:31:03Z"
+    },
+    {
+      "source_id": "XAR13",
+      "plan_line": 565,
+      "url": "https://sdl.edu.sa/",
+      "http_status": 200,
+      "final_url": "https://sdl.edu.sa/SDLPortal/Publishers.aspx",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "",
+      "headings": [
+        "مصادر المعرفة",
+        "مصادر المعرفة",
+        "المستودع الرقمي",
+        "المستودع الرقمي",
+        "الوعي المعلوماتي والتـدريـب",
+        "الوعي المعلوماتي والتـدريـب",
+        "بوابة المعرفة في أرقام",
+        "ISI المجلات السعودية الأعلى تقييم المصنفة في"
+      ],
+      "checked_at": "2026-12-04T08:31:04Z"
+    },
+    {
+      "source_id": "XAR14",
+      "plan_line": 566,
+      "url": "https://qspace.qu.edu.qa/",
+      "http_status": 200,
+      "final_url": "https://qspace.qu.edu.qa/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Qspace :: Home",
+      "headings": [
+        "Qatar University Digital Hub"
+      ],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XAR15",
+      "plan_line": 567,
+      "url": "https://journals.ju.edu.jo/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectTimeout",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "XAR16",
+      "plan_line": 568,
+      "url": "https://revues.imist.ma/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectTimeout",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "XAR17",
+      "plan_line": 569,
+      "url": "https://repository.najah.edu/",
+      "http_status": 200,
+      "final_url": "https://repository.najah.edu/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "DSpace Repository :: Home",
+      "headings": [
+        "ANNU Digital Library",
+        "Communities in DSpace",
+        "Recent Submissions"
+      ],
+      "checked_at": "2026-12-04T08:31:05Z"
+    },
+    {
+      "source_id": "XWR01",
+      "plan_line": 570,
+      "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/reverse_outlining.html",
+      "http_status": 200,
+      "final_url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/reverse_outlining.html",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Reverse Outlining - Purdue OWL® - Purdue University",
+      "headings": [
+        "Reverse Outlining: An Exercise for Taking Notes and Revising Your Work",
+        "Welcome to the Purdue OWL",
+        "Resources",
+        "Purdue Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->",
+        "College of Liberal Arts Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->",
+        "Staff/Student Applications Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->"
+      ],
+      "checked_at": "2026-12-04T08:31:05Z"
+    },
+    {
+      "source_id": "XWR02",
+      "plan_line": 571,
+      "url": "https://advice.writing.utoronto.ca/types-of-writing/literature-review/",
+      "http_status": 200,
+      "final_url": "https://advice.writing.utoronto.ca/types-of-writing/literature-review/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "The Literature Review: A Few Tips On Conducting It | Writing Advice",
+      "headings": [
+        "The Literature Review: A Few Tips On Conducting It",
+        "What is a review of the literature?",
+        "Ask yourself questions like these:",
+        "Ask yourself questions like these about each book or article you include:",
+        "Final Notes:"
+      ],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XWR03",
+      "plan_line": 572,
+      "url": "https://writingcenter.unc.edu/tips-and-tools/",
+      "http_status": 200,
+      "final_url": "https://writingcenter.unc.edu/tips-and-tools/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Tips & Tools – The Writing Center",
+      "headings": [
+        "Tips & Tools",
+        "Writing the Paper",
+        "Citation, Style, and Sentence Level Concerns",
+        "Specific Writing Assignments or Contexts",
+        "Writing for Specific Fields",
+        "Additional Resources",
+        "Search this site:"
+      ],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XWR04",
+      "plan_line": 573,
+      "url": "https://writingcenter.fas.harvard.edu/",
+      "http_status": 403,
+      "final_url": "https://writingcenter.fas.harvard.edu/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Access Denied",
+      "headings": [
+        "Access Denied"
+      ],
+      "checked_at": "2026-12-04T08:31:05Z"
+    },
+    {
+      "source_id": "XWR05",
+      "plan_line": 574,
+      "url": "https://www.monash.edu/learnhq",
+      "http_status": 403,
+      "final_url": "https://www.monash.edu/learnhq",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XWR06",
+      "plan_line": 575,
+      "url": "https://www.adelaide.edu.au/writingcentre/",
+      "http_status": 200,
+      "final_url": "https://adelaide.edu.au/students/student-services/academic-support/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Academic support",
+      "headings": [
+        "Academic support",
+        "Studying is challenging, but you don't have to do it alone.",
+        "See a Learning Adviser",
+        "Maths Learning Support",
+        "Peer Assisted Study Sessions",
+        "Academic Communication in English (ACE)",
+        "Student Learning Resources Hub",
+        "Studiosity"
+      ],
+      "checked_at": "2026-12-04T08:31:09Z"
+    },
+    {
+      "source_id": "XWR07",
+      "plan_line": 576,
+      "url": "https://owl.purdue.edu/",
+      "http_status": 200,
+      "final_url": "https://owl.purdue.edu/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Purdue OWL® - Purdue OWL® - Purdue University",
+      "headings": [
+        "Welcome to the Purdue OWL®",
+        "Popular Resources",
+        "Suggested Resources",
+        "Resources",
+        "Purdue Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->",
+        "College of Liberal Arts Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->",
+        "Staff/Student Applications Font Awesome fontawesome.com --> Font Awesome fontawesome.com -->"
+      ],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XWR08",
+      "plan_line": 577,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34285662/",
+      "http_status": 203,
+      "final_url": "https://pubmed.ncbi.nlm.nih.gov/34285662/",
+      "content_type": "text/html",
+      "access_state": "HTTP_203",
+      "title": "pubmed.ncbi.nlm.nih.gov",
+      "headings": [
+        "Cookies must be enabled"
+      ],
+      "checked_at": "2026-12-04T08:31:06Z"
+    },
+    {
+      "source_id": "XWR09",
+      "plan_line": 578,
+      "url": "https://www.equator-network.org/",
+      "http_status": 200,
+      "final_url": "https://equator-network.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Reporting Guidelines | Home Page – EQUATOR Network",
+      "headings": [
+        "Write research with clarity and confidence using reporting guidelines :",
+        "Most commonly used reporting guidelines",
+        "Reporting guidelines: Recommendations to help write up research clearly",
+        "Writing manuscripts",
+        "Checking manuscripts",
+        "Writing applications",
+        "People use reporting guidelines in many ways and for many reasons.",
+        "Researchers"
+      ],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR10",
+      "plan_line": 579,
+      "url": "https://publicationethics.org/",
+      "http_status": 403,
+      "final_url": "https://publicationethics.org/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR11",
+      "plan_line": 580,
+      "url": "https://www.crossref.org/labs/retraction-watch/",
+      "http_status": 200,
+      "final_url": "https://www.crossref.org/labs/retraction-watch/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Retraction Watch data in Labs - Crossref",
+      "headings": [
+        "Get involved",
+        "Find a service",
+        "Documentation",
+        "About us",
+        "Better grants metadata: what's new in our 0.3.0 schema",
+        "The web deposit form is planning its retirement",
+        "POSI 2.0 Crossref self-assessment 2026",
+        "Good infrastructure is patient work: #Crossref2026 highlights"
+      ],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR12",
+      "plan_line": 581,
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "http_status": 200,
+      "final_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "REST API - Crossref",
+      "headings": [
+        "Get involved",
+        "Find a service",
+        "Documentation",
+        "About us",
+        "Better grants metadata: what's new in our 0.3.0 schema",
+        "The web deposit form is planning its retirement",
+        "POSI 2.0 Crossref self-assessment 2026",
+        "Good infrastructure is patient work: #Crossref2026 highlights"
+      ],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR13",
+      "plan_line": 582,
+      "url": "https://docs.openalex.org/",
+      "http_status": 200,
+      "final_url": "https://help.openalex.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "OpenAlex Help Center",
+      "headings": [
+        "OpenAlex Help Center"
+      ],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR14",
+      "plan_line": 583,
+      "url": "https://support.datacite.org/",
+      "http_status": 200,
+      "final_url": "https://support.datacite.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "DataCite Support",
+      "headings": [
+        "DataCite Support",
+        "Getting Started",
+        "DOI Best Practice",
+        "DataCite Fabrica",
+        "Services for Integrators and Harvesters",
+        "DataCite Metadata Guides and Recommendations",
+        "Tracking Research Impact",
+        "Community Use Cases and Examples"
+      ],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XWR15",
+      "plan_line": 584,
+      "url": "https://explore.openaire.eu/",
+      "http_status": 200,
+      "final_url": "https://explore.openaire.eu/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "OpenAIRE | Find and Share research",
+      "headings": [
+        "Discover open linked research .",
+        "243M Publications deduplicated",
+        "243M Publications deduplicated",
+        "26K Research software interlinked with publications",
+        "41M datasets interlinked with publications",
+        "Persistent identifiers and registries",
+        "296 funders and 4M funded grants",
+        "Share your research ."
+      ],
+      "checked_at": "2026-12-04T08:31:07Z"
+    },
+    {
+      "source_id": "XWR16",
+      "plan_line": 585,
+      "url": "https://www.base-search.net/",
+      "http_status": 200,
+      "final_url": "https://www.base-search.net/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Making sure you're not a bot!",
+      "headings": [
+        "Making sure you're not a bot!"
+      ],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XWR17",
+      "plan_line": 586,
+      "url": "https://ndltd.org/",
+      "http_status": 200,
+      "final_url": "https://ndltd.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Networked Digital Library of Theses and Dissertations - NDLTD is an international organization dedicated to promoting the adoption, creation, use, dissemination, and preservation o",
+      "headings": [
+        "USETDA 2026",
+        "ETD 2026 Announcement",
+        "ETD 2025-USETDA 2025 Conference Highlights",
+        "Janette Wright recognized with the 2025 NDLTD Leadership Award",
+        "ETD 2025 Symposium-USETDA 2025 Conference Invitation",
+        "Information",
+        "Membership",
+        "ETD Search"
+      ],
+      "checked_at": "2026-12-04T08:31:09Z"
+    },
+    {
+      "source_id": "XWR18",
+      "plan_line": 587,
+      "url": "https://oatd.org/",
+      "http_status": 403,
+      "final_url": "https://oatd.org/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XEX01",
+      "plan_line": 588,
+      "url": "https://gradresearch.unimelb.edu.au/examination/examination-overview",
+      "http_status": 403,
+      "final_url": "https://gradresearch.unimelb.edu.au/examination/examination-overview",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XEX02",
+      "plan_line": 589,
+      "url": "https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/defending-your-thesis-or-dissertation/",
+      "http_status": 403,
+      "final_url": "https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/defending-your-thesis-or-dissertation/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XEX03",
+      "plan_line": 590,
+      "url": "https://gradresearch.unimelb.edu.au/examination/submitting-your-thesis",
+      "http_status": 403,
+      "final_url": "https://gradresearch.unimelb.edu.au/examination/submitting-your-thesis",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XEX04",
+      "plan_line": 591,
+      "url": "https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/thesis-dissertation/",
+      "http_status": 403,
+      "final_url": "https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/thesis-dissertation/",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:08Z"
+    },
+    {
+      "source_id": "XEX05",
+      "plan_line": 592,
+      "url": "https://www.ox.ac.uk/students/academic/exams/research",
+      "http_status": 403,
+      "final_url": "https://www.ox.ac.uk/students/academic/exams/research",
+      "content_type": "text/html",
+      "access_state": "HTTP_403",
+      "title": "Just a moment...",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:09Z"
+    },
+    {
+      "source_id": "XEX06",
+      "plan_line": 593,
+      "url": "https://www.cambridgestudents.cam.ac.uk/",
+      "http_status": 200,
+      "final_url": "https://www.cambridgestudents.cam.ac.uk/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Home | Cambridge students",
+      "headings": [
+        "Getting around",
+        "Extracurricular",
+        "Rules and processes",
+        "Teaching, learning and assessment",
+        "Graduation",
+        "Skills development",
+        "Fees and funding",
+        "Menu"
+      ],
+      "checked_at": "2026-12-04T08:31:10Z"
+    },
+    {
+      "source_id": "XGIS01",
+      "plan_line": 594,
+      "url": "https://docs.qgis.org/",
+      "http_status": 200,
+      "final_url": "https://www.qgis.org/resources/hub/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "QGIS resources · QGIS",
+      "headings": [
+        "Search the QGIS website",
+        "Resources Â¶",
+        "Documentation Â¶",
+        "Support Â¶"
+      ],
+      "checked_at": "2026-12-04T08:31:10Z"
+    },
+    {
+      "source_id": "XGIS02",
+      "plan_line": 595,
+      "url": "https://gdal.org/",
+      "http_status": 200,
+      "final_url": "https://gdal.org/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GDAL — GDAL documentation",
+      "headings": [
+        "GDAL ",
+        "Index "
+      ],
+      "checked_at": "2026-12-04T08:31:09Z"
+    },
+    {
+      "source_id": "XGIS03",
+      "plan_line": 596,
+      "url": "https://geopandas.org/",
+      "http_status": 200,
+      "final_url": "https://geopandas.org/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GeoPandas 1.2.1 — GeoPandas 1.2.1 documentation",
+      "headings": [
+        "GeoPandas 1.2.1 #",
+        "Description #",
+        "Useful links #",
+        "Supported by #"
+      ],
+      "checked_at": "2026-12-04T08:31:09Z"
+    },
+    {
+      "source_id": "XGIS04",
+      "plan_line": 597,
+      "url": "https://stacspec.org/",
+      "http_status": 200,
+      "final_url": "https://stacspec.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "root.meta.title",
+      "headings": [
+        "Explore",
+        "Resources",
+        "STAC Community"
+      ],
+      "checked_at": "2026-12-04T08:31:10Z"
+    },
+    {
+      "source_id": "XGIS05",
+      "plan_line": 598,
+      "url": "https://www.earthdata.nasa.gov/",
+      "http_status": 200,
+      "final_url": "https://www.earthdata.nasa.gov/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Your Gateway to NASA Earth Observation Data | NASA Earthdata",
+      "headings": [
+        "Your Gateway to NASA Earth Observation Data",
+        "Data Catalog",
+        "Data Tools",
+        "Data Alerts and Outages",
+        "Browse Data by Topic",
+        "New on Earthdata",
+        "Featured Data Tools",
+        "Open Science"
+      ],
+      "checked_at": "2026-12-04T08:31:10Z"
+    },
+    {
+      "source_id": "XGIS06",
+      "plan_line": 599,
+      "url": "https://www.go-fair.org/fair-principles/",
+      "http_status": 200,
+      "final_url": "https://www.gofair.foundation/fair-principles",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "FAIR | GO FAIR Foundation",
+      "headings": [
+        "The FAIR Guiding Principles",
+        "Findable"
+      ],
+      "checked_at": "2026-12-04T08:31:12Z"
+    },
+    {
+      "source_id": "XGIS07",
+      "plan_line": 600,
+      "url": "https://www.usgs.gov/data-management",
+      "http_status": 200,
+      "final_url": "https://www.usgs.gov/data-management",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Data Management | U.S. Geological Survey",
+      "headings": [
+        "Data Management",
+        "Site Organization",
+        "Quick Links",
+        "News"
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "XGIS08",
+      "plan_line": 601,
+      "url": "https://www.ogc.org/",
+      "http_status": 200,
+      "final_url": "https://www.ogc.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "OGC | Open Geospatial Standards for Location Data & GIS",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:11Z"
+    },
+    {
+      "source_id": "XNLP01",
+      "plan_line": 602,
+      "url": "https://github.com/languagetool-org/languagetool",
+      "http_status": 200,
+      "final_url": "https://github.com/languagetool-org/languagetool",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - languagetool-org/languagetool: Style and Grammar Checker for 25+ Languages · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Topics",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks"
+      ],
+      "checked_at": "2026-12-04T08:31:11Z"
+    },
+    {
+      "source_id": "XNLP02",
+      "plan_line": 603,
+      "url": "https://github.com/qcri/nahw-arabic-grammar-benchmark",
+      "http_status": 200,
+      "final_url": "https://github.com/qcri/nahw-arabic-grammar-benchmark",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GitHub - qcri/nahw-arabic-grammar-benchmark: Nahw is a comprehensive benchmark for evaluating Arabic grammar understanding in large language models. It includes multiple-choice gra",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "About",
+        "Resources",
+        "Stars",
+        "Watchers",
+        "Forks",
+        "Latest commit"
+      ],
+      "checked_at": "2026-12-04T08:31:11Z"
+    },
+    {
+      "source_id": "XNLP03",
+      "plan_line": 604,
+      "url": "https://aclanthology.org/",
+      "http_status": 200,
+      "final_url": "https://aclanthology.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ACL Anthology",
+      "headings": [
+        "Events"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "XNLP04",
+      "plan_line": 605,
+      "url": "https://huggingface.co/datasets",
+      "http_status": 200,
+      "final_url": "https://huggingface.co/datasets",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Datasets – Hugging Face",
+      "headings": [
+        "Edit Datasets filters",
+        "Datasets"
+      ],
+      "checked_at": "2026-12-04T08:31:12Z"
+    },
+    {
+      "source_id": "GRS-01",
+      "plan_line": 1740,
+      "url": "https://support.esri.com/en-us/knowledge-base/deprecation-arcgis-desktop-000032677",
+      "http_status": 200,
+      "final_url": "https://support.esri.com/en-us/knowledge-base/deprecation-arcgis-desktop-000032677",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ArcGIS Desktop",
+      "headings": [
+        "ArcGIS Desktop",
+        "Description",
+        "Recommendation",
+        "Get support with AI",
+        "Related Information",
+        "Discover more on this topic"
+      ],
+      "checked_at": "2026-12-04T08:31:12Z"
+    },
+    {
+      "source_id": "GRS-02",
+      "plan_line": 1741,
+      "url": "https://support.esri.com/en-us/knowledge-base/what-are-the-build-numbers-for-releases-of-arcgis-desktop-000008287",
+      "http_status": 200,
+      "final_url": "https://support.esri.com/en-us/knowledge-base/what-are-the-build-numbers-for-releases-of-arcgis-deskt-000008287",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "What Are the Build Numbers for Releases of ArcGIS Desktop (ArcMap)?",
+      "headings": [
+        "What are the build numbers for releases of ArcGIS Desktop (ArcMap)?",
+        "Get support with AI",
+        "Related Information",
+        "Discover more on this topic"
+      ],
+      "checked_at": "2026-12-04T08:31:12Z"
+    },
+    {
+      "source_id": "GRS-03",
+      "plan_line": 1742,
+      "url": "https://pro.arcgis.com/en/pro-app/3.6/arcpy/mapping/migratingfrom10xarcpymapping.htm",
+      "http_status": 200,
+      "final_url": "https://pro.arcgis.com/en/pro-app/3.6/arcpy/mapping/migratingfrom10xarcpymapping.htm",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Migrating from arcpy.mapping to ArcGIS Pro—ArcGIS Pro | Documentation",
+      "headings": [
+        "Migrating from arcpy.mapping to ArcGIS Pro",
+        "Python 3",
+        "Arcpy.mapping is now arcpy.mp",
+        "The ArcGIS Pro project file (.aprx)",
+        "Many of the list functions have moved",
+        "Export functions have moved",
+        "Layer management functions have moved",
+        "Layer files have changed"
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-04",
+      "plan_line": 1743,
+      "url": "https://desktop.arcgis.com/en/arcmap/",
+      "http_status": 200,
+      "final_url": "https://www.esri.com/en-us/arcgis/products/arcgis-desktop/resources",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ArcMap Resources for ArcGIS Desktop | Documentation & Migration Resources",
+      "headings": [
+        "ArcGIS Desktop migration resources",
+        "Review the documentation for ArcMap",
+        "Mapping and visualization",
+        "Analysis and geoprocessing",
+        "Editing and data management",
+        "Migrate from ArcMap",
+        "ArcMap to ArcGIS Pro | Esri Academy",
+        "Step-by-step migration guide"
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-05",
+      "plan_line": 1744,
+      "url": "https://pro.arcgis.com/",
+      "http_status": 200,
+      "final_url": "https://pro.arcgis.com/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-06",
+      "plan_line": 1745,
+      "url": "https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/composer.html",
+      "http_status": 200,
+      "final_url": "https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/composer.html",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "10. Map Rendering and Printing — QGIS Documentation documentation",
+      "headings": [
+        "10. Map Rendering and Printing ï",
+        "10.1. Simple Rendering ï",
+        "10.2. Rendering layers with different CRS ï",
+        "10.3. Output using print layout ï",
+        "10.3.1. Checking layout validity ï",
+        "10.3.2. Exporting the layout ï",
+        "10.3.3. Exporting a layout atlas ï"
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-07",
+      "plan_line": 1746,
+      "url": "https://docs.qgis.org/",
+      "http_status": 200,
+      "final_url": "https://www.qgis.org/resources/hub/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "QGIS resources · QGIS",
+      "headings": [
+        "Search the QGIS website",
+        "Resources Â¶",
+        "Documentation Â¶",
+        "Support Â¶"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-08",
+      "plan_line": 1747,
+      "url": "https://gdal.org/en/stable/drivers/vector/openfilegdb.html",
+      "http_status": 200,
+      "final_url": "https://gdal.org/en/stable/drivers/vector/openfilegdb.html",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ESRI File Geodatabase vector (OpenFileGDB) — GDAL documentation",
+      "headings": [
+        "ESRI File Geodatabase vector (OpenFileGDB) ",
+        "Driver capabilities ",
+        "Spatial filtering ",
+        "SQL support ",
+        "Special SQL requests ",
+        "Configuration options ",
+        "Dataset open options ",
+        "Dataset Creation Options "
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-09",
+      "plan_line": 1748,
+      "url": "https://gdal.org/en/stable/drivers/raster/openfilegdb.html",
+      "http_status": 200,
+      "final_url": "https://gdal.org/en/stable/drivers/raster/openfilegdb.html",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ESRI File Geodatabase raster (OpenFileGDB) — GDAL documentation",
+      "headings": [
+        "ESRI File Geodatabase raster (OpenFileGDB) ",
+        "Driver capabilities ",
+        "Connection string ",
+        "Open options ",
+        "Metadata ",
+        "Examples ",
+        "Links ",
+        "Credits "
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-10",
+      "plan_line": 1749,
+      "url": "https://gdal.org/",
+      "http_status": 200,
+      "final_url": "https://gdal.org/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GDAL — GDAL documentation",
+      "headings": [
+        "GDAL ",
+        "Index "
+      ],
+      "checked_at": "2026-12-04T08:31:13Z"
+    },
+    {
+      "source_id": "GRS-11",
+      "plan_line": 1750,
+      "url": "https://proj.org/",
+      "http_status": 200,
+      "final_url": "https://proj.org/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "PROJ — PROJ 9.9.0 documentation",
+      "headings": [
+        "PROJ "
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-12",
+      "plan_line": 1751,
+      "url": "https://www.ogc.org/",
+      "http_status": 200,
+      "final_url": "https://www.ogc.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "OGC | Open Geospatial Standards for Location Data & GIS",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-13",
+      "plan_line": 1752,
+      "url": "https://stacspec.org/",
+      "http_status": 200,
+      "final_url": "https://stacspec.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "root.meta.title",
+      "headings": [
+        "Explore",
+        "Resources",
+        "STAC Community"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-14",
+      "plan_line": 1753,
+      "url": "https://geopandas.org/",
+      "http_status": 200,
+      "final_url": "https://geopandas.org/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GeoPandas 1.2.1 — GeoPandas 1.2.1 documentation",
+      "headings": [
+        "GeoPandas 1.2.1 #",
+        "Description #",
+        "Useful links #",
+        "Supported by #"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-15",
+      "plan_line": 1754,
+      "url": "https://shapely.readthedocs.io/",
+      "http_status": 200,
+      "final_url": "https://shapely.readthedocs.io/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Shapely — Shapely 2.2.0 documentation",
+      "headings": [
+        "Shapely",
+        "Contents",
+        "Shapely #",
+        "What is a ufunc? #",
+        "Multithreading #",
+        "Usage #",
+        "Requirements #",
+        "Installing Shapely #"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-16",
+      "plan_line": 1755,
+      "url": "https://rasterio.readthedocs.io/",
+      "http_status": 200,
+      "final_url": "https://rasterio.readthedocs.io/en/stable/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Rasterio: access to geospatial raster data — rasterio 1.4.4 documentation",
+      "headings": [
+        "Rasterio: access to geospatial raster data ",
+        "Indices and Tables "
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-17",
+      "plan_line": 1756,
+      "url": "https://cfconventions.org/",
+      "http_status": 200,
+      "final_url": "https://cfconventions.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "CF Conventions Home Page",
+      "headings": [
+        "CF Metadata Conventions",
+        "Working draft",
+        "Latest release (1.13)",
+        "Latest vocabularies",
+        "Questions or comments❓",
+        "Other resources",
+        "Get involved"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-18",
+      "plan_line": 1757,
+      "url": "https://grass.osgeo.org/",
+      "http_status": 200,
+      "final_url": "https://grass.osgeo.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "GRASS - Bringing advanced geospatial technologies to the world",
+      "headings": [
+        "GRASS - Geographic Resources Analysis Support System",
+        "Download",
+        "Learn",
+        "Support",
+        "Contribute",
+        "Latest news",
+        "Results of the GRASS PSC elections 2026",
+        "Google Summer of Code 2026 results"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-19",
+      "plan_line": 1758,
+      "url": "https://saga-gis.sourceforge.io/",
+      "http_status": 200,
+      "final_url": "https://saga-gis.sourceforge.io/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "SAGA - System for Automated Geoscientific Analyses",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-20",
+      "plan_line": 1759,
+      "url": "https://pysal.org/",
+      "http_status": 200,
+      "final_url": "https://pysal.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "PySAL",
+      "headings": [
+        "Lib",
+        "Explore",
+        "Model",
+        "Viz",
+        "Funding & Partners"
+      ],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-21",
+      "plan_line": 1760,
+      "url": "https://postgis.net/",
+      "http_status": 200,
+      "final_url": "https://postgis.net/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "PostGIS",
+      "headings": [
+        "More",
+        "Spatial SQL for PostgreSQL",
+        "Find an address",
+        "Find the stops within 500 m",
+        "Group stops by neighborhood",
+        "Map subway coverage",
+        "Add elevation to the map",
+        "Publish the stops"
+      ],
+      "checked_at": "2026-12-04T08:31:15Z"
+    },
+    {
+      "source_id": "GRS-22",
+      "plan_line": 1761,
+      "url": "https://matplotlib.org/",
+      "http_status": 200,
+      "final_url": "https://matplotlib.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Matplotlib — Visualization with Python",
+      "headings": [
+        "Matplotlib: Visualization with Python",
+        "News #",
+        "Resources #",
+        "Domain Specific Tools #",
+        "seaborn",
+        "Cartopy",
+        "DNA Features Viewer",
+        "plotnine"
+      ],
+      "checked_at": "2026-12-04T08:31:15Z"
+    },
+    {
+      "source_id": "GRS-23",
+      "plan_line": 1762,
+      "url": "https://icaci.org/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectionError",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:14Z"
+    },
+    {
+      "source_id": "GRS-24",
+      "plan_line": 1763,
+      "url": "https://gistbok.ucgis.org/",
+      "http_status": 200,
+      "final_url": "https://www.ucgis.org/site/gis-t-body-of-knowledge",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "UCGIS | Page",
+      "headings": [
+        "GIS&T Body of Knowledge",
+        "Living Textbook Platform",
+        "Sponsors and Partners"
+      ],
+      "checked_at": "2026-12-04T08:31:24Z"
+    },
+    {
+      "source_id": "GRS-25",
+      "plan_line": 1764,
+      "url": "https://colorbrewer2.org/",
+      "http_status": 200,
+      "final_url": "https://colorbrewer2.org/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ColorBrewer: Color Advice for Maps",
+      "headings": [
+        "COLOR BREWER 2.0",
+        "color advice for cartography",
+        "Export your selected color scheme:",
+        "Permalink",
+        "Adobe",
+        "GIMP and Inkscape",
+        "JavaScript",
+        "CSS"
+      ],
+      "checked_at": "2026-12-04T08:31:15Z"
+    },
+    {
+      "source_id": "GRS-26",
+      "plan_line": 1765,
+      "url": "https://www.naturalearthdata.com/",
+      "http_status": 200,
+      "final_url": "https://www.naturalearthdata.com/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Natural Earth - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "headings": [
+        "Populated Places",
+        "Bathymetry",
+        "Admin 1 – States, provinces",
+        "Cross Blended Hypso with Shaded Relief and Water",
+        "Admin 0 – Details",
+        "Roads",
+        "Rivers, Lake Centerlines",
+        "Railroads"
+      ],
+      "checked_at": "2026-12-04T08:31:15Z"
+    },
+    {
+      "source_id": "GRS-27",
+      "plan_line": 1766,
+      "url": "https://www.usgs.gov/",
+      "http_status": 200,
+      "final_url": "https://www.usgs.gov/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "USGS.gov | Science for a changing world",
+      "headings": [
+        "Latest Earthquakes",
+        "Could Gas Hydrates Help Meet Future Energy Needs? New Alaska Research Offers Important Insights",
+        "USGS Projects World Production Capacity for 8 Critical Minerals from 2026 to 2030",
+        "World Minerals Outlook projects graphite capacity could grow 20%",
+        "USGS Awards $1.7 Million to 26 States to Preserve Data for Energy, Groundwater, Minerals Exploration",
+        "Funding will help states catalog and protect historic data also used to map hazards",
+        "USGS Study Outlines Scope and Severity of Bat Fatalities at US Wind Energy Facilities",
+        "USGS Releases Assessment of Undiscovered Natural Gas Resources in Alaska’s North Slope"
+      ],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-28",
+      "plan_line": 1767,
+      "url": "https://www.earthdata.nasa.gov/",
+      "http_status": 200,
+      "final_url": "https://www.earthdata.nasa.gov/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Your Gateway to NASA Earth Observation Data | NASA Earthdata",
+      "headings": [
+        "Your Gateway to NASA Earth Observation Data",
+        "Data Catalog",
+        "Data Tools",
+        "Data Alerts and Outages",
+        "Browse Data by Topic",
+        "New on Earthdata",
+        "Featured Data Tools",
+        "Open Science"
+      ],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-29",
+      "plan_line": 1768,
+      "url": "https://dataspace.copernicus.eu/",
+      "http_status": 200,
+      "final_url": "https://dataspace.copernicus.eu/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Copernicus Data Space Ecosystem | Europe's eyes on Earth",
+      "headings": [
+        "Welcome to Copernicus Data Space Ecosystem",
+        "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
+        "Stay informed",
+        "New tutorial notebooks for CLMS High Resolution Water Snow Ice datasets in the Jupyter lab",
+        "Copernicus Browser reaches more than one million visitors in 30 days!",
+        "Discover Federated Datasets in CDSE",
+        "Mapping Europe's Hottest Neighbourhoods: How TreeCity Uses the Copernicus Data Space Ecosystem to Power Urban Heat Risk ",
+        "Harnessing Copernicus Data to Optimize Solar Energy Production at the Benban Solar Park"
+      ],
+      "checked_at": "2026-12-04T08:31:15Z"
+    },
+    {
+      "source_id": "GRS-30",
+      "plan_line": 1769,
+      "url": "https://www.ecmwf.int/",
+      "http_status": 200,
+      "final_url": "https://www.ecmwf.int/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "ECMWF | Advancing global NWP through international collaboration",
+      "headings": [
+        "Advancing global NWP through international collaboration"
+      ],
+      "checked_at": "2026-12-04T08:31:19Z"
+    },
+    {
+      "source_id": "GRS-31",
+      "plan_line": 1770,
+      "url": "https://power.larc.nasa.gov/",
+      "http_status": 200,
+      "final_url": "https://power.larc.nasa.gov/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "NASA POWER | Homepage",
+      "headings": [
+        "POWERing the Future of Energy, Infrastructure, and Agroclimatology",
+        "NASA Prediction Of Worldwide Energy Resources (POWER)",
+        "POWER",
+        "Access",
+        "Engage",
+        "Learn",
+        "About"
+      ],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-32",
+      "plan_line": 1771,
+      "url": "https://www.openstreetmap.org/copyright",
+      "http_status": 200,
+      "final_url": "https://www.openstreetmap.org/copyright",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Copyright and License | OpenStreetMap",
+      "headings": [
+        "OpenStreetMap",
+        "Select Language",
+        "Copyright and License",
+        "OpenStreetMap licensing",
+        "How to credit OpenStreetMap",
+        "Copyright infringement",
+        "Trademarks",
+        "Additional services"
+      ],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-33",
+      "plan_line": 1772,
+      "url": "https://www.capmas.gov.eg/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectTimeout",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:25Z"
+    },
+    {
+      "source_id": "GRS-34",
+      "plan_line": 1773,
+      "url": "https://www.eeaa.gov.eg/",
+      "http_status": null,
+      "access_state": "UNAVAILABLE",
+      "error": "ConnectTimeout",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:26Z"
+    },
+    {
+      "source_id": "GRS-35",
+      "plan_line": 1774,
+      "url": "https://www.who.int/health-topics/air-pollution",
+      "http_status": 200,
+      "final_url": "https://www.who.int/health-topics/air-pollution",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Air pollution",
+      "headings": [
+        "World Health Organization",
+        "All topics",
+        "Resources",
+        "All countries",
+        "Regions",
+        "WHO in countries",
+        "All news",
+        "Focus on"
+      ],
+      "checked_at": "2026-12-04T08:31:17Z"
+    },
+    {
+      "source_id": "GRS-36",
+      "plan_line": 1775,
+      "url": "https://www.fao.org/",
+      "http_status": 200,
+      "final_url": "https://www.fao.org/home/en/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Home | Food and Agriculture Organization of the United Nations",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:17Z"
+    },
+    {
+      "source_id": "GRS-37",
+      "plan_line": 1776,
+      "url": "https://data.humdata.org/",
+      "http_status": 202,
+      "final_url": "https://data.humdata.org/",
+      "content_type": "text/html",
+      "access_state": "HTTP_202",
+      "title": null,
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:16Z"
+    },
+    {
+      "source_id": "GRS-38",
+      "plan_line": 1777,
+      "url": "https://www.itl.nist.gov/div898/handbook/",
+      "http_status": 200,
+      "final_url": "https://www.itl.nist.gov/div898/handbook/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "headings": [],
+      "checked_at": "2026-12-04T08:31:18Z"
+    },
+    {
+      "source_id": "GRS-39",
+      "plan_line": 1778,
+      "url": "https://developers.google.com/earth-engine",
+      "http_status": 200,
+      "final_url": "https://developers.google.com/earth-engine",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "Google Earth Engine  |  Google for Developers",
+      "headings": [
+        "Google Earth Engine",
+        "Welcome to Google Earth Engine",
+        "About Google Earth Engine",
+        "Datasets",
+        "Compute",
+        "APIs",
+        "Apps",
+        "How to use Google Earth Engine"
+      ],
+      "checked_at": "2026-12-04T08:31:17Z"
+    },
+    {
+      "source_id": "GRS-40",
+      "plan_line": 1779,
+      "url": "https://pdal.io/",
+      "http_status": 200,
+      "final_url": "https://pdal.org/en/2.10.2/",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "PDAL - Point Data Abstraction Library — Point Data Abstraction Library (PDAL)",
+      "headings": [
+        "PDAL - Point Data Abstraction Library",
+        "Contents",
+        "PDAL - Point Data Abstraction Library #",
+        "News #",
+        "06-19-2025 #",
+        "02-03-2025 #",
+        "Indices and tables #"
+      ],
+      "checked_at": "2026-12-04T08:31:18Z"
+    },
+    {
+      "source_id": "GRS-41",
+      "plan_line": 1780,
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/NATIVE_RESEARCH_WORKFLOW.md",
+      "http_status": 200,
+      "final_url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/NATIVE_RESEARCH_WORKFLOW.md",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "SIRAG/docs/NATIVE_RESEARCH_WORKFLOW.md at main · ahmadibrahim4geo/SIRAG · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "Files Expand file tree",
+        "Breadcrumbs",
+        "NATIVE_RESEARCH_WORKFLOW.md",
+        "Latest commit",
+        "History",
+        "Breadcrumbs"
+      ],
+      "checked_at": "2026-12-04T08:31:18Z"
+    },
+    {
+      "source_id": "GRS-42",
+      "plan_line": 1781,
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/RASTER_SCIENCE.md",
+      "http_status": 200,
+      "final_url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/RASTER_SCIENCE.md",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "SIRAG/docs/RASTER_SCIENCE.md at main · ahmadibrahim4geo/SIRAG · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "Files Expand file tree",
+        "Breadcrumbs",
+        "RASTER_SCIENCE.md",
+        "Latest commit",
+        "History",
+        "Breadcrumbs"
+      ],
+      "checked_at": "2026-12-04T08:31:19Z"
+    },
+    {
+      "source_id": "GRS-43",
+      "plan_line": 1782,
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/knowledge/disciplinary-guides/map-review.md",
+      "http_status": 200,
+      "final_url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/knowledge/disciplinary-guides/map-review.md",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "SIRAG/knowledge/disciplinary-guides/map-review.md at main · ahmadibrahim4geo/SIRAG · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "Files Expand file tree",
+        "Breadcrumbs",
+        "map-review.md",
+        "Latest commit",
+        "History",
+        "Breadcrumbs"
+      ],
+      "checked_at": "2026-12-04T08:31:19Z"
+    },
+    {
+      "source_id": "GRS-44",
+      "plan_line": 1783,
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/GEOGRAPHIC_DATA_DISCOVERY.md",
+      "http_status": 200,
+      "final_url": "https://github.com/ahmadibrahim4geo/SIRAG/blob/main/docs/GEOGRAPHIC_DATA_DISCOVERY.md",
+      "content_type": "text/html",
+      "access_state": "WEB_PAGE_CHECKED",
+      "title": "SIRAG/docs/GEOGRAPHIC_DATA_DISCOVERY.md at main · ahmadibrahim4geo/SIRAG · GitHub",
+      "headings": [
+        "Navigation Menu",
+        "Repository navigation",
+        "Files Expand file tree",
+        "Breadcrumbs",
+        "GEOGRAPHIC_DATA_DISCOVERY.md",
+        "Latest commit",
+        "History",
+        "Breadcrumbs"
+      ],
+      "checked_at": "2026-12-04T08:31:19Z"
+    }
+  ]
+}

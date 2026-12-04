@@ -4,6 +4,8 @@ export function findCandidates(registry,query){
 }
 
 export function inspectAtlasCatalog(records, { topic } = {}) {
+ const staged = records?.format === "sirag-easi-staging-v1";
+ if (staged) records = records.candidates;
  if (!Array.isArray(records) || records.length > 20000) throw Error("Expected a bounded Atlas JSON catalog");
  if (topic !== undefined && (typeof topic !== "string" || !topic.trim())) throw Error("Expected an exact topic");
  const seen = new Set(), candidates = [], counts = new Map();
@@ -15,7 +17,7 @@ export function inspectAtlasCatalog(records, { topic } = {}) {
    throw Error("Invalid Atlas title");
   }
   const url = "https://agentskillsatlas.com/skill/?id=" + row.atlas_id;
-  if (row.atlas_url !== url) throw Error("Unexpected Atlas listing URL");
+  if ((staged ? row.discovery_url : row.atlas_url) !== url) throw Error("Unexpected Atlas listing URL");
   if (row.topics !== undefined && typeof row.topics !== "string") throw Error("Invalid Atlas topics");
   const topics = row.topics === undefined ? [row.topic] : row.topics.split(";");
   if (topics.some(label => typeof label !== "string" || !/^[A-Za-z0-9_]{1,100}$/u.test(label)) || new Set(topics).size !== topics.length) {

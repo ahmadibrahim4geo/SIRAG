@@ -1,0 +1,31 @@
+{
+  "version": "v4.1-phase06-frozen",
+  "status": "FROZEN_HELD_OUT",
+  "policy": "STRICT ISOLATION: Never use holdout-corpus.jsonl items to select, tune, or refine deterministic rules or regexes.",
+  "file": "knowledge/arabic-academic/evaluation/holdout-corpus.jsonl",
+  "sha256": "1117b239225adb4d29b04812363d72105858762daaaa248d80797c1a400727b2",
+  "total_items": 300,
+  "unique_text_count": 300,
+  "label_distribution": {
+    "CONFIRMED_ERROR": 100,
+    "VALID_CORRECT": 40,
+    "PERMISSIBLE_VARIANT": 20,
+    "VALID_PROTECTED": 20,
+    "VALID_COUNTEREXAMPLE": 20,
+    "SCIENTIFIC_REVIEW": 100
+  },
+  "category_distribution": {
+    "grammar": 120,
+    "spelling": 20,
+    "orthography-convention": 20,
+    "protected-span": 20,
+    "scientific-review": 60,
+    "cartography": 20,
+    "remote-sensing": 20,
+    "quantitative": 20
+  },
+  "dev_error_bank_count": 160,
+  "dev_valid_counterexamples_count": 160,
+  "independent_human_validation": false,
+  "notes": "300 uniquely composed geographic Arabic evaluation sentences; zero prefix cloning."
+}

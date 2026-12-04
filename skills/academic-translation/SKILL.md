@@ -1,6 +1,6 @@
 ---
 name: academic-translation
-description: "Translate meaning, units, equations and citations faithfully; maintain bilingual term glossary; flag ambiguity."
+description: "Translate meaning, units, equations and citations faithfully; maintain bilingual term glossary; flag ambiguity. DO NOT use for monolingual proofreading when no translation between languages was requested."
 metadata:
   version: "0.2.0-dev"
 ---

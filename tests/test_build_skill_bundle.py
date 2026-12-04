@@ -1,4 +1,6 @@
 import json,sys,tempfile,unittest,zipfile,hashlib
+import os
+import subprocess
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build_skill_bundle import build,root_skill
@@ -9,7 +11,8 @@ class BundleTests(unittest.TestCase):
         skills=[f'skill-{i}' for i in range(60)]
         source='# Synthetic skill\n'+'\n'.join(f'- **{n}** — fixture' for n in skills)+'\n## Capability limits\nThis standalone skill supplies test guidance.\n'
         write('standalone/SKILL.md',source);write('SKILL.md',root_skill(source));write('NOTICE.md','fixture')
-        names=['SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/platforms.json','plugins/full-bundle-files.json']
+        names=['SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/platforms.json','plugins/full-bundle-files.json','knowledge/sample.jsonl']
+        write('knowledge/sample.jsonl','{"id":"1"}\n')
         write('plugins/platforms.json',json.dumps([{'id':'portable','staging_path':'sirag'},{'id':'codex','staging_path':'.agents/skills/sirag'}]))
         for n in skills:
             p=f'skills/{n}/SKILL.md';write(p,'fixture');names.append(p)
@@ -54,11 +57,33 @@ class BundleTests(unittest.TestCase):
             entry.write_text(entry_text+'ع'*12_000,encoding='utf-8')
             with self.assertRaisesRegex(ValueError,'load limit'):
                 build(Path(d)/'oversize',root)
-    def test_symlink_ancestor_rejected(self):
+    def test_linked_ancestor_cannot_escape_repository(self):
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d);root=p/'repo';root.mkdir();self.setup_repo(root);old=root/'skills'/'skill-0';other=p/'outside';old.rename(other)
-            try:old.symlink_to(other,target_is_directory=True)
-            except OSError:self.skipTest('symlink unavailable')
-            with self.assertRaises(ValueError):build(p/'dist',root)
+            p = Path(d)
+            root = p / "repo"
+            root.mkdir()
+            self.setup_repo(root)
+            link = root / "skills" / "skill-0"
+            other = p / "outside"
+            link.rename(other)
+            try:
+                link.symlink_to(other,target_is_directory=True)
+            except OSError:
+                if os.name != "nt":
+                    self.skipTest("Directory symlink unavailable")
+                # Unprivileged Windows can exercise the directory escape with a junction.
+                junction = subprocess.run(
+                    ["powershell.exe","-NoProfile","-NonInteractive","-Command",
+                     "$ErrorActionPreference = 'Stop'; "
+                     "New-Item -ItemType Junction -Path $env:SIRAG_FIXTURE_LINK "
+                     "-Target $env:SIRAG_FIXTURE_TARGET | Out-Null"],
+                    env={**os.environ,"SIRAG_FIXTURE_LINK":str(link),"SIRAG_FIXTURE_TARGET":str(other)},
+                    capture_output=True,timeout=15,check=False,
+                )
+                if junction.returncode != 0:
+                    self.skipTest("Directory symlink and NTFS junction unavailable")
+            self.assertEqual(link.resolve(),other.resolve())
+            with self.assertRaisesRegex(ValueError,"(?:Symlink excluded|Unsafe).*skill-0"):
+                build(p/'dist',root)
             self.assertFalse((p/'dist').exists())
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,207 @@
+{
+  "version": "v4.1-phase07-gri",
+  "source_index": "knowledge/methodologies/plan-method-index.json",
+  "total_indexed_methods": 101,
+  "selection_rules": {
+    "buffer": {
+      "use_for": "Fixed planar metric setback zones",
+      "not_for": "Road travel-time service accessibility",
+      "validation": [
+        "Verify metric CRS",
+        "Check dissolve policy"
+      ]
+    },
+    "clip": {
+      "use_for": "Spatial subsetting within exact AOI boundary",
+      "not_for": "Unclipped attribute summation",
+      "validation": [
+        "Matching CRS",
+        "No topology loss"
+      ]
+    },
+    "reproject": {
+      "use_for": "Harmonizing CRS with verified datum transformation",
+      "not_for": "Assigning missing CRS metadata blindly (use Define Projection instead)",
+      "validation": [
+        "Check EPSG datum transformation"
+      ]
+    },
+    "kriging": {
+      "use_for": "Stationary continuous field interpolation with uncertainty variance surface",
+      "not_for": "Categorical classes or unverified stationarity without empirical variogram",
+      "validation": [
+        "Cross-validation RMSE/MAE",
+        "Variance surface",
+        "Convex hull check"
+      ]
+    },
+    "idw": {
+      "use_for": "Quick local deterministic smooth interpolation inside dense stations",
+      "not_for": "Extrapolating peaks/troughs beyond station values",
+      "validation": [
+        "Power sensitivity",
+        "CV RMSE"
+      ]
+    },
+    "moran_i": {
+      "use_for": "Global spatial autocorrelation magnitude test",
+      "not_for": "Locating specific local hotspots (use Local Gi*/LISA)",
+      "validation": [
+        "Verify spatial weights W",
+        "Permutation test p"
+      ]
+    },
+    "getis_ord_gi_star": {
+      "use_for": "Detecting local high/low spatial clusters with z/p significance",
+      "not_for": "Inferring hotspots from unadjusted choropleth colors",
+      "validation": [
+        "Apply FDR adjustment",
+        "Weights justification"
+      ]
+    },
+    "kde": {
+      "use_for": "Continuous point-event intensity visualization",
+      "not_for": "Formal statistical cluster significance test",
+      "validation": [
+        "Bandwidth sensitivity",
+        "Edge correction",
+        "Metric units"
+      ]
+    },
+    "nearest_school": {
+      "use_for": "Closest facility network/cost assignment",
+      "not_for": "Multi-capacity demand-supply allocation (use 2SFCA)",
+      "validation": [
+        "Check road topology",
+        "Verify units"
+      ]
+    },
+    "landslide_susceptibility": {
+      "use_for": "Relative spatial terrain propensity indexing",
+      "not_for": "Absolute temporal probability or hazard/risk forecasting",
+      "validation": [
+        "Spatial CV ROC-AUC",
+        "Independent landslide holdout"
+      ]
+    },
+    "d8_catchment": {
+      "use_for": "Watershed delineation on hydrologically conditioned metric DEM",
+      "not_for": "Hydrodynamic flood depth/velocity prediction",
+      "validation": [
+        "Verify Z-units",
+        "Check real sinks vs artifact pits"
+      ]
+    },
+    "rusle": {
+      "use_for": "Relative sheet/rill soil detachment indexing",
+      "not_for": "Direct basin sediment yield without SDR",
+      "validation": [
+        "Factor unit harmonization",
+        "Model sensitivity"
+      ]
+    }
+  },
+  "method_ids_covered_in_plan_index": [
+    "buffer",
+    "clip",
+    "intersect",
+    "union",
+    "dissolve",
+    "spatial-join",
+    "overlay",
+    "erase",
+    "near",
+    "euclidean-distance",
+    "geodesic-distance",
+    "nearest-neighbor",
+    "proximity",
+    "shortest-path",
+    "closest-facility",
+    "service-area",
+    "od-cost-matrix",
+    "centrality",
+    "connectivity",
+    "kernel-density",
+    "point-density",
+    "quadrat",
+    "point-pattern",
+    "moran-i",
+    "lisa",
+    "getis-ord-gi-star",
+    "spatial-weights",
+    "spatial-autocorrelation",
+    "spatial-regression",
+    "gwr-mgwr",
+    "model-diagnostics",
+    "idw",
+    "kriging",
+    "spline",
+    "rbf",
+    "cross-validation",
+    "ahp",
+    "topsis",
+    "weighted-overlay",
+    "fuzzy-overlay",
+    "suitability",
+    "sensitivity",
+    "horn-slope",
+    "aspect",
+    "curvature",
+    "tpi",
+    "tri",
+    "hillshade",
+    "profiles",
+    "geomorphometry",
+    "fill-breach",
+    "flow-direction",
+    "flow-accumulation",
+    "watershed",
+    "stream-extraction",
+    "drainage-morphometry",
+    "flood",
+    "landslide",
+    "erosion",
+    "desertification",
+    "drought",
+    "coastal-risk",
+    "urban-growth",
+    "urban-sprawl",
+    "land-use-transition",
+    "urban-suitability",
+    "population-density",
+    "population-distribution",
+    "population-concentration",
+    "population-change",
+    "areal-interpolation",
+    "service-indicators",
+    "coverage",
+    "efficiency",
+    "accessibility",
+    "spatial-equity",
+    "site-selection",
+    "capacity",
+    "climate-mean",
+    "climate-trend",
+    "climate-extremes",
+    "climate-interpolation",
+    "seasonal-comparison",
+    "preprocessing",
+    "spectral-indices",
+    "classification",
+    "change-detection",
+    "lst",
+    "viewshed",
+    "line-of-sight",
+    "terrain-panorama",
+    "landscape-metrics",
+    "fragmentation",
+    "landscape-connectivity",
+    "space-time",
+    "time-series",
+    "change-trend",
+    "random-forest",
+    "xgboost",
+    "spatial-ml",
+    "ml-classification-regression"
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: data-preparation
-description: "Use copies, document joins, unmatched records, projections, alignment and resampling; categorical rasters need category-preserving resampling."
+description: "Use copies, document joins, unmatched records, projections, alignment and resampling; categorical rasters need category-preserving resampling. DO NOT use to invent missing values or fabricate records to complete broken GIS inputs."
 metadata:
   version: "0.2.0-dev"
 ---

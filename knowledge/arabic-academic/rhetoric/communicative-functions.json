@@ -1,0 +1,1100 @@
+{
+  "version": "v4.1-phase05",
+  "total_functions": 76,
+  "total_original_phrases": 293,
+  "policy": "Original contextual academic Arabic seeds conditioned by section, rhetorical_function, claim_form, evidence_state, and avoid_when.",
+  "functions": [
+    {
+      "function_id": "P01",
+      "section": "introduction",
+      "rhetorical_function": "frame-problem",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-intro",
+      "condition": "إظهار المشكلة استنادًا إلى تباين فعلي دون تضخيم أو تعميم مطلق.",
+      "avoid_when": "غابت الأدبيات أو لم تتوافر بيانات أساسية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P02",
+      "section": "introduction",
+      "rhetorical_function": "define-contribution",
+      "claim_form": "novelty-qualified",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "condition": "مقارنة موثقة مع الدراسات المراجعة دون ادعاء أولية مطلقة.",
+      "avoid_when": "عدم وجود مراجعة أدبيات موثقة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P03",
+      "section": "introduction",
+      "rhetorical_function": "decompose-question",
+      "claim_form": "inquiry-structuring",
+      "evidence_states": [
+        "reviewed",
+        "partial",
+        "none"
+      ],
+      "source_id": "WR01-intro",
+      "condition": "تتطلب وجود علاقة فرعية حقيقية بين السؤال الرئيس والمحاور.",
+      "avoid_when": "تفريع أسئلة لا يخدمها التصميم",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P04",
+      "section": "methodology",
+      "rhetorical_function": "justify-scope",
+      "claim_form": "scope-defense",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "لا يجوز اختلاق دوافع لا تستند إلى الواقع البحثي أو إتاحة البيانات.",
+      "avoid_when": "تسويغ نطاق بدوافع لم تُتحقق",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P05",
+      "section": "methodology",
+      "rhetorical_function": "define-analysis-unit",
+      "claim_form": "operationalization",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "GRB-05",
+      "condition": "يجب تحديد وحدة التحليل والسكان أو المساحة المرجعية بوضوح.",
+      "avoid_when": "الخلط بين وحدة التجميع ووحدة الاستنتاج",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P06",
+      "section": "methodology",
+      "rhetorical_function": "operationalize-variable",
+      "claim_form": "operationalization",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "condition": "يلزم تعريف إجرائي ووحدة قياس صريحة.",
+      "avoid_when": "ترك المتغير بمفهوم نظري غامض بلا وحدة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P07",
+      "section": "framework",
+      "rhetorical_function": "delimit-definition",
+      "claim_form": "conceptual-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "condition": "يمنع خلط المصطلحات بين أطر علمية متباينة دون تنبيه.",
+      "avoid_when": "دمج تعريفين متعارضين في مؤشر واحد",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P08",
+      "section": "framework",
+      "rhetorical_function": "present-theoretical-frame",
+      "claim_form": "theoretical-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-intro",
+      "condition": "يجب التحقق من المرجع النظري وملاءمته لسؤال الدراسة.",
+      "avoid_when": "استيراد نظرية لمجرد التزيين دون توظيفها",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P09",
+      "section": "literature",
+      "rhetorical_function": "contrast-definitions",
+      "claim_form": "conceptual-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "يشترط توفر نصّي التعريفين الموثقين.",
+      "avoid_when": "افتراض خلاف اصطلاحي غير موجود في المصدر",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P10",
+      "section": "literature",
+      "rhetorical_function": "synthesize-literature",
+      "claim_form": "literature-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "يشترط الاعتماد على مصفوفة أدلة مقروءة لا سردًا متتابعًا لملخصات.",
+      "avoid_when": "سرد أسماء المؤلفين فقرة بعد أخرى بلا رابط",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P11",
+      "section": "literature",
+      "rhetorical_function": "highlight-contradiction",
+      "claim_form": "conflict-analysis",
+      "evidence_states": [
+        "reviewed",
+        "conflicting"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "تحقق من تكافؤ وحدات المقارنة قبل إعلان التعارض.",
+      "avoid_when": "تضخيم تعارض ناتج عن اختلاف وحدة القياس فقط",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P12",
+      "section": "literature",
+      "rhetorical_function": "explain-literature-variance",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "عرض الأسباب بوصفها احتمالات مقيدة لا جزمًا بتفسيرات لم تُختبر.",
+      "avoid_when": "الجزم بسبب اختلاف الدراسات دون تحليل ثانوي",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P13",
+      "section": "literature",
+      "rhetorical_function": "critique-sample-scope",
+      "claim_form": "methodological-critique",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "نقد موضوعي منصب على حدود التصميم لا التقليل من جهد الباحثين.",
+      "avoid_when": "استخدام ألفاظ تحقيرية مثل دراسة ضعيفة أو فاشلة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P14",
+      "section": "literature",
+      "rhetorical_function": "identify-measurement-gap",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "يستند إلى مسح محدد الأدوات والفترة لا إلى ادعاء انعدام مطلق.",
+      "avoid_when": "تعميم نقص القياس على أدبيات لم تُمسح",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P15",
+      "section": "literature",
+      "rhetorical_function": "identify-application-gap",
+      "claim_form": "gap-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-lit",
+      "condition": "يلزم سجل بحث موثق بالكلمات المفتاحية والفهارس.",
+      "avoid_when": "الادعاء بأن المنطقة لم تُدرس مطلقًا",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P16",
+      "section": "literature",
+      "rhetorical_function": "state-inclusion-criteria",
+      "claim_form": "protocol-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "لا تُذكر إلا المعايير التي طُبقت فعليًا في الفرز.",
+      "avoid_when": "كتابة معايير PRISMA نموذجية دون تنفيذها",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P17",
+      "section": "literature",
+      "rhetorical_function": "document-search-strategy",
+      "claim_form": "protocol-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "حظر ادعاء استعلام فهارس أو تواريخ لم يُنفذ فيها البحث.",
+      "avoid_when": "كتابة استراتيجية بحث مختلقة بأرقام وهمية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P18",
+      "section": "literature",
+      "rhetorical_function": "declare-retrieval-limits",
+      "claim_form": "limitation-disclosure",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "تصريح صادق بحدود الإتاحة وعدم تمثيل العينة للكون البحثي كله.",
+      "avoid_when": "مساواة غير المفهرس أو غير المتاح بانعدام وجوده",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P19",
+      "section": "methodology",
+      "rhetorical_function": "justify-data-selection",
+      "claim_form": "data-provenance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "condition": "يجب ذكر المصدر والإصدار والترخيص وسبب الترجيح.",
+      "avoid_when": "إخفاء عيوب المصدر أو إغفال الترخيص",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P20",
+      "section": "methodology",
+      "rhetorical_function": "align-temporal-windows",
+      "claim_form": "data-hygiene",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "condition": "توافق الزمن بين السلاسل وعدم التلفيق لتغطية فجوات.",
+      "avoid_when": "دمج سنوات مختلفة في طبقة مقارنة واحدة بلا تنبيه",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P21",
+      "section": "methodology",
+      "rhetorical_function": "harmonize-resolution",
+      "claim_form": "spatial-preprocessing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "condition": "لا تدّع أن إعادة التشكيل ترفع الدقة الأصلية للبيانات.",
+      "avoid_when": "زعم تحسين الدقة بمجرد تقليل حجم الخلية في Resampling",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P22",
+      "section": "methodology",
+      "rhetorical_function": "specify-crs-projection",
+      "claim_form": "spatial-provenance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-11",
+      "condition": "يجب تحديد CRS المعرفي والنظام المتري لحساب المساحات والأطوال.",
+      "avoid_when": "حساب المساحات أو الكثافات على نظام إحداثيات جغرافي بالدرجات",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P23",
+      "section": "methodology",
+      "rhetorical_function": "describe-quality-control",
+      "claim_form": "qa-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-08",
+      "condition": "توثيق قواعد كشف القيم الشاذة والهندسة دون حذف انتقائي غير معلن.",
+      "avoid_when": "حذف نقاط لتضخيم معامل التحديد R2 دون سبب",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P24",
+      "section": "methodology",
+      "rhetorical_function": "report-missing-data",
+      "claim_form": "qa-reporting",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "بيان نسبة الفقد وطريقة معالجته وعدم معاملته كصفر.",
+      "avoid_when": "استبدال القيم المفقودة بالصفر في الحساب المكاني",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P25",
+      "section": "methodology",
+      "rhetorical_function": "report-sensitivity",
+      "claim_form": "validation-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "عرض اختبار الحساسية الحقيقي عند تغير المعاملات أو الحدود.",
+      "avoid_when": "وصف النموذج بالمستقر دون اختبار تبديل أي معامل",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P26",
+      "section": "methodology",
+      "rhetorical_function": "justify-parameters",
+      "claim_form": "method-justification",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "عدم اختلاق مبررات معايرة غير منفذة.",
+      "avoid_when": "وضع أوزان أو نصف قطر نطاق دون مرجع أو تجربة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P27",
+      "section": "methodology",
+      "rhetorical_function": "report-validation-split",
+      "claim_form": "validation-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-methods",
+      "condition": "منع تسرب بيانات التدريب إلى عينة التحقق وتوضيح آلية الفصل.",
+      "avoid_when": "استخدام نقاط التدريب نفسها في حساب دقة التصنيف النهائية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P28",
+      "section": "results",
+      "rhetorical_function": "state-uncertainty",
+      "claim_form": "uncertainty-reporting",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "عدم اختلاق فترات ثقة أو حدود خطأ لم تُحسب.",
+      "avoid_when": "حذف هامش الخطأ لإظهار نتيجة مصطنعة اليقين",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P29",
+      "section": "results",
+      "rhetorical_function": "report-direct-finding",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "نتيجة مباشرة لا تُضعف بتحوط زائد ولا تُوسّع خارج نطاقها.",
+      "avoid_when": "إضافة «ربما» لقيمة مرصودة ثابتة في الجدول",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P30",
+      "section": "results",
+      "rhetorical_function": "describe-spatial-pattern",
+      "claim_form": "spatial-reading",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-06",
+      "condition": "فصل وصف النمط البصري عن الدلالة الإحصائية للعنقود.",
+      "avoid_when": "استنتاج وجود بؤرة ساخنة دالة بمجرد رؤية لون داكن",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P31",
+      "section": "results",
+      "rhetorical_function": "present-temporal-change",
+      "claim_form": "temporal-comparison",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "فرق بين فترتين لا يُسمى اتجاهًا طويل المدى دون اختبار اتجاه.",
+      "avoid_when": "تعميم تغير نقطتين زمنيتين على مسار مناخي ممتد",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P32",
+      "section": "results",
+      "rhetorical_function": "distinguish-relative-absolute",
+      "claim_form": "quantitative-precision",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "condition": "استدعاء الحساب الحتمي والتفريق الصارم بين النسبة المئوية والنقطة المئوية.",
+      "avoid_when": "كتابة ارتفاع من 20% إلى 30% يساوي زيادة 10% مئوية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P33",
+      "section": "results",
+      "rhetorical_function": "report-test-statistic",
+      "claim_form": "statistical-reporting",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "condition": "ذكر اسم الاختبار والإحصاءة ودرجات الحرية وقيمة p وحجم الأثر بدقة حتمية.",
+      "avoid_when": "تخمين قيمة p أو حذف درجات الحرية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P34",
+      "section": "results",
+      "rhetorical_function": "assess-practical-significance",
+      "claim_form": "effect-importance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "condition": "عدم مساواة الدلالة الإحصائية p بالأهمية العملية أو الجغرافية.",
+      "avoid_when": "عدم وجود فرق لأن p > 0.05 أو أثر خطير لأن p < 0.001",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P35",
+      "section": "discussion",
+      "rhetorical_function": "acknowledge-insufficient-evidence",
+      "claim_form": "absence",
+      "evidence_states": [
+        "reviewed",
+        "partial",
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "condition": "عدم كفاية الدليل لا تعني إثبات العدم أو رفض الفرضية نهائيًا.",
+      "avoid_when": "الجزم بعدم صحة الظاهرة لنقص البيانات",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P36",
+      "section": "results",
+      "rhetorical_function": "separate-observed-from-projected",
+      "claim_form": "conditional-prediction",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "condition": "الفصل الصارم بين المرصود في السجلات والإسقاط المشروط بالنماذج.",
+      "avoid_when": "عرض نتائج السيناريوهات المستقبلية كحقائق واقعة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P37",
+      "section": "discussion",
+      "rhetorical_function": "propose-mechanism",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "الآلية المقترحة فرضية تفسيرية مشروطة بقياسها المستقبلي.",
+      "avoid_when": "صياغة الفرضية كحقيقة سببية مثبتة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P38",
+      "section": "discussion",
+      "rhetorical_function": "interpret-spatial-pattern",
+      "claim_form": "spatial-interpretation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "GRB-06",
+      "condition": "منع القفز من التوزيع أو القرب المكاني إلى السببية.",
+      "avoid_when": "ادعاء أن الطرق سببت العمران من مجرد خريطة تراكب",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P39",
+      "section": "discussion",
+      "rhetorical_function": "note-maup-limitation",
+      "claim_form": "scale-limitation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "condition": "تحديد أثر تعديل الوحدات المساحية MAUP إذا تغيرت المخرجات بتبدل المقياس.",
+      "avoid_when": "إغفال أثر حجم الأحياء أو المحافظات غير المتكافئة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P40",
+      "section": "discussion",
+      "rhetorical_function": "guard-ecological-fallacy",
+      "claim_form": "scale-limitation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-06",
+      "condition": "منع نقل العلاقات المسجلة على مستوى الجماعات والأقاليم إلى الأفراد.",
+      "avoid_when": "التحدث عن سلوك المواطن الفرد من متوسط الإحصاء الإداري",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P41",
+      "section": "discussion",
+      "rhetorical_function": "handle-contradictory-results",
+      "claim_form": "conflict-handling",
+      "evidence_states": [
+        "reviewed",
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "condition": "عرض الأدلة المؤيدة والمخالفة بأمانة دون إخفاء الاستثناءات.",
+      "avoid_when": "حذف الحالات غير المتوافقة مع الفرضية من المناقشة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P42",
+      "section": "discussion",
+      "rhetorical_function": "state-instrument-limitation",
+      "claim_form": "limitation-disclosure",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "condition": "القيود التقنية لا تبرر التزوير وتنبع من مواصفات الأداة الفعلية.",
+      "avoid_when": "إخفاء قيود المستشعر أو تغطية الغيوم أو فجوات المحطة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P43",
+      "section": "discussion",
+      "rhetorical_function": "bound-generalization",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "منع تعميم نتائج إقليم أو فترة على الدولة أو العالم كله.",
+      "avoid_when": "كتابة وتنطبق هذه النتيجة على جميع المناطق العربية",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P44",
+      "section": "discussion",
+      "rhetorical_function": "compare-with-theory",
+      "claim_form": "theoretical-evaluation",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "condition": "الاتساق مع النظرية لا يعني إثباتها القاطع بل عدم دحضها في العينة.",
+      "avoid_when": "إعلان ثبوت صحة النظرية العالمية من دراسة حالة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P45",
+      "section": "conclusion",
+      "rhetorical_function": "link-objective-to-result",
+      "claim_form": "conclusion-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-conc",
+      "condition": "ربط صريح لكل هدف بالنتيجة الداعمة دون نسب مئوية وهمية للإنجاز.",
+      "avoid_when": "تأليف نسب مئوية لإنجاز أهداف الرسالة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P46",
+      "section": "conclusion",
+      "rhetorical_function": "state-scoped-recommendation",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "ذكر الإجراء والمستفيد والقيد وقابلية التنفيذ بلا وعود جازمة.",
+      "avoid_when": "التوصية بسياسة شاملة تقضي على المشكلة تمامًا",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P47",
+      "section": "conclusion",
+      "rhetorical_function": "propose-future-research",
+      "claim_form": "future-work",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-conc",
+      "condition": "يرتبط البحث المستقبلي بنقص معرفي محدد ثبت في الدراسة.",
+      "avoid_when": "سرد أمنيات بحثية عامة لا صلة لها بقيود العمل",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P48",
+      "section": "results",
+      "rhetorical_function": "introduce-figure-map",
+      "claim_form": "visual-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "يتطلب إحالة فعلية لمعرف الشكل الحقيقي وتطابق الأوصاف مع قيمه.",
+      "avoid_when": "إحالة إلى خريطة مفقودة أو وصف لون غير مطابق للقيمة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P49",
+      "section": "results",
+      "rhetorical_function": "interpret-table-accurately",
+      "claim_form": "table-grounding",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "اتساق مجاميع الجدول ووحداته وتطابق النص معه تمامًا.",
+      "avoid_when": "ذكر نسبة أو إجمالي في المتن يناقض مجموع العمود بالجدول",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P50",
+      "section": "review",
+      "rhetorical_function": "respond-to-critic-neutrally",
+      "claim_form": "rebuttal-dialogue",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-disc",
+      "condition": "يُمنع ادعاء إغلاق الملاحظة قبل تحقق التعديل والفرق الحقيقي.",
+      "avoid_when": "الاعتذار العام مع تجاهل تعديل الموضع المذكور",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P51",
+      "section": "review",
+      "rhetorical_function": "acknowledge-limitation-honestly",
+      "claim_form": "transparency",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "الصدق مع حدود البيانات وعدم تزييف قدرات لتجاوز الاعتراض.",
+      "avoid_when": "تغطية النقص بعبارة فضفاضة بلا تقييد للاستنتاج",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P52",
+      "section": "review",
+      "rhetorical_function": "confirm-verified-edit",
+      "claim_form": "revision-closure",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "condition": "لا تُقال عبارة عُدّل النص إلا بعد وجود فرق diff فعلي على النسخة.",
+      "avoid_when": "كتابة تم التعديل بينما الفقرة بقيت كما هي",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P53",
+      "section": "examiner",
+      "rhetorical_function": "present-legitimate-objection",
+      "claim_form": "examiner-critique",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "XEX01",
+      "condition": "نقد موضوعي لا يقوم على رجل قش ولا يصدر حكم نجاح رسميًا.",
+      "avoid_when": "تحريف كلام الباحث لنقده أو تقمص قرار اللجنة الرسمي",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P54",
+      "section": "examiner",
+      "rhetorical_function": "defend-choice-conditionally",
+      "claim_form": "defense-framing",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "condition": "لا دفاع ملفق، والاستناد يكون فقط إلى ما في الرسالة والملفات.",
+      "avoid_when": "تلقين الباحث تبريرًا لعمل لم ينفذه في رسالته",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P55",
+      "section": "methodology",
+      "rhetorical_function": "compare-method-alternatives",
+      "claim_form": "method-comparison",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRB-05",
+      "condition": "المقارنة الموضوعية تذكر شروط الملاءمة لكل بديل لا أفضلية مطلقة.",
+      "avoid_when": "وصف خوارزمية واحدة بأنها الأفضل عالميًا لكل البيئات",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P56",
+      "section": "cohesion",
+      "rhetorical_function": "insert-internal-crossref",
+      "claim_form": "cross-reference",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "condition": "يجب التحقق من تطابق رقم القسم والجدول والشكل وعنوانه الفعلي.",
+      "avoid_when": "الإحالة إلى قسم غير موجود أو تغير رقمه بعد الحذف",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P57",
+      "section": "methodology",
+      "rhetorical_function": "introduce-appendix",
+      "claim_form": "reproducibility-link",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "condition": "يُشترط وجود الملحق والبيانات الفعلية قبل الإحالة إليهما.",
+      "avoid_when": "وعد بملحق أكواد أو بيانات لم يُنشأ",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P58",
+      "section": "cohesion",
+      "rhetorical_function": "resolve-guide-conflict",
+      "claim_form": "institutional-compliance",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR02",
+      "condition": "الحفاظ على السلامة العلمية والنحوية عند الالتزام بضوابط دليل الجهة.",
+      "avoid_when": "الاحتجاج بدليل الجامعة لتبرير أخطاء علمية أو نحوية صريحة",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P59",
+      "section": "advisor",
+      "rhetorical_function": "compare-phrasings",
+      "claim_form": "stylistic-comparison",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "condition": "لا تصنيف للتفضيلات البلاغية المتكافئة كأخطاء نحوية.",
+      "avoid_when": "تخطئة تركيب صحيح مثل تمّ بناءً على تفضيل شخصي",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P60",
+      "section": "examiner",
+      "rhetorical_function": "formulate-conditional-viva-answer",
+      "claim_form": "viva-coaching",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "XEX01",
+      "condition": "لا يجوز تلفيق دفاع عن جانب غير موجود في الدراسة.",
+      "avoid_when": "تحضير إجابة تتظاهر بإجراء تحليل لم يُجرَ",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P61",
+      "section": "results",
+      "rhetorical_function": "report-null-finding",
+      "claim_form": "null-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR15",
+      "condition": "النتيجة السلبية تفيد عدم الكشف فوق قدرة التصميم لا إثبات التطابق التام.",
+      "avoid_when": "اختصار النتيجة غير الدالة بأن المتغيرين متطابقان تمامًا",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P62",
+      "section": "results",
+      "rhetorical_function": "distinguish-proxy-from-construct",
+      "claim_form": "construct-validity",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-27",
+      "condition": "فصل المؤشر البديل (مثل عمود NO2 الفضائي) عن المفهوم الأوسع (التركيز السطحي).",
+      "avoid_when": "تسمية مؤشر فضائي بتركيز هواء تنفسي مباشر",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P63",
+      "section": "results",
+      "rhetorical_function": "describe-spatiotemporal-shift",
+      "claim_form": "spatiotemporal-analysis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "condition": "تتطلب المقارنة الزمانية المكانية خرائط متكافئة الوحدة والمقياس والفواصل.",
+      "avoid_when": "مقارنة خريطتين بفئات غير متطابقة ووصفها كتغير فعلي",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P64",
+      "section": "methodology",
+      "rhetorical_function": "report-reproducibility",
+      "claim_form": "reproducibility-statement",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-10",
+      "condition": "يُشترط تشغيل فعلي نظيف وهامش تطابق موثق.",
+      "avoid_when": "ادعاء القابلية للإعادة دون اختبار إعادة التشغيل",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "P65",
+      "section": "methodology",
+      "rhetorical_function": "credit-data-and-software",
+      "claim_form": "attribution",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "GRS-06",
+      "condition": "ذكر اسم الإصدار والترخيص الفعلي للبرمجية ومزود البيانات.",
+      "avoid_when": "نسبة البيانات والمنصات للباحث دون إسناد جهاتها",
+      "variant_count": 4,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T01",
+      "section": "cohesion",
+      "rhetorical_function": "transition-addition",
+      "claim_form": "rhetorical-addition",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "condition": "تضاف المعلومة حين تقدم بعدًا جديدًا لا مجرد إعادة صياغة.",
+      "avoid_when": "تكرار المعنى ذاته بربط إضافي مثل بالإضافة إلى ذلك",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T02",
+      "section": "cohesion",
+      "rhetorical_function": "transition-elaboration",
+      "claim_form": "rhetorical-elaboration",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "condition": "تفصيل موثق يضيف تفسيرًا مقياسيًا أو موقعيًا.",
+      "avoid_when": "حشو وتكرار الجملة السابقة بألفاظ مطولة",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T03",
+      "section": "cohesion",
+      "rhetorical_function": "transition-example",
+      "claim_form": "rhetorical-example",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "condition": "يجب أن يكون المثال حقيقيًا وموجودًا في بيانات البحث أو أدبياته.",
+      "avoid_when": "ضرب أمثلة مختلقة غير موثقة",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T04",
+      "section": "cohesion",
+      "rhetorical_function": "transition-causality-reason",
+      "claim_form": "methodological-rationale",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "condition": "الربط التعليلي يستند إلى سبب بحثي أو قياسي موثق.",
+      "avoid_when": "التعليل السببي بلا سند",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T05",
+      "section": "cohesion",
+      "rhetorical_function": "transition-section-shift",
+      "claim_form": "structural-transition",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "condition": "ربط موضوعي حقيقي يمهد للقسم التالي.",
+      "avoid_when": "عبارات انتقال آلية محفوظة مثل ومن الجدير بالذكر",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T06",
+      "section": "cohesion",
+      "rhetorical_function": "transition-synthesis-summary",
+      "claim_form": "section-summary",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "AR01",
+      "condition": "تلخيص النتائج المثبتة دون إدخال معطيات أو ادعاءات جديدة.",
+      "avoid_when": "إضافة رقم أو مرجع جديد في فقرة الخلاصة الفرعية",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T07",
+      "section": "conclusion",
+      "rhetorical_function": "transition-final-finding",
+      "claim_form": "conclusion-synthesis",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-conc",
+      "condition": "ربط مباشر بالهدف والدليل الداعم.",
+      "avoid_when": "نتيجة نهائية منقطعة عن أسئلة الدراسة",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T08",
+      "section": "conclusion",
+      "rhetorical_function": "transition-recommendation-bridge",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "نتيجة داعمة وقابلية تنفيذ واضحة.",
+      "avoid_when": "توصية مقطوعة الصلة بما ثبت في النتائج",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T09",
+      "section": "conclusion",
+      "rhetorical_function": "transition-future-bridge",
+      "claim_form": "future-work",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR01-conc",
+      "condition": "يرتبط بنقص معرفي محدد وثابت في حدود الدراسة.",
+      "avoid_when": "خاتمة عمومية لا تشير إلى نقص معين",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T10",
+      "section": "review",
+      "rhetorical_function": "transition-reviewer-reply",
+      "claim_form": "rebuttal-dialogue",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "XEX01",
+      "condition": "عدم ادعاء تعديل لم يُنفذ فعليًا.",
+      "avoid_when": "عبارات شكر مفرطة دون تحديد الموضع والتغيير",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "T11",
+      "section": "advisor",
+      "rhetorical_function": "transition-linguistic-consult",
+      "claim_form": "linguistics-consultation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "AR01",
+      "condition": "شرح مرجعي موضوعي يفرق بين الخطأ والتفضيل.",
+      "avoid_when": "حكم قطعي على تركيبين كلاهما جائز في العربية",
+      "variant_count": 3,
+      "review_state": "VERIFIED_ORIGINAL_SEED"
+    }
+  ]
+}

@@ -1,9 +1,60 @@
 import {normalizeDoi} from "./research.mjs";
+import {gapPreflight} from "../core/scientific-reasoning/advanced-research.mjs";
 const nonempty=x=>typeof x==="string"&&x.trim().length>0&&x.length<=200000;
 const documentTypes=new Set(["research-paper","thesis","scientific-report","research-proposal","standalone-chapter","book","book-chapter","literature-review"]);
 const expositionTypes=new Set(["book","book-chapter","literature-review"]);
 const locationsExist=(ids,hasSection)=>Array.isArray(ids)&&ids.length>0&&ids.every(hasSection);
 function indexed(rows,label){if(!Array.isArray(rows)||rows.length>10000)throw Error("Explicit bounded "+label+" required");const m=new Map();for(const row of rows){if(!row||!nonempty(row.id)||m.has(row.id))throw Error("Unique "+label+" IDs required");m.set(row.id,row)}return m}
+
+const claimForms = new Set([
+ "documented-fact","sample-result","association","possible-explanation","converging-evidence",
+ "absence","literature-absence","literature-scarcity","novelty","causal-effect","effect-importance","conditional-prediction","recommendation"
+]);
+const evidenceStates = new Set(["reviewed","partial","conflicting","unavailable","none"]);
+const literatureForms = new Set(["literature-absence","literature-scarcity","novelty"]);
+
+export function claimStrengthPreflight(spec) {
+ if (!nonempty(spec?.claim) || !claimForms.has(spec.form) || !evidenceStates.has(spec.evidence_state)) {
+  throw Error("Exact claim, explicit epistemic form and evidence state required");
+ }
+ const issues = [];
+ let searchCoverage = null;
+ if (spec.evidence_state !== "reviewed" || !nonempty(spec.evidence_locator)) {
+  issues.push("CLAIM_EVIDENCE_REVIEW_REQUIRED");
+ }
+ if (!nonempty(spec.scope)) issues.push("SCOPE_REQUIRED");
+ if (literatureForms.has(spec.form)) {
+  searchCoverage = gapPreflight(spec.searches ?? []);
+  if (searchCoverage.status === "INSUFFICIENT_SEARCH_COVERAGE" || searchCoverage.failed_or_pending) {
+   issues.push("SEARCH_COVERAGE_INCOMPLETE");
+  }
+  const corpus = spec.screened_corpus;
+  if (!Number.isSafeInteger(corpus?.eligible) || !Number.isSafeInteger(corpus?.matching) ||
+      corpus.eligible < 1 || corpus.matching < 0 || corpus.matching > corpus.eligible || !nonempty(corpus.locator)) {
+   issues.push("SCREENED_CORPUS_REQUIRED");
+  }
+ }
+ if (spec.form === "causal-effect" && (!nonempty(spec.identification?.design) ||
+     !nonempty(spec.identification?.locator) || spec.identification.assumptions_reviewed !== true)) {
+  issues.push("CAUSAL_IDENTIFICATION_REVIEW_REQUIRED");
+ }
+ if (spec.form === "effect-importance" && (!Number.isFinite(spec.effect?.estimate) ||
+     !nonempty(spec.effect?.unit) || !nonempty(spec.effect?.precision_locator) || !nonempty(spec.effect?.decision_basis))) {
+  issues.push("EFFECT_MAGNITUDE_AND_CONTEXT_REQUIRED");
+ }
+ if (spec.form === "conditional-prediction" && !nonempty(spec.scenario_locator)) {
+  issues.push("SCENARIO_CONDITIONS_REQUIRED");
+ }
+ if (spec.form === "absence" && !nonempty(spec.detection_locator)) {
+  issues.push("DETECTION_LIMITS_REQUIRED");
+ }
+ return {
+  status:issues.length?"REVIEW_REQUIRED":"DECLARATIONS_READY_FOR_SEMANTIC_REVIEW",
+  form:spec.form, issues, search_coverage:searchCoverage,
+  support_established:false, auto_apply:false
+ };
+}
+
 export function academicEvidenceAudit(spec,approvedProjectOutline=null){
  if(!spec||!documentTypes.has(spec.document_type))throw Error("Explicit document type required");
  const outline=indexed(spec.outline,"outline"),sections=indexed(spec.sections,"section"),sources=indexed(spec.sources,"source"),claims=indexed(spec.claims,"claim"),objectives=indexed(spec.objectives,"objective");

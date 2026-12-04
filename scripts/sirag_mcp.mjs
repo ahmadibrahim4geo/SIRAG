@@ -9,9 +9,15 @@ import { catalogCandidates } from "./geodata_discovery.mjs";
 import { dataSourceProduct, discoverDataSourceProduct } from "./source_products.mjs";
 import { discoverLiteratureMulti } from "./literature_discovery.mjs";
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
+import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
+import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit } from "./academic_evidence.mjs";
 import { reviewFlow } from "./systematic_review_flow.mjs";
 import { exportReferences } from "./references.mjs";
+import { verifyBibliographyBatch } from "./citation_integrity.mjs";
+import { compareFormulations } from "./advisor_engine.mjs";
+import { runMultiLayerReview } from "../core/role-router/document-map.mjs";
+import { runExaminerCritique, evaluateVivaAnswer, reconcileReviewAndExaminer } from "../core/role-router/examiner.mjs";
 import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
 import {
@@ -40,9 +46,13 @@ import {
   recordIssue,
   decide,
   approvedEdits,
-  sessionSummary
+  sessionSummary,
+  setSessionCharter,
+  getSessionCharter,
+  recordDelegatedAssumption,
+  checkDelegatedStopGate
 } from "../core/role-router/advisory-session.mjs";
-import { saveSession, loadSession } from "./advisory_session.mjs";
+import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs";
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = { name: "sirag-mcp", version: "0.4.0-dev" };
@@ -230,6 +240,76 @@ export const MCP_TOOLS = [
     }
   },
   {
+    name: "sirag_lookup_knowledge",
+    description: "Retrieve verified Arabic grammar, phrase frames, claim-strength rules, section models, bilingual concepts, and GRI cartographic/method guidance for AcademicKnowledgeQuery.",
+    inputSchema: {
+      type: "object",
+      properties: { query: { type: "object" } },
+      required: ["query"]
+    }
+  },
+  {
+    name: "sirag_term_consistency",
+    description: "Check bilingual Arabic/English geospatial terminology consistency across text while keeping protected spans intact (N14).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string" },
+        preferred_terms: { type: "object" }
+      },
+      required: ["text"]
+    }
+  },
+  {
+    name: "sirag_session_charter",
+    description: "Set or inspect a hashed SessionCharter (network_mode, write_mode, autonomy_mode including Delegated assumptions and safety stop gates).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["set", "get", "log_assumption", "check_stop_gate"] },
+        session_state: { type: "object" },
+        payload: { type: "object" }
+      },
+      required: ["action", "session_state"]
+    }
+  },
+  {
+    name: "sirag_numeric_consistency",
+    description: "Run deterministic SciPy statistical recomputation (t/F/chi2/r/z), GRIM integer-mean test, table sum checks, and abstract-body numeric matching (N5).",
+    inputSchema: {
+      type: "object",
+      properties: { payload: { type: "object" } },
+      required: ["payload"]
+    }
+  },
+  {
+    name: "sirag_multi_layer_review",
+    description: "Run L1-L5 multi-layer review with WP-01..10 weak paragraph detection, repetition analysis, term consistency, and bounded review rounds.",
+    inputSchema: {
+      type: "object",
+      properties: { doc: {}, options: { type: "object" } },
+      required: ["doc"]
+    }
+  },
+  {
+    name: "sirag_examiner_review",
+    description: "Run Simulated Academic Examiner & Discussant (Role E) critique across 12 lenses, E4 Mock Viva Q&A, or R+E deduplicated reconciliation. Never confers official verdicts.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["critique", "viva", "reconcile_re"] },
+        doc: {},
+        options: { type: "object" },
+        qid: { type: "string" },
+        answer_text: { type: "string" },
+        manuscript_text: { type: "string" },
+        r_output: { type: "object" },
+        e_output: { type: "object" }
+      },
+      required: ["action"]
+    }
+  },
+  {
     name: "sirag_advisory_session",
     description: "Manage bidirectional SIRAG advisory dialogue state (Quick/Guided/Expert, Goal Card, font choices, mid-session Q&A, delegations). Uses stateless state pass-through unless consent=true + session_dir outside Git are supplied.",
     inputSchema: {
@@ -240,6 +320,7 @@ export const MCP_TOOLS = [
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
         payload: { type: "object" },
+        allow_temp: { type: "boolean", description: "Allow a role result in the local temporary directory for this call." },
         consent: { type: "boolean", description: "Explicit persistence consent (defaults to false)." }
       },
       required: ["action"]
@@ -298,6 +379,7 @@ function handleAdvisorySession(args) {
   const action = args.action;
   const payload = args.payload ?? {};
   const saveWanted = Boolean(args.session_dir);
+  const readEvidence = file => readRoleResult(resolveContainedPath(file, {mustExist:true,allowTemp:args.allow_temp === true}));
   if (saveWanted && args.consent !== true) {
     throw Error("Explicit consent=true required before writing private advisory session snapshots");
   }
@@ -306,7 +388,7 @@ function handleAdvisorySession(args) {
   if (action === "start") {
     state = startSession({ ...payload, consent: args.consent === true && saveWanted });
     if (saveWanted) saveSession(args.session_dir, state, { create: true });
-    return { summary: sessionSummary(state), session_state: state };
+    return { summary: sessionSummary(state, readEvidence), session_state: state };
   }
 
   if (args.session_state) {
@@ -320,7 +402,7 @@ function handleAdvisorySession(args) {
   let nextState = state;
   switch (action) {
     case "summary":
-      return { summary: sessionSummary(state), session_state: state };
+      return { summary: sessionSummary(state, readEvidence), session_state: state };
     case "academic_product":
       nextState = setAcademicProduct(state, payload);
       break;
@@ -331,7 +413,7 @@ function handleAdvisorySession(args) {
       nextState = decideAcademicOutline(state, payload);
       break;
     case "record_role":
-      nextState = recordResearchRole(state, payload);
+      nextState = recordResearchRole(state, payload, readEvidence);
       break;
     case "scope":
       nextState = setScope(state, payload);
@@ -379,7 +461,7 @@ function handleAdvisorySession(args) {
       nextState = decide(state, payload.id, payload.decision, payload.replacement);
       break;
     case "approved_edits":
-      return { summary: sessionSummary(state), session_state: state, approved_edits: approvedEdits(state, payload.ids, payload.sha256) };
+      return { summary: sessionSummary(state, readEvidence), session_state: state, approved_edits: approvedEdits(state, payload.ids, payload.sha256) };
     default:
       throw Error(`Unsupported advisory action: ${action}`);
   }
@@ -387,7 +469,7 @@ function handleAdvisorySession(args) {
   if (saveWanted && args.consent === true) {
     saveSession(args.session_dir, nextState);
   }
-  return { summary: sessionSummary(nextState), session_state: nextState };
+  return { summary: sessionSummary(nextState, readEvidence), session_state: nextState };
 }
 
 function handleReviewManuscript(args) {
@@ -546,6 +628,31 @@ export async function callMcpTool(name, args = {}) {
       return await fetchCrossref(args.spec.expected, args.spec.contract);
     case "sirag_search_methods":
       return searchMethods(getMethodCards(), args.query, { limit: args.limit ?? 12 });
+    case "sirag_lookup_knowledge":
+      return queryAcademicAndGeoKnowledge(args.query);
+    case "sirag_term_consistency":
+      return checkTermConsistency(args.text, args.preferred_terms ?? {});
+    case "sirag_session_charter": {
+      const sess = migrateSession(args.session_state);
+      if (args.action === "set") {
+        const next = setSessionCharter(sess, args.payload ?? {});
+        return { session_state: next, charter: getSessionCharter(next).charter };
+      }
+      if (args.action === "get") return getSessionCharter(sess);
+      if (args.action === "log_assumption") {
+        const next = recordDelegatedAssumption(sess, args.payload ?? {});
+        return { session_state: next, assumptions: next.assumptions };
+      }
+      return checkDelegatedStopGate(sess, args.payload ?? {});
+    }
+    case "sirag_numeric_consistency":
+      return runPythonScript("numeric_consistency.py", [], JSON.stringify(args.payload ?? {}));
+    case "sirag_multi_layer_review":
+      return runMultiLayerReview(args.doc, args.options ?? {});
+    case "sirag_examiner_review":
+      if (args.action === "viva") return evaluateVivaAnswer(args);
+      if (args.action === "reconcile_re") return reconcileReviewAndExaminer(args.r_output, args.e_output);
+      return runExaminerCritique(args.doc, args.options ?? {});
     case "sirag_advisory_session":
       return handleAdvisorySession(args);
     case "sirag_review_manuscript":

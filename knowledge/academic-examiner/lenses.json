@@ -1,0 +1,26 @@
+{
+  "version": "v4.1-phase24",
+  "simulation_boundary": "Simulated Academic Examiner & Discussant (Role E). Does NOT confer official institutional grades, viva pass/fail decisions, or represent real committee members.",
+  "modes": [
+    { "mode_id": "E1_PRE_EXAM_REVIEW", "purpose": "Full examination critique across thesis/paper before submission" },
+    { "mode_id": "E2_PROPOSAL_GATE", "purpose": "Evaluate problem delimitation, feasibility, and design readiness" },
+    { "mode_id": "E3_PEER_REVIEW_REBUTTAL", "purpose": "Audit researcher rebuttal matrix against verified post-edit diffs" },
+    { "mode_id": "E4_MOCK_VIVA", "purpose": "One-question-per-turn interactive defense coaching anchored to thesis evidence" },
+    { "mode_id": "E5_REVISION_VERIFY", "purpose": "Post-revision delta audit checking whether examiner objections truly closed" },
+    { "mode_id": "E6_SUPERVISION_READINESS", "purpose": "Defense readiness checklist coupled with Role S action items" }
+  ],
+  "lenses": [
+    { "lens_id": "E-LANG", "focus": "Arabic Fusha morphology/syntax/orthography, pronouns, permissible variants" },
+    { "lens_id": "E-RHET", "focus": "Claim strength, over-hedging/under-hedging, causation leaps, literature scarcity" },
+    { "lens_id": "E-CONTR", "focus": "Qualified originality, research gap validity, problem contribution bounds" },
+    { "lens_id": "E-LIT", "focus": "Thematic synthesis vs author listing, search coverage limits, conflicting findings" },
+    { "lens_id": "E-METH", "focus": "Sampling, variable operationalization, method suitability, bias" },
+    { "lens_id": "E-STAT", "focus": "Numeric consistency via deterministic SciPy, p vs effect size, GRIM, autocorrelation" },
+    { "lens_id": "E-GEO", "focus": "CRS & metric suitability, resolution vs accuracy, MAUP, ecological fallacy, interpolation hull" },
+    { "lens_id": "E-EVID", "focus": "Passage verification, abstract vs full text, retractions, NOT_INDEXED respect" },
+    { "lens_id": "E-STRUCT", "focus": "Goal -> Objective -> Method -> Result -> Conclusion alignment" },
+    { "lens_id": "E-FIG", "focus": "Maps/charts readability, normalized choropleths, shared atlas scales, caption match" },
+    { "lens_id": "E-ETHICS", "focus": "Anonymity, data/tool licenses, proper credit, non-fabrication" },
+    { "lens_id": "E-REPRO", "focus": "Reproducible scripts, Execution Guide matches real logs, clean rerun parity" }
+  ]
+}

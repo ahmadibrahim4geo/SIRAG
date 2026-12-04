@@ -1,6 +1,6 @@
 ---
 name: bibliometrics
-description: "Normalize author and institution identifiers, deduplicate, document database coverage and avoid treating citation count as quality."
+description: "Normalize author and institution identifiers, deduplicate, document database coverage and avoid treating citation count as quality. DO NOT use as an automated proxy for study validity or to run unconsented scraping beyond authorized metadata catalogs."
 metadata:
   version: "0.2.0-dev"
 ---

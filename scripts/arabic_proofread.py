@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RULES=ROOT/'knowledge'/'terminology'/'arabic-proofreading-rules.json'
 CATS={'spelling','grammar','punctuation','style','terminology'}
 WORD=re.compile(r'[\u0621-\u063a\u0641-\u064a\u0671-\u06d3\u064b-\u065f\u0670]+')
-PROTECT=re.compile(r'https?://\S+|10\.\d{4,9}/\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|«[^»]*»|“[^”]*”|"[^"\n]*"|\([^()]*\)|\[[^\[\]]*\]',re.UNICODE)
+PROTECT=re.compile(r'https?://\S+|10\.\d{4,9}/\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|«[^»]*»|﴿[^﴾]*﴾|“[^”]*”|"[^"\n]*"|`[^`\n]*`|\$\$[\s\S]*?\$\$|\$[^\n$]+\$|EPSG:\d+|CRS:[A-Za-z0-9:_-]+|\([^()]*\)|\[[^\[\]]*\]',re.UNICODE)
 def read_rules():
     return json.loads(RULES.read_text(encoding='utf-8'))
 def protect_ranges(text,extra,terms):

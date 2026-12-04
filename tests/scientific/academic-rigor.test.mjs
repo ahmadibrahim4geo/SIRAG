@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {auditSourceReport,auditAcademicText,detectRhetoricAndSyntaxAlerts,planPageBudget,buildSourceLearningMatrix} from "../../scripts/academic_rigor.mjs";
+import {operations} from "../../scripts/operation_registry.mjs";
 
 test("Arabic alerts report only the unprotected target and preserve valid antecedents", () => {
  const text="ورد «لن يفحصون» اقتباسًا. ولن يفحصون السجل. أرفقت ملخص الدراسة الذي تناولته في المناقشة. من الباحثون المشاركون؟";
@@ -24,6 +25,71 @@ test("Arabic correction candidates keep exact offsets and preserve attached pron
   ["spelling","يراجعو","يراجعوا"],["spelling","يفحصواها","يفحصوها"]
  ]);
  for(const {start,end,original} of candidates)assert.equal(text.slice(start,end),original);
+});
+test("Arabic syntax preserves accepted dual and plural forms and locates the scoped corrections",()=>{
+ const text="🔎 بحثنا العلاقة بَيْنَ متغيِّران. لم يدرسون العينة. لَمْ يَدرُسون العينة. بيّن متغيّران الفرق. لم يدرسوا العينة. كتب «لم يدرسون».";
+ const alerts=detectRhetoricAndSyntaxAlerts(text);
+ assert.equal(alerts.find(alert=>alert.code==="AR_DUAL_BAYNA_VARIABLE").rule_reference.source_id,"AR07");
+ assert.match(alerts.find(alert=>alert.code==="AR_FIVE_VERBS_PLURAL_NUN").rule_reference.locator,/الجزم/u);
+ const edits=alerts
+  .flatMap(alert=>alert.category==="grammar"?alert.proposed_edits??[]:[])
+  .sort((a,b)=>a.start-b.start);
+ assert.deepEqual(edits.map(({original,replacement})=>[original,replacement]),[
+  ["متغيِّران","متغيِّرين"],["يدرسون","يدرسوا"],["يَدرُسون","يَدرُسوا"]
+ ]);
+ for(const {start,end,original} of edits)assert.equal(text.slice(start,end),original);
+});
+test("local academic knowledge only returns reviewed sources allowed by the query",()=>{
+ const query=JSON.parse(readFileSync(new URL("../../examples/v41-academic-knowledge-query.json",import.meta.url),"utf8"));
+ const result=operations.knowledgeLookup(query);
+ assert.equal(result.status,"CONTEXTUAL_CANDIDATES");
+ assert.equal(result.auto_apply,false);
+ const ruleIds=result.rules.map(rule=>rule.rule_id);
+ assert.ok(ruleIds.includes("AR_DUAL_BAYNA_VARIABLE"));
+ assert.ok(ruleIds.includes("AR_KILA_PRONOUN_OBLIQUE"));
+ assert.ok(result.rules.every(rule=>rule.source_locator.source_id==="AR07"));
+ assert.match(result.rules.find(rule=>rule.rule_id==="AR_DUAL_BAYNA_VARIABLE").accepted_variants[0],/بيّن/u);
+ assert.equal(operations.knowledgeLookup({...query,permitted_source_ids:[]}).status,"NO_MATCH");
+ assert.equal(operations.knowledgeLookup({...query,language:"en"}).status,"NO_MATCH");
+ assert.throws(()=>operations.knowledgeLookup({...query,permitted_source_ids:null}),/permitted source IDs/);
+ assert.equal(operations.knowledgeLookup({...query,researcher_profile_ref:"private"}).coverage_gaps.length,1);
+});
+test("scarcity wording triggers evidence review without a language replacement",()=>{
+ const example=JSON.parse(readFileSync(new URL("../../examples/v41-claim-strength.json",import.meta.url),"utf8"));
+ const alerts=detectRhetoricAndSyntaxAlerts(example.claim);
+ const rarity=alerts.find(alert=>alert.code==="AR_LITERATURE_SCARCITY");
+ assert.equal(rarity.classification,"SCIENTIFIC_REVIEW");
+ assert.equal(rarity.proposed_edits,undefined);
+ assert.equal(detectRhetoricAndSyntaxAlerts("ورد في المسودة «لم تُدرس هذه الظاهرة إلا نادرًا».").some(alert=>alert.code===rarity.code),false);
+ const preflight=operations.claimStrength(example);
+ assert.equal(preflight.status,"REVIEW_REQUIRED");
+ assert.equal(preflight.search_coverage.completed_sources,0);
+ assert.equal(preflight.support_established,false);
+ assert.equal(preflight.auto_apply,false);
+ assert.ok(preflight.issues.includes("SCREENED_CORPUS_REQUIRED"));
+ assert.ok(preflight.issues.includes("SEARCH_COVERAGE_INCOMPLETE"));
+});
+test("certainty checks preserve documented findings and flag stronger unsupported inferences",()=>{
+ const base={claim:"A synthetic study observed a difference.",scope:"Synthetic sample",evidence_state:"reviewed",evidence_locator:"Fixture table 1"};
+ const observed=operations.claimStrength({...base,form:"sample-result"});
+ assert.equal(observed.status,"DECLARATIONS_READY_FOR_SEMANTIC_REVIEW");
+ assert.deepEqual(observed.issues,[]);
+ assert.deepEqual(operations.claimStrength({...base,form:"causal-effect"}).issues,["CAUSAL_IDENTIFICATION_REVIEW_REQUIRED"]);
+ assert.deepEqual(operations.claimStrength({...base,form:"effect-importance",effect:{p_value:0.01}}).issues,["EFFECT_MAGNITUDE_AND_CONTEXT_REQUIRED"]);
+ assert.deepEqual(operations.claimStrength({...base,form:"absence"}).issues,["DETECTION_LIMITS_REQUIRED"]);
+});
+test("Arabic phrase frames match purpose, section, evidence state and authorized source",()=>{
+ const query={query_id:"phrase-fixture",language:"ar-EG",section:"discussion",
+  rhetorical_function:"propose-explanation",claim_form:"possible-explanation",
+  evidence_state:"partial",permitted_source_ids:["WR02"]};
+ const result=operations.knowledgeLookup(query);
+ assert.deepEqual(result.phrase_frames.map(frame=>frame.frame_id),["AR-PF-POSSIBLE-MECHANISM"]);
+ assert.equal(result.phrase_frames[0].variants.length,2);
+ assert.equal(result.phrase_frames[0].source_locator.source_id,"WR02");
+ assert.equal(result.auto_apply,false);
+ for(const change of [{section:"results"},{evidence_state:"none"},{claim_form:"causal-effect"},{permitted_source_ids:[]}]){
+  assert.equal(operations.knowledgeLookup({...query,...change}).status,"NO_MATCH");
+ }
 });
 
 test("aviation gold-standard source report passes rigor audit",()=>{

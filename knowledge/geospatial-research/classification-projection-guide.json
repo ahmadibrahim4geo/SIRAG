@@ -1,0 +1,81 @@
+{
+  "version": "v4.1-phase07-gri",
+  "classification_methods": [
+    {
+      "method": "natural_breaks_jenks",
+      "best_for": "Single-period exploratory choropleth clustering natural data gaps",
+      "not_for": "Comparing maps across multiple years or regions with different break values",
+      "requires_shared_breaks_in_series": true
+    },
+    {
+      "method": "quantiles",
+      "best_for": "Ordinal regional ranking where equal class counts are explicitly desired",
+      "not_for": "Strongly skewed distributions where extreme outliers get grouped with moderate units",
+      "requires_shared_breaks_in_series": false
+    },
+    {
+      "method": "equal_interval",
+      "best_for": "Uniformly distributed rates or percentages (e.g. 0-100%)",
+      "not_for": "Heavy right-tailed skewed data causing empty middle bins",
+      "requires_shared_breaks_in_series": true
+    },
+    {
+      "method": "standard_deviation",
+      "best_for": "Symmetric near-normal residuals around mean using diverging palette",
+      "not_for": "Bimodal or heavily skewed variables",
+      "requires_shared_breaks_in_series": false
+    },
+    {
+      "method": "defined_thresholds",
+      "best_for": "Policy thresholds, UNDRR/WMO regulatory cutoffs, and multi-year change comparisons",
+      "not_for": "Arbitrary thresholds lacking policy or domain backing",
+      "requires_shared_breaks_in_series": true
+    }
+  ],
+  "projection_rules": [
+    {
+      "task": "area_density_choropleth_land_cover_change",
+      "recommended_crs": [
+        "UTM metric",
+        "Albers Equal-Area",
+        "EPSG:6933 Equal Earth",
+        "EPSG:8857"
+      ],
+      "forbidden_crs": [
+        "EPSG:4326 Geographic",
+        "EPSG:3857 Web Mercator"
+      ]
+    },
+    {
+      "task": "euclidean_distance_kde_network_buffer",
+      "recommended_crs": [
+        "Local UTM Zone",
+        "State/National conformal metric grid"
+      ],
+      "forbidden_crs": [
+        "EPSG:4326 Geographic degrees",
+        "Global non-metric projections"
+      ]
+    },
+    {
+      "task": "navigation_bearing_wind_vector",
+      "recommended_crs": [
+        "Conformal Lambert / Transverse Mercator"
+      ],
+      "forbidden_crs": [
+        "Severe angle-distorting equal-area interrupted world maps"
+      ]
+    },
+    {
+      "task": "global_thematic_reference",
+      "recommended_crs": [
+        "Equal Earth EPSG:8857",
+        "Robinson",
+        "Mollweide"
+      ],
+      "forbidden_crs": [
+        "EPSG:3857 Web Mercator for thematic area comparison"
+      ]
+    }
+  ]
+}

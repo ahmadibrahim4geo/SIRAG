@@ -188,8 +188,9 @@ export function academicBoard(session, product) {
     selection.add("methods-specialist");
   }
   if (writing || !discovery && has("idea","discovery","sources")) selection.add("literature-researcher");
-  if (discovery || product?.source_folder || has("data","discovery")) selection.add("data-collector");
-  if (writing || discovery || product?.source_folder || has("sources","claims","discovery")) selection.add("source-verifier");
+  const useSourceFolder = Boolean(product?.source_folder) && !narrowLanguage;
+  if (discovery || useSourceFolder || has("data","discovery")) selection.add("data-collector");
+  if (writing || discovery || useSourceFolder || has("sources","claims","discovery")) selection.add("source-verifier");
   if (has("statistics")) selection.add("statistician");
   if (has("maps")) { selection.add("gis-analyst"); selection.add("cartographer"); }
   if (has("charts","tables")) selection.add("visualization-specialist");

@@ -62,6 +62,29 @@
     "suggestion": "يُجرّ المثنّى بالياء إذا وقع مضافًا إليه بعد «بين»."
   },
   {
+    "code": "AR_DUAL_BAYNA_VARIABLE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:علاقة|العلاقة|ارتباط|الارتباط|الفرق|فرق|التباين|تباين|المقارنة|مقارنة)[ \\t]+بَ?يْ?نَ?[ \\t]+((متغي(?:ّ\\u0650?|\\u0650ّ?)?ر)ان)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ين",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، العلامات الفرعية للجر في المثنّى",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking", "agreement"],
+      "examples": [{"original": "اختبرنا العلاقة بين متغيّران.", "revision": "اختبرنا العلاقة بين متغيّرين."}],
+      "accepted_variants": ["بيّن متغيّران أثر تغيير المقياس."],
+      "contraindications": ["لا يطبّق عند احتمال قراءة «بين» فعلًا أو عندما يكون النص اقتباسًا محفوظًا."]
+    },
+    "suggestion": "يُجرّ المثنّى بالياء حين يأتي مضافًا إليه بعد الظرف «بين» في تركيب العلاقة أو المقارنة."
+  },
+  {
     "code": "AR_DEMONSTRATIVE_THIS_STUDY",
     "language": "ar",
     "category": "grammar",
@@ -109,9 +132,21 @@
     "category": "grammar",
     "classification": "LIKELY_ERROR",
     "confidence": "high",
-    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لم|لن|كي|أَ?نْ?)[ \\t]+((يستخدم|يحلل|يقارن|يشارك|يفحص|يتحقق|يكون|يستطيع|يستمر|يستجيب|يكتب|يلاحظ|يتوصل|ترصد|تراجع)ون)(?![\\w\\u0621-\\u065f])",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:لَ?مْ?|لن|كي|أَ?نْ?)[ \\t]+((يستخدم|يحلل|يقارن|يشارك|يفحص|يتحقق|يكون|يستطيع|يستمر|يستجيب|يكتب|يلاحظ|يتوصل|ترصد|تراجع|ي[َُ]?دْ?ر[َُ]?س)ون)(?![\\w\\u0621-\\u065f])",
     "edit_group": 1,
     "replacement_template": "\\g<2>وا",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، العلامات الفرعية للنصب والجزم في الأفعال الخمسة",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["verb-mood"],
+      "examples": [{"original": "لم يدرسون القيم المفقودة.", "revision": "لم يدرسوا القيم المفقودة."}],
+      "accepted_variants": ["يدرسون القيم المفقودة.", "لم يدرسوا القيم المفقودة."],
+      "contraindications": ["تُحمى الاقتباسات. راجع نون النسوة وضمير المفعول قبل اعتماد صيغة مشابهة."]
+    },
     "suggestion": "يحذف الجازم أو الناصب نون الأفعال الخمسة. تبقى واو الجماعة والألف الفارقة عندما لا يلحق الفعل ضمير."
   },
   {
@@ -212,6 +247,227 @@
     "edit_group": 1,
     "replacement": "هذه",
     "suggestion": "يشار في هذا السياق إلى جمع غير العاقل باسم الإشارة المؤنث المفرد."
+  },
+  {
+    "code": "AR_KILA_GENDER_STUDIES",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(كلا)[ \\t]+(الدراستين|الخريطتين|المنطقتين|المحطتين|العينتين|المرحلتين|الفترتين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "كلتا",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، الملحق بالمثنى وأحكام كلا وكلتا",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["agreement", "case-marking"],
+      "examples": [{"original": "تظهر كلا الدراستين تفاوتًا.", "revision": "تظهر كلتا الدراستين تفاوتًا."}],
+      "accepted_variants": ["تظهر كلتا الدراستين تفاوتًا.", "تناول الباحث كلا المنهجين."],
+      "contraindications": ["لا تنطبق عند إضافة كلا إلى مذكر أو عند ورودها في اقتباس."]
+    },
+    "suggestion": "يطابق لفظ «كلتا» المضاف إليه المؤنث المثنى."
+  },
+  {
+    "code": "AR_KILTA_GENDER_METHODS",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(كلتا)[ \\t]+(المنهجين|النموذجين|المتغيرين|المؤشرين|المصدرين|الإقليمين|الحوضين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "كلا",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، الملحق بالمثنى وأحكام كلا وكلتا",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["agreement", "case-marking"],
+      "examples": [{"original": "اختبر الباحث كلتا المنهجين.", "revision": "اختبر الباحث كلا المنهجين."}],
+      "accepted_variants": ["اختبر الباحث كلا المنهجين."],
+      "contraindications": ["اقتصر التبديل على المضاف إليه المثنى المذكر الواضح."]
+    },
+    "suggestion": "يطابق لفظ «كلا» المضاف إليه المذكر المثنى."
+  },
+  {
+    "code": "AR_KILA_PRONOUN_OBLIQUE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:ب|(?:من|على|في|إلى|عن)[ \\t]+)(كلاهما)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "كليهما",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، الملحق بالمثنى — جر كلا وكلتا المضافتين إلى الضمير",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking"],
+      "examples": [{"original": "استعان الباحث بكلاهما.", "revision": "استعان الباحث بكليهما."}],
+      "accepted_variants": ["استعان الباحث بكليهما.", "الباحثان كلاهما متفقان."],
+      "contraindications": ["لا يُغيّر عند الرفع نحو «الباحثان كلاهما»."]
+    },
+    "suggestion": "إذا أُضيفت «كلا» إلى ضمير وتقدّمها حرف جر أُعربت إعراب المثنى وجُرّت بالياء: «كليهما»."
+  },
+  {
+    "code": "AR_KILTA_PRONOUN_OBLIQUE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:ب|(?:من|على|في|إلى|عن)[ \\t]+)(كلتاهما)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "كلتيهما",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب، الملحق بالمثنى — جر كلا وكلتا المضافتين إلى الضمير",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking"],
+      "examples": [{"original": "اعتمد على كلتاهما في القياس.", "revision": "اعتمد على كلتيهما في القياس."}],
+      "accepted_variants": ["اعتمد على كلتيهما في القياس.", "الخريطتان كلتاهما دقيقتان."],
+      "contraindications": ["تُحفظ حالة الرفع الابتدائية والتوكيد المرفوع."]
+    },
+    "suggestion": "تُجرّ «كلتا» المضافة إلى ضمير بالياء بعد حرف الجر: «كلتيهما»."
+  },
+  {
+    "code": "AR_KANA_PLURAL_NOUN_CASE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:كان|أصبح|ظلّ?|بات|صار|ما زال|لا يزال)[ \\t]+((الباحث|المشارك|المراجع|المتخصص|المستجيب)ين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ون",
+    "suggestion": "اسم «كان» وأخواتها مرفوع بالواو في جمع المذكر السالم؛ راجع التركيب قبل التعديل."
+  },
+  {
+    "code": "AR_KANA_DUAL_NOUN_CASE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:كان|أصبح|ظلّ?|بات|صار|ما زال|لا يزال)[ \\t]+((المؤشر|المصدر|النموذج|الباحث|المتغيّ?ر)ين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ان",
+    "suggestion": "اسم «كان» وأخواتها مرفوع بالألف في المثنى؛ راجع التركيب قبل التعديل."
+  },
+  {
+    "code": "AR_ASBAHA_PREDICATE_DUAL_CASE",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:أصبح|صار|بات|ظلّ?)[ \\t]+(?:المؤشران|النموذجان|المتغيران|الباحثان)[ \\t]+((مرتفع|متقارب|متطابق|مختلف|واضح|متسق|جاهز|دقيق)ان)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ين",
+    "suggestion": "خبر «أصبح» وأخواتها منصوب؛ يُنصب المثنى بالياء هنا."
+  },
+  {
+    "code": "AR_NAIB_FAIL_DUAL_RAFA",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])[وف]?(?:استُخدم|فُحص|قُورن|رُصد|عُولج)[ \\t]+((نموذج|مؤشر|مصدر|متغيّر)ين)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ان",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "القسم 3: الإعراب — رفع نائب الفاعل المثنى بالألف",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking"],
+      "examples": [{"original": "استُخدم نموذجين في المعايرة.", "revision": "استُخدم نموذجان في المعايرة."}],
+      "accepted_variants": ["استُخدم نموذجان في المعايرة.", "اعتمد على نموذجين."],
+      "contraindications": ["تحقق من بناء الفعل للمجهول قبل تطبيق الرفع."]
+    },
+    "suggestion": "نائب الفاعل المثنى يُرفع بالألف بعد الفعل المبني للمجهول."
+  },
+  {
+    "code": "AR_MAMNU_KHARAAIT_TANWIN",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(خرائطًا|خرائطاً)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "خرائط",
+    "rule_reference": {
+      "source_id": "AR07",
+      "url": "https://chss.ksu.edu.sa/ar/node/4997",
+      "locator": "الممنوع من الصرف — صيغة منتهى الجموع",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking"],
+      "examples": [{"original": "أُعدّت خرائطًا موضوعية.", "revision": "أُعدّت خرائط موضوعية."}],
+      "accepted_variants": ["أُعدّت خرائط موضوعية."],
+      "contraindications": ["تُحفظ الاقتباسات الحرفية."]
+    },
+    "suggestion": "«خرائط» صيغة منتهى الجموع ممنوعة من الصرف، فلا تُنوَّن ولا تُزاد بعد طائها ألف تنوين."
+  },
+  {
+    "code": "AR_AZHARA_TRANSITIVITY",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "STYLE_SUGGESTION",
+    "confidence": "context_required",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(أظهرت[ \\t]+النتائج[ \\t]+عن)(?![\\w\\u0621-\\u065f])",
+    "edit_group": 1,
+    "replacement": "أظهرت النتائج",
+    "suggestion": "يتعدى الفعل «أظهر» بنفسه دون «عن» («أظهرت النتائج زيادةً»)، بخلاف «كشفت عن»."
+  },
+  {
+    "code": "AR_PASSIVE_DECADE_NUMBER",
+    "language": "ar",
+    "category": "grammar",
+    "classification": "LIKELY_ERROR",
+    "confidence": "high",
+    "pattern": "(?<![\\w\\u0621-\\u065f])(?:تم|جرى)[ \\t]+(?:اختيار|فحص|رصد|تحليل)[ \\t]+((عشر|ثلاث|أربع|خمس|ست|سبع|ثمان|تسع)ون)(?=[ \\t]+(?:محطة|دراسة|عينة|نقطة|منطقة|سنة|حالة)(?![\\w\\u0621-\\u065f]))",
+    "edit_group": 1,
+    "replacement_template": "\\g<2>ين",
+    "rule_reference": {
+      "source_id": "AR09",
+      "url": "https://chss.ksu.edu.sa/en/node/5243",
+      "locator": "أحكام ألفاظ العقود وإعرابها في التركيب",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "knowledge_context": {
+      "functions": ["case-marking", "agreement"],
+      "examples": [{"original": "تم اختيار خمسون محطة.", "revision": "تم اختيار خمسين محطة."}],
+      "accepted_variants": ["اختيرت خمسون محطة.", "تم اختيار خمسين محطة."],
+      "contraindications": ["يتغيّر إلى الياء لأن «خمسين» مضاف إليه بعد المصدر، بينما يظل بالواو عند الرفع مثل «اختيرت خمسون محطة»."]
+    },
+    "suggestion": "ألفاظ العقود تُعرب إعراب جمع المذكر السالم؛ فتُجرّ بالياء عند إضافتها إلى المصدر."
+  },
+  {
+    "code": "AR_LITERATURE_SCARCITY",
+    "language": "ar",
+    "category": "style",
+    "classification": "SCIENTIFIC_REVIEW",
+    "confidence": "context_required",
+    "pattern": "(?<![\\w\\u0621-\\u065f])لَ?مْ?[ \\t]+(?:تُ?درَ?سْ?|يُ?درَ?سْ?|تتناول)[ \\t]+[^.?!؟؛\\r\\n]{1,100}?[ \\t]+إلّ?ا[ \\t]+نادر(?:ًا|اً|ا)(?![\\w\\u0621-\\u065f])",
+    "replacement": null,
+    "rule_reference": {
+      "source_id": "WR02",
+      "url": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/",
+      "locator": "Being cautious: introductory section and Devices for avoiding over-generalisation",
+      "access_level": "SECTION_REVIEWED"
+    },
+    "suggestion": "هذا حكم على مدى تناول الموضوع. راجع نطاق البحث ومصادره وعدد الدراسات المفحوصة قبل وصف التناول بالندرة."
   },
   {
     "code": "AR_SCIENTIFIC_ABSOLUTE_CERTAINTY",

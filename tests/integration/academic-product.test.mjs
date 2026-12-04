@@ -34,8 +34,8 @@ test("researcher decisions and functional roles bind to the current outline", as
   session = await act("propose_outline", {sections:changedOutline, reason:"Use approved department wording"}, session.session_state);
   assert.deepEqual(session.summary.academic_product.effective_outline, oldOutline);
   const revision = session.summary.academic_product.outline_proposal.revision;
-  session = await act("record_role", {id:"director",status:"PASS",evidence:"Fixture check before final decision"}, session.session_state);
-  assert.equal(session.summary.research_board[0].status, "PASS");
+  session = await act("record_role", {id:"director",status:"PASS",evidence:"missing-fixture.json#/report"}, session.session_state);
+  assert.equal(session.summary.research_board[0].status, "PARTIAL");
   session = await act("decide_outline", {revision,decision:"accepted"}, session.session_state);
   assert.deepEqual(session.summary.academic_product.effective_outline, changedOutline);
   assert.equal(session.summary.research_board[0].status, "NOT_RUN");
@@ -53,13 +53,47 @@ test("researcher decisions and functional roles bind to the current outline", as
 test("narrow Arabic review only activates applicable board roles", async () => {
   const input = {id:"fixture",entry:"manuscript",mode:"review-only",contract,categories:["grammar"],
     document:{id:"draft",sha256:hash},locations:["body paragraph 3"],
-    product:{kind:"research-paper",work:"review",extent:"part"}};
+    product:{kind:"research-paper",work:"review",extent:"part",source_folder:"tests/fixtures"}};
   const {summary,session_state} = await act("start", input);
   assert.deepEqual(summary.research_board.map(role => role.id), ["director","language-editor","quality-assurance"]);
   assert.deepEqual(summary.next_questions, []);
   await assert.rejects(act("record_role", {id:"data-collector",status:"PASS",evidence:"outside scope"}, session_state), /Scoped role/);
+  await assert.rejects(callMcpTool("sirag_read_source_folder", {
+    folder:"tests/fixtures",read_authorized:true,session_state
+  }), /exceeds the current session scope/);
   const revised = await act("attach_document", {id:"draft-revision",sha256:"b".repeat(64)}, session_state);
   assert.equal(revised.summary.academic_product, null);
+});
+
+test("role PASS requires readable, hash-bound evidence for the current scope", async t => {
+  const dir = mkdtempSync(path.join(os.tmpdir(),"sirag-role-proof-"));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const pathToEvidence = path.join(dir,"run.json");
+  const session = await act("start", {
+    id:"role-proof",entry:"manuscript",mode:"review-only",contract,categories:["grammar"],
+    document:{id:"synthetic",sha256:hash},locations:["paragraph:0"]
+  });
+  const role = session.summary.research_board.find(entry => entry.id === "language-editor");
+  const result = {role_id:role.id,input_sha256:role.input_sha256,run_id:"grammar-review-fixture",status:"PASS"};
+  writeFileSync(pathToEvidence,JSON.stringify({"review/result":result}));
+  const evidence = {kind:"local-json-result",path:pathToEvidence,locator:"/review~1result",
+    input_sha256:role.input_sha256,sha256:fingerprint(pathToEvidence)};
+  const record = (proof,state=session.session_state) => callMcpTool("sirag_advisory_session",{
+    action:"record_role",allow_temp:true,session_state:state,payload:{id:role.id,status:"PASS",evidence:proof}
+  });
+  await assert.rejects(record({...evidence,path:path.join(dir,"missing.json")}),/ENOENT/);
+  await assert.rejects(record({...evidence,locator:"/missing"}),/Pointer does not exist/);
+  await assert.rejects(record({...evidence,sha256:"e".repeat(64)}),/SHA-256 mismatch/);
+  await assert.rejects(act("record_role",{id:role.id,status:"PASS",evidence},session.session_state),/escapes authorized/);
+  const verified = await record(evidence);
+  assert.equal(verified.summary.research_board.find(entry=>entry.id===role.id).status,"PASS");
+  const revised = await act("attach_document",{id:"revision",sha256:"b".repeat(64)},verified.session_state);
+  await assert.rejects(record(evidence,revised.session_state),/current local JSON result/);
+  writeFileSync(pathToEvidence,"{}");
+  const readback = await callMcpTool("sirag_advisory_session",{
+    action:"summary",allow_temp:true,session_state:verified.session_state
+  });
+  assert.equal(readback.summary.research_board.find(entry=>entry.id===role.id).status,"PARTIAL");
 });
 
 test("source table and final site index preserve distinct products, cost and use rights", async () => {
@@ -121,7 +155,7 @@ test("source discovery and delivery honor the current researcher product and net
   await assert.rejects(deliver({...request,mode:"report"}), /differs from session product/);
   const table = await deliver({...request,mode:"table"});
   assert.equal(table.rows[0].name, request.sources[0].name);
-  assert.equal(session.summary.research_board.find(role=>role.id==="data-collector").status, "PASS");
+  assert.equal(session.summary.research_board.find(role=>role.id==="data-collector").status, "PARTIAL");
 });
 
 test("evidence-gated DOCX receives the current approved outline from the dialogue", async t => {

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SIRAG Researcher Adaptive Academic & Cartographic Style Profile",
+  "type": "object",
+  "required": ["profile_version", "scope", "language", "consent", "revision"],
+  "properties": {
+    "profile_version": { "type": "integer", "const": 1 },
+    "profile_id": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "enum": ["researcher_private", "session_ephemeral"] },
+    "language": { "type": "string", "minLength": 2 },
+    "discipline": { "type": "string" },
+    "voice": { "type": "string", "enum": ["third_person", "plural_first", "passive", "institution_policy_or_author_choice"] },
+    "preferred_terms": { "type": "object", "additionalProperties": { "type": "string" } },
+    "avoid_repeated_openers": { "type": "array", "items": { "type": "string" } },
+    "sentence_length_preference": { "type": "string", "enum": ["concise", "balanced", "explanatory"] },
+    "hedging": { "type": "string", "enum": ["evidence_calibrated", "strict_conservative"] },
+    "map_layout_preferences": {
+      "type": "object",
+      "properties": {
+        "default_page_size": { "type": "string", "enum": ["A4_portrait", "A4_landscape", "A3_landscape", "B5_portrait"] },
+        "preferred_palette_sequential": { "type": "string" },
+        "preferred_palette_diverging": { "type": "string" },
+        "font_family_ar": { "type": "string" },
+        "export_dpi": { "type": "integer", "minimum": 150, "maximum": 600 },
+        "legend_position_ar": { "type": "string", "enum": ["bottom_left", "bottom_right", "outside_right"] }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": ["persist_preferences", "store_raw_text", "share"],
+      "properties": {
+        "persist_preferences": { "type": "boolean", "default": false },
+        "store_raw_text": { "type": "boolean", "default": false },
+        "share": { "type": "boolean", "default": false }
+      }
+    },
+    "provenance": { "type": "array", "items": { "type": "object" } },
+    "feedback_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feedback_id", "decision", "scope", "kind", "persist_authorized", "promotion_status"],
+        "properties": {
+          "feedback_id": { "type": "string" },
+          "decision": { "type": "string", "enum": ["accepted", "accepted_with_modification", "rejected", "deferred"] },
+          "scope": { "type": "string", "enum": ["current_document", "researcher_private"] },
+          "kind": { "type": "string" },
+          "rule_id": { "type": ["string", "null"] },
+          "preference_key": { "type": "string" },
+          "reason": { "type": "string" },
+          "persist_authorized": { "type": "boolean" },
+          "raw_text_stored": { "type": "boolean", "const": false },
+          "promotion_status": { "type": "string", "enum": ["not_a_general_rule", "queued_for_independent_review"] }
+        }
+      }
+    },
+    "revision": { "type": "integer", "minimum": 1 }
+  }
+}

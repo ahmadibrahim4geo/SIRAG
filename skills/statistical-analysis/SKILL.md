@@ -1,6 +1,6 @@
 ---
 name: statistical-analysis
-description: "Check design, independence, distribution, spatial/temporal autocorrelation, effect sizes and uncertainty before choosing test."
+description: "Check design, independence, distribution, spatial/temporal autocorrelation, effect sizes and uncertainty before choosing test. DO NOT use language-model mental math for p-values, t/F/chi2/r/z, or table sums (route to deterministic Python/scipy checks)."
 metadata:
   version: "0.2.0-dev"
 ---

@@ -1,6 +1,6 @@
 ---
 name: scientific-visualization
-description: "Distinguish diagrams from measured maps; preserve underlying data, scales, code and documented exaggeration."
+description: "Distinguish diagrams from measured maps; preserve underlying data, scales, code and documented exaggeration. DO NOT use for georeferenced measured cartographic maps requiring CRS/scalebars (use scientific-map-production)."
 metadata:
   version: "0.2.0-dev"
 ---

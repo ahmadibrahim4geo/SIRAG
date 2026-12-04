@@ -1,6 +1,6 @@
 ---
 name: arabic-geographic-academic-writing
-description: "Use precise Arabic geographic terminology and formal prose; protect numeric values, units and citations; provide English term where useful."
+description: "Use precise Arabic geographic terminology and formal prose; protect numeric values, units and citations; provide English term where useful. DO NOT use for editing existing manuscripts in review mode (use arabic-proofreading or scientific-review) or running spatial GIS computations."
 metadata:
   version: "0.2.0-dev"
 ---

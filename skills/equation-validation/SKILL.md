@@ -1,6 +1,6 @@
 ---
 name: equation-validation
-description: "Document formula provenance, units, domain, zero denominators and known-answer test; reject undefined values."
+description: "Document formula provenance, units, domain, zero denominators and known-answer test; reject undefined values. DO NOT use as a substitute for running statistical tests on actual sample observations."
 metadata:
   version: "0.2.0-dev"
 ---
