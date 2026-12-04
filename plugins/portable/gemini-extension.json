@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.2.0-dev",
-  "description": "SIRAG portable bilingual scientific research, source evaluation, academic writing, and GIS QA skill + MCP extension.",
+  "version": "0.9.0-rc",
+  "description": "SIRAG v4.1 portable bilingual scientific research, R/P/S/D/A/E workflows, Arabic/English review, GRI GIS QA, and 23-tool MCP extension.",
   "contextFileName": "SKILL.md",
   "mcpServers": {
     "sirag": {

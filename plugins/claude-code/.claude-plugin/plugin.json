@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.4.0-dev",
-  "description": "SIRAG bilingual scientific research & GIS framework for structured source reports, open-science literature synthesis, page-budgeted academic papers, DOCX redlining & rhetoric auditing, and geospatial QA.",
+  "version": "0.9.0-rc",
+  "description": "SIRAG v4.1 bilingual scientific research & GIS framework: R/P/S/D/A/E roles, 14 recipes, Arabic syntax/rhetoric, DOCX redlining, GRI GIS automation, and 23 local MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"

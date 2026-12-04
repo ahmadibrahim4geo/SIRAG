@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.4.0-dev",
-  "description": "SIRAG bilingual scientific research, DOCX redlining & rhetoric auditing, academic typography, and GIS verification for Cursor.",
+  "version": "0.9.0-rc",
+  "description": "SIRAG v4.1 bilingual scientific research, R/P/S/D/A/E roles, DOCX redlining, academic typography, GRI GIS intelligence, and 23 local MCP tools for Cursor.",
   "skills": "../../standalone",
   "mcpServers": "./mcp.json"
 }

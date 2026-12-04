@@ -8,8 +8,8 @@
     {
       "name": "sirag",
       "source": "./dist/native/sirag-claude-code-plugin",
-      "description": "SIRAG bilingual scientific research, source evaluation, Arabic/English redlining & rhetoric auditing, academic typography, and GIS verification.",
-      "version": "0.4.0-dev"
+      "description": "SIRAG v4.1 bilingual scientific research, R/P/S/D/A/E workflows, Arabic/English redlining, GRI GIS intelligence, and 23 local MCP tools.",
+      "version": "0.9.0-rc"
     }
   ]
 }

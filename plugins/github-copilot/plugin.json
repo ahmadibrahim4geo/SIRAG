@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.4.0-dev",
-  "description": "SIRAG bilingual scientific research, source & literature discovery, DOCX redlining & rhetoric auditing, and GIS QA plugin for GitHub Copilot.",
+  "version": "0.9.0-rc",
+  "description": "SIRAG v4.1 bilingual scientific research, R/P/S/D/A/E workflows, DOCX redlining, GRI GIS QA, and 23-tool local MCP plugin for GitHub Copilot.",
   "skills": "../../standalone",
   "mcp": "./mcp.json"
 }

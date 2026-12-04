@@ -1,8 +1,8 @@
 {
   "name": "sirag",
   "displayName": "SIRAG — Scientific Research & GIS",
-  "version": "0.4.0-dev",
-  "description": "Integrated bilingual (Arabic/English) research institute skill and MCP tools for source & geodata discovery, open-science literature synthesis, domain-agnostic academic writing, syntax/morphology/rhetoric auditing, page-budget planning, and GIS verification.",
+  "version": "0.9.0-rc",
+  "description": "Integrated bilingual (Arabic/English) research institute skill, 14 workflows/recipes, Role E examiner, Geospatial Research Intelligence (GRI), and 23 local MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"

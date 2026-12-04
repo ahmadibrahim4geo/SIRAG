@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.4.0-dev",
-  "description": "SIRAG — Integrated bilingual scientific research & GIS skill + MCP server for OpenAI Codex.",
+  "version": "0.9.0-rc",
+  "description": "SIRAG v4.1 — Bilingual scientific research, R/P/S/D/A/E roles, Arabic/English review, GRI GIS automation, and 23-tool MCP server for OpenAI Codex.",
   "skills": "../../.agents/skills/sirag",
   "mcpServers": "./.mcp.json"
 }

@@ -1,7 +1,7 @@
 # دليل التثبيت والاستدعاء المتكامل لمهارة SIRAG (المرحلة الرابعة)
 
-> **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-02`
-> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر داخل كل عميل.
+> **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-04` (`0.9.0-rc`)
+> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا (`23` أداة) من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر محليًا وما لم يُشغَّل داخل كل عميل خارجي.
 
 ---
 
@@ -65,7 +65,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 
 ## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)
 
-يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **17 أداة**. تستخدم عمليات المستندات ومجلد المراجع بيئة Python المحلية.
+يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **23 أداة**. تستخدم عمليات المستندات ومجلد المراجع بيئة Python المحلية.
 
 1. `sirag_discover_geodata` — البحث ثنائي اللغة في سجل مصادر البيانات المكانية والبيئية والطيران المصنف (`FREE_OPEN` / `FREEMIUM_CONDITIONAL` / `PAID_RESTRICTED`).
 2. `sirag_discover_literature` — البحث الببليوجرافي المفتوح عبر Crossref وOpenAlex وDOAJ (يفشل مغلقًا ما لم يُمرَّر `approve_network: true` و`query_contains_private_data: false`).
@@ -84,6 +84,12 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 15. `sirag_discover_data_sources` — اكتشاف مرشحين لعدة موضوعات بيانات.
 16. `sirag_data_source_product` — تجميع جدول مرقم أو تقرير موسّع بفهرس روابط.
 17. `sirag_read_source_folder` — قراءة مجلد المراجع المحلي المأذون به وتحديد مواضع الاستخراج.
+18. `sirag_lookup_knowledge` — استرجاع قواعد النحو والأساليب والمفاهيم الجغرافية وخرائط الألوان من بنوك المعرفة المشتركة (`V4.1`).
+19. `sirag_term_consistency` — التحقق من توحيد المصطلحات العربية والإنجليزية (`N14`) مع صون النصوص المحمية.
+20. `sirag_session_charter` — تثبيت ميثاق الجلسة وتفويض الافتراضات (`Delegated`) وبوابات التوقف (`Phase 12`).
+21. `sirag_numeric_consistency` — التحقق الإحصائي الحتمي (`t`, `F`, `chi2`, `p`, `GRIM`) عبر SciPy.
+22. `sirag_multi_layer_review` — المراجعة متعددة الطبقات (`L1–L5` والفقرات الضعيفة `WP-01..10`).
+23. `sirag_examiner_review` — تشغيل المناقش العلمي المستقل (`Role E`) وتكامل `RECONCILED_R_PLUS_E` ورفض الدفاع المختلق.
 
 > ملاحظة: لاستخلاص بروفايل خطوط من ملف DOCX عينة أو دليل جامعة مكتوب، نفّذ الأداة المحلية `python scripts/extract_style_profile.py <file>` مباشرة.
 

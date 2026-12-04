@@ -1,6 +1,8 @@
 # Implementation tracker — 0.9.0-rc
 
-## V4.1 Stage 1 Core Acceptance — 4 December 2026
+## V4.1 Stage 1 Core & Stage 2 Platform Packages Complete — 4 December 2026
+
+- **Stage 1 Core Pushed to `main` (`b28e08e`) & Stage 2 Plugins Verified:** Updated all 10 platform adapters, 4 marketplaces, `INSTALL_{AR,EN}.md`, `platforms.json`, `PLATFORM_COMPATIBILITY.md`, and `plugins/full-bundle-files.json`; rebuilt all 10 `plugins/packages/sirag-<platform>-dev.zip` archives and verified isolated `--native` extraction + 23-tool MCP runtime across all 6 native bundles. See [PHASE_31_PLATFORM_ACCEPTANCE.md](../reports/PHASE_31_PLATFORM_ACCEPTANCE.md) and [FINAL_V41_ACCEPTANCE_REPORT.md](../reports/FINAL_V41_ACCEPTANCE_REPORT.md).
 
 - **Phases 00–30 Completed & Verified:** Knowledge banks (`arabic-academic`, `geospatial-research`, `academic-examiner`), `14` recipes (`workflows/recipes/`), `23` MCP tools (`scripts/sirag_mcp.mjs`), NL router (`119/120` = `99.17%`), Phase 10 G1/G2 holdout (`300` items: `l1_precision: 1.0`, `l1_recall: 0.23`, `valid_false_alarm_rate: 0.0`, `protected_span_violations: 0`, `geo: 20/20`), SciPy+GRIM `numeric_consistency.py` (`64/64`), `60`-ref citation benchmark (`N6–N8`), long-doc `202`-page stress test (`25/25`), Phase 29 cross-role scenarios (`41/42` = `97.62%`), and Phase 30 `50`-page `60`-defect + Blind `R` vs `R+E` benchmark (`35` findings, `l1_precision: 1.0`, `l3_recall: 1.0`, `unified_reconciled: 36`).
 - **GRI Runtime Verification:** Real execution passed on ArcMap `10.9.1` (`arcpy` Python 2.7), QGIS `4.2.3-Belém do Pará` (`Qt6`), and Python `3.14.7` (`geopandas`/`matplotlib`/`pymupdf`/`python-docx`) with shapefile sidecars and zero-orphan manifest (`scripts/geospatial_delivery.py`). `ArcGIS Pro` timed out (`BLOCKED`); native LibreOffice/Word COM conversion stayed `NOT_RUN` (`soffice: None`, `win32com: False`).
