@@ -44,9 +44,20 @@ _SCOPE_RESTRICT_RE = re.compile(r"\b(?:only|limited to|restricted to|solely|mere
 _AR_SCOPE_RESTRICT_RE = re.compile(r"(?:فقط|مقتصر|يقتصر|تقتصر|فحسب|حصريًا|دون غير)")
 _AR_UNIVERSAL_RE = re.compile(r"(?:جميع|كافة|بأسرها|مطلقًا|كل المحطات)")
 
-_STAT_NON_SIG_RE = re.compile(r"(?:not\s+(?:statistically\s+)?significant|sans\s+être\s+statistiquement\s+significatif|no\s+significativ|nicht\s+signifikant|statistically\s+insignificant|(?:غير|ليس[\w\u064b-\u0652]*|لم\s+يكن|دون\s+أن\s+يكون)\s+دال[\w\u064b-\u0652]*\s+إحصائي)", re.IGNORECASE)
+_STAT_NON_SIG_RE = re.compile(
+    r"(?:\bnot\s+(?:statistically\s+)?significant\b|\bno\s+(?:statistically\s+)?significant\s+"
+    r"(?:association|correlation|difference|effect|relationship|change|trend)s?\b|"
+    r"sans\s+être\s+statistiquement\s+significatif|no\s+significativ|nicht\s+signifikant|statistically\s+insignificant|"
+    r"(?:غير|ليس[\w\u064b-\u0652]*|لم\s+يكن|دون\s+أن\s+يكون)\s+دال[\w\u064b-\u0652]*\s+إحصائي|"
+    r"(?:لم\s+(?:نجد|يظهر|تظهر|يُرصد|يسجل)|لا\s+يوجد)\s+(?:[\w\u064b-\u0652]+\s+){0,4}"
+    r"(?:دال[\w\u064b-\u0652]*\s+إحصائي|ذ[وي]\s+دلالة\s+إحصائية))",
+    re.IGNORECASE,
+)
 _STAT_SIG_AR_RE = re.compile(r"(?:دال[\w\u064b-\u0652]*\s+إحصائي[\w\u064b-\u0652]*|ذو\s+دلالة\s+إحصائية)")
-_STAT_SIG_EN_RE = re.compile(r"\bstatistically\s+significant\b", re.IGNORECASE)
+_STAT_SIG_EN_RE = re.compile(
+    r"\b(?:statistically\s+significant|significant\s+(?:association|correlation|difference|effect|relationship|change|trend)s?)\b",
+    re.IGNORECASE,
+)
 
 
 def normalize_digits_and_decimals(text: str) -> str:
@@ -223,21 +234,27 @@ def audit_pair_deterministic(
             "target_span": f"p={tp.group(1)}",
             "message": f"p-value altered from {sp.group(1)} to {tp.group(1)}.",
         })
-    elif ar_target and _STAT_NON_SIG_RE.search(src_norm) and _STAT_SIG_AR_RE.search(target_text) and not _STAT_NON_SIG_RE.search(target_text):
+    src_positive = _STAT_SIG_AR_RE if direction.startswith("ar-") else _STAT_SIG_EN_RE
+    tgt_positive = _STAT_SIG_AR_RE if ar_target else _STAT_SIG_EN_RE
+    src_non_sig = bool(_STAT_NON_SIG_RE.search(src_norm))
+    tgt_non_sig = bool(_STAT_NON_SIG_RE.search(tgt_norm))
+    if (src_non_sig and tgt_positive.search(tgt_norm) and not tgt_non_sig) or (
+        tgt_non_sig and src_positive.search(src_norm) and not src_non_sig
+    ):
         issues.append({
             "issue_id": f"TR-STAT-{len(issues) + 1:03d}",
             "category": "STAT_SIGNIFICANCE_MISMATCH",
             "mqm_type": "accuracy/statistics",
             "severity": "CRITICAL",
-            "source_span": "not significant",
-            "target_span": "دال إحصائيًا",
-            "message": "Non-significant statistical finding inverted to statistically significant.",
+            "source_span": source_text[:120],
+            "target_span": target_text[:120],
+            "message": "The statistical significance statement changes polarity between source and target.",
         })
 
     # 6. Negation flip across T1/T2
     if ar_target:
-        src_has_neg = bool(_NEG_SRC_RE.search(src_norm))
-        tgt_has_neg = bool(_NEG_AR_RE.search(target_text))
+        src_has_neg = src_non_sig or bool(_NEG_SRC_RE.search(src_norm))
+        tgt_has_neg = tgt_non_sig or bool(_NEG_AR_RE.search(target_text))
         if src_has_neg != tgt_has_neg:
             issues.append({
                 "issue_id": f"TR-NEG-{len(issues) + 1:03d}",
@@ -249,8 +266,8 @@ def audit_pair_deterministic(
                 "message": "Polarity/negation asymmetry detected between source and Arabic target.",
             })
     else:
-        src_has_neg = bool(_NEG_AR_RE.search(source_text))
-        tgt_has_neg = bool(_NEG_SRC_RE.search(tgt_norm))
+        src_has_neg = src_non_sig or bool(_NEG_AR_RE.search(source_text))
+        tgt_has_neg = tgt_non_sig or bool(_NEG_SRC_RE.search(tgt_norm))
         if src_has_neg != tgt_has_neg:
             issues.append({
                 "issue_id": f"TR-NEG-{len(issues) + 1:03d}",

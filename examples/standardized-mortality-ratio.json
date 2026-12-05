@@ -1,0 +1,4 @@
+{
+  "id": "smr-standardized-mortality",
+  "variables": {"observed_cases": 25, "expected_cases": 15}
+}

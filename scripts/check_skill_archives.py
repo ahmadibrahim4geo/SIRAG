@@ -130,7 +130,9 @@ def verify_native(directory, repo):
     return results
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--native',action='store_true');a=p.parse_args();verify(a.directory)
+    p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--native',action='store_true')
+    p.add_argument('--built-only', action='store_true', help='Check the fresh artifacts before the platform archives are refreshed')
+    a=p.parse_args();verify(a.directory)
     checkout=Path(__file__).resolve().parents[1]
-    if (checkout/'.git').exists():print(json.dumps(verify_tracked(checkout),indent=2))
+    if not a.built_only and (checkout/'.git').exists():print(json.dumps(verify_tracked(checkout),indent=2))
     if a.native:print(json.dumps(verify_native(a.directory,checkout),indent=2))

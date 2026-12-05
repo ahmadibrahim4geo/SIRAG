@@ -2,9 +2,10 @@
 
 Runs deterministic, deduplicated, strictly verifiable tests across all 14 geoscience tracks,
 10 domain packs (DP-01..DP-10), GeoLex p50/p95 lookup latency, privacy/license gates, and
-entity resolution, writing benchmarks/manifests/v4_geoscience_domains_manifest.json.
+entity resolution. By default the runner reports to stdout.
 Keeps V4.0 counts strictly separated from prior 0.9.0-rc B0+B1 (218,079) runs and Human Gold.
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -134,10 +135,17 @@ def run_suite() -> dict:
         "suites": results,
         "elapsed_seconds": round(time.perf_counter() - t0, 3),
     }
-    out_path = ROOT / "benchmarks/manifests/v4_geoscience_domains_manifest.json"
-    out_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return man
 
 
 if __name__ == "__main__":
-    print(json.dumps(run_suite(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="Also save the receipt to a new file")
+    args = parser.parse_args()
+    receipt = run_suite()
+    output = json.dumps(receipt, ensure_ascii=False, indent=2)
+    if args.out:
+        with args.out.open("x", encoding="utf-8", newline="\n") as report:
+            report.write(output + "\n")
+    print(output)
+    sys.exit(int(receipt["failed_count"] > 0))

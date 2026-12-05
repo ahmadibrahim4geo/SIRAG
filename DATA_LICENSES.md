@@ -56,3 +56,17 @@
 - **Heritage & Archaeology (`DP-07`, `DP-08`, `H-A15`):** Unprotected/loot-vulnerable archaeological coordinates are masked/generalized (`sensitivity="protected_heritage"`).
 - **Private Boreholes & Thesis Measurements (`G-A21`):** Private researcher well/lab logs default to local-only (`privacy="restricted"` or `"private"`), never auto-uploaded or included in public `plugins/full-bundle-files.json`.
 - **Disputed Borders & Toponyms (`DP-02`, `H-A06`):** Neutral scientific reporting of multiple official/historical designations without fabricating diplomatic recognition.
+
+## Source snapshots behind the place and geoscience registries
+
+The hashes identify the cached public inputs inspected during release preparation. Gazetteer records keep their GeoNames or Pleiades IDs. Macrostrat records keep API record locators. The Pleiades CSV is a rolling export and its numbered archival release was not established.
+
+| Input | Version or observed date | SHA-256 |
+| --- | --- | --- |
+| GeoNames Egypt `EG.zip` | ZIP member date 2026-12-04 | `38c8ac26669fe70e81ab915dbc11dca2f276ab0cc81ccbef46cdd492ad826366` |
+| GeoNames `cities15000.zip` | ZIP member date 2026-12-04 | `dc0b8f107c077d7e87342071f951915737ca17fe904643994af4e68bc32268fc` |
+| Pleiades `pleiades-places-latest.csv.gz` | Rolling CSV export | `4a13d5e86f15f706ef60382a701fdd1726587f4d517eb0be3ce513fda03d93a4` |
+| Macrostrat geological intervals | API v2 | `03b8abb6ec4494df9107aaf2e567539c3a8b36a556d6419feeba637673d20eec` |
+| Macrostrat formal stratigraphic names | API v2 | `2b9cbebfd1a7b4a3d830f3cf926ffb98229185c163d2b0a9430b9940f356fe4a` |
+
+SIRAG withheld coordinates for 136 Pleiades records whose primary or secondary source types indicate heritage review. The remaining coordinates retain the source scope and positional uncertainty. See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for attribution and source-specific terms.

@@ -5,13 +5,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from scripts.geolex.governance import enforce_privacy_gate
+from scripts.geolex.governance import apply_gazetteer_publication_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 GAZ_PATH = ROOT / "knowledge/arabic/diacritization/geographical_names/gazetteer.json"
 GEO_ENT_PATH = ROOT / "knowledge/geoscience/geoscience_entities.jsonl"
 
 HARAKAT_RE = re.compile(r"[\u064b-\u0652\u0670]")
+UNNAMED_PLACE_LABELS = frozenset({"untitled", "unnamed", "غير مسمى", "بلا عنوان"})
 GEOLOGY_CUE_RE = re.compile(
     r"\b(formation|shale|limestone|sandstone|chalk|group|member|basin|fault|stratigraph\w*|"
     r"geochron\w*|chronostrat\w*|epoch|period|era|eon|ma|paleocene|eocene|cretaceous|jurassic|miocene|"
@@ -74,6 +75,10 @@ def _apply_context_filters(candidates: list[dict], hint_country: str | None, tex
         return candidates
     ctx_l = f"{text_context or ''} {query_raw or ''}".lower()
 
+    if hint_country:
+        code = hint_country.strip().upper()
+        candidates = [c for c in candidates if str(c.get("country_code", "")).upper() == code]
+
     # Exact vocalized form cue e.g. عَمَّان vs عُمَان
     if HARAKAT_RE.search(query_raw or ""):
         voc_exact = [c for c in candidates if c.get("vocalized") == query_raw.strip()]
@@ -81,10 +86,7 @@ def _apply_context_filters(candidates: list[dict], hint_country: str | None, tex
             return voc_exact
 
     if hint_country:
-        hc = hint_country.strip().upper()
-        matched = [c for c in candidates if str(c.get("country_code", "")).upper() == hc]
-        if matched:
-            return matched
+        return candidates
 
     country_cues = {
         "LY": ("ليبيا", "libya", "الغرب", "benghazi"),
@@ -101,6 +103,25 @@ def _apply_context_filters(candidates: list[dict], hint_country: str | None, tex
     return candidates
 
 
+def _dated_candidates(candidates: list[dict], year: int) -> tuple[list[dict], str | None]:
+    in_range, undated = [], []
+    for candidate in candidates:
+        try:
+            first = int(candidate["valid_from"]) if candidate.get("valid_from") else None
+            last = int(candidate["valid_to"]) if candidate.get("valid_to") else None
+        except (TypeError, ValueError):
+            first = last = None
+        if first is None and last is None:
+            undated.append(candidate)
+        elif (first is None or first <= year) and (last is None or year <= last):
+            in_range.append(candidate)
+    if in_range:
+        return in_range, None
+    if undated:
+        return undated, f"TEMPORAL_UNVERIFIED: target_year={year}"
+    return [], f"TEMPORAL_OUT_OF_RANGE: target_year={year}"
+
+
 def resolve_entity(
     query: str,
     context_type: str = "auto",
@@ -111,25 +132,31 @@ def resolve_entity(
     """Resolve a geographic place or geological/stratigraphic entity without conflating registries."""
     q_raw = (query or "").strip()
     q_norm = _norm_ar_bare(q_raw)
-    if not q_norm:
-        return {"query": query, "status": "UNVERIFIED_ABSTAIN", "reason": "Empty query."}
+    if not q_norm or q_norm in UNNAMED_PLACE_LABELS:
+        return {"query": query, "status": "UNVERIFIED_ABSTAIN", "reason": "Supply a specific name or a qualified search context."}
+    if context_type not in {"auto", "place", "geoscience"}:
+        raise ValueError("context_type must be auto, place, or geoscience")
 
     is_geo_cue = context_type == "geoscience" or (
         context_type == "auto" and bool(GEOLOGY_CUE_RE.search(f"{q_raw} {text_context}"))
     )
 
     q_base = re.sub(r"\s+(formation|shale|limestone|sandstone|chalk|group|member)$", "", q_norm, flags=re.IGNORECASE).strip()
-    place_hits = [e for keys, e in _load_gazetteer() if q_norm in keys]
-    place_overlap = [e for keys, e in _load_gazetteer() if (q_norm in keys or (q_base and q_base in keys))]
+    gazetteer = _load_gazetteer()
+    place_hits = [e for keys, e in gazetteer if q_norm in keys]
+    place_overlap = any(q_norm in keys or q_base in keys for keys, _ in gazetteer)
     # Also handle base name matches when multiple homonyms exist (e.g. "عمان" matching GEO-JO-001 and "عمان"->"عُمان")
     if q_norm == "عمان":
-        for keys, e in _load_gazetteer():
+        for _, e in gazetteer:
             if "عُمان" in {e.get("vocalized")} and e not in place_hits:
                 place_hits.append(e)
 
     geo_hits = [r for keys, r in _load_geoscience_entities() if q_norm in keys]
 
-    if context_type == "geoscience" or (is_geo_cue and geo_hits):
+    use_geoscience = context_type == "geoscience" or (
+        context_type == "auto" and not hint_country and (is_geo_cue or not place_hits)
+    )
+    if use_geoscience:
         if geo_hits:
             return {
                 "query": query,
@@ -139,38 +166,33 @@ def resolve_entity(
                 "entity": geo_hits[0],
                 "alternatives": geo_hits[1:5],
             }
+        if context_type == "geoscience":
+            return {"query": query, "status": "UNVERIFIED_ABSTAIN", "registry": "geoscience_entities",
+                    "reason": "No matching name in the requested geoscience registry."}
 
-    if context_type == "place" or (place_hits and not is_geo_cue):
-        # Deduplicate homonyms with different country codes vs same feature
+    if context_type == "place" or hint_country or place_hits:
         filtered = _apply_context_filters(place_hits, hint_country, text_context, q_raw)
-        # If multiple distinct countries remain for an ambiguous toponym -> abstain/disambiguate explicitly!
-        distinct_countries = {c.get("country_code") for c in filtered if c.get("country_code") not in (None, "HG")}
-        if len(distinct_countries) > 1 or (
+        temporal_warning = None
+        if filtered and target_year is not None:
+            filtered, temporal_warning = _dated_candidates(filtered, target_year)
+        if len(filtered) > 1 or (
             len(filtered) >= 1 and filtered[0].get("review_status") == "AMBIGUOUS_TOPONYM"
             and not hint_country
             and not HARAKAT_RE.search(q_raw)
             and not any(k in (text_context or "").lower() for k in ("أردن", "jordan", "عمان", "سلطنة", "oman", "ليبيا", "لبنان", "libya", "lebanon"))
         ):
-            safe_cands = [enforce_privacy_gate(c) for c in filtered[:5]]
+            safe_cands = [apply_gazetteer_publication_policy(c) for c in filtered[:5]]
             return {
                 "query": query,
                 "status": "AMBIGUOUS_CANDIDATES",
                 "registry": "gazetteer",
-                "reason": "Ambiguous toponym across distinct sovereign/historical contexts; supply country hint or context.",
+                "reason": "Multiple plausible place matches; supply a country, year, or more specific name.",
                 "candidates": safe_cands,
+                "candidate_count": len(filtered),
             }
 
         if filtered:
-            chosen = enforce_privacy_gate(filtered[0])
-            temporal_warning = None
-            if target_year is not None and chosen.get("valid_from"):
-                try:
-                    vf = int(float(chosen["valid_from"]))
-                    vt = int(float(chosen["valid_to"])) if chosen.get("valid_to") else None
-                    if target_year < vf or (vt is not None and target_year > vt):
-                        temporal_warning = f"TEMPORAL_OUT_OF_RANGE: valid_from={vf}, valid_to={vt}, target_year={target_year}"
-                except ValueError:
-                    pass
+            chosen = apply_gazetteer_publication_policy(filtered[0])
             return {
                 "query": query,
                 "status": "RESOLVED",
@@ -178,16 +200,14 @@ def resolve_entity(
                 "g_a04_registry_separated": bool(geo_hits),
                 "temporal_warning": temporal_warning,
                 "entity": chosen,
-                "alternatives": [enforce_privacy_gate(c) for c in filtered[1:4]],
+                "alternatives": [],
             }
-
-    if geo_hits:
         return {
             "query": query,
-            "status": "RESOLVED",
-            "registry": "geoscience_entities",
-            "entity": geo_hits[0],
-            "alternatives": geo_hits[1:4],
+            "status": "UNVERIFIED_ABSTAIN",
+            "registry": "gazetteer",
+            "reason": "No matching place for the requested name, country, and period.",
+            "temporal_warning": temporal_warning,
         }
 
     return {
@@ -196,3 +216,17 @@ def resolve_entity(
         "registry": "none",
         "reason": "Entity not verified in SIRAG gazetteer or geoscience_entities; abstain without fabricating vocalization or coordinates.",
     }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query")
+    parser.add_argument("--context-type", choices=("auto", "place", "geoscience"), default="auto")
+    parser.add_argument("--country", help="ISO country code, or HG for historical records")
+    parser.add_argument("--year", type=int)
+    parser.add_argument("--text-context", default="")
+    args = parser.parse_args()
+    result = resolve_entity(args.query, args.context_type, args.country, args.year, args.text_context)
+    print(json.dumps(result, ensure_ascii=False, indent=2))

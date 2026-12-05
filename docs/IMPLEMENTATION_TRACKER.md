@@ -1,4 +1,10 @@
-# Implementation tracker — 4.0.0
+# Implementation tracker
+
+## 4.0.1 core and workbench
+
+Release preparation fixes install prerequisites, explicit place and period matching, unresolved toponyms, and statistical-significance reversals. The bundled gazetteer withholds coordinates for 136 records flagged for heritage review. The searchable inventory still contains the 608 stratified sample records. Scientific and human language acceptance remain open.
+
+The workbench uses the existing brand assets. Modern Web Guidance 1.0.1 guides `tabs`, `navbar`, and `accessibility` informed the section links, explicit keyboard activation, focus visibility and page structure. The local UI/UX Pro Max lookup covered unobscured focus and keyboard navigation. The browser verified Arabic RTL and English LTR, keyboard tab activation, the browser back action, and the layout at a 390 px viewport. Local commands in the updated README and workbench were executed against the bundled inputs.
 
 ## V4.0 Unified Geography & Geoscience Integration — 5 December 2026
 

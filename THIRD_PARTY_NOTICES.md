@@ -4,10 +4,11 @@ See [`NOTICE.md`](./NOTICE.md) and [`DATA_LICENSES.md`](./DATA_LICENSES.md) for 
 
 ## Attributed Open-Data Integrations & Reference Standards
 
-- **Macrostrat** (`https://macrostrat.org/`, `CC-BY-4.0`): Used for stratigraphic unit, lithology, and geological interval definitions where explicitly tagged `source_id: "macrostrat"`.
-- **GeoNames** (`https://www.geonames.org/`, `CC-BY-4.0`): Used for multilingual place names and coordinates where explicitly tagged `source_id: "geonames"`.
+- **Macrostrat** ([API v2](https://macrostrat.org/docs/data-services), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): Stratigraphic names, lithologies, and geological intervals in GeoLex and the entity registry. SIRAG selects and normalizes rows. Preserve the API record locators and credit the original dataset contributors when applying a source to a publication.
+- **GeoNames** ([data exports](https://www.geonames.org/export/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): Place labels and coordinates derived from the Egypt and `cities15000` exports. SIRAG selects rows, normalizes names, rounds coordinates, and preserves GeoNames IDs.
 - **Wikidata** (`https://www.wikidata.org/`, `CC0-1.0`): Used for structured multilingual concept and entity labels where explicitly tagged `source_id: "wikidata"`.
-- **Pleiades** (`https://pleiades.stoa.org/`, `CC-BY-3.0`): Used for historical geographic entities (`DP-08`) where explicitly tagged `source_id: "pleiades"`.
+- **Pleiades** ([the contributors to the Pleiades gazetteer](https://pleiades.stoa.org/downloads), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)): Historical places selected from the CSV export. SIRAG preserves Pleiades IDs and date fields, rounds representative coordinates, and withholds coordinates of selected heritage types pending review.
+- **OpenAlex** ([topics and concepts](https://docs.openalex.org/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): Source labels and keywords in draft GeoLex records. SIRAG routes the records by domain and retains source locators.
 - **Natural Earth** (`https://www.naturalearthdata.com/`, `Public Domain`): Used for generalized geographic reference boundaries and test fixtures (`v5.1.2`).
 - **geoBoundaries** (`https://www.geoboundaries.org/`, `CC-BY-4.0`): Open-licensed administrative boundary reference alternative to restricted datasets (`GADM`).
 - **World Bank Open Data** (`https://data.worldbank.org/`, `CC-BY-4.0`): Open socioeconomic reference indicators (`DP-03`).

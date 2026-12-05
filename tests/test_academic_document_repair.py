@@ -100,6 +100,7 @@ class ExistingRepairTests(unittest.TestCase):
                   "indexes":[{"kind":"contents","rows":[{"index":0,"original":"المقدمة .... 99"}]}]}
             with self.assertRaisesRegex(ValueError,"Existing native index"):repair(other,root/"duplicate.docx",plan)
 
+    @unittest.skipIf(os.getenv("SIRAG_VALIDATION_DEFER_WORD_COM") == "1", "Desktop Word COM host test deferred for this run")
     @unittest.skipUnless(WORD_EXE.is_file() and importlib.util.find_spec("pymupdf"), "Word 16 or PDF readback unavailable")
     def test_word_refreshes_repaired_index_after_pagination_changes(self):
         from academic_document_repair import inventory, repair

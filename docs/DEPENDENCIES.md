@@ -1,6 +1,15 @@
 # Runtime dependencies and rights
 
-Core guidance: Markdown-compatible agent; optional Node.js 20+ pure-function tools; Python 3.10+ inventory and archive builder; optional lxml for scoped DOCX; optional rasterio/pyogrio for native GIS metadata. No mandatory package download. Check actual installed versions via `python scripts/inspect_engines.py`; do not install on a user's system without permission. Native ArcGIS/QGIS/R/Word depend on their actual environments and licenses. Third-party package versions and transitive dependencies must be pinned per deployed environment, and license/security audit is not complete. No third-party code is vendored; final project license still pending.
+The standalone skill requires a Markdown-compatible host. The tested local configuration uses Node.js 22 or newer and Python 3.13. Create an isolated Python environment for local executable features and tests.
+
+| Use | Prerequisites |
+| --- | --- |
+| Local MCP with text and document checks | Node.js and Python. Install `lxml`, `python-docx`, and `defusedxml` for their document and translation-memory paths. Set `SIRAG_PYTHON` to the environment's interpreter if the host selects a different Python. |
+| Offline validation and packaging | [Core CI dependencies](../requirements-core-ci.txt), including `pyarrow` for the Parquet benchmark fixture. |
+| GIS and full library validation | [Full CI dependencies](../requirements-ci.txt). Optional desktop applications require their own supported runtimes and licenses. |
+| GeoLex lookup | Python's SQLite must support FTS5. The runtime uses a source-versioned index under the system temporary directory. Set `SIRAG_GEOLEX_CACHE_DIR` if the host needs another writable cache. Optional source imports use `SIRAG_GEOLEX_SOURCE_CACHE` or `dist/geolex-source-cache`. |
+
+Use `python scripts/inspect_engines.py` to inspect capabilities. The [MIT code license](../LICENSE) and [third-party data terms](../DATA_LICENSES.md) apply to their respective contents.
 
 Native extensions optionally use PyMuPDF, python-docx, openpyxl, lxml, numpy, rasterio, pyproj, geopandas, networkx, shapely, pyogrio, pandas, Pillow with RAQM, and fontTools; a local appropriately licensed font with Arabic and Latin coverage is needed for Arabic maps. Tested library versions are recorded in reports/native-extension-evidence.json. Map fixture uses Pillow's get_flattened_data method; older Pillow versions may require upgrading in an isolated test environment. No external packages or fonts vendored.
 

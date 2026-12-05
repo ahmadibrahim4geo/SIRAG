@@ -14,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestTranslationEngine(unittest.TestCase):
+    def test_statistical_polarity_review_both_directions(self):
+        negative = "No significant association was observed between rainfall and runoff."
+        positive = "لوحظ ارتباط دال إحصائيا بين الهطول والجريان."
+        translated_negative = "لم يظهر ارتباط دال إحصائيا بين الهطول والجريان."
+        for source, target, direction in ((negative, positive, "en-ar"), (positive, negative, "ar-en")):
+            result = audit_translation_pair(source, target, direction=direction)
+            self.assertEqual(result["s7_status"], "FAIL")
+            self.assertTrue(any(i["category"] == "STAT_SIGNIFICANCE_MISMATCH" for i in result["issues"]))
+        self.assertEqual(audit_translation_pair(negative, translated_negative, direction="en-ar")["s7_status"], "PASS")
+
     def test_all_7_language_packs_have_40_plus_pitfalls_and_sources(self):
         for lang in ("en", "fr", "es", "de", "ru", "zh", "t3_experimental"):
             p = ROOT / "knowledge" / "translation" / "packs" / lang / "pack.json"

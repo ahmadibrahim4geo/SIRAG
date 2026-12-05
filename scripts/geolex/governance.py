@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[2]
 QUARANTINED_SOURCES = {"gadm", "wdpa", "iucn", "iucn-redlist", "unwto", "agrovoc", "tashkeela"}
 CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 SENSITIVE_COORD_TYPES = {"patient_home", "protected_heritage", "private_well", "private_sample"}
+HERITAGE_REVIEW_TYPE = re.compile(
+    r"(?:^|[.\s,-])(?:archaeological|tombs?|temples?|burial|cemeteries|cemetery|necropolis|sanctuary|graves?)(?:$|[.\s,-])",
+    re.IGNORECASE,
+)
 
 
 def sanitize_csv_cell(value: str | None) -> str:
@@ -59,6 +63,15 @@ def enforce_privacy_gate(record: dict) -> dict:
     if sensitivity == "private" and record.get("publish_to_bundle") is True:
         raise ValueError("G-A21 Privacy Violation: Private borehole/thesis records cannot be published.")
     return record
+
+
+def apply_gazetteer_publication_policy(record: dict, source_types: str = "") -> dict:
+    """Withhold coordinates of heritage types pending a record-level public-safety review."""
+    if "pleiades" in record.get("source_ids", []) and HERITAGE_REVIEW_TYPE.search(
+        f"{record.get('feature_type', '')} {source_types}"
+    ):
+        record = {**record, "sensitivity": "protected_heritage", "heritage_review": "PENDING"}
+    return enforce_privacy_gate(record)
 
 
 def validate_safe_relative_path(raw_path: str, base_dir: Path) -> Path:

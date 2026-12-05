@@ -98,6 +98,8 @@ def build_kits() -> dict:
         "silver_count": len(silver_rows),
         "holdout_count": len(holdout_rows),
         "overlap_count": len(holdout_ids & silver_ids),
+        "live_inventory_overlap_count": len(holdout_ids & {c["concept_id"] for c in concepts}),
+        "independent_retrieval_evaluation": False,
         "domains_covered": len({r["primary_domain"] for r in holdout_rows}),
         "geology_tracks_covered": len({r["geology_track"] for r in holdout_rows + silver_rows if r.get("geology_track")}),
         "domain_packs_covered": len({r["domain_pack"] for r in holdout_rows + silver_rows if r.get("domain_pack")}),
@@ -153,7 +155,7 @@ def build_kits() -> dict:
 - **الحالة الرسمية لاعتماد `Gold`:** **`BLOCKED_HUMAN`** (يستلزم مراجعين متخصصين مستقلين لـGeoLex والجيولوجيا والتشكيل والترجمة؛ صفر ادعاءات اعتماد بشري مزيفة).
 - **أرصدة `Silver` و`Holdout` المفتوحة/المعزولة الجاهزة:**
   - عينة `Silver` المرخصة والطبقية: **`{len(silver_rows)}`** سجلًا (`benchmarks/v4/silver_sample.jsonl`) مأخوذة من مصادر متحققة الترخيص فقط (`MIT / CC0 / CC-BY-4.0`).
-  - عينة `Holdout` المعزولة تمامًا: **`{len(holdout_rows)}`** سجلًا (`benchmarks/v4/holdout_stratified.jsonl`)، تداخل معرفاتها مع `Silver = {len(holdout_ids & silver_ids)}`.
+  - عينة `Holdout` الجردية: **`{len(holdout_rows)}`** سجلًا (`benchmarks/v4/holdout_stratified.jsonl`). تداخلها مع `Silver = {len(holdout_ids & silver_ids)}`؛ كل سجلاتها من المعجم المستخدم في البحث، لذلك لا تقيس جودة الاسترجاع المستقل.
   - قوالب المراجعة البشرية المصدّرة: `gold_geolex_sample.csv` (`300`), `gold_geoscience_sample.csv` (`140`), `gold_gazetteer_sample.csv` (`120`), + `terms_unvocalized_review.csv` (`304`).
 """
     (ROOT / "reports/HUMAN_REVIEW_STATUS.md").write_text(status_md, encoding="utf-8")

@@ -1,6 +1,6 @@
-# SIRAG v4.0 Honest Limitations & Environment Constraints
+# SIRAG verification limits
 
-SIRAG never hides missing capabilities, unexecuted checks, or runtime boundaries behind generic success claims. The following observed limits govern `4.0.0`:
+Current capability limits for `4.0.1`. Historical host observations below identify their own environments.
 
 | Component / Gate | Observed Status | Technical Cause & Mitigation |
 | --- | --- | --- |
@@ -12,3 +12,6 @@ SIRAG never hides missing capabilities, unexecuted checks, or runtime boundaries
 | **Hosted Cloud / Proprietary IDE UIs** | `PARTIAL` / `NOT_RUN` by platform | Archive structures and local MCP servers are tested directly (`build_skill_bundle.py`, `check_skill_archives.py --native`, MCP stdio loopback), whereas web/proprietary UIs without local headless automation (e.g., ChatGPT web, Claude.ai web, interactive Desktop UIs) are marked clearly in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md). |
 | **Unindexed Regional Journals & Closed Paywalls** | `UNAVAILABLE` / `METADATA_ONLY` | Citations without DOI or open metadata cannot be promoted to `VERIFIED` or `FULL_TEXT`. SIRAG labels them honestly rather than fabricating DOI support or abstract inference. |
 | **Live Network API Quotas** | Conditional (`FREE_OPEN` / `FREEMIUM_CONDITIONAL`) | External literature and spatial APIs (Crossref, OpenAlex, DOAJ, DataCite, NASA CMR) depend on explicit scope authorization and upstream rate limits. |
+| **GeoLex editorial coverage** | `PARTIAL` | 17,958 of 20,165 records have unresolved Arabic equivalents. Scientific review is pending for all 20,165 records. All 608 sampled holdout records are in the searchable inventory. The sample measures split composition and supports human review. |
+| **Gazetteer coordinate availability** | `PARTIAL` | Historical period and place matches depend on the available source records. SIRAG withholds coordinates for 136 imported records of selected heritage types pending review. |
+| **Translation `S7`** | `DETERMINISTIC_CHECKS` | A pair without a detected blocking finding can still contain a substantive mistranslation. Check the source meaning and the outstanding review stages. |

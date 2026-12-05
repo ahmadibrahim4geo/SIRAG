@@ -10,6 +10,7 @@ Strictly blocks quarantined sources (GADM, WDPA, IUCN, UNWTO, AGROVOC, Tashkeela
 enforces HTTPS allowlist, path-containment, XXE-safe XML checks, and CSV sanitization.
 """
 import json
+import os
 import re
 import time
 import urllib.error
@@ -37,9 +38,7 @@ ALLOWED_HTTPS_HOSTS = {
     "raw.githubusercontent.com",
 }
 
-DEFAULT_CACHE_DIR = Path(
-    r"C:\Users\ahmad\.gemini\antigravity\brain\09cbe62d-092d-449a-a3bf-6f6cd950aca3\scratch\geolex_cache"
-)
+DEFAULT_CACHE_DIR = Path(os.environ.get("SIRAG_GEOLEX_SOURCE_CACHE") or ROOT / "dist" / "geolex-source-cache")
 
 
 def assert_allowed_url(url: str, source_id: str | None = None) -> None:

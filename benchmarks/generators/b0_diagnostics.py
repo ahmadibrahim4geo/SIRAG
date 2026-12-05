@@ -194,11 +194,11 @@ def build_tr_b0_cases() -> list[dict]:
     return cases
 
 
-def write_b0_fixtures_and_manifests() -> dict:
+def write_b0_fixtures_and_manifests(benchmark_dir: Path = ROOT / "benchmarks") -> dict:
     dia_cases = build_dia_b0_cases()
     tr_cases = build_tr_b0_cases()
-    fdir = ROOT / "benchmarks" / "fixtures"
-    mdir = ROOT / "benchmarks" / "manifests"
+    fdir = benchmark_dir / "fixtures"
+    mdir = benchmark_dir / "manifests"
     fdir.mkdir(parents=True, exist_ok=True)
     mdir.mkdir(parents=True, exist_ok=True)
 

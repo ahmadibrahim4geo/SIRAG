@@ -35,6 +35,10 @@ test("Phase 12 T5.1 / T9.2: natural-language router achieves >= 90% accuracy acr
     const out = classifyNaturalIntent(c.prompt, { locale: c.locale });
     const roleMatch = out.primary_role === c.expected_roles[0] || c.expected_roles.some(r => out.roles.includes(r));
     const modeMatch = out.mode === c.expected_mode;
+    if (["RB-019", "RB-049", "RB-093", "RB-106"].includes(c.id)) {
+      assert.equal(out.mode, c.expected_mode, c.id);
+      assert.equal(out.gri_intent, c.expected_gri_intent, c.id);
+    }
     if (roleMatch) primaryRoleCorrect++;
     if (modeMatch) modeCorrect++;
     if (c.expected_gri_intent !== null) {

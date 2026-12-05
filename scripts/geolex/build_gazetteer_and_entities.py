@@ -12,7 +12,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-from scripts.geolex.governance import check_license_gate, enforce_privacy_gate, validate_record_against_contract
+from scripts.geolex.governance import apply_gazetteer_publication_policy, check_license_gate, enforce_privacy_gate, validate_record_against_contract
 from scripts.geolex.importers import DEFAULT_CACHE_DIR, USER_AGENT, assert_allowed_url, fetch_json_cached
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -412,12 +412,12 @@ def build_gazetteer_and_geoscience() -> dict:
             "license_status": "redistributable",
             "sensitivity": "public",
         }
-        push_entry(rec)
+        push_entry(apply_gazetteer_publication_policy(rec, ftypes))
 
     gaz_payload = {
         "version": "2.0.0",
         "abstention_policy": orig_gaz["abstention_policy"],
-        "source_refs": orig_gaz["source_refs"] + ["GeoNames_CC_BY_4", "Pleiades_HGIS_CC_BY_3"],
+        "source_refs": list(dict.fromkeys([*orig_gaz["source_refs"], "GeoNames_CC_BY_4", "Pleiades_HGIS_CC_BY_3"])),
         "entry_count": len(entries),
         "entries": entries,
     }

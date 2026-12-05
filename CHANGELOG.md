@@ -1,6 +1,13 @@
 # Changelog
 
-**Current release:** `4.0.0` (Integrated Geography & Earth Sciences Master Plan over `0.9.0-rc` / V4.1 core).
+**Current development version:** `4.0.1`.
+
+## 4.0.1 — Release preparation
+
+- Declared the Python prerequisites for offline CI, isolated desktop-only checks, and stopped benchmark tests from rewriting the checkout.
+- Enforced registry, country, year, and ambiguity checks in the place resolver. Withheld representative coordinates from source-flagged heritage entries pending review and recorded source snapshots and attribution.
+- Corrected scientific-review and GIS intake routes, added a regression for changes in statistical significance, and made GeoLex indexes content-versioned outside the installation folder.
+- Updated the bilingual workbench and README files with runnable examples, deep links, keyboard navigation, and current verification limits.
 
 ## 4.0.0 (Integrated Geography, Domain Packs DP-01..10 & 14 Geoscience Subtracks) — 2026-12-05
 

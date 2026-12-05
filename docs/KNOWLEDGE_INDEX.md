@@ -7,6 +7,7 @@ A structured navigation hub across SIRAG's research workflows, Scientific Transl
 - [Arabic Diacritization Specialist (`Mode DIA`, 61st skill)](../skills/arabic-diacritization/SKILL.md)
 - [Academic Translation Specialist](../skills/academic-translation/SKILL.md) · [Arabic Proofreading](../skills/arabic-proofreading/SKILL.md) · [Document Production](../skills/document-production/SKILL.md)
 - [README (English)](../README.md) · [الدليل العربي (Arabic README)](../README.ar.md) · [Web Portal (`index.html`)](../index.html)
+- [Local dependency profiles](DEPENDENCIES.md) · [Data licensing and snapshot provenance](../DATA_LICENSES.md) · [Verification limits](LIMITATIONS.md)
 
 ## Architecture, Limits & Governance
 - [Scientific Translation Engine (`TR`)](TRANSLATION_ENGINE.md) · [Translation Limits](TRANSLATION_LIMITS.md)
@@ -28,7 +29,7 @@ A structured navigation hub across SIRAG's research workflows, Scientific Transl
 - **Equations Library (`45` total = `42` domain + `3` basic):** `knowledge/equations/domain-equations.json`, `basic.json`, `scripts/equations.mjs`
 - **Gazetteer & Entity Resolver (`15,873` places + HGIS):** `knowledge/arabic/diacritization/geographical_names/gazetteer.json` · `scripts/geolex/entity_resolver.py` · [Gazetteer Report](../reports/GAZETTEER_COVERAGE_REPORT.md)
 - **7-Language Glossary & Expanded Discovery (`78` candidates):** `knowledge/translation/shared_glossary.json` (`2,185` entries) · `libraries/data-source-registry/` (`discovery-candidates.json`, `sources_manifest.json`, `attribution.json`) · [License Audit](../reports/SOURCE_LICENSE_AUDIT.md)
-- **Silver/Holdout & Human Gold Review Kits (`BLOCKED_HUMAN`):** `benchmarks/v4/`, `benchmarks/manifests/v4_*.json`, `review_templates/` (`HUMAN_REVIEW_GUIDE.md`, `gold_*.csv`, `terms_unvocalized_review.csv`) · [Human Review Status](../reports/HUMAN_REVIEW_STATUS.md) · [Engine Capabilities](../reports/ENGINE_CAPABILITIES.json)
+- **Silver and sampled holdout:** The 608 holdout records occur in the searchable GeoLex inventory. The split has no shared IDs with Silver. Use a separate adjudicated corpus to measure retrieval or translation quality. [Split manifest](../benchmarks/manifests/v4_silver_holdout_manifest.json) · [Human review status](../reports/HUMAN_REVIEW_STATUS.md)
 
 ## Knowledge Banks & Recipes
 - **DIA Knowledge:** `knowledge/arabic/diacritization/` (`morphology/`, `grammar/`, `phonology/`, `lexical_rules/`, `ambiguity/ambiguity_cases.json` [`430` families] & `seeds_and_pairs.json`, `scientific_terms/terms_500.json`, `geographical_names/gazetteer.json` [`15,873` entries])

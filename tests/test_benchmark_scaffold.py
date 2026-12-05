@@ -13,9 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestBenchmarkScaffold(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        write_b0_fixtures_and_manifests()
+    def test_generator_reproduces_tracked_b0_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            write_b0_fixtures_and_manifests(output)
+            for path in output.rglob("*"):
+                if path.is_file():
+                    tracked = ROOT / "benchmarks" / path.relative_to(output)
+                    self.assertEqual(path.read_text(encoding="utf-8"), tracked.read_text(encoding="utf-8"))
 
     def test_b0_manifests_and_fixtures_integrity(self):
         b0 = load_manifest(ROOT / "benchmarks" / "manifests" / "b0_manifest.json")

@@ -240,6 +240,9 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  const indexRepair=has(/(?:اصلح|صحح|اعد|حدث|اضبط|fix|update|repair)\s+(?:ترقيم\s+|تحديث\s+|the\s+)?(?:(?:ال)?فهارس|الفهرس|فهرس|ترقيم\s+الصفحات|قوائم\s+الجداول|table of contents|page numbering)/iu);
  const selectedEdits=has(/(?:طبق|نفذ)\s+(?:فقط\s+)?(?:التعديلات|التصحيحات|الاقتراحات)\s+(?:المختارة|المقبولة|المعتمدة)|apply\s+(?:only\s+)?(?:the\s+)?(?:selected|accepted)\s+edits/iu);
  const explicitMapShape=has(/شكل\s+(?:ال)?خريط[ةه]|شكل\s+خرائط|map\s+layout|map\s+form/iu)&&!has(/(?:تشكيل|حركات|diacrit|tashkeel|vocaliz|أواخر الكلمات)/iu);
+ const localInspection=has(/(?:جرد|افحص|فحص|كام طبق[ةه]|الاسقاط|الإسقاط|اسقاطهم|قراءة فقط|\b(?:inspect|inventory)\b|\.(?:prj|shx)\b)/iu)
+  &&has(/(?:فولدر|مجلد|طبقات|طبق[ةه]|شي[بف]\s*فايل|راستر|\b(?:shapefile|folder|gdb|mdb|raster)\b|\.(?:prj|shx)\b)/iu)
+  &&!has(/خريط[ةه]|خرائط|\bmaps?\b|تحليل مكاني|\b(?:compute|calculate)\b|(?:ثم|وبعدين|و)\s*احسب/iu);
  const wantsDiacritization=!explicitMapShape&&(
   /(?:شَكِّل|شكّل|تَشْكِيل)/u.test(raw)||
   has(/^شكل\s+(?:النص|الكلمات|الفقر[ةه]|العبار[ةه]|الجمل[ةه])/iu)||
@@ -287,6 +290,8 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["P","D","R"];mode="research-creation";gri_intent="RESEARCH_EXECUTION";
  } else if(has(/(?:دون تشغيل|من غير ما تنفذ|without executing|guide only|اشرح لي خطوات تنفيذ|step-by-step.*guide|compare two gis engines)/iu)){
   roles=has(/compare two gis engines/iu)?["D"]:["A","D"];mode="spatial-analysis-execution";gri_intent="GUIDE_ONLY";
+ } else if(localInspection){
+  roles=["D"];mode="local-data-inspection";
  } else if(has(/(?:خريطة جاهزة|خريطه جاهزه|existing.*(?:qgis|arcmap)\s*(?:project|map)|مشروع.*mxd.*(?:خريطة|مفتاح)|maup.*ecological fallacy|افحص.*(?:الخريطة|خريطة)|الخريطه دي)/iu)){
   roles=has(/maup|ecological fallacy/iu)?["R","E"]:["R","D"];mode="map-analysis";gri_intent="REVIEW_EXISTING";
  } else if(has(/(?:اطلس|أطلس|atlas)/iu)){
@@ -314,7 +319,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   else if(has(/شرائح للمناقشة|slides/iu)){roles=["P","E"];mode="research-defense";}
   else if(has(/راجع.*عدل|combining peer editor.*revise/iu)){roles=["R","E","P"];mode="scientific-review";}
   else{roles=["E"];mode="research-defense";}
- } else if(has(/(?:r\+e review|r\+e\s+critique|combine\s+r\+e|المناقش.*والادعاءات.*عدل|راجع.*وناقش.*وعدل|comprehensive review combining)/iu)){
+ } else if(has(/(?:r\+e review|r\+e\s+critique|combine\s+r\+e|المناقش.*والادعاءات.*عدل|راجع.*ناقش.*قو[ةه]\s+(?:الحجج|الادعاءات)|راجع.*وناقش.*وعدل|comprehensive review combining)/iu)){
   roles=has(/عدل|revise/iu)?["R","E","P"]:["R","E"];mode="scientific-review";
  } else if(has(/(?:هل استخدام|هل التعبير|هل الافضل|هل الأفضل|قارن بين صيغتي|قارنلي بين الجملتين|compare two sentence|ما الفرق العلمي بين|مصطلح spatial resolution)/iu)){
   roles=["A"];mode=has(/فرق العلمي|مصطلح/iu)?"academic-translation":"academic-editing";

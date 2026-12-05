@@ -6,3 +6,4 @@
 4. **Tier Caps & No Hidden Pivots:** `T3` pairs cannot exceed `L1`. No undisclosed English pivot is permitted on `T2↔AR`; if forced externally, assurance must be downgraded.
 5. **External Evaluators Optional:** `sacreBLEU`, `COMET`, `xCOMET` are excluded as mandatory dependencies; user texts are never sent to external APIs without explicit authorization.
 6. **Document Layout:** DOCX segment extraction/audit (`defusedxml`/`lxml`) preserves OOXML integrity on a new copy; scanned image-only PDFs lack installed Tesseract OCR (`NOT_RUN`) and emit warnings rather than fake editable layout parity.
+7. **Interpreting `S7`:** `PASS` means the implemented checks raised no blocking issue. The audit can clear unrelated nonnumeric text and can miss unsupported wording, context, or sentence-level changes. Read `effective_assurance_level` and `missing_review_stages` before using the draft. Research reporting requires checking the full meaning against the source.

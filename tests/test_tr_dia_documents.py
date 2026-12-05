@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -75,6 +76,7 @@ class TestTrDiaDocuments(unittest.TestCase):
             segs = extract_docx_segments(out)
             self.assertGreaterEqual(len(segs), 3)
 
+    @unittest.skipIf(os.getenv("SIRAG_VALIDATION_DEFER_WORD_COM") == "1", "Desktop Word COM host test deferred for this run")
     @unittest.skipUnless(WORD_EXE.exists(), "Microsoft Word 16 not installed on this host")
     def test_microsoft_word_com_opens_and_exports_diacritized_docx(self):
         with tempfile.TemporaryDirectory() as td:

@@ -3,13 +3,14 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.geolex.entity_resolver import resolve_entity
-from scripts.geolex.governance import validate_record_against_contract
+from scripts.geolex.governance import apply_gazetteer_publication_policy, validate_record_against_contract
 
 
 class TestGazetteerAndGeoscienceResolver(unittest.TestCase):
@@ -33,6 +34,11 @@ class TestGazetteerAndGeoscienceResolver(unittest.TestCase):
         self.assertIsNone(her["lat"])
         self.assertIsNone(her["lon"])
         self.assertEqual(her["coordinate_precision"], "MASKED_PROTECTED_HERITAGE")
+        pending = [e for e in entries if e.get("heritage_review") == "PENDING"]
+        self.assertGreaterEqual(len(pending), 50)
+        self.assertTrue(all(e["lat"] is None and e["lon"] is None for e in pending))
+        for entry in entries:
+            self.assertEqual(apply_gazetteer_publication_policy(entry), entry)
 
     def test_geoscience_entities_separated_from_gazetteer(self):
         geo_path = ROOT / "knowledge/geoscience/geoscience_entities.jsonl"
@@ -89,6 +95,23 @@ class TestGazetteerAndGeoscienceResolver(unittest.TestCase):
         # Abstention on unfamiliar local name
         r_unk = resolve_entity("قرقشندة")
         self.assertEqual(r_unk["status"], "UNVERIFIED_ABSTAIN")
+
+    def test_explicit_registry_country_and_placeholder(self):
+        self.assertEqual(resolve_entity("Jurassic", context_type="place")["status"], "UNVERIFIED_ABSTAIN")
+        self.assertEqual(resolve_entity("القاهرة", context_type="geoscience")["status"], "UNVERIFIED_ABSTAIN")
+        self.assertEqual(resolve_entity("القاهرة", context_type="place", hint_country="FR")["status"], "UNVERIFIED_ABSTAIN")
+        self.assertEqual(resolve_entity("Untitled", context_type="place")["status"], "UNVERIFIED_ABSTAIN")
+
+    def test_same_country_homonyms_and_historical_year(self):
+        candidates = [
+            ({"sample"}, {"place_id": "older", "country_code": "HG", "valid_from": "-50", "valid_to": "10"}),
+            ({"sample"}, {"place_id": "later", "country_code": "HG", "valid_from": "50", "valid_to": "150"}),
+        ]
+        with patch("scripts.geolex.entity_resolver._load_gazetteer", return_value=candidates):
+            self.assertEqual(resolve_entity("sample", context_type="place")["candidate_count"], 2)
+            result = resolve_entity("sample", context_type="place", target_year=75)
+            self.assertEqual(result["entity"]["place_id"], "later")
+            self.assertEqual(resolve_entity("sample", context_type="place", target_year=30)["status"], "UNVERIFIED_ABSTAIN")
 
 
 if __name__ == "__main__":

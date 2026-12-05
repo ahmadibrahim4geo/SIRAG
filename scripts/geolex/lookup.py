@@ -1,29 +1,52 @@
 """Fast local GeoLex, Acronym & Lazy Domain-Pack lookup engine (§2, §3.4, §23.1).
 
-Maintains sub-50ms typical query latency over 15,000+ concepts using SQLite FTS5 +
-exact normalized indexes, with automatic JSONL fallback when SQLite index is absent.
+Builds a source-versioned SQLite FTS5 cache outside the install directory.
 """
 import argparse
+import hashlib
 import json
+import os
 import sqlite3
 import statistics
+import tempfile
 import time
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from scripts.geolex.index_builder import ACRONYMS_PATH, CONCEPTS_PATH, INDEX_PATH, build_sqlite_index, norm_text
+from scripts.geolex.index_builder import ACRONYMS_PATH, CONCEPTS_PATH, build_sqlite_index, norm_text
 
 ROOT = Path(__file__).resolve().parents[2]
 DOMAINS_DIR = ROOT / "knowledge/domains"
 
 
+@lru_cache(maxsize=4)
+def _source_digest(path: Path, size: int, modified_ns: int) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _ensure_index() -> Path | None:
-    if INDEX_PATH.exists():
-        return INDEX_PATH
-    if CONCEPTS_PATH.exists():
-        build_sqlite_index(CONCEPTS_PATH, ACRONYMS_PATH, INDEX_PATH)
-        return INDEX_PATH
-    return None
+    if not CONCEPTS_PATH.is_file():
+        return None
+    signature = hashlib.sha256(b"sirag-geolex-index-v1")
+    for path in (CONCEPTS_PATH, ACRONYMS_PATH):
+        if path.is_file():
+            metadata = path.stat()
+            signature.update(_source_digest(path, metadata.st_size, metadata.st_mtime_ns).encode("ascii"))
+    cache_dir = Path(os.environ.get("SIRAG_GEOLEX_CACHE_DIR") or tempfile.gettempdir())
+    index_path = cache_dir / "sirag-geolex" / f"{signature.hexdigest()}.sqlite"
+    if not index_path.is_file():
+        try:
+            build_sqlite_index(CONCEPTS_PATH, ACRONYMS_PATH, index_path)
+        except PermissionError:
+            # A concurrent requester may have published and opened this exact version on Windows.
+            if not index_path.is_file():
+                raise
+    return index_path
 
 
 def _sanitize_fts_query(q: str) -> str:
@@ -51,7 +74,7 @@ def lookup_geolex(
     acronyms: list[dict] = []
 
     if idx and idx.exists():
-        conn = sqlite3.connect(f"file:{idx}?mode=ro", uri=True)
+        conn = sqlite3.connect(f"{idx.resolve().as_uri()}?mode=ro", uri=True)
         try:
             seen_ids: set[str] = set()
             filters = []

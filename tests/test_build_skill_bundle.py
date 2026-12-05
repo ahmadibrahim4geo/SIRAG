@@ -23,6 +23,8 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(len(r),4)
             for x in r:self.assertEqual(hashlib.sha256(Path(x['path']).read_bytes()).hexdigest(),x['sha256'])
             with zipfile.ZipFile(out/'sirag-framework-dev.zip') as z:self.assertEqual(len(z.namelist()),len(names));self.assertIsNone(z.testzip())
+            rebuilt = build(p / 'dist-rebuilt', root)
+            self.assertEqual([entry['sha256'] for entry in r], [entry['sha256'] for entry in rebuilt])
             with self.assertRaises(FileExistsError):build(out,root)
     def test_secret_and_missing_manifest_rejected_before_output(self):
         with tempfile.TemporaryDirectory() as d:

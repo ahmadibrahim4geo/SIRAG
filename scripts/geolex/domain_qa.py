@@ -135,3 +135,13 @@ def audit_domain_claims(text: str, metadata: dict[str, Any] | None = None) -> li
     if re.search(r"(risk map|خريطة مخاطر)", tl) and meta.get("susceptibility_only"):
         findings.append({"gate_id": "G-A18", "severity": "MAJOR", "category": "SUSCEPTIBILITY_RISK_CONFLATION", "message": "Landslide/hazard susceptibility without exposure & vulnerability cannot be labeled a Risk map."})
     return findings
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Screen text for supported geospatial methodological issues")
+    parser.add_argument("--text", required=True)
+    args = parser.parse_args()
+    print(json.dumps({"findings": audit_domain_claims(args.text)}, ensure_ascii=False, indent=2))

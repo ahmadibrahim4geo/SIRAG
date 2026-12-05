@@ -6,6 +6,7 @@ and knowledge/geolex/acronyms.json. Rebuilt automatically on demand if absent.
 import json
 import re
 import sqlite3
+import tempfile
 import time
 from pathlib import Path
 
@@ -35,10 +36,20 @@ def build_sqlite_index(
         raise FileNotFoundError(f"Missing GeoLex JSONL: {concepts_path}")
 
     index_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = index_path.with_suffix(".sqlite.tmp")
-    if tmp_path.exists():
-        tmp_path.unlink()
+    with tempfile.TemporaryDirectory(prefix=".geolex-", dir=index_path.parent) as directory:
+        temporary_index = Path(directory) / "index.sqlite"
+        concept_count, acronym_count = _populate_index(concepts_path, acronyms_path, temporary_index)
+        temporary_index.replace(index_path)
 
+    return {
+        "index_path": str(index_path),
+        "concepts_indexed": concept_count,
+        "acronyms_indexed": acronym_count,
+        "build_ms": round((time.perf_counter() - started) * 1000.0, 2),
+    }
+
+
+def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) -> tuple[int, int]:
     conn = sqlite3.connect(str(tmp_path))
     try:
         conn.execute("PRAGMA journal_mode=OFF")
@@ -188,16 +199,7 @@ def build_sqlite_index(
     finally:
         conn.close()
 
-    if index_path.exists():
-        index_path.unlink()
-    tmp_path.replace(index_path)
-    elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
-    return {
-        "index_path": str(index_path),
-        "concepts_indexed": len(concept_rows),
-        "acronyms_indexed": acro_count,
-        "build_ms": elapsed_ms,
-    }
+    return len(concept_rows), acro_count
 
 
 if __name__ == "__main__":
