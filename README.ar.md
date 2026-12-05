@@ -2,27 +2,28 @@
   <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.png" alt="سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي | SIRAG" width="100%">
 </p>
 
-# سِرَاج | SIRAG (`0.9.0-rc`)
+# سِرَاج | SIRAG (`4.0.0`)
 
 **سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**  
 *SIRAG — Scientific Intelligence for Research and Analysis in Geography.*
 
-منظومة بحثية مفتوحة المصدر (رخصة **MIT**) تجمع بين **61 مهارة تخصصية**، و**101 بطاقة منهجية**، و**51 وصفة تشغيل** (`14` أساسية + `20` ترجمة علمية + `17` تشكيل عربي)، و**27 أداة خادم MCP محلي (`sirag_mcp.mjs`)**، ومحركات للترجمة العلمية والتشكيل العربي والتحقق المكاني والإحصائي عبر الأدوار الستة: **المراجع (R)**، **المخطط/المنتِج (P)**، **المشرف (S)**، **المنفذ المكاني/البياني (D)**، **المستشار (A)**، و**المناقش العلمي (E)**.
+منظومة بحثية مفتوحة المصدر (رخصة **MIT**) تجمع بين **61 مهارة تخصصية**، و**101 بطاقة منهجية**، و**51 وصفة تشغيل + `34` مسارًا تطبيقيًا (`GEO-W01..18` و`HG-W01..16`)**، ومعجم **`GeoLex` (`20,165` مفهومًا عبر `23` مجالًا و`14` مسارًا جيولوجيًا و`10` حزم فروع `DP-01..10`)**، و**`15,873` علمًا جغرافيًا** + **`4,741` كيانًا جيولوجيًا منفصلًا**، و**`45` معادلة حتمية**، و**`37` أداة خادم MCP محلي (`sirag_mcp.mjs`)** عبر الأدوار الستة: **المراجع (R)**، **المخطط/المنتِج (P)**، **المشرف (S)**، **المنفذ المكاني/البياني (D)**، **المستشار (A)**، و**المناقش العلمي (E)**.
 
-[English README](README.md) · [فهرس المعرفة (Knowledge Index)](docs/KNOWLEDGE_INDEX.md) · [دليل التثبيت](plugins/INSTALL_AR.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md) · [القيود الصريحة](docs/LIMITATIONS.md) · [واجهة الويب](index.html) · [مصفوفة القبول](reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md)
+[English README](README.md) · [دليل v4.0](docs/USER_GUIDE_V4.ar.md) · [فهرس المعرفة (Knowledge Index)](docs/KNOWLEDGE_INDEX.md) · [دليل التثبيت](plugins/INSTALL_AR.md) · [مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md) · [واجهة الويب](index.html) · [تتبع التنفيذ](reports/SIRAG_V4_EXECUTION_TRACKER.md)
 
 ## التثبيت والتشغيل المباشر في مجلد المهارات (دون اشتراط بلجن أو اشتراك)
 
 ```sh
 python scripts/install_local_skill.py --target workspace --force
 python scripts/install_local_skill.py --target workspace --check
-node scripts/run_node_tests.mjs
-python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/run_validation.py
 python -m scripts.diacritization.cli --op ADD --mode D1 --text "يعد البعد المكاني مؤشرا رئيسيا."
 python -m scripts.translation.cli --source "Rainfall was 12.5 km²." --target "بلغ الهطول 12.5 km²." --direction en-ar
 python scripts/sirag_bench.py inventory --manifest benchmarks/manifests/b0_manifest.json
 python scripts/anti_stub_scan.py
 ```
+
+يشغّل أمر التحقق مجموعتَي الاختبارات ويحفظ `summary.json` و`node.log` و`python.log` في مجلد جديد تحت `dist/validation/`. يبيّن الملخص حالات الفشل والتخطّي. يتطلب اختبار برامج GIS المكتبية إضافة `--desktop-gis`. يتيح `--require-no-skips` اشتراط تنفيذ كل حالة عند توافر متطلباتها.
 
 الاستدعاء في الشات: `/sirag` (Antigravity، Claude Code، Cursor، Copilot)، `$sirag` (Codex CLI)، `@sirag` (OpenCode).
 
@@ -53,7 +54,8 @@ python scripts/anti_stub_scan.py
 | **`B5` ضغط ممتد (اختياري)** | `10,240,000+` | `0` | `NOT_RUN` (`B5`) | اختياري / **`BLOCKED`** |
 | **بوابة `gold_release` و`human_eval`** | `40,000` Gold | `0` سجلات بشرية محققة | `0 / 0` | **`BLOCKED`** (يتطلب مراجعين) |
 
-## مؤشرات الجودة والتحقق الفعلي من الوثائق (`0.9.0-rc`)
+## مؤشرات الجودة والتحقق الفعلي من الوثائق (`4.0.0`)
 
+- **توسعة `GeoLex` والجغرافيا وعلوم الأرض (`4.0.0`):** `20,165` مفهومًا فريدًا (`p95 = 26.44 ms`)، و`15,873` علمًا جغرافيًا (`4,140` مصر، `1,200 HGIS`)، و`4,741` كيانًا جيولوجيًا منفصلًا، و`2,185` مدخلًا متعدد اللغات (7 لغات)، و`45` معادلة (`30/30 PASS`)، و`34` مسارًا تطبيقيًا، و`78` مصدرًا في سجل الاكتشاف، واجتياز **`18/18` بوابة تشخيصية (`G-T01..10`, `H-T01..08`)** و`anti_stub_scan` (`338` ملفًا، `0` نتائج)، مع بقاء الاعتماد البشري **`Gold: BLOCKED_HUMAN`** ومنفصلًا عن الاختبارات الاصطناعية التاريخية (`218,079`).
 - **Word 16 COM والمستندات:** نجح فتح ملف عربي مشكول وتحويله إلى PDF عبر **Microsoft Word 16 COM** (`WINWORD.EXE`) والتحقق منه عبر `pymupdf` (`PASS`)، مع صون الروابط التشعبية والمعادلات وجداول DOCX وصيغ XLSX وCSV وتنبيهات PDF الممسوح (`LibreOffice` و`Tesseract OCR` غير مثبتين: `NOT_RUN`).
-- **الأمن وحماية الخصوصية:** انعدام الاتصال الخارجي في التشغيل المحلي (`0` تسريب)، وصد هجمات XXE وZip-Slip وعزل الذاكرة السرية. راجع [مصفوفة القبول](reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md) و[مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md) و[القيود](docs/LIMITATIONS.md).
+- **الأمن وحماية الخصوصية:** انعدام الاتصال الخارجي في التشغيل المحلي (`0` تسريب)، وحجب `GADM/WDPA/IUCN/UNWTO/AGROVOC` عن التوزيع، وتعمية مواقع التراث والبيانات الطبية، وصد هجمات XXE وZip-Slip وعزل الذاكرة السرية. راجع [مصفوفة القبول](reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md) و[مصفوفة التوافق](docs/PLATFORM_COMPATIBILITY.md) و[القيود](docs/LIMITATIONS.md).

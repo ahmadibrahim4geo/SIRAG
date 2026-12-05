@@ -1,0 +1,1826 @@
+{
+  "schema_version": "1.0.0",
+  "acronym_count": 120,
+  "entries": [
+    {
+      "acronym": "GIS",
+      "expanded_en": "Geographic Information System",
+      "expanded_ar": "نظام المعلومات الجغرافية",
+      "concept_id": "sirag:geolex:geographic-information-system",
+      "primary_domain": "gis_spatial_analysis",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "GIS software stack",
+        "GIS workflow"
+      ],
+      "disambiguation_note": "Software/system for spatial data; distinguish from GIScience.",
+      "display_policy": "En + AR on first mention",
+      "protected_span": true
+    },
+    {
+      "acronym": "GIScience",
+      "expanded_en": "Geographic Information Science",
+      "expanded_ar": "علم المعلومات الجغرافية",
+      "concept_id": "sirag:geolex:geographic-information-science",
+      "primary_domain": "gis_spatial_analysis",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Academic discipline"
+      ],
+      "disambiguation_note": "Theoretical discipline, not software product.",
+      "display_policy": "En + AR on first mention",
+      "protected_span": true
+    },
+    {
+      "acronym": "GPS",
+      "expanded_en": "Global Positioning System",
+      "expanded_ar": "نظام تحديد المواقع العالمي",
+      "concept_id": "sirag:geolex:global-positioning-system",
+      "primary_domain": "surveying_geodesy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "US NAVSTAR constellation"
+      ],
+      "disambiguation_note": "Do not conflate with all multi-constellation GNSS receivers.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GNSS",
+      "expanded_en": "Global Navigation Satellite System",
+      "expanded_ar": "النظام العالمي للملاحة بالأقمار الاصطناعية",
+      "concept_id": "sirag:geolex:global-navigation-satellite-system",
+      "primary_domain": "surveying_geodesy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "GPS+GLONASS+Galileo+BeiDou"
+      ],
+      "disambiguation_note": "Umbrella satellite positioning term.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GCS",
+      "expanded_en": "Geographic Coordinate System",
+      "expanded_ar": "نظام إسناد إحداثي جغرافي",
+      "concept_id": "sirag:geolex:geographic-coordinate-system",
+      "primary_domain": "crs_standards",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Angular lat/lon CRS"
+      ],
+      "disambiguation_note": "Distinguish from projected CRS.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CRS",
+      "expanded_en": "Coordinate Reference System",
+      "expanded_ar": "نظام الإسناد الإحداثي",
+      "concept_id": "sirag:geolex:coordinate-reference-system",
+      "primary_domain": "crs_standards",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Spatial reference system"
+      ],
+      "disambiguation_note": "Include EPSG code when known.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SRS",
+      "expanded_en": "Spatial Reference System",
+      "expanded_ar": "نظام المرجع المكاني",
+      "concept_id": "sirag:geolex:coordinate-reference-system",
+      "primary_domain": "crs_standards",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC Spatial Reference System",
+        "Simple Random Sample (statistics)"
+      ],
+      "disambiguation_note": "Ambiguous: check GIS CRS vs statistical sampling context.",
+      "display_policy": "Disambiguate context first",
+      "protected_span": true
+    },
+    {
+      "acronym": "DEM",
+      "expanded_en": "Digital Elevation Model",
+      "expanded_ar": "نموذج الارتفاع الرقمي",
+      "concept_id": "sirag:geolex:digital-elevation-model",
+      "primary_domain": "geomorphology_terrain",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Generic elevation grid"
+      ],
+      "disambiguation_note": "Always clarify DTM (bare earth) vs DSM (top surface).",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "DTM",
+      "expanded_en": "Digital Terrain Model",
+      "expanded_ar": "نموذج التضاريس الرقمي",
+      "concept_id": "sirag:geolex:digital-terrain-model",
+      "primary_domain": "geomorphology_terrain",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Bare-earth model"
+      ],
+      "disambiguation_note": "Represents ground surface excluding vegetation/buildings.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "DSM",
+      "expanded_en": "Digital Surface Model",
+      "expanded_ar": "نموذج السطح الرقمي",
+      "concept_id": "sirag:geolex:digital-surface-model",
+      "primary_domain": "geomorphology_terrain",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Top-of-canopy/building surface"
+      ],
+      "disambiguation_note": "Includes above-ground structures and canopy.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "TIN",
+      "expanded_en": "Triangulated Irregular Network",
+      "expanded_ar": "شبكة مثلثات غير منتظمة",
+      "concept_id": "sirag:geolex:triangulated-irregular-network",
+      "primary_domain": "geomorphology_terrain",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Vector elevation surface"
+      ],
+      "disambiguation_note": "Vector Delaunay surface model.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "TWI",
+      "expanded_en": "Topographic Wetness Index",
+      "expanded_ar": "مؤشر الرطوبة الطبوغرافي",
+      "concept_id": "sirag:geolex:topographic-wetness-index",
+      "primary_domain": "geomorphology_terrain",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "ln(a / tan beta)"
+      ],
+      "disambiguation_note": "Verify D8 vs D-infinity contributing area algorithm.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "NDVI",
+      "expanded_en": "Normalized Difference Vegetation Index",
+      "expanded_ar": "مؤشر الفرق المعياري للغطاء النباتي",
+      "concept_id": "sirag:geolex:normalized-difference-vegetation-index",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Optical vegetation index"
+      ],
+      "disambiguation_note": "Keep formula & band reflectance scaling explicit.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "NDWI",
+      "expanded_en": "Normalized Difference Water Index",
+      "expanded_ar": "مؤشر الفرق المعياري للمياه",
+      "concept_id": "sirag:geolex:normalized-difference-water-index",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "McFeeters (Green-NIR)",
+        "Gao (NIR-SWIR) leaf water"
+      ],
+      "disambiguation_note": "Ambiguous across open water vs foliar water content; state variant.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "MNDWI",
+      "expanded_en": "Modified Normalized Difference Water Index",
+      "expanded_ar": "مؤشر المياه المعياري المعدل",
+      "concept_id": "sirag:geolex:mndwi",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Xu 2006 (Green-SWIR)/(Green+SWIR)"
+      ],
+      "disambiguation_note": "Suppresses built-up urban shadows better than McFeeters NDWI.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "NDSI",
+      "expanded_en": "Normalized Difference Snow Index",
+      "expanded_ar": "مؤشر الفرق المعياري للثلوج",
+      "concept_id": "sirag:geolex:normalized-difference-snow-index",
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Snow/ice optical mapping"
+      ],
+      "disambiguation_note": "Requires cloud and terrain shadow masking.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "LST",
+      "expanded_en": "Land Surface Temperature",
+      "expanded_ar": "درجة حرارة سطح الأرض",
+      "concept_id": "sirag:geolex:land-surface-temperature",
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Radiometric skin temp",
+        "Local Solar Time"
+      ],
+      "disambiguation_note": "Ambiguous: surface temperature vs solar time; distinct from ambient air temp.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "ET",
+      "expanded_en": "Evapotranspiration",
+      "expanded_ar": "التبخر–النتح",
+      "concept_id": "sirag:geolex:evapotranspiration",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Actual ET (ETa)"
+      ],
+      "disambiguation_note": "Distinguish from reference ET0/PET.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "ET0",
+      "expanded_en": "Reference Evapotranspiration",
+      "expanded_ar": "التبخر–النتح المرجعي",
+      "concept_id": "sirag:geolex:reference-evapotranspiration",
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "unit",
+      "language": "en",
+      "possible_meanings": [
+        "FAO-56 Penman-Monteith"
+      ],
+      "disambiguation_note": "Potential evaporative demand for standard grass surface.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GSD",
+      "expanded_en": "Ground Sampling Distance",
+      "expanded_ar": "مسافة أخذ العينات الأرضية",
+      "concept_id": "sirag:geolex:ground-sampling-distance",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Nominal pixel ground spacing"
+      ],
+      "disambiguation_note": "Not identical to optical MTF spatial resolution.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "RMSE",
+      "expanded_en": "Root Mean Square Error",
+      "expanded_ar": "الجذر التربيعي لمتوسط مربعات الأخطاء",
+      "concept_id": "sirag:geolex:root-mean-square-error",
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Quadratic L2 error metric"
+      ],
+      "disambiguation_note": "Never substitute silently with MAE.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "MAE",
+      "expanded_en": "Mean Absolute Error",
+      "expanded_ar": "متوسط الخطأ المطلق",
+      "concept_id": "sirag:geolex:mean-absolute-error",
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Linear L1 error metric"
+      ],
+      "disambiguation_note": "Keep units identical to response variable.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "R²",
+      "expanded_en": "Coefficient of Determination",
+      "expanded_ar": "معامل التحديد",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "unit",
+      "language": "en",
+      "possible_meanings": [
+        "Explained variance fraction"
+      ],
+      "disambiguation_note": "Protect mathematical notation.",
+      "display_policy": "Protect symbol",
+      "protected_span": true
+    },
+    {
+      "acronym": "SAR",
+      "expanded_en": "Synthetic Aperture Radar",
+      "expanded_ar": "رادار الفتحة الاصطناعية",
+      "concept_id": "sirag:geolex:synthetic-aperture-radar",
+      "primary_domain": "remote_sensing",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Active microwave radar",
+        "Sodium Adsorption Ratio (soil)"
+      ],
+      "disambiguation_note": "Ambiguous: Radar imaging vs soil Sodium Adsorption Ratio!",
+      "display_policy": "Disambiguate remote sensing vs soil chemistry",
+      "protected_span": true
+    },
+    {
+      "acronym": "InSAR",
+      "expanded_en": "Interferometric Synthetic Aperture Radar",
+      "expanded_ar": "القياس التداخلي برادار الفتحة الاصطناعية",
+      "concept_id": "sirag:geolex:interferometric-sar",
+      "primary_domain": "remote_sensing",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Surface deformation phase"
+      ],
+      "disambiguation_note": "Do not flatten into standard SAR amplitude.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "LiDAR",
+      "expanded_en": "Light Detection and Ranging",
+      "expanded_ar": "الكشف وتحديد المدى بالضوء",
+      "concept_id": "sirag:geolex:lidar",
+      "primary_domain": "remote_sensing",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Active laser scanning"
+      ],
+      "disambiguation_note": "Allowed Arabic transliteration ليدار on secondary mention.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "API",
+      "expanded_en": "Application Programming Interface",
+      "expanded_ar": "واجهة برمجة التطبيقات",
+      "concept_id": "sirag:geolex:application-programming-interface",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Software interface"
+      ],
+      "disambiguation_note": "Distinct from SDK.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SDK",
+      "expanded_en": "Software Development Kit",
+      "expanded_ar": "حزمة تطوير البرمجيات",
+      "concept_id": "sirag:geolex:software-development-kit",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Developer toolkit"
+      ],
+      "disambiguation_note": "Distinct from runtime API.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CLI",
+      "expanded_en": "Command-Line Interface",
+      "expanded_ar": "واجهة سطر الأوامر",
+      "concept_id": "sirag:geolex:command-line-interface",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Shell invocation"
+      ],
+      "disambiguation_note": "Preserve shell commands verbatim.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "WMS",
+      "expanded_en": "Web Map Service",
+      "expanded_ar": "خدمة خرائط الويب",
+      "concept_id": "sirag:geolex:web-map-service",
+      "primary_domain": "spatial_db_webgis",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC raster map service"
+      ],
+      "disambiguation_note": "Check WMS 1.1.1 vs 1.3.0 axis order!",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "WFS",
+      "expanded_en": "Web Feature Service",
+      "expanded_ar": "خدمة معالم الويب",
+      "concept_id": "sirag:geolex:web-feature-service",
+      "primary_domain": "spatial_db_webgis",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC vector feature service"
+      ],
+      "disambiguation_note": "Distinct from raster WMS.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "WMTS",
+      "expanded_en": "Web Map Tile Service",
+      "expanded_ar": "خدمة بلاطات خرائط الويب",
+      "concept_id": "sirag:geolex:web-map-tile-service",
+      "primary_domain": "spatial_db_webgis",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC cached tile matrix"
+      ],
+      "disambiguation_note": "Check TileMatrixSet CRS.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "OGC",
+      "expanded_en": "Open Geospatial Consortium",
+      "expanded_ar": "اتحاد البيانات الجيومكانية المفتوح",
+      "concept_id": null,
+      "primary_domain": "crs_standards",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Standards body"
+      ],
+      "disambiguation_note": "ISO/OGC standards publisher.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "EPSG",
+      "expanded_en": "European Petroleum Survey Group",
+      "expanded_ar": "ترميز نظم الإحداثيات القياسي EPSG",
+      "concept_id": null,
+      "primary_domain": "crs_standards",
+      "type": "identifier",
+      "language": "en",
+      "possible_meanings": [
+        "IOGP CRS registry code"
+      ],
+      "disambiguation_note": "Never modify EPSG:XXXX codes.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "STAC",
+      "expanded_en": "SpatioTemporal Asset Catalog",
+      "expanded_ar": "فهرس الأصول المكانية والزمانية",
+      "concept_id": "sirag:geolex:spatiotemporal-asset-catalog",
+      "primary_domain": "spatial_db_webgis",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Cloud EO catalog JSON spec"
+      ],
+      "disambiguation_note": "Standard discovery format.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "COG",
+      "expanded_en": "Cloud Optimized GeoTIFF",
+      "expanded_ar": "GeoTIFF محسّن للاستخدام السحابي",
+      "concept_id": "sirag:geolex:cloud-optimized-geotiff",
+      "primary_domain": "spatial_db_webgis",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "Tiled HTTP range-read TIFF",
+        "Center of Gravity"
+      ],
+      "disambiguation_note": "Distinguish raster format from physical Center of Gravity.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "GPKG",
+      "expanded_en": "GeoPackage",
+      "expanded_ar": "حاوية GeoPackage الجيومكانية",
+      "concept_id": "sirag:geolex:geopackage",
+      "primary_domain": "spatial_db_webgis",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "OGC SQLite spatial container"
+      ],
+      "disambiguation_note": "Preferred open replacement for Shapefile 2GB limit.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "LAS",
+      "expanded_en": "LASer file / Log ASCII Standard",
+      "expanded_ar": "ملف نقاط ليدار LAS / سجل بئر ASCII",
+      "concept_id": null,
+      "primary_domain": "geocomputing_geoai",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "ASPRS LiDAR point cloud (.las)",
+        "Petroleum well-log ASCII (.las)"
+      ],
+      "disambiguation_note": "§18.2 Ambiguous: LiDAR point cloud vs borehole wireline log!",
+      "display_policy": "Disambiguate LiDAR vs well log",
+      "protected_span": true
+    },
+    {
+      "acronym": "GCP",
+      "expanded_en": "Ground Control Point",
+      "expanded_ar": "نقطة ضبط أرضية",
+      "concept_id": "sirag:geolex:ground-control-point",
+      "primary_domain": "surveying_geodesy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Photogrammetry/georeferencing point",
+        "Google Cloud Platform"
+      ],
+      "disambiguation_note": "§3.4 Ambiguous: check geodesy vs cloud provider context.",
+      "display_policy": "Disambiguate geodesy vs cloud",
+      "protected_span": true
+    },
+    {
+      "acronym": "SVM",
+      "expanded_en": "Support Vector Machine",
+      "expanded_ar": "آلة المتجهات الداعمة",
+      "concept_id": null,
+      "primary_domain": "geocomputing_geoai",
+      "type": "algorithm",
+      "language": "en",
+      "possible_meanings": [
+        "Supervised ML classifier"
+      ],
+      "disambiguation_note": "ML classification algorithm.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "PC",
+      "expanded_en": "Principal Component / Personal Computer",
+      "expanded_ar": "المكوّن الرئيسي / حاسوب شخصي",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "PCA component (PC1, PC2)",
+        "Personal Computer",
+        "Portland Cement"
+      ],
+      "disambiguation_note": "§3.4 Ambiguous: never expand without statistical/IT cue.",
+      "display_policy": "Disambiguate PCA vs PC",
+      "protected_span": true
+    },
+    {
+      "acronym": "RS",
+      "expanded_en": "Remote Sensing / Reconnaissance Survey",
+      "expanded_ar": "الاستشعار عن بعد",
+      "concept_id": "sirag:geolex:remote-sensing",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Remote Sensing",
+        "Recommended Standard",
+        "River Stage"
+      ],
+      "disambiguation_note": "§3.4 Ambiguous: confirm remote sensing cues before expansion.",
+      "display_policy": "Disambiguate context first",
+      "protected_span": true
+    },
+    {
+      "acronym": "RTK",
+      "expanded_en": "Real-Time Kinematic",
+      "expanded_ar": "التحديد الحركي الآني",
+      "concept_id": "sirag:geolex:real-time-kinematic",
+      "primary_domain": "surveying_geodesy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Differential GNSS centimeter survey"
+      ],
+      "disambiguation_note": "Requires base station or NTRIP stream status.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "IDW",
+      "expanded_en": "Inverse Distance Weighting",
+      "expanded_ar": "الترجيح بعكس المسافة",
+      "concept_id": "sirag:geolex:inverse-distance-weighting",
+      "primary_domain": "gis_spatial_analysis",
+      "type": "algorithm",
+      "language": "en",
+      "possible_meanings": [
+        "Deterministic spatial interpolator"
+      ],
+      "disambiguation_note": "Sensitive to power parameter p and clustering.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "MAUP",
+      "expanded_en": "Modifiable Areal Unit Problem",
+      "expanded_ar": "مشكلة الوحدة المساحية القابلة للتعديل",
+      "concept_id": "sirag:geolex:modifiable-areal-unit-problem",
+      "primary_domain": "political_electoral_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Scale & zoning aggregation effect"
+      ],
+      "disambiguation_note": "Mandatory test in electoral, health, and urban polygon studies.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SMR",
+      "expanded_en": "Standardized Mortality Ratio",
+      "expanded_ar": "نسبة الوفيات المعيارية",
+      "concept_id": "sirag:geolex:standardized-mortality-ratio",
+      "primary_domain": "medical_health_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Observed/Expected deaths ratio"
+      ],
+      "disambiguation_note": "H-A02 requires warning if O < 20.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "2SFCA",
+      "expanded_en": "Two-Step Floating Catchment Area",
+      "expanded_ar": "طريقة منطقة الجذب العائمة ذات الخطوتين",
+      "concept_id": "sirag:geolex:two-step-floating-catchment-area",
+      "primary_domain": "medical_health_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Healthcare/service spatial accessibility"
+      ],
+      "disambiguation_note": "Specify distance/time threshold d0.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "EEZ",
+      "expanded_en": "Exclusive Economic Zone",
+      "expanded_ar": "المنطقة الاقتصادية الخالصة",
+      "concept_id": "sirag:geolex:exclusive-economic-zone",
+      "primary_domain": "political_electoral_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "UNCLOS 200 NM maritime zone"
+      ],
+      "disambiguation_note": "Distinct from 12 NM Territorial Sea.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "UNCLOS",
+      "expanded_en": "United Nations Convention on the Law of the Sea",
+      "expanded_ar": "اتفاقية الأمم المتحدة لقانون البحار",
+      "concept_id": null,
+      "primary_domain": "political_electoral_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "International maritime legal framework"
+      ],
+      "disambiguation_note": "Governs maritime baselines, territorial sea, and EEZ.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "LQ",
+      "expanded_en": "Location Quotient",
+      "expanded_ar": "معامل التوطن",
+      "concept_id": "sirag:geolex:location-quotient",
+      "primary_domain": "economic_industrial_energy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Economic regional specialization ratio"
+      ],
+      "disambiguation_note": "H-A08 blocks contradicting part > national whole.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "HHI",
+      "expanded_en": "Herfindahl-Hirschman Index",
+      "expanded_ar": "مؤشر هيرفيندال-هيرشمان للتركز",
+      "concept_id": "sirag:geolex:herfindahl-hirschman-index",
+      "primary_domain": "economic_industrial_energy",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Sum of squared shares"
+      ],
+      "disambiguation_note": "Declare 0-1 vs 0-10000 scale.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "AEZ",
+      "expanded_en": "Agro-Ecological Zone",
+      "expanded_ar": "المنطقة البيئية الزراعية",
+      "concept_id": "sirag:geolex:agro-ecological-zone",
+      "primary_domain": "agricultural_rural_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "FAO land suitability framework"
+      ],
+      "disambiguation_note": "Do not generalize macro AEZ to farm plot.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "VCI",
+      "expanded_en": "Vegetation Condition Index",
+      "expanded_ar": "مؤشر حالة الغطاء النباتي",
+      "concept_id": "sirag:geolex:vegetation-condition-index",
+      "primary_domain": "agricultural_rural_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Agricultural drought/vigor percentage"
+      ],
+      "disambiguation_note": "Requires multi-year baseline.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "VHI",
+      "expanded_en": "Vegetation Health Index",
+      "expanded_ar": "مؤشر صحة الغطاء النباتي",
+      "concept_id": null,
+      "primary_domain": "agricultural_rural_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Weighted VCI + TCI composite"
+      ],
+      "disambiguation_note": "Combine optical + thermal health cautiously.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CWP",
+      "expanded_en": "Crop Water Productivity",
+      "expanded_ar": "إنتاجية المياه المحصولية",
+      "concept_id": "sirag:geolex:crop-water-productivity",
+      "primary_domain": "agricultural_rural_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Yield per m3 water (ETa vs applied)"
+      ],
+      "disambiguation_note": "H-A11 strictly separates ETa from irrigation volume.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "EPR",
+      "expanded_en": "Endpoint Rate",
+      "expanded_ar": "معدل تغير الطرفين لخط الساحل",
+      "concept_id": "sirag:geolex:endpoint-rate",
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "DSAS two-date shoreline shift rate"
+      ],
+      "disambiguation_note": "Compare against LRR and registration RMSE.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "LRR",
+      "expanded_en": "Linear Regression Rate",
+      "expanded_ar": "معدل الانحدار الخطي لخط الساحل",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "DSAS OLS shoreline slope across >=3 dates"
+      ],
+      "disambiguation_note": "Requires >=3 shoreline epochs.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CVI",
+      "expanded_en": "Coastal Vulnerability Index",
+      "expanded_ar": "مؤشر الهشاشة الساحلية",
+      "concept_id": "sirag:geolex:coastal-vulnerability-index",
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Geometric root vulnerability index"
+      ],
+      "disambiguation_note": "Declare 1-5 ranking schema for all 6 inputs.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "LAT",
+      "expanded_en": "Lowest Astronomical Tide",
+      "expanded_ar": "أدنى مد فلكي",
+      "concept_id": "sirag:geolex:chart-datum",
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Hydrographic chart datum",
+        "Latitude coordinate"
+      ],
+      "disambiguation_note": "H-A12: Distinguish Lowest Astronomical Tide vs Latitude!",
+      "display_policy": "Disambiguate datum vs latitude",
+      "protected_span": true
+    },
+    {
+      "acronym": "MSL",
+      "expanded_en": "Mean Sea Level",
+      "expanded_ar": "متوسط منسوب سطح البحر",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Land topographic elevation datum"
+      ],
+      "disambiguation_note": "Never merge LAT depths directly with MSL heights.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "MSP",
+      "expanded_en": "Marine Spatial Planning",
+      "expanded_ar": "التخطيط المكاني البحري",
+      "concept_id": "sirag:geolex:marine-spatial-planning",
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Multi-sector sea-use allocation"
+      ],
+      "disambiguation_note": "Distinct from terrestrial land-use zoning.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SDM",
+      "expanded_en": "Species Distribution Modeling",
+      "expanded_ar": "نمذجة التوزيع المكاني للأنواع",
+      "concept_id": "sirag:geolex:species-distribution-modeling",
+      "primary_domain": "biogeography_conservation",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Ecological niche / MaxEnt modeling"
+      ],
+      "disambiguation_note": "Warn on GBIF presence-only bias.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "PCC",
+      "expanded_en": "Physical Carrying Capacity",
+      "expanded_ar": "الطاقة الاستيعابية المادية",
+      "concept_id": "sirag:geolex:tourism-carrying-capacity",
+      "primary_domain": "tourism_heritage_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Tourism site ceiling",
+        "Portland Cement Concrete"
+      ],
+      "disambiguation_note": "Declare visitor area Au and rotation Rf.",
+      "display_policy": "Disambiguate tourism vs concrete",
+      "protected_span": true
+    },
+    {
+      "acronym": "HGIS",
+      "expanded_en": "Historical Geographic Information System",
+      "expanded_ar": "نظم المعلومات الجغرافية التاريخية",
+      "concept_id": "sirag:geolex:historical-gis",
+      "primary_domain": "historical_cultural_regional",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Temporal historical GIS"
+      ],
+      "disambiguation_note": "Preserve archival valid_from/valid_to and TPS distortion.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SUHI",
+      "expanded_en": "Surface Urban Heat Island",
+      "expanded_ar": "الجزيرة الحرارية الحضرية السطحية",
+      "concept_id": "sirag:geolex:surface-urban-heat-island",
+      "primary_domain": "urban_population_services",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Satellite LST urban-rural delta"
+      ],
+      "disambiguation_note": "Distinguish strictly from air CLUHI.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CLUHI",
+      "expanded_en": "Canopy Layer Urban Heat Island",
+      "expanded_ar": "الجزيرة الحرارية الحضرية لطبقة المظلة",
+      "concept_id": null,
+      "primary_domain": "urban_population_services",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "In-situ ambient air UHI"
+      ],
+      "disambiguation_note": "Requires weather station or calibrated air sensors.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "UTCI",
+      "expanded_en": "Universal Thermal Climate Index",
+      "expanded_ar": "المؤشر الحراري المناخي الشامل",
+      "concept_id": null,
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Biometeorological thermal comfort index"
+      ],
+      "disambiguation_note": "Requires air T, MRT, wind, and vapor pressure.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "AI",
+      "expanded_en": "Aridity Index / Artificial Intelligence",
+      "expanded_ar": "مؤشر القحولة / الذكاء الاصطناعي",
+      "concept_id": "sirag:geolex:aridity-index",
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "UNESCO P/PET climatic ratio",
+        "Artificial Intelligence"
+      ],
+      "disambiguation_note": "Disambiguate climatic aridity vs AI computing.",
+      "display_policy": "Disambiguate context first",
+      "protected_span": true
+    },
+    {
+      "acronym": "SPI",
+      "expanded_en": "Standardized Precipitation Index",
+      "expanded_ar": "مؤشر الهطول المعياري",
+      "concept_id": null,
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Meteorological drought multi-scale index",
+        "Serial Peripheral Interface"
+      ],
+      "disambiguation_note": "Require >=30 years monthly baseline.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SPEI",
+      "expanded_en": "Standardized Precipitation Evapotranspiration Index",
+      "expanded_ar": "مؤشر الهطول والتبخر-نتح المعياري",
+      "concept_id": null,
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Water-balance drought index"
+      ],
+      "disambiguation_note": "State PET method (Thornthwaite vs Penman-Monteith).",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GTFS",
+      "expanded_en": "General Transit Feed Specification",
+      "expanded_ar": "مواصفة تغذية النقل العام القياسية",
+      "concept_id": null,
+      "primary_domain": "transport_aviation_mobility",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "Scheduled public transport format"
+      ],
+      "disambiguation_note": "Distinguish static timetable GTFS vs real-time vehicle positions.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "AIRAC",
+      "expanded_en": "Aeronautical Information Regulation and Control",
+      "expanded_ar": "نظام تنظيم ومراقبة المعلومات الملاحية",
+      "concept_id": null,
+      "primary_domain": "transport_aviation_mobility",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Official 28-day certified aeronautical cycle"
+      ],
+      "disambiguation_note": "H-A20: Never conflate volunteer datasets with certified AIRAC.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "FIR",
+      "expanded_en": "Flight Information Region",
+      "expanded_ar": "إقليم معلومات الطيران",
+      "concept_id": null,
+      "primary_domain": "transport_aviation_mobility",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Airspace operational region",
+        "Far Infrared"
+      ],
+      "disambiguation_note": "Aviation airspace region; check thermal/IR context.",
+      "display_policy": "Disambiguate aviation vs IR",
+      "protected_span": true
+    },
+    {
+      "acronym": "TMA",
+      "expanded_en": "Terminal Control Area",
+      "expanded_ar": "منطقة التحكم الطرفية للمطار",
+      "concept_id": null,
+      "primary_domain": "transport_aviation_mobility",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Terminal Maneuvering Area"
+      ],
+      "disambiguation_note": "Controlled airspace around major airport hubs.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "ADS-B",
+      "expanded_en": "Automatic Dependent Surveillance-Broadcast",
+      "expanded_ar": "المراقبة التابعة التلقائية البثية",
+      "concept_id": null,
+      "primary_domain": "transport_aviation_mobility",
+      "type": "identifier",
+      "language": "en",
+      "possible_meanings": [
+        "Crowdsourced/aircraft trajectory telemetry"
+      ],
+      "disambiguation_note": "Coverage depends on terrestrial receivers; not full ATC certification.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "RQD",
+      "expanded_en": "Rock Quality Designation",
+      "expanded_ar": "مؤشر جودة الصخور",
+      "concept_id": "sirag:geolex:rock-quality-designation",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Geotechnical core fracture index"
+      ],
+      "disambiguation_note": "Distinct from intact rock compressive strength.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "XRD",
+      "expanded_en": "X-Ray Diffraction",
+      "expanded_ar": "حيود الأشعة السينية",
+      "concept_id": "sirag:geolex:x-ray-diffraction",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Mineral crystal phase identification"
+      ],
+      "disambiguation_note": "G-A13: Distinct from elemental XRF.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "XRF",
+      "expanded_en": "X-Ray Fluorescence",
+      "expanded_ar": "فلورة الأشعة السينية",
+      "concept_id": "sirag:geolex:x-ray-fluorescence",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Bulk elemental concentration assay"
+      ],
+      "disambiguation_note": "G-A13: Distinct from mineralogical XRD.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "ICP-MS",
+      "expanded_en": "Inductively Coupled Plasma Mass Spectrometry",
+      "expanded_ar": "مطيافية الكتلة بالبلازما المقترنة حثيًا",
+      "concept_id": "sirag:geolex:inductively-coupled-plasma-mass-spectrometry",
+      "primary_domain": "geology_earth_sciences",
+      "type": "identifier",
+      "language": "en",
+      "possible_meanings": [
+        "Geochemical ultra-trace lab technique"
+      ],
+      "disambiguation_note": "Report CRM, blanks, and LOD/LOQ.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "LOD",
+      "expanded_en": "Limit of Detection",
+      "expanded_ar": "حد الكشف",
+      "concept_id": "sirag:geolex:limit-of-detection",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Minimum analytical detection signal",
+        "Level of Detail (3D/BIM/CityGML)"
+      ],
+      "disambiguation_note": "G-A11 vs 3D Level of Detail! Always disambiguate chemistry vs 3D GIS.",
+      "display_policy": "Disambiguate lab vs 3D LoD",
+      "protected_span": true
+    },
+    {
+      "acronym": "LOQ",
+      "expanded_en": "Limit of Quantification",
+      "expanded_ar": "حد التقدير الكمي",
+      "concept_id": "sirag:geolex:limit-of-quantification",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Analytical quantification lower bound"
+      ],
+      "disambiguation_note": "Stricter than LOD.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CRM",
+      "expanded_en": "Certified Reference Material",
+      "expanded_ar": "مادة مرجعية معتمدة",
+      "concept_id": "sirag:geolex:certified-reference-material",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Lab geochemical QA standard",
+        "Customer Relationship Management"
+      ],
+      "disambiguation_note": "Geochemical lab QA standard.",
+      "display_policy": "Disambiguate lab vs CRM business",
+      "protected_span": true
+    },
+    {
+      "acronym": "ERT",
+      "expanded_en": "Electrical Resistivity Tomography",
+      "expanded_ar": "التصوير المقطعي بالمقاومية الكهربائية",
+      "concept_id": "sirag:geolex:electrical-resistivity-tomography",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Subsurface geophysical resistivity inversion"
+      ],
+      "disambiguation_note": "Declare electrode array and inversion regularization.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GPR",
+      "expanded_en": "Ground-Penetrating Radar",
+      "expanded_ar": "رادار اختراق الأرض",
+      "concept_id": "sirag:geolex:ground-penetrating-radar",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Shallow subsurface radar reflection"
+      ],
+      "disambiguation_note": "Attenuates strongly in conductive saline clay.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GSSP",
+      "expanded_en": "Global Boundary Stratotype Section and Point",
+      "expanded_ar": "المقطع والنقطة النموذجيان للحد الطباقي العالمي",
+      "concept_id": "sirag:geolex:global-boundary-stratotype-section-and-point",
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "ICS golden spike chronostratigraphic boundary"
+      ],
+      "disambiguation_note": "Preserve ICS reference ratification date.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "GeoSciML",
+      "expanded_en": "Geoscience Markup Language",
+      "expanded_ar": "لغة ترميز علوم الأرض GeoSciML",
+      "concept_id": "sirag:geolex:geosciml",
+      "primary_domain": "geology_earth_sciences",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "OGC/IUGS geoscience XML/JSON model"
+      ],
+      "disambiguation_note": "Preserve identifier casing verbatim.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "GeMS",
+      "expanded_en": "Geologic Map Schema",
+      "expanded_ar": "مخطط الخرائط الجيولوجية GeMS",
+      "concept_id": "sirag:geolex:gems",
+      "primary_domain": "geology_earth_sciences",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "USGS geologic map database standard"
+      ],
+      "disambiguation_note": "Preserve USGS publication context.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "ICS",
+      "expanded_en": "International Commission on Stratigraphy",
+      "expanded_ar": "اللجنة الدولية للطباقية",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Global chronostratigraphic authority"
+      ],
+      "disambiguation_note": "Record version date alongside boundary ages.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "IMA",
+      "expanded_en": "International Mineralogical Association",
+      "expanded_ar": "الرابطة الدولية للمعادن",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Official mineral species nomenclature body"
+      ],
+      "disambiguation_note": "Authoritative naming authority for mineral species.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "BGS",
+      "expanded_en": "British Geological Survey",
+      "expanded_ar": "هيئة المساحة الجيولوجية البريطانية",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "UK geological agency / RCS classification"
+      ],
+      "disambiguation_note": "Note UK regional scope for named formations.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "USGS",
+      "expanded_en": "United States Geological Survey",
+      "expanded_ar": "هيئة المساحة الجيولوجية الأمريكية",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "US geological & Earth observation agency"
+      ],
+      "disambiguation_note": "Note US scope vs global standards.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CRIRSCO",
+      "expanded_en": "Committee for Mineral Reserves International Reporting Standards",
+      "expanded_ar": "لجنة المعايير الدولية للإبلاغ عن الاحتياطيات المعدنية",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Mineral resource/reserve reporting family"
+      ],
+      "disambiguation_note": "Reference only; cannot certify commercial reserve figures.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "Ma",
+      "expanded_en": "Mega-annum (millions of years ago)",
+      "expanded_ar": "مليون سنة مضت",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "unit",
+      "language": "en",
+      "possible_meanings": [
+        "Geochronologic age point in past"
+      ],
+      "disambiguation_note": "Strictly Ma = age before present; Myr = time duration.",
+      "display_policy": "Protect unit casing",
+      "protected_span": true
+    },
+    {
+      "acronym": "Myr",
+      "expanded_en": "Million years (duration)",
+      "expanded_ar": "مليون سنة (مدة زمنية)",
+      "concept_id": null,
+      "primary_domain": "geology_earth_sciences",
+      "type": "unit",
+      "language": "en",
+      "possible_meanings": [
+        "Geologic time span / duration"
+      ],
+      "disambiguation_note": "Strictly distinguish from Ma age date.",
+      "display_policy": "Protect unit casing",
+      "protected_span": true
+    },
+    {
+      "acronym": "km²",
+      "expanded_en": "Square kilometer",
+      "expanded_ar": "كيلومتر مربع",
+      "concept_id": null,
+      "primary_domain": "crs_standards",
+      "type": "unit",
+      "language": "en",
+      "possible_meanings": [
+        "Area SI unit"
+      ],
+      "disambiguation_note": "Protect SI unit symbols in DIA/TR.",
+      "display_policy": "Protect unit",
+      "protected_span": true
+    },
+    {
+      "acronym": "WFS",
+      "expanded_en": "Web Feature Service",
+      "expanded_ar": "خدمة معالم الويب",
+      "concept_id": "sirag:geolex:web-feature-service",
+      "primary_domain": "spatial_db_webgis",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC feature endpoint"
+      ],
+      "disambiguation_note": "Distinguish WFS 2.0 paging/axis order.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "CSV",
+      "expanded_en": "Comma-Separated Values",
+      "expanded_ar": "قيم مفصولة بفواصل",
+      "concept_id": null,
+      "primary_domain": "geocomputing_geoai",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "Tabular plain text"
+      ],
+      "disambiguation_note": "Sanitize formula prefixes on export.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "GeoTIFF",
+      "expanded_en": "Georeferenced Tagged Image File Format",
+      "expanded_ar": "صيغة GeoTIFF الجيومكانية",
+      "concept_id": null,
+      "primary_domain": "spatial_db_webgis",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "Raster geospatial image format"
+      ],
+      "disambiguation_note": "Preserve CRS tags and NoData metadata.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "NetCDF",
+      "expanded_en": "Network Common Data Form",
+      "expanded_ar": "صيغة NetCDF للبيانات العلمية",
+      "concept_id": null,
+      "primary_domain": "geocomputing_geoai",
+      "type": "format",
+      "language": "en",
+      "possible_meanings": [
+        "Multidimensional array climate/ocean format"
+      ],
+      "disambiguation_note": "CF-conventions govern coordinates and time.",
+      "display_policy": "Protect format name",
+      "protected_span": true
+    },
+    {
+      "acronym": "DOI",
+      "expanded_en": "Digital Object Identifier",
+      "expanded_ar": "معرف الكائن الرقمي",
+      "concept_id": "sirag:geolex:doi",
+      "primary_domain": "statistics_research_methods",
+      "type": "identifier",
+      "language": "en",
+      "possible_meanings": [
+        "Persistent bibliographic identifier"
+      ],
+      "disambiguation_note": "Protect verbatim in DIA/TR.",
+      "display_policy": "Protect identifier",
+      "protected_span": true
+    },
+    {
+      "acronym": "GRIM",
+      "expanded_en": "Granularity-Related Inconsistency of Means",
+      "expanded_ar": "اختبار اتساق المتوسطات الحبيبي",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "algorithm",
+      "language": "en",
+      "possible_meanings": [
+        "Arithmetic mean plausibility test on integer counts"
+      ],
+      "disambiguation_note": "Verify N and decimal precision before claiming inconsistency.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "PRISMA",
+      "expanded_en": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses",
+      "expanded_ar": "بنود التبليغ المفضلة للمراجعات المنهجية",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Systematic review reporting checklist",
+        "Hyper-spectral satellite mission"
+      ],
+      "disambiguation_note": "Disambiguate PRISMA systematic review vs ASI PRISMA satellite.",
+      "display_policy": "Disambiguate review vs satellite",
+      "protected_span": true
+    },
+    {
+      "acronym": "GWR",
+      "expanded_en": "Geographically Weighted Regression",
+      "expanded_ar": "الانحدار الموزون جغرافيًا",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Locally non-stationary regression model"
+      ],
+      "disambiguation_note": "Explore local non-stationarity; beware multicollinearity and overfitting.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "MGWR",
+      "expanded_en": "Multiscale Geographically Weighted Regression",
+      "expanded_ar": "الانحدار الموزون جغرافيًا متعدد المقاييس",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Variable-specific spatial bandwidth regression"
+      ],
+      "disambiguation_note": "Preferred extension over single-bandwidth GWR.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "AHP",
+      "expanded_en": "Analytic Hierarchy Process",
+      "expanded_ar": "عملية التحليل الهرمي",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Pairwise MCDA weighting method"
+      ],
+      "disambiguation_note": "Requires Consistency Ratio CR < 0.10 check.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "TOPSIS",
+      "expanded_en": "Technique for Order of Preference by Similarity to Ideal Solution",
+      "expanded_ar": "أسلوب التفضيل بالتشابه مع الحل المثالي",
+      "concept_id": "sirag:geolex:topsis",
+      "primary_domain": "statistics_research_methods",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Euclidean compromise MCDA ranking"
+      ],
+      "disambiguation_note": "Normalize units before weighted matrix.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "UHI",
+      "expanded_en": "Urban Heat Island",
+      "expanded_ar": "الجزيرة الحرارية الحضرية",
+      "concept_id": null,
+      "primary_domain": "urban_population_services",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Surface SUHI vs Canopy CLUHI"
+      ],
+      "disambiguation_note": "Always state radiometric surface vs air temperature method.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "PGIS",
+      "expanded_en": "Participatory Geographic Information System",
+      "expanded_ar": "نظم المعلومات الجغرافية التشاركية",
+      "concept_id": null,
+      "primary_domain": "urban_population_services",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Community-engaged mapping"
+      ],
+      "disambiguation_note": "Protect participant privacy & consent.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "FAO",
+      "expanded_en": "Food and Agriculture Organization",
+      "expanded_ar": "منظمة الأغذية والزراعة",
+      "concept_id": null,
+      "primary_domain": "agricultural_rural_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "UN agricultural data/soil publisher"
+      ],
+      "disambiguation_note": "Check dataset-level license (AGROVOC license conflict quarantined).",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "OBIS",
+      "expanded_en": "Ocean Biodiversity Information System",
+      "expanded_ar": "نظام معلومات التنوع الحيوي للمحيطات",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Marine species occurrence aggregator"
+      ],
+      "disambiguation_note": "Check per-dataset CC0/CC-BY licenses.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "GEBCO",
+      "expanded_en": "General Bathymetric Chart of the Oceans",
+      "expanded_ar": "الخريطة الباثيمترية العامة للمحيطات",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Global bathymetric grid"
+      ],
+      "disambiguation_note": "Attribute publisher and state vertical datum caveats.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "GBIF",
+      "expanded_en": "Global Biodiversity Information Facility",
+      "expanded_ar": "المرفق العالمي لمعلومات التنوع الحيوي",
+      "concept_id": null,
+      "primary_domain": "biogeography_conservation",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Global biodiversity occurrence portal"
+      ],
+      "disambiguation_note": "Filter per-dataset CC-BY-NC & warn on survey-effort bias.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "EE",
+      "expanded_en": "Earth Engine / Environmental Exposure",
+      "expanded_ar": "محرك الأرض السحابي",
+      "concept_id": "sirag:geolex:google-earth-engine",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Google Earth Engine Python/JS API"
+      ],
+      "disambiguation_note": "Record asset collection ID and reduction scale.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "OBIA",
+      "expanded_en": "Object-Based Image Analysis",
+      "expanded_ar": "تحليل الصور المعتمد على الكائنات",
+      "concept_id": null,
+      "primary_domain": "remote_sensing",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Segmentation + feature classification"
+      ],
+      "disambiguation_note": "Contrast with pixel-based classification on VHR imagery.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "PCA",
+      "expanded_en": "Principal Component Analysis",
+      "expanded_ar": "تحليل المكوّنات الأساسية",
+      "concept_id": null,
+      "primary_domain": "statistics_research_methods",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Orthogonal variance reduction"
+      ],
+      "disambiguation_note": "Check standardization when mixing units.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "TCI",
+      "expanded_en": "Temperature Condition Index",
+      "expanded_ar": "مؤشر حالة الحرارة",
+      "concept_id": null,
+      "primary_domain": "climate_arid_cryosphere",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Thermal crop/vegetation stress index"
+      ],
+      "disambiguation_note": "Paired with VCI inside VHI.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "DSAS",
+      "expanded_en": "Digital Shoreline Analysis System",
+      "expanded_ar": "نظام تحليل خط الساحل الرقمي",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "USGS transect-based shoreline shift tool"
+      ],
+      "disambiguation_note": "Computes EPR, LRR, NSM with explicit uncertainty.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "NSM",
+      "expanded_en": "Net Shoreline Movement",
+      "expanded_ar": "صافي حركة خط الساحل",
+      "concept_id": null,
+      "primary_domain": "marine_coastal_geography",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Total oldest-to-youngest shoreline distance"
+      ],
+      "disambiguation_note": "Report units (m) alongside cumulative RMSE.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "UNCLOS",
+      "expanded_en": "United Nations Convention on the Law of the Sea",
+      "expanded_ar": "اتفاقية الأمم المتحدة لقانون البحار",
+      "concept_id": null,
+      "primary_domain": "political_electoral_geography",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "Maritime zone legal regime"
+      ],
+      "disambiguation_note": "Canonical legal treaty reference.",
+      "display_policy": "Protect acronym",
+      "protected_span": true
+    },
+    {
+      "acronym": "GEE",
+      "expanded_en": "Google Earth Engine",
+      "expanded_ar": "محرك Google Earth Engine السحابي",
+      "concept_id": "sirag:geolex:google-earth-engine",
+      "primary_domain": "remote_sensing",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Cloud EO platform"
+      ],
+      "disambiguation_note": "Record asset version and export CRS/scale.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    }
+  ]
+}

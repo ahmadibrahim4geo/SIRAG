@@ -1,0 +1,109 @@
+{
+  "pack_id": "DP-02",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا السياسية والجيوبوليتيك والانتخابية",
+  "title_en": "Political, Geopolitical & Electoral Geography",
+  "primary_domain": "political_electoral_geography",
+  "subdomains": [
+    "electoral-geography",
+    "boundaries-delimitation",
+    "maritime-jurisdiction-unclos"
+  ],
+  "core_indicators": [
+    "Modifiable Areal Unit Problem (MAUP) sensitivity",
+    "Polsby-Popper district compactness",
+    "Efficiency gap & gerrymandering screening",
+    "UNCLOS maritime zones (Territorial Sea, Contiguous Zone, EEZ)",
+    "Temporal administrative boundary harmonization"
+  ],
+  "equation_ids": [
+    "polsby-popper-compactness",
+    "circularity-ratio",
+    "area-percent"
+  ],
+  "method_ids": [
+    "moran_i",
+    "spatial_overlay",
+    "buffer"
+  ],
+  "workflow_ids": [
+    "HG-W02"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A04: Require MAUP scale/zoning sensitivity check before attributing electoral bias.",
+      "H-A06: Maintain strict scientific neutrality on disputed borders and document coexisting names.",
+      "Never conflate Territorial Sea (12 NM) with Exclusive Economic Zone (200 NM EEZ)."
+    ],
+    "privacy_and_licensing": [
+      "H-A05: Forbid bundling GADM inside MIT packages; substitute geoBoundaries (CC-BY-4.0) or Natural Earth (PD)."
+    ]
+  },
+  "gate_ids": [
+    "H-A04",
+    "H-A05",
+    "H-A06"
+  ],
+  "recommended_skills": [
+    "spatial-analysis",
+    "scientific-cartography",
+    "source-verification",
+    "thesis-consistency"
+  ],
+  "terminology_seeds": [
+    "MAUP",
+    "gerrymandering",
+    "Polsby-Popper",
+    "EEZ",
+    "UNCLOS",
+    "delimitation"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "geoboundaries",
+      "license": "CC-BY-4.0",
+      "disposition": "IMPORT",
+      "url": "https://www.geoboundaries.org/"
+    },
+    {
+      "source_id": "natural-earth",
+      "license": "Public Domain",
+      "disposition": "IMPORT",
+      "url": "https://www.naturalearthdata.com/"
+    },
+    {
+      "source_id": "marine-regions",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.marineregions.org/"
+    },
+    {
+      "source_id": "gadm",
+      "license": "Non-Commercial-No-Redistribution",
+      "disposition": "BLOCKED",
+      "url": "https://gadm.org/license.html"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا السياسية",
+    "الانتخابية",
+    "الدوائر الانتخابية",
+    "الحدود السياسية",
+    "المتنازع عليها",
+    "الجيوبوليتيك",
+    "المنطقة الاقتصادية الخالصة",
+    "المياه الإقليمية",
+    "الترسيم"
+  ],
+  "routing_keywords_en": [
+    "political geography",
+    "electoral geography",
+    "gerrymandering",
+    "maup",
+    "polsby-popper",
+    "unclos",
+    "eez",
+    "disputed boundary",
+    "geopolitics"
+  ]
+}

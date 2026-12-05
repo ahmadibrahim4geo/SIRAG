@@ -1,0 +1,114 @@
+{
+  "pack_id": "DP-05",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا البحرية والساحلية والمحيطات",
+  "title_en": "Marine, Coastal & Ocean Geography",
+  "primary_domain": "marine_coastal_geography",
+  "subdomains": [
+    "shoreline-dynamics",
+    "coastal-vulnerability",
+    "bathymetry-chart-datum",
+    "marine-spatial-planning"
+  ],
+  "core_indicators": [
+    "Shoreline End Point Rate (EPR), Linear Regression Rate (LRR), Net Shoreline Movement (NSM)",
+    "Coastal Vulnerability Index (CVI)",
+    "Chart Datum (LAT) vs Mean Sea Level (MSL) vertical datum separation",
+    "Sea Surface Temperature (SST) & Chlorophyll-a (Chl-a) anomalies",
+    "Marine Spatial Planning (MSP) & UNCLOS maritime boundaries"
+  ],
+  "equation_ids": [
+    "shoreline-epr-rate",
+    "coastal-vulnerability-index"
+  ],
+  "method_ids": [
+    "categorical_change",
+    "trend_analysis",
+    "slope"
+  ],
+  "workflow_ids": [
+    "HG-W06",
+    "GEO-W12"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A12: Block direct merging of LAT bathymetric depths with MSL land elevations without datum separation.",
+      "H-A13: Issue uncertainty warning when cumulative shoreline change falls inside combined georeferencing RMSE.",
+      "Separate instantaneous tidal stage fluctuation from long-term coastal erosion or accretion."
+    ],
+    "privacy_and_licensing": [
+      "Attribute GEBCO, OBIS, NOAA NCEI, and Marine Regions per dataset; verify IHO chart copyrights."
+    ]
+  },
+  "gate_ids": [
+    "H-A12",
+    "H-A13"
+  ],
+  "recommended_skills": [
+    "remote-sensing-analysis",
+    "terrain-analysis",
+    "scientific-cartography",
+    "spatial-analysis"
+  ],
+  "terminology_seeds": [
+    "bathymetry",
+    "chart datum",
+    "LAT",
+    "EPR",
+    "LRR",
+    "CVI",
+    "marine spatial planning"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "gebco",
+      "license": "GEBCO-Public-Attribution",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.gebco.net/"
+    },
+    {
+      "source_id": "obis",
+      "license": "CC0-CC-BY-Per-Dataset",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://obis.org/"
+    },
+    {
+      "source_id": "noaa-ncei",
+      "license": "US-Gov-Public-Domain",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.ncei.noaa.gov/"
+    },
+    {
+      "source_id": "marine-regions",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.marineregions.org/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا البحرية",
+    "الساحلية",
+    "خط الساحل",
+    "الباثيمتريا",
+    "الأعماق البحرية",
+    "الهشاشة الساحلية",
+    "التآكل الساحلي",
+    "المد والجزر",
+    "المحيطات",
+    "المرجع الملاحي"
+  ],
+  "routing_keywords_en": [
+    "marine geography",
+    "coastal geography",
+    "shoreline",
+    "dsas",
+    "epr",
+    "lrr",
+    "cvi",
+    "bathymetry",
+    "chart datum",
+    "lat vs msl",
+    "msp",
+    "sst"
+  ]
+}

@@ -7,7 +7,7 @@ from pathlib import Path
 from benchmarks.generators.b0_diagnostics import build_tr_b0_cases
 from scripts.translation.evaluator import compute_chrf_plus_plus, compute_mqm_score, evaluate_tr_benchmark_case
 from scripts.translation.glossary import check_glossary_compliance
-from scripts.translation.pipeline import audit_translation_pair
+from scripts.translation.pipeline import T1_DIRS, T2_DIRS, audit_translation_pair
 from scripts.translation.translation_memory import TranslationMemoryStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +83,31 @@ class TestTranslationEngine(unittest.TestCase):
         # T3 cannot exceed L1
         res_t3 = audit_translation_pair("Alan 10 km2.", "المساحة 10 km2.", direction="tr-ar", requested_level="L3")
         self.assertEqual(res_t3["effective_assurance_level"], "L1")
+
+    def test_each_supported_direct_direction_preserves_values_and_protected_identifiers(self):
+        texts = {
+            "ar": "بلغ متوسط الهطول 12.5 mm في 2024.",
+            "en": "Mean rainfall was 12.5 mm in 2024.",
+            "fr": "La précipitation moyenne était de 12.5 mm en 2024.",
+            "es": "La precipitación media fue de 12.5 mm en 2024.",
+            "de": "Der mittlere Niederschlag betrug 2024 12.5 mm.",
+            "ru": "В 2024 году среднее количество осадков составило 12.5 mm.",
+            "zh": "2024 年平均降水量为 12.5 mm。",
+        }
+        identifier = "DOI:10.1234/fixture"
+        self.assertEqual(len(T1_DIRS | T2_DIRS), 12)
+        for direction in sorted(T1_DIRS | T2_DIRS):
+            with self.subTest(direction=direction):
+                source_lang, target_lang = direction.split("-")
+                source = f"{texts[source_lang]} {identifier}"
+                target = f"{texts[target_lang]} {identifier}"
+                result = audit_translation_pair(source, target, direction=direction, protected_spans=[identifier])
+                self.assertEqual(result["s7_status"], "PASS", result["issues"])
+                self.assertEqual(result["effective_assurance_level"], "L1")
+                self.assertFalse(result["hidden_pivot_used"])
+                altered = audit_translation_pair(source, target.replace("12.5", "21.5"), direction=direction,
+                                                 protected_spans=[identifier])
+                self.assertEqual(altered["s7_status"], "FAIL")
 
 
 if __name__ == "__main__":

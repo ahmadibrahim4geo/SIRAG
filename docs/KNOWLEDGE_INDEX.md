@@ -20,8 +20,18 @@ A structured navigation hub across SIRAG's research workflows, Scientific Transl
 - [Benchmark Case Schema](../core/contracts/benchmark-case.schema.json) · [Benchmark Manifest Schema](../core/contracts/benchmark-manifest.schema.json) · [Glossary Entry Schema](../core/contracts/glossary-entry.schema.json)
 - [Natural Intent & Mode Router](../core/role-router/router.mjs) · [Intake Router Behavior](../core/behavior/intake-router.md)
 
+## V4.0 Unified Geography & Geoscience Core (`DP-01..10`, `G-01..14`, `GeoLex`)
+- **User Guides (`D19`):** [User Guide (EN)](USER_GUIDE_V4.md) · [دليل المستخدم (AR)](USER_GUIDE_V4.ar.md) · [Execution Tracker](../reports/SIRAG_V4_EXECUTION_TRACKER.md)
+- **GeoLex Core (`20,165` unique concepts, `120` acronyms, FTS5):** `knowledge/geolex/` (`concepts.jsonl`, `acronyms.json`, `relations.json`, `summary.json`, `baseline_crosswalk.json`, `policies/governance.json`) · [Architecture](../reports/GEOLEX_ARCHITECTURE.md) · [Coverage](../reports/GEOLEX_COVERAGE_REPORT.md)
+- **10 Lazy Domain Packs (`DP-01..DP-10`) & 16 Domain Workflows:** `knowledge/domains/` (`domain-registry.json`, `DP-01.json..DP-10.json`, `workflows_hg_w01_16.json`)
+- **14 Geoscience Tracks (`G-01..G-14`), 18 Geoscience Workflows & 4,741 Separate Entities:** `knowledge/geoscience/` (`tracks.json`, `geoscience_entities.jsonl`, `workflows_geo_w01_18.json`)
+- **Equations Library (`45` total = `42` domain + `3` basic):** `knowledge/equations/domain-equations.json`, `basic.json`, `scripts/equations.mjs`
+- **Gazetteer & Entity Resolver (`15,873` places + HGIS):** `knowledge/arabic/diacritization/geographical_names/gazetteer.json` · `scripts/geolex/entity_resolver.py` · [Gazetteer Report](../reports/GAZETTEER_COVERAGE_REPORT.md)
+- **7-Language Glossary & Expanded Discovery (`78` candidates):** `knowledge/translation/shared_glossary.json` (`2,185` entries) · `libraries/data-source-registry/` (`discovery-candidates.json`, `sources_manifest.json`, `attribution.json`) · [License Audit](../reports/SOURCE_LICENSE_AUDIT.md)
+- **Silver/Holdout & Human Gold Review Kits (`BLOCKED_HUMAN`):** `benchmarks/v4/`, `benchmarks/manifests/v4_*.json`, `review_templates/` (`HUMAN_REVIEW_GUIDE.md`, `gold_*.csv`, `terms_unvocalized_review.csv`) · [Human Review Status](../reports/HUMAN_REVIEW_STATUS.md) · [Engine Capabilities](../reports/ENGINE_CAPABILITIES.json)
+
 ## Knowledge Banks & Recipes
-- **DIA Knowledge:** `knowledge/arabic/diacritization/` (`morphology/`, `grammar/`, `phonology/`, `lexical_rules/`, `ambiguity/seeds_and_pairs.json`, `scientific_terms/terms_500.json`, `geographical_names/gazetteer.json`, `common_errors/error_patterns.json`, `sources/resource_evaluations.json`)
+- **DIA Knowledge:** `knowledge/arabic/diacritization/` (`morphology/`, `grammar/`, `phonology/`, `lexical_rules/`, `ambiguity/ambiguity_cases.json` [`430` families] & `seeds_and_pairs.json`, `scientific_terms/terms_500.json`, `geographical_names/gazetteer.json` [`15,873` entries])
 - **Translation Knowledge:** `knowledge/translation/` (`packs/{en,fr,es,de,ru,zh,t3_experimental}/pack.json`, `shared_glossary.json`, `sources/resource_evaluations.json`)
 - **Translation Recipes (`TR01–TR20`):** [Translation Recipes Index](../workflows/recipes/translation/README.md)
 - **Diacritization Recipes (`DIA01–DIA17`):** [DIA Recipes Index](../workflows/recipes/diacritization/README.md)

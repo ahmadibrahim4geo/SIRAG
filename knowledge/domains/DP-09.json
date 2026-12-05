@@ -1,0 +1,113 @@
+{
+  "pack_id": "DP-09",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا الثقافية والاجتماعية والحضرية السلوكية والخدمات",
+  "title_en": "Cultural, Social, Urban Behavioral & Services Geography",
+  "primary_domain": "urban_population_services",
+  "subdomains": [
+    "residential-segregation",
+    "spatial-environmental-justice",
+    "urban-heat-island",
+    "pgis-toponymy"
+  ],
+  "core_indicators": [
+    "Duncan Dissimilarity Index & Theil Entropy Index",
+    "Spatial & environmental justice service gap",
+    "Surface UHI (SUHI from LST) vs Canopy Air UHI (CLUHI) & UTCI",
+    "Participatory GIS (PGIS) & linguistic/cultural toponymy"
+  ],
+  "equation_ids": [
+    "dissimilarity-index",
+    "two-step-floating-catchment",
+    "population-density",
+    "dependency-ratio"
+  ],
+  "method_ids": [
+    "urban_growth",
+    "service_coverage",
+    "equity_groups",
+    "nearest_school"
+  ],
+  "workflow_ids": [
+    "HG-W10",
+    "HG-W11"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A18: Strictly distinguish satellite Land Surface Temperature (LST / SUHI) from pedestrian ambient air temperature (CLUHI) or UTCI.",
+      "Report MAUP unit-size sensitivity alongside segregation and equity indices."
+    ],
+    "privacy_and_licensing": [
+      "Protect PGIS, questionnaire, and minority community identities; check WorldPop & CAPMAS terms before bundling."
+    ]
+  },
+  "gate_ids": [
+    "H-A03",
+    "H-A18"
+  ],
+  "recommended_skills": [
+    "spatial-statistics",
+    "remote-sensing-analysis",
+    "field-research",
+    "arabic-geographic-academic-writing"
+  ],
+  "terminology_seeds": [
+    "dissimilarity index",
+    "spatial justice",
+    "SUHI",
+    "CLUHI",
+    "UTCI",
+    "PGIS",
+    "segregation"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "capmas",
+      "license": "National-Official-Portal-Terms",
+      "disposition": "REFERENCE",
+      "url": "https://www.capmas.gov.eg/"
+    },
+    {
+      "source_id": "hdx",
+      "license": "Per-Dataset-Open",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://data.humdata.org/"
+    },
+    {
+      "source_id": "ghsl-jrc",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://human-settlement.emergency.copernicus.eu/"
+    },
+    {
+      "source_id": "worldpop",
+      "license": "CC-BY-4.0-Per-Layer",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.worldpop.org/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا الحضرية",
+    "الاجتماعية",
+    "الثقافية",
+    "العزل السكني",
+    "العدالة المكانية",
+    "العدالة البيئية",
+    "الجزيرة الحرارية الحضرية",
+    "حرارة سطح الأرض",
+    "الخدمات",
+    "التخطيط الحضري"
+  ],
+  "routing_keywords_en": [
+    "urban geography",
+    "social geography",
+    "cultural geography",
+    "segregation",
+    "dissimilarity index",
+    "spatial justice",
+    "suhi",
+    "cluhi",
+    "urban heat island",
+    "pgis"
+  ]
+}

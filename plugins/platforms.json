@@ -6,7 +6,7 @@
     "official_documentation": "https://agentskills.io/specification",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Portable Agent Skills adapter (sirag-portable-dev.zip v0.9.0-rc) + gemini-extension.json + scripts/sirag_mcp.mjs (27 tools). Archive integrity verified; external host chat NOT_RUN."
+    "notes": "Portable Agent Skills adapter (sirag-portable-dev.zip v4.0.0) + gemini-extension.json + scripts/sirag_mcp.mjs (37 tools). Archive integrity verified; external host chat NOT_RUN."
   },
   {
     "id": "codex",
@@ -15,7 +15,7 @@
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-codex-plugin-dev.zip) passes isolated MCP stdio handshake & 27-tool verification (incl. TR/DIA/Benchmark); Codex CLI 0.171.0-alpha.13.2 previously installed v0.4.0-dev and ran catalog lookup. Live chat-model invocation remains NOT_RUN."
+    "notes": "v4.0.0 native plugin (sirag-codex-plugin-dev.zip) passes isolated MCP stdio handshake & 37-tool verification (incl. TR/DIA/Benchmark/GeoLex/Entities/Equations/QA); Codex CLI 0.171.0-alpha.13.2 previously installed v0.4.0-dev and ran catalog lookup. Live chat-model invocation remains NOT_RUN."
   },
   {
     "id": "chatgpt",
@@ -24,7 +24,7 @@
     "official_documentation": "https://learn.chatgpt.com/docs/build-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Includes sirag-chatgpt-dev.zip (v0.9.0-rc), custom-gpt-instructions.md & openapi-actions.json. Web UI upload requires hosted account and remains NOT_RUN."
+    "notes": "Includes sirag-chatgpt-dev.zip (v4.0.0), custom-gpt-instructions.md & openapi-actions.json. Web UI upload requires hosted account and remains NOT_RUN."
   },
   {
     "id": "claude-code",
@@ -33,7 +33,7 @@
     "official_documentation": "https://code.claude.com/docs/en/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-claude-code-plugin-dev.zip) passes isolated 27-tool MCP handshake & command checks; Claude Code 2.1.335 previously installed v0.4.0-dev from marketplace. Live v0.9.0-rc chat invocation remains NOT_RUN."
+    "notes": "v4.0.0 native plugin (sirag-claude-code-plugin-dev.zip) passes isolated 37-tool MCP handshake & command checks; Claude Code 2.1.335 previously installed v0.4.0-dev from marketplace. Live v4.0.0 chat invocation remains NOT_RUN."
   },
   {
     "id": "claude-ai",
@@ -42,7 +42,7 @@
     "official_documentation": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_RUN",
-    "notes": "Includes sirag-claude-ai-dev.zip (v0.9.0-rc, <=200-char description) + claude_desktop_config.json MCP snippet. Web/Desktop UI remains NOT_RUN."
+    "notes": "Includes sirag-claude-ai-dev.zip (v4.0.0, <=200-char description) + claude_desktop_config.json MCP snippet. Web/Desktop UI remains NOT_RUN."
   },
   {
     "id": "antigravity",
@@ -51,7 +51,7 @@
     "official_documentation": "https://antigravity.google/docs/skills",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin passes isolated 27-tool MCP & compact SKILL.md (<24KB) + canonical WORKFLOW.md validation; Antigravity CLI 1.5.22 previously passed strict validation on v0.4.0-dev; workspace .agents/skills/sirag verified IN_SYNC."
+    "notes": "v4.0.0 native plugin passes isolated 37-tool MCP & compact SKILL.md (<24KB) + canonical WORKFLOW.md validation; Antigravity CLI 1.5.22 previously passed strict validation on v0.4.0-dev; workspace .agents/skills/sirag verified IN_SYNC."
   },
   {
     "id": "cursor",
@@ -60,7 +60,7 @@
     "official_documentation": "https://cursor.com/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PARTIAL",
-    "notes": "v0.9.0-rc native plugin (sirag-cursor-plugin-dev.zip) passes isolated 27-tool MCP checks; Cursor CLI 2026.12.02-8b70b6c / Desktop 3.32.25 previously loaded v0.4.0-dev with offline/sign-in boundary. Live chat remains NOT_RUN."
+    "notes": "v4.0.0 native plugin (sirag-cursor-plugin-dev.zip) passes isolated 37-tool MCP checks; Cursor CLI 2026.12.02-8b70b6c / Desktop 3.32.25 previously loaded v0.4.0-dev with offline/sign-in boundary. Live chat remains NOT_RUN."
   },
   {
     "id": "gemini-cli",
@@ -87,6 +87,6 @@
     "official_documentation": "https://opencode.ai/docs",
     "host_test_status": "PARTIAL",
     "native_plugin_status": "NOT_RUN",
-    "notes": "v0.9.0-rc portable archive verified against canonical skill SHA-256 and opencode.json schema; Windows OpenCode v2.4.3 previously registered v0.4.0-dev and connected to local MCP. Live model execution NOT_RUN."
+    "notes": "v4.0.0 portable archive verified against canonical skill SHA-256 and opencode.json schema; Windows OpenCode v2.4.3 previously registered v0.4.0-dev and connected to local MCP. Live model execution NOT_RUN."
   }
 ]

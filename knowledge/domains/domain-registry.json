@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0.0",
+  "lazy_loading_policy": "Load only matched DP-xx or G-xx pack on demand; never bulk-inject unrelated packs into prompt context.",
+  "domain_packs_count": 10,
+  "packs": [
+    {
+      "pack_id": "DP-01",
+      "title_ar": "الجغرافيا الطبية والصحية والوبائية",
+      "title_en": "Medical, Health & Spatial Epidemiology Geography",
+      "primary_domain": "medical_health_geography",
+      "file_path": "knowledge/domains/DP-01.json",
+      "equation_ids": [
+        "smr-standardized-mortality",
+        "two-step-floating-catchment",
+        "service-per-thousand"
+      ],
+      "workflow_ids": [
+        "HG-W01"
+      ],
+      "gate_ids": [
+        "H-A01",
+        "H-A02",
+        "H-A03"
+      ],
+      "recommended_skills": [
+        "spatial-statistics",
+        "network-analysis",
+        "statistical-analysis",
+        "scientific-cartography"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا الطبية",
+        "الصحية",
+        "الوبائية",
+        "الوبائيات",
+        "الأمراض",
+        "الوفيات",
+        "المستشفيات",
+        "الرعاية الصحية",
+        "إتاحة الخدمات الصحية",
+        "مرضى",
+        "عدوى",
+        "تطعيم"
+      ],
+      "routing_keywords_en": [
+        "medical geography",
+        "health geography",
+        "epidemiology",
+        "smr",
+        "2sfca",
+        "disease cluster",
+        "hospital accessibility",
+        "morbidity",
+        "mortality"
+      ]
+    },
+    {
+      "pack_id": "DP-02",
+      "title_ar": "الجغرافيا السياسية والجيوبوليتيك والانتخابية",
+      "title_en": "Political, Geopolitical & Electoral Geography",
+      "primary_domain": "political_electoral_geography",
+      "file_path": "knowledge/domains/DP-02.json",
+      "equation_ids": [
+        "polsby-popper-compactness",
+        "circularity-ratio",
+        "area-percent"
+      ],
+      "workflow_ids": [
+        "HG-W02"
+      ],
+      "gate_ids": [
+        "H-A04",
+        "H-A05",
+        "H-A06"
+      ],
+      "recommended_skills": [
+        "spatial-analysis",
+        "scientific-cartography",
+        "source-verification",
+        "thesis-consistency"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا السياسية",
+        "الانتخابية",
+        "الدوائر الانتخابية",
+        "الحدود السياسية",
+        "المتنازع عليها",
+        "الجيوبوليتيك",
+        "المنطقة الاقتصادية الخالصة",
+        "المياه الإقليمية",
+        "الترسيم"
+      ],
+      "routing_keywords_en": [
+        "political geography",
+        "electoral geography",
+        "gerrymandering",
+        "maup",
+        "polsby-popper",
+        "unclos",
+        "eez",
+        "disputed boundary",
+        "geopolitics"
+      ]
+    },
+    {
+      "pack_id": "DP-03",
+      "title_ar": "الجغرافيا الاقتصادية والتجارية والصناعية والطاقة",
+      "title_en": "Economic, Trade, Industrial & Energy Geography",
+      "primary_domain": "economic_industrial_energy",
+      "file_path": "knowledge/domains/DP-03.json",
+      "equation_ids": [
+        "location-quotient",
+        "herfindahl-hirschman-index",
+        "huff-retail-probability",
+        "gdp-per-capita"
+      ],
+      "workflow_ids": [
+        "HG-W03",
+        "HG-W04"
+      ],
+      "gate_ids": [
+        "H-A07",
+        "H-A08",
+        "H-A09"
+      ],
+      "recommended_skills": [
+        "multicriteria-analysis",
+        "network-analysis",
+        "statistical-analysis",
+        "geographic-analysis"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا الاقتصادية",
+        "الصناعية",
+        "التجارية",
+        "الطاقة المتجددة",
+        "الطاقة الشمسية",
+        "الرياح",
+        "معامل التوطن",
+        "نموذج هف",
+        "جاذبية تجارية",
+        "سلاسل الإمداد",
+        "الناتج المحلي"
+      ],
+      "routing_keywords_en": [
+        "economic geography",
+        "industrial geography",
+        "location quotient",
+        "hhi",
+        "huff gravity",
+        "shift-share",
+        "solar siting",
+        "wind energy",
+        "supply chain",
+        "gdp per capita"
+      ]
+    },
+    {
+      "pack_id": "DP-04",
+      "title_ar": "الجغرافيا الزراعية والريفية والأمن الغذائي",
+      "title_en": "Agricultural, Rural & Food Security Geography",
+      "primary_domain": "agricultural_rural_geography",
+      "file_path": "knowledge/domains/DP-04.json",
+      "equation_ids": [
+        "crop-water-productivity",
+        "vegetation-condition-index",
+        "ndvi"
+      ],
+      "workflow_ids": [
+        "HG-W05"
+      ],
+      "gate_ids": [
+        "H-A10",
+        "H-A11"
+      ],
+      "recommended_skills": [
+        "remote-sensing-analysis",
+        "spatial-analysis",
+        "data-source-discovery",
+        "field-research"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا الزراعية",
+        "الريفية",
+        "الأمن الغذائي",
+        "المحاصيل",
+        "القمح",
+        "زحف العمران",
+        "الأراضي الزراعية",
+        "إنتاجية المياه",
+        "الري",
+        "صحة النبات",
+        "الفينولوجيا"
+      ],
+      "routing_keywords_en": [
+        "agricultural geography",
+        "rural geography",
+        "food security",
+        "crop suitability",
+        "phenology",
+        "vci",
+        "vhi",
+        "crop water productivity",
+        "aez",
+        "farmland loss"
+      ]
+    },
+    {
+      "pack_id": "DP-05",
+      "title_ar": "الجغرافيا البحرية والساحلية والمحيطات",
+      "title_en": "Marine, Coastal & Ocean Geography",
+      "primary_domain": "marine_coastal_geography",
+      "file_path": "knowledge/domains/DP-05.json",
+      "equation_ids": [
+        "shoreline-epr-rate",
+        "coastal-vulnerability-index"
+      ],
+      "workflow_ids": [
+        "HG-W06",
+        "GEO-W12"
+      ],
+      "gate_ids": [
+        "H-A12",
+        "H-A13"
+      ],
+      "recommended_skills": [
+        "remote-sensing-analysis",
+        "terrain-analysis",
+        "scientific-cartography",
+        "spatial-analysis"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا البحرية",
+        "الساحلية",
+        "خط الساحل",
+        "الباثيمتريا",
+        "الأعماق البحرية",
+        "الهشاشة الساحلية",
+        "التآكل الساحلي",
+        "المد والجزر",
+        "المحيطات",
+        "المرجع الملاحي"
+      ],
+      "routing_keywords_en": [
+        "marine geography",
+        "coastal geography",
+        "shoreline",
+        "dsas",
+        "epr",
+        "lrr",
+        "cvi",
+        "bathymetry",
+        "chart datum",
+        "lat vs msl",
+        "msp",
+        "sst"
+      ]
+    },
+    {
+      "pack_id": "DP-06",
+      "title_ar": "الجغرافيا الحيوية والإيكولوجية والمحميات",
+      "title_en": "Biogeography, Ecology & Conservation Geography",
+      "primary_domain": "biogeography_conservation",
+      "file_path": "knowledge/domains/DP-06.json",
+      "equation_ids": [
+        "shannon-landscape-diversity"
+      ],
+      "workflow_ids": [
+        "HG-W07"
+      ],
+      "gate_ids": [
+        "H-A05",
+        "H-A14"
+      ],
+      "recommended_skills": [
+        "spatial-analysis",
+        "remote-sensing-analysis",
+        "statistical-analysis",
+        "publication-ethics"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا الحيوية",
+        "الإيكولوجية",
+        "المحميات",
+        "التنوع الحيوي",
+        "توزيع الأنواع",
+        "تجزئة المواطن",
+        "اللاندسكيب",
+        "الغطاء النباتي الطبيعي"
+      ],
+      "routing_keywords_en": [
+        "biogeography",
+        "biodiversity",
+        "conservation",
+        "protected areas",
+        "sdm",
+        "maxent",
+        "habitat fragmentation",
+        "shannon diversity",
+        "gbif",
+        "wdpa"
+      ]
+    },
+    {
+      "pack_id": "DP-07",
+      "title_ar": "جغرافية السياحة والترويح والتراث",
+      "title_en": "Tourism, Recreation & Heritage Geography",
+      "primary_domain": "tourism_heritage_geography",
+      "file_path": "knowledge/domains/DP-07.json",
+      "equation_ids": [
+        "tourism-carrying-capacity",
+        "herfindahl-hirschman-index",
+        "huff-retail-probability"
+      ],
+      "workflow_ids": [
+        "HG-W08"
+      ],
+      "gate_ids": [
+        "H-A15"
+      ],
+      "recommended_skills": [
+        "multicriteria-analysis",
+        "field-research",
+        "scientific-cartography",
+        "spatial-analysis"
+      ],
+      "routing_keywords_ar": [
+        "جغرافية السياحة",
+        "الترويح",
+        "التراث",
+        "المواقع الأثرية",
+        "الآثار",
+        "الطاقة الاستيعابية",
+        "الموسمية السياحية",
+        "نطاق الرؤية",
+        "حرم الموقع الأثري"
+      ],
+      "routing_keywords_en": [
+        "tourism geography",
+        "recreation",
+        "heritage geography",
+        "archaeological site",
+        "carrying capacity",
+        "pcc",
+        "seasonality",
+        "viewshed"
+      ]
+    },
+    {
+      "pack_id": "DP-08",
+      "title_ar": "الجغرافيا التاريخية ونظم المعلومات الجغرافية التاريخية (HGIS)",
+      "title_en": "Historical Geography & Historical GIS (HGIS)",
+      "primary_domain": "historical_cultural_regional",
+      "file_path": "knowledge/domains/DP-08.json",
+      "equation_ids": [
+        "area-percent",
+        "population-density"
+      ],
+      "workflow_ids": [
+        "HG-W09"
+      ],
+      "gate_ids": [
+        "H-A16",
+        "H-A17"
+      ],
+      "recommended_skills": [
+        "cartographic-symbolization",
+        "geospatial-data-inspection",
+        "map-analysis",
+        "source-verification"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا التاريخية",
+        "الخرائط التاريخية",
+        "تطور الحدود",
+        "التوبونيميا",
+        "أسماء الأماكن التاريخية",
+        "الاستيفاء المساحي",
+        "التمثيل الداسيمتري",
+        "التعداد القديم"
+      ],
+      "routing_keywords_en": [
+        "historical geography",
+        "hgis",
+        "historical map",
+        "areal interpolation",
+        "dasymetric",
+        "toponymy",
+        "boundary evolution",
+        "pleiades"
+      ]
+    },
+    {
+      "pack_id": "DP-09",
+      "title_ar": "الجغرافيا الثقافية والاجتماعية والحضرية السلوكية والخدمات",
+      "title_en": "Cultural, Social, Urban Behavioral & Services Geography",
+      "primary_domain": "urban_population_services",
+      "file_path": "knowledge/domains/DP-09.json",
+      "equation_ids": [
+        "dissimilarity-index",
+        "two-step-floating-catchment",
+        "population-density",
+        "dependency-ratio"
+      ],
+      "workflow_ids": [
+        "HG-W10",
+        "HG-W11"
+      ],
+      "gate_ids": [
+        "H-A03",
+        "H-A18"
+      ],
+      "recommended_skills": [
+        "spatial-statistics",
+        "remote-sensing-analysis",
+        "field-research",
+        "arabic-geographic-academic-writing"
+      ],
+      "routing_keywords_ar": [
+        "الجغرافيا الحضرية",
+        "الاجتماعية",
+        "الثقافية",
+        "العزل السكني",
+        "العدالة المكانية",
+        "العدالة البيئية",
+        "الجزيرة الحرارية الحضرية",
+        "حرارة سطح الأرض",
+        "الخدمات",
+        "التخطيط الحضري"
+      ],
+      "routing_keywords_en": [
+        "urban geography",
+        "social geography",
+        "cultural geography",
+        "segregation",
+        "dissimilarity index",
+        "spatial justice",
+        "suhi",
+        "cluhi",
+        "urban heat island",
+        "pgis"
+      ]
+    },
+    {
+      "pack_id": "DP-10",
+      "title_ar": "النقل والطيران والبيئات المتخصصة والإقليمية التكاملية",
+      "title_en": "Transport, Aviation, Arid/Cryosphere & Integrated Regional Geography",
+      "primary_domain": "transport_aviation_mobility",
+      "file_path": "knowledge/domains/DP-10.json",
+      "equation_ids": [
+        "transport-detour-index",
+        "network-gamma-connectivity",
+        "aridity-index-unesco",
+        "ndsi-snow-index"
+      ],
+      "workflow_ids": [
+        "HG-W12",
+        "HG-W13",
+        "HG-W14",
+        "HG-W15",
+        "HG-W16"
+      ],
+      "gate_ids": [
+        "H-A19",
+        "H-A20",
+        "H-A21",
+        "H-A22"
+      ],
+      "recommended_skills": [
+        "network-analysis",
+        "remote-sensing-analysis",
+        "data-source-discovery",
+        "research-planning"
+      ],
+      "routing_keywords_ar": [
+        "النقل",
+        "شبكة الطرق",
+        "الطيران",
+        "المطارات",
+        "المجال الجوي",
+        "إيزوكرون",
+        "البيئات الجافة",
+        "التصحر",
+        "القحولة",
+        "الجليد",
+        "الكرايوسفير",
+        "الثلوج",
+        "الجغرافيا الإقليمية",
+        "الحتمية البيئية"
+      ],
+      "routing_keywords_en": [
+        "transport geography",
+        "aviation",
+        "airspace",
+        "airac",
+        "ads-b",
+        "gtfs",
+        "isochrone",
+        "detour index",
+        "arid",
+        "aridity index",
+        "cryosphere",
+        "ndsi",
+        "permafrost",
+        "regional geography",
+        "environmental determinism"
+      ]
+    }
+  ]
+}

@@ -788,8 +788,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "climate",
       "index_rank": 4,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/f16050773",
@@ -812,8 +812,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "climate",
       "index_rank": 5,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.1016/j.ejrh.2021.100906",
@@ -880,8 +880,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "climate",
       "index_rank": 9,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/cli13120253",
@@ -907,8 +907,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "climate",
       "index_rank": 11,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.1007/s41976-022-00069-2",
@@ -996,7 +996,7 @@
         "M. Şimşek"
       ],
       "year": 2017,
-      "document_type": "journal-article",
+      "document_type": "conference-paper",
       "publisher": "Copernicus GmbH",
       "venue": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
       "institutions": [],
@@ -1004,8 +1004,9 @@
       "language_basis": "index-metadata",
       "discovery_query": "gis",
       "index_rank": 1,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD",
+      "index_document_type": "journal-article"
     },
     {
       "bibliographic_id": "10.1080/10095020.2019.1645508",
@@ -1228,8 +1229,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 1,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/rs15082027",
@@ -1252,8 +1253,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 2,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/rs13183600",
@@ -1279,8 +1280,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 3,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/rs14040989",
@@ -1304,8 +1305,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 4,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/rs14133080",
@@ -1355,8 +1356,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 6,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.3390/rs12223798",
@@ -1434,8 +1435,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "remote-sensing",
       "index_rank": 11,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.1016/j.rsase.2023.101035",
@@ -1642,8 +1643,8 @@
       "language_basis": "index-metadata",
       "discovery_query": "planning",
       "index_rank": 9,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.1016/j.landurbplan.2012.12.003",
@@ -2365,8 +2366,8 @@
       "language_basis": "Arabic-script title; text language pending",
       "discovery_query": "arabic-environment",
       "index_rank": 15,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
     },
     {
       "bibliographic_id": "10.2172/1441199",
@@ -2458,8 +2459,9 @@
       "language_basis": "not declared in index",
       "discovery_query": "environmental-reports",
       "index_rank": 5,
-      "access": "METADATA_ONLY",
-      "rights": "NOT_REVIEWED"
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD",
+      "primary_publication_doi": "10.3133/sir20185064"
     },
     {
       "bibliographic_id": "10.52381/icop2024.156.1",
@@ -2750,6 +2752,213 @@
       "language": "ar",
       "language_basis": "publication inspected",
       "discovery_query": "publisher-reading",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "whiterose:25138",
+      "doi": null,
+      "url": "https://etheses.whiterose.ac.uk/id/eprint/25138/",
+      "title": "Natural capital and environmental justice: A socio-spatial analysis of ecosystem services in England",
+      "authors": [
+        "Karen Mullin"
+      ],
+      "year": 2019,
+      "document_type": "dissertation",
+      "publisher": "University of Leeds",
+      "venue": "White Rose eTheses Online",
+      "institutions": [
+        "University of Leeds"
+      ],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.3390/rs13152869",
+      "doi": "10.3390/rs13152869",
+      "url": "https://www.mdpi.com/2072-4292/13/15/2869",
+      "title": "A Systematic Review of Landsat Data for Change Detection Applications: 50 Years of Monitoring the Earth",
+      "authors": [
+        "MohammadAli Hemati",
+        "Mahdi Hasanlou",
+        "Masoud Mahdianpari",
+        "Fariba Mohammadimanesh"
+      ],
+      "year": 2021,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.3390/su172210324",
+      "doi": "10.3390/su172210324",
+      "url": "https://www.mdpi.com/2071-1050/17/22/10324",
+      "title": "Sentinel-2 Land Cover Classification: State-of-the-Art Methods and the Reality of Operational Deployment—A Systematic Review",
+      "authors": [
+        "Andreea Florina Jocea",
+        "Liviu Porumb",
+        "Lucian Necula",
+        "Dan Raducanu"
+      ],
+      "year": 2025,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Sustainability",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.3390/land15030448",
+      "doi": "10.3390/land15030448",
+      "url": "https://www.mdpi.com/2073-445X/15/3/448",
+      "title": "Three Decades of Land Use and Land Cover Change in Japan (1994–2024): A Systematic Literature Review of Trajectories, Drivers, and Sustainability Implications",
+      "authors": [
+        "Juliano S. H. Houndonougbo",
+        "Stefan Hotes",
+        "Florent Noulèkoun",
+        "Sylvanus Mensah",
+        "Achille E. Assogbadjo"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Land",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.3390/land12081573",
+      "doi": "10.3390/land12081573",
+      "url": "https://www.mdpi.com/2073-445X/12/8/1573",
+      "title": "A Comprehensive Review of Land Use and Land Cover Change Based on Knowledge Graph and Bibliometric Analyses",
+      "authors": [
+        "Caixia Rong",
+        "Wenxue Fu"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Land",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.3390/rs18152573",
+      "doi": "10.3390/rs18152573",
+      "url": "https://www.mdpi.com/2072-4292/18/15/2573",
+      "title": "Change Detection in Remote Sensing Imagery: A Systematic Review of Statistical, Machine Learning, and Deep Learning Methods",
+      "authors": [
+        "Mohammad Jabbarizadegan",
+        "Piero Fraternali"
+      ],
+      "year": 2026,
+      "document_type": "journal-article",
+      "publisher": "MDPI AG",
+      "venue": "Remote Sensing",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.1136/bmjopen-2024-090448",
+      "doi": "10.1136/bmjopen-2024-090448",
+      "url": "https://bmjopen.bmj.com/content/14/11/e090448.full",
+      "title": "Codesign with citizens to prevent cardiometabolic diseases in disadvantaged neighbourhoods: an interview study on needs and priorities among stakeholders in Sweden",
+      "authors": [
+        "Hedda Ottesen",
+        "Helle Mölsted Alvesson",
+        "Jonas Idevall Hagren",
+        "Mats Martinell",
+        "Laran Matta",
+        "Pia McAleenan",
+        "Meena Daivadanam"
+      ],
+      "year": 2024,
+      "document_type": "journal-article",
+      "publisher": "BMJ",
+      "venue": "BMJ Open",
+      "institutions": [],
+      "language": "en",
+      "language_basis": "publisher text",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "10.47372/ejua-hs.2023.1.233",
+      "doi": "10.47372/ejua-hs.2023.1.233",
+      "url": "https://ejua.net/index.php/EJUA-HS/article/view/233",
+      "title": "التحول الرقمي كضمان لجودة التعليم في الجامعات اليمنية: (واقعه وانعكاساته وآلياته)",
+      "authors": [
+        "عبد الملك محمد يحيى شاكر",
+        "محمد زين صالح السعدي"
+      ],
+      "year": 2023,
+      "document_type": "journal-article",
+      "publisher": "جامعة عدن",
+      "venue": "مجلة جامعة عدن الإلكترونية للعلوم الإنسانية والاجتماعية",
+      "institutions": [
+        "جامعة صعدة",
+        "مركز البحوث والتطوير التربوي بعدن"
+      ],
+      "language": "ar",
+      "language_basis": "Arabic article body",
+      "discovery_query": "publisher-section-review",
+      "index_rank": null,
+      "access": "SECTION_REVIEWED",
+      "rights": "SEE_READING_CARD"
+    },
+    {
+      "bibliographic_id": "unesco:2021-128-ar",
+      "doi": null,
+      "url": "https://www.unesco.org/ar/articles/alywnskw-ttmd-mayyr-dwlyt-tmwht-mn-ajl-allm-almftwh",
+      "title": "اليونسكو تعتمد معايير دولية طموحة من أجل العلم المفتوح",
+      "authors": [
+        "اليونسكو"
+      ],
+      "year": 2021,
+      "document_type": "report",
+      "document_subtype": "institutional-press-release",
+      "publisher": "اليونسكو",
+      "venue": "الموقع الرسمي لليونسكو",
+      "institutions": [
+        "اليونسكو"
+      ],
+      "language": "ar",
+      "language_basis": "Arabic institutional version; original composition language unspecified",
+      "discovery_query": "publisher-section-review",
       "index_rank": null,
       "access": "SECTION_REVIEWED",
       "rights": "SEE_READING_CARD"

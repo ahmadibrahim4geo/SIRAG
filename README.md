@@ -10,9 +10,9 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-Open-source research, Arabic/English academic review, **Scientific Translation (`TR`)**, **Arabic Diacritization (`DIA`)**, and Geospatial Research Intelligence framework (`0.9.0-rc`, MIT). Combines **61 specialist skills/modes**, **101 method cards**, **51 task recipes** (`14` core + `20` translation + `17` Arabic diacritization), **27 local MCP tools**, and verified Python/Node engines across roles **R** (Review), **P** (Plan/Produce), **S** (Supervision), **D** (Data/GIS Execution), **A** (Advisor), and **E** (Examiner).
+Open-source research, Arabic/English academic review, **Scientific Translation (`TR`)**, **Arabic Diacritization (`DIA`)**, **GeoLex (`20,165` concepts)**, **10 Geography Domain Packs (`DP-01..10`)**, and **14 Geoscience Tracks (`G-01..14`)** framework (`4.0.0`, MIT). Combines **61 specialist skills**, **101 method cards**, **51 core/DIA/TR recipes** + **34 applied workflows (`GEO-W01..18`, `HG-W01..16`)**, **45 deterministic equations**, **37 local MCP tools**, and verified Python/Node engines across roles **R, P, S, D, A, E**.
 
-[العربية](README.ar.md) · [Knowledge Index](docs/KNOWLEDGE_INDEX.md) · [How to use](docs/HOW_TO_USE.md) · [Install guide](plugins/INSTALL_EN.md) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Limitations](docs/LIMITATIONS.md) · [Web workbench](index.html) · [Acceptance Matrix](reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md)
+[العربية](README.ar.md) · [V4.0 User Guide](docs/USER_GUIDE_V4.md) · [Knowledge Index](docs/KNOWLEDGE_INDEX.md) · [How to use](docs/HOW_TO_USE.md) · [Install guide](plugins/INSTALL_EN.md) · [Compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) · [Web workbench](index.html) · [V4 Execution Tracker](reports/SIRAG_V4_EXECUTION_TRACKER.md)
 
 ## Quick Start & Direct Local Execution (No Plugin Required)
 
@@ -21,13 +21,14 @@ SIRAG works directly from `skills/` or the repository root without paid APIs or 
 ```sh
 python scripts/install_local_skill.py --target workspace --force
 python scripts/install_local_skill.py --target workspace --check
-node scripts/run_node_tests.mjs
-python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/run_validation.py
 python -m scripts.diacritization.cli --op ADD --mode D1 --text "يعد البعد المكاني مؤشرا رئيسيا."
 python -m scripts.translation.cli --source "Rainfall was 12.5 km²." --target "بلغ الحوض 12.5 km²." --direction en-ar
 python scripts/sirag_bench.py inventory --manifest benchmarks/manifests/b0_manifest.json
 python scripts/anti_stub_scan.py
 ```
+
+The validation command runs both test suites and saves `summary.json`, `node.log`, and `python.log` in a fresh directory under `dist/validation/`. The receipt lists failed and skipped cases. Desktop GIS host fixtures require `--desktop-gis`. Use `--require-no-skips` for environments that provide every fixture prerequisite.
 
 Invoke `/sirag` in Antigravity, Claude Code, Cursor, or Copilot; `$sirag` in Codex CLI; or `@sirag` in OpenCode v2. Use `[Mode: Guided]` for two-way interactive planning (`<= 2` questions/round), `[Mode: Quick]` for fast bounded tasks, `[Mode: Expert]` for theses/GIS/DOCX verification, `Mode DIA` for Arabic vocalization, or `Delegated` (`فوّضتك`) to log assumptions with hard stop gates.
 
@@ -66,12 +67,13 @@ Full metrics, split policy, and SHA-256 hashes: [BENCHMARKS_AND_QUALITY.md](docs
 | Scientific Translation (`TR01..TR20`) | `20` bilingual scientific, MQM, TM, & DIA-integrated recipes | [translation recipes](workflows/recipes/translation/README.md) |
 | Arabic Diacritization (`DIA01..DIA17`) | `17` D0–D5, 9 ops, DOCX/XLSX/CSV, & disambiguation recipes | [DIA recipes](workflows/recipes/diacritization/README.md) |
 
-## Observed Core Quality & Runtime Snapshot (`0.9.0-rc`)
+## Observed Core Quality & Runtime Snapshot (`4.0.0`)
 
+- **V4.0 GeoLex, Gazetteer & Stratified Diagnostics (`G-T01..10`, `H-T01..08`):** **`20,165`** unique GeoLex concepts (`8,207` geoscience across `14` tracks; `120` acronyms; `2,185` 7-language glossary rows; FTS5 `p95=26.44 ms`), **`15,873`** gazetteer places (`4,140` EG, `1,200` Pleiades HGIS, `65` vocalized), **`4,741`** separate geoscience entities, **`45`** equations (`30/30` Node), **`34`** applied workflows (`GEO-W01..18`, `HG-W01..16`), `Silver=1,996 / Holdout=608` (`overlap=0`), and **`18/18` V4 diagnostic gates PASS** (`Gold` remains honestly **`BLOCKED_HUMAN`** alongside historical `0.9.0-rc` `218,079` `B0+B1` runs).
 - **Shared Knowledge & Arabic Holdout (Phase 10):** On `300` holdout items (`sha256: 1117b239...0727b2`), deterministic rules achieved `l1_precision: 1.0`, `l1_recall: 0.23`, `valid_false_alarm_rate: 0.0`, `protected_span_violations: 0`, and `geospatial_selection_accuracy: 1.0` (`20/20`).
-- **Routing & Behavioral Scenarios (Phases 12 & 29 + Mode DIA):** `119/120` role accuracy, `117/120` mode accuracy, `39/39` GRI intent match, `41/42` cross-role scenarios, plus `Mode DIA` routing keeping `شكل الخريطة` on cartography and compound `TR→DIA` ordering.
+- **Routing & Behavioral Scenarios (Phases 12 & 29 + Mode DIA + V4):** `119/120` role accuracy, `117/120` mode accuracy, `39/39` GRI intent match, `41/42` cross-role scenarios, lazy `DP-01..10` & `G-01..14` colloquial/MSA routing, and **`37` MCP tools** (`tr_dia_mcp.test.mjs` + `v4_e2e_integration.test.mjs`).
 - **Document Formatting & Word COM (`test_tr_dia_documents.py`):** **Microsoft Word 16 COM** (`WINWORD.EXE`) opened diacritized Arabic DOCX, exported PDF, and passed `pymupdf` readback (`PASS`); DOCX hyperlinks/equations/tables, CSV/XLSX formulas, and PDF scanned-OCR warnings verified (`LibreOffice soffice` and `Tesseract OCR` remain `NOT_RUN` — binaries absent).
-- **Geospatial Research Intelligence (Phases 18–27):** Verified real buffer/layout/choropleth execution on **ArcMap 10.9.1** (`arcpy` 2.7), **QGIS 4.2.3-Belém do Pará**, and Python (`GeoPandas`/`PyMuPDF`); `ArcGIS Pro` (`arcgispro-py3`) timed out on host (`BLOCKED`).
+- **Local Engines Probed (`ENGINE_CAPABILITIES.json`):** `Microsoft Word 16 COM` (`AVAILABLE`), `ArcGIS Pro` (`AVAILABLE` binary), `Python 3.14.7`, `Node v26.7.0`, and `QGIS` (`NOT_INSTALLED` on current host).
 
 ## Security, Integrity & Licensing
 

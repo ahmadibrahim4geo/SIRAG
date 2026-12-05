@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "evaluate":
         res = run_benchmark(suite=args.suite, task=args.task)
-        payload = build_report_payload(res, {"skill_version": "0.9.0-rc"})
+        payload = build_report_payload(res, {"skill_version": "4.0.0"})
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0 if res["status"] == "PASS" else 2
 

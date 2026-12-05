@@ -1,0 +1,112 @@
+{
+  "pack_id": "DP-04",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا الزراعية والريفية والأمن الغذائي",
+  "title_en": "Agricultural, Rural & Food Security Geography",
+  "primary_domain": "agricultural_rural_geography",
+  "subdomains": [
+    "agro-ecological-zones",
+    "crop-phenology",
+    "crop-water-productivity",
+    "urban-encroachment"
+  ],
+  "core_indicators": [
+    "FAO Agro-Ecological Zones (AEZ)",
+    "Vegetation Condition Index (VCI) & Vegetation Health Index (VHI)",
+    "Crop Water Productivity (CWP = Y / W)",
+    "Multi-seasonal phenology (NDVI/EVI/NDWI)",
+    "Agricultural land loss transition matrix"
+  ],
+  "equation_ids": [
+    "crop-water-productivity",
+    "vegetation-condition-index",
+    "ndvi"
+  ],
+  "method_ids": [
+    "ndvi",
+    "categorical_change",
+    "weighted_overlay"
+  ],
+  "workflow_ids": [
+    "HG-W05"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A10: Never interpret single harvest-month NDVI drop as permanent agricultural collapse or desertification.",
+      "H-A11: Strictly separate ET_a from applied irrigation water in the CWP denominator.",
+      "Do not generalize coarse soil suitability grids (e.g., 250m SoilGrids) as plot-scale laboratory soil fertility."
+    ],
+    "privacy_and_licensing": [
+      "Quarantine FAO AGROVOC bulk redistribution until CC-BY-IGO-3.0 vs CC-BY-4.0 release header conflict is resolved."
+    ]
+  },
+  "gate_ids": [
+    "H-A10",
+    "H-A11"
+  ],
+  "recommended_skills": [
+    "remote-sensing-analysis",
+    "spatial-analysis",
+    "data-source-discovery",
+    "field-research"
+  ],
+  "terminology_seeds": [
+    "AEZ",
+    "phenology",
+    "VCI",
+    "VHI",
+    "crop water productivity",
+    "urban encroachment"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "faostat",
+      "license": "CC-BY-4.0-Verify",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.fao.org/faostat/"
+    },
+    {
+      "source_id": "isric-soilgrids",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://soilgrids.org/"
+    },
+    {
+      "source_id": "copernicus-cgls",
+      "license": "Copernicus-Open",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://land.copernicus.eu/"
+    },
+    {
+      "source_id": "agrovoc",
+      "license": "CONFLICT_CC-BY-IGO-3.0_VS_CC-BY-4.0",
+      "disposition": "BLOCKED",
+      "url": "https://aims.fao.org/standards/agrovoc/access-agrovoc"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا الزراعية",
+    "الريفية",
+    "الأمن الغذائي",
+    "المحاصيل",
+    "القمح",
+    "زحف العمران",
+    "الأراضي الزراعية",
+    "إنتاجية المياه",
+    "الري",
+    "صحة النبات",
+    "الفينولوجيا"
+  ],
+  "routing_keywords_en": [
+    "agricultural geography",
+    "rural geography",
+    "food security",
+    "crop suitability",
+    "phenology",
+    "vci",
+    "vhi",
+    "crop water productivity",
+    "aez",
+    "farmland loss"
+  ]
+}

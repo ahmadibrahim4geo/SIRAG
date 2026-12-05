@@ -8,5 +8,6 @@ __pycache__/
 Research_Project/
 research-private/
 dist/
+knowledge/geolex/index.sqlite
 *.key
 *.pem

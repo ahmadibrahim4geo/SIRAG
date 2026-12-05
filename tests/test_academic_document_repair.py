@@ -1,10 +1,14 @@
 import importlib.util
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import nullcontext
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+WORD_EXE = Path(r"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE")
 
 @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ("docx","lxml","PIL")),"Optional document libraries unavailable")
 class ExistingRepairTests(unittest.TestCase):
@@ -95,5 +99,112 @@ class ExistingRepairTests(unittest.TestCase):
             plan={"scope":"numbering-repair","approved":True,"source_sha256":inventory(other)["source_sha256"],
                   "indexes":[{"kind":"contents","rows":[{"index":0,"original":"المقدمة .... 99"}]}]}
             with self.assertRaisesRegex(ValueError,"Existing native index"):repair(other,root/"duplicate.docx",plan)
+
+    @unittest.skipUnless(WORD_EXE.is_file() and importlib.util.find_spec("pymupdf"), "Word 16 or PDF readback unavailable")
+    def test_word_refreshes_repaired_index_after_pagination_changes(self):
+        from academic_document_repair import inventory, repair
+        from docx import Document
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        import pymupdf
+
+        output = os.environ.get("SIRAG_VALIDATION_OUTPUT")
+        if output:
+            native_dir = Path(output) / "word-index"
+            native_dir.mkdir()
+            fixture_dir = nullcontext(native_dir)
+        else:
+            fixture_dir = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        with fixture_dir as directory:
+            root = Path(directory)
+            source, repaired, grown = (root / name for name in ("source.docx", "repaired.docx", "grown.docx"))
+            document = Document()
+            document.add_paragraph("فهرس المحتويات")
+            document.add_paragraph("المقدمة INTRODUCTION .... 99")
+            document.add_paragraph("النتائج FINDINGS .... 88")
+            document.add_paragraph("1. المقدمة INTRODUCTION").paragraph_format.page_break_before = True
+            document.add_paragraph("هذا نص تجريبي في صفحة المقدمة.")
+            document.add_paragraph("3. النتائج FINDINGS").paragraph_format.page_break_before = True
+            document.add_paragraph("هذا نص تجريبي في صفحة النتائج.")
+            footer = document.sections[0].footer.paragraphs[0]
+            field = OxmlElement("w:fldSimple")
+            field.set(qn("w:instr"), "PAGE")
+            footer._p.append(field)
+            document.save(source)
+            source_bytes = source.read_bytes()
+            repair(source, repaired, {
+                "scope": "numbering-repair", "approved": True, "source_sha256": inventory(source)["source_sha256"],
+                "headings": [
+                    {"index": 3, "original": "1. المقدمة INTRODUCTION", "prefix": "1. ", "level": 1, "id": "intro"},
+                    {"index": 5, "original": "3. النتائج FINDINGS", "prefix": "3. ", "level": 1, "id": "results"},
+                ],
+                "indexes": [{"kind": "contents", "rows": [
+                    {"index": 1, "original": "المقدمة INTRODUCTION .... 99"},
+                    {"index": 2, "original": "النتائج FINDINGS .... 88"},
+                ]}],
+            })
+            document = Document(repaired)
+            heading = next(p for p in document.paragraphs if "FINDINGS" in p.text)
+            heading.insert_paragraph_before("Inserted body page").paragraph_format.page_break_before = True
+            document.save(grown)
+            command = r"""
+$ErrorActionPreference = 'Stop'
+$word = New-Object -ComObject Word.Application
+$previousLinks = $word.Options.UpdateLinksAtOpen
+try {
+    $word.Visible = $false
+    $word.DisplayAlerts = 0
+    $word.AutomationSecurity = 3
+    $word.Options.UpdateLinksAtOpen = $false
+    foreach ($name in @('repaired', 'grown')) {
+        $path = Join-Path $env:SIRAG_WORD_TEST_DIR ($name + '.docx')
+        Write-Output "Opening $name"
+        $document = $word.Documents.Open($path, $false, $false)
+        try {
+            Write-Output "Refreshing $name"
+            for ($i = 0; $i -lt 3; $i++) {
+                [void]$document.Fields.Update()
+                $document.Repaginate()
+            }
+            Write-Output "Saving $name"
+            $document.Save()
+            Write-Output "Exporting $name"
+            [string]$pdfPath = Join-Path $env:SIRAG_WORD_TEST_DIR ($name + '.pdf')
+            $document.ExportAsFixedFormat($pdfPath, 17)
+            Write-Output "Exported $name"
+        } catch {
+            Write-Output $_.Exception.Message
+            throw
+        } finally { $document.Close(0) }
+    }
+} finally {
+    $word.Options.UpdateLinksAtOpen = $previousLinks
+    $word.Quit()
+}
+"""
+            try:
+                process = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
+                                         capture_output=True, env={**os.environ, "SIRAG_WORD_TEST_DIR": str(root)}, timeout=35)
+            except subprocess.TimeoutExpired as exc:
+                self.fail(f"Native Word timed out in {root}: {(exc.stdout or b'').decode(errors='replace')}")
+            self.assertEqual(process.returncode, 0, (process.stdout + process.stderr).decode(errors="replace"))
+            self.assertEqual(source.read_bytes(), source_bytes)
+            pages = []
+            for name in ("repaired", "grown"):
+                with pymupdf.open(root / f"{name}.pdf") as pdf:
+                    toc_words = pdf[0].get_text("words")
+                    targets = []
+                    for marker in ("INTRODUCTION", "FINDINGS"):
+                        matching = [page for page in pdf if page.number and marker in page.get_text()]
+                        self.assertEqual(len(matching), 1, marker)
+                        page = matching[0]
+                        label = str(page.number + 1)
+                        self.assertIn(label, [word[4] for word in page.get_text("words") if word[1] > page.rect.height * .9])
+                        locator = next(word for word in toc_words if word[4] == marker)
+                        number_words = [word for word in toc_words if word[4].isdigit() and abs(word[1] - locator[1]) < 6]
+                        self.assertEqual(max(number_words, key=lambda word: word[0])[4], label)
+                        targets.append(page.number + 1)
+                    pages.append(targets)
+            self.assertEqual(pages, [[2, 3], [2, 4]])
 
 if __name__=="__main__":unittest.main()

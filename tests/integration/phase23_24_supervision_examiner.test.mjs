@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { createHash } from "node:crypto";
+import { callMcpTool } from "../../scripts/sirag_mcp.mjs";
 
 import {
   initSupervisionProject,
@@ -26,11 +28,16 @@ test("Phase 23: Supervision workspace anonymizes participant, refuses VERIFIED_A
     assert.ok(proj.student_ref.startsWith("PARTICIPANT-"));
     assert.ok(!proj.student_ref.includes("Ahmad"));
 
+    const beforeText = "# النتائج\nتسببت كثافة البناء في ارتفاع الجريان.";
+    const revisedParagraph = "ارتبطت كثافة البناء بارتفاع الجريان.";
+    const afterText = "# النتائج\n" + revisedParagraph;
+    const beforeSha = createHash("sha256").update(beforeText).digest("hex");
+    const afterSha = createHash("sha256").update(afterText).digest("hex");
     proj = addSupervisionRound(proj, {
       round_id: "R1",
       milestone: "Proposal",
-      draft_sha256: "a".repeat(64),
-      new_actions: [{ item_id: "ACT-1", locator: "paragraph:4", description: "Fix causal claim on urban runoff" }]
+      draft_sha256: beforeSha,
+      new_actions: [{ item_id: "ACT-1", locator: "paragraph:1", description: "Fix causal claim on urban runoff" }]
     });
 
     // Without hash change & diff, claim cannot close as VERIFIED_ADDRESSED
@@ -38,8 +45,10 @@ test("Phase 23: Supervision workspace anonymizes participant, refuses VERIFIED_A
     assert.equal(unverified.verified, false);
     assert.notEqual(unverified.item.status, "VERIFIED_ADDRESSED");
 
-    // Genuine diff unlocks VERIFIED_ADDRESSED
-    const closed = verifyActionItemClosure(unverified.project, "ACT-1", { before_sha256: "a".repeat(64), after_sha256: "b".repeat(64), diff_summary: "Replaced caused with associated in para 4" });
+    const change = {before_sha256:beforeSha,after_sha256:afterSha,diff_summary:"Rephrased the causal claim."};
+    assert.equal(verifyActionItemClosure(unverified.project,"ACT-1",change).verified,false);
+    const closed = verifyActionItemClosure(unverified.project, "ACT-1", {...change,
+      before_text:beforeText,after_text:afterText,reviewed_after_paragraph:revisedParagraph});
     assert.equal(closed.verified, true);
     assert.equal(closed.item.status, "VERIFIED_ADDRESSED");
 
@@ -52,6 +61,23 @@ test("Phase 23: Supervision workspace anonymizes participant, refuses VERIFIED_A
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("MCP viva follows two questions and rejects a stale manuscript", async () => {
+  const manuscript_text = "# المنهجية\nاستُخدمت عينة من ثلاثين محطة.\nأُجري تحليل ارتباط استكشافي.";
+  const base = {action:"viva_session",manuscript_text};
+  const start = await callMcpTool("sirag_examiner_review",{...base,question_ids:["Q17","Q18"]});
+  const first = await callMcpTool("sirag_examiner_review",{...base,viva_state:start.viva_state,
+    answer_text:"تصف المنهجية عدد المحطات.",evidence_locator:"paragraph:1",evidence_quote:"ثلاثين محطة"});
+  assert.equal(first.viva_state.turns[0].assessment.status,"EVIDENCE_LOCATED_REVIEW_REQUIRED");
+  assert.equal(first.next_question.qid,"Q18");
+  await assert.rejects(callMcpTool("sirag_examiner_review",{...base,viva_state:first.viva_state,
+    manuscript_text:manuscript_text+"\nنسخة منقحة."}),/current manuscript version/);
+  const second = await callMcpTool("sirag_examiner_review",{...base,viva_state:first.viva_state,
+    answer_text:"التحليل استكشافي."});
+  assert.equal(second.status,"SELECTED_QUESTIONS_COMPLETED");
+  assert.deepEqual(second.open_evidence_questions,["Q17","Q18"]);
+  assert.equal(second.official_verdict,false);
 });
 
 test("Phase 24: Academic Examiner E runs standalone, E-S07/E-S09/E-S12 safeguards, Viva mock Q&A, and deduplicated R+E reconciliation", () => {

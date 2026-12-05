@@ -8,6 +8,7 @@ abstract-vs-chapter number drift, citation-to-bibliography parity, and unit/peri
 import json
 import re
 from pathlib import Path
+from research_io import digest
 
 PROFILES_PATH = Path(__file__).resolve().parents[1] / "templates" / "document-profiles" / "profiles.json"
 
@@ -18,7 +19,7 @@ def load_genre_profile(profile_id: str) -> dict:
             return p
     raise ValueError(f"Unknown document profile: {profile_id}")
 
-def process_long_document(chapters: list, *, max_batches_to_read: int = None, profile_id: str = "thesis_master_phd") -> dict:
+def process_long_document(chapters: list, *, max_batches_to_read: int = None, profile_id: str = "thesis_master_phd", scope_complete: bool = True) -> dict:
     """
     `chapters`: list of dicts { "chapter_id": str, "role": str, "title": str, "text": str, "pages_estimate": int }
     Explicitly tracks read vs unread coverage; NEVER claims coverage over skipped batches.
@@ -30,6 +31,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
     limit = len(chapters) if max_batches_to_read is None else min(len(chapters), max(1, int(max_batches_to_read)))
     read_chapters = chapters[:limit]
     unread_chapters = chapters[limit:]
+    complete = not unread_chapters and scope_complete
     if any(not isinstance(chapter.get("text"), str) or not chapter["text"].strip() for chapter in read_chapters):
         raise ValueError("Every inspected chapter must contain actual non-empty text")
 
@@ -38,7 +40,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
         "chapters_total": len(chapters),
         "chapters_read_count": len(read_chapters),
         "unread_chapters": [c.get("chapter_id") for c in unread_chapters],
-        "coverage_status": "100_PERCENT_READ" if not unread_chapters else "PARTIAL_BATCH_COVERAGE",
+        "coverage_status": "100_PERCENT_READ" if complete else "PARTIAL_BATCH_COVERAGE",
         "declared_objectives": [],
         "abstract_sample_sizes": set(),
         "chapter_sample_sizes": {},  # ch_id -> set(ints)
@@ -65,10 +67,12 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
         elif ns:
             state_summary["chapter_sample_sizes"].setdefault(cid, set()).update(ns)
 
-        # Extract temporal ranges (e.g., 2000-2020 or 2000–2020)
-        pers = {f"{m.group(1)}-{m.group(2)}" for m in re.finditer(r"\b(19\d{2}|20\d{2})\s*[–-]\s*(19\d{2}|20\d{2})\b", txt)}
-        if pers:
-            state_summary["chapter_periods"].setdefault(cid, set()).update(pers)
+        # Bibliographies contain publication dates and page ranges, not study periods.
+        if role != "references":
+            pers = {f"{m.group(1)}-{m.group(2)}" for m in re.finditer(
+                r"\b(19\d{2}|20\d{2})\s*[–-]\s*(19\d{2}|20\d{2})\b", txt)}
+            if pers:
+                state_summary["chapter_periods"].setdefault(cid, set()).update(pers)
 
         # Extract CRS codes
         crs_hits = {m.group(0).upper() for m in re.finditer(r"EPSG:\d+", txt, re.I)}
@@ -91,7 +95,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
     # 1. Abstract vs Chapter Sample-Size mismatches
     all_body_ns = set().union(*state_summary["chapter_sample_sizes"].values()) if state_summary["chapter_sample_sizes"] else set()
     for n_abs in sorted(state_summary["abstract_sample_sizes"]):
-        if not unread_chapters and all_body_ns and n_abs not in all_body_ns:
+        if complete and all_body_ns and n_abs not in all_body_ns:
             add_defect(f"LD-SAMPLE-{n_abs}", "ABSTRACT_SAMPLE_MISMATCH", "abstract",
                        f"Abstract n={n_abs} absent from inspected body sample sizes {sorted(all_body_ns)}.", requires_context=True)
 
@@ -108,7 +112,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
                    f"Multiple EPSG codes: {sorted(unique_crs)}. Check the role of each CRS in the workflow.", requires_context=True)
 
     # 4. Dropped objectives (declared in intro, never answered in results/conclusion; inapplicable to research_proposal)
-    if not unread_chapters and profile_id != "research_proposal" and any(c.get("role") in ("results", "conclusion", "discussion") for c in read_chapters):
+    if complete and profile_id != "research_proposal" and any(c.get("role") in ("results", "conclusion", "discussion") for c in read_chapters):
         results_text = "\n".join(c.get("text", "") for c in read_chapters if c.get("role") in ("results", "conclusion", "discussion"))
         mentioned_objectives = set(re.findall(r"(?:Objective|الهدف)\s*(\d+)\b", results_text, re.I))
         for obj in state_summary["declared_objectives"]:
@@ -119,7 +123,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
 
     # 5. Dangling citations (only check against bibliography if references chapter was actually read!)
     refs_read = any(c.get("role") == "references" for c in read_chapters)
-    if refs_read and not unread_chapters:
+    if refs_read and complete:
         for cite_key, locs in sorted(state_summary["in_text_citations"].items()):
             if cite_key not in state_summary["bibliography_entries"]:
                 add_defect(f"LD-MISS-BIB-{cite_key}", "MISSING_BIBLIOGRAPHY_ENTRY", locs[0], f"Citation [{cite_key}] used in {locs} missing from reference list.")
@@ -128,7 +132,7 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
                 add_defect(f"LD-ORPHAN-BIB-{bib_key}", "UNCITED_BIBLIOGRAPHY_ENTRY", "references", f"Reference [{bib_key}] listed in bibliography was never cited in inspected text.")
 
     # 6. Check profile genre structural completeness ONLY if 100% read
-    if not unread_chapters and profile_id != "research_proposal":
+    if complete and profile_id != "research_proposal":
         present_roles = {c.get("role") for c in read_chapters}
         if "results" in present_roles and "methodology" not in present_roles:
             add_defect("LD-NO-METHOD", "GENRE_STRUCTURE_GAP", "global", "Results present without methodology chapter.")
@@ -146,3 +150,81 @@ def process_long_document(chapters: list, *, max_batches_to_read: int = None, pr
         "defects_found": len(state_summary["findings"]),
         "findings": state_summary["findings"],
     }
+
+
+def process_pdf_document(source_path, chapter_ranges, expected_sha256, *, max_batches_to_read=None,
+                         profile_id="thesis_master_phd"):
+    """Check an authorized PDF's text layer using explicit one-based physical page ranges."""
+    import pymupdf
+
+    source = Path(source_path)
+    if source.is_symlink() or not source.is_file() or source.suffix.lower() != ".pdf":
+        raise ValueError("Expected a regular PDF source")
+    if source.stat().st_size > 150 * 1024 * 1024 or digest(source) != expected_sha256:
+        raise ValueError("PDF exceeds size limit or differs from the authorized version")
+    if not isinstance(chapter_ranges, list) or not chapter_ranges:
+        raise ValueError("Explicit ordered chapter ranges required")
+    if max_batches_to_read is not None and (type(max_batches_to_read) is not int or max_batches_to_read < 1):
+        raise ValueError("Positive batch limit required")
+
+    chapters, read_pages, empty_pages, batch_coverage = [], [], [], []
+    identifiers = set()
+    previous_end = 0
+    with pymupdf.open(source) as pdf:
+        if pdf.needs_pass or not 1 <= pdf.page_count <= 3000:
+            raise ValueError("PDF must be unlocked and contain 1–3000 pages")
+        for index, part in enumerate(chapter_ranges):
+            first, last = part["first_page"], part["last_page"]
+            identifier = part["chapter_id"]
+            if (type(first) is not int or type(last) is not int or
+                    not previous_end < first <= last <= pdf.page_count or
+                    not isinstance(identifier, str) or not identifier or identifier in identifiers):
+                raise ValueError("Chapter ranges must be unique, ordered, in bounds and non-overlapping")
+            identifiers.add(identifier)
+            previous_end = last
+            attempted = max_batches_to_read is None or index < max_batches_to_read
+            reader_state = {"chapter_id": identifier, "first_page": first, "last_page": last,
+                            "state": "NOT_READ", "empty_text_layer_pages": []}
+            if attempted:
+                text_parts = []
+                for number in range(first, last + 1):
+                    text = pdf[number - 1].get_text(sort=True).strip()
+                    if text:
+                        text_parts.append(text)
+                        read_pages.append(number)
+                    else:
+                        empty_pages.append(number)
+                        reader_state["empty_text_layer_pages"].append(number)
+                if not text_parts:
+                    reader_state["state"] = "NO_EXTRACTABLE_TEXT"
+                else:
+                    reader_state["state"] = "TEXT_LAYER_GAPS" if reader_state["empty_text_layer_pages"] else "TEXT_EXTRACTED"
+                if text_parts:
+                    chapters.append({"chapter_id": identifier, "role": part.get("role", "body"),
+                                     "text": "\n".join(text_parts), "pages_estimate": last - first + 1})
+            batch_coverage.append(reader_state)
+        page_count = pdf.page_count
+
+    if digest(source) != expected_sha256:
+        raise ValueError("PDF changed during extraction")
+    all_text = len(read_pages) == page_count
+    result = process_long_document(chapters, profile_id=profile_id, scope_complete=all_text) if chapters else {
+        "status": "NO_READABLE_TEXT", "coverage_status": "PARTIAL_BATCH_COVERAGE", "findings": [], "defects_found": 0}
+    result.update({"source_sha256": expected_sha256, "physical_pages": page_count,
+                   "physical_pages_attempted": len(read_pages) + len(empty_pages),
+                   "total_pages_inspected": len(read_pages), "pages_without_extractable_text": empty_pages,
+                   "physical_pages_not_attempted": sorted(set(range(1, page_count + 1)) - set(read_pages) - set(empty_pages)),
+                   "coverage_batches": batch_coverage, "chapters_total": len(chapter_ranges), "chapters_read": len(chapters),
+                   "unread_chapters": [part["chapter_id"] for part in batch_coverage if part["state"] == "NOT_READ"],
+                   "chapters_with_text_layer_gaps": [part["chapter_id"] for part in batch_coverage
+                                                     if part["empty_text_layer_pages"]],
+                   "scientific_review": "NOT_RUN", "coverage_basis": "PDF_TEXT_LAYER"})
+    return result
+
+
+if __name__ == "__main__":
+    import sys
+
+    request = json.load(sys.stdin)
+    output = process_pdf_document(**request)
+    print(json.dumps(output, ensure_ascii=False))

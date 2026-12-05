@@ -1,0 +1,102 @@
+{
+  "pack_id": "DP-07",
+  "schema_version": "1.0.0",
+  "title_ar": "جغرافية السياحة والترويح والتراث",
+  "title_en": "Tourism, Recreation & Heritage Geography",
+  "primary_domain": "tourism_heritage_geography",
+  "subdomains": [
+    "carrying-capacity",
+    "seasonality-concentration",
+    "heritage-viewshed-protection"
+  ],
+  "core_indicators": [
+    "Physical / Real / Effective Carrying Capacity (PCC / RCC / ECC)",
+    "Monthly tourism seasonality & Gini/HHI concentration",
+    "Viewshed visual sensitivity & archaeological buffer zones"
+  ],
+  "equation_ids": [
+    "tourism-carrying-capacity",
+    "herfindahl-hirschman-index",
+    "huff-retail-probability"
+  ],
+  "method_ids": [
+    "viewshed",
+    "buffer",
+    "multicriteria"
+  ],
+  "workflow_ids": [
+    "HG-W08"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "Never present Physical Carrying Capacity (PCC) as an absolute constant without declaring area-per-visitor A_u and rotation factor R_f assumptions."
+    ],
+    "privacy_and_licensing": [
+      "H-A15: Mask/obfuscate exact coordinates of unprotected or loot-vulnerable archaeological heritage sites by default.",
+      "Treat UNWTO publications as REFERENCE only; never redistribute restricted UNWTO tables in MIT bundles."
+    ]
+  },
+  "gate_ids": [
+    "H-A15"
+  ],
+  "recommended_skills": [
+    "multicriteria-analysis",
+    "field-research",
+    "scientific-cartography",
+    "spatial-analysis"
+  ],
+  "terminology_seeds": [
+    "carrying capacity",
+    "seasonality",
+    "viewshed",
+    "heritage buffer",
+    "destination attractiveness"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "unesco-whc",
+      "license": "UNESCO-Public-Reference",
+      "disposition": "REFERENCE",
+      "url": "https://whc.unesco.org/en/list/"
+    },
+    {
+      "source_id": "wikidata",
+      "license": "CC0-1.0",
+      "disposition": "IMPORT",
+      "url": "https://www.wikidata.org/"
+    },
+    {
+      "source_id": "natural-earth",
+      "license": "Public Domain",
+      "disposition": "IMPORT",
+      "url": "https://www.naturalearthdata.com/"
+    },
+    {
+      "source_id": "unwto",
+      "license": "Restricted-Statistical-Access",
+      "disposition": "BLOCKED",
+      "url": "https://www.unwto.org/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "جغرافية السياحة",
+    "الترويح",
+    "التراث",
+    "المواقع الأثرية",
+    "الآثار",
+    "الطاقة الاستيعابية",
+    "الموسمية السياحية",
+    "نطاق الرؤية",
+    "حرم الموقع الأثري"
+  ],
+  "routing_keywords_en": [
+    "tourism geography",
+    "recreation",
+    "heritage geography",
+    "archaeological site",
+    "carrying capacity",
+    "pcc",
+    "seasonality",
+    "viewshed"
+  ]
+}

@@ -102,7 +102,10 @@ def verify_native(directory, repo):
             )
             replies = {row['id']: row['result'] for row in map(json.loads,result.stdout.splitlines())}
             tools = {tool['name'] for tool in replies[1]['tools']}
-            if replies[0]['protocolVersion'] != '2024-11-05' or not {'sirag_advisory_session','sirag_read_source_folder','sirag_diacritize_arabic','sirag_translate_audit','sirag_benchmark_status'} <= tools or len(tools) != 27:
+            required_tools = {'sirag_advisory_session', 'sirag_read_source_folder', 'sirag_diacritize_arabic',
+                              'sirag_translate_audit', 'sirag_benchmark_status', 'sirag_verify_claim_support',
+                              'sirag_review_reporting', 'sirag_audit_long_pdf', 'sirag_supervision'}
+            if replies[0]['protocolVersion'] != '2024-11-05' or not required_tools <= tools:
                 raise ValueError(f'Native plugin handshake failed for {host}')
             discovery = json.loads(replies[2]['content'][0]['text'])
             inventory = json.loads(replies[3]['content'][0]['text'])

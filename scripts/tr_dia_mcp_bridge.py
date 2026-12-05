@@ -83,6 +83,57 @@ def main() -> int:
             "gold_status": man.get("gold_status", "BLOCKED"),
             "gate_check": gate_check,
         }
+    elif action == "geolex":
+        from scripts.geolex.lookup import load_domain_pack_lazy, lookup_geolex
+        if args.get("sub_action") == "domain_pack" and args.get("domain_pack"):
+            out = {"domain_pack": load_domain_pack_lazy(str(args["domain_pack"])), "lazy_loaded": True}
+        else:
+            out = lookup_geolex(
+                query=str(args.get("query", "")),
+                primary_domain=args.get("primary_domain"),
+                geology_track=args.get("geology_track"),
+                domain_pack=args.get("domain_pack"),
+                limit=int(args.get("limit", 10)),
+            )
+    elif action == "resolve_entity":
+        from scripts.geolex.entity_resolver import resolve_entity
+        out = resolve_entity(
+            query=str(args.get("query", "")),
+            context_type=str(args.get("context_type", "auto")),
+            hint_country=args.get("hint_country"),
+            target_year=args.get("target_year"),
+            text_context=str(args.get("text_context", "")),
+        )
+    elif action == "domain_qa":
+        from scripts.geolex.domain_qa import (
+            audit_domain_claims,
+            circular_mean_deg,
+            validate_laboratory_record,
+            validate_map_cross_section_spec,
+            validate_structural_observation,
+        )
+        mode_qa = str(args.get("mode", "claims"))
+        if mode_qa == "circular_mean":
+            out = {"circular_mean_deg": circular_mean_deg([float(x) for x in args.get("angles_deg", [])])}
+        elif mode_qa == "structural":
+            out = validate_structural_observation(
+                float(args.get("strike_deg", 0.0)),
+                float(args.get("dip_deg", 0.0)),
+                args.get("convention"),
+                float(args["dip_direction_deg"]) if args.get("dip_direction_deg") is not None else None,
+            )
+        elif mode_qa == "laboratory":
+            out = validate_laboratory_record(
+                args.get("value_raw", ""),
+                str(args.get("unit", "")),
+                str(args.get("technique", "")),
+                float(args["lod"]) if args.get("lod") is not None else None,
+            )
+        elif mode_qa == "map_spec":
+            out = validate_map_cross_section_spec(args.get("spec") or {})
+        else:
+            claims_findings = audit_domain_claims(str(args.get("text", "")), args.get("metadata") or {})
+            out = {"finding_count": len(claims_findings), "findings": claims_findings}
     else:
         raise ValueError(f"Unsupported bridge action: {action}")
 

@@ -326,7 +326,10 @@ export function recordDiscovery(s,item){
  if(["FOUND","NOT_FOUND","PARTIAL"].includes(item.status)){if(s.contract.data_policy==="LOCAL_ONLY")throw Error("Local-only discovery");need(s,"network");str(item.query,"actual query");str(item.evidence,"actual evidence or search log");if(item.status==="FOUND")str(item.locator,"source locator")}
  const n=next(s,"discovery",{id:item.id,status:item.status});n.discovery.push(copy(item));return n;
 }
-function inLocation(s,locator){return !s.locations.length||s.locations.includes(locator)}
+function inLocation(s,locator){
+ const parent=/^(paragraph:(?:0|[1-9]\d*)):(?:0|[1-9]\d*):(?:0|[1-9]\d*)$/u.exec(locator)?.[1];
+ return !s.locations.length||s.locations.includes(locator)||Boolean(parent&&s.locations.includes(parent));
+}
 export function recordIssue(s,issue){
  need(s,"analyze");if(!has(s,issue.category)||!inLocation(s,issue.locator))throw Error("Outside requested scope");
  if(s.issues.some(x=>x.id===issue.id)||!["confirmed","potential","conflict","improvement","missing"].includes(issue.classification)||!["CRITICAL","MAJOR","MINOR","INFO"].includes(issue.severity))throw Error("Invalid issue");

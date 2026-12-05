@@ -1,8 +1,8 @@
 {
   "name": "sirag",
   "displayName": "SIRAG — Scientific Research & GIS",
-  "version": "0.9.0-rc",
-  "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, 51 recipes (TR01-20 & DIA01-17), Arabic Diacritization (DIA), Scientific Translation, Role E, GRI GIS, and 27 MCP tools.",
+  "version": "4.0.0",
+  "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, 34 V4 workflows, 51 recipes, DIA, TR, Role E, GRI GIS, and 37 MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"

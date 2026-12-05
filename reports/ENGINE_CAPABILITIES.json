@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "os": "Windows 11 (AMD64)",
+  "python": {
+    "installed": true,
+    "version": "3.14.7"
+  },
+  "node": {
+    "installed": true,
+    "path": "C:\\Program Files\\nodejs\\node.EXE"
+  },
+  "python_geo_stack": {
+    "json": {
+      "installed": true,
+      "version": "2.0.9"
+    },
+    "sqlite3": {
+      "installed": true,
+      "version": "installed"
+    },
+    "numpy": {
+      "installed": true,
+      "version": "2.5.3"
+    },
+    "scipy": {
+      "installed": true,
+      "version": "1.18.1"
+    },
+    "pandas": {
+      "installed": true,
+      "version": "3.0.6"
+    },
+    "geopandas": {
+      "installed": true,
+      "version": "1.2.0"
+    },
+    "rasterio": {
+      "installed": true,
+      "version": "1.5.2"
+    },
+    "shapely": {
+      "installed": true,
+      "version": "2.1.2"
+    },
+    "pyproj": {
+      "installed": true,
+      "version": "3.8.0"
+    },
+    "xarray": {
+      "installed": false,
+      "version": null
+    }
+  },
+  "cli_engines": {
+    "gdal_ogr": {
+      "available": false,
+      "path": null,
+      "status": "NOT_INSTALLED"
+    },
+    "qgis": {
+      "available": false,
+      "path": null,
+      "status": "NOT_INSTALLED"
+    },
+    "arcgis_pro": {
+      "available": true,
+      "path": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+      "status": "AVAILABLE"
+    },
+    "arcmap_desktop": {
+      "available": true,
+      "path": "C:\\Python27\\ArcGIS10.8\\python.exe",
+      "status": "AVAILABLE"
+    },
+    "microsoft_word_com": {
+      "available": true,
+      "version": "16.0",
+      "status": "AVAILABLE"
+    }
+  },
+  "fallback_policy": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+}

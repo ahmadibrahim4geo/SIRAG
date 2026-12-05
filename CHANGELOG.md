@@ -1,6 +1,15 @@
 # Changelog
 
-**Current release candidate:** `0.9.0-rc`. The [V4.1 implementation re-audit](reports/V41_IMPLEMENTATION_REAUDIT.ar.md) records partial acceptance and the worktree changes since the candidate checkpoint.
+**Current release:** `4.0.0` (Integrated Geography & Earth Sciences Master Plan over `0.9.0-rc` / V4.1 core).
+
+## 4.0.0 (Integrated Geography, Domain Packs DP-01..10 & 14 Geoscience Subtracks) — 2026-12-05
+
+- **GeoLex Core, SQLite FTS5 & 7-Language Alignment (`P3/G2/H2 + P4/G3/H3`):** Built **`20,165`** unique schema-validated concepts across all **`23`** `primary_domain`s (including **`8,207`** geoscience concepts spanning **`14`** tracks `G-01..G-14` via Macrostrat `CC-BY-4.0`, OpenAlex `CC0`, Wikidata `CC0`, World Bank `CC-BY-4.0` EN+AR, and SIRAG editorial seeds), **`120`** disambiguated acronyms (`GCP/SVM/PC/RS/SRS/LAS/LAT/SAR/LOD/SMR/MAUP/GSSP`), FTS5 local index (`14.31 MB` JSONL, **`p50=25.27 ms` / `p95=26.44 ms`**), expanded `shared_glossary.json` to **`2,185`** 7-language alignments, expanded `ambiguity_cases.json` to **`430`** unique families (`402` safe runtime DIA seeds), and expanded `discovery-candidates.json` to **`78`** candidates across `22` themes while keeping `UNVERIFIED` live-check discipline and quarantining `GADM/WDPA/IUCN/UNWTO/AGROVOC/Tashkeela`.
+- **Gazetteer & Separate Geoscience Entities (`P5/G4/H4`):** Expanded `gazetteer.json` to **`15,873`** verified entities (`4,140` Egypt, Arab/World GeoNames `CC-BY-4.0`, `1,200` Pleiades `CC-BY-3.0` HGIS places with `valid_from/valid_to`, keeping `65` verified vocalized names and abstaining on unfamiliar `قرقشندة`), built separate `geoscience_entities.jsonl` (**`4,741`** intervals & named formations), and shipped contextual `entity_resolver.py` (`G-A04` separation, `Tripoli LY/LB` & `عَمَّان/عُمَان` disambiguation, `H-A15` heritage coordinate masking).
+- **45 Deterministic Equations, 34 Applied Workflows, QA Gates & 37 MCP Tools (`P6/G5/H5 + P6/G6/H6`):** Added **17 new equations** to `scripts/equations.mjs` & `domain-equations.json` (`42` domain + `3` basic = **`45`** total, `30/30` Node tests passing), built `34` workflows (`GEO-W01..18` + `HG-W01..16`), factual `ENGINE_CAPABILITIES.json` probe (`Word COM`, `ArcGIS Pro`, `Python`), deterministic `domain_qa.py` (`G-A01..30`, `H-A01..24`), methodological trap detection in `academic_rigor.mjs` (`H-A22`, `H-A03`, `G-A01`, `H-A18`, `H-A14`), lazy DP/Geoscience routing across **`61`** unchanged skills (`99.17%` role / `97.5%` mode across 120 prompts + Egyptian Arabic colloquialisms), and **`4`** new MCP tools (`sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa` — **`37`** total MCP tools).
+- **Silver, Holdout, Honest Gold Kits & Stratified Diagnostics (`P7/G7/H7 + P8`):** Built `Silver=1,996` / `Holdout=608` (`overlap=0` across all `23` domains, `14` tracks, `10` packs), exported `560` Gold specialist review CSV rows + `304` unvocalized review rows (`Gold` stays **`BLOCKED_HUMAN`**), passed `18/18` V4 diagnostic suites (`G-T01..10`, `H-T01..08`), kept `anti_stub_scan.py` at `0` findings (`338` files), and rebuilt all **`10 ZIP + 6 native`** packages & synced `.agents/skills/sirag`.
+
+## Historical V4.1 & 0.9.0-rc Checkpoints
 
 ## Library-first geographic execution and scientific review reconciliation (local)
 

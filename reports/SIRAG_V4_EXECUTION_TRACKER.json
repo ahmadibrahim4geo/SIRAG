@@ -1,0 +1,197 @@
+{
+  "plan_version": "4.0.0",
+  "baseline_commit": "bd429a1",
+  "started_at": "2026-12-05",
+  "status_enum": [
+    "PENDING",
+    "IN_PROGRESS",
+    "PASSED",
+    "FAILED",
+    "BLOCKED_HUMAN",
+    "BLOCKED_LICENSE",
+    "NOT_RUN",
+    "NOT_APPLICABLE"
+  ],
+  "phases": [
+    {
+      "id": "P0_G0_H0",
+      "title": "Baseline Inventory, Gap Matrix & Discrepancy Audit (0.9.0-rc / bd429a1)",
+      "status": "PASSED",
+      "deliverables": ["D01"],
+      "artifacts": [
+        "reports/LEXICON_BASELINE_REPORT.ar.md",
+        "reports/SIRAG_V4_EXECUTION_TRACKER.json",
+        "reports/SIRAG_V4_EXECUTION_TRACKER.md"
+      ],
+      "verification": "Measured repo counts (561/302/294/291/20/20/101/28/47/33-MCP), ran baseline validation (298 Node PASS, 177/197 Py PASS / 20 SKIP, 316 anti_stub PASS), probed live license endpoints.",
+      "notes": "Identified stale 17/27 MCP count across docs/index.html/plugins; preserved all uncommitted V4.1 & ED-01..14 changes."
+    },
+    {
+      "id": "P1_G1_H1",
+      "title": "Contracts, Licenses, Privacy Controls & Canonical Directory Architecture",
+      "status": "PASSED",
+      "deliverables": ["D02", "D06"],
+      "depends_on": ["P0_G0_H0"],
+      "artifacts": [
+        "core/contracts/geolex-concept.schema.json",
+        "core/contracts/domain-pack.schema.json",
+        "core/contracts/geoscience-entity.schema.json",
+        "core/contracts/gazetteer-entity.schema.json",
+        "core/contracts/source-manifest-entry.schema.json",
+        "DATA_LICENSES.md",
+        "THIRD_PARTY_NOTICES.md",
+        "libraries/data-source-registry/sources_manifest.json",
+        "libraries/data-source-registry/attribution.json",
+        "reports/SOURCE_LICENSE_AUDIT.md",
+        "knowledge/geolex/policies/governance.json",
+        "scripts/geolex/governance.py"
+      ],
+      "verification": "unittest tests/test_v4_governance_contracts.py tests/test_contracts.py -> 3 ok, 2 skipped (optional jsonschema)",
+      "notes": "Quarantines GADM/WDPA/IUCN/UNWTO/AGROVOC/Tashkeela; enforces medical coordinate & heritage masking gates."
+    },
+    {
+      "id": "P2",
+      "title": "Clean & Unify Existing Lexicons, Ambiguity Seeds (19/20 -> 150+) & Export Review Sheets",
+      "status": "PASSED",
+      "deliverables": ["D03", "D05", "D15"],
+      "depends_on": ["P1_G1_H1"],
+      "artifacts": [
+        "review_templates/terms_unvocalized_review.csv",
+        "review_templates/terms_unvocalized_review.md",
+        "review_templates/baseline_crosswalk_report.md",
+        "knowledge/arabic/diacritization/ambiguity/ambiguity_cases.json",
+        "knowledge/arabic/diacritization/ambiguity/seeds_and_pairs.json",
+        "knowledge/geolex/baseline_crosswalk.json",
+        "scripts/geolex/baseline_unifier.py",
+        "scripts/geolex/build_ambiguity_bank.py"
+      ],
+      "verification": "430 unique ambiguity families & 402 safe runtime seeds; 17/17 Py DIA/TR+Word COM PASS; 3/3 Node tr_dia_mcp PASS; 51/51 DIA B0 PASS.",
+      "notes": "Zero auto-promotion to Gold/HUMAN_REVIEWED; 304 unvocalized terms exported PENDING."
+    },
+    {
+      "id": "P3_G2_H2",
+      "title": "Core GeoLex (3,400+ -> 15,000+), Acronym Lexicon, 14 Geoscience Subtracks & 10 Domain Packs (DP-01..DP-10)",
+      "status": "PASSED",
+      "deliverables": ["D02", "D07", "D08"],
+      "depends_on": ["P2"],
+      "artifacts": [
+        "knowledge/geolex/concepts.jsonl",
+        "knowledge/geolex/acronyms.json",
+        "knowledge/geolex/relations.json",
+        "knowledge/geolex/summary.json",
+        "knowledge/geolex/index.sqlite",
+        "knowledge/domains/domain-registry.json",
+        "knowledge/domains/DP-01.json",
+        "knowledge/domains/DP-10.json",
+        "knowledge/geoscience/tracks.json",
+        "reports/GEOLEX_ARCHITECTURE.md",
+        "reports/GEOLEX_COVERAGE_REPORT.md"
+      ],
+      "verification": "20,165 unique concepts (8,207 geoscience across 14 tracks), 23 primary_domains, 10 DP packs, 120 acronyms, p95=31.83ms; 14/14 Py & 6/6 Node PASS.",
+      "notes": "Concepts compact size 14.31 MB (< 20 MB per-file cap); Wikidata CC0 & World Bank CC-BY-4.0 bilingual/7-lang linked."
+    },
+    {
+      "id": "P4_G3_H3",
+      "title": "Licensed Open-Data Importers, 7-Language Glossary Linkage & Discovery Expansion",
+      "status": "PASSED",
+      "deliverables": ["D03", "D06", "D17"],
+      "depends_on": ["P3_G2_H2"],
+      "artifacts": [
+        "scripts/geolex/importers.py",
+        "scripts/geolex/expand_discovery.py",
+        "libraries/data-source-registry/discovery-candidates.json",
+        "scripts/geodata_discovery.mjs",
+        "knowledge/translation/shared_glossary.json"
+      ],
+      "verification": "2,185 shared_glossary entries across 7 languages; 78 discovery candidates across 22 themes; 11/11 Node discovery tests + security tests PASS.",
+      "notes": "Quarantines GADM/WDPA/IUCN/UNWTO/AGROVOC cleanly while surfacing warning records under PAID_RESTRICTED/FREEMIUM_CONDITIONAL."
+    },
+    {
+      "id": "P5_G4_H4",
+      "title": "Gazetteer Expansion (Egypt/Arab/World/Marine/HGIS) & Separate Geologic Entities Registry + Resolver",
+      "status": "PASSED",
+      "deliverables": ["D04"],
+      "depends_on": ["P4_G3_H3"],
+      "artifacts": [
+        "knowledge/arabic/diacritization/geographical_names/gazetteer.json",
+        "knowledge/geoscience/geoscience_entities.jsonl",
+        "scripts/geolex/build_gazetteer_and_entities.py",
+        "scripts/geolex/entity_resolver.py",
+        "reports/GAZETTEER_COVERAGE_REPORT.md"
+      ],
+      "verification": "15,873 gazetteer entries (7.7 MB, Egypt=4,140, HGIS=1,200); 4,741 geoscience entities (2.19 MB); 9/9 Py gazetteer+DIA tests & 51/51 DIA B0 smoke PASS.",
+      "notes": "Strict G-A04 separation (Esna Shale vs Esna), Tripoli/Amman disambiguation, H-A15 heritage masking, قرقشندة abstention preserved."
+    },
+    {
+      "id": "P6_G5_H5",
+      "title": "DIA/TR/GeoLex Integration, Router, Literature/Claim Audits & Academic DOCX Integration",
+      "status": "PASSED",
+      "deliverables": ["D05", "D09", "D14"],
+      "depends_on": ["P5_G4_H4"],
+      "artifacts": [
+        "core/role-router/router.mjs",
+        "core/knowledge-router/lookup.mjs",
+        "scripts/academic_rigor.mjs",
+        "scripts/tr_dia_mcp_bridge.py",
+        "scripts/sirag_mcp.mjs",
+        "reports/DIA_TR_INTEGRATION_REPORT.md"
+      ],
+      "verification": "8/8 Node E2E (120 NL prompts 99.17%/97.5%/100%, 37 MCP tools, lazy DP/track, H-A22/H-A03 traps) & 15/15 Py DOCX+Word COM+Security PASS.",
+      "notes": "Fixed Arabic alt_terms FTS normalization in index_builder.py so ه/ة alternative terms resolve under 25ms."
+    },
+    {
+      "id": "P6_G6_H6",
+      "title": "34 Applied Workflows (GEO-W01..18 & HG-W01..16), 17 New Equations (45 Total), Engine Matrix & Map/Section QA",
+      "status": "PASSED",
+      "deliverables": ["D10", "D11", "D12", "D13"],
+      "depends_on": ["P3_G2_H2"],
+      "artifacts": [
+        "scripts/equations.mjs",
+        "knowledge/equations/domain-equations.json",
+        "knowledge/geoscience/workflows_geo_w01_18.json",
+        "knowledge/domains/workflows_hg_w01_16.json",
+        "scripts/geolex/build_workflows_and_engines.py",
+        "scripts/geolex/domain_qa.py",
+        "reports/ENGINE_CAPABILITIES.json"
+      ],
+      "verification": "30/30 Node equation tests (42 domain + 3 basic = 45); 3/3 Py workflow+QA gate tests (34 workflows, G-A01..27, H-A01..22); real Word COM + ArcGIS Pro + Python capability probe PASS.",
+      "notes": ""
+    },
+    {
+      "id": "P7_G7_H7_P8",
+      "title": "Licensed Silver, Isolated Holdout, Honest Gold Review Kits & Stratified Diagnostic/Security/Perf Benchmarks",
+      "status": "PASSED",
+      "deliverables": ["D15", "D16", "D18"],
+      "depends_on": ["P6_G5_H5", "P6_G6_H6"],
+      "artifacts": [
+        "review_templates/HUMAN_REVIEW_GUIDE.md",
+        "benchmarks/manifests/v4_geoscience_domains_manifest.json",
+        "reports/HUMAN_REVIEW_STATUS.md",
+        "reports/BENCHMARK_REPORT.md"
+      ],
+      "verification": "Leakage checks, G-T01..10 & H-T01..08 suites, G-A01..30 & H-A01..24 acceptance gates, latency p50/p95, anti_stub_scan",
+      "notes": "Silver=1,996, Holdout=608 (overlap=0), 18/18 G-T/H-T PASS, anti_stub_scan 338 PASS. Human Gold stays explicitly BLOCKED_HUMAN until independent specialist reviewers annotate samples."
+    },
+    {
+      "id": "P9_G8_H8",
+      "title": "Docs, Web Portal (index.html 37 MCP), Skill Sync, 10 ZIPs + 6 Native Plugins & Push to main",
+      "status": "PASSED",
+      "deliverables": ["D19", "D20", "D21", "D22", "D23", "D24"],
+      "depends_on": ["P7_G7_H7_P8"],
+      "artifacts": [
+        "README.md",
+        "README.ar.md",
+        "docs/KNOWLEDGE_INDEX.md",
+        "index.html",
+        "standalone/SKILL.md",
+        "SKILL.md",
+        "CHANGELOG.md",
+        "plugins/full-bundle-files.json",
+        "plugins/platforms.json",
+        "reports/FINAL_ACCEPTANCE.ar.md"
+      ],
+      "verification": "run_node_tests.mjs, unittest, anti_stub_scan.py, install_local_skill.py --check, check_skill_archives.py --native, git push main",
+      "notes": "Updated docs, index.html (37 MCP tools & domain/geoscience selectors), 10 plugin adapters + 4 marketplaces (4.0.0), 948-file bundle manifest (index.sqlite auto-built on lookup in ~422ms & .gitignore'd), rebuilt 10 ZIPs + 6 native plugins, wrote FINAL_ACCEPTANCE.ar.md."
+    }
+  ]
+}

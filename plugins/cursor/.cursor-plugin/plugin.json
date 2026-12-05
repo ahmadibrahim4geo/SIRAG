@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "0.9.0-rc",
-  "description": "SIRAG v4.1 bilingual scientific research, Scientific Translation (TR), Arabic Diacritization (DIA), DOCX redlining, GRI GIS intelligence, and 27 local MCP tools for Cursor.",
+  "version": "4.0.0",
+  "description": "SIRAG v4.0.0 bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, DOCX redlining, GRI GIS intelligence, and 37 local MCP tools for Cursor.",
   "skills": "../../standalone",
   "mcpServers": "./mcp.json"
 }

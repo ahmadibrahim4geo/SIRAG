@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "quarantined_sources": ["gadm", "wdpa", "iucn-redlist", "iucn", "unwto", "agrovoc", "tashkeela"],
+  "prohibited_license_statuses_in_approved_release": ["unknown", "prohibited"],
+  "prohibited_release_statuses_in_auto_replace": ["draft", "quarantined"],
+  "sensitive_feature_classes": {
+    "restricted_medical": {
+      "allow_point_coordinates": false,
+      "min_aggregate_count_without_warning": 20
+    },
+    "protected_heritage": {
+      "mask_exact_coordinates_by_default": true
+    },
+    "private_well_or_thesis": {
+      "allow_public_bundle": false
+    }
+  }
+}

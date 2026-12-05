@@ -5,6 +5,7 @@
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { buildDocumentMap } from "./document-map.mjs";
 
 export const ACTION_STATES = new Set([
   "OPEN",
@@ -70,7 +71,10 @@ export function addSupervisionRound(project, { round_id, milestone, draft_sha256
 /**
  * T7.1 strict diff verification gate: refuses VERIFIED_ADDRESSED without proven version diff!
  */
-export function verifyActionItemClosure(project, itemId, { before_sha256, after_sha256, diff_summary = null, disputed_reason = null } = {}) {
+export function verifyActionItemClosure(project, itemId, {
+  before_sha256, after_sha256, before_text, after_text, after_locator, reviewed_after_paragraph,
+  diff_summary = null, disputed_reason = null
+} = {}) {
   const next = structuredClone(project);
   const item = next.action_items.find(a => a.item_id === itemId);
   if (!item) throw new Error(`Action item not found: ${itemId}`);
@@ -81,17 +85,26 @@ export function verifyActionItemClosure(project, itemId, { before_sha256, after_
     return { project: next, item, verified: false };
   }
 
-  const realDiffExists = Boolean(before_sha256 && after_sha256 && before_sha256 !== after_sha256 && diff_summary && String(diff_summary).trim().length >= 5);
-  if (realDiffExists) {
+  const origin = next.rounds.find(round => round.round_id === item.origin_round);
+  const before = typeof before_text === "string" ? buildDocumentMap(before_text) : null;
+  const after = typeof after_text === "string" ? buildDocumentMap(after_text) : null;
+  const oldParagraph = before?.paragraphs.find(paragraph => paragraph.locator === item.locator);
+  const revisedLocator = after_locator ?? item.locator;
+  const newParagraph = after?.paragraphs.find(paragraph => paragraph.locator === revisedLocator);
+  if (origin?.draft_sha256 === before_sha256 && before?.document_sha256 === before_sha256 &&
+      after?.document_sha256 === after_sha256 && before_sha256 !== after_sha256 &&
+      oldParagraph && newParagraph && oldParagraph.text !== newParagraph.text &&
+      newParagraph.text === reviewed_after_paragraph && typeof diff_summary === "string" && diff_summary.trim()) {
     item.status = "VERIFIED_ADDRESSED";
-    item.diff_evidence = { before_sha256, after_sha256, diff_summary };
+    item.diff_evidence = { before_sha256, after_sha256, before_locator: item.locator, after_locator: revisedLocator, diff_summary };
     next.decisions.push(`Verified closure of ${itemId} via diff ${before_sha256.slice(0, 8)}->${after_sha256.slice(0, 8)}`);
     return { project: next, item, verified: true };
   }
 
   // Without actual hash change + diff summary, claim remains ADDRESSED_CLAIMED / NOT_ADDRESSED
   item.status = diff_summary ? "ADDRESSED_CLAIMED" : "NOT_ADDRESSED";
-  return { project: next, item, verified: false, reason: "Missing verified version SHA-256 change + locator diff evidence." };
+  item.diff_evidence = null;
+  return { project: next, item, verified: false, reason: "Version-bound before and after paragraphs and the reviewed revision are required." };
 }
 
 /**

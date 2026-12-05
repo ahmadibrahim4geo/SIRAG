@@ -1,7 +1,7 @@
 # SIRAG Multi-Platform Installation & Invocation Guide (Phase 4)
 
-> **Official documentation verification date:** `2026-12-04` (`0.9.0-rc`)
-> **Verification scope:** Ten portable skill archives and six plugins with local MCP (`27` tools) are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for exact host status vs isolated runtime checks.
+> **Official documentation verification date:** `2026-12-05` (`4.0.0`)
+> **Verification scope:** Ten portable skill archives and six plugins with local MCP (`37` tools) are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for exact host status vs isolated runtime checks.
 
 ---
 
@@ -68,7 +68,7 @@ The package executes Node locally. Configure the MCP process environment with `S
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **27 tools**. Document, TR, DIA, Benchmark, and reference-folder operations use the local Python runtime.
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **37 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
 
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).
@@ -97,6 +97,16 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **27 tools**
 25. `sirag_translate_audit` — runs `S0–S8` translation verification (entity–value swaps, units, claim strength, negation, glossary inflections, MQM, `S1b`/`S6b` DIA hooks).
 26. `sirag_translation_memory` — lookups and exports project-isolated TMX/CSV translation memories enforcing confidential project boundaries.
 27. `sirag_benchmark_status` — inspects `B0–B5` benchmark manifests, B4 targets vs local B0/B1 executed runs, and honest `BLOCKED` Gold gate status.
+28. `sirag_verify_claim_support` — verifies claim-to-passage support against recorded source access and adjudication metadata.
+29. `sirag_review_reporting` — lists source-linked reporting checklist items or validates section-linked judgments per research design.
+30. `sirag_supervision` — manages supervision draft rounds and location-bound revision verification.
+31. `sirag_audit_long_pdf` — inspects text layers of authorized local PDFs with SHA-256 binding and chapter page ranges.
+32. `sirag_repair_academic_numbering` — audits existing DOCX numbering/indexes or writes a reviewed numbering-only repair copy.
+33. `sirag_apply_advisory_edits` — applies only accepted advisory session issues to a new DOCX copy.
+34. `sirag_geolex_lookup` — searches unified GeoLex (`20,165` concepts, `120` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs / `G-01..14` tracks.
+35. `sirag_resolve_entity` — disambiguates `gazetteer.json` (`15,873` places with `valid_from`/`valid_to` & heritage masking) from `geoscience_entities.jsonl` (`4,741` lithostratigraphic/geomorphic units, `G-A04`).
+36. `sirag_compute_equation` — computes domain-guarded geographic, hydrological & demographic equations (`42` domain + `3` core equations) with invariant checks.
+37. `sirag_domain_qa` — runs deterministic `G-A01..30` and `H-A01..24` checks (circular azimuth mean `G-A09`, structural conventions `G-A08`, `<LOD` `G-A11`, domain traps).
 
 > Note: To extract typography rules from a university guide or sample DOCX, run `python scripts/extract_style_profile.py <path>`.
 

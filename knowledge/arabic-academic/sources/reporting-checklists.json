@@ -1,0 +1,708 @@
+{
+  "PRISMA_2020": {
+    "designs": [
+      "systematic-review"
+    ],
+    "url": "https://www.prisma-statement.org/s/PRISMA_2020_checklist-ab3g.pdf",
+    "reference": "Page et al., BMJ 2021, 10.1136/bmj.n71",
+    "rights": "CC-BY-4.0",
+    "items": [
+      {
+        "id": "1",
+        "focus": "تعريف المقال كمراجعة منهجية",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "2",
+        "focus": "مراجعة قائمة الملخص المخصصة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "3",
+        "focus": "مبرر المراجعة في ضوء المعرفة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "4",
+        "focus": "السؤال أو الهدف",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "5",
+        "focus": "معايير إدراج الدراسات وطريقة تجميعها",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "6",
+        "focus": "المصادر وتواريخ آخر بحث",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "7",
+        "focus": "الاستعلامات والمرشحات لكل مصدر",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "8",
+        "focus": "خطوات الفرز والمراجعون والأتمتة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "9",
+        "focus": "آلية الاستخلاص والمراجعون",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "10a",
+        "focus": "المخرجات وقواعد انتقاء النتائج",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "10b",
+        "focus": "المتغيرات الأخرى وافتراضات المفقود",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "11",
+        "focus": "آلية تقييم تحيز الدراسات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12",
+        "focus": "مقياس الأثر لكل مخرج",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13a",
+        "focus": "قواعد تخصيص الدراسات لكل توليف",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13b",
+        "focus": "تهيئة البيانات للتوليف",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13c",
+        "focus": "أساليب عرض النتائج",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13d",
+        "focus": "منهج التوليف ومبرره",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13e",
+        "focus": "فحص مصادر عدم التجانس",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13f",
+        "focus": "تصميم تحليل الحساسية",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "14",
+        "focus": "طريقة فحص تحيز غياب النتائج",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "15",
+        "focus": "تقييم يقين الأدلة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "16a",
+        "focus": "أعداد مراحل الفرز والإدراج",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "16b",
+        "focus": "تبرير الاستبعادات الملتبسة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "17",
+        "focus": "خصائص الدراسات المدرجة وإسنادها",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "18",
+        "focus": "أحكام التحيز لكل دراسة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "19",
+        "focus": "نتائج كل دراسة وتقدير الأثر ودقته",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "20a",
+        "focus": "خصائص وتحيز الدراسات في كل توليف",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "20b",
+        "focus": "نتائج التوليف الكمي ودقته وتغايره",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "20c",
+        "focus": "نتائج فحص عدم التجانس",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "20d",
+        "focus": "نتائج الحساسية",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "21",
+        "focus": "أحكام تحيز الإبلاغ",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "22",
+        "focus": "أحكام يقين الأدلة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "23a",
+        "focus": "تفسير في ضوء الأدلة الأخرى",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "23b",
+        "focus": "قيود الأدلة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "23c",
+        "focus": "قيود إجراءات المراجعة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "23d",
+        "focus": "آثار للممارسة والسياسة والبحوث",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "24a",
+        "focus": "سجل المراجعة أو بيان غيابه",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "24b",
+        "focus": "مكان البروتوكول أو بيان غيابه",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "24c",
+        "focus": "تعديلات البروتوكول ومبرراتها",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "25",
+        "focus": "الدعم ودور الممول",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "26",
+        "focus": "المصالح المتنافسة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "27",
+        "focus": "إتاحة البيانات والمواد والشفرة",
+        "guide_pdf_page": 2
+      }
+    ]
+  },
+  "STROBE": {
+    "designs": [
+      "cross-sectional",
+      "cohort",
+      "case-control"
+    ],
+    "url": "https://www.strobe-statement.org/download/strobe-checklist-cross-sectional-studies-pdf",
+    "reference": "STROBE cross-sectional checklist",
+    "rights": "PUBLIC_READ_ORIGINAL_ITEM_NOTES",
+    "variants": {
+      "cohort": {
+        "url": "https://www.strobe-statement.org/download/strobe-checklist-cohort-studies-pdf",
+        "reference": "STROBE cohort checklist",
+        "items": [
+          {"id": "6a", "focus": "الأهلية ومصدر المشاركين وطريقة اختيارهم ومتابعتهم", "guide_pdf_page": 1},
+          {"id": "6b", "focus": "معايير المطابقة وعدد المعرضين وغير المعرضين في الدراسات المطابقة", "guide_pdf_page": 1},
+          {"id": "12d", "focus": "معالجة فقد المتابعة عند انطباقها", "guide_pdf_page": 1},
+          {"id": "13a", "focus": "أعداد المشاركين في كل مرحلة بما فيها استكمال المتابعة", "guide_pdf_page": 1},
+          {"id": "14c", "focus": "ملخص زمن المتابعة مثل المتوسط والإجمالي", "guide_pdf_page": 1},
+          {"id": "15", "focus": "عدد أحداث المآل أو مقاييس المآل عبر الزمن", "guide_pdf_page": 1}
+        ]
+      },
+      "case-control": {
+        "url": "https://www.strobe-statement.org/download/strobe-checklist-case-control-studies-pdf",
+        "reference": "STROBE case-control checklist",
+        "items": [
+          {"id": "6a", "focus": "الأهلية ومصادر وطريقة تعيين الحالات واختيار الضوابط ومبررات اختيارها", "guide_pdf_page": 1},
+          {"id": "6b", "focus": "معايير المطابقة وعدد الضوابط لكل حالة عند المطابقة", "guide_pdf_page": 1},
+          {"id": "12d", "focus": "التعامل مع مطابقة الحالات والضوابط في التحليل", "guide_pdf_page": 1},
+          {"id": "15", "focus": "أعداد المشاركين لكل فئة تعرض أو ملخصات قياسات التعرض", "guide_pdf_page": 1}
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "1a",
+        "focus": "تعريف تصميم الدراسة في العنوان أو الملخص",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "1b",
+        "focus": "ملخص متوازن لما نُفّذ وما وُجد",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "2",
+        "focus": "الخلفية ومبرر الدراسة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "3",
+        "focus": "الأهداف والفرضيات المسبقة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "4",
+        "focus": "عناصر التصميم الرئيسية",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "5",
+        "focus": "المكان والتواريخ ذات الصلة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "6a",
+        "focus": "الأهلية ومصدر المشاركين وطريقة اختيارهم",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "7",
+        "focus": "تعريف المتغيرات ومعايير التشخيص",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "8",
+        "focus": "مصادر المتغيرات وطرق قياسها وقابليتها للمقارنة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "9",
+        "focus": "معالجة مصادر التحيز",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "10",
+        "focus": "مبرر حجم الدراسة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "11",
+        "focus": "معالجة القيم الكمية ومبررات تقسيمها",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12a",
+        "focus": "التحليل وضبط الالتباس",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12b",
+        "focus": "المجموعات الفرعية والتفاعلات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12c",
+        "focus": "التعامل مع البيانات المفقودة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12d",
+        "focus": "مراعاة تصميم المعاينة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12e",
+        "focus": "تحليل الحساسية",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13a",
+        "focus": "أعداد المشاركين في كل مرحلة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13b",
+        "focus": "أسباب عدم المشاركة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13c",
+        "focus": "النظر في رسم تدفق المشاركين",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "14a",
+        "focus": "خصائص المشاركين والتعرضات والملتبسات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "14b",
+        "focus": "عدد حالات النقص بكل متغير",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "15",
+        "focus": "أحداث النتيجة أو ملخصاتها",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "16a",
+        "focus": "التقديرات الأولية والمضبوطة ودقتها",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "16b",
+        "focus": "حدود تحويل المتغير المتصل إلى فئات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "16c",
+        "focus": "المخاطر المطلقة عند ملاءمتها",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "17",
+        "focus": "نتائج التحليلات الإضافية",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "18",
+        "focus": "أبرز النتائج مقابل الأهداف",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "19",
+        "focus": "القيود واتجاه التحيز وحجمه",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "20",
+        "focus": "تفسير حذر في سياق الأدلة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "21",
+        "focus": "قابلية التعميم",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "22",
+        "focus": "التمويل ودور الممول",
+        "guide_pdf_page": 2
+      }
+    ]
+  },
+  "COREQ": {
+    "designs": [
+      "interviews",
+      "focus-groups",
+      "interviews-and-focus-groups"
+    ],
+    "url": "https://onlinelibrary.wiley.com/pb-assets/assets/17416612/COREQ_Checklist-1556513515737.pdf",
+    "reference": "Tong, Sainsbury & Craig 2007, 10.1093/intqhc/mzm042",
+    "rights": "PUBLIC_READ_ORIGINAL_ITEM_NOTES",
+    "items": [
+      {
+        "id": "1",
+        "focus": "هوية من أجرى المقابلة أو أدار الجلسة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "2",
+        "focus": "مؤهلات الباحث",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "3",
+        "focus": "وظيفته وقت الدراسة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "4",
+        "focus": "النوع وفق ما ورد",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "5",
+        "focus": "التدريب والخبرة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "6",
+        "focus": "العلاقة السابقة بالمشاركين",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "7",
+        "focus": "ما عرفه المشاركون عن الباحث",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "8",
+        "focus": "افتراضات الباحث وموقعه من الموضوع",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "9",
+        "focus": "المنظور المنهجي أو النظري",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "10",
+        "focus": "أسلوب المعاينة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "11",
+        "focus": "طريقة التواصل مع المشاركين",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "12",
+        "focus": "عدد المشاركين",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "13",
+        "focus": "الرفض أو الانسحاب وأسبابه",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "14",
+        "focus": "مكان جمع البيانات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "15",
+        "focus": "حضور آخرين أثناء الجمع",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "16",
+        "focus": "خصائص العينة ذات الصلة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "17",
+        "focus": "دليل المقابلة وتجريبه",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "18",
+        "focus": "تكرار المقابلات",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "19",
+        "focus": "التسجيل الصوتي أو المرئي",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "20",
+        "focus": "مذكرات الميدان",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "21",
+        "focus": "مدة المقابلة أو المجموعة",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "22",
+        "focus": "مناقشة التشبع",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "23",
+        "focus": "إعادة التفريغ للمشاركين",
+        "guide_pdf_page": 1
+      },
+      {
+        "id": "24",
+        "focus": "عدد القائمين بالترميز",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "25",
+        "focus": "بنية رموز التحليل",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "26",
+        "focus": "اشتقاق الموضوعات",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "27",
+        "focus": "برنامج إدارة البيانات",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "28",
+        "focus": "تعقيب المشاركين على النتائج",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "29",
+        "focus": "تمثيل النتائج بأقوال منسوبة برموز",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "30",
+        "focus": "اتساق البيانات مع النتائج",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "31",
+        "focus": "وضوح الموضوعات الرئيسة",
+        "guide_pdf_page": 2
+      },
+      {
+        "id": "32",
+        "focus": "عرض الموضوعات الثانوية والحالات المتنوعة",
+        "guide_pdf_page": 2
+      }
+    ]
+  },
+  "SRQR": {
+    "designs": [
+      "qualitative",
+      "interviews",
+      "focus-groups",
+      "interviews-and-focus-groups"
+    ],
+    "url": "https://tools.apgo.org/wp-content/uploads/2024/02/obrien2014a_standardsReportingQualResearch.pdf",
+    "reference": "O’Brien et al. 2014, Table 1, 10.1097/ACM.0000000000000388",
+    "rights": "PUBLIC_READ_ORIGINAL_ITEM_NOTES",
+    "items": [
+      {
+        "id": "S1",
+        "focus": "عنوان يوضح طبيعة الدراسة وموضوعها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S2",
+        "focus": "ملخص عناصر البحث وفق نمط النشر",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S3",
+        "focus": "المشكلة وسياقها وأهميتها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S4",
+        "focus": "الغرض أو الأسئلة",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S5",
+        "focus": "المقاربة النوعية ومبرراتها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S6",
+        "focus": "موقع الباحث وانعكاسه على العمل",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S7",
+        "focus": "بيئة الدراسة وسياقها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S8",
+        "focus": "اختيار وحدات الدراسة ومعيار التوقف",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S9",
+        "focus": "الموافقة والأخلاقيات والسرية",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S10",
+        "focus": "إجراءات جمع المادة",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S11",
+        "focus": "أدوات الجمع وتغيرها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S12",
+        "focus": "حجم وحدات الدراسة وخصائصها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S13",
+        "focus": "تهيئة البيانات والتحقق وإخفاء الهوية",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S14",
+        "focus": "الوصول إلى الموضوعات أو الاستدلالات",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S15",
+        "focus": "إجراءات تعزيز الموثوقية",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S16",
+        "focus": "النتائج والتفسير أو التوليف",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S17",
+        "focus": "ربط النتائج بأدلة ميدانية",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S18",
+        "focus": "الصلة بالأدبيات ونطاق النقل والإسهام",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S19",
+        "focus": "حدود النتائج وموثوقيتها",
+        "guide_pdf_page": 3
+      },
+      {
+        "id": "S20",
+        "focus": "تعارض المصالح وكيف أُدير",
+        "guide_pdf_page": 4
+      },
+      {
+        "id": "S21",
+        "focus": "مصادر التمويل ودورها",
+        "guide_pdf_page": 4
+      }
+    ]
+  }
+}

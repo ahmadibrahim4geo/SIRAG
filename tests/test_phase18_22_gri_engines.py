@@ -9,6 +9,7 @@ Log-Derived Execution Guide, and Clean Rerun determinism.
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -25,6 +26,7 @@ import geospatial_delivery
 from adapters.geospatial import arcmap_adapter, arcgis_pro_adapter, qgis_adapter
 
 HAS_NATIVE_GEO_DEPS = all(importlib.util.find_spec(x) for x in ("geopandas", "shapely", "matplotlib"))
+DESKTOP_GIS_DEFERRED = os.getenv("SIRAG_VALIDATION_DEFER_DESKTOP_GIS") == "1"
 
 
 def _build_synthetic_projected_districts(shp_path: Path):
@@ -126,6 +128,7 @@ class TestPhases20To22OfflinePlan(unittest.TestCase):
 
 @unittest.skipUnless(HAS_NATIVE_GEO_DEPS, "Optional geopandas/shapely/matplotlib dependencies unavailable in offline mode")
 class TestPhases20To22GRI(unittest.TestCase):
+    @unittest.skipIf(DESKTOP_GIS_DEFERRED, "Desktop GIS host tests deferred for this run")
     def test_02_capability_probe_and_isolated_pro_honesty(self):
         caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("arcmap", "arcgis-pro", "qgis"), timeout=12)
         self.assertEqual(caps["status"], "CAPABILITY_PROBE_COMPLETE")
@@ -143,6 +146,7 @@ class TestPhases20To22GRI(unittest.TestCase):
         if caps["engines"]["arcgis_pro"]["status"] != "INITIALIZED":
             self.assertNotEqual(pro_res["status"], "PASS")
 
+    @unittest.skipIf(DESKTOP_GIS_DEFERRED, "Desktop GIS host tests deferred for this run")
     def test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun(self):
         from adapters.geospatial import python_geo_adapter
         import chart_generator

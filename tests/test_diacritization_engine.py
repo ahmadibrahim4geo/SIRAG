@@ -40,6 +40,18 @@ class TestDiacritizationEngine(unittest.TestCase):
         self.assertTrue(res["existing_marks_preserved"])
         self.assertIn("تُعَدّ", res["output_text"])
 
+    def test_selective_ambiguity_and_full_mode_preserve_quoted_text_and_final_alif(self):
+        source = "يبلغ عرض الطريق 12 مترا. ظهر عرض مرضي واضح. قرب المستشفى نص «نص محمي»."
+        selective = run_dia_operation(source, {"operation": "ADD", "mode": "D1"})
+        self.assertIn("عَرْض الطريق", selective["output_text"])
+        self.assertIn("عَرَض مرضي", selective["output_text"])
+        for mode in ("D4", "D5"):
+            with self.subTest(mode=mode):
+                result = run_dia_operation(source, {"operation": "ADD", "mode": mode})
+                self.assertEqual(strip_ordinary_diacritics(result["output_text"], "all"), source)
+                self.assertIn("«نص محمي»", result["output_text"])
+                self.assertNotRegex(result["output_text"], r"[اى][ًٌٍَُِْ](?=[ .،])")
+
     def test_all_51_b0_dia_cases(self):
         cases = build_dia_b0_cases()
         failures = []

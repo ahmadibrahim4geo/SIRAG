@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-05",
+  "attributions": [
+    {
+      "source_id": "sirag-original",
+      "license": "MIT",
+      "required_text": "SIRAG Project (MIT License)"
+    },
+    {
+      "source_id": "wikidata",
+      "license": "CC0-1.0",
+      "required_text": "Structured concept labels and QIDs from Wikidata (CC0 1.0 Public Domain Dedication)."
+    },
+    {
+      "source_id": "geonames",
+      "license": "CC-BY-4.0",
+      "required_text": "Place names and coordinates derived from GeoNames (https://www.geonames.org/), licensed under CC BY 4.0."
+    },
+    {
+      "source_id": "macrostrat",
+      "license": "CC-BY-4.0",
+      "required_text": "Stratigraphic unit names, lithologies, and geologic intervals derived from Macrostrat API v2 (https://macrostrat.org/), licensed under CC BY 4.0."
+    },
+    {
+      "source_id": "pleiades",
+      "license": "CC-BY-3.0",
+      "required_text": "Historical place records derived from Pleiades (https://pleiades.stoa.org/), licensed under CC BY 3.0."
+    },
+    {
+      "source_id": "geoboundaries",
+      "license": "CC-BY-4.0",
+      "required_text": "Open administrative boundary metadata from geoBoundaries (https://www.geoboundaries.org/), licensed under CC BY 4.0."
+    },
+    {
+      "source_id": "natural-earth",
+      "license": "Public Domain",
+      "required_text": "Made with Natural Earth (Public Domain)."
+    },
+    {
+      "source_id": "worldbank-opendata",
+      "license": "CC-BY-4.0",
+      "required_text": "Economic and development indicator metadata from World Bank Open Data (https://data.worldbank.org/), licensed under CC BY 4.0."
+    },
+    {
+      "source_id": "unesco-thesaurus",
+      "license": "CC-BY-SA-3.0-IGO",
+      "required_text": "Selectively tagged concept entries from UNESCO Thesaurus (https://vocabularies.unesco.org/), licensed under CC BY-SA 3.0 IGO."
+    }
+  ]
+}

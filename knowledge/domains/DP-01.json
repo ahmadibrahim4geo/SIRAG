@@ -1,0 +1,113 @@
+{
+  "pack_id": "DP-01",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا الطبية والصحية والوبائية",
+  "title_en": "Medical, Health & Spatial Epidemiology Geography",
+  "primary_domain": "medical_health_geography",
+  "subdomains": [
+    "spatial-epidemiology",
+    "healthcare-accessibility",
+    "environmental-health"
+  ],
+  "core_indicators": [
+    "Standardized Mortality Ratio (SMR)",
+    "Age-standardized rate",
+    "Empirical Bayes smoothed rate",
+    "Two-Step Floating Catchment Area (2SFCA / E2SFCA)",
+    "Spatial disease cluster detection (Getis-Ord Gi* / SaTScan)"
+  ],
+  "equation_ids": [
+    "smr-standardized-mortality",
+    "two-step-floating-catchment",
+    "service-per-thousand"
+  ],
+  "method_ids": [
+    "getis_ord_gi_star",
+    "moran_i",
+    "kde",
+    "nearest_school"
+  ],
+  "workflow_ids": [
+    "HG-W01"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "Small-number instability warning required whenever observed cases O < 20.",
+      "Distinguish raw crude rates from age-standardized and Empirical Bayes smoothed rates.",
+      "Block ecological fallacy: never infer individual patient risk solely from aggregate polygon rates."
+    ],
+    "privacy_and_licensing": [
+      "H-A01: Strictly forbid displaying, exporting, or storing individual patient residential coordinates.",
+      "Quarantine/verify CC-BY-NC health survey datasets (e.g., DHS Program) before redistribution."
+    ]
+  },
+  "gate_ids": [
+    "H-A01",
+    "H-A02",
+    "H-A03"
+  ],
+  "recommended_skills": [
+    "spatial-statistics",
+    "network-analysis",
+    "statistical-analysis",
+    "scientific-cartography"
+  ],
+  "terminology_seeds": [
+    "SMR",
+    "age-standardization",
+    "Empirical Bayes smoothing",
+    "2SFCA",
+    "ecological fallacy"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "who-gho",
+      "license": "CC-BY-NC-SA-3.0-IGO",
+      "disposition": "REFERENCE",
+      "url": "https://www.who.int/data/gho"
+    },
+    {
+      "source_id": "icd-11",
+      "license": "WHO-ICD-11-Terms",
+      "disposition": "REFERENCE",
+      "url": "https://icd.who.int/"
+    },
+    {
+      "source_id": "healthsites",
+      "license": "ODbL-1.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://healthsites.io/"
+    },
+    {
+      "source_id": "dhs-program",
+      "license": "Registration-NonCommercial",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://dhsprogram.com/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا الطبية",
+    "الصحية",
+    "الوبائية",
+    "الوبائيات",
+    "الأمراض",
+    "الوفيات",
+    "المستشفيات",
+    "الرعاية الصحية",
+    "إتاحة الخدمات الصحية",
+    "مرضى",
+    "عدوى",
+    "تطعيم"
+  ],
+  "routing_keywords_en": [
+    "medical geography",
+    "health geography",
+    "epidemiology",
+    "smr",
+    "2sfca",
+    "disease cluster",
+    "hospital accessibility",
+    "morbidity",
+    "mortality"
+  ]
+}

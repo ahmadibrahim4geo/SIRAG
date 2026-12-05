@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoscienceEntity",
+  "type": "object",
+  "required": [
+    "unit_id",
+    "entity_type",
+    "name_original",
+    "names_by_language",
+    "source_id",
+    "review_status",
+    "license_status"
+  ],
+  "properties": {
+    "unit_id": { "type": "string", "minLength": 1 },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "named_geologic_unit",
+        "lithostratigraphic_unit",
+        "chronostratigraphic_unit",
+        "geochronologic_unit",
+        "mineral_species",
+        "geological_structure",
+        "sedimentary_basin",
+        "type_locality",
+        "outcrop",
+        "borehole",
+        "sample",
+        "observation",
+        "laboratory_result",
+        "cross_section"
+      ]
+    },
+    "name_original": { "type": "string", "minLength": 1 },
+    "names_by_language": { "type": "object" },
+    "rank_system": { "type": ["string", "null"] },
+    "rank": { "type": ["string", "null"] },
+    "parent_id": { "type": ["string", "null"] },
+    "region": { "type": ["string", "null"] },
+    "map_code": { "type": ["string", "null"] },
+    "lithology_ids": { "type": "array", "items": { "type": "string" } },
+    "age_min_ma": { "type": ["number", "null"] },
+    "age_max_ma": { "type": ["number", "null"] },
+    "age_qualifier": { "type": ["string", "null"] },
+    "age_source_id": { "type": ["string", "null"] },
+    "age_scheme_version": { "type": ["string", "null"] },
+    "boundary_definition": { "type": ["string", "null"] },
+    "type_locality_id": { "type": ["string", "null"] },
+    "geometry_ref": { "type": ["string", "null"] },
+    "scale": { "type": ["string", "null"] },
+    "source_id": { "type": "string", "minLength": 1 },
+    "source_locator": { "type": ["string", "null"] },
+    "uncertainty": { "type": ["string", "object", "null"] },
+    "validity": { "type": ["string", "null"] },
+    "review_status": { "type": "string", "minLength": 1 },
+    "license_status": {
+      "type": "string",
+      "enum": ["redistributable", "reference_only", "local_optional", "unknown", "prohibited"]
+    },
+    "privacy": { "type": "string", "enum": ["public", "restricted", "private"] }
+  },
+  "additionalProperties": true
+}

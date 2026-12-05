@@ -6,6 +6,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDocumentMap } from "./document-map.mjs";
@@ -445,6 +446,39 @@ export function evaluateVivaAnswer({ qid, answer_text, manuscript_text = "", evi
     required_evidence: qObj.evidence_required,
     simulated_examiner: true,
     official_verdict: false
+  };
+}
+
+export function runVivaSession({ manuscript_text, question_ids, viva_state, answer_text, evidence_locator, evidence_quote }) {
+  if (typeof manuscript_text !== "string" || !manuscript_text.trim()) throw new Error("The actual manuscript text is required");
+  const manuscript_sha256 = createHash("sha256").update(manuscript_text).digest("hex");
+  const questions = viva_state?.question_ids ?? question_ids;
+  const known = new Set(getExaminerBank().questions.map(question => question.qid));
+  if (!Array.isArray(questions) || !questions.length || questions.length > 60 ||
+      new Set(questions).size !== questions.length || !questions.every(id => known.has(id))) {
+    throw new Error("Select a unique list of known viva questions");
+  }
+  if (viva_state && (viva_state.manuscript_sha256 !== manuscript_sha256 || viva_state.schema !== 1 ||
+      !Array.isArray(viva_state.turns) || viva_state.turns.length > questions.length ||
+      viva_state.turns.some((turn, i) => turn?.qid !== questions[i]))) {
+    throw new Error("Viva state does not match the current manuscript version and question sequence");
+  }
+  const turns = structuredClone(viva_state?.turns ?? []);
+  if (answer_text !== undefined) {
+    if (!viva_state || turns.length === questions.length || typeof answer_text !== "string" || !answer_text.trim()) {
+      throw new Error("An active question and a non-empty answer are required");
+    }
+    const qid = questions[turns.length];
+    const assessment = evaluateVivaAnswer({qid, answer_text, manuscript_text, evidence_locator, evidence_quote});
+    turns.push({qid, answer_text, evidence_locator, evidence_quote, assessment});
+  }
+  const nextId = questions[turns.length];
+  return {
+    status:nextId ? "AWAITING_RESEARCHER_ANSWER" : "SELECTED_QUESTIONS_COMPLETED",
+    viva_state:{schema:1, manuscript_sha256, question_ids:[...questions], turns},
+    next_question:nextId ? evaluateVivaAnswer({qid:nextId}) : null,
+    open_evidence_questions:turns.map(turn=>turn.qid),
+    scientific_acceptance:"NOT_RUN", official_verdict:false
   };
 }
 

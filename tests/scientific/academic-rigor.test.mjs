@@ -2,6 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {auditSourceReport,auditAcademicText,detectRhetoricAndSyntaxAlerts,planPageBudget,buildSourceLearningMatrix} from "../../scripts/academic_rigor.mjs";
+
+test("academic style screens a calque with an intervening subject without an automatic replacement",()=>{
+ const rule=alerts=>alerts.find(alert=>alert.code==="AR_CALQUE_PLAYS_ROLE");
+ const hit=rule(detectRhetoricAndSyntaxAlerts("يلعب الغطاء النباتي دورا محوريا في المنطقة."));
+ assert.equal(hit.classification,"STYLE_SUGGESTION");
+ assert.equal(hit.proposed_edits,undefined);
+ assert.equal(rule(detectRhetoricAndSyntaxAlerts("يسهم الغطاء النباتي في تثبيت التربة.")),undefined);
+ assert.equal(rule(detectRhetoricAndSyntaxAlerts("ورد «يلعب الغطاء النباتي دورا محوريا» في الاقتباس.")),undefined);
+});
 import {operations} from "../../scripts/operation_registry.mjs";
 
 test("Arabic alerts report only the unprotected target and preserve valid antecedents", () => {
@@ -153,7 +162,7 @@ test("Real academic model readings are traceable and metadata remains discovery-
  const byQuery=new Map(index.queries.map(query=>[query.query_id,query]));
  assert.equal(models.size,index.records.length);
  assert.ok(models.size>=100);
- assert.ok(readings.length>=9);
+ assert.ok(readings.length>=30);
  assert.deepEqual(new Set(index.records.map(record=>record.document_type)),new Set(["journal-article","dissertation","report","conference-paper"]));
  assert.ok(index.records.some(record=>record.language==="ar"));
  assert.ok(index.records.some(record=>record.language==="en"));
@@ -173,6 +182,17 @@ test("Real academic model readings are traceable and metadata remains discovery-
   assert.ok(reading.locator && reading.evidence && reading.weaknesses && reading.counterexample);
   assert.ok(reading.structure.length>1);
  }
+});
+
+test("research model lookup respects source access, language, section and authorization",()=>{
+ const query={language:"ar",section:"methods",include_research_models:true,
+  model_source_language:"en-GB",permitted_source_ids:["whiterose:25138","10.53989/bu.ga.v13i1.10"]};
+ const result=operations.knowledgeQuery(query);
+ assert.equal(result.status,"CONTEXTUAL_CANDIDATES");
+ assert.deepEqual(result.research_models.map(model=>model.bibliographic_id),["whiterose:25138"]);
+ assert.equal(result.research_models[0].auto_apply,false);
+ assert.deepEqual(operations.knowledgeQuery({...query,section:"abstract"}).research_models,[]);
+ assert.deepEqual(operations.knowledgeQuery({...query,model_source_language:"ar"}).research_models,[]);
 });
 
 test("aviation gold-standard source report passes rigor audit",()=>{

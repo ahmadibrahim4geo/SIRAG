@@ -30,18 +30,38 @@ def audit_translation_pair(
     mqm_profile: str = "SIRAG-MQM-derived-1-5-10",
     allow_hidden_pivot: bool = False,
 ) -> dict:
-    """Run S0–S8 deterministic audit + S1b/S6b DIA hooks + MQM scoring on a source/target pair."""
+    """Audit a supplied source/target pair and report only the assurance reached."""
+    if requested_level not in {"L0", "L1", "L2", "L3"}:
+        raise ValueError("Unknown translation assurance level")
+    if not isinstance(source_text, str) or not source_text.strip():
+        raise ValueError("Non-empty translation source required")
+    direction = direction.strip().lower()
     tier = _language_tier(direction)
-    # T3 capped at L1 unless owner+gold gate unlocked
-    effective_level = requested_level
+    if not isinstance(target_text, str) or not target_text.strip():
+        return {
+            "status": "TARGET_REQUIRED",
+            "next_stage": "HOST_TRANSLATION",
+            "direction": direction,
+            "language_tier": tier,
+            "requested_level": requested_level,
+            "effective_assurance_level": None,
+            "pipeline_stages_executed": ["S0"],
+            "s7_status": "NOT_RUN",
+        }
+
+    effective_level = "L0" if requested_level == "L0" else "L1"
     limits = []
+    missing_review_stages = []
+    if requested_level in {"L2", "L3"}:
+        missing_review_stages.extend(["S4_BILINGUAL_REVIEW", "S6_BLIND_PROOFREAD", "DIRECTION_GATE"])
+        if requested_level == "L3":
+            missing_review_stages.append("S5_DOMAIN_REVIEW")
+        limits.append("This adapter provides deterministic draft checks. Higher assurance requires completed review and direction evidence.")
     if tier == "T3" and requested_level in ("L2", "L3"):
-        effective_level = "L1"
         limits.append("T3 experimental language capped at L1 pending dedicated human specialist Gold gate.")
     if allow_hidden_pivot:
         limits.append("English pivot declared explicitly; assurance downgraded.")
-    if effective_level == "L3":
-        limits.append("L3 means 'Ready for final human review', NEVER independent human certification.")
+        effective_level = "L0"
 
     # S1b: Internal Arabic source ambiguity analysis when source is Arabic (source remains immutable!)
     s1b_ambiguities = []
@@ -70,7 +90,8 @@ def audit_translation_pair(
 
     # S7: Deterministic verification (numbers, units, entities, claims, negations, glossary, BiDi, protected)
     det_issues = audit_pair_deterministic(source_text, final_target, direction=direction, protected_spans=protected_spans)
-    gloss_issues = check_glossary_compliance(source_text, final_target, project_glossary=project_glossary, locked_entities=locked_entities)
+    gloss_issues = check_glossary_compliance(source_text, final_target, project_glossary=project_glossary,
+                                           locked_entities=locked_entities, direction=direction)
     all_issues = det_issues + gloss_issues
     tgt_lang = direction.split("-")[-1]
     mqm = compute_mqm_score(all_issues, final_target, target_lang=tgt_lang, profile=mqm_profile)
@@ -79,11 +100,19 @@ def audit_translation_pair(
     s7_status = "FAIL" if crit_count > 0 else ("WARNINGS" if all_issues else "PASS")
 
     return {
-        "pipeline_stages_executed": ["S0", "S1", "S1b" if direction.startswith("ar-") else "S1b(N/A)", "S2", "S4_RV_AUDIT", "S6b_DIA" if s6b_dia else "S6b(D0)", "S7", "S8"],
+        "status": "DRAFT_AUDIT_COMPLETE",
+        "pipeline_stages_executed": [
+            "S0", *(["S1b"] if direction.startswith("ar-") else []),
+            "S2", *(["S6b_DIA"] if s6b_dia else []), "S7",
+        ],
         "direction": direction,
         "language_tier": tier,
         "requested_level": requested_level,
         "effective_assurance_level": effective_level,
+        "assurance_status": "FAILED_CHECKS" if s7_status == "FAIL" else (
+            "REVIEW_REQUIRED" if missing_review_stages else "DRAFT_CHECKED"
+        ),
+        "missing_review_stages": missing_review_stages,
         "hidden_pivot_used": False,
         "source_immutable": True,
         "source_ambiguity_s1b": s1b_ambiguities,

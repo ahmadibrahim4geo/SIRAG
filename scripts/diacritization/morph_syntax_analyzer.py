@@ -35,7 +35,11 @@ def load_dia_knowledge() -> dict:
             term_map[u] = entry
             if u.startswith("ال"):
                 term_map.setdefault(u[2:], {"vocalized_forms": [strip_prefix_voc(entry["vocalized_forms"][0])], **entry})
-    gaz_map = {g["unvocalized"]: g for g in gazetteer.get("entries", [])}
+    gaz_map = {
+        g["unvocalized"]: g
+        for g in gazetteer.get("entries", [])
+        if g.get("unvocalized") and g.get("vocalized") and g.get("review_status") in ("VERIFIED_LOCAL_LIST", "AMBIGUOUS_TOPONYM", "VERIFIED_LOCAL_SEED")
+    }
     mabni = grammar.get("case_and_mood_rules", [])[5].get("tokens", {})
     return {
         "seed_map": seed_map,
@@ -177,16 +181,14 @@ def _infer_case_ending(bare: str, voc_stem: str, prev_bare: str, next_bare: str,
     if not bare:
         return voc_stem
     last = bare[-1]
-    if last in ("ا", "ى", "و", "ي") and not bare.endswith(("يّ", "وّ")):
-        # Weak or dual/plural letter endings carry estimated or sub-letteral markers; do not tack spurious haraka
-        if bare.endswith("ان") or bare.endswith("ين") or bare.endswith("ون"):
-            return voc_stem
-        if len(bare) <= 3:
-            return voc_stem
+    # An ending inferred for the final consonant must not be attached to a written alif.
+    # Alif maqṣūra, long alif, and the alif after accusative tanwin have different analyses.
+    if last in ("ا", "ى") or last in ("و", "ي") and len(bare) <= 3:
+        return voc_stem
     # Check governing particles
     if prev_bare in GENITIVE_PREPS or prev_bare.startswith(("ب", "ل", "ك")) and len(prev_bare) == 1:
         end_mark = "\u0650" if bare.startswith("ال") else ("\u064d" if last != "ة" else "\u0650")
-    elif prev_bare in SUBJ_PARTS or bare.endswith(("ا", "ًا")):
+    elif prev_bare in SUBJ_PARTS:
         end_mark = "\u064e"
     elif prev_bare in JUSSIVE_PARTS and bare.startswith(("ي", "ت", "ن", "أ")):
         end_mark = "\u0652"
@@ -199,8 +201,6 @@ def _infer_case_ending(bare: str, voc_stem: str, prev_bare: str, next_bare: str,
     elif bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
         # Predicate/adjective agreement
         end_mark = "\u064b" if voc_stem.endswith("ة") else "\u064f"
-    elif bare.endswith("ا") and len(bare) >= 4:
-        return voc_stem[:-1] + "\u064bا"
     else:
         end_mark = "\u064f"
 

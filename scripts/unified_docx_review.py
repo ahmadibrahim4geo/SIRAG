@@ -158,13 +158,29 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
 
     for ext in (extra_findings or []):
         loc = ext.get("location") or {}
-        if loc.get("paragraph_index") != p_index:
+        category = ext.get("category", "style")
+        if loc.get("paragraph_index") != p_index or category not in cats:
             continue
         s, e = loc.get("start"), loc.get("end")
-        if type(s) is not int or type(e) is not int or not 0 <= s < e <= len(text):
+        unit = loc.get("offset_unit", ext.get("offset_unit", "codepoint"))
+        if type(s) is not int or type(e) is not int or not 0 <= s < e:
+            raise ValueError(f"Invalid external finding offset for paragraph {p_index}")
+        if unit == "utf16":
+            encoded = text.encode("utf-16-le")
+            if e * 2 > len(encoded):
+                raise ValueError(f"UTF-16 finding offset outside paragraph {p_index}")
+            try:
+                s, e = (len(encoded[:offset * 2].decode("utf-16-le")) for offset in (s, e))
+            except UnicodeDecodeError as exc:
+                raise ValueError(f"UTF-16 finding splits a character in paragraph {p_index}") from exc
+        elif unit != "codepoint":
+            raise ValueError(f"Unsupported external finding offset unit: {unit}")
+        if e > len(text):
             raise ValueError(f"Invalid external finding offset for paragraph {p_index}")
         if ext.get("original") != text[s:e]:
             raise ValueError(f"External finding mismatch at P{p_index:03d} [{s}:{e}]")
+        if any(s < b and e > a for a, b in protected):
+            continue
         cls = ext.get("classification", "STYLE_SUGGESTION")
         if cls not in CLASSIFICATIONS:
             raise ValueError(f"Unsupported classification: {cls}")
@@ -173,7 +189,7 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
             "end": e,
             "original": ext["original"],
             "suggestion": ext.get("suggestion"),
-            "category": ext.get("category", "style"),
+            "category": category,
             "classification": cls,
             "confidence": ext.get("confidence", "context_required"),
             "rationale": ext.get("rationale", "Contextual AI finding"),
@@ -193,6 +209,7 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
                 "paragraph_id": f"P{p_index:03d}",
                 "start": item["start"],
                 "end": item["end"],
+                "offset_unit": "codepoint",
             },
             "original": item["original"],
             "suggestion": item["suggestion"],

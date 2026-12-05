@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoLexConcept",
+  "type": "object",
+  "required": [
+    "concept_id",
+    "schema_version",
+    "primary_domain",
+    "terms",
+    "definitions",
+    "sources",
+    "review",
+    "license_status",
+    "release_status"
+  ],
+  "properties": {
+    "concept_id": { "type": "string", "pattern": "^sirag:geolex:[a-z0-9][a-z0-9._:-]{1,120}$" },
+    "sense_id": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "primary_domain": {
+      "type": "string",
+      "enum": [
+        "gis_spatial_analysis",
+        "remote_sensing",
+        "cartography_visualization",
+        "surveying_geodesy",
+        "crs_standards",
+        "spatial_db_webgis",
+        "geocomputing_geoai",
+        "geology_earth_sciences",
+        "geomorphology_terrain",
+        "climate_arid_cryosphere",
+        "hydrology_water_resources",
+        "soils_environment_hazards",
+        "marine_coastal_geography",
+        "biogeography_conservation",
+        "urban_population_services",
+        "economic_industrial_energy",
+        "medical_health_geography",
+        "political_electoral_geography",
+        "agricultural_rural_geography",
+        "transport_aviation_mobility",
+        "tourism_heritage_geography",
+        "historical_cultural_regional",
+        "statistics_research_methods"
+      ]
+    },
+    "secondary_domains": { "type": "array", "items": { "type": "string" } },
+    "geology_track": { "type": ["string", "null"] },
+    "domain_pack": { "type": ["string", "null"] },
+    "terms": {
+      "type": "object",
+      "required": ["en", "ar"],
+      "properties": {
+        "en": {
+          "type": "object",
+          "required": ["preferred"],
+          "properties": {
+            "preferred": { "type": "string", "minLength": 1 },
+            "alternatives": { "type": "array" },
+            "acronyms": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        },
+        "ar": {
+          "type": "object",
+          "required": ["preferred", "term_status"],
+          "properties": {
+            "preferred": { "type": "string", "minLength": 1 },
+            "alternatives": { "type": "array" },
+            "vocalized": { "type": ["string", "null"] },
+            "grammar": { "type": "object" },
+            "term_status": {
+              "type": "string",
+              "enum": [
+                "source_imported",
+                "proposed",
+                "automated_checked",
+                "human_reviewed_single",
+                "human_reviewed_dual",
+                "adjudicated",
+                "rejected",
+                "deprecated",
+                "unresolved"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "authorship"],
+        "properties": {
+          "text": { "type": "string", "minLength": 1 },
+          "authorship": { "type": "string", "enum": ["original_draft", "licensed_import", "human_edited"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "relations": {
+      "type": "object",
+      "properties": {
+        "broader": { "type": "array", "items": { "type": "string" } },
+        "narrower": { "type": "array", "items": { "type": "string" } },
+        "related": { "type": "array", "items": { "type": "string" } },
+        "not_equivalent": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "contexts": { "type": "array", "items": { "type": "string" } },
+        "examples": { "type": "array" },
+        "forbidden_in_context": { "type": "array" },
+        "equation_ids": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "verification_status", "license_status"],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "locator": { "type": ["string", "null"] },
+          "verification_status": { "type": "string", "enum": ["verified", "pending", "reference_only", "disputed"] },
+          "license_status": { "type": "string", "enum": ["redistributable", "reference_only", "local_optional", "unknown", "prohibited"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["scientific", "linguistic", "diacritization", "license"],
+      "properties": {
+        "scientific": { "type": "string" },
+        "linguistic": { "type": "string" },
+        "diacritization": { "type": "string" },
+        "license": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "license_status": {
+      "type": "string",
+      "enum": ["redistributable", "reference_only", "local_optional", "unknown", "prohibited"]
+    },
+    "release_status": {
+      "type": "string",
+      "enum": ["draft", "approved_for_suggestion", "approved", "quarantined"]
+    },
+    "legacy_refs": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

@@ -39,14 +39,19 @@ def _ar_stem_tokens(text: str) -> set[str]:
     return stems
 
 
-def _approved_form_matches(form: str, target_text: str) -> bool:
-    if form in target_text or _normalize_ar(form) in _normalize_ar(target_text):
-        return True
-    f_words = _normalize_ar(form).split()
-    t_stems = _ar_stem_tokens(target_text)
-    if f_words and all(any(fw == ts or fw.rstrip("ه") == ts.rstrip("ه") or fw == ts + "ه" for ts in t_stems) for fw in f_words):
-        return True
-    return False
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", _normalize_ar(text).casefold())
+
+
+def _approved_form_matches(form: str, target_words: list[str]) -> bool:
+    form_words = _words(form)
+    if not form_words:
+        return False
+    size = len(form_words)
+    return any(all(
+        expected == actual or any(expected.rstrip("ه") == stem.rstrip("ه") for stem in _ar_stem_tokens(actual))
+        for expected, actual in zip(form_words, target_words[start:start + size])
+    ) for start in range(len(target_words) - size + 1))
 
 
 def check_glossary_compliance(
@@ -54,24 +59,28 @@ def check_glossary_compliance(
     target_text: str,
     project_glossary: list[dict] | None = None,
     locked_entities: list[dict] | None = None,
+    direction: str | None = None,
 ) -> list[dict]:
     """Validate LOCKED/PROPOSED terminology permitting inflections while catching forbidden forms."""
     issues: list[dict] = []
     entries = list(project_glossary or [])
     if not entries:
-        shared = load_shared_glossary().get("entries", [])
-        src_low = source_text.lower()
-        entries = [e for e in shared if e.get("status") == "LOCKED" and e.get("lemma", "").lower() in src_low]
+        entries = [e for e in load_shared_glossary().get("entries", []) if e.get("status") == "LOCKED"]
 
-    src_low = source_text.lower()
+    source_language, target_language = direction.split("-", 1) if direction else (None, None)
+    source_words = _words(source_text)
+    target_words = _words(target_text)
     for e in entries:
+        if direction and (e.get("source_language", source_language) != source_language or
+                          e.get("target_language", target_language) != target_language):
+            continue
         lemma = str(e.get("lemma", ""))
-        if lemma and lemma.lower() not in src_low and lemma.rstrip("s").lower() not in src_low:
+        if not lemma or not _approved_form_matches(lemma, source_words):
             continue
         forbidden = e.get("forbidden_forms", [])
         approved = e.get("approved_forms", [])
         hit_forb = [f for f in forbidden if _normalize_ar(f) in _normalize_ar(target_text) or f.lower() in target_text.lower()]
-        hit_app = [a for a in approved if _approved_form_matches(a, target_text)]
+        hit_app = [a for a in approved if _approved_form_matches(a, target_words)]
         if hit_forb and not hit_app:
             issues.append({
                 "issue_id": f"TR-GLOSS-{e.get('term_id', 'TERM')}",
@@ -81,6 +90,16 @@ def check_glossary_compliance(
                 "source_span": lemma,
                 "target_span": hit_forb[0],
                 "message": f"Forbidden rendering '{hit_forb[0]}' used for '{lemma}'; expected one of {approved}.",
+            })
+        elif e.get("require_approved_form") is True and approved and not hit_app:
+            issues.append({
+                "issue_id": f"TR-GLOSS-{e.get('term_id', 'TERM')}",
+                "category": "LOCKED_TERM_VIOLATION",
+                "mqm_type": "terminology",
+                "severity": "MAJOR",
+                "source_span": lemma,
+                "target_span": "",
+                "message": f"No approved contiguous rendering found for '{lemma}'; expected one of {approved}.",
             })
 
     for ent in locked_entities or []:

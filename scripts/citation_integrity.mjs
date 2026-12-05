@@ -8,8 +8,12 @@ import { allowAction } from "./core.mjs";
 import { normalizeDoi } from "./research.mjs";
 import { discoverLiterature, discoverOpenAlex } from "./literature_discovery.mjs";
 import { normalizeDataCite } from "./provider_adapters.mjs";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
-export const PROVIDER_CHAIN = ["crossref", "datacite", "openalex"];
+const reportingGuides = JSON.parse(readFileSync(new URL("../knowledge/arabic-academic/sources/reporting-checklists.json", import.meta.url), "utf8"));
+
+export const PROVIDER_CHAIN = ["crossref", "datacite", "openalex", "arxiv", "openlibrary"];
 
 async function lookupDataCite(doi, {fetcher = fetch} = {}) {
   try {
@@ -25,6 +29,105 @@ async function lookupDataCite(doi, {fetcher = fetch} = {}) {
       author_families: raw.data.attributes.creators?.map(author => author.familyName || author.name).filter(Boolean) ?? [] };
   } catch {
     return {status:"UNVERIFIED"};
+  }
+}
+
+async function lookupOpenAlexDoi(doi, fetcher) {
+  const url = new URL("https://api.openalex.org/works");
+  url.pathname += "/https://doi.org/" + encodeURIComponent(doi);
+  url.searchParams.set("select", "doi,title,publication_year,authorships,is_retracted");
+  try {
+    const response = await fetcher(url.toString(), {headers:{Accept:"application/json"}, redirect:"error", signal:AbortSignal.timeout(15000)});
+    if (!response.ok) return {http_status:response.status};
+    const work = await response.json();
+    if (normalizeDoi(work.doi) !== doi) return {};
+    const authors = Array.isArray(work.authorships) ? work.authorships : [];
+    return {doi, provider:"openalex", title:work.title, year:work.publication_year,
+      author_families:authors.map(entry=>entry.author?.display_name).filter(name=>typeof name === "string"),
+      publication_status:work.is_retracted === true ? "RETRACTED_NOTICE" : "UNVERIFIED"};
+  } catch {
+    return {};
+  }
+}
+
+function normalizeIsbn(input) {
+  if (typeof input !== "string") return null;
+  const value = input.toUpperCase().replace(/[\s-]/gu, "");
+  if (!/^(?:\d{9}[\dX]|97[89]\d{10})$/u.test(value)) return null;
+  const total = [...value].reduce((sum, digit, i) =>
+    sum + (digit === "X" ? 10 : Number(digit)) * (value.length === 10 ? 10 - i : i % 2 ? 3 : 1), 0);
+  return total % (value.length === 10 ? 11 : 10) === 0 ? value : null;
+}
+
+function normalizeArxivId(input) {
+  if (typeof input !== "string") return null;
+  const id = input.trim().replace(/^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/abs\/|10\.48550\/arxiv\.)/iu,"");
+  return /^(?:\d{4}\.\d{4,5}|[a-z][a-z0-9.-]*\/\d{7})(?:v[1-9]\d*)?$/iu.test(id)
+    ? id.toLowerCase() : null;
+}
+
+function arxivIdentity(ref) {
+  return normalizeArxivId(ref.arxiv_id) ||
+    (/^10\.48550\/arxiv\./u.test(normalizeDoi(ref.doi) ?? "") ? normalizeArxivId(normalizeDoi(ref.doi)) : null);
+}
+
+function arxivMatches(requested, returned) {
+  return Boolean(requested && returned && (requested === returned ||
+    requested === returned.replace(/v\d+$/u,"")));
+}
+
+async function lookupArxivBatch(ids, fetcher) {
+  const entries = new Map();
+  const url = new URL("https://export.arxiv.org/api/query");
+  url.search = new URLSearchParams({id_list:ids.join(","), max_results:String(ids.length)});
+  const recordText = (entry, tag) => {
+    const item = entry.match(new RegExp("<"+tag+">([^<]*)</"+tag+">","u"))?.[1];
+    const entities = {amp:"&",lt:"<",gt:">",quot:'"',apos:"'"};
+    return item?.replace(/&(amp|lt|gt|quot|apos);/gu,(_,entity)=>entities[entity]).replace(/\s+/gu," ").trim();
+  };
+  try {
+    const response = await fetcher(url.toString(), {headers:{Accept:"application/atom+xml"},
+      redirect:"error",signal:AbortSignal.timeout(15000)});
+    if (!response.ok) return entries;
+    const xml = await response.text();
+    if (xml.length > 500000 || /<!DOCTYPE|<!ENTITY/iu.test(xml) ||
+        !/<feed\b[^>]*\bxmlns=["']http:\/\/www\.w3\.org\/2005\/Atom["']/u.test(xml)) return entries;
+    for (const [,entry] of xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gu)) {
+      const link = recordText(entry,"id") ?? "";
+      if (!/^https?:\/\/(?:www\.)?arxiv\.org\/abs\//iu.test(link)) continue;
+      const arxiv_id = normalizeArxivId(link);
+      const title = recordText(entry,"title");
+      if (!arxiv_id || !title) continue;
+      const record = {arxiv_id,title,provider:"arxiv",
+        year:Number(recordText(entry,"published")?.slice(0,4)) || null,
+        author_families:[...entry.matchAll(/<author\b[^>]*>([\s\S]*?)<\/author>/gu)]
+          .map(match=>recordText(match[1],"name")).filter(Boolean),
+        publication_status:"UNVERIFIED"};
+      for (const id of ids.filter(id=>arxivMatches(id,arxiv_id))) entries.set(id,record);
+    }
+  } catch {
+    return entries;
+  }
+  return entries;
+}
+
+async function lookupOpenLibraryIsbn(isbn, fetcher) {
+  const url = new URL("https://openlibrary.org/api/books");
+  const key = "ISBN:" + isbn;
+  url.search = new URLSearchParams({bibkeys:key, format:"json", jscmd:"data"});
+  try {
+    const response = await fetcher(url.toString(), {headers:{Accept:"application/json"}, redirect:"error", signal:AbortSignal.timeout(15000)});
+    if (!response.ok) return null;
+    const edition = (await response.json())?.[key];
+    const identifiers = edition?.identifiers;
+    if (![identifiers?.isbn_10, identifiers?.isbn_13].flatMap(values =>
+      Array.isArray(values) ? values.map(normalizeIsbn) : []).includes(isbn)) return null;
+    const authors = Array.isArray(edition.authors) ? edition.authors : [];
+    const year = String(edition.publish_date ?? "").match(/\b(\d{4})\b/u);
+    return {isbn, provider:"openlibrary", title:edition.title, year:year ? Number(year[1]) : null,
+      author_families:authors.map(author=>author.name).filter(name=>typeof name === "string")};
+  } catch {
+    return null;
   }
 }
 
@@ -83,7 +186,11 @@ export function evaluateCitationRecord(expected, indexedCandidate = null, { prov
   const mismatches = [];
   const expectedDoi = normalizeDoi(expected.doi);
   const candidateDoi = normalizeDoi(indexedCandidate.doi);
+  const expectedIsbn = normalizeIsbn(expected.isbn);
+  const candidateIsbn = normalizeIsbn(indexedCandidate.isbn);
+  const arxivMatched = arxivMatches(arxivIdentity(expected), normalizeArxivId(indexedCandidate.arxiv_id));
   if (expected.doi && (!expectedDoi || candidateDoi && expectedDoi !== candidateDoi)) mismatches.push("doi");
+  if (expectedIsbn && candidateIsbn && expectedIsbn !== candidateIsbn) mismatches.push("isbn");
   if (expected.year && indexedCandidate.year && Number(expected.year) !== Number(indexedCandidate.year)) {
     mismatches.push("year");
   }
@@ -111,14 +218,17 @@ export function evaluateCitationRecord(expected, indexedCandidate = null, { prov
 
   const exactTitle = expected.title && normalizeArabicRefString(expected.title) === normalizeArabicRefString(indexedCandidate.title);
   const metadataMatch = exactTitle && expected.year && indexedCandidate.year && authorMatched;
-  const identityMatched = Boolean(expectedDoi && candidateDoi === expectedDoi || metadataMatch);
+  const doiMatched = Boolean(expectedDoi && candidateDoi === expectedDoi);
+  const isbnMatched = Boolean(expectedIsbn && candidateIsbn === expectedIsbn);
+  const identityMatched = doiMatched || isbnMatched || arxivMatched || Boolean(metadataMatch);
   let status = identityMatched ? "VERIFIED" : "UNCERTAIN";
   if (identityMatched && (indexedCandidate.retracted === true || ["RETRACTED", "RETRACTED_NOTICE"].includes(indexedCandidate.publication_status ?? indexedCandidate.status))) {
     status = "RETRACTED";
   } else if (identityMatched && (indexedCandidate.expression_of_concern === true || (indexedCandidate.publication_status ?? indexedCandidate.status) === "EXPRESSION_OF_CONCERN")) {
     status = "EXPRESSION_OF_CONCERN";
   } else if (identityMatched && ["UPDATE_NOTICE_REVIEW_REQUIRED", "UPDATE_RELATION_REVIEW_REQUIRED", "WITHDRAWN"].includes(indexedCandidate.publication_status)) {
-    status = indexedCandidate.publication_status;
+    status = indexedCandidate.publication_relation === "NOTICE_UPDATES_OTHER_WORK"
+      ? "UPDATE_NOTICE_REVIEW_REQUIRED" : indexedCandidate.publication_status;
   }
   return {
     ref_id: refId,
@@ -126,7 +236,8 @@ export function evaluateCitationRecord(expected, indexedCandidate = null, { prov
     provider: indexedCandidate.provider || "indexed_record",
     locator: expected.locator || "references",
     access_level: "METADATA_ONLY",
-    verified_scope: metadataMatch ? "TITLE_AUTHOR_YEAR" : identityMatched ? "DOI" : null,
+    verified_scope: metadataMatch ? "TITLE_AUTHOR_YEAR" : doiMatched ? "DOI" : isbnMatched ? "ISBN_EDITION"
+      : arxivMatched ? "ARXIV_RECORD" : null,
     is_fabricated_proof: false,
     title_matched: exactTitle ? indexedCandidate.title : null,
     year_matched: expected.year && indexedCandidate.year ? indexedCandidate.year : null
@@ -140,10 +251,15 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
   if (!Array.isArray(references)) throw new Error("references array required");
   const report = [];
   const counts = {};
+  const publicArxiv = contract?.query_contains_private_data === false && allowAction(contract, "network");
+  const arxivIds = publicArxiv ? [...new Set(references.map(arxivIdentity).filter(Boolean))].slice(0,20) : [];
+  let arxivRecords;
 
   for (const ref of references) {
     const doi = normalizeDoi(ref.doi);
-    const keys = [doi, ref.doi, ref.isbn, ref.ref_id, ref.id, normalizeArabicRefString(ref.title)];
+    const isbn = normalizeIsbn(ref.isbn);
+    const arxivId = arxivIdentity(ref);
+    const keys = [doi, ref.doi, isbn, ref.isbn, arxivId, ref.ref_id, ref.id, normalizeArabicRefString(ref.title)];
     const key = keys.find(value => value && Object.hasOwn(indexed_records, value));
     let candidate = key ? indexed_records[key] : null;
     const providersAttempted = [];
@@ -161,17 +277,33 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
           const status = `MISMATCH(${fields.join(",")})`;
           counts[status] = (counts[status] || 0) + 1;
           report.push({ ref_id: ref.ref_id || ref.id || "ref-unknown", status, mismatched_fields: fields,
-            provider: "crossref", locator: ref.locator || "references", is_fabricated_proof: false });
+            provider: "crossref", providers_attempted:providersAttempted, locator: ref.locator || "references", is_fabricated_proof: false });
           continue;
         }
       } else {
         const dc = await lookupDataCite(doi, {fetcher});
         providersAttempted.push("datacite");
-        if (dc.doi) candidate = dc;
-        else if (cr.http_status === 404 && dc.http_status === 404) lookupStatus = "PROVIDER_NOT_FOUND";
+        if (dc.doi) {
+          candidate = dc;
+        } else {
+          const oa = await lookupOpenAlexDoi(doi, fetcher);
+          providersAttempted.push("openalex");
+          if (oa.doi) candidate = oa;
+          else if ([cr, dc, oa].every(record => record.http_status === 404)) lookupStatus = "PROVIDER_NOT_FOUND";
+        }
       }
     }
-    if (!candidate && !ref.doi && ref.title && contract.approved_public_search_query === ref.title &&
+    if (!candidate && arxivIds.includes(arxivId)) {
+      arxivRecords ??= await lookupArxivBatch(arxivIds,fetcher);
+      providersAttempted.push("arxiv");
+      candidate = arxivRecords.get(arxivId) ?? null;
+      lookupStatus = null;
+    }
+    if (!candidate && !doi && isbn && contract?.query_contains_private_data === false && allowAction(contract, "network")) {
+      providersAttempted.push("openlibrary");
+      candidate = await lookupOpenLibraryIsbn(isbn, fetcher);
+    }
+    if (!candidate && !ref.doi && ref.title && contract?.approved_public_search_query === ref.title &&
         contract.query_contains_private_data === false && allowAction(contract, "network")) {
       for (const [provider, search] of [["crossref", discoverLiterature], ["openalex", discoverOpenAlex]]) {
         const discovery = await search(ref.title, contract, {rows:8, fetcher});
@@ -186,6 +318,7 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
       }
     }
     const res = evaluateCitationRecord(ref, candidate, { providerTried: providersAttempted, lookupStatus });
+    res.providers_attempted = providersAttempted;
     counts[res.status] = (counts[res.status] || 0) + 1;
     report.push(res);
   }
@@ -196,6 +329,9 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
     status_counts: counts,
     planned_provider_chain: PROVIDER_CHAIN,
     annotate_copy_requested: Boolean(annotate),
+    ...(annotate && { annotated_references: references.map((ref, i) => ({
+      reference:structuredClone(ref), verification:structuredClone(report[i])
+    })) }),
     results: report
   };
 }
@@ -210,7 +346,7 @@ export function verifyClaimSupport(claimText, sourceRecord = null) {
   const reviewed = sourceRecord?.reviewed === true && sourceRecord.exact_claim === claimText
     && typeof sourceRecord.evidence_summary === "string" && sourceRecord.evidence_summary.trim();
   if (!locator || typeof sourceRecord?.passage !== "string" || !sourceRecord.passage.trim()
-    || !["FULL_TEXT", "USER_PROVIDED", "ABSTRACT_ONLY"].includes(access) || !reviewed) {
+    || !["FULL_TEXT", "SECTION_REVIEWED", "USER_PROVIDED", "ABSTRACT_ONLY"].includes(access) || !reviewed) {
     return {
       status: "CANNOT_VERIFY",
       locator,
@@ -239,6 +375,59 @@ export function verifyClaimSupport(claimText, sourceRecord = null) {
 export function checkReportingChecklist(type, loadedChecklistText = null, studyMetadata = {}) {
   const SUPPORTED = new Set(["PRISMA_2020", "STROBE", "COREQ", "SRQR", "SPATIAL_REPRODUCIBILITY"]);
   if (!SUPPORTED.has(type)) throw new Error(`Unsupported reporting checklist type: ${type}`);
+  if (type !== "SPATIAL_REPRODUCIBILITY" && studyMetadata.research_design) {
+    const baseGuide = reportingGuides[type];
+    const design = studyMetadata.research_design;
+    if (!baseGuide.designs.includes(design)) {
+      return {status:"DESIGN_NOT_COVERED", checklist_type:type, research_design:design, enabled:false,
+        supported_designs:baseGuide.designs};
+    }
+    const variant = baseGuide.variants?.[design];
+    const guide = variant ? {...baseGuide, ...variant} : baseGuide;
+    const variantItems = new Map(baseGuide.items.map(item=>[item.id,item]));
+    for (const item of variant?.items ?? []) variantItems.set(item.id,item);
+    const guideItems = variant
+      ? [...variantItems.values()].sort((a,b)=>a.id.localeCompare(b.id,"en",{numeric:true}))
+      : baseGuide.items;
+    const sections = studyMetadata.sections ?? [];
+    const reviews = studyMetadata.reviews ?? [];
+    if (!Array.isArray(sections) || !Array.isArray(reviews)) throw new Error("Expected manuscript sections and item reviews");
+    const sectionTexts = new Map();
+    for (const section of sections) {
+      if (typeof section?.id !== "string" || !section.id.trim() || typeof section.text !== "string" ||
+          !section.text.trim() || sectionTexts.has(section.id)) throw new Error("Unique section IDs and exact section text required");
+      sectionTexts.set(section.id, section.text);
+    }
+    const manuscriptSha = sectionTexts.size ? createHash("sha256").update(JSON.stringify([...sectionTexts])).digest("hex") : null;
+    if (reviews.length && (!manuscriptSha || studyMetadata.reviewed_manuscript_sha256 !== manuscriptSha)) {
+      throw new Error("Item reviews must match the current manuscript SHA-256");
+    }
+    const itemReviews = new Map();
+    const validIds = new Set(guideItems.map(item => item.id));
+    for (const review of reviews) {
+      if (!validIds.has(review?.item_id) || itemReviews.has(review.item_id) || typeof review.reason !== "string" || !review.reason.trim()) {
+        throw new Error("A unique known item and documented rationale are required");
+      }
+      const text = sectionTexts.get(review.section_id);
+      if (text === undefined) throw new Error("Unknown reviewed section");
+      const decision = review.status;
+      if (!["REPORTED", "PARTLY_REPORTED", "MISSING_IN_REVIEWED_SCOPE", "NOT_APPLICABLE"].includes(decision)) throw new Error("Invalid reporting decision");
+      const excerpt = review.excerpt;
+      const needsExcerpt = decision === "REPORTED" || decision === "PARTLY_REPORTED";
+      if (needsExcerpt && (typeof excerpt !== "string" || !excerpt.trim() || !text.includes(excerpt))) {
+        throw new Error("Reporting evidence must quote the reviewed section exactly");
+      }
+      itemReviews.set(review.item_id, {status:decision, section_id:review.section_id,
+        reason:review.reason, ...(needsExcerpt && {excerpt})});
+    }
+    const items = guideItems.map(item => ({...item, status:"NOT_REVIEWED", ...itemReviews.get(item.id)}));
+    const status_counts = {};
+    for (const item of items) status_counts[item.status] = (status_counts[item.status] ?? 0) + 1;
+    return {status:status_counts.NOT_REVIEWED ? "ITEM_REVIEW_INCOMPLETE" : "ITEM_REVIEW_COMPLETE",
+      enabled:true, checklist_type:type, research_design:design,
+      guide:{url:guide.url, reference:guide.reference, rights:guide.rights}, manuscript_sha256:manuscriptSha,
+      items, status_counts, scientific_validity:"NOT_ASSESSED"};
+  }
   if (!loadedChecklistText || typeof loadedChecklistText !== "string" || !loadedChecklistText.trim()) {
     return {
       status: "SOURCE_REQUIRED",

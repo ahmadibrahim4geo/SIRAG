@@ -167,7 +167,12 @@ def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=Fa
                 if token(f) == "TOC":
                     if not f.Update():
                         raise RuntimeError("Index update failed")
-                    if rtl_indexes:
+            # A generic field update can retain stale SEQ results in caption lists.
+            for index in doc.TablesOfFigures:
+                index.Update()
+            if rtl_indexes:
+                for f in list(fields()):
+                    if token(f) == "TOC":
                         format_rtl_rows(f)
             current = snapshot()
             history.append({"iteration": i+1, "signature": current, "pages": int(doc.ComputeStatistics(2))})
@@ -178,9 +183,11 @@ def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=Fa
         if not stable:
             raise RuntimeError("Field/layout snapshots did not converge")
         doc.Save()
+        doc.ExportAsFixedFormat(str(pdf), 17)
+        doc.Close(False)
+        doc = None
         if preflight(out, preserve_zotero) != protected:
             raise RuntimeError("Protected citation field content changed")
-        doc.ExportAsFixedFormat(str(pdf), 17)
         if not pdf.is_file() or not pdf.stat().st_size or digest(s) != original:
             raise RuntimeError("Missing output or changed original")
         result = {"status":"PARTIAL","refresh":"STABLE_SNAPSHOT","word_version":str(word.Version),

@@ -27,7 +27,7 @@ def build_report_payload(run_result: dict, manifest: dict | None = None) -> dict
         "commit_hash": _get_git_head(),
         "os_platform": f"{platform.system()} {platform.release()} ({platform.machine()})",
         "python_version": platform.python_version(),
-        "skill_version": man.get("skill_version", "0.9.0-rc"),
+        "skill_version": man.get("skill_version", "4.0.0"),
         "dataset_version": man.get("dataset_version", "v1.0"),
         "dataset_hash": man.get("dataset_hash", "none"),
         "seed": man.get("seed", 20261204),

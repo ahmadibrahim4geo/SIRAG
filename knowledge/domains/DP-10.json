@@ -1,0 +1,132 @@
+{
+  "pack_id": "DP-10",
+  "schema_version": "1.0.0",
+  "title_ar": "النقل والطيران والبيئات المتخصصة والإقليمية التكاملية",
+  "title_en": "Transport, Aviation, Arid/Cryosphere & Integrated Regional Geography",
+  "primary_domain": "transport_aviation_mobility",
+  "subdomains": [
+    "transport-networks-gtfs",
+    "aviation-airac-adsb",
+    "arid-desertification",
+    "cryosphere-snow",
+    "regional-synthesis"
+  ],
+  "core_indicators": [
+    "Network topology Alpha, Beta, Gamma & Detour Index",
+    "GTFS transit schedules & travel-time isochrones",
+    "Aviation airspace (FIR/TMA/AIRAC vs crowdsourced ADS-B)",
+    "UNESCO Aridity Index (AI = P/PET) & SPI/SPEI",
+    "Normalized Difference Snow Index (NDSI) & Permafrost"
+  ],
+  "equation_ids": [
+    "transport-detour-index",
+    "network-gamma-connectivity",
+    "aridity-index-unesco",
+    "ndsi-snow-index"
+  ],
+  "method_ids": [
+    "network_cost",
+    "weak_components",
+    "shortest_path",
+    "daily_climate"
+  ],
+  "workflow_ids": [
+    "HG-W12",
+    "HG-W13",
+    "HG-W14",
+    "HG-W15",
+    "HG-W16"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A19: Abstain from computing travel-time isochrones on speedless road networks unless explicit assumed speeds are declared.",
+      "H-A20: Separate volunteer/academic aviation feeds (OurAirports/OpenSky) from official certified AIRAC navigation bulletins.",
+      "H-A21: Require cloud and topographic shadow masking before NDSI snow/ice mapping in mountains.",
+      "H-A22: Reject environmental determinism in regional geography; require measurable interactive socioeconomic & physical explanations."
+    ],
+    "privacy_and_licensing": [
+      "Isolate non-commercial openAIP (CC-BY-NC-SA), OpenSky academic, and WorldClim non-commercial datasets from MIT archives."
+    ]
+  },
+  "gate_ids": [
+    "H-A19",
+    "H-A20",
+    "H-A21",
+    "H-A22"
+  ],
+  "recommended_skills": [
+    "network-analysis",
+    "remote-sensing-analysis",
+    "data-source-discovery",
+    "research-planning"
+  ],
+  "terminology_seeds": [
+    "Detour index",
+    "Gamma index",
+    "isochrone",
+    "AIRAC",
+    "Aridity index",
+    "NDSI",
+    "permafrost",
+    "environmental determinism"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "ourairports",
+      "license": "CC0-1.0",
+      "disposition": "IMPORT",
+      "url": "https://ourairports.com/data/"
+    },
+    {
+      "source_id": "faa-nasr",
+      "license": "Public Domain",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.faa.gov/"
+    },
+    {
+      "source_id": "nsidc",
+      "license": "NSIDC-Data-Policies",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://nsidc.org/"
+    },
+    {
+      "source_id": "openaip",
+      "license": "CC-BY-NC-SA",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.openaip.net/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "النقل",
+    "شبكة الطرق",
+    "الطيران",
+    "المطارات",
+    "المجال الجوي",
+    "إيزوكرون",
+    "البيئات الجافة",
+    "التصحر",
+    "القحولة",
+    "الجليد",
+    "الكرايوسفير",
+    "الثلوج",
+    "الجغرافيا الإقليمية",
+    "الحتمية البيئية"
+  ],
+  "routing_keywords_en": [
+    "transport geography",
+    "aviation",
+    "airspace",
+    "airac",
+    "ads-b",
+    "gtfs",
+    "isochrone",
+    "detour index",
+    "arid",
+    "aridity index",
+    "cryosphere",
+    "ndsi",
+    "permafrost",
+    "regional geography",
+    "environmental determinism"
+  ]
+}

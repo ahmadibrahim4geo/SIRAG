@@ -4,7 +4,28 @@ import {allowAction} from "./core.mjs";
 import {normalizeDataCite} from "./provider_adapters.mjs";
 const registry=JSON.parse(readFileSync(new URL("../libraries/data-source-registry/discovery-candidates.json",import.meta.url),"utf8"));
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-const synonymGroups=["climate weather rainfall precipitation temperature مناخ طقس امطار حرارة ارصاد","population settlement urban built census سكان عمران تعداد مباني كثافة","hydrology rivers watershed water drainage مياه انهار احواض تصريف ري","terrain elevation dem lidar تضاريس ارتفاعات ليدار كنتور","remote sensing satellite imagery landsat sentinel مرئيات اقمار لاندسات سنتينل استشعار","soil soils carbon تربة كربون طين","road transport roads poi طرق نقل خدمات معالم","aviation airport airports airspace routes flight adsb طيران مطار مطارات خطوط جوية مجال جوي رحلات مسارات ملاحة","literature papers articles journals doi openalex doaj أبحاث دراسات مقالات دوريات مراجع","marine bathymetry ocean بحار اعماق محيط","geology mineral جيولوجيا معادن","biodiversity species تنوع حيوي انواع","boundary boundaries administrative حدود ادارية محافظات","agriculture crops زراعة محاصيل","egypt مصر","economy development اقتصاد تنمية"];
+const synonymGroups=[
+ "climate weather rainfall precipitation temperature arid drought desert heat uhi مناخ طقس امطار حرارة ارصاد جفاف قحولة تصحر جزيرة حرارية",
+ "cryosphere snow permafrost glacier ice ndsi كرايوسفير جليد ثلوج تربة صقيعية انهار جليدية",
+ "population settlement urban built census segregation equity الخدمات سكان عمران تعداد مباني كثافة عزل عدالة مكانية حضرية",
+ "hydrology rivers watershed water drainage aquifer مياه انهار احواض تصريف ري مياه جوفية خزان جوفي",
+ "terrain elevation dem dtm dsm lidar slope aspect تضاريس ارتفاعات ليدار كنتور انحدار جيومورفولوجيا",
+ "remote sensing satellite imagery landsat sentinel sar insar spectral مرئيات اقمار لاندسات سنتينل استشعار رادار طيفي ستاب stac cog",
+ "soil soils carbon salinity تربة كربون طين ملوحة التربة",
+ "road transport roads poi gtfs traffic mobility طرق نقل خدمات معالم شبكة طرق مواصلات ايزوكرون لوجستيات",
+ "aviation airport airports airspace routes flight adsb airac طيران مطار مطارات خطوط جوية مجال جوي رحلات مسارات ملاحة",
+ "literature papers articles journals doi openalex doaj أبحاث دراسات مقالات دوريات مراجع",
+ "marine bathymetry ocean coast shoreline epr lrr cvi lat msl بحار اعماق محيط ساحل خط الساحل باثيمتريا هشاشة ساحلية مد وجزر",
+ "geology mineral rock fault stratigraphy lithology geochemistry geophysics جيولوجيا معادن صخور صدع طباقية رسوبيات جيوفيزياء جيوكيمياء حفريات زلازل براكين",
+ "biodiversity species conservation sdm maxent protected areas تنوع حيوي انواع جغرافيا حيوية محميات تجزئة مواطن",
+ "boundary boundaries administrative electoral maup gerrymandering eez حدود ادارية محافظات سياسية انتخابية دوائر جيوبوليتيك مياه اقليمية",
+ "agriculture crops irrigation phenology aez vhi cwp زراعة محاصيل ري فينولوجيا غذاء اراضي زراعية",
+ "medical health epidemiology hospital mortality smr 2sfca جغرافيا طبية صحية وبائيات امراض وفيات مستشفيات عدوى تطعيم رعاية صحية",
+ "tourism heritage archaeology monument carrying capacity viewshed سياحة تراث اثار مواقع اثرية طاقة استيعابية ترويح",
+ "historical hgis toponymy archive map evolution جغرافيا تاريخية خرائط تاريخية توبونيميا تطور الحدود",
+ "egypt capmas sinai nile delta مصر محافظات النيل الدلتا سيناء",
+ "economy development trade industrial energy solar wind gdp اقتصاد تنمية تجارة صناعة طاقة شمسية رياح ناتج محلي"
+];
 const synonyms=synonymGroups.map(x=>new Set(norm(x).split(" ")));
 export function catalogCandidates(query,limit=20,options={}){
  if(typeof query!=="string"||!query.trim()||query.length>300||!Number.isInteger(limit)||limit<1||limit>100)throw Error("Bounded query and limit required");

@@ -1,4 +1,4 @@
-import { lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -14,12 +14,14 @@ import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit } from "./academic_evidence.mjs";
 import { reviewFlow } from "./systematic_review_flow.mjs";
 import { exportReferences } from "./references.mjs";
-import { verifyBibliographyBatch } from "./citation_integrity.mjs";
+import { verifyBibliographyBatch, verifyClaimSupport, checkReportingChecklist } from "./citation_integrity.mjs";
 import { compareFormulations } from "./advisor_engine.mjs";
 import { runMultiLayerReview } from "../core/role-router/document-map.mjs";
-import { runExaminerCritique, evaluateVivaAnswer, reconcileReviewAndExaminer } from "../core/role-router/examiner.mjs";
+import { runExaminerCritique, evaluateVivaAnswer, runVivaSession, reconcileReviewAndExaminer } from "../core/role-router/examiner.mjs";
+import { initSupervisionProject, addSupervisionRound, verifyActionItemClosure } from "../core/role-router/supervision.mjs";
 import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
+import { safeEquation } from "./equations.mjs";
 import {
   startSession,
   setAcademicProduct,
@@ -33,6 +35,7 @@ import {
   setScope,
   attachDocument,
   migrateSession,
+  recordVersion,
   setDialogueMode,
   recordGoalCard,
   answer,
@@ -55,7 +58,7 @@ import {
 import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs";
 
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "sirag-mcp", version: "0.9.0-rc" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.0.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -110,6 +113,27 @@ function workspaceRoot() {
 }
 
 const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style"];
+
+function runWithReviewFile(script, spec, argsForPlan) {
+  const temporary = mkdtempSync(path.join(os.tmpdir(), "sirag-review-"));
+  const input = path.join(temporary,"review.json");
+  try {
+    writeFileSync(input,JSON.stringify(spec),{encoding:"utf8",flag:"wx"});
+    return runPythonScript(script,argsForPlan(input));
+  } finally {
+    rmSync(input,{force:true});
+    rmdirSync(temporary);
+  }
+}
+
+function reviewOutputPath(source, requested, writeApproved) {
+  if (writeApproved !== true) throw Error("Explicit write approval is required");
+  const target = resolveContainedPath(requested);
+  if (path.extname(target).toLowerCase() !== ".docx" || target.toLowerCase() === source.toLowerCase()) {
+    throw Error("A different DOCX output path is required");
+  }
+  return target;
+}
 
 function runPythonScript(scriptName, args, input) {
   const scriptPath = path.join(REPO_ROOT, "scripts", scriptName);
@@ -241,7 +265,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_lookup_knowledge",
-    description: "Retrieve contextual grammar, phrase frames, source-reviewed reference guidance, claim-strength rules, section models, bilingual concepts, and GRI cartographic/method guidance for AcademicKnowledgeQuery.",
+    description: "Retrieve contextual grammar, phrase frames, source-reviewed reference guidance, claim-strength rules, section models, bilingual concepts, and cartographic guidance. Set query.include_research_models and supply permitted bibliographic IDs to retrieve section-reviewed publication notes.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "object" } },
@@ -297,12 +321,14 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["critique", "viva", "reconcile_re"] },
+        action: { type: "string", enum: ["critique", "viva", "viva_session", "reconcile_re"] },
         doc: {},
         options: { type: "object" },
         qid: { type: "string" },
         answer_text: { type: "string" },
         manuscript_text: { type: "string" },
+        question_ids: { type: "array", items: { type:"string" } },
+        viva_state: { type: "object" },
         evidence_locator: { type: "string" },
         evidence_quote: { type: "string" },
         r_output: { type: "object" },
@@ -385,7 +411,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_translate_audit",
-    description: "Run SIRAG Scientific Translation S0-S8 audit (contextual numbers/entity swaps, units, claim strength, negation, locked glossary inflections, BiDi, MQM scoring, and optional S6b DIA).",
+    description: "Audit a supplied translation draft (numbers, entities, units, claims, negation, terminology and optional target diacritization). A source-only request asks the host to produce the draft before audit.",
     inputSchema: {
       type: "object",
       properties: {
@@ -399,7 +425,7 @@ export const MCP_TOOLS = [
         target_diacritization_mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5"] },
         mqm_profile: { type: "string", enum: ["SIRAG-MQM-derived-1-5-10", "MQM-0-1-5-25"] }
       },
-      required: ["source_text", "target_text"]
+      required: ["source_text"]
     }
   },
   {
@@ -429,11 +455,82 @@ export const MCP_TOOLS = [
       }
     }
   },
+  {
+    name: "sirag_geolex_lookup",
+    description: "Search unified 20k+ GeoLex terminology & 120+ acronyms by primary_domain, geology_track (G-01..G-14), or lazy-load one DP-01..DP-10 domain pack.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string" },
+        primary_domain: { type: "string" },
+        geology_track: { type: "string" },
+        domain_pack: { type: "string" },
+        sub_action: { type: "string", enum: ["lookup", "domain_pack"] },
+        limit: { type: "integer" }
+      }
+    }
+  },
+  {
+    name: "sirag_resolve_entity",
+    description: "Resolve 15k+ Gazetteer places (including HGIS valid_from/valid_to & privacy masking) separately from 4.7k+ Geoscience chronostratigraphic/formation entities (G-A04).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string" },
+        context_type: { type: "string", enum: ["auto", "place", "geoscience"] },
+        hint_country: { type: "string" },
+        target_year: { type: "integer" },
+        text_context: { type: "string" }
+      },
+      required: ["query"]
+    }
+  },
+  {
+    name: "sirag_compute_equation",
+    description: "Compute any of the 42 deterministic geographical/hydrological/demographic/domain equations in scripts/equations.mjs with strict domain invariant guards.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        equation_id: { type: "string" },
+        variables: { type: "object" }
+      },
+      required: ["equation_id", "variables"]
+    }
+  },
+  {
+    name: "sirag_domain_qa",
+    description: "Run deterministic map/cross-section spec checks, circular azimuth mean (G-A09), structural convention guards (G-A08), <LOD checks (G-A11), and domain claim traps (H-A01..24).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        mode: { type: "string", enum: ["claims", "circular_mean", "structural", "laboratory", "map_spec"] },
+        text: { type: "string" },
+        metadata: { type: "object" },
+        angles_deg: { type: "array", items: { type: "number" } },
+        strike_deg: { type: "number" },
+        dip_deg: { type: "number" },
+        convention: { type: "string" },
+        dip_direction_deg: { type: "number" },
+        value_raw: { type: "string" },
+        unit: { type: "string" },
+        technique: { type: "string" },
+        lod: { type: "number" },
+        spec: { type: "object" }
+      },
+      required: ["mode"]
+    }
+  },
   ...[
     ["sirag_audit_academic_evidence", "Validate claim, paragraph, source and objective links in a supplied evidence ledger."],
     ["sirag_review_flow", "Reconcile supplied systematic review searches, records, reports and studies."],
     ["sirag_export_references", "Export supplied reference records as draft RIS, BibTeX and CSL JSON."],
-    ["sirag_verify_reference", "Verify a public DOI's metadata with Crossref when the supplied contract allows network access."]
+    ["sirag_verify_reference", "Verify bibliography metadata. Optionally request a new local annotation JSON with spec.annotation_target_path and spec.write_approved. Pass spec.references for batch verification or spec.expected for the legacy single Crossref lookup."],
+    ["sirag_verify_claim_support", "Check a reviewed passage against the exact claim in spec.claim using the recorded access and adjudication in spec.source."],
+    ["sirag_review_reporting", "List source-linked reporting items or validate section-linked judgments for the manuscript version in spec.metadata. Specify spec.type and the research design."],
+    ["sirag_audit_long_pdf", "Read the text layer of an explicitly authorized local PDF using supplied chapter page ranges and SHA-256. Report observed physical coverage and structural review candidates."],
+    ["sirag_repair_academic_numbering", "Audit an existing DOCX or apply a reviewed numbering-only plan to an explicitly authorized new DOCX. Use spec.source_path and optionally spec.plan, spec.target_path and spec.write_approved."],
+    ["sirag_apply_advisory_edits", "Apply only selected accepted session issues to a new DOCX. Specify spec.session_state, spec.issue_ids, spec.source_path, spec.target_path, spec.mode and spec.write_approved."],
+    ["sirag_supervision", "Start with spec.action=start, record a draft round with add_round, or check a location-bound revision with verify_action. Pass returned project state in spec.project and inputs in spec.payload."]
   ].map(([name, description]) => ({
     name,
     description,
@@ -690,8 +787,70 @@ export async function callMcpTool(name, args = {}) {
       return reviewFlow(args.spec);
     case "sirag_export_references":
       return exportReferences(args.spec.records, args.spec.options);
-    case "sirag_verify_reference":
+    case "sirag_verify_reference": {
+      const { annotation_target_path, write_approved, references, options, contract } = args.spec;
+      const wantsFile = annotation_target_path !== undefined;
+      let target = null;
+      if (wantsFile) {
+        if (!Array.isArray(references) || write_approved !== true || typeof annotation_target_path !== "string" ||
+            path.extname(annotation_target_path).toLowerCase() !== ".json") {
+          throw Error("A batch, explicit write approval and a new local JSON path are required for annotation");
+        }
+        target = resolveContainedPath(annotation_target_path);
+      }
+      if (Array.isArray(references)) {
+        const result = await verifyBibliographyBatch(references, { ...options, annotate:wantsFile || options?.annotate,
+          contract:contract ?? options?.contract });
+        if (target) {
+          writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+"\n",
+            {encoding:"utf8",flags:"wx"});
+          return {...result,annotation_path:target};
+        }
+        return result;
+      }
       return await fetchCrossref(args.spec.expected, args.spec.contract);
+    }
+    case "sirag_verify_claim_support":
+      return verifyClaimSupport(args.spec.claim, args.spec.source);
+    case "sirag_review_reporting":
+      return checkReportingChecklist(args.spec.type, args.spec.checklist_text, args.spec.metadata);
+    case "sirag_supervision": {
+      const {action, project, item_id, payload} = args.spec;
+      if (action === "start") return {project:initSupervisionProject(payload)};
+      if (action === "add_round") return {project:addSupervisionRound(project, payload)};
+      if (action === "verify_action") return verifyActionItemClosure(project, item_id, payload);
+      throw Error("Unknown supervision action");
+    }
+    case "sirag_audit_long_pdf": {
+      const {read_authorized, source_path, chapter_ranges, expected_sha256, max_batches_to_read, profile_id} = args.spec;
+      if (read_authorized !== true) throw Error("Explicit authorization to read this PDF is required");
+      const source = resolveContainedPath(source_path, {mustExist:true});
+      return runPythonScript("long_document_engine.py", [], JSON.stringify({source_path:source,
+        chapter_ranges, expected_sha256, max_batches_to_read, profile_id}));
+    }
+    case "sirag_repair_academic_numbering": {
+      const {source_path, plan, target_path, write_approved} = args.spec;
+      const source = resolveContainedPath(source_path,{mustExist:true});
+      if (!plan && target_path === undefined) return runPythonScript("academic_document_repair.py",[source]);
+      if (plan?.scope !== "numbering-repair" || plan.approved !== true) throw Error("Reviewed numbering-only plan required");
+      const target = reviewOutputPath(source,target_path,write_approved);
+      return runWithReviewFile("academic_document_repair.py",plan,
+        review=>[source,"--plan",review,"--target",target]);
+    }
+    case "sirag_apply_advisory_edits": {
+      const {session_state, issue_ids, source_path, target_path, mode, write_approved} = args.spec;
+      const session = migrateSession(session_state);
+      const records = approvedEdits(session,issue_ids,session.active);
+      const source = resolveContainedPath(source_path,{mustExist:true});
+      const target = reviewOutputPath(source,target_path,write_approved);
+      const result = runWithReviewFile("advisory_apply.py",records,
+        review=>[source,target,review,"--mode",mode??"clean","--approved"]);
+      const next = result.applied_ids?.length && result.output_sha256 !== session.active
+        ? recordVersion(session,{id:path.basename(target),sha256:result.output_sha256,
+          source_sha256:session.active,applied_ids:result.applied_ids,verification:"STRUCTURAL_ONLY"})
+        : session;
+      return {...result,session_state:next};
+    }
     case "sirag_search_methods":
       return searchMethods(getMethodCards(), args.query, { limit: args.limit ?? 12 });
     case "sirag_lookup_knowledge":
@@ -717,6 +876,7 @@ export async function callMcpTool(name, args = {}) {
       return runMultiLayerReview(args.doc, args.options ?? {});
     case "sirag_examiner_review":
       if (args.action === "viva") return evaluateVivaAnswer(args);
+      if (args.action === "viva_session") return runVivaSession(args);
       if (args.action === "reconcile_re") return reconcileReviewAndExaminer(args.r_output, args.e_output);
       return runExaminerCritique(args.doc, args.options ?? {});
     case "sirag_advisory_session":
@@ -734,6 +894,14 @@ export async function callMcpTool(name, args = {}) {
       return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "tm", args }));
     case "sirag_benchmark_status":
       return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "benchmark_status", args }));
+    case "sirag_geolex_lookup":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "geolex", args }));
+    case "sirag_resolve_entity":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "resolve_entity", args }));
+    case "sirag_compute_equation":
+      return safeEquation(args.equation_id, args.variables);
+    case "sirag_domain_qa":
+      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "domain_qa", args }));
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });
   }

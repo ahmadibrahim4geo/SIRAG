@@ -69,12 +69,14 @@ export function translationPipelineContract(input = {}) {
  const t1 = new Set(["en-ar", "ar-en"]);
  const t2 = new Set(["fr-ar", "ar-fr", "es-ar", "ar-es", "de-ar", "ar-de", "ru-ar", "ar-ru", "zh-ar", "ar-zh"]);
  const tier = t1.has(direction) ? "T1" : t2.has(direction) ? "T2" : "T3";
- const effective = tier === "T3" && (requested === "L2" || requested === "L3") ? "L1" : requested;
+ if (!["L0","L1","L2","L3"].includes(requested)) throw Error("Unsupported translation assurance level");
+ const effective = requested === "L0" ? "L0" : "L1";
  return {
   direction,
   language_tier: tier,
   requested_level: requested,
   effective_assurance_level: effective,
+  assurance_basis: "LOCAL_DRAFT_AUDIT_CEILING",
   hidden_pivot_allowed: false,
   target_diacritization_mode: String(input.target_diacritization_mode ?? "D0").toUpperCase(),
   mqm_profile: input.mqm_profile ?? "SIRAG-MQM-derived-1-5-10",

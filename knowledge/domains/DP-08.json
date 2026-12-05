@@ -1,0 +1,96 @@
+{
+  "pack_id": "DP-08",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا التاريخية ونظم المعلومات الجغرافية التاريخية (HGIS)",
+  "title_en": "Historical Geography & Historical GIS (HGIS)",
+  "primary_domain": "historical_cultural_regional",
+  "subdomains": [
+    "historical-map-georeferencing",
+    "temporal-boundaries-toponyms",
+    "areal-dasymetric-interpolation"
+  ],
+  "core_indicators": [
+    "Historical map georeferencing RMSE & Thin-Plate Spline (TPS) distortion",
+    "Temporal validity intervals (valid_from / valid_to) & historic toponyms",
+    "Areal & Dasymetric census harmonization across changing boundaries"
+  ],
+  "equation_ids": [
+    "area-percent",
+    "population-density"
+  ],
+  "method_ids": [
+    "dasymetric",
+    "reproject",
+    "georeferencing"
+  ],
+  "workflow_ids": [
+    "HG-W09"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A16: Declare homogeneous-density assumption on simple areal interpolation and recommend dasymetric refinement when ancillary land cover exists.",
+      "H-A17: Attach uncertainty bounds to pre-digital historical map georeferencing without RMSE/original CRS; never force modern borders onto historic polities."
+    ],
+    "privacy_and_licensing": [
+      "Attribute Pleiades (CC-BY-3.0) and verify Public Domain vs copyrighted archival scanned maps."
+    ]
+  },
+  "gate_ids": [
+    "H-A16",
+    "H-A17"
+  ],
+  "recommended_skills": [
+    "cartographic-symbolization",
+    "geospatial-data-inspection",
+    "map-analysis",
+    "source-verification"
+  ],
+  "terminology_seeds": [
+    "HGIS",
+    "georeferencing",
+    "areal interpolation",
+    "dasymetric mapping",
+    "toponymy",
+    "valid_from"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "pleiades",
+      "license": "CC-BY-3.0",
+      "disposition": "IMPORT",
+      "url": "https://pleiades.stoa.org/downloads"
+    },
+    {
+      "source_id": "world-historical-gazetteer",
+      "license": "CC-BY-SA-Verify",
+      "disposition": "REFERENCE",
+      "url": "https://whgazetteer.org/"
+    },
+    {
+      "source_id": "wikidata",
+      "license": "CC0-1.0",
+      "disposition": "IMPORT",
+      "url": "https://www.wikidata.org/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا التاريخية",
+    "الخرائط التاريخية",
+    "تطور الحدود",
+    "التوبونيميا",
+    "أسماء الأماكن التاريخية",
+    "الاستيفاء المساحي",
+    "التمثيل الداسيمتري",
+    "التعداد القديم"
+  ],
+  "routing_keywords_en": [
+    "historical geography",
+    "hgis",
+    "historical map",
+    "areal interpolation",
+    "dasymetric",
+    "toponymy",
+    "boundary evolution",
+    "pleiades"
+  ]
+}

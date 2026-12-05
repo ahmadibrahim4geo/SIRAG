@@ -2852,6 +2852,10 @@
     "kind": "file"
   },
   {
+    "path": "scripts/run_validation.py",
+    "kind": "file"
+  },
+  {
     "path": "scripts/run_workflow.mjs",
     "kind": "file"
   },
@@ -3745,6 +3749,10 @@
   },
   {
     "path": "tests/test_service_metadata.py",
+    "kind": "file"
+  },
+  {
+    "path": "tests/test_run_validation.py",
     "kind": "file"
   },
   {

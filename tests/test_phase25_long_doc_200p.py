@@ -7,11 +7,49 @@ and recall >= 75%, precision >= 80% on 25 cross-chapter defects.
 import unittest
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import long_document_engine as lde
 
 class TestPhase25LongDocument200P(unittest.TestCase):
+    def test_bibliography_page_ranges_are_not_study_periods(self):
+        chapters = [
+            {"chapter_id": "methods", "role": "methodology", "text": "Observed from 2012–2014."},
+            {"chapter_id": "references", "role": "references", "text": "Journal 3, pp. 2060–2068."}
+        ]
+        result = lde.process_long_document(chapters)
+        self.assertFalse(any(f["kind"] == "CROSS_CHAPTER_PERIOD_CONFLICT" for f in result["findings"]))
+
+    def test_physical_pdf_pages_distinguish_empty_and_unattempted(self):
+        try:
+            import pymupdf
+        except ImportError:
+            self.skipTest("PyMuPDF unavailable")
+        with TemporaryDirectory() as temp:
+            source = Path(temp) / "coverage.pdf"
+            with pymupdf.open() as pdf:
+                pdf.new_page().insert_text((72, 72), "Objective 1: Assess the study result.")
+                pdf.new_page()
+                pdf.new_page().insert_text((72, 72), "Results describe the observed distribution.")
+                pdf.save(source)
+            ranges = [
+                {"chapter_id": "intro", "role": "introduction", "first_page": 1, "last_page": 2},
+                {"chapter_id": "results", "role": "results", "first_page": 3, "last_page": 3}
+            ]
+            sha256 = lde.digest(source)
+            partial = lde.process_pdf_document(source, ranges, sha256, max_batches_to_read=1)
+            full = lde.process_pdf_document(source, ranges, sha256)
+            self.assertEqual(partial["physical_pages_not_attempted"], [3])
+            self.assertEqual(partial["unread_chapters"], ["results"])
+            self.assertEqual(full["physical_pages_attempted"], 3)
+            self.assertEqual(full["pages_without_extractable_text"], [2])
+            self.assertEqual(full["chapters_with_text_layer_gaps"], ["intro"])
+            self.assertEqual(full["unread_chapters"], [])
+            self.assertFalse(any(f["kind"] == "ORPHAN_OBJECTIVE" for f in full["findings"]))
+            with self.assertRaisesRegex(ValueError, "authorized version"):
+                lde.process_pdf_document(source, ranges, "0"*64)
+
     def test_thesis_chapter_fixture_25_planted_findings(self):
         filler = "تتباين خصائص الحوض الجغرافي وفق السجلات المناخية المعتمدة دون تعارض.\n" * 40
         chapters = [

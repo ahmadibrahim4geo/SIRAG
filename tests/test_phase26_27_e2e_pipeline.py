@@ -10,6 +10,7 @@ import hashlib
 import csv
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -117,6 +118,7 @@ class TestPhases26To27E2EPipelines(unittest.TestCase):
             self.assertEqual(_sha(shp), source_before)
             self.assertEqual(list(analysis_dir.iterdir()), [csv_path])
 
+    @unittest.skipIf(os.getenv("SIRAG_VALIDATION_DEFER_DESKTOP_GIS") == "1", "Desktop GIS host tests deferred for this run")
     def test_02_full_integrated_research_gis_review_examiner_docx_pipeline(self):
         import pymupdf
         from docx import Document

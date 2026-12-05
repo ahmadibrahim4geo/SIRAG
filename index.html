@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIRAG | سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</title>
-  <meta name="description" content="SIRAG — Scientific Intelligence for Research and Analysis in Geography. Interactive prompt workbench, source catalog, 61 specialist skills (with Arabic Diacritization & Scientific Translation), 101 method cards, and 27 MCP tools.">
+  <meta name="description" content="SIRAG v4.0.0 — Scientific Intelligence for Research and Analysis in Geography. Interactive prompt workbench, source catalog, 61 specialist skills, 101 method cards, 34 V4 workflows, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Domain Packs, and 37 MCP tools.">
   <link rel="icon" href="SIRAG_Brand_Kit/02_Icons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="SIRAG_Brand_Kit/02_Icons/favicon-32.png">
   <style>
@@ -437,11 +437,11 @@
         <h1 data-i18n="heroTitle">سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</h1>
         <p data-i18n="heroSub">منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.</p>
         <div class="badge-row">
-          <span class="badge">v0.9.0-rc</span>
+          <span class="badge">v4.0.0</span>
           <span class="badge" data-i18n="badgeSkills">61 مهارة متخصصة</span>
-          <span class="badge" data-i18n="badgeMethods">101 بطاقة منهجية + 51 وصفة</span>
-          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 27 أداة MCP</span>
-          <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (Gold البشري: BLOCKED)</span>
+          <span class="badge" data-i18n="badgeMethods">101 بطاقة + 51 وصفة + 34 مسار v4</span>
+          <span class="badge" data-i18n="badgePlatforms">10 حزم منصات + 37 أداة MCP</span>
+          <span class="badge warn" data-i18n="badgePartial">حالة القبول: PARTIAL (Gold البشري: BLOCKED_HUMAN)</span>
         </div>
       </div>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
@@ -459,19 +459,19 @@
       <span data-i18n="statSkills">مهارة متخصصة ووضع تشغيل</span>
     </div>
     <div class="stat-card">
-      <strong>101 + 51</strong>
-      <span data-i18n="statMethods">بطاقة منهجية + وصفة تشغيل</span>
+      <strong>101 + 51 + 34</strong>
+      <span data-i18n="statMethods">بطاقة منهجية + وصفة + مسار v4</span>
     </div>
     <div class="stat-card">
       <strong>218,079</strong>
-      <span data-i18n="statTests">حالة B0+B1 منفذة آليًا (Gold: BLOCKED)</span>
+      <span data-i18n="statTests">حالة B0+B1 منفذة آليًا (+18/18 G-T/H-T PASS)</span>
     </div>
     <div class="stat-card">
-      <strong>47 + 185</strong>
+      <strong>78 + 185</strong>
       <span data-i18n="statCatalogs">مصدر بيانات مرشح + سجل تكامل</span>
     </div>
     <div class="stat-card">
-      <strong>10 + 27</strong>
+      <strong>10 + 37</strong>
       <span data-i18n="statPlatforms">حزم منصات وأدوات MCP</span>
     </div>
   </section>
@@ -504,6 +504,8 @@
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('docx-format')" data-i18n="patDocxFormat">بناء وتنسيق DOCX</button>
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('translate')" data-i18n="patTranslate">ترجمة علمية وضبط (TR+DIA)</button>
           <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('diacritize')" data-i18n="patDiacritize">تشكيل عربي انتقائي (DIA)</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('geoscience')" data-i18n="patGeoscience">علوم الأرض والجيولوجيا (G-01..14)</button>
+          <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="applyPattern('domain-pack')" data-i18n="patDomainPack">الجغرافيا البشرية والتطبيقية (DP-01..10)</button>
         </div>
 
         <label for="wbDialogueMode" data-i18n="lblDialogueMode">نمط التفاعل والحوار البحثي (Dialogue Mode)</label>
@@ -541,6 +543,37 @@
           <option value="docx-prod" data-ar="إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)" data-en="Academic document formatting, indexing or numbering repair (DOCX)">إخراج أو إصلاح ترقيم وثيقة/رسالة أكاديمية (DOCX)</option>
           <option value="tr-dia" data-ar="ترجمة علمية دقيقة وفحص أرقام/ادعاءات مع ضبط عربي (TR+DIA)" data-en="Scientific translation & MQM/numeric audit with optional Arabic DIA">ترجمة علمية دقيقة وفحص أرقام/ادعاءات مع ضبط عربي (TR+DIA)</option>
           <option value="diacritize" data-ar="تشكيل وضبط عربي (D1 انتقائي، جزئي، كامل، مراجعة أو إزالة — Mode DIA)" data-en="Arabic diacritization & review (D0–D5, ADD..REMOVE — Mode DIA)">تشكيل وضبط عربي (D1 انتقائي، جزئي، كامل، مراجعة أو إزالة — Mode DIA)</option>
+          <option value="geoscience" data-ar="تحليل علوم الأرض والجيولوجيا والجيومورفولوجيا (G-01..G-14 + GEO-W01..18)" data-en="Earth science, stratigraphy & geomorphology workflow (G-01..G-14 + GEO-W01..18)">تحليل علوم الأرض والجيولوجيا والجيومورفولوجيا (G-01..G-14 + GEO-W01..18)</option>
+          <option value="domain-pack" data-ar="الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)" data-en="Human & applied geography domain packs (DP-01..DP-10 + HG-W01..16)">الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)</option>
+        </select>
+
+        <label for="wbDomainPack" data-i18n="lblDomainPack">حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — v4.0 GeoLex)</label>
+        <select id="wbDomainPack" onchange="buildPrompt()">
+          <option value="" data-ar="تلقائي / عام (GeoLex + جميع التخصصات)" data-en="Auto / General (GeoLex + All Domains)">تلقائي / عام (GeoLex + جميع التخصصات)</option>
+          <option value="DP-01">DP-01 — السكان والديموغرافيا والصحة / Population & Health Geography</option>
+          <option value="DP-02">DP-02 — العمران والمدن الذكية والإسكان / Urban & Regional Planning</option>
+          <option value="DP-03">DP-03 — النقل والملاحة واللوجستيات / Transport & Mobility</option>
+          <option value="DP-04">DP-04 — الاقتصاد الزراعي والأمن الغذائي / Agricultural & Food Security</option>
+          <option value="DP-05">DP-05 — الصناعة والطاقة والمعادن / Industrial, Energy & Minerals</option>
+          <option value="DP-06">DP-06 — السياحة والتراث والمناظر الثقافية / Tourism & Heritage</option>
+          <option value="DP-07">DP-07 — الجغرافيا السياسية والحدود / Political Geography & Geopolitics</option>
+          <option value="DP-08">DP-08 — الموارد المائية والأحواض الجافة / Water Resources & Arid Basins</option>
+          <option value="DP-09">DP-09 — المناخ والمخاطر والتغير البيئي / Climate & Hazards Geography</option>
+          <option value="DP-10">DP-10 — التاريخية والطوبونيميا والأطالس / Historical Geography & Toponymy</option>
+          <option value="G-01">G-01 — الطبقات والمقياس الجيولوجي / Stratigraphy & Chronostratigraphy</option>
+          <option value="G-02">G-02 — الجيولوجيا البنائية والتكتونية / Structural Geology & Tectonics</option>
+          <option value="G-03">G-03 — المعادن والصخور والبتروغرافيا / Mineralogy & Petrography</option>
+          <option value="G-04">G-04 — الجيومورفولوجيا والأشكال الأرضية / Geomorphology & Landforms</option>
+          <option value="G-05">G-05 — الهيدروجيولوجيا والمياه الجوفية / Hydrogeology & Aquifers</option>
+          <option value="G-06">G-06 — الهندسة الجيوتقنية والانهيارات / Engineering Geology & Landslides</option>
+          <option value="G-07">G-07 — الساحلية والبحرية والتآكل / Coastal & Marine Geology</option>
+          <option value="G-08">G-08 — المخاطر الطبيعية والزلازل والبراكين / Natural Hazards & Seismology</option>
+          <option value="G-09">G-09 — الاستشعار الجيولوجي والكهرومغناطيسي / Geological Remote Sensing</option>
+          <option value="G-10">G-10 — جيوكيمياء ونظائر وتأريخ إشعاعي / Geochemistry & Geochronology</option>
+          <option value="G-11">G-11 — جيولوجيا البترول والطاقة والترسيب / Petroleum, Energy & Sedimentology</option>
+          <option value="G-12">G-12 — الكارست والكهوف والمسامات / Karst & Speleology</option>
+          <option value="G-13">G-13 — المناخ القديم والجليديات / Paleoclimate & Cryosphere</option>
+          <option value="G-14">G-14 — الخرائط الجيولوجية الرقمية والتراث / Digital Geological Mapping & Geoheritage</option>
         </select>
 
         <label for="wbTopic" data-i18n="lblTopic">المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)</label>
@@ -701,6 +734,8 @@
                 <tr><td><code>B1 Synthetic</code></td><td>200,000</td><td><strong>200,000 / 200,000 PASS</strong></td><td>Parquet &lt;23MB RAM</td></tr>
                 <tr><td><code>B4 / B5 Target</code></td><td>2.24M / 10.24M+</td><td><code>NOT_RUN</code> (architecture ready)</td><td><strong>BLOCKED</strong> (40k human)</td></tr>
                 <tr><td><code>Word 16 COM</code></td><td>DOCX→PDF</td><td><strong>PASS</strong> (WINWORD.EXE)</td><td>LibreOffice/OCR <code>NOT_RUN</code></td></tr>
+                <tr><td><code>V4.0 GeoLex + Entities</code></td><td>GeoLex / Gaz / GeoEntities</td><td><strong>20,165 / 15,873 / 4,741 PASS</strong></td><td>FTS5 p95=26.44ms · <strong>Gold: BLOCKED_HUMAN</strong></td></tr>
+                <tr><td><code>V4.0 G-T &amp; H-T Suite</code></td><td>18 suites (G-T01..10, H-T01..08)</td><td><strong>18 / 18 PASS</strong></td><td>608 holdout (0 overlap) · ArcGIS AVAILABLE · QGIS <code>NOT_RUN</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -819,7 +854,7 @@
                 <td><code>/sirag</code> · <code>@sirag</code></td>
                 <td><a href=".cursor-plugin/marketplace.json">marketplace.json</a> · <a href="plugins/cursor/.cursor-plugin/plugin.json">plugin.json</a> · <a href="plugins/cursor/mcp.json">mcp.json</a></td>
                 <td><a href="plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td>
-                <td data-i18n="cursorHostStatus">تحميل الإضافة في Cursor على سطح المكتب وعرض 17 أداة في CLI</td>
+                <td data-i18n="cursorHostStatus">تحميل الإضافة في Cursor قديمًا (17 أداة v0.4)؛ خادم v4.0.0 يعرض 37 أداة</td>
               </tr>
               <tr>
                 <td>Gemini CLI (Google)</td>
@@ -911,6 +946,8 @@ python scripts/build_skill_bundle.py --native --out dist/native</pre>
                 <tr><td><code>B1 Synthetic</code></td><td>200,000</td><td><strong>200,000 / 200,000 PASS</strong></td><td>Parquet &lt;23MB RAM</td></tr>
                 <tr><td><code>B4 / B5 Target</code></td><td>2.24M / 10.24M+</td><td><code>NOT_RUN</code> (architecture ready)</td><td><strong>BLOCKED</strong> (40k human)</td></tr>
                 <tr><td><code>Word 16 COM</code></td><td>DOCX→PDF</td><td><strong>PASS</strong> (WINWORD.EXE)</td><td>LibreOffice/OCR <code>NOT_RUN</code></td></tr>
+                <tr><td><code>V4.0 GeoLex + Entities</code></td><td>GeoLex / Gaz / GeoEntities</td><td><strong>20,165 / 15,873 / 4,741 PASS</strong></td><td>FTS5 p95=26.44ms · <strong>Gold: BLOCKED_HUMAN</strong></td></tr>
+                <tr><td><code>V4.0 G-T &amp; H-T Suite</code></td><td>18 suites (G-T01..10, H-T01..08)</td><td><strong>18 / 18 PASS</strong></td><td>608 holdout (0 overlap) · ArcGIS AVAILABLE · QGIS <code>NOT_RUN</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -944,14 +981,14 @@ const I18N = {
     heroTitle: "سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي",
     heroSub: "منظومة تعليمات ومهارات بحثية جغرافية ثنائية اللغة تحاكي إجراءات المؤسسة البحثية من اكتشاف المصادر والبيانات حتى التحليل المكاني والكتابة الأكاديمية والتحكيم وإعادة الإنتاج.",
     badgeSkills: "61 مهارة متخصصة",
-    badgeMethods: "101 بطاقة منهجية + 51 وصفة",
-    badgePlatforms: "10 حزم منصات + 27 أداة MCP",
-    badgePartial: "حالة القبول: PARTIAL (Gold البشري: BLOCKED)",
+    badgeMethods: "101 بطاقة + 51 وصفة + 34 مسار v4",
+    badgePlatforms: "10 حزم منصات + 37 أداة MCP",
+    badgePartial: "حالة القبول: PARTIAL (Gold البشري: BLOCKED_HUMAN)",
     dlAntigravity: "حزمة Antigravity",
     viewSkill: "عرض SKILL.md المستقل",
     statSkills: "مهارة متخصصة ووضع تشغيل",
-    statMethods: "بطاقة منهجية + وصفة تشغيل",
-    statTests: "حالة B0+B1 منفذة آليًا (Gold: BLOCKED)",
+    statMethods: "بطاقة منهجية + وصفة + مسار v4",
+    statTests: "حالة B0+B1 منفذة آليًا (+18/18 G-T/H-T PASS)",
     statCatalogs: "مصدر بيانات مرشح + سجل تكامل",
     statPlatforms: "حزم منصات وأدوات MCP",
     tabWorkbench: "مولّد طلبات سِرَاج",
@@ -971,9 +1008,12 @@ const I18N = {
     patDocxFormat: "بناء وتنسيق DOCX",
     patTranslate: "ترجمة علمية وضبط (TR+DIA)",
     patDiacritize: "تشكيل عربي انتقائي (DIA)",
+    patGeoscience: "علوم الأرض والجيولوجيا (G-01..14)",
+    patDomainPack: "الجغرافيا البشرية والتطبيقية (DP-01..10)",
     lblDialogueMode: "نمط التفاعل والحوار البحثي (Dialogue Mode)",
     lblHost: "المنصة وطريقة الاستدعاء في الشات",
     lblIntent: "نوع المهمة البحثية",
+    lblDomainPack: "حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — v4.0 GeoLex)",
     lblTopic: "المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)",
     lblRegionTime: "النطاق الجغرافي والفترة الزمنية (اختياري)",
     lblGenre: "الشكل الأكاديمي المطلوب (Academic Genre)",
@@ -1011,7 +1051,7 @@ const I18N = {
     nativePluginGuide: "<a href='plugins/INSTALL_AR.md#native-plugins'>دليل الإضافات المستقلة وخادم MCP المحلي</a>",
     codexHostStatus: "تثبيت CLI واختبار MCP محلي",
     antigravityHostStatus: "نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22",
-    cursorHostStatus: "تحميل الإضافة في Cursor على سطح المكتب وعرض 17 أداة في CLI",
+    cursorHostStatus: "تحميل الإضافة في Cursor قديمًا (17 أداة v0.4)؛ خادم v4.0.0 يعرض 37 أداة",
     geminiHostStatus: "تثبيت الإضافة واتصال MCP في Windows v0.72.0",
     copilotHostStatus: "اختبار استدعاء أداة محلية في Copilot CLI v1.0.119",
     claudeCodeHostStatus: "تثبيت الإضافة واتصال MCP في Claude Code v2.1.335",
@@ -1026,14 +1066,14 @@ const I18N = {
     heroTitle: "SIRAG — Scientific Intelligence for Research and Analysis in Geography",
     heroSub: "Bilingual geographic scientific research skill and modular framework governing source & data discovery, verification, spatial analysis, cartography, academic writing, and reproducibility.",
     badgeSkills: "61 Specialist Skills",
-    badgeMethods: "101 Methods & 51 Recipes",
-    badgePlatforms: "10 Platform Packages + 27 MCP Tools",
-    badgePartial: "Status: PARTIAL (Human Gold Gate: BLOCKED)",
+    badgeMethods: "101 Methods · 51 Recipes · 34 V4 Workflows",
+    badgePlatforms: "10 Platform Packages + 37 MCP Tools",
+    badgePartial: "Status: PARTIAL (Human Gold Gate: BLOCKED_HUMAN)",
     dlAntigravity: "Antigravity Bundle",
     viewSkill: "View Standalone SKILL.md",
     statSkills: "Specialist Skills & Modes",
-    statMethods: "Method Cards & Executable Recipes",
-    statTests: "B0+B1 Executed Cases (Gold: BLOCKED)",
+    statMethods: "Methods, Recipes & V4 Workflows",
+    statTests: "B0+B1 Cases (+18/18 G-T/H-T PASS)",
     statCatalogs: "Candidate Data Sources + Integration Records",
     statPlatforms: "Host Bundles & MCP Tools",
     tabWorkbench: "Prompt builder",
@@ -1053,9 +1093,12 @@ const I18N = {
     patDocxFormat: "DOCX Layout & Fonts",
     patTranslate: "Translation + DIA Audit",
     patDiacritize: "Arabic Diacritization (DIA)",
+    patGeoscience: "Geoscience & Geology (G-01..14)",
+    patDomainPack: "Human Geography Packs (DP-01..10)",
     lblDialogueMode: "Interaction & Dialogue Mode",
     lblHost: "AI Host & Chat Invocation Syntax",
     lblIntent: "Research Task Type",
+    lblDomainPack: "Geography Domain Pack / Geoscience Track (Optional — v4.0 GeoLex)",
     lblTopic: "Research Topic / Discipline (leave blank for [fill-in] slot)",
     lblRegionTime: "Study Area & Time Period (Optional)",
     lblGenre: "Target Academic Genre",
@@ -1093,7 +1136,7 @@ const I18N = {
     nativePluginGuide: "<a href='plugins/INSTALL_EN.md#native-plugins-with-local-mcp'>Native plugins and local MCP setup</a>",
     codexHostStatus: "CLI install and local MCP lookup verified",
     antigravityHostStatus: "Strict validation and plugin installation verified on Windows v1.5.22",
-    cursorHostStatus: "Cursor desktop loaded the plugin and CLI listed 17 tools",
+    cursorHostStatus: "Historical Cursor v0.4 CLI listed 17 tools; v4.0.0 exposes 37 MCP tools (isolated stdio verified)",
     geminiHostStatus: "Extension installed and MCP connected on Windows v0.72.0",
     copilotHostStatus: "Local tool call tested in Copilot CLI v1.0.119",
     claudeCodeHostStatus: "Plugin installed and MCP connected in Claude Code v2.1.335",
@@ -1235,6 +1278,22 @@ const ROUTE_PRESETS = {
     enTask: "Arabic diacritization (D0–D5) across ADD, COMPLETE, REVIEW, CORRECT, REMOVE, COMPARE, EXPLAIN, PRONUNCIATION_GUIDE, and CUSTOM_SCOPE",
     arExtra: "حافظ 100% على الحروف الأصلية والهمزات والآيات ﴿...﴾ والمحميات (EPSG/DOI/URL/$math$)؛ وامتنع عن تخمين الأعلام غير الموثقة (NAME_UNVERIFIED).",
     enExtra: "Operate strictly on U+064B..U+0652 outside protected spans; keep base letters unchanged and abstain with NAME_UNVERIFIED on unverified geographical or personal names."
+  },
+  "geoscience": {
+    modes: ["geographic-analysis", "terrain-analysis", "hydrological-analysis", "geospatial-data-inspection", "source-verification"],
+    cli: "MCP: sirag_geolex_lookup | sirag_resolve_entity | sirag_compute_equation | sirag_domain_qa\nCLI: python -m scripts.geolex.lookup \"Miocene\" --track G-01\nCLI: python -m scripts.geolex.entity_resolver \"Abu Madi\"",
+    arTask: "تنفيذ مسار علوم الأرض والجيولوجيا والجيومورفولوجيا (G-01..G-14 + GEO-W01..18) وفحص بوابات الجودة (G-A01..30)",
+    enTask: "Execute Earth-science & stratigraphy workflow (G-01..G-14 + GEO-W01..18) with GeoLex resolution and G-A01..30 QA gates",
+    arExtra: "افصل أسماء التكوينات الصخرية والطبقات (lithostratigraphy) عن الوحدات الزمنية والطبونيميا، وحجُب إحداثيات المواقع التراثية المحمية، واطلب التحقق من الأعماق والأساسات قبل التحليل الجيوتقني أو الهيدروجيولوجي.",
+    enExtra: "Resolve lithostratigraphic formations separately from toponyms via geoscience_entities.jsonl, mask protected geoheritage coordinates, enforce DEM hydro-conditioning/datum parity, and apply G-A01..30 QA gates."
+  },
+  "domain-pack": {
+    modes: ["geographic-analysis", "spatial-statistics", "data-source-discovery", "scientific-writing", "source-verification"],
+    cli: "MCP: sirag_geolex_lookup | sirag_compute_equation | sirag_domain_qa | sirag_discover_geodata\nCLI: python -m scripts.geolex.domain_qa --domain DP-01 --sample input.json\nCLI: node scripts/sirag.mjs computeEquation smr '{\"observed\":25,\"expected\":15}'",
+    arTask: "تطبيق حزم الجغرافيا البشرية والتطبيقية الـ10 (DP-01..DP-10 + HG-W01..16) وفحص الفخاخ المنهجية وبوابات (H-A01..24)",
+    enTask: "Apply Human & Applied Geography domain packs (DP-01..DP-10 + HG-W01..16) with methodological-trap and H-A01..24 QA gates",
+    arExtra: "اضبط المقام الديموغرافي والاقتصادي وحذّر من المغالطة البيئية (ecological fallacy) ومغالطة MAUP ومفارقة التقييم الجغرافي أو الخلط بين التباين المكاني والعلّية.",
+    enExtra: "Validate denominators, guard against ecological fallacy, MAUP, and spatial autocorrelation confounding, distinguish survey/census administrative boundaries, and run H-A01..24 QA gates."
   }
 };
 
@@ -1268,7 +1327,13 @@ const FALLBACK_SOURCES = [
   {id:"cdse",title:"Copernicus Data Space STAC",url:"https://documentation.dataspace.copernicus.eu/APIs/STAC.html",kind:"catalog",theme:"remote-sensing",access_tier:"FREEMIUM_CONDITIONAL",note:"Sentinel imagery metadata & authenticated assets",access:"UNVERIFIED",rights:"UNVERIFIED"},
   {id:"earth-search",title:"Element 84 Earth Search",url:"https://element84.com/earth-search/",kind:"catalog",theme:"remote-sensing",access_tier:"FREE_OPEN",note:"AWS Open Data STAC for Sentinel & Landsat",access:"UNVERIFIED",rights:"UNVERIFIED"},
   {id:"capmas",title:"CAPMAS Egypt",url:"https://www.capmas.gov.eg/",kind:"portal",theme:"egypt",access_tier:"FREEMIUM_CONDITIONAL",note:"Official Egyptian statistics & census agency",access:"UNVERIFIED",rights:"UNVERIFIED"},
-  {id:"natural-earth",title:"Natural Earth Public Domain Map Data",url:"https://www.naturalearthdata.com/",kind:"producer",theme:"boundaries",access_tier:"FREE_OPEN",note:"Public Domain 1:10m/1:50m/1:110m airports & administrative boundaries",access:"UNVERIFIED",rights:"UNVERIFIED"}
+  {id:"natural-earth",title:"Natural Earth Public Domain Map Data",url:"https://www.naturalearthdata.com/",kind:"producer",theme:"boundaries",access_tier:"FREE_OPEN",note:"Public Domain 1:10m/1:50m/1:110m airports & administrative boundaries",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"macrostrat-v2",title:"Macrostrat Geologic Units & Timescales API",url:"https://macrostrat.org/api/v2/",kind:"producer",theme:"stratigraphy-and-formations",access_tier:"FREE_OPEN",note:"Open stratigraphic columns, lithostratigraphic units & ICS timescale intervals (CC BY 4.0)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"pleiades-hgis",title:"Pleiades Gazetteer of the Ancient World",url:"https://pleiades.stoa.org/",kind:"producer",theme:"historical-toponymy",access_tier:"FREE_OPEN",note:"Historical HGIS ancient places with temporal bounds valid_from/valid_to (CC BY 3.0)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"faostat",title:"FAOSTAT Food & Agriculture Statistical Database",url:"https://www.fao.org/faostat/",kind:"producer",theme:"agriculture-and-food",access_tier:"FREE_OPEN",note:"Global crop production, land use, irrigation & food security series",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"gbif",title:"GBIF — Global Biodiversity Information Facility",url:"https://www.gbif.org/",kind:"portal",theme:"biogeography-and-ecology",access_tier:"FREE_OPEN",note:"Species occurrence & Darwin Core archives (CC0/CC BY per dataset)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"worldbank-opendata",title:"World Bank Open Data & WDI API",url:"https://data.worldbank.org/",kind:"producer",theme:"population-and-health",access_tier:"FREE_OPEN",note:"World Development Indicators across demographics, health, urbanization & energy (CC BY 4.0)",access:"UNVERIFIED",rights:"UNVERIFIED"},
+  {id:"nsidc-cryosphere",title:"NSIDC Snow & Ice Cryosphere Data Center",url:"https://nsidc.org/data",kind:"producer",theme:"cryosphere-glaciology",access_tier:"FREE_OPEN",note:"Cryosphere, sea-ice extent, snow cover & glacier products",access:"UNVERIFIED",rights:"UNVERIFIED"}
 ];
 
 const FALLBACK_METHODS = [
@@ -1347,6 +1412,7 @@ function applyPattern(presetKey) {
     wb.wbOutline.value = "";
     wb.wbSectionScope.value = "";
     wb.wbSourceFolder.value = "";
+    document.getElementById("wbDomainPack").value = "";
   };
   wb.wbWork.value = "create";
   wb.wbPolicy.value = "SUGGEST_MISSING";
@@ -1412,6 +1478,20 @@ function applyPattern(presetKey) {
     document.getElementById("wbGenre").value = "scientific-report";
     document.getElementById("wbLang").value = "ar";
     document.getElementById("wbOutputMode").value = "corrected-copy";
+  } else if (presetKey === "geoscience") {
+    clearAll();
+    document.getElementById("wbDialogueMode").value = "Expert";
+    document.getElementById("wbIntent").value = "geoscience";
+    document.getElementById("wbDomainPack").value = "G-01";
+    document.getElementById("wbGenre").value = "scientific-report";
+    document.getElementById("wbOutputMode").value = "auto-research";
+  } else if (presetKey === "domain-pack") {
+    clearAll();
+    document.getElementById("wbDialogueMode").value = "Guided";
+    document.getElementById("wbIntent").value = "domain-pack";
+    document.getElementById("wbDomainPack").value = "DP-01";
+    document.getElementById("wbGenre").value = "research-paper";
+    document.getElementById("wbOutputMode").value = "auto-research";
   }
   buildPrompt();
 }
@@ -1430,6 +1510,7 @@ function composePromptText(forceBlank = false) {
   const dMode = document.getElementById("wbDialogueMode").value;
   const host = document.getElementById("wbHost").value;
   const key = document.getElementById("wbIntent").value;
+  const domainPack = document.getElementById("wbDomainPack").value;
   const genre = document.getElementById("wbGenre").value;
   const fontProfile = document.getElementById("wbFontProfile").value;
   const outMode = document.getElementById("wbOutputMode").value;
@@ -1491,6 +1572,7 @@ function composePromptText(forceBlank = false) {
       `- المهمة المطلوبة: ${preset.arTask}`,
       `- وضع العمل: ${work} | نوع المنتج: ${genre}.`,
       `- الموضوع / التخصص البحثي: ${topicSlot}`,
+      ...(domainPack ? [`- حزمة التخصص / مسار علوم الأرض (v4.0 GeoLex): ${domainPack}`] : []),
       `- النطاق الجغرافي والفترة الزمنية: ${geoSlot}`,
       `- الحد الأقصى للصفحات: ${pagesSlot}`,
       `- الملفات أو المصادر المرفقة: ${pathSlot}`,
@@ -1528,6 +1610,7 @@ function composePromptText(forceBlank = false) {
     `- Task Objective: ${preset.enTask}`,
     `- Work mode: ${work} | Product: ${genre}.`,
     `- Topic / Discipline: ${topicSlot}`,
+    ...(domainPack ? [`- Domain Pack / Geoscience Track (v4.0 GeoLex): ${domainPack}`] : []),
     `- Study Area & Time Period: ${geoSlot}`,
     `- Maximum Page Cap: ${pagesSlot}`,
     `- Provided Files / Sources: ${pathSlot}`,

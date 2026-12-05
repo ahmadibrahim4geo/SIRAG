@@ -23,6 +23,8 @@ Fixtures: Arabic, English, mixed, two-page TOC, duplicate headings, cover/prelim
 Track each phase separately. A plan, field presence, a command or a smoke test is never proof of completed pagination verification.
 
 ## Implementation status at initial rollout
+
+The subsequent local checkpoint used Word 16.0 on Arabic A4 and Letter fixtures. Its update of the native table-of-figures objects resolved stale caption numbers in two lists. The separate PDF readback checked all 14 index rows and both tested page-reference fields. See the later [execution evidence and limits](../reports/V41_PARTS_1_2_EXECUTION.ar.md).
 - Implemented: opt-in native OOXML multilevel headings, cover/preliminary/main section restart, chapter or continuous caption sequences, photo/chart/plate lists, stable heading/caption bookmarks and REF/PAGEREF blocks in create_academic_docx.py. Structural tests added. GitHub Actions for commit 73a4f38 completed successfully.
 - Implemented: guarded Word adapter, bounded field/layout snapshots, PDF export; native Windows Word execution remains NOT_RUN. Existing protected/citation-manager fields and external relationships are refused by this adapter rather than rewritten.
 - Implemented: ledger validator and reviewed-locator PDF extraction of actual printed labels and internal target links. Automatic discovery of all rows and independent native Word/PDF agreement remain open. Synthetic PDF tests added; check Actions on the latest revision for results.

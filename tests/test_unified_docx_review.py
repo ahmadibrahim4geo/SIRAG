@@ -277,6 +277,20 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 udr.run_unified_review(src, mode="mark-red", target=src)
 
+    def test_external_offsets_and_categories_are_bound_to_the_review_scope(self):
+        text="🧪 ولاكن"
+        finding={"location":{"paragraph_index":0,"start":3,"end":8,"offset_unit":"utf16"},
+                 "category":"style","original":"ولاكن","suggestion":"ولكن","rule_id":"TEST_CONTEXT"}
+        style,_=udr.analyze_paragraph_text(text,categories=["style"],extra_findings=[finding])
+        issue=next(row for row in style if row["rule_id"]=="TEST_CONTEXT")
+        self.assertEqual((issue["location"]["start"],issue["location"]["end"],issue["location"]["offset_unit"]),
+                         (2,7,"codepoint"))
+        spelling,_=udr.analyze_paragraph_text(text,categories=["spelling"],extra_findings=[finding])
+        self.assertTrue(all(row["category"]=="spelling" for row in spelling))
+        invalid={**finding,"location":{**finding["location"],"start":1}}
+        with self.assertRaisesRegex(ValueError,"splits a character"):
+            udr.analyze_paragraph_text(text,categories=["style"],extra_findings=[invalid])
+
     def test_external_ai_findings_and_e24_prompt_injection_data_boundary(self):
         from docx import Document
 

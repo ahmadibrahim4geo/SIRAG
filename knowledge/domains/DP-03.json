@@ -1,0 +1,115 @@
+{
+  "pack_id": "DP-03",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا الاقتصادية والتجارية والصناعية والطاقة",
+  "title_en": "Economic, Trade, Industrial & Energy Geography",
+  "primary_domain": "economic_industrial_energy",
+  "subdomains": [
+    "industrial-localization",
+    "retail-gravity",
+    "renewable-energy-siting",
+    "supply-chains"
+  ],
+  "core_indicators": [
+    "Location Quotient (LQ)",
+    "Herfindahl-Hirschman Index (HHI)",
+    "Huff retail gravity probability",
+    "Shift-Share regional decomposition",
+    "Solar GHI / Wind CF suitability with grid & exclusion constraints"
+  ],
+  "equation_ids": [
+    "location-quotient",
+    "herfindahl-hirschman-index",
+    "huff-retail-probability",
+    "gdp-per-capita"
+  ],
+  "method_ids": [
+    "weighted_overlay",
+    "topsis",
+    "ahp",
+    "network_cost"
+  ],
+  "workflow_ids": [
+    "HG-W03",
+    "HG-W04"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A07: Refuse GDP/output comparisons across unharmonized currencies or missing base years.",
+      "H-A08: Stop LQ calculation on input contradiction when regional sector exceeds national sector.",
+      "H-A09: Separate theoretical solar/wind resource (GHI/CF) from grid connection capacity and exclusion masks."
+    ],
+    "privacy_and_licensing": [
+      "Preserve OSM ODbL-1.0 share-alike attribution separately from MIT; attribute World Bank & Global Solar/Wind Atlas CC-BY-4.0."
+    ]
+  },
+  "gate_ids": [
+    "H-A07",
+    "H-A08",
+    "H-A09"
+  ],
+  "recommended_skills": [
+    "multicriteria-analysis",
+    "network-analysis",
+    "statistical-analysis",
+    "geographic-analysis"
+  ],
+  "terminology_seeds": [
+    "location quotient",
+    "HHI",
+    "shift-share",
+    "Huff gravity model",
+    "industrial siting"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "worldbank-opendata",
+      "license": "CC-BY-4.0",
+      "disposition": "IMPORT",
+      "url": "https://data.worldbank.org/"
+    },
+    {
+      "source_id": "ilostat",
+      "license": "ILO-Open-Data",
+      "disposition": "REFERENCE",
+      "url": "https://ilostat.ilo.org/"
+    },
+    {
+      "source_id": "global-solar-wind-atlas",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://globalsolaratlas.info/"
+    },
+    {
+      "source_id": "osm",
+      "license": "ODbL-1.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.openstreetmap.org/"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا الاقتصادية",
+    "الصناعية",
+    "التجارية",
+    "الطاقة المتجددة",
+    "الطاقة الشمسية",
+    "الرياح",
+    "معامل التوطن",
+    "نموذج هف",
+    "جاذبية تجارية",
+    "سلاسل الإمداد",
+    "الناتج المحلي"
+  ],
+  "routing_keywords_en": [
+    "economic geography",
+    "industrial geography",
+    "location quotient",
+    "hhi",
+    "huff gravity",
+    "shift-share",
+    "solar siting",
+    "wind energy",
+    "supply chain",
+    "gdp per capita"
+  ]
+}

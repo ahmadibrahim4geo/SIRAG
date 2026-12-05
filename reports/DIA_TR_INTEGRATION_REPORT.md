@@ -1,0 +1,8 @@
+# تقرير التكامل اللغوي والتوجيه والأدبيات والوثائق (`P6/G5/H5`)
+
+- **الموحدات المترابطة فعليًا:**
+  1. **التشكيل العربي (`DIA`):** التوحيد عبر [`baseline_crosswalk.json`](../knowledge/geolex/baseline_crosswalk.json) و[`ambiguity_cases.json`](../knowledge/arabic/diacritization/ambiguity/ambiguity_cases.json) (`430` عائلة التباس) و[`gazetteer.json`](../knowledge/arabic/diacritization/geographical_names/gazetteer.json) (`15,873` علمًا مع قصر التشكيل التلقائي على الأعلام الموثقة المشكولة وحماية «قرقشندة» بـ`NAME_UNVERIFIED` -> `51/51 B0 PASS`).
+  2. **الترجمة العلمية (`TR`):** توسيع [`shared_glossary.json`](../knowledge/translation/shared_glossary.json) إلى `2,185` مدخلًا (`CC0 Wikidata` + `CC-BY-4.0 World Bank` + بذور SIRAG) عبر 7 لغات (`ar, en, fr, es, de, ru, zh`) مع حفظ الأصول المقفلة (`LOCKED`) وفحوص الحظر والأمن (`14/14` + `XXE` و`zip-slip`).
+  3. **فحص البحث والكتابة الأكاديمية (`academic_rigor.mjs`):** إضافة `detectMethodologicalTraps` لاكتشاف الحتمية البيئية (`H-A22`) والمغالطة البيئية (`H-A03`) وتعميم المعالم الخطية كصدوع (`G-A01`) وخلط `LST` بحرارة الهواء (`H-A18`) وانحياز `GBIF presence-only` (`H-A14`).
+  4. **التوجيه الكسول والـMCP:** الإبقاء على `61` مهارة (`30` وضعًا) وتوجيه استعلامات الفصحى والعامية المصرية والإنجليزية كسولًا إلى `DP-01..10` و`G-01..14` (`99.17%` دقة دور، `97.5%` دقة وضع، `100%` GRI على `120` استعلامًا)، وتوفير **`37` أداة MCP** في [`scripts/sirag_mcp.mjs`](../scripts/sirag_mcp.mjs) تتضمن `sirag_geolex_lookup`، `sirag_resolve_entity`، `sirag_compute_equation`، و`sirag_domain_qa`.
+  5. **معالجة الوثائق الرسمية (`DOCX + Microsoft Word 16 COM`):** اجتياز `15/15` اختبار تكامل وأمن وإخراج Word COM حي ومستقل (`test_tr_dia_documents.py` و`test_tr_dia_security.py`).

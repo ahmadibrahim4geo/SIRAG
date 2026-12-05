@@ -1,3 +1,23 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+let cachedDomainReg = null;
+let cachedGeoTracks = null;
+function getDomainRegistry() {
+  if (!cachedDomainReg) {
+    cachedDomainReg = JSON.parse(readFileSync(path.join(ROUTER_ROOT, "knowledge/domains/domain-registry.json"), "utf8"));
+  }
+  return cachedDomainReg;
+}
+function getGeoTracks() {
+  if (!cachedGeoTracks) {
+    cachedGeoTracks = JSON.parse(readFileSync(path.join(ROUTER_ROOT, "knowledge/geoscience/tracks.json"), "utf8"));
+  }
+  return cachedGeoTracks;
+}
+
 const routing={
   "research-creation": [
     "scientific-document-architecture",
@@ -127,14 +147,59 @@ const routing={
 export function resolveRoute(mode,locale){if(!Object.hasOwn(routing,mode))throw Error("Unknown mode; do not silently expand scope");const chosen=routing[mode];if(mode==="proofreading"){if(!locale)return chosen;let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};return lang==="ar"?["arabic-proofreading"]:lang==="en"?["english-proofreading"]:["academic-translation"];}if(["research-creation","document-formatting","publication-preparation"].includes(mode)&&locale){let lang;try{lang=Intl.getCanonicalLocales(locale)[0].split("-")[0]}catch{throw Error("Invalid locale")};if(lang==="ar")return [...chosen,"arabic-academic-formatting"];}return [...chosen]}
 
 const GRI_LOGICAL_ROLE_RULES=[
- ["geo-data-specialist",/(?:جرد|فحص|مجلد|بيانات|شيب فايل|راستر|shapefile|\.prj|stac|مصادر|inventory|folder|discover|dataset|gpkg|gdb)/iu],
- ["geo-database-specialist",/(?:gdb|mdb|geopackage|sql|join|تعداد|ربط|schema|personal gdb)/iu],
- ["gis-analyst",/(?:كثافة|ملاءمة|نطاق|slope|watershed|hydro|انحدار|buffer|clip|سيول|arcmap|qgis|arcgis pro|spatial analysis)/iu],
- ["remote-sensing-specialist",/(?:فضائي|ndvi|lst|landsat|sentinel|استشعار|سحب|qa mask|spectral)/iu],
- ["spatial-statistics-specialist",/(?:moran|gwr|kriging|idw|gi\*|hotspot|إحصاء مكاني|الارتباط الذاتي|maup|ecological fallacy|grim|p-value)/iu],
- ["scientific-cartographer",/(?:خريطة|خرائط|أطلس|كوروبليث|map|atlas|choropleth|palette|legend|المفتاح|المقياس)/iu],
- ["geo-quality-auditor",/(?:افحص|تأكد|audit|maup|crs|إسقاط|cross-validation|qa|reproducib|manifest|execution_guide)/iu]
+ ["geo-data-specialist",/(?:جرد|فحص|مجلد|بيانات|شيب فايل|راستر|shapefile|\.prj|stac|مصادر|inventory|folder|discover|dataset|gpkg|gdb|ourairports|gbif|macrostrat|geonames|pleiades|capmas)/iu],
+ ["geo-database-specialist",/(?:gdb|mdb|geopackage|sql|join|تعداد|ربط|schema|personal gdb|postgis|geosciml|gems|borehole)/iu],
+ ["gis-analyst",/(?:كثافة|ملاءمة|نطاق|slope|watershed|hydro|انحدار|buffer|clip|سيول|arcmap|qgis|arcgis pro|spatial analysis|2sfca|isochrone|خط الساحل|صدوع|فوالق|طباقية|تضاريس|خطر انزلاق)/iu],
+ ["remote-sensing-specialist",/(?:فضائي|ndvi|ndsi|vci|vhi|lst|suhi|landsat|sentinel|استشعار|سحب|qa mask|spectral|sar|insar|تغير خط الساحل|حرارة السطح)/iu],
+ ["spatial-statistics-specialist",/(?:moran|gwr|kriging|idw|gi\*|hotspot|إحصاء مكاني|الارتباط الذاتي|maup|ecological fallacy|grim|p-value|smr|empirical bayes|lq|hhi|huff|dissimilarity|shannon)/iu],
+ ["scientific-cartographer",/(?:خريطة|خرائط|أطلس|كوروبليث|map|atlas|choropleth|palette|legend|المفتاح|المقياس|قطاع جيولوجي|عمود طباقي|cross section)/iu],
+ ["geo-quality-auditor",/(?:افحص|تأكد|audit|maup|crs|إسقاط|cross-validation|qa|reproducib|manifest|execution_guide|lat vs msl|airac|environmental determinism|gadm|wdpa)/iu]
 ];
+
+const COLLOQUIAL_DOMAIN_HINTS=[
+ ["DP-01",/(?:مستشفيات|عيادات|أمراض|مرضى|الوبائ|تطعيم|وفيات|رعاية صحية)/iu],
+ ["DP-02",/(?:انتخاب|دوائر انتخابية|حدود سياسية|متنازع|مياه إقليمية|منطقة اقتصادية خالصة|ترسيم)/iu],
+ ["DP-03",/(?:مصانع|توطن صناع|تجارة|طاقة شمسية|طاقة رياح|مولات|سلاسل إمداد|ناتج محلي)/iu],
+ ["DP-04",/(?:محاصيل|قمح|زراعة|أرض زراعية|زحف عمران|ري المحاصيل|أمن غذائ)/iu],
+ ["DP-05",/(?:شاطئ|شواطئ|ساحل|تآكل الساحل|أعماق بحر|مد وجزر|محيطات|موانئ بحرية)/iu],
+ ["DP-06",/(?:محميات|طيور|كائنات حية|تنوع حيوي|غابات|مواطن طبيعية|انقراض)/iu],
+ ["DP-07",/(?:سياحة|آثار|معبد|أهرامات|مواقع أثرية|طاقة استيعابية|تراث)/iu],
+ ["DP-08",/(?:خريطة تاريخية|خرائط قديمة|تعداد قديم|تاريخية|توبونيميا|أسماء الأماكن قديما)/iu],
+ ["DP-09",/(?:عزل سكني|عدالة مكانية|أحياء فقيرة|جزيرة حرارية|حرارة سطح|خدمات حضرية|عمران)/iu],
+ ["DP-10",/(?:مواصلات|زحمة|طرق|طيران|مطارات|مجال جوي|قطار|صحراء|تصحر|جفاف|ثلوج|جليد|حتمية بيئية)/iu]
+];
+
+function matchLazyPacksAndTracks(normedText){
+ const packs=[];
+ for(const p of (getDomainRegistry().packs||[])){
+  const kws=[...(p.routing_keywords_ar||[]),...(p.routing_keywords_en||[])];
+  if(kws.some(k=>k&&normedText.includes(normPrompt(k))))packs.push(p.pack_id);
+ }
+ for(const [pid,re] of COLLOQUIAL_DOMAIN_HINTS){
+  if(!packs.includes(pid)&&re.test(normedText))packs.push(pid);
+ }
+ const tracks=[];
+ const trackMatchers=[
+  ["G-01",/(?:معدن|معادن|بلورات|كوارتز|كالسيت|موهس|mineral|crystal)/iu],
+  ["G-02",/(?:صخور|صخر|ناري|رسوبي|متحول|بتروغرافيا|جرانيت|بازلت|petrol|igneous|limestone|sandstone)/iu],
+  ["G-03",/(?:صدع|فالق|صدوع|فوالق|طية|طيات|تكتونية|مضرب|ميل|fault|fold|tectonic|strike|dip)/iu],
+  ["G-04",/(?:طباقية|تكوين جيولوجي|تكوين|عمود طباقي|تأريخ إشعاعي|stratigraph|gssp|chronostrat)/iu],
+  ["G-05",/(?:رسوبيات|سحنة|أحواض رسوبية|حبيبات|sediment|facies|basin)/iu],
+  ["G-06",/(?:حفريات|أحافير|حفرية مرشدة|fossil|paleontol)/iu],
+  ["G-07",/(?:خام|تمعدن|احتياطي معدني|بترول|خزان بترول|ore|prospectiv|petroleum)/iu],
+  ["G-08",/(?:جيولوجيا هندسية|جيوتقنية|ثقب حفر|بئر|مؤشر جودة الصخور|rqd|borehole|geotech)/iu],
+  ["G-09",/(?:هيدروجيولوجيا|خزان جوفي|مياه جوفية|نفاذية|بئر ارتوازي|aquifer|hydrogeol)/iu],
+  ["G-10",/(?:جيوفيزياء|زلزال|جاذبية|مغناطيسية|كهربية|رادار اختراق|seismic|resistivity|gpr|gravity)/iu],
+  ["G-11",/(?:جيوكيمياء|نظائر|عناصر نزرة|حد الكشف|geochem|xrd|xrf|icp-ms|lod)/iu],
+  ["G-12",/(?:انزلاق أرضي|هبوط أرضي|براكين|زلازل|كارست|landslide|sinkhole|volcan)/iu],
+  ["G-13",/(?:رباعي|مصطبة بحرية|مروحة فيضية|quaternary|alluvial fan|terrace)/iu],
+  ["G-14",/(?:geosciml|gems|(?:ال)?معالم\s*(?:ال)?خطية|lineament|طيف|3d geological)/iu]
+ ];
+ for(const [tid,re] of trackMatchers){
+  if(re.test(normedText))tracks.push(tid);
+ }
+ return {packs,tracks};
+}
 
 function normPrompt(text){
  return String(text||"")
@@ -169,19 +234,55 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  let extraSkills=[];
 
  const wantsTranslation=has(/(?:^|[\s،.])(?:ترجم|تَرْجِم|ترجمة|translate|translation|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه]|tmx|xliff)/iu);
+ const auditTranslation=has(/(?:راجع|دقق|قيم|افحص)\s+(?:ال)?ترجم[ةه]|(?:audit|review|proofread)\s+(?:the\s+)?translation/iu);
+ const spellingOnly=has(/(?:الاملاء\s+فقط|املائيا\s+فقط|spelling\s+only)/iu);
+ const readOnly=has(/^(?:اقرا|افهم|اطلع على)(?:\s|$).*(?:فقط|بس|دون تعديل|من غير تعديل)/iu);
+ const indexRepair=has(/(?:اصلح|صحح|اعد|حدث|اضبط|fix|update|repair)\s+(?:ترقيم\s+|تحديث\s+|the\s+)?(?:(?:ال)?فهارس|الفهرس|فهرس|ترقيم\s+الصفحات|قوائم\s+الجداول|table of contents|page numbering)/iu);
+ const selectedEdits=has(/(?:طبق|نفذ)\s+(?:فقط\s+)?(?:التعديلات|التصحيحات|الاقتراحات)\s+(?:المختارة|المقبولة|المعتمدة)|apply\s+(?:only\s+)?(?:the\s+)?(?:selected|accepted)\s+edits/iu);
  const explicitMapShape=has(/شكل\s+(?:ال)?خريط[ةه]|شكل\s+خرائط|map\s+layout|map\s+form/iu)&&!has(/(?:تشكيل|حركات|diacrit|tashkeel|vocaliz|أواخر الكلمات)/iu);
  const wantsDiacritization=!explicitMapShape&&(
   /(?:شَكِّل|شكّل|تَشْكِيل)/u.test(raw)||
+  has(/^شكل\s+(?:النص|الكلمات|الفقر[ةه]|العبار[ةه]|الجمل[ةه])/iu)||
+  (wantsTranslation&&has(/(?:^|\s)ترجم\s+و\s*اضبط(?:\s|$|[.!؟،])/iu))||
   has(/(?:تشكيل|ب?الحركات|اواخر الكلمات|منع اللبس|صحح التشكيل|ازل التشكيل|ازال[ةه]\s+التشكيل|اضبط\s+(?:النص|الفقر[ةه]|الجمل[ةه]|الكلمات|اواخر|التسميات|المصطلحات)|ضبط\s+(?:العربي[ةه]|النص|الكلمات|الأعلام|المصطلحات)|اضبطها|diacritiz|vocaliz|tashkeel|case\s+endings)/iu)
  );
+ const fullDIA=wantsDiacritization&&has(/(?:بالكامل|كامل[اةه]?|كله|كلها|full\s+(?:diacritiz\w*|vocaliz\w*))(?=\s|$|[.،!؟])/iu);
+ const endingsOnly=wantsDiacritization&&has(/(?:اواخر الكلمات\s+(?:فقط|بس)|case endings only)/iu);
+ const diaMode=endingsOnly?"D5":fullDIA?"D4":"D1";
+ const diaOperation=!wantsDiacritization?null:
+  has(/(?:ازل|احذف|امسح|انزع|remove|strip)\s+(?:ال)?(?:تشكيل|حركات|diacriti)/iu)?"REMOVE":
+  has(/(?:اقرا|للنطق|للقراءة\s+بصوت|pronunciation guide)/iu)?"PRONUNCIATION_GUIDE":
+  has(/(?:راجع|دقق|افحص|review|audit)\s+(?:ال)?(?:تشكيل|diacriti)/iu)?"REVIEW":
+  has(/(?:صحح|correct)\s+(?:ال)?(?:تشكيل|diacriti)/iu)?"CORRECT":
+  has(/(?:اكمل|استكمل|complete)\s+(?:ال)?(?:تشكيل|diacriti)/iu)?"COMPLETE":"ADD";
+ const diaDisplay=diaOperation==="REMOVE"?"D0":diaMode;
+ const diaScope=wantsDiacritization?{
+  display_mode:diaDisplay,operation:diaOperation,
+  ...(diaOperation==="REMOVE"&&{remove_policy:"all"}),
+  ...(diaOperation==="CORRECT"&&{allow_mark_correction:true,preserve_existing_marks:false}),
+  ending_policy:diaDisplay==="D5"?"endings_only":diaDisplay==="D4"?"connected_when_supported":
+   diaDisplay==="D0"?"as_specified_by_operation":"preserve_existing_without_full_inflection"
+ }:null;
 
- if(wantsTranslation&&wantsDiacritization){
+ if(readOnly){
+  subroute={intent:"document_understanding",write_policy:"read_only"};
+ } else if(indexRepair){
+  roles=["P"];mode="document-formatting";
+  subroute={intent:"academic_document_repair",scope:"numbering_and_indexes",preserve_source_text:true};
+ } else if(spellingOnly){
+  roles=["R"];mode="proofreading";
+  subroute={intent:"language_review",categories:["spelling"],...(selectedEdits&&{edit_action:"apply_accepted"})};
+ } else if(selectedEdits){
+  roles=["R"];mode="academic-editing";
+  subroute={intent:"advisory_edits",edit_action:"apply_accepted"};
+ } else if(wantsTranslation&&wantsDiacritization){
   roles=["P"];mode="academic-translation";
-  subroute={mode_code:"Mode DIA",intent:"diacritization",order:["translation","diacritization"]};
+  subroute={mode_code:"Mode DIA",intent:"diacritization",order:["translation","diacritization"],
+   translation_action:auditTranslation?"audit_pair":"draft",...diaScope};
   extraSkills=["arabic-diacritization"];
  } else if(wantsDiacritization&&!has(/(?:خريط[ةه]\s+موقع|spatial analysis|تحليل مكاني)/iu)){
   roles=["R"];mode="arabic-diacritization";
-  subroute={mode_code:"Mode DIA",intent:"diacritization"};
+  subroute={mode_code:"Mode DIA",intent:"diacritization",...diaScope};
  } else if(has(/(?:نفذ|تنفيذ)\s*خطة البحث|execute\s+(?:the\s+)?approved\s+full\s+research\s+plan|استخدم بياناتي.*لتنفيذ خطة البحث/iu)){
   roles=["P","D","R"];mode="research-creation";gri_intent="RESEARCH_EXECUTION";
  } else if(has(/(?:دون تشغيل|من غير ما تنفذ|without executing|guide only|اشرح لي خطوات تنفيذ|step-by-step.*guide|compare two gis engines)/iu)){
@@ -240,8 +341,13 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["P","D"];mode="field-research";
  } else if(has(/(?:فجوات البحث|الدراسات السابقة|literature review|synthesize literature|prisma systematic)/iu)){
   roles=["P"];mode="literature-review";
- } else if(has(/(?:ترجم هذه الفقرة|ترجم\s+(?:هذا|هذه|النص|الفصل|المقال|الملخص)|translate\s+(?:this|the)\s+(?:text|paragraph|abstract|section|paper)|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه])/iu)){
+ } else if(auditTranslation||has(/(?:^ترجم(?:\s|$|[:：،])|ترجم هذه الفقرة|ترجم\s+(?:هذا|هذه|النص|الفصل|المقال|الملخص)|translate\s+(?:this|the)\s+(?:text|paragraph|abstract|section|paper)|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه])/iu)){
   roles=["P"];mode="academic-translation";
+  subroute={intent:"translation",translation_action:auditTranslation?"audit_pair":
+   has(/مقارن[ةه]\s+ترجمتين/iu)?"compare":has(/ذاكر[ةه]\s+الترجم[ةه]/iu)?"memory":"draft"};
+ } else if(has(/(?:اضبط|حسن|اعد|حرر|راجع|اقترح)[^.؟\n]*(?:الصياغ[ةه]|الفصحى\s+الاكاديمي[ةه]|الاسلوب\s+العلمي)|polish.*academic\s+(?:style|prose)/iu)){
+  roles=["R"];mode="academic-editing";
+  subroute={intent:"language_review",categories:["style"],preserve_scientific_content:true};
  } else if(has(/(?:ملفي الاسلوبي|style profile|preferred terminology.*consent)/iu)){
   roles=["P"];mode="style-learning";
  } else if(has(/(?:تنسيق\s+ال?رسال|وثيقة وورد|format this.*docx|academic_document_repair|formatting profile)/iu)){
@@ -265,6 +371,8 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   ? {strategy:["GUIDE_ONLY","RESEARCH_PLAN"].includes(gri_intent)?"PLAN_ONLY":desktopBackend?"DESKTOP_REQUESTED":"LIBRARY_FIRST",
      desktop_backend:desktopBackend}
   : null;
+ const proposalOnly=has(/(?:اقتراحات?\s+فقط|اقترح\s+فقط|من غير (?:تعديل|تنفيذ)|دون تعديل|لا تعدل|report only|suggestions only)/iu);
+ const lazyMatch = matchLazyPacksAndTracks(raw);
  return {
   primary_role:roles[0],
   roles,
@@ -272,7 +380,10 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   ...(subroute?{subroute}:{}),
   gri_intent,
   gri_logical_roles,
+  ...(lazyMatch.packs.length?{matched_domain_packs:lazyMatch.packs,lazy_domain_loading:true}:{}),
+  ...(lazyMatch.tracks.length?{matched_geoscience_tracks:lazyMatch.tracks}:{}),
   ...(execution?{execution}:{}),
+  ...((readOnly||proposalOnly)&&{write_policy:"read_only"}),
   autonomy,
   skills,
   max_clarifying_questions:2,

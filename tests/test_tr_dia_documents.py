@@ -1,10 +1,13 @@
 """Document-format, Word COM, PDF/TXT/MD/HTML/CSV/XLSX, GIS map label, and long-context tests."""
 import hashlib
+import io
+import json
 import shutil
 import subprocess
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 import docx
@@ -21,6 +24,7 @@ from scripts.diacritization.doc_adapter import (
     process_xlsx_copy,
 )
 from scripts.translation.doc_pipeline import audit_long_document_chunks, extract_docx_segments
+from scripts.translation.cli import main as translation_cli
 
 WORD_EXE = Path(r"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE")
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -170,7 +174,63 @@ class TestTrDiaDocuments(unittest.TestCase):
             self.assertEqual(r1["segments_audited"], 5)
             r2 = audit_long_document_chunks(src, tgt, "en-ar", checkpoint_path=ck, resume=True)
             self.assertEqual(r2["segments_audited"], 12)
+            self.assertEqual(r2["segments_reused"], 5)
             self.assertEqual(r2["critical_segments"], 0)
+
+    def test_long_context_pairs_ids_and_invalidates_changed_inputs(self):
+        with tempfile.TemporaryDirectory() as td:
+            ck = Path(td) / "audit.json"
+            source = [{"segment_id": "one", "text": "The value is 10 mm."},
+                      {"segment_id": "two", "text": "The value is 20 mm."},
+                      {"segment_id": "missing", "text": "Additional paragraph."}]
+            target = [{"segment_id": "two", "text": "القيمة 20 mm."},
+                      {"segment_id": "one", "text": "القيمة 10 mm."},
+                      {"segment_id": "unpaired", "text": "فقرة إضافية."}]
+
+            initial = audit_long_document_chunks(source, target, checkpoint_path=ck)
+            self.assertEqual(initial["status"], "PARTIAL")
+            self.assertEqual(initial["source_only_ids"], ["missing"])
+            self.assertEqual(initial["target_only_ids"], ["unpaired"])
+            self.assertEqual(initial["critical_segments"], 0)
+            self.assertEqual([result["segment_id"] for result in initial["results"]], ["one", "two"])
+
+            target[0]["text"] = "القيمة 90 mm."
+            changed = audit_long_document_chunks(source, target, checkpoint_path=ck, resume=True)
+            self.assertEqual(changed["status"], "FAIL")
+            self.assertEqual(changed["segments_reused"], 1)
+            self.assertEqual(changed["critical_segments"], 1)
+            changed_direction = audit_long_document_chunks(source, target, "fr-ar", ck, resume=True)
+            self.assertEqual(changed_direction["segments_reused"], 0)
+            with self.assertRaisesRegex(ValueError, "unique"):
+                audit_long_document_chunks(source, target + target[:1])
+
+    def test_document_command_covers_body_tables_headers_footers_and_preserves_inputs(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source, target = root / "source.docx", root / "target.docx"
+            for path, label in ((source, "Value"), (target, "القيمة")):
+                document = docx.Document()
+                document.add_paragraph(f"{label}\t12 mm")
+                document.add_table(rows=1, cols=1).cell(0, 0).text = f"{label} 17 mm"
+                document.sections[0].header.paragraphs[0].text = label
+                document.sections[0].footer.paragraphs[0].text = label
+                document.save(path)
+            before = tuple(path.read_bytes() for path in (source, target))
+            command = ["document", "--source", str(source), "--target", str(target)]
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                self.assertEqual(translation_cli(command), 0)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual(result["segments_audited"], 4)
+            self.assertEqual({result["segment_id"].split("#")[0] for result in result["results"]},
+                             {"word/document.xml", "word/header1.xml", "word/footer1.xml"})
+            self.assertIn("\t12 mm", extract_docx_segments(source)[0]["text"])
+            stderr = io.StringIO()
+            with redirect_stderr(stderr), self.assertRaises(SystemExit) as rejected:
+                translation_cli(command + ["--checkpoint", str(source)])
+            self.assertEqual(rejected.exception.code, 2)
+            self.assertIn("separate from both input documents", stderr.getvalue())
+            self.assertEqual(tuple(path.read_bytes() for path in (source, target)), before)
 
 
 if __name__ == "__main__":

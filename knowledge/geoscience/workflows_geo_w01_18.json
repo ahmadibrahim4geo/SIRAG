@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_count": 18,
+  "protocol_ref": "§19.1 Unified Protocol (Inventory -> CRS/Units -> Method -> Execute/GUIDE_ONLY -> Validate -> Reproducibility)",
+  "workflows": [
+    {
+      "workflow_id": "GEO-W01",
+      "title_ar": "أثر الصخر والبنية في التضاريس والتصريف",
+      "title_en": "Lithology & Structure Control on Morphometry",
+      "geology_track": "G-02",
+      "required_inputs": [
+        "DEM",
+        "Geological map unit polygon layer",
+        "Delineated drainage network"
+      ],
+      "stages": [
+        "Harmonize CRS & pixel grid",
+        "Zonal morphometric stats per lithology",
+        "Control basin area & precipitation gradient"
+      ],
+      "gate_ids": [
+        "G-A15",
+        "G-A16",
+        "G-A19"
+      ],
+      "verification_fixture": {
+        "fixture": "drainage-density",
+        "input": {
+          "stream_length_km": 48,
+          "basin_area_km2": 16
+        },
+        "expected": 3.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W02",
+      "title_ar": "الخرائط الجيولوجية الرقمية",
+      "title_en": "Digital Geological Mapping & Topology",
+      "geology_track": "G-14",
+      "required_inputs": [
+        "Georeferenced base map",
+        "Field stations/contacts",
+        "Unit classification"
+      ],
+      "stages": [
+        "Validate polygon topology & contact confidence (observed vs inferred)",
+        "Enforce GeMS/GeoSciML attributes"
+      ],
+      "gate_ids": [
+        "G-A15",
+        "G-A17",
+        "G-A26"
+      ],
+      "verification_fixture": {
+        "fixture": "area-percent",
+        "input": {
+          "part_km2": 25,
+          "total_km2": 100
+        },
+        "expected": 25.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W03",
+      "title_ar": "استخراج المعالم الخطية",
+      "title_en": "Structural Lineament Extraction & Validation",
+      "geology_track": "G-14",
+      "required_inputs": [
+        "Multi-azimuth shaded relief DEM",
+        "Multispectral imagery"
+      ],
+      "stages": [
+        "Directional edge enhancement",
+        "Mask roads/pipelines/shadow artifacts",
+        "Retain confidence score without equating lineament to fault"
+      ],
+      "gate_ids": [
+        "G-A01",
+        "G-A08"
+      ],
+      "verification_fixture": {
+        "fixture": "slope-degrees",
+        "input": {
+          "rise_m": 100,
+          "run_m": 100
+        },
+        "expected": 45.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W04",
+      "title_ar": "التراكيب والاتجاهات",
+      "title_en": "Structural Orientation (Rose Diagram & Stereonet)",
+      "geology_track": "G-03",
+      "required_inputs": [
+        "Strike/Dip/Trend/Plunge measurements with declared convention"
+      ],
+      "stages": [
+        "Validate RHR/convention before dip conversion",
+        "Compute circular vector mean & resultant length"
+      ],
+      "gate_ids": [
+        "G-A08",
+        "G-A09"
+      ],
+      "verification_fixture": {
+        "fixture": "circular_mean",
+        "angles": [
+          359.0,
+          1.0
+        ],
+        "expected_deg_near": 0.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W05",
+      "title_ar": "القطاعات الجيولوجية",
+      "title_en": "Geological Cross Sections",
+      "geology_track": "G-02",
+      "required_inputs": [
+        "Section profile line + DEM",
+        "Surface contacts & dips",
+        "Boreholes if available"
+      ],
+      "stages": [
+        "Sample elevation profile along azimuth",
+        "Project true/apparent dip explicitly",
+        "Mark observed vs inferred boundaries & VE"
+      ],
+      "gate_ids": [
+        "G-A16",
+        "G-A26"
+      ],
+      "verification_fixture": {
+        "fixture": "relief-ratio",
+        "input": {
+          "max_elev_m": 500,
+          "min_elev_m": 100,
+          "basin_length_km": 20
+        },
+        "expected": 0.02
+      }
+    },
+    {
+      "workflow_id": "GEO-W06",
+      "title_ar": "خرائط التغير والتحول المعدني الطيفي",
+      "title_en": "Spectral Hydrothermal Alteration Mapping",
+      "geology_track": "G-01",
+      "required_inputs": [
+        "Atmospheric-corrected SWIR/TIR bands (Sentinel-2/ASTER)",
+        "Spectral reference library"
+      ],
+      "stages": [
+        "Compute band ratios/Crosta PCA/SAM",
+        "Tag spectral hotspots as exploration targets pending XRD/assay"
+      ],
+      "gate_ids": [
+        "G-A13",
+        "G-A14"
+      ],
+      "verification_fixture": {
+        "fixture": "ndvi_check",
+        "input": {
+          "nir": 0.6,
+          "red": 0.2
+        },
+        "expected": 0.5
+      }
+    },
+    {
+      "workflow_id": "GEO-W07",
+      "title_ar": "خرائط قابلية الانزلاق",
+      "title_en": "Landslide Susceptibility Modeling",
+      "geology_track": "G-12",
+      "required_inputs": [
+        "Verified landslide inventory",
+        "DEM/Slope/Aspect",
+        "Lithology & Rainfall"
+      ],
+      "stages": [
+        "Spatial block CV split (no random spatial leak)",
+        "Label output Susceptibility rather than Risk unless Exposure+Vulnerability joined"
+      ],
+      "gate_ids": [
+        "G-A18",
+        "G-A19"
+      ],
+      "verification_fixture": {
+        "fixture": "slope-percent",
+        "input": {
+          "rise_m": 15,
+          "run_m": 50
+        },
+        "expected": 30.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W08",
+      "title_ar": "الهيدروجيولوجيا والمناسيب الجوفية",
+      "title_en": "Hydrogeology & Groundwater Potential",
+      "geology_track": "G-09",
+      "required_inputs": [
+        "Borehole water levels relative to vertical datum",
+        "Lithologic logs",
+        "Recharge/Rainfall"
+      ],
+      "stages": [
+        "Convert depth-to-water to hydraulic head on shared datum",
+        "Do not assert proven aquifer reserve from desktop GIS alone"
+      ],
+      "gate_ids": [
+        "G-A10",
+        "G-A16",
+        "G-A27"
+      ],
+      "verification_fixture": {
+        "fixture": "runoff-volume",
+        "input": {
+          "runoff_depth_mm": 12,
+          "area_km2": 5
+        },
+        "expected": 60000
+      }
+    },
+    {
+      "workflow_id": "GEO-W09",
+      "title_ar": "الجيوكيمياء المكانية وضبط الجودة",
+      "title_en": "Spatial Geochemistry & QA/QC",
+      "geology_track": "G-11",
+      "required_inputs": [
+        "Geochemical assay table (units + LOD/LOQ + blanks/CRMs)",
+        "Sample coordinates"
+      ],
+      "stages": [
+        "Preserve <LOD flags (no silent zeroing)",
+        "Separate ppm from mg/L",
+        "Compute local anomaly threshold against regional background"
+      ],
+      "gate_ids": [
+        "G-A11",
+        "G-A12",
+        "G-A13"
+      ],
+      "verification_fixture": {
+        "fixture": "censored_lod",
+        "value_raw": "<0.05",
+        "lod": 0.05,
+        "must_preserve": true
+      }
+    },
+    {
+      "workflow_id": "GEO-W10",
+      "title_ar": "الجيوفيزياء الحقلية والتفسير العكسي",
+      "title_en": "Applied Geophysics & Inversion Workflow",
+      "geology_track": "G-10",
+      "required_inputs": [
+        "Survey stations (Gravity/Magnetic/ERT/GPR/Seismic)",
+        "Reduction datum & calibration"
+      ],
+      "stages": [
+        "Separate measured field values from filtered and non-unique inverted models"
+      ],
+      "gate_ids": [
+        "G-A17",
+        "G-A26"
+      ],
+      "verification_fixture": {
+        "fixture": "population-density",
+        "input": {
+          "population": 400,
+          "area_km2": 20
+        },
+        "expected": 20.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W11",
+      "title_ar": "التحليل الطباقي والأحواض",
+      "title_en": "Stratigraphic Correlation & Basin Analysis",
+      "geology_track": "G-04",
+      "required_inputs": [
+        "Measured sections & well logs",
+        "Chronostratigraphic & lithostratigraphic constraints"
+      ],
+      "stages": [
+        "Separate time-rock chronostratigraphy (Stage/Period vs Age/Epoch)",
+        "Declare lithologic correlation vs time correlation"
+      ],
+      "gate_ids": [
+        "G-A03",
+        "G-A05",
+        "G-A06",
+        "G-A07"
+      ],
+      "verification_fixture": {
+        "fixture": "interval_range",
+        "age_max_ma": 66.0,
+        "age_min_ma": 56.0,
+        "expected_duration_myr": 10.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W12",
+      "title_ar": "الجيولوجيا الساحلية والرباعية",
+      "title_en": "Coastal & Quaternary Geomorphology",
+      "geology_track": "G-13",
+      "required_inputs": [
+        "Multi-date shorelines & Quaternary terrace DEM",
+        "Tidal/vertical datum"
+      ],
+      "stages": [
+        "Separate registration RMSE from net shoreline change",
+        "Harmonize LAT chart datum before merging with MSL"
+      ],
+      "gate_ids": [
+        "H-A12",
+        "H-A13"
+      ],
+      "verification_fixture": {
+        "fixture": "shoreline-epr-rate",
+        "input": {
+          "distance_m": -30,
+          "years_elapsed": 15,
+          "rmse_m": 4
+        },
+        "expected": -2.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W13",
+      "title_ar": "الاستكشاف المكاني متعدد المعايير",
+      "title_en": "Mineral Prospectivity MCDA Modeling",
+      "geology_track": "G-07",
+      "required_inputs": [
+        "Weighted geologic/geophysical/geochemical evidence layers"
+      ],
+      "stages": [
+        "Run weight sensitivity & spatial CV",
+        "Classify output Prospectivity — strictly not CRIRSCO Resource/Reserve"
+      ],
+      "gate_ids": [
+        "G-A14",
+        "G-A27"
+      ],
+      "verification_fixture": {
+        "fixture": "location-quotient",
+        "input": {
+          "regional_sector": 30,
+          "regional_total": 100,
+          "national_sector": 60,
+          "national_total": 400
+        },
+        "expected": 2.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W14",
+      "title_ar": "تقييم تدهور الأراضي والتعرية",
+      "title_en": "Soil Erosion & Land Degradation Assessment",
+      "geology_track": "G-12",
+      "required_inputs": [
+        "DEM/LS factor",
+        "Rainfall erosivity",
+        "Soil erodibility & cover"
+      ],
+      "stages": [
+        "Declare unit conventions (t/ha/yr) and empirical RUSLE sheet-erosion validity scope"
+      ],
+      "gate_ids": [
+        "G-A16",
+        "G-A19"
+      ],
+      "verification_fixture": {
+        "fixture": "aridity-index-unesco",
+        "input": {
+          "precipitation_mm": 150,
+          "pet_mm": 1500
+        },
+        "expected": 0.1
+      }
+    },
+    {
+      "workflow_id": "GEO-W15",
+      "title_ar": "الجيولوجيا الهندسية والتوسع العمراني",
+      "title_en": "Engineering Geology Constraints for Urban Planning",
+      "geology_track": "G-08",
+      "required_inputs": [
+        "Geologic units",
+        "Slope",
+        "Borehole RQD / core logs"
+      ],
+      "stages": [
+        "Maintain MD vs TVD separation",
+        "Mark map as preliminary constraints — forbid structural foundation certification without site geotech"
+      ],
+      "gate_ids": [
+        "G-A10",
+        "G-A27"
+      ],
+      "verification_fixture": {
+        "fixture": "elongation-ratio",
+        "input": {
+          "basin_area_km2": 3.141592653589793,
+          "basin_length_km": 2
+        },
+        "expected": 1.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W16",
+      "title_ar": "الجيومورفولوجيا الكمية",
+      "title_en": "Quantitative Basin Morphometry",
+      "geology_track": "G-13",
+      "required_inputs": [
+        "Hydro-conditioned DEM",
+        "Strahler stream orders & basin polygon"
+      ],
+      "stages": [
+        "Check metric equal-area projection",
+        "Report scale sensitivity across DEM resolution & flow threshold"
+      ],
+      "gate_ids": [
+        "G-A16",
+        "G-A17"
+      ],
+      "verification_fixture": {
+        "fixture": "circularity-ratio",
+        "input": {
+          "basin_area_km2": 3.141592653589793,
+          "perimeter_km": 6.283185307179586
+        },
+        "expected": 1.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W17",
+      "title_ar": "خرائط الزلازل والبراكين",
+      "title_en": "Earthquake & Volcanic Hazard Mapping",
+      "geology_track": "G-12",
+      "required_inputs": [
+        "Event catalog with magnitude types, depth, epoch"
+      ],
+      "stages": [
+        "Preserve magnitude scale separation (Mw vs ML vs mb) and catalog completeness limits; never claim deterministic prediction"
+      ],
+      "gate_ids": [
+        "G-A20",
+        "G-A24"
+      ],
+      "verification_fixture": {
+        "fixture": "area-percent",
+        "input": {
+          "part_km2": 10,
+          "total_km2": 50
+        },
+        "expected": 20.0
+      }
+    },
+    {
+      "workflow_id": "GEO-W18",
+      "title_ar": "النماذج الجيولوجية ثلاثية الأبعاد",
+      "title_en": "3D Geological Modeling & Borehole Integration",
+      "geology_track": "G-14",
+      "required_inputs": [
+        "Surface DEM & outcrop map",
+        "Collar survey & inclined borehole litho/assay logs"
+      ],
+      "stages": [
+        "Enforce MD-to-TVD desurveying before 3D surface fit",
+        "Distinguish borehole-constrained volumes from extrapolated subsurface zones"
+      ],
+      "gate_ids": [
+        "G-A10",
+        "G-A26"
+      ],
+      "verification_fixture": {
+        "fixture": "form-factor",
+        "input": {
+          "basin_area_km2": 25,
+          "basin_length_km": 10
+        },
+        "expected": 0.25
+      }
+    }
+  ]
+}

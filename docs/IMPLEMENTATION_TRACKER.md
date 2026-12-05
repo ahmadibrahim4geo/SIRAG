@@ -1,8 +1,19 @@
-# Implementation tracker — 0.9.0-rc
+# Implementation tracker — 4.0.0
 
-## Reference library and real academic models — 4 December 2026
+## V4.0 Unified Geography & Geoscience Integration — 5 December 2026
 
-The [reference library audit](../reports/V41_REFERENCE_LIBRARY_CONTINUATION.ar.md) documents the new contextual lookup, the reviewed source passages, and the bibliographic index. The initial indexing target is met. Passage-level analysis of real academic models remains partial under V4.1 §8.5. The index records source access independently of the title and DOI.
+- **Architecture & Contracts (`P0–P2`):** Created `core/contracts/*.schema.json` (`geolex-concept`, `domain-pack`, `geoscience-entity`, `gazetteer-entity`), `knowledge/geolex/policies/governance.json`, license quarantine (`GADM`, `WDPA`, `IUCN`, `UNWTO`, `AGROVOC`, `Tashkeela`), `knowledge/domains/domain-registry.json` + `DP-01..10.json`, and `knowledge/geoscience/tracks.json` (`14` tracks `G-01..14`). See [SIRAG_V4_EXECUTION_TRACKER.md](../reports/SIRAG_V4_EXECUTION_TRACKER.md).
+- **Unified GeoLex, Gazetteer & Geoscience Entities (`P3–P5`):** Built `knowledge/geolex/concepts.jsonl` (`20,165` concepts, `14.31 MB`, `8,207` geoscience concepts, `120` acronyms, FTS5 index `index.sqlite` build `422.41 ms`, `p50=25.27 ms` / `p95=26.44 ms`), `shared_glossary.json` (`2,185` entries across `7` languages), `gazetteer.json` (`15,873` entries incl. `14,607` GeoNames CC-BY-4.0 & `1,200` Pleiades CC-BY-3.0 HGIS with heritage masking), and separate `geoscience_entities.jsonl` (`4,741` units, `G-A04`).
+- **Equations, Workflows, Router & 37 MCP Tools (`P6`):** Expanded to `45` equations (`42` domain + `3` core), `34` V4 workflows (`18` geoscience + `16` domain packs), `78` discovery candidates (`22` themes), lazy `DP-01..10`/`G-01..14` routing across `61` skills / `30` modes, and `37` MCP tools in `scripts/sirag_mcp.mjs`.
+- **Stratified Holdout & Diagnostics (`P7–P8`):** Built `1,996` silver + `608` holdout (`overlap=0`), `560` human review templates (`BLOCKED_HUMAN`), and passed `18/18` `G-T01..10 + H-T01..08` diagnostics.
+
+## Editorial and research workflow checkpoint — 4 December 2026
+
+The [editorial backlog execution record](../reports/SIRAG_EDITORIAL_AND_RESEARCH_BACKLOG.ar.md) records tested Arabic command routing, translation assurance, scoped Word edits, arXiv and STROBE support, and observed results for each of the 14 editorial requirements. The library contains 121 references and 32 passage reviews. Independent language acceptance and broader real-manuscript coverage remain open.
+
+## Reference library and academic execution evidence — 4 December 2026
+
+The [parts 1 and 2 execution report](../reports/V41_PARTS_1_2_EXECUTION.ar.md) records 119 indexed publications and 30 section-reviewed cards with contextual lookup, live reference identity checks, four reporting guides, a 319-page thesis coverage run, version-bound supervision, and two native Word indexing fixtures. Section §8.5's initial numeric targets passed. Independent linguistic evaluation and broader scientific and institutional acceptance remain open. The [earlier reference audit](../reports/V41_REFERENCE_LIBRARY_CONTINUATION.ar.md) documents the starting corpus and its discovery queries.
 
 ## Library-first GIS and requirement crosswalk — 4 December 2026
 

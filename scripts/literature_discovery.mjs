@@ -52,7 +52,10 @@ export async function discoverLiterature(query,contract,{fetcher=fetch,rows=10}=
   for(const item of raw.message.items){const doi=normalizeDoi(item?.DOI),title=clean(item?.title?.[0]);if(!doi||!title||seen.has(doi))continue;seen.add(doi);
    const year=item.published?.["date-parts"]?.[0]?.[0]??item.issued?.["date-parts"]?.[0]?.[0];
    const hasRetraction=reportsCrossrefRetraction(crossrefPublicationUpdates(item));
-   records.push({doi,title,year:Number.isInteger(year)?year:null,authors:Array.isArray(item.author)?item.author.slice(0,50).map(a=>[clean(a?.given,100),clean(a?.family,100)].filter(Boolean).join(" ")).filter(Boolean):[],type:clean(item.type,100),journal:clean(item["container-title"]?.[0]),source_url:"https://doi.org/"+encodeURI(doi),access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:hasRetraction?"RETRACTED_NOTICE":item["update-to"]?.length||item["updated-by"]?.length?"UPDATE_RELATION_REVIEW_REQUIRED":"UNVERIFIED",screening_decision:"PENDING"});
+   const authors = Array.isArray(item.author) ? item.author.slice(0,50) : [];
+   const relation = item["update-to"]?.length ? "NOTICE_UPDATES_OTHER_WORK"
+     : item["updated-by"]?.length ? "WORK_HAS_UPDATE_NOTICE" : null;
+   records.push({doi,title,year:Number.isInteger(year)?year:null,authors:authors.map(a=>[clean(a?.given,100),clean(a?.family,100)].filter(Boolean).join(" ")).filter(Boolean),author_families:authors.map(a=>clean(a?.family,100)).filter(Boolean),type:clean(item.type,100),journal:clean(item["container-title"]?.[0]),source_url:"https://doi.org/"+encodeURI(doi),access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:hasRetraction?"RETRACTED_NOTICE":relation?"UPDATE_RELATION_REVIEW_REQUIRED":"UNVERIFIED",publication_relation:relation,screening_decision:"PENDING"});
   }
   return {status:"METADATA_CANDIDATES",ledger,records,discarded:raw.message.items.length-records.length,full_text_review:"NOT_RUN",completeness:"NOT_ESTABLISHED"};
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or malformed provider response",ledger,records:[]}}

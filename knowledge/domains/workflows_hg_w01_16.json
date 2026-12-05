@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_count": 16,
+  "workflows": [
+    {
+      "workflow_id": "HG-W01",
+      "title_ar": "الوبائيات المكانية وإتاحة الخدمات الصحية",
+      "title_en": "Spatial Epidemiology & Healthcare Accessibility",
+      "domain_pack": "DP-01",
+      "equation_ids": [
+        "smr-standardized-mortality",
+        "two-step-floating-catchment"
+      ],
+      "gate_ids": [
+        "H-A01",
+        "H-A02",
+        "H-A03"
+      ],
+      "verification_fixture": {
+        "fixture": "smr-standardized-mortality",
+        "input": {
+          "observed_cases": 45,
+          "expected_cases": 30
+        },
+        "expected": 1.5
+      }
+    },
+    {
+      "workflow_id": "HG-W02",
+      "title_ar": "الجغرافيا الانتخابية وتحليل الدوائر وMAUP",
+      "title_en": "Electoral Districts, MAUP & Gerrymandering",
+      "domain_pack": "DP-02",
+      "equation_ids": [
+        "polsby-popper-compactness"
+      ],
+      "gate_ids": [
+        "H-A04",
+        "H-A05",
+        "H-A06"
+      ],
+      "verification_fixture": {
+        "fixture": "polsby-popper-compactness",
+        "input": {
+          "area_m2": 3.141592653589793,
+          "perimeter_m": 6.283185307179586
+        },
+        "expected": 1.0
+      }
+    },
+    {
+      "workflow_id": "HG-W03",
+      "title_ar": "توطين الأنشطة الاقتصادية والجاذبية التجارية",
+      "title_en": "Industrial Localization & Huff Gravity",
+      "domain_pack": "DP-03",
+      "equation_ids": [
+        "location-quotient",
+        "herfindahl-hirschman-index",
+        "huff-retail-probability"
+      ],
+      "gate_ids": [
+        "H-A07",
+        "H-A08"
+      ],
+      "verification_fixture": {
+        "fixture": "location-quotient",
+        "input": {
+          "regional_sector": 40,
+          "regional_total": 200,
+          "national_sector": 100,
+          "national_total": 1000
+        },
+        "expected": 2.0
+      }
+    },
+    {
+      "workflow_id": "HG-W04",
+      "title_ar": "تقييم مواقع الطاقة المتجددة وسلاسل الإمداد",
+      "title_en": "Solar/Wind Siting & Supply Chain MCDA",
+      "domain_pack": "DP-03",
+      "equation_ids": [
+        "gdp-per-capita",
+        "huff-retail-probability"
+      ],
+      "gate_ids": [
+        "H-A07",
+        "H-A09"
+      ],
+      "verification_fixture": {
+        "fixture": "gdp-per-capita",
+        "input": {
+          "gdp": 100000,
+          "population": 100
+        },
+        "expected": 1000.0
+      }
+    },
+    {
+      "workflow_id": "HG-W05",
+      "title_ar": "الزراعة الدقيقة المقياس والتعدي العمراني على الأراضي الزراعية",
+      "title_en": "Precision Agriculture, Phenology & Urban Encroachment",
+      "domain_pack": "DP-04",
+      "equation_ids": [
+        "crop-water-productivity",
+        "vegetation-condition-index"
+      ],
+      "gate_ids": [
+        "H-A10",
+        "H-A11"
+      ],
+      "verification_fixture": {
+        "fixture": "crop-water-productivity",
+        "input": {
+          "yield_kg": 6000,
+          "water_m3": 4000,
+          "denominator_type": "ETa"
+        },
+        "expected": 1.5
+      }
+    },
+    {
+      "workflow_id": "HG-W06",
+      "title_ar": "ديناميكا خط الساحل والهشاشة الساحلية",
+      "title_en": "Shoreline Dynamics (EPR) & Coastal Vulnerability",
+      "domain_pack": "DP-05",
+      "equation_ids": [
+        "shoreline-epr-rate",
+        "coastal-vulnerability-index"
+      ],
+      "gate_ids": [
+        "H-A12",
+        "H-A13"
+      ],
+      "verification_fixture": {
+        "fixture": "coastal-vulnerability-index",
+        "input": {
+          "a": 2,
+          "b": 3,
+          "c": 4,
+          "d": 2,
+          "e": 3,
+          "f": 4
+        },
+        "expected": 9.797958971132712
+      }
+    },
+    {
+      "workflow_id": "HG-W07",
+      "title_ar": "الجغرافيا الحيوية وتجزئة المواطن والمحميات",
+      "title_en": "Biogeography, Landscape Fragmentation & SDM",
+      "domain_pack": "DP-06",
+      "equation_ids": [
+        "shannon-landscape-diversity"
+      ],
+      "gate_ids": [
+        "H-A05",
+        "H-A14"
+      ],
+      "verification_fixture": {
+        "fixture": "shannon-landscape-diversity",
+        "input": {
+          "class_areas": [
+            100
+          ]
+        },
+        "expected": 0.0
+      }
+    },
+    {
+      "workflow_id": "HG-W08",
+      "title_ar": "تخطيط السياحة وحماية التراث ونطاق الرؤية",
+      "title_en": "Tourism Carrying Capacity & Heritage Protection",
+      "domain_pack": "DP-07",
+      "equation_ids": [
+        "tourism-carrying-capacity",
+        "herfindahl-hirschman-index"
+      ],
+      "gate_ids": [
+        "H-A15"
+      ],
+      "verification_fixture": {
+        "fixture": "tourism-carrying-capacity",
+        "input": {
+          "area_m2": 5000,
+          "area_per_visitor_m2": 10,
+          "rotation_factor": 2
+        },
+        "expected": 1000.0
+      }
+    },
+    {
+      "workflow_id": "HG-W09",
+      "title_ar": "الجغرافيا التاريخية وHGIS ومواءمة التعدادات",
+      "title_en": "Historical GIS, Georeferencing & Dasymetric Transfer",
+      "domain_pack": "DP-08",
+      "equation_ids": [
+        "area-percent",
+        "population-density"
+      ],
+      "gate_ids": [
+        "H-A16",
+        "H-A17"
+      ],
+      "verification_fixture": {
+        "fixture": "population-density",
+        "input": {
+          "population": 5000,
+          "area_km2": 10
+        },
+        "expected": 500.0
+      }
+    },
+    {
+      "workflow_id": "HG-W10",
+      "title_ar": "العزل السكني والعدالة البيئية والمكانية الحضرية",
+      "title_en": "Residential Segregation & Environmental Justice",
+      "domain_pack": "DP-09",
+      "equation_ids": [
+        "dissimilarity-index",
+        "two-step-floating-catchment"
+      ],
+      "gate_ids": [
+        "H-A03",
+        "H-A04"
+      ],
+      "verification_fixture": {
+        "fixture": "dissimilarity-index",
+        "input": {
+          "group_a_counts": [
+            100,
+            0
+          ],
+          "group_b_counts": [
+            0,
+            100
+          ]
+        },
+        "expected": 1.0
+      }
+    },
+    {
+      "workflow_id": "HG-W11",
+      "title_ar": "الجزر الحرارية الحضرية والراحة الحرارية",
+      "title_en": "Urban Heat Island (SUHI vs CLUHI) & Thermal Stress",
+      "domain_pack": "DP-09",
+      "equation_ids": [
+        "temperature-range",
+        "temperature-celsius-kelvin"
+      ],
+      "gate_ids": [
+        "H-A18"
+      ],
+      "verification_fixture": {
+        "fixture": "temperature-range",
+        "input": {
+          "max_c": 38,
+          "min_c": 24
+        },
+        "expected": 14.0
+      }
+    },
+    {
+      "workflow_id": "HG-W12",
+      "title_ar": "طوبولوجيا شبكات النقل وإمكانية الوصول الزمني",
+      "title_en": "Transport Network Topology & Travel Isochrones",
+      "domain_pack": "DP-10",
+      "equation_ids": [
+        "transport-detour-index",
+        "network-gamma-connectivity"
+      ],
+      "gate_ids": [
+        "H-A19"
+      ],
+      "verification_fixture": {
+        "fixture": "transport-detour-index",
+        "input": {
+          "network_distance_m": 1300,
+          "euclidean_distance_m": 1000
+        },
+        "expected": 1.3
+      }
+    },
+    {
+      "workflow_id": "HG-W13",
+      "title_ar": "جغرافية الطيران والمجالات الجوية والأثر المكاني",
+      "title_en": "Aviation Network, Airspace FIR/TMA & Noise Buffers",
+      "domain_pack": "DP-10",
+      "equation_ids": [
+        "network-gamma-connectivity"
+      ],
+      "gate_ids": [
+        "H-A20"
+      ],
+      "verification_fixture": {
+        "fixture": "network-gamma-connectivity",
+        "input": {
+          "edges": 9,
+          "vertices": 5
+        },
+        "expected": 1.0
+      }
+    },
+    {
+      "workflow_id": "HG-W14",
+      "title_ar": "البيئات الجافة والتصحر والجفاف المركب",
+      "title_en": "Arid Lands, Aridity Index & Drought Assessment",
+      "domain_pack": "DP-10",
+      "equation_ids": [
+        "aridity-index-unesco",
+        "vegetation-condition-index"
+      ],
+      "gate_ids": [
+        "H-A10"
+      ],
+      "verification_fixture": {
+        "fixture": "aridity-index-unesco",
+        "input": {
+          "precipitation_mm": 100,
+          "pet_mm": 1000
+        },
+        "expected": 0.1
+      }
+    },
+    {
+      "workflow_id": "HG-W15",
+      "title_ar": "الجغرافيا الجليدية والكرايوسفير والتغير الثلجي",
+      "title_en": "Cryosphere Snow & Glacier Mapping (NDSI)",
+      "domain_pack": "DP-10",
+      "equation_ids": [
+        "ndsi-snow-index"
+      ],
+      "gate_ids": [
+        "H-A21"
+      ],
+      "verification_fixture": {
+        "fixture": "ndsi-snow-index",
+        "input": {
+          "green": 0.8,
+          "swir": 0.2
+        },
+        "expected": 0.6
+      }
+    },
+    {
+      "workflow_id": "HG-W16",
+      "title_ar": "الدراسة الجغرافية الإقليمية التكاملية",
+      "title_en": "Integrated Physical-Human-Historical Regional Synthesis",
+      "domain_pack": "DP-10",
+      "equation_ids": [
+        "population-growth-percent",
+        "location-quotient"
+      ],
+      "gate_ids": [
+        "H-A22",
+        "H-A23"
+      ],
+      "verification_fixture": {
+        "fixture": "population-growth-percent",
+        "input": {
+          "first_population": 1000,
+          "last_population": 1250
+        },
+        "expected": 25.0
+      }
+    }
+  ]
+}

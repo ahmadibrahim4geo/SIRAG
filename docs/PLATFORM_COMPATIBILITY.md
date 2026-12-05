@@ -1,8 +1,8 @@
-# Platform Compatibility Matrix (SIRAG `0.9.0-rc`)
+# Platform Compatibility Matrix (SIRAG `4.0.0`)
 
-> **Official documentation & package check date:** `2026-12-04`
+> **Official documentation & package check date:** `2026-12-05`
 > **Baseline standard:** [Agent Skills Specification](https://agentskills.io/specification) — lowercase skill folder `sirag`.
-> **Honesty rule:** Local MCP (`scripts/sirag_mcp.mjs`, **27 tools**), all 10 rebuilt tracked archives (`plugins/packages/*.zip`), and all 6 rebuilt native plugin bundles (`--native`) pass local extracted structure and stdio JSON-RPC verification on `0.9.0-rc`. Prior-checkpoint isolated CLI runs (`Codex`, `Claude Code`, `Antigravity`, `Gemini CLI`, `Copilot CLI`, `Cursor`, `OpenCode`) were recorded on `0.4.0-dev`; external client UI chats remain `NOT_RUN` where proprietary login, cloud runtime, or interactive chat automation is absent.
+> **Honesty rule:** Local MCP (`scripts/sirag_mcp.mjs`, **37 tools**), all 10 rebuilt tracked archives (`plugins/packages/*.zip`), and all 6 rebuilt native plugin bundles (`--native`) pass local extracted structure and stdio JSON-RPC verification on `4.0.0`. Prior-checkpoint isolated CLI runs (`Codex`, `Claude Code`, `Antigravity`, `Gemini CLI`, `Copilot CLI`, `Cursor`, `OpenCode`) were recorded on `0.4.0-dev`; external client UI chats remain `NOT_RUN` where proprietary login, cloud runtime, or interactive chat automation is absent.
 
 ## 5-Stage Compatibility Matrix
 
@@ -39,7 +39,7 @@ Claude Code `2.1.335` installed the native plugin from the local marketplace in 
 
 Cursor desktop `3.32.25` found the local package in an isolated Windows Sandbox without a project MCP configuration or account. The loader reported one plugin and zero failures. The packaged skill matched the published SHA-256, and the workbench registered the plugin's MCP server. Desktop MCP connection failed when the guest could not reach the Cursor service, and chat displayed the sign-in screen. Cursor CLI `2026.12.02-8b70b6c` approved the shipped project MCP configuration and listed 17 tools. Chat invocation and tool execution inside a Cursor chat remain `NOT_RUN`. [Cursor setup](../plugins/cursor/README.md#windows-verification)
 
-The rebuilt `0.9.0-rc` plugin archives for Codex, Copilot CLI, Claude Code, Cursor, Antigravity and Gemini CLI each start the declared Node MCP command after extraction outside the checkout (`check_skill_archives.py --native`), verify all **27** declared MCP tools over stdio (including `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, and `sirag_benchmark_status`), exercise catalog lookup, inventory a synthetic file in the authorized workspace, and reject an outside path escape. Prior host CLI observations above remain clearly scoped to `0.4.0-dev`; interactive chat-model turns across external third-party hosts remain `NOT_RUN` here. [Native package installation](../plugins/INSTALL_EN.md#native-plugins-with-local-mcp)
+The rebuilt `4.0.0` plugin archives for Codex, Copilot CLI, Claude Code, Cursor, Antigravity and Gemini CLI each start the declared Node MCP command after extraction outside the checkout (`check_skill_archives.py --native`), verify all **37** declared MCP tools over stdio (including `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, `sirag_benchmark_status`, `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, and `sirag_domain_qa`), exercise catalog lookup, inventory a synthetic file in the authorized workspace, and reject an outside path escape. Prior host CLI observations above remain clearly scoped to `0.4.0-dev`; interactive chat-model turns across external third-party hosts remain `NOT_RUN` here. [Native package installation](../plugins/INSTALL_EN.md#native-plugins-with-local-mcp)
 
 The portable skill description fits Claude's 200-character custom-skill limit. The ZIP retains the required `sirag` top-level directory. Upload and chat invocation remain untested. [Claude custom skill requirements](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 

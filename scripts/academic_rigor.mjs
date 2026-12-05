@@ -258,6 +258,23 @@ const GENRE_REQUIREMENTS={
 };
 export const ACADEMIC_GENRES=Object.keys(GENRE_REQUIREMENTS);
 
+export function detectMethodologicalTraps(text){
+ const body=String(text||"");
+ const tl=body.toLowerCase();
+ const traps=[];
+ if(/(?:المناخ هو السبب الحتمي|الحتمية البيئية|الحتمية الجغرافية|environmental determinism|climate deterministically)/iu.test(tl))
+  traps.push({code:"H-A22_ENVIRONMENTAL_DETERMINISM",detail:"Reject environmental determinism; replace deterministic climate/terrain causality with interactive measurable socioeconomic and physical explanations."});
+ if(/(?:من بيانات المحافظة نستنتج سلوك الفرد|مغالطة بيئية|ecological fallacy|individual behavior directly from aggregate)/iu.test(tl))
+  traps.push({code:"H-A03_ECOLOGICAL_FALLACY",detail:"Ecological fallacy risk: do not infer individual behavior or patient risk directly from aggregate census/areal zone correlations."});
+ if(/(?:المعالم الخطية|lineaments?).*(?:صدوع مؤكدة|confirmed faults|تثبت وجود صدع)/iu.test(tl))
+  traps.push({code:"G-A01_LINEAMENT_FAULT_CONFLATION",detail:"Do not report remotely sensed lineaments as confirmed geological faults without independent field/subsurface verification."});
+ if(/(?:lst|درجة حرارة سطح الأرض|surface urban heat island).*(?:حرارة الهواء|حرارة الجو للمشاة|ambient air temperature|thermal comfort of pedestrians)/iu.test(tl))
+  traps.push({code:"H-A18_LST_AIR_TEMP_CONFLATION",detail:"Strictly separate satellite radiometric Land Surface Temperature (LST/SUHI) from pedestrian canopy ambient air temperature (CLUHI)."});
+ if(/(?:gbif|presence-only).*(?:الكثافة الحقيقية|true density|true abundance|absence proven)/iu.test(tl))
+  traps.push({code:"H-A14_PRESENCE_ONLY_BIAS",detail:"Presence-only biodiversity records lack survey effort and cannot prove true population density or absolute species absence."});
+ return traps;
+}
+
 export function auditAcademicText(doc){
  if(!doc||!Object.hasOwn(GENRE_REQUIREMENTS,doc.genre)||!nonempty(doc.title)||!Array.isArray(doc.sections))
   throw Error("Valid academic genre, title and sections array required");
@@ -275,6 +292,9 @@ export function auditAcademicText(doc){
   totalWords+=s.body.trim().split(/\s+/).filter(Boolean).length;
   const fluff=detectConversationalFluff(s.body);
   if(fluff.length)add("REGISTER_FLUFF",s.id||s.heading,"Conversational or AI-cliché phrasing incompatible with academic prose: "+fluff.join(", "));
+  for(const trap of detectMethodologicalTraps(s.body)){
+   add(trap.code,s.id||s.heading,trap.detail);
+  }
   for(const alert of detectRhetoricAndSyntaxAlerts(s.body)){
    rhetoricAlerts.push({section:s.id||s.heading,...alert});
   }

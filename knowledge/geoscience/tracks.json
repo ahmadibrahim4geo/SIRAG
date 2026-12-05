@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0.0",
+  "extended_total_target": 7000,
+  "tracks_count": 14,
+  "tracks": [
+    {
+      "track_id": "G-01",
+      "name_ar": "علم المعادن والبلورات",
+      "name_en": "Mineralogy & Crystallography",
+      "extended_target": 650,
+      "workflows": [
+        "GEO-W06",
+        "GEO-W09"
+      ],
+      "core_topics": [
+        "crystal systems",
+        "cleavage",
+        "Mohs hardness",
+        "silicates",
+        "XRD/optical properties"
+      ]
+    },
+    {
+      "track_id": "G-02",
+      "name_ar": "علم الصخور والوصف الصخري",
+      "name_en": "Petrology & Petrography",
+      "extended_target": 750,
+      "workflows": [
+        "GEO-W02",
+        "GEO-W05"
+      ],
+      "core_topics": [
+        "igneous",
+        "sedimentary",
+        "metamorphic",
+        "facies",
+        "thin sections",
+        "fabric"
+      ]
+    },
+    {
+      "track_id": "G-03",
+      "name_ar": "الجيولوجيا التركيبية والتكتونية",
+      "name_en": "Structural Geology & Tectonics",
+      "extended_target": 650,
+      "workflows": [
+        "GEO-W03",
+        "GEO-W04",
+        "GEO-W05"
+      ],
+      "core_topics": [
+        "faults",
+        "folds",
+        "joints",
+        "stress/strain",
+        "strike/dip/plunge",
+        "plate tectonics"
+      ]
+    },
+    {
+      "track_id": "G-04",
+      "name_ar": "الطباقية والتأريخ الجيولوجي",
+      "name_en": "Stratigraphy & Geochronology",
+      "extended_target": 650,
+      "workflows": [
+        "GEO-W11"
+      ],
+      "core_topics": [
+        "lithostratigraphy",
+        "chronostratigraphy",
+        "unconformities",
+        "correlation",
+        "radiometric dating",
+        "ICS GSSP"
+      ]
+    },
+    {
+      "track_id": "G-05",
+      "name_ar": "الرسوبيات وتحليل الأحواض",
+      "name_en": "Sedimentology & Basin Analysis",
+      "extended_target": 450,
+      "workflows": [
+        "GEO-W11"
+      ],
+      "core_topics": [
+        "sedimentary facies",
+        "grain size/sorting",
+        "depositional environments",
+        "diagenesis",
+        "basin subsidence"
+      ]
+    },
+    {
+      "track_id": "G-06",
+      "name_ar": "الحفريات والجيولوجيا التاريخية",
+      "name_en": "Paleontology & Historical Geology",
+      "extended_target": 300,
+      "workflows": [
+        "GEO-W11"
+      ],
+      "core_topics": [
+        "index fossils",
+        "biostratigraphy",
+        "paleoecology",
+        "paleogeography"
+      ]
+    },
+    {
+      "track_id": "G-07",
+      "name_ar": "الجيولوجيا الاقتصادية والمعدنية والبترولية",
+      "name_en": "Economic, Mineral & Petroleum Geology",
+      "extended_target": 550,
+      "workflows": [
+        "GEO-W06",
+        "GEO-W13"
+      ],
+      "core_topics": [
+        "mineralization",
+        "ore systems",
+        "prospectivity",
+        "CRIRSCO resource vs reserve",
+        "source/reservoir/cap rock"
+      ]
+    },
+    {
+      "track_id": "G-08",
+      "name_ar": "الجيولوجيا الهندسية والجيوتقنية",
+      "name_en": "Engineering & Geotechnical Geology",
+      "extended_target": 400,
+      "workflows": [
+        "GEO-W07",
+        "GEO-W15"
+      ],
+      "core_topics": [
+        "RQD",
+        "rock mass classification",
+        "slope instability",
+        "discontinuities",
+        "borehole geotechnics"
+      ]
+    },
+    {
+      "track_id": "G-09",
+      "name_ar": "الهيدروجيولوجيا",
+      "name_en": "Hydrogeology",
+      "extended_target": 450,
+      "workflows": [
+        "GEO-W08"
+      ],
+      "core_topics": [
+        "confined/unconfined aquifers",
+        "hydraulic head",
+        "porosity vs permeability",
+        "transmissivity",
+        "pumping tests"
+      ]
+    },
+    {
+      "track_id": "G-10",
+      "name_ar": "الجيوفيزياء",
+      "name_en": "Geophysics",
+      "extended_target": 450,
+      "workflows": [
+        "GEO-W10"
+      ],
+      "core_topics": [
+        "seismic reflection/refraction",
+        "gravity",
+        "magnetics",
+        "ERT",
+        "GPR",
+        "inversion"
+      ]
+    },
+    {
+      "track_id": "G-11",
+      "name_ar": "الجيوكيمياء",
+      "name_en": "Geochemistry",
+      "extended_target": 400,
+      "workflows": [
+        "GEO-W09"
+      ],
+      "core_topics": [
+        "trace elements",
+        "isotopes",
+        "XRD/XRF/ICP-MS",
+        "LOD/LOQ QA/QC",
+        "geochemical anomaly"
+      ]
+    },
+    {
+      "track_id": "G-12",
+      "name_ar": "الجيولوجيا البيئية والمخاطر",
+      "name_en": "Environmental Geology & Geohazards",
+      "extended_target": 400,
+      "workflows": [
+        "GEO-W07",
+        "GEO-W14",
+        "GEO-W17"
+      ],
+      "core_topics": [
+        "earthquakes",
+        "volcanoes",
+        "landslides",
+        "subsidence",
+        "karst/sinkholes",
+        "contamination"
+      ]
+    },
+    {
+      "track_id": "G-13",
+      "name_ar": "الجيولوجيا البحرية والساحلية والرباعية",
+      "name_en": "Marine, Coastal & Quaternary Geology",
+      "extended_target": 350,
+      "workflows": [
+        "GEO-W12",
+        "GEO-W16"
+      ],
+      "core_topics": [
+        "marine terraces",
+        "Quaternary sediments",
+        "sea-level change",
+        "alluvial fans",
+        "coastal tectonics"
+      ]
+    },
+    {
+      "track_id": "G-14",
+      "name_ar": "الجيولوجيا الرقمية والاستشعار والتكامل مع GIS",
+      "name_en": "Digital Geology, Spectral RS & GIS Integration",
+      "extended_target": 550,
+      "workflows": [
+        "GEO-W01",
+        "GEO-W02",
+        "GEO-W03",
+        "GEO-W06",
+        "GEO-W18"
+      ],
+      "core_topics": [
+        "GeoSciML",
+        "GeMS",
+        "lineaments",
+        "spectral unmixing",
+        "3D geological modeling"
+      ]
+    }
+  ]
+}

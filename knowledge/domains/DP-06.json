@@ -1,0 +1,105 @@
+{
+  "pack_id": "DP-06",
+  "schema_version": "1.0.0",
+  "title_ar": "الجغرافيا الحيوية والإيكولوجية والمحميات",
+  "title_en": "Biogeography, Ecology & Conservation Geography",
+  "primary_domain": "biogeography_conservation",
+  "subdomains": [
+    "species-distribution-modeling",
+    "landscape-metrics",
+    "habitat-fragmentation",
+    "protected-areas"
+  ],
+  "core_indicators": [
+    "Shannon Landscape Diversity Index (H')",
+    "Patch density, edge density & habitat connectivity",
+    "Species Distribution Modeling (SDM / MaxEnt) bias & spatial cross-validation",
+    "IUCN Protected Area categories"
+  ],
+  "equation_ids": [
+    "shannon-landscape-diversity"
+  ],
+  "method_ids": [
+    "landscape_patches",
+    "spatial_cv",
+    "categorical_change"
+  ],
+  "workflow_ids": [
+    "HG-W07"
+  ],
+  "critical_constraints": {
+    "scientific": [
+      "H-A14: Warn against interpreting presence-only GBIF records without survey effort as true species density or absolute absence.",
+      "Handle single-class landscape H' = 0 safely without computing ln(0)."
+    ],
+    "privacy_and_licensing": [
+      "H-A05: Prohibit bundling WDPA or IUCN Red List data in MIT archives due to non-commercial restrictions (REFERENCE / LOCAL_OPTIONAL only).",
+      "Filter out CC-BY-NC subsets inside GBIF before commercial reuse."
+    ]
+  },
+  "gate_ids": [
+    "H-A05",
+    "H-A14"
+  ],
+  "recommended_skills": [
+    "spatial-analysis",
+    "remote-sensing-analysis",
+    "statistical-analysis",
+    "publication-ethics"
+  ],
+  "terminology_seeds": [
+    "species distribution modeling",
+    "MaxEnt",
+    "presence-only bias",
+    "habitat fragmentation",
+    "Shannon diversity"
+  ],
+  "source_candidates": [
+    {
+      "source_id": "gbif",
+      "license": "Per-Dataset-CC0-CC-BY-CC-BY-NC",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://www.gbif.org/"
+    },
+    {
+      "source_id": "esa-worldcover",
+      "license": "CC-BY-4.0",
+      "disposition": "LOCAL_OPTIONAL",
+      "url": "https://esa-worldcover.org/"
+    },
+    {
+      "source_id": "wdpa",
+      "license": "UNEP-WCMC-Non-Commercial",
+      "disposition": "BLOCKED",
+      "url": "https://www.protectedplanet.net/en/legal"
+    },
+    {
+      "source_id": "iucn-redlist",
+      "license": "IUCN-Non-Commercial",
+      "disposition": "BLOCKED",
+      "url": "https://www.iucnredlist.org/terms/terms-of-use"
+    }
+  ],
+  "routing_keywords_ar": [
+    "الجغرافيا الحيوية",
+    "الإيكولوجية",
+    "المحميات",
+    "التنوع الحيوي",
+    "توزيع الأنواع",
+    "تجزئة المواطن",
+    "اللاندسكيب",
+    "الغطاء النباتي الطبيعي"
+  ],
+  "routing_keywords_en": [
+    "biogeography",
+    "biodiversity",
+    "conservation",
+    "protected areas",
+    "sdm",
+    "maxent",
+    "habitat fragmentation",
+    "shannon diversity",
+    "gbif",
+    "wdpa"
+  ]
+}

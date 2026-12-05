@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-05T04:46:01Z",
+  "suite_name": "V4_STRATIFIED_GEOSCIENCE_AND_DOMAINS",
+  "historical_b0_b1_runs_kept_separate": 218079,
+  "gold_status": "BLOCKED_HUMAN",
+  "executed_diagnostic_gates": 18,
+  "passed_count": 18,
+  "failed_count": 0,
+  "latency_benchmark": {
+    "queries_run": 25,
+    "p50_ms": 25.58,
+    "p95_ms": 27.26,
+    "max_ms": 27.26
+  },
+  "suites": [
+    {
+      "suite": "G-T01",
+      "title": "GeoLex geological Fault concept & acronyms",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T02",
+      "title": "Separate Geoscience entities & chronostratigraphic ranks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T03",
+      "title": "Structural & geochemical QA invariants",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T04",
+      "title": "Engine capability matrix & missing CRS/units rejection",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T05",
+      "title": "Cross-section metadata & geotech safety gate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T06",
+      "title": "Lineament-to-fault & spectral reserve traps blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T07",
+      "title": "Toponym disambiguation & unknown abstention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T08",
+      "title": "All 18 Geoscience workflows defined with invariants & fixtures",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T09",
+      "title": "Quarantine & heritage masking security gates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "G-T10",
+      "title": "GeoLex offline FTS5 lookup latency p95 <= 200ms",
+      "passed": true,
+      "detail": "p50=25.58ms, p95=27.26ms"
+    },
+    {
+      "suite": "H-T01",
+      "title": "Medical H-A01 patient coord block & DP-01 pack",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T02",
+      "title": "Political H-A04/H-A05/H-A06 gates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T03",
+      "title": "Economic/Energy DP-03 equations & constraints",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T04",
+      "title": "Agriculture/Crop Water Productivity H-A10/H-A11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T05",
+      "title": "Marine LAT/MSL block & Biogeography GBIF bias trap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T06",
+      "title": "Tourism/HGIS/Urban SUHI-vs-CLUHI trap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T07",
+      "title": "AIRAC separation & Environmental Determinism rejection",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "suite": "H-T08",
+      "title": "All 16 Domain Pack workflows (total 34 with GEO-W01..18)",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "elapsed_seconds": 0.752
+}

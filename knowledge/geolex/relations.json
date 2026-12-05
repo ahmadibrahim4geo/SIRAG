@@ -1,0 +1,946 @@
+{
+  "schema_version": "1.0.0",
+  "edge_count": 188,
+  "edges": [
+    {
+      "from": "sirag:geolex:age",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:stage"
+    },
+    {
+      "from": "sirag:geolex:anticline",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:syncline"
+    },
+    {
+      "from": "sirag:geolex:apparent-dip",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:true-dip"
+    },
+    {
+      "from": "sirag:geolex:application-programming-interface",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:software-development-kit"
+    },
+    {
+      "from": "sirag:geolex:aquifer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:aquitard"
+    },
+    {
+      "from": "sirag:geolex:aquitard",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:aquifer"
+    },
+    {
+      "from": "sirag:geolex:arcgis-pro",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:qgis"
+    },
+    {
+      "from": "sirag:geolex:areal-interpolation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dasymetric-mapping"
+    },
+    {
+      "from": "sirag:geolex:aspect",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:atmospheric-correction",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:orthorectification"
+    },
+    {
+      "from": "sirag:geolex:attribute",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:feature"
+    },
+    {
+      "from": "sirag:geolex:attribute-join",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:spatial-join"
+    },
+    {
+      "from": "sirag:geolex:bedrock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:regolith"
+    },
+    {
+      "from": "sirag:geolex:bias",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:uncertainty"
+    },
+    {
+      "from": "sirag:geolex:breccia",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:conglomerate"
+    },
+    {
+      "from": "sirag:geolex:cap-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reservoir-rock"
+    },
+    {
+      "from": "sirag:geolex:chronostratigraphy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geochronology"
+    },
+    {
+      "from": "sirag:geolex:chronostratigraphy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:lithostratigraphy"
+    },
+    {
+      "from": "sirag:geolex:confined-aquifer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:unconfined-aquifer"
+    },
+    {
+      "from": "sirag:geolex:conglomerate",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:breccia"
+    },
+    {
+      "from": "sirag:geolex:crystal-habit",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:crystal-system"
+    },
+    {
+      "from": "sirag:geolex:crystal-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:crystal-habit"
+    },
+    {
+      "from": "sirag:geolex:dasymetric-mapping",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:areal-interpolation"
+    },
+    {
+      "from": "sirag:geolex:deposition",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:diagenesis",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:lithification"
+    },
+    {
+      "from": "sirag:geolex:digital-surface-model",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:digital-terrain-model"
+    },
+    {
+      "from": "sirag:geolex:digital-terrain-model",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:digital-surface-model"
+    },
+    {
+      "from": "sirag:geolex:dike",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sill"
+    },
+    {
+      "from": "sirag:geolex:dip",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:strike"
+    },
+    {
+      "from": "sirag:geolex:dip-direction",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:strike"
+    },
+    {
+      "from": "sirag:geolex:dip-slip-fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:strike-slip-fault"
+    },
+    {
+      "from": "sirag:geolex:discharge",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:runoff"
+    },
+    {
+      "from": "sirag:geolex:dolostone",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:limestone"
+    },
+    {
+      "from": "sirag:geolex:epoch",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:series"
+    },
+    {
+      "from": "sirag:geolex:erosion",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:erosion",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:deposition"
+    },
+    {
+      "from": "sirag:geolex:evapotranspiration",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reference-evapotranspiration"
+    },
+    {
+      "from": "sirag:geolex:exposure",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:vulnerability"
+    },
+    {
+      "from": "sirag:geolex:extrapolation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:spatial-interpolation"
+    },
+    {
+      "from": "sirag:geolex:extrusive-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:intrusive-rock"
+    },
+    {
+      "from": "sirag:geolex:fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:fracture"
+    },
+    {
+      "from": "sirag:geolex:fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:joint"
+    },
+    {
+      "from": "sirag:geolex:feature",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:attribute"
+    },
+    {
+      "from": "sirag:geolex:feature-class",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:feature-layer"
+    },
+    {
+      "from": "sirag:geolex:feature-layer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:feature-class"
+    },
+    {
+      "from": "sirag:geolex:footwall",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hanging-wall"
+    },
+    {
+      "from": "sirag:geolex:formation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:group"
+    },
+    {
+      "from": "sirag:geolex:formation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:member"
+    },
+    {
+      "from": "sirag:geolex:gangue",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:ore-mineral"
+    },
+    {
+      "from": "sirag:geolex:geochronology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:chronostratigraphy"
+    },
+    {
+      "from": "sirag:geolex:geocoding",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:georeferencing"
+    },
+    {
+      "from": "sirag:geolex:geocoding",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reverse-geocoding"
+    },
+    {
+      "from": "sirag:geolex:geographic-coordinate-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:projected-coordinate-system"
+    },
+    {
+      "from": "sirag:geolex:geographic-information-science",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geographic-information-system"
+    },
+    {
+      "from": "sirag:geolex:geographic-information-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geographic-information-science"
+    },
+    {
+      "from": "sirag:geolex:geoid",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reference-ellipsoid"
+    },
+    {
+      "from": "sirag:geolex:geophysical-inversion",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:seismic-reflection"
+    },
+    {
+      "from": "sirag:geolex:geophysics",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geochemistry"
+    },
+    {
+      "from": "sirag:geolex:georeferencing",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geocoding"
+    },
+    {
+      "from": "sirag:geolex:global-navigation-satellite-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:global-positioning-system"
+    },
+    {
+      "from": "sirag:geolex:global-positioning-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:global-navigation-satellite-system"
+    },
+    {
+      "from": "sirag:geolex:ground-sampling-distance",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:spatial-resolution"
+    },
+    {
+      "from": "sirag:geolex:group",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:formation"
+    },
+    {
+      "from": "sirag:geolex:hanging-wall",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:footwall"
+    },
+    {
+      "from": "sirag:geolex:hazard",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:risk"
+    },
+    {
+      "from": "sirag:geolex:hazard",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:susceptibility"
+    },
+    {
+      "from": "sirag:geolex:hazard",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:vulnerability"
+    },
+    {
+      "from": "sirag:geolex:hydraulic-conductivity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:permeability"
+    },
+    {
+      "from": "sirag:geolex:interferometric-sar",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:synthetic-aperture-radar"
+    },
+    {
+      "from": "sirag:geolex:intersect",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:union"
+    },
+    {
+      "from": "sirag:geolex:intrusive-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:extrusive-rock"
+    },
+    {
+      "from": "sirag:geolex:inverse-distance-weighting",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:kriging"
+    },
+    {
+      "from": "sirag:geolex:irradiance",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:radiance"
+    },
+    {
+      "from": "sirag:geolex:joint",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:fault"
+    },
+    {
+      "from": "sirag:geolex:kriging",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:inverse-distance-weighting"
+    },
+    {
+      "from": "sirag:geolex:land-cover",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:land-use"
+    },
+    {
+      "from": "sirag:geolex:land-surface-temperature",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:surface-urban-heat-island"
+    },
+    {
+      "from": "sirag:geolex:land-use",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:land-cover"
+    },
+    {
+      "from": "sirag:geolex:landslide",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mass-wasting"
+    },
+    {
+      "from": "sirag:geolex:lava",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:magma"
+    },
+    {
+      "from": "sirag:geolex:limestone",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dolostone"
+    },
+    {
+      "from": "sirag:geolex:limit-of-detection",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:limit-of-quantification"
+    },
+    {
+      "from": "sirag:geolex:limit-of-quantification",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:limit-of-detection"
+    },
+    {
+      "from": "sirag:geolex:line-of-sight",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:viewshed"
+    },
+    {
+      "from": "sirag:geolex:lineament",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:fault"
+    },
+    {
+      "from": "sirag:geolex:lithology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:petrology"
+    },
+    {
+      "from": "sirag:geolex:lithostratigraphy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:chronostratigraphy"
+    },
+    {
+      "from": "sirag:geolex:magma",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:mass-wasting",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:landslide"
+    },
+    {
+      "from": "sirag:geolex:mean-absolute-error",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:root-mean-square-error"
+    },
+    {
+      "from": "sirag:geolex:member",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:formation"
+    },
+    {
+      "from": "sirag:geolex:mineral-deposit",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mineral-reserve"
+    },
+    {
+      "from": "sirag:geolex:mineral-occurrence",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mineral-deposit"
+    },
+    {
+      "from": "sirag:geolex:mineral-occurrence",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mineral-reserve"
+    },
+    {
+      "from": "sirag:geolex:mineral-reserve",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mineral-resource"
+    },
+    {
+      "from": "sirag:geolex:mineral-resource",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mineral-reserve"
+    },
+    {
+      "from": "sirag:geolex:mineralogy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:petrology"
+    },
+    {
+      "from": "sirag:geolex:mudstone",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:shale"
+    },
+    {
+      "from": "sirag:geolex:normal-fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reverse-fault"
+    },
+    {
+      "from": "sirag:geolex:object-detection",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:semantic-segmentation"
+    },
+    {
+      "from": "sirag:geolex:ore-mineral",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:gangue"
+    },
+    {
+      "from": "sirag:geolex:orthorectification",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:atmospheric-correction"
+    },
+    {
+      "from": "sirag:geolex:p-wave",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:s-wave"
+    },
+    {
+      "from": "sirag:geolex:period",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:system"
+    },
+    {
+      "from": "sirag:geolex:permeability",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:porosity"
+    },
+    {
+      "from": "sirag:geolex:permeability",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydraulic-conductivity"
+    },
+    {
+      "from": "sirag:geolex:petrography",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:petrology"
+    },
+    {
+      "from": "sirag:geolex:petrology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:lithology"
+    },
+    {
+      "from": "sirag:geolex:petrology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:petrography"
+    },
+    {
+      "from": "sirag:geolex:piezometric-surface",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:water-table"
+    },
+    {
+      "from": "sirag:geolex:plunge",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dip"
+    },
+    {
+      "from": "sirag:geolex:point-cloud",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:digital-elevation-model"
+    },
+    {
+      "from": "sirag:geolex:porosity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:permeability"
+    },
+    {
+      "from": "sirag:geolex:positional-accuracy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:spatial-resolution"
+    },
+    {
+      "from": "sirag:geolex:positional-accuracy",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:precision"
+    },
+    {
+      "from": "sirag:geolex:precision",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:positional-accuracy"
+    },
+    {
+      "from": "sirag:geolex:projected-coordinate-system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geographic-coordinate-system"
+    },
+    {
+      "from": "sirag:geolex:qgis",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:arcgis-pro"
+    },
+    {
+      "from": "sirag:geolex:radiance",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reflectance"
+    },
+    {
+      "from": "sirag:geolex:radiance",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:irradiance"
+    },
+    {
+      "from": "sirag:geolex:raster-data",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:vector-data"
+    },
+    {
+      "from": "sirag:geolex:reference-ellipsoid",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geoid"
+    },
+    {
+      "from": "sirag:geolex:reference-evapotranspiration",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:evapotranspiration"
+    },
+    {
+      "from": "sirag:geolex:reflectance",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:radiance"
+    },
+    {
+      "from": "sirag:geolex:reservoir-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:source-rock"
+    },
+    {
+      "from": "sirag:geolex:reservoir-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:cap-rock"
+    },
+    {
+      "from": "sirag:geolex:reverse-fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:normal-fault"
+    },
+    {
+      "from": "sirag:geolex:reverse-geocoding",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:geocoding"
+    },
+    {
+      "from": "sirag:geolex:risk",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hazard"
+    },
+    {
+      "from": "sirag:geolex:risk",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:susceptibility"
+    },
+    {
+      "from": "sirag:geolex:root-mean-square-error",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mean-absolute-error"
+    },
+    {
+      "from": "sirag:geolex:roundness",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sphericity"
+    },
+    {
+      "from": "sirag:geolex:runoff",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:discharge"
+    },
+    {
+      "from": "sirag:geolex:s-wave",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:p-wave"
+    },
+    {
+      "from": "sirag:geolex:sediment",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sedimentary-rock"
+    },
+    {
+      "from": "sirag:geolex:sedimentary-basin",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:watershed"
+    },
+    {
+      "from": "sirag:geolex:sedimentary-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sediment"
+    },
+    {
+      "from": "sirag:geolex:sedimentology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:stratigraphy"
+    },
+    {
+      "from": "sirag:geolex:seismic-reflection",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:seismic-refraction"
+    },
+    {
+      "from": "sirag:geolex:seismic-refraction",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:seismic-reflection"
+    },
+    {
+      "from": "sirag:geolex:semantic-segmentation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:object-detection"
+    },
+    {
+      "from": "sirag:geolex:semivariogram",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:variogram"
+    },
+    {
+      "from": "sirag:geolex:series",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:epoch"
+    },
+    {
+      "from": "sirag:geolex:shale",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:mudstone"
+    },
+    {
+      "from": "sirag:geolex:shear-zone",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:fault"
+    },
+    {
+      "from": "sirag:geolex:sill",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dike"
+    },
+    {
+      "from": "sirag:geolex:slope",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:aspect"
+    },
+    {
+      "from": "sirag:geolex:software-development-kit",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:application-programming-interface"
+    },
+    {
+      "from": "sirag:geolex:source-rock",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:reservoir-rock"
+    },
+    {
+      "from": "sirag:geolex:spatial-interpolation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:extrapolation"
+    },
+    {
+      "from": "sirag:geolex:spatial-join",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:attribute-join"
+    },
+    {
+      "from": "sirag:geolex:spatial-resolution",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:positional-accuracy"
+    },
+    {
+      "from": "sirag:geolex:sphericity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:roundness"
+    },
+    {
+      "from": "sirag:geolex:stage",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:age"
+    },
+    {
+      "from": "sirag:geolex:strain",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:stress"
+    },
+    {
+      "from": "sirag:geolex:stress",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:strain"
+    },
+    {
+      "from": "sirag:geolex:strike",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dip"
+    },
+    {
+      "from": "sirag:geolex:strike",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dip-direction"
+    },
+    {
+      "from": "sirag:geolex:strike-slip-fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dip-slip-fault"
+    },
+    {
+      "from": "sirag:geolex:suitability-analysis",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:vulnerability"
+    },
+    {
+      "from": "sirag:geolex:suitability-analysis",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hazard"
+    },
+    {
+      "from": "sirag:geolex:susceptibility",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:risk"
+    },
+    {
+      "from": "sirag:geolex:syncline",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:anticline"
+    },
+    {
+      "from": "sirag:geolex:synthetic-aperture-radar",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:interferometric-sar"
+    },
+    {
+      "from": "sirag:geolex:system",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:period"
+    },
+    {
+      "from": "sirag:geolex:thrust-fault",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:normal-fault"
+    },
+    {
+      "from": "sirag:geolex:transmissivity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydraulic-conductivity"
+    },
+    {
+      "from": "sirag:geolex:trend",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:dip-direction"
+    },
+    {
+      "from": "sirag:geolex:true-dip",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:apparent-dip"
+    },
+    {
+      "from": "sirag:geolex:type-locality",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:type-section"
+    },
+    {
+      "from": "sirag:geolex:type-section",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:type-locality"
+    },
+    {
+      "from": "sirag:geolex:uncertainty",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:bias"
+    },
+    {
+      "from": "sirag:geolex:unconfined-aquifer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:confined-aquifer"
+    },
+    {
+      "from": "sirag:geolex:unconformity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:fault"
+    },
+    {
+      "from": "sirag:geolex:union",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:intersect"
+    },
+    {
+      "from": "sirag:geolex:variogram",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:semivariogram"
+    },
+    {
+      "from": "sirag:geolex:vector-data",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:raster-data"
+    },
+    {
+      "from": "sirag:geolex:viewshed",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:line-of-sight"
+    },
+    {
+      "from": "sirag:geolex:vulnerability",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:exposure"
+    },
+    {
+      "from": "sirag:geolex:vulnerability",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hazard"
+    },
+    {
+      "from": "sirag:geolex:water-table",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:piezometric-surface"
+    },
+    {
+      "from": "sirag:geolex:watershed",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:watershed-divide"
+    },
+    {
+      "from": "sirag:geolex:watershed-divide",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:watershed"
+    },
+    {
+      "from": "sirag:geolex:weathering",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:erosion"
+    },
+    {
+      "from": "sirag:geolex:web-feature-service",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:web-map-service"
+    },
+    {
+      "from": "sirag:geolex:web-map-service",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:web-feature-service"
+    },
+    {
+      "from": "sirag:geolex:x-ray-diffraction",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:x-ray-fluorescence"
+    },
+    {
+      "from": "sirag:geolex:x-ray-fluorescence",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:x-ray-diffraction"
+    }
+  ]
+}
