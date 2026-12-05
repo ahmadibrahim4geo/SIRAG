@@ -46,4 +46,5 @@ The source code uses the [MIT License](LICENSE). Distributed datasets and vocabu
 
 ## Platform packages
 
-See the [installation guide](plugins/INSTALL_EN.md) and [compatibility matrix](docs/PLATFORM_COMPATIBILITY.md) for the previous platform builds and the scope of their checks. Use the repository toolkit for the 4.0.1 core while the platform archives are refreshed.
+- **Portable skill.** Choose a 4.0.1 ZIP from [platform downloads](plugins/packages/) and stage it in your host. Each ZIP carries the canonical workflow and notice. Match the file against the [SHA-256 list](plugins/packages/SHA256SUMS).
+- **Plugin with local MCP.** Codex, Claude Code, Copilot CLI, Cursor, Antigravity and Gemini CLI have native packages. Get them from [GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain) or build locally. The extracted servers listed 37 tools and ran 11 calls each in isolation. Interactive host execution for 4.0.1 remains unverified. [Install guide](plugins/INSTALL_EN.md) · [Compatibility](docs/PLATFORM_COMPATIBILITY.md)

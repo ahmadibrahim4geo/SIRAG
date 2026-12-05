@@ -4,7 +4,7 @@ The standalone skill requires a Markdown-compatible host. The tested local confi
 
 | Use | Prerequisites |
 | --- | --- |
-| Local MCP with text and document checks | Node.js and Python. Install `lxml`, `python-docx`, and `defusedxml` for their document and translation-memory paths. Set `SIRAG_PYTHON` to the environment's interpreter if the host selects a different Python. |
+| Local MCP with text and document checks | Node.js and Python. Install `lxml`, `python-docx`, `Pillow`, and `defusedxml` for their document and translation-memory paths. Set `SIRAG_PYTHON` to the environment's interpreter if the host selects a different Python. |
 | Offline validation and packaging | [Core CI dependencies](../requirements-core-ci.txt), including `pyarrow` for the Parquet benchmark fixture. |
 | GIS and full library validation | [Full CI dependencies](../requirements-ci.txt). Optional desktop applications require their own supported runtimes and licenses. |
 | GeoLex lookup | Python's SQLite must support FTS5. The runtime uses a source-versioned index under the system temporary directory. Set `SIRAG_GEOLEX_CACHE_DIR` if the host needs another writable cache. Optional source imports use `SIRAG_GEOLEX_SOURCE_CACHE` or `dist/geolex-source-cache`. |

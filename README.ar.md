@@ -46,4 +46,5 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json
 
 ## حزم المنصات
 
-يوضح [دليل التثبيت](plugins/INSTALL_AR.md) و[جدول التوافق](docs/PLATFORM_COMPATIBILITY.md) الحزم السابقة ونطاق التحقق من كل مضيف. استخدم أدوات المستودع لنواة 4.0.1 أثناء تحديث حزم المنصات.
+- **المهارة المحمولة.** اختر ملف ZIP للإصدار 4.0.1 من [تنزيلات المنصات](plugins/packages/) وثبّته حسب مضيفك. يحتوي كل ملف على سير العمل المعتمد وإشعار الحقوق. طابق بصمة الملف مع [قائمة SHA-256](plugins/packages/SHA256SUMS).
+- **إضافة مع MCP محلي.** تتوفر حزم لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI. نزّلها من [GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain) أو ابنِها محليًا. عرضت الخوادم بعد فك الحزم 37 أداة ونفّذ كل خادم 11 استدعاءً في بيئة معزولة. التحقق من المحادثة الفعلية داخل المضيفين للإصدار 4.0.1 ما زال مفتوحًا. [دليل التثبيت](plugins/INSTALL_AR.md) · [جدول التوافق](docs/PLATFORM_COMPATIBILITY.md)

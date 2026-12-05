@@ -1,7 +1,6 @@
-# دليل التثبيت والاستدعاء المتكامل لمهارة SIRAG (المرحلة الرابعة)
+# تثبيت سِراج 4.0.1
 
-> **آخر مراجعة وتوثيق للروابط الرسمية:** `2026-12-05` (`4.0.0`)
-> **حالة الاختبار الفعلية:** فُحصت عشر حزم للمهارة وست إضافات تتضمن خادم MCP محليًا (`37` أداة) من نسخ مفكوكة. توضّح [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) ما اختُبر محليًا وما لم يُشغَّل داخل كل عميل خارجي.
+تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق. تتضمن الإضافات الأصلية الست خادم MCP المحلي. تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج فحص الحزم واختبارات المضيفين السابقة.
 
 ---
 
@@ -55,7 +54,7 @@ python scripts/check_skill_archives.py dist/native --native
 python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 ```
 
-اختر حزمة `sirag-<host>-plugin-dev.zip` المناسبة لـ Codex أو Copilot CLI أو Claude Code أو Cursor أو Antigravity أو Gemini CLI. فكّ الحزمة ووجّه العميل إلى مجلد `sirag-<host>-plugin`. يشير ملف الكتالوج في المستودع إلى هذا المجلد تحت `dist/native`. اضبط `SIRAG_WORKSPACE_ROOT` في بيئة خادم MCP على المسار المطلق لمجلد المشروع المصرّح به عند التعامل مع الملفات. عمليات المستندات تحتاج Python محليًا، ويمكن تحديد المفسّر عبر `SIRAG_PYTHON`. [أوامر التثبيت حسب العميل](INSTALL_EN.md#native-plugins-with-local-mcp)
+اختر حزمة `sirag-<host>-plugin-dev.zip` المناسبة. فكّها ووجّه العميل إلى مجلد `sirag-<host>-plugin` تحت `dist/native` عند استخدام الكتالوج المحلي. شغّل الخادم مع Node.js 22 أو أحدث وPython 3.13. ثبّت `lxml` و`python-docx` و`Pillow` و`defusedxml` في بيئة معزولة لعمليات المستندات والترجمة، أو استخدم [ملف متطلبات التحقق](../requirements-core-ci.txt) لتشغيل جميع فحوص النواة. اضبط `SIRAG_PYTHON` على مسار المفسّر و`SIRAG_WORKSPACE_ROOT` على المسار المطلق للمشروع المصرّح به. [أوامر التثبيت حسب العميل](INSTALL_EN.md#native-plugins-with-local-mcp)
 
 في GitHub Copilot CLI، بعد فك حزمته في `dist/native`، شغّل `copilot plugin marketplace add .` من جذر المستودع، ثم `copilot plugin install sirag@sirag-copilot-plugins`. استخدم `copilot skill list` لاكتشاف المهارة و`copilot mcp get sirag` لفحص إعداد الخادم. [توثيق التثبيت والاختبار](github-copilot/README.md)
 

@@ -1,5 +1,5 @@
 """Verify generated framework and standalone in isolated directories (not host install)."""
-import argparse,json,os,subprocess,sys,tempfile,zipfile
+import argparse,hashlib,json,math,os,subprocess,sys,tempfile,zipfile
 from pathlib import Path,PurePosixPath
 from build_skill_bundle import canonical_bytes, safe
 from native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, PROFILES, SERVER_PATH, native_files, skill_sources
@@ -36,6 +36,10 @@ def verify_tracked(repo):
     profiles=json.loads((root/'plugins/platforms.json').read_text(encoding='utf-8'))
     expected_names={'sirag-'+p['id']+'-dev.zip' for p in profiles}
     if {p.name for p in packages.glob('*.zip')}!=expected_names:raise ValueError('Tracked package inventory mismatch')
+    published_checksums = (packages / 'SHA256SUMS').read_text(encoding='ascii').splitlines()
+    actual_checksums = [f"{hashlib.sha256((packages / name).read_bytes()).hexdigest()}  {name}" for name in sorted(expected_names)]
+    if published_checksums != actual_checksums:
+        raise ValueError('Tracked package SHA-256 list differs from the archive files')
     results=[]
     for profile in profiles:
         host=profile['id'];name='sirag-'+host+'-dev.zip';prefix=profile['staging_path']
@@ -93,19 +97,30 @@ def verify_native(directory, repo):
                 ('tools/call', {'name':'sirag_diacritize_arabic', 'arguments':{'text':'يعد البعد المكاني مؤشرا.', 'operation':'ADD', 'mode':'D1'}}),
                 ('tools/call', {'name':'sirag_translate_audit', 'arguments':{'source_text':'Cairo 31.2 °C and Luxor 21.3 °C.', 'target_text':'سجلت القاهرة 21.3 °C والأقصر 31.2 °C.', 'direction':'en-ar'}}),
                 ('tools/call', {'name':'sirag_benchmark_status', 'arguments':{'check_gate':'gold_release', 'task':'both'}}),
+                ('tools/call', {'name': 'sirag_geolex_lookup', 'arguments': {'query': 'Miocene', 'geology_track': 'G-04'}}),
+                ('tools/call', {'name': 'sirag_resolve_entity', 'arguments': {'query': 'القاهرة', 'context_type': 'place', 'hint_country': 'FR'}}),
+                ('tools/call', {'name': 'sirag_compute_equation', 'arguments': {
+                    'equation_id': 'smr-standardized-mortality', 'variables': {'observed_cases': 25, 'expected_cases': 15},
+                }}),
+                ('tools/call', {'name': 'sirag_domain_qa', 'arguments': {
+                    'mode': 'claims', 'text': 'GBIF presence-only points prove true abundance.',
+                }}),
             ]
             requests = [{'jsonrpc':'2.0','method':method,'params':params,'id':index} for index,(method,params) in enumerate(calls)]
             result = subprocess.run(
                 ['node',script], cwd=d, input=''.join(json.dumps(row)+'\n' for row in requests),
                 capture_output=True, encoding='utf-8', timeout=30, check=True,
-                env={**os.environ,'SIRAG_WORKSPACE_ROOT':str(project),'SIRAG_PYTHON':sys.executable},
+                env={**os.environ,'SIRAG_WORKSPACE_ROOT':str(project),'SIRAG_PYTHON':sys.executable,
+                     'SIRAG_GEOLEX_CACHE_DIR': str(Path(d) / 'cache')},
             )
             replies = {row['id']: row['result'] for row in map(json.loads,result.stdout.splitlines())}
             tools = {tool['name'] for tool in replies[1]['tools']}
             required_tools = {'sirag_advisory_session', 'sirag_read_source_folder', 'sirag_diacritize_arabic',
                               'sirag_translate_audit', 'sirag_benchmark_status', 'sirag_verify_claim_support',
-                              'sirag_review_reporting', 'sirag_audit_long_pdf', 'sirag_supervision'}
-            if replies[0]['protocolVersion'] != '2024-11-05' or not required_tools <= tools:
+                              'sirag_review_reporting', 'sirag_audit_long_pdf', 'sirag_supervision',
+                              'sirag_geolex_lookup', 'sirag_resolve_entity', 'sirag_compute_equation', 'sirag_domain_qa'}
+            if (replies[0]['protocolVersion'] != '2024-11-05' or not required_tools <= tools
+                    or len(tools) != len(replies[1]['tools']) or len(tools) != 37):
                 raise ValueError(f'Native plugin handshake failed for {host}')
             discovery = json.loads(replies[2]['content'][0]['text'])
             inventory = json.loads(replies[3]['content'][0]['text'])
@@ -126,7 +141,15 @@ def verify_native(directory, repo):
                     replies[7]['isError'] or tr_out.get('s7_status') != 'FAIL' or
                     replies[8]['isError'] or bench_out.get('gate_check', {}).get('status') != 'BLOCKED'):
                 raise ValueError(f'Native plugin TR/DIA/Benchmark check failed for {host}')
-            results.append({'archive':filename,'status':'PASS_ISOLATED_WORKSPACE_AND_MCP_RUNTIME','host_install':'NOT_RUN'})
+            if any(replies[index]['isError'] for index in range(9, 13)):
+                raise ValueError(f'Native plugin geography tool failed for {host}')
+            lookup, place, equation, qa = (json.loads(replies[index]['content'][0]['text']) for index in range(9, 13))
+            if (not lookup.get('count') or place.get('status') != 'UNVERIFIED_ABSTAIN'
+                    or not math.isclose(equation.get('value', 0), 25 / 15)
+                    or not any(finding.get('gate_id') == 'H-A14' for finding in qa.get('findings', []))):
+                raise ValueError(f'Native plugin geography result mismatch for {host}')
+            results.append({'archive':filename,'status':'PASS_ISOLATED_WORKSPACE_AND_MCP_RUNTIME',
+                            'tools_listed': len(tools), 'tool_calls': len(calls) - 2, 'host_install':'NOT_RUN'})
     return results
 
 if __name__=='__main__':

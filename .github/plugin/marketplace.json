@@ -8,8 +8,8 @@
     {
       "name": "sirag",
       "source": "./dist/native/sirag-github-copilot-plugin",
-      "description": "SIRAG v4.0.0 bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, Scientific Translation (TR), Arabic Diacritization (DIA), manuscript redlining, GRI GIS workflows, and 37 local MCP tools for GitHub Copilot CLI and VS Code Agent Customizations.",
-      "version": "4.0.0"
+      "description": "SIRAG v4.0.1 bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, Scientific Translation (TR), Arabic Diacritization (DIA), manuscript redlining, GRI GIS workflows, and 37 local MCP tools for GitHub Copilot CLI and VS Code Agent Customizations.",
+      "version": "4.0.1"
     }
   ]
 }

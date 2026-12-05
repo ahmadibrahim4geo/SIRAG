@@ -2,12 +2,12 @@
 name: sirag
 description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
 ---
 
 # SIRAG | سِرَاج
 
-Scientific Intelligence for Research and Analysis in Geography (`4.0.0`).
+Scientific Intelligence for Research and Analysis in Geography (`4.0.1`).
 
 This compact entry point fits Antigravity's 24 KB load limit. Before acting, read the canonical bundled [SIRAG workflow](WORKFLOW.md) in this directory (and relevant `skills/<mode>/SKILL.md` or `workflows/recipes/*.md` files when in workspace) using the local file tool. Report any unavailable tool or file as `BLOCKED` or `NOT_RUN`.
 

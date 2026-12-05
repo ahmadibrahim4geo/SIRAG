@@ -413,6 +413,23 @@
       .tabs { margin-inline: -.25rem; }
       .tab-btn { white-space: nowrap; padding-inline: .7rem; }
     }
+
+    .archive-list { list-style: none; margin: .9rem 0; padding: 0; display: grid; gap: .45rem; }
+    .archive-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-block-size: 44px;
+      padding: .35rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 650;
+    }
+    .archive-list a:hover { background: var(--cream); border-color: var(--green-deep); }
+    .archive-list bdi { color: var(--text-muted); font-size: .78rem; }
+    .install-actions, .install-guide-links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+    .install-actions .btn { min-block-size: 44px; }
+    .install-guide-links a { text-decoration: underline; text-underline-offset: .2em; }
   </style>
 </head>
 <body>
@@ -788,111 +805,43 @@
 
   <!-- TAB 4: INSTALL & PACKAGES -->
   <section id="panel-install" role="tabpanel" aria-labelledby="tab-install" tabindex="-1" hidden>
-    <div class="notice" data-i18n="invokeGuide">شغّل أدوات سِراج 4.0.1 من المستودع. يعرض الجدول حزم المنصات السابقة أثناء تجهيز الحزم الجديدة.</div>
     <div class="two-col">
       <div class="card">
-        <h2 data-i18n="pkgTitle">الحزم والإضافات المتوافقة عبر المنصات الـ10 (plugins/)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="thPlatform">المنصة / النموذج</th>
-                <th data-i18n="thInvoke">الاستدعاء في الشات</th>
-                <th data-i18n="thManifest">ملفات الـPlugin وMarketplace وMCP</th>
-                <th data-i18n="thFile">الحزمة المحمولة</th>
-                <th data-i18n="thStatus">الاختبار الفعلي</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Antigravity (Google)</td>
-                <td><code>/sirag</code></td>
-                <td><a href="plugins/antigravity/plugin.json">plugin.json</a> · <a href="plugins/antigravity/mcp_config.json">mcp_config.json</a></td>
-                <td><a href="plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td>
-                <td data-i18n="antigravityHostStatus">نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22</td>
-              </tr>
-              <tr>
-                <td>Claude Code (Anthropic)</td>
-                <td><code>/sirag</code> · <code>/sirag:sirag-review</code></td>
-                <td><a href=".claude-plugin/marketplace.json">marketplace.json</a> · <a href="plugins/claude-code/README.md" data-ar="طريقة التثبيت" data-en="Installation guide">طريقة التثبيت</a></td>
-                <td><a href="plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td>
-                <td data-i18n="claudeCodeHostStatus">تثبيت الإضافة واتصال MCP في Claude Code v2.1.335</td>
-              </tr>
-              <tr>
-                <td>Claude Desktop / Web</td>
-                <td>Custom Skill + MCP</td>
-                <td><a href="plugins/claude-ai/claude_desktop_config.json">claude_desktop_config.json</a> · <a href="plugins/claude-ai/README.md">README</a></td>
-                <td><a href="plugins/packages/sirag-claude-ai-dev.zip" download>sirag-claude-ai-dev.zip</a></td>
-                <td>Manifest OK / Host <code>NOT_RUN</code></td>
-              </tr>
-              <tr>
-                <td>Codex (OpenAI)</td>
-                <td><code>$sirag</code> · <code>/skills</code></td>
-                <td><a href=".agents/plugins/marketplace.json">marketplace.json</a> · <a href="plugins/codex/plugin.json">plugin.json</a> · <a href="plugins/codex/.mcp.json">.mcp.json</a></td>
-                <td><a href="plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td>
-                <td data-i18n="codexHostStatus">تثبيت CLI واختبار MCP محلي</td>
-              </tr>
-              <tr>
-                <td>ChatGPT / Custom GPT</td>
-                <td><code>SIRAG</code> · Custom GPT</td>
-                <td><a href="plugins/chatgpt/custom-gpt-instructions.md">Instructions</a> · <a href="plugins/chatgpt/openapi-actions.json">OpenAPI Action</a></td>
-                <td><a href="plugins/packages/sirag-chatgpt-dev.zip" download>sirag-chatgpt-dev.zip</a></td>
-                <td>Manifest OK / Host <code>NOT_RUN</code></td>
-              </tr>
-              <tr>
-                <td>Cursor</td>
-                <td><code>/sirag</code> · <code>@sirag</code></td>
-                <td><a href=".cursor-plugin/marketplace.json">marketplace.json</a> · <a href="plugins/cursor/.cursor-plugin/plugin.json">plugin.json</a> · <a href="plugins/cursor/mcp.json">mcp.json</a></td>
-                <td><a href="plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td>
-                <td data-i18n="cursorHostStatus">تحميل الإضافة في Cursor قديمًا (17 أداة v0.4)؛ خادم v4.0.0 يعرض 37 أداة</td>
-              </tr>
-              <tr>
-                <td>Gemini CLI (Google)</td>
-                <td><code>@sirag</code> · <code>activate_skill</code></td>
-                <td><a href="plugins/gemini-cli/gemini-extension.json">gemini-extension.json</a> · <a href="scripts/sirag_mcp.mjs">sirag_mcp.mjs</a></td>
-                <td><a href="plugins/packages/sirag-gemini-cli-dev.zip" download>sirag-gemini-cli-dev.zip</a></td>
-                <td data-i18n="geminiHostStatus">تثبيت الإضافة واتصال MCP في Windows v0.72.0</td>
-              </tr>
-              <tr>
-                <td>GitHub Copilot (VS Code / CLI)</td>
-                <td><code>/sirag</code> · <code>#file:standalone/SKILL.md</code></td>
-                <td><a href=".github/plugin/marketplace.json">marketplace.json</a> · <a href="plugins/github-copilot/README.md" data-ar="طريقة التثبيت" data-en="Installation guide">طريقة التثبيت</a></td>
-                <td><a href="plugins/packages/sirag-github-copilot-dev.zip" download>sirag-github-copilot-dev.zip</a></td>
-                <td data-i18n="copilotHostStatus">اختبار استدعاء أداة محلية في Copilot CLI v1.0.119</td>
-              </tr>
-              <tr>
-                <td>OpenCode v2</td>
-                <td><code>@sirag</code></td>
-                <td><a href="plugins/opencode/opencode.json">opencode.json</a> · <a href="plugins/opencode/README.md">README</a></td>
-                <td><a href="plugins/packages/sirag-opencode-dev.zip" download>sirag-opencode-dev.zip</a></td>
-                <td data-ar="تم التعرّف على المهارة واتصال MCP في Windows v2.4.3" data-en="Skill discovery and MCP connection verified on Windows v2.4.3">تم التعرّف على المهارة واتصال MCP في Windows v2.4.3</td>
-              </tr>
-              <tr>
-                <td>Portable (Agent Skills)</td>
-                <td><code>@sirag/SKILL.md</code> + MCP</td>
-                <td><a href="plugins/portable/gemini-extension.json">gemini-extension.json</a> · <a href="scripts/sirag_mcp.mjs">sirag_mcp.mjs</a></td>
-                <td><a href="plugins/packages/sirag-portable-dev.zip" download>sirag-portable-dev.zip</a></td>
-                <td>Manifest OK / Host <code>NOT_RUN</code></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 data-ar="حزم المهارة المحمولة 4.0.1" data-en="Portable skill packages 4.0.1">حزم المهارة المحمولة 4.0.1</h2>
+        <p data-ar="اختر مضيفك لتنزيل سير العمل وإشعار الحقوق." data-en="Choose your host to download the workflow and notice.">اختر مضيفك لتنزيل سير العمل وإشعار الحقوق.</p>
+        <ul class="archive-list">
+          <li><a href="plugins/packages/sirag-portable-dev.zip" download><span>Agent Skills</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-codex-dev.zip" download><span>Codex</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-chatgpt-dev.zip" download><span>ChatGPT</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-claude-code-dev.zip" download><span>Claude Code</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-claude-ai-dev.zip" download><span>Claude.ai / Desktop</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-antigravity-dev.zip" download><span>Antigravity</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-cursor-dev.zip" download><span>Cursor</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-gemini-cli-dev.zip" download><span>Gemini CLI</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-github-copilot-dev.zip" download><span>GitHub Copilot</span><bdi>ZIP</bdi></a></li>
+          <li><a href="plugins/packages/sirag-opencode-dev.zip" download><span>OpenCode</span><bdi>ZIP</bdi></a></li>
+        </ul>
+        <p><a href="plugins/packages/SHA256SUMS" data-ar="بصمات الملفات SHA-256" data-en="SHA-256 checksums">بصمات الملفات SHA-256</a></p>
       </div>
-
       <div class="card">
-        <h2 data-i18n="instTitle">التثبيت المحلي وتشغيل الاختبارات</h2>
-        <p data-i18n="instDesc">شغّل الأوامر من جذر المستودع باستخدام Python 3.13 وNode.js 22 أو أحدث.</p>
-        <pre class="prompt-box" style="font-size:0.82rem;">python -m scripts.geolex.lookup --query "Miocene" --track G-04
+        <h2 data-ar="البلوجنز مع MCP محلي" data-en="Plugins with local MCP">البلوجنز مع MCP محلي</h2>
+        <p data-ar="حزم أصلية لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI." data-en="Native packages for Codex, Claude Code, Copilot CLI, Cursor, Antigravity, and Gemini CLI.">حزم أصلية لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI.</p>
+        <p data-ar="اجتاز كل خادم 11 استدعاءً بعد الاستخراج، وعرض 37 أداة. تختبر هذه النتيجة تشغيل MCP المعزول." data-en="Each extracted server listed 37 tools and passed 11 isolated MCP calls.">اجتاز كل خادم 11 استدعاءً بعد الاستخراج، وعرض 37 أداة. تختبر هذه النتيجة تشغيل MCP المعزول.</p>
+        <div class="install-actions">
+          <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="حزم التطوير من GitHub Actions" data-en="Development packages on GitHub Actions">حزم التطوير من GitHub Actions</a>
+          <a class="btn outline" href="docs/PLATFORM_COMPATIBILITY.md" data-ar="نتائج التحقق حسب المضيف" data-en="Verification by host">نتائج التحقق حسب المضيف</a>
+        </div>
+        <h3 data-ar="التشغيل المباشر من المستودع" data-en="Run from the repository">التشغيل المباشر من المستودع</h3>
+        <p data-ar="استخدم Python 3.13 وNode.js 22 أو أحدث." data-en="Use Python 3.13 and Node.js 22 or newer.">استخدم Python 3.13 وNode.js 22 أو أحدث.</p>
+        <pre class="prompt-box">python -m scripts.geolex.lookup --query "Miocene" --track G-04
 python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
 node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</pre>
-        <p data-i18n="nativePluginGuide"><a href="plugins/INSTALL_AR.md#native-plugins">دليل الإضافات المستقلة وخادم MCP المحلي</a></p>
-        <div class="notice" style="margin-bottom:0;" data-i18n="honestFooter">
-          المشروع مفتوح المصدر وفق رخصة <a href="LICENSE">MIT</a>. تعرض <a href="docs/PLATFORM_COMPATIBILITY.md">مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل.
-        </div>
+        <p class="install-guide-links">
+          <a href="plugins/INSTALL_AR.md" lang="ar">دليل التثبيت بالعربية</a>
+          <a href="plugins/INSTALL_EN.md" lang="en">English installation guide</a>
+        </p>
       </div>
     </div>
-
-
   </section>
 </main>
 
@@ -975,23 +924,6 @@ const I18N = {
     thTarget: "المستهدف",
     thExec: "المنفّذ محليًا",
     thGold: "حالة Gold",
-    invokeGuide: "شغّل أدوات سِراج 4.0.1 من المستودع. يعرض الجدول حزم المنصات السابقة أثناء تجهيز الحزم الجديدة.",
-    pkgTitle: "الحزم والإضافات المتوافقة عبر المنصات الـ10 (plugins/)",
-    thPlatform: "المنصة / النموذج",
-    thInvoke: "الاستدعاء في الشات",
-    thManifest: "ملفات الـPlugin وMarketplace وMCP",
-    thFile: "الحزمة المحمولة",
-    thStatus: "الاختبار الفعلي",
-    instTitle: "التثبيت المحلي وتشغيل الاختبارات",
-    instDesc: "شغّل الأوامر من جذر المستودع باستخدام Python 3.13 وNode.js 22 أو أحدث.",
-    nativePluginGuide: "<a href='plugins/INSTALL_AR.md#native-plugins'>دليل الإضافات المستقلة وخادم MCP المحلي</a>",
-    codexHostStatus: "تثبيت CLI واختبار MCP محلي",
-    antigravityHostStatus: "نجح الفحص الصارم وتثبيت الإضافة في Windows v1.5.22",
-    cursorHostStatus: "تحميل الإضافة في Cursor قديمًا (17 أداة v0.4)؛ خادم v4.0.0 يعرض 37 أداة",
-    geminiHostStatus: "تثبيت الإضافة واتصال MCP في Windows v0.72.0",
-    copilotHostStatus: "اختبار استدعاء أداة محلية في Copilot CLI v1.0.119",
-    claudeCodeHostStatus: "تثبيت الإضافة واتصال MCP في Claude Code v2.1.335",
-    honestFooter: "المشروع مفتوح المصدر وفق رخصة <a href='LICENSE'>MIT</a>. تعرض <a href='docs/PLATFORM_COMPATIBILITY.md'>مصفوفة التوافق</a> نتائج تثبيت الإضافات وتشغيلها لكل عميل."
   },
   en: {
     brandMini: "SIRAG | سِرَاج",
@@ -1057,23 +989,6 @@ const I18N = {
     thTarget: "Target",
     thExec: "Executed Locally",
     thGold: "Gold / Gate Status",
-    invokeGuide: "Run the 4.0.1 toolkit from the checkout. The table lists the previous platform builds while refreshed packages are prepared.",
-    pkgTitle: "Cross-Platform Bundles, Marketplaces & MCP (10 Hosts)",
-    thPlatform: "AI Host / Platform",
-    thInvoke: "Chat Invocation",
-    thManifest: "Plugin / Marketplace / MCP Files",
-    thFile: "Portable ZIP",
-    thStatus: "Verification Status",
-    instTitle: "Local Install & Verification Commands",
-    instDesc: "Run these commands from the repository root with Python 3.13 and Node.js 22 or newer.",
-    nativePluginGuide: "<a href='plugins/INSTALL_EN.md#native-plugins-with-local-mcp'>Native plugins and local MCP setup</a>",
-    codexHostStatus: "CLI install and local MCP lookup verified",
-    antigravityHostStatus: "Strict validation and plugin installation verified on Windows v1.5.22",
-    cursorHostStatus: "Historical Cursor v0.4 CLI listed 17 tools; v4.0.0 exposes 37 MCP tools (isolated stdio verified)",
-    geminiHostStatus: "Extension installed and MCP connected on Windows v0.72.0",
-    copilotHostStatus: "Local tool call tested in Copilot CLI v1.0.119",
-    claudeCodeHostStatus: "Plugin installed and MCP connected in Claude Code v2.1.335",
-    honestFooter: "Open source under the <a href='LICENSE'>MIT license</a>. See the <a href='docs/PLATFORM_COMPATIBILITY.md'>compatibility matrix</a> for client installation and runtime results."
   }
 };
 

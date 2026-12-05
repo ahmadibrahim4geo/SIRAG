@@ -1,5 +1,6 @@
 """Layouts for the development packages that include SIRAG's local MCP runtime."""
 import json
+import re
 
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
@@ -43,6 +44,9 @@ def native_files(host, cache):
     }[host]
     source = json.loads(cache[f"plugins/{host}/{source_manifest}"])
     manifest = {key: source[key] for key in ("name", "description", "version")}
+    skill_version = re.search(rb'^  version: "([0-9A-Za-z.+-]+)"$', cache["standalone/SKILL.md"], re.M)
+    if skill_version is None or manifest["version"] != skill_version.group(1).decode("ascii"):
+        raise ValueError(f"Plugin version differs from the canonical skill for {host}")
     server = {"command": "node", "args": [f"{root_variable}/{SERVER_PATH}"]}
     files = {}
 

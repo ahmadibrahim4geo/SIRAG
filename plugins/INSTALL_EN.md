@@ -1,7 +1,6 @@
-# SIRAG Multi-Platform Installation & Invocation Guide (Phase 4)
+# Install SIRAG 4.0.1
 
-> **Official documentation verification date:** `2026-12-05` (`4.0.0`)
-> **Verification scope:** Ten portable skill archives and six plugins with local MCP (`37` tools) are tested from extracted packages. See the [compatibility matrix](../docs/PLATFORM_COMPATIBILITY.md) for exact host status vs isolated runtime checks.
+The [portable downloads](packages/) contain the workflow and notices. The six native archives include the local MCP runtime. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for the checks performed on 4.0.1 and earlier host tests.
 
 ---
 
@@ -62,7 +61,9 @@ Point the client at the extracted `sirag-<host>-plugin` folder. The repo marketp
 | Antigravity CLI | Run `agy plugin validate --strict ./dist/native/sirag-antigravity-plugin`, then `agy plugin install ./dist/native/sirag-antigravity-plugin`. [Antigravity plugin guide](https://antigravity.google/docs/build-plugins) |
 | Gemini CLI | Run `gemini extensions install ./dist/native/sirag-gemini-cli-plugin`. [Gemini CLI extension reference](https://geminicli.com/docs/extensions/reference/) |
 
-The package executes Node locally. Configure the MCP process environment with `SIRAG_WORKSPACE_ROOT` set to the authorized project's absolute path for file operations, and `SIRAG_PYTHON` if the document interpreter needs an explicit path. Use a workspace-specific configuration for a different project. Relative file inputs resolve under the configured project and file paths escaping it are rejected. ChatGPT Web and Claude.ai use the portable skill workflow. OpenCode uses its workspace skill and `opencode.json` adapter.
+Use Node.js 22 or newer and Python 3.13 for the local runtime. For document and translation checks, install `lxml`, `python-docx`, `Pillow`, and `defusedxml` in an isolated Python environment. The framework has a [pinned core validation profile](../requirements-core-ci.txt) that also includes Parquet benchmark support. Set `SIRAG_PYTHON` to the environment interpreter when the client would otherwise select another runtime.
+
+Set `SIRAG_WORKSPACE_ROOT` in the MCP process environment to the authorized project's absolute path when working with files. Relative file inputs resolve under this workspace. GeoLex writes its versioned SQLite lookup cache to a temporary location. Set `SIRAG_GEOLEX_CACHE_DIR` to another writable location if required. ChatGPT Web and Claude.ai use the portable workflow. OpenCode uses its workspace skill and `opencode.json` adapter. [Dependency guide](../docs/DEPENDENCIES.md)
 
 ---
 

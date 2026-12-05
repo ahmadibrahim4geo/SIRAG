@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "4.0.0",
-  "description": "SIRAG v4.0.0 portable bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, Arabic/English review, GRI GIS QA, and 37-tool MCP extension.",
+  "version": "4.0.1",
+  "description": "SIRAG v4.0.1 portable bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, Arabic/English review, GRI GIS QA, and 37-tool MCP extension.",
   "contextFileName": "SKILL.md",
   "mcpServers": {
     "sirag": {
