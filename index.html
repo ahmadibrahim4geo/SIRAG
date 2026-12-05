@@ -159,7 +159,7 @@
     .hero .btn { min-block-size: 44px; }
     .hero .btn.outline { color: #fff; border-color: var(--gold-light); }
     .hero-version { display: inline-block; margin-block-end: .65rem; font-size: .88rem; color: var(--gold-light); }
-    .evidence-link { margin-block: 0 1.2rem; color: var(--text-muted); }
+    .evidence-link { margin: 0; max-inline-size: 34ch; color: var(--text-muted); font-size: .88rem; }
     .evidence-link a { text-decoration: underline; text-underline-offset: .2em; }
     @media (max-width: 860px) {
       html { scroll-padding-block-start: 1rem; }
@@ -174,23 +174,21 @@
       margin: 0 auto;
       padding: 1.6rem 1.25rem 3.5rem;
     }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.95rem;
-      margin-bottom: 1rem;
+    .overview-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      flex-wrap: wrap;
+      padding: .4rem 0 1.1rem;
+      margin-block-end: 1rem;
+      border-block-end: 1px solid var(--border);
     }
-    .stat-card {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--green-deep);
-      border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      box-shadow: var(--shadow);
-    }
+    .stats-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .stat-card { display: flex; align-items: baseline; gap: .45rem; }
+    .stat-card + .stat-card { padding-inline-start: 1rem; border-inline-start: 1px solid var(--border); }
     .stat-card strong {
-      display: block;
-      font-size: 1.65rem;
+      font-size: 1.3rem;
       color: var(--green-deep);
       line-height: 1.2;
     }
@@ -408,13 +406,64 @@
     :is(#srcMore, #mthMore)[hidden] { display: none; }
     :is(#srcMore, #mthMore) { margin-block-start: 1rem; }
     @media (max-width: 580px) {
-      .stat-card { padding-inline: .6rem; }
-      .stat-card strong { font-size: 1.3rem; }
+      .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; inline-size: 100%; }
+      .stat-card { align-items: start; flex-direction: column; gap: .25rem; }
+      .stat-card + .stat-card { padding-inline-start: .65rem; }
       .tabs { margin-inline: -.25rem; }
       .tab-btn { white-space: nowrap; padding-inline: .7rem; }
     }
 
-    .archive-list { list-style: none; margin: .9rem 0; padding: 0; display: grid; gap: .45rem; }
+    #panel-install { max-inline-size: 64rem; margin-inline: auto; }
+    #panel-install:focus-visible { outline: none; }
+    #panel-install:focus-visible .setup-header h2 { text-decoration: underline .12em var(--gold); text-underline-offset: .15em; }
+    .setup-header { margin-block-end: 1rem; }
+    .setup-header h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); color: var(--green-deep); }
+    .setup-header p { margin: .25rem 0 0; color: var(--text-muted); }
+    .setup-paths { display: grid; gap: .65rem; }
+    .setup-path {
+      min-inline-size: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--cream-card);
+    }
+    .setup-path[open] { border-inline-start: 4px solid var(--green-deep); }
+    .setup-path > summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: .75rem;
+      padding: .9rem 1.1rem;
+      list-style: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+    .setup-path > summary::-webkit-details-marker { display: none; }
+    .setup-path > summary:hover { background: var(--cream); }
+    .setup-toggle {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--green-deep);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    .setup-toggle::before { content: "+"; }
+    .setup-path[open] > summary .setup-toggle::before { content: "−"; }
+    .setup-title { display: block; color: var(--green-deep); font-size: 1.12rem; font-weight: 750; }
+    .setup-description { display: block; color: var(--text-muted); font-size: .9rem; }
+    .setup-content { padding: 1rem 1.1rem; border-block-start: 1px solid var(--border); }
+    .setup-content > :first-child { margin-block-start: 0; }
+    .setup-content > :last-child { margin-block-end: 0; }
+    .setup-columns { display: grid; gap: 1rem 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+    .setup-columns h3 { margin-block: 0 .35rem; font-size: 1rem; color: var(--green-deep); }
+    .setup-requirements summary { cursor: pointer; font-weight: 700; min-block-size: 44px; padding-block: .55rem; }
+    .setup-requirements ul { margin-block: 0 .8rem; padding-inline-start: 1.25rem; }
+    .setup-code { margin-block: 0 .6rem; text-align: start; }
+    .setup-copy-status { color: var(--green-deep); font-size: .88rem; }
+    .archive-list { list-style: none; margin: .75rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .45rem; }
     .archive-list a {
       display: flex;
       align-items: center;
@@ -429,7 +478,12 @@
     .archive-list bdi { color: var(--text-muted); font-size: .78rem; }
     .install-actions, .install-guide-links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
     .install-actions .btn { min-block-size: 44px; }
-    .install-guide-links a { text-decoration: underline; text-underline-offset: .2em; }
+    .install-guide-links { margin-block: 1rem 0; }
+    .install-guide-links a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 660px) {
+      .setup-columns { grid-template-columns: 1fr; }
+      .setup-path > summary, .setup-content { padding-inline: .8rem; }
+    }
   </style>
 </head>
 <body>
@@ -462,7 +516,7 @@
       <p data-i18n="heroSub">جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والتحليل المكاني.</p>
       <div class="hero-actions">
         <a class="btn gold" href="#panel-workbench" data-section="workbench" data-i18n="openWorkbench">افتح موجّه الطلبات</a>
-        <a class="btn outline" href="#panel-install" data-section="install" data-i18n="localStart">التشغيل المحلي</a>
+        <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل المحلي</a>
       </div>
     </div>
     <div class="banner-frame">
@@ -472,21 +526,23 @@
 </section>
 
 <main id="content" tabindex="-1">
-  <div class="stats-grid">
-    <div class="stat-card">
-      <strong>61</strong>
-      <span data-i18n="statSkills">مهارة متخصصة</span>
+  <div class="overview-strip">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <strong>61</strong>
+        <span data-i18n="statSkills">مهارة متخصصة</span>
+      </div>
+      <div class="stat-card">
+        <strong>101</strong>
+        <span data-i18n="statMethods">بطاقة منهجية</span>
+      </div>
+      <div class="stat-card">
+        <strong>37</strong>
+        <span data-i18n="statTools">أداة MCP محلية</span>
+      </div>
     </div>
-    <div class="stat-card">
-      <strong>101</strong>
-      <span data-i18n="statMethods">بطاقة منهجية</span>
-    </div>
-    <div class="stat-card">
-      <strong>37</strong>
-      <span data-i18n="statTools">أداة MCP محلية</span>
-    </div>
+    <p class="evidence-link" data-i18n="releaseEvidence">تجريبي. راجع <a href="docs/LIMITATIONS.md">حدود التحقق</a> قبل استخدام النتائج في النشر العلمي.</p>
   </div>
-  <p class="evidence-link" data-i18n="releaseEvidence">تجريبي. راجع <a href="docs/LIMITATIONS.md">حدود التحقق</a> قبل استخدام النتائج في النشر العلمي.</p>
 
   <div class="tabs" role="tablist" aria-label="أقسام سِراج">
     <button type="button" class="tab-btn" id="tab-workbench" role="tab" aria-selected="true" data-tab="workbench" data-i18n="tabWorkbench">موجّه الطلبات</button>
@@ -805,11 +861,77 @@
 
   <!-- TAB 4: INSTALL & PACKAGES -->
   <section id="panel-install" role="tabpanel" aria-labelledby="tab-install" tabindex="-1" hidden>
-    <div class="two-col">
-      <div class="card">
-        <h2 data-ar="حزم المهارة المحمولة 4.0.1" data-en="Portable skill packages 4.0.1">حزم المهارة المحمولة 4.0.1</h2>
-        <p data-ar="اختر مضيفك لتنزيل سير العمل وإشعار الحقوق." data-en="Choose your host to download the workflow and notice.">اختر مضيفك لتنزيل سير العمل وإشعار الحقوق.</p>
-        <ul class="archive-list">
+    <header class="setup-header">
+      <h2 data-ar="ابدأ تشغيل سِراج" data-en="Get started with SIRAG">ابدأ تشغيل سِراج</h2>
+      <p data-ar="اختر التشغيل على جهازك، أو التثبيت داخل برنامجك، أو تنزيل المهارة فقط." data-en="Run the tools on your computer, install a plugin in your host, or download the skill.">اختر التشغيل على جهازك، أو التثبيت داخل برنامجك، أو تنزيل المهارة فقط.</p>
+    </header>
+
+    <div class="setup-paths">
+      <details class="setup-path" id="setup-local">
+        <summary>
+          <span>
+            <span class="setup-title" data-ar="شغّل الأدوات محليًا" data-en="Run the tools locally">شغّل الأدوات محليًا</span>
+            <span class="setup-description" data-ar="متطلبات Python وNode.js وأوامر للتجربة من المستودع" data-en="Python and Node.js requirements and commands to try from the repository">متطلبات Python وNode.js وأوامر للتجربة من المستودع</span>
+          </span>
+          <span class="setup-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="setup-content setup-columns">
+          <div>
+            <h3 data-ar="قبل التشغيل" data-en="Before you run">قبل التشغيل</h3>
+            <p data-ar="افتح الطرفية من جذر مستودع سِراج." data-en="Open a terminal at the root of the SIRAG repository.">افتح الطرفية من جذر مستودع سِراج.</p>
+            <details class="setup-requirements">
+              <summary data-ar="المتطلبات" data-en="Requirements">المتطلبات</summary>
+              <ul>
+                <li><bdi>Python 3.13</bdi></li>
+                <li><bdi>Node.js</bdi> <span data-ar="الإصدار 22 أو أحدث" data-en="22 or newer">الإصدار 22 أو أحدث</span></li>
+              </ul>
+            </details>
+            <a href="docs/DEPENDENCIES.md" data-ar="تبعيات المستندات والتحليل" data-en="Document and analysis dependencies">تبعيات المستندات والتحليل</a>
+          </div>
+          <div>
+            <h3 data-ar="جرّب الأوامر" data-en="Try the commands">جرّب الأوامر</h3>
+            <pre class="prompt-box setup-code" dir="ltr"><code id="setup-command">python -m scripts.geolex.lookup --query "Miocene" --track G-04
+python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
+node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code></pre>
+            <div class="install-actions">
+              <button class="btn outline" type="button" id="copy-setup-command" data-ar="نسخ الأوامر" data-en="Copy commands">نسخ الأوامر</button>
+              <span class="setup-copy-status" id="copy-setup-status" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="setup-path">
+        <summary>
+          <span>
+            <span class="setup-title" data-ar="ثبّت إضافة مع MCP" data-en="Install a plugin with MCP">ثبّت إضافة مع MCP</span>
+            <span class="setup-description" data-ar="لتشغيل أدوات سِراج من داخل أحد البرامج المدعومة" data-en="Run SIRAG tools from a supported host application">لتشغيل أدوات سِراج من داخل أحد البرامج المدعومة</span>
+          </span>
+          <span class="setup-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="setup-content">
+          <p><bdi>Codex · Claude Code · Copilot CLI · Cursor · Antigravity · Gemini CLI</bdi></p>
+          <details class="setup-requirements">
+            <summary data-ar="المتطلبات" data-en="Requirements">المتطلبات</summary>
+            <p data-ar="يتطلب الخادم Node.js 22 أو أحدث وPython 3.13. يوضح دليل التثبيت إعداد مسار المشروع والتبعيات الإضافية." data-en="The server requires Node.js 22 or newer and Python 3.13. The installation guide covers the project path and extra dependencies.">يتطلب الخادم Node.js 22 أو أحدث وPython 3.13. يوضح دليل التثبيت إعداد مسار المشروع والتبعيات الإضافية.</p>
+          </details>
+          <div class="install-actions">
+            <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="حزم الإضافات على GitHub" data-en="Plugin packages on GitHub">حزم الإضافات على GitHub</a>
+            <a class="btn outline" href="docs/PLATFORM_COMPATIBILITY.md" data-ar="توافق البرامج ونتائج الفحص" data-en="Host compatibility and checks">توافق البرامج ونتائج الفحص</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="setup-path">
+        <summary>
+          <span>
+            <span class="setup-title" data-ar="نزّل المهارة المحمولة" data-en="Download the portable skill">نزّل المهارة المحمولة</span>
+            <span class="setup-description" data-ar="ملفات ZIP للإصدار 4.0.1 حسب البرنامج الذي تستخدمه" data-en="Version 4.0.1 ZIP files for your host application">ملفات ZIP للإصدار 4.0.1 حسب البرنامج الذي تستخدمه</span>
+          </span>
+          <span class="setup-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="setup-content">
+          <ul class="archive-list">
           <li><a href="plugins/packages/sirag-portable-dev.zip" download><span>Agent Skills</span><bdi>ZIP</bdi></a></li>
           <li><a href="plugins/packages/sirag-codex-dev.zip" download><span>Codex</span><bdi>ZIP</bdi></a></li>
           <li><a href="plugins/packages/sirag-chatgpt-dev.zip" download><span>ChatGPT</span><bdi>ZIP</bdi></a></li>
@@ -821,26 +943,14 @@
           <li><a href="plugins/packages/sirag-github-copilot-dev.zip" download><span>GitHub Copilot</span><bdi>ZIP</bdi></a></li>
           <li><a href="plugins/packages/sirag-opencode-dev.zip" download><span>OpenCode</span><bdi>ZIP</bdi></a></li>
         </ul>
-        <p><a href="plugins/packages/SHA256SUMS" data-ar="بصمات الملفات SHA-256" data-en="SHA-256 checksums">بصمات الملفات SHA-256</a></p>
-      </div>
-      <div class="card">
-        <h2 data-ar="البلوجنز مع MCP محلي" data-en="Plugins with local MCP">البلوجنز مع MCP محلي</h2>
-        <p data-ar="حزم أصلية لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI." data-en="Native packages for Codex, Claude Code, Copilot CLI, Cursor, Antigravity, and Gemini CLI.">حزم أصلية لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI.</p>
-        <p data-ar="اجتاز كل خادم 11 استدعاءً بعد الاستخراج، وعرض 37 أداة. تختبر هذه النتيجة تشغيل MCP المعزول." data-en="Each extracted server listed 37 tools and passed 11 isolated MCP calls.">اجتاز كل خادم 11 استدعاءً بعد الاستخراج، وعرض 37 أداة. تختبر هذه النتيجة تشغيل MCP المعزول.</p>
-        <div class="install-actions">
-          <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="حزم التطوير من GitHub Actions" data-en="Development packages on GitHub Actions">حزم التطوير من GitHub Actions</a>
-          <a class="btn outline" href="docs/PLATFORM_COMPATIBILITY.md" data-ar="نتائج التحقق حسب المضيف" data-en="Verification by host">نتائج التحقق حسب المضيف</a>
+          <p><a href="plugins/packages/SHA256SUMS" data-ar="بصمات الملفات SHA-256" data-en="SHA-256 checksums">بصمات الملفات SHA-256</a></p>
         </div>
-        <h3 data-ar="التشغيل المباشر من المستودع" data-en="Run from the repository">التشغيل المباشر من المستودع</h3>
-        <p data-ar="استخدم Python 3.13 وNode.js 22 أو أحدث." data-en="Use Python 3.13 and Node.js 22 or newer.">استخدم Python 3.13 وNode.js 22 أو أحدث.</p>
-        <pre class="prompt-box">python -m scripts.geolex.lookup --query "Miocene" --track G-04
-python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
-node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</pre>
-        <p class="install-guide-links">
-          <a href="plugins/INSTALL_AR.md" lang="ar">دليل التثبيت بالعربية</a>
-          <a href="plugins/INSTALL_EN.md" lang="en">English installation guide</a>
-        </p>
-      </div>
+      </details>
+    </div>
+
+    <div class="install-guide-links">
+      <a href="plugins/INSTALL_AR.md" lang="ar">دليل التثبيت بالعربية</a>
+      <a href="plugins/INSTALL_EN.md" lang="en">English installation guide</a>
     </div>
   </section>
 </main>
@@ -1238,6 +1348,8 @@ for (const link of document.querySelectorAll("a[data-section]")) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const setupTarget = document.getElementById(link.dataset.setupTarget ?? "");
+    if (setupTarget) setupTarget.open = true;
     switchTab(link.dataset.section, { updateHistory: true, moveFocus: true });
   });
 }
@@ -1279,6 +1391,7 @@ function toggleLang() {
     if (I18N[LANG][key]) el.innerHTML = I18N[LANG][key];
   });
   for (const el of document.querySelectorAll("[data-ar][data-en]")) el.textContent = el.dataset[LANG];
+  document.getElementById("copy-setup-status").textContent = "";
   buildPrompt();
   if (activeTab === "sources") renderSources();
   if (activeTab === "methods") renderMethods();
@@ -1565,6 +1678,17 @@ async function copyText(text) {
   if (!navigator.clipboard?.writeText) throw Error("Clipboard unavailable");
   await navigator.clipboard.writeText(text);
 }
+
+
+document.getElementById("copy-setup-command").addEventListener("click", async () => {
+  const status = document.getElementById("copy-setup-status");
+  try {
+    await copyText(document.getElementById("setup-command").textContent);
+    status.textContent = LANG === "ar" ? "تم نسخ الأوامر" : "Commands copied";
+  } catch {
+    status.textContent = LANG === "ar" ? "حدّد الأوامر وانسخها يدويًا." : "Select and copy the commands manually.";
+  }
+});
 
 const catalogPaging = {sources: 30, methods: 30};
 const catalogLoads = new Map();
