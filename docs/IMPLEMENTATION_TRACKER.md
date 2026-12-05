@@ -6,6 +6,8 @@ Release preparation fixes install prerequisites, explicit place and period match
 
 The workbench uses the existing brand assets. Modern Web Guidance 1.0.1 guides `tabs`, `navbar`, and `accessibility` informed the section links, explicit keyboard activation, focus visibility and page structure. The local UI/UX Pro Max lookup covered unobscured focus and keyboard navigation. The browser verified Arabic RTL and English LTR, keyboard tab activation, the browser back action, and the layout at a 390 px viewport. Local commands in the updated README and workbench were executed against the bundled inputs.
 
+The distribution review added validation on pull requests into `main` and enabled Bash pipeline failure propagation for package builds. The standalone and framework verifier compares every entry with the checkout before running bundled tests. A fixture covers rejection of a changed knowledge file before execution. The workbench and bilingual distribution guides use the public portable download paths and document the 14-day retention period for signed-in GitHub Actions downloads.
+
 ## V4.0 Unified Geography & Geoscience Integration — 5 December 2026
 
 - **Architecture & Contracts (`P0–P2`):** Created `core/contracts/*.schema.json` (`geolex-concept`, `domain-pack`, `geoscience-entity`, `gazetteer-entity`), `knowledge/geolex/policies/governance.json`, license quarantine (`GADM`, `WDPA`, `IUCN`, `UNWTO`, `AGROVOC`, `Tashkeela`), `knowledge/domains/domain-registry.json` + `DP-01..10.json`, and `knowledge/geoscience/tracks.json` (`14` tracks `G-01..14`). See [SIRAG_V4_EXECUTION_TRACKER.md](../reports/SIRAG_V4_EXECUTION_TRACKER.md).

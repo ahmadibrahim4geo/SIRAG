@@ -42,7 +42,7 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ### Native plugins with local MCP
 
-Download `sirag-development-packages` from a successful [GitHub Actions run](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml) or build from the repository. Each `sirag-<host>-plugin-dev.zip` contains the host manifest, one SIRAG skill and the framework runtime.
+Sign in to GitHub and open a successful [GitHub Actions run on main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain). Download `sirag-development-packages` from **Artifacts** within 14 days of the run, or build from the repository with the commands below. Each `sirag-<host>-plugin-dev.zip` contains the host manifest, one SIRAG skill and the framework runtime.
 
 ```bash
 python scripts/build_skill_bundle.py --native --out dist/native

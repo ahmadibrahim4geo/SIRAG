@@ -2,14 +2,16 @@ import json,sys,tempfile,unittest,zipfile,hashlib
 import os
 import subprocess
 from pathlib import Path
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build_skill_bundle import build,root_skill
+from check_skill_archives import verify
 class BundleTests(unittest.TestCase):
     def setup_repo(self,root):
         def write(n,s):
             p=root/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf-8')
         skills=[f'skill-{i}' for i in range(61)]
-        source='# Synthetic skill\n'+'\n'.join(f'- **{n}** — fixture' for n in skills)+'\n## Capability limits\nThis standalone skill supplies test guidance.\n'
+        source='# Scientific Intelligence for Research and Analysis in Geography\n'+'\n'.join(f'- **{n}** — fixture' for n in skills)+'\n## Capability limits\nThis standalone skill supplies test guidance.\n'
         write('standalone/SKILL.md',source);write('SKILL.md',root_skill(source));write('NOTICE.md','fixture')
         names=['SKILL.md','standalone/SKILL.md','NOTICE.md','plugins/platforms.json','plugins/full-bundle-files.json','knowledge/sample.jsonl']
         write('knowledge/sample.jsonl','{"id":"1"}\n')
@@ -26,6 +28,29 @@ class BundleTests(unittest.TestCase):
             rebuilt = build(p / 'dist-rebuilt', root)
             self.assertEqual([entry['sha256'] for entry in r], [entry['sha256'] for entry in rebuilt])
             with self.assertRaises(FileExistsError):build(out,root)
+
+    def test_archive_verifier_checks_source_bytes_before_running_fixtures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'repo'
+            root.mkdir()
+            self.setup_repo(root)
+            out = Path(directory) / 'dist'
+            build(out, root)
+            with patch('check_skill_archives.check_framework_fixture') as run_fixture, patch('builtins.print'):
+                self.assertEqual(len(verify(out, root)), 2)
+                run_fixture.assert_called_once()
+                run_fixture.reset_mock()
+
+                filename = out / 'sirag-framework-dev.zip'
+                with zipfile.ZipFile(filename) as archive:
+                    members = {name: archive.read(name) for name in archive.namelist()}
+                members['sirag/knowledge/sample.jsonl'] = b'{"id":"2"}\n'
+                with zipfile.ZipFile(filename, 'w') as archive:
+                    for name, data in members.items():
+                        archive.writestr(name, data)
+                with self.assertRaisesRegex(ValueError, r'Archive bytes differ.*sirag/knowledge/sample.jsonl'):
+                    verify(out, root)
+                run_fixture.assert_not_called()
     def test_secret_and_missing_manifest_rejected_before_output(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);root=p/'repo';root.mkdir();names=self.setup_repo(root)

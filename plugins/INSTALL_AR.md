@@ -46,7 +46,7 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ### الإضافات المستقلة مع خادم MCP المحلي
 
-نزّل مرفق `sirag-development-packages` من [تشغيل ناجح على GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml)، أو ابنِ الحزم من المستودع:
+سجّل الدخول إلى GitHub وافتح [تشغيلًا ناجحًا على الفرع main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain). نزّل مرفق `sirag-development-packages` من قسم **Artifacts** خلال 14 يومًا من التشغيل، أو شغّل أوامر البناء التالية من جذر المستودع.
 
 ```powershell
 python scripts/build_skill_bundle.py --native --out dist/native
