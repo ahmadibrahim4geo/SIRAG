@@ -1,6 +1,6 @@
-# Install SIRAG 4.0.1
+# Install SIRAG 4.1.0
 
-The [portable downloads](packages/) contain the workflow and notices. The six native archives include the local MCP runtime. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for the checks performed on 4.0.1 and earlier host tests.
+The [portable downloads](packages/) contain the workflow and notices. The six native archives include the local MCP runtime. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for the checks performed on 4.1.0 and earlier host tests.
 
 ---
 
@@ -69,7 +69,7 @@ Set `SIRAG_WORKSPACE_ROOT` in the MCP process environment to the authorized proj
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **37 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
 
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).
@@ -104,7 +104,7 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **37 tools**
 31. `sirag_audit_long_pdf` — inspects text layers of authorized local PDFs with SHA-256 binding and chapter page ranges.
 32. `sirag_repair_academic_numbering` — audits existing DOCX numbering/indexes or writes a reviewed numbering-only repair copy.
 33. `sirag_apply_advisory_edits` — applies only accepted advisory session issues to a new DOCX copy.
-34. `sirag_geolex_lookup` — searches unified GeoLex (`20,165` concepts, `120` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs / `G-01..14` tracks.
+34. `sirag_geolex_lookup` — searches unified GeoLex (`20,225` concepts, `120` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs / `G-01..14` tracks.
 35. `sirag_resolve_entity` — disambiguates `gazetteer.json` (`15,873` places with `valid_from`/`valid_to` & heritage masking) from `geoscience_entities.jsonl` (`4,741` lithostratigraphic/geomorphic units, `G-A04`).
 36. `sirag_compute_equation` — computes domain-guarded geographic, hydrological & demographic equations (`42` domain + `3` core equations) with invariant checks.
 37. `sirag_domain_qa` — runs deterministic `G-A01..30` and `H-A01..24` checks (circular azimuth mean `G-A09`, structural conventions `G-A08`, `<LOD` `G-A11`, domain traps).

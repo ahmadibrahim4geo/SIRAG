@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Independent Arabic Linguistic Review Evaluation Protocol",
+  "recorded_user_observation": {
+    "status": "UNPUBLISHED_UNMEASURED_USER_NOTE",
+    "summary": "Owner reported positive feedback from an academic Arabic proofreading specialist; recorded solely as an unmeasured user observation and NEVER treated as formal certification.",
+    "consent_required_for_study": true,
+    "anonymization_required": true,
+    "preserve_author_copyright": true
+  },
+  "evaluation_protocol": {
+    "design": "before_after_anonymized_comparison",
+    "metrics": ["precision", "recall", "f0_5", "false_edits", "protected_span_violations", "mqm_severity"],
+    "minimum_independent_reviewers": 2,
+    "current_independent_status": "BLOCKED_HUMAN"
+  }
+}

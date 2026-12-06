@@ -38,3 +38,9 @@ See [field, spatial, climate and hydrology workflows](../../docs/FIELD_SPATIAL_C
 Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.
 
 Use [method completion extensions](../../docs/METHOD_COMPLETION_EXTENSIONS.md) for explicit graph-based basin morphometry or nested spatial GWR validation when appropriate; do not claim MGWR or flood modeling from these components.
+
+## Surface Hydrology Routes A–G & Verification Gates (§6.1–6.6)
+
+- Strictly separate **Route A (DEM Delineation/Morphometry)**, **Route B (IDF Precipitation Frequency)**, **Route C (Rational / NRCS-CN Rainfall-Runoff)**, **Route D (Muskingum / Detention Routing)**, **Route E (Hydraulic 1D/2D Modeling)**, **Route F (NSE/KGE/PBIAS Calibration)**, and **Route G (Hydrology/Drainage Engineering Report Review)**.
+- **Mandatory Gates:** `Flow Accumulation ≠ Discharge (m³/s) ≠ Flood Depth (m)`; `SCS CN ≠ Rational C`; `R²` alone never validates hydrograph calibration when `NSE < 0.50` or `|PBIAS| > 25%`; mask natural endorheic sinks before pit filling.
+- Implementation & specs: [knowledge/hydrology/specs.json](../../knowledge/hydrology/specs.json) and [scripts/hydrology_pipeline.py](../../scripts/hydrology_pipeline.py).

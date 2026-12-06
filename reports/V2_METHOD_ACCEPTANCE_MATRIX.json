@@ -1,0 +1,461 @@
+[
+  {
+    "method_id": "mgwr-gam-backfitting",
+    "family": "spatial-statistics",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/mgwr_engine.py",
+      "test_file": "tests/test_phase12_native_gis_mgwr.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "e2sfca-gaussian",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "crime-rate-per-100k",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "reilly-breaking-point",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "efficiency-gap-electoral",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "spatial-gini",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "clark-evans-r",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "space-time-prism-ppa",
+    "family": "human-geography",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E2",
+    "fixture": {
+      "module": "scripts/equations.mjs",
+      "test_file": "tests/unit/phase06_human_branches.test.mjs",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "theis-1935",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "cooper-jacob-1946",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "thiem-1906",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "step-drawdown-jacob",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "theis-recovery",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "hydrochemical-cbe-sar",
+    "family": "groundwater",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "modflow6-manual-deck-probe",
+    "family": "groundwater",
+    "component_status": "PROBE_MANUAL_DECK",
+    "evidence_tier": "E1",
+    "fixture": {
+      "module": "scripts/groundwater_pipeline.py",
+      "test_file": "tests/test_phase09_groundwater_analytical.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "rational-si",
+    "family": "surface-hydrology",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydrology_pipeline.py",
+      "test_file": "tests/test_phase10_hydrology.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "nrcs-cn-si",
+    "family": "surface-hydrology",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydrology_pipeline.py",
+      "test_file": "tests/test_phase10_hydrology.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "muskingum-routing",
+    "family": "surface-hydrology",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydrology_pipeline.py",
+      "test_file": "tests/test_phase10_hydrology.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "nse-kge-pbias",
+    "family": "surface-hydrology",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydrology_pipeline.py",
+      "test_file": "tests/test_phase10_hydrology.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "manning-si",
+    "family": "hydraulics",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydraulics_pipeline.py",
+      "test_file": "tests/test_phase11_hydraulics.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "culvert-inlet-outlet",
+    "family": "hydraulics",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/hydraulics_pipeline.py",
+      "test_file": "tests/test_phase11_hydraulics.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "epa-swmm-5.2-adapter",
+    "family": "hydraulics",
+    "component_status": "REAL_ENGINE_EXECUTED",
+    "evidence_tier": "E4",
+    "fixture": {
+      "module": "scripts/hydraulics_pipeline.py",
+      "test_file": "tests/test_phase11_hydraulics.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "alphaearth-dequantization",
+    "family": "geoai-eo",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/geoai_eo_pipeline.py",
+      "test_file": "tests/test_phase13_geoai_eo.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "stac-cog-zarr-geoparquet",
+    "family": "geoai-eo",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/geoai_eo_pipeline.py",
+      "test_file": "tests/test_phase13_geoai_eo.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "landsat-c2-qa-scaling",
+    "family": "geoai-eo",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/geoai_eo_pipeline.py",
+      "test_file": "tests/test_phase13_geoai_eo.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "ogc-sensorthings-8check-qc",
+    "family": "iot-aiot",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/iot_aiot_pipeline.py",
+      "test_file": "tests/test_phase14_iot_aiot.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  },
+  {
+    "method_id": "w3c-prov-rocrate-croissant",
+    "family": "security-provenance",
+    "component_status": "PYTHON_NODE_VERIFIED",
+    "evidence_tier": "E3",
+    "fixture": {
+      "module": "scripts/security_and_provenance.py",
+      "test_file": "tests/test_phase15_security_provenance.py",
+      "status": "VERIFIED_V2"
+    },
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+    "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration."
+  }
+]

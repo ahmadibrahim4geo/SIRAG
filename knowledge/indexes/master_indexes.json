@@ -1,0 +1,897 @@
+{
+  "schema_version": "2.0.0",
+  "generated_from_single_source": true,
+  "facets": {
+    "by_domain": {
+      "primary_domains": {
+        "agricultural_rural_geography": 372,
+        "biogeography_conservation": 267,
+        "cartography_visualization": 100,
+        "climate_arid_cryosphere": 405,
+        "crs_standards": 88,
+        "economic_industrial_energy": 1099,
+        "geocomputing_geoai": 37,
+        "geology_earth_sciences": 8203,
+        "geomorphology_terrain": 518,
+        "gis_spatial_analysis": 706,
+        "historical_cultural_regional": 690,
+        "hydrology_water_resources": 545,
+        "marine_coastal_geography": 336,
+        "medical_health_geography": 495,
+        "political_electoral_geography": 2090,
+        "remote_sensing": 973,
+        "soils_environment_hazards": 350,
+        "spatial_db_webgis": 157,
+        "statistics_research_methods": 429,
+        "surveying_geodesy": 834,
+        "tourism_heritage_geography": 281,
+        "transport_aviation_mobility": 468,
+        "urban_population_services": 782
+      },
+      "domain_packs": [
+        "DP-01",
+        "DP-02",
+        "DP-03",
+        "DP-04",
+        "DP-05",
+        "DP-06",
+        "DP-07",
+        "DP-08",
+        "DP-09",
+        "DP-10"
+      ],
+      "geoscience_tracks": [
+        "G-01",
+        "G-02",
+        "G-03",
+        "G-04",
+        "G-05",
+        "G-06",
+        "G-07",
+        "G-08",
+        "G-09",
+        "G-10",
+        "G-11",
+        "G-12",
+        "G-13",
+        "G-14"
+      ]
+    },
+    "by_concept": {
+      "total_unique_concepts": 20225,
+      "source_file": "knowledge/geolex/concepts.jsonl"
+    },
+    "by_language": {
+      "translation_packs": [
+        "african_and_other",
+        "cjk",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "rtl_non_ar",
+        "ru",
+        "south_asia",
+        "t3_experimental",
+        "zh"
+      ],
+      "geolex_language_coverage": {
+        "en": 20165,
+        "ar": 20165,
+        "fr": 478,
+        "es": 492,
+        "de": 446,
+        "ru": 424,
+        "zh": 542
+      }
+    },
+    "by_research_method": {
+      "total_methods": 101,
+      "method_ids": [
+        "buffer",
+        "clip",
+        "intersect",
+        "union",
+        "dissolve",
+        "spatial-join",
+        "overlay",
+        "erase",
+        "near",
+        "euclidean-distance",
+        "geodesic-distance",
+        "nearest-neighbor",
+        "proximity",
+        "shortest-path",
+        "closest-facility",
+        "service-area",
+        "od-cost-matrix",
+        "centrality",
+        "connectivity",
+        "kernel-density",
+        "point-density",
+        "quadrat",
+        "point-pattern",
+        "moran-i",
+        "lisa",
+        "getis-ord-gi-star",
+        "spatial-weights",
+        "spatial-autocorrelation",
+        "spatial-regression",
+        "gwr-mgwr",
+        "model-diagnostics",
+        "idw",
+        "kriging",
+        "spline",
+        "rbf",
+        "cross-validation",
+        "ahp",
+        "topsis",
+        "weighted-overlay",
+        "fuzzy-overlay",
+        "suitability",
+        "sensitivity",
+        "horn-slope",
+        "aspect",
+        "curvature",
+        "tpi",
+        "tri",
+        "hillshade",
+        "profiles",
+        "geomorphometry",
+        "fill-breach",
+        "flow-direction",
+        "flow-accumulation",
+        "watershed",
+        "stream-extraction",
+        "drainage-morphometry",
+        "flood",
+        "landslide",
+        "erosion",
+        "desertification",
+        "drought",
+        "coastal-risk",
+        "urban-growth",
+        "urban-sprawl",
+        "land-use-transition",
+        "urban-suitability",
+        "population-density",
+        "population-distribution",
+        "population-concentration",
+        "population-change",
+        "areal-interpolation",
+        "service-indicators",
+        "coverage",
+        "efficiency",
+        "accessibility",
+        "spatial-equity",
+        "site-selection",
+        "capacity",
+        "climate-mean",
+        "climate-trend",
+        "climate-extremes",
+        "climate-interpolation",
+        "seasonal-comparison",
+        "preprocessing",
+        "spectral-indices",
+        "classification",
+        "change-detection",
+        "lst",
+        "viewshed",
+        "line-of-sight",
+        "terrain-panorama",
+        "landscape-metrics",
+        "fragmentation",
+        "landscape-connectivity",
+        "space-time",
+        "time-series",
+        "change-trend",
+        "random-forest",
+        "xgboost",
+        "spatial-ml",
+        "ml-classification-regression"
+      ]
+    },
+    "by_country_jurisdiction": {
+      "profile_codes": [
+        "SA",
+        "AE-AbuDhabi",
+        "AE-Dubai",
+        "AE-other",
+        "EG",
+        "QA",
+        "OM",
+        "KW",
+        "BH"
+      ],
+      "status": "ACTIVE_WITH_LOCAL_CODE_GATES"
+    },
+    "by_dataset": {
+      "sources_manifest_count": 27,
+      "v2_reference_sources_count": 60
+    },
+    "by_engine": {
+      "extras": [
+        "core",
+        "dev-test",
+        "documents",
+        "eo",
+        "geo",
+        "geoai",
+        "geolex",
+        "groundwater",
+        "hydraulics",
+        "hydrology",
+        "iot",
+        "language-ar",
+        "language-de",
+        "language-en",
+        "language-es",
+        "language-fr",
+        "language-ru",
+        "language-zh",
+        "mcp",
+        "native-arcgis-pro",
+        "native-arcmap",
+        "native-qgis"
+      ],
+      "platforms": [
+        "portable",
+        "codex",
+        "chatgpt",
+        "claude-code",
+        "claude-ai",
+        "antigravity",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    "by_workflow": {
+      "geoscience_workflows": [
+        "GEO-W01",
+        "GEO-W02",
+        "GEO-W03",
+        "GEO-W04",
+        "GEO-W05",
+        "GEO-W06",
+        "GEO-W07",
+        "GEO-W08",
+        "GEO-W09",
+        "GEO-W10",
+        "GEO-W11",
+        "GEO-W12",
+        "GEO-W13",
+        "GEO-W14",
+        "GEO-W15",
+        "GEO-W16",
+        "GEO-W17",
+        "GEO-W18"
+      ],
+      "domain_workflows": [
+        "HG-W01",
+        "HG-W02",
+        "HG-W03",
+        "HG-W04",
+        "HG-W05",
+        "HG-W06",
+        "HG-W07",
+        "HG-W08",
+        "HG-W09",
+        "HG-W10",
+        "HG-W11",
+        "HG-W12",
+        "HG-W13",
+        "HG-W14",
+        "HG-W15",
+        "HG-W16"
+      ]
+    },
+    "by_report_type": [
+      "research-paper",
+      "masters-thesis",
+      "doctoral-dissertation",
+      "research-proposal",
+      "literature-review",
+      "systematic-review",
+      "scoping-review",
+      "case-study",
+      "scientific-report",
+      "hydrology-drainage-report",
+      "groundwater-report",
+      "data-source-portal-report",
+      "geographic-atlas",
+      "conference-paper"
+    ],
+    "by_evidence_level": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "by_open_license_status": {
+      "IMPORT": 8,
+      "LOCAL_OPTIONAL": 2,
+      "BLOCKED": 5,
+      "REFERENCE": 12
+    },
+    "by_benchmark_coverage": {
+      "axes_count": 20,
+      "total_minimum_cases": 42000,
+      "branch_cards_count": 30
+    },
+    "by_acronym": {
+      "count": 132,
+      "source_file": "knowledge/geolex/acronyms.json"
+    },
+    "by_geographical_entity": {
+      "gazetteer_file": "knowledge/arabic/diacritization/geographical_names/gazetteer.json",
+      "geoscience_entities_file": "knowledge/geoscience/geoscience_entities.jsonl"
+    },
+    "by_scientific_question": {
+      "branches": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-15",
+        "BR-16",
+        "BR-17",
+        "BR-18",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-22",
+        "BR-23",
+        "BR-24",
+        "BR-25",
+        "BR-26",
+        "BR-27",
+        "BR-28",
+        "BR-29",
+        "BR-30"
+      ],
+      "groundwater_research_subfields": 10
+    },
+    "by_major_research_field": {
+      "major_fields": [
+        "physical_geography",
+        "human_geography",
+        "groundwater_hydrogeology_research",
+        "surface_hydrology_hydraulics",
+        "geomatics_geoai_interdisciplinary"
+      ],
+      "branch_cards": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-15",
+        "BR-16",
+        "BR-17",
+        "BR-18",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-22",
+        "BR-23",
+        "BR-24",
+        "BR-25",
+        "BR-26",
+        "BR-27",
+        "BR-28",
+        "BR-29",
+        "BR-30"
+      ],
+      "human_branch_packs": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-15",
+        "BR-16",
+        "BR-29"
+      ],
+      "physical_geoscience_branch_packs": [
+        "BR-17",
+        "BR-18",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-22",
+        "BR-23",
+        "BR-25",
+        "BR-26",
+        "BR-27",
+        "BR-28",
+        "BR-30"
+      ]
+    },
+    "by_scientific_linguistic_error": {
+      "arabic_rules": "knowledge/terminology/arabic-proofreading-rules.json",
+      "rhetoric_syntax": "knowledge/terminology/arabic-rhetoric-syntax-rules.json",
+      "cartographic_errors": "knowledge/geospatial-research/cartographic-error-bank.jsonl",
+      "methodological_traps": "scripts/geolex/domain_qa.py"
+    },
+    "by_template_and_report": [
+      "templates/academic-documents/arabic-geographic-glossary.csv",
+      "templates/academic-documents/independent_arabic_evaluation_protocol.json",
+      "templates/academic-documents/outlines.json",
+      "templates/academic-documents/profiles.json",
+      "templates/academic-documents/section-evidence.csv",
+      "templates/author-profile.md",
+      "templates/claim-evidence.csv",
+      "templates/data-inventory.csv",
+      "templates/dataset-provenance.csv",
+      "templates/document-profiles/profiles.json",
+      "templates/fact-ledger.csv",
+      "templates/peer-review.md",
+      "templates/question-data-method.csv",
+      "templates/research-proposal.md",
+      "templates/review-issues.csv",
+      "templates/reviewer-response.csv",
+      "templates/screening-log.csv",
+      "templates/study-matrix.csv",
+      "templates/symbol-crosswalk.csv"
+    ],
+    "by_source_with_update_date": {
+      "verified_date": "2026-12-06",
+      "r_sources": [
+        {
+          "id": "R01",
+          "status": "V",
+          "url": "https://unterm.un.org/"
+        },
+        {
+          "id": "R02",
+          "status": "V",
+          "url": "https://spa.gov.sa/N2258397"
+        },
+        {
+          "id": "R03",
+          "status": "C",
+          "url": "https://siwar.ksaa.gov.sa/"
+        },
+        {
+          "id": "R04",
+          "status": "C",
+          "url": "https://mediadr.sis.gov.eg/xmlui/handle/123456789/61296"
+        },
+        {
+          "id": "R05",
+          "status": "C",
+          "url": "https://support.esri.com/en-us/gis-dictionary"
+        },
+        {
+          "id": "R06",
+          "status": "C",
+          "url": "https://www.geolexica.org/"
+        },
+        {
+          "id": "R07",
+          "status": "C",
+          "url": "https://www.ogc.org/standards/"
+        },
+        {
+          "id": "R08",
+          "status": "C",
+          "url": "https://www.iso.org/"
+        },
+        {
+          "id": "R09",
+          "status": "V",
+          "url": "https://vocabularies.unesco.org/unesco/en/page/concept188"
+        },
+        {
+          "id": "R10",
+          "status": "V",
+          "url": "https://vocabularies.unesco.org/unesco/en/page/concept1888"
+        },
+        {
+          "id": "R11",
+          "status": "V",
+          "url": "https://vocabularies.unesco.org/"
+        },
+        {
+          "id": "R12",
+          "status": "C",
+          "url": "https://wmo.int/"
+        },
+        {
+          "id": "R13",
+          "status": "C",
+          "url": "https://www.fao.org/agrovoc/"
+        },
+        {
+          "id": "R14",
+          "status": "C",
+          "url": "https://www.eionet.europa.eu/gemet/"
+        },
+        {
+          "id": "R15",
+          "status": "C",
+          "url": "https://cgi-iugs.org/"
+        },
+        {
+          "id": "R16",
+          "status": "V",
+          "url": "https://www.who.int/data/gis"
+        },
+        {
+          "id": "R17",
+          "status": "C",
+          "url": "https://icd.who.int/"
+        },
+        {
+          "id": "R18",
+          "status": "V",
+          "url": "https://nij.ojp.gov/index.php/library/publications/mapping-crime-principle-and-practice"
+        },
+        {
+          "id": "R19",
+          "status": "C",
+          "url": "https://www.unodc.org/"
+        },
+        {
+          "id": "R20",
+          "status": "C",
+          "url": "https://igu-online.org/"
+        },
+        {
+          "id": "R21",
+          "status": "V",
+          "url": "https://www.unesco.org/en/ihp/groundwater"
+        },
+        {
+          "id": "R22",
+          "status": "V",
+          "url": "https://iah.org/education/professionals/links-resources"
+        },
+        {
+          "id": "R23",
+          "status": "C",
+          "url": "https://www.un-igrac.org/"
+        },
+        {
+          "id": "R24",
+          "status": "V",
+          "url": "https://pubs.usgs.gov/publication/tm6A55"
+        },
+        {
+          "id": "R25",
+          "status": "V",
+          "url": "https://pubs.usgs.gov/publication/tm6A61"
+        },
+        {
+          "id": "R26",
+          "status": "V",
+          "url": "https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model"
+        },
+        {
+          "id": "R27",
+          "status": "C",
+          "url": "https://flopy.readthedocs.io/"
+        },
+        {
+          "id": "R28",
+          "status": "C",
+          "url": "https://www.fao.org/aquastat/en/"
+        },
+        {
+          "id": "R29",
+          "status": "C",
+          "url": "https://www.hec.usace.army.mil/software/hec-hms/"
+        },
+        {
+          "id": "R30",
+          "status": "V",
+          "url": "https://www.hec.usace.army.mil/software/hec-ras/documentation.aspx"
+        },
+        {
+          "id": "R31",
+          "status": "V",
+          "url": "https://www.epa.gov/water-research/storm-water-management-model-swmm"
+        },
+        {
+          "id": "R32",
+          "status": "V",
+          "url": "https://www.fhwa.dot.gov/engineering/hydraulics/library_arc.cfm?id=189&pub_number=22"
+        },
+        {
+          "id": "R33",
+          "status": "V",
+          "url": "https://qcc.gov.ae/Media-Centre/News/QCC-approves-Abu-Dhabi-Guideline-for-Storm-Water-Drainage-update-in-partnership-with-Department"
+        },
+        {
+          "id": "R34",
+          "status": "C",
+          "url": "https://shc.rga.gov.sa/"
+        },
+        {
+          "id": "R35",
+          "status": "V",
+          "url": "https://istitlaa.scbc.gov.sa/ar/Civil/Mewa/SaudiCodeForWaterResources/Pages/default.aspx"
+        },
+        {
+          "id": "R36",
+          "status": "C",
+          "url": "https://hbrc.edu.eg/"
+        },
+        {
+          "id": "R37",
+          "status": "C",
+          "url": "https://www.unesco.org/en/wwap"
+        },
+        {
+          "id": "R38",
+          "status": "C",
+          "url": "https://developers.google.com/earth-engine/guides/aef_on_gcs_readme"
+        },
+        {
+          "id": "R39",
+          "status": "C",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
+        },
+        {
+          "id": "R40",
+          "status": "C",
+          "url": "https://stacspec.org/"
+        },
+        {
+          "id": "R41",
+          "status": "C",
+          "url": "https://modelcontextprotocol.io/specification/"
+        },
+        {
+          "id": "R42",
+          "status": "C",
+          "url": "https://docs.ogc.org/is/23-019/23-019.html"
+        },
+        {
+          "id": "R43",
+          "status": "C",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "id": "R44",
+          "status": "C",
+          "url": "https://eur-lex.europa.eu/"
+        },
+        {
+          "id": "R45",
+          "status": "C",
+          "url": "https://www.w3.org/TR/prov-overview/"
+        },
+        {
+          "id": "R46",
+          "status": "C",
+          "url": "https://developers.google.com/machine-learning/glossary?hl=ar"
+        },
+        {
+          "id": "R47",
+          "status": "C",
+          "url": "https://www.itu.int/net/ITU-R/asp/terminology-definition.asp?lang=ar"
+        },
+        {
+          "id": "R48",
+          "status": "C",
+          "url": "https://www.undrr.org/terminology"
+        },
+        {
+          "id": "R49",
+          "status": "C",
+          "url": "https://www.ipcc.ch/"
+        },
+        {
+          "id": "R50",
+          "status": "C",
+          "url": "https://unstats.un.org/unsd/ungegn/"
+        },
+        {
+          "id": "R51",
+          "status": "C",
+          "url": "https://openalex.org/"
+        },
+        {
+          "id": "R52",
+          "status": "C",
+          "url": "https://www.doaj.org/"
+        },
+        {
+          "id": "R53",
+          "status": "C",
+          "url": "https://www.prisma-statement.org/"
+        },
+        {
+          "id": "R54",
+          "status": "C",
+          "url": "https://www.iana.org/assignments/language-subtag-registry/"
+        },
+        {
+          "id": "R55",
+          "status": "C",
+          "url": "https://www.w3.org/International/"
+        },
+        {
+          "id": "R56",
+          "status": "C",
+          "url": "https://www.w3.org/TR/skos-reference/"
+        },
+        {
+          "id": "R57",
+          "status": "C",
+          "url": "https://www.rae.es/"
+        },
+        {
+          "id": "R58",
+          "status": "C",
+          "url": "https://www.languagetool.org/"
+        },
+        {
+          "id": "R59",
+          "status": "C",
+          "url": "https://gw-project.org/"
+        },
+        {
+          "id": "R60",
+          "status": "C",
+          "url": "https://www.usgs.gov/software/phreeqc-version-3"
+        }
+      ]
+    }
+  },
+  "groundwater_research_indexes": {
+    "schema_version": "2.0.0",
+    "field_id": "groundwater_hydrogeology_research",
+    "index_count": 9,
+    "indexes": {
+      "by_subfield": [
+        "GW-SUB-01",
+        "GW-SUB-02",
+        "GW-SUB-03",
+        "GW-SUB-04",
+        "GW-SUB-05",
+        "GW-SUB-06",
+        "GW-SUB-07",
+        "GW-SUB-08",
+        "GW-SUB-09",
+        "GW-SUB-10"
+      ],
+      "by_aquifer_type": [
+        "unconfined_alluvial",
+        "confined_clastic",
+        "leaky_semiconfined",
+        "karstic_carbonate",
+        "fractured_crystalline",
+        "coastal_multilayer_saline_wedge",
+        "nonrenewable_fossil_sandstone",
+        "perched_local_lens"
+      ],
+      "by_study_scale": [
+        "single_borehole_and_well_test",
+        "wellfield_local_cone_of_depression",
+        "catchment_and_subbasin_budget",
+        "regional_and_transboundary_aquifer_system"
+      ],
+      "by_research_method": [
+        "conceptual_hydrogeological_model",
+        "pumping_test_analytical_theis_cooper_jacob_thiem",
+        "water_balance_wtf_and_cmb",
+        "hydrochemical_cbe_piper_stiff_phreeqc",
+        "environmental_isotope_tracers_18O_2H_3H_14C",
+        "surface_geophysics_ves_ert_tdem",
+        "variable_density_and_modflow_6_numerical"
+      ],
+      "by_research_gate": [
+        "literature_synthesis_no_gis_required",
+        "thesis_and_dissertation_proposal",
+        "critical_examiner_manuscript_review",
+        "field_sampling_and_well_inventory_design",
+        "analytical_and_modeling_execution"
+      ],
+      "by_common_scientific_error": [
+        {
+          "code": "GW-RES-01",
+          "name": "Equating natural recharge directly to safe yield (Water Budget Myth)"
+        },
+        {
+          "code": "GW-RES-02",
+          "name": "Contouring heads across disconnected unconfined/confined aquifer screens"
+        },
+        {
+          "code": "GW-RES-03",
+          "name": "Using coarse ~300 km GRACE gravimetry as local well drawdown evidence"
+        },
+        {
+          "code": "GW-RES-04",
+          "name": "Claiming fossil aquifer has active modern recharge without 3H/14C/18O evidence"
+        },
+        {
+          "code": "GW-RES-05",
+          "name": "Omission of ground elevation / top-of-casing vertical datum in head comparison"
+        },
+        {
+          "code": "GW-RES-06",
+          "name": "Applying static Ghyben-Herzberg interface to dynamically pumped upconing coastal wells"
+        },
+        {
+          "code": "GW-RES-07",
+          "name": "Interpreting Piper/WQI from hydrochemical labs with |CBE%| > 10%"
+        }
+      ],
+      "by_primary_data_sources": [
+        {
+          "source_id": "IGRAC-GGIS",
+          "r_ref": "R07",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "source_id": "USGS-NWIS",
+          "r_ref": "R26",
+          "license": "Public-Domain"
+        },
+        {
+          "source_id": "IAEA-GNIP-WISER",
+          "r_ref": "R26",
+          "license": "IAEA-Open-Research"
+        },
+        {
+          "source_id": "GW-PROJECT",
+          "r_ref": "R26",
+          "license": "CC-BY-NC-SA"
+        },
+        {
+          "source_id": "GRACE-FO-TWS",
+          "r_ref": "R26",
+          "license": "Public-Domain (Regional ~300km caveat)"
+        }
+      ],
+      "by_regional_aquifer_context": [
+        "REG-EG-DELTA",
+        "REG-EG-NSAS",
+        "REG-EG-MOGHRA-KARST",
+        "REG-ARABIA-GULF",
+        "NWSAS-NORTH-AFRICA"
+      ],
+      "by_deliverable_template": [
+        "groundwater-thesis-proposal",
+        "conceptual-hydrogeological-model-report",
+        "hydrochemistry-isotope-paper",
+        "well-inventory-and-pumping-test-audit",
+        "fossil-aquifer-governance-brief"
+      ]
+    }
+  }
+}

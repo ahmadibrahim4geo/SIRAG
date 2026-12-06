@@ -4,16 +4,18 @@ from scripts.diacritization.operations import run_dia_operation
 from .claim_and_numbers import audit_pair_deterministic
 from .evaluator import compute_mqm_score
 from .glossary import check_glossary_compliance
+from .multilingual_router import assess_translation_pair, check_script_invariants
 
 T1_DIRS = {"en-ar", "ar-en"}
 T2_DIRS = {"fr-ar", "ar-fr", "es-ar", "ar-es", "de-ar", "ar-de", "ru-ar", "ar-ru", "zh-ar", "ar-zh"}
+T2_DIRECT_PAIRS = {"fr-es", "es-fr", "fr-de", "de-fr", "es-de", "de-es", "ru-uk", "uk-ru"}
 
 
 def _language_tier(direction: str) -> str:
     d = direction.lower()
     if d in T1_DIRS:
         return "T1"
-    if d in T2_DIRS:
+    if d in T2_DIRS or d in T2_DIRECT_PAIRS:
         return "T2"
     return "T3"
 
@@ -92,8 +94,16 @@ def audit_translation_pair(
     det_issues = audit_pair_deterministic(source_text, final_target, direction=direction, protected_spans=protected_spans)
     gloss_issues = check_glossary_compliance(source_text, final_target, project_glossary=project_glossary,
                                            locked_entities=locked_entities, direction=direction)
-    all_issues = det_issues + gloss_issues
-    tgt_lang = direction.split("-")[-1]
+    src_lang, _, tgt_lang = direction.partition("-")
+    tgt_lang = tgt_lang or direction
+    pair_caps = assess_translation_pair(src_lang, tgt_lang, allow_pivot=allow_hidden_pivot) if "-" in direction else None
+    script_check_src = check_script_invariants(src_lang, source_text) if "-" in direction else {"issues": []}
+    script_check_tgt = check_script_invariants(tgt_lang, final_target) if "-" in direction else {"issues": []}
+    script_issues = [
+        {"code": code, "severity": "MAJOR", "message": f"Script invariant failure ({code})"}
+        for code in (script_check_src.get("issues", []) + script_check_tgt.get("issues", []))
+    ]
+    all_issues = det_issues + gloss_issues + script_issues
     mqm = compute_mqm_score(all_issues, final_target, target_lang=tgt_lang, profile=mqm_profile)
 
     crit_count = sum(1 for i in all_issues if i.get("severity") == "CRITICAL")
@@ -113,7 +123,8 @@ def audit_translation_pair(
             "REVIEW_REQUIRED" if missing_review_stages else "DRAFT_CHECKED"
         ),
         "missing_review_stages": missing_review_stages,
-        "hidden_pivot_used": False,
+        "hidden_pivot_used": bool(allow_hidden_pivot),
+        "pair_capability": pair_caps,
         "source_immutable": True,
         "source_ambiguity_s1b": s1b_ambiguities,
         "target_text": final_target,

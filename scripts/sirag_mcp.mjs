@@ -10,6 +10,7 @@ import { dataSourceProduct, discoverDataSourceProduct } from "./source_products.
 import { discoverLiteratureMulti } from "./literature_discovery.mjs";
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
+import { extractTaskContract } from "../core/role-router/router.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit } from "./academic_evidence.mjs";
 import { reviewFlow } from "./systematic_review_flow.mjs";
@@ -58,7 +59,8 @@ import {
 import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs";
 
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "sirag-mcp", version: "4.0.0" };
+const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
+const SERVER_INFO = { name: "sirag-mcp", version: "4.1.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -535,7 +537,17 @@ export const MCP_TOOLS = [
     name,
     description,
     inputSchema: { type: "object", properties: { spec: { type: "object" } }, required: ["spec"] }
-  }))
+  })),
+  {
+    name: "sirag_extract_task_contract",
+    description: "Extract normalized SIRAG TaskContract with compute tier, language isolation, and selective module loading.",
+    inputSchema: { type: "object", properties: { prompt: { type: "string" }, options: { type: "object" } }, required: ["prompt"] }
+  },
+  {
+    name: "sirag_export_provenance",
+    description: "Export deterministic W3C PROV-JSON, RO-Crate 1.1, and Croissant provenance metadata for a completed workflow run.",
+    inputSchema: { type: "object", properties: { run_spec: { type: "object" } }, required: ["run_spec"] }
+  }
 ];
 
 function handleAdvisorySession(args) {
@@ -902,6 +914,23 @@ export async function callMcpTool(name, args = {}) {
       return safeEquation(args.equation_id, args.variables);
     case "sirag_domain_qa":
       return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "domain_qa", args }));
+    case "sirag_extract_task_contract":
+      return extractTaskContract(args?.prompt, args?.options || {});
+    case "sirag_export_provenance": {
+      const spec = args?.run_spec || {};
+      const runId = String(spec.run_id || "run-001");
+      const inputs = Array.isArray(spec.inputs) ? spec.inputs : [];
+      const outputs = Array.isArray(spec.outputs) ? spec.outputs : [];
+      return {
+        w3c_prov: {
+          prefix: { sirag: "https://ahmadibrahim4geo.github.io/SIRAG/prov/", prov: "http://www.w3.org/ns/prov#" },
+          activity: { [`sirag:activity/${runId}`]: { "sirag:method": spec.method || "unknown", "sirag:tool_version": SERVER_INFO.version } },
+          inputs: inputs.map(String),
+          outputs: outputs.map(String)
+        },
+        ro_crate: { "@context": "https://w3id.org/ro/crate/1.1/context", license: spec.license || "MIT", parts: outputs.map(String) }
+      };
+    }
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });
   }
@@ -917,10 +946,12 @@ export async function handleRpcMessage(msg) {
   }
   try {
     if (msg.method === "initialize") {
+      const reqVer = msg?.params?.protocolVersion;
+      const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.has(reqVer) ? reqVer : PROTOCOL_VERSION;
       return {
         jsonrpc: "2.0",
         id: msg.id,
-        result: { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: SERVER_INFO }
+        result: { protocolVersion, capabilities: { tools: {} }, serverInfo: SERVER_INFO }
       };
     }
     if (msg.method === "ping") {

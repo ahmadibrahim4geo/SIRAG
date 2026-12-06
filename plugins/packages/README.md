@@ -1,4 +1,4 @@
-# SIRAG 4.0.1 development archives
+# SIRAG 4.1.0 development archives
 
 The ten [portable ZIPs](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) contain the canonical workflow and notice, staged for each platform. Match your download against the [SHA-256 list](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS). The verification script compares the archives with those digests and the canonical source bytes.
 

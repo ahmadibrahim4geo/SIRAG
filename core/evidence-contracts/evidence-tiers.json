@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "title": "SIRAG Evidence Tiers E0-E5",
+  "tiers": {
+    "E0": {"label": "Theoretical Only", "description": "Documented conceptually only; no code, unit test, or empirical verification.", "legacy_aliases": ["DISCOVERY_REQUIRED", "theoretical"]},
+    "E1": {"label": "Contract & Unit Tested", "description": "Valid JSON schema, contract invariants, and deterministic unit tests.", "legacy_aliases": ["PARTIAL_COMPOSITION", "unit-tested"]},
+    "E2": {"label": "Known-Answer / Documented Fixture", "description": "Verified against independent analytical solution or documented benchmark fixture.", "legacy_aliases": ["NUMERIC_TESTED", "numeric-tested"]},
+    "E3": {"label": "Native Engine Execution", "description": "Executed on real local/native engine with authorized data and recorded engine version.", "legacy_aliases": ["NATIVE_FIXTURE_TESTED", "NATIVE_CODE_PREEXISTING", "native-fixture-tested"]},
+    "E4": {"label": "Independent Reference Comparison", "description": "Cross-checked against independent library, peer-reviewed study, or reference outputs within pre-registered tolerance.", "legacy_aliases": ["independent-compared"]},
+    "E5": {"label": "Independent Expert Acceptance", "description": "Evaluated by independent qualified human domain/language expert with realistic reproducibility and acceptance record.", "legacy_aliases": ["independent-accepted"], "requires_human_signoff": true}
+  },
+  "policy": {
+    "never_self_certify_e5": true,
+    "keep_high_risk_advisory_only": true,
+    "skip_never_becomes_pass": true
+  }
+}

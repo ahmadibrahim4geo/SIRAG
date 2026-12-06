@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "pack_id": "african_and_other",
+  "languages": ["am", "ha", "yo", "so", "sw", "id", "ms", "vi", "tr"],
+  "tier": "T3_EXPERIMENTAL",
+  "max_supported_assurance": "L1_EXPERIMENTAL_ONLY",
+  "guards": {
+    "preserve_diacritics_and_tone_marks": true,
+    "disclose_low_resource_limits": true,
+    "require_human_review_for_publication": true
+  },
+  "notes": "Verify tone/diacritic marks (yo, vi, ha), Ethiopic script handling (am), and license/coverage honestly."
+}

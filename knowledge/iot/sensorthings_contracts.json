@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0.0",
+  "title": "OGC SensorThings, Read-Only MQTT/OData Telemetry & Field Safety Policy (§8.4)",
+  "strict_read_only_policy": {
+    "forbidden_operations": ["field_control_write", "actuator_command", "valve_open_close", "pump_start_stop", "mqtt_publish_control", "unmasked_pii_export"],
+    "default_access": "READ_ONLY_LOCAL_LOG_FIRST",
+    "unbounded_mqtt_wildcard_blocked": true
+  },
+  "sensorthings_required_entities": ["Thing", "Locations", "Datastreams", "ObservedProperties", "Sensors", "Observations"],
+  "ucum_canonical_units": {
+    "temperature_c": "Cel",
+    "water_level_m": "m",
+    "conductivity_us_cm": "uS/cm",
+    "rainfall_mm_hr": "mm/h",
+    "dissolved_oxygen_mg_l": "mg/L"
+  },
+  "qc_checks": [
+    "timestamp_utc_iso8601",
+    "duplicate_and_monotonic_order",
+    "physical_range_bounds",
+    "step_spike_threshold",
+    "flatline_stuck_sensor",
+    "temporal_gap_threshold",
+    "calibration_age_and_drift",
+    "robust_mad_outlier_screen"
+  ]
+}

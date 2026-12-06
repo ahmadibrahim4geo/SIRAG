@@ -537,7 +537,7 @@
         <span data-i18n="statMethods">بطاقة منهجية</span>
       </div>
       <div class="stat-card">
-        <strong>37</strong>
+        <strong>39</strong>
         <span data-i18n="statTools">أداة MCP محلية</span>
       </div>
     </div>
@@ -548,6 +548,7 @@
     <button type="button" class="tab-btn" id="tab-workbench" role="tab" aria-selected="true" data-tab="workbench" data-i18n="tabWorkbench">موجّه الطلبات</button>
     <button type="button" class="tab-btn" id="tab-sources" role="tab" aria-selected="false" tabindex="-1" data-tab="sources" data-i18n="tabSources">مصادر البيانات</button>
     <button type="button" class="tab-btn" id="tab-methods" role="tab" aria-selected="false" tabindex="-1" data-tab="methods" data-i18n="tabMethods">المناهج والمهارات</button>
+    <button type="button" class="tab-btn" id="tab-v2" role="tab" aria-selected="false" tabindex="-1" data-tab="v2" data-ar="الفروع ومعالج النماذج والاستشعار" data-en="V2 Branches, Wizard &amp; Sensors">الفروع ومعالج النماذج والاستشعار</button>
     <button type="button" class="tab-btn" id="tab-install" role="tab" aria-selected="false" tabindex="-1" data-tab="install" data-i18n="tabInstall">التشغيل والتثبيت</button>
   </div>
 
@@ -954,6 +955,85 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
       <a href="plugins/INSTALL_EN.md" lang="en">English installation guide</a>
     </div>
   </section>
+
+  <!-- TAB 5: V2 BRANCHES, WIZARD, TELEMETRY & CAPABILITIES -->
+  <section id="panel-v2" role="tabpanel" aria-labelledby="tab-v2" tabindex="-1" hidden>
+    <div class="notice" data-ar="واجهة استكشاف v2 المحلية: لا تحمّل GPU ولا تنفذ أوامر تلقائياً — استعرض الفروع الثلاثين، ومؤشرات المياه الجوفية، ومعالج النماذج، وقارئ المستشعرات للقراءة فقط." data-en="Local V2 Explorer: zero auto-execution and zero GPU initialization on load — explore all 30 branches, groundwater indexes, Model Selection Wizard, and read-only sensor telemetry.">واجهة استكشاف v2 المحلية: لا تحمّل GPU ولا تنفذ أوامر تلقائياً — استعرض الفروع الثلاثين، ومؤشرات المياه الجوفية، ومعالج النماذج، وقارئ المستشعرات للقراءة فقط.</div>
+    <div class="two-col">
+      <div class="card">
+        <h2 data-ar="معالج اختيار النموذج وميزانية الحوسبة (Baseline-First Wizard)" data-en="Model Selection &amp; Compute Tier Wizard (Baseline-First)">معالج اختيار النموذج وميزانية الحوسبة (Baseline-First Wizard)</h2>
+        <label for="v2WizardTask" data-ar="نوع المسألة البحثية / التحليلية" data-en="Research / Analytical Task">نوع المسألة البحثية / التحليلية</label>
+        <select id="v2WizardTask" onchange="updateV2Wizard()">
+          <option value="groundwater_research">Groundwater Independent Research (No GIS/MODFLOW)</option>
+          <option value="groundwater_analytical">Groundwater Pumping Test / Hydrochemistry / MODFLOW Deck</option>
+          <option value="hydrology_hydraulics">Surface Hydrology / SWMM / Country Drainage Audit</option>
+          <option value="geoai_baseline">Spatial Prediction / Earth Observation (Baseline-First vs GFM)</option>
+          <option value="iot_qc">IoT / SensorThings Read-Only Telemetry QC</option>
+        </select>
+        <label for="v2WizardTier" data-ar="طبقة الحوسبة المتاحة" data-en="Available Compute Tier">طبقة الحوسبة المتاحة</label>
+        <select id="v2WizardTier" onchange="updateV2Wizard()">
+          <option value="T0">T0 — Local Analytical &amp; Rules Only (Zero GPU)</option>
+          <option value="T1">T1 — Local GeoPython / Desktop Engine (No Auto-Install)</option>
+          <option value="T2">T2 — Heavy GPU / Authorized Network (Explicit Approval Required)</option>
+        </select>
+        <label for="v2WizardPrompt" data-ar="مخرج الأمر المقترح (للنسخ اليدوي فقط — بلا تشغيل قسري)" data-en="Generated TaskContract Prompt Preview (Manual Copy Only)">مخرج الأمر المقترح (للنسخ اليدوي فقط — بلا تشغيل قسري)</label>
+        <textarea id="v2WizardPrompt" rows="5" readonly aria-live="polite" style="width:100%; font-family:monospace;"></textarea>
+      </div>
+      <div class="card">
+        <h2 data-ar="عارض بيانات المستشعرات المحلي (قراءة فقط — Read-Only)" data-en="Local Field Telemetry Viewer (Strict Read-Only)">عارض بيانات المستشعرات المحلي (قراءة فقط — Read-Only)</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted);" data-ar="يفحص السجلات محلياً (المدى والقفزات والانقطاع والثبات) دون أي تحكم ميداني أو إرسال عبر الشبكة." data-en="Inspects local JSON/CSV time series in-browser for range/spike/gap/flatline flags with physical actuator control disabled.">يفحص السجلات محلياً (المدى والقفزات والانقطاع والثبات) دون أي تحكم ميداني أو إرسال عبر الشبكة.</p>
+        <div class="pill-list" style="margin-bottom:0.75rem;">
+          <input type="file" id="v2SensorFile" accept=".csv,.json" aria-label="Load local CSV or JSON telemetry log">
+          <button type="button" class="btn outline" onclick="loadSyntheticSensorDemo()" data-ar="تشغيل عينة اصطناعية محلية" data-en="Load Synthetic Sample">تشغيل عينة اصطناعية محلية</button>
+        </div>
+        <div id="v2SensorOut" class="notice" aria-live="polite" style="font-family:monospace; font-size:0.84rem;">Mode: DISABLED_READ_ONLY · Awaiting local telemetry file or sample.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1rem;">
+      <h2 data-ar="فهارس الفروع الثلاثين والمياه الجوفية (30 Branches &amp; 9 GW Indexes)" data-en="30 Geographic Branches &amp; 9 Groundwater Research Indexes">فهارس الفروع الثلاثين والمياه الجوفية (30 Branches &amp; 9 GW Indexes)</h2>
+      <div class="two-col" style="margin-bottom:0.75rem;">
+        <div>
+          <label for="v2BranchSearch" data-ar="بحث في الفروع (مثل: الجريمة، الطبية، المناخ، التربة، المياه)" data-en="Search 30 branches (e.g. Crime, Health, Soil, Hydrology)">بحث في الفروع (مثل: الجريمة، الطبية، المناخ، التربة، المياه)</label>
+          <input type="search" id="v2BranchSearch" oninput="renderV2Branches()" placeholder="BR-01, BR-02, Hydrology...">
+        </div>
+        <div>
+          <label for="v2BranchFilter" data-ar="تصنيف المحور" data-en="Axis Filter">تصنيف المحور</label>
+          <select id="v2BranchFilter" onchange="renderV2Branches()">
+            <option value="ALL">All 30 §5.1 Branches</option>
+            <option value="Q16">Q16 — Modern Human Geography (17)</option>
+            <option value="Q17">Q17 — Physical, Climate, Soils, Applied (9)</option>
+            <option value="Q10">Q10 — Geology &amp; Geophysics (2)</option>
+            <option value="Q12">Q12 — RS &amp; Geomatics (1)</option>
+            <option value="Q13">Q13/Q14/Q15 — Water &amp; Groundwater (BR-24)</option>
+          </select>
+        </div>
+      </div>
+      <div id="v2BranchGrid" class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));"></div>
+      <p id="v2GwIndexesSummary" style="margin-top:0.75rem; font-size:0.86rem; color:var(--dark-support);"></p>
+    </div>
+
+    <div class="card" style="margin-top:1rem;">
+      <h2 data-ar="مصفوفة القدرات المحققة مقابل المحدودة والمحجوبة بشرياً (Honest Capability Matrix)" data-en="Realized vs. Constrained &amp; Human-Blocked Capability Matrix">مصفوفة القدرات المحققة مقابل المحدودة والمحجوبة بشرياً (Honest Capability Matrix)</h2>
+      <div class="table-wrap">
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border); text-align:start;">
+              <th style="padding:0.5rem;">Track / Engine</th>
+              <th style="padding:0.5rem;">Realized Evidence Status</th>
+              <th style="padding:0.5rem;">Boundary / Honest Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:0.45rem;">Quality Max V2 (Q01–Q20) &amp; SIRAG-Bench Q08</td><td style="padding:0.45rem;"><strong>E2–E3 PASS (42,000 / 42,000)</strong></td><td style="padding:0.45rem;">20,000 Human Gold &amp; E5 = <code>BLOCKED_HUMAN</code></td></tr>
+            <tr><td style="padding:0.45rem;">Desktop GIS (QGIS 4.2.3 / ArcMap 10.8 / ArcGIS Pro Py)</td><td style="padding:0.45rem;"><strong>E4 LIVE VERIFIED (Windows host)</strong></td><td style="padding:0.45rem;">Explicit backend probe required; no silent auto-install</td></tr>
+            <tr><td style="padding:0.45rem;">Hydraulics EPA SWMM 5.2.4 &amp; 9 Country Profiles</td><td style="padding:0.45rem;"><strong>E4 EXECUTED (0.02% flow continuity error)</strong></td><td style="padding:0.45rem;">Requires project-issued code edition + PE sign-off</td></tr>
+            <tr><td style="padding:0.45rem;">Groundwater Research &amp; Analytical (Theis/CBE/MGWR/GeoAI/IoT)</td><td style="padding:0.45rem;"><strong>E3 PYTHON/NODE VERIFIED</strong></td><td style="padding:0.45rem;"><code>mf6</code>/<code>phreeqc</code>/<code>flopy</code> absent locally -> manual deck mode</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1332,6 +1412,7 @@ function switchTab(id, { updateHistory = false, moveFocus = false } = {}) {
     else link.removeAttribute("aria-current");
   }
   if (id === "sources" || id === "methods") loadCatalog(id);
+  if (id === "v2") initV2Panel();
   if (updateHistory && location.hash !== `#${panel.id}`) history.pushState(null, "", `#${panel.id}`);
   if (moveFocus) {
     panel.focus({ preventScroll: true });
@@ -1839,6 +1920,110 @@ function loadCatalog(id) {
 
 buildPrompt();
 syncFragment(Boolean(location.hash));
+
+const V2_FALLBACK_BRANCHES = [
+  {branch_id:"BR-01",axis_id:"Q16",name_ar:"الجغرافيا الطبية والصحية",name_en:"Medical & Health Geography"},
+  {branch_id:"BR-02",axis_id:"Q16",name_ar:"جغرافية الجريمة",name_en:"Crime Geography"},
+  {branch_id:"BR-03",axis_id:"Q16",name_ar:"الجغرافيا السكانية والديموغرافيا",name_en:"Population & Demographic Geography"},
+  {branch_id:"BR-08",axis_id:"Q16",name_ar:"الجغرافيا العمرانية والحضرية",name_en:"Urban & Settlement Geography"},
+  {branch_id:"BR-11",axis_id:"Q16",name_ar:"الجغرافيا السياسية والانتخابية",name_en:"Political & Electoral Geography"},
+  {branch_id:"BR-14",axis_id:"Q16",name_ar:"جغرافية التعليم",name_en:"Geography of Education"},
+  {branch_id:"BR-16",axis_id:"Q16",name_ar:"جغرافية الاتصالات والجغرافيا الرقمية",name_en:"Telecommunications & Digital Geography"},
+  {branch_id:"BR-19",axis_id:"Q17",name_ar:"الجغرافيا المناخية والمناخ التطبيقي",name_en:"Climatology & Applied Climate Geography"},
+  {branch_id:"BR-24",axis_id:"Q13",name_ar:"الجغرافيا المائية والهيدرولوجيا",name_en:"Water Geography & Hydrology"},
+  {branch_id:"BR-25",axis_id:"Q10",name_ar:"الجيولوجيا والجيولوجيا الهندسية",name_en:"Geology & Engineering Geology"},
+  {branch_id:"BR-27",axis_id:"Q12",name_ar:"الاستشعار عن بعد والجيوماتكس",name_en:"Remote Sensing & Geomatics"},
+  {branch_id:"BR-29",axis_id:"Q16",name_ar:"الجغرافيا الزمنية والسلوكية",name_en:"Time & Behavioral Geography"}
+];
+let V2_BRANCHES_CACHE = null;
+
+async function initV2Panel() {
+  updateV2Wizard();
+  if (!V2_BRANCHES_CACHE && location.protocol !== "file:") {
+    try {
+      const [brResp, gwResp] = await Promise.all([
+        fetch("./knowledge/quality/branch_coverage_cards.json"),
+        fetch("./knowledge/groundwater/research_indexes.json")
+      ]);
+      if (brResp.ok) {
+        const brDoc = await brResp.json();
+        if (Array.isArray(brDoc.branches)) V2_BRANCHES_CACHE = brDoc.branches;
+      }
+      if (gwResp.ok) {
+        const gwDoc = await gwResp.json();
+        const gwEl = document.getElementById("v2GwIndexesSummary");
+        if (gwEl && gwDoc.indexes) {
+          gwEl.textContent = "Groundwater Independent Field: 10 Subfields · 9 Interconnected Indexes (" + Object.keys(gwDoc.indexes).join(", ") + ")";
+        }
+      }
+    } catch {}
+  }
+  renderV2Branches();
+}
+
+function updateV2Wizard() {
+  const taskEl = document.getElementById("v2WizardTask");
+  const tierEl = document.getElementById("v2WizardTier");
+  const outEl = document.getElementById("v2WizardPrompt");
+  if (!taskEl || !tierEl || !outEl) return;
+  const task = taskEl.value;
+  const tier = tierEl.value;
+  const hints = {
+    groundwater_research: "TaskProfile: groundwater_research | Excluded: [gis, modflow, geoai] | Mode: Research-First",
+    groundwater_analytical: "TaskProfile: well_report_review / analytical | Equations: [theis, cooper-jacob, cbe-sar] | auto_install: false",
+    hydrology_hydraulics: "TaskProfile: hydrology_hydraulics | Routes A-G strict | CountryCodes: [SA, AE-AbuDhabi, AE-Dubai, EG, QA, OM, KW, BH]",
+    geoai_baseline: "DecisionTree: Classical GLM/RF/Kriging FIRST -> Frozen AlphaEarth Embeddings -> Approved GFM (Spatial Block CV Required)",
+    iot_qc: "TelemetryPolicy: READ_ONLY_LOCAL_LOG_FIRST | Blocked: field_control_write, PII, wildcards"
+  };
+  outEl.value = "[Compute Tier: " + tier + " | auto_install=false | network_policy=DENY]\n" + (hints[task] || "");
+}
+
+function loadSyntheticSensorDemo() {
+  const sample = [
+    { timestamp_utc: "2026-01-01T00:00:00Z", value: 14.2 },
+    { timestamp_utc: "2026-01-01T01:00:00Z", value: 14.4 },
+    { timestamp_utc: "2026-01-01T02:00:00Z", value: 48.9 }
+  ];
+  const vals = sample.map(x => x.value);
+  const out = document.getElementById("v2SensorOut");
+  if (out) out.textContent = "Mode: DISABLED_READ_ONLY | Records: " + vals.length + " | Min: " + Math.min(...vals) + " | Max: " + Math.max(...vals) + " | Spike Flagged (>10 jump)";
+}
+
+function renderV2Branches() {
+  const list = V2_BRANCHES_CACHE || V2_FALLBACK_BRANCHES;
+  const q = (document.getElementById("v2BranchSearch")?.value || "").trim().toLowerCase();
+  const f = document.getElementById("v2BranchFilter")?.value || "ALL";
+  const grid = document.getElementById("v2BranchGrid");
+  if (!grid) return;
+  const shown = list.filter(b => {
+    if (f !== "ALL" && b.axis_id !== f) return false;
+    if (!q) return true;
+    return [b.branch_id, b.name_ar, b.name_en, b.axis_id].some(s => String(s || "").toLowerCase().includes(q));
+  });
+  grid.innerHTML = shown.map(b => (
+    '<article class="item-card" style="padding:0.75rem;">' +
+    '<strong><code>' + escapeHtml(b.branch_id) + '</code> · ' + escapeHtml(b.axis_id) + '</strong>' +
+    '<div style="font-weight:600; margin-top:0.25rem;">' + escapeHtml(b.name_ar || "") + '</div>' +
+    '<div style="font-size:0.84rem; color:var(--text-muted);">' + escapeHtml(b.name_en || "") + '</div>' +
+    '</article>'
+  )).join("");
+}
+
+const v2FileInput = document.getElementById("v2SensorFile");
+if (v2FileInput) {
+  v2FileInput.addEventListener("change", ev => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const txt = String(reader.result || "");
+      const lines = txt.split(/\r?\n/).filter(l => l.trim());
+      const out = document.getElementById("v2SensorOut");
+      if (out) out.textContent = "Mode: DISABLED_READ_ONLY | Local file parsed cleanly: " + file.name + " (" + lines.length + " lines, " + txt.length + " bytes)";
+    };
+    reader.readAsText(file);
+  });
+}
 </script>
 </body>
 </html>

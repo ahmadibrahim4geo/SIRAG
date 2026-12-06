@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "entry_count": 2185,
+  "entry_count": 2257,
   "entries": [
     {
       "term_id": "CON-0001",
@@ -41897,6 +41897,1461 @@
       "status": "PROPOSED",
       "approved_by": "wikidata_cc0_sync",
       "version": "1.0.0"
+    },
+    {
+      "term_id": "CON-V2-2186",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydrogeology",
+      "sense_id": "v2-hydrogeology",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "علم المياه الجوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Direct verified UNESCO Thesaurus Arabic label (CC BY-SA 3.0 IGO, verified 2026-12-05).",
+      "evidence_status": "OFFICIAL_DIRECT",
+      "translations": {
+        "fr": "hydrogéologie",
+        "es": "hidrogeología",
+        "de": "Hydrogeologie",
+        "ar": "علم المياه الجوفية",
+        "en": "Hydrogeology"
+      },
+      "lock_status": "SOURCE_ATTESTED",
+      "source": "https://vocabularies.unesco.org/unesco/ar/page/concept11444"
+    },
+    {
+      "term_id": "CON-V2-2187",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Groundwater",
+      "sense_id": "v2-groundwater",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "مياه جوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Direct verified UNESCO Thesaurus Arabic label (CC BY-SA 3.0 IGO, verified 2026-12-05). Note academic prose article 'المياه الجوفية'.",
+      "evidence_status": "OFFICIAL_DIRECT",
+      "translations": {
+        "fr": "eaux souterraines",
+        "es": "aguas subterráneas",
+        "de": "Grundwasser",
+        "ar": "مياه جوفية",
+        "en": "Groundwater"
+      },
+      "lock_status": "SOURCE_ATTESTED",
+      "source": "https://vocabularies.unesco.org/unesco/ar/page/concept1888"
+    },
+    {
+      "term_id": "CON-V2-2188",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydrology",
+      "sense_id": "v2-hydrology",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "علم المياه"
+      ],
+      "forbidden_forms": [],
+      "definition": "Direct verified UNESCO Thesaurus Arabic label (CC BY-SA 3.0 IGO, verified 2026-12-05). Distinct from hydraulics.",
+      "evidence_status": "OFFICIAL_DIRECT",
+      "translations": {
+        "fr": "hydrologie",
+        "es": "hidrología",
+        "de": "Hydrologie",
+        "ar": "علم المياه",
+        "en": "Hydrology"
+      },
+      "lock_status": "SOURCE_ATTESTED",
+      "source": "https://vocabularies.unesco.org/unesco/ar/page/concept188"
+    },
+    {
+      "term_id": "CON-V2-2189",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "GeoAI",
+      "sense_id": "v2-geoai-v2",
+      "domain": "geoai",
+      "approved_forms": [
+        "الذكاء الاصطناعي الجيومكاني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Also acceptable: الذكاء الاصطناعي الجغرافي المكاني.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الذكاء الاصطناعي الجيومكاني",
+        "en": "GeoAI"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2190",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Foundation model",
+      "sense_id": "v2-foundation-model",
+      "domain": "geoai",
+      "approved_forms": [
+        "نموذج تأسيسي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinguish from task-specific baseline.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "نموذج تأسيسي",
+        "en": "Foundation model"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2191",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Embedding",
+      "sense_id": "v2-vector-embedding",
+      "domain": "geoai",
+      "approved_forms": [
+        "التضمين (التمثيل المتجهي)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Vector representation; do not translate as data integration without context.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "التضمين (التمثيل المتجهي)",
+        "en": "Embedding"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2192",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Spatial leakage",
+      "sense_id": "v2-spatial-leakage",
+      "domain": "spatial_validation",
+      "approved_forms": [
+        "تسرّب المعلومات المكاني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Occurs when spatial autocorrelation leaks between train and test splits.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تسرّب المعلومات المكاني",
+        "en": "Spatial leakage"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2193",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Explainability",
+      "sense_id": "v2-explainability-xai",
+      "domain": "xai",
+      "approved_forms": [
+        "قابلية التفسير"
+      ],
+      "forbidden_forms": [],
+      "definition": "Model feature attribution is not causal proof.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "قابلية التفسير",
+        "en": "Explainability"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2194",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Data provenance and lineage",
+      "sense_id": "v2-provenance-lineage",
+      "domain": "lineage",
+      "approved_forms": [
+        "منشأ البيانات الموثق وتتبع مسارها"
+      ],
+      "forbidden_forms": [],
+      "definition": "Keep provenance and transformation lineage distinct.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "منشأ البيانات الموثق وتتبع مسارها",
+        "en": "Data provenance and lineage"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2195",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "AIoT",
+      "sense_id": "v2-aiot-spatial",
+      "domain": "iot_aiot",
+      "approved_forms": [
+        "الذكاء الاصطناعي للأشياء"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from base IoT infrastructure.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "الذكاء الاصطناعي للأشياء",
+        "en": "AIoT"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2196",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Datastream / Observation",
+      "sense_id": "v2-ogc-datastream-observation",
+      "domain": "iot_sensorthings",
+      "approved_forms": [
+        "تدفق بيانات / رصدة رصدية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Per OGC SensorThings conceptual model.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تدفق بيانات / رصدة رصدية",
+        "en": "Datastream / Observation"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2197",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Prompt injection",
+      "sense_id": "v2-prompt-injection",
+      "domain": "agent_security",
+      "approved_forms": [
+        "حقن التعليمات"
+      ],
+      "forbidden_forms": [],
+      "definition": "Untrusted instructions embedded in retrieved documents or payloads.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "حقن التعليمات",
+        "en": "Prompt injection"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2198",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Knowledge graph",
+      "sense_id": "v2-knowledge-graph-geo",
+      "domain": "geo_nlp",
+      "approved_forms": [
+        "رسم بياني معرفي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Entities, typed relations, and source provenance.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "رسم بياني معرفي",
+        "en": "Knowledge graph"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2199",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Aquitard",
+      "sense_id": "v2-aquitard-v2",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "طبقة ضعيفة النفاذية مائية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Low-permeability confining/retarding unit; avoid literal calque.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "طبقة ضعيفة النفاذية مائية",
+        "en": "Aquitard"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2200",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Water table",
+      "sense_id": "v2-water-table-unconfined",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "سطح المياه الجوفية الحر"
+      ],
+      "forbidden_forms": [],
+      "definition": "Free water surface; distinct from potentiometric surface of a confined aquifer.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "سطح المياه الجوفية الحر",
+        "en": "Water table"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2201",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Potentiometric surface",
+      "sense_id": "v2-potentiometric-surface",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "سطح الجهد الهيدروليكي / السطح البيزومتري"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from unconfined water table.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "سطح الجهد الهيدروليكي / السطح البيزومتري",
+        "en": "Potentiometric surface"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2202",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydraulic head",
+      "sense_id": "v2-hydraulic-head",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "الرأس الهيدروليكي / المنسوب الهيدروليكي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Measured relative to explicit vertical datum; distinct from depth-to-water.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الرأس الهيدروليكي / المنسوب الهيدروليكي",
+        "en": "Hydraulic head"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2203",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydraulic conductivity",
+      "sense_id": "v2-hydraulic-conductivity",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "التوصيلية الهيدروليكية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Fluid- and medium-dependent L/T; distinct from intrinsic permeability L^2.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "التوصيلية الهيدروليكية",
+        "en": "Hydraulic conductivity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2204",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Intrinsic permeability",
+      "sense_id": "v2-intrinsic-permeability",
+      "domain": "hydrogeology",
+      "approved_forms": [
+        "النفاذية الجوهرية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Rock-matrix property L^2, independent of fluid viscosity/density.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "النفاذية الجوهرية",
+        "en": "Intrinsic permeability"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2205",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Transmissivity",
+      "sense_id": "v2-transmissivity-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "معامل الناقلية المائية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Integrated hydraulic conductivity over saturated thickness b.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معامل الناقلية المائية",
+        "en": "Transmissivity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2206",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Storativity",
+      "sense_id": "v2-storativity-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "معامل التخزين"
+      ],
+      "forbidden_forms": [],
+      "definition": "Confined storage coefficient.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معامل التخزين",
+        "en": "Storativity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2207",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Specific yield",
+      "sense_id": "v2-specific-yield",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "العطاء النوعي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Drainable porosity of an unconfined aquifer.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "العطاء النوعي",
+        "en": "Specific yield"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2208",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Specific storage",
+      "sense_id": "v2-specific-storage",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "التخزين النوعي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Elastic storage per unit aquifer volume per unit head decline.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "التخزين النوعي",
+        "en": "Specific storage"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2209",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Drawdown",
+      "sense_id": "v2-drawdown-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "الهبوط في المنسوب"
+      ],
+      "forbidden_forms": [],
+      "definition": "Head decline relative to baseline; distinct from land subsidence.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الهبوط في المنسوب",
+        "en": "Drawdown"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2210",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Pumping test",
+      "sense_id": "v2-pumping-test",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "اختبار الضخ"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinguish constant-rate, step-drawdown, and recovery tests.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "اختبار الضخ",
+        "en": "Pumping test"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2211",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Well screen",
+      "sense_id": "v2-well-screen",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "مصفاة البئر"
+      ],
+      "forbidden_forms": [],
+      "definition": "Slotted intake interval of a borehole.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "مصفاة البئر",
+        "en": "Well screen"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2212",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Dewatering",
+      "sense_id": "v2-dewatering-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "نزح المياه الجوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Temporary groundwater lowering for excavation; distinct from stormwater drainage.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "نزح المياه الجوفية",
+        "en": "Dewatering"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2213",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Confined aquifer",
+      "sense_id": "v2-confined-aquifer",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "خزان جوفي محصور"
+      ],
+      "forbidden_forms": [],
+      "definition": "Bounded above and below by low-permeability beds under pressure.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "خزان جوفي محصور",
+        "en": "Confined aquifer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2214",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Unconfined aquifer",
+      "sense_id": "v2-unconfined-aquifer",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "خزان جوفي غير محصور (حر)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Bounded at top by a free water table.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "خزان جوفي غير محصور (حر)",
+        "en": "Unconfined aquifer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2215",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Perched aquifer",
+      "sense_id": "v2-perched-aquifer",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "خزان جوفي معلق"
+      ],
+      "forbidden_forms": [],
+      "definition": "Localized saturated zone separated from regional water table.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "خزان جوفي معلق",
+        "en": "Perched aquifer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2216",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Effective porosity",
+      "sense_id": "v2-effective-porosity",
+      "domain": "hydrogeology",
+      "approved_forms": [
+        "المسامية الفعالة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Interconnected void fraction participating in fluid flow.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "المسامية الفعالة",
+        "en": "Effective porosity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2217",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Specific capacity",
+      "sense_id": "v2-specific-capacity",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "السعة النوعية للبئر"
+      ],
+      "forbidden_forms": [],
+      "definition": "Well yield per unit drawdown; distinct from aquifer specific yield.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "السعة النوعية للبئر",
+        "en": "Specific capacity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2218",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Cone of depression",
+      "sense_id": "v2-cone-of-depression",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "مخروط الهبوط"
+      ],
+      "forbidden_forms": [],
+      "definition": "Radial head-lowering surface around a pumping well.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "مخروط الهبوط",
+        "en": "Cone of depression"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2219",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Groundwater depletion",
+      "sense_id": "v2-groundwater-depletion",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "استنزاف المياه الجوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Persistent storage loss where discharge exceeds recharge.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "استنزاف المياه الجوفية",
+        "en": "Groundwater depletion"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2220",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Managed aquifer recharge (MAR)",
+      "sense_id": "v2-managed-aquifer-recharge",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "التغذية المدارة للخزانات الجوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Intentional recharge requiring water quality and hydraulic monitoring.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "التغذية المدارة للخزانات الجوفية",
+        "en": "Managed aquifer recharge (MAR)"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2221",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Groundwater vulnerability",
+      "sense_id": "v2-groundwater-vulnerability",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "قابلية المياه الجوفية للتلوث / هشاشتها"
+      ],
+      "forbidden_forms": [],
+      "definition": "Index susceptibility (e.g. DRASTIC) is not proof of contamination.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "قابلية المياه الجوفية للتلوث / هشاشتها",
+        "en": "Groundwater vulnerability"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2222",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Solute transport",
+      "sense_id": "v2-solute-transport",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "انتقال المذاب"
+      ],
+      "forbidden_forms": [],
+      "definition": "Advection, mechanical dispersion, diffusion, and reaction.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "انتقال المذاب",
+        "en": "Solute transport"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2223",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydraulic anisotropy",
+      "sense_id": "v2-hydraulic-anisotropy",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "تباين الخواص الهيدروليكية بحسب الاتجاه"
+      ],
+      "forbidden_forms": [],
+      "definition": "Directional dependence of hydraulic conductivity tensor K.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تباين الخواص الهيدروليكية بحسب الاتجاه",
+        "en": "Hydraulic anisotropy"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2224",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydrogeochemistry",
+      "sense_id": "v2-hydrogeochemistry",
+      "domain": "geochemistry",
+      "approved_forms": [
+        "الهيدروجيوكيمياء / الكيمياء الجيولوجية للمياه"
+      ],
+      "forbidden_forms": [],
+      "definition": "Water-rock chemical interactions, major ions, and redox.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "الهيدروجيوكيمياء / الكيمياء الجيولوجية للمياه",
+        "en": "Hydrogeochemistry"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2225",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Residence time",
+      "sense_id": "v2-residence-time-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "زمن المكوث"
+      ],
+      "forbidden_forms": [],
+      "definition": "Modeled subsurface water age dependent on tracer assumptions.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "زمن المكوث",
+        "en": "Residence time"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2226",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Environmental tracer",
+      "sense_id": "v2-environmental-tracer",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "متتبع بيئي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Isotopes or dissolved gases used to infer recharge/flow paths.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "متتبع بيئي",
+        "en": "Environmental tracer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2227",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Transboundary aquifer",
+      "sense_id": "v2-transboundary-aquifer",
+      "domain": "water_governance",
+      "approved_forms": [
+        "خزان جوفي عابر للحدود"
+      ],
+      "forbidden_forms": [],
+      "definition": "Hydrogeological extent across borders does not imply legal allocation.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "خزان جوفي عابر للحدود",
+        "en": "Transboundary aquifer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2228",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Land subsidence",
+      "sense_id": "v2-land-subsidence",
+      "domain": "geohazards",
+      "approved_forms": [
+        "الهبوط الأرضي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Compaction of aquitards/surface elevation drop; distinct from water drawdown.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الهبوط الأرضي",
+        "en": "Land subsidence"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2229",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Conceptual model",
+      "sense_id": "v2-conceptual-model-hydro",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "النموذج المفاهيمي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Explicit hydrostratigraphic boundaries, sources, sinks, and uncertainty.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "النموذج المفاهيمي",
+        "en": "Conceptual model"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2230",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Parameter identifiability",
+      "sense_id": "v2-parameter-identifiability",
+      "domain": "calibration",
+      "approved_forms": [
+        "قابلية تعيين المعلمات"
+      ],
+      "forbidden_forms": [],
+      "definition": "Addresses equifinality and non-uniqueness in model calibration.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "قابلية تعيين المعلمات",
+        "en": "Parameter identifiability"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2231",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydraulics",
+      "sense_id": "v2-hydraulics-engineering",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "علم حركة الموائع / الهيدروليكا"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from catchment hydrology.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "علم حركة الموائع / الهيدروليكا",
+        "en": "Hydraulics"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2232",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "IDF curve",
+      "sense_id": "v2-idf-curve",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "منحنى الشدة–المدة–التكرار"
+      ],
+      "forbidden_forms": [],
+      "definition": "Must preserve station, record period, and jurisdiction.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "منحنى الشدة–المدة–التكرار",
+        "en": "IDF curve"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2233",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Return period / AEP",
+      "sense_id": "v2-return-period-aep",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "فترة التكرار / احتمال التجاوز السنوي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Stationarity assumption; never promise an event every T years.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "فترة التكرار / احتمال التجاوز السنوي",
+        "en": "Return period / AEP"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2234",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Hydrograph / Hyetograph",
+      "sense_id": "v2-hydrograph-hyetograph",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "منحنى التصريف الزمني / مخطط المطر الزمني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Discharge time series vs rainfall intensity/depth time series.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "منحنى التصريف الزمني / مخطط المطر الزمني",
+        "en": "Hydrograph / Hyetograph"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2235",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Time of concentration",
+      "sense_id": "v2-time-of-concentration",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "زمن التركّز"
+      ],
+      "forbidden_forms": [],
+      "definition": "Report empirical method (Kirpich, SCS) and parameters.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "زمن التركّز",
+        "en": "Time of concentration"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2236",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Curve number (CN)",
+      "sense_id": "v2-curve-number-cn",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "رقم المنحنى (CN)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Never equate NRCS Curve Number CN with Rational coefficient C.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "رقم المنحنى (CN)",
+        "en": "Curve number (CN)"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2237",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Culvert",
+      "sense_id": "v2-culvert-structure",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "عبّارة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Box or circular conduit under road/embankment; check inlet/outlet control.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "عبّارة",
+        "en": "Culvert"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2238",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Stormwater drainage",
+      "sense_id": "v2-stormwater-drainage",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "تصريف مياه الأمطار"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from sanitary wastewater network.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "تصريف مياه الأمطار",
+        "en": "Stormwater drainage"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2239",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Invert level / Crown",
+      "sense_id": "v2-invert-level-crown",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "منسوب قاع الأنبوب الداخلي / تاج الأنبوب"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires unified vertical datum.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "منسوب قاع الأنبوب الداخلي / تاج الأنبوب",
+        "en": "Invert level / Crown"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2240",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "HGL / EGL",
+      "sense_id": "v2-hgl-egl",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "خط الميل الهيدروليكي / خط الطاقة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Never confuse hydraulic grade line with ground elevation.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "خط الميل الهيدروليكي / خط الطاقة",
+        "en": "HGL / EGL"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2241",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Freeboard",
+      "sense_id": "v2-freeboard-hydraulics",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "الخلوص الرأسي الآمن"
+      ],
+      "forbidden_forms": [],
+      "definition": "Governed by applicable local code edition; no universal default.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الخلوص الرأسي الآمن",
+        "en": "Freeboard"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2242",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Detention / Retention",
+      "sense_id": "v2-detention-retention",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "احتجاز مؤقت / استبقاء أو تخزين"
+      ],
+      "forbidden_forms": [],
+      "definition": "Verify exact jurisdictional terminology before design.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "احتجاز مؤقت / استبقاء أو تخزين",
+        "en": "Detention / Retention"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2243",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Flood hazard / Flood risk",
+      "sense_id": "v2-flood-hazard-vs-risk",
+      "domain": "floods",
+      "approved_forms": [
+        "خطر الفيضان / مخاطر الفيضان"
+      ],
+      "forbidden_forms": [],
+      "definition": "Hazard != Risk (exposure + vulnerability); DEM flow accumulation is neither.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "خطر الفيضان / مخاطر الفيضان",
+        "en": "Flood hazard / Flood risk"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2244",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "SuDS / LID",
+      "sense_id": "v2-suds-lid",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "نظم التصريف المستدام / التنمية منخفضة الأثر"
+      ],
+      "forbidden_forms": [],
+      "definition": "Nature-based urban stormwater interventions.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "نظم التصريف المستدام / التنمية منخفضة الأثر",
+        "en": "SuDS / LID"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2245",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Backwater / Surcharge",
+      "sense_id": "v2-backwater-surcharge",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "تأثير المياه الراجعة / جريان مضغوط"
+      ],
+      "forbidden_forms": [],
+      "definition": "Downstream boundary control and pressurized pipe surcharge.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تأثير المياه الراجعة / جريان مضغوط",
+        "en": "Backwater / Surcharge"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2246",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Spatial epidemiology",
+      "sense_id": "v2-spatial-epidemiology",
+      "domain": "epidemiology",
+      "approved_forms": [
+        "علم الوبائيات المكاني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from broader health service geography.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "علم الوبائيات المكاني",
+        "en": "Spatial epidemiology"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2247",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Age-standardized rate",
+      "sense_id": "v2-age-standardized-rate",
+      "domain": "epidemiology",
+      "approved_forms": [
+        "معدل موحد حسب العمر"
+      ],
+      "forbidden_forms": [],
+      "definition": "Specify standard reference population.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "معدل موحد حسب العمر",
+        "en": "Age-standardized rate"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2248",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Crime geography",
+      "sense_id": "v2-crime-geography",
+      "domain": "crime_geography",
+      "approved_forms": [
+        "جغرافية الجريمة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Aggregate spatial patterns; never infer individual criminality or target individuals.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "جغرافية الجريمة",
+        "en": "Crime geography"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2249",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Underreporting bias",
+      "sense_id": "v2-underreporting-bias",
+      "domain": "bias",
+      "approved_forms": [
+        "انحياز نقص الإبلاغ"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinguish recorded incidents from true incidence.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "انحياز نقص الإبلاغ",
+        "en": "Underreporting bias"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2250",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Spatial justice",
+      "sense_id": "v2-spatial-justice",
+      "domain": "social_geography",
+      "approved_forms": [
+        "العدالة المكانية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Equitable spatial distribution of services, burdens, and opportunities.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "العدالة المكانية",
+        "en": "Spatial justice"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2251",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Deprivation index",
+      "sense_id": "v2-deprivation-index",
+      "domain": "social_geography",
+      "approved_forms": [
+        "مؤشر الحرمان"
+      ],
+      "forbidden_forms": [],
+      "definition": "Composite index requiring transparent weights and indicators.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "مؤشر الحرمان",
+        "en": "Deprivation index"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2252",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Service catchment area",
+      "sense_id": "v2-catchment-area-services",
+      "domain": "services",
+      "approved_forms": [
+        "نطاق خدمة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Service market/access area; distinct from natural drainage watershed.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "نطاق خدمة",
+        "en": "Service catchment area"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2253",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Relative sea-level rise",
+      "sense_id": "v2-relative-sea-level-rise",
+      "domain": "coastal",
+      "approved_forms": [
+        "ارتفاع مستوى سطح البحر النسبي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Combines eustatic sea-level rise and local vertical land motion.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "ارتفاع مستوى سطح البحر النسبي",
+        "en": "Relative sea-level rise"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2254",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Uncertainty",
+      "sense_id": "v2-uncertainty-scientific",
+      "domain": "uncertainty",
+      "approved_forms": [
+        "عدم اليقين"
+      ],
+      "forbidden_forms": [],
+      "definition": "Broader than known measurement error alone.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "fr": "incertitude",
+        "es": "incertidumbre",
+        "de": "Unsicherheit",
+        "ar": "عدم اليقين",
+        "en": "Uncertainty"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2255",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Remote sensing",
+      "sense_id": "v2-remote-sensing-v2",
+      "domain": "earth_observation",
+      "approved_forms": [
+        "الاستشعار عن بُعد"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinct from in-situ field surveying alone.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "fr": "télédétection",
+        "es": "teledetección",
+        "de": "Fernerkundung",
+        "ar": "الاستشعار عن بُعد",
+        "en": "Remote sensing"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2256",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Research gap",
+      "sense_id": "v2-research-gap",
+      "domain": "methodology",
+      "approved_forms": [
+        "فجوة بحثية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires multi-source literature evidence; never inferred from zero hits in one search.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "فجوة بحثية",
+        "en": "Research gap"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2257",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Claim–evidence ledger",
+      "sense_id": "v2-claim-evidence-ledger",
+      "domain": "integrity",
+      "approved_forms": [
+        "سجل الادعاءات والأدلة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Maps every material claim to exact source locator and verification status.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "سجل الادعاءات والأدلة",
+        "en": "Claim–evidence ledger"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
     }
   ],
   "languages": [

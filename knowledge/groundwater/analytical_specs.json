@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0.0",
+  "field_id": "groundwater_hydrogeology_analytical",
+  "branch_ref": "BR-24",
+  "axis_id": "Q15",
+  "axis_sub_target": "analytical_technical",
+  "target_cases": 2000,
+  "pumping_test_methods": {
+    "theis_1935": {
+      "equation": "s = (Q / (4 * pi * T)) * W(u); u = (r^2 * S) / (4 * T * t)",
+      "assumptions": ["confined isotropic homogeneous infinite aquifer", "fully penetrating negligible-diameter well", "constant discharge Q"]
+    },
+    "cooper_jacob_1946": {
+      "equation": "T = (2.303 * Q) / (4 * pi * delta_s_log10); S = (2.25 * T * t0) / r^2",
+      "validity_criterion": "u <= 0.05 (late-time asymptotic approximation)",
+      "trap_guard": "Reject mixing ln vs log10 factor 2.302585"
+    },
+    "thiem_1906": {
+      "equation": "T = (Q * ln(r2 / r1)) / (2 * pi * (h2 - h1))",
+      "assumptions": ["steady-state confined radial flow", "r2 > r1 and h2 > h1"]
+    },
+    "jacob_step_drawdown": {
+      "equation": "s_w = B * Q + C * Q^2; Efficiency(%) = 100 * (B * Q) / s_w",
+      "assumptions": ["laminar aquifer loss B*Q plus turbulent well loss C*Q^2"]
+    },
+    "theis_recovery": {
+      "equation": "s' = (2.303 * Q) / (4 * pi * T) * log10(t / t')",
+      "assumptions": ["constant pumping rate prior to shut-in"]
+    }
+  },
+  "hydrochemistry_qc": {
+    "cbe_formula": "100 * (sum_cations_meq - sum_anions_meq) / (sum_cations_meq + sum_anions_meq)",
+    "strict_threshold_pct": 5.0,
+    "reject_threshold_pct": 10.0,
+    "sar_formula": "Na / sqrt((Ca + Mg) / 2) [concentrations in meq/L]"
+  },
+  "water_budget_rules": {
+    "closure_formula": "100 * (Inflow - Outflow - Delta_Storage) / max(|Inflow|, |Outflow|, 1e-9)",
+    "safe_yield_guard": "Natural recharge R_nat never equals sustainable safe yield Q_safe without capture & ecological baseflow accounting."
+  },
+  "safety_disclaimers": {
+    "dewatering_and_geotech": "Construction dewatering, foundation uplift, and differential settlement require site geotechnical testing and licensed engineer sign-off.",
+    "potable_water": "Hydrochemical major-ion classification does NOT certify microbiological, trace-metal (As/Pb/U), or radionuclide drinking-water safety."
+  },
+  "engine_policy": {
+    "auto_install": false,
+    "honest_probe_only": true,
+    "optional_engines": ["mf6", "flopy", "phreeqc"]
+  }
+}

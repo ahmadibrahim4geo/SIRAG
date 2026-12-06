@@ -14,7 +14,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "clip",
@@ -31,7 +33,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "intersect",
@@ -48,7 +52,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "union",
@@ -65,7 +71,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "dissolve",
@@ -82,7 +90,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-join",
@@ -99,7 +109,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "overlay",
@@ -116,7 +128,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "erase",
@@ -133,7 +147,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "near",
@@ -150,7 +166,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "euclidean-distance",
@@ -167,7 +185,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "geodesic-distance",
@@ -184,7 +204,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "nearest-neighbor",
@@ -201,7 +223,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "proximity",
@@ -218,7 +242,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "shortest-path",
@@ -235,7 +261,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "closest-facility",
@@ -252,7 +280,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "service-area",
@@ -269,7 +299,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "od-cost-matrix",
@@ -286,7 +318,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "centrality",
@@ -303,7 +337,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "connectivity",
@@ -320,7 +356,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "kernel-density",
@@ -337,7 +375,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "point-density",
@@ -354,7 +394,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "quadrat",
@@ -371,7 +413,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "point-pattern",
@@ -388,7 +432,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "moran-i",
@@ -405,7 +451,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "lisa",
@@ -422,7 +470,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "getis-ord-gi-star",
@@ -439,7 +489,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-weights",
@@ -456,7 +508,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-autocorrelation",
@@ -473,7 +527,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-regression",
@@ -490,12 +546,14 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "gwr-mgwr",
     "family": "spatial-modeling",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_method_completion.py",
       "test_name": "test_nested_linear_known_answer",
@@ -507,7 +565,10 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN",
+    "v2_extension_module": "scripts/mgwr_engine.py"
   },
   {
     "method_id": "model-diagnostics",
@@ -524,7 +585,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "idw",
@@ -541,7 +604,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "kriging",
@@ -558,7 +623,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spline",
@@ -575,7 +642,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "rbf",
@@ -592,7 +661,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "cross-validation",
@@ -609,7 +680,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "ahp",
@@ -626,7 +699,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "topsis",
@@ -643,7 +718,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "weighted-overlay",
@@ -660,7 +737,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "fuzzy-overlay",
@@ -677,7 +756,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "suitability",
@@ -694,7 +775,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "sensitivity",
@@ -711,7 +794,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "horn-slope",
@@ -728,7 +813,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "aspect",
@@ -745,7 +832,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "curvature",
@@ -762,7 +851,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "tpi",
@@ -779,7 +870,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "tri",
@@ -796,7 +889,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "hillshade",
@@ -813,7 +908,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "profiles",
@@ -830,7 +927,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "geomorphometry",
@@ -847,7 +946,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "fill-breach",
@@ -864,7 +965,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "flow-direction",
@@ -881,7 +984,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "flow-accumulation",
@@ -898,7 +1003,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "watershed",
@@ -915,7 +1022,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "stream-extraction",
@@ -932,7 +1041,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "drainage-morphometry",
@@ -949,7 +1060,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "flood",
@@ -966,7 +1079,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "landslide",
@@ -983,7 +1098,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "erosion",
@@ -1000,7 +1117,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "desertification",
@@ -1017,7 +1136,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "drought",
@@ -1034,7 +1155,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "coastal-risk",
@@ -1051,7 +1174,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "urban-growth",
@@ -1068,7 +1193,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "urban-sprawl",
@@ -1085,7 +1212,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "land-use-transition",
@@ -1102,7 +1231,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "urban-suitability",
@@ -1119,7 +1250,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "population-density",
@@ -1136,7 +1269,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "population-distribution",
@@ -1153,7 +1288,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "population-concentration",
@@ -1170,7 +1307,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "population-change",
@@ -1187,7 +1326,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "areal-interpolation",
@@ -1204,7 +1345,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E3",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "service-indicators",
@@ -1221,7 +1364,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "coverage",
@@ -1238,7 +1383,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "efficiency",
@@ -1255,7 +1402,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "accessibility",
@@ -1272,7 +1421,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-equity",
@@ -1289,7 +1440,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "site-selection",
@@ -1306,7 +1459,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "capacity",
@@ -1323,7 +1478,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "climate-mean",
@@ -1340,7 +1497,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "climate-trend",
@@ -1357,7 +1516,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "climate-extremes",
@@ -1374,7 +1535,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "climate-interpolation",
@@ -1391,7 +1554,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "seasonal-comparison",
@@ -1408,7 +1573,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "preprocessing",
@@ -1425,7 +1592,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spectral-indices",
@@ -1442,7 +1611,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "classification",
@@ -1459,7 +1630,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "change-detection",
@@ -1476,7 +1649,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "lst",
@@ -1493,7 +1668,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "viewshed",
@@ -1510,7 +1687,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "line-of-sight",
@@ -1527,7 +1706,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "terrain-panorama",
@@ -1544,7 +1725,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "landscape-metrics",
@@ -1561,7 +1744,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "fragmentation",
@@ -1578,7 +1763,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "landscape-connectivity",
@@ -1595,7 +1782,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "space-time",
@@ -1612,7 +1801,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "time-series",
@@ -1629,7 +1820,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "change-trend",
@@ -1646,7 +1839,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E2",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "random-forest",
@@ -1663,7 +1858,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "xgboost",
@@ -1680,7 +1877,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "spatial-ml",
@@ -1697,7 +1896,9 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   },
   {
     "method_id": "ml-classification-regression",
@@ -1714,6 +1915,8 @@
     "regional_validation": "NOT_RUN",
     "host_acceptance": "NOT_RUN",
     "full_method_acceptance": "NOT_RUN",
-    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output."
+    "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+    "evidence_tier": "E1",
+    "human_expert_e5_status": "BLOCKED_HUMAN"
   }
 ]

@@ -75,7 +75,8 @@ def audit_root(z,root,expected=None):
         row["direct_text_paragraphs"]=sum(bool(norm(text(p))) for p in ps[start:end])
     jumps=[{"title":row["title"],"level":row["level"]} for i,row in enumerate(headings) if row["level"]>(headings[i-1]["level"]+1 if i else 1)]
     toc=any(re.search(r"\bTOC\b",s,re.I) for s in root.xpath(".//w:instrText/text()|.//w:fldSimple/@w:instr",namespaces=NS))
-    return {"status":"PARTIAL","body_paragraphs":len(ps),"headings":headings,"hierarchy_jumps":jumps,"table_count":len(root.xpath(".//w:tbl",namespaces=NS)),"drawing_count":len(root.xpath(".//w:drawing",namespaces=NS)),"toc_field_present":toc,"protected_body_paragraphs":[i for i,p in enumerate(ps) if not plain(p)],"outline_comparison":expected_outline(headings,expected) if expected is not None else None,"native_rendering":"NOT_RUN","limitations":"Main-body semantic heading audit only; empty direct text may have child sections, tables or figures; no scientific completeness or pagination inferred."}
+    omml_count=len(root.xpath(".//*[local-name()='oMathPara' or local-name()='oMath']",namespaces=NS))
+    return {"status":"PARTIAL","body_paragraphs":len(ps),"headings":headings,"hierarchy_jumps":jumps,"table_count":len(root.xpath(".//w:tbl",namespaces=NS)),"drawing_count":len(root.xpath(".//w:drawing",namespaces=NS)),"omml_count":omml_count,"toc_field_present":toc,"protected_body_paragraphs":[i for i,p in enumerate(ps) if not plain(p)],"outline_comparison":expected_outline(headings,expected) if expected is not None else None,"native_rendering":"NOT_RUN","limitations":"Main-body semantic heading audit only; empty direct text may have child sections, tables or figures; no scientific completeness or pagination inferred."}
 def audit(source,expected=None):
     p=Path(source).resolve(strict=True)
     if p.suffix.lower()!=".docx":raise ValueError("DOCX only")

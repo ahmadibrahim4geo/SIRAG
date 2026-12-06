@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "policy_note": "Country profiles anchor engineering review to the jurisdiction's official authorities. Exact numerical design thresholds (return periods, freeboard, velocity bands, IDF tables) MUST come from the project-issued edition of the municipal manual; SIRAG prohibits fabricating or silently substituting unverified design limits.",
+  "silent_default_prohibited": true,
+  "profiles": [
+    {
+      "jurisdiction": "SA",
+      "country_name_ar": "المملكة العربية السعودية",
+      "country_name_en": "Saudi Arabia",
+      "issuing_authority": "MOMRAH / Municipal Secretariats / Saudi Building Code (SBC)",
+      "manual_reference": "MOMRAH Manual for Stormwater Drainage & Flood Protection Works (project-issued edition required)",
+      "climate_and_idf_source": "NCM / MOMRAH city-specific IDF curves",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["wadi corridor setback alignment", "minor vs major drainage dual system", "velocity self-cleansing & scour compliance", "culvert blockage allowance"],
+      "safety_disclaimer": "Design sign-off requires licensed KSA civil/hydraulic engineering review per MOMRAH/Amanah submission rules."
+    },
+    {
+      "jurisdiction": "AE-AbuDhabi",
+      "country_name_ar": "الإمارات — أبوظبي",
+      "country_name_en": "United Arab Emirates — Abu Dhabi",
+      "issuing_authority": "Abu Dhabi Department of Municipalities and Transport (DMT)",
+      "manual_reference": "Abu Dhabi Stormwater Drainage Design Manual",
+      "climate_and_idf_source": "NCM / DMT Abu Dhabi approved IDF tables",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["high-water-table buoyancy check", "coastal tailwater coincidence", "pipe cover & HGL crown check"],
+      "safety_disclaimer": "Submission must conform to current DMT stormwater design circular and tidal datum."
+    },
+    {
+      "jurisdiction": "AE-Dubai",
+      "country_name_ar": "الإمارات — دبي",
+      "country_name_en": "United Arab Emirates — Dubai",
+      "issuing_authority": "Dubai Municipality (DM) — Drainage & Irrigation",
+      "manual_reference": "Dubai Municipality Stormwater & Subsoil Drainage Guidelines",
+      "climate_and_idf_source": "DM approved Dubai design storm IDF",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["stormwater vs subsoil groundwater dewatering separation", "tidal outfall tailwater condition", "soakaway percolation test limits"],
+      "safety_disclaimer": "Dubai Municipality NOC/design code thresholds must be supplied explicitly by the engineer."
+    },
+    {
+      "jurisdiction": "AE-other",
+      "country_name_ar": "الإمارات — الإمارات الأخرى",
+      "country_name_en": "United Arab Emirates — Other Emirates",
+      "issuing_authority": "Respective Emirate Municipality / Federal Ministry of Energy & Infrastructure",
+      "manual_reference": "Emirate-specific Municipal Drainage & Wadi Guidance",
+      "climate_and_idf_source": "NCM local synoptic stations",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["mountainous wadi alluvial fan checks (Fujairah/RAK)", "declare governing emirate authority explicitly"],
+      "safety_disclaimer": "Never extrapolate Abu Dhabi/Dubai municipal criteria silently across other emirates without local authority acceptance."
+    },
+    {
+      "jurisdiction": "EG",
+      "country_name_ar": "جمهورية مصر العربية",
+      "country_name_en": "Egypt",
+      "issuing_authority": "HBRC (Egyptian Code ECP) & MWRI (Wadi Flood Protection)",
+      "manual_reference": "Egyptian Code for Design and Execution of Water Supply & Sewerage Pipelines / MWRI Sinai-Red Sea-Upper Egypt Flood Directives",
+      "climate_and_idf_source": "EMA gauges & MWRI approved regional IDF studies",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["strict separation of urban stormwater networks from combined municipal sewage surcharge", "desert wadi transmission losses & alluvial debris load"],
+      "safety_disclaimer": "Drainage and flood protection structures require registered Egyptian Syndicate / MWRI engineering approval."
+    },
+    {
+      "jurisdiction": "QA",
+      "country_name_ar": "دولة قطر",
+      "country_name_en": "Qatar",
+      "issuing_authority": "Public Works Authority (Ashghal)",
+      "manual_reference": "Qatar Sewerage and Drainage Design Manual (QSDDM)",
+      "climate_and_idf_source": "QMD / Ashghal QSDDM rainfall curves",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["shallow brackish groundwater infiltration / uplift", "road sag-point ponding check", "tailwater tidal outfall gate"],
+      "safety_disclaimer": "Project designs must verify exact active QSDDM volume/revision thresholds."
+    },
+    {
+      "jurisdiction": "OM",
+      "country_name_ar": "سلطنة عُمان",
+      "country_name_en": "Oman",
+      "issuing_authority": "MTCIT / Supreme Committee for Town Planning & Municipalities",
+      "manual_reference": "Oman Highway Design Standards (Hydrology & Drainage) & Flood Hazard Directives",
+      "climate_and_idf_source": "CAA Oman gauges (accounting for tropical cyclone extreme tail events)",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["cyclone vs convective storm distinction", "wadi culvert scour & wingwall apron protection"],
+      "safety_disclaimer": "Cyclone extreme flood crossings require dedicated hydrodynamic/structural sign-off."
+    },
+    {
+      "jurisdiction": "KW",
+      "country_name_ar": "دولة الكويت",
+      "country_name_en": "Kuwait",
+      "issuing_authority": "Ministry of Public Works (MPW) / PAAH",
+      "manual_reference": "Kuwait MPW Sanitary & Stormwater Drainage Manual",
+      "climate_and_idf_source": "Kuwait Meteorological Dept / MPW design IDF",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["sabkha groundwater salinity & corrosion class", "low-slope self-cleansing velocity"],
+      "safety_disclaimer": "Verify current MPW stormwater network specifications."
+    },
+    {
+      "jurisdiction": "BH",
+      "country_name_ar": "مملكة البحرين",
+      "country_name_en": "Bahrain",
+      "issuing_authority": "Ministry of Works — Sanitary Engineering Planning & Design Directorate",
+      "manual_reference": "Bahrain Ministry of Works Sewerage & Stormwater Drainage Criteria",
+      "climate_and_idf_source": "Bahrain Meteorological Directorate / MoW design curves",
+      "authoritative_edition_status": "REQUIRES_PROJECT_ISSUED_CODE_VERSION",
+      "mandatory_checks": ["reclaimed coastal headwater outfall backwater tidal lock", "flat-grade hydraulic surcharge limits"],
+      "safety_disclaimer": "Verify current Bahrain Ministry of Works drainage standards."
+    }
+  ]
+}

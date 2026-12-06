@@ -58,8 +58,8 @@ test("Academic rigor rejects environmental determinism (H-A22) and ecological fa
   assert.ok(codes.has("H-A03_ECOLOGICAL_FALLACY"));
 });
 
-test("MCP server exposes 37 tools including V4 GeoLex, Entity Resolver, Equations & Domain QA", async () => {
-  assert.equal(MCP_TOOLS.length, 37);
+test("MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance", async () => {
+  assert.equal(MCP_TOOLS.length, 39);
 
   const g = await callMcpTool("sirag_geolex_lookup", { query: "الاستبانة المكانية", limit: 3 });
   assert.ok(g.count >= 1);

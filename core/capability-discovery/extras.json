@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "policy": {
+    "default_tier": "T0",
+    "auto_install": false,
+    "lazy_import_only": true,
+    "elevated_privileges": false,
+    "minimal_core_dependencies": ["node >= 22", "markdown-host"]
+  },
+  "tiers": {
+    "T0": {
+      "label": "Core Portable / Lightweight CPU",
+      "network_default": "DENY",
+      "max_memory_mb": 512,
+      "max_runtime_s": 30,
+      "allow_gpu": false,
+      "description": "Markdown skills, core JS/Python text & deterministic equation/QA checks without heavy GIS/GeoAI/MODFLOW imports."
+    },
+    "T1": {
+      "label": "Local Optional Engines & Libraries",
+      "network_default": "DENY",
+      "max_memory_mb": 4096,
+      "max_runtime_s": 180,
+      "allow_gpu": false,
+      "description": "Isolated local Python libraries (GeoPandas, Rasterio, SciPy, scikit-learn) or host desktop/engineering executables (QGIS, ArcMap, SWMM, HEC-HMS, HEC-RAS, MODFLOW)."
+    },
+    "T2": {
+      "label": "Authorized Remote / Cloud / GPU Compute",
+      "network_default": "ALLOW_WITH_APPROVAL",
+      "max_memory_mb": 16384,
+      "max_runtime_s": 600,
+      "allow_gpu": true,
+      "description": "Explicitly approved external APIs, Earth Engine, cloud object storage, or GPU foundation-model inference with cost/rights disclosure."
+    }
+  },
+  "extras": {
+    "core": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["core/role-router/router.mjs", "core/scope-contracts/task-contract.schema.json"],
+      "manual_fallback": "Apply SIRAG Markdown workflow directly in any compatible AI client."
+    },
+    "documents": {
+      "tier": "T1",
+      "heavy_dependencies": ["python-docx", "lxml", "pymupdf", "openpyxl", "defusedxml"],
+      "modules": ["scripts/unified_docx_review.py", "scripts/academic_document_repair.py", "scripts/rigor_to_docx.py"],
+      "manual_fallback": "Deliver text-based editorial diffs, Markdown tables, and exact OOXML/Word repair steps without writing binary DOCX."
+    },
+    "language-ar": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["scripts/arabic_proofread.py", "scripts/diacritization/cli.py", "knowledge/arabic-academic/"],
+      "manual_fallback": "Apply deterministic Arabic orthography, syntax, and selective D1 diacritization rules manually with protected spans."
+    },
+    "language-en": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["scripts/academic_rigor.mjs", "knowledge/translation/packs/en/pack.json"],
+      "manual_fallback": "Apply English academic grammar, tense, and claim-hedging checklists."
+    },
+    "language-fr": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["knowledge/translation/packs/fr/pack.json", "scripts/translation/pipeline.py"],
+      "manual_fallback": "Apply French orthographic, agreement, and punctuation review; require native reviewer before final publication."
+    },
+    "language-es": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["knowledge/translation/packs/es/pack.json", "scripts/translation/pipeline.py"],
+      "manual_fallback": "Apply Spanish academic terminology and diacritic/punctuation checks; mark native review required."
+    },
+    "language-de": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["knowledge/translation/packs/de/pack.json", "scripts/translation/pipeline.py"],
+      "manual_fallback": "Apply German compound-noun, capitalization, and terminology checks; mark native review required."
+    },
+    "language-ru": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["knowledge/translation/packs/ru/pack.json", "scripts/translation/pipeline.py"],
+      "manual_fallback": "Apply Cyrillic punctuation, transliteration, and case-consistency checks; mark native review required."
+    },
+    "language-zh": {
+      "tier": "T0",
+      "heavy_dependencies": [],
+      "modules": ["knowledge/translation/packs/zh/pack.json", "scripts/translation/pipeline.py"],
+      "manual_fallback": "Apply CJK punctuation, segmentation boundary, and terminology checks; mark native review required."
+    },
+    "geolex": {
+      "tier": "T0",
+      "heavy_dependencies": ["sqlite3-fts5"],
+      "modules": ["scripts/geolex/lookup.py", "scripts/geolex/entity_resolver.py", "knowledge/geolex/concepts.jsonl"],
+      "manual_fallback": "Inspect knowledge/geolex/concepts.jsonl and shared_glossary.json directly by exact key matching."
+    },
+    "geo": {
+      "tier": "T1",
+      "heavy_dependencies": ["geopandas", "rasterio", "shapely", "pyproj", "scipy", "matplotlib"],
+      "modules": ["scripts/native_gis.py", "scripts/terrain_native.py", "scripts/map_native.py", "adapters/geospatial/python_geo_adapter.py"],
+      "manual_fallback": "Produce an explicit GUIDE_ONLY execution plan with CRS, units, formulas, and QA checks without claiming execution."
+    },
+    "geoai": {
+      "tier": "T1",
+      "heavy_dependencies": ["scikit-learn", "xgboost", "torch", "onnxruntime"],
+      "modules": ["scripts/spatial_models_native.py", "scripts/spatial_cv.py", "knowledge/geoai/"],
+      "manual_fallback": "Specify baseline-first spatial ML/CV split protocol, feature hygiene, and leakage guards without training weights."
+    },
+    "eo": {
+      "tier": "T1",
+      "heavy_dependencies": ["rasterio", "xarray", "zarr", "pyarrow"],
+      "modules": ["scripts/raster_science.py", "scripts/geodata_discovery.mjs", "knowledge/geoai/eo_cloud_formats.json"],
+      "manual_fallback": "Provide STAC metadata query plan, band-scaling equations, and cloud-mask rules as GUIDE_ONLY."
+    },
+    "iot": {
+      "tier": "T1",
+      "heavy_dependencies": ["paho-mqtt", "httpx"],
+      "modules": ["scripts/iot_aiot_pipeline.py", "knowledge/iot/"],
+      "manual_fallback": "Audit local CSV/JSON telemetry logs with deterministic range/spike/flatline/gap QC without active MQTT or device tasking."
+    },
+    "hydrology": {
+      "tier": "T1",
+      "heavy_dependencies": ["numpy", "scipy", "rasterio", "HEC-HMS"],
+      "modules": ["scripts/basin_morphometry.py", "scripts/hydrology_pipeline.py", "knowledge/hydrology/"],
+      "manual_fallback": "Compute deterministic Rational/NRCS-CN/Manning equations in T0 and document DEM/HEC-HMS workflow as GUIDE_ONLY."
+    },
+    "hydraulics": {
+      "tier": "T1",
+      "heavy_dependencies": ["runswmm", "HEC-RAS", "HY-8"],
+      "modules": ["scripts/hydraulics_pipeline.py", "knowledge/hydraulics/"],
+      "manual_fallback": "Audit culvert/channel/storm-sewer inputs, units, freeboard, and country code clauses without claiming hydraulic simulation."
+    },
+    "groundwater": {
+      "tier": "T1",
+      "heavy_dependencies": ["mf6", "flopy", "phreeqc", "scipy"],
+      "modules": ["scripts/groundwater_pipeline.py", "knowledge/groundwater/"],
+      "manual_fallback": "Run deterministic Darcy/Theis/Cooper-Jacob/Thiem checks in T0 and document MODFLOW 6 conceptual model & boundary conditions without inventing heads."
+    },
+    "native-arcmap": {
+      "tier": "T1",
+      "heavy_dependencies": ["arcpy-py27"],
+      "modules": ["adapters/geospatial/arcmap_adapter.py", "adapters/geospatial/arcmap_worker_py27.py"],
+      "manual_fallback": "Provide ArcMap 10.x menu/tool steps and Python 2.7 snippet marked NOT_RUN."
+    },
+    "native-arcgis-pro": {
+      "tier": "T1",
+      "heavy_dependencies": ["arcpy-py3"],
+      "modules": ["adapters/geospatial/arcgis_pro_adapter.py"],
+      "manual_fallback": "Provide ArcGIS Pro Python 3 / ModelBuilder steps marked NOT_RUN or fall back to open Python Geo stack."
+    },
+    "native-qgis": {
+      "tier": "T1",
+      "heavy_dependencies": ["qgis"],
+      "modules": ["adapters/geospatial/qgis_adapter.py"],
+      "manual_fallback": "Provide PyQGIS / Processing steps marked NOT_RUN or execute equivalent Python Geo stack if authorized."
+    },
+    "mcp": {
+      "tier": "T0",
+      "heavy_dependencies": ["node >= 22"],
+      "modules": ["scripts/sirag_mcp.mjs"],
+      "manual_fallback": "Invoke CLI validators directly via node/python scripts."
+    },
+    "dev-test": {
+      "tier": "T1",
+      "heavy_dependencies": ["jsonschema", "pytest"],
+      "modules": ["scripts/run_node_tests.mjs", "scripts/run_validation.py", "scripts/anti_stub_scan.py"],
+      "manual_fallback": "Run core Node tests and stdlib Python unittest discovery."
+    }
+  }
+}

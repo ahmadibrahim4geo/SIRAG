@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.0.0",
+  "title": "Desktop & Open Native GIS Engine Capability Matrix (Phase 12, §1.1, §10)",
+  "auto_install_policy": false,
+  "engines": [
+    {
+      "engine_id": "qgis",
+      "preferred_headless_runner": "C:\\Program Files\\QGIS 4.2.3\\bin\\python-qgis.bat",
+      "native_project_formats": [".qgz", ".qgs"],
+      "native_style_formats": [".qml"],
+      "print_layout_export": ["PDF", "PNG", "SVG via QgsLayoutExporter"],
+      "cautions": ["Never mutate user default QGIS profile; pass isolated temp directory or --profiles-path."]
+    },
+    {
+      "engine_id": "arcgis_pro",
+      "preferred_headless_runner": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+      "native_project_formats": [".aprx", ".ppkx"],
+      "native_style_formats": [".lyrx", ".stylx"],
+      "cautions": ["ArcGIS Pro .stylx and .lyrx schemas do NOT run natively in legacy ArcMap 10.x."]
+    },
+    {
+      "engine_id": "arcmap_10x",
+      "preferred_headless_runner": "C:\\Python27\\ArcGIS10.8\\python.exe",
+      "native_project_formats": [".mxd", ".mpk"],
+      "native_style_formats": [".lyr", ".style"],
+      "cautions": ["Do NOT attempt Python 3 syntax or ArcGIS Pro .stylx/.aprx execution under ArcMap Python 2.7."]
+    },
+    {
+      "engine_id": "open_geopython",
+      "libraries": ["geopandas", "rasterio", "pyogrio", "shapely", "pyproj", "matplotlib"],
+      "cautions": ["Always declare explicit CRS before reprojection; do not silently substitute EPSG:4326 area/distance measurements."]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "acronym_count": 120,
+  "acronym_count": 132,
   "entries": [
     {
       "acronym": "GIS",
@@ -1820,6 +1820,187 @@
       ],
       "disambiguation_note": "Record asset version and export CRS/scale.",
       "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "AEP",
+      "expanded_en": "Annual Exceedance Probability",
+      "expanded_ar": "احتمال التجاوز السنوي",
+      "concept_id": "sirag:geolex:return-period-aep",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "P = 1/T under stationarity"
+      ],
+      "disambiguation_note": "Preferred probabilistic complement to return period T.",
+      "display_policy": "En + AR on first mention",
+      "protected_span": true
+    },
+    {
+      "acronym": "IDF",
+      "expanded_en": "Intensity–Duration–Frequency",
+      "expanded_ar": "منحنى الشدة–المدة–التكرار",
+      "concept_id": "sirag:geolex:idf-curve",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Rainfall IDF curve",
+        "Inverse Document Frequency (NLP)"
+      ],
+      "disambiguation_note": "Disambiguate rainfall hydrology vs NLP TF-IDF.",
+      "display_policy": "Context-disambiguated",
+      "protected_span": true
+    },
+    {
+      "acronym": "CN",
+      "expanded_en": "NRCS Runoff Curve Number",
+      "expanded_ar": "رقم المنحنى للجريان السطحي",
+      "concept_id": "sirag:geolex:curve-number-cn",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Soil/landcover runoff index (0-100)"
+      ],
+      "disambiguation_note": "Never equate with Rational runoff coefficient C.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "HGL",
+      "expanded_en": "Hydraulic Grade Line",
+      "expanded_ar": "خط الميل الهيدروليكي",
+      "concept_id": "sirag:geolex:hgl-egl",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Elevation + pressure head"
+      ],
+      "disambiguation_note": "Distinct from Energy Grade Line (EGL) and ground surface.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "EGL",
+      "expanded_en": "Energy Grade Line",
+      "expanded_ar": "خط الطاقة الهيدروليكية",
+      "concept_id": "sirag:geolex:hgl-egl",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "HGL + velocity head v^2/(2g)"
+      ],
+      "disambiguation_note": "Always >= HGL.",
+      "display_policy": "Protect Latin letters",
+      "protected_span": true
+    },
+    {
+      "acronym": "SuDS",
+      "expanded_en": "Sustainable Drainage Systems",
+      "expanded_ar": "نظم التصريف المستدام",
+      "concept_id": "sirag:geolex:suds-lid",
+      "primary_domain": "hydrology_water_resources",
+      "type": "acronym",
+      "language": "en",
+      "possible_meanings": [
+        "UK/European stormwater standard"
+      ],
+      "disambiguation_note": "Compare regulatory definitions with LID.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "LID",
+      "expanded_en": "Low Impact Development",
+      "expanded_ar": "التنمية منخفضة الأثر",
+      "concept_id": "sirag:geolex:suds-lid",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Stormwater source controls"
+      ],
+      "disambiguation_note": "North American stormwater paradigm; verify jurisdictional rules.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "MAR",
+      "expanded_en": "Managed Aquifer Recharge",
+      "expanded_ar": "التغذية المدارة للخزانات الجوفية",
+      "concept_id": "sirag:geolex:managed-aquifer-recharge",
+      "primary_domain": "hydrology_water_resources",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Intentional groundwater replenishment"
+      ],
+      "disambiguation_note": "Requires water quality and piezometric monitoring.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "GFM",
+      "expanded_en": "Geospatial Foundation Model",
+      "expanded_ar": "النموذج التأسيسي الجيومكاني",
+      "concept_id": "sirag:geolex:foundation-model",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Prithvi-EO-2.0, Clay, TerraMind, SatCLIP, AlphaEarth"
+      ],
+      "disambiguation_note": "Never deploy without baseline ML comparison and license check.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "XAI",
+      "expanded_en": "Explainable Artificial Intelligence",
+      "expanded_ar": "الذكاء الاصطناعي القابل للتفسير",
+      "concept_id": "sirag:geolex:explainability-xai",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "SHAP, permutation importance"
+      ],
+      "disambiguation_note": "Attribution does not imply causal mechanism.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "ICCS",
+      "expanded_en": "International Classification of Crime for Statistical Purposes",
+      "expanded_ar": "التصنيف الدولي للجريمة للأغراض الإحصائية",
+      "concept_id": "sirag:geolex:crime-geography",
+      "primary_domain": "urban_population_services",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "UNODC crime taxonomy"
+      ],
+      "disambiguation_note": "Aggregate statistical classification only.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "WRB",
+      "expanded_en": "World Reference Base for Soil Resources",
+      "expanded_ar": "القاعدة المرجعية العالمية لموارد التربة",
+      "concept_id": "sirag:geolex:soil-taxonomy",
+      "primary_domain": "soils_environment_hazards",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "IUSS/FAO soil classification"
+      ],
+      "disambiguation_note": "Distinguish from USDA Soil Taxonomy.",
+      "display_policy": "En + AR",
       "protected_span": true
     }
   ]

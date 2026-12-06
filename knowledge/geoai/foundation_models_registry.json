@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.0.0",
+  "title": "Geospatial Foundation Models (GFM) & AlphaEarth Embedding Registry (§8.2)",
+  "baseline_first_decision_tree": [
+    "Step 1 (T0/T1 Tabular/Classical Spatial): Test linear GLM, Random Forest, LightGBM/XGBoost, or Regression-Kriging on engineered spectral/terrain covariates with spatial block CV BEFORE GPU deep learning.",
+    "Step 2 (Pretrained Embedding Extraction): Use frozen GFM / AlphaEarth embeddings ONLY if sample count or multimodal generalization fails classical baseline.",
+    "Step 3 (T2 Fine-Tuning Gate): Deep ViT/UNet/GFM fine-tuning requires explicit GPU/VRAM compute budget, license check, spatial-block holdout, and out-of-region calibration."
+  ],
+  "alphaearth_spec": {
+    "collection_id": "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL",
+    "dimensions": 64,
+    "nodata_int8_sentinel": -128,
+    "dequantization_formula": "v_i = sign(q_i) * (q_i / 127.5)^2  for q_i in [-127, 127]",
+    "similarity_metrics": ["cosine_similarity = dot(u, v) / (||u|| * ||v||)", "angular_distance_rad = acos(clip(cos_sim, -1, 1))"],
+    "access_distinctions": {
+      "earth_engine_catalog": "Standard EE asset query under user project quota (non-commercial vs commercial EE billing terms apply).",
+      "google_cloud_storage": "Distinguish Provider Pays public mirrors vs Requester Pays GCS buckets explicitly before recommending bulk egress."
+    },
+    "temporal_caveat": "Annual embeddings represent calendar-year integrated dynamics and CANNOT substitute sub-daily/event-date SAR or optical acquisitions for single flash floods or crop emergence dates."
+  },
+  "models": [
+    {"model_id": "alphaearth-v1", "provider": "Google DeepMind", "license": "CC-BY-4.0 (Embeddings)", "inputs": ["64-D annual unit-sphere vector"], "compute_tier": "T0/T1"},
+    {"model_id": "prithvi-eo-2.0", "provider": "NASA-IBM", "license": "Apache-2.0", "inputs": ["HLS L30/S30 6-band multi-temporal"], "compute_tier": "T1/T2"},
+    {"model_id": "terramind", "provider": "IBM-ESA", "license": "Apache-2.0", "inputs": ["Multimodal S1 SAR, S2 Optical, DEM, LULC"], "compute_tier": "T2"},
+    {"model_id": "clay-v1.5", "provider": "Clay Foundation", "license": "Apache-2.0", "inputs": ["Landsat, Sentinel-1/2, NAIP, MODIS"], "compute_tier": "T1/T2"},
+    {"model_id": "dofa", "provider": "TUM / Open", "license": "MIT", "inputs": ["Variable wavelength hypernetwork"], "compute_tier": "T1/T2"},
+    {"model_id": "satclip", "provider": "Microsoft / Open", "license": "MIT", "inputs": ["Lat/Lon spherical harmonics + Sentinel-2"], "compute_tier": "T1"},
+    {"model_id": "galileo", "provider": "Open / Earth Genome", "license": "Apache-2.0", "inputs": ["Multi-scale global remote sensing"], "compute_tier": "T1/T2"},
+    {"model_id": "copernicus-embed", "provider": "ESA / TUM", "license": "CC-BY-4.0 / Open", "inputs": ["Multi-sensor Copernicus regional embeddings"], "compute_tier": "T0/T1"}
+  ],
+  "mandatory_validation_guards": [
+    "Spatial/temporal block cross-validation with buffer gap > autocorrelation range (reject random pixel splits on adjacent patches).",
+    "GNN inductive/transductive spatial edge-leakage check (mask test labels and neighbor transductive leaks).",
+    "Explainable AI (SHAP / Grad-CAM / Integrated Gradients) reveals model attribution, NOT physical causal mechanism.",
+    "Track class imbalance, geographic transfer drift, and domain shift uncertainty across climate/income strata."
+  ]
+}

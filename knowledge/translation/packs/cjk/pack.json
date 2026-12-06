@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "pack_id": "cjk",
+  "languages": ["zh-Hans", "zh-Hant", "ja", "ko"],
+  "tier": "T2_AND_T3_MIXED",
+  "max_supported_assurance": "L1_PENDING_NATIVE_REVIEW",
+  "guards": {
+    "preserve_simplified_vs_traditional": true,
+    "forbid_whitespace_token_assumption": true,
+    "preserve_fullwidth_punctuation": true
+  },
+  "notes": "Keep zh-Hans and zh-Hant distinct; honor CJK fullwidth punctuation and non-space word segmentation."
+}

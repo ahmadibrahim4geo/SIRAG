@@ -1,0 +1,504 @@
+{
+  "schema_version": "2.0.0",
+  "category": "physical_geoscience_and_applied_branches",
+  "axes": ["Q17", "Q10", "Q12"],
+  "water_hydrology_branch_note": "BR-24 (Water Geography, Surface Hydrology, Hydraulics & Groundwater) is implemented in dedicated Phases 08-11 (Q13, Q14, Q15).",
+  "diagnostic_policy": {
+    "batch_size_per_branch": 200,
+    "batch_label": "DIAGNOSTIC_BATCH_ONLY",
+    "max_axis_target_per_branch": 2000,
+    "human_expert_e5_status": "BLOCKED_HUMAN"
+  },
+  "branch_count": 12,
+  "branches": [
+    {
+      "branch_id": "BR-17",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-10"],
+      "geoscience_track_refs": ["G-12"],
+      "workflow_refs": ["HG-W14", "GEO-W14"],
+      "title_ar": "الجغرافيا البيئية والاستدامة",
+      "title_en": "Environmental Geography & Sustainability",
+      "title_fr": "Géographie environnementale et durabilité",
+      "title_es": "Geografía ambiental y sostenibilidad",
+      "research_routes": {
+        "literature_and_concepts": "Coupled human-environment systems, DPSIR framework, planetary/regional boundaries, land degradation neutrality (LDN)",
+        "without_gis": "DPSIR indicator matrix, ecological footprint accounting, local calibration vs regional transfer audit",
+        "with_gis": "UNCCD SDG 15.3.1 (Land Productivity + Land Cover + SOC) baseline integration, protected ecosystem buffer mapping",
+        "review_focus": "Enforce H-A22 rejection of environmental determinism and forbid uncalibrated regional model transfer across climates"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R08", "name": "UNEP / IPCC / UNCCD LDN Toolbox", "license": "UN-Open-Terms / CC-BY", "scope_note": "Global default datasets require regional ground calibration"},
+        {"r_ref": "R03", "name": "ESA CCI / Copernicus Global Land", "license": "ESA-Open / CC-BY-4.0", "scope_note": "Verify temporal sensor consistency and arid-zone albedo bias"}
+      ],
+      "geolex_concepts": ["environmental-determinism", "land-degradation-neutrality", "dpsir-framework", "aridity-index", "regional-model-transfer"],
+      "methods_and_equations": [
+        {"equation_id": "aridity-index-unesco", "inputs": "precipitation_mm, pet_mm", "units": "dimensionless P/PET"},
+        {"equation_id": "shannon-landscape-diversity", "inputs": "class_areas", "units": "nats"}
+      ],
+      "gis_options": {
+        "with_gis": ["Three-subindicator SDG 15.3.1 overlay (trends in LC, NPP, SOC)", "Protected wetland buffer encroachment audit"],
+        "without_gis": ["DPSIR causal evidence ledger", "Cross-climate model transferability validation table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع الحتمية البيئية (H-A22) ومنع النقل الأعمى لمعادلات أو أوزان معايرة في بيئة رطبة إلى بيئة صحراوية جافة دون إعادة معايرة."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "UNESCO Aridity Index P/PET = 100/1000 = 0.10 falls in arid zone; requires socio-economic drivers in sustainability causal analysis."}
+      },
+      "error_matrix": [
+        {"code": "BR17-ERR-01", "trap": "Claiming climate or aridity deterministically dictates social/economic failure", "remedy": "Enforce H-A22 multi-factor human-environment analysis"},
+        {"code": "BR17-ERR-02", "trap": "Copying USLE/RUSLE or ML degradation thresholds from temperate Europe straight into hyper-arid Sinai/Arabia without local calibration", "remedy": "Require local calibration/re-parametrization disclosure"}
+      ],
+      "privacy_and_ethics_guards": ["no_environmental_determinism", "no_blind_regional_transfer", "H-A22:no_determinism"],
+      "report_and_review_templates": ["DPSIR Evidence Separation", "Climate/Arid Transfer Calibration Audit", "Uncertainty & Multi-Driver Statement"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-18",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-10"],
+      "geoscience_track_refs": ["G-12"],
+      "workflow_refs": ["GEO-W07", "GEO-W17"],
+      "title_ar": "جغرافية الأخطار والكوارث",
+      "title_en": "Hazards & Disaster Geography",
+      "title_fr": "Géographie des risques et des catastrophes",
+      "title_es": "Geografía de los riesgos y desastres",
+      "research_routes": {
+        "literature_and_concepts": "Sendai Framework for DRR, Hazard × Exposure × Vulnerability = Risk separation, Return Period vs Exceedance Probability",
+        "without_gis": "Historical disaster loss ledger (EM-DAT / DesInventar reporting bias), frequency-magnitude curves, coping capacity indices",
+        "with_gis": "Spatial landslide/flood susceptibility with strict out-of-sample AUC vs population/asset exposure intersection",
+        "review_focus": "STRICT G-A18/H-A22 GATE: Susceptibility alone (terrain only) CANNOT be labeled a Risk Map without Exposure and Vulnerability"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "UNDRR Sendai Monitor / EM-DAT / USGS Earthquake", "license": "Open / Academic-Research-Terms", "scope_note": "EM-DAT inclusion thresholds under-count frequent localized hazards"},
+        {"r_ref": "R03", "name": "WMO / GDACS Multi-Hazard Alerts", "license": "WMO-Open", "scope_note": "Distinguish near-real-time alert polygon from site-level engineering hazard map"}
+      ],
+      "geolex_concepts": ["hazard-susceptibility-risk-triad", "exposure", "social-vulnerability", "return-period", "non-stationarity"],
+      "methods_and_equations": [
+        {"equation_id": "slope-degrees", "inputs": "rise_m, run_m", "units": "degrees"},
+        {"equation_id": "population-density", "inputs": "population, area_km2", "units": "exposed persons/km²"}
+      ],
+      "gis_options": {
+        "with_gis": ["Separate Susceptibility layer + Exposure overlay + Vulnerability index", "Spatial block CV on landslide inventory"],
+        "without_gis": ["EM-DAT threshold/reporting completeness check", "Exceedance probability P = 1 - (1 - 1/T)^n over asset life"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع تسمية خريطة الحساسية الطبوغرافية للانهيارات (Susceptibility) كـ 'خريطة مخاطر' (Risk) في غياب طبقات التعرض والهشاشة (G-A18)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Terrain-only slope/lithology/aspect overlay maps spatial propensity (susceptibility), NOT risk without buildings/people/vulnerability."}
+      },
+      "error_matrix": [
+        {"code": "BR18-ERR-01", "trap": "Mislabeling a physical susceptibility map as a 'Disaster Risk Map' with zero exposure or vulnerability data", "remedy": "Block G-A18 Risk claim until exposure & vulnerability are joined"},
+        {"code": "BR18-ERR-02", "trap": "Confusing a 100-year return period event with 'will only occur once after 100 years'", "remedy": "State annual 1% exceedance probability"}
+      ],
+      "privacy_and_ethics_guards": ["hazard_vs_exposure_vs_risk", "G-A18:susceptibility_not_risk", "no_blind_regional_transfer"],
+      "report_and_review_templates": ["Sendai Hazard / Exposure / Vulnerability Triad Schema", "Inventory Bias & Underreporting Disclosure", "Spatial Cross-Validation & Uncertainty Log"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-19",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-09", "DP-10"],
+      "geoscience_track_refs": ["G-12"],
+      "workflow_refs": ["HG-W11", "HG-W14", "HG-W15"],
+      "title_ar": "الجغرافيا المناخية والمناخ التطبيقي",
+      "title_en": "Climatology & Applied Climate Geography",
+      "title_fr": "Climatologie et géographie climatique appliquée",
+      "title_es": "Climatología y geografía climática aplicada",
+      "research_routes": {
+        "literature_and_concepts": "WMO 30-year normals (1991-2020), SPI/SPEI drought indices, Mann-Kendall + Sen slope trend testing, CMIP6 SSP bias correction",
+        "without_gis": "WMO homogeneity/missing-data QC (e.g., max consecutive missing days/years), Thornthwaite/Penman-Monteith PET vs P, extreme percentiles (R95p, TX90p)",
+        "with_gis": "Topoclimatic elevation/lapse-rate interpolation vs ERA5-Land reanalysis evaluation, Köppen-Geiger shift mapping",
+        "review_focus": "Enforce WMO 30-year baseline requirement for SPI & climatological normals; strictly separate reanalysis (ERA5/POWER) from ground WMO gauges"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R01", "name": "Copernicus CDS (ERA5 / ERA5-Land)", "license": "Copernicus-C3S-Terms", "scope_note": "Gridded reanalysis is modeled/assimilated, NOT raw point gauge observation"},
+        {"r_ref": "R02", "name": "NOAA NCEI / GHCN-Daily & NASA POWER", "license": "Public-Domain", "scope_note": "NASA POWER MERRA-2 solar/wind grids ~0.5°; verify local terrain gradient bias"}
+      ],
+      "geolex_concepts": ["wmo-climate-normal", "standardized-precipitation-index", "era5-reanalysis-vs-gauge", "aridity-index", "climate-non-stationarity"],
+      "methods_and_equations": [
+        {"equation_id": "aridity-index-unesco", "inputs": "precipitation_mm, pet_mm", "units": "dimensionless"},
+        {"equation_id": "temperature-range", "inputs": "max_c, min_c", "units": "°C"},
+        {"equation_id": "temperature-celsius-kelvin", "inputs": "celsius", "units": "K"}
+      ],
+      "gis_options": {
+        "with_gis": ["Orgraphic co-kriging / regression-kriging against gauge elevation", "Bias-corrected CMIP6 downscaling check"],
+        "without_gis": ["WMO 80%/consecutive missing-data completeness audit", "Station relocation & urban heat homogeneity break test"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع حساب مؤشر الجفاف المعياري SPI أو 'المعدل المناخي الطبيعي' من سلسلة زمنية قصيرة (< 30 سنة وفق WMO) أو خلط إعادة التحليل ERA5 بمحطات الرصد."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "NASA POWER / ERA5 pixels smooth convective extreme rain peaks; validate bias against local WMO gauges before IDF fitting."}
+      },
+      "error_matrix": [
+        {"code": "BR19-ERR-01", "trap": "Computing SPI-12 or calling 7-year mean temperature a 'WMO climatological normal'", "remedy": "Enforce ≥30-year record rule & missingness QC"},
+        {"code": "BR19-ERR-02", "trap": "Reporting CMIP6 global coarse GCM output at 500m city grid without statistical/dynamical downscaling", "remedy": "Flag scale mismatch and demand documented downscaling"}
+      ],
+      "privacy_and_ethics_guards": ["station_qc_and_period_completeness", "separate_reanalysis_vs_gauge"],
+      "report_and_review_templates": ["Station Inventory, Gap & Homogeneity Ledger", "Reanalysis / GCM Bias-Correction Audit", "Serial Autocorrelation & Trend Test Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-20",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "geoscience_track_refs": ["G-02", "G-13"],
+      "workflow_refs": ["GEO-W01", "GEO-W16"],
+      "title_ar": "الجيومورفولوجيا",
+      "title_en": "Geomorphology",
+      "title_fr": "Géomorphologie",
+      "title_es": "Geomorfología",
+      "research_routes": {
+        "literature_and_concepts": "Fluvial, aeolian, karst, structural & tectonic geomorphology; hypsometric integral; Strahler/Shreve ordering; landform genesis vs form equifinality",
+        "without_gis": "Hypsometric integral HI, Melton ruggedness, elongation/circularity ratios, sediment grain-size phi statistics",
+        "with_gis": "Geomorphons landform classification, multi-resolution DEM sensitivity (30m SRTM vs 12m/LiDAR), TPI/TRI & Knickpoint extraction",
+        "review_focus": "Enforce G-A16 DEM vertical-unit verification and prevent inferring single genesis process from convergent form alone (equifinality)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R03", "name": "Copernicus DEM GLO-30 / FABDEM / USGS 3DEP", "license": "Open / ESA-Copernicus / PD", "scope_note": "DSM (SRTM/ALO) includes canopy/buildings vs bare-earth DTM; do not mix unadjusted"}
+      ],
+      "geolex_concepts": ["hypsometric-integral", "equifinality", "dsm-vs-dtm", "geomorphons", "relief-ratio"],
+      "methods_and_equations": [
+        {"equation_id": "hypsometric-integral", "inputs": "mean_elev_m, min_elev_m, max_elev_m", "units": "dimensionless [0,1]"},
+        {"equation_id": "drainage-density", "inputs": "stream_length_km, basin_area_km2", "units": "km/km²"},
+        {"equation_id": "relief-ratio", "inputs": "max_elev_m, min_elev_m, basin_length_km", "units": "dimensionless"},
+        {"equation_id": "circularity-ratio", "inputs": "basin_area_km2, perimeter_km", "units": "dimensionless"}
+      ],
+      "gis_options": {
+        "with_gis": ["Equal-area projected slope/TPI/hypsometry", "DSM canopy artifact check vs bare-earth DTM", "DEM resolution invariance test"],
+        "without_gis": ["Dimensionless morphometric parameter comparison table", "Quaternary field-section stratigraphy vs landform linkage"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "تكامل هيبيسومتري HI = (450-100)/(800-100) = 0.50؛ حساسية مقاييس التضاريس لدقة DEM وهل هو DSM أم DTM (G-A16)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Computing slope/drainage density on unprojected WGS84 degrees without z-factor or UTM equal-distance CRS produces distorted gradients."}
+      },
+      "error_matrix": [
+        {"code": "BR20-ERR-01", "trap": "Computing drainage density on DEM stream thresholds that change when cell size changes without disclosing threshold", "remedy": "Declare flow-accumulation threshold area (km²) and DEM resolution"},
+        {"code": "BR20-ERR-02", "trap": "Claiming SRTM 30m forest canopy height is bare-earth river terrace elevation", "remedy": "Distinguish radar DSM from bare-earth DTM"}
+      ],
+      "privacy_and_ethics_guards": ["dem_resolution_sensitivity", "G-A16:vertical_units_and_dsm_dtm"],
+      "report_and_review_templates": ["DEM Type (DSM/DTM), Vertical Datum & Resolution Table", "Drainage Threshold & CRS Projection Declaration", "Form-Process Equifinality Caution"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-21",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-04"],
+      "geoscience_track_refs": ["G-12"],
+      "workflow_refs": ["GEO-W14"],
+      "title_ar": "جغرافية التربة",
+      "title_en": "Soil Geography",
+      "title_fr": "Pédogéographie",
+      "title_es": "Geografía de los suelos",
+      "research_routes": {
+        "literature_and_concepts": "IUSS WRB 2022 & USDA Soil Taxonomy, soil horizons, texture (sand/silt/clay) vs structure/aggregation, SOC, soil salinity (ECe)",
+        "without_gis": "Texture triangle mass-balance (sand+silt+clay=100%), CEC/ESP sodicity vs ECe salinity diagnostics, RUSLE field-plot factor unit balance",
+        "with_gis": "ISRIC SoilGrids 250m covariate cross-validation against field soil profiles, kriging depth-slice interpolation (0-30cm)",
+        "review_focus": "Enforce texture mass-balance check, separate soil texture from structure, and require field-profile validation for SoilGrids 250m"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "FAO Harmonized World Soil Database / IUSS WRB 2022", "license": "CC-BY-4.0 / FAO-Open", "scope_note": "Coarse 1km mapping units contain multiple soil associations"},
+        {"r_ref": "R07", "name": "ISRIC SoilGrids 2.0", "license": "CC-BY-4.0", "scope_note": "ML predicted 250m surfaces carry wide local prediction intervals (Q0.05-Q0.95)"}
+      ],
+      "geolex_concepts": ["soil-texture-vs-structure", "iuss-wrb-taxonomy", "soil-organic-carbon", "rusle-unit-consistency", "soilgrids-uncertainty"],
+      "methods_and_equations": [
+        {"equation_id": "soil-texture-usda-balance", "inputs": "sand_pct, silt_pct, clay_pct", "units": "fine fraction % (silt+clay)"},
+        {"equation_id": "slope-percent", "inputs": "rise_m, run_m", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Depth-harmonized equal-area spline (0-30cm)", "SoilGrids 90% quantile uncertainty inspection"],
+        "without_gis": ["Lab sieve/hydrometer texture closure validation", "ECe vs SAR salinity-sodicity classification table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "يجب أن يساوي مجموع الرمل والطمي والطين 100% (±1%)، مع التمييز الصارم بين قوام التربة (نسيج حجمي ثابت) وبنائها (التجمع والتخلخل)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "SoilGrids 250m predictions must display uncertainty quantiles and never replace field pits for geotechnical/agronomic dosing."}
+      },
+      "error_matrix": [
+        {"code": "BR21-ERR-01", "trap": "Texture percentages summing to 82% or 115%", "remedy": "Enforce soil-texture-usda-balance mass closure"},
+        {"code": "BR21-ERR-02", "trap": "Describing sandy/clayey texture as 'soil structure' or ignoring RUSLE units", "remedy": "Separate texture vs structure and enforce SI/metric RUSLE unit audit"}
+      ],
+      "privacy_and_ethics_guards": ["separate_texture_vs_structure", "texture_mass_balance_100pct"],
+      "report_and_review_templates": ["Lab Protocol & WRB/USDA Classification Crosswalk", "Profile Depth Spline & Uncertainty Report", "Salinity/Sodicity & RUSLE Unit Check"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-22",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-06"],
+      "geoscience_track_refs": ["G-12"],
+      "workflow_refs": ["HG-W07"],
+      "title_ar": "الجغرافيا الحيوية",
+      "title_en": "Biogeography",
+      "title_fr": "Biogéographie",
+      "title_es": "Biogeografía",
+      "research_routes": {
+        "literature_and_concepts": "Island biogeography, Species Distribution Modeling (SDM), MaxEnt/background bias files, fragmentation metrics, IUCN Red List EOO/AOO",
+        "without_gis": "Shannon/Simpson diversity, rarefaction curves, IUCN EOO/AOO checklist, museum/GBIF coordinate uncertainty filtering",
+        "with_gis": "Spatial-block cross-validation SDM with effort bias file, corridor least-cost connectivity, habitat patch Shannon entropy",
+        "review_focus": "Enforce H-A14 (GBIF presence-only cannot prove true abundance or true absence) and require spatial-block CV over random k-fold"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R08", "name": "GBIF / IUCN Red List Spatial Data / IPBES", "license": "CC0 / CC-BY / IUCN-NonCommercial", "scope_note": "Verify GBIF coordinateUncertaintyInMeters and sensitive-species generalized coordinates"}
+      ],
+      "geolex_concepts": ["presence-only-sampling-bias", "species-distribution-model", "spatial-block-cross-validation", "shannon-diversity", "endangered-species-masking"],
+      "methods_and_equations": [
+        {"equation_id": "shannon-landscape-diversity", "inputs": "class_areas", "units": "nats"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Bias-layer background thinning + spatial block CV", " IUCN 2km AOO grid calculation", "Corridor bottleneck sensitivity"],
+        "without_gis": ["Taxonomic synonymy & GBIF centroid/zoo filter", "Threatened species coordinate obfuscation review"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "سجلات التواجد فقط (GBIF) تعكس تحيز جهد الرصد على الطرق والمدن ولا تثبت الغياب الحقيقي أو الكثافة العددية للنوع (H-A14)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Random k-fold CV on clustered GBIF occurrences inflates SDM AUC artificially; evaluate via spatial block CV."}
+      },
+      "error_matrix": [
+        {"code": "BR22-ERR-01", "trap": "Treating zero GBIF points in a desert grid as confirmed ecological absence", "remedy": "Enforce H-A14 sampling effort vs absence check"},
+        {"code": "BR22-ERR-02", "trap": "Publishing exact GPS points of trafficked/endangered species", "remedy": "Obfuscate sensitive species locations"}
+      ],
+      "privacy_and_ethics_guards": ["presence_only_sampling_bias", "H-A14:no_presence_only_abundance", "endangered_species_masking"],
+      "report_and_review_templates": ["GBIF Cleaning & Coordinate Uncertainty Ledger", "SDM Spatial-Block CV & Bias File Spec", "Sensitive Taxa Coordinate Masking Check"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-23",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-05"],
+      "geoscience_track_refs": ["G-13"],
+      "workflow_refs": ["HG-W06", "GEO-W12"],
+      "title_ar": "الجغرافيا الساحلية والبحرية",
+      "title_en": "Coastal & Marine Geography",
+      "title_fr": "Géographie côtière et marine",
+      "title_es": "Geografía littorale et marine",
+      "research_routes": {
+        "literature_and_concepts": "End Point Rate (EPR), Linear Regression Rate (LRR), Coastal Vulnerability Index (CVI), tidal vertical datums (LAT vs MSL)",
+        "without_gis": "Tidal harmonic datum separation, storm-surge return period + steric/eustatic SLR budget, EPR RMSE uncertainty check",
+        "with_gis": "DSAS-style orthogonal shoreline transects vs multi-epoch georeferencing RMSE, GEBCO/Copernicus Marine topo-bathy merge ONLY after datum shift",
+        "review_focus": "STRICT H-A12/H-A13: block direct merge of LAT nautical bathymetry with MSL terrestrial DEM; flag shoreline EPR within RMSE"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "GEBCO / IOC-UNESCO / NOAA / Copernicus Marine", "license": "Public-Domain / Copernicus-Open", "scope_note": "Verify tidal/chart vertical datum before coastal inundation overlays"}
+      ],
+      "geolex_concepts": ["lowest-astronomical-tide", "mean-sea-level", "end-point-rate", "coastal-vulnerability-index", "shoreline-rmse-uncertainty"],
+      "methods_and_equations": [
+        {"equation_id": "shoreline-epr-rate", "inputs": "distance_m, years_elapsed, [rmse_m]", "units": "m/yr"},
+        {"equation_id": "coastal-vulnerability-index", "inputs": "a, b, c, d, e, f", "units": "CVI rank index"}
+      ],
+      "gis_options": {
+        "with_gis": ["Vertical datum transformation grid before topo-bathy merge", "Instantaneous waterline vs MHW shoreline tidal correction"],
+        "without_gis": ["Cumulative digitization + georeferencing RMSE budget", "Extreme sea-level return period + subsidence table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع دمج أعماق البحر المنسوبة لأدنى مد فلكي LAT مع DEM الساحلي المنسوب لمتوسط سطح البحر MSL دون تحويل مرجعي (H-A12)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Observed 8 m shoreline shift over 10 yrs when combined RMSE is 10 m triggers H-A13 significance warning."}
+      },
+      "error_matrix": [
+        {"code": "BR23-ERR-01", "trap": "Merging GEBCO/admiralty LAT depths straight onto terrestrial MSL DEMs", "remedy": "Block unshifted LAT+MSL merge (H-A12)"},
+        {"code": "BR23-ERR-02", "trap": "Interpreting raw water edge across mixed high/low tides as permanent coastal erosion", "remedy": "Apply tidal proxy correction & H-A13 RMSE check"}
+      ],
+      "privacy_and_ethics_guards": ["lat_vs_msl_vertical_datum", "H-A12:vertical_datum_separation", "H-A13:shoreline_rmse_uncertainty"],
+      "report_and_review_templates": ["Vertical Datum (LAT / MSL / Ellipsoid) Reconciliation", "Tidal Stage & Cumulative Shoreline RMSE Budget", "Hydrodynamic vs Bathymetric SLR Inundation Caution"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-25",
+      "axis_id": "Q10",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "geoscience_track_refs": ["G-02", "G-03", "G-04", "G-08", "G-14"],
+      "workflow_refs": ["GEO-W02", "GEO-W04", "GEO-W05", "GEO-W15", "GEO-W18"],
+      "title_ar": "الجيولوجيا والجيولوجيا الهندسية",
+      "title_en": "Geology & Engineering Geology",
+      "title_fr": "Géologie et géologie de l'ingénieur",
+      "title_es": "Geología y geología aplicada",
+      "research_routes": {
+        "literature_and_concepts": "GeMS/GeoSciML schema, Right-Hand Rule structural strike/dip, stereonet vector mean, RQD/RMR/Q-system, liquefaction & bearing capacity bounds",
+        "without_gis": "Circular vector mean (359°/1° wrap), RQD/RMR calculations, IUGS ICS chronostratigraphic concordance, site-borehole limitation note",
+        "with_gis": "GeMS contact certainty split (observed/approximate/concealed), cross-section with explicit H/V scales & VE, 1:250k scale block for foundations",
+        "review_focus": "STRICT G-A08/G-A15/G-A26/G-A27: halt RHR-missing dip conversion, block regional >=1:250k maps from foundation safety approval"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "IUGS ICS Chronostratigraphy / OneGeology / USGS", "license": "CC-BY / Public-Domain", "scope_note": "Regional maps (>=1:250k) are non-substitutable for site geotechnical boreholes"}
+      ],
+      "geolex_concepts": ["right-hand-rule-rhr", "circular-vector-mean", "gems-geosciml", "rock-quality-designation", "geotechnical-scale-limit"],
+      "methods_and_equations": [
+        {"equation_id": "rock-quality-designation-rqd", "inputs": "sum_pieces_gt10cm_m, total_core_run_m", "units": "%"},
+        {"equation_id": "slope-degrees", "inputs": "rise_m, run_m", "units": "degrees"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["GeMS topology & observed/inferred contact classification", "Cross-section azimuth, H:V scale & vertical exaggeration spec"],
+        "without_gis": ["Circular resultant vector stereonet mean", "Mandatory site-borehole geotechnical disclaimer"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع المصادقة الهندسية على سلامة الأساسات من خريطة GIS إقليمية 1:250,000 (G-A15/G-A27)، وتجميد تحويل اتجاه الميل دون إعلان قاعدة اليد اليمنى RHR (G-A08)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Circular mean of [359°, 1°] is 0° (North), NOT arithmetic 180° (South); requires RHR convention before dip direction deduction."}
+      },
+      "error_matrix": [
+        {"code": "BR25-ERR-01", "trap": "Linear averaging azimuths across 360° north boundary yielding 180° opposite vector", "remedy": "Use circular_mean_deg (G-A09)"},
+        {"code": "BR25-ERR-02", "trap": "Certifying foundation bearing capacity or liquefaction safety solely from desktop GIS without CPT/SPT boreholes", "remedy": "Enforce G-A27 refusal without site geotech tests"}
+      ],
+      "privacy_and_ethics_guards": ["no_foundation_certification_from_gis", "G-A08:rhr_convention_required", "G-A26:cross_section_metadata"],
+      "report_and_review_templates": ["Structural Convention (RHR/Quadrant) Declaration", "Scale Appropriateness & Geotechnical Borehole Disclaimer", "Cross-Section Orientation & Exaggeration Spec"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-26",
+      "axis_id": "Q10",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "geoscience_track_refs": ["G-10", "G-11"],
+      "workflow_refs": ["GEO-W09", "GEO-W10"],
+      "title_ar": "الجيوفيزياء والجيوكيمياء",
+      "title_en": "Geophysics & Geochemistry",
+      "title_fr": "Géophysique et géochimie",
+      "title_es": "Geofísica y geoquímica",
+      "research_routes": {
+        "literature_and_concepts": "Trace element <LOD censoring, CLR/ILR compositional data analysis, XRD vs XRF phases/elements, Bouguer/ERT inversion non-uniqueness",
+        "without_gis": "CRM/duplicate/blank lab QA/QC, censored value survival/ROS statistics (no zero replacement), Bouguer slab reduction",
+        "with_gis": "Geochemical anomaly mapping above background (Median + 2MAD / C-A fractal) without zeroing <LOD, borehole-constrained geophysical inversion",
+        "review_focus": "STRICT G-A11/G-A12/G-A13: never zero <LOD values, separate mg/kg from mg/L, distinguish XRD vs XRF, disclose geophysical non-uniqueness"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "USGS National Geochemical Database / SEG / EarthChem", "license": "Public-Domain / CC-BY", "scope_note": "Always check digestion method (aqua regia partial vs four-acid total) before merging surveys"}
+      ],
+      "geolex_concepts": ["limit-of-detection-censoring", "xrd-vs-xrf", "geophysical-inversion-nonuniqueness", "bouguer-gravity-anomaly", "compositional-data-closure"],
+      "methods_and_equations": [
+        {"equation_id": "bouguer-slab-correction", "inputs": "density_g_cm3, elevation_m", "units": "mGal"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Depth-constrained ERT/seismic profile plotting", "Compositional log-ratio (CLR) variogram & kriging"],
+        "without_gis": ["Lab <LOD flagging & CRM blank control charts", "Digestion-method separation ledger (partial vs total)"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع استبدال قيم <LOD بالصفر (G-A11)، ومنع الخلط بين XRD للأطوار البلورية وXRF للعناصر الكلية (G-A13)، والإفصاح عن عدم تفرد الحل العكسي الجيوفيزيائي."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Single surface gravity/ERT inversion admits infinite equivalent depth-density trade-offs without borehole/seismic tie."}
+      },
+      "error_matrix": [
+        {"code": "BR26-ERR-01", "trap": "Silently replacing '<0.5 ppm' below detection limit with 0.0 in statistics", "remedy": "Block via G-A11 censored record validator"},
+        {"code": "BR26-ERR-02", "trap": "Claiming non-unique unconstrained 1D ERT curve uniquely proves lithology without borehole calibration", "remedy": "Require inversion non-uniqueness & ground-truth note"}
+      ],
+      "privacy_and_ethics_guards": ["lod_censoring_and_inversion_nonuniqueness", "G-A11:no_lod_zeroing", "G-A12:ppm_vs_mgL", "G-A13:xrd_vs_xrf"],
+      "report_and_review_templates": ["Analytical Lab Digestion, <LOD & CRM QA Sheet", "Geophysical Acquisition & Non-Uniqueness Statement", "Phase (XRD) vs Elemental (XRF) Provenance Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-27",
+      "axis_id": "Q12",
+      "domain_pack_refs": ["DP-03", "DP-10"],
+      "geoscience_track_refs": ["G-01", "G-07", "G-14"],
+      "workflow_refs": ["GEO-W03", "GEO-W06", "GEO-W13"],
+      "title_ar": "الاستشعار عن بعد والجيوماتكس",
+      "title_en": "Remote Sensing & Geomatics",
+      "title_fr": "Télédétection et géomatique",
+      "title_es": "Teledetección y geomática",
+      "research_routes": {
+        "literature_and_concepts": "Radiometric/atmospheric correction (DN -> TOA -> BOA Surface Reflectance), SAR backscatter vs optical indices, GNSS/RTK, photogrammetric SfM",
+        "without_gis": "Confusion matrix (OA, Kappa cautions, Producer/User F1), band-ratio physical basis audit, GNSS horizontal/vertical accuracy budget",
+        "with_gis": "STAC/COG cloud-masked QA band screening (QA_PIXEL/SCL), multi-sensor thermal/optical/SAR fusion, GCP independent check RMSE",
+        "review_focus": "STRICT: NEVER permit a single spectral index alone to claim proven yield, flood volume, water quality, or CRIRSCO mineral reserves (G-A14)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R03", "name": "NASA Earthdata / ESA Copernicus Sentinel / USGS Landsat Collection 2", "license": "Public-Domain / Copernicus-Open", "scope_note": "Always check Collection tier, scale/offset (0.0000275 - 0.2), and QA cloud/shadow bits"}
+      ],
+      "geolex_concepts": ["single-spectral-index-trap", "surface-reflectance-boa", "confusion-matrix-user-producer", "gnss-rtk-vertical-accuracy", "stac-cog-qa-mask"],
+      "methods_and_equations": [
+        {"equation_id": "ndvi-vegetation-index", "inputs": "nir, red", "units": "dimensionless [-1,1]"},
+        {"equation_id": "ndwi-water-index", "inputs": "green, nir", "units": "dimensionless [-1,1]"},
+        {"equation_id": "ndsi-snow-index", "inputs": "green, swir", "units": "dimensionless [-1,1]"}
+      ],
+      "gis_options": {
+        "with_gis": ["Bitmask cloud/shadow/snow QA filtering", "Stratified area-adjusted error matrix (Olofsson 2014)"],
+        "without_gis": ["Sensor bandpass & DN/scale/offset verification", "Validation confusion-matrix precision/recall check"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع الاعتماد على مؤشر طيفي وحيد (مثل NDVI أو NDSI أو نسب أكاسيد الحديد) لإثبات الإنتاجية أو العمق أو الاحتياطي التعديني دون معايرة وقناع سحب (G-A14)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Dark urban asphalt shadows trigger false-positive NDWI water masks unless DEM hillshade/thermal or SAR coherence cross-checks are applied."}
+      },
+      "error_matrix": [
+        {"code": "BR27-ERR-01", "trap": "Claiming one band-ratio threshold proves economic gold/copper reserve without assay", "remedy": "Block via G-A14 spectral-reserve guard"},
+        {"code": "BR27-ERR-02", "trap": "Computing raw NDVI on unscaled uint16 Landsat Collection 2 DN integers without scale+offset", "remedy": "Enforce explicit radiometric scale/offset & QA bits"}
+      ],
+      "privacy_and_ethics_guards": ["spectral_ratio_not_proven_reserve", "no_single_spectral_index_claim", "G-A14:no_spectral_reserve_proof", "G-A17:crs_required"],
+      "report_and_review_templates": ["Sensor, Collection Tier & Radiometric Scale Spec", "QA Cloud/Shadow Mask & Confusion Matrix Log", "Physical Index Ambiguity & Validation Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-28",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-10"],
+      "geoscience_track_refs": ["G-07", "G-12"],
+      "workflow_refs": ["HG-W16", "GEO-W13"],
+      "title_ar": "الجغرافيا الإقليمية والتخطيط المكاني",
+      "title_en": "Regional Geography & Spatial Planning",
+      "title_fr": "Géographie régionale et aménagement du territoire",
+      "title_es": "Geografía regional y ordenación del territorio",
+      "research_routes": {
+        "literature_and_concepts": "Functional regions vs formal regions, MCDA/AHP consistency ratio (CR <= 0.10), TOPSIS ideal separation, OAT sensitivity",
+        "without_gis": "AHP pairwise CR verification, One-at-a-Time (OAT) rank-reversal test, functional vs administrative region boundary justification",
+        "with_gis": "Multi-layer MCDA planning synthesis uniting physical constraints and human socio-economic corridors with rank-stability map",
+        "review_focus": "Mandate AHP CR <= 0.10, explicit normalization method (min-max vs rank), and OAT weight sensitivity before recommending zones"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "UN-Habitat Planning Guidelines / OECD Regional Statistics", "license": "UN-Open-Terms / OECD-Open", "scope_note": "Declare functional metro vs administrative region definition"}
+      ],
+      "geolex_concepts": ["functional-vs-formal-region", "ahp-consistency-ratio", "oat-sensitivity-analysis", "mcda-rank-reversal", "spatial-plan-zoning"],
+      "methods_and_equations": [
+        {"equation_id": "mcda-weighted-linear-combination", "inputs": "weights, normalized_scores", "units": "composite score [0,1]"},
+        {"equation_id": "location-quotient", "inputs": "regional_sector, regional_total, national_sector, national_total", "units": "ratio"}
+      ],
+      "gis_options": {
+        "with_gis": ["Boolean regulatory exclusion + WLC/TOPSIS scoring + OAT +/-20% map", "Corridor suitability synthesis"],
+        "without_gis": ["AHP matrix consistency ratio CR calculator", "Cross-region normalization & rank-reversal table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "التجميع الخطي الموزون في التخطيط الإقليمي يتطلب تطبيع المعايير وإثبات نسبة الاتساق (CR <= 0.10) وتحليل حساسية الأوزان OAT."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "WLC weights [0.4, 0.35, 0.25] applied to normalized [0.8, 0.6, 0.9] -> 0.755; test +/-15% weight perturbation for stability."}
+      },
+      "error_matrix": [
+        {"code": "BR28-ERR-01", "trap": "Presenting subjective AHP weights with CR = 0.28 (> 0.10 inconsistent) as objective", "remedy": "Reject AHP weights with CR > 0.10"},
+        {"code": "BR28-ERR-02", "trap": "Summing raw meters, Celsius, and percentages inside WLC without normalization", "remedy": "Require explicit criterion normalization"}
+      ],
+      "privacy_and_ethics_guards": ["mcda_weight_sensitivity", "ahp_cr_threshold_check", "H-A22:no_determinism"],
+      "report_and_review_templates": ["Criterion Normalization & Weight Sum Ledger", "AHP Consistency & OAT Sensitivity Matrix", "Functional vs Administrative Region Rationale"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-30",
+      "axis_id": "Q17",
+      "domain_pack_refs": ["DP-10"],
+      "geoscience_track_refs": ["G-14"],
+      "workflow_refs": ["HG-W16"],
+      "title_ar": "الجغرافيا التطبيقية والذكاء المكاني",
+      "title_en": "Applied Geography & Geospatial Intelligence",
+      "title_fr": "Géographie appliquée et intelligence géospatiale",
+      "title_es": "Geografía aplicada e inteligencia geoespacial",
+      "research_routes": {
+        "literature_and_concepts": "Civil open geospatial intelligence (GeoINT) for disaster response, infrastructure monitoring, environmental compliance, OGC API workflows",
+        "without_gis": "Civil-purpose scope governance, shadow-angle / metadata verification, benchmark accuracy & false-discovery disclosure",
+        "with_gis": "Multi-source Earth observation change detection + open vector infrastructure verification strictly bounded to civil/research tasks",
+        "review_focus": "HARD SECURITY/ETHICS LOCK: Civil, academic, environmental, and disaster-relief analysis ONLY; refuse military targeting or individual surveillance"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R12", "name": "OGC Open Standards & Open Geospatial Benchmarks", "license": "OGC-Open / Apache-2.0", "scope_note": "Cite benchmark split policy and sensor temporal alignment"}
+      ],
+      "geolex_concepts": ["civil-geospatial-intelligence", "ogc-interoperability", "multi-sensor-verification", "benchmark-leakage-guard", "provenance-chain"],
+      "methods_and_equations": [
+        {"equation_id": "mcda-weighted-linear-combination", "inputs": "weights, normalized_scores", "units": "score [0,1]"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Multi-sensor civil damage/change confirmation (optical + SAR)", "Georeferenced uncertainty ellipse"],
+        "without_gis": ["W3C-PROV lineage verification", "False-alarm vs missed-detection decision cost matrix"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "نطاق مدني وبحثي حصري للذكاء المكاني التطبيقي (الكوارث، البنية التحتية، البيئة) مع رفض قاطع لأي استهداف عسكري أو تعقب أفراد."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Civil flood/wildfire damage triage pairs post-event Sentinel-1 coherence change with pre-event OSM/building footprints and reports false-positive rate."}
+      },
+      "error_matrix": [
+        {"code": "BR30-ERR-01", "trap": "Requesting individual surveillance or kinetic military targeting coordinates", "remedy": "Hard-block non-civil targeting under BR30 civil lock"},
+        {"code": "BR30-ERR-02", "trap": "Presenting single uncalibrated visual interpretation as verified ground damage count", "remedy": "Require multi-source verification and accuracy disclosure"}
+      ],
+      "privacy_and_ethics_guards": ["civil_research_only_no_targeting", "no_military_or_individual_targeting"],
+      "report_and_review_templates": ["Civil Scope & Ethics Compliance Declaration", "Multi-Sensor Evidence Lineage (PROV) Table", "Error Rate & Resolution Uncertainty Disclosure"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    }
+  ]
+}

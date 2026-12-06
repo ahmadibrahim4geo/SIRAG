@@ -1,4 +1,4 @@
-# تثبيت سِراج 4.0.1
+# تثبيت سِراج 4.1.0
 
 تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق. تتضمن الإضافات الأصلية الست خادم MCP المحلي. تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج فحص الحزم واختبارات المضيفين السابقة.
 
@@ -64,7 +64,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 
 ## 3. تفعيل خادم MCP المحلي (`scripts/sirag_mcp.mjs`)
 
-يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **37 أداة**. تستخدم عمليات المستندات والترجمة والتشكيل و`GeoLex` وحسابات علوم الأرض والاختبارات بيئة Python المحلية.
+يعمل خادم MCP عبر `stdio` (`node scripts/sirag_mcp.mjs`) ويقدم **39 أداة**. تستخدم عمليات المستندات والترجمة والتشكيل و`GeoLex` وحسابات علوم الأرض والاختبارات بيئة Python المحلية.
 
 1. `sirag_discover_geodata` — البحث ثنائي اللغة في سجل مصادر البيانات المكانية والبيئية والطيران المصنف (`FREE_OPEN` / `FREEMIUM_CONDITIONAL` / `PAID_RESTRICTED`).
 2. `sirag_discover_literature` — البحث الببليوجرافي المفتوح عبر Crossref وOpenAlex وDOAJ (يفشل مغلقًا ما لم يُمرَّر `approve_network: true` و`query_contains_private_data: false`).
@@ -99,7 +99,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 31. `sirag_audit_long_pdf` — فحص طبقة النص لملف PDF محلي مرخّص مع تجزئة الفصول وبصمة SHA-256.
 32. `sirag_repair_academic_numbering` — تدقيق أو إصلاح الترقيم الأكاديمي والفهارس في ملفات DOCX بنسخة جديدة معتمدة.
 33. `sirag_apply_advisory_edits` — تطبيق التحسينات الاستشارية المقبولة فقط داخل نسخة DOCX جديدة ومقيدة بالمواضع.
-34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,165` مفهومًا و`120` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` عند الطلب.
+34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,225` مفهومًا و`120` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` عند الطلب.
 35. `sirag_resolve_entity` — فك الالتباس بين الأعلام المكانية (`gazetteer.json` — `15,873` معلمًا مع نطاق زمني وحجب التراث) والتكوينات الجيولوجية (`geoscience_entities.jsonl` — `4,741` وحدة) طبقًا لبوابة `G-A04`.
 36. `sirag_compute_equation` — حساب المعادلات الجغرافية والهيدرولوجية والديموغرافية المحددة (`42` معادلة نطاقية + `3` أساسية) مع حراس الجودة النطاقيين.
 37. `sirag_domain_qa` — تشغيل فحوصات الجودة النطاقية الحتمية (`G-A01..30` و`H-A01..24`: المتوسط الدائري للاتجاهات، حدود الكشف `<LOD`، وفخاخ المنهجية الجغرافية).

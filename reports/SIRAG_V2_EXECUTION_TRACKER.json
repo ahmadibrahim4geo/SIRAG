@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0.0",
+  "plan_version": "SIRAG_MASTER_EXPANSION_AND_ACCEPTANCE_PLAN_v2.0",
+  "baseline_sha": "bd9199e371dfdae833393bc7ef37b970c83e054d",
+  "target_branch": "main",
+  "phases": {
+    "00": {"status": "PASS", "report": "reports/PHASE_00_ACCEPTANCE.md"},
+    "01": {"status": "PASS", "report": "reports/PHASE_01_ACCEPTANCE.md"},
+    "02": {"status": "PASS", "report": "reports/PHASE_02_ACCEPTANCE.md"},
+    "03": {"status": "PASS", "report": "reports/PHASE_03_ACCEPTANCE.md"},
+    "04": {"status": "PASS", "report": "reports/PHASE_04_ACCEPTANCE.md"},
+    "05": {"status": "PASS", "report": "reports/PHASE_05_ACCEPTANCE.md"},
+    "06": {"status": "PASS", "report": "reports/PHASE_06_ACCEPTANCE.md"},
+    "07": {"status": "PASS", "report": "reports/PHASE_07_ACCEPTANCE.md"},
+    "08": {"status": "PASS", "report": "reports/PHASE_08_ACCEPTANCE.md"},
+    "09": {"status": "PASS", "report": "reports/PHASE_09_ACCEPTANCE.md"},
+    "10": {"status": "PASS", "report": "reports/PHASE_10_ACCEPTANCE.md"},
+    "11": {"status": "PASS", "report": "reports/PHASE_11_ACCEPTANCE.md"},
+    "12": {"status": "PASS", "report": "reports/PHASE_12_ACCEPTANCE.md"},
+    "13": {"status": "PASS", "report": "reports/PHASE_13_ACCEPTANCE.md"},
+    "14": {"status": "PASS", "report": "reports/PHASE_14_ACCEPTANCE.md"},
+    "15": {"status": "PASS", "report": "reports/PHASE_15_ACCEPTANCE.md"},
+    "16": {"status": "PASS", "report": "reports/PHASE_16_ACCEPTANCE.md"},
+    "17": {"status": "PASS", "report": "reports/PHASE_17_ACCEPTANCE.md"},
+    "18": {"status": "PASS", "report": "reports/PHASE_18_ACCEPTANCE.md"},
+    "19": {"status": "PASS", "report": "reports/PHASE_19_ACCEPTANCE.md"},
+    "20": {"status": "IN_PROGRESS", "report": "reports/FINAL_REMOTE_REPOSITORY_AUDIT.md"}
+  }
+}

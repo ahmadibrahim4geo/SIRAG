@@ -19,6 +19,24 @@
       "type": "string",
       "minLength": 1
     },
+    "mode": {
+      "type": ["string", "null"]
+    },
+    "review_type": {
+      "type": ["string", "null"]
+    },
+    "domain": {
+      "type": ["string", "null"]
+    },
+    "specialization": {
+      "type": ["string", "null"]
+    },
+    "country_code": {
+      "type": ["string", "null"]
+    },
+    "code_standard": {
+      "type": ["string", "null"]
+    },
     "allowed_actions": {
       "type": "array",
       "items": {
@@ -43,6 +61,12 @@
       },
       "uniqueItems": true
     },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
     "output_formats": {
       "type": "array",
       "items": {
@@ -65,6 +89,51 @@
         "APPROVE_EACH_SOURCE"
       ]
     },
+    "compute_tier": {
+      "enum": ["T0", "T1", "T2"]
+    },
+    "compute_budget": {
+      "type": "object",
+      "properties": {
+        "max_memory_mb": { "type": "integer", "minimum": 64 },
+        "max_runtime_s": { "type": "integer", "minimum": 1 },
+        "allow_gpu": { "type": "boolean" },
+        "allow_network": { "type": "boolean" },
+        "auto_install": { "type": "boolean", "const": false },
+        "elevated_privileges": { "type": "boolean", "const": false }
+      },
+      "additionalProperties": true
+    },
+    "dialogue_depth": {
+      "enum": ["Quick", "Guided", "Expert", "Delegated"]
+    },
+    "risk_level": {
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "available_engines": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "loaded_modules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "excluded_modules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "extras_required": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "review_steps": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
     "source_approved": {
       "type": "boolean"
     },
@@ -73,6 +142,13 @@
         "string",
         "null"
       ]
+    },
+    "input_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
     },
     "citation_style": {
       "type": [

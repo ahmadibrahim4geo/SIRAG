@@ -63,6 +63,7 @@ def lookup_geolex(
     domain_pack: str | None = None,
     limit: int = 10,
     include_acronyms: bool = True,
+    evidence_status: str | None = None,
 ) -> dict[str, Any]:
     started = time.perf_counter()
     q_norm = norm_text(query)
@@ -148,6 +149,8 @@ def lookup_geolex(
         finally:
             conn.close()
 
+    if evidence_status:
+        results = [r for r in results if r.get("evidence_status") == evidence_status]
     elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
     return {
         "query": query,

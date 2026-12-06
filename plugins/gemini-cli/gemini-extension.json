@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "4.0.1",
-  "description": "SIRAG v4.0.1 bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, DOCX redlining, GRI GIS QA, and 37-tool MCP extension for Gemini CLI.",
+  "version": "4.1.0",
+  "description": "SIRAG v4.1.0 bilingual scientific research, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, DOCX redlining, GRI GIS QA, and 39-tool MCP extension for Gemini CLI.",
   "contextFileName": "../../SKILL.md",
   "mcpServers": {
     "sirag": {

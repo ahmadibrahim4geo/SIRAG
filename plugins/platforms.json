@@ -6,8 +6,8 @@
     "official_documentation": "https://agentskills.io/specification",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "codex",
@@ -16,8 +16,8 @@
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "chatgpt",
@@ -26,8 +26,8 @@
     "official_documentation": "https://learn.chatgpt.com/docs/build-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "claude-code",
@@ -36,8 +36,8 @@
     "official_documentation": "https://code.claude.com/docs/en/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "claude-ai",
@@ -46,8 +46,8 @@
     "official_documentation": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "antigravity",
@@ -56,8 +56,8 @@
     "official_documentation": "https://antigravity.google/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "cursor",
@@ -66,8 +66,8 @@
     "official_documentation": "https://cursor.com/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "gemini-cli",
@@ -76,8 +76,8 @@
     "official_documentation": "https://geminicli.com/docs/",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "github-copilot",
@@ -86,8 +86,8 @@
     "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 37 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   },
   {
     "id": "opencode",
@@ -96,7 +96,7 @@
     "official_documentation": "https://opencode.ai/docs",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.0.1 remains NOT_RUN.",
-    "bundle_version": "4.0.1"
+    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.1.0 remains NOT_RUN.",
+    "bundle_version": "4.1.0"
   }
 ]

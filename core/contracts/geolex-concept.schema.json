@@ -156,6 +156,25 @@
       "type": "string",
       "enum": ["draft", "approved_for_suggestion", "approved", "quarantined"]
     },
+    "evidence_status": {
+      "type": "string",
+      "enum": [
+        "OFFICIAL_DIRECT",
+        "ACADEMIC_ATTESTED",
+        "VENDOR_ATTESTED",
+        "SIRAG_PREFERRED",
+        "PROVISIONAL",
+        "DEPRECATED"
+      ]
+    },
+    "subdomain": { "type": ["string", "null"] },
+    "regional_usage": { "type": "object", "additionalProperties": { "type": "string" } },
+    "units": { "type": ["string", "null"] },
+    "formula": { "type": ["string", "null"] },
+    "confusions": { "type": "array", "items": { "type": "string" } },
+    "exact_locator": { "type": ["string", "null"] },
+    "retrieved_at": { "type": ["string", "null"] },
+    "cross_refs": { "type": "array", "items": { "type": "string" } },
     "legacy_refs": { "type": "array", "items": { "type": "string" } }
   },
   "additionalProperties": true

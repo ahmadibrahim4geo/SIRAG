@@ -141,9 +141,10 @@ def verify_native(directory, repo):
             required_tools = {'sirag_advisory_session', 'sirag_read_source_folder', 'sirag_diacritize_arabic',
                               'sirag_translate_audit', 'sirag_benchmark_status', 'sirag_verify_claim_support',
                               'sirag_review_reporting', 'sirag_audit_long_pdf', 'sirag_supervision',
-                              'sirag_geolex_lookup', 'sirag_resolve_entity', 'sirag_compute_equation', 'sirag_domain_qa'}
+                              'sirag_geolex_lookup', 'sirag_resolve_entity', 'sirag_compute_equation', 'sirag_domain_qa',
+                              'sirag_extract_task_contract', 'sirag_export_provenance'}
             if (replies[0]['protocolVersion'] != '2024-11-05' or not required_tools <= tools
-                    or len(tools) != len(replies[1]['tools']) or len(tools) != 37):
+                    or len(tools) != len(replies[1]['tools']) or len(tools) != 39):
                 raise ValueError(f'Native plugin handshake failed for {host}')
             discovery = json.loads(replies[2]['content'][0]['text'])
             inventory = json.loads(replies[3]['content'][0]['text'])

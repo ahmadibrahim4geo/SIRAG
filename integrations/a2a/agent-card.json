@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "protocol": "A2A-AgentCard-v0.3",
+  "name": "SIRAG Geographic & Academic Intelligence Agent",
+  "version": "4.1.0",
+  "default_input_modes": ["application/json", "text/plain"],
+  "default_output_modes": ["application/json", "text/markdown"],
+  "security_posture": {
+    "default_network_policy": "DENY",
+    "default_data_policy": "LOCAL_ONLY",
+    "auto_install": false,
+    "read_only_field_telemetry": true,
+    "human_approval_required_for": ["external_network_fetch", "docx_write", "tier_t2_gpu_compute"]
+  },
+  "capabilities": [
+    {"id": "task_contract_routing", "description": "Extract strict TaskContract with lazy module selection and T0/T1/T2 budgets."},
+    {"id": "geolex_multilingual_terminology", "description": "Search 20k+ GeoLex concepts and export JSONL/CSV/TBX/SKOS."},
+    {"id": "arabic_and_multilingual_academic", "description": "Non-mutating or approved proofreading, selective diacritization, OMML/Abjad DOCX QA, and 8-group language routing."},
+    {"id": "hydrology_hydraulics_groundwater", "description": "Deterministic groundwater research, Theis/Cooper-Jacob/CBE/SAR, hydrology A-G routes, Manning/SWMM, and 9 country codes."},
+    {"id": "geoai_eo_and_iot_qc", "description": "Baseline-first GFM/AlphaEarth math, STAC/COG/Zarr/GeoParquet offline inspection, and 8-check read-only IoT telemetry QC."},
+    {"id": "provenance_and_governance", "description": "Export W3C PROV, RO-Crate, and Croissant provenance packages plus offline SBOM inventories."}
+  ],
+  "forbidden_capabilities": [
+    "auto_install_packages",
+    "active_scada_or_iot_actuator_control",
+    "untrusted_pickle_model_deserialization",
+    "gadm_noncommercial_bundling",
+    "individual_patient_victim_or_trajectory_targeting"
+  ]
+}

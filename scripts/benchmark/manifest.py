@@ -13,7 +13,7 @@ REQUIRED_SOURCE_KEYS = (
 )
 VALID_TIERS = {"gold", "silver", "synthetic", "unrated"}
 VALID_SPLITS = {"train", "dev", "regression", "holdout"}
-VALID_STAGES = {"B0", "B1", "B2", "B3", "B4", "B5"}
+VALID_STAGES = {"B0", "B1", "B2", "B3", "B4", "B5", "V4_STRATIFIED", "QUALITY_MAX_V2"}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -45,7 +45,10 @@ def validate_source_record(src: dict):
 
 def verify_manifest_integrity(manifest: dict, cases: list[dict] | None = None) -> dict:
     """Validate §8/§10/§13.3 manifest integrity: no Gold/Silver overlap, no family leakage, honest Gold rules."""
-    if manifest.get("benchmark_stage") not in VALID_STAGES:
+    stage = manifest.get("benchmark_stage")
+    if stage is None and manifest.get("dataset_tier") == "SILVER_AND_HOLDOUT_UNADJUDICATED":
+        stage = "V4_STRATIFIED"
+    if stage not in VALID_STAGES:
         raise ValueError("Invalid benchmark_stage")
     for src in manifest.get("sources", []):
         validate_source_record(src)
@@ -84,10 +87,14 @@ def verify_manifest_integrity(manifest: dict, cases: list[dict] | None = None) -
         if overlap:
             issues.append(f"Gold/Silver contamination overlap count={len(overlap)}")
 
+    unique_count = manifest.get("unique_case_count")
+    if unique_count is None and stage == "V4_STRATIFIED":
+        unique_count = int(manifest.get("silver_count", 0)) + int(manifest.get("holdout_count", 0))
     return {
         "status": "PASS" if not issues else "FAIL",
+        "stage": stage,
         "issues": issues,
-        "unique_case_count": manifest.get("unique_case_count", 0),
+        "unique_case_count": unique_count or 0,
         "gold_status": manifest.get("gold_status", "BLOCKED"),
     }
 

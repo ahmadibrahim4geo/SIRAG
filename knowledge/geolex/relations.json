@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "edge_count": 188,
+  "edge_count": 217,
   "edges": [
     {
       "from": "sirag:geolex:age",
@@ -941,6 +941,151 @@
       "from": "sirag:geolex:x-ray-fluorescence",
       "type": "not_equivalent",
       "to": "sirag:geolex:x-ray-diffraction"
+    },
+    {
+      "from": "sirag:geolex:confined-aquifer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:perched-aquifer"
+    },
+    {
+      "from": "sirag:geolex:foundation-model",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:baseline-model"
+    },
+    {
+      "from": "sirag:geolex:groundwater",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:surface-water"
+    },
+    {
+      "from": "sirag:geolex:hydraulic-conductivity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:intrinsic-permeability"
+    },
+    {
+      "from": "sirag:geolex:hydrogeology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydrology"
+    },
+    {
+      "from": "sirag:geolex:hydrogeology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydraulics"
+    },
+    {
+      "from": "sirag:geolex:hydrology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydraulics"
+    },
+    {
+      "from": "sirag:geolex:hydrology",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydrogeology"
+    },
+    {
+      "from": "sirag:geolex:land-subsidence",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:drawdown-gw"
+    },
+    {
+      "from": "sirag:geolex:saltwater-intrusion",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:soil-salinity"
+    },
+    {
+      "from": "sirag:geolex:spatial-cross-validation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:random-split"
+    },
+    {
+      "from": "sirag:geolex:explainability-xai",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:causal-inference"
+    },
+    {
+      "from": "sirag:geolex:aiot-spatial",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:internet-of-things"
+    },
+    {
+      "from": "sirag:geolex:aquitard-v2",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:aquifer"
+    },
+    {
+      "from": "sirag:geolex:water-table-unconfined",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:potentiometric-surface"
+    },
+    {
+      "from": "sirag:geolex:potentiometric-surface",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:water-table-unconfined"
+    },
+    {
+      "from": "sirag:geolex:intrinsic-permeability",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydraulic-conductivity"
+    },
+    {
+      "from": "sirag:geolex:storativity-gw",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:specific-yield"
+    },
+    {
+      "from": "sirag:geolex:specific-yield",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:specific-storage"
+    },
+    {
+      "from": "sirag:geolex:specific-storage",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:specific-yield"
+    },
+    {
+      "from": "sirag:geolex:drawdown-gw",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:land-subsidence"
+    },
+    {
+      "from": "sirag:geolex:dewatering-gw",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:stormwater-drainage"
+    },
+    {
+      "from": "sirag:geolex:perched-aquifer",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:confined-aquifer"
+    },
+    {
+      "from": "sirag:geolex:specific-capacity",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:specific-yield"
+    },
+    {
+      "from": "sirag:geolex:hydraulics-engineering",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:hydrology"
+    },
+    {
+      "from": "sirag:geolex:curve-number-cn",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:rational-runoff-c"
+    },
+    {
+      "from": "sirag:geolex:stormwater-drainage",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sanitary-sewer"
+    },
+    {
+      "from": "sirag:geolex:flood-hazard-vs-risk",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:flow-accumulation"
+    },
+    {
+      "from": "sirag:geolex:catchment-area-services",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:watershed-delineation"
     }
   ]
 }

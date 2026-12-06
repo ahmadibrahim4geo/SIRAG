@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0.0",
+  "workflow_id": "drainage-engineering-report-review",
+  "title_ar": "مراجعة تقارير الهندسة الهيدرولوجية وشبكات التصريف ودرء مخاطر السيول (9 خطوات)",
+  "title_en": "9-Step Hydrology & Drainage Engineering Report Audit Workflow",
+  "steps": [
+    {"step": 1, "id": "HYD-REV-01", "name": "Data, Datum & Coordinate Integrity", "checks": ["Verify CRS, vertical datum, DEM bare-earth DTM vs DSM, and unit consistency (SI m, m^3/s, ha/km^2)."]},
+    {"step": 2, "id": "HYD-REV-02", "name": "Basin Delineation & Pour-Point Geometry", "checks": ["Verify watershed closure, natural endorheic sink treatment, and bridge/culvert outlet snapping."]},
+    {"step": 3, "id": "HYD-REV-03", "name": "IDF Frequency & Climate Stationarity", "checks": ["Audit gauge period N >= 10 yr vs target T, bias-correction of satellite products, and storm hyetograph ordering."]},
+    {"step": 4, "id": "HYD-REV-04", "name": "Hydrologic Loss & Runoff Transform", "checks": ["Separate Rational C from SCS CN, enforce catchment size applicability, verify AMC & Ia/S assumption."]},
+    {"step": 5, "id": "HYD-REV-05", "name": "Hydraulic Routing, Culvert & Network Solver", "checks": ["Verify Manning n, slope, inlet vs outlet culvert control, HGL <= crown / cover, and SWMM/RAS continuity <= 2%."]},
+    {"step": 6, "id": "HYD-REV-06", "name": "Self-Cleansing, Scour & Tailwater Checks", "checks": ["Verify V_min self-cleansing, V_max non-scour lining, and coastal tide coincidence tailwater elevation."]},
+    {"step": 7, "id": "HYD-REV-07", "name": "Jurisdiction Country Code Alignment", "checks": ["Bind to exact local code authority (SA, AE-AbuDhabi, AE-Dubai, AE-other, EG, QA, OM, KW, BH) with NO silent defaults."]},
+    {"step": 8, "id": "HYD-REV-08", "name": "Calibration, Sensitivity & Residual Disclosure", "checks": ["Require NSE/KGE/PBIAS (not R^2 alone) or uncalibrated sensitivity bounds when ungauged."]},
+    {"step": 9, "id": "HYD-REV-09", "name": "Engineering Safety Disclaimers & Defect Matrix", "checks": ["Attach HIGH-risk life-safety disclaimer requiring PE stamp for dams, culverts, levees, and urban drainage execution."]}
+  ],
+  "violation_matrix_schema": {
+    "required_fields": ["defect_id", "step_id", "severity", "location_in_report", "observed_evidence", "violated_physics_or_code", "required_remedy"],
+    "severity_levels": ["CRITICAL", "MAJOR", "MINOR", "CLARIFICATION"]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "4.0.1",
-  "description": "SIRAG v4.0.1 — Bilingual scientific research, GeoLex (20,165 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, GRI GIS automation, and 37-tool MCP server for OpenAI Codex.",
+  "version": "4.1.0",
+  "description": "SIRAG v4.1.0 — Bilingual scientific research, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, TR, DIA, GRI GIS automation, and 39-tool MCP server for OpenAI Codex.",
   "skills": "../../.agents/skills/sirag",
   "mcpServers": "./.mcp.json"
 }

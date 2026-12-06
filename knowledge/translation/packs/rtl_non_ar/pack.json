@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "pack_id": "rtl_non_ar",
+  "languages": ["fa", "ur", "he", "ps"],
+  "tier": "T3_EXPERIMENTAL",
+  "max_supported_assurance": "L1_EXPERIMENTAL_ONLY",
+  "guards": {
+    "forbid_arabic_grammar_rules": true,
+    "forbid_arabic_diacritization_rules": true,
+    "preserve_zwnj": true,
+    "preserve_mixed_bidi_numbers": true
+  },
+  "notes": "Persian (fa), Urdu (ur), Hebrew (he), and Pashto (ps) require RTL layout and ZWNJ/script fidelity without applying Arabic orthography or inflection rules."
+}

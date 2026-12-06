@@ -10,7 +10,7 @@
 
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
-SIRAG is a bilingual research skill and local toolkit for source discovery, academic review, Arabic diacritization, translation auditing, and geospatial analysis. The **4.0.1 development version** includes 61 specialist skills, 101 method cards, and 37 local MCP tools.
+SIRAG is a bilingual research skill and local toolkit for source discovery, academic review, Arabic diacritization, translation auditing, hydrology/groundwater/hydraulics analysis, GeoAI/EO, read-only IoT QC, and geospatial analysis. The **4.1.0 release** includes **61 specialist skills**, **128 tracked methods** (`101` baseline + `27` v2.0), **39 local MCP tools**, **30 geographic branch packs**, and **20,225 GeoLex concepts**.
 
 [العربية](README.ar.md) · [Web workbench](https://ahmadibrahim4geo.github.io/SIRAG/) · [Standalone skill](standalone/SKILL.md) · [User guide](docs/USER_GUIDE_V4.md) · [Knowledge index](docs/KNOWLEDGE_INDEX.md)
 
@@ -40,11 +40,11 @@ For the full local validation suite, install the pinned dependencies from [requi
 
 ## Verification and data rights
 
-The GeoLex inventory contains 20,165 records. Of these, 17,958 have an unresolved Arabic equivalent and the scientific review status is pending across the inventory. The 608-item stratified sample is part of that same searchable inventory. Human Gold validation for translation and diacritization remains pending. [Limits](docs/LIMITATIONS.md) · [Benchmark methodology](docs/BENCHMARKS_AND_QUALITY.md)
+The GeoLex inventory contains **20,225 concepts** (`132` acronyms, `2,257` aligned glossary entries) alongside `30` §5.1 geographic branch packs, `10` groundwater subfields / `9` interconnected research indexes, `9` Middle East drainage jurisdiction profiles (project-issued code versions required), and `42,000` deterministic Quality Max V2 checks + `2,000`-task `SIRAG-Bench` `Q08`. Historical B0+B1 diagnostic runs (`218,079`) remain strictly separated, and independent `20,000` Human Gold & `E5` domain-expert sign-off remain **`BLOCKED_HUMAN`**. Live host verification executed real `QGIS 4.2.3`, `ArcMap 10.8`, `ArcGIS Pro 3.13.7` probe, `EPA SWMM 5.2.4` (`0.02%` routing continuity error), and `Microsoft Word 16.0 COM`; absent host engines (`mf6`, `flopy`, `phreeqc`, `soffice`, `tesseract`, `RAQM`, `scikit-learn`, `torch`) fail closed without auto-installation. [Limits](docs/LIMITATIONS.md) · [Benchmark methodology](docs/BENCHMARKS_AND_QUALITY.md)
 
 The source code uses the [MIT License](LICENSE). Distributed datasets and vocabulary retain their upstream terms and attribution. [Data licenses](DATA_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Platform packages
 
-- **Portable skill.** Choose a 4.0.1 ZIP from [platform downloads](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) and stage it in your host. Each ZIP carries the canonical workflow and notice. Match the file against the [SHA-256 list](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
-- **Plugin with local MCP.** Codex, Claude Code, Copilot CLI, Cursor, Antigravity and Gemini CLI have native packages. Sign in to download `sirag-development-packages` from the **Artifacts** section of a successful [GitHub Actions run on main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain). The artifact expires after 14 days. The install guide includes the local build command. The extracted servers listed 37 tools and ran 11 calls each in isolation. Interactive host execution for 4.0.1 remains unverified. [Install guide](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility](docs/PLATFORM_COMPATIBILITY.md)
+- **Portable skill.** Choose a 4.1.0 ZIP from [platform downloads](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) and stage it in your host. Each ZIP carries the canonical workflow and notice. Match the file against the [SHA-256 list](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
+- **Plugin with local MCP.** Codex, Claude Code, Copilot CLI, Cursor, Antigravity and Gemini CLI have native packages (`39` MCP tools including `sirag_extract_task_contract` and `sirag_export_provenance`). Sign in to download `sirag-development-packages` from the **Artifacts** section of a successful [GitHub Actions run on main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain), or build locally via `python scripts/build_skill_bundle.py --native`. [Install guide](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility](docs/PLATFORM_COMPATIBILITY.md)

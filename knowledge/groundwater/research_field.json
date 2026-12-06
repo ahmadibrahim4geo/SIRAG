@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "field_id": "groundwater_hydrogeology_research",
+  "branch_ref": "BR-24",
+  "axis_id": "Q15",
+  "axis_sub_target": "independent_research",
+  "independent_research_contract": {
+    "requires_gis": false,
+    "requires_modflow": false,
+    "supports_non_gis_modes": [
+      "literature-review",
+      "research-proposal",
+      "conceptual-hydrogeological-model",
+      "isotopic-and-hydrochemical-synthesis",
+      "critical-paper-examiner-audit",
+      "nonrenewable-aquifer-governance-analysis"
+    ],
+    "mandatory_separation_rule": "Do NOT force desktop GIS or MODFLOW execution on literature, thesis design, geochemical, isotopic, or conceptual groundwater research tasks."
+  },
+  "subfields": [
+    {
+      "subfield_id": "GW-SUB-01",
+      "title_ar": "الهيدروجيولوجيا الفيزيائية ونظم السريان",
+      "title_en": "Physical Hydrogeology & Flow Systems",
+      "key_concepts": ["Darcy's law", "hydraulic conductivity vs transmissivity", "storativity vs specific yield", "confined/unconfined/leaky/karst/fractured aquifers", "regional flow systems (Tóth)"],
+      "critical_checks": ["Darcy Reynolds validity in karst/coarse gravel", "Never contour piezometric heads across disconnected vertical screens"]
+    },
+    {
+      "subfield_id": "GW-SUB-02",
+      "title_ar": "هيدروليكا الخزانات واختبارات الضخ",
+      "title_en": "Aquifer Hydraulics & Pumping Test Design",
+      "key_concepts": ["Theis nonequilibrium", "Cooper-Jacob straight-line", "Hantush-Jacob leaky", "Neuman delayed yield", "Thiem steady radial", "Jacob step-drawdown", "Theis recovery"],
+      "critical_checks": ["Distinguish aquifer well loss B*Q vs turbulent loss C*Q^2", "Inspect Cooper-Jacob u < 0.05 validity and natural vs base-10 logarithm"]
+    },
+    {
+      "subfield_id": "GW-SUB-03",
+      "title_ar": "الهيدروجيوكيمياء والتملح وجودة المياه",
+      "title_en": "Hydrogeochemistry, Salinity & Water Quality",
+      "key_concepts": ["Piper trilinear facies", "Stiff diagrams", "Gibbs rock-evaporation-rain", "SAR vs EC irrigation suitability", "WHO drinking standards", "PHREEQC saturation index (SI)"],
+      "critical_checks": ["Verify Charge Balance Error (CBE% <= 5% standard; >10% unreliable)", "Separate dissolved TDS mg/L from EC uS/cm empirical factor assumptions"]
+    },
+    {
+      "subfield_id": "GW-SUB-04",
+      "title_ar": "النظائر البيئية والتغذية وعمر المياه الجوفية",
+      "title_en": "Environmental Isotopes, Recharge & Residence Time",
+      "key_concepts": ["delta-18O", "delta-2H", "GMWL vs LMWL", "deuterium excess", "tritium (3H) modern vs pre-bomb", "radiocarbon (14C) correction models"],
+      "critical_checks": ["Account for dead-carbon carbonate dilution before quoting uncorrected 14C age", "Never claim fossil aquifer is modern-replenished without tritium/stable isotope evidence"]
+    },
+    {
+      "subfield_id": "GW-SUB-05",
+      "title_ar": "الخزانات الساحلية وتداخل مياه البحر",
+      "title_en": "Coastal Aquifers & Seawater Intrusion",
+      "key_concepts": ["Ghyben-Herzberg interface (40x head)", "Br/Cl and Na/Cl marine ratios", "upconing beneath pumping wells", "variable-density transition zone"],
+      "critical_checks": ["Static Ghyben-Herzberg sharp interface over-simplifies dynamic pumping/upconing and broad dispersion zones"]
+    },
+    {
+      "subfield_id": "GW-SUB-06",
+      "title_ar": "تفاعل المياه الجوفية والسطحية والتغذية",
+      "title_en": "Groundwater-Surface Water Interaction & Recharge",
+      "key_concepts": ["gaining vs losing vs disconnected streams", "baseflow separation", "chloride mass balance (CMB)", "water-table fluctuation (WTF)", "Managed Aquifer Recharge (MAR)"],
+      "critical_checks": ["Natural discharge R_nat != sustainable safe yield Q_safe (Bredehoeft water budget myth)"]
+    },
+    {
+      "subfield_id": "GW-SUB-07",
+      "title_ar": "الاستكشاف الجوفي والهيدروجيولوجيا القديمة",
+      "title_en": "Groundwater Exploration & Paleohydrogeology",
+      "key_concepts": ["VES Schlumberger sounding", "TDEM conductivity depth", "borehole lithology & gamma/resistivity logs", "paleochannels vs surface lineaments"],
+      "critical_checks": ["Refuse borehole sitting or proved groundwater yields from optical RS lineaments alone without geophysical & borehole ties"]
+    },
+    {
+      "subfield_id": "GW-SUB-08",
+      "title_ar": "الهيدروجيولوجيا الزراعية والبيئية والحضرية",
+      "title_en": "Agricultural, Ecological & Urban Hydrogeology",
+      "key_concepts": ["drainage/waterlogging", "construction dewatering & drawdown settlement", "land subsidence (inSAR vs extensometer)", "Groundwater-Dependent Ecosystems (GDEs)"],
+      "critical_checks": ["Mandate qualified geotechnical/hydrogeological engineer stamp for dewatering design and urban foundation uplift safety"]
+    },
+    {
+      "subfield_id": "GW-SUB-09",
+      "title_ar": "الخزانات الأحفورية غير المتجددة والحوكمة",
+      "title_en": "Non-Renewable Fossil Aquifers, Governance & Sustainability",
+      "key_concepts": ["planned aquifer depletion", "transboundary Nubian/Arabian Shelf aquifers", "storage-vs-recharge ratio", "water-energy-food nexus"],
+      "critical_checks": ["Distinguish planned depletion lifetime from renewable 'safe yield' in hyper-arid fossil sandstone basins"]
+    },
+    {
+      "subfield_id": "GW-SUB-10",
+      "title_ar": "تصميم بحوث الهيدروجيولوجيا الكمية والنمذجة",
+      "title_en": "Quantitative Hydrogeology Research Design & Modeling Theory",
+      "key_concepts": ["conceptual model first", "boundary conditions (CHD/GHB/WEL/RCH/RIV)", "equifinality & T-recharge correlation", "calibration NSE/RMSE/residual bias"],
+      "critical_checks": ["Calibration non-uniqueness without flux observations; separate synthetic scenarios from calibrated real forecasts"]
+    }
+  ],
+  "examiner_critique_lenses": [
+    {"lens_id": "GW-EX-01", "name": "Aquifer Conceptual & Stratigraphic Separation", "reject_trigger": "Mixed multi-aquifer screens plotted on one continuous potentiometric map"},
+    {"lens_id": "GW-EX-02", "name": "Water Budget & Safe Yield Fallacy", "reject_trigger": "Equating total natural recharge directly with pumpable safe yield without capture/environmental flow limits"},
+    {"lens_id": "GW-EX-03", "name": "Vertical Datum & Casing Elevation", "reject_trigger": "Unconverted depth-to-water (mbgl) plotted alongside elevation head (masl) or unaligned vertical datums"},
+    {"lens_id": "GW-EX-04", "name": "Analytical vs Pumping Test Assumptions", "reject_trigger": "Blind Cooper-Jacob fit applied inside wellbore storage or partial penetration early time (u >= 0.05)"},
+    {"lens_id": "GW-EX-05", "name": "Geochemical QA & Charge Balance Error", "reject_trigger": "Interpreting Piper/Stiff facies from samples with |CBE%| > 10% or missing bicarbonate alkalinity"},
+    {"lens_id": "GW-EX-06", "name": "GRACE & Regional Satellite Downscaling Overreach", "reject_trigger": "Claiming ~300 km GRACE TWS mascons measure individual farm or village well drawdown"},
+    {"lens_id": "GW-EX-07", "name": "Paleowater Age & Isotope Correction", "reject_trigger": "Quoting raw 14C apparent ages without dead-carbon geochemical correction or tritium confirmation"}
+  ],
+  "regional_profiles": [
+    {
+      "region_id": "REG-EG-DELTA",
+      "name_ar": "خزان دلتا النيل والوادي الرباعي (مصر)",
+      "name_en": "Quaternary Nile Delta & Valley Semi-Confined Aquifer (Egypt)",
+      "hydrogeologic_setting": "Graded Pleistocene sand-gravel capped by Holocene Bilqas clay aquitard (semi-confined center, unconfined fringes, saline coastal wedge north).",
+      "key_scientific_cautions": ["Distinguish shallow perched drainage water from deep Bilqas-capped Quaternary head", "Do not extrapolate coastal brackish wedge inland without multi-depth piezometers"],
+      "evidence_policy": "Framework prior ONLY; site conclusions require local MWRI/rig/piezometer data."
+    },
+    {
+      "region_id": "REG-EG-NSAS",
+      "name_ar": "خزان الحجر الرملي النوبي (الصحراء الغربية - مصر)",
+      "name_en": "Nubian Sandstone Aquifer System (NSAS - Egypt / Libya / Sudan / Chad)",
+      "hydrogeologic_setting": "Regional Paleozoic-Mesozoic continental sandstone aquifer containing predominantly paleowater (Late Pleistocene/Early Holocene recharge).",
+      "key_scientific_cautions": ["Non-renewable storage-dominated system in hyper-arid Western Desert oases", "Local artesian head drops propagate interference across depressions (Kharga, Dakhla, Farafra, East Oweinat)"],
+      "evidence_policy": "Must explicitly separate fossil paleowater mining policies from modern renewable recharge."
+    },
+    {
+      "region_id": "REG-EG-MOGHRA-KARST",
+      "name_ar": "خزان المغرة والحجر الجيري الكارستي الأيوسيني والساحل الشمالي",
+      "name_en": "Moghra Miocene Clastic, Eocene Karst Limestone & NW Coast Lenses",
+      "hydrogeologic_setting": "Fluviomarine sand/clay Moghra westward into Qattara brackish sink, overlain northwards by oolitic/limestone perched rain lenses.",
+      "key_scientific_cautions": ["Fractured Eocene karst violates homogeneous porous-media Darcy assumptions at local scale", "Oolitic coastal lenses thin rapidly under over-pumping"],
+      "evidence_policy": "Require dual-porosity / fracture strike orientation disclosure."
+    },
+    {
+      "region_id": "REG-ARABIA-GULF",
+      "name_ar": "خزانات الرف العربي والأحواض الرسوبية الساحلية الخليجية (الساق، الوجيد، أم الرضومة، الدمام)",
+      "name_en": "Arabian Shelf Paleo-Mesozoic Aquifers & Coastal Sabkha Systems",
+      "hydrogeologic_setting": "Dipping Cambrian-Tertiary sandstone/carbonate sequences (Saq, Wajid, Wasia-Biyadh, Umm Er Radhuma, Dammam) + coastal alluvial/sabkha mixing.",
+      "key_scientific_cautions": ["Check cross-formational upward leakage via structural fault zones", "Separate evaporitic gypsum/halite dissolution in sabkhas from direct seawater intrusion via Br/Cl & isotopes"],
+      "evidence_policy": "Observe national water codes (Saudi MEWA / regional authorities) and cite exact screen interval depths."
+    }
+  ],
+  "canonical_learning_registry": [
+    {
+      "source_id": "TX-FREEZE-CHERRY-1979",
+      "citation": "Freeze, R. A. & Cherry, J. A. (1979). Groundwater. Prentice-Hall (Open digital release via Groundwater Project gw-project.org).",
+      "access_status": "OPEN_ACCESS_REFERENCE",
+      "core_contributions": ["Hydraulic head components (elevation + pressure)", "Flow nets & Tóth regional systems", "Hydrochemical evolution & Chebotarev sequence"]
+    },
+    {
+      "source_id": "TX-GW-PROJECT",
+      "citation": "The Groundwater Project (gw-project.org). Peer-reviewed open-access hydrogeology books.",
+      "access_status": "OPEN_ACCESS_REFERENCE",
+      "core_contributions": ["Modulated open textbooks across karst, isotopes, subsidence, numerical modeling & governance"]
+    },
+    {
+      "source_id": "TX-KRUSEMAN-DERIDDER",
+      "citation": "Kruseman, G. P. & de Ridder, N. A. (1994). Analysis and Evaluation of Pumping Test Data (ILRI Publication 47).",
+      "access_status": "OPEN_ACCESS_REFERENCE",
+      "core_contributions": ["Standard analytical diagnostics for confined, leaky, unconfined, bounded & step-drawdown well tests"]
+    },
+    {
+      "source_id": "TX-USGS-MF6-PHREEQC",
+      "citation": "USGS (Langevin et al. MODFLOW 6; Parkhurst & Appelo PHREEQC v3 Documentation).",
+      "access_status": "PUBLIC_DOMAIN_USGS",
+      "core_contributions": ["Governing groundwater flow equations, NPF/STO/CHD/WEL/RCH/RIV packages, aqueous speciation & saturation indices"]
+    },
+    {
+      "source_id": "TX-IAEA-ISOTOPES",
+      "citation": "IAEA Environmental Isotopes in the Hydrological Cycle (Principles & Applications).",
+      "access_status": "OPEN_ACCESS_REFERENCE",
+      "core_contributions": ["GMWL/LMWL deuterium excess, tritium/helium dating, 14C dead-carbon dilution models"]
+    },
+    {
+      "source_id": "TX-FETTER-DOMENICO-BEAR",
+      "citation": "Fetter (Applied Hydrogeology), Domenico & Schwartz (Physical and Chemical Hydrogeology), Bear (Hydraulics of Groundwater).",
+      "access_status": "STANDARD_TEXTBOOK_METADATA",
+      "core_contributions": ["Conceptual reference metadata only; never reproduce verbatim copyrighted passages without user-supplied text"]
+    }
+  ]
+}

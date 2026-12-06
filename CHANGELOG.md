@@ -1,6 +1,18 @@
 # Changelog
 
-**Current development version:** `4.0.1`.
+**Current release version:** `4.1.0`.
+
+## 4.1.0 — Unified Quality Max V2 Expansion (Phases 00–20)
+
+- **Core TaskContract, Compute Tiers & Lazy Discovery (`Phase 01`):** Extended `task-contract.schema.json` with `compute_tier` (`T0/T1/T2`), `compute_budget` (`auto_install: false`), `country_code`, `loaded_modules`, and `excluded_modules`; added `core/capability-discovery/extras.json` (`22` lazy extras), `selectModulesForIntent`, and read-only `scripts/capability_probe.py`.
+- **Quality Max V2 & Method Matrices (`Phase 02 & 16`):** Built `Q01–Q20` registry and oracle verification harness (`>= 42,000` distinct non-leaking cases with `Q15 = 4,000` groundwater cases + `2,000`-task live JS `SIRAG-Bench` `Q08`), keeping historical `218,079` `B0+B1` runs strictly separate and `20,000` Human Gold + `E5` tiers `BLOCKED_HUMAN`. Upgraded `101` canonical methods + tracked `27` V2.0 methods (`128` total).
+- **GeoLex V2, `R01–R60` Sources & `19`-Facet Indexes (`Phase 03`):** Expanded GeoLex to `20,225` concepts (`132` acronyms, `2,257` glossary terms), added TBX/SKOS/CSV/JSONL exporters, `v2_sources_r01_r60.json` (`60` curated sources + `17` GeoAI candidates), and `19`-facet `knowledge/indexes/master_indexes.json`.
+- **Arabic DOCX / OMML / Abjad & Universal Multilingual (`Phase 04–05`):** Added ZWNJ/Hamza Word 16.0 Abjad policy modes, OOXML OMML math serialization, `language_capability_matrix.json` covering 8 language groups (`fa/ur/he/ps` isolated from Arabic morphological rules), and non-pivot `T2` direct pair assessment.
+- **All `30` Geographic Branches (`Phase 06–07`):** Authored `17` Modern Human Geography (`BR-01..16, BR-29`) and `12` Physical/Climate/Soils/Hazards/Geology/RS/Planning (`BR-17..23, BR-25..28, BR-30`) branch packs (`5,800` diagnostic checks across `29 × 200` + `8,000` water cases across `BR-24`), new equations (`E2SFCA`, Crime rate, Reilly, Efficiency Gap, Spatial Gini, Clark-Evans, Space-Time PPA, Soil balance, Hypsometry, RQD, Bouguer, MCDA), and single-spectral-index/blind-transfer guards.
+- **Groundwater Research & Analytical Stack (`Phase 08–09`):** Established Groundwater Research as an independent major field (`10` subfields, `9` interconnected indexes, free from forced GIS/MODFLOW routing) alongside deterministic Theis `W(u)`, Cooper-Jacob (`ln` vs `log10` & `u <= 0.05`), Thiem, step-drawdown, recovery, `CBE%`, `SAR`, water budgets, and isolated `MODFLOW 6` manual deck probe (`4,000 / 4,000` `Q15` passed).
+- **Surface Hydrology, Hydraulics, `9` Country Codes & Live `EPA SWMM 5.2.4` (`Phase 10–11`):** Enforced Routes `A–G`, `Rational`, `NRCS-CN`, `Muskingum`, `NSE/KGE` vs `R²` checks, `SA, AE-AbuDhabi, AE-Dubai, AE-other, EG, QA, OM, KW, BH` country profiles with no silent defaults, and live isolated `runswmm.exe` execution (`0.02%` flow routing continuity error; `4,000 / 4,000` combined `Q13+Q14` passed).
+- **Native Desktop GIS & MGWR (`Phase 12`):** Executed live deferred Windows desktop GIS suite (`QGIS 4.2.3`, `ArcMap 10.8`, `ArcGIS Pro 3.13.7` probe, `Word COM` — `7 / 7 OK`), closed MGWR backlog with Fotheringham backfitting (`scripts/mgwr_engine.py`), and verified `2,000 / 2,000` `Q12` native GIS compatibility cases.
+- **GeoAI/AlphaEarth, Cloud EO, Read-Only IoT, Security & Workbench (`Phase 13–18`):** Added baseline-first GFM registry, exact AlphaEarth `sign(q)*(q/127.5)^2` math, STAC/COG/Zarr/GeoParquet & Landsat C2 QA/scaling, 8-check read-only SensorThings telemetry QC (blocking hardware control writes), upgraded MCP server (`v4.1.0`, `39` tools), A2A card, `.safetensors`/`.onnx` weight guards, W3C PROV/RO-Crate/Croissant + CycloneDX SBOM, and Tab 5 V2 UI in `index.html`.
 
 ## 4.0.1 — Release preparation
 

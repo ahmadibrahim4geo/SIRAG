@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "Every requested BCP 47 language is routable; capability tiers are tracked independently per language and direction. No full-support claim without verified evidence.",
+  "status_dimensions": [
+    "routable",
+    "host_supported",
+    "component_tested",
+    "native_render_tested",
+    "human_reviewed",
+    "independently_accepted",
+    "blocked"
+  ],
+  "groups": [
+    {
+      "group_id": "arabic",
+      "name": "Arabic (MSA, Regional Variants, Mixed BiDi, Diacritization)",
+      "languages": ["ar", "ar-EG", "ar-SA", "ar-MA"],
+      "script": "Arab",
+      "direction": "rtl",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": true, "human_reviewed": false, "independently_accepted": false, "blocked": ["human_gold_20k"]}
+    },
+    {
+      "group_id": "latin",
+      "name": "Latin-Script Languages",
+      "languages": ["en", "fr", "es", "de", "pt", "it", "nl", "tr", "id", "ms", "vi", "sw"],
+      "script": "Latn",
+      "direction": "ltr",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["human_gold_per_direction"]}
+    },
+    {
+      "group_id": "cyrillic",
+      "name": "Cyrillic-Script Languages",
+      "languages": ["ru", "uk", "bg", "sr-Cyrl"],
+      "script": "Cyrl",
+      "direction": "ltr",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["human_gold_cyrillic"]}
+    },
+    {
+      "group_id": "rtl_non_arabic",
+      "name": "Non-Arabic RTL Languages (Strict Isolation from Arabic Rules)",
+      "languages": ["fa", "ur", "he", "ps"],
+      "script": "Arab/Hebr",
+      "direction": "rtl",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["native_rtl_human_review"]},
+      "guards": ["forbid_arabic_grammar_and_diacritization_rules", "preserve_zwnj"]
+    },
+    {
+      "group_id": "east_asia",
+      "name": "East Asian Languages (CJK)",
+      "languages": ["zh-Hans", "zh-Hant", "ja", "ko"],
+      "script": "Hans/Hant/Jpan/Kore",
+      "direction": "ltr",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["cjk_font_render_and_human_gold"]},
+      "guards": ["preserve_simplified_vs_traditional", "forbid_whitespace_word_split"]
+    },
+    {
+      "group_id": "south_asia",
+      "name": "South Asian Scripts (Combining Marks & Grapheme Clusters)",
+      "languages": ["hi", "bn", "ta", "te", "mr", "ne", "si"],
+      "script": "Deva/Beng/Taml/Telu/Sinh",
+      "direction": "ltr",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["indic_font_shaping_and_human_gold"]},
+      "guards": ["preserve_grapheme_clusters"]
+    },
+    {
+      "group_id": "african_other",
+      "name": "African & Other Languages",
+      "languages": ["am", "ha", "yo", "so"],
+      "script": "Ethi/Latn",
+      "direction": "ltr",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["local_specialist_review"]},
+      "guards": ["preserve_diacritics_and_tone_marks"]
+    },
+    {
+      "group_id": "low_resource_or_und",
+      "name": "Any Other Valid BCP 47 / ISO Tag or und",
+      "languages": ["und"],
+      "script": "Any",
+      "direction": "verify_script",
+      "states": {"routable": true, "host_supported": "VERIFY_PER_HOST", "component_tested": true, "native_render_tested": false, "human_reviewed": false, "independently_accepted": false, "blocked": ["human_expert_required"]}
+    }
+  ]
+}

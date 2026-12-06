@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0.0",
+  "field_id": "groundwater_hydrogeology_research",
+  "index_count": 9,
+  "indexes": {
+    "by_subfield": [
+      "GW-SUB-01", "GW-SUB-02", "GW-SUB-03", "GW-SUB-04", "GW-SUB-05",
+      "GW-SUB-06", "GW-SUB-07", "GW-SUB-08", "GW-SUB-09", "GW-SUB-10"
+    ],
+    "by_aquifer_type": [
+      "unconfined_alluvial",
+      "confined_clastic",
+      "leaky_semiconfined",
+      "karstic_carbonate",
+      "fractured_crystalline",
+      "coastal_multilayer_saline_wedge",
+      "nonrenewable_fossil_sandstone",
+      "perched_local_lens"
+    ],
+    "by_study_scale": [
+      "single_borehole_and_well_test",
+      "wellfield_local_cone_of_depression",
+      "catchment_and_subbasin_budget",
+      "regional_and_transboundary_aquifer_system"
+    ],
+    "by_research_method": [
+      "conceptual_hydrogeological_model",
+      "pumping_test_analytical_theis_cooper_jacob_thiem",
+      "water_balance_wtf_and_cmb",
+      "hydrochemical_cbe_piper_stiff_phreeqc",
+      "environmental_isotope_tracers_18O_2H_3H_14C",
+      "surface_geophysics_ves_ert_tdem",
+      "variable_density_and_modflow_6_numerical"
+    ],
+    "by_research_gate": [
+      "literature_synthesis_no_gis_required",
+      "thesis_and_dissertation_proposal",
+      "critical_examiner_manuscript_review",
+      "field_sampling_and_well_inventory_design",
+      "analytical_and_modeling_execution"
+    ],
+    "by_common_scientific_error": [
+      {"code": "GW-RES-01", "name": "Equating natural recharge directly to safe yield (Water Budget Myth)"},
+      {"code": "GW-RES-02", "name": "Contouring heads across disconnected unconfined/confined aquifer screens"},
+      {"code": "GW-RES-03", "name": "Using coarse ~300 km GRACE gravimetry as local well drawdown evidence"},
+      {"code": "GW-RES-04", "name": "Claiming fossil aquifer has active modern recharge without 3H/14C/18O evidence"},
+      {"code": "GW-RES-05", "name": "Omission of ground elevation / top-of-casing vertical datum in head comparison"},
+      {"code": "GW-RES-06", "name": "Applying static Ghyben-Herzberg interface to dynamically pumped upconing coastal wells"},
+      {"code": "GW-RES-07", "name": "Interpreting Piper/WQI from hydrochemical labs with |CBE%| > 10%"}
+    ],
+    "by_primary_data_sources": [
+      {"source_id": "IGRAC-GGIS", "r_ref": "R07", "license": "CC-BY-4.0"},
+      {"source_id": "USGS-NWIS", "r_ref": "R26", "license": "Public-Domain"},
+      {"source_id": "IAEA-GNIP-WISER", "r_ref": "R26", "license": "IAEA-Open-Research"},
+      {"source_id": "GW-PROJECT", "r_ref": "R26", "license": "CC-BY-NC-SA"},
+      {"source_id": "GRACE-FO-TWS", "r_ref": "R26", "license": "Public-Domain (Regional ~300km caveat)"}
+    ],
+    "by_regional_aquifer_context": [
+      "REG-EG-DELTA",
+      "REG-EG-NSAS",
+      "REG-EG-MOGHRA-KARST",
+      "REG-ARABIA-GULF",
+      "NWSAS-NORTH-AFRICA"
+    ],
+    "by_deliverable_template": [
+      "groundwater-thesis-proposal",
+      "conceptual-hydrogeological-model-report",
+      "hydrochemistry-isotope-paper",
+      "well-inventory-and-pumping-test-audit",
+      "fossil-aquifer-governance-brief"
+    ]
+  }
+}

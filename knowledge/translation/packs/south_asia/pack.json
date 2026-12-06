@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "pack_id": "south_asia",
+  "languages": ["hi", "bn", "ta", "te", "mr", "ne", "si"],
+  "tier": "T3_EXPERIMENTAL",
+  "max_supported_assurance": "L1_EXPERIMENTAL_ONLY",
+  "guards": {
+    "preserve_grapheme_clusters": true,
+    "forbid_mid_cluster_slicing": true,
+    "require_complex_script_font_check": true
+  },
+  "notes": "Preserve combining marks and virama/conjunct grapheme clusters across hi, bn, ta, te, mr, ne, si."
+}

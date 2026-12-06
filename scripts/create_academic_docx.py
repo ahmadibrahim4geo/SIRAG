@@ -261,7 +261,20 @@ def create_document(target,c):
                         if i==0:
                             for run in q.runs:run_style(run,p["table_pt"],True)
                 paragraph(("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"],dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
-            elif kind in ("equation","appendix"):
+            elif kind=="equation":
+                if b.get("omml") is True:
+                    from lxml import etree as LET
+                    M_NS="http://schemas.openxmlformats.org/officeDocument/2006/math"
+                    q=d.add_paragraph();para_style(q,b["direction"],p["body_pt"],WD_ALIGN_PARAGRAPH.CENTER)
+                    om_para=LET.Element(f"{{{M_NS}}}oMathPara",nsmap={"m":M_NS})
+                    om=LET.SubElement(om_para,f"{{{M_NS}}}oMath")
+                    mr=LET.SubElement(om,f"{{{M_NS}}}r")
+                    mt=LET.SubElement(mr,f"{{{M_NS}}}t");mt.text=b["text"]
+                    q._p.append(om_para)
+                else:
+                    paragraph(b["text"],b["direction"],align=WD_ALIGN_PARAGRAPH.CENTER)
+                caption(b,kind)
+            elif kind=="appendix":
                 paragraph(b["text"],b["direction"]);caption(b,kind)
             else:
                 q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER)

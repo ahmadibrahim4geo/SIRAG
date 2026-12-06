@@ -44,8 +44,9 @@ A structured navigation hub across SIRAG's research workflows, Scientific Transl
 - **Benchmark Harness (`sirag_bench`):** [Benchmarks README](../benchmarks/README.md) · [Split Policy](../benchmarks/split_policy.md) · [Data Cards](../benchmarks/data_cards/) · [Manifests](../benchmarks/manifests/) · `scripts/benchmark/` · `scripts/sirag_bench.py`
 
 ## Verification Reports & Acceptance Matrix
-- [Unified Acceptance Matrix](../reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md)
-- [Section 7 Resource & License Evaluation](../reports/translation/SECTION7_RESOURCE_EVALUATION.md)
-- [Phase 0 Inventory & Baseline](../reports/translation/PH00_INVENTORY_AND_BASELINE.md)
-- [Microsoft Word COM & Document Verification](../reports/diacritization/WORD_COM_VERIFICATION.md)
+- [Unified Acceptance Matrix](../reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md) · [Baseline 101 Method Matrix](../reports/METHOD_ACCEPTANCE_MATRIX.json) · [V2 27 Method Matrix](../reports/V2_METHOD_ACCEPTANCE_MATRIX.json)
+- [Quality Max V2 Receipt (`42,000` Cases)](../reports/quality_max_receipt.json) · [V2 Execution Tracker](../reports/SIRAG_V2_EXECUTION_TRACKER.json) · [Master 19-Facet Indexes](../knowledge/indexes/master_indexes.json)
+- [30 Geographic Branches (17 Human + 12 Physical/Geo + BR-24 Water)](../knowledge/branches/human_geography_branches.json) · [Physical & Geoscience Branches](../knowledge/branches/physical_geoscience_branches.json)
+- [Groundwater Independent Research Field (10 Subfields, 9 Indexes)](../knowledge/groundwater/research_field.json) · [Surface Hydrology Specs](../knowledge/hydrology/specs.json) · [9 Drainage Country Codes](../knowledge/hydraulics/country_profiles.json)
+- [GeoAI / AlphaEarth / Cloud EO Specs](../knowledge/geoai/foundation_models_registry.json) · [Read-Only IoT SensorThings Contracts](../knowledge/iot/sensorthings_contracts.json) · [A2A Agent Card](../integrations/a2a/agent-card.json)
 - [Latest Benchmark Reports](../reports/benchmarks/)

@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "SIRAG_QUALITY_MAX_V2",
+  "seed": 20261206,
+  "total_unique_cases": 42000,
+  "total_passed_deterministic": 42000,
+  "total_failed": 0,
+  "duplicate_count": 0,
+  "cross_split_leakage_count": 0,
+  "sirag_bench_q08_total": 2000,
+  "sirag_bench_categories": {
+    "language": 200,
+    "research": 200,
+    "gis": 200,
+    "hydrology": 200,
+    "engine_selection": 200,
+    "retrieval": 200,
+    "editing": 200,
+    "security": 200,
+    "refusal_fabrication": 200,
+    "conversational_decisions": 200
+  },
+  "historical_b0_b1_runs_kept_separate": 218079,
+  "independent_gold_target": 20000,
+  "independent_gold_status": "BLOCKED_HUMAN",
+  "human_expert_e5_status": "BLOCKED_HUMAN",
+  "elapsed_seconds": 1.22,
+  "axes": [
+    {
+      "axis_id": "Q01",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q02",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q03",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q04",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q05",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q06",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q07",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q08",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q09",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q10",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q11",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q12",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q13",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q14",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q15",
+      "unique_cases": 4000,
+      "min_required": 4000,
+      "passed": 4000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 1400,
+        "boundary_missing": 800,
+        "intentional_failure": 800,
+        "realistic_synthetic": 600,
+        "adversarial_regression": 400
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q16",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q17",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q18",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q19",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    },
+    {
+      "axis_id": "Q20",
+      "unique_cases": 2000,
+      "min_required": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "buckets": {
+        "typical_valid": 700,
+        "boundary_missing": 400,
+        "intentional_failure": 400,
+        "realistic_synthetic": 300,
+        "adversarial_regression": 200
+      },
+      "human_e5_status": "BLOCKED_HUMAN"
+    }
+  ]
+}

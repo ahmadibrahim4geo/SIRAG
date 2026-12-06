@@ -272,6 +272,10 @@ export function detectMethodologicalTraps(text){
   traps.push({code:"H-A18_LST_AIR_TEMP_CONFLATION",detail:"Strictly separate satellite radiometric Land Surface Temperature (LST/SUHI) from pedestrian canopy ambient air temperature (CLUHI)."});
  if(/(?:gbif|presence-only).*(?:الكثافة الحقيقية|true density|true abundance|absence proven)/iu.test(tl))
   traps.push({code:"H-A14_PRESENCE_ONLY_BIAS",detail:"Presence-only biodiversity records lack survey effort and cannot prove true population density or absolute species absence."});
+ if(/(?:ndvi|ndwi|ndsi|المؤشر الطيفي).*(?:وحده يثبت|alone proves|suffices alone without calibration)/iu.test(tl))
+  traps.push({code:"BR27_SINGLE_SPECTRAL_INDEX",detail:"Single spectral index alone cannot establish crop yield, flood volume, glacier mass balance, or economic mineral reserves without calibration and QA."});
+ if(/(?:blindly transfer|نقل أعمى|نفس معاملات المناخ الرطب).*(?:hyper-arid|صحراوي|wadi)/iu.test(tl))
+  traps.push({code:"BR17_BLIND_REGIONAL_TRANSFER",detail:"Do not blindly transfer empirical coefficients/weights calibrated in humid climates into arid/hyper-arid basins without local calibration."});
  return traps;
 }
 

@@ -1,4 +1,4 @@
-# Data & Knowledge Licenses Policy (`SIRAG v4.0`)
+# Data & Knowledge Licenses Policy (`SIRAG v4.1.0`)
 
 **Code vs. Data Separation:**
 - SIRAG's **source code** (Python, JavaScript/Node.js, schemas, recipes, and original documentation) is licensed under the **MIT License** ([`LICENSE`](./LICENSE)).
@@ -70,3 +70,9 @@ The hashes identify the cached public inputs inspected during release preparatio
 | Macrostrat formal stratigraphic names | API v2 | `2b9cbebfd1a7b4a3d830f3cf926ffb98229185c163d2b0a9430b9940f356fe4a` |
 
 SIRAG withheld coordinates for 136 Pleiades records whose primary or secondary source types indicate heritage review. The remaining coordinates retain the source scope and positional uncertainty. See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for attribution and source-specific terms.
+
+## 5. V4.1 / V2.0 Cloud EO, AlphaEarth & Hydrogeology Open Reference Policies
+
+- **AlphaEarth Foundations (`GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`):** Embedding outputs carry `CC-BY-4.0` attribution when accessed under permitted Earth Engine or open GCS mirrors; **Requester Pays** GCS buckets remain explicitly gated behind user billing approval and are never silently fetched by SIRAG.
+- **Hydrogeology & Hydraulics Manuals:** USGS (`MODFLOW 6`, `PHREEQC`), EPA (`SWMM 5.2`), *The Groundwater Project* (`Freeze & Cherry`), `Kruseman & de Ridder` (`ILRI`), and IAEA manuals follow their respective public-domain / open-access attributions without bundling external binaries.
+- **National Engineering Drainage Manuals (`SA`, `AE-*`, `EG`, `QA`, `OM`, `KW`, `BH`):** Authority names are metadata identifiers only; project-specific editions must be supplied by the supervising engineer.

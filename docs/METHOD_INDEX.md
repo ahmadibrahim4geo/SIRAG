@@ -50,3 +50,8 @@ See [advanced local geography](GEOGRAPHIC_NATIVE.md): nine adapters for ten inde
 [Method card acceptance](METHOD_CARD_ACCEPTANCE.md): 101 working equations/algorithms, examples and related test locators; primary scientific review remains open.
 
 Buffer and clip native fixtures confirmed in run 46438197804. Related component fixtures now exist for all entries, not full method acceptance.
+
+## V4.1 / V2.0 Method Additions (`27` New Methods + `gwr-mgwr` Extension)
+
+- **Multiscale GWR Backfitting (`scripts/mgwr_engine.py`):** Upgrades `gwr-mgwr` with Fotheringham et al. (2017) additive covariate-specific AICc bandwidth optimization (`mgwr-gam-backfitting`, `E3`).
+- **New Domain & Analytical Methods (`reports/V2_METHOD_ACCEPTANCE_MATRIX.json`):** Adds `27` verified methods across Human Geography (`e2sfca-gaussian`, `crime-rate-per-100k`, `reilly-breaking-point`, `efficiency-gap-electoral`, `spatial-gini`, `clark-evans-r`, `space-time-prism-ppa`), Groundwater (`theis-1935`, `cooper-jacob-1946`, `thiem-1906`, `step-drawdown-jacob`, `theis-recovery`, `hydrochemical-cbe-sar`, `modflow6-manual-deck-probe`), Surface Hydrology (`rational-si`, `nrcs-cn-si`, `muskingum-routing`, `nse-kge-pbias`), Hydraulics (`manning-si`, `culvert-inlet-outlet`, `epa-swmm-5.2-adapter` `E4`), GeoAI/EO (`alphaearth-dequantization`, `stac-cog-zarr-geoparquet`, `landsat-c2-qa-scaling`), IoT (`ogc-sensorthings-8check-qc`), and Provenance (`w3c-prov-rocrate-croissant`). Independent `E5` expert acceptance remains `BLOCKED_HUMAN`.

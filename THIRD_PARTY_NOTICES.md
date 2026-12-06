@@ -1,4 +1,4 @@
-# Third-Party Notices (`SIRAG v4.0`)
+# Third-Party Notices (`SIRAG v4.1.0`)
 
 See [`NOTICE.md`](./NOTICE.md) and [`DATA_LICENSES.md`](./DATA_LICENSES.md) for the complete separation between MIT-licensed source code and third-party data/vocabulary licenses.
 
@@ -15,3 +15,4 @@ See [`NOTICE.md`](./NOTICE.md) and [`DATA_LICENSES.md`](./DATA_LICENSES.md) for 
 - **UNESCO Thesaurus** (`https://vocabularies.unesco.org/`, `CC-BY-SA-3.0-IGO`): Referenced and selectively attributed where explicitly tagged with Share-Alike metadata.
 - **OpenStreetMap / OpenFlights** (`ODbL-1.0`): Referenced with explicit Share-Alike disclosure; never misrepresented as MIT.
 - **Restricted Datasets Never Bundled in MIT Archives:** `GADM`, `WDPA`, `IUCN Red List`, `UNWTO`, `FAO AGROVOC` (pending release license resolution), `openAIP`, `OpenSky`, `WorldClim`, `Tashkeela`, `Mishkal`, `PyArabic`, `Tashkeel-v4`.
+- **V4.1 Open Reference & Standards Attributions (Metadata / Contracts Only):** UNESCO Thesaurus verified `OFFICIAL_DIRECT` entries (`CC-BY-SA-3.0-IGO`), The Groundwater Project (`gw-project.org`), USGS MODFLOW 6 & PHREEQC (`Public Domain`), EPA SWMM 5.2 (`Public Domain`), OGC SensorThings API (`OGC Open Standard`), and Google DeepMind AlphaEarth Foundations attribution guidance (`CC-BY-4.0` / requester-pays caveats).

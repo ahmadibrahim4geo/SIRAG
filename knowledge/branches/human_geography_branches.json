@@ -1,0 +1,716 @@
+{
+  "schema_version": "2.0.0",
+  "category": "modern_human_geography_branches",
+  "axis_id": "Q16",
+  "diagnostic_policy": {
+    "batch_size_per_branch": 200,
+    "batch_label": "DIAGNOSTIC_BATCH_ONLY",
+    "max_axis_target": 2000,
+    "human_expert_e5_status": "BLOCKED_HUMAN"
+  },
+  "branch_count": 17,
+  "branches": [
+    {
+      "branch_id": "BR-01",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-01"],
+      "workflow_refs": ["HG-W01"],
+      "title_ar": "الجغرافيا الطبية والصحية",
+      "title_en": "Medical & Health Geography",
+      "title_fr": "Géographie médicale et de la santé",
+      "title_es": "Geografía médica y de la salud",
+      "research_routes": {
+        "literature_and_concepts": "ICD-11 cause definitions, SMR/EB smoothing, healthcare access theory",
+        "without_gis": "Direct/indirect age standardization, SMR binomial CIs, facility bed-to-population tables",
+        "with_gis": "Network E2SFCA catchment accessibility, Empirical Bayes disease mapping, Getis-Ord Gi* cluster screening",
+        "review_focus": "Suppress small counts (O < 20), forbid patient coordinate exposure, block ecological fallacy"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R19", "name": "WHO Global Health Observatory", "license": "CC-BY-NC-SA-3.0-IGO", "scope_note": "Country/regional indicators; inspect indicator denominator and year"},
+        {"r_ref": "R19", "name": "WHO ICD-11", "license": "WHO-ICD-11-Terms", "scope_note": "Standard diagnostic taxonomy; not clinical patient record"},
+        {"r_ref": "R23", "name": "WorldPop Gridded Population", "license": "CC-BY-4.0", "scope_note": "Modeled denominator; verify constrained vs unconstrained grid"},
+        {"r_ref": "R12", "name": "Healthsites.io", "license": "ODbL-1.0", "scope_note": "Facility crowd registry; incomplete rural coverage possible"}
+      ],
+      "geolex_concepts": ["standard-mortality-ratio", "two-step-floating-catchment-area", "ecological-fallacy", "empirical-bayes-smoothing", "spatial-epidemiology"],
+      "methods_and_equations": [
+        {"equation_id": "smr-standardized-mortality", "inputs": "observed_cases, expected_cases, [multiplier]", "units": "SMR ratio or %"},
+        {"equation_id": "enhanced-two-step-floating-catchment", "inputs": "zone_supplies, zone_weighted_demands, zone_weights", "units": "supply/demand ratio"},
+        {"equation_id": "service-per-thousand", "inputs": "services, population", "units": "units per 1,000 persons"}
+      ],
+      "gis_options": {
+        "with_gis": ["E2SFCA road-network impedance", "Empirical Bayes rate smoothing (GeoDa/PySAL)", "SaTScan Bernoulli/Poisson cluster scan"],
+        "without_gis": ["Age-specific expected deaths ledger", "Exact Byar/Poisson 95% CI around SMR", "Rural-urban facility ratio audit"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "حساب SMR = 45/30 = 1.5 مع تحذير إحصائي إلزامي إذا كان الملاحظ O < 20."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Compute E2SFCA across 3 travel-time zones with Gaussian decay weights [1.0, 0.68, 0.22]."}
+      },
+      "error_matrix": [
+        {"code": "BR01-ERR-01", "trap": "Unadjusted crude rates for chronic disease across age-skewed districts", "remedy": "Age-standardize or compute indirect SMR"},
+        {"code": "BR01-ERR-02", "trap": "Choropleth hotspot claims from raw O < 20 small counts", "remedy": "Apply EB smoothing and suppress small cells"},
+        {"code": "BR01-ERR-03", "trap": "Point-dot map exposing residential patient locations", "remedy": "Enforce H-A01 aggregate-only minimum cell threshold"}
+      ],
+      "privacy_and_ethics_guards": ["H-A01:no_patient_coordinates", "no_clinical_diagnosis", "suppress_small_cells", "H-A02:small_number_warning", "H-A03:no_ecological_fallacy"],
+      "report_and_review_templates": ["Population Denominator & Age Structure Audit", "Health Facility Capacity & Impedance Table", "Small-Number Suppression & Privacy Statement"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-02",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "workflow_refs": ["HG-W01"],
+      "title_ar": "جغرافية الجريمة",
+      "title_en": "Crime Geography",
+      "title_fr": "Géographie de la criminalité",
+      "title_es": "Geografía del delito",
+      "research_routes": {
+        "literature_and_concepts": "Routine Activity Theory, Crime Pattern Theory, Environmental Criminology, UNODC ICCS offense classification",
+        "without_gis": "Crime rate per 100k (resident vs ambient population), dark-figure victimization gap tables, temporal hour-of-day stratification",
+        "with_gis": "Dual-KDE risk ratios (incidents divided by ambient risk), street-segment micro-place concentration, Gi* hot-spots with population control",
+        "review_focus": "Block predictive policing individual targeting, forbid victim residence disclosure, mandate dark-figure bias note"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "UNODC ICCS & Crime Data Portal", "license": "UN-Open-Terms", "scope_note": "Standard international offense categories; national reporting laws vary"},
+        {"r_ref": "R23", "name": "WorldPop / Census Resident Denominators", "license": "CC-BY-4.0", "scope_note": "Resident night population differs sharply from daytime commercial CBD population"}
+      ],
+      "geolex_concepts": ["crime-pattern-theory", "routine-activity-theory", "dark-figure-of-crime", "ambient-population-denominator", "hot-spot-policing-bias"],
+      "methods_and_equations": [
+        {"equation_id": "crime-rate-per-100k", "inputs": "reported_incidents, at_risk_population, [population_type]", "units": "incidents per 100,000 persons"},
+        {"equation_id": "spatial-gini", "inputs": "values", "units": "dimensionless [0,1)"}
+      ],
+      "gis_options": {
+        "with_gis": ["Street-segment crime concentration Gini", "Dual-KDE (crime density / ambient population density)", "Temporal shift space-time cube screening"],
+        "without_gis": ["Offense-specific reporting rate sensitivity matrix", "Resident vs commercial-opportunity denominator check", "Victimization survey comparison"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "حساب معدل الجريمة لكل 100 ألف نسمة مع التصريح بفجوة عدم الإبلاغ المظلمة والتمييز بين السكان المقيمين والعابرين."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "240 thefts in a CBD with 10,000 residents but 120,000 daytime visitors requires ambient denominator before spatial ranking."}
+      },
+      "error_matrix": [
+        {"code": "BR02-ERR-01", "trap": "Using residential night population for daytime commercial theft rates", "remedy": "Declare ambient/target-at-risk denominator"},
+        {"code": "BR02-ERR-02", "trap": "Treating police-recorded hotspots as bias-free total offense incidence", "remedy": "Disclose patrol allocation & underreporting dark figure"},
+        {"code": "BR02-ERR-03", "trap": "Point coordinates or suspect-profiling predictive claims", "remedy": "Block individual targeting and aggregate geometry to street/block level"}
+      ],
+      "privacy_and_ethics_guards": ["no_individual_targeting", "no_victim_coordinates", "reporting_bias_disclosure", "no_ecological_fallacy"],
+      "report_and_review_templates": ["Offense Taxonomy (ICCS) & Reporting Bias Statement", "Denominator Selection (Resident vs Ambient)", "De-identification & Micro-Place Ethics Check"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-03",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-08", "DP-09"],
+      "workflow_refs": ["HG-W09", "HG-W16"],
+      "title_ar": "الجغرافيا السكانية والديموغرافيا",
+      "title_en": "Population & Demographic Geography",
+      "title_fr": "Géographie de la population et démographie",
+      "title_es": "Geografía de la población y demografía",
+      "research_routes": {
+        "literature_and_concepts": "Demographic transition, cohort-component projections, age-sex pyramids, internal/international migration flows",
+        "without_gis": "CBR, CDR, NIR, dependency ratio, sex ratio, intercensal exponential/geometric growth rate, Whipple/Myers age-heaping check",
+        "with_gis": "Dasymetric population disaggregation using building footprints, areal interpolation audit across changed census tracts, flow-matrix OD mapping",
+        "review_focus": "Separate mathematical cohort projections from behavioral forecasts; match census reference dates strictly"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R08", "name": "UN DESA World Population Prospects / UNSD", "license": "UN-Open-Terms", "scope_note": "Standardized global/country series; subnational totals require national census"},
+        {"r_ref": "R23", "name": "WorldPop / GHSL Population Grids", "license": "CC-BY-4.0", "scope_note": "Modeled top-down grids inherit input census year and building mask bias"},
+        {"r_ref": "R07", "name": "National Census Bureaus (e.g. CAPMAS / GASTAT)", "license": "Official-Portal-Terms", "scope_note": "Authoritative de jure vs de facto enumeration definitions"}
+      ],
+      "geolex_concepts": ["cohort-component-projection", "dependency-ratio", "dasymetric-mapping", "intercensal-growth-rate", "de-facto-vs-de-jure-population"],
+      "methods_and_equations": [
+        {"equation_id": "population-density", "inputs": "population, area_km2", "units": "persons/km²"},
+        {"equation_id": "population-annual-growth", "inputs": "first_population, last_population, years", "units": "%/year"},
+        {"equation_id": "dependency-ratio", "inputs": "young, old, working_age", "units": "dependents/100 working-age"},
+        {"equation_id": "sex-ratio", "inputs": "males, females", "units": "males per 100 females"},
+        {"equation_id": "natural-increase-rate", "inputs": "births, deaths, midyear_population", "units": "per 1,000 persons"}
+      ],
+      "gis_options": {
+        "with_gis": ["Dasymetric redistribution via built-up mask", "Harmonized multi-census boundary crosswalk", "Migration origin-destination flow arcs"],
+        "without_gis": ["Cohort-component projection spreadsheet model", "Crude vs age-standardized fertility/mortality ledger", "De jure vs de facto audit table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "التفريق الصارم بين الإسقاط السكاني المشروط بفرضيات الخصوبة/الهجرة وبين التنبؤ المستقبلي القاطع."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Sex ratio = 100 * 5150 / 5000 = 103.0 males per 100 females; always cite census reference date."}
+      },
+      "error_matrix": [
+        {"code": "BR03-ERR-01", "trap": "Calling mechanical exponential extrapolation a deterministic forecast", "remedy": "Distinguish projection (conditional scenario) vs forecast"},
+        {"code": "BR03-ERR-02", "trap": "Computing density change across altered district borders without harmonization", "remedy": "Apply target-zone areal/dasymetric harmonization (H-A16)"},
+        {"code": "BR03-ERR-03", "trap": "Dividing crude births by end-year instead of mid-year population", "remedy": "Require mid-year denominator alignment"}
+      ],
+      "privacy_and_ethics_guards": ["distinguish_projection_vs_forecast", "H-A16:historical_boundary_harmonization", "H-A03:no_ecological_fallacy"],
+      "report_and_review_templates": ["Census Reference Date & Enumeration Definition Ledger", "Age-Sex Structure & Vital Rates Audit", "Projection Assumptions & Sensitivity Bounds"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-04",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-09"],
+      "workflow_refs": ["HG-W10"],
+      "title_ar": "الجغرافيا الاجتماعية والثقافية",
+      "title_en": "Social & Cultural Geography",
+      "title_fr": "Géographie sociale et culturelle",
+      "title_es": "Geografía social y cultural",
+      "research_routes": {
+        "literature_and_concepts": "Residential segregation indices (evenness/exposure/clustering), sense of place, environmental justice, participatory GIS",
+        "without_gis": "Index of Dissimilarity (D), Gini inequality, Chi-square/contingency analysis of household surveys with survey-weight audit",
+        "with_gis": "Spatial Dissimilarity, Local Moran's I LISA clusters, environmental-burden equity overlay with MAUP tract-vs-block sensitivity",
+        "review_focus": "Enforce participatory consent, suppress ecological fallacy, test MAUP unit sensitivity on D"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "UN-Habitat Urban Indicators", "license": "UN-Open-Terms", "scope_note": "City-level housing/informality statistics; inspect slum definition"},
+        {"r_ref": "R08", "name": "UNESCO Cultural Statistics", "license": "CC-BY-SA-3.0-IGO", "scope_note": "Aggregate cultural indicators; verify definition across surveys"}
+      ],
+      "geolex_concepts": ["dissimilarity-index", "environmental-justice", "modifiable-areal-unit-problem", "ecological-fallacy", "participatory-gis"],
+      "methods_and_equations": [
+        {"equation_id": "dissimilarity-index", "inputs": "group_a_counts, group_b_counts", "units": "dimensionless [0,1]"},
+        {"equation_id": "spatial-gini", "inputs": "values", "units": "dimensionless [0,1)"}
+      ],
+      "gis_options": {
+        "with_gis": ["Multi-scale Dissimilarity (block vs tract)", "LISA bivariate environmental-justice clustering", "Walkable amenity equity audit"],
+        "without_gis": ["Weighted survey cross-tabulation", "Qualitative coding matrix & informed-consent ledger", "Spatial-Gini equity decomposition"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع استنتاج سلوك الأسرة أو الفرد مباشرة من متوسط الحي الإحصائي (مغالطة التعميم الإيكولوجي H-A03)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Dissimilarity D = 0.5 * sum(|a_i/A - b_i/B|) tested across census block and district levels for MAUP sensitivity."}
+      },
+      "error_matrix": [
+        {"code": "BR04-ERR-01", "trap": "Inferring individual poverty or attitude directly from neighborhood mean", "remedy": "Enforce H-A03 ecological fallacy block"},
+        {"code": "BR04-ERR-02", "trap": "Reporting Dissimilarity D without checking small-count randomness or scale effect", "remedy": "Document MAUP sensitivity across ≥2 zoning scales"}
+      ],
+      "privacy_and_ethics_guards": ["no_ecological_fallacy", "consent_participatory_maps", "H-A04:maup_scale_check"],
+      "report_and_review_templates": ["Ethics & Participatory Consent Disclosure", "Segregation & Equity Index Sensitivity Table", "Areal Inference Boundary Statement"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-05",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-03"],
+      "workflow_refs": ["HG-W03"],
+      "title_ar": "الجغرافيا الاقتصادية والصناعية",
+      "title_en": "Economic & Industrial Geography",
+      "title_fr": "Géographie économique et industrielle",
+      "title_es": "Geografía económica e industrial",
+      "research_routes": {
+        "literature_and_concepts": "Marshallian industrial districts, New Economic Geography, global value chains, Location Quotient, Shift-Share",
+        "without_gis": "LQ sectoral specialization, HHI concentration, Shift-Share (NS/IM/RS components), Spatial Gini across industrial zones",
+        "with_gis": "Industrial park buffer/land-use conflict mapping, freight corridor gravity models, nightlights proxy cross-validation",
+        "review_focus": "Demand explicit sectoral vs national totals (H-A08), nominal vs constant-price/PPP deflation, formal vs informal coverage"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "World Bank Open Data / WDI", "license": "CC-BY-4.0", "scope_note": "Separate current USD, constant LCU, and PPP series"},
+        {"r_ref": "R07", "name": "ILOSTAT / UNIDO INDSTAT / UN Comtrade", "license": "UN-Open-Terms", "scope_note": "Check ISIC Rev.4 classification breaks and informal sector coverage"}
+      ],
+      "geolex_concepts": ["location-quotient", "herfindahl-hirschman-index", "shift-share-analysis", "agglomeration-economies", "spatial-gini"],
+      "methods_and_equations": [
+        {"equation_id": "location-quotient", "inputs": "regional_sector, regional_total, national_sector, national_total", "units": "ratio"},
+        {"equation_id": "herfindahl-hirschman-index", "inputs": "shares, [scale]", "units": "index [0,1] or [0,10000]"},
+        {"equation_id": "spatial-gini", "inputs": "values", "units": "dimensionless [0,1)"},
+        {"equation_id": "gdp-per-capita", "inputs": "gdp, population", "units": "currency/person"}
+      ],
+      "gis_options": {
+        "with_gis": ["Industrial cluster Ripley K / colocation quotient", "Port-to-park freight time accessibility", "Land-use zoning compatibility overlay"],
+        "without_gis": ["LQ + employment size threshold screening", "Three-component Shift-Share table", "Constant-price deflator & PPP parity check"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع تناقض المدخلات في معامل التوطن H-A08 بحيث لا يتجاوز التوظيف القطاعي المحلي إجمالي القطاع أو الإقليم."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "LQ = (40/200)/(100/1000) = 2.0; pair LQ with absolute job count to avoid micro-sector illusion."}
+      },
+      "error_matrix": [
+        {"code": "BR05-ERR-01", "trap": "High LQ interpreted as major cluster despite tiny absolute employment", "remedy": "Pair LQ with absolute share and Spatial Gini"},
+        {"code": "BR05-ERR-02", "trap": "Comparing current USD GDP across inflationary years without deflators", "remedy": "Mandate constant-price/PPP basis declaration (H-A07)"}
+      ],
+      "privacy_and_ethics_guards": ["reference_denominator_explicit", "H-A07:currency_deflator_explicit", "H-A08:part_whole_consistency"],
+      "report_and_review_templates": ["ISIC/HS Classification & Currency Basis Matrix", "Specialization (LQ) & Concentration (HHI/Gini) Table", "Supply-Chain & Environmental Buffer Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-06",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-03", "DP-09"],
+      "workflow_refs": ["HG-W03", "HG-W10"],
+      "title_ar": "الجغرافيا التجارية وجغرافية الخدمات",
+      "title_en": "Commercial & Services Geography",
+      "title_fr": "Géographie commerciale et des services",
+      "title_es": "Geografía comercial y de los servicios",
+      "research_routes": {
+        "literature_and_concepts": "Central Place Theory, Huff probabilistic trade area, Reilly breaking point, E2SFCA service equity",
+        "without_gis": "Service-per-thousand ratios, Lorenz/Gini equity across districts, Reilly distance formula when impedance matrix provided",
+        "with_gis": "Network E2SFCA with Gaussian decay, Huff trade-area market-share surface, location-allocation (p-median vs MCLP)",
+        "review_focus": "Separate Euclidean straight-line distance from road network travel time; disclose beta friction calibration"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R12", "name": "OpenStreetMap / Overture Maps POI & Roads", "license": "ODbL-1.0 / CDLA-Permissive-2.0", "scope_note": "Verify POI completeness and store floor-area attributes"},
+        {"r_ref": "R07", "name": "Official Commercial & Municipal Registries", "license": "Official-Portal-Terms", "scope_note": "Ground-truth operating status vs permanently closed shops"}
+      ],
+      "geolex_concepts": ["huff-gravity-model", "reilly-breaking-point", "e2sfca", "central-place-theory", "network-impedance"],
+      "methods_and_equations": [
+        {"equation_id": "huff-retail-probability", "inputs": "attractions, distances, beta, [target_index]", "units": "probability [0,1]"},
+        {"equation_id": "reilly-breaking-point", "inputs": "distance_km, pop_a, pop_b", "units": "km from center B"},
+        {"equation_id": "enhanced-two-step-floating-catchment", "inputs": "zone_supplies, zone_weighted_demands, zone_weights", "units": "ratio"},
+        {"equation_id": "service-per-thousand", "inputs": "services, population", "units": "units/1000 persons"}
+      ],
+      "gis_options": {
+        "with_gis": ["OD travel-time Huff surface", "Voronoi vs network Thiessen comparison", "MCLP/p-median facility siting sensitivity"],
+        "without_gis": ["Store-size normalized catchment table", "Sensitivity over beta in {1.5, 2.0, 2.5}", "Service per 1,000 inequality decomposition"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "نقطة التعادل لريلي والاحتمال التجاري لهاف يستلزمان التصريح بنوع المسافة (شبكية أم خط مستقيم) ومعامل الاحتكاك β."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Reilly breaking point with d=60 km, PopA=400k, PopB=100k yields 60/(1+sqrt(4)) = 20.0 km from smaller city B."}
+      },
+      "error_matrix": [
+        {"code": "BR06-ERR-01", "trap": "Calling Euclidean buffers '5-minute drive catchment' without speed/network routing", "remedy": "Enforce network_distance_vs_euclidean gate"},
+        {"code": "BR06-ERR-02", "trap": "Unvalidated Huff attraction proxy assuming equal appeal across retail tiers", "remedy": "Document attraction metric (GLA/SKUs) and empirical beta"}
+      ],
+      "privacy_and_ethics_guards": ["network_distance_vs_euclidean", "H-A19:speed_assumptions_declared"],
+      "report_and_review_templates": ["Attraction & Friction Calibration Notes", "Euclidean vs Network Sensitivity Comparison", "Equity vs Profitability Objective Matrix"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-07",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-10"],
+      "workflow_refs": ["HG-W12", "HG-W13"],
+      "title_ar": "جغرافية النقل والحركة",
+      "title_en": "Transport & Mobility Geography",
+      "title_fr": "Géographie des transports et des mobilités",
+      "title_es": "Geografía del transporte y de la movilidad",
+      "research_routes": {
+        "literature_and_concepts": "Graph topology (Gamma/Alpha/Beta/Shimbel), detour index, GTFS transit service frequency, FIR/TMA aviation airspace",
+        "without_gis": "OD matrix gravity evaluation, network graph indices from edge/node counts, transit headway/seat-km tables",
+        "with_gis": "Directed turn-restricted routing & GTFS multimodal isochrones, space syntax integration, airport noise contour overlays",
+        "review_focus": "Mandate directed/planar topology rules, block speedless travel-time claims (H-A19), separate OurAirports/OpenSky from AIRAC (H-A20)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R12", "name": "OpenStreetMap / GTFS Feeds", "license": "ODbL-1.0 / Provider-GTFS", "scope_note": "Verify turn restrictions, one-way tags, and missing speed attributes"},
+        {"r_ref": "R12", "name": "ITF Transport Outlook / OurAirports (Non-AIRAC)", "license": "CC0 / Public-Domain", "scope_note": "OurAirports/OpenSky for academic research ONLY; never operational navigation"}
+      ],
+      "geolex_concepts": ["detour-index", "gamma-connectivity", "directed-network-topology", "isochrone-impedance", "gtfs-schedule-accessibility"],
+      "methods_and_equations": [
+        {"equation_id": "transport-detour-index", "inputs": "network_distance_m, euclidean_distance_m", "units": "ratio (>=1)"},
+        {"equation_id": "network-gamma-connectivity", "inputs": "vertices, edges", "units": "ratio [0,1]"}
+      ],
+      "gis_options": {
+        "with_gis": ["Valhalla/OSRM/QNEAT3 speed-attributed routing", "GTFS time-of-day transit accessibility", "Turn-restricted bridge/barrier audit"],
+        "without_gis": ["Planar graph connectivity table (v, e, c)", "Peak vs off-peak speed sensitivity bounds", "Mode-share OD cross-tabulation"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع استخراج نطاقات زمن الوصول (Isochrones) على شبكة طرق بلا سرعات معلنة أو تجاهل اتجاه السير (H-A19)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Detour index 1300m / 1000m = 1.30; values < 1 indicate broken geometry or mismatched units."}
+      },
+      "error_matrix": [
+        {"code": "BR07-ERR-01", "trap": "Computing 15-minute isochrones on speedless OSM lines with silent arbitrary constant speed", "remedy": "Block speedless isochrone unless speed rules are explicit (H-A19)"},
+        {"code": "BR07-ERR-02", "trap": "Citing crowd OpenSky/OurAirports feeds as certified AIRAC aviation limits", "remedy": "Enforce H-A20 separation from official AIRAC"}
+      ],
+      "privacy_and_ethics_guards": ["directed_topology_required", "H-A19:speed_assumptions_declared", "H-A20:no_crowd_aviation_certification"],
+      "report_and_review_templates": ["Network Topology & Speed Attribution Spec", "Temporal Peak/Off-Peak Routing Sensitivity", "Aviation/Transit Regulatory Data Disclaimer"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-08",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-09"],
+      "workflow_refs": ["HG-W11"],
+      "title_ar": "الجغرافيا العمرانية والحضرية",
+      "title_en": "Urban & Settlement Geography",
+      "title_fr": "Géographie urbaine",
+      "title_es": "Geografía urbana",
+      "research_routes": {
+        "literature_and_concepts": "Urban morphology, rank-size Zipf hierarchy, Clark-Evans dispersion, Shannon urban sprawl entropy, SUHI vs CLUHI",
+        "without_gis": "Rank-size regression checks, urban primacy ratio, CLUHI weather-station delta tables, built-up per-capita trends",
+        "with_gis": "GHSL multi-epoch impervious expansion, Local Climate Zones (LCZ) vs Landsat LST, Clark-Evans & street orientation entropy",
+        "review_focus": "Enforce H-A18 strict distinction between satellite surface temperature (SUHI/LST) and ambient air temperature (CLUHI)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R23", "name": "EC JRC GHSL (Global Human Settlement Layer)", "license": "CC-BY-4.0", "scope_note": "Check SMOD DEGURBA vs BUILT-S resolution limits in small oases"},
+        {"r_ref": "R07", "name": "UN-Habitat Global Urban Observatory", "license": "UN-Open-Terms", "scope_note": "Distinguish municipal boundary vs functional metropolitan area"}
+      ],
+      "geolex_concepts": ["surface-urban-heat-island", "canopy-layer-uhi", "clark-evans-index", "urban-sprawl-entropy", "rank-size-rule"],
+      "methods_and_equations": [
+        {"equation_id": "clark-evans-nearest-neighbor", "inputs": "mean_nn_distance_m, point_count, study_area_m2", "units": "ratio R"},
+        {"equation_id": "shannon-landscape-diversity", "inputs": "class_areas", "units": "nats"},
+        {"equation_id": "temperature-range", "inputs": "max_c, min_c", "units": "°C difference"}
+      ],
+      "gis_options": {
+        "with_gis": ["LCZ-stratified LST analysis (day/night)", "Settlement nearest-neighbor R within defined hull", "Directional urban sprawl sector entropy"],
+        "without_gis": ["City primacy (C1/C2) and Zipf rank-size diagnostics", "Urban vs rural station CLUHI temperature pair table", "Land-consumption-to-population-growth ratio (SDG 11.3.1)"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع الخلط بين حرارة السطح المستشعرة بالأقمار الصناعية (SUHI/LST) وحرارة الهواء المحيطة بالمشاة (CLUHI) وفق H-A18."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Clark-Evans R depends strongly on study boundary area A; changing A alters R even with identical settlement points."}
+      },
+      "error_matrix": [
+        {"code": "BR08-ERR-01", "trap": "Equating 48°C satellite LST asphalt pixel with 48°C pedestrian air temperature", "remedy": "Enforce H-A18 SUHI vs CLUHI separation"},
+        {"code": "BR08-ERR-02", "trap": "Computing Clark-Evans R with inflated desert bounding box causing false clustering", "remedy": "Report exact settlement study-extent polygon sensitivity"}
+      ],
+      "privacy_and_ethics_guards": ["suhi_vs_cluhi_separation", "H-A18:lst_air_temp_split", "boundary_area_sensitivity"],
+      "report_and_review_templates": ["Municipal vs Metropolitan Boundary Definition", "Thermal Metric Declaration (LST vs Ta)", "SDG 11.3.1 Land/Population Ratio Verification"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-09",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-04"],
+      "workflow_refs": ["HG-W05", "HG-W16"],
+      "title_ar": "الجغرافيا الريفية",
+      "title_en": "Rural Geography",
+      "title_fr": "Géographie rurale",
+      "title_es": "Geografía rural",
+      "research_routes": {
+        "literature_and_concepts": "Rural-urban continuum (DEGURBA), village hierarchy, rural livelihoods, peri-urban transformation, service desert detection",
+        "without_gis": "Village size-class rank tables, livelihood diversification shares, out-migration & off-farm income dependency ratios",
+        "with_gis": "Rural settlement point-to-paved-road travel distance, clinic/school catchment deficits, peri-urban built-up conversion",
+        "review_focus": "Inspect MAUP when aggregating villages into rural governorates; avoid treating rural areas as homogeneous"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "FAO / IFAD Rural Development Indicators", "license": "CC-BY-4.0", "scope_note": "Country definitions of 'rural' differ sharply across censuses"},
+        {"r_ref": "R23", "name": "GHSL-SMOD Rural/Peri-Urban Classification", "license": "CC-BY-4.0", "scope_note": "Uniform global threshold (300/km²) may misclassify linear riverine villages (Nile/Euphrates)"}
+      ],
+      "geolex_concepts": ["rural-urban-continuum", "settlement-hierarchy", "degurba", "peri-urban-interface", "service-deprivation"],
+      "methods_and_equations": [
+        {"equation_id": "population-density", "inputs": "population, area_km2", "units": "persons/km²"},
+        {"equation_id": "service-per-thousand", "inputs": "services, population", "units": "units/1000 persons"},
+        {"equation_id": "clark-evans-nearest-neighbor", "inputs": "mean_nn_distance_m, point_count, study_area_m2", "units": "ratio R"}
+      ],
+      "gis_options": {
+        "with_gis": ["Village-level service travel impedance", "Sentinel-2 + GHSL encroachment on irrigated village fringes", "Mother-village vs satellite hamlet network"],
+        "without_gis": ["National census 'rural' definition audit", "Village size-distribution Gini & service tier matrix", "Seasonal agricultural labor mobility survey"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "التصنيف العالمي الموحد GHSL-SMOD قد يصنف قرى الدلتا المتلاصقة خطياً كحضرية؛ يجب مقارنته بالتعريف التعدادي الوطني."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Aggregating dispersed hamlets and main villages into a single rural markaz hides bimodal transport deprivation (MAUP)."}
+      },
+      "error_matrix": [
+        {"code": "BR09-ERR-01", "trap": "Unquestioned adoption of global DEGURBA density class as national administrative status", "remedy": "Reconcile national administrative rural criteria vs GHSL density grid"},
+        {"code": "BR09-ERR-02", "trap": "District-level rural averages masking peripheral hamlet deprivation", "remedy": "Report village-level dispersion & MAUP note"}
+      ],
+      "privacy_and_ethics_guards": ["maup_and_settlement_scale", "H-A03:no_ecological_fallacy"],
+      "report_and_review_templates": ["Rural/Urban Threshold Reconciliation", "Village Hierarchy & Service Access Table", "Peri-Urban Encroachment Evidence Ledger"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-10",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-04"],
+      "workflow_refs": ["HG-W05"],
+      "title_ar": "الجغرافيا الزراعية والغذائية",
+      "title_en": "Agricultural & Food Security Geography",
+      "title_fr": "Géographie agricole et de la sécurité alimentaire",
+      "title_es": "Geografía agrícola y seguridad alimentaria",
+      "research_routes": {
+        "literature_and_concepts": "Crop water productivity (WaPOR/ETa vs applied irrigation), phenology, FAO GAEZ suitability vs actual yield, food-shed security",
+        "without_gis": "Food balance & self-sufficiency ratios, cropping intensity, crop water productivity ledger, FAOSTAT yield trend anomalies",
+        "with_gis": "Multi-temporal NDVI/EVI phenology masking fallow/clouds, ETa spatial water productivity, urban encroachment on Class I–II arable land",
+        "review_focus": "Enforce H-A11 explicit ETa vs applied irrigation denominator and separate biophysical suitability from realized market yield"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "FAOSTAT / FAO AQUASTAT / WaPOR", "license": "CC-BY-4.0 / CC-BY-NC-SA-3.0-IGO", "scope_note": "WaPOR uses open remote sensing ETa; verify local crop coefficient calibration"},
+        {"r_ref": "R03", "name": "USDA CropScape / ESA WorldCereal / Copernicus", "license": "Public-Domain / Open", "scope_note": "Seasonal crop masks require regional ground-truth confusion matrices"}
+      ],
+      "geolex_concepts": ["crop-water-productivity", "vegetation-condition-index", "actual-evapotranspiration", "land-suitability-vs-yield", "cropping-intensity"],
+      "methods_and_equations": [
+        {"equation_id": "crop-water-productivity", "inputs": "yield_kg, water_m3, denominator_type", "units": "kg/m³"},
+        {"equation_id": "vegetation-condition-index", "inputs": "ndvi, ndvi_min, ndvi_max", "units": "%"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Sentinel-2 seasonal NDVI/EVI curve matching", "WaPOR biomass water productivity mapping", "Arable-to-urban parcel loss matrix"],
+        "without_gis": ["Cropping calendar & irrigation-efficiency audit", "Yield gap vs suitability comparison", "Import dependency & price shock table"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "إنتاجية المياه المحصولية تشترط التصريح بنوع المقام: تبخر-نتح فعلي ETa أم مياه ري مضافة irrigation_applied وفق H-A11."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "High FAO suitability score is NOT a guaranteed realized yield; inputs, pests, salinity, and water pricing govern output."}
+      },
+      "error_matrix": [
+        {"code": "BR10-ERR-01", "trap": "Conflating consumptive ETa water productivity with diverted gross irrigation water", "remedy": "Enforce H-A11 explicit denominator_type check"},
+        {"code": "BR10-ERR-02", "trap": "Mapping NDVI single-date peak as final crop yield without calibration/confusion matrix", "remedy": "Separate vegetative greenness from harvested biomass"}
+      ],
+      "privacy_and_ethics_guards": ["separate_suitability_vs_yield", "H-A11:eta_vs_irrigation_denominator"],
+      "report_and_review_templates": ["Crop Calendar & Irrigated Area Definitions", "Water Denominator (ETa vs Gross Applied) Spec", "Phenology Ground-Truth Confusion Matrix"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-11",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-02"],
+      "workflow_refs": ["HG-W02"],
+      "title_ar": "الجغرافيا السياسية والانتخابية",
+      "title_en": "Political & Electoral Geography",
+      "title_fr": "Géographie politique et électorale",
+      "title_es": "Geografía política y electoral",
+      "research_routes": {
+        "literature_and_concepts": "Boundary delimitation vs demarcation, electoral compactness, efficiency gap, MAUP zoning bias, UNCLOS 1982 maritime zones",
+        "without_gis": "Gallagher disproportionality, Efficiency Gap, apportionment quotas, UNCLOS legal zone table",
+        "with_gis": "Equal-area Polsby-Popper compactness, redistricting MAUP sensitivity ensembles, maritime equidistant baseline modeling",
+        "review_focus": "Maintain strict disputed-border neutrality (H-A06), block GADM MIT bundling (H-A05), enforce MAUP check (H-A04)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "geoBoundaries (CC-BY-4.0) / Natural Earth (PD)", "license": "CC-BY-4.0 / Public-Domain", "scope_note": "Use instead of non-commercial GADM in redistributable projects"},
+        {"r_ref": "R07", "name": "Marine Regions / UN DOALOS", "license": "CC-BY-4.0 / UN-Open-Terms", "scope_note": "Treat overlapping EEZ claims as disputed/documented, never settled unilaterally"}
+      ],
+      "geolex_concepts": ["modifiable-areal-unit-problem", "polsby-popper-compactness", "efficiency-gap", "unclos-eez-vs-territorial-sea", "gerrymandering"],
+      "methods_and_equations": [
+        {"equation_id": "polsby-popper-compactness", "inputs": "area_m2, perimeter_m", "units": "dimensionless (0,1]"},
+        {"equation_id": "efficiency-gap-electoral", "inputs": "wasted_votes_a, wasted_votes_b, total_votes", "units": "share gap [-1,1]"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Equal-area district compactness audit", "Alternative redistricting plan MAUP simulation", "UNCLOS 12 NM / 24 NM / 200 NM geodesic zones"],
+        "without_gis": ["Seat-share vs vote-share disproportionality table", "Treaty/delimitation legal timeline log", "Disputed toponym neutral dual-naming register"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "فحص MAUP وقانون البحار UNCLOS: لا يجوز خلط البحر الإقليمي (12 ميلاً بحرياً) بالمنطقة الاقتصادية الخالصة (200 ميل بحري) أو ترجيح حد متنازع عليه أحادياً."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Computing Polsby-Popper in geographic WGS84 degrees corrupts perimeter/area; project to equal-area CRS first."}
+      },
+      "error_matrix": [
+        {"code": "BR11-ERR-01", "trap": "Bundling GADM boundary files into an open MIT repository or product", "remedy": "Block GADM (H-A05); substitute geoBoundaries / Natural Earth"},
+        {"code": "BR11-ERR-02", "trap": "Crying gerrymandering from a single jagged river-following boundary without geography/MAUP controls", "remedy": "Require equal-area compactness + natural barrier + MAUP check (H-A04)"}
+      ],
+      "privacy_and_ethics_guards": ["no_individual_voter_targeting", "disputed_boundary_neutrality", "H-A04:maup_scale_check", "H-A05:no_gadm_mit_bundling", "H-A06:disputed_border_neutrality"],
+      "report_and_review_templates": ["Boundary Provenance & License Table (Non-GADM)", "MAUP Zoning & Natural Barrier Sensitivity Note", "Disputed Territory / Coexisting Toponyms Disclaimer"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-12",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-08", "DP-07"],
+      "workflow_refs": ["HG-W09", "HG-W08"],
+      "title_ar": "الجغرافيا التاريخية والتراث",
+      "title_en": "Historical Geography & Heritage",
+      "title_fr": "Géographie historique et patrimoine",
+      "title_es": "Geografía histórica y patrimonio",
+      "research_routes": {
+        "literature_and_concepts": "Historical GIS (HGIS), archival map georeferencing RMSE/Helmert vs spline traps, topoynm evolution, heritage site coordinate obfuscation",
+        "without_gis": "Archival source provenance & period-validity matrix, historical administrative unit concordance tables, heritage integrity rubric",
+        "with_gis": "Historical map sheet rectification with documented GCP RMSE, dasymetric/areal harmonization, buffer/viewshed heritage protection zone",
+        "review_focus": "Enforce coordinate masking on lootable archaeological sites (H-A15/H-A17) and historical datum/calendar reconciliation"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R08", "name": "UNESCO World Heritage Centre / Pleiades Gazetteer", "license": "UNESCO-Open / CC-BY-3.0", "scope_note": "Respect buffer zones and approximate vs exact coordinates of fragile sites"},
+        {"r_ref": "R07", "name": "David Rumsey / Library of Congress Digital Maps", "license": "Public-Domain / Institutional-Terms", "scope_note": "Pre-geodetic sheet projection and local prime meridians require inspection"}
+      ],
+      "geolex_concepts": ["historical-gis", "georeferencing-rmse", "areal-interpolation", "heritage-coordinate-masking", "period-validity"],
+      "methods_and_equations": [
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"},
+        {"equation_id": "population-density", "inputs": "population, area_km2", "units": "persons/km²"},
+        {"equation_id": "population-annual-growth", "inputs": "first_population, last_population, years", "units": "%/year"}
+      ],
+      "gis_options": {
+        "with_gis": ["Affine/polynomial vs TPS spline RMSE comparison", "Multi-epoch land-cover transition matrix", "Masked-grid archaeology risk clustering"],
+        "without_gis": ["Archival edition & prime meridian concordance log", "Toponym temporal gazetteer table", "Calendar/unit harmonization ledger (Hijri/Julian/Gregorian)"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "تمويه الإحداثيات الدقيقة للمواقع الأثرية المعرضة للنهب في التقارير العامة (heritage_coordinate_masking) وتوثيق خطأ الجيوريفيرنس RMSE."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Spline warping zeros GCP residuals locally while silently tearing unanchored interior historical parcels; report independent check-point RMSE."}
+      },
+      "error_matrix": [
+        {"code": "BR12-ERR-01", "trap": "Publishing exact sub-10m coordinates of unguarded tombs/rock-art sites", "remedy": "Obfuscate public coordinates to safe grid (H-A15/H-A17)"},
+        {"code": "BR12-ERR-02", "trap": "Applying historical census maps directly to modern tracts without harmonization", "remedy": "Document areal/dasymetric transfer uncertainty"}
+      ],
+      "privacy_and_ethics_guards": ["heritage_coordinate_masking", "period_validity", "H-A16:historical_boundary_harmonization"],
+      "report_and_review_templates": ["Archival Map GCP & Independent RMSE Report", "Period-Validity & Toponym Concordance Table", "Public Coordinate Masking Compliance Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-13",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-07"],
+      "workflow_refs": ["HG-W08"],
+      "title_ar": "الجغرافيا السياحية والترفيهية",
+      "title_en": "Tourism & Recreation Geography",
+      "title_fr": "Géographie du tourisme et des loisirs",
+      "title_es": "Geografía del turismo y la recreación",
+      "research_routes": {
+        "literature_and_concepts": "Tourism Area Life Cycle (TALC), Physical vs Real vs Effective Carrying Capacity (PCC/RCC/ECC), Defert Tourist Function Index",
+        "without_gis": "Seasonality Gini/coefficient of variation, overnight length-of-stay, PCC/RCC calculation with explicit rotation & limiting factors",
+        "with_gis": "Viewshed sensitivity around heritage cores, trail congestion hotspots, hotel-to-attraction network accessibility",
+        "review_focus": "Disallow claiming raw PCC as ecological/social capacity without limiting ecological & management factors (H-A15)"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "UN Tourism (UNWTO) Statistics", "license": "UNWTO-Terms", "scope_note": "Separate international tourist arrivals from same-day excursionists"},
+        {"r_ref": "R08", "name": "UNESCO World Heritage Visitor Management Guidelines", "license": "CC-BY-SA-3.0-IGO", "scope_note": "Carrying capacity must pair physical space with ecological/heritage thresholds"}
+      ],
+      "geolex_concepts": ["tourism-carrying-capacity", "defert-tourist-function-index", "seasonality-concentration", "overtourism", "recreational-viewshed"],
+      "methods_and_equations": [
+        {"equation_id": "tourism-carrying-capacity", "inputs": "area_m2, area_per_visitor_m2, rotation_factor", "units": "visits/day"},
+        {"equation_id": "herfindahl-hirschman-index", "inputs": "shares, [scale]", "units": "index"},
+        {"equation_id": "huff-retail-probability", "inputs": "attractions, distances, beta, [target_index]", "units": "probability [0,1]"}
+      ],
+      "gis_options": {
+        "with_gis": ["Protected-zone trail buffer & erosion intersection", "Scenic viewshed corridor from heritage sites", "Hospitality bed-capacity cluster overlay"],
+        "without_gis": ["Monthly arrivals Gini seasonality score", "PCC -> RCC -> ECC reduction ledger", "Resident-to-visitor pressure ratio"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "الطاقة الاستيعابية الفيزيائية (PCC) مجرد حد أعلى هندسي لا يساوي الطاقة الفعلية المدارة (ECC) قبل خصم العوامل البيئية والإدارية."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "5,000 m² trail with 10 m²/visitor and Rf=2 gives PCC=1,000 visits/day; ecological/water limits typically cut RCC/ECC lower."}
+      },
+      "error_matrix": [
+        {"code": "BR13-ERR-01", "trap": "Recommending physical PCC as safe daily ticket cap at fragile ecology/monument sites", "remedy": "Apply correction factors (RCC/ECC) and H-A15 limits"},
+        {"code": "BR13-ERR-02", "trap": "Mixing overnight stays, hotel beds, and same-day cruise arrivals in one index", "remedy": "Standardize visitor-day definitions"}
+      ],
+      "privacy_and_ethics_guards": ["carrying_capacity_limits", "H-A15:heritage_and_capacity_limits"],
+      "report_and_review_templates": ["Visitor Typology & Seasonality Matrix", "PCC -> RCC -> ECC Correction Transparency Sheet", "Heritage & Ecological Buffer Checklist"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-14",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "workflow_refs": ["HG-W10"],
+      "title_ar": "جغرافية التعليم",
+      "title_en": "Geography of Education",
+      "title_fr": "Géographie de l'éducation",
+      "title_es": "Geografía de la educación",
+      "research_routes": {
+        "literature_and_concepts": "School catchment equity, Pupil-Teacher Ratio (PTR) & classroom crowding, walking vs bus network access, E2SFCA education access",
+        "without_gis": "Gross vs Net Enrollment Ratio (GER vs NER), PTR, gender parity index, age-cohort school-place shortfall projections",
+        "with_gis": "Pedestrian/bus network catchment coverage (never blind Euclidean circles), E2SFCA classroom-capacity weighting, hazard-exposure intersection of schools",
+        "review_focus": "Verify school capacity (seats/classrooms) alongside travel time and handle border ties transparently"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R08", "name": "UNESCO Institute for Statistics (UIS)", "license": "CC-BY-SA-3.0-IGO", "scope_note": "ISCED level concordance required when comparing primary/secondary spans"},
+        {"r_ref": "R07", "name": "National Ministries of Education School Registries", "license": "Official-Portal-Terms", "scope_note": "Verify double-shift schools vs single-shift capacity"}
+      ],
+      "geolex_concepts": ["school-catchment-area", "pupil-teacher-ratio", "net-vs-gross-enrollment", "e2sfca", "network-catchment-tie-breaking"],
+      "methods_and_equations": [
+        {"equation_id": "enhanced-two-step-floating-catchment", "inputs": "zone_supplies, zone_weighted_demands, zone_weights", "units": "seats/student"},
+        {"equation_id": "service-per-thousand", "inputs": "services, population", "units": "schools per 1000 school-age children"},
+        {"equation_id": "transport-detour-index", "inputs": "network_distance_m, euclidean_distance_m", "units": "ratio"}
+      ],
+      "gis_options": {
+        "with_gis": ["Road/footpath Safe-Routes-to-School catchment", "Double-shift capacity-constrained location-allocation", "Wadi/flood/road-crossing hazard check around schools"],
+        "without_gis": ["ISCED age-cohort seat deficit projection", "GER vs NER and dropout spatial table", "Urban vs rural teacher qualification parity"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "نطاق خدمة المدرسة يجب أن يجمع بين زمن المشي/الحافلة على الشبكة الفعلية وسعة الفصول (المقاعد المتاحة)، وليس مجرد دوائر خط مستقيم."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Equal-distance Voronoi borders ignore rail/wadi barriers and school classroom capacity caps; use capacitated network catchment."}
+      },
+      "error_matrix": [
+        {"code": "BR14-ERR-01", "trap": "Assuming any child inside a 1 km circle can cross highways/rivers or fit in full classrooms", "remedy": "Require road/footpath impedance + classroom capacity"},
+        {"code": "BR14-ERR-02", "trap": "Conflating Gross Enrollment > 100% with universal coverage without Net Enrollment Rate", "remedy": "Separate NER, GER, and over-age repetition"}
+      ],
+      "privacy_and_ethics_guards": ["catchment_capacity_and_ties", "network_distance_vs_euclidean", "no_student_residential_coordinates"],
+      "report_and_review_templates": ["ISCED Level & Shift Capacity Inventory", "Pedestrian vs Motorized Catchment Comparison", "Educational Equity & Safe Access Audit"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-15",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-03"],
+      "workflow_refs": ["HG-W04"],
+      "title_ar": "جغرافية الطاقة",
+      "title_en": "Energy Geography",
+      "title_fr": "Géographie de l'énergie",
+      "title_es": "Geografía de la energía",
+      "research_routes": {
+        "literature_and_concepts": "Renewable resource geography (GHI/DNI, wind hub-height), grid curtailment & substation distance, energy poverty, Just Transition MCDA",
+        "without_gis": "Capacity factor vs nameplate capacity (MW vs MWh), energy mix HHI, LCOE sensitivity tables",
+        "with_gis": "Multi-criteria solar/wind siting respecting protected areas, slope, dust/temperature derating, and actual substation/transmission corridor constraints",
+        "review_focus": "Enforce H-A09: theoretical Global Solar/Wind Atlas resource ≠ grid-deliverable feasibility without substation & curtailment review"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R15", "name": "Global Solar Atlas & Global Wind Atlas", "license": "CC-BY-4.0", "scope_note": "Site bankability still requires on-site pyranometer/LiDAR measurement and dust calibration"},
+        {"r_ref": "R07", "name": "IRENA / IEA Open Energy Statistics", "license": "CC-BY-4.0 / IEA-Terms", "scope_note": "Separate installed MW capacity from generated GWh"}
+      ],
+      "geolex_concepts": ["global-horizontal-irradiance", "capacity-factor", "grid-curtailment", "lcoe", "renewable-mcda-setbacks"],
+      "methods_and_equations": [
+        {"equation_id": "herfindahl-hirschman-index", "inputs": "shares, [scale]", "units": "energy mix concentration"},
+        {"equation_id": "slope-percent", "inputs": "rise_m, run_m", "units": "%"},
+        {"equation_id": "area-percent", "inputs": "part_km2, total_km2", "units": "%"}
+      ],
+      "gis_options": {
+        "with_gis": ["Boolean hard-exclusion masks (wadis, heritage, protected, steep slopes)", "Cost-distance to HV substations", "AHP/OAT weight sensitivity map"],
+        "without_gis": ["Nameplate MW vs capacity factor MWh reconciliation", "Fuel-mix HHI security index", "Environmental setback regulation checklist"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "ارتفاع الإشعاع الشمسي النظري GHI في أطلس الشمس لا يكفي لإقرار صلاحية الموقع دون قيود الشبكة الكهربائية والمحولات والسيول (H-A09)."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Report both theoretical resource potential (kWh/m²) and grid-constrained technical potential after exclusion buffers and HV connection."}
+      },
+      "error_matrix": [
+        {"code": "BR15-ERR-01", "trap": "Siting utility PV across active desert wadis or urban buffers solely from high GHI pixels", "remedy": "Apply hydrological/environmental exclusion masks + H-A09 grid check"},
+        {"code": "BR15-ERR-02", "trap": "Conflating peak nameplate MW capacity with annual delivered GWh", "remedy": "Apply explicit technology capacity factors"}
+      ],
+      "privacy_and_ethics_guards": ["grid_constraint_disclosure", "H-A09:grid_and_exclusion_limits"],
+      "report_and_review_templates": ["Exclusion Mask & Regulatory Setback Ledger", "Resource Potential vs Grid Connection Matrix", "AHP Weight Sensitivity & OAT Report"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-16",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["STANDALONE_V2"],
+      "workflow_refs": ["HG-W12"],
+      "title_ar": "جغرافية الاتصالات والجغرافيا الرقمية",
+      "title_en": "Telecommunications & Digital Geography",
+      "title_fr": "Géographie des télécommunications et du numérique",
+      "title_es": "Geografía de las telecomunicaciones y digital",
+      "research_routes": {
+        "literature_and_concepts": "Digital divide (access vs affordability vs skill), RF coverage viewshed vs clutter attenuation, fiber backbone redundancy",
+        "without_gis": "Broadband subscription per 100 inhabitants, urban-rural digital gap ratio, submarine/terrestrial node HHI concentration",
+        "with_gis": "DSM/DTM Fresnel-zone RF line-of-sight with Earth curvature (k=4/3), population-covered fiber-node proximity",
+        "review_focus": "Reject naked geometric Voronoi polygons or raw DEM LOS without Fresnel clearance, antenna height, Earth curvature, and building/tree clutter"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "ITU DataHub / ICT Indicators", "license": "ITU-Open-Terms", "scope_note": "Distinguish active mobile broadband SIMs from unique covered individuals"},
+        {"r_ref": "R12", "name": "OpenStreetMap / National Telecom Regulators", "license": "ODbL-1.0 / Regulator-Terms", "scope_note": "Crowd tower databases are non-exhaustive; verify frequency/azimuth missingness"}
+      ],
+      "geolex_concepts": ["digital-divide", "fresnel-zone-clearance", "earth-curvature-k-factor", "clutter-attenuation", "telecom-network-redundancy"],
+      "methods_and_equations": [
+        {"equation_id": "population-density", "inputs": "population, area_km2", "units": "persons/km²"},
+        {"equation_id": "network-gamma-connectivity", "inputs": "vertices, edges", "units": "ratio [0,1]"},
+        {"equation_id": "herfindahl-hirschman-index", "inputs": "shares, [scale]", "units": "concentration"}
+      ],
+      "gis_options": {
+        "with_gis": ["k=4/3 refractivity + Fresnel clearance LOS check", "Population weighted 4G/5G coverage gap overlay", "Backbone fiber single-point-of-failure bridge check"],
+        "without_gis": ["Urban-rural subscription parity table", "Multi-SIM inflation adjustment note", "Digital literacy & income affordability stratification"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "منع ادعاء التغطية اللاسلكية بالمسافة الهندسية المجردة أو DEM عارٍ دون تصحيح انحناء الأرض وخلوص فرينل وعوائق المباني/الأشجار."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "Raw 5 km circle around a mast overestimates indoor/valley 5G coverage where terrain clutter blocks Fresnel first-zone clearance."}
+      },
+      "error_matrix": [
+        {"code": "BR16-ERR-01", "trap": "Equating raw Voronoi or 3 km circle to verified RF signal reception", "remedy": "Enforce Earth curvature, Fresnel clearance & clutter disclosure"},
+        {"code": "BR16-ERR-02", "trap": "Treating active SIM count > 100% as 100% digital inclusion", "remedy": "Separate SIM penetration from unique user & household access"}
+      ],
+      "privacy_and_ethics_guards": ["viewshed_curvature_limits", "no_subscriber_location_tracking"],
+      "report_and_review_templates": ["Tower/Backbone Completeness & Clutter Spec", "Terrain LOS vs RF Propagation Limitations", "Digital Equity Multi-Dimensional Audit"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    },
+    {
+      "branch_id": "BR-29",
+      "axis_id": "Q16",
+      "domain_pack_refs": ["DP-09"],
+      "workflow_refs": ["HG-W10", "HG-W12"],
+      "title_ar": "الجغرافيا الزمنية والسلوكية",
+      "title_en": "Time & Behavioral Geography",
+      "title_fr": "Géographie temporelle et comportementale",
+      "title_es": "Geografía del tiempo y del comportamiento",
+      "research_routes": {
+        "literature_and_concepts": "Hägerstrand time-geography, Space-Time Prism & Potential Path Area (PPA), capability/coupling/authority constraints, cognitive mental maps",
+        "without_gis": "Time-use budget diaries, daily constraint synchronization matrices, psychometric Likert mental-map analysis",
+        "with_gis": "Aggregate Potential Path Area ellipses under speed/schedule caps, k-anonymous origin-destination flow aggregation",
+        "review_focus": "STRICT PRIVACY LOCK: only aggregate/k-anonymous mobility flows permitted; block individual GPS home/work inference or tracking"
+      },
+      "open_primary_sources": [
+        {"r_ref": "R07", "name": "National Time-Use Surveys / Licensed Aggregate Mobility", "license": "Research-Restricted-Aggregate", "scope_note": "Never publish raw de-anonymizable individual GPS pings"}
+      ],
+      "geolex_concepts": ["space-time-prism", "potential-path-area", "time-geography-constraints", "activity-space", "k-anonymity-mobility"],
+      "methods_and_equations": [
+        {"equation_id": "space-time-prism-ppa", "inputs": "max_speed_kmh, time_budget_hr, anchor_distance_km", "units": "km²"},
+        {"equation_id": "transport-detour-index", "inputs": "network_distance_m, euclidean_distance_m", "units": "ratio"}
+      ],
+      "gis_options": {
+        "with_gis": ["Network-constrained Potential Path Area (not pure Euclidean ellipse only)", "H3/grid k-anonymized hourly flow heatmaps", "Cognitive distortion bidimensional regression"],
+        "without_gis": ["Capability/coupling/authority constraint classification", "Diurnal time-budget table by gender/income", "Minimum k-anonymity cell suppression audit"]
+      },
+      "worked_examples": {
+        "ar": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "حساب منطقة المسار المحتمل PPA في جغرافية الوقت مع قفل خصوصية صارم: تحليل تجمعي k-anonymous فقط ومنع تتبع مسارات الأفراد."},
+        "en": {"status": "ILLUSTRATIVE_SYNTHETIC", "note": "With v_max=40 km/h, time_budget=1.5 h (reach=60 km), anchor_distance=24 km -> elliptical PPA upper bound = 2594.92 km²; actual road network shrinks reachable area."}
+      },
+      "error_matrix": [
+        {"code": "BR29-ERR-01", "trap": "Publishing home-work origin-destination points with unique timestamps enabling re-identification", "remedy": "Block individual trajectories; enforce aggregate k-anonymity"},
+        {"code": "BR29-ERR-02", "trap": "Claiming Euclidean PPA ellipse represents real road travel reach without speed/network adjustment", "remedy": "Label Euclidean PPA as upper theoretical bound only"}
+      ],
+      "privacy_and_ethics_guards": ["aggregate_only_no_individual_tracking", "no_individual_trajectory_release", "H-A03:no_ecological_fallacy"],
+      "report_and_review_templates": ["k-Anonymity & Trajectory Re-Identification Guard", "Space-Time Constraints (Capability/Coupling/Authority) Matrix", "Survey & Mobility Sample Bias Note"],
+      "diagnostic_batch_plan": {"batch_size": 200, "status_label": "DIAGNOSTIC_BATCH_ONLY", "max_target": 2000}
+    }
+  ]
+}

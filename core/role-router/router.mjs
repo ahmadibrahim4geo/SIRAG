@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluateComputeTier, selectModulesForIntent } from "../capability-discovery/select.mjs";
 
 const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 let cachedDomainReg = null;
@@ -329,7 +330,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=has(/اعلان|تأكد من ان اعلان/iu)?["R"]:["P","R"];mode="publication-preparation";
  } else if(has(/(?:مراجع|citations|dois|crossref|openalex|حقيقية ولا فيها حاجة غلط)/iu)){
   roles=["R"];mode="reference-verification";
- } else if(has(/(?:همزات|املاء|املائية|proofread|track changes|التاء المربوطة)/iu)){
+ } else if(has(/(?:همزات|املاء|املائي\w*|لغوي\w*|نحوي\w*|تدقيق\s+(?:لغو|املا|نحو)\w*|proofread|track changes|التاء المربوطة)/iu) && !has(/(?:راجع|فحص|نقد).*(?:علمي|منهج|بحث|ورقة|دراسة|رسالة|فصل)|peer/iu)){
   roles=["R"];mode="proofreading";
  } else if(has(/(?:توافقها مع قيمة p|p-values.*grim|الاختبار الاحصائي|(?:check|verify)\s+statistical consistency|check p-values)/iu)){
   roles=["R","D"];mode="statistical-review";
@@ -363,7 +364,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["P"];mode="academic-writing";
  } else if(has(/(?:analysis-claim-gate)/iu)){
   roles=["P","R"];mode="scientific-review";
- } else if(has(/(?:فقرات ضعيفة|الفقرات الضعيفة|weak paragraphs|prisma أو strobe|review this manuscript|راجع\s+(?:هذا\s+)?الفصل)/iu)){
+ } else if(has(/(?:فقرات ضعيفة|الفقرات الضعيفة|weak paragraphs|prisma أو strobe|review this manuscript|راجع\s+(?:هذا\s+)?(?:الفصل|البحث|المقال|الورقة)|تدقيق\s+(?:بحث|مقال|ورقة))/iu)){
   roles=["R"];mode="scientific-review";
  } else if(hasAttachment){
   roles=["R"];mode="scientific-review";
@@ -394,6 +395,163 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   max_clarifying_questions:2,
   confidence:"rule_based_nl"
  };
+}
+
+function detectLanguageCode(text, explicitLocale) {
+  if (explicitLocale && explicitLocale !== "auto") {
+    try { return Intl.getCanonicalLocales(explicitLocale)[0]; } catch { /* fallback below */ }
+  }
+  const s = String(text || "");
+  if (/\b(?:french|français|francais|بالفرنسية|بحث فرنسي|نص فرنسي)\b/iu.test(s) || /[éèêàçùœ]/u.test(s)) return "fr";
+  if (/\b(?:spanish|español|بالإسبانية|بحث إسباني)\b/iu.test(s) || /[ñ¿¡]/u.test(s)) return "es";
+  if (/\b(?:german|deutsch|بالألمانية|بحث ألماني)\b/iu.test(s) || /[äöüß]/u.test(s)) return "de";
+  if (/\b(?:russian|русский|بالروسية)\b/iu.test(s) || /[\u0400-\u04FF]/u.test(s)) return "ru";
+  if (/\b(?:chinese|中文|بالصينية)\b/iu.test(s) || /[\u4E00-\u9FFF]/u.test(s)) return "zh";
+  if (/[\u0600-\u06FF]/u.test(s)) return "ar";
+  return "en";
+}
+
+function detectCountryAndCode(text) {
+  const s = normPrompt(text);
+  if (/ابوظبي|أبوظبي|abu\s*dhabi|qcc|dmt/iu.test(s)) return { country_code: "AE-AbuDhabi", code_standard: "Abu Dhabi QCC/DMT Stormwater Manual" };
+  if (/دبي|dubai|\bdm\.gov\.ae\b/iu.test(s)) return { country_code: "AE-Dubai", code_standard: "Dubai Municipality Drainage Guidelines" };
+  if (/الامارات|الإمارات|\buae\b/iu.test(s)) return { country_code: "AE-other", code_standard: "UAE Local Emirate Authority Code" };
+  if (/السعودية|الرياض|جدة|امانة|أمانة|كود الطرق السعودي|momah|\bksa\b|saudi/iu.test(s)) return { country_code: "SA", code_standard: "Saudi Highway Code 302 / MOMAH Guidelines" };
+  if (/مصر|القاهرة|الدلتا|الوادي|\bhbrc\b|\bnwrc\b|egypt/iu.test(s)) return { country_code: "EG", code_standard: "HBRC / MWRI Egyptian Codes" };
+  if (/قطر|أشغال|ashghal|\bqcs\b|qatar/iu.test(s)) return { country_code: "QA", code_standard: "Qatar Ashghal / QCS" };
+  if (/عمان|مسقط|oman/iu.test(s)) return { country_code: "OM", code_standard: "Oman Surface Water Drainage & Flood Approval" };
+  if (/الكويت|\bmpw\b|kuwait/iu.test(s)) return { country_code: "KW", code_standard: "Kuwait MPW Specifications" };
+  if (/البحرين|bahrain/iu.test(s)) return { country_code: "BH", code_standard: "Bahrain Works Specifications" };
+  return { country_code: null, code_standard: null };
+}
+
+/**
+ * Extract a structured TaskContract with selective module loading and T0/T1/T2 compute policy (§3.1-3.2).
+ */
+export function extractTaskContract(prompt, options = {}) {
+  const cls = classifyNaturalIntent(prompt, options);
+  const raw = String(prompt || "").trim();
+  const p = normPrompt(raw);
+  const inputLang = options.input_language || detectLanguageCode(raw, options.locale);
+  const outputLang = options.output_language || (cls.mode === "academic-translation" && /عربي|arabic|العربية/iu.test(p) ? "ar" : inputLang);
+  const { country_code, code_standard } = detectCountryAndCode(raw);
+
+  const executionRequested = Boolean(
+    options.execution_requested ||
+    options.desktopBackend ||
+    /(?:نفذ|شغل|تشغيل|محاكاة|\brun\b|\bexecute\b|\bsimulate\b|modflow|hec-ras|hec-hms|swmm)/iu.test(p)
+  ) && !/(?:تقرير|مراجعة|ترجم|ترجمة|بحث في|دون تشغيل|without executing|review|audit|translate)/iu.test(p);
+
+  const groundwaterWords = /(?:ال)?مياه\s+(?:ال)?جوفية|هيدروجيولوجيا|خزان(?:ات)?\s+جوفي(?:ة)?|بئر|ابار|آبار|groundwater|hydrogeolog|aquifer|well|modflow|drawdown|pumping test/iu.test(p);
+  const floodHydroWords = /سيول|فيضان|هيدرولوج|هيدروليك|تصريف امطار|امطار|حوض|عبّار|عبار|flood|hydrolog|hydraulic|stormwater|drainage|culvert|runoff|idf|hec-ras|swmm/iu.test(p);
+  const medicalWords = /طبية|وبائيات|امراض|أمراض|مرضى|مستشفيات|صحة|medical|epidemiolog|disease|patient|smr|2sfca/iu.test(p);
+  const imageryWords = /مرئية|مرئيات|تصنيف|فضائ|استشعار|ندفي|ndvi|sentinel|landsat|imagery|classification|earth observation/iu.test(p);
+  const spatialWords = /تحليل مكاني|نظم معلومات جغرافية|gis|shapefile|geopackage|buffer|clip|خريطة/iu.test(p);
+  const iotWords = /مستشعر|مستشعرات|حساس|انترنت الاشياء|mqtt|sensorthings|iot|aiot|telemetry/iu.test(p);
+
+  let taskProfile = "general_academic";
+  let domain = "geography";
+  let specialization = cls.mode;
+  const negatedModeling = /(?:بدون|دون|بلا|من غير|without|no)\s+(?:ال)?(?:gis|modflow|نموذج رقمي|نمذجة رقمية)/iu.test(p);
+  if ((cls.mode === "proofreading" || cls.mode === "arabic-diacritization" || cls.mode === "academic-editing") && inputLang.startsWith("ar") && !groundwaterWords && !floodHydroWords && !spatialWords && !imageryWords) {
+    taskProfile = "arabic_text_proofreading";
+    domain = "arabic_language";
+  } else if (/^(?:fr|es|de|ru|zh|fa|ur|he|ja|ko)/u.test(inputLang) && (["scientific-review", "proofreading", "academic-editing"].includes(cls.mode) || /راجع|دقق|تحرير|review|audit/iu.test(p))) {
+    taskProfile = "foreign_paper_review";
+    domain = "multilingual_research";
+  } else if (floodHydroWords && cls.mode === "academic-translation") {
+    taskProfile = "flood_report_translation";
+    domain = "hydrology_hydraulics";
+  } else if (/آبار|ابار|well report|تقرير.*بئر/iu.test(p) && /مراجعة|تدقيق|review|audit/iu.test(p) && !/شغل|نفذ|run\s+modflow/iu.test(p)) {
+    taskProfile = "well_report_review";
+    domain = "groundwater_hydrogeology";
+    specialization = "well_report_review";
+  } else if (groundwaterWords && !negatedModeling && (/modflow|flopy|محاكاة|تشغيل|run\s+modflow|simulate/iu.test(p) || (/نمذج|نموذج/iu.test(p) && !/مقترح|literature|مراجعة|أطروحة|رسالة|دكتوراه|ماجستير|thesis|conceptual/iu.test(p))) && !/مراجعة تقرير|دون تشغيل|بحث نظري/iu.test(p)) {
+    taskProfile = "groundwater_modeling";
+    domain = "groundwater_hydrogeology";
+    specialization = "groundwater_modeling";
+  } else if (groundwaterWords) {
+    taskProfile = "groundwater_research";
+    domain = "groundwater_hydrogeology";
+    specialization = "groundwater_research";
+  } else if (medicalWords && /منهج|مراجعة|مقال|دراسة|review|method/iu.test(p)) {
+    taskProfile = "medical_study_review";
+    domain = "medical_health_geography";
+    specialization = "medical_geography";
+  } else if (imageryWords) {
+    taskProfile = "imagery_classification";
+    domain = "remote_sensing_geoai";
+    specialization = "imagery_classification";
+  } else if (spatialWords || cls.gri_intent) {
+    taskProfile = "spatial_analysis";
+    domain = "gis_spatial_analysis";
+  } else if (iotWords) {
+    taskProfile = "iot_telemetry";
+    domain = "iot_aiot";
+  }
+
+  const modPlan = selectModulesForIntent({
+    task_profile: taskProfile,
+    input_language: inputLang,
+    output_language: outputLang,
+    execution_requested: executionRequested
+  });
+
+  const networkAllow = options.network_policy === "ALLOW" && Array.isArray(options.action_approvals) && options.action_approvals.includes("network");
+  const computeTier = options.compute_tier || (networkAllow && options.allow_cloud ? "T2" : (executionRequested || ["spatial_analysis", "imagery_classification", "groundwater_modeling"].includes(taskProfile)) ? "T1" : "T0");
+  const tierInfo = evaluateComputeTier({
+    compute_tier: computeTier,
+    network_policy: networkAllow ? "ALLOW" : "DENY",
+    action_approvals: options.action_approvals || [],
+    extras_required: modPlan.extras_required
+  }, options.available_extras || ["core", "language-ar", "language-en", "geolex"]);
+
+  const riskLevel = (medicalWords || /كود|تصميم|سد|تصريف|نزح|dewatering|flood|bridge|culvert|drinking/iu.test(p))
+    ? "HIGH"
+    : (executionRequested ? "MEDIUM" : "LOW");
+
+  const dialogueDepth = options.dialogue_depth || (cls.autonomy === "Quick" || taskProfile === "arabic_text_proofreading" || taskProfile === "foreign_paper_review" || taskProfile === "flood_report_translation" ? "Quick" : cls.autonomy);
+  const needsDialogue = dialogueDepth !== "Quick" && !options.input_paths?.length && !raw.includes("تقرير") && cls.mode === "research-planning";
+
+  return {
+    task_id: options.task_id || `TASK-${Date.now()}`,
+    intent: raw,
+    mode: cls.mode,
+    review_type: cls.subroute?.intent || cls.mode,
+    domain,
+    specialization,
+    task_profile: taskProfile,
+    country_code,
+    code_standard,
+    input_language: inputLang,
+    output_language: outputLang,
+    locale: options.locale && options.locale !== "auto" ? options.locale : inputLang,
+    source_languages: [inputLang],
+    search_languages: [inputLang],
+    review_languages: [inputLang],
+    allowed_actions: options.allowed_actions || (networkAllow ? ["read", "network"] : ["read"]),
+    forbidden_actions: options.forbidden_actions || ["auto_install", "overwrite_source", "field_control_write"],
+    action_approvals: options.action_approvals || [],
+    input_paths: options.input_paths || [],
+    data_sources: options.data_sources || [],
+    output_formats: options.output_formats || ["markdown"],
+    network_policy: networkAllow ? "ALLOW" : "DENY",
+    data_policy: options.data_policy || "LOCAL_ONLY",
+    compute_tier: tierInfo.effective_tier,
+    compute_budget: tierInfo.compute_budget,
+    dialogue_depth: dialogueDepth,
+    force_long_dialogue: false,
+    missing_high_impact_decisions: needsDialogue ? ["scope_and_data_confirmation"] : [],
+    available_engines: options.available_engines || [],
+    loaded_modules: modPlan.loaded_modules,
+    excluded_modules: modPlan.excluded_modules,
+    extras_required: modPlan.extras_required,
+    risk_level: riskLevel,
+    review_steps: ["scope_lock", "capability_probe", ...(riskLevel === "HIGH" ? ["domain_safety_disclaimer"] : []), "evidence_check"],
+    roles: cls.roles,
+    skills: cls.skills,
+    auto_install: false
+  };
 }
 
 export {routing};

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "2.0",
+  "total_minimum_cases": 42000,
+  "historical_b0_b1_runs_separate": 218079,
+  "independent_gold_target": 20000,
+  "independent_gold_status": "BLOCKED_HUMAN",
+  "bucket_distribution_min": {
+    "typical_valid": 0.35,
+    "boundary_missing": 0.20,
+    "intentional_failure": 0.20,
+    "realistic_synthetic": 0.15,
+    "adversarial_regression": 0.10
+  },
+  "axes": [
+    {"axis_id": "Q01", "title_ar": "المصطلحات والترجمة الاصطلاحية", "title_en": "Terminology & GeoLex Translation", "min_cases": 2000, "target_level": "MAX", "primary_domain": "geolex_terminology"},
+    {"axis_id": "Q02", "title_ar": "الكتابة العلمية العربية والتدقيق والتشكيل", "title_en": "Arabic Scientific Writing, Proofreading & Diacritization", "min_cases": 2000, "target_level": "MAX", "primary_domain": "arabic_academic_language"},
+    {"axis_id": "Q03", "title_ar": "الترجمة متعددة اللغات من وإلى", "title_en": "Multilingual Bidirectional Translation", "min_cases": 2000, "target_level": "MAX", "primary_domain": "multilingual_translation"},
+    {"axis_id": "Q04", "title_ar": "التدقيق والتحرير العلمي متعدد اللغات", "title_en": "Multilingual Scientific Editing & Proofreading", "min_cases": 2000, "target_level": "MAX", "primary_domain": "multilingual_editing"},
+    {"axis_id": "Q05", "title_ar": "GeoAI والنمذجة والتعلم الآلي والعميق", "title_en": "GeoAI, Spatial ML, DL, GFM & Embeddings", "min_cases": 2000, "target_level": "MAX", "primary_domain": "geocomputing_geoai"},
+    {"axis_id": "Q06", "title_ar": "التحقق العلمي والمكاني والإحصائي وعدم اليقين", "title_en": "Scientific, Spatial & Statistical Validation and Uncertainty", "min_cases": 2000, "target_level": "MAX", "primary_domain": "spatial_statistics_validation"},
+    {"axis_id": "Q07", "title_ar": "إنترنت الأشياء وAIoT والقياسات الميدانية", "title_en": "IoT, AIoT & Field Telemetry", "min_cases": 2000, "target_level": "MAX", "primary_domain": "iot_aiot_sensors"},
+    {"axis_id": "Q08", "title_ar": "سلوك الوكلاء والموجّهات ومسارات التوجيه (SIRAG-Bench)", "title_en": "Agent Behavior, Routing & Refusal (SIRAG-Bench)", "min_cases": 2000, "target_level": "MAX", "primary_domain": "agent_routing_bench"},
+    {"axis_id": "Q09", "title_ar": "الأمن والخصوصية والحوكمة والتراخيص", "title_en": "Security, Privacy, Governance & Licensing", "min_cases": 2000, "target_level": "MAX", "primary_domain": "security_governance_licensing"},
+    {"axis_id": "Q10", "title_ar": "الجيولوجيا وعلوم الأرض المتداخلة", "title_en": "Geology & Intersecting Earth Sciences", "min_cases": 2000, "target_level": "MAX", "primary_domain": "geology_earth_sciences"},
+    {"axis_id": "Q11", "title_ar": "التكامل والتوافق وتوزيع الإضافات", "title_en": "Integration, Compatibility & Plugin Packaging", "min_cases": 2000, "target_level": "MAX", "primary_domain": "integration_packaging"},
+    {"axis_id": "Q12", "title_ar": "GIS والتنفيذ الأصلي والكارتوجرافيا", "title_en": "GIS, Native Execution & Cartography", "min_cases": 2000, "target_level": "MAX", "primary_domain": "gis_native_cartography"},
+    {"axis_id": "Q13", "title_ar": "الهيدرولوجيا السطحية والأحواض والسيول", "title_en": "Surface Hydrology, Watersheds & Flash Floods", "min_cases": 2000, "target_level": "MAX", "primary_domain": "surface_hydrology"},
+    {"axis_id": "Q14", "title_ar": "الهيدروليكا وشبكات التصريف ودرء الأخطار والتقارير الهندسية", "title_en": "Hydraulics, Stormwater Drainage, Flood Protection & Engineering Reports", "min_cases": 2000, "target_level": "MAX", "primary_domain": "hydraulics_drainage_reports"},
+    {"axis_id": "Q15", "title_ar": "المياه الجوفية والهيدروجيولوجيا (بحث وتحليل)", "title_en": "Groundwater & Hydrogeology (Analytical + Research)", "min_cases": 4000, "target_level": "MAX", "primary_domain": "groundwater_hydrogeology", "sub_targets": {"analytical_technical": 2000, "independent_research": 2000}},
+    {"axis_id": "Q16", "title_ar": "الجغرافيا البشرية الحديثة والطبية والجريمة وغيرها", "title_en": "Modern Human Geography (Medical, Crime, Population, Economic, Transport, Urban, etc.)", "min_cases": 2000, "target_level": "MAX", "primary_domain": "human_geography"},
+    {"axis_id": "Q17", "title_ar": "الجغرافيا الطبيعية والبيئية والمناخية والتطبيقية", "title_en": "Physical, Environmental, Climate & Applied Geography", "min_cases": 2000, "target_level": "MAX", "primary_domain": "physical_applied_geography"},
+    {"axis_id": "Q18", "title_ar": "المستندات والخرائط والتقارير والمراجعة الأكاديمية", "title_en": "Documents, Maps, Reports & Academic Review", "min_cases": 2000, "target_level": "MAX", "primary_domain": "documents_maps_review"},
+    {"axis_id": "Q19", "title_ar": "اكتشاف المصادر والمنهجيات والنزاهة العلمية", "title_en": "Source Discovery, Methodology & Scientific Integrity", "min_cases": 2000, "target_level": "MAX", "primary_domain": "source_discovery_integrity"},
+    {"axis_id": "Q20", "title_ar": "الأداء والموارد وإعادة الإنتاج والإتاحة", "title_en": "Performance, Compute Tiers, Reproducibility & Accessibility", "min_cases": 2000, "target_level": "MAX", "primary_domain": "performance_reproducibility_a11y"}
+  ]
+}

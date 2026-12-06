@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0.0",
+  "field_id": "surface_hydrology_watersheds_flash_floods",
+  "branch_ref": "BR-24",
+  "axis_id": "Q13",
+  "target_cases": 2000,
+  "strict_routes_A_to_G": {
+    "Route_A": {"name": "Basin Delineation & Morphometry", "outputs": ["watershed polygons", "Strahler stream network", "dimensionless morphometrics"], "forbidden_claims": ["discharge m3/s", "flood depth m"]},
+    "Route_B": {"name": "Precipitation & IDF Frequency", "outputs": ["IDF curves", "Gumbel/GEV/LP3 quantiles", "areal reduction factor"], "forbidden_claims": ["uncalibrated GPM/ERA5 as local sub-hourly gauge IDF"]},
+    "Route_C": {"name": "Rainfall-Runoff Hydrologic Transform", "outputs": ["runoff depth mm", "unit hydrograph", "peak discharge Qp m3/s"], "forbidden_claims": ["water surface elevation", "conflating Rational C with SCS CN"]},
+    "Route_D": {"name": "Channel & Detention Routing", "outputs": ["routed outflow hydrograph", "attenuation", "detention storage"], "forbidden_claims": ["street-level 2D inundation depth without hydraulic solver"]},
+    "Route_E": {"name": "Hydraulic 1D/2D Modeling Bridge", "outputs": ["cross-section HGL/WSE", "velocity", "shear stress"], "notes": "Executed in Hydraulics pipeline (Phase 11)."},
+    "Route_F": {"name": "Calibration, Validation & Uncertainty", "outputs": ["NSE", "KGE", "RMSE", "PBIAS"], "forbidden_claims": ["R2-only model acceptance when bias/NSE fail"]},
+    "Route_G": {"name": "Hydrology & Flood Report Review", "outputs": ["defect ledger", "assumption audit", "safety disclaimers"]}
+  },
+  "core_equations": {
+    "rational_method_si": "Q (m^3/s) = (C * i(mm/hr) * A(km^2)) / 3.6  [~0.2778 * C * i * A]",
+    "nrcs_curve_number_si": "S (mm) = (25400 / CN) - 254; Ia = lambda * S; Q = ((P - Ia)^2) / (P - Ia + S) for P > Ia",
+    "muskingum_routing": "O_2 = C0*I_2 + C1*I_1 + C2*O_1; D = K*(1 - X) + 0.5*dt",
+    "nash_sutcliffe_nse": "NSE = 1 - sum((O - S)^2) / sum((O - mean(O))^2)",
+    "kling_gupta_kge": "KGE = 1 - sqrt((r - 1)^2 + (alpha - 1)^2 + (beta - 1)^2)"
+  },
+  "dem_conditioning_rules": [
+    "Explicit vertical datum & projected metric/equal-area CRS required.",
+    "Distinguish true endorheic sinks (sabkhas, playas, karst dolines) from artifact pits before fill.",
+    "Report stream initiation threshold in km^2 (drainage area), never raw cell count alone.",
+    "Snap pour point ONLY along verified stream axis within declared max snap tolerance."
+  ],
+  "mandatory_separation_gates": [
+    "HYD-01: Flow accumulation count != volumetric discharge (m^3/s) != flood water depth (m).",
+    "HYD-02: SCS Curve Number (CN in [0,100]) != Rational runoff coefficient (C in (0,1]).",
+    "HYD-03: R^2 alone NEVER proves hydrologic model calibration without NSE/KGE and PBIAS.",
+    "HYD-04: Satellite rainfall (GPM/IMERG/CHIRPS) requires bias check against sub-daily gauges before design IDF.",
+    "HYD-05: Flash flood geomorphic susceptibility index != 2D hydrodynamic flood hazard map."
+  ],
+  "optional_engine_probe": {
+    "hec_hms_default_windows_dir": "C:\\Program Files\\HEC\\HEC-HMS\\4.12",
+    "auto_install": false
+  }
+}

@@ -10,7 +10,7 @@
 
 *إنارة المعرفة الجغرافية — Illuminating Geographic Knowledge.*
 
-سِراج مهارة بحثية وأدوات محلية بالعربية والإنجليزية لاكتشاف المصادر، ومراجعة الأبحاث، وتشكيل العربية، وتدقيق الترجمة، والتحليل المكاني. يضم **إصدار التطوير 4.0.1** ‏61 مهارة متخصصة و101 بطاقة منهجية و37 أداة MCP محلية.
+سِراج مهارة بحثية وأدوات محلية بالعربية والإنجليزية لاكتشاف المصادر، ومراجعة الأبحاث، وتشكيل العربية، وتدقيق الترجمة، وهيدرولوجيا الأسطح والسيول والمياه الجوفية والهيدروليكا، والذكاء المكاني والاستشعار السحابي وإنترنت الأشياء للقراءة فقط. يضم **الإصدار 4.1.0** ‏**61 مهارة متخصصة** و**128 منهجية متتبَّعة** (`101` أساسية + `27` v2.0) و**39 أداة MCP محلية** و**30 فرعاً جغرافياً** و**20,225 مفهوماً في GeoLex**.
 
 [English](README.md) · [واجهة الويب](https://ahmadibrahim4geo.github.io/SIRAG/) · [المهارة المستقلة](standalone/SKILL.md) · [دليل المستخدم](docs/USER_GUIDE_V4.ar.md) · [فهرس المعرفة](docs/KNOWLEDGE_INDEX.md)
 
@@ -40,11 +40,11 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json
 
 ## حدود التحقق وحقوق البيانات
 
-يضم GeoLex ‏20,165 سجلًا، منها 17,958 سجلًا لم يُحسم مقابلها العربي، والمراجعة العلمية معلّقة لجميع السجلات. عينة الجرد الطبقية ذات الـ608 سجلًا متاحة داخل المعجم القابل للبحث. الاعتماد البشري للترجمة والتشكيل ما زال معلقًا. [حدود التحقق](docs/LIMITATIONS.md) · [منهج القياس](docs/BENCHMARKS_AND_QUALITY.md)
+يضم GeoLex ‏**20,225 مفهوماً** (`132` اختصاراً و`2,257` مدخلاً في المسرد) مع حزم الفروع الجغرافية الـ`30`، ومجال بحوث المياه الجوفية المستقل (`10` فروع و`9` فهارس دون إلزام GIS/MODFLOW)، ومسارات السيول والهيدروليكا و`9` أكواد إقليمية (لا تفترض حدوداً قياسية صامتة)، و`42,000` اختبار جودة قصوى V2 + `2,000` حالة `SIRAG-Bench` (`Q08`) مفصولة عن السجلات التاريخية (`218,079`)؛ وتظل شريحة `Gold` (`20,000`) واعتماد الخبراء `E5` بحالة **`BLOCKED_HUMAN`**. تم التنفيذ الحي على `QGIS 4.2.3` و`ArcMap 10.8` و`EPA SWMM 5.2.4` و`Word 16.0 COM`، مع بقاء الأدوات الغائبة محلياً (`mf6`، `flopy`، `phreeqc`، `soffice`، `RAQM`، `sklearn`) مُعلنة بصراحة دون تثبيت تلقائي. [حدود التحقق](docs/LIMITATIONS.md) · [منهج القياس](docs/BENCHMARKS_AND_QUALITY.md)
 
 الكود المصدري تحت [رخصة MIT](LICENSE). تحتفظ البيانات والمصطلحات الموزعة بتراخيص مصادرها ونسبها. [تراخيص البيانات](DATA_LICENSES.md) · [إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md)
 
 ## حزم المنصات
 
-- **المهارة المحمولة.** اختر ملف ZIP للإصدار 4.0.1 من [تنزيلات المنصات](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) وثبّته حسب مضيفك. يحتوي كل ملف على سير العمل المعتمد وإشعار الحقوق. طابق بصمة الملف مع [قائمة SHA-256](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
-- **إضافة مع MCP محلي.** تتوفر حزم لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI. سجّل الدخول إلى GitHub ونزّل `sirag-development-packages` من قسم **Artifacts** في [تشغيل ناجح على الفرع main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain). يظل المرفق متاحًا 14 يومًا، ويضم دليل التثبيت أمر البناء المحلي. عرضت الخوادم بعد فك الحزم 37 أداة ونفّذ كل خادم 11 استدعاءً في بيئة معزولة. التحقق من المحادثة الفعلية داخل المضيفين للإصدار 4.0.1 ما زال مفتوحًا. [دليل التثبيت](plugins/INSTALL_AR.md#native-plugins) · [جدول التوافق](docs/PLATFORM_COMPATIBILITY.md)
+- **المهارة المحمولة.** اختر ملف ZIP للإصدار 4.1.0 من [تنزيلات المنصات](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) وثبّته حسب مضيفك. يحتوي كل ملف على سير العمل المعتمد وإشعار الحقوق. طابق بصمة الملف مع [قائمة SHA-256](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
+- **إضافة مع MCP محلي.** تتوفر حزم لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI مع **39 أداة MCP محلية** (تشمل `sirag_extract_task_contract` و`sirag_export_provenance`). شغّل محلياً عبر `python scripts/build_skill_bundle.py --native` أو نزّل الحزم من Artifacts بعد مرور اختبارات CI على `main`. [دليل التثبيت](plugins/INSTALL_AR.md#native-plugins) · [جدول التوافق](docs/PLATFORM_COMPATIBILITY.md)

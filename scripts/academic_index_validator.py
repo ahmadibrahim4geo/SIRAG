@@ -23,12 +23,26 @@ def digest(path):
 def normalize(value):
     if not isinstance(value, str):
         raise ValueError("Labels must be strings")
-    return "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c
-                   for c in unicodedata.normalize("NFC", value)
-                   if c not in "\u200e\u200f\u061c\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069").strip()
+    cleaned = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c
+                      for c in unicodedata.normalize("NFC", value)
+                      if c not in "\u200c\u200d\u200e\u200f\u061c\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
+    return " ".join(cleaned.split()).strip()
 
 
-def audit(ledger, docx_sha, pdf_sha, actual_page_count):
+def labels_match(actual, expected, *, abjad_policy="strict_hamza"):
+    if actual == expected:
+        return True, None
+    if abjad_policy in ("strict_hamza", "alif_variant_accepted"):
+        norm_a = actual.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+        norm_e = expected.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+        if norm_a == norm_e and actual != expected:
+            if abjad_policy == "alif_variant_accepted":
+                return True, "ABJAD_ALIF_VARIANT_ACCEPTED"
+            return False, "ABJAD_ALIF_VARIANT_MISMATCH"
+    return False, None
+
+
+def audit(ledger, docx_sha, pdf_sha, actual_page_count, *, abjad_policy="strict_hamza"):
     issues = []
     def issue(code, **details):
         issues.append({"code": code, **details})
@@ -83,8 +97,16 @@ def audit(ledger, docx_sha, pdf_sha, actual_page_count):
         if ident not in target_map:
             issue("DANGLING_TARGET", index=group, id=ident)
         else:
+            abjad_notes = []
             for label, actual, wanted in zip(("NUMBER", "PRINTED_PAGE", "PHYSICAL_PAGE"), result, target_map[ident]):
-                if actual != wanted:
+                if label == "PRINTED_PAGE":
+                    ok, variant_note = labels_match(actual, wanted, abjad_policy=abjad_policy)
+                    if not ok:
+                        code = variant_note or (label + "_MISMATCH")
+                        issue(code, index=group, id=ident, actual=actual, expected=wanted)
+                    elif variant_note:
+                        abjad_notes.append({"index": group, "id": ident, "note": variant_note})
+                elif actual != wanted:
                     issue(label + "_MISMATCH", index=group, id=ident, actual=actual, expected=wanted)
     for group, ids in exp.items():
         actual = obs.get(group, [])
