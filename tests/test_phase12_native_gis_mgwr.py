@@ -31,6 +31,7 @@ class Phase12NativeGisAndMgwrTest(unittest.TestCase):
         self.assertFalse(validate_crs_and_cartography({"crs": "EPSG:4326", "operation": "area_m2"})["valid"])
         self.assertFalse(validate_crs_and_cartography({"crs": "EPSG:32636", "map_type": "choropleth", "value_type": "raw_count", "normalized": False})["valid"])
 
+    @unittest.skipUnless(HAS_MGWR_DEPS, "Optional NumPy/SciPy dependencies unavailable")
     def test_2000_case_q12_native_gis_suite(self):
         rep = run_phase12_q12_suite()
         self.assertEqual(rep["total_cases"], 2000)
