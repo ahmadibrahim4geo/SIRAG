@@ -1,7 +1,7 @@
 {
   "name": "sirag",
   "version": "4.1.0",
-  "description": "SIRAG v4.1.0 bilingual scientific research & GIS framework: R/P/S/D/A/E roles, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, 34 V4 workflows, 51 recipes, DIA, TR, DOCX redlining, GRI GIS automation, and 37 local MCP tools.",
+  "description": "SIRAG v4.1.0 bilingual scientific research & GIS framework: R/P/S/D/A/E roles, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/SWMM, GeoAI/EO, Read-Only IoT, 34 V4 workflows, 51 recipes, DIA, TR, DOCX redlining, GRI GIS automation, and 39 local MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"

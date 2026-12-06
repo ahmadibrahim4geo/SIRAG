@@ -21,7 +21,8 @@ from qgis.core import (
     QgsPrintLayout, QgsLayoutItemMap, QgsLayoutItemLabel,
     QgsLayoutPoint, QgsLayoutSize, QgsUnitTypes, QgsLayoutExporter,
     QgsGraduatedSymbolRenderer, QgsRendererRange, QgsFillSymbol,
-    QgsClassificationQuantile, QgsClassificationEqualInterval
+    QgsClassificationQuantile, QgsClassificationEqualInterval,
+    QgsReadWriteContext
 )
 from qgis.PyQt.QtGui import QColor, QFont
 
@@ -60,7 +61,7 @@ try:
         proj.write(qgz_path)
 
     exported = {}
-    if spec.get("png_out") or spec.get("pdf_out"):
+    if spec.get("png_out") or spec.get("pdf_out") or spec.get("qpt_out"):
         layout = QgsPrintLayout(proj)
         layout.initializeDefaults()
         layout.setName("SIRAG_Layout")
@@ -100,6 +101,8 @@ try:
             pdf_settings = QgsLayoutExporter.PdfExportSettings()
             res = exporter.exportToPdf(spec["pdf_out"], pdf_settings)
             exported["pdf_status"] = int(res)
+        if spec.get("qpt_out"):
+            exported["qpt_saved"] = bool(layout.saveAsTemplate(spec["qpt_out"], QgsReadWriteContext()))
         if qgz_path:
             proj.write(qgz_path)
 
@@ -155,7 +158,7 @@ def execute_qgis_project_and_export(step_id: str, spec: dict, timeout: int = 60)
             }
         data = json.loads(run.stdout.splitlines()[-1])
         outs = []
-        for k in ("qgz_out", "qml_out", "png_out", "pdf_out"):
+        for k in ("qgz_out", "qml_out", "qpt_out", "png_out", "pdf_out"):
             if spec.get(k) and Path(spec[k]).is_file():
                 outs.append({"path": str(spec[k]), "sha256": _sha256(Path(spec[k]))})
         return {

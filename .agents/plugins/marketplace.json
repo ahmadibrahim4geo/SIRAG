@@ -6,6 +6,8 @@
   "plugins": [
     {
       "name": "sirag",
+      "version": "4.1.0",
+      "description": "SIRAG v4.1.0 bilingual scientific research, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/Hydraulics, GeoAI/EO, Read-Only IoT, TR, DIA, Provenance, and 39 local MCP tools.",
       "source": {
         "source": "local",
         "path": "./dist/native/sirag-codex-plugin"

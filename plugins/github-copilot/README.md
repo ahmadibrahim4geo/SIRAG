@@ -13,7 +13,7 @@ copilot skill list
 copilot mcp get sirag
 ```
 
-Copilot CLI 1.0.119 on Windows installed SIRAG from the local marketplace in an isolated profile. In a test with a scripted loopback provider, the CLI loaded the packaged skill, launched MCP and returned the result of one offline metadata planning call. This verifies the local tool path. Free-form model behavior and VS Code remain untested. Copilot 1.0.119 marks direct-path plugin installation as deprecated. [Compatibility evidence](../../docs/PLATFORM_COMPATIBILITY.md)
+Copilot CLI 1.0.119 on Windows installed SIRAG from the local marketplace in an isolated profile (`0.4.0-dev` baseline). In a test with a scripted loopback provider, the CLI loaded the packaged skill, launched MCP and returned the result of one offline metadata planning call. For `4.1.0` (`39` MCP tools, `20,263` GeoLex concepts, `30` §5.1 branches, Quality Max V2), native archive bytes and isolated MCP stdio passed locally while live Copilot Chat/CLI execution stays `NOT_RUN`. Copilot 1.0.119 marks direct-path plugin installation as deprecated. [Compatibility evidence](../../docs/PLATFORM_COMPATIBILITY.md)
 
 ## VS Code workspace skill
 

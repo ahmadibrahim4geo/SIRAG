@@ -36,5 +36,63 @@ export function reviewFlow(spec){
  counts.studies_included=included.size;
  const checks=[counts.identified===counts.duplicates+counts.other_pre_screen_removed+counts.screened+counts.screen_pending,counts.screened===counts.screen_excluded+counts.reports_sought,counts.reports_sought===counts.reports_not_retrieved+counts.retrieval_pending+counts.eligibility_pending+counts.reports_assessed,counts.reports_assessed===counts.reports_excluded+counts.reports_included];
  if(!checks.every(Boolean))throw Error("Flow arithmetic inconsistent");
- return {status:counts.screen_pending+counts.retrieval_pending+counts.eligibility_pending?"PARTIAL_PENDING":"DECLARED_FLOW_RECONCILED",counts,per_search:[...sourceCounts].map(([id,count])=>({id,count})),full_text_exclusion_reasons:[...reasonCounts].map(([reason,count])=>({reason,count})),publication_allowed:false,limitations:"New-review declared selection flow, inspired by PRISMA 2020 record/report/study distinctions; no automatic retrieval, risk-of-bias assessment, independent reviewer agreement or complete reporting compliance. One retained record per report."}
+ return {status:counts.screen_pending+counts.retrieval_pending+counts.eligibility_pending?"PARTIAL_PENDING":"DECLARED_FLOW_RECONCILED",counts,per_search:[...sourceCounts].map(([id,count])=>({id,count})),full_text_exclusion_reasons:[...reasonCounts].map(([reason,count])=>({reason,count})),...(spec.reviewer_pairs!==undefined?{reviewer_agreement:computeReviewerAgreement(spec.reviewer_pairs)}:{}),...(spec.risk_of_bias!==undefined?{risk_of_bias:auditRiskOfBias(spec.risk_of_bias)}:{}),publication_allowed:false,limitations:"New-review declared selection flow, inspired by PRISMA 2020 record/report/study distinctions; no automatic retrieval or complete reporting compliance. One retained record per report."}
+}
+
+export function computeReviewerAgreement(pairs){
+ if(!Array.isArray(pairs)||pairs.length<1||pairs.length>100000)throw Error("Explicit bounded reviewer decision pairs required");
+ const seen=new Set(),labels=new Set(),countA=new Map(),countB=new Map(),disagreements=[];
+ let agree=0;
+ for(const p of pairs){
+  if(!p||!nonempty(p.id)||seen.has(p.id)||!nonempty(p.rater_a)||!nonempty(p.rater_b))throw Error("Unique pair id and nonempty rater_a/rater_b labels required");
+  seen.add(p.id);labels.add(p.rater_a);labels.add(p.rater_b);
+  countA.set(p.rater_a,(countA.get(p.rater_a)??0)+1);
+  countB.set(p.rater_b,(countB.get(p.rater_b)??0)+1);
+  if(p.rater_a===p.rater_b)agree++;else disagreements.push({id:p.id,rater_a:p.rater_a,rater_b:p.rater_b});
+ }
+ const n=pairs.length,po=agree/n;
+ let pe=0;
+ for(const lbl of labels)pe+=((countA.get(lbl)??0)/n)*((countB.get(lbl)??0)/n);
+ const denom=1-pe;
+ const cohen_kappa=denom>1e-12?Number(((po-pe)/denom).toFixed(4)):null;
+ return {
+  status:cohen_kappa===null?"CAPPA_UNDEFINED_ZERO_VARIANCE":"COMPUTED",
+  total_pairs:n,
+  agreements:agree,
+  disagreements_count:disagreements.length,
+  disagreements,
+  observed_agreement_po:Number(po.toFixed(4)),
+  chance_agreement_pe:Number(pe.toFixed(4)),
+  cohen_kappa,
+  publication_allowed:false,
+  limitations:"Unweighted Cohen's kappa on supplied dual-screener records; does not verify independent human blinding."
+ };
+}
+
+const ROB_TOOLS=new Set(["RoB 2","ROBINS-I","NOS","QUADAS-2"]);
+const ROB_JUDGMENTS=new Set(["Low","Some concerns","Moderate","High","Serious","Critical","No information"]);
+const ROB_SEVERE=new Set(["High","Serious","Critical","No information"]);
+
+export function auditRiskOfBias(spec){
+ if(!spec||!ROB_TOOLS.has(spec.tool)||!Array.isArray(spec.studies)||!spec.studies.length)throw Error("Valid risk_of_bias tool (RoB 2, ROBINS-I, NOS, QUADAS-2) and studies required");
+ const seen=new Set(),audited=[];
+ const summary={low_risk:0,some_concerns_or_moderate:0,high_critical_or_uninformed:0};
+ for(const st of spec.studies){
+  if(!st||!nonempty(st.id)||seen.has(st.id)||!Array.isArray(st.domains)||!st.domains.length)throw Error("Each study requires unique id and domain judgments");
+  seen.add(st.id);
+  let hasSevere=false,hasMid=false;
+  const doms=st.domains.map(d=>{
+   if(!d||!nonempty(d.domain)||!ROB_JUDGMENTS.has(d.judgment)||!nonempty(d.rationale_locator))throw Error("Each RoB domain requires domain name, allowed judgment, and rationale_locator");
+   if(ROB_SEVERE.has(d.judgment))hasSevere=true;
+   else if(d.judgment!=="Low")hasMid=true;
+   return {domain:d.domain,judgment:d.judgment,rationale_locator:d.rationale_locator};
+  });
+  const overall=hasSevere?"High_or_Critical":(hasMid?"Some_concerns_or_Moderate":"Low");
+  if(st.declared_overall==="Low"&&overall!=="Low")throw Error(`Refusing declared 'Low' overall Risk of Bias for ${st.id} when domains require ${overall}`);
+  if(overall==="Low")summary.low_risk++;
+  else if(overall==="Some_concerns_or_Moderate")summary.some_concerns_or_moderate++;
+  else summary.high_critical_or_uninformed++;
+  audited.push({id:st.id,overall_domain_bound:overall,domains:doms});
+ }
+ return {tool:spec.tool,studies_audited:audited.length,summary,studies:audited,publication_allowed:false,limitations:"Domain-bound audit of supplied Risk of Bias judgments only; no automatic paper appraisal."};
 }

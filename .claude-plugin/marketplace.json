@@ -8,7 +8,7 @@
     {
       "name": "sirag",
       "source": "./dist/native/sirag-claude-code-plugin",
-      "description": "SIRAG v4.1.0 bilingual scientific research, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, Scientific Translation (TR), Arabic Diacritization (DIA), redlining, GRI GIS intelligence, and 37 local MCP tools.",
+      "description": "SIRAG v4.1.0 bilingual scientific research, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/Hydraulics, GeoAI/EO, Read-Only IoT, DIA, TR, redlining, GRI GIS intelligence, W3C PROV provenance, and 39 local MCP tools.",
       "version": "4.1.0"
     }
   ]

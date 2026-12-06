@@ -37,4 +37,19 @@ Updated 30 previously pending method fixture pointers against actual successful 
 
 ### اختبارات برامج GIS المكتبية المؤجّلة — 3 حالات
 
-حالتها `NOT_RUN` وفق نطاق الدفعة. الحالات هي `test_02_capability_probe_and_isolated_pro_honesty`، و`test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun`، و`test_02_full_integrated_research_gis_review_examiner_docx_pipeline`. تُراجع عند استئناف العمل على البرامج المكتبية.
+حالتها `NOT_RUN` وفق نطاق الدفعة التاريخية المذكورة أعلاه. الحالات هي `test_02_capability_probe_and_isolated_pro_honesty`، و`test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun`، و`test_02_full_integrated_research_gis_review_examiner_docx_pipeline`.
+
+## إغلاق المتأخرات وتنفيذ الحالات المؤجّلة — 6 ديسمبر 2026 (`v4.1.0`)
+
+1. **تنفيذ الحالات المؤجّلة على البيئات المثبتة محليًا (14 من 20 حالة `PASS` بلا تخطٍ):**
+   - عبر بيئة `arcgispro-py3` مع `SIRAG_TEST_ARABIC_FONT=C:\Windows\Fonts\DejaVuSans.ttf`: اجتازت **`16/16`** اختباراً وشملت جميع حالات `jsonschema` (`7`)، و`xarray`/`netCDF4` (`2`)، وخرائط الخط العربي المتوافق (`2`: `test_common_support_and_breaks` و`test_real_gpkg_and_cartography`) دون أخطاء. *(ملاحظة تشخيصية: فشل خط `Amiri-Regular.ttf` لغياب محرف السهم `↑ U+2191` في جدول `map_native.py`، بينما اجتاز `C:\Windows\Fonts\DejaVuSans.ttf` جميع الاختبارات).*
+   - عبر بيئة Python الافتراضية مع `SIRAG_VALIDATION_DEFER_DESKTOP_GIS=0` و`SIRAG_VALIDATION_DEFER_WORD_COM=0` و`DejaVuSans.ttf`: اجتازت **`24/24`** حالة شملت الاختبارات المكتبية الـ`3` (`ArcMap 10.8`, `QGIS 4.2.3`, `ArcGIS Pro 3.13.7` probe)، بالإضافة إلى `Word 16.0 COM`، و`EPA SWMM 5.2.4`، والتصدير التحريري `.qpt` لـ `QGIS`.
+2. **الحالات المتبقية المعتمدة على حزم غير مثبتة محليًا (`6` من `20` — `BLOCKED_HOST_DEPENDENCY`):**
+   - `scikit-learn` (`1`): `test_rf_classification_and_regression` (تُشغّل في بيئة CI `native-fixtures` عبر `requirements-ci.txt` ولا تُثبت قسريًا على مضيف المستخدم).
+   - `scikit-learn` + `xgboost` (`4`): `test_geoai_cv`، `test_interpolation_cv`، `test_leakage_and_extrapolation`، `test_xgboost` (تُشغّل في `native-fixtures` على CI).
+   - `Pillow RAQM` (`1`): `test_arabic_choropleth_png` (`PIL.features.check("raqm") == False` على المضيف المحلي).
+3. **إغلاق فجوات الكود والمعرفة والمصادر من بنود §4–17:**
+   - **GeoLex `§4.3` و`§11.1`:** استكمال جميع المصطلحات المفقودة وتوليد `20,263` مفهومًا و`134` اختصارًا و`2,296` مدخلاً في المسرد و`19` محور فهرسة.
+   - **المراجعة المنهجية والبيبليوجرافيا (`systematic_review_flow.mjs`, `references.mjs`):** إضافة حساب اتفاق المحكمين ثنائي المُقيّمين (`computeReviewerAgreement` / `Cohen's kappa`)، وتدقيق مخاطر التحيز النطاقية (`auditRiskOfBias`: `RoB 2`, `ROBINS-I`, `NOS`, `QUADAS-2`)، وتوليد المراجع المنسقة (`renderCslBibliography`: `apa`, `chicago`, `ieee`, `arabic_academic`).
+   - **قوالب تخطيط GIS التحريرية (`qgis_adapter.py`):** دعم حفظ قوالب تخطيط الطباعة التحريرية `.qpt` (`saveAsTemplate`) بجانب `.qgz` و`.qml`، وتم التحقق من إنتاجه حيًا على `QGIS 4.2.3`.
+   - **قيود ما زالت معلقة خارج النطاق الآلي:** القبول البشري المستقل (`20,000` Gold واعتماد الخبراء `E5` عبر `128` منهجية)، ومطابقة قوائم `STROBE/PRISMA` على دراسات فعلية منشورة بالاعتماد البشري، ومراجعة أمان كل أداة خارجية مرجعية (`185` سجلًا في `integrations/registry.json`).

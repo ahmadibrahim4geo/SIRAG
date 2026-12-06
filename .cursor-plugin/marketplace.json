@@ -8,7 +8,7 @@
     {
       "name": "sirag",
       "source": "./dist/native/sirag-cursor-plugin",
-      "description": "SIRAG v4.1.0 bilingual academic research, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, Scientific Translation (TR), Arabic Diacritization (DIA), manuscript redlining, GRI GIS workflows, and 37 local MCP tools for Cursor.",
+      "description": "SIRAG v4.1.0 bilingual academic research, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/Hydraulics, GeoAI/EO, Read-Only IoT, DIA, TR, manuscript redlining, GRI GIS workflows, and 39 local MCP tools for Cursor.",
       "version": "4.1.0"
     }
   ]

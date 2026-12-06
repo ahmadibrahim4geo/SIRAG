@@ -82,8 +82,8 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**
 9. `sirag_review_manuscript` — reviews raw text or `.docx` manuscripts (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs` with explicit approval flags for writing).
 10. `sirag_build_formatted_docx` — builds formatted academic DOCX manuscripts with profile fallback transparency (`write_approved: true` required).
 11. `sirag_audit_academic_evidence` — validates claim, paragraph, source and objective links in a structured ledger.
-12. `sirag_review_flow` — reconciles systematic review counts and relationships.
-13. `sirag_export_references` — exports draft RIS, BibTeX and CSL JSON.
+12. `sirag_review_flow` — reconciles systematic review counts, dual-rater Cohen's `kappa`, and domain-bound Risk of Bias (`RoB 2` / `ROBINS-I` / `NOS` / `QUADAS-2`).
+13. `sirag_export_references` — exports draft RIS, BibTeX, CSL JSON, and rendered bibliographies (`apa`, `chicago`, `ieee`, `arabic_academic`).
 14. `sirag_verify_reference` — verifies public DOI metadata with Crossref under the network contract.
 15. `sirag_discover_data_sources` — searches candidates for multiple data topics.
 16. `sirag_data_source_product` — builds a numbered table or extended report with a linked index.
@@ -104,10 +104,12 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**
 31. `sirag_audit_long_pdf` — inspects text layers of authorized local PDFs with SHA-256 binding and chapter page ranges.
 32. `sirag_repair_academic_numbering` — audits existing DOCX numbering/indexes or writes a reviewed numbering-only repair copy.
 33. `sirag_apply_advisory_edits` — applies only accepted advisory session issues to a new DOCX copy.
-34. `sirag_geolex_lookup` — searches unified GeoLex (`20,225` concepts, `120` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs / `G-01..14` tracks.
+34. `sirag_geolex_lookup` — searches unified GeoLex (`20,263` concepts, `134` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs, `G-01..14` tracks, and `30` §5.1 branches.
 35. `sirag_resolve_entity` — disambiguates `gazetteer.json` (`15,873` places with `valid_from`/`valid_to` & heritage masking) from `geoscience_entities.jsonl` (`4,741` lithostratigraphic/geomorphic units, `G-A04`).
 36. `sirag_compute_equation` — computes domain-guarded geographic, hydrological & demographic equations (`42` domain + `3` core equations) with invariant checks.
 37. `sirag_domain_qa` — runs deterministic `G-A01..30` and `H-A01..24` checks (circular azimuth mean `G-A09`, structural conventions `G-A08`, `<LOD` `G-A11`, domain traps).
+38. `sirag_extract_task_contract` — classifies natural-language requests into typed `TaskContract` JSON (`role_primary`, `mode`, `compute_tier` `T0/T1/T2`, selective `modules`, excluded heavy engines).
+39. `sirag_export_provenance` — exports verifiable W3C PROV / RO-Crate / Croissant metadata manifests and deterministic dependency lineage records.
 
 > Note: To extract typography rules from a university guide or sample DOCX, run `python scripts/extract_style_profile.py <path>`.
 

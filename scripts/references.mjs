@@ -1,11 +1,45 @@
 export function normalizeReference(record){if(!record||typeof record.id!=="string"||!record.id.trim()||typeof record.title!=="string"||!record.title.trim()||!Array.isArray(record.authors))throw Error("Explicit reference ID, title and author array required");const clean=s=>{if(typeof s!=="string"||/[\u0000-\u001f\u007f]/u.test(s))throw Error("Single-line bibliographic text required");return s.trim()};const id=clean(record.id);if(!/^[A-Za-z0-9_.:-]+$/.test(id))throw Error("Safe reference ID required");const title=clean(record.title);const authors=record.authors.map(a=>{if(a.literal)return{literal:clean(a.literal)};if(!a.family)throw Error("Author family or literal name required");return{family:clean(a.family),given:a.given?clean(a.given):""}});let doi=null;if(record.doi){doi=clean(record.doi).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,"").replace(/^doi:\s*/i,"").toLowerCase();if(!/^10\.\d{4,9}\/[^\s?#]+$/.test(doi))throw Error("Malformed DOI, retain separately for review")}const year=record.year??null;if(year!==null&&(!Number.isInteger(year)||year<1||year>9999))throw Error("Invalid year");const url=record.url?clean(record.url):null;if(url&&!/^https?:\/\/[^\s]+$/i.test(url))throw Error("HTTP(S) source URL required");const status=record.verification_status??"UNVERIFIED";if(!["VERIFIED_METADATA","UNVERIFIED","MISMATCH","REVIEWED_SOURCE"].includes(status))throw Error("Unknown source verification status");const publication_status=record.publication_status??"UNVERIFIED";return{id,title,authors,doi,year,url,venue:record.venue?clean(record.venue):null,language:record.language?clean(record.language):null,kind:record.kind??"article-journal",verification_status:status,publication_status,access_level:record.access_level??"METADATA_ONLY",source_locator:record.source_locator??null}}
 
-export function exportReferences(records,{allowUnverified=false}={}){if(!Array.isArray(records)||!records.length)throw Error("References required");const seen=new Set(),accepted=[],excluded=[];for(const raw of records){const x=normalizeReference(raw);if(seen.has(x.id))throw Error("Duplicate reference ID");seen.add(x.id);if(["RETRACTED","RETRACTED_NOTICE","WITHDRAWN","UPDATE_RELATION_REVIEW_REQUIRED","UPDATE_NOTICE_REVIEW_REQUIRED"].includes(x.publication_status)||x.verification_status==="MISMATCH"||!allowUnverified&&!["VERIFIED_METADATA","REVIEWED_SOURCE"].includes(x.verification_status)){excluded.push({id:x.id,reason:"Identity or publication status requires review"});continue}accepted.push(x)}
+export function exportReferences(records,opts={}){const {allowUnverified=false}=opts;if(!Array.isArray(records)||!records.length)throw Error("References required");const seen=new Set(),accepted=[],excluded=[];for(const raw of records){const x=normalizeReference(raw);if(seen.has(x.id))throw Error("Duplicate reference ID");seen.add(x.id);if(["RETRACTED","RETRACTED_NOTICE","WITHDRAWN","UPDATE_RELATION_REVIEW_REQUIRED","UPDATE_NOTICE_REVIEW_REQUIRED"].includes(x.publication_status)||x.verification_status==="MISMATCH"||!allowUnverified&&!["VERIFIED_METADATA","REVIEWED_SOURCE"].includes(x.verification_status)){excluded.push({id:x.id,reason:"Identity or publication status requires review"});continue}accepted.push(x)}
  const ris=accepted.map(x=>{const types={"article-journal":"JOUR",book:"BOOK",thesis:"THES",report:"RPRT",dataset:"DATA","paper-conference":"CONF"};return [`TY  - ${types[x.kind]??"GEN"}`,`ID  - ${x.id}`,`TI  - ${x.title}`,...x.authors.map(a=>`AU  - ${a.literal??[a.family,a.given].filter(Boolean).join(", ")}`),...(x.year?[`PY  - ${x.year}`]:[]),...(x.venue?[`JO  - ${x.venue}`]:[]),...(x.doi?[`DO  - ${x.doi}`]:[]),...(x.url?[`UR  - ${x.url}`]:[]),...(x.language?[`LA  - ${x.language}`]:[]),"ER  - "].join("\n")}).join("\n\n");
  const tex=s=>String(s).replace(/[\\{}%$&#_^~]/g,c=>({"\\":"\\textbackslash{}","{":"\\{","}":"\\}","%":"\\%","$":"\\$","&":"\\&","#":"\\#","_":"\\_","^":"\\textasciicircum{}","~":"\\textasciitilde{}"}[c]));
  const bibtex=accepted.map(x=>{const type={"article-journal":"article",book:"book",thesis:"phdthesis",report:"techreport","paper-conference":"inproceedings"}[x.kind]??"misc";const fields=[["title",tex(x.title)],["author",x.authors.map(a=>a.literal?"{"+tex(a.literal)+"}":tex(a.family)+(a.given?", "+tex(a.given):"")).join(" and ")],["year",x.year],["journal",x.kind==="article-journal"?x.venue:null],["doi",x.doi?tex(x.doi):null],["url",x.url?tex(x.url):null],["language",x.language?tex(x.language):null]].filter(([k,v])=>v!==null&&v!=="");return `@${type}{${x.id},\n${fields.map(([k,v])=>`  ${k} = {${v}}`).join(",\n")}\n}`}).join("\n\n");
  const csl=accepted.map(x=>({id:x.id,type:x.kind,title:x.title,author:x.authors,...(x.year?{issued:{"date-parts":[[x.year]]}}:{}),...(x.venue?{"container-title":x.venue}:{}),...(x.doi?{DOI:x.doi}:{}),...(x.url?{URL:x.url}:{}),...(x.language?{language:x.language}:{})}));
- return {status:"EXPORT_DRAFT_REVIEW_REQUIRED",accepted:accepted.map(x=>({id:x.id,verification_status:x.verification_status,publication_status:x.publication_status})),excluded,ris:ris?ris+"\n":"",bibtex:bibtex?bibtex+"\n":"",csl,limitations:"Exports of supplied records only. No network, citation-style rendering, independent identity, publication or claim verification. Inspect imports in the target reference manager."}}
+ return {status:"EXPORT_DRAFT_REVIEW_REQUIRED",accepted:accepted.map(x=>({id:x.id,verification_status:x.verification_status,publication_status:x.publication_status})),excluded,ris:ris?ris+"\n":"",bibtex:bibtex?bibtex+"\n":"",csl,...(opts?.csl_style?{rendered_bibliography:renderCslBibliography(records,{style:opts.csl_style,allowUnverified:opts.allowUnverified})}:{}),limitations:"Exports of supplied records only. No independent identity, publication or claim verification. Inspect formatted citations and imports in the target reference manager."}}
+
+const CSL_STYLES=new Set(["apa","chicago","ieee","arabic_academic"]);
+
+export function renderCslBibliography(records,{style="apa",allowUnverified=false}={}){
+ if(!CSL_STYLES.has(style))throw Error(`Unsupported CSL style '${style}'; expected apa, chicago, ieee, or arabic_academic`);
+ if(!Array.isArray(records)||!records.length)throw Error("References required");
+ const seen=new Set(),accepted=[],excluded=[];
+ for(const raw of records){
+  const x=normalizeReference(raw);
+  if(seen.has(x.id))throw Error("Duplicate reference ID");
+  seen.add(x.id);
+  if(["RETRACTED","RETRACTED_NOTICE","WITHDRAWN","UPDATE_RELATION_REVIEW_REQUIRED","UPDATE_NOTICE_REVIEW_REQUIRED"].includes(x.publication_status)||x.verification_status==="MISMATCH"||(!allowUnverified&&!["VERIFIED_METADATA","REVIEWED_SOURCE"].includes(x.verification_status))){
+   excluded.push({id:x.id,reason:"Identity or publication status requires review"});continue;
+  }
+  accepted.push(x);
+ }
+ const fmtAuthors=authors=>{
+  if(!authors.length)return style==="arabic_academic"?"[بدون مؤلف]":"[No author]";
+  const sep=style==="arabic_academic"?"، ":", ";
+  const parts=authors.map(a=>a.literal?a.literal:(a.given?`${a.family}${sep}${style==="apa"?a.given[0]+".":a.given}`:a.family));
+  return parts.join(sep);
+ };
+ const ordered=style==="ieee"?accepted:[...accepted].sort((a,b)=>fmtAuthors(a.authors).localeCompare(fmtAuthors(b.authors))||(a.year??0)-(b.year??0));
+ const lines=ordered.map((x,idx)=>{
+  const auth=fmtAuthors(x.authors);
+  const yr=x.year??(style==="arabic_academic"?"د.ت.":"n.d.");
+  const tail=x.doi?`https://doi.org/${x.doi}`:(x.url??"");
+  if(style==="ieee")return `[${idx+1}] ${auth}, "${x.title}," ${x.venue?x.venue+", ":""}${yr}.${tail?" "+tail:""}`.trim();
+  if(style==="chicago")return `${auth}. ${yr}. "${x.title}."${x.venue?" "+x.venue+".":""}${tail?" "+tail+"." : ""}`.trim();
+  if(style==="arabic_academic")return `${auth} (${yr}). ${x.title}.${x.venue?" "+x.venue+".":""}${tail?" "+tail:""}`.trim();
+  return `${auth} (${yr}). ${x.title}.${x.venue?" "+x.venue+".":""}${tail?" "+tail:""}`.trim();
+ });
+ return {status:"RENDERED_DRAFT_VERIFY_STYLE",style,count:lines.length,excluded,entries:lines,text:lines.join("\n"),limitations:"Deterministic draft CSL-style rendering of supplied records; verify institutional punctuation conventions."};
+}
 
 export function citationNetwork(records){if(!Array.isArray(records)||!records.length)throw Error("Observed bibliographic records required");const ids=new Set(),years={},authors=new Map(),links=[],missingTargets=new Set();for(const r of records){if(typeof r.id!=="string"||!r.id||ids.has(r.id))throw Error("Unique work IDs required");ids.add(r.id)}for(const r of records){if(Number.isInteger(r.year))years[r.year]=(years[r.year]??0)+1;for(const a of r.authors??[]){if(!a.orcid&&!a.local_identity_verified)continue;const k=a.orcid??a.local_identity_verified;if(typeof k!=="string")throw Error("Explicit author identifier required");if(!authors.has(k))authors.set(k,new Set());authors.get(k).add(r.id)}for(const target of new Set(r.cites??[])){if(target===r.id)continue;if(!ids.has(target))missingTargets.add(target);else links.push({source:r.id,target})}}return{works:ids.size,year_counts:years,author_counts:[...authors].map(([id,works])=>({id,works:works.size})),observed_internal_links:links,external_cited_ids:[...missingTargets],coverage:"SUPPLIED_RECORDS_ONLY",limitations:"Missing citation links are not evidence of no citation. No name-only author merging, citation-quality ranking or database-wide inference."}}
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "acronym_count": 132,
+  "acronym_count": 134,
   "entries": [
     {
       "acronym": "GIS",
@@ -2000,6 +2000,36 @@
         "IUSS/FAO soil classification"
       ],
       "disambiguation_note": "Distinguish from USDA Soil Taxonomy.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "IoT",
+      "expanded_en": "Internet of Things",
+      "expanded_ar": "إنترنت الأشياء",
+      "concept_id": "sirag:geolex:internet-of-things-v2",
+      "primary_domain": "geocomputing_geoai",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "OGC SensorThings / field telemetry"
+      ],
+      "disambiguation_note": "Read-only environmental sensing; separate from AIoT edge/cloud inference.",
+      "display_policy": "En + AR",
+      "protected_span": true
+    },
+    {
+      "acronym": "OD",
+      "expanded_en": "Origin–Destination Matrix",
+      "expanded_ar": "مصفوفة المنشأ والوجهة",
+      "concept_id": "sirag:geolex:od-matrix-transport",
+      "primary_domain": "transport_aviation_mobility",
+      "type": "initialism",
+      "language": "en",
+      "possible_meanings": [
+        "Transport OD travel-time matrix"
+      ],
+      "disambiguation_note": "Requires directed network topology and explicit impedance units.",
       "display_policy": "En + AR",
       "protected_span": true
     }

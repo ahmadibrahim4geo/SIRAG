@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "entry_count": 2257,
+  "entry_count": 2296,
   "entries": [
     {
       "term_id": "CON-0001",
@@ -43349,6 +43349,786 @@
       "translations": {
         "ar": "سجل الادعاءات والأدلة",
         "en": "Claim–evidence ledger"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2258",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "IoT",
+      "sense_id": "v2-internet-of-things-v2",
+      "domain": "iot_aiot",
+      "approved_forms": [
+        "إنترنت الأشياء"
+      ],
+      "forbidden_forms": [],
+      "definition": "Connected sensing devices without autonomous edge/AI inference; distinct from AIoT.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "إنترنت الأشياء",
+        "en": "IoT"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2259",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "SensorThings",
+      "sense_id": "v2-sensorthings-ogc",
+      "domain": "iot_sensorthings",
+      "approved_forms": [
+        "واجهة SensorThings لرصد المستشعرات"
+      ],
+      "forbidden_forms": [],
+      "definition": "OGC SensorThings API v1.x/v2.x read-only Thing/Datastream/Observation data model.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "واجهة SensorThings لرصد المستشعرات",
+        "en": "SensorThings"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2260",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "AlphaEarth",
+      "sense_id": "v2-alphaearth-foundations",
+      "domain": "geoai_embeddings",
+      "approved_forms": [
+        "تمثيلات AlphaEarth التأسيسية"
+      ],
+      "forbidden_forms": [],
+      "definition": "64-D annual Earth embeddings quantized int8 using exact sign(q)*(q/127.5)^2 dequantization and -128 mask.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تمثيلات AlphaEarth التأسيسية",
+        "en": "AlphaEarth"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §8.2"
+    },
+    {
+      "term_id": "CON-V2-2261",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Spatial CV",
+      "sense_id": "v2-spatial-cv-alias",
+      "domain": "spatial_validation",
+      "approved_forms": [
+        "التحقق المتقاطع المكاني (Spatial CV)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Spatial block/buffer cross-validation; CV never means curriculum vitae.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "التحقق المتقاطع المكاني (Spatial CV)",
+        "en": "Spatial CV"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2262",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Lineage",
+      "sense_id": "v2-data-lineage-v2",
+      "domain": "lineage",
+      "approved_forms": [
+        "تتبع مسار البيانات وتحولاتها"
+      ],
+      "forbidden_forms": [],
+      "definition": "Records processing transforms, CRS/unit conversions, and script provenance.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "تتبع مسار البيانات وتحولاتها",
+        "en": "Lineage"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2263",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Datastream",
+      "sense_id": "v2-ogc-datastream",
+      "domain": "iot_sensorthings",
+      "approved_forms": [
+        "تدفق بيانات رصدية"
+      ],
+      "forbidden_forms": [],
+      "definition": "OGC SensorThings grouping of Observations by ObservedProperty, Sensor, and UnitOfMeasurement.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تدفق بيانات رصدية",
+        "en": "Datastream"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2264",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Gazetteer",
+      "sense_id": "v2-gazetteer-places",
+      "domain": "gazetteer",
+      "approved_forms": [
+        "معجم الأسماء الجغرافية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Binds toponyms to coordinates, temporal validity, and feature types; never confuse with geology units (G-A04).",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معجم الأسماء الجغرافية",
+        "en": "Gazetteer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2265",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Outfall",
+      "sense_id": "v2-stormwater-outfall",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "مصب تصريف"
+      ],
+      "forbidden_forms": [],
+      "definition": "Downstream discharge boundary requiring tailwater/tidal boundary condition verification.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "مصب تصريف",
+        "en": "Outfall"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2266",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Storm sewer",
+      "sense_id": "v2-storm-sewer-network",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "شبكة تصريف مياه الأمطار"
+      ],
+      "forbidden_forms": [],
+      "definition": "Dedicated rainwater conveyance network; distinct from sanitary sewer.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "شبكة تصريف مياه الأمطار",
+        "en": "Storm sewer"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2267",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Design storm",
+      "sense_id": "v2-design-storm-hydro",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "العاصفة المطرية التصميمية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Synthetic/IDF hyetograph defined by local authority temporal distribution and return period.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "العاصفة المطرية التصميمية",
+        "en": "Design storm"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2268",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Roughness coefficient",
+      "sense_id": "v2-roughness-manning-n",
+      "domain": "hydraulics",
+      "approved_forms": [
+        "معامل الخشونة (مانينغ)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Declare formula (Manning/Darcy-Weisbach), units, and calibration basis.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معامل الخشونة (مانينغ)",
+        "en": "Roughness coefficient"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2269",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Watershed delineation",
+      "sense_id": "v2-watershed-delineation",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "تحديد حدود حوض التصريف"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires hydrologically conditioned DEM, verified CRS, and declared outlet pour point.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "تحديد حدود حوض التصريف",
+        "en": "Watershed delineation"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2270",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Drainage basin",
+      "sense_id": "v2-drainage-basin-v2",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "حوض تصريف طبيعي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Natural topographic catchment draining toward a surface outlet.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "حوض تصريف طبيعي",
+        "en": "Drainage basin"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §4.3"
+    },
+    {
+      "term_id": "CON-V2-2271",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Stream order",
+      "sense_id": "v2-stream-order-strahler",
+      "domain": "fluvial_morphometry",
+      "approved_forms": [
+        "رتبة المجرى"
+      ],
+      "forbidden_forms": [],
+      "definition": "Specify Strahler or Shreve ordering method and DEM accumulation threshold.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "رتبة المجرى",
+        "en": "Stream order"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2272",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Drainage density",
+      "sense_id": "v2-drainage-density-morph",
+      "domain": "fluvial_morphometry",
+      "approved_forms": [
+        "كثافة التصريف"
+      ],
+      "forbidden_forms": [],
+      "definition": "Total stream channel length divided by drainage basin area.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "كثافة التصريف",
+        "en": "Drainage density"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2273",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Basin relief",
+      "sense_id": "v2-basin-relief-morph",
+      "domain": "fluvial_morphometry",
+      "approved_forms": [
+        "التضرس الحوضي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Maximum-to-outlet elevation difference across unified vertical datum.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "التضرس الحوضي",
+        "en": "Basin relief"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2274",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Alluvial fan",
+      "sense_id": "v2-alluvial-fan-geom",
+      "domain": "fluvial_morphometry",
+      "approved_forms": [
+        "مروحة فيضية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Cone-shaped sediment deposit at mountain-front gradient break; active avulsion/flash-flood hazard.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "مروحة فيضية",
+        "en": "Alluvial fan"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §5.1"
+    },
+    {
+      "term_id": "CON-V2-2275",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Baseflow",
+      "sense_id": "v2-baseflow-gw-surf",
+      "domain": "surface_hydrology",
+      "approved_forms": [
+        "الجريان الأساسي (القاعدي)"
+      ],
+      "forbidden_forms": [],
+      "definition": "Sustained dry-weather streamflow supplied by groundwater discharge.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الجريان الأساسي (القاعدي)",
+        "en": "Baseflow"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §6.3"
+    },
+    {
+      "term_id": "CON-V2-2276",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Recharge area",
+      "sense_id": "v2-recharge-area-gw",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "منطقة تغذية الخزان الجوفي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Verify with head/isotope measurements rather than unweighted overlay suitability maps alone.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "منطقة تغذية الخزان الجوفي",
+        "en": "Recharge area"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2277",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Sustainable groundwater management",
+      "sense_id": "v2-sustainable-gw-mgmt",
+      "domain": "groundwater_hydrogeology",
+      "approved_forms": [
+        "الإدارة المستدامة للمياه الجوفية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Natural recharge rate does not automatically equal safe yield or sustainable abstraction.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الإدارة المستدامة للمياه الجوفية",
+        "en": "Sustainable groundwater management"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2278",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Mass balance",
+      "sense_id": "v2-mass-balance-hydro",
+      "domain": "water_balance",
+      "approved_forms": [
+        "ميزان الكتلة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Verify closed control volume, matching units, and time step.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "ميزان الكتلة",
+        "en": "Mass balance"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2279",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Medical geography",
+      "sense_id": "v2-medical-geography",
+      "domain": "health_systems",
+      "approved_forms": [
+        "الجغرافيا الطبية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Broad study of disease ecology, care access, and hazards; protect patient privacy (H-A01).",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الجغرافيا الطبية",
+        "en": "Medical geography"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2280",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Health geography",
+      "sense_id": "v2-health-geography",
+      "domain": "health_systems",
+      "approved_forms": [
+        "الجغرافيا الصحية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Emphasizes healthcare accessibility, place well-being, and social determinants beyond pathology.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الجغرافيا الصحية",
+        "en": "Health geography"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2281",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Disease cluster",
+      "sense_id": "v2-disease-cluster",
+      "domain": "epidemiology",
+      "approved_forms": [
+        "تجمع مكاني لحالات مرضية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Statistical spatial excess is exploratory; not causal proof without exposure and denominator control.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "تجمع مكاني لحالات مرضية",
+        "en": "Disease cluster"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2282",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Crime hotspot",
+      "sense_id": "v2-crime-hotspot",
+      "domain": "crime_geography",
+      "approved_forms": [
+        "بؤرة تركز الجرائم المسجلة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Depends on population at risk and reporting bias; never stigmatize neighborhoods.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "بؤرة تركز الجرائم المسجلة",
+        "en": "Crime hotspot"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2283",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Crime rate",
+      "sense_id": "v2-crime-rate",
+      "domain": "crime_geography",
+      "approved_forms": [
+        "معدل الجريمة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires explicit denominator, time window, and UNODC ICCS offense definition.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معدل الجريمة",
+        "en": "Crime rate"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2284",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Routine activity theory",
+      "sense_id": "v2-routine-activity-theory",
+      "domain": "crime_geography",
+      "approved_forms": [
+        "نظرية النشاط الروتيني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Environmental criminology framework; macro/situational, never individual prediction.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "نظرية النشاط الروتيني",
+        "en": "Routine activity theory"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2285",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Spatial segregation",
+      "sense_id": "v2-spatial-segregation",
+      "domain": "social_geography",
+      "approved_forms": [
+        "الفصل المكاني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Declare Dissimilarity or Isolation index formula and tract/census scale (MAUP).",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "الفصل المكاني",
+        "en": "Spatial segregation"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2286",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Population projection",
+      "sense_id": "v2-population-projection",
+      "domain": "demography",
+      "approved_forms": [
+        "إسقاط سكاني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Conditional demographic scenario (cohort-component); distinct from deterministic forecast.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "إسقاط سكاني",
+        "en": "Population projection"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2287",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Location quotient",
+      "sense_id": "v2-location-quotient",
+      "domain": "regional_economics",
+      "approved_forms": [
+        "معامل التوطن"
+      ],
+      "forbidden_forms": [],
+      "definition": "Relative regional sectoral specialization; sensitive to reference region choice.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "معامل التوطن",
+        "en": "Location quotient"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2288",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Origin–destination matrix",
+      "sense_id": "v2-od-matrix-transport",
+      "domain": "networks",
+      "approved_forms": [
+        "مصفوفة المنشأ والوجهة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires directed network topology, turn/speed rules, and zone centroid handling.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "مصفوفة المنشأ والوجهة",
+        "en": "Origin–destination matrix"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2289",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Urban sprawl",
+      "sense_id": "v2-urban-sprawl",
+      "domain": "urban_geography",
+      "approved_forms": [
+        "الزحف العمراني"
+      ],
+      "forbidden_forms": [],
+      "definition": "Declare explicit sprawl metric (Shannon entropy, leapfrog index, density gradient).",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الزحف العمراني",
+        "en": "Urban sprawl"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2290",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Urban heat island",
+      "sense_id": "v2-urban-heat-island",
+      "domain": "urban_climate",
+      "approved_forms": [
+        "الجزيرة الحرارية الحضرية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Distinguish Satellite Surface UHI (LST) from Canopy Layer Air UHI (weather stations).",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الجزيرة الحرارية الحضرية",
+        "en": "Urban heat island"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2291",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Food security",
+      "sense_id": "v2-food-security",
+      "domain": "food_systems",
+      "approved_forms": [
+        "الأمن الغذائي"
+      ],
+      "forbidden_forms": [],
+      "definition": "Multidimensional availability, access, utilization, and stability; not crop yield alone.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "الأمن الغذائي",
+        "en": "Food security"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2292",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Soil salinity",
+      "sense_id": "v2-soil-salinity-v2",
+      "domain": "soil_science",
+      "approved_forms": [
+        "ملوحة التربة"
+      ],
+      "forbidden_forms": [],
+      "definition": "Electrical conductivity ECe with specified saturation paste extract and 25 degC basis.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "ملوحة التربة",
+        "en": "Soil salinity"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2293",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Species distribution model",
+      "sense_id": "v2-species-distribution-model",
+      "domain": "sdm",
+      "approved_forms": [
+        "نموذج توزيع الأنواع"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires sampling-bias correction (e.g. GBIF road bias) and spatial block CV.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "نموذج توزيع الأنواع",
+        "en": "Species distribution model"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2294",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Ecosystem services",
+      "sense_id": "v2-ecosystem-services",
+      "domain": "ecology",
+      "approved_forms": [
+        "خدمات النظم البيئية"
+      ],
+      "forbidden_forms": [],
+      "definition": "Declare valuation scope, biophysical boundary, and beneficiaries.",
+      "evidence_status": "PROVISIONAL",
+      "translations": {
+        "ar": "خدمات النظم البيئية",
+        "en": "Ecosystem services"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2295",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Shoreline retreat",
+      "sense_id": "v2-shoreline-retreat",
+      "domain": "coastal",
+      "approved_forms": [
+        "تراجع خط الشاطئ"
+      ],
+      "forbidden_forms": [],
+      "definition": "Requires tidal datum (MHW/LAT), shoreline proxy, and image coregistration uncertainty.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "تراجع خط الشاطئ",
+        "en": "Shoreline retreat"
+      },
+      "lock_status": "CANDIDATE",
+      "source": "v2.0 §11.1"
+    },
+    {
+      "term_id": "CON-V2-2296",
+      "source_language": "en",
+      "target_language": "ar",
+      "lemma": "Mass movement",
+      "sense_id": "v2-mass-movement",
+      "domain": "slope_hazards",
+      "approved_forms": [
+        "حركة المواد على المنحدرات"
+      ],
+      "forbidden_forms": [],
+      "definition": "Classify mechanism (fall, slide, flow, creep); factor-of-safety depends on pore pressure.",
+      "evidence_status": "SIRAG_PREFERRED",
+      "translations": {
+        "ar": "حركة المواد على المنحدرات",
+        "en": "Mass movement"
       },
       "lock_status": "CANDIDATE",
       "source": "v2.0 §11.1"

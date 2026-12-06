@@ -68,6 +68,7 @@ def native_files(host, cache):
             manifest["author"] = source["author"]
             manifest["repository"] = source["repository"]
             manifest["mcpServers"] = "./.mcp.json"
+            files["commands/sirag.md"] = cache[f"plugins/{host}/commands/sirag.md"]
             files["commands/sirag-review.md"] = cache[f"plugins/{host}/commands/sirag-review.md"]
         files[source_manifest] = json_bytes(manifest)
         files[config_path] = json_bytes({"mcpServers": {"sirag": server}})

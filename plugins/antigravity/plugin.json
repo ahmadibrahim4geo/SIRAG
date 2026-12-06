@@ -2,7 +2,7 @@
   "name": "sirag",
   "displayName": "SIRAG — Scientific Research & GIS",
   "version": "4.1.0",
-  "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, GeoLex (20,225 concepts), 14 Geoscience tracks, 10 Geography domains, 34 V4 workflows, 51 recipes, DIA, TR, Role E, GRI GIS, and 37 MCP tools.",
+  "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/SWMM, GeoAI/EO, Read-Only IoT, DIA, TR, Role E, GRI GIS, W3C PROV, and 39 MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",
     "url": "https://github.com/ahmadibrahim4geo"
@@ -16,6 +16,7 @@
     "استخدم مهارة /sirag لإعداد تقرير علمي منظم عن المصادر المجانية والجزئية والمدفوعة لبيانات [اكتب المجال والمنطقة] مع التوثيق وحالة التحقق.",
     "Use /sirag to conduct a bilingual literature review and research gap matrix on [specify topic & period], separating FULL_TEXT from METADATA_ONLY.",
     "استخدم /sirag لإعداد ورقة علمية موجزة بحد أقصى [8] صفحات حول [الموضوع] مع ضبط النحو والصرف والبلاغة العلمية وإخراج DOCX.",
-    "استخدم /sirag لتشكيل النص العربي تشكيلاً انتقائياً ذكياً (Mode DIA D1) أو لمراجعة ترجمة علمية بالضوابط العددية والمصطلحية (TR18)."
+    "استخدم /sirag لتشكيل النص العربي تشكيلاً انتقائياً ذكياً (Mode DIA D1) أو لمراجعة ترجمة علمية بالضوابط العددية والمصطلحية (TR18).",
+    "استخدم /sirag لبحث في المياه الجوفية أو مراجعة دراسة هيدرولوجية/هيدروليكية مع حظر الخلط بين تراكم الجريان والتصريف والتحقق من سلالة Provenance."
   ]
 }

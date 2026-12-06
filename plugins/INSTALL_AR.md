@@ -77,8 +77,8 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (`audit` / `mark-red` / `red-comments` / `track` / `corrected-copy` / `corrected-paragraphs` مع اشتراط `write_approved: true` و`edits_approved: true` في أوضاع التعديل).
 10. `sirag_build_formatted_docx` — بناء ملف DOCX أكاديمي منسّق وفق بروفايل الخطوط المختار عبر `rigor_to_docx.py` (يتطلب `write_approved: true`).
 11. `sirag_audit_academic_evidence` — فحص روابط الادعاءات والفقرات والمصادر والأهداف.
-12. `sirag_review_flow` — مطابقة سجلات الدراسات وأعداد المراجعة المنهجية.
-13. `sirag_export_references` — تصدير مراجع بصيغ RIS وBibTeX وCSL JSON.
+12. `sirag_review_flow` — مطابقة سجلات الدراسات وأعداد المراجعة المنهجية وحساب اتفاق المحكمين (`Cohen's kappa`) وتدقيق `RoB 2`/`ROBINS-I`/`NOS`/`QUADAS-2`.
+13. `sirag_export_references` — تصدير مراجع بصيغ RIS وBibTeX وCSL JSON، مع توليد ببليوجرافيا منسقة (`apa` / `chicago` / `ieee` / `arabic_academic`).
 14. `sirag_verify_reference` — تحقق DOI عام عبر Crossref وفق إذن الشبكة.
 15. `sirag_discover_data_sources` — اكتشاف مرشحين لعدة موضوعات بيانات.
 16. `sirag_data_source_product` — تجميع جدول مرقم أو تقرير موسّع بفهرس روابط.
@@ -99,10 +99,12 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 31. `sirag_audit_long_pdf` — فحص طبقة النص لملف PDF محلي مرخّص مع تجزئة الفصول وبصمة SHA-256.
 32. `sirag_repair_academic_numbering` — تدقيق أو إصلاح الترقيم الأكاديمي والفهارس في ملفات DOCX بنسخة جديدة معتمدة.
 33. `sirag_apply_advisory_edits` — تطبيق التحسينات الاستشارية المقبولة فقط داخل نسخة DOCX جديدة ومقيدة بالمواضع.
-34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,225` مفهومًا و`120` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` عند الطلب.
+34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,263` مفهومًا و`134` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` والفروع الـ`30` عند الطلب.
 35. `sirag_resolve_entity` — فك الالتباس بين الأعلام المكانية (`gazetteer.json` — `15,873` معلمًا مع نطاق زمني وحجب التراث) والتكوينات الجيولوجية (`geoscience_entities.jsonl` — `4,741` وحدة) طبقًا لبوابة `G-A04`.
 36. `sirag_compute_equation` — حساب المعادلات الجغرافية والهيدرولوجية والديموغرافية المحددة (`42` معادلة نطاقية + `3` أساسية) مع حراس الجودة النطاقيين.
 37. `sirag_domain_qa` — تشغيل فحوصات الجودة النطاقية الحتمية (`G-A01..30` و`H-A01..24`: المتوسط الدائري للاتجاهات، حدود الكشف `<LOD`، وفخاخ المنهجية الجغرافية).
+38. `sirag_extract_task_contract` — تصنيف الطلبات الطبيعية إلى عقد `TaskContract` منضبط (`role_primary`, `mode`, مستوى الحوسبة `T0/T1/T2`، الوحدات الانتقائية، والمحركات المستبعدة).
+39. `sirag_export_provenance` — تصدير بيانات المنشأ والسلالة القابلة للتحقق بصيغ W3C PROV وRO-Crate وCroissant وسجل الاعتماديات الحتمي.
 
 > ملاحظة: لاستخلاص بروفايل خطوط من ملف DOCX عينة أو دليل جامعة مكتوب، نفّذ الأداة المحلية `python scripts/extract_style_profile.py <file>` مباشرة.
 

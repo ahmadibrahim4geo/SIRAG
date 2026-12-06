@@ -7,4 +7,4 @@
 
 ## Windows verification
 
-OpenCode Desktop v2.4.3, using its bundled server in an isolated project, recognized the skill extracted from `sirag-opencode-dev.zip`. The local `GET /api/skill` list contained `sirag`, and the experimental skill-file route returned the current instructions. The configured local MCP server reached `connected`. During startup the list initially showed only built-in entries. The check used bounded polling of the same server and confirmed `sirag` when it appeared. Chat-model invocation remains `NOT_RUN`. [OpenCode API](https://opencode.ai/docs/api)
+OpenCode Desktop v2.4.3, using its bundled server in an isolated project, recognized the prior baseline skill extracted from `sirag-opencode-dev.zip` (`GET /api/skill` + local MCP `connected`). The rebuilt `4.1.0` portable archive & `39`-tool `opencode.json` adapter bytes are verified locally; interactive chat-model invocation remains `NOT_RUN`. [OpenCode API](https://opencode.ai/docs/api)

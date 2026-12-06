@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "edge_count": 217,
+  "edge_count": 223,
   "edges": [
     {
       "from": "sirag:geolex:age",
@@ -1086,6 +1086,36 @@
       "from": "sirag:geolex:catchment-area-services",
       "type": "not_equivalent",
       "to": "sirag:geolex:watershed-delineation"
+    },
+    {
+      "from": "sirag:geolex:internet-of-things-v2",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:aiot-spatial"
+    },
+    {
+      "from": "sirag:geolex:spatial-cv-alias",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:random-split"
+    },
+    {
+      "from": "sirag:geolex:data-lineage-v2",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:provenance-lineage"
+    },
+    {
+      "from": "sirag:geolex:storm-sewer-network",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:sanitary-sewer"
+    },
+    {
+      "from": "sirag:geolex:watershed-delineation",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:catchment-area-services"
+    },
+    {
+      "from": "sirag:geolex:drainage-basin-v2",
+      "type": "not_equivalent",
+      "to": "sirag:geolex:catchment-area-services"
     }
   ]
 }

@@ -4,29 +4,29 @@
   "facets": {
     "by_domain": {
       "primary_domains": {
-        "agricultural_rural_geography": 372,
-        "biogeography_conservation": 267,
+        "agricultural_rural_geography": 373,
+        "biogeography_conservation": 269,
         "cartography_visualization": 100,
-        "climate_arid_cryosphere": 405,
+        "climate_arid_cryosphere": 406,
         "crs_standards": 88,
         "economic_industrial_energy": 1099,
-        "geocomputing_geoai": 37,
+        "geocomputing_geoai": 40,
         "geology_earth_sciences": 8203,
-        "geomorphology_terrain": 518,
-        "gis_spatial_analysis": 706,
+        "geomorphology_terrain": 523,
+        "gis_spatial_analysis": 707,
         "historical_cultural_regional": 690,
-        "hydrology_water_resources": 545,
-        "marine_coastal_geography": 336,
-        "medical_health_geography": 495,
+        "hydrology_water_resources": 555,
+        "marine_coastal_geography": 337,
+        "medical_health_geography": 498,
         "political_electoral_geography": 2090,
         "remote_sensing": 973,
-        "soils_environment_hazards": 350,
-        "spatial_db_webgis": 157,
+        "soils_environment_hazards": 352,
+        "spatial_db_webgis": 160,
         "statistics_research_methods": 429,
         "surveying_geodesy": 834,
         "tourism_heritage_geography": 281,
-        "transport_aviation_mobility": 468,
-        "urban_population_services": 782
+        "transport_aviation_mobility": 469,
+        "urban_population_services": 787
       },
       "domain_packs": [
         "DP-01",
@@ -58,7 +58,7 @@
       ]
     },
     "by_concept": {
-      "total_unique_concepts": 20225,
+      "total_unique_concepts": 20263,
       "source_file": "knowledge/geolex/concepts.jsonl"
     },
     "by_language": {
@@ -323,7 +323,7 @@
       "branch_cards_count": 30
     },
     "by_acronym": {
-      "count": 132,
+      "count": 134,
       "source_file": "knowledge/geolex/acronyms.json"
     },
     "by_geographical_entity": {
