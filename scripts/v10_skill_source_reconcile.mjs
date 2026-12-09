@@ -4,7 +4,10 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 const hash=x=>createHash("sha256").update(x).digest("hex");
 export function reconcileSkillSource(original,draft,coverage,registry){
+ const gitBlob=value=>{const bytes=Buffer.from(value,"utf8");return createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")};
+ if(gitBlob(original)!==registry.source_git_blob||gitBlob(draft)!==registry.candidate_git_blob)throw Error("Pinned source or candidate changed");
  const lines=original.split("\n");
+ let draftCursor=0;const draftLines=draft.split("\n");
  if(coverage.source_line_map.length!==lines.length||coverage.status!=="REVIEW_CANDIDATE_NOT_ACTIVE"||registry.candidate_active!==false||registry.default_loader!=="FULL_CANONICAL")throw Error("Invalid inactive review manifest");
  const sections=[];let cursor=1;
  for(const s of registry.sections){
@@ -16,7 +19,7 @@ export function reconcileSkillSource(original,draft,coverage,registry){
  const line_receipts=coverage.source_line_map.map((row,i)=>{
   if(row.line!==i+1)throw Error("Line mapping drift");
   const line=lines[i];
-  if(row.status==="EXACT_IN_DRAFT"){if(!draft.split("\n").includes(line))throw Error("Exact retained line missing")}
+  if(row.status==="EXACT_IN_DRAFT"){const position=draftLines.indexOf(line,draftCursor);if(position<0)throw Error("Exact retained line missing or reordered");draftCursor=position+1}
   else if(row.status==="BLANK"){if(line.trim())throw Error("Nonblank line omitted")}
   else if(row.status!=="RETAINED_IN_CANONICAL_NOT_MIGRATED")throw Error("Unknown line disposition");
   return {id:"SKILL-L"+String(i+1).padStart(4,"0"),line:i+1,sha256:hash(line),disposition:row.status,canonical_section:sections.find(s=>s.start_line<=i+1&&s.end_line>=i+1).id};

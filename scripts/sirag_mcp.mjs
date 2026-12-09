@@ -1,4 +1,5 @@
-import { lstatSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import {allowAction} from "./core.mjs";
+import { existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -808,14 +809,19 @@ export async function callMcpTool(name, args = {}) {
             path.extname(annotation_target_path).toLowerCase() !== ".json") {
           throw Error("A batch, explicit write approval and a new local JSON path are required for annotation");
         }
+        const effective = contract ?? options?.contract;
+        if (effective && (Object.hasOwn(effective,"permissions_v10") || Object.hasOwn(effective,"scope_v10")) && !allowAction(effective,"write")) throw Error("Annotation write forbidden by current task contract");
         target = resolveContainedPath(annotation_target_path);
+        if (existsSync(target)) throw Error("Annotation target already exists");
+        // Reject an existing target before any external lookup; exclusive creation
+        // below also rejects a target created concurrently.
       }
       if (Array.isArray(references)) {
         const result = await verifyBibliographyBatch(references, { ...options, annotate:wantsFile || options?.annotate,
           contract:contract ?? options?.contract });
         if (target) {
           writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+"\n",
-            {encoding:"utf8",flags:"wx"});
+            {encoding:"utf8",flag:"wx"});
           return {...result,annotation_path:target};
         }
         return result;

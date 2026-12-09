@@ -15,6 +15,9 @@ function v10PermissionAllows(contract,action){
 export function allowAction(contract,action){
  if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions)||typeof action!=="string")return false;
  if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;
+ // Legacy pure-analysis adapters retain their own grant; opted-in contracts
+ // additionally need the explicit run grant, approval and compatible scope.
+ if(action==="analyze"&&(Object.hasOwn(contract,"permissions_v10")||Object.hasOwn(contract,"scope_v10")))return Array.isArray(contract.action_approvals)&&contract.action_approvals.includes("run")&&allowAction(contract,"run");
  // Explicit public operations must honor a blanket network prohibition even when called directly.
  if(["search_public","read_public","download","upload","send"].includes(action)&&contract.forbidden_actions.includes("network"))return false;
  if(Object.hasOwn(contract,"scope_v10")&&!scopeAllowsV10(contract.scope_v10,action))return false;

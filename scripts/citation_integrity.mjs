@@ -4,7 +4,7 @@
  */
 
 import { fetchCrossref } from "./crossref.mjs";
-import { allowAction } from "./core.mjs";
+import { allowPublicOperation } from "./core.mjs";
 import { normalizeDoi } from "./research.mjs";
 import { discoverLiterature, discoverOpenAlex } from "./literature_discovery.mjs";
 import { normalizeDataCite } from "./provider_adapters.mjs";
@@ -251,7 +251,7 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
   if (!Array.isArray(references)) throw new Error("references array required");
   const report = [];
   const counts = {};
-  const publicArxiv = contract?.query_contains_private_data === false && allowAction(contract, "network");
+  const publicArxiv = contract?.query_contains_private_data === false && allowPublicOperation(contract, "read_public");
   const arxivIds = publicArxiv ? [...new Set(references.map(arxivIdentity).filter(Boolean))].slice(0,20) : [];
   let arxivRecords;
 
@@ -264,7 +264,7 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
     let candidate = key ? indexed_records[key] : null;
     const providersAttempted = [];
     let lookupStatus = null;
-    if (!candidate && doi && allowAction(contract, "network")) {
+    if (!candidate && doi && allowPublicOperation(contract, "read_public")) {
       const cr = await lookupCrossref(ref, contract, {fetcher});
       providersAttempted.push("crossref");
       if (cr.doi) {
@@ -299,12 +299,12 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
       candidate = arxivRecords.get(arxivId) ?? null;
       lookupStatus = null;
     }
-    if (!candidate && !doi && isbn && contract?.query_contains_private_data === false && allowAction(contract, "network")) {
+    if (!candidate && !doi && isbn && contract?.query_contains_private_data === false && allowPublicOperation(contract, "read_public")) {
       providersAttempted.push("openlibrary");
       candidate = await lookupOpenLibraryIsbn(isbn, fetcher);
     }
     if (!candidate && !ref.doi && ref.title && contract?.approved_public_search_query === ref.title &&
-        contract.query_contains_private_data === false && allowAction(contract, "network")) {
+        contract.query_contains_private_data === false && allowPublicOperation(contract, "search_public")) {
       for (const [provider, search] of [["crossref", discoverLiterature], ["openalex", discoverOpenAlex]]) {
         const discovery = await search(ref.title, contract, {rows:8, fetcher});
         providersAttempted.push(provider);

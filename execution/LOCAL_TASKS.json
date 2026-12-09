@@ -313,7 +313,7 @@
         "P02-R02",
         "V10-R05"
       ],
-      "procedure": "راجع جميع استدعاءات الملفات والشبكة والتنفيذ والتثبيت والنشر، واختبر symlinks/junctions وUNC وACL ومجلدات Windows المتجاورة، ورفض الإذن العام عند غياب الإذن الخاص. افصل اختبارات المضيف من فحص المسار النصي؛ لا تستخدم بيانات خاصة أو خدمات حية دون إذن. اختبر منع network العام على الاستدعاء المباشر لكل من search_public/read_public/download/upload/send. راجع execution/P02/privileged_callsite_candidates.json، صنف كل hit، وأكمل الجرد لجميع المكونات بالتحليل الدلالي؛ لا تحسب hit دليلاً على تغطية الأذونات.",
+      "procedure": "راجع جميع استدعاءات الملفات والشبكة والتنفيذ والتثبيت والنشر، واختبر symlinks/junctions وUNC وACL ومجلدات Windows المتجاورة، ورفض الإذن العام عند غياب الإذن الخاص. افصل اختبارات المضيف من فحص المسار النصي؛ لا تستخدم بيانات خاصة أو خدمات حية دون إذن. اختبر منع network العام على الاستدعاء المباشر لكل من search_public/read_public/download/upload/send. راجع execution/P02/privileged_callsite_candidates.json، صنف كل hit، وأكمل الجرد لجميع المكونات بالتحليل الدلالي؛ لا تحسب hit دليلاً على تغطية الأذونات. راجع مسارات analyze/run والتحقق الدفعي من المراجع وكتابة التعليقات، واختبر سباق إنشاء الملف وموافقة الكتابة الفعلية على Windows/Linux.",
       "evidence": "operation/call site/contract digest/allow-deny result/OS/version/fixture hash/limitations",
       "status": "OPEN_LOCAL",
       "actual_receipts": [],
@@ -331,7 +331,7 @@
         "V10-R09",
         "V9-R14"
       ],
-      "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة. استخدم reviewSkillSource() من scripts/v10_skill_source_reconcile.mjs للتحقق من إعادة بناء المصدر وبصمات الأسطر؛ لا تعتبر نجاح المطابقة الحرفية تغطية دلالية.",
+      "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة. استخدم reviewSkillSource() من scripts/v10_skill_source_reconcile.mjs للتحقق من إعادة بناء المصدر وبصمات الأسطر؛ لا تعتبر نجاح المطابقة الحرفية تغطية دلالية. راجع execution/P02/operating_contract_rule_bindings.json؛ تحقق من أن التغطية الدلالية لكل حكم لا تُختزل في اختبار مكون واحد.",
       "evidence": "before/after source hashes, per-rule semantic coverage, actual host/tokenizer metrics, portable/full/native tests, independent reviewer and approved migration",
       "status": "OPEN_LOCAL",
       "actual_receipts": [],

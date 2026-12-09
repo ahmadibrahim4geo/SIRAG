@@ -47,17 +47,20 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify CI on exact candidate; fix any failures",
-    "Complete per-callsite mediation and source-specific rule semantic review; actual host/tokenizer and role receipts",
-    "Complete gate applicability and final evidence manifest/test results; ask explicit owner approval before P03"
+    "Verify exact candidate CI; capture executed fixtures, correct regressions",
+    "Complete callsite mediation and independent operating contract/remaining source semantic review",
+    "Complete gate applicability and local handover; no activation or phase acceptance"
   ],
   "last_work": {
-    "parent_commit": "0a479e627475b1391969f8fef2b9fa9fb16e6412",
-    "source_partition": "PENDING_CI",
-    "privileged_callsite_candidates": 20,
-    "scope_files": 9,
-    "inherited_gate_ids": 44,
-    "handover_guard": "IMPLEMENTED_PENDING_CI",
+    "parent_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+    "verified_ci": {
+      "run_id": 48329860611,
+      "sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "conclusion": "success"
+    },
+    "runtime_edges": "IMPLEMENTED_PENDING_CI",
+    "operating_contract_mapping": 10,
+    "source_pins": "IMPLEMENTED_PENDING_CI",
     "handover": "PARTIAL_NOT_ACCEPTED"
   },
   "owner_architecture_decision": {

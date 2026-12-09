@@ -191,5 +191,6 @@
   "candidate_active": false,
   "limitations": [
     "Ranges are a curated minimum review set, not exhaustive semantic rules. No omitted section may be treated as optional by this inventory."
-  ]
+  ],
+  "candidate_git_blob": "8a8da9543736f8b4cc8b0bf48a570fb67c0d66d0"
 }

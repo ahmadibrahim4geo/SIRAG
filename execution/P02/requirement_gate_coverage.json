@@ -33,7 +33,8 @@
       "tests": [
         "tests/v10_permission_overlay.test.mjs",
         "tests/v10_workflow_delegation.test.mjs",
-        "tests/v10_language_governance.test.mjs"
+        "tests/v10_language_governance.test.mjs",
+        "tests/v10_p02_runtime_edges.test.mjs"
       ],
       "artifacts": [
         "scripts/core.mjs",
@@ -94,7 +95,8 @@
       "status": "PARTIAL",
       "tests": [
         "tests/v10_multi_axis_architecture.test.mjs",
-        "tests/v10_context_memory.test.mjs"
+        "tests/v10_context_memory.test.mjs",
+        "tests/v10_p02_runtime_edges.test.mjs"
       ],
       "artifacts": [
         "core/capability-discovery/select.mjs",
@@ -189,7 +191,8 @@
       "status": "PARTIAL",
       "tests": [
         "tests/v10_workflow_delegation.test.mjs",
-        "tests/v10_language_governance.test.mjs"
+        "tests/v10_language_governance.test.mjs",
+        "tests/v10_p02_runtime_edges.test.mjs"
       ],
       "artifacts": [
         "core/scope-contracts/task-contract.schema.json",
@@ -263,7 +266,8 @@
       "id": "V10-R09",
       "status": "PARTIAL",
       "tests": [
-        "tests/v10_context_memory.test.mjs"
+        "tests/v10_context_memory.test.mjs",
+        "tests/v10_p02_runtime_edges.test.mjs"
       ],
       "artifacts": [
         "core/capability-discovery/select.mjs"

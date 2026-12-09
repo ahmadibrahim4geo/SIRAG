@@ -1,0 +1,24 @@
+{
+  "run_id": 48329860611,
+  "head_sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148395012525,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    },
+    {
+      "id": 148395013201,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148395013414,
+      "name": "academic-render",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Verified prior candidate only; new fixtures pending CI"
+}
