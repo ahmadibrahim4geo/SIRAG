@@ -1,0 +1,200 @@
+{
+  "source_commit": "0a479e627475b1391969f8fef2b9fa9fb16e6412",
+  "scope": [
+    "scripts/core.mjs",
+    "scripts/sirag_mcp.mjs",
+    "scripts/research_source_folder.py",
+    "scripts/native_workflow.py",
+    "scripts/install_local_skill.py",
+    "scripts/run_workflow.mjs",
+    "scripts/research_plan_orchestrator.mjs",
+    "scripts/source_products.mjs",
+    "scripts/advisory_session.mjs"
+  ],
+  "rows": [
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 69,
+      "kind": "FILE_READ",
+      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
+      "excerpt": "cachedMethods = JSON.parse(readFileSync(new URL(\"../knowledge/methodologies/plan-method-index.json\", import.meta.url), \"utf8\"));",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 123,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
+      "excerpt": "writeFileSync(input,JSON.stringify(spec),{encoding:\"utf8\",flag:\"wx\"});",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 147,
+      "kind": "PROCESS",
+      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
+      "excerpt": "const res = spawnSync(bin, [...launcherArgs, \"-B\", \"-X\", \"utf8\", scriptPath, ...args], {",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 745,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
+      "excerpt": "writeFileSync(specFile, JSON.stringify(spec), \"utf8\");",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 817,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
+      "excerpt": "writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+\"\\n\",",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/native_workflow.py",
+      "line": 172,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "a0c1135a6cf58b8f3be8dc2e3d4a4c1e6aed8e05",
+      "excerpt": "if status=='FAIL':(t/'FAILED.txt').write_text('Partial outputs; do not publish.\\n',encoding='utf-8')",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/native_workflow.py",
+      "line": 180,
+      "kind": "FILE_READ",
+      "source_blob_sha": "a0c1135a6cf58b8f3be8dc2e3d4a4c1e6aed8e05",
+      "excerpt": "result=execute(json.loads(s.read_text(encoding='utf-8')),a.target);print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/install_local_skill.py",
+      "line": 42,
+      "kind": "FILE_READ",
+      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
+      "excerpt": "cache = {name: (ROOT / name).read_bytes().replace(b\"\\r\\n\", b\"\\n\") for name in paths}",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/install_local_skill.py",
+      "line": 51,
+      "kind": "FILE_READ",
+      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
+      "excerpt": "name: (dest / name).is_file() and (dest / name).read_bytes() == data",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/install_local_skill.py",
+      "line": 69,
+      "kind": "FILE_READ",
+      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
+      "excerpt": "existing = out.read_bytes()",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/install_local_skill.py",
+      "line": 80,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
+      "excerpt": "(dest / name).write_bytes(data)",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/run_workflow.mjs",
+      "line": 3,
+      "kind": "FILE_READ",
+      "source_blob_sha": "a4a3449d0955f889d0a4573eb4bc3fe12ec47c67",
+      "excerpt": "try{const path=process.argv[2];if(path===\"--list\"){console.log(JSON.stringify(LOCAL_OPERATIONS,null,2))}else{if(!path)throw Error(\"Usage: node scripts/run_workflow.mjs authorized-workflow.json\");const",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 15,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "if(create)mkdirSync(target,{mode:0o700});",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 24,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "const p=join(d,filename(s.revision));writeFileSync(p,JSON.stringify(s,null,2)+\"\\n\",{flag:\"wx\",mode:0o600});return p;",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 29,
+      "kind": "FILE_READ",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "const s=JSON.parse(readFileSync(p,\"utf8\"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error(\"Invalid snapshot\");return migrateSession(s);",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 34,
+      "kind": "FILE_READ",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "const fd = openSync(file,\"r\");",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 90,
+      "kind": "FILE_READ",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "function json(path){return JSON.parse(readFileSync(path,\"utf8\"))}",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 114,
+      "kind": "FILE_READ",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "const lock=join(d,\"project-memory-v10.lock\"),fd=openSync(lock,\"wx\",0o600);",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 129,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "writeFileSync(tmp,bytes,{flag:\"wx\",mode:0o600});renameSync(tmp,p);tmp=null;",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    },
+    {
+      "path": "scripts/advisory_session.mjs",
+      "line": 131,
+      "kind": "FILE_WRITE",
+      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
+      "excerpt": "}finally{if(tmp&&existsSync(tmp))unlinkSync(tmp);closeSync(fd);unlinkSync(lock)}",
+      "status": "REVIEW_REQUIRED",
+      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+    }
+  ],
+  "status": "PARTIAL_STATIC_CANDIDATES",
+  "limitations": [
+    "Nine selected files only; lexical match, not control-flow or exhaustive inventory; no secrets or private user data examined."
+  ]
+}

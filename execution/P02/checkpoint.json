@@ -47,27 +47,18 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify CI; generate actual source partition receipt",
-    "Complete remaining operation-level inventory, semantic rule mapping, inherited gates, and local handover",
-    "Do not activate compact SKILL or claim P02 accepted"
+    "Verify CI on exact candidate; fix any failures",
+    "Complete per-callsite mediation and source-specific rule semantic review; actual host/tokenizer and role receipts",
+    "Complete gate applicability and final evidence manifest/test results; ask explicit owner approval before P03"
   ],
   "last_work": {
-    "parent_commit": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
-    "verified_ci": {
-      "run_id": 48328819128,
-      "sha": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
-      "conclusion": "success"
-    },
-    "regression": "CLOSED_FOR_EXECUTED_FIXTURES",
-    "skill_source_partition": {
-      "sections": 23,
-      "lines": 262,
-      "critical_review_ranges": 8,
-      "status": "PENDING_CI",
-      "active": false
-    },
-    "responsibility_workflow": "IMPLEMENTED_PENDING_CI",
-    "direct_permission_guard": "IMPLEMENTED_PENDING_CI"
+    "parent_commit": "0a479e627475b1391969f8fef2b9fa9fb16e6412",
+    "source_partition": "PENDING_CI",
+    "privileged_callsite_candidates": 20,
+    "scope_files": 9,
+    "inherited_gate_ids": 44,
+    "handover_guard": "IMPLEMENTED_PENDING_CI",
+    "handover": "PARTIAL_NOT_ACCEPTED"
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

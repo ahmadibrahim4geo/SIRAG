@@ -425,99 +425,355 @@
         "id": "AW-A01",
         "status": "PARTIAL",
         "evidence": "core/contracts/awib-card.schema.json",
-        "blocker": "item rights and independent review"
+        "blocker": "item rights and independent review",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A03",
         "status": "PARTIAL",
         "evidence": "core/contracts/language-policy-v10.mjs",
-        "blocker": "full bank and dedup evidence absent"
+        "blocker": "full bank and dedup evidence absent",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A04",
         "status": "PARTIAL",
         "evidence": "scripts/diacritization/operations.py",
-        "blocker": "independent linguistic review and candidate CI"
+        "blocker": "independent linguistic review and candidate CI",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A08",
         "status": "PARTIAL",
         "evidence": "scripts/core.mjs",
-        "blocker": "all side-effect call sites and source rights not verified"
+        "blocker": "all side-effect call sites and source rights not verified",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A09",
         "status": "PARTIAL",
         "evidence": "core/contracts/language-policy-v10.mjs",
-        "blocker": "full retrieval/fallback integration"
+        "blocker": "full retrieval/fallback integration",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A10",
         "status": "PARTIAL",
         "evidence": "core/contracts/awib-card.schema.json",
-        "blocker": "independent human review absent"
+        "blocker": "independent human review absent",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "AW-A11",
         "status": "PARTIAL",
         "evidence": "execution/P02/skill_bootstrap_coverage.json",
-        "blocker": "actual context performance and critical rule coverage"
+        "blocker": "actual context performance and critical rule coverage",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B04",
         "status": "PARTIAL",
         "evidence": "scripts/v10_canonical_registry.mjs",
-        "blocker": "all numeric/functional claims incomplete"
+        "blocker": "all numeric/functional claims incomplete",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B05",
         "status": "PARTIAL",
         "evidence": "docs/V10_CAPABILITY_REGISTRY.md",
-        "blocker": "all docs and package surfaces not generated"
+        "blocker": "all docs and package surfaces not generated",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B06",
         "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B07",
         "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B10",
         "status": "PARTIAL",
         "evidence": "execution/P02/skill_bootstrap_coverage.json",
-        "blocker": "draft not active and semantic coverage unverified"
+        "blocker": "draft not active and semantic coverage unverified",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B11",
         "status": "PARTIAL",
         "evidence": "execution/P01/ADR-normative-precedence.md",
-        "blocker": "owner approval and conflict mapping outstanding"
+        "blocker": "owner approval and conflict mapping outstanding",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B12",
         "status": "PARTIAL",
         "evidence": "scripts/literature_discovery.mjs",
-        "blocker": "live route/rights and all side effects unverified"
+        "blocker": "live route/rights and all side effects unverified",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B15",
         "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
       },
       {
         "id": "V9-B16",
         "status": "BLOCKED",
         "evidence": "execution/P02/requirement_gate_coverage.json",
-        "blocker": "critical gates open"
+        "blocker": "critical gates open",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A01",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A02",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A03",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A04",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A05",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A06",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A07",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V5-A08",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A01",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A02",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A03",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A04",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A05",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A06",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A07",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "ML-A08",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "AW-A02",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "AW-A05",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "AW-A06",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "AW-A07",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "AW-A12",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P02/P04/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B01",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B02",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B03",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B08",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B09",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B13",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "V9-B14",
+        "status": "NOT_RUN",
+        "evidence": null,
+        "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
+        "closure_phase": "P01/P02/P07/P08/P09/P11",
+        "applicability": "REVIEW_REQUIRED"
       }
     ],
-    "limitation": "Selected applicable inherited governance gates; remaining gates require full applicability reconciliation, not silently N/A."
+    "limitation": "All 44 V5, ML, AW and V9 gate IDs enumerated from original plan tables. Individual applicability/closure and additional shared A/AD/V10 gates remain subject to review; no promotion to PASS."
   }
 }
