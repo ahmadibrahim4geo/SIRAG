@@ -353,6 +353,16 @@
     {
       "id": "P02-R02-T02",
       "path": "tests/test_v10_local_policy.py"
+    },
+    {
+      "id": "P02-R02-T02",
+      "path": "tests/test_v10_persistent_tm.py",
+      "limitation": "Persistent TM synthetic local policy only"
+    },
+    {
+      "id": "V10-R10",
+      "path": "tests/v10_p02_python_tm_boundaries.test.mjs",
+      "limitation": "MCP/Python snapshot fixture; actual host and expiry lifecycle pending"
     }
   ],
   "status": "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE",

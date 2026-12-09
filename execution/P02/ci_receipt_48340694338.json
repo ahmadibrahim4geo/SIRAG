@@ -1,0 +1,24 @@
+{
+  "run_id": 48340694338,
+  "head_sha": "61b1412ccdca7a6347c6c2a662c8b45c80dc29ac",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148433987238,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148433987851,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148433987953,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Exact parent commit; new snapshot fixtures pending"
+}

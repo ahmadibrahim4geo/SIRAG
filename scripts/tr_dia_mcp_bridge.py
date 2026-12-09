@@ -12,7 +12,7 @@ from scripts.benchmark.runner import run_benchmark
 from scripts.diacritization.operations import run_dia_operation
 from scripts.translation.pipeline import audit_translation_pair
 from scripts.translation.translation_memory import TranslationMemoryStore
-from scripts.v10_local_policy import bridge_contracts, require_local_actions, require_translation_memory
+from scripts.v10_local_policy import bridge_contracts, require_local_actions, require_translation_memory, require_private_file
 
 
 def main() -> int:
@@ -51,7 +51,17 @@ def main() -> int:
             mqm_profile=str(args.get("mqm_profile", "SIRAG-MQM-derived-1-5-10")),
         )
     elif action == "tm":
-        tm = TranslationMemoryStore()
+        contracts = bridge_contracts(args)
+        persistent = "store_path" in args or "save_path" in args
+        if persistent and not contracts:
+            raise ValueError("Persistent TM requires explicit V10 contract")
+        if persistent:
+            for c in contracts:
+                if "store_path" in args:
+                    require_private_file(c, args["store_path"], "read")
+                if "save_path" in args:
+                    require_private_file(c, args["save_path"], "write")
+        tm = TranslationMemoryStore(args.get("store_path"), contract=contracts[0] if contracts else None)
         for unit in args.get("units", []):
             tm.add_unit(
                 project_id=str(unit.get("project_id", "default")),
@@ -74,6 +84,8 @@ def main() -> int:
                 allow_cross_project=bool(args.get("allow_cross_project", False)),
             )
             out = {"matches": matches, "project_isolated": not bool(args.get("allow_cross_project", False))}
+        if "save_path" in args:
+            out["snapshot"] = tm.save(args["save_path"])
     elif action == "benchmark_status":
         mpath = ROOT / "benchmarks" / "manifests" / "b0_manifest.json"
         b4path = ROOT / "benchmarks" / "manifests" / "b4_target_manifest.json"

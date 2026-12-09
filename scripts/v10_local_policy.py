@@ -87,3 +87,32 @@ def require_translation_memory(contract, args):
         raise ValueError("Unknown translation memory operation")
     if action in ("export_tmx", "export_csv") and contract.get("translation_memory_export_v10") is not True:
         raise ValueError("V10 translation memory export forbidden")
+
+
+def require_private_file(contract, target, action):
+    """Exact path only, private existing parent, no Git tree or symlink component.
+
+    A preflight restriction, not a race-free OS sandbox. The trusted host must
+    provide private filesystem permissions and authenticate the contract.
+    """
+    if not opted_in(contract) or action not in ("read", "write"):
+        raise ValueError("Explicit V10 file policy required")
+    require_local_actions(contract, (action,))
+    paths = contract.get("input_paths" if action == "read" else "output_paths_v10")
+    if not _string_list(paths) or not paths:
+        raise ValueError("Explicit V10 file paths required")
+    raw = Path(target)
+    if not raw.is_absolute() or ".." in raw.parts:
+        raise ValueError("Absolute non-traversing private file path required")
+    parent = raw.parent.resolve(strict=True)
+    if parent != raw.parent or raw.is_symlink() or any(p.is_symlink() for p in raw.parents):
+        raise ValueError("Symlink path forbidden")
+    if any((p / ".git").exists() or (p / ".git").is_symlink() for p in (parent,*parent.parents)):
+        raise ValueError("Research memory must be outside Git")
+    if not any(Path(p).is_absolute() and Path(p) == raw for p in paths):
+        raise ValueError("V10 file outside task contract")
+    if action == "read" and not raw.is_file():
+        raise ValueError("Authorized snapshot not found")
+    if action == "write" and raw.exists():
+        raise ValueError("Existing snapshot cannot be overwritten")
+    return raw

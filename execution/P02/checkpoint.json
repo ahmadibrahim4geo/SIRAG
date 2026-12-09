@@ -52,28 +52,23 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI and resolve any regressions",
-    "Review remaining direct Python entrypoints and session/payload authority; actual host checks",
-    "Continue P02 semantic and normative scenario review; P03 not authorized"
+    "Verify exact candidate CI",
+    "Complete direct document CLI policy and semantic review; remaining normative scenarios and host tests",
+    "No P03 or phase acceptance"
   ],
   "last_work": {
-    "parent_commit": "3132f0e920e87ef52198db7a74eed465a4b626bf",
-    "prior_ci": {
-      "run_id": 48336985062,
-      "sha": "3132f0e920e87ef52198db7a74eed465a4b626bf",
-      "conclusion": "failure",
-      "failed_test": "annotation never overwrites existing target or bypasses opted-in write deny",
-      "cause": "denial error wording mismatch",
-      "repair": "preserve both previous forbidden and new forbids message forms; no permission relaxation",
-      "status": "FIXED_PENDING_CI"
+    "parent_commit": "61b1412ccdca7a6347c6c2a662c8b45c80dc29ac",
+    "verified_ci": {
+      "run_id": 48340694338,
+      "sha": "61b1412ccdca7a6347c6c2a662c8b45c80dc29ac",
+      "conclusion": "success"
     },
-    "python_policy": "IMPLEMENTED_PENDING_CI",
-    "translation_memory": "PROJECT_BOUND_OPT_IN_PENDING_CI",
-    "mcp_public_intersection": "IMPLEMENTED_PENDING_CI",
+    "prior_regression": "CLOSED_FOR_EXECUTED_FIXTURES",
+    "persistent_tm": "OPT_IN_NEW_SNAPSHOT_PENDING_CI",
     "phase_scope": "P02_ONLY",
     "handover": "PARTIAL_NOT_ACCEPTED",
     "limitations": [
-      "Python local mirror covers native workflow and TR/DIA bridge, not all direct CLI calls. TM in this bridge is ephemeral, not persistent project memory; consent identity supplied by host. Public intersection applies named MCP paths; no live provider calls made. No full E06 or semantic acceptance."
+      "Existing strict snapshots require read-authorized absolute paths outside Git. New snapshots only; no destructive update, no sync, no deletion or backup erasure. Trusted host consent/ACL and filesystem race checks remain local. Legacy behavior unchanged."
     ]
   },
   "owner_architecture_decision": {

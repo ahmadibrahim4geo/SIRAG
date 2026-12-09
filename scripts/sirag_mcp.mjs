@@ -443,6 +443,9 @@ export const MCP_TOOLS = [
         query: { type: "string" },
         domain: { type: "string" },
         allow_cross_project: { type: "boolean" },
+        store_path: {type:"string",description:"Explicit authorized local V10 snapshot input; outside Git"},
+        save_path: {type:"string",description:"Explicit authorized new V10 snapshot output; never overwrite"},
+        contract: {type:"object",description:"V10 scoped project and memory consent contract"},
         units: { type: "array", items: { type: "object" } }
       }
     }
@@ -818,7 +821,12 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_verify_reference":
       if(spec.annotation_target_path!==undefined)requireV10McpPath(args,spec.annotation_target_path,"write");break;
     case "sirag_translation_memory":
-      requireV10TranslationMemory(args);break;
+      requireV10TranslationMemory(args);
+      if(args.store_path!==undefined||args.save_path!==undefined){
+        if(!v10McpContracts(args).length)throw Error("Persistent TM requires explicit V10 contract");
+        if(args.store_path!==undefined)requireV10McpPath(args,args.store_path,"read");
+        if(args.save_path!==undefined)requireV10McpPath(args,args.save_path,"write");
+      }break;
     case "sirag_numeric_consistency":
     case "sirag_diacritize_arabic":
     case "sirag_translate_audit":
@@ -999,6 +1007,7 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_resolve_entity":
       return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "resolve_entity", args }));
     case "sirag_compute_equation":
+      requireV10McpAction(args,"run");
       return safeEquation(args.equation_id, args.variables);
     case "sirag_domain_qa":
       return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "domain_qa", args }));

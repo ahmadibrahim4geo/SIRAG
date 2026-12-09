@@ -28,11 +28,15 @@
       "artifacts": [
         "scripts/core.mjs",
         "core/scope-contracts/policy-v10.mjs",
-        "scripts/sirag_mcp.mjs"
+        "scripts/sirag_mcp.mjs",
+        "scripts/translation/translation_memory.py",
+        "scripts/v10_local_policy.py"
       ],
       "related_tests": [
         "tests/v10_public_scope.test.mjs",
-        "tests/v10_p02_runtime_edges.test.mjs"
+        "tests/v10_p02_runtime_edges.test.mjs",
+        "tests/test_v10_persistent_tm.py",
+        "tests/v10_p02_python_tm_boundaries.test.mjs"
       ],
       "status": "PARTIAL_MAPPING_NOT_ACCEPTED",
       "blocker": "Full filesystem and call-site proof incomplete"
@@ -124,10 +128,14 @@
       "description_ar": "حفظ المعنى والأرقام والمصادر والمقاطع المحمية",
       "artifacts": [
         "core/contracts/language-policy-v10.mjs",
-        "scripts/diacritization/operations.py"
+        "scripts/diacritization/operations.py",
+        "scripts/translation/translation_memory.py",
+        "scripts/v10_local_policy.py"
       ],
       "related_tests": [
-        "tests/test_v10_protected_output.py"
+        "tests/test_v10_protected_output.py",
+        "tests/test_v10_persistent_tm.py",
+        "tests/v10_p02_python_tm_boundaries.test.mjs"
       ],
       "status": "PARTIAL_MAPPING_NOT_ACCEPTED",
       "blocker": "Full protected-span detection and semantic fidelity unverified"
@@ -140,10 +148,14 @@
       "description_ar": "عدم الثقة في المدخلات الخارجية وحماية الأسرار والحقوق",
       "artifacts": [
         "scripts/core.mjs",
-        "execution/P01/rights_inventory.json"
+        "execution/P01/rights_inventory.json",
+        "scripts/translation/translation_memory.py",
+        "scripts/v10_local_policy.py"
       ],
       "related_tests": [
-        "tests/v10_public_scope.test.mjs"
+        "tests/v10_public_scope.test.mjs",
+        "tests/test_v10_persistent_tm.py",
+        "tests/v10_p02_python_tm_boundaries.test.mjs"
       ],
       "status": "PARTIAL_MAPPING_NOT_ACCEPTED",
       "blocker": "Upstream rights and prompt injection coverage incomplete"

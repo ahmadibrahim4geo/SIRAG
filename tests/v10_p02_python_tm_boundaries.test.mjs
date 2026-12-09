@@ -19,3 +19,24 @@ test("E06 conflicting nested public grants never override V10 network prohibitio
  const res=await callMcpTool("sirag_verify_reference",{contract,spec:{references:[{id:"fixture",doi:"10.1234/fixture"}],contract:inner}});
  assert.deepEqual(res.results[0].providers_attempted,[]);
 });
+
+import {mkdtempSync,rmSync,readFileSync,existsSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+test("V10 persistent TM crosses MCP and Python with explicit paths and no overwrite",async()=>{
+ const root=mkdtempSync(join(tmpdir(),"sirag-tm-")),prior=process.env.SIRAG_WORKSPACE_ROOT;
+ process.env.SIRAG_WORKSPACE_ROOT=root;
+ try{
+  const dest=join(root,"memory.json"),other=join(root,"other.json");
+  const c={...contract,allowed_actions:["read","run","write"],action_approvals:["run","write"],permissions_v10:{read_authorized_local:true,run:true,write_local:true},input_paths:[dest],output_paths_v10:[dest]};
+  await assert.rejects(callMcpTool("sirag_translation_memory",{...request,contract:c,save_path:other}),/outside task contract/);
+  assert.equal(existsSync(other),false);
+  const a=await callMcpTool("sirag_translation_memory",{...request,contract:c,save_path:dest});
+  assert.equal(a.snapshot.status,"NEW_LOCAL_SNAPSHOT");
+  const old=readFileSync(dest,"utf8");
+  const r=await callMcpTool("sirag_translation_memory",{...request,units:[],contract:c,store_path:dest});
+  assert.equal(r.matches.length,1);
+  await assert.rejects(callMcpTool("sirag_translation_memory",{...request,contract:c,save_path:dest}));
+  assert.equal(readFileSync(dest,"utf8"),old);
+ }finally{if(prior===undefined)delete process.env.SIRAG_WORKSPACE_ROOT;else process.env.SIRAG_WORKSPACE_ROOT=prior;rmSync(root,{recursive:true,force:true})}
+});
