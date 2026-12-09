@@ -1,0 +1,676 @@
+{
+  "schema_version": "1.0",
+  "status": "PARTIAL_CANONICAL_CROSSWALK",
+  "source_commit": "ad7021051d14926bca74dd3f8cd34142956887ae",
+  "source_blobs": {
+    "core/role-router/academic-product.mjs": "f9a28fe00a20771fe0262980508d8aefaff8c796",
+    "SKILL.md": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+    "standalone/SKILL.md": "e27d1794f8804c553868289100dbe10b2ae2acf6",
+    "reports/METHOD_ACCEPTANCE_MATRIX.json": "50c9dd36569b3e6d17f47627199033475d0c9bda",
+    "reports/V2_METHOD_ACCEPTANCE_MATRIX.json": "30b2bb2082c7ba4ae68437314119ad90511ab561",
+    "execution/P01/mcp_id_inventory.json": "93e78ddb9e3b45fbeede5a1d6516cc8d5aadae17"
+  },
+  "skills": [
+    {
+      "id": "research-planning",
+      "path": "skills/research-planning/SKILL.md",
+      "primary_group": "GR01",
+      "secondary_tags": []
+    },
+    {
+      "id": "research-feasibility",
+      "path": "skills/research-feasibility/SKILL.md",
+      "primary_group": "GR01",
+      "secondary_tags": []
+    },
+    {
+      "id": "literature-review",
+      "path": "skills/literature-review/SKILL.md",
+      "primary_group": "GR02",
+      "secondary_tags": []
+    },
+    {
+      "id": "systematic-review",
+      "path": "skills/systematic-review/SKILL.md",
+      "primary_group": "GR02",
+      "secondary_tags": []
+    },
+    {
+      "id": "research-gap-detection",
+      "path": "skills/research-gap-detection/SKILL.md",
+      "primary_group": "GR02",
+      "secondary_tags": []
+    },
+    {
+      "id": "bibliometrics",
+      "path": "skills/bibliometrics/SKILL.md",
+      "primary_group": "GR02",
+      "secondary_tags": []
+    },
+    {
+      "id": "source-verification",
+      "path": "skills/source-verification/SKILL.md",
+      "primary_group": "GR03",
+      "secondary_tags": []
+    },
+    {
+      "id": "claim-evidence-verification",
+      "path": "skills/claim-evidence-verification/SKILL.md",
+      "primary_group": "GR03",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-document-intelligence",
+      "path": "skills/scientific-document-intelligence/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-writing",
+      "path": "skills/scientific-writing/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "arabic-geographic-academic-writing",
+      "path": "skills/arabic-geographic-academic-writing/SKILL.md",
+      "primary_group": "GR04",
+      "secondary_tags": []
+    },
+    {
+      "id": "writing-style-learning",
+      "path": "skills/writing-style-learning/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "arabic-proofreading",
+      "path": "skills/arabic-proofreading/SKILL.md",
+      "primary_group": "GR04",
+      "secondary_tags": []
+    },
+    {
+      "id": "english-proofreading",
+      "path": "skills/english-proofreading/SKILL.md",
+      "primary_group": "GR05",
+      "secondary_tags": []
+    },
+    {
+      "id": "academic-translation",
+      "path": "skills/academic-translation/SKILL.md",
+      "primary_group": "GR05",
+      "secondary_tags": [
+        "GR04"
+      ]
+    },
+    {
+      "id": "arabic-diacritization",
+      "path": "skills/arabic-diacritization/SKILL.md",
+      "primary_group": "GR04",
+      "secondary_tags": []
+    },
+    {
+      "id": "academic-writing-authenticity",
+      "path": "skills/academic-writing-authenticity/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-review",
+      "path": "skills/scientific-review/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "contradiction-detection",
+      "path": "skills/contradiction-detection/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "thesis-consistency",
+      "path": "skills/thesis-consistency/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "peer-review",
+      "path": "skills/peer-review/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "research-defense",
+      "path": "skills/research-defense/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "reviewer-response",
+      "path": "skills/reviewer-response/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "field-research",
+      "path": "skills/field-research/SKILL.md",
+      "primary_group": "GR07",
+      "secondary_tags": [
+        "GR06",
+        "GR08"
+      ]
+    },
+    {
+      "id": "statistical-analysis",
+      "path": "skills/statistical-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "equation-validation",
+      "path": "skills/equation-validation/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "data-source-discovery",
+      "path": "skills/data-source-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "local-geospatial-data-discovery",
+      "path": "skills/local-geospatial-data-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "geospatial-data-inspection",
+      "path": "skills/geospatial-data-inspection/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-data-quality",
+      "path": "skills/scientific-data-quality/SKILL.md",
+      "primary_group": "GR03",
+      "secondary_tags": []
+    },
+    {
+      "id": "data-preparation",
+      "path": "skills/data-preparation/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "spatial-methodology-discovery",
+      "path": "skills/spatial-methodology-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "geographic-analysis",
+      "path": "skills/geographic-analysis/SKILL.md",
+      "primary_group": "GR07",
+      "secondary_tags": [
+        "GR06",
+        "GR08"
+      ]
+    },
+    {
+      "id": "spatial-analysis",
+      "path": "skills/spatial-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "spatial-statistics",
+      "path": "skills/spatial-statistics/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "network-analysis",
+      "path": "skills/network-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "terrain-analysis",
+      "path": "skills/terrain-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": [
+        "GR06",
+        "GR08"
+      ]
+    },
+    {
+      "id": "hydrological-analysis",
+      "path": "skills/hydrological-analysis/SKILL.md",
+      "primary_group": "GR08",
+      "secondary_tags": [
+        "GR06"
+      ]
+    },
+    {
+      "id": "multicriteria-analysis",
+      "path": "skills/multicriteria-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "remote-sensing-analysis",
+      "path": "skills/remote-sensing-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": [
+        "GR06"
+      ]
+    },
+    {
+      "id": "geospatial-engine-selection",
+      "path": "skills/geospatial-engine-selection/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "map-analysis",
+      "path": "skills/map-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "table-analysis",
+      "path": "skills/table-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "chart-analysis",
+      "path": "skills/chart-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-cartography",
+      "path": "skills/scientific-cartography/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "cartographic-color-science",
+      "path": "skills/cartographic-color-science/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "cartographic-symbolization",
+      "path": "skills/cartographic-symbolization/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-map-production",
+      "path": "skills/scientific-map-production/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "geospatial-analysis-review",
+      "path": "skills/geospatial-analysis-review/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "cartographic-quality-assurance",
+      "path": "skills/cartographic-quality-assurance/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-visualization",
+      "path": "skills/scientific-visualization/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "research-tool-generation",
+      "path": "skills/research-tool-generation/SKILL.md",
+      "primary_group": "GR09",
+      "secondary_tags": []
+    },
+    {
+      "id": "research-reproducibility",
+      "path": "skills/research-reproducibility/SKILL.md",
+      "primary_group": "GR03",
+      "secondary_tags": []
+    },
+    {
+      "id": "publication-ethics",
+      "path": "skills/publication-ethics/SKILL.md",
+      "primary_group": "GR03",
+      "secondary_tags": []
+    },
+    {
+      "id": "document-production",
+      "path": "skills/document-production/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-document-architecture",
+      "path": "skills/scientific-document-architecture/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "arabic-academic-formatting",
+      "path": "skills/arabic-academic-formatting/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": [
+        "GR04"
+      ]
+    },
+    {
+      "id": "thesis-dissertation-structure",
+      "path": "skills/thesis-dissertation-structure/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "scientific-report-production",
+      "path": "skills/scientific-report-production/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "academic-document-indexing",
+      "path": "skills/academic-document-indexing/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    },
+    {
+      "id": "academic-document-quality-assurance",
+      "path": "skills/academic-document-quality-assurance/SKILL.md",
+      "primary_group": "GR10",
+      "secondary_tags": []
+    }
+  ],
+  "board_roles": [
+    {
+      "id": "director",
+      "stage": "intake",
+      "responsibility": "Lock scope, approvals, product, dependencies and researcher decisions",
+      "primary_group": "GR01"
+    },
+    {
+      "id": "domain-specialist",
+      "stage": "review",
+      "responsibility": "Check disciplinary interpretation and terminology against inspected evidence",
+      "primary_group": "GR06"
+    },
+    {
+      "id": "literature-researcher",
+      "stage": "evidence",
+      "responsibility": "Search permitted literature, screen it and record access limits",
+      "primary_group": "GR02"
+    },
+    {
+      "id": "data-collector",
+      "stage": "evidence",
+      "responsibility": "Inventory supplied data or discover authorized candidates with provenance and rights",
+      "primary_group": "GR09"
+    },
+    {
+      "id": "source-verifier",
+      "stage": "evidence",
+      "responsibility": "Verify producer or bibliographic identity, publication status, access and claim locators",
+      "primary_group": "GR03"
+    },
+    {
+      "id": "methods-specialist",
+      "stage": "design",
+      "responsibility": "Check objective–data–method relationships and reproducibility",
+      "primary_group": "GR01"
+    },
+    {
+      "id": "statistician",
+      "stage": "analysis",
+      "responsibility": "Check calculations, assumptions, denominators and uncertainty with actual data",
+      "primary_group": "GR09"
+    },
+    {
+      "id": "gis-analyst",
+      "stage": "analysis",
+      "responsibility": "Check spatial inputs, CRS, units and reproducible geoprocessing",
+      "primary_group": "GR09"
+    },
+    {
+      "id": "cartographer",
+      "stage": "visuals",
+      "responsibility": "Review relevant map design and verify the visual against approved data",
+      "primary_group": "GR09"
+    },
+    {
+      "id": "visualization-specialist",
+      "stage": "visuals",
+      "responsibility": "Check relevant figures and tables against their source values and narrative",
+      "primary_group": "GR09"
+    },
+    {
+      "id": "academic-writer",
+      "stage": "drafting",
+      "responsibility": "Write only approved sections using the agreed structure and inspected evidence",
+      "primary_group": "GR10"
+    },
+    {
+      "id": "language-editor",
+      "stage": "language",
+      "responsibility": "Review permitted language categories and inspect exact edits for meaning preservation",
+      "primary_group": "GR04"
+    },
+    {
+      "id": "scientific-reviewer",
+      "stage": "review",
+      "responsibility": "Independently revisit claim support, design, results and limitations as a separate review pass",
+      "primary_group": "GR10"
+    },
+    {
+      "id": "integrity-reviewer",
+      "stage": "validation",
+      "responsibility": "Check provenance, permissions, attribution, citations, privacy and disclosed limitations",
+      "primary_group": "GR03"
+    },
+    {
+      "id": "document-specialist",
+      "stage": "assembly",
+      "responsibility": "Apply approved document styles, labels, fields and indices",
+      "primary_group": "GR10"
+    },
+    {
+      "id": "quality-assurance",
+      "stage": "delivery",
+      "responsibility": "Read back the actual artifact and verify accepted scope and preservation",
+      "primary_group": "GR10"
+    }
+  ],
+  "method_ids": [
+    "buffer",
+    "clip",
+    "intersect",
+    "union",
+    "dissolve",
+    "spatial-join",
+    "overlay",
+    "erase",
+    "near",
+    "euclidean-distance",
+    "geodesic-distance",
+    "nearest-neighbor",
+    "proximity",
+    "shortest-path",
+    "closest-facility",
+    "service-area",
+    "od-cost-matrix",
+    "centrality",
+    "connectivity",
+    "kernel-density",
+    "point-density",
+    "quadrat",
+    "point-pattern",
+    "moran-i",
+    "lisa",
+    "getis-ord-gi-star",
+    "spatial-weights",
+    "spatial-autocorrelation",
+    "spatial-regression",
+    "gwr-mgwr",
+    "model-diagnostics",
+    "idw",
+    "kriging",
+    "spline",
+    "rbf",
+    "cross-validation",
+    "ahp",
+    "topsis",
+    "weighted-overlay",
+    "fuzzy-overlay",
+    "suitability",
+    "sensitivity",
+    "horn-slope",
+    "aspect",
+    "curvature",
+    "tpi",
+    "tri",
+    "hillshade",
+    "profiles",
+    "geomorphometry",
+    "fill-breach",
+    "flow-direction",
+    "flow-accumulation",
+    "watershed",
+    "stream-extraction",
+    "drainage-morphometry",
+    "flood",
+    "landslide",
+    "erosion",
+    "desertification",
+    "drought",
+    "coastal-risk",
+    "urban-growth",
+    "urban-sprawl",
+    "land-use-transition",
+    "urban-suitability",
+    "population-density",
+    "population-distribution",
+    "population-concentration",
+    "population-change",
+    "areal-interpolation",
+    "service-indicators",
+    "coverage",
+    "efficiency",
+    "accessibility",
+    "spatial-equity",
+    "site-selection",
+    "capacity",
+    "climate-mean",
+    "climate-trend",
+    "climate-extremes",
+    "climate-interpolation",
+    "seasonal-comparison",
+    "preprocessing",
+    "spectral-indices",
+    "classification",
+    "change-detection",
+    "lst",
+    "viewshed",
+    "line-of-sight",
+    "terrain-panorama",
+    "landscape-metrics",
+    "fragmentation",
+    "landscape-connectivity",
+    "space-time",
+    "time-series",
+    "change-trend",
+    "random-forest",
+    "xgboost",
+    "spatial-ml",
+    "ml-classification-regression",
+    "mgwr-gam-backfitting",
+    "e2sfca-gaussian",
+    "crime-rate-per-100k",
+    "reilly-breaking-point",
+    "efficiency-gap-electoral",
+    "spatial-gini",
+    "clark-evans-r",
+    "space-time-prism-ppa",
+    "theis-1935",
+    "cooper-jacob-1946",
+    "thiem-1906",
+    "step-drawdown-jacob",
+    "theis-recovery",
+    "hydrochemical-cbe-sar",
+    "modflow6-manual-deck-probe",
+    "rational-si",
+    "nrcs-cn-si",
+    "muskingum-routing",
+    "nse-kge-pbias",
+    "manning-si",
+    "culvert-inlet-outlet",
+    "epa-swmm-5.2-adapter",
+    "alphaearth-dequantization",
+    "stac-cog-zarr-geoparquet",
+    "landsat-c2-qa-scaling",
+    "ogc-sensorthings-8check-qc",
+    "w3c-prov-rocrate-croissant"
+  ],
+  "mcp_ids": [
+    "sirag_advisory_session",
+    "sirag_apply_advisory_edits",
+    "sirag_audit_academic_evidence",
+    "sirag_audit_academic_text",
+    "sirag_audit_long_pdf",
+    "sirag_audit_source_report",
+    "sirag_benchmark_status",
+    "sirag_build_formatted_docx",
+    "sirag_compute_equation",
+    "sirag_data_source_product",
+    "sirag_diacritize_arabic",
+    "sirag_discover_data_sources",
+    "sirag_discover_geodata",
+    "sirag_discover_literature",
+    "sirag_domain_qa",
+    "sirag_examiner_review",
+    "sirag_export_provenance",
+    "sirag_export_references",
+    "sirag_extract_task_contract",
+    "sirag_geolex_lookup",
+    "sirag_lookup_knowledge",
+    "sirag_multi_layer_review",
+    "sirag_numeric_consistency",
+    "sirag_plan_page_budget",
+    "sirag_read_source_folder",
+    "sirag_repair_academic_numbering",
+    "sirag_resolve_entity",
+    "sirag_review_flow",
+    "sirag_review_manuscript",
+    "sirag_review_reporting",
+    "sirag_search_methods",
+    "sirag_session_charter",
+    "sirag_source_learning_plan",
+    "sirag_supervision",
+    "sirag_term_consistency",
+    "sirag_translate_audit",
+    "sirag_translation_memory",
+    "sirag_verify_claim_support",
+    "sirag_verify_reference"
+  ],
+  "counts": {
+    "skills": 61,
+    "board_roles": 16,
+    "methods": 128,
+    "mcp": 39
+  },
+  "limitations": [
+    "Source-derived snapshot, not scientific or host acceptance. Router aliases, knowledge/tool/test edges and documentation generator incomplete."
+  ]
+}

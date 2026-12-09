@@ -177,6 +177,25 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-011",
+      "phase": "P02/P08",
+      "priority": "P1",
+      "title": "اختبار الهيئة البحثية داخل المضيفين الفعليين",
+      "requirements": [
+        "P02-R03",
+        "V10-R04",
+        "V10-R06",
+        "V10-R07"
+      ],
+      "procedure": "اختبر المسار المختصر والمركب على المضيفات المتاحة؛ قارن ROLE_PASSES بالتنفيذ الفرعي الحقيقي فقط عند وجود API وإذن. سجل مخرجات فعلية لكل دور، ولا تختلق معرف subagent أو شهادة بشرية.",
+      "evidence": "host/version/task/role IDs/run IDs/artifact hashes/permissions/limits",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "ad7021051d14926bca74dd3f8cd34142956887ae"
     }
   ]
 }

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "status": "PARTIAL_CLASSIFICATION",
+  "groups": {
+    "GR01": [
+      "research-planning",
+      "research-feasibility"
+    ],
+    "GR02": [
+      "literature-review",
+      "systematic-review",
+      "research-gap-detection",
+      "bibliometrics"
+    ],
+    "GR03": [
+      "source-verification",
+      "claim-evidence-verification",
+      "publication-ethics",
+      "research-reproducibility",
+      "scientific-data-quality"
+    ],
+    "GR04": [
+      "arabic-geographic-academic-writing",
+      "arabic-proofreading",
+      "arabic-diacritization"
+    ],
+    "GR05": [
+      "english-proofreading",
+      "academic-translation"
+    ],
+    "GR06": [],
+    "GR07": [
+      "geographic-analysis",
+      "field-research"
+    ],
+    "GR08": [
+      "hydrological-analysis"
+    ],
+    "GR09": [
+      "statistical-analysis",
+      "equation-validation",
+      "data-source-discovery",
+      "local-geospatial-data-discovery",
+      "geospatial-data-inspection",
+      "data-preparation",
+      "spatial-methodology-discovery",
+      "spatial-analysis",
+      "spatial-statistics",
+      "network-analysis",
+      "terrain-analysis",
+      "multicriteria-analysis",
+      "remote-sensing-analysis",
+      "geospatial-engine-selection",
+      "map-analysis",
+      "table-analysis",
+      "chart-analysis",
+      "scientific-cartography",
+      "cartographic-color-science",
+      "cartographic-symbolization",
+      "scientific-map-production",
+      "geospatial-analysis-review",
+      "cartographic-quality-assurance",
+      "scientific-visualization",
+      "research-tool-generation"
+    ],
+    "GR10": [
+      "scientific-document-intelligence",
+      "scientific-writing",
+      "writing-style-learning",
+      "academic-writing-authenticity",
+      "scientific-review",
+      "contradiction-detection",
+      "thesis-consistency",
+      "peer-review",
+      "research-defense",
+      "reviewer-response",
+      "document-production",
+      "scientific-document-architecture",
+      "arabic-academic-formatting",
+      "thesis-dissertation-structure",
+      "scientific-report-production",
+      "academic-document-indexing",
+      "academic-document-quality-assurance"
+    ]
+  },
+  "secondary_tags": {
+    "geographic-analysis": [
+      "GR06",
+      "GR08"
+    ],
+    "field-research": [
+      "GR06",
+      "GR08"
+    ],
+    "terrain-analysis": [
+      "GR06",
+      "GR08"
+    ],
+    "remote-sensing-analysis": [
+      "GR06"
+    ],
+    "hydrological-analysis": [
+      "GR06"
+    ],
+    "academic-translation": [
+      "GR04"
+    ],
+    "arabic-academic-formatting": [
+      "GR04"
+    ]
+  },
+  "role_primary_groups": {
+    "director": "GR01",
+    "domain-specialist": "GR06",
+    "literature-researcher": "GR02",
+    "data-collector": "GR09",
+    "source-verifier": "GR03",
+    "methods-specialist": "GR01",
+    "statistician": "GR09",
+    "gis-analyst": "GR09",
+    "cartographer": "GR09",
+    "visualization-specialist": "GR09",
+    "academic-writer": "GR10",
+    "language-editor": "GR04",
+    "scientific-reviewer": "GR10",
+    "integrity-reviewer": "GR03",
+    "document-specialist": "GR10",
+    "quality-assurance": "GR10"
+  },
+  "limitations": [
+    "Functional classification, not deletion or new skills. GR06 has cross-group skills and no distinct primary skill ID in this proposed classification. Domain-specific crosswalk and all aliases remain incomplete."
+  ]
+}

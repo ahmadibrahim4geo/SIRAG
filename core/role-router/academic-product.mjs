@@ -202,3 +202,18 @@ export function academicBoard(session, product) {
   selection.add("quality-assurance");
   return Object.entries(boardResponsibilities).filter(([id]) => selection.has(id)).map(([id, [stage, responsibility]]) => ({id, stage, responsibility}));
 }
+
+// V10: planning only, derived from the existing selected board.
+export function researchBoardRegistry(){return Object.entries(boardResponsibilities).map(([id,[stage,responsibility]])=>({id,stage,responsibility}));}
+function makePlan(selected){
+ const order=["intake","design","evidence","analysis","visuals","drafting","language","review","validation","assembly","delivery"];
+ const ids=new Set(selected.map(r=>r.id));if(ids.size!==selected.length||!ids.has("director")||!ids.has("quality-assurance"))throw Error("Invalid research board");
+ const nodes=[];let previous=[];
+ for(const stage of order){const batch=selected.filter(r=>r.stage===stage),ordinary=batch.filter(r=>r.id!=="source-verifier"),verifier=batch.filter(r=>r.id==="source-verifier");
+ for(const r of ordinary)nodes.push({role_id:r.id,stage:r.stage,depends_on:[...previous],status:"NOT_RUN",execution_kind:"ROLE_PASS_PLANNED",receipt:null});
+ for(const r of verifier)nodes.push({role_id:r.id,stage:r.stage,depends_on:[...new Set([...previous,...ordinary.map(x=>x.id)])],status:"NOT_RUN",execution_kind:"ROLE_PASS_PLANNED",receipt:null});
+ if(batch.length)previous=verifier.length?verifier.map(r=>r.id):ordinary.map(r=>r.id);}
+ if(nodes.length!==selected.length)throw Error("Unmapped role stage");
+ return {schema_version:"1.0",status:"PLANNED_NOT_EXECUTED",execution_mode:"ROLE_PASSES",nodes,limitations:["Planning only; existing role receipts still require verified artifacts. No native subagent invocation."]};
+}
+export function planResearchBoard(session,product){return makePlan(academicBoard(session,product));}

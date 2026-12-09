@@ -16,18 +16,18 @@
   "requirements": {
     "P02-R01": "PARTIAL",
     "P02-R02": "PARTIAL",
-    "P02-R03": "NOT_STARTED",
-    "P02-R04": "NOT_STARTED",
+    "P02-R03": "PARTIAL",
+    "P02-R04": "PARTIAL",
     "P02-R05": "NOT_STARTED",
     "P02-R06": "NOT_STARTED",
-    "V10-R04": "NOT_STARTED",
+    "V10-R04": "PARTIAL",
     "V10-R05": "PARTIAL",
-    "V10-R06": "NOT_STARTED",
-    "V10-R07": "NOT_STARTED",
+    "V10-R06": "PARTIAL",
+    "V10-R07": "PARTIAL",
     "V10-R08": "NOT_STARTED",
     "V10-R09": "NOT_STARTED",
     "V10-R10": "NOT_STARTED",
-    "V10-R11": "NOT_STARTED",
+    "V10-R11": "PARTIAL",
     "V5-R02": "NOT_STARTED",
     "AW-R02": "NOT_STARTED"
   },
@@ -38,16 +38,33 @@
       "tests/v10_permission_overlay.test.mjs"
     ],
     "scope": "Optional explicit V10 restrictive permission overlay on existing allowAction; legacy contracts unchanged, missing axes deny opt-in contract, no implicit grants. Generic legacy network needs both search/read for opt-in until migrated.",
-    "test_status": "PENDING_CI",
+    "test_status": "CI_SUCCESS",
     "limitations": [
       "Not full policy migration; does not yet bind every caller or delegate; not a security sandbox. Runtime contract producer unchanged."
-    ]
+    ],
+    "ci_run": 48321554379,
+    "verified_sha": "ad7021051d14926bca74dd3f8cd34142956887ae"
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI and all legacy calls",
-    "Map current contract producers and migrate opt-in with explicit approval receipts",
-    "Build canonical claims generator and role registry from existing IDs",
-    "Continue independent P01 evidence and add local tasks as discovered"
-  ]
+    "Verify candidate CI and registry derivation",
+    "Complete scope axes and contract producer migration",
+    "Extend workflow state/invalidation and local memory",
+    "Bind role aliases and knowledge/tool/test edges; implement canonical docs drift generator",
+    "Preserve P01 blockers and local queue"
+  ],
+  "last_work": {
+    "parent_commit": "ad7021051d14926bca74dd3f8cd34142956887ae",
+    "registry_counts": {
+      "skills": 61,
+      "board_roles": 16,
+      "methods": 128,
+      "mcp": 39
+    },
+    "board_plan": "IMPLEMENTED_PENDING_CI",
+    "source_derived_registry": "IMPLEMENTED_PENDING_CI",
+    "limitations": [
+      "Role planning, not execution; no actual subagents or full workflow engine yet. Canonical docs rendering and exact claim drift check pending."
+    ]
+  }
 }

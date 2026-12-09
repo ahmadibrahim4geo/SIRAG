@@ -1,7 +1,7 @@
 import {allowAction} from "../../scripts/core.mjs";
 import {createHash} from "node:crypto";
 import {resolveRoute} from "./router.mjs";
-import {academicBoard,academicProductRoute,captureProduct,outlineSections,writingOutlineScope} from "./academic-product.mjs";
+import {academicBoard,academicProductRoute,captureProduct,outlineSections,writingOutlineScope,planResearchBoard} from "./academic-product.mjs";
 
 const fields=["idea","purpose","discipline","geography","period","data","academic_level","guidelines","constraints","language"];
 const questions={
@@ -377,7 +377,7 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s,readRoleResult){
- return {academic_product:productSummary(s),research_board:boardPlan(s,readRoleResult),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
+ return {academic_product:productSummary(s),research_board:boardPlan(s,readRoleResult),research_board_plan:planResearchBoard(s,currentProduct(s)),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){
