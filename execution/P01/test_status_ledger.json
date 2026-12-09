@@ -1,0 +1,3211 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "run_id": 47648821881,
+  "evidence_kind": "historical logs of exact baseline; parsed now, not rerun",
+  "jobs": [
+    {
+      "job_id": 146079919362,
+      "collected": 264,
+      "accounted": 264,
+      "counts": {
+        "PASS": 190,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 74,
+        "XFAIL": 0,
+        "XPASS": 0
+      },
+      "complete": true,
+      "all_pass": false,
+      "records": [
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_existing_section_and_live_index_collision",
+          "name": "test_existing_section_and_live_index_collision",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_rejects_stale_and_ambiguous_edits",
+          "name": "test_rejects_stale_and_ambiguous_edits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_repair_and_preservation",
+          "name": "test_repair_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_word_refreshes_repaired_index_after_pagination_changes",
+          "name": "test_word_refreshes_repaired_index_after_pagination_changes",
+          "status": "SKIP",
+          "reason": "'Desktop Word COM host test deferred for this run'"
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_format_and_preservation",
+          "name": "test_format_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_outline_order_and_duplicates",
+          "name": "test_outline_order_and_duplicates",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_stale_or_unapproved_refusal",
+          "name": "test_stale_or_unapproved_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_footer_repair.FooterRepair.test_missing_footer_and_preservation",
+          "name": "test_missing_footer_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_footer_repair.FooterRepair.test_refuse_complex_sections",
+          "name": "test_refuse_complex_sections",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_correct_and_arabic_digits",
+          "name": "test_correct_and_arabic_digits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_moved_deleted_duplicate_stale",
+          "name": "test_moved_deleted_duplicate_stale",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_physical_is_not_printed",
+          "name": "test_physical_is_not_printed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_refuses_protected_fields",
+          "name": "test_refuses_protected_fields",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_unverified_and_invalid_page",
+          "name": "test_unverified_and_invalid_page",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_wrong_order_and_dangling",
+          "name": "test_wrong_order_and_dangling",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_zotero_preservation_inventory_is_opt_in",
+          "name": "test_zotero_preservation_inventory_is_opt_in",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_pdf_index_evidence.PdfIndexEvidenceTests.test_real_pdf_and_wrong_label_or_link",
+          "name": "test_real_pdf_and_wrong_label_or_link",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_pdf_index_evidence.PdfIndexEvidenceTests.test_same_page_wrong_anchor_and_title",
+          "name": "test_same_page_wrong_anchor_and_title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_compactness",
+          "name": "test_compactness",
+          "status": "SKIP",
+          "reason": "'Optional spatial dependencies unavailable'"
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_horizon",
+          "name": "test_horizon",
+          "status": "SKIP",
+          "reason": "'Optional spatial dependencies unavailable'"
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_kriging",
+          "name": "test_kriging",
+          "status": "SKIP",
+          "reason": "'Optional spatial dependencies unavailable'"
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_pattern",
+          "name": "test_pattern",
+          "status": "SKIP",
+          "reason": "'Optional spatial dependencies unavailable'"
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_regression",
+          "name": "test_regression",
+          "status": "SKIP",
+          "reason": "'Optional spatial dependencies unavailable'"
+        },
+        {
+          "id": "test_advisory_apply.AdvisoryApplyTests.test_only_selected_edit",
+          "name": "test_only_selected_edit",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_docx_changed_run_only",
+          "name": "test_docx_changed_run_only",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_only_changed_word",
+          "name": "test_only_changed_word",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_preserve_numbers_and_escape",
+          "name": "test_preserve_numbers_and_escape",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_anti_stub_scan.AntiStubScanTests.test_detects_python_pass_ellipsis_todo_and_empty_files",
+          "name": "test_detects_python_pass_ellipsis_todo_and_empty_files",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_anti_stub_scan.AntiStubScanTests.test_repo_has_zero_stubs",
+          "name": "test_repo_has_zero_stubs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_categories_and_protection",
+          "name": "test_categories_and_protection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_exact_span_and_cross_run",
+          "name": "test_exact_span_and_cross_run",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_report_only_and_highlight",
+          "name": "test_report_only_and_highlight",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_stable_ids_and_contextual_grammar",
+          "name": "test_stable_ids_and_contextual_grammar",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_b0_manifests_and_fixtures_integrity",
+          "name": "test_b0_manifests_and_fixtures_integrity",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_contamination_and_fake_gold_rejection",
+          "name": "test_contamination_and_fake_gold_rejection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_deterministic_split_isolation",
+          "name": "test_deterministic_split_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_generator_reproduces_tracked_b0_files",
+          "name": "test_generator_reproduces_tracked_b0_files",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_gold_and_human_eval_honest_blocked",
+          "name": "test_gold_and_human_eval_honest_blocked",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_jsonl_and_parquet_shard_generation_and_resume",
+          "name": "test_jsonl_and_parquet_shard_generation_and_resume",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_antigravity_stages_the_short_entry_and_exact_full_workflow",
+          "name": "test_antigravity_stages_the_short_entry_and_exact_full_workflow",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_archive_verifier_checks_source_bytes_before_running_fixtures",
+          "name": "test_archive_verifier_checks_source_bytes_before_running_fixtures",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_build_integrity_and_refusal",
+          "name": "test_build_integrity_and_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_linked_ancestor_cannot_escape_repository",
+          "name": "test_linked_ancestor_cannot_escape_repository",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_secret_and_missing_manifest_rejected_before_output",
+          "name": "test_secret_and_missing_manifest_rejected_before_output",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_contracts.Contracts.test_method_index_draft_structure",
+          "name": "test_method_index_draft_structure",
+          "status": "SKIP",
+          "reason": "'Optional JSON Schema dependency unavailable'"
+        },
+        {
+          "id": "test_contracts.Contracts.test_schema_and_examples",
+          "name": "test_schema_and_examples",
+          "status": "SKIP",
+          "reason": "'Optional JSON Schema dependency unavailable'"
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_assemble_document",
+          "name": "test_assemble_document",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_equation_appendix_sequences",
+          "name": "test_equation_appendix_sequences",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_incomplete_and_heading_only",
+          "name": "test_incomplete_and_heading_only",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_numbering_sections_bookmarks_and_references",
+          "name": "test_numbering_sections_bookmarks_and_references",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_researcher_pagination_options",
+          "name": "test_researcher_pagination_options",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_advisory_bridge",
+          "name": "test_advisory_bridge",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_different_format_and_numeric_refusal",
+          "name": "test_different_format_and_numeric_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_equivalent_runs_exact_span",
+          "name": "test_equivalent_runs_exact_span",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_adjustment",
+          "name": "test_adjustment",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_anova_rank",
+          "name": "test_anova_rank",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_chi_square",
+          "name": "test_chi_square",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_gi_star",
+          "name": "test_gi_star",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_global_moran",
+          "name": "test_global_moran",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_local_moran",
+          "name": "test_local_moran",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_paired",
+          "name": "test_paired",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_spi_gamma",
+          "name": "test_spi_gamma",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_spi_zeros_and_insufficient",
+          "name": "test_spi_zeros_and_insufficient",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_all_51_b0_dia_cases",
+          "name": "test_all_51_b0_dia_cases",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_complete_preserves_existing_marks",
+          "name": "test_complete_preserves_existing_marks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_der_wer_14_metrics_and_mutation_detection",
+          "name": "test_der_wer_14_metrics_and_mutation_detection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_remove_policies_preserve_hamza_and_quran",
+          "name": "test_remove_policies_preserve_hamza_and_quran",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_selective_ambiguity_and_full_mode_preserve_quoted_text_and_final_alif",
+          "name": "test_selective_ambiguity_and_full_mode_preserve_quoted_text_and_final_alif",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_unicode_contract_shadda_and_invalids",
+          "name": "test_unicode_contract_shadda_and_invalids",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_docx_review.DocxTests.test_package_and_scope",
+          "name": "test_package_and_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_environment_native.Environment.test_degradation",
+          "name": "test_degradation",
+          "status": "SKIP",
+          "reason": "'Optional NumPy unavailable'"
+        },
+        {
+          "id": "test_environment_native.Environment.test_flood_scenario_and_unknown",
+          "name": "test_flood_scenario_and_unknown",
+          "status": "SKIP",
+          "reason": "'Optional NumPy unavailable'"
+        },
+        {
+          "id": "test_environment_native.Environment.test_viewshed",
+          "name": "test_viewshed",
+          "status": "SKIP",
+          "reason": "'Optional NumPy unavailable'"
+        },
+        {
+          "id": "test_extract_style_profile.StyleExtractorTests.test_e12_extracts_explicit_institutional_guide_text_without_guessing_missing",
+          "name": "test_e12_extracts_explicit_institutional_guide_text_without_guessing_missing",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_extract_style_profile.StyleExtractorTests.test_e12_extracts_observed_docx_sample_settings",
+          "name": "test_e12_extracts_observed_docx_sample_settings",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_contextual_disambiguation_and_abstention",
+          "name": "test_contextual_disambiguation_and_abstention",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_explicit_registry_country_and_placeholder",
+          "name": "test_explicit_registry_country_and_placeholder",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_gazetteer_15000_plus_and_no_fabricated_vocalization",
+          "name": "test_gazetteer_15000_plus_and_no_fabricated_vocalization",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_geoscience_entities_separated_from_gazetteer",
+          "name": "test_geoscience_entities_separated_from_gazetteer",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_same_country_homonyms_and_historical_year",
+          "name": "test_same_country_homonyms_and_historical_year",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_areal",
+          "name": "test_areal",
+          "status": "SKIP",
+          "reason": "'Optional vector dependencies unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_centrality",
+          "name": "test_centrality",
+          "status": "SKIP",
+          "reason": "'Optional network dependency unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_curvature",
+          "name": "test_curvature",
+          "status": "SKIP",
+          "reason": "'Optional numeric dependency unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_geodesic",
+          "name": "test_geodesic",
+          "status": "SKIP",
+          "reason": "'Optional geodesic dependencies unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_kde",
+          "name": "test_kde",
+          "status": "SKIP",
+          "reason": "'Optional KDE dependencies unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_lst",
+          "name": "test_lst",
+          "status": "SKIP",
+          "reason": "'Optional raster dependencies unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_profile_and_los",
+          "name": "test_profile_and_los",
+          "status": "SKIP",
+          "reason": "'Optional raster dependencies unavailable'"
+        },
+        {
+          "id": "test_geographic_native.Geography.test_rbf",
+          "name": "test_rbf",
+          "status": "SKIP",
+          "reason": "'Optional RBF dependencies unavailable'"
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_acronyms_disambiguation_and_lookup_latency",
+          "name": "test_acronyms_disambiguation_and_lookup_latency",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_domain_packs_and_geoscience_tracks",
+          "name": "test_domain_packs_and_geoscience_tracks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_geolex_coverage_uniqueness_and_honest_statuses",
+          "name": "test_geolex_coverage_uniqueness_and_honest_statuses",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_importer_security_and_license_isolation",
+          "name": "test_importer_security_and_license_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geometry_repair.GeometryRepair.test_repair_area_change_block",
+          "name": "test_repair_area_change_block",
+          "status": "SKIP",
+          "reason": "'Optional vector repair dependencies unavailable'"
+        },
+        {
+          "id": "test_geometry_repair.GeometryRepair.test_repair_spike_and_guard",
+          "name": "test_repair_spike_and_guard",
+          "status": "SKIP",
+          "reason": "'Optional vector repair dependencies unavailable'"
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_arcmap_rejects_python_three_before_loading_arcpy",
+          "name": "test_arcmap_rejects_python_three_before_loading_arcpy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_reports_a_missing_executable",
+          "name": "test_reports_a_missing_executable",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_reports_initialization_process_failure",
+          "name": "test_reports_initialization_process_failure",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_antigravity_staging_preserves_both_files_and_requires_explicit_replacement",
+          "name": "test_antigravity_staging_preserves_both_files_and_requires_explicit_replacement",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_install_check_and_refuse_overwrite",
+          "name": "test_install_check_and_refuse_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_new_targets_opencode_gemini_and_copilot_resolve_paths_and_install",
+          "name": "test_new_targets_opencode_gemini_and_copilot_resolve_paths_and_install",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inventory_extended.ExtendedInventory.test_format_recognition_and_limits",
+          "name": "test_format_recognition_and_limits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inventory_extended.ExtendedInventory.test_real_mixed_inventory",
+          "name": "test_real_mixed_inventory",
+          "status": "SKIP",
+          "reason": "'Optional dependencies unavailable'"
+        },
+        {
+          "id": "test_inventory.InventoryTests.test_read_only_and_missing_sidecars",
+          "name": "test_read_only_and_missing_sidecars",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_map_native.NativeMapTest.test_arabic_choropleth_png",
+          "name": "test_arabic_choropleth_png",
+          "status": "SKIP",
+          "reason": "'Optional map dependencies unavailable'"
+        },
+        {
+          "id": "test_map_series.MapSeries.test_common_support_and_breaks",
+          "name": "test_common_support_and_breaks",
+          "status": "SKIP",
+          "reason": "'Optional cartography libraries unavailable'"
+        },
+        {
+          "id": "test_method_completion.BasinMetrics.test_invalid_network",
+          "name": "test_invalid_network",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.BasinMetrics.test_known_basin",
+          "name": "test_known_basin",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.GWRValidation.test_leakage",
+          "name": "test_leakage",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_method_completion.GWRValidation.test_nested_linear_known_answer",
+          "name": "test_nested_linear_known_answer",
+          "status": "SKIP",
+          "reason": "'Optional native science libraries unavailable'"
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_archive_traversal",
+          "name": "test_archive_traversal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_docx_real_package_and_track",
+          "name": "test_docx_real_package_and_track",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_excel_formula",
+          "name": "test_excel_formula",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_pdf_coverage",
+          "name": "test_pdf_coverage",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_terrain_raster",
+          "name": "test_terrain_raster",
+          "status": "SKIP",
+          "reason": "'Optional dependencies unavailable'"
+        },
+        {
+          "id": "test_native_gis.RasterTest.test_ndvi_fixture",
+          "name": "test_ndvi_fixture",
+          "status": "SKIP",
+          "reason": "'optional raster libraries unavailable'"
+        },
+        {
+          "id": "test_native_gis.VectorTest.test_buffer_clip_reproject",
+          "name": "test_buffer_clip_reproject",
+          "status": "SKIP",
+          "reason": "'optional vector libraries unavailable'"
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_pipeline_rejects_unknown_and_failed_steps",
+          "name": "test_pipeline_rejects_unknown_and_failed_steps",
+          "status": "SKIP",
+          "reason": "'Optional native workflow dependencies unavailable'"
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_terrain_and_landcover",
+          "name": "test_terrain_and_landcover",
+          "status": "SKIP",
+          "reason": "'Optional native workflow dependencies unavailable'"
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_vector_and_map",
+          "name": "test_vector_and_map",
+          "status": "SKIP",
+          "reason": "'Optional native workflow dependencies unavailable'"
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_viewshed_geotiff_preserves_scope_and_visibility_classes",
+          "name": "test_viewshed_geotiff_preserves_scope_and_visibility_classes",
+          "status": "SKIP",
+          "reason": "'Optional native workflow dependencies unavailable'"
+        },
+        {
+          "id": "test_network_native.NetworkTest.test_directed_network_gpkg",
+          "name": "test_directed_network_gpkg",
+          "status": "SKIP",
+          "reason": "'Optional GIS dependencies unavailable'"
+        },
+        {
+          "id": "test_numeric_consistency.TestNumericConsistencyBenchmark.test_64_known_answer_statistical_grim_and_table_cases",
+          "name": "test_64_known_answer_statistical_grim_and_table_cases",
+          "status": "SKIP",
+          "reason": "'scipy optional in offline CI mode'"
+        },
+        {
+          "id": "test_numeric_consistency.TestNumericConsistencyBenchmark.test_pure_python_grim_table_and_abstract_checks_work_offline",
+          "name": "test_pure_python_grim_table_and_abstract_checks_work_offline",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_pdf_corpus.Corpus.test_100_pdfs",
+          "name": "test_100_pdfs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_pdf_corpus.Corpus.test_ocr_policy",
+          "name": "test_ocr_policy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_extraction_ledger_links_verified_sources_with_no_auto_apply",
+          "name": "test_extraction_ledger_links_verified_sources_with_no_auto_apply",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_geospatial_sources_and_easi_ledger",
+          "name": "test_geospatial_sources_and_easi_ledger",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_unified_source_registry_and_aliases",
+          "name": "test_unified_source_registry_and_aliases",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_capability_probe_is_lazy_and_never_imports_heavy_libs",
+          "name": "test_capability_probe_is_lazy_and_never_imports_heavy_libs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_t0_text_proofreading_runs_offline_without_gis_or_geoai",
+          "name": "test_t0_text_proofreading_runs_offline_without_gis_or_geoai",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_task_contract_schema_valid_json_and_required_fields",
+          "name": "test_task_contract_schema_valid_json_and_required_fields",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_200_case_multi_axis_fixture_passes_deterministic_oracles",
+          "name": "test_200_case_multi_axis_fixture_passes_deterministic_oracles",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_full_42000_quality_max_in_memory_dedup_leakage_and_oracles",
+          "name": "test_full_42000_quality_max_in_memory_dedup_leakage_and_oracles",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_v4_and_quality_max_manifests_validate",
+          "name": "test_v4_and_quality_max_manifests_validate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_exporters_jsonl_csv_tbx_skos_and_formula_safety",
+          "name": "test_exporters_jsonl_csv_tbx_skos_and_formula_safety",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_master_indexes_and_r01_r60_sources",
+          "name": "test_master_indexes_and_r01_r60_sources",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_unesco_official_direct_and_provisional_distinction",
+          "name": "test_unesco_official_direct_and_provisional_distinction",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_abjad_word_zwnj_and_strict_vs_variant_policy",
+          "name": "test_abjad_word_zwnj_and_strict_vs_variant_policy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_independent_arabic_evaluation_harness_requires_consent_and_anonymizes",
+          "name": "test_independent_arabic_evaluation_harness_requires_consent_and_anonymizes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_omml_equation_creation_protection_and_optional_word_render",
+          "name": "test_omml_equation_creation_protection_and_optional_word_render",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_all_8_language_groups_routable_and_never_claim_unverified_human_accept",
+          "name": "test_all_8_language_groups_routable_and_never_claim_unverified_human_accept",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_direct_non_english_bidirectional_pairs_no_hidden_pivot",
+          "name": "test_direct_non_english_bidirectional_pairs_no_hidden_pivot",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_non_arabic_rtl_isolation_and_south_asian_combining_marks",
+          "name": "test_non_arabic_rtl_isolation_and_south_asian_combining_marks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_200_case_initial_diagnostic_batch_across_all_17_branches",
+          "name": "test_200_case_initial_diagnostic_batch_across_all_17_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_catalog_covers_all_17_q16_human_branches",
+          "name": "test_catalog_covers_all_17_q16_human_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_privacy_maup_and_method_guards",
+          "name": "test_privacy_maup_and_method_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_200_case_initial_diagnostic_batch_across_all_12_branches",
+          "name": "test_200_case_initial_diagnostic_batch_across_all_12_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_catalog_covers_all_12_physical_geoscience_branches",
+          "name": "test_catalog_covers_all_12_physical_geoscience_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_single_spectral_index_regional_transfer_and_civil_guards",
+          "name": "test_single_spectral_index_regional_transfer_and_civil_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_10_subfields_regional_profiles_books_and_9_indexes",
+          "name": "test_10_subfields_regional_profiles_books_and_9_indexes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_2000_case_groundwater_research_suite",
+          "name": "test_2000_case_groundwater_research_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_examiner_critique_guards_block_classic_traps",
+          "name": "test_examiner_critique_guards_block_classic_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_2000_case_analytical_groundwater_suite",
+          "name": "test_2000_case_analytical_groundwater_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_hydrochemistry_water_budget_well_audit_and_modflow_deck",
+          "name": "test_hydrochemistry_water_budget_well_audit_and_modflow_deck",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_theis_cooper_jacob_thiem_step_and_recovery",
+          "name": "test_theis_cooper_jacob_thiem_step_and_recovery",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase10_hydrology.Phase10HydrologyTest.test_2000_case_hydrology_suite",
+          "name": "test_2000_case_hydrology_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase10_hydrology.Phase10HydrologyTest.test_routes_dem_idf_and_calibration_anti_traps",
+          "name": "test_routes_dem_idf_and_calibration_anti_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_2000_case_hydraulics_suite",
+          "name": "test_2000_case_hydraulics_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_9_country_profiles_manning_culvert_and_report_review",
+          "name": "test_9_country_profiles_manning_culvert_and_report_review",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_real_swmm_execution_when_installed_or_honest_absent",
+          "name": "test_real_swmm_execution_when_installed_or_honest_absent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_2000_case_q12_native_gis_suite",
+          "name": "test_2000_case_q12_native_gis_suite",
+          "status": "SKIP",
+          "reason": "'Optional NumPy/SciPy dependencies unavailable'"
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_desktop_format_and_crs_guards",
+          "name": "test_desktop_format_and_crs_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_mgwr_backfitting_converges_and_improves_over_ols",
+          "name": "test_mgwr_backfitting_converges_and_improves_over_ols",
+          "status": "SKIP",
+          "reason": "'Optional NumPy/SciPy dependencies unavailable'"
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_4000_case_q05_and_q06_suites",
+          "name": "test_4000_case_q05_and_q06_suites",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_alphaearth_quantization_billing_and_vintage",
+          "name": "test_alphaearth_quantization_billing_and_vintage",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_baseline_first_gnn_xai_stac_cloud_eo_and_landsat",
+          "name": "test_baseline_first_gnn_xai_stac_cloud_eo_and_landsat",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase14_iot_aiot.Phase14IotAiotTest.test_2000_case_q07_iot_suite",
+          "name": "test_2000_case_q07_iot_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase14_iot_aiot.Phase14IotAiotTest.test_read_only_boundary_sensorthings_and_8check_qc",
+          "name": "test_read_only_boundary_sensorthings_and_8check_qc",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase15_security_provenance.Phase15SecurityAndProvenanceTest.test_2000_case_q09_security_suite",
+          "name": "test_2000_case_q09_security_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase15_security_provenance.Phase15SecurityAndProvenanceTest.test_path_zip_weights_secrets_prov_and_sbom",
+          "name": "test_path_zip_weights_secrets_prov_and_sbom",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase16_quality_max_v2.Phase16QualityMaxV2Test.test_42000_quality_max_receipt_and_sample_200",
+          "name": "test_42000_quality_max_receipt_and_sample_200",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase16_quality_max_v2.Phase16QualityMaxV2Test.test_upgraded_method_acceptance_matrix_and_e5_block",
+          "name": "test_upgraded_method_acceptance_matrix_and_e5_block",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_29_branches_5800_diagnostics_and_water_regression",
+          "name": "test_29_branches_5800_diagnostics_and_water_regression",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_cross_domain_hydro_gw_docx_prov_workflow",
+          "name": "test_cross_domain_hydro_gw_docx_prov_workflow",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_workbench_html_accessibility_and_v2_widgets_present",
+          "name": "test_workbench_html_accessibility_and_v2_widgets_present",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22GRI.test_02_capability_probe_and_isolated_pro_honesty",
+          "name": "test_02_capability_probe_and_isolated_pro_honesty",
+          "status": "SKIP",
+          "reason": "'Optional geopandas/shapely/matplotlib dependencies unavailable in offline mode'"
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22GRI.test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun",
+          "name": "test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun",
+          "status": "SKIP",
+          "reason": "'Optional geopandas/shapely/matplotlib dependencies unavailable in offline mode'"
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_01_dag_validator_enforces_topology_and_metric_crs",
+          "name": "test_01_dag_validator_enforces_topology_and_metric_crs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_delivery_discloses_unverified_gates_and_preserves_existing_run",
+          "name": "test_delivery_discloses_unverified_gates_and_preserves_existing_run",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_library_first_probe_does_not_launch_desktop_and_respects_explicit_backend",
+          "name": "test_library_first_probe_does_not_launch_desktop_and_respects_explicit_backend",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_bibliography_page_ranges_are_not_study_periods",
+          "name": "test_bibliography_page_ranges_are_not_study_periods",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_partial_batch_honesty_and_proposal_genre_exclusion",
+          "name": "test_partial_batch_honesty_and_proposal_genre_exclusion",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_physical_pdf_pages_distinguish_empty_and_unattempted",
+          "name": "test_physical_pdf_pages_distinguish_empty_and_unattempted",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_thesis_chapter_fixture_25_planted_findings",
+          "name": "test_thesis_chapter_fixture_25_planted_findings",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_unread_chapters_do_not_establish_absence_and_objective_ids_are_exact",
+          "name": "test_unread_chapters_do_not_establish_absence_and_objective_ids_are_exact",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_01_lightweight_map_only_and_analysis_only_isolation",
+          "name": "test_01_lightweight_map_only_and_analysis_only_isolation",
+          "status": "SKIP",
+          "reason": "'Optional E2E GIS/DOCX libraries unavailable in offline mode'"
+        },
+        {
+          "id": "test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_02_full_integrated_research_gis_review_examiner_docx_pipeline",
+          "name": "test_02_full_integrated_research_gis_review_examiner_docx_pipeline",
+          "status": "SKIP",
+          "reason": "'Optional E2E GIS/DOCX libraries unavailable in offline mode'"
+        },
+        {
+          "id": "test_raster_operations.HydrologyRaster.test_nodata_barrier",
+          "name": "test_nodata_barrier",
+          "status": "SKIP",
+          "reason": "'Optional raster dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_operations.HydrologyRaster.test_proximity_and_fill",
+          "name": "test_proximity_and_fill",
+          "status": "SKIP",
+          "reason": "'Optional raster dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_cost_barrier",
+          "name": "test_cost_barrier",
+          "status": "SKIP",
+          "reason": "'Optional raster science dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_drainage_flat_and_catchment",
+          "name": "test_drainage_flat_and_catchment",
+          "status": "SKIP",
+          "reason": "'Optional raster science dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_native_composition",
+          "name": "test_native_composition",
+          "status": "SKIP",
+          "reason": "'Optional raster science dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_spectral",
+          "name": "test_spectral",
+          "status": "SKIP",
+          "reason": "'Optional raster science dependencies unavailable'"
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_terrain",
+          "name": "test_terrain",
+          "status": "SKIP",
+          "reason": "'Optional raster science dependencies unavailable'"
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_capital_distances",
+          "name": "test_real_capital_distances",
+          "status": "SKIP",
+          "reason": "'Optional real geography dependencies unavailable'"
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_geometry_and_population",
+          "name": "test_real_geometry_and_population",
+          "status": "SKIP",
+          "reason": "'Optional real geography dependencies unavailable'"
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_gpkg_and_cartography",
+          "name": "test_real_gpkg_and_cartography",
+          "status": "SKIP",
+          "reason": "'Optional real geography dependencies unavailable'"
+        },
+        {
+          "id": "test_research_project.ProjectTest.test_full_descriptive_fixture_and_no_overwrite",
+          "name": "test_full_descriptive_fixture_and_no_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_research_source_folder.SourceFolderTest.test_local_identity_coverage_and_excerpts",
+          "name": "test_local_identity_coverage_and_excerpts",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_review_modes.ReviewModes.test_all_modes",
+          "name": "test_all_modes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_review_modes.ReviewModes.test_preserve_existing_comment",
+          "name": "test_preserve_existing_comment",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_author_name_and_approved_outline_are_bound_to_output",
+          "name": "test_author_name_and_approved_outline_are_bound_to_output",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_e10_e11_multiple_profiles_adobe_notice_and_english_ltr",
+          "name": "test_e10_e11_multiple_profiles_adobe_notice_and_english_ltr",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_final_delivery_binds_prose_and_embeds_approved_figure",
+          "name": "test_final_delivery_binds_prose_and_embeds_approved_figure",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_phase3_fixture_generates_rtl_docx_and_checks_budget",
+          "name": "test_phase3_fixture_generates_rtl_docx_and_checks_budget",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_refuses_unapproved_or_existing_overwrite",
+          "name": "test_refuses_unapproved_or_existing_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_result_artifact_is_bound_to_run_hash_and_observed_locator",
+          "name": "test_result_artifact_is_bound_to_run_hash_and_observed_locator",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_run_validation.ValidationRunnerTests.test_failing_suite_is_logged_and_does_not_skip_the_next_suite",
+          "name": "test_failing_suite_is_logged_and_does_not_skip_the_next_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_run_validation.ValidationRunnerTests.test_skipped_fixture_is_visible_in_counts_and_by_name",
+          "name": "test_skipped_fixture_is_visible_in_counts_and_by_name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_school_project.SchoolProject.test_school_project",
+          "name": "test_school_project",
+          "status": "SKIP",
+          "reason": "'Optional GIS dependencies unavailable'"
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_alignment",
+          "name": "test_alignment",
+          "status": "SKIP",
+          "reason": "'Optional dependencies unavailable'"
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_netcdf",
+          "name": "test_netcdf",
+          "status": "SKIP",
+          "reason": "'Optional dependencies unavailable'"
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_welch",
+          "name": "test_welch",
+          "status": "SKIP",
+          "reason": "'Optional dependencies unavailable'"
+        },
+        {
+          "id": "test_service_metadata.ServiceMetadata.test_rest_and_records",
+          "name": "test_rest_and_records",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_service_metadata.ServiceMetadata.test_wms_wfs_and_unsafe_xml",
+          "name": "test_wms_wfs_and_unsafe_xml",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_consistency.Consistency.test_expected_region_and_overlap",
+          "name": "test_expected_region_and_overlap",
+          "status": "SKIP",
+          "reason": "'Optional spatial consistency dependencies unavailable'"
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_geoai_cv",
+          "name": "test_geoai_cv",
+          "status": "SKIP",
+          "reason": "'Optional spatial CV dependencies unavailable'"
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_interpolation_cv",
+          "name": "test_interpolation_cv",
+          "status": "SKIP",
+          "reason": "'Optional spatial CV dependencies unavailable'"
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_leakage_and_extrapolation",
+          "name": "test_leakage_and_extrapolation",
+          "status": "SKIP",
+          "reason": "'Optional spatial CV dependencies unavailable'"
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_rf_classification_and_regression",
+          "name": "test_rf_classification_and_regression",
+          "status": "SKIP",
+          "reason": "'Optional random forest dependencies unavailable'"
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_spatial_error",
+          "name": "test_spatial_error",
+          "status": "SKIP",
+          "reason": "'Optional NumPy unavailable'"
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_xgboost",
+          "name": "test_xgboost",
+          "status": "SKIP",
+          "reason": "'Optional XGBoost dependencies unavailable'"
+        },
+        {
+          "id": "test_tr_dia_contracts.TrDiaContractsTests.test_all_seven_schemas_exist_and_validate_samples",
+          "name": "test_all_seven_schemas_exist_and_validate_samples",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_document_command_covers_body_tables_headers_footers_and_preserves_inputs",
+          "name": "test_document_command_covers_body_tables_headers_footers_and_preserves_inputs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_docx_preserves_original_hyperlinks_fields_equations_and_tables",
+          "name": "test_docx_preserves_original_hyperlinks_fields_equations_and_tables",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_long_context_checkpoint_and_resume",
+          "name": "test_long_context_checkpoint_and_resume",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_long_context_pairs_ids_and_invalidates_changed_inputs",
+          "name": "test_long_context_pairs_ids_and_invalidates_changed_inputs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_markdown_html_csv_xlsx_and_map_labels",
+          "name": "test_markdown_html_csv_xlsx_and_map_labels",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_microsoft_word_com_opens_and_exports_diacritized_docx",
+          "name": "test_microsoft_word_com_opens_and_exports_diacritized_docx",
+          "status": "SKIP",
+          "reason": "'Desktop Word COM host test deferred for this run'"
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_pdf_text_extraction_and_scanned_warning",
+          "name": "test_pdf_text_extraction_and_scanned_warning",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_confidential_tm_isolation",
+          "name": "test_confidential_tm_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_docx_zip_slip_and_same_file_overwrite_refused",
+          "name": "test_docx_zip_slip_and_same_file_overwrite_refused",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_xxe_blocked_on_tmx_and_xliff",
+          "name": "test_xxe_blocked_on_tmx_and_xliff",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_zero_network_egress_in_offline_dia_and_tr",
+          "name": "test_zero_network_egress_in_offline_dia_and_tr",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_all_28_b0_tr_diagnostic_cases_14_error_types",
+          "name": "test_all_28_b0_tr_diagnostic_cases_14_error_types",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_all_7_language_packs_have_40_plus_pitfalls_and_sources",
+          "name": "test_all_7_language_packs_have_40_plus_pitfalls_and_sources",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_each_supported_direct_direction_preserves_values_and_protected_identifiers",
+          "name": "test_each_supported_direct_direction_preserves_values_and_protected_identifiers",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_glossary_inflection_tolerance_vs_forbidden",
+          "name": "test_glossary_inflection_tolerance_vs_forbidden",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_mqm_profiles_and_cjk_tokenization_and_chrf",
+          "name": "test_mqm_profiles_and_cjk_tokenization_and_chrf",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_s1b_s6b_integration_t3_cap_and_no_pivot",
+          "name": "test_s1b_s6b_integration_t3_cap_and_no_pivot",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_statistical_polarity_review_both_directions",
+          "name": "test_statistical_polarity_review_both_directions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_tm_tmx_xliff_project_isolation_and_xxe_safety",
+          "name": "test_tm_tmx_xliff_project_isolation_and_xxe_safety",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_e06_e08_e09_audit_mark_red_comments_track_and_corrected_copy",
+          "name": "test_e06_e08_e09_audit_mark_red_comments_track_and_corrected_copy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_external_ai_findings_and_e24_prompt_injection_data_boundary",
+          "name": "test_external_ai_findings_and_e24_prompt_injection_data_boundary",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_external_offsets_and_categories_are_bound_to_the_review_scope",
+          "name": "test_external_offsets_and_categories_are_bound_to_the_review_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_review_honors_exact_paragraph_scope_and_source_version",
+          "name": "test_review_honors_exact_paragraph_scope_and_source_version",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_academic_count_agreement_and_subjunctive_keep_exact_scope",
+          "name": "test_academic_count_agreement_and_subjunctive_keep_exact_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_context_fixture_spans_and_replacement_surfaces",
+          "name": "test_arabic_context_fixture_spans_and_replacement_surfaces",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_grammar_preserves_valid_forms_and_quotes",
+          "name": "test_arabic_grammar_preserves_valid_forms_and_quotes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_scientific_certainty_remains_a_review",
+          "name": "test_arabic_scientific_certainty_remains_a_review",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_e05_and_9_3_precision_recall_and_classification_separation",
+          "name": "test_e05_and_9_3_precision_recall_and_classification_separation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_exact_span_f0_5_weights_false_alarms_and_keeps_empty_classes_undefined",
+          "name": "test_exact_span_f0_5_weights_false_alarms_and_keeps_empty_classes_undefined",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_m2_counts_insertions_without_matching_a_spelling_or_grammar_edit_to_them",
+          "name": "test_m2_counts_insertions_without_matching_a_spelling_or_grammar_edit_to_them",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_review_benchmark_uses_exact_distinct_occurrences",
+          "name": "test_review_benchmark_uses_exact_distinct_occurrences",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_benchmarks_isolation.TestV4BenchmarksAndIsolation.test_silver_and_holdout_strict_isolation_and_gold_honesty",
+          "name": "test_silver_and_holdout_strict_isolation_and_gold_honesty",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_benchmarks_isolation.TestV4BenchmarksAndIsolation.test_v4_stratified_diagnostic_suites_all_pass",
+          "name": "test_v4_stratified_diagnostic_suites_all_pass",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_contract_schemas_parse_and_manifest_quarantines_restricted",
+          "name": "test_contract_schemas_parse_and_manifest_quarantines_restricted",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_license_gate_blocks_quarantined_and_unknown",
+          "name": "test_license_gate_blocks_quarantined_and_unknown",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_privacy_gates_medical_heritage_and_csv_injection",
+          "name": "test_privacy_gates_medical_heritage_and_csv_injection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_vector_native.VectorNative.test_join_cardinality_and_unmatched",
+          "name": "test_join_cardinality_and_unmatched",
+          "status": "SKIP",
+          "reason": "'Optional GIS dependencies unavailable'"
+        },
+        {
+          "id": "test_vector_native.VectorNative.test_overlay_and_dissolve",
+          "name": "test_overlay_and_dissolve",
+          "status": "SKIP",
+          "reason": "'Optional GIS dependencies unavailable'"
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_34_workflows_and_engine_capabilities",
+          "name": "test_34_workflows_and_engine_capabilities",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_claim_and_methodological_traps",
+          "name": "test_claim_and_methodological_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_geoscience_qa_gates",
+          "name": "test_geoscience_qa_gates",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "job_id": 146079919608,
+      "collected": 264,
+      "accounted": 264,
+      "counts": {
+        "PASS": 259,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 5,
+        "XFAIL": 0,
+        "XPASS": 0
+      },
+      "complete": true,
+      "all_pass": false,
+      "records": [
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_existing_section_and_live_index_collision",
+          "name": "test_existing_section_and_live_index_collision",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_rejects_stale_and_ambiguous_edits",
+          "name": "test_rejects_stale_and_ambiguous_edits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_repair_and_preservation",
+          "name": "test_repair_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_document_repair.ExistingRepairTests.test_word_refreshes_repaired_index_after_pagination_changes",
+          "name": "test_word_refreshes_repaired_index_after_pagination_changes",
+          "status": "SKIP",
+          "reason": "'Desktop Word COM host test deferred for this run'"
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_format_and_preservation",
+          "name": "test_format_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_outline_order_and_duplicates",
+          "name": "test_outline_order_and_duplicates",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_docx.AcademicDocx.test_stale_or_unapproved_refusal",
+          "name": "test_stale_or_unapproved_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_footer_repair.FooterRepair.test_missing_footer_and_preservation",
+          "name": "test_missing_footer_and_preservation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_footer_repair.FooterRepair.test_refuse_complex_sections",
+          "name": "test_refuse_complex_sections",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_correct_and_arabic_digits",
+          "name": "test_correct_and_arabic_digits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_moved_deleted_duplicate_stale",
+          "name": "test_moved_deleted_duplicate_stale",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_physical_is_not_printed",
+          "name": "test_physical_is_not_printed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_refuses_protected_fields",
+          "name": "test_refuses_protected_fields",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_unverified_and_invalid_page",
+          "name": "test_unverified_and_invalid_page",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_wrong_order_and_dangling",
+          "name": "test_wrong_order_and_dangling",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_index_validator.IndexAuditTests.test_zotero_preservation_inventory_is_opt_in",
+          "name": "test_zotero_preservation_inventory_is_opt_in",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_pdf_index_evidence.PdfIndexEvidenceTests.test_real_pdf_and_wrong_label_or_link",
+          "name": "test_real_pdf_and_wrong_label_or_link",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_academic_pdf_index_evidence.PdfIndexEvidenceTests.test_same_page_wrong_anchor_and_title",
+          "name": "test_same_page_wrong_anchor_and_title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_compactness",
+          "name": "test_compactness",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_horizon",
+          "name": "test_horizon",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_kriging",
+          "name": "test_kriging",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_pattern",
+          "name": "test_pattern",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advanced_spatial.Spatial.test_regression",
+          "name": "test_regression",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_apply.AdvisoryApplyTests.test_only_selected_edit",
+          "name": "test_only_selected_edit",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_docx_changed_run_only",
+          "name": "test_docx_changed_run_only",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_only_changed_word",
+          "name": "test_only_changed_word",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_advisory_paragraphs.AdvisoryParagraphsTests.test_preserve_numbers_and_escape",
+          "name": "test_preserve_numbers_and_escape",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_anti_stub_scan.AntiStubScanTests.test_detects_python_pass_ellipsis_todo_and_empty_files",
+          "name": "test_detects_python_pass_ellipsis_todo_and_empty_files",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_anti_stub_scan.AntiStubScanTests.test_repo_has_zero_stubs",
+          "name": "test_repo_has_zero_stubs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_categories_and_protection",
+          "name": "test_categories_and_protection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_exact_span_and_cross_run",
+          "name": "test_exact_span_and_cross_run",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_report_only_and_highlight",
+          "name": "test_report_only_and_highlight",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_arabic_proofread.ArabicProofread.test_stable_ids_and_contextual_grammar",
+          "name": "test_stable_ids_and_contextual_grammar",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_b0_manifests_and_fixtures_integrity",
+          "name": "test_b0_manifests_and_fixtures_integrity",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_contamination_and_fake_gold_rejection",
+          "name": "test_contamination_and_fake_gold_rejection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_deterministic_split_isolation",
+          "name": "test_deterministic_split_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_generator_reproduces_tracked_b0_files",
+          "name": "test_generator_reproduces_tracked_b0_files",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_gold_and_human_eval_honest_blocked",
+          "name": "test_gold_and_human_eval_honest_blocked",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_benchmark_scaffold.TestBenchmarkScaffold.test_jsonl_and_parquet_shard_generation_and_resume",
+          "name": "test_jsonl_and_parquet_shard_generation_and_resume",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_antigravity_stages_the_short_entry_and_exact_full_workflow",
+          "name": "test_antigravity_stages_the_short_entry_and_exact_full_workflow",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_archive_verifier_checks_source_bytes_before_running_fixtures",
+          "name": "test_archive_verifier_checks_source_bytes_before_running_fixtures",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_build_integrity_and_refusal",
+          "name": "test_build_integrity_and_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_linked_ancestor_cannot_escape_repository",
+          "name": "test_linked_ancestor_cannot_escape_repository",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_build_skill_bundle.BundleTests.test_secret_and_missing_manifest_rejected_before_output",
+          "name": "test_secret_and_missing_manifest_rejected_before_output",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_contracts.Contracts.test_method_index_draft_structure",
+          "name": "test_method_index_draft_structure",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_contracts.Contracts.test_schema_and_examples",
+          "name": "test_schema_and_examples",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_assemble_document",
+          "name": "test_assemble_document",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_equation_appendix_sequences",
+          "name": "test_equation_appendix_sequences",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_incomplete_and_heading_only",
+          "name": "test_incomplete_and_heading_only",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_numbering_sections_bookmarks_and_references",
+          "name": "test_numbering_sections_bookmarks_and_references",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_create_academic_docx.CreateAcademicDocx.test_researcher_pagination_options",
+          "name": "test_researcher_pagination_options",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_advisory_bridge",
+          "name": "test_advisory_bridge",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_different_format_and_numeric_refusal",
+          "name": "test_different_format_and_numeric_refusal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_cross_run_review.CrossRun.test_equivalent_runs_exact_span",
+          "name": "test_equivalent_runs_exact_span",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_adjustment",
+          "name": "test_adjustment",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_anova_rank",
+          "name": "test_anova_rank",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_chi_square",
+          "name": "test_chi_square",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_gi_star",
+          "name": "test_gi_star",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_global_moran",
+          "name": "test_global_moran",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_local_moran",
+          "name": "test_local_moran",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_paired",
+          "name": "test_paired",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_spi_gamma",
+          "name": "test_spi_gamma",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_deep_science.DeepScience.test_spi_zeros_and_insufficient",
+          "name": "test_spi_zeros_and_insufficient",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_all_51_b0_dia_cases",
+          "name": "test_all_51_b0_dia_cases",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_complete_preserves_existing_marks",
+          "name": "test_complete_preserves_existing_marks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_der_wer_14_metrics_and_mutation_detection",
+          "name": "test_der_wer_14_metrics_and_mutation_detection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_remove_policies_preserve_hamza_and_quran",
+          "name": "test_remove_policies_preserve_hamza_and_quran",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_selective_ambiguity_and_full_mode_preserve_quoted_text_and_final_alif",
+          "name": "test_selective_ambiguity_and_full_mode_preserve_quoted_text_and_final_alif",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_diacritization_engine.TestDiacritizationEngine.test_unicode_contract_shadda_and_invalids",
+          "name": "test_unicode_contract_shadda_and_invalids",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_docx_review.DocxTests.test_package_and_scope",
+          "name": "test_package_and_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_environment_native.Environment.test_degradation",
+          "name": "test_degradation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_environment_native.Environment.test_flood_scenario_and_unknown",
+          "name": "test_flood_scenario_and_unknown",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_environment_native.Environment.test_viewshed",
+          "name": "test_viewshed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_extract_style_profile.StyleExtractorTests.test_e12_extracts_explicit_institutional_guide_text_without_guessing_missing",
+          "name": "test_e12_extracts_explicit_institutional_guide_text_without_guessing_missing",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_extract_style_profile.StyleExtractorTests.test_e12_extracts_observed_docx_sample_settings",
+          "name": "test_e12_extracts_observed_docx_sample_settings",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_contextual_disambiguation_and_abstention",
+          "name": "test_contextual_disambiguation_and_abstention",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_explicit_registry_country_and_placeholder",
+          "name": "test_explicit_registry_country_and_placeholder",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_gazetteer_15000_plus_and_no_fabricated_vocalization",
+          "name": "test_gazetteer_15000_plus_and_no_fabricated_vocalization",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_geoscience_entities_separated_from_gazetteer",
+          "name": "test_geoscience_entities_separated_from_gazetteer",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_gazetteer_entities.TestGazetteerAndGeoscienceResolver.test_same_country_homonyms_and_historical_year",
+          "name": "test_same_country_homonyms_and_historical_year",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_areal",
+          "name": "test_areal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_centrality",
+          "name": "test_centrality",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_curvature",
+          "name": "test_curvature",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_geodesic",
+          "name": "test_geodesic",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_kde",
+          "name": "test_kde",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_lst",
+          "name": "test_lst",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_profile_and_los",
+          "name": "test_profile_and_los",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geographic_native.Geography.test_rbf",
+          "name": "test_rbf",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_acronyms_disambiguation_and_lookup_latency",
+          "name": "test_acronyms_disambiguation_and_lookup_latency",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_domain_packs_and_geoscience_tracks",
+          "name": "test_domain_packs_and_geoscience_tracks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_geolex_coverage_uniqueness_and_honest_statuses",
+          "name": "test_geolex_coverage_uniqueness_and_honest_statuses",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geolex_core.TestGeoLexCoreAndImporters.test_importer_security_and_license_isolation",
+          "name": "test_importer_security_and_license_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geometry_repair.GeometryRepair.test_repair_area_change_block",
+          "name": "test_repair_area_change_block",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_geometry_repair.GeometryRepair.test_repair_spike_and_guard",
+          "name": "test_repair_spike_and_guard",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_arcmap_rejects_python_three_before_loading_arcpy",
+          "name": "test_arcmap_rejects_python_three_before_loading_arcpy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_reports_a_missing_executable",
+          "name": "test_reports_a_missing_executable",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inspect_engines.EsriRuntimeProbeTests.test_reports_initialization_process_failure",
+          "name": "test_reports_initialization_process_failure",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_antigravity_staging_preserves_both_files_and_requires_explicit_replacement",
+          "name": "test_antigravity_staging_preserves_both_files_and_requires_explicit_replacement",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_install_check_and_refuse_overwrite",
+          "name": "test_install_check_and_refuse_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_install_local_skill.InstallLocalSkillTests.test_new_targets_opencode_gemini_and_copilot_resolve_paths_and_install",
+          "name": "test_new_targets_opencode_gemini_and_copilot_resolve_paths_and_install",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inventory_extended.ExtendedInventory.test_format_recognition_and_limits",
+          "name": "test_format_recognition_and_limits",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inventory_extended.ExtendedInventory.test_real_mixed_inventory",
+          "name": "test_real_mixed_inventory",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_inventory.InventoryTests.test_read_only_and_missing_sidecars",
+          "name": "test_read_only_and_missing_sidecars",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_map_native.NativeMapTest.test_arabic_choropleth_png",
+          "name": "test_arabic_choropleth_png",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_map_series.MapSeries.test_common_support_and_breaks",
+          "name": "test_common_support_and_breaks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.BasinMetrics.test_invalid_network",
+          "name": "test_invalid_network",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.BasinMetrics.test_known_basin",
+          "name": "test_known_basin",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.GWRValidation.test_leakage",
+          "name": "test_leakage",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_method_completion.GWRValidation.test_nested_linear_known_answer",
+          "name": "test_nested_linear_known_answer",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_archive_traversal",
+          "name": "test_archive_traversal",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_docx_real_package_and_track",
+          "name": "test_docx_real_package_and_track",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_excel_formula",
+          "name": "test_excel_formula",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_pdf_coverage",
+          "name": "test_pdf_coverage",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_extensions.NativeExtensions.test_terrain_raster",
+          "name": "test_terrain_raster",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_gis.RasterTest.test_ndvi_fixture",
+          "name": "test_ndvi_fixture",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_gis.VectorTest.test_buffer_clip_reproject",
+          "name": "test_buffer_clip_reproject",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_pipeline_rejects_unknown_and_failed_steps",
+          "name": "test_pipeline_rejects_unknown_and_failed_steps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_terrain_and_landcover",
+          "name": "test_terrain_and_landcover",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_vector_and_map",
+          "name": "test_vector_and_map",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_native_workflow.NativeWorkflow.test_viewshed_geotiff_preserves_scope_and_visibility_classes",
+          "name": "test_viewshed_geotiff_preserves_scope_and_visibility_classes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_network_native.NetworkTest.test_directed_network_gpkg",
+          "name": "test_directed_network_gpkg",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_numeric_consistency.TestNumericConsistencyBenchmark.test_64_known_answer_statistical_grim_and_table_cases",
+          "name": "test_64_known_answer_statistical_grim_and_table_cases",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_numeric_consistency.TestNumericConsistencyBenchmark.test_pure_python_grim_table_and_abstract_checks_work_offline",
+          "name": "test_pure_python_grim_table_and_abstract_checks_work_offline",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_pdf_corpus.Corpus.test_100_pdfs",
+          "name": "test_100_pdfs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_pdf_corpus.Corpus.test_ocr_policy",
+          "name": "test_ocr_policy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_extraction_ledger_links_verified_sources_with_no_auto_apply",
+          "name": "test_extraction_ledger_links_verified_sources_with_no_auto_apply",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_geospatial_sources_and_easi_ledger",
+          "name": "test_geospatial_sources_and_easi_ledger",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_02_sources.Phase01And02SourceTests.test_unified_source_registry_and_aliases",
+          "name": "test_unified_source_registry_and_aliases",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_capability_probe_is_lazy_and_never_imports_heavy_libs",
+          "name": "test_capability_probe_is_lazy_and_never_imports_heavy_libs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_t0_text_proofreading_runs_offline_without_gis_or_geoai",
+          "name": "test_t0_text_proofreading_runs_offline_without_gis_or_geoai",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase01_architecture.Phase01ArchitectureTests.test_task_contract_schema_valid_json_and_required_fields",
+          "name": "test_task_contract_schema_valid_json_and_required_fields",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_200_case_multi_axis_fixture_passes_deterministic_oracles",
+          "name": "test_200_case_multi_axis_fixture_passes_deterministic_oracles",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_full_42000_quality_max_in_memory_dedup_leakage_and_oracles",
+          "name": "test_full_42000_quality_max_in_memory_dedup_leakage_and_oracles",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase02_quality_max.Phase02QualityMaxTests.test_v4_and_quality_max_manifests_validate",
+          "name": "test_v4_and_quality_max_manifests_validate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_exporters_jsonl_csv_tbx_skos_and_formula_safety",
+          "name": "test_exporters_jsonl_csv_tbx_skos_and_formula_safety",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_master_indexes_and_r01_r60_sources",
+          "name": "test_master_indexes_and_r01_r60_sources",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase03_geolex_indexes.Phase03GeoLexAndIndexesTests.test_unesco_official_direct_and_provisional_distinction",
+          "name": "test_unesco_official_direct_and_provisional_distinction",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_abjad_word_zwnj_and_strict_vs_variant_policy",
+          "name": "test_abjad_word_zwnj_and_strict_vs_variant_policy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_independent_arabic_evaluation_harness_requires_consent_and_anonymizes",
+          "name": "test_independent_arabic_evaluation_harness_requires_consent_and_anonymizes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase04_arabic_docx.Phase04ArabicDocxTests.test_omml_equation_creation_protection_and_optional_word_render",
+          "name": "test_omml_equation_creation_protection_and_optional_word_render",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_all_8_language_groups_routable_and_never_claim_unverified_human_accept",
+          "name": "test_all_8_language_groups_routable_and_never_claim_unverified_human_accept",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_direct_non_english_bidirectional_pairs_no_hidden_pivot",
+          "name": "test_direct_non_english_bidirectional_pairs_no_hidden_pivot",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase05_multilingual.Phase05MultilingualTests.test_non_arabic_rtl_isolation_and_south_asian_combining_marks",
+          "name": "test_non_arabic_rtl_isolation_and_south_asian_combining_marks",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_200_case_initial_diagnostic_batch_across_all_17_branches",
+          "name": "test_200_case_initial_diagnostic_batch_across_all_17_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_catalog_covers_all_17_q16_human_branches",
+          "name": "test_catalog_covers_all_17_q16_human_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase06_human_branches.Phase06HumanBranchesTest.test_privacy_maup_and_method_guards",
+          "name": "test_privacy_maup_and_method_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_200_case_initial_diagnostic_batch_across_all_12_branches",
+          "name": "test_200_case_initial_diagnostic_batch_across_all_12_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_catalog_covers_all_12_physical_geoscience_branches",
+          "name": "test_catalog_covers_all_12_physical_geoscience_branches",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase07_physical_geoscience_branches.Phase07PhysicalGeoscienceBranchesTest.test_single_spectral_index_regional_transfer_and_civil_guards",
+          "name": "test_single_spectral_index_regional_transfer_and_civil_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_10_subfields_regional_profiles_books_and_9_indexes",
+          "name": "test_10_subfields_regional_profiles_books_and_9_indexes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_2000_case_groundwater_research_suite",
+          "name": "test_2000_case_groundwater_research_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase08_groundwater_research.Phase08GroundwaterResearchTest.test_examiner_critique_guards_block_classic_traps",
+          "name": "test_examiner_critique_guards_block_classic_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_2000_case_analytical_groundwater_suite",
+          "name": "test_2000_case_analytical_groundwater_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_hydrochemistry_water_budget_well_audit_and_modflow_deck",
+          "name": "test_hydrochemistry_water_budget_well_audit_and_modflow_deck",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase09_groundwater_analytical.Phase09GroundwaterAnalyticalTest.test_theis_cooper_jacob_thiem_step_and_recovery",
+          "name": "test_theis_cooper_jacob_thiem_step_and_recovery",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase10_hydrology.Phase10HydrologyTest.test_2000_case_hydrology_suite",
+          "name": "test_2000_case_hydrology_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase10_hydrology.Phase10HydrologyTest.test_routes_dem_idf_and_calibration_anti_traps",
+          "name": "test_routes_dem_idf_and_calibration_anti_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_2000_case_hydraulics_suite",
+          "name": "test_2000_case_hydraulics_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_9_country_profiles_manning_culvert_and_report_review",
+          "name": "test_9_country_profiles_manning_culvert_and_report_review",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase11_hydraulics.Phase11HydraulicsTest.test_real_swmm_execution_when_installed_or_honest_absent",
+          "name": "test_real_swmm_execution_when_installed_or_honest_absent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_2000_case_q12_native_gis_suite",
+          "name": "test_2000_case_q12_native_gis_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_desktop_format_and_crs_guards",
+          "name": "test_desktop_format_and_crs_guards",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase12_native_gis_mgwr.Phase12NativeGisAndMgwrTest.test_mgwr_backfitting_converges_and_improves_over_ols",
+          "name": "test_mgwr_backfitting_converges_and_improves_over_ols",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_4000_case_q05_and_q06_suites",
+          "name": "test_4000_case_q05_and_q06_suites",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_alphaearth_quantization_billing_and_vintage",
+          "name": "test_alphaearth_quantization_billing_and_vintage",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase13_geoai_eo.Phase13GeoAiAndCloudEoTest.test_baseline_first_gnn_xai_stac_cloud_eo_and_landsat",
+          "name": "test_baseline_first_gnn_xai_stac_cloud_eo_and_landsat",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase14_iot_aiot.Phase14IotAiotTest.test_2000_case_q07_iot_suite",
+          "name": "test_2000_case_q07_iot_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase14_iot_aiot.Phase14IotAiotTest.test_read_only_boundary_sensorthings_and_8check_qc",
+          "name": "test_read_only_boundary_sensorthings_and_8check_qc",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase15_security_provenance.Phase15SecurityAndProvenanceTest.test_2000_case_q09_security_suite",
+          "name": "test_2000_case_q09_security_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase15_security_provenance.Phase15SecurityAndProvenanceTest.test_path_zip_weights_secrets_prov_and_sbom",
+          "name": "test_path_zip_weights_secrets_prov_and_sbom",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase16_quality_max_v2.Phase16QualityMaxV2Test.test_42000_quality_max_receipt_and_sample_200",
+          "name": "test_42000_quality_max_receipt_and_sample_200",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase16_quality_max_v2.Phase16QualityMaxV2Test.test_upgraded_method_acceptance_matrix_and_e5_block",
+          "name": "test_upgraded_method_acceptance_matrix_and_e5_block",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_29_branches_5800_diagnostics_and_water_regression",
+          "name": "test_29_branches_5800_diagnostics_and_water_regression",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_cross_domain_hydro_gw_docx_prov_workflow",
+          "name": "test_cross_domain_hydro_gw_docx_prov_workflow",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase17_cross_domain_ux.Phase17CrossDomainIntegrationAndUxTest.test_workbench_html_accessibility_and_v2_widgets_present",
+          "name": "test_workbench_html_accessibility_and_v2_widgets_present",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22GRI.test_02_capability_probe_and_isolated_pro_honesty",
+          "name": "test_02_capability_probe_and_isolated_pro_honesty",
+          "status": "SKIP",
+          "reason": "'Desktop GIS host tests deferred for this run'"
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22GRI.test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun",
+          "name": "test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun",
+          "status": "SKIP",
+          "reason": "'Desktop GIS host tests deferred for this run'"
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_01_dag_validator_enforces_topology_and_metric_crs",
+          "name": "test_01_dag_validator_enforces_topology_and_metric_crs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_delivery_discloses_unverified_gates_and_preserves_existing_run",
+          "name": "test_delivery_discloses_unverified_gates_and_preserves_existing_run",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase18_22_gri_engines.TestPhases20To22OfflinePlan.test_library_first_probe_does_not_launch_desktop_and_respects_explicit_backend",
+          "name": "test_library_first_probe_does_not_launch_desktop_and_respects_explicit_backend",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_bibliography_page_ranges_are_not_study_periods",
+          "name": "test_bibliography_page_ranges_are_not_study_periods",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_partial_batch_honesty_and_proposal_genre_exclusion",
+          "name": "test_partial_batch_honesty_and_proposal_genre_exclusion",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_physical_pdf_pages_distinguish_empty_and_unattempted",
+          "name": "test_physical_pdf_pages_distinguish_empty_and_unattempted",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_thesis_chapter_fixture_25_planted_findings",
+          "name": "test_thesis_chapter_fixture_25_planted_findings",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase25_long_doc_200p.TestPhase25LongDocument200P.test_unread_chapters_do_not_establish_absence_and_objective_ids_are_exact",
+          "name": "test_unread_chapters_do_not_establish_absence_and_objective_ids_are_exact",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_01_lightweight_map_only_and_analysis_only_isolation",
+          "name": "test_01_lightweight_map_only_and_analysis_only_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_02_full_integrated_research_gis_review_examiner_docx_pipeline",
+          "name": "test_02_full_integrated_research_gis_review_examiner_docx_pipeline",
+          "status": "SKIP",
+          "reason": "'Desktop GIS host tests deferred for this run'"
+        },
+        {
+          "id": "test_raster_operations.HydrologyRaster.test_nodata_barrier",
+          "name": "test_nodata_barrier",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_operations.HydrologyRaster.test_proximity_and_fill",
+          "name": "test_proximity_and_fill",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_cost_barrier",
+          "name": "test_cost_barrier",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_drainage_flat_and_catchment",
+          "name": "test_drainage_flat_and_catchment",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_native_composition",
+          "name": "test_native_composition",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_spectral",
+          "name": "test_spectral",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_raster_science.RasterScience.test_terrain",
+          "name": "test_terrain",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_capital_distances",
+          "name": "test_real_capital_distances",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_geometry_and_population",
+          "name": "test_real_geometry_and_population",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_real_geography.RealGeography.test_real_gpkg_and_cartography",
+          "name": "test_real_gpkg_and_cartography",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_research_project.ProjectTest.test_full_descriptive_fixture_and_no_overwrite",
+          "name": "test_full_descriptive_fixture_and_no_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_research_source_folder.SourceFolderTest.test_local_identity_coverage_and_excerpts",
+          "name": "test_local_identity_coverage_and_excerpts",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_review_modes.ReviewModes.test_all_modes",
+          "name": "test_all_modes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_review_modes.ReviewModes.test_preserve_existing_comment",
+          "name": "test_preserve_existing_comment",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_author_name_and_approved_outline_are_bound_to_output",
+          "name": "test_author_name_and_approved_outline_are_bound_to_output",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_e10_e11_multiple_profiles_adobe_notice_and_english_ltr",
+          "name": "test_e10_e11_multiple_profiles_adobe_notice_and_english_ltr",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_final_delivery_binds_prose_and_embeds_approved_figure",
+          "name": "test_final_delivery_binds_prose_and_embeds_approved_figure",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_phase3_fixture_generates_rtl_docx_and_checks_budget",
+          "name": "test_phase3_fixture_generates_rtl_docx_and_checks_budget",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_refuses_unapproved_or_existing_overwrite",
+          "name": "test_refuses_unapproved_or_existing_overwrite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_rigor_to_docx.RigorToDocxTests.test_result_artifact_is_bound_to_run_hash_and_observed_locator",
+          "name": "test_result_artifact_is_bound_to_run_hash_and_observed_locator",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_run_validation.ValidationRunnerTests.test_failing_suite_is_logged_and_does_not_skip_the_next_suite",
+          "name": "test_failing_suite_is_logged_and_does_not_skip_the_next_suite",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_run_validation.ValidationRunnerTests.test_skipped_fixture_is_visible_in_counts_and_by_name",
+          "name": "test_skipped_fixture_is_visible_in_counts_and_by_name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_school_project.SchoolProject.test_school_project",
+          "name": "test_school_project",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_alignment",
+          "name": "test_alignment",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_netcdf",
+          "name": "test_netcdf",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_scientific_native.ScientificNative.test_welch",
+          "name": "test_welch",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_service_metadata.ServiceMetadata.test_rest_and_records",
+          "name": "test_rest_and_records",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_service_metadata.ServiceMetadata.test_wms_wfs_and_unsafe_xml",
+          "name": "test_wms_wfs_and_unsafe_xml",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_consistency.Consistency.test_expected_region_and_overlap",
+          "name": "test_expected_region_and_overlap",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_geoai_cv",
+          "name": "test_geoai_cv",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_interpolation_cv",
+          "name": "test_interpolation_cv",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_cv.SpatialCV.test_leakage_and_extrapolation",
+          "name": "test_leakage_and_extrapolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_rf_classification_and_regression",
+          "name": "test_rf_classification_and_regression",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_spatial_error",
+          "name": "test_spatial_error",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_spatial_models_native.SpatialModels.test_xgboost",
+          "name": "test_xgboost",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_contracts.TrDiaContractsTests.test_all_seven_schemas_exist_and_validate_samples",
+          "name": "test_all_seven_schemas_exist_and_validate_samples",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_document_command_covers_body_tables_headers_footers_and_preserves_inputs",
+          "name": "test_document_command_covers_body_tables_headers_footers_and_preserves_inputs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_docx_preserves_original_hyperlinks_fields_equations_and_tables",
+          "name": "test_docx_preserves_original_hyperlinks_fields_equations_and_tables",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_long_context_checkpoint_and_resume",
+          "name": "test_long_context_checkpoint_and_resume",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_long_context_pairs_ids_and_invalidates_changed_inputs",
+          "name": "test_long_context_pairs_ids_and_invalidates_changed_inputs",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_markdown_html_csv_xlsx_and_map_labels",
+          "name": "test_markdown_html_csv_xlsx_and_map_labels",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_microsoft_word_com_opens_and_exports_diacritized_docx",
+          "name": "test_microsoft_word_com_opens_and_exports_diacritized_docx",
+          "status": "SKIP",
+          "reason": "'Desktop Word COM host test deferred for this run'"
+        },
+        {
+          "id": "test_tr_dia_documents.TestTrDiaDocuments.test_pdf_text_extraction_and_scanned_warning",
+          "name": "test_pdf_text_extraction_and_scanned_warning",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_confidential_tm_isolation",
+          "name": "test_confidential_tm_isolation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_docx_zip_slip_and_same_file_overwrite_refused",
+          "name": "test_docx_zip_slip_and_same_file_overwrite_refused",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_xxe_blocked_on_tmx_and_xliff",
+          "name": "test_xxe_blocked_on_tmx_and_xliff",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_tr_dia_security.TestTrDiaSecurity.test_zero_network_egress_in_offline_dia_and_tr",
+          "name": "test_zero_network_egress_in_offline_dia_and_tr",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_all_28_b0_tr_diagnostic_cases_14_error_types",
+          "name": "test_all_28_b0_tr_diagnostic_cases_14_error_types",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_all_7_language_packs_have_40_plus_pitfalls_and_sources",
+          "name": "test_all_7_language_packs_have_40_plus_pitfalls_and_sources",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_each_supported_direct_direction_preserves_values_and_protected_identifiers",
+          "name": "test_each_supported_direct_direction_preserves_values_and_protected_identifiers",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_glossary_inflection_tolerance_vs_forbidden",
+          "name": "test_glossary_inflection_tolerance_vs_forbidden",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_mqm_profiles_and_cjk_tokenization_and_chrf",
+          "name": "test_mqm_profiles_and_cjk_tokenization_and_chrf",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_s1b_s6b_integration_t3_cap_and_no_pivot",
+          "name": "test_s1b_s6b_integration_t3_cap_and_no_pivot",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_statistical_polarity_review_both_directions",
+          "name": "test_statistical_polarity_review_both_directions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_translation_engine.TestTranslationEngine.test_tm_tmx_xliff_project_isolation_and_xxe_safety",
+          "name": "test_tm_tmx_xliff_project_isolation_and_xxe_safety",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_e06_e08_e09_audit_mark_red_comments_track_and_corrected_copy",
+          "name": "test_e06_e08_e09_audit_mark_red_comments_track_and_corrected_copy",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_external_ai_findings_and_e24_prompt_injection_data_boundary",
+          "name": "test_external_ai_findings_and_e24_prompt_injection_data_boundary",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_external_offsets_and_categories_are_bound_to_the_review_scope",
+          "name": "test_external_offsets_and_categories_are_bound_to_the_review_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedDocxPipelineTests.test_review_honors_exact_paragraph_scope_and_source_version",
+          "name": "test_review_honors_exact_paragraph_scope_and_source_version",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_academic_count_agreement_and_subjunctive_keep_exact_scope",
+          "name": "test_academic_count_agreement_and_subjunctive_keep_exact_scope",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_context_fixture_spans_and_replacement_surfaces",
+          "name": "test_arabic_context_fixture_spans_and_replacement_surfaces",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_grammar_preserves_valid_forms_and_quotes",
+          "name": "test_arabic_grammar_preserves_valid_forms_and_quotes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_arabic_scientific_certainty_remains_a_review",
+          "name": "test_arabic_scientific_certainty_remains_a_review",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_e05_and_9_3_precision_recall_and_classification_separation",
+          "name": "test_e05_and_9_3_precision_recall_and_classification_separation",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_exact_span_f0_5_weights_false_alarms_and_keeps_empty_classes_undefined",
+          "name": "test_exact_span_f0_5_weights_false_alarms_and_keeps_empty_classes_undefined",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_m2_counts_insertions_without_matching_a_spelling_or_grammar_edit_to_them",
+          "name": "test_m2_counts_insertions_without_matching_a_spelling_or_grammar_edit_to_them",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_unified_docx_review.UnifiedReviewUnitTests.test_review_benchmark_uses_exact_distinct_occurrences",
+          "name": "test_review_benchmark_uses_exact_distinct_occurrences",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_benchmarks_isolation.TestV4BenchmarksAndIsolation.test_silver_and_holdout_strict_isolation_and_gold_honesty",
+          "name": "test_silver_and_holdout_strict_isolation_and_gold_honesty",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_benchmarks_isolation.TestV4BenchmarksAndIsolation.test_v4_stratified_diagnostic_suites_all_pass",
+          "name": "test_v4_stratified_diagnostic_suites_all_pass",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_contract_schemas_parse_and_manifest_quarantines_restricted",
+          "name": "test_contract_schemas_parse_and_manifest_quarantines_restricted",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_license_gate_blocks_quarantined_and_unknown",
+          "name": "test_license_gate_blocks_quarantined_and_unknown",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_v4_governance_contracts.TestV4GovernanceAndContracts.test_privacy_gates_medical_heritage_and_csv_injection",
+          "name": "test_privacy_gates_medical_heritage_and_csv_injection",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_vector_native.VectorNative.test_join_cardinality_and_unmatched",
+          "name": "test_join_cardinality_and_unmatched",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_vector_native.VectorNative.test_overlay_and_dissolve",
+          "name": "test_overlay_and_dissolve",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_34_workflows_and_engine_capabilities",
+          "name": "test_34_workflows_and_engine_capabilities",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_claim_and_methodological_traps",
+          "name": "test_claim_and_methodological_traps",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "test_workflows_and_domain_qa.TestWorkflowsAndDomainQA.test_geoscience_qa_gates",
+          "name": "test_geoscience_qa_gates",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "limitations": []
+    }
+  ]
+}

@@ -1,0 +1,2393 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "source_blobs": {
+    "reports/METHOD_ACCEPTANCE_MATRIX.json": "50c9dd36569b3e6d17f47627199033475d0c9bda",
+    "reports/V2_METHOD_ACCEPTANCE_MATRIX.json": "30b2bb2082c7ba4ae68437314119ad90511ab561"
+  },
+  "baseline": 101,
+  "extension": 27,
+  "total": 128,
+  "rows": [
+    {
+      "scope": "baseline",
+      "method_id": "buffer",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_native_gis.py",
+        "test_name": "test_buffer_clip_reproject",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46438197804,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "clip",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_native_gis.py",
+        "test_name": "test_buffer_clip_reproject",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46438197804,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "intersect",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_overlay_and_dissolve",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "union",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_overlay_and_dissolve",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "dissolve",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_overlay_and_dissolve",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-join",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_join_cardinality_and_unmatched",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "overlay",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_overlay_and_dissolve",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "erase",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_vector_native.py",
+        "test_name": "test_overlay_and_dissolve",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "near",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/research.test.mjs",
+        "test_name": "geographic-distance",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "euclidean-distance",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_weights_extensions.test.mjs",
+        "test_name": "planar-known-and-crs",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "geodesic-distance",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_geodesic",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "nearest-neighbor",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_weights_extensions.test.mjs",
+        "test_name": "nearest-ties-and-coincidence",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "proximity",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_cost_barrier",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "shortest-path",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/core.test.mjs",
+        "test_name": "network",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "closest-facility",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_network_native.py",
+        "test_name": "test_directed_network_gpkg",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "service-area",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "od-directed",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "od-cost-matrix",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "od-directed",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "centrality",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_centrality",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "connectivity",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "connectivity",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "kernel-density",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_kde",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "point-density",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "quadrat-boundary",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "quadrat",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "quadrat-boundary",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "point-pattern",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_advanced_spatial.py",
+        "test_name": "test_pattern",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "moran-i",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_deep_science.py",
+        "test_name": "test_global_moran",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "lisa",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_deep_science.py",
+        "test_name": "test_local_moran",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "getis-ord-gi-star",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_deep_science.py",
+        "test_name": "test_gi_star",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-weights",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_weights_extensions.test.mjs",
+        "test_name": "binary-band-and-islands",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-autocorrelation",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_deep_science.py",
+        "test_name": "test_global_moran",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-regression",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_method_completion.py",
+        "test_name": "test_nested_linear_known_answer",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": null,
+        "status": "PENDING_CI"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "gwr-mgwr",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_method_completion.py",
+        "test_name": "test_nested_linear_known_answer",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": null,
+        "status": "PENDING_CI"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "model-diagnostics",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/analysis_extensions.test.mjs",
+        "test_name": "validation-errors",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "idw",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "kriging",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spline",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "rbf",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "cross-validation",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "ahp",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/research.test.mjs",
+        "test_name": "ahp",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "topsis",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/analysis_extensions.test.mjs",
+        "test_name": "topsis",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "weighted-overlay",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "grid-overlay",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "fuzzy-overlay",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_weights_extensions.test.mjs",
+        "test_name": "fuzzy-operators",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "suitability",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/analysis_extensions.test.mjs",
+        "test_name": "sensitivity",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "sensitivity",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/analysis_extensions.test.mjs",
+        "test_name": "sensitivity",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "horn-slope",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "slope",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "aspect",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "curvature",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "tpi",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "tri",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "hillshade",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "profiles",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_profile_and_los",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "geomorphometry",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_terrain",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "fill-breach",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_operations.py",
+        "test_name": "test_proximity_and_fill",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "flow-direction",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_drainage_flat_and_catchment",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "flow-accumulation",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_drainage_flat_and_catchment",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "watershed",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_drainage_flat_and_catchment",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "stream-extraction",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_drainage_flat_and_catchment",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "drainage-morphometry",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_method_completion.py",
+        "test_name": "test_known_basin",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": null,
+        "status": "PENDING_CI"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "flood",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_environment_native.py",
+        "test_name": "test_flood_scenario_and_unknown",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "landslide",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "grid-overlay",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "erosion",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "rusle units and product",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "desertification",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_environment_native.py",
+        "test_name": "test_degradation",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "drought",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_deep_science.py",
+        "test_name": "test_spi_gamma",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "coastal-risk",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_environment_native.py",
+        "test_name": "test_flood_scenario_and_unknown",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "urban-growth",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "urban growth paired support",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "urban-sprawl",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_advanced_spatial.py",
+        "test_name": "test_compactness",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "land-use-transition",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "class-transitions",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "urban-suitability",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/core.test.mjs",
+        "test_name": "overlay",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "population-density",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/equations.test.mjs",
+        "test_name": "population-density",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "population-distribution",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "population density and concentration",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "population-concentration",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "population density and concentration",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "population-change",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "change",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "areal-interpolation",
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_areal",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "service-indicators",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "service-coverage",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "coverage",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/spatial_services.test.mjs",
+        "test_name": "service-coverage",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "efficiency",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "service ratio with zero denominator",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "accessibility",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_network_native.py",
+        "test_name": "test_directed_network_gpkg",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-equity",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "aggregate equity suppression",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "site-selection",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "site selection ties and blocked costs",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "capacity",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "allocation capacity and double count",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "climate-mean",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "leap-month-and-missing",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "climate-trend",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "trend",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "climate-extremes",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "leap-month-and-missing",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "climate-interpolation",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_interpolation_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "seasonal-comparison",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "season-year-label",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "preprocessing",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_spectral",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spectral-indices",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_spectral",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "classification",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_geoai_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "change-detection",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "class-transitions",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "lst",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_lst",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "viewshed",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_environment_native.py",
+        "test_name": "test_viewshed",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "line-of-sight",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_geographic_native.py",
+        "test_name": "test_profile_and_los",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "terrain-panorama",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_advanced_spatial.py",
+        "test_name": "test_horizon",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "landscape-metrics",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "patch-adjacency",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "fragmentation",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "patch-adjacency",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "landscape-connectivity",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_raster_science.py",
+        "test_name": "test_cost_barrier",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "space-time",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/applied_geography.test.mjs",
+        "test_name": "space-time missing and duplicate",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "time-series",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/climate_landscape.test.mjs",
+        "test_name": "leap-month-and-missing",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "change-trend",
+      "component_status": "NUMERIC_TESTED",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/scientific.test.mjs",
+        "test_name": "trend",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46437153133,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "random-forest",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_geoai_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "xgboost",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_geoai_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "spatial-ml",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_geoai_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "baseline",
+      "method_id": "ml-classification-regression",
+      "component_status": "PARTIAL_COMPOSITION",
+      "reported_acceptance": "NOT_RUN",
+      "source_review": "REVIEW_REQUIRED",
+      "regional_validation": "NOT_RUN",
+      "host_acceptance": "NOT_RUN",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "test_file": "tests/test_spatial_cv.py",
+        "test_name": "test_geoai_cv",
+        "relation": "RELATED_COMPONENT_ONLY",
+        "evidence_run": 46483876017,
+        "status": "RELATED_FIXTURE_RUN_CONFIRMED"
+      },
+      "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "mgwr-gam-backfitting",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/mgwr_engine.py",
+        "test_file": "tests/test_phase12_native_gis_mgwr.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "e2sfca-gaussian",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "crime-rate-per-100k",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "reilly-breaking-point",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "efficiency-gap-electoral",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "spatial-gini",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "clark-evans-r",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "space-time-prism-ppa",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/equations.mjs",
+        "test_file": "tests/unit/phase06_human_branches.test.mjs",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "theis-1935",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "cooper-jacob-1946",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "thiem-1906",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "step-drawdown-jacob",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "theis-recovery",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "hydrochemical-cbe-sar",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "modflow6-manual-deck-probe",
+      "component_status": "PROBE_MANUAL_DECK",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/groundwater_pipeline.py",
+        "test_file": "tests/test_phase09_groundwater_analytical.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "rational-si",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydrology_pipeline.py",
+        "test_file": "tests/test_phase10_hydrology.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "nrcs-cn-si",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydrology_pipeline.py",
+        "test_file": "tests/test_phase10_hydrology.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "muskingum-routing",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydrology_pipeline.py",
+        "test_file": "tests/test_phase10_hydrology.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "nse-kge-pbias",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydrology_pipeline.py",
+        "test_file": "tests/test_phase10_hydrology.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "manning-si",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydraulics_pipeline.py",
+        "test_file": "tests/test_phase11_hydraulics.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "culvert-inlet-outlet",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydraulics_pipeline.py",
+        "test_file": "tests/test_phase11_hydraulics.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "epa-swmm-5.2-adapter",
+      "component_status": "REAL_ENGINE_EXECUTED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/hydraulics_pipeline.py",
+        "test_file": "tests/test_phase11_hydraulics.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "alphaearth-dequantization",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/geoai_eo_pipeline.py",
+        "test_file": "tests/test_phase13_geoai_eo.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "stac-cog-zarr-geoparquet",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/geoai_eo_pipeline.py",
+        "test_file": "tests/test_phase13_geoai_eo.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "landsat-c2-qa-scaling",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/geoai_eo_pipeline.py",
+        "test_file": "tests/test_phase13_geoai_eo.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "ogc-sensorthings-8check-qc",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/iot_aiot_pipeline.py",
+        "test_file": "tests/test_phase14_iot_aiot.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    },
+    {
+      "scope": "extension",
+      "method_id": "w3c-prov-rocrate-croissant",
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "reported_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
+      "source_review": "OPEN_MANUAL_REFERENCED",
+      "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+      "host_acceptance": "LOCAL_UNIT_VERIFIED",
+      "human_review": "BLOCKED_HUMAN",
+      "fixture": {
+        "module": "scripts/security_and_provenance.py",
+        "test_file": "tests/test_phase15_security_provenance.py",
+        "status": "VERIFIED_V2"
+      },
+      "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+      "independent_acceptance": "NOT_VERIFIED_IN_THIS_AUDIT"
+    }
+  ],
+  "limitations": [
+    "Original matrix statuses are reported, not re-certified. No independent scientific review inferred from component tests."
+  ]
+}
