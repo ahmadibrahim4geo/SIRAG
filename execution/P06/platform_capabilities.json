@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "requirement_id": "V9-R20",
+  "gate_id": "V9-B13",
+  "host_os": "Windows",
+  "host_platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.14.7",
+  "engines": {
+    "open_geopython": {
+      "os_support": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "default_strategy": "LIBRARY_FIRST",
+      "verified_in_this_run": true
+    },
+    "qgis": {
+      "os_support": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "isolated_profile_required": true,
+      "verified_in_this_run": true
+    },
+    "arcgis_pro": {
+      "os_support": [
+        "Windows"
+      ],
+      "runtime": "arcgispro-py3 (Python 3)",
+      "compatible_with_arcmap_mxd_py27": false,
+      "verified_in_this_run": true
+    },
+    "arcmap_10x": {
+      "os_support": [
+        "Windows"
+      ],
+      "runtime": "Python 2.7 isolated subprocess (no forced upgrade)",
+      "personal_gdb_mdb_claimed": false,
+      "verified_in_this_run": true
+    },
+    "web_workbench": {
+      "os_support": [
+        "Browser"
+      ],
+      "claims_local_file_processing": false
+    },
+    "optional_hydro_geochem_engines": {
+      "modflow6_flopy": {
+        "status": "NOT_INSTALLED_OPTIONAL",
+        "claimed_calibrated": false
+      },
+      "epa_swmm": {
+        "status": "NOT_INSTALLED_OPTIONAL",
+        "claimed_calibrated": false
+      },
+      "phreeqc": {
+        "status": "NOT_INSTALLED_OPTIONAL",
+        "claimed_calibrated": false
+      },
+      "google_earth_engine": {
+        "status": "REMOTE_AUTHORIZATION_REQUIRED",
+        "auto_upload_forbidden": true
+      }
+    }
+  }
+}

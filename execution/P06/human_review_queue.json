@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "policy": "All human-gated scientific, cartographic, and optional external-solver items for P06 are consolidated here for end-of-program resolution (AGENTS.md §4 / V9-B08 / V10-T039).",
+  "items": [
+    {
+      "queue_id": "HRQ-P06-01",
+      "gate_ids": ["V9-B08", "P06-R01", "V9-R11"],
+      "description": "Independent qualified human scientific review required to promote verified known-answer methods from FIXTURE_ONLY/NUMERIC_ONLY to INDEPENDENT_ACCEPTED (0/128 currently).",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P06/gis_engine_and_compute_receipts.json"
+    },
+    {
+      "queue_id": "HRQ-P06-02",
+      "gate_ids": ["AW-A05", "P06-R06", "V5-R09"],
+      "description": "Independent human visual cartography & blinded Arabic/multilingual geospatial narrative review.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P06/gis_engine_and_compute_receipts.json"
+    },
+    {
+      "queue_id": "HRQ-P06-03",
+      "gate_ids": ["P06-R04", "P06-R07"],
+      "description": "Optional installation/authorization of external solvers (MODFLOW 6 / FloPy, EPA SWMM, PHREEQC), remote Google Earth Engine, or large EO foundation model weights if required for a specific live project.",
+      "current_status": "NOT_INSTALLED_OPTIONAL",
+      "artifact": "execution/P06/platform_capabilities.json"
+    }
+  ]
+}

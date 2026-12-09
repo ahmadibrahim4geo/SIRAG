@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "9c8d39d6f0895dcfd7a0a068bda21f97276918f6",
+  "artifact_count": 13,
+  "artifacts": [
+    {
+      "path": "core/geospatial/geospatial-governance-v10.mjs",
+      "bytes_lf": 16090,
+      "sha256_lf": "ab2320d8079d89fb9eac61cda88ffaddf1fc7b3a13f30f0848cb7ba980cfc201"
+    },
+    {
+      "path": "scripts/v10_p06_gis_compute_verification.py",
+      "bytes_lf": 24026,
+      "sha256_lf": "cb183182c35289754f58cb42fb5a7bda5cdd112d8645fd5b1656e4aa87125953"
+    },
+    {
+      "path": "tests/v10_p06_geospatial_intelligence.test.mjs",
+      "bytes_lf": 9336,
+      "sha256_lf": "bf82ee3d437520a91f61fa0e6da7e1d5c168d70287e5bf1782fe4a3b191c91cd"
+    },
+    {
+      "path": "tests/test_v10_p06_gis_compute.py",
+      "bytes_lf": 2530,
+      "sha256_lf": "834fd2fdf9f7a66af29b178df12605f50d296646b5961c6335c6e7e487d40e24"
+    },
+    {
+      "path": "execution/P06/platform_capabilities.json",
+      "bytes_lf": 1651,
+      "sha256_lf": "f1268161d43303040396ad8da05dc911dd4abf5b231dfde0fa922d9b371f037b"
+    },
+    {
+      "path": "execution/P06/gis_engine_and_compute_receipts.json",
+      "bytes_lf": 3913,
+      "sha256_lf": "a26caf15ec05e84b30db7a1fbd460114bed329781696f38c1338ee4e97801842"
+    },
+    {
+      "path": "execution/P06/desktop_execution_guides_v10.md",
+      "bytes_lf": 2614,
+      "sha256_lf": "55db361851dd86fa509be4abd0f98f233fadf25ab6185257b19347f355fadc9b"
+    },
+    {
+      "path": "execution/P06/human_review_queue.json",
+      "bytes_lf": 1408,
+      "sha256_lf": "7c29683183dd707f309c580c42ca114dad6dbe10433c6c2d501abc8f494c4871"
+    },
+    {
+      "path": "execution/P06/checkpoint.json",
+      "bytes_lf": 2410,
+      "sha256_lf": "66e06d8726a34584506e814aa516f4d8695503adb44cfc7efb97f7a3a154350c"
+    },
+    {
+      "path": "execution/P06/requirement_gate_coverage.json",
+      "bytes_lf": 6885,
+      "sha256_lf": "71fc7d9d46b9b495ddfa726c3722f6fb06ba38abb63ebd23ccec68a7760a89e1"
+    },
+    {
+      "path": "execution/P06/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "60d488492d32ee5e4148704556f950f9f76502f7826324f623dcddd6cc732e8f"
+    },
+    {
+      "path": "execution/P06/test-results.json",
+      "bytes_lf": 2006,
+      "sha256_lf": "df32a8fa719c8efec5e173f1cea654a7776bb67c15ca93cd91c15ff4d68d0fcc"
+    },
+    {
+      "path": "execution/P06/PHASE_REPORT.md",
+      "bytes_lf": 5659,
+      "sha256_lf": "20a0cca11b8cd20b962707369d81155e83a9c948b950f6100e2546fcd735bf1b"
+    }
+  ]
+}

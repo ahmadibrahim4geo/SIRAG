@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "recorded_at": "2026-12-09",
+  "status": "IN_SYNC",
+  "product_version": "4.1.0",
+  "counts": {
+    "skills": 61,
+    "methods": 128,
+    "mcp": 39,
+    "board_roles": 16
+  },
+  "checked_surfaces": [
+    "README.md",
+    "README.ar.md",
+    "SKILL.md",
+    "standalone/SKILL.md",
+    "index.html",
+    "docs/KNOWLEDGE_INDEX.md"
+  ],
+  "drift": []
+}

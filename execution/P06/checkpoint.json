@@ -1,0 +1,58 @@
+{
+  "plan_version": "10.0",
+  "phase": "P06",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "9c8d39d6f0895dcfd7a0a068bda21f97276918f6",
+  "baseline_verified_ci": {
+    "run_id": 48373862246,
+    "sha": "9c8d39d6f0895dcfd7a0a068bda21f97276918f6",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-09",
+    "approval_id": "OWNER-LIVE-2026-12-09-P06-AUTHORIZED",
+    "source": "Explicit live owner approval ('اوك') to enter Phase P06 while keeping consolidated human blockers visibly open",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P06-R01": "PARTIAL",
+    "P06-R02": "PASS_LOCAL_4_ENGINES",
+    "P06-R03": "PASS_FIXTURES",
+    "P06-R04": "PARTIAL",
+    "P06-R05": "PASS",
+    "P06-R06": "PARTIAL",
+    "P06-R07": "PARTIAL",
+    "V5-R09": "PARTIAL",
+    "ML-R06": "PASS_FIXTURES",
+    "AW-R10": "PARTIAL",
+    "V9-R11": "PARTIAL",
+    "V9-R20": "PASS",
+    "V9-R24": "PASS",
+    "V10-R21": "PASS_FIXTURES",
+    "V10-R22": "PASS_LOCAL_READBACK"
+  },
+  "deliverables": [
+    "core/geospatial/geospatial-governance-v10.mjs",
+    "scripts/v10_p06_gis_compute_verification.py",
+    "tests/v10_p06_geospatial_intelligence.test.mjs",
+    "tests/test_v10_p06_gis_compute.py",
+    "execution/P06/platform_capabilities.json",
+    "execution/P06/gis_engine_and_compute_receipts.json",
+    "execution/P06/desktop_execution_guides_v10.md",
+    "execution/P06/human_review_queue.json"
+  ],
+  "live_local_engines_verified_4_stage": [
+    "open_geopython (GeoPandas 1.2.0 / Rasterio 1.5.2 / NetworkX 3.7)",
+    "arcgis_pro (3.6)",
+    "arcmap_10x (10.9.1 / isolated Python 2.7)",
+    "qgis (4.2.3-Belém do Pará)"
+  ],
+  "open_blockers": [
+    "Independent qualified human scientific review (BLOCKED_HUMAN) required for V9-B08 INDEPENDENT_ACCEPTED promotion of 128 methods and AW-A05 blinded cartographic/narrative evaluation",
+    "Optional external solvers (MODFLOW 6 / FloPy, EPA SWMM, PHREEQC) and remote Google Earth Engine are not installed/authorized locally and remain NOT_INSTALLED_OPTIONAL / REMOTE_AUTHORIZATION_REQUIRED",
+    "Windows Pillow RAQM skip on test_arabic_choropleth_png (non-blocking; passes in CI academic-render and Matplotlib choropleth PNG readback PASS locally)",
+    "P07 entry requires explicit owner approval after reviewing P06 handover"
+  ],
+  "next_phase": "P07_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "library_first": {
+    "engine": "open_geopython",
+    "versions": {
+      "python": "3.14.7",
+      "geopandas": "1.2.0",
+      "rasterio": "1.5.2",
+      "networkx": "3.7",
+      "numpy": "2.5.3"
+    },
+    "four_stage_receipt": {
+      "installation": "PASS",
+      "initialization": "PASS",
+      "execution": "PASS",
+      "result_validation": "PASS"
+    },
+    "known_answer_checks": {
+      "metric_buffer_epsg32636": {
+        "expected_area_m2": 3141592.65,
+        "observed_area_m2": 3141277.25,
+        "readback_area_m2": 3141277.25,
+        "readback_crs": "EPSG:32636",
+        "relative_error": 0.0001,
+        "gpkg_sha256": "b84af3a00f2a689546c54fee4fe10d3cd3abac8f640d239f2d64baa269cba378",
+        "status": "PASS"
+      },
+      "v9_t026_degree_trap_detected": true,
+      "vector_overlay_dissolve_sjoin": {
+        "intersection_area_m2": 500000.0,
+        "dissolved_area_m2": 1500000.0,
+        "sjoin_count": 2,
+        "status": "PASS"
+      },
+      "raster_nodata_and_slope": {
+        "raster_crs": "EPSG:32636",
+        "mean_valid_excluding_nodata": 97.9167,
+        "mean_if_nodata_wrongly_zero": 94.0,
+        "nodata_distinct_from_zero": true,
+        "expected_slope_deg": 5.7106,
+        "observed_slope_deg": 5.7106,
+        "slope_abs_err_deg": 0.0,
+        "tif_sha256": "46980d2214dbb8d971bbe22c2f10a60386db268990b0c8ea7d598e1f0c3bdfea",
+        "status": "PASS"
+      },
+      "e13_network_vs_euclidean": {
+        "road_distance_m": 700.0,
+        "euclidean_distance_m": 500.0,
+        "distinct_and_road_longer": true,
+        "status": "PASS"
+      },
+      "e16_groundwater_analytical_and_cbe": {
+        "theis_drawdown_m": 2.4564,
+        "theis_u": 0.00025,
+        "cooper_jacob_T_m2_day": 250.0,
+        "cooper_jacob_u_valid": true,
+        "hydrochemistry_cbe_pct": 0.7092198581560258,
+        "hydrochemistry_status": null,
+        "calibration_limitation_declared": true,
+        "status": "PASS"
+      },
+      "e12_a13_normalized_choropleth_readback": {
+        "png_valid_header_and_size": true,
+        "png_sha256": "9a7bf6cbab8a4f4454e6341fa0409881283438f5fcec2bc22f1402bafd7d6491",
+        "underlying_min_rate": 12.5,
+        "underlying_max_rate": 61.8,
+        "crs": "EPSG:32636",
+        "palette": "viridis (colorblind-safe)",
+        "status": "PASS"
+      }
+    }
+  },
+  "desktop_gis_engines": [
+    {
+      "engine_id": "arcgis_pro",
+      "version": "3.6",
+      "product": "ArcGISPro",
+      "python": "3.13.7",
+      "observed_area_m2": 3141177.0,
+      "relative_error": 0.000132,
+      "four_stage_receipt": {
+        "installation": "PASS",
+        "initialization": "PASS",
+        "execution": "PASS",
+        "result_validation": "PASS"
+      }
+    },
+    {
+      "engine_id": "arcmap_10x",
+      "product": "Desktop",
+      "observed_area_m2": 3141177.0,
+      "python": "2.7.18",
+      "version": "10.9.1",
+      "four_stage_receipt": {
+        "initialization": "PASS",
+        "execution": "PASS",
+        "installation": "PASS",
+        "result_validation": "PASS"
+      },
+      "relative_error": 0.000132
+    },
+    {
+      "engine_id": "qgis",
+      "version": "4.2.3-Belém do Pará",
+      "python": "3.12.15",
+      "observed_area_m2": 3140331.16,
+      "relative_error": 0.000402,
+      "four_stage_receipt": {
+        "installation": "PASS",
+        "initialization": "PASS",
+        "execution": "PASS",
+        "result_validation": "PASS"
+      }
+    }
+  ],
+  "limitations": [
+    "Known-answer verification on synthetic fixtures confirms deterministic accuracy (FIXTURE_ONLY / NUMERIC_ONLY) and does not replace independent human scientific review (V9-B08).",
+    "Optional external solvers (MODFLOW 6, EPA SWMM, PHREEQC) and remote GEE are not installed/authorized in this run and remain honestly marked NOT_INSTALLED_OPTIONAL / REMOTE_AUTHORIZATION_REQUIRED."
+  ]
+}

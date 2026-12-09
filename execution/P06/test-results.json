@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "9c8d39d6f0895dcfd7a0a068bda21f97276918f6",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 423,
+      "passed": 423,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_p06_gis_groundwater_hydrology_geoai_v10_suite": {
+      "command": "python -m unittest tests/test_v10_p06_gis_compute.py tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py tests/test_native_gis.py tests/test_raster_operations.py tests/test_raster_science.py tests/test_phase08_groundwater_research.py tests/test_phase09_groundwater_analytical.py tests/test_phase10_hydrology.py tests/test_phase13_geoai_eo.py -v",
+      "total": 41,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "live_desktop_gis_4_stage_execution": {
+      "command": "python scripts/v10_p06_gis_compute_verification.py --run-desktop-engines --write-reports",
+      "open_geopython": "PASS (7/7 known-answer + 4/4 stages)",
+      "arcgis_pro_3_6": "PASS (4/4 stages: installation/initialization/execution/result_validation)",
+      "arcmap_10_9_1_py27": "PASS (4/4 stages: installation/initialization/execution/result_validation)",
+      "qgis_4_2_3": "PASS (4/4 stages: installation/initialization/execution/result_validation)",
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P06 commit to main.",
+    "Independent qualified human scientific/cartographic review remains consolidated as BLOCKED_HUMAN in execution/P06/human_review_queue.json."
+  ]
+}

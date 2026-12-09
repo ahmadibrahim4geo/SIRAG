@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "phase": "P06",
+  "baseline_commit": "9c8d39d6f0895dcfd7a0a068bda21f97276918f6",
+  "requirements": [
+    {"id": "P06-R01", "status": "PARTIAL", "artifacts": ["scripts/v10_p06_gis_compute_verification.py", "execution/P03/method_priority_matrix.json"], "test_ids": ["P06-R01-T01", "P06-R01-T02", "P06-R01-T03", "V9-T026"], "blocker": "Independent human scientific certification for 128 methods remains BLOCKED_HUMAN"},
+    {"id": "P06-R02", "status": "PASS_LOCAL_4_ENGINES", "artifacts": ["scripts/v10_p06_gis_compute_verification.py", "execution/P06/gis_engine_and_compute_receipts.json", "core/geospatial/geospatial-governance-v10.mjs"], "test_ids": ["P06-R02-T01", "P06-R02-T02", "P06-R02-T03", "E15", "V10-T066"], "blocker": null},
+    {"id": "P06-R03", "status": "PASS_FIXTURES", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "tests/v10_p06_geospatial_intelligence.test.mjs"], "test_ids": ["P06-R03-T01", "P06-R03-T02", "P06-R03-T03", "E11", "E14", "E29", "E30", "V9-T026"], "blocker": null},
+    {"id": "P06-R04", "status": "PARTIAL", "artifacts": ["scripts/v10_p06_gis_compute_verification.py", "scripts/groundwater_pipeline.py", "scripts/hydrology_pipeline.py"], "test_ids": ["P06-R04-T01", "P06-R04-T02", "P06-R04-T03", "E13", "E16"], "blocker": "Optional MODFLOW 6, EPA SWMM, PHREEQC and remote GEE not installed/authorized locally"},
+    {"id": "P06-R05", "status": "PASS", "artifacts": ["execution/P06/desktop_execution_guides_v10.md", "core/geospatial/geospatial-governance-v10.mjs"], "test_ids": ["P06-R05-T01", "P06-R05-T02", "P06-R05-T03"], "blocker": null},
+    {"id": "P06-R06", "status": "PARTIAL", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "scripts/v10_p06_gis_compute_verification.py"], "test_ids": ["P06-R06-T01", "P06-R06-T02", "P06-R06-T03", "E12"], "blocker": "Human visual/cartographic review remains BLOCKED_HUMAN"},
+    {"id": "P06-R07", "status": "PARTIAL", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "scripts/geoai_eo_pipeline.py"], "test_ids": ["P06-R07-T01", "P06-R07-T02", "P06-R07-T03"], "blocker": "Large foundation model weights (Prithvi/TerraMind/Tessera) remain optional candidates only"},
+    {"id": "V5-R09", "status": "PARTIAL", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "tests/v10_p06_geospatial_intelligence.test.mjs"], "test_ids": ["AW-T027", "AW-T028", "AW-T029"], "blocker": "Human linguistic/domain review of geospatial Arabic narrative open"},
+    {"id": "ML-R06", "status": "PASS_FIXTURES", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs"], "test_ids": ["AW-T027", "AW-T029"], "blocker": null},
+    {"id": "AW-R10", "status": "PARTIAL", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "tests/v10_p06_geospatial_intelligence.test.mjs"], "test_ids": ["AW-T027", "AW-T028", "AW-T029"], "blocker": "Blinded human rubric AW-A05 remains BLOCKED_HUMAN"},
+    {"id": "V9-R11", "status": "PARTIAL", "artifacts": ["execution/P03/method_priority_matrix.json", "execution/P06/gis_engine_and_compute_receipts.json"], "test_ids": ["V9-T026"], "blocker": "Independent qualified human scientific review required for INDEPENDENT_ACCEPTED (0/128)"},
+    {"id": "V9-R20", "status": "PASS", "artifacts": ["execution/P06/platform_capabilities.json"], "test_ids": ["P06-R02-T01"], "blocker": null},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P06/stage_docs_sync.json", "scripts/v10_canonical_registry.mjs"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V10-R21", "status": "PASS_FIXTURES", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs"], "test_ids": ["V10-T061", "V10-T062", "V10-T063"], "blocker": null},
+    {"id": "V10-R22", "status": "PASS_LOCAL_READBACK", "artifacts": ["core/geospatial/geospatial-governance-v10.mjs", "scripts/v10_p06_gis_compute_verification.py"], "test_ids": ["V10-T064", "V10-T065", "V10-T066"], "blocker": null}
+  ],
+  "gates": [
+    {"id": "A12", "status": "PASS_FIXTURES", "evidence": "execution/P06/gis_engine_and_compute_receipts.json (7/7 known-answer checks PASS)"},
+    {"id": "A13", "status": "PASS_AUTOMATED_READBACK", "evidence": "execution/P06/gis_engine_and_compute_receipts.json (choropleth PNG + underlying data match; human visual review BLOCKED_HUMAN)"},
+    {"id": "A14", "status": "PASS_LOCAL_4_ENGINES", "evidence": "execution/P06/gis_engine_and_compute_receipts.json (open_geopython, ArcGIS Pro 3.6, ArcMap 10.9.1, QGIS 4.2.3 all 4-stage PASS)"},
+    {"id": "A15", "status": "PASS_FIXTURES", "evidence": "core/geospatial/geospatial-governance-v10.mjs (DMC/DQR v3.0 preflight)"},
+    {"id": "A17", "status": "PASS_FIXTURES", "evidence": "core/geospatial/geospatial-governance-v10.mjs (DC-xxx citation card & provenance)"},
+    {"id": "V5-A06", "status": "PASS_FIXTURES", "evidence": "tests/v10_p06_geospatial_intelligence.test.mjs (CRS/units/values preserved)"},
+    {"id": "ML-A06", "status": "PASS_FIXTURES", "evidence": "tests/v10_p06_geospatial_intelligence.test.mjs"},
+    {"id": "AW-A05", "status": "BLOCKED_HUMAN", "evidence": "execution/P06/human_review_queue.json", "blocker": "Blinded human rubric required"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P06/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B08", "status": "PARTIAL", "evidence": "tests/test_v10_p06_gis_compute.py (V9-T026 oracle PASS; independent human acceptance 0/128)"},
+    {"id": "V9-B13", "status": "PASS", "evidence": "execution/P06/platform_capabilities.json"},
+    {"id": "V10-G11", "status": "PASS_LOCAL_4_ENGINES", "evidence": "tests/v10_p06_geospatial_intelligence.test.mjs + tests/test_v10_p06_gis_compute.py + execution/P06/gis_engine_and_compute_receipts.json"}
+  ],
+  "external_reference_consultation_ref002": {
+    "reference_id": "REF-002",
+    "name": "neuromechanist/research-skills",
+    "decision": "CANDIDATE_REFERENCE_ONLY_NO_COPY_NO_INSTALL",
+    "note": "Figure QA escalation and separating retrieval from verification are implemented natively in SIRAG P03/P06 governance modules without importing third-party code or cloud GPU pipelines."
+  },
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/inspect_engines.py",
+      "scripts/native_gis.py",
+      "scripts/groundwater_pipeline.py",
+      "scripts/hydrology_pipeline.py",
+      "scripts/raster_operations.py",
+      "scripts/raster_science.py",
+      "scripts/geoai_eo_pipeline.py",
+      "scripts/map_native.py",
+      "scripts/geometry_repair.py",
+      "scripts/spatial_consistency.py",
+      "knowledge/gis/desktop_execution_guide.json"
+    ],
+    "new_p06_modules": [
+      "core/geospatial/geospatial-governance-v10.mjs",
+      "scripts/v10_p06_gis_compute_verification.py",
+      "tests/v10_p06_geospatial_intelligence.test.mjs",
+      "tests/test_v10_p06_gis_compute.py"
+    ]
+  }
+}
