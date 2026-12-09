@@ -1,0 +1,51 @@
+{
+  "plan_version": "10.0",
+  "run_id": 47648821881,
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "baseline_tree": "b9019f5ef0495916d50019acd184170827ec4ced",
+  "repository": "ahmadibrahim4geo/SIRAG",
+  "scope": "remote GitHub snapshot; not user local checkout",
+  "status": "completed",
+  "head_sha": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "attempt": 1,
+  "workflow": "SIRAG offline validation",
+  "conclusion": "success",
+  "url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/47648821881",
+  "evidence_kind": "existing GitHub Actions run, not a new execution",
+  "jobs": [
+    {
+      "id": 146079919362,
+      "name": "offline",
+      "conclusion": "success",
+      "python": {
+        "runner_summary": "Ran 264 tests; OK (skipped=74)",
+        "collected": 264,
+        "skipped": 74,
+        "not_skipped": 190
+      },
+      "runtime": "Python 3.13.18"
+    },
+    {
+      "id": 146079919554,
+      "name": "academic-render",
+      "conclusion": "success",
+      "scope": "synthetic Arabic DOCX rendering; not real user document"
+    },
+    {
+      "id": 146079919608,
+      "name": "native-fixtures",
+      "conclusion": "success",
+      "python": {
+        "runner_summary": "Ran 264 tests; OK (skipped=5)",
+        "collected": 264,
+        "skipped": 5,
+        "not_skipped": 259
+      }
+    }
+  ],
+  "limitations": [
+    "Do not add counts across jobs: suites may overlap.",
+    "Skip reasons and exact test IDs not yet reconciled.",
+    "No fresh execution from this chat. No independent scientific acceptance inferred."
+  ]
+}

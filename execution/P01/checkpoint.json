@@ -1,0 +1,42 @@
+{
+  "plan_version": "10.0",
+  "run_id": "P01-remote-baseline-2026-12-09",
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "baseline_tree": "b9019f5ef0495916d50019acd184170827ec4ced",
+  "repository": "ahmadibrahim4geo/SIRAG",
+  "scope": "remote GitHub snapshot; not user local checkout",
+  "status": "PARTIAL",
+  "phase": "P01",
+  "phase_acceptance": "NOT_ACCEPTED",
+  "completed_phases": [],
+  "requirements": {
+    "P01-R01": "PARTIAL",
+    "P01-R02": "PARTIAL",
+    "P01-R03": "PARTIAL",
+    "P01-R04": "NOT_STARTED",
+    "P01-R05": "PARTIAL",
+    "P01-R06": "NOT_STARTED",
+    "V5-R01": "NOT_STARTED",
+    "AW-R01": "NOT_STARTED",
+    "V10-R01": "PARTIAL",
+    "V10-R02": "PARTIAL",
+    "V10-R03": "PARTIAL"
+  },
+  "decision": {
+    "date": "2026-12-09",
+    "source": "Explicit owner request in current conversation: execution on main, automatic routine transitions",
+    "scope": "direct main commits for sanitized execution evidence and development; no release/tag or final plugin publication",
+    "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
+  },
+  "next": [
+    "Reconcile local/remote checkout or record explicit remote-only scope",
+    "Read content and registries at immutable baseline; resolve all capability IDs and dependency graph",
+    "Review original test runner and skip reasons; run isolated tests when environment permits",
+    "Complete atomic traceability and V9/V10 findings before P01 acceptance"
+  ],
+  "blockers": [
+    "No network access from local runtime to git clone; owner local state not available",
+    "Fresh full test execution unavailable in current environment",
+    "Full semantic content audit incomplete"
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "plan_version": "10.0",
+  "run_id": "P01-remote-baseline-2026-12-09",
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "baseline_tree": "b9019f5ef0495916d50019acd184170827ec4ced",
+  "repository": "ahmadibrahim4geo/SIRAG",
+  "scope": "remote GitHub snapshot; not user local checkout",
+  "status": "PARTIAL",
+  "skill_paths": [
+    {
+      "path": "skills/academic-document-indexing/SKILL.md",
+      "id_from_directory": "academic-document-indexing",
+      "blob_sha": "decd77a68c7088d46159c5ef004326dcc60461a5"
+    },
+    {
+      "path": "skills/academic-document-quality-assurance/SKILL.md",
+      "id_from_directory": "academic-document-quality-assurance",
+      "blob_sha": "ee15d65046de1397c658434be96e4ed0836f0c6a"
+    },
+    {
+      "path": "skills/academic-translation/SKILL.md",
+      "id_from_directory": "academic-translation",
+      "blob_sha": "56e065af164c3b0ccb145248b8a71fae9cdc27e4"
+    },
+    {
+      "path": "skills/academic-writing-authenticity/SKILL.md",
+      "id_from_directory": "academic-writing-authenticity",
+      "blob_sha": "36f9791f939e05419220955ff1f1f19b8e3db2d8"
+    },
+    {
+      "path": "skills/arabic-academic-formatting/SKILL.md",
+      "id_from_directory": "arabic-academic-formatting",
+      "blob_sha": "ea843a6d1e30d981b515eac91f22688e0bcfba90"
+    },
+    {
+      "path": "skills/arabic-diacritization/SKILL.md",
+      "id_from_directory": "arabic-diacritization",
+      "blob_sha": "534e8b06aad0c954dd2070433b4a5ace3b902e07"
+    },
+    {
+      "path": "skills/arabic-geographic-academic-writing/SKILL.md",
+      "id_from_directory": "arabic-geographic-academic-writing",
+      "blob_sha": "bb4bc1191891660b9623eff3f8ec5a6150fc069b"
+    },
+    {
+      "path": "skills/arabic-proofreading/SKILL.md",
+      "id_from_directory": "arabic-proofreading",
+      "blob_sha": "800469763fe526641ce38a3bb90c02dd5f59b883"
+    },
+    {
+      "path": "skills/bibliometrics/SKILL.md",
+      "id_from_directory": "bibliometrics",
+      "blob_sha": "32f8d85e38c341453cb822db5c40f24855d9f61d"
+    },
+    {
+      "path": "skills/cartographic-color-science/SKILL.md",
+      "id_from_directory": "cartographic-color-science",
+      "blob_sha": "b7f59e251ee45c6b45b0796b834af900501daa49"
+    },
+    {
+      "path": "skills/cartographic-quality-assurance/SKILL.md",
+      "id_from_directory": "cartographic-quality-assurance",
+      "blob_sha": "563d6dc96d86fca9579b17e0cf203953ae83ddcd"
+    },
+    {
+      "path": "skills/cartographic-symbolization/SKILL.md",
+      "id_from_directory": "cartographic-symbolization",
+      "blob_sha": "dc247dd763d8d5589eaf5ab851a349fac7c905fd"
+    },
+    {
+      "path": "skills/chart-analysis/SKILL.md",
+      "id_from_directory": "chart-analysis",
+      "blob_sha": "07460ed5f23718fbba293a2d79f02a209565908d"
+    },
+    {
+      "path": "skills/claim-evidence-verification/SKILL.md",
+      "id_from_directory": "claim-evidence-verification",
+      "blob_sha": "73994ce8d394f5628879afb15922d2a049789d35"
+    },
+    {
+      "path": "skills/contradiction-detection/SKILL.md",
+      "id_from_directory": "contradiction-detection",
+      "blob_sha": "a36b0e0042b2b8dbc8707aa0107af76eb81125f1"
+    },
+    {
+      "path": "skills/data-preparation/SKILL.md",
+      "id_from_directory": "data-preparation",
+      "blob_sha": "61a496280c39449bea4859eee073f46b30a0c074"
+    },
+    {
+      "path": "skills/data-source-discovery/SKILL.md",
+      "id_from_directory": "data-source-discovery",
+      "blob_sha": "ec3ac017303f7dc9d3f59efb12542176357fda2f"
+    },
+    {
+      "path": "skills/document-production/SKILL.md",
+      "id_from_directory": "document-production",
+      "blob_sha": "c223dedc5052487d49b480bf28447cf4d934c3b7"
+    },
+    {
+      "path": "skills/english-proofreading/SKILL.md",
+      "id_from_directory": "english-proofreading",
+      "blob_sha": "a2bd5befee0c1b4ccc7c1d8d6af3c8a8c5758055"
+    },
+    {
+      "path": "skills/equation-validation/SKILL.md",
+      "id_from_directory": "equation-validation",
+      "blob_sha": "15d51ea075f88b158ee2c940143062b71f9a5c39"
+    },
+    {
+      "path": "skills/field-research/SKILL.md",
+      "id_from_directory": "field-research",
+      "blob_sha": "4654261a57a94c4fc90fcf9461b7b15096c17ed9"
+    },
+    {
+      "path": "skills/geographic-analysis/SKILL.md",
+      "id_from_directory": "geographic-analysis",
+      "blob_sha": "9de0b16b4081b21c4a4ac2216c0de95c9d7f8f2e"
+    },
+    {
+      "path": "skills/geospatial-analysis-review/SKILL.md",
+      "id_from_directory": "geospatial-analysis-review",
+      "blob_sha": "92e8fb772d2a4d7843ad521b8a52f4228dfc08d2"
+    },
+    {
+      "path": "skills/geospatial-data-inspection/SKILL.md",
+      "id_from_directory": "geospatial-data-inspection",
+      "blob_sha": "302bd7dd7400be6bbfb0f5d35a01496d6edb5d73"
+    },
+    {
+      "path": "skills/geospatial-engine-selection/SKILL.md",
+      "id_from_directory": "geospatial-engine-selection",
+      "blob_sha": "3f3074addb40f3368e3b9170f5b26bebb1afcdd3"
+    },
+    {
+      "path": "skills/hydrological-analysis/SKILL.md",
+      "id_from_directory": "hydrological-analysis",
+      "blob_sha": "2ff257bae6404a3139ce2790979839033148a88d"
+    },
+    {
+      "path": "skills/literature-review/SKILL.md",
+      "id_from_directory": "literature-review",
+      "blob_sha": "f3546302397a39023184580facd17e0459345db5"
+    },
+    {
+      "path": "skills/local-geospatial-data-discovery/SKILL.md",
+      "id_from_directory": "local-geospatial-data-discovery",
+      "blob_sha": "258ff9dee5614d6d99e3203f54ee2746c707c5b5"
+    },
+    {
+      "path": "skills/map-analysis/SKILL.md",
+      "id_from_directory": "map-analysis",
+      "blob_sha": "18cd3a0b4564ec4581ba74aa4ec75dd6ba3807c4"
+    },
+    {
+      "path": "skills/multicriteria-analysis/SKILL.md",
+      "id_from_directory": "multicriteria-analysis",
+      "blob_sha": "a8c30669b04199ba3d8ca8ed51a2443aa921996f"
+    },
+    {
+      "path": "skills/network-analysis/SKILL.md",
+      "id_from_directory": "network-analysis",
+      "blob_sha": "c16f80aeba6b21a9fbeb861a9a4aef5bfe7509ee"
+    },
+    {
+      "path": "skills/peer-review/SKILL.md",
+      "id_from_directory": "peer-review",
+      "blob_sha": "34cfb2096b130f383dba867dc9d7435c1b75f161"
+    },
+    {
+      "path": "skills/publication-ethics/SKILL.md",
+      "id_from_directory": "publication-ethics",
+      "blob_sha": "7ff65835cea12c1f466194be4eab0325ae699ed2"
+    },
+    {
+      "path": "skills/remote-sensing-analysis/SKILL.md",
+      "id_from_directory": "remote-sensing-analysis",
+      "blob_sha": "0dfdb0eaaebc7ac7b583f8740c6de6556560c8bd"
+    },
+    {
+      "path": "skills/research-defense/SKILL.md",
+      "id_from_directory": "research-defense",
+      "blob_sha": "2025987b52e5c14b7f0739bca79ae98e789fab8e"
+    },
+    {
+      "path": "skills/research-feasibility/SKILL.md",
+      "id_from_directory": "research-feasibility",
+      "blob_sha": "f9665a7359b36134f819110ab6d072d391814ff8"
+    },
+    {
+      "path": "skills/research-gap-detection/SKILL.md",
+      "id_from_directory": "research-gap-detection",
+      "blob_sha": "f605f46789191cd83013c3c30b599cc888198298"
+    },
+    {
+      "path": "skills/research-planning/SKILL.md",
+      "id_from_directory": "research-planning",
+      "blob_sha": "7245fd7043dc2aa5649e465a8e7cd1f115896aa1"
+    },
+    {
+      "path": "skills/research-reproducibility/SKILL.md",
+      "id_from_directory": "research-reproducibility",
+      "blob_sha": "6196f2f2730e283ab91b7166308ed8bc73d874a9"
+    },
+    {
+      "path": "skills/research-tool-generation/SKILL.md",
+      "id_from_directory": "research-tool-generation",
+      "blob_sha": "99697a15cbb51f4c547b41da417e9856e6b2fcad"
+    },
+    {
+      "path": "skills/reviewer-response/SKILL.md",
+      "id_from_directory": "reviewer-response",
+      "blob_sha": "76926b60bc7c357db4283970ef577b9c8084bccf"
+    },
+    {
+      "path": "skills/scientific-cartography/SKILL.md",
+      "id_from_directory": "scientific-cartography",
+      "blob_sha": "62a9912b580134d72f8b7eff18a9bcc2412b7133"
+    },
+    {
+      "path": "skills/scientific-data-quality/SKILL.md",
+      "id_from_directory": "scientific-data-quality",
+      "blob_sha": "be9c7f38a1d686cbca3655a8412b0faac8cb6efc"
+    },
+    {
+      "path": "skills/scientific-document-architecture/SKILL.md",
+      "id_from_directory": "scientific-document-architecture",
+      "blob_sha": "0d76de306a531d516b206eceb93e2ee3b13926b5"
+    },
+    {
+      "path": "skills/scientific-document-intelligence/SKILL.md",
+      "id_from_directory": "scientific-document-intelligence",
+      "blob_sha": "38f49bd1e638fe8aed89dfcb7ad59677f1fd9d89"
+    },
+    {
+      "path": "skills/scientific-map-production/SKILL.md",
+      "id_from_directory": "scientific-map-production",
+      "blob_sha": "3141589c9635c99bb436cba079eb8251fb2c4cdd"
+    },
+    {
+      "path": "skills/scientific-report-production/SKILL.md",
+      "id_from_directory": "scientific-report-production",
+      "blob_sha": "820a1254ef0f667ebe30689d7f5a22866d16c527"
+    },
+    {
+      "path": "skills/scientific-review/SKILL.md",
+      "id_from_directory": "scientific-review",
+      "blob_sha": "fb222dd328de1f4270812cda40a8ff8ffb2086df"
+    },
+    {
+      "path": "skills/scientific-visualization/SKILL.md",
+      "id_from_directory": "scientific-visualization",
+      "blob_sha": "0042e591a8ef542b1977eac8edb743b145d1099a"
+    },
+    {
+      "path": "skills/scientific-writing/SKILL.md",
+      "id_from_directory": "scientific-writing",
+      "blob_sha": "d7efd635bfd56d4bf5008cdbd424e74179efa4e3"
+    },
+    {
+      "path": "skills/source-verification/SKILL.md",
+      "id_from_directory": "source-verification",
+      "blob_sha": "2f01b1b41e9ab1bf299340c08ff43d056ecfe463"
+    },
+    {
+      "path": "skills/spatial-analysis/SKILL.md",
+      "id_from_directory": "spatial-analysis",
+      "blob_sha": "3f51da0e18a6c711e781c5c81b6e7b0caa17ede5"
+    },
+    {
+      "path": "skills/spatial-methodology-discovery/SKILL.md",
+      "id_from_directory": "spatial-methodology-discovery",
+      "blob_sha": "4e68e748bc300b0a5e03f2e042f75955fc3fd7bf"
+    },
+    {
+      "path": "skills/spatial-statistics/SKILL.md",
+      "id_from_directory": "spatial-statistics",
+      "blob_sha": "20234a446abcfaaf016eec88d0b8578b9aa410cc"
+    },
+    {
+      "path": "skills/statistical-analysis/SKILL.md",
+      "id_from_directory": "statistical-analysis",
+      "blob_sha": "b0f22e2e8c94fb482eaa8021ecdae220c12cf757"
+    },
+    {
+      "path": "skills/systematic-review/SKILL.md",
+      "id_from_directory": "systematic-review",
+      "blob_sha": "d430f1d760599cb85955b0b809c86df05b0e1e87"
+    },
+    {
+      "path": "skills/table-analysis/SKILL.md",
+      "id_from_directory": "table-analysis",
+      "blob_sha": "a92cfc3f411d526af7b78464d09312afd2325c4b"
+    },
+    {
+      "path": "skills/terrain-analysis/SKILL.md",
+      "id_from_directory": "terrain-analysis",
+      "blob_sha": "96df62f1cac04c112152cb88b025a86038f4edf6"
+    },
+    {
+      "path": "skills/thesis-consistency/SKILL.md",
+      "id_from_directory": "thesis-consistency",
+      "blob_sha": "7c5c4d0aba504bd97bdd560681a6dc1ad53821d1"
+    },
+    {
+      "path": "skills/thesis-dissertation-structure/SKILL.md",
+      "id_from_directory": "thesis-dissertation-structure",
+      "blob_sha": "ff3b8576353528c781c0c1579e6d6fcd97404c71"
+    },
+    {
+      "path": "skills/writing-style-learning/SKILL.md",
+      "id_from_directory": "writing-style-learning",
+      "blob_sha": "7ade6ba08b0599080edbc39ed08edf015d103636"
+    }
+  ],
+  "workflow_paths": [
+    "workflows/geospatial-analysis.md",
+    "workflows/recipes/E1-standalone-examiner.md",
+    "workflows/recipes/E2-viva-prep.md",
+    "workflows/recipes/E3-reviewer-rebuttal.md",
+    "workflows/recipes/E4-defense-brief.md",
+    "workflows/recipes/G1-map-only-from-folder.md",
+    "workflows/recipes/G2-spatial-analysis-dag.md",
+    "workflows/recipes/P1-research-proposal.md",
+    "workflows/recipes/P2-technical-report.md",
+    "workflows/recipes/P3-data-to-figures.md",
+    "workflows/recipes/R1-review-whole-document.md",
+    "workflows/recipes/R2-language-only.md",
+    "workflows/recipes/R3-weak-paragraphs.md",
+    "workflows/recipes/R4-revision-check.md",
+    "workflows/recipes/S1-supervision-round.md",
+    "workflows/recipes/diacritization/DIA01-selective-d1.md",
+    "workflows/recipes/diacritization/DIA02-partial-d2.md",
+    "workflows/recipes/diacritization/DIA03-full-d4.md",
+    "workflows/recipes/diacritization/DIA04-morphological-d3.md",
+    "workflows/recipes/diacritization/DIA05-case-endings-d5.md",
+    "workflows/recipes/diacritization/DIA06-review-explain.md",
+    "workflows/recipes/diacritization/DIA07-correct.md",
+    "workflows/recipes/diacritization/DIA08-complete.md",
+    "workflows/recipes/diacritization/DIA09-remove.md",
+    "workflows/recipes/diacritization/DIA10-custom-scope.md",
+    "workflows/recipes/diacritization/DIA11-terms-names.md",
+    "workflows/recipes/diacritization/DIA12-pronunciation-guide.md",
+    "workflows/recipes/diacritization/DIA13-compare-readings.md",
+    "workflows/recipes/diacritization/DIA14-document-dia.md",
+    "workflows/recipes/diacritization/DIA15-translation-integration.md",
+    "workflows/recipes/diacritization/DIA16-researcher-profile.md",
+    "workflows/recipes/diacritization/DIA17-ambiguity-analysis.md",
+    "workflows/recipes/diacritization/README.md",
+    "workflows/recipes/translation/README.md",
+    "workflows/recipes/translation/TR01.md",
+    "workflows/recipes/translation/TR02.md",
+    "workflows/recipes/translation/TR03.md",
+    "workflows/recipes/translation/TR04.md",
+    "workflows/recipes/translation/TR05.md",
+    "workflows/recipes/translation/TR06.md",
+    "workflows/recipes/translation/TR07.md",
+    "workflows/recipes/translation/TR08.md",
+    "workflows/recipes/translation/TR09.md",
+    "workflows/recipes/translation/TR10.md",
+    "workflows/recipes/translation/TR11.md",
+    "workflows/recipes/translation/TR12.md",
+    "workflows/recipes/translation/TR13.md",
+    "workflows/recipes/translation/TR14.md",
+    "workflows/recipes/translation/TR15.md",
+    "workflows/recipes/translation/TR16.md",
+    "workflows/recipes/translation/TR17.md",
+    "workflows/recipes/translation/TR18.md",
+    "workflows/recipes/translation/TR19.md",
+    "workflows/recipes/translation/TR20.md",
+    "workflows/research-lifecycle.md"
+  ],
+  "core_paths": [
+    "core/behavior/intake-router.md",
+    "core/behavior/message-templates.md",
+    "core/capability-discovery/extras.json",
+    "core/capability-discovery/select.mjs",
+    "core/contracts/README.md",
+    "core/contracts/analysis-run.schema.json",
+    "core/contracts/benchmark-case.schema.json",
+    "core/contracts/benchmark-manifest.schema.json",
+    "core/contracts/dataset-record.schema.json",
+    "core/contracts/delivery-manifest.schema.json",
+    "core/contracts/diacritization-brief.schema.json",
+    "core/contracts/diacritization-issue.schema.json",
+    "core/contracts/domain-pack.schema.json",
+    "core/contracts/gazetteer-entity.schema.json",
+    "core/contracts/geo-research-plan.schema.json",
+    "core/contracts/geolex-concept.schema.json",
+    "core/contracts/geoscience-entity.schema.json",
+    "core/contracts/glossary-entry.schema.json",
+    "core/contracts/map-spec.schema.json",
+    "core/contracts/method-card.schema.json",
+    "core/contracts/quality-max-case.schema.json",
+    "core/contracts/research-project-memory.schema.json",
+    "core/contracts/review-issue.schema.json",
+    "core/contracts/source-manifest-entry.schema.json",
+    "core/contracts/source-record.schema.json",
+    "core/contracts/step-execution-record.schema.json",
+    "core/contracts/translation-brief.schema.json",
+    "core/contracts/translation-issue.schema.json",
+    "core/contracts/visual-spec.schema.json",
+    "core/evidence-contracts/claim-evidence.schema.json",
+    "core/evidence-contracts/evidence-tiers.json",
+    "core/knowledge-router/adaptive-profile.mjs",
+    "core/knowledge-router/lookup.mjs",
+    "core/quality-gates/delivery.mjs",
+    "core/quality-gates/quality-max.mjs",
+    "core/role-router/README.md",
+    "core/role-router/academic-product.mjs",
+    "core/role-router/adaptive-planning.mjs",
+    "core/role-router/advisory-session.mjs",
+    "core/role-router/document-map.mjs",
+    "core/role-router/examiner.mjs",
+    "core/role-router/router.mjs",
+    "core/role-router/supervision.mjs",
+    "core/role-router/visual-delivery-gate.mjs",
+    "core/role-router/weak-paragraph-detector.mjs",
+    "core/scientific-reasoning/advanced-research.mjs",
+    "core/scientific-reasoning/compare.mjs",
+    "core/scientific-reasoning/workflow.mjs",
+    "core/scope-contracts/session-charter.schema.json",
+    "core/scope-contracts/task-contract.schema.json"
+  ],
+  "registry_candidates": [
+    "benchmarks/manifests/b0_manifest.json",
+    "benchmarks/manifests/b4_target_manifest.json",
+    "benchmarks/manifests/quality_max_v2.json",
+    "benchmarks/manifests/v4_geoscience_domains_manifest.json",
+    "benchmarks/manifests/v4_silver_holdout_manifest.json",
+    "citation-styles/registry.json",
+    "core/contracts/benchmark-manifest.schema.json",
+    "core/contracts/delivery-manifest.schema.json",
+    "core/contracts/source-manifest-entry.schema.json",
+    "docs/REQUIREMENTS_TRACEABILITY.md",
+    "docs/SOURCE_REGISTRY.md",
+    "integrations/registry.json",
+    "knowledge/arabic-academic/evaluation/holdout-manifest.json",
+    "knowledge/arabic-academic/sources/license-manifest.json",
+    "knowledge/arabic-academic/sources/source-registry.json",
+    "knowledge/domains/domain-registry.json",
+    "knowledge/geoai/foundation_models_registry.json",
+    "knowledge/methodologies/plan-method-index.json",
+    "knowledge/quality/axes_registry.json",
+    "knowledge/standards/registry.json",
+    "libraries/data-source-registry/attribution.json",
+    "libraries/data-source-registry/discovery-candidates.json",
+    "libraries/data-source-registry/sources_manifest.json",
+    "libraries/data-source-registry/starter.json",
+    "libraries/data-source-registry/v2_sources_r01_r60.json",
+    "libraries/scientific-validation-methods/registry.json",
+    "reports/method-index-coverage.json",
+    "scripts/benchmark/manifest.py",
+    "scripts/operation_registry.mjs",
+    "scripts/quality_max_registry.py"
+  ],
+  "existing_audit_paths": [
+    "docs/REQUIREMENTS_TRACEABILITY.md",
+    "knowledge/geolex/baseline_crosswalk.json",
+    "reports/00_BASELINE_AUDIT.md",
+    "reports/LEXICON_BASELINE_REPORT.ar.md",
+    "reports/confirmed-baseline-ci.json",
+    "reports/diacritization/DIA_ENGINE_BASELINE.md",
+    "reports/translation/PH00_INVENTORY_AND_BASELINE.md",
+    "reports/translation/TR_ENGINE_BASELINE.md",
+    "review_templates/baseline_crosswalk_report.md",
+    "scripts/geolex/baseline_unifier.py",
+    "tests/benchmarks/phase00_baseline_routing.test.mjs",
+    "tests/fixtures/routing-baseline-120.json"
+  ],
+  "crosswalk_candidates": [
+    {
+      "target": "role router",
+      "existing": "core/role-router/router.mjs",
+      "disposition": "REVIEW_FOR_REUSE"
+    },
+    {
+      "target": "knowledge retrieval",
+      "existing": "core/knowledge-router/lookup.mjs",
+      "disposition": "REVIEW_FOR_REUSE"
+    },
+    {
+      "target": "MCP",
+      "existing": "scripts/sirag_mcp.mjs",
+      "disposition": "REVIEW_FOR_REUSE"
+    },
+    {
+      "target": "task contract",
+      "existing": "core/scope-contracts/task-contract.schema.json",
+      "disposition": "REVIEW_FOR_REUSE"
+    }
+  ],
+  "limitations": [
+    "IDs derived from paths are provisional; semantic IDs, methods, MCP tool schemas, dependencies and tests not yet fully reconciled."
+  ]
+}

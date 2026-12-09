@@ -1,0 +1,86 @@
+{
+  "plan_version": "10.0",
+  "run_id": "P01-remote-baseline-2026-12-09",
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "baseline_tree": "b9019f5ef0495916d50019acd184170827ec4ced",
+  "repository": "ahmadibrahim4geo/SIRAG",
+  "scope": "remote GitHub snapshot; not user local checkout",
+  "status": "PARTIAL",
+  "findings": [
+    {
+      "id": 1,
+      "state": "NOT_REPRODUCED_ON_REMOTE_VERSION_SURFACES",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "blob": "8e0a29af2598624987bc95ebf89e7848e2095142"
+        },
+        {
+          "path": "README.ar.md",
+          "line": 13,
+          "blob": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed"
+        },
+        {
+          "path": "SKILL.md",
+          "line": 5,
+          "blob": "8514afb4bd39507c34cf61f9526e34d73d39cbb6"
+        },
+        {
+          "path": "standalone/SKILL.md",
+          "line": 5,
+          "blob": "e27d1794f8804c553868289100dbe10b2ae2acf6"
+        },
+        {
+          "path": "index.html",
+          "line": 514,
+          "blob": "41c0118bf9bbb023c62481385880b0eebe6e61cb"
+        }
+      ],
+      "observed": "4.1.0 on inspected version surfaces; 61 skill paths; method and MCP counts remain declared, not runtime verified"
+    },
+    {
+      "id": 2,
+      "state": "PARTIAL",
+      "observed": "CI Python 264 collected, 74 skipped offline; 264 collected, 5 skipped native-fixtures. Historical 135/62 is not the observed denominator.",
+      "evidence": "ci_receipts.json"
+    },
+    {
+      "id": 3,
+      "state": "NOT_REPRODUCED_ON_BASELINE",
+      "observed": "run 47648821881 matches exact baseline SHA",
+      "evidence": "ci_receipts.json"
+    },
+    {
+      "id": 4,
+      "state": "UNKNOWN"
+    },
+    {
+      "id": 5,
+      "state": "UNKNOWN"
+    },
+    {
+      "id": 6,
+      "state": "PARTIAL",
+      "observed": "root SKILL.md 69528 bytes; standalone 69236 bytes; token budget not measured"
+    },
+    {
+      "id": 7,
+      "state": "UNKNOWN"
+    },
+    {
+      "id": 8,
+      "state": "UNKNOWN"
+    },
+    {
+      "id": 9,
+      "state": "PARTIAL",
+      "observed": "synthetic academic render CI job successful; no native host/user file verification"
+    },
+    {
+      "id": 10,
+      "state": "PARTIAL",
+      "observed": "releases API empty; tags endpoint not available via connector"
+    }
+  ]
+}
