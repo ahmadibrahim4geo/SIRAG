@@ -48,5 +48,8 @@ def apply(source,target,records,mode,approved=False):
             "verification":"STRUCTURAL_ONLY","pagination":"RECHECK_REQUIRED"}
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("target");p.add_argument("selection");p.add_argument("--mode",required=True);p.add_argument("--approved",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("target");p.add_argument("selection");p.add_argument("--mode",required=True);p.add_argument("--approved",action="store_true");p.add_argument("--v10-contract");a=p.parse_args()
+    if a.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        require_v10_cli_contract(a.v10_contract,actions=("read","run","write"),read_paths=(a.source,a.selection),write_paths=(a.target,))
     print(json.dumps(apply(a.source,a.target,json.loads(Path(a.selection).read_text(encoding="utf-8")),a.mode,a.approved),ensure_ascii=False,indent=2))

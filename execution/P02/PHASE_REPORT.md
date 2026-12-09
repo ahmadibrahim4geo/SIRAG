@@ -29,3 +29,17 @@ CI 48336985062 فشل في توافق رسالة الرفض لا في منع ا�
 ## ذاكرة الترجمة الدائمة
 
 تم التحقق من نجاح CI 48340694338. أضيفت حوكمة اختيارية للمخزن الدائم، ومسارات snapshot صريحة عبر MCP/Python، وإنشاء حصري دون استبدال، ومنع الملفات الأجنبية ومجلدات Git. تم ربط الاختبارات بقواعد حماية الأصل والحقوق والنصوص دون قبول دلالي شامل. الاختبارات الجديدة معلقة. لا P03 ولا قبول P02.
+
+## المراجعة النقدية والتنفيذ المحلي على Windows (2026-12-09)
+
+تم التحقق من نجاح CI `48345918400` على `9d2d641`. خلال المراجعة النقدية المستقلة والتنفيذ المحلي على Windows اكتُشفت وعولجت العيوب والفجوات التالية:
+
+1. **إصلاح عطل Windows CRLF في مصالحة SKILL:** كانت 3 اختبارات Node.js تفشل محليًا على Windows بسبب قراءة `SKILL.md` بأسطر `\r\n` (`69789` بدل `69528` بايت). أُصلح `scripts/v10_skill_source_reconcile.mjs` و`tests/v10_role_responsibilities.test.mjs` لتوحيد LF دون المساس بالأصل ودون تفعيل المرشح المختصر.
+2. **سد ثغرة بوابة الأذونات في `sirag_advisory_session`:** لم تكن أداة MCP `sirag_advisory_session` مشمولة في مفتاح بوابات V10 داخل `scripts/sirag_mcp.mjs` رغم قراءتها وكتابتها للملفات. أُضيفت بوابات `requireV10McpPath` لـ`session_dir` و`readEvidence` مع رفض مسارات UNC.
+3. **تشديد أمن المسارات لـWindows (Junctions / UNC / Drive-case):** شُدّد `scripts/v10_local_policy.py` و`scripts/advisory_session.mjs` لرفض مسارات UNC (`\\server\share`) وروابط Windows NTFS Junctions عبر `FILE_ATTRIBUTE_REPARSE_POINT` / `is_junction()` مع معالجة حالة حرف القرص دون رفض زائف. وكُشف عبر `icacls` أن Windows NTFS يتجاهل `0o600/0o700` ويوثّق هذا القيد بوضوح.
+4. **بوابات V10 اختيارية لثماني واجهات Python مباشرة للمستندات والمجلدات:** أُضيف دعم `--v10-contract` / `contract` في `academic_document_repair.py` و`advisory_apply.py` و`unified_docx_review.py` و`rigor_to_docx.py` و`long_document_engine.py` و`research_source_folder.py` و`create_academic_docx.py` و`advisory_paragraphs.py`، وصُنفت جميع صفوف `privileged_callsite_candidates.json`.
+5. **مدقق اتساق التوثيق الحتمي (`V9-R06` / `V9-B05`):** أُضيف `checkCanonicalDocs` ووضع `--check` في `scripts/v10_canonical_registry.mjs` (النتيجة `IN_SYNC`، `drift: []`، مع التحقق من `39` أداة MCP و`61` مهارة و`128` منهجًا وإصدار المنتج `4.1.0`).
+6. **تنفيذ السيناريوهات المعيارية واختبارات النظام:** أُضيفت `tests/v10_p02_normative_scenarios.test.mjs` و`tests/test_v10_windows_and_cli_policy.py` لتغطية `E01` و`E06` و`E10` و`E28` و`AW-T002` و`AW-T003` و`V9-T011..T014` و`V9-T032/033/035` واختبارات NTFS Junction وUNC وCLI.
+7. **نتائج التشغيل المحلي:** نجحت **396/396** اختبارات Node.js (0 فشل، 0 تخطي)، و**268/283** اختبارات Python المحلية (بما فيها **5/5** اختبارات GIS المكتبية وWord COM الحية، و0 فشل، و15 متخطاة لتبعيات اختيارية غير مثبتة محليًا)، و**18/18** تشخيصات GeoLex، و**18/18** حزم تطوير.
+
+**الموانع المتبقية قبل قبول P02 أو بدء P03:** اعتماد المالك الصريح لـ`ADR-normative-precedence.md` و`release_policy.md`، عدم توفر tokenizer محلي لقياس رموز `SKILL.md` (يبقى `SKILL_BOOTSTRAP_REVIEW.md` غير مفعل)، المراجعة البشرية العلمية/اللغوية/القانونية المستقلة، واختبارات المضيفات التجارية الخارجية (P08). لا قبول زائف ولا بدء لـP03.

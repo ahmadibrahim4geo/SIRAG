@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-12-09",
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "node": "v26.7.0",
+    "python_default": "3.14.7",
+    "git": "2.56.1.windows.1",
+    "desktop_engines_observed": {
+      "arcgis_pro_arcpy": "3.6 (Python 3.13.7, osgeo/GDAL 3.11.3e)",
+      "arcmap": "Desktop 10.8 (Python 2.7)",
+      "qgis": "4.2.3 (Python 3.12.15, osgeo/pyproj/shapely)",
+      "microsoft_word": "Office16 WINWORD.EXE (COM live verified)"
+    },
+    "local_tokenizers_installed": []
+  },
+  "local_001_git_reconciliation": {
+    "status": "PASS",
+    "remote": "https://github.com/ahmadibrahim4geo/SIRAG.git",
+    "branch": "main",
+    "prior_local_head": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+    "merge_base": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+    "ahead_before_sync": 0,
+    "behind_before_sync": 38,
+    "dirty_before_sync": false,
+    "method": "git merge --ff-only origin/main",
+    "synced_head": "9d2d6416452b4a886fd7bc901d72092c80718c8b",
+    "verified_ci_on_synced_head": {
+      "run_id": 48345918400,
+      "conclusion": "success"
+    },
+    "destructive_git_ops_used": false
+  },
+  "local_002_test_suites": {
+    "status": "PASS",
+    "initial_windows_defect_found": "3 Node tests failed on Windows CRLF checkout of SKILL.md (69789 vs 69528 bytes); fixed in v10_skill_source_reconcile.mjs and tests/v10_role_responsibilities.test.mjs without modifying SKILL.md.",
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 396,
+      "passed": 396,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_full_local_suite": {
+      "command": "python -m unittest discover -s tests -p test_*.py -v (with SIRAG_TEST_ARABIC_FONT=C:\\Windows\\Fonts\\arial.ttf, desktop tests enabled)",
+      "total": 283,
+      "passed": 268,
+      "failed": 0,
+      "skipped": 15,
+      "exit_code": 0,
+      "skipped_reasons": {
+        "optional_jsonschema_unavailable": 2,
+        "optional_ml_netcdf_gis_workflow_deps_unavailable": 12,
+        "raqm_arabic_shaping_unavailable": 1
+      },
+      "note": "All 15 optional-library tests pass on CI native-fixtures; local and CI denominators are kept separate."
+    },
+    "geolex_v4_diagnostics": {
+      "command": "python -B -m scripts.geolex.run_v4_diagnostics",
+      "executed_gates": 18,
+      "passed": 18,
+      "failed": 0,
+      "p50_ms": 29.81,
+      "p95_ms": 31.54,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "local_003_desktop_gis_and_word_com": {
+    "status": "PASS",
+    "executed_live_on_windows": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 62.143,
+    "test_ids": [
+      "test_academic_document_repair.ExistingRepairTests.test_word_refreshes_repaired_index_after_pagination_changes",
+      "test_phase18_22_gri_engines.TestPhases20To22GRI.test_02_capability_probe_and_isolated_pro_honesty",
+      "test_phase18_22_gri_engines.TestPhases20To22GRI.test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun",
+      "test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_02_full_integrated_research_gis_review_examiner_docx_pipeline",
+      "test_tr_dia_documents.TestTrDiaDocuments.test_microsoft_word_com_opens_and_exports_diacritized_docx"
+    ]
+  },
+  "local_004_skill_budget": {
+    "status": "PARTIAL",
+    "tokenizer_status": "UNMEASURED_NO_LOCAL_TOKENIZER",
+    "files": [
+      {"path": "SKILL.md", "lf_bytes": 69528, "lines": 262, "chars": 68311, "words": 8438, "ar_chars": 970, "lf_sha256_prefix": "6bde5e05e6e02e61"},
+      {"path": "standalone/SKILL.md", "lf_bytes": 69236, "lines": 259, "chars": 68019, "words": 8412, "ar_chars": 970, "lf_sha256_prefix": "44e71c0ad52c433a"},
+      {"path": "execution/P02/SKILL_BOOTSTRAP_REVIEW.md", "lf_bytes": 12009, "lines": 57, "chars": 11152, "words": 1341, "ar_chars": 809, "lf_sha256_prefix": "4881100aaa4494c8", "active": false}
+    ]
+  },
+  "local_005_dependency_rights": {
+    "status": "PARTIAL",
+    "full_bundle_file_count": 1051,
+    "bundled_third_party_packages_or_quarantined_hits": 0,
+    "flagged_copyleft_runtime_only_deps": [
+      {"name": "pymupdf", "version": "1.28.2", "declared_license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License", "bundled_in_mit_archives": false, "decision": "RUNTIME_OPTIONAL_ONLY_NO_MIT_REDISTRIBUTION"},
+      {"name": "python-bidi", "version": "0.6.12", "declared_license": "GNU LGPL", "bundled_in_mit_archives": false, "decision": "RUNTIME_OPTIONAL_ONLY_NO_MIT_REDISTRIBUTION"},
+      {"name": "certifi", "version": "2026.7.22", "declared_license": "MPL-2.0", "bundled_in_mit_archives": false, "decision": "RUNTIME_OPTIONAL_ONLY_NO_MIT_REDISTRIBUTION"}
+    ],
+    "limitation": "Metadata inspection and non-redistribution verified; independent human legal review of external reference materials remains open."
+  },
+  "local_006_packages_and_hosts": {
+    "status": "PARTIAL",
+    "dev_archives_built_and_verified": 18,
+    "native_plugin_stdio_verified": 6,
+    "mcp_tools_verified_per_native_archive": 39,
+    "mcp_tool_calls_verified_per_native_archive": 11,
+    "install_local_skill_workspace_check": "IN_SYNC",
+    "external_host_e2e": "NOT_RUN (deferred to P08 / authorized host environments)"
+  },
+  "local_007_plan_archive_verification": {
+    "status": "PARTIAL",
+    "script": "scripts/v10_plan_source_index.py",
+    "source_sha256_verified": true,
+    "matrix_rows": 233,
+    "v3_sections": 26,
+    "p01_ids": 27,
+    "v9_count": 26
+  },
+  "local_010_live_public_metadata_routes": {
+    "status": "PASS_METADATA_ONLY",
+    "downloads_performed": 0,
+    "private_data_sent": false,
+    "routes": [
+      {"provider": "Crossref", "operation": "doi_metadata_lookup", "status": "PARTIAL_METADATA", "access_level": "METADATA_ONLY", "ms": 533, "sha256_prefix": "1e7a961c17de0299"},
+      {"provider": "Crossref", "operation": "bibliographic_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 221, "sha256_prefix": "7a3ef3bdb59296a7"},
+      {"provider": "OpenAlex", "operation": "literature_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 580, "sha256_prefix": "2ddd743b99c154ae"},
+      {"provider": "DOAJ", "operation": "literature_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 1188, "sha256_prefix": "7b7f00b8b2c83ea3"},
+      {"provider": "DataCite", "operation": "dataset_catalog_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 491, "sha256_prefix": "119e897f9580e6cf"},
+      {"provider": "NASA CMR", "operation": "collection_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 627, "sha256_prefix": "0091aa74e1f5c2fb"},
+      {"provider": "HDX", "operation": "package_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 658, "sha256_prefix": "fafa35f66d420244"},
+      {"provider": "STAC earth-search", "operation": "item_search", "status": "METADATA_CANDIDATES", "count": 2, "ms": 1488, "sha256_prefix": "8fdd4213319bd49c"}
+    ],
+    "limitation": "Public metadata reachability verified without downloads; metadata is never promoted to full-text scientific proof."
+  },
+  "windows_os_security_observation": {
+    "junction_unc_sibling_tests": "PASS (tests/test_v10_windows_and_cli_policy.py)",
+    "ntfs_acl_limitation": "Observed via icacls on Windows NTFS: POSIX mode 0o600/0o700 is ignored on Windows; created files inherit parent directory ACLs. Private sessions must reside in a user-restricted NTFS folder."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "adr_path": "execution/P01/ADR-normative-precedence.md",
+  "status": "PROPOSED_CONFLICT_MAPPED_AWAITING_OWNER_APPROVAL",
+  "owner_approval_id": null,
+  "hierarchy": [
+    {
+      "rank": 1,
+      "authority": "Safety, privacy, licensing rights, and explicit scoped user/institution permissions",
+      "scope": "Overrides all development and runtime instructions; never waivable."
+    },
+    {
+      "rank": 2,
+      "authority": "Active V10.0 cumulative execution schedule (incorporating V3-V9 gates and requirements)",
+      "scope": "Governs repository development phases P01-P11, evidence rules, denominators, and handover stops."
+    },
+    {
+      "rank": 3,
+      "authority": "Canonical runtime product specification (SKILL.md + standalone/SKILL.md + mapped docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md)",
+      "scope": "Governs runtime behavior with end researchers; v1.0 obligations preserved unless explicitly mapped."
+    },
+    {
+      "rank": 4,
+      "authority": "Explanatory documentation (README.md, README.ar.md, index.html, guides)",
+      "scope": "Must derive counts/claims from canonical registry; never overrides runtime rules."
+    }
+  ],
+  "conflict_mapping": [
+    {
+      "conflict_id": "CONF-001",
+      "topic": "Execution branch vs. direct commits to main during development",
+      "v1_or_plan_text": "EXECUTION_RULES.md & v1.0 §0.2: local unpublished working branch during P01-P10; no push to main before P11.",
+      "active_authority_text": "Explicit owner direction (2026-12-09) & Master Execution Handover §12: commit verified development batches directly to main without release/tag/final package publication.",
+      "resolution": "Apply owner direction for development batches on main while preserving all safety, evidence, no-release, no-tag, and no-final-package gates.",
+      "owner_decision_status": "RECORDED_IN_HANDOVER_PROMPT_2026_12_09",
+      "impact_on_tests_docs_packages": "No final release/tag/plugin rebuild; CI runs on main push and binds exact SHA."
+    },
+    {
+      "conflict_id": "CONF-002",
+      "topic": "Plan version (V10.0) vs. Product semantic version (4.1.0)",
+      "v1_or_plan_text": "V10.0 is the master expansion plan version; v1.0 and V9-R05 require semantic product versioning.",
+      "active_authority_text": "EXECUTION_RULES.md & release_policy.md: product version remains 4.1.0 across README/SKILL/index/MCP until P11 release approval.",
+      "resolution": "Enforce strict separation via scripts/v10_canonical_registry.mjs --check (rejects 'SIRAG v10.0' on product surfaces).",
+      "owner_decision_status": "PROPOSED_AWAITING_EXPLICIT_ADR_SIGN_OFF",
+      "impact_on_tests_docs_packages": "Verified by V9-T012/T013 tests; zero product version mutation."
+    },
+    {
+      "conflict_id": "CONF-003",
+      "topic": "Dual development schedules (v1.0/v3 P00-P19 vs. V10 P01-P11)",
+      "v1_or_plan_text": "docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md defines founding product obligations and v3 phases P00-P19.",
+      "active_authority_text": "V10 EXECUTION_RULES.md: single active 11-phase schedule (P01-P11) carrying forward all V3-V9 requirements without dropping product obligations.",
+      "resolution": "Retain docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md as founding product baseline; run V10 P01-P11 as sole execution schedule; map all 233 matrix rows + 26 V3 sections.",
+      "owner_decision_status": "PROPOSED_AWAITING_EXPLICIT_ADR_SIGN_OFF",
+      "impact_on_tests_docs_packages": "Preserves all 61 skills, 128 methods, 39 MCP tools, and v1.0 governance rules GOV-01..GOV-05."
+    },
+    {
+      "conflict_id": "CONF-004",
+      "topic": "Root SKILL.md byte budget (<=24 KiB target) vs. zero critical rule loss",
+      "v1_or_plan_text": "V9-R15 proposes <=24 KiB / <=250 lines compact bootstrap; current SKILL.md is 69,528 LF bytes (262 lines).",
+      "active_authority_text": "V9-B10 & 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md: zero critical rule loss takes precedence over byte target; candidate stays inactive until semantic coverage & tokenizer metrics & owner migration approval.",
+      "resolution": "Keep full canonical SKILL.md active and execution/P02/SKILL_BOOTSTRAP_REVIEW.md strictly NOT_ACTIVE until semantic review and tokenizer metrics are complete.",
+      "owner_decision_status": "PROPOSED_AWAITING_EXPLICIT_ADR_SIGN_OFF",
+      "impact_on_tests_docs_packages": "Protected by v10_skill_source_reconcile.mjs and V9-T032."
+    },
+    {
+      "conflict_id": "CONF-005",
+      "topic": "Skill organization (GR01-GR10 legacy groups vs. multi-axis scientific disciplines)",
+      "v1_or_plan_text": "Legacy GR01-GR10 groups vs. independent scientific disciplines including groundwater BR-24/Q15.",
+      "active_authority_text": "Owner approved MULTI_AXIS_APPROVED (2026-12-09) in execution/P02/ADR-multi-axis-architecture-ar.md.",
+      "resolution": "Implemented in core/role-router/skill-architecture.json; preserves all 61 canonical IDs, GR01-GR10 compatibility, and independent GROUNDWATER (BR-24/Q15).",
+      "owner_decision_status": "APPROVED_BY_OWNER_2026_12_09",
+      "impact_on_tests_docs_packages": "Verified by v10_multi_axis_architecture.test.mjs and v10_p02_normative_scenarios.test.mjs."
+    }
+  ],
+  "migration_and_rollback": "No runtime precedence altered until owner signs ADR-normative-precedence.md and release_policy.md. Rollback via isolated git revert without history rewrite."
+}

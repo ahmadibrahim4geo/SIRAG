@@ -57,18 +57,29 @@
     "No P03 or phase acceptance"
   ],
   "last_work": {
-    "parent_commit": "61b1412ccdca7a6347c6c2a662c8b45c80dc29ac",
+    "parent_commit": "9d2d6416452b4a886fd7bc901d72092c80718c8b",
     "verified_ci": {
-      "run_id": 48340694338,
-      "sha": "61b1412ccdca7a6347c6c2a662c8b45c80dc29ac",
+      "run_id": 48345918400,
+      "sha": "9d2d6416452b4a886fd7bc901d72092c80718c8b",
       "conclusion": "success"
     },
-    "prior_regression": "CLOSED_FOR_EXECUTED_FIXTURES",
-    "persistent_tm": "OPT_IN_NEW_SNAPSHOT_PENDING_CI",
+    "local_audit_and_hardening_2026_12_09": {
+      "windows_crlf_reconcile_bug": "FIXED (v10_skill_source_reconcile.mjs + tests/v10_role_responsibilities.test.mjs)",
+      "mcp_advisory_session_v10_gate": "ADDED (scripts/sirag_mcp.mjs)",
+      "windows_junction_unc_policy": "HARDENED (scripts/v10_local_policy.py + scripts/advisory_session.mjs)",
+      "direct_python_doc_cli_v10_gates": "ADDED_OPT_IN (8 document/folder CLIs)",
+      "canonical_docs_drift_checker": "ADDED (scripts/v10_canonical_registry.mjs --check -> IN_SYNC)",
+      "local_node_tests": "396/396 PASS",
+      "local_python_tests": "268/283 PASS (5/5 live Desktop GIS & Word COM PASS, 15 optional-dep skips, 0 fail)",
+      "normative_scenarios_executed": ["E01", "E06", "E10", "E28", "AW-T002", "AW-T003", "V9-T011", "V9-T012", "V9-T013", "V9-T014", "V9-T032", "V9-T033", "V9-T035"]
+    },
     "phase_scope": "P02_ONLY",
     "handover": "PARTIAL_NOT_ACCEPTED",
     "limitations": [
-      "Existing strict snapshots require read-authorized absolute paths outside Git. New snapshots only; no destructive update, no sync, no deletion or backup erasure. Trusted host consent/ACL and filesystem race checks remain local. Legacy behavior unchanged."
+      "ADR-normative-precedence.md and release_policy.md require explicit owner approval.",
+      "Compact SKILL_BOOTSTRAP_REVIEW.md remains strictly NOT_ACTIVE pending local tokenizer measurement and independent semantic rule coverage.",
+      "Windows NTFS ignores POSIX mode 0o600/0o700; inherited directory ACLs govern OS privacy.",
+      "External commercial host installs (P08) and independent human scientific/linguistic reviews remain open."
     ]
   },
   "owner_architecture_decision": {

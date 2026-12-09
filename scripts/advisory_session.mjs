@@ -9,11 +9,14 @@ import {pathToFileURL} from "node:url";
 import {setAcademicProduct,proposeAcademicOutline,decideAcademicOutline,recordResearchRole} from "../core/role-router/advisory-session.mjs";
 
 function privateDir(dir,create=false){
+ if(typeof dir!=="string"||!dir.trim()||dir.includes("\0")||/^(\\\\|\/\/)/.test(dir))throw Error("UNC or malformed private directory path forbidden");
  const target=resolve(dir),parent=realpathSync(dirname(target));
- if(target!==join(parent,basename(target)))throw Error("Use real private directory path");
+ const same=(a,b)=>process.platform==="win32"?a.toLowerCase()===b.toLowerCase():a===b;
+ if(!same(target,join(parent,basename(target))))throw Error("Use real private directory path");
  for(let p=parent;;p=dirname(p)){if(existsSync(join(p,".git")))throw Error("Private sessions cannot be stored in a Git checkout");if(p===dirname(p))break;}
  if(create)mkdirSync(target,{mode:0o700});
- if(lstatSync(target).isSymbolicLink()||!lstatSync(target).isDirectory()||existsSync(join(target,".git")))throw Error("Private real session directory required");
+ const st=lstatSync(target);
+ if(st.isSymbolicLink()||!st.isDirectory()||!same(realpathSync(target),target)||existsSync(join(target,".git")))throw Error("Private real session directory required");
  return target;
 }
 function filename(revision){if(!Number.isSafeInteger(revision)||revision<0)throw Error("Invalid session revision");return "session-"+String(revision).padStart(8,"0")+".json"}

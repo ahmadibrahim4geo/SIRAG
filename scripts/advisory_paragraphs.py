@@ -62,7 +62,10 @@ def as_docx(rows,target):
     with Path(target).open("xb") as f:d.save(f)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("selected_json");p.add_argument("target");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("selected_json");p.add_argument("target");p.add_argument("--v10-contract");a=p.parse_args()
+    if a.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        require_v10_cli_contract(a.v10_contract,actions=("read","run","write"),read_paths=(a.selected_json,),write_paths=(a.target,))
     rows=prepare(json.loads(Path(a.selected_json).read_text(encoding="utf-8")))
     t=Path(a.target)
     if t.suffix.lower()==".docx":as_docx(rows,t)

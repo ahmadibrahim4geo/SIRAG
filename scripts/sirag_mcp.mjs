@@ -73,7 +73,7 @@ function getMethodCards() {
 }
 
 function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, directory = false } = {}) {
-  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
+  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0") || /^(\\\\|\/\/)/.test(rawPath)) {
     throw Error("Valid non-empty relative or contained file path required");
   }
   const rootReal = workspaceRoot();
@@ -558,7 +558,10 @@ function handleAdvisorySession(args) {
   const action = args.action;
   const payload = args.payload ?? {};
   const saveWanted = Boolean(args.session_dir);
-  const readEvidence = file => readRoleResult(resolveContainedPath(file, {mustExist:true,allowTemp:args.allow_temp === true}));
+  const readEvidence = file => {
+    if (v10McpContracts(args).length) requireV10McpPath(args, file, "read");
+    return readRoleResult(resolveContainedPath(file, {mustExist:true,allowTemp:args.allow_temp === true}));
+  };
   if (saveWanted && args.consent !== true) {
     throw Error("Explicit consent=true required before writing private advisory session snapshots");
   }
@@ -769,7 +772,7 @@ function requireV10McpPath(args,raw,action,{directory=false}={}){
  requireV10McpAction(args,action);
  // Exact canonical paths, never a prefix grant. The existing workspace resolver
  // is retained; this does not establish OS-level isolation or eliminate races.
- const resolveOptions={mustExist:action==="read",directory};
+ const resolveOptions={mustExist:action==="read",directory,allowTemp:args.allow_temp===true};
  const candidate=resolveContainedPath(raw,resolveOptions);
  for(const c of contracts){
   const allowed=action==="read"?c.input_paths:c.output_paths_v10;
@@ -818,6 +821,12 @@ export async function callMcpTool(name, args = {}) {
       requireV10McpAction(args,"run");requireV10McpPath(args,args.target_path,"write");
       for(const asset of [...(spec.approved_assets??[]),...(spec.result_artifacts??[])])requireV10McpPath(args,asset.path,"read");
       if(spec.format_template!==undefined)requireV10McpPath(args,spec.format_template.path,"read");break;
+    case "sirag_advisory_session":
+      if(args.session_dir!==undefined){
+        const isReadOnly=args.action==="summary"||args.action==="approved_edits";
+        if(!isReadOnly)requireV10McpPath(args,args.session_dir,"write",{directory:true});
+        if(!args.session_state&&args.action!=="start")requireV10McpPath(args,args.session_dir,"read",{directory:true});
+      }break;
     case "sirag_verify_reference":
       if(spec.annotation_target_path!==undefined)requireV10McpPath(args,spec.annotation_target_path,"write");break;
     case "sirag_translation_memory":

@@ -1,5 +1,6 @@
 {
-  "source_commit": "0a479e627475b1391969f8fef2b9fa9fb16e6412",
+  "schema_version": "1.1",
+  "audit_date": "2026-12-09",
   "scope": [
     "scripts/core.mjs",
     "scripts/sirag_mcp.mjs",
@@ -9,192 +10,255 @@
     "scripts/run_workflow.mjs",
     "scripts/research_plan_orchestrator.mjs",
     "scripts/source_products.mjs",
-    "scripts/advisory_session.mjs"
+    "scripts/advisory_session.mjs",
+    "scripts/academic_document_repair.py",
+    "scripts/advisory_apply.py",
+    "scripts/unified_docx_review.py",
+    "scripts/rigor_to_docx.py",
+    "scripts/long_document_engine.py",
+    "scripts/create_academic_docx.py",
+    "scripts/advisory_paragraphs.py",
+    "scripts/tr_dia_mcp_bridge.py",
+    "scripts/translation/translation_memory.py"
   ],
   "rows": [
     {
       "path": "scripts/sirag_mcp.mjs",
-      "line": 69,
+      "line": 70,
       "kind": "FILE_READ",
-      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
-      "excerpt": "cachedMethods = JSON.parse(readFileSync(new URL(\"../knowledge/methodologies/plan-method-index.json\", import.meta.url), \"utf8\"));",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "INTERNAL_PACKAGE_RESOURCE",
+      "enforcement_status": "SAFE_STATIC_PACKAGE_READ",
+      "note": "Reads bundled knowledge/methodologies/plan-method-index.json relative to module URL; no user path input."
     },
     {
       "path": "scripts/sirag_mcp.mjs",
-      "line": 123,
+      "line": 124,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
-      "excerpt": "writeFileSync(input,JSON.stringify(spec),{encoding:\"utf8\",flag:\"wx\"});",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "TEMP_STAGE_FILE",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "Exclusive wx temp review spec inside mkdtempSync; removed in finally; callers gated by requireV10McpAction/requireV10McpPath."
     },
     {
       "path": "scripts/sirag_mcp.mjs",
-      "line": 147,
+      "line": 148,
       "kind": "PROCESS",
-      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
-      "excerpt": "const res = spawnSync(bin, [...launcherArgs, \"-B\", \"-X\", \"utf8\", scriptPath, ...args], {",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "CONTROLLED_PYTHON_BRIDGE",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "shell:false spawnSync to fixed REPO_ROOT/scripts/*.py with timeout and maxBuffer; gated by requireV10McpAction(args,'run') in callMcpTool."
     },
     {
       "path": "scripts/sirag_mcp.mjs",
-      "line": 745,
+      "line": 752,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
-      "excerpt": "writeFileSync(specFile, JSON.stringify(spec), \"utf8\");",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "TEMP_STAGE_FILE",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "Temp spec JSON inside mkdtempSync for rigor_to_docx.py; removed in finally; target and assets gated by requireV10McpPath."
     },
     {
       "path": "scripts/sirag_mcp.mjs",
-      "line": 817,
+      "line": 917,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "27d1d8fd16bf2aae7452e06aad960218dbfdc17e",
-      "excerpt": "writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+\"\\n\",",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "USER_OUTPUT_WRITE",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "Exclusive wx JSON annotation write; gated by write_approved, allowAction(write), requireV10McpPath(write), and pre-lookup existsSync."
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "line": 561,
+      "kind": "FILE_READ_WRITE",
+      "classification": "ADVISORY_SESSION_IO",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "sirag_advisory_session newly gated for opted-in V10 contracts: session_dir read/write and readEvidence file reads checked by requireV10McpPath."
     },
     {
       "path": "scripts/native_workflow.py",
-      "line": 172,
+      "line": 175,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "a0c1135a6cf58b8f3be8dc2e3d4a4c1e6aed8e05",
-      "excerpt": "if status=='FAIL':(t/'FAILED.txt').write_text('Partial outputs; do not publish.\\n',encoding='utf-8')",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "WORKFLOW_OUTPUT_WRITE",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "Gated by require_local_actions(read,run,write), require_output_directory (UNC/junction/sibling-checked), and outside-Git exclusive mkdir."
     },
     {
       "path": "scripts/native_workflow.py",
-      "line": 180,
+      "line": 183,
       "kind": "FILE_READ",
-      "source_blob_sha": "a0c1135a6cf58b8f3be8dc2e3d4a4c1e6aed8e05",
-      "excerpt": "result=execute(json.loads(s.read_text(encoding='utf-8')),a.target);print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "CLI_CONFIG_READ",
+      "enforcement_status": "GATED_LOCAL_FILE_BOUND",
+      "note": "Bounded 20 MiB regular non-symlink config file; contract validated immediately inside execute()."
     },
     {
       "path": "scripts/install_local_skill.py",
       "line": 42,
       "kind": "FILE_READ",
-      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
-      "excerpt": "cache = {name: (ROOT / name).read_bytes().replace(b\"\\r\\n\", b\"\\n\") for name in paths}",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "INTERNAL_PACKAGE_RESOURCE",
+      "enforcement_status": "SAFE_STATIC_PACKAGE_READ",
+      "note": "Reads canonical SKILL.md/NOTICE.md/WORKFLOW.md from REPO_ROOT."
     },
     {
       "path": "scripts/install_local_skill.py",
       "line": 51,
       "kind": "FILE_READ",
-      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
-      "excerpt": "name: (dest / name).is_file() and (dest / name).read_bytes() == data",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "INSTALL_TARGET_CHECK",
+      "enforcement_status": "EXPLICIT_CLI_OPT_IN",
+      "note": "Read-only comparison against explicit --target host directory."
     },
     {
       "path": "scripts/install_local_skill.py",
       "line": 69,
       "kind": "FILE_READ",
-      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
-      "excerpt": "existing = out.read_bytes()",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "INSTALL_TARGET_CHECK",
+      "enforcement_status": "EXPLICIT_CLI_OPT_IN",
+      "note": "Reads existing target file before --force overwrite guard."
     },
     {
       "path": "scripts/install_local_skill.py",
       "line": 80,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "e2a2825266c69e2f6cc89d7e96b6dee4a8d5f672",
-      "excerpt": "(dest / name).write_bytes(data)",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "HOST_SKILL_INSTALL",
+      "enforcement_status": "EXPLICIT_CLI_OPT_IN",
+      "note": "Explicit standalone CLI only (not exposed via MCP); never auto-invoked; requires --target and --force to overwrite."
     },
     {
       "path": "scripts/run_workflow.mjs",
       "line": 3,
       "kind": "FILE_READ",
-      "source_blob_sha": "a4a3449d0955f889d0a4573eb4bc3fe12ec47c67",
-      "excerpt": "try{const path=process.argv[2];if(path===\"--list\"){console.log(JSON.stringify(LOCAL_OPERATIONS,null,2))}else{if(!path)throw Error(\"Usage: node scripts/run_workflow.mjs authorized-workflow.json\");const",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "CLI_CONFIG_READ",
+      "enforcement_status": "GATED_V10_OPT_IN",
+      "note": "Reads explicit authorized-workflow.json CLI arg and delegates to allowAction / V10 permission overlay."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 15,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "if(create)mkdirSync(target,{mode:0o700});",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PRIVATE_SESSION_STORAGE",
+      "enforcement_status": "GATED_CONSENT_AND_REALPATH",
+      "note": "Requires consent=true, outside Git, non-UNC, non-symlink/junction realpath; Windows NTFS ACL note recorded."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 24,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "const p=join(d,filename(s.revision));writeFileSync(p,JSON.stringify(s,null,2)+\"\\n\",{flag:\"wx\",mode:0o600});return p;",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PRIVATE_SESSION_STORAGE",
+      "enforcement_status": "GATED_CONSENT_AND_WX",
+      "note": "Exclusive wx session revision snapshot; never overwrites prior revision."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 29,
       "kind": "FILE_READ",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "const s=JSON.parse(readFileSync(p,\"utf8\"));if(s.consent!==true||s.revision!==revision||s.schema!==1)throw Error(\"Invalid snapshot\");return migrateSession(s);",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PRIVATE_SESSION_STORAGE",
+      "enforcement_status": "GATED_REALPATH_AND_SCHEMA",
+      "note": "Loads bounded regular non-symlink session snapshot after privateDir check."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 34,
       "kind": "FILE_READ",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "const fd = openSync(file,\"r\");",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "ROLE_RESULT_READBACK",
+      "enforcement_status": "GATED_NON_SYMLINK_BOUNDED",
+      "note": "Opens regular non-symlink <=2 MiB file via fd with concurrent-size-change detection."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 90,
       "kind": "FILE_READ",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "function json(path){return JSON.parse(readFileSync(path,\"utf8\"))}",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "CLI_CONFIG_READ",
+      "enforcement_status": "EXPLICIT_CLI_OPT_IN",
+      "note": "Reads explicit JSON argument in standalone CLI entrypoint."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 114,
       "kind": "FILE_READ",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "const lock=join(d,\"project-memory-v10.lock\"),fd=openSync(lock,\"wx\",0o600);",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PROJECT_MEMORY_LOCK",
+      "enforcement_status": "GATED_ALLOW_ACTION_AND_WX_LOCK",
+      "note": "Exclusive wx lock file; gated by session consent, project_id, and allowAction(read/write)."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 129,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "writeFileSync(tmp,bytes,{flag:\"wx\",mode:0o600});renameSync(tmp,p);tmp=null;",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PROJECT_MEMORY_SIDECAR",
+      "enforcement_status": "GATED_ALLOW_ACTION_AND_ATOMIC_RENAME",
+      "note": "Exclusive wx temp write + atomic rename after allowAction(write), consent, project_id, and 2 MiB check."
     },
     {
       "path": "scripts/advisory_session.mjs",
       "line": 131,
       "kind": "FILE_WRITE",
-      "source_blob_sha": "9b9219173082770259196a98403d981fcaff932a",
-      "excerpt": "}finally{if(tmp&&existsSync(tmp))unlinkSync(tmp);closeSync(fd);unlinkSync(lock)}",
-      "status": "REVIEW_REQUIRED",
-      "note": "Lexical hit only; may be internal resource access or false positive. No authorization coverage asserted."
+      "classification": "PROJECT_MEMORY_CLEANUP",
+      "enforcement_status": "GATED_FINALLY_CLEANUP",
+      "note": "Removes temp and lock files created within same privateDir in finally block."
+    },
+    {
+      "path": "scripts/academic_document_repair.py",
+      "line": 303,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract (actions, input_paths, output_paths_v10, UNC/junction block)."
+    },
+    {
+      "path": "scripts/advisory_apply.py",
+      "line": 52,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract (read,run,write, paths, UNC/junction block)."
+    },
+    {
+      "path": "scripts/unified_docx_review.py",
+      "line": 808,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract (actions, input_paths, output_paths_v10, UNC/junction block)."
+    },
+    {
+      "path": "scripts/rigor_to_docx.py",
+      "line": 397,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract or embedded spec.contract enforces require_v10_cli_contract including asset/template read paths."
+    },
+    {
+      "path": "scripts/long_document_engine.py",
+      "line": 229,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in embedded request.contract enforces require_v10_cli_contract (read,run, input_paths, UNC/junction block)."
+    },
+    {
+      "path": "scripts/research_source_folder.py",
+      "line": 117,
+      "kind": "CLI_FOLDER_READ",
+      "classification": "DIRECT_PYTHON_FOLDER_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract in addition to built-in FILE_ATTRIBUTE_REPARSE_POINT checks."
+    },
+    {
+      "path": "scripts/create_academic_docx.py",
+      "line": 296,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract (read,run,write, paths, UNC/junction block)."
+    },
+    {
+      "path": "scripts/advisory_paragraphs.py",
+      "line": 66,
+      "kind": "CLI_DOCUMENT_IO",
+      "classification": "DIRECT_PYTHON_DOCUMENT_CLI",
+      "enforcement_status": "GATED_V10_CLI_OPT_IN",
+      "note": "Opt-in --v10-contract enforces require_v10_cli_contract (read,run,write, paths, UNC/junction block)."
     }
   ],
-  "status": "PARTIAL_STATIC_CANDIDATES",
+  "status": "CLASSIFIED_WITH_V10_OPT_IN_GATES_WINDOWS_ACL_LIMITATION_DISCLOSED",
   "limitations": [
-    "Nine selected files only; lexical match, not control-flow or exhaustive inventory; no secrets or private user data examined."
+    "Legacy calls without an explicit V10 contract retain backward-compatible existing gates by design.",
+    "Preflight path/policy checks are not an OS sandbox; on Windows NTFS POSIX mode 0o600/0o700 is ignored and inherited directory ACLs govern OS access.",
+    "Not an exhaustive static taint proof of every utility script outside the listed privileged entrypoints."
   ]
 }

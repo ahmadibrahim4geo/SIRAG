@@ -113,5 +113,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", help="Researcher-authorized local directory")
     parser.add_argument("--include-text", action="store_true")
+    parser.add_argument("--v10-contract", default=None, help="Optional V10 task contract JSON enforcing local permissions and paths")
     args = parser.parse_args()
+    if args.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        require_v10_cli_contract(args.v10_contract, actions=("read", "run"), read_paths=(args.directory,))
     print(json.dumps(inventory(args.directory, include_text=args.include_text), ensure_ascii=False))

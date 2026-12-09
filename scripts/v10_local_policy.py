@@ -4,6 +4,8 @@ Legacy calls without an explicit V10 contract retain their existing gates.
 The host remains responsible for authenticating consent and authorized paths.
 """
 import json
+import os
+import stat
 from pathlib import Path
 
 AXES = {
@@ -11,6 +13,35 @@ AXES = {
     "download", "upload", "run", "install", "sync", "spend", "publish",
     "delete", "overwrite", "copy_external", "execute_external", "send",
 }
+
+
+def _reject_unc_or_nul(value):
+    s = str(value)
+    if not s.strip() or "\x00" in s or s.startswith("\\\\") or s.startswith("//"):
+        raise ValueError("UNC, network share, or malformed path forbidden")
+    return s
+
+
+def _is_reparse_point(path: Path) -> bool:
+    try:
+        info = path.lstat()
+    except OSError:
+        return False
+    if stat.S_ISLNK(info.st_mode):
+        return True
+    if bool(getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)):
+        return True
+    if hasattr(path, "is_junction"):
+        try:
+            if path.is_junction():
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def _same_path_literal(a: Path, b: Path) -> bool:
+    return os.path.normcase(str(a)) == os.path.normcase(str(b))
 
 
 def opted_in(contract):
@@ -54,11 +85,17 @@ def require_local_actions(contract, actions):
 def require_output_directory(contract, target):
     if not opted_in(contract):
         return
+    _reject_unc_or_nul(target)
     paths = contract.get("output_paths_v10")
     if not _string_list(paths) or not paths:
         raise ValueError("V10 explicit output directory required")
-    target = Path(target).resolve(strict=False)
-    if not any(Path(p).resolve(strict=False) == target for p in paths):
+    raw = Path(target)
+    if _is_reparse_point(raw) or any(_is_reparse_point(p) for p in raw.parents):
+        raise ValueError("Symlink or junction output path forbidden")
+    resolved_target = raw.resolve(strict=False)
+    for p in paths:
+        _reject_unc_or_nul(p)
+    if not any(_same_path_literal(Path(p).resolve(strict=False), resolved_target) for p in paths):
         raise ValueError("V10 output outside task contract")
 
 
@@ -90,13 +127,14 @@ def require_translation_memory(contract, args):
 
 
 def require_private_file(contract, target, action):
-    """Exact path only, private existing parent, no Git tree or symlink component.
+    """Exact path only, private existing parent, no Git tree or symlink/junction component.
 
     A preflight restriction, not a race-free OS sandbox. The trusted host must
     provide private filesystem permissions and authenticate the contract.
     """
     if not opted_in(contract) or action not in ("read", "write"):
         raise ValueError("Explicit V10 file policy required")
+    _reject_unc_or_nul(target)
     require_local_actions(contract, (action,))
     paths = contract.get("input_paths" if action == "read" else "output_paths_v10")
     if not _string_list(paths) or not paths:
@@ -104,15 +142,76 @@ def require_private_file(contract, target, action):
     raw = Path(target)
     if not raw.is_absolute() or ".." in raw.parts:
         raise ValueError("Absolute non-traversing private file path required")
+    if _is_reparse_point(raw) or any(_is_reparse_point(p) for p in raw.parents):
+        raise ValueError("Symlink or junction path forbidden")
     parent = raw.parent.resolve(strict=True)
-    if parent != raw.parent or raw.is_symlink() or any(p.is_symlink() for p in raw.parents):
-        raise ValueError("Symlink path forbidden")
-    if any((p / ".git").exists() or (p / ".git").is_symlink() for p in (parent,*parent.parents)):
+    if not _same_path_literal(parent, raw.parent):
+        raise ValueError("Symlink or junction path forbidden")
+    if any((p / ".git").exists() or (p / ".git").is_symlink() for p in (parent, *parent.parents)):
         raise ValueError("Research memory must be outside Git")
-    if not any(Path(p).is_absolute() and Path(p) == raw for p in paths):
+    if not any(
+        (not str(p).startswith("\\\\") and not str(p).startswith("//"))
+        and Path(p).is_absolute()
+        and _same_path_literal(Path(p), raw)
+        for p in paths
+    ):
         raise ValueError("V10 file outside task contract")
     if action == "read" and not raw.is_file():
         raise ValueError("Authorized snapshot not found")
     if action == "write" and raw.exists():
         raise ValueError("Existing snapshot cannot be overwritten")
     return raw
+
+
+def require_v10_cli_contract(contract_or_path, *, actions, read_paths=(), write_paths=()):
+    """Opt-in V10 gate for direct Python document/folder CLIs; legacy calls unchanged."""
+    if contract_or_path is None:
+        return None
+    if isinstance(contract_or_path, (str, Path)):
+        _reject_unc_or_nul(contract_or_path)
+        cp = Path(contract_or_path)
+        if _is_reparse_point(cp) or any(_is_reparse_point(p) for p in cp.parents):
+            raise ValueError("Symlink or junction contract path forbidden")
+        contract = json.loads(cp.resolve(strict=True).read_text(encoding="utf-8"))
+    else:
+        contract = contract_or_path
+    if not opted_in(contract):
+        raise ValueError("Explicit V10 contract required when --v10-contract is supplied")
+    require_local_actions(contract, tuple(actions))
+    for rp in read_paths:
+        if rp is None or str(rp) == "-":
+            continue
+        _reject_unc_or_nul(rp)
+        raw = Path(rp)
+        if _is_reparse_point(raw) or any(_is_reparse_point(p) for p in raw.parents):
+            raise ValueError("Symlink or junction input path forbidden")
+        allowed_in = contract.get("input_paths")
+        if not _string_list(allowed_in) or not allowed_in:
+            raise ValueError("V10 explicit input_paths required")
+        resolved = raw.resolve(strict=True)
+        if not any(
+            not str(p).startswith("\\\\") and not str(p).startswith("//")
+            and _same_path_literal(Path(p).resolve(strict=False), resolved)
+            for p in allowed_in
+        ):
+            raise ValueError("V10 input path outside task contract")
+    for wp in write_paths:
+        if wp is None:
+            continue
+        _reject_unc_or_nul(wp)
+        raw = Path(wp)
+        if _is_reparse_point(raw) or any(_is_reparse_point(p) for p in raw.parents):
+            raise ValueError("Symlink or junction output path forbidden")
+        allowed_out = contract.get("output_paths_v10")
+        if not _string_list(allowed_out) or not allowed_out:
+            raise ValueError("V10 explicit output_paths_v10 required")
+        resolved = raw.resolve(strict=False)
+        if not any(
+            not str(p).startswith("\\\\") and not str(p).startswith("//")
+            and _same_path_literal(Path(p).resolve(strict=False), resolved)
+            for p in allowed_out
+        ):
+            raise ValueError("V10 output path outside task contract")
+        if resolved.exists():
+            raise ValueError("V10 output path already exists; overwrite forbidden")
+    return contract

@@ -363,6 +363,18 @@
       "id": "V10-R10",
       "path": "tests/v10_p02_python_tm_boundaries.test.mjs",
       "limitation": "MCP/Python snapshot fixture; actual host and expiry lifecycle pending"
+    },
+    {
+      "id": "E01/E06/E10/E28/AW-T003/V9-T011..T014/V9-T032..T035",
+      "path": "tests/v10_p02_normative_scenarios.test.mjs",
+      "local_status": "PASS_ON_WINDOWS_LOCAL_2026_12_09",
+      "limitation": "Local synthetic execution verified; CI verification on pushed candidate and independent human/host reviews remain separate"
+    },
+    {
+      "id": "AW-T002/LOCAL-018/DIRECT-CLI",
+      "path": "tests/test_v10_windows_and_cli_policy.py",
+      "local_status": "PASS_ON_WINDOWS_LOCAL_2026_12_09",
+      "limitation": "Verified live Windows NTFS junction, UNC, sibling prefix, drive-case, O_EXCL, and direct CLI opt-in V10 contracts; NTFS ACL inheritance limitation disclosed"
     }
   ],
   "status": "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE",

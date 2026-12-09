@@ -298,8 +298,12 @@ def repair(source,target,plan):
             "limitations":"Reviewed structural copy only; native rendering and independent final evidence required."}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("--plan");p.add_argument("--target");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("--plan");p.add_argument("--target");p.add_argument("--v10-contract");a=p.parse_args()
     if bool(a.plan)!=bool(a.target):p.error("Provide both plan and target, or neither")
+    if a.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        actions=("read","run","write") if a.target else ("read","run")
+        require_v10_cli_contract(a.v10_contract,actions=actions,read_paths=(a.source,a.plan) if a.plan else (a.source,),write_paths=(a.target,) if a.target else ())
     result=repair(a.source,a.target,json.loads(Path(a.plan).read_text(encoding="utf-8"))) if a.target else inventory(a.source)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

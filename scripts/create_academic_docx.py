@@ -292,7 +292,10 @@ def create_document(target,c):
         with t.open("xb") as out,staged.open("rb") as src:shutil.copyfileobj(src,out)
     return {"status":"PARTIAL","document_type":c["document_type"],"output_sha256":digest(t),"coverage":coverage,"missing_or_partial":incomplete,"all_declared_sections_complete":not incomplete,"outline":check,"field_refresh":"REQUIRED_IN_WORD" if requested_lists or c.get("page_number_footer") is True or any(b.get("kind") in keys or b.get("kind")=="cross_reference" for row in sections for b in row["blocks"]) else "NOT_REQUESTED","native_rendering":"NOT_RUN","scientific_review":"NOT_RUN","limitations":"Assembled explicitly supplied content only; declarations and source IDs do not prove factual support. Actual fonts, page count, layout, lists and field results need Word/renderer verification."}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("config");p.add_argument("target");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("config");p.add_argument("target");p.add_argument("--v10-contract");a=p.parse_args()
+    if a.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        require_v10_cli_contract(a.v10_contract,actions=("read","run","write"),read_paths=(a.config,),write_paths=(a.target,))
     f=Path(a.config).resolve(strict=True)
     if f.stat().st_size>20*1024*1024:raise ValueError("Config limit")
     result=create_document(a.target,json.loads(f.read_text(encoding="utf-8")));print(json.dumps(result,ensure_ascii=False,indent=2))

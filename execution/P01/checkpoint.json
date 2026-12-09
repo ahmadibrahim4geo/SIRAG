@@ -44,10 +44,17 @@
     "P01 gates remain open"
   ],
   "blockers": [
-    "No network access from local runtime to git clone; owner local state not available",
-    "Fresh full test execution unavailable in current environment",
-    "Full semantic content audit incomplete"
+    "Owner approval pending for ADR-normative-precedence.md (conflict map prepared in execution/P01/ADR-normative-precedence-conflict-map.json) and release_policy.md",
+    "No local tokenizer installed (SKILL tokens remain UNMEASURED_NO_LOCAL_TOKENIZER)",
+    "Independent human legal/scientific review of third-party reference materials and full 777 legacy atomic rows remains open"
   ],
+  "local_verification_2026_12_09": {
+    "receipt": "execution/P01/local_baseline_receipt.json",
+    "local_001_sync": "PASS (0604f87 -> 9d2d641 ff-only, CI 48345918400 success)",
+    "local_002_suites": "PASS (Node 396/396, Python local 268/283 with 15 optional-dep skips & 0 fail, GeoLex 18/18, 18/18 dev archives)",
+    "local_003_desktop_live": "PASS (5/5 ArcGIS Pro 3.6/ArcPy, ArcMap 10.8, QGIS 4.2.3, Word COM tests passed live on Windows)",
+    "local_010_public_metadata_routes": "PASS_METADATA_ONLY (8/8 public metadata routes verified live, 0 downloads, 0 private data)"
+  },
   "last_work": {
     "parent_commit": "e04ef47d5e6462e7838a13452bd5b8998767c05b",
     "legacy_atomic_candidates": 40,

@@ -17,8 +17,15 @@
       ],
       "procedure": "قبل أي تحديث: سجل git status --porcelain=v1 --untracked-files=all وgit rev-parse HEAD وgit rev-parse HEAD^{tree} محلياً، ونقّح المسارات الخاصة. بعد إذن الشبكة نفّذ git fetch origin ثم git merge-base HEAD origin/main وgit rev-list --left-right --count HEAD...origin/main. إن كانت نظيفة وخلف main فقط، يمكن git merge --ff-only origin/main بعد تحقق عدم وجود أعمال محلية؛ وإلا توقف للمصالحة دون reset/clean/rebase.",
       "evidence": "SHA/tree/merge-base/ahead-behind وقرار مصالحة؛ لا نشر أسماء ملفات خاصة.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PASS",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_001_git_reconciliation",
+          "verified_at": "2026-12-09",
+          "summary": "Clean ff-only sync 0604f87 -> 9d2d641 (0 ahead, 38 behind, CI 48345918400 success)."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -35,8 +42,15 @@
       ],
       "procedure": "في worktree أو نسخة معزولة مأذون بها، شغّل node scripts/run_node_tests.mjs وpython scripts/run_native_tests.py وفق تعليمات المستودع، وسجل التبعيات الموجودة والاختبارات المعلقة. لا تثبت شيئاً دون إذن.",
       "evidence": "commit/env/exit code/counts/test IDs/skip reasons/sha256 لكل سجل.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PASS",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_002_test_suites",
+          "verified_at": "2026-12-09",
+          "summary": "Node 396/396 PASS (after fixing 3 Windows CRLF bugs); Python 268/283 PASS (15 optional-dep skips, 0 fail); GeoLex 18/18 PASS; 18/18 dev bundles PASS."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -52,8 +66,15 @@
       ],
       "procedure": "راجع test_status_ledger.json لاستخراج الاختبارات الخمسة بالمعرف. افحص ArcGIS Pro/ArcMap وWord COM باستخدام نسخة اختبار اصطناعية، مع تفعيل اختبارات المضيف حسب runner الحالي، ولا تعدل مستندات الباحث الأصلية.",
       "evidence": "نتائج كل test ID والمحرك والإصدار والترخيص والحفظ والـhash.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PASS",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_003_desktop_gis_and_word_com",
+          "verified_at": "2026-12-09",
+          "summary": "All 5/5 deferred Desktop GIS (ArcGIS Pro 3.6/ArcPy, ArcMap 10.8, QGIS 4.2.3) & Microsoft Word COM tests PASSED live on Windows in 62.14s."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -69,8 +90,15 @@
       ],
       "procedure": "استخدم tokenizer المتاح فعلاً لكل نموذج/مضيف دون تنزيل تلقائي؛ قس SKILL وstandalone والملفات المحملة لكل سيناريو. افحص rule coverage قبل أي اختصار.",
       "evidence": "tokenizer/version/model/bytes/tokens/loaded IDs والقيود.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_004_skill_budget",
+          "verified_at": "2026-12-09",
+          "summary": "UTF-8 bytes/lines/chars/words measured; no local tokenizer installed (UNMEASURED_NO_LOCAL_TOKENIZER)."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -86,8 +114,15 @@
       ],
       "procedure": "راجع upstream license texts وحقوق كل مادة وattribution وSBOM، خاصة PyMuPDF وpython-bidi وcertifi. لا تنسخ مواد محمية ولا تغيّر الترخيص تلقائياً.",
       "evidence": "سجل لكل item/version/source/locator/license scope/decision ومراجعة بشرية عند الحاجة.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_005_dependency_rights",
+          "verified_at": "2026-12-09",
+          "summary": "Local pip metadata audited via v10_dependency_licenses.py; PyMuPDF AGPL-3.0, python-bidi LGPL, certifi MPL-2.0 confirmed NOT bundled in 1051-file MIT archive; human legal review open."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -103,8 +138,15 @@
       ],
       "procedure": "استخدم مصفوفة host_capability_matrix.json. تحقق من التثبيت والتحميل والاستدعاء وMCP وإلغاء التثبيت والرجوع لكل مضيف متاح ومصرح به.",
       "evidence": "host/OS/version/profile/package SHA ونتائج E2E؛ الغائب NOT_RUN.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_006_packages_and_hosts",
+          "verified_at": "2026-12-09",
+          "summary": "18/18 dev bundles built & verified on Windows; 6 native plugin archives passed live MCP stdio (39 tools, 11 calls); workspace install IN_SYNC; external hosts NOT_RUN (P08)."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -121,8 +163,15 @@
       ],
       "procedure": "شغّل python scripts/v10_plan_source_index.py على الأرشيف الأصلي؛ أكمل كل بنود V3–V9 ومصفوفة الـ233 صفاً و777 سجلًا موروثًا، ثم اربط كل ذرة باختبار فعلي ودليل، ولا تحسب التكرار مرتين. استكمل V9-R06/R14/R15/R16/R17 وفق 21 معرفاً أصلياً في P02، لا تسقط متطلبات مشتركة. عند تجهيز إيصالات قبول P02، استخدم verifyP02AcceptanceReceipt من scripts/v10_p02_handover_guard.mjs، واقرأ المخرجات ضمن مجلد مصرح به. اربط الإيصال بالـSHA-256 والـbaseline والـcandidate ومعرف المتطلب/البوابة/المهمة والموضع وtest IDs الحقيقية. لا تعتبر المطابقة الحرفية مراجعة بشرية أو قبولًا دلاليًا. راجع normative_test_bindings.json ومواضع البوابات الـ44؛ لا تحول نجاح المكونات إلى قبول السيناريو المعياري. أكمل مقارنة baseline وE01/E06/E10/E28. اختبر E01/E06 الكاملين بالوثائق الفعلية وسجل الحادثة؛ الاختبار الاصطناعي الحالي يثبت رفض مسار أو عقد متعارض فقط. راجع اختبار E06 لتعارض أذونات الشبكة؛ لا تعتبره اختبار حقن تعليمات داخل النموذج.",
       "evidence": "مصفوفة atomic IDs، مواضع وبصمات المصدر، test IDs، حالات وموانع.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_007_plan_archive_verification",
+          "verified_at": "2026-12-09",
+          "summary": "v10_plan_source_index.py verified original V10.0 archive SHA-256 (233 rows, 26 V3 sections, 27 P01 IDs, 26 V9 IDs); E01/E06/E10/E28/AW-T002/AW-T003/V9-T011..014/V9-T032..035 tests added and passed; full 777 legacy atomic sign-off & human review open."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -138,8 +187,14 @@
       ],
       "procedure": "راجع ADR-normative-precedence وrelease_policy مع المالك؛ بدء P02 ليس اعتماداً تلقائياً لهذه القرارات ولا إذناً بالنشر النهائي. راجع stage_docs_sync.json، وأكمل جميع إحالات runtime canonical والوثائق والحزم قبل أي اعتماد؛ ADR لا يزال مقترحاً.",
       "evidence": "قرار مؤرخ وصريح لكل ADR؛ conflict mapping وmigration/rollback.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "BLOCKED_OWNER_APPROVAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/ADR-normative-precedence-conflict-map.json",
+          "verified_at": "2026-12-09",
+          "summary": "Conflict-level mapping (CONF-001..CONF-005) and canonical docs checker (stage_docs_sync.json IN_SYNC) prepared; awaiting explicit owner sign-off on ADR-normative-precedence.md and release_policy.md."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -156,8 +211,14 @@
       ],
       "procedure": "راجع جميع call sites لـallowAction والـaliases؛ شغّل اختبارات العقد القديم والجديد، واختبر عدم توسع الصلاحيات بالانتقال أو التفويض. لا تغير scope دون إذن. اختبر العقود ذات scope_v10 وحده، وعقود search_public/read_public المنفصلة من الموجه إلى المحول، ورفض مجموعات التفويض المشوهة؛ لا تعتبر الموافقات النصية المصطنعة إذناً حقيقياً.",
       "evidence": "نتائج الاختبارات وcoverage map لكل عملية وحالة deny.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P02/privileged_callsite_candidates.json",
+          "verified_at": "2026-12-09",
+          "summary": "Added sirag_advisory_session MCP V10 gate and 8 direct Python document/folder CLI --v10-contract gates; verified in v10_p02_normative_scenarios.test.mjs and test_v10_windows_and_cli_policy.py; full host provenance open."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -172,8 +233,15 @@
       ],
       "procedure": "نفذ فقط الطلبات العامة الدقيقة المأذونة؛ اختبر Crossref/OpenAlex/DOAJ/DataCite/CMR/HDX/STAC وفق العقود الحالية وحدود التكلفة، دون تنزيل مواد أو رفع بيانات خاصة.",
       "evidence": "provider/operation/permission/response status/hash/حقوق منفصلة؛ لا ترقية metadata إلى دليل علمي.",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "execution/P01/local_baseline_receipt.json",
+          "section": "local_010_live_public_metadata_routes",
+          "verified_at": "2026-12-09",
+          "summary": "All 8/8 authorized public metadata routes (Crossref DOI/search, OpenAlex, DOAJ, DataCite, NASA CMR, HDX, STAC earth-search) verified live with 0 downloads and 0 private data; P07 route hardening remains."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
@@ -191,8 +259,14 @@
       ],
       "procedure": "اختبر المسار المختصر والمركب على المضيفات المتاحة؛ قارن ROLE_PASSES بالتنفيذ الفرعي الحقيقي فقط عند وجود API وإذن. سجل مخرجات فعلية لكل دور، ولا تختلق معرف subagent أو شهادة بشرية.",
       "evidence": "host/version/task/role IDs/run IDs/artifact hashes/permissions/limits",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "ROLE_PASSES vs NATIVE_SUBAGENTS/HYBRID probe & artifact readback verified locally; live Antigravity research subagent executed plan audit; external commercial hosts NOT_RUN (P08)."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "ad7021051d14926bca74dd3f8cd34142956887ae"
@@ -209,8 +283,14 @@
       ],
       "procedure": "اختبر حالات المناخ والسكان والجيولوجيا والمياه الجوفية والهيدرولوجيا والجيوماتكس والبحوث البينية؛ تحقق من بقاء BR-24/Q15 مستقلاً، ومن أن روابط المهارات لا توسع نطاق التنفيذ أو الأذونات. راجع الروابط مع متخصصين دون احتساب applicability كقبول علمي.",
       "evidence": "task/selected IDs/domain IDs/actual host and tests/limitations; independent scientific review where available",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Verified 61 unique skills, multi-axis discipline routing (Climate/Population/Geology/Groundwater/Geomatics), BR-24/Q15 groundwater independence, zero permission expansion; independent scientific review remains open."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "f45bf66ce7d587d56101970d834f86d12771a09c"
@@ -228,8 +308,14 @@
       ],
       "procedure": "اختبر جلسات محفوظة خارج Git وإيصالات فعلية لمسارات مصرح بها، وتحقق من مصدر موافقة التفويض، ومن عدم قراءة مسارات غير مصرح بها أو روابط رمزية أو تصعيد الإذن. نفذ حالات تغيير المدخلات وفشل الإخراج واستئناف الأدوار المتأثرة؛ لا ترفع بيانات البحث. اختبر تغيير إيصال دور سابق مع ثبات المدخلات المباشرة، وإبطال النتائج التابعة؛ نقاط الاستئناف القديمة غير المرتبطة تحتاج إعادة التحقق.",
       "evidence": "synthetic session/host/version/approved paths (redacted)/receipt digests/transition tests/limitations",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Verified E10 offline DAG resume, upstream artifact tamper invalidating downstream steps, bounded retry, and E28 missing artifact refusal; non-idempotent external host replay deferred to P08."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0"
@@ -245,8 +331,14 @@
       ],
       "procedure": "اختبر context_payload بعقد صريح ونطاق ضيق وكامل، وقارن البايتات والـtokens بقياس tokenizer فعلي، وتحقق من القواعد الحرجة ومن عدم تحميل البنوك أو أدوات GIS غير المختارة. سجل الفرق بين payload وloaded/executed. اختبر رفض ملف مهارة غير موجود أو غير آمن، وقارن حالات عربي/إنجليزي والتشكيل والفهرس في المضيف الحقيقي.",
       "evidence": "host/tokenizer/model/receipt/loaded IDs/critical rule coverage/bytes/tokens/limits",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Verified narrow context payload isolation, unselected module exclusion, missing-skill BLOCKED, and budget-exceeded no-truncation refusal; actual tokenizer metrics remain UNMEASURED_NO_LOCAL_TOKENIZER."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7"
@@ -262,8 +354,14 @@
       ],
       "procedure": "اختبر sidecar في مجلد جلسة خاص خارج Git، صلاحيات نظام التشغيل الفعلية، منع تسرب مشروع آخر، الاستئناف، انتهاء الموافقة وإلغاؤها، التعارض بين العمليات، ونسخ احتياطية أو مخرجات سبق تصديرها. لا تحفظ مواد بحثية في المستودع ولا تعد بإزالة النسخ الخارجية. اختبر ذاكرة الترجمة العابرة للمشاريع والموافقة والتصدير، وميّز جسر TM المؤقت عن مخزن TM الدائم. راجع حفظ TM الدائم في نسخة جديدة خارج Git، ومسارات القراءة والكتابة المحددة، والتعارض مع ملفات مشروع آخر، وسحب الموافقة؛ اختبر ACL وسباق الملفات على المضيف، ولا تعتبر التحقق الحرفي قبولًا دلاليًا.",
       "evidence": "synthetic project IDs, consent/expiry/revoke receipts, filesystem/host checks, sanitized hashes and limitations",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Verified project memory create/append/expiry/revocation tombstone/cross-project isolation/lock contention and persistent TM O_EXCL non-overwrite outside Git; Windows NTFS icacls limitation disclosed (POSIX 0o600 ignored on NTFS)."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7"
@@ -279,8 +377,14 @@
       ],
       "procedure": "اختبر العقود مع محركات اللغة الحالية وملفات اصطناعية، تحقق من اكتمال اكتشاف المقاطع المحمية وحقوق الطبعة والشاهد والقاعدة وفصل الأسلوب عن الحقيقة. راجع مخطط البطاقة لكل نوع والـfamily/parallel splits ومراجعة بشرية مستقلة؛ لا تروج DRAFT دون دليل. اختبر عدد مرات ظهور المقاطع المحمية ومنع دورات أو تسرب split في نسب البطاقات.",
       "evidence": "source/version/locator/rights/fixture IDs/actual semantic review/receipt hashes; no private text",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/test_v10_windows_and_cli_policy.py",
+          "verified_at": "2026-12-09",
+          "summary": "Verified AW-T002 (DIA-only preserves base letters & repeated protected spans) and AW-T003 (untrusted source command blocked) plus AWIB split/cycle checks; full P04 bank population and independent human linguistic review open."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "c7aa32de5239bfeca95067d8096cbb48291e8a26"
@@ -298,8 +402,14 @@
       ],
       "procedure": "شغّل نفس المهمة الاصطناعية في ROLE_PASSES ثم NATIVE_SUBAGENTS/HYBRID حيث تتوفر القدرة والإذن؛ أنشئ إيصال probe فعلي وإيصالات مخرجات مستقلة، واختبر تغير بصمة الملف، رفض ادعاء مراجع بشري أو قضية حرجة، ورفض الإيصال غير المصرح. لا ترفع ملفات بحثية أو سلسلة تفكير أو أسرار.",
       "evidence": "actual host/version/run IDs/authorized paths (redacted)/output hashes/role receipts/QA; no fabricated IDs",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Verified ROLE_PASSES and NATIVE_SUBAGENTS probe/readback, tamper rejection, human-claim rejection, and fabricated subagent_run_id rejection; multi-host E2E remains P08/P09."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "33d541ccc5d68621bc2cccb2fbd43d0f5bab7e49"
@@ -315,8 +425,14 @@
       ],
       "procedure": "راجع جميع استدعاءات الملفات والشبكة والتنفيذ والتثبيت والنشر، واختبر symlinks/junctions وUNC وACL ومجلدات Windows المتجاورة، ورفض الإذن العام عند غياب الإذن الخاص. افصل اختبارات المضيف من فحص المسار النصي؛ لا تستخدم بيانات خاصة أو خدمات حية دون إذن. اختبر منع network العام على الاستدعاء المباشر لكل من search_public/read_public/download/upload/send. راجع execution/P02/privileged_callsite_candidates.json، صنف كل hit، وأكمل الجرد لجميع المكونات بالتحليل الدلالي؛ لا تحسب hit دليلاً على تغطية الأذونات. راجع مسارات analyze/run والتحقق الدفعي من المراجع وكتابة التعليقات، واختبر سباق إنشاء الملف وموافقة الكتابة الفعلية على Windows/Linux. افحص تطابق بصمات artifact-manifest.json مع commit المصدر، واحتفظ بإيصالات اختبار المرشح الفعلي قبل إغلاق المهمة. اختبر العقود ذات scope_v10 وحده، وعقود search_public/read_public المنفصلة من الموجه إلى المحول، ورفض مجموعات التفويض المشوهة؛ لا تعتبر الموافقات النصية المصطنعة إذناً حقيقياً. اختبر الحواجز الجديدة في MCP على المسارات الفعلية ومع تداخل العقود ومخرجات output_paths_v10، وراجع مسارات TM والمضيفات غير المشمولة وسباقات الملفات. اختبر سياسة Python المباشرة في native_workflow وTR/DIA؛ راجع تطابق قواعد JS/Python وسائر CLI، واختبر منع تجاوز الإذن العام داخل MCP. راجع حفظ TM الدائم في نسخة جديدة خارج Git، ومسارات القراءة والكتابة المحددة، والتعارض مع ملفات مشروع آخر، وسحب الموافقة؛ اختبر ACL وسباق الملفات على المضيف، ولا تعتبر التحقق الحرفي قبولًا دلاليًا.",
       "evidence": "operation/call site/contract digest/allow-deny result/OS/version/fixture hash/limitations",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/test_v10_windows_and_cli_policy.py",
+          "verified_at": "2026-12-09",
+          "summary": "Hardened v10_local_policy.py, advisory_session.mjs, sirag_mcp.mjs (sirag_advisory_session gate) & 8 direct Python document CLIs; verified live Windows NTFS junction, UNC, sibling prefix, drive-case, and O_EXCL tests; Windows NTFS ACL inheritance limitation disclosed."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1"
@@ -333,8 +449,14 @@
       ],
       "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة. استخدم reviewSkillSource() من scripts/v10_skill_source_reconcile.mjs للتحقق من إعادة بناء المصدر وبصمات الأسطر؛ لا تعتبر نجاح المطابقة الحرفية تغطية دلالية. راجع execution/P02/operating_contract_rule_bindings.json؛ تحقق من أن التغطية الدلالية لكل حكم لا تُختزل في اختبار مكون واحد. اجعل خريطة المصدر والـtokens متوافقة صراحة مع V9-R14/R15. راجع حفظ TM الدائم في نسخة جديدة خارج Git، ومسارات القراءة والكتابة المحددة، والتعارض مع ملفات مشروع آخر، وسحب الموافقة؛ اختبر ACL وسباق الملفات على المضيف، ولا تعتبر التحقق الحرفي قبولًا دلاليًا.",
       "evidence": "before/after source hashes, per-rule semantic coverage, actual host/tokenizer metrics, portable/full/native tests, independent reviewer and approved migration",
-      "status": "OPEN_LOCAL",
-      "actual_receipts": [],
+      "status": "PARTIAL",
+      "actual_receipts": [
+        {
+          "path": "tests/v10_p02_normative_scenarios.test.mjs",
+          "verified_at": "2026-12-09",
+          "summary": "Fixed Windows CRLF bug in v10_skill_source_reconcile.mjs; verified V9-T032 rule-loss rejection and V9-T033 offline missing-skill BLOCKED; compact candidate remains strictly NOT_ACTIVE pending tokenizer metrics, full semantic audit, and owner migration approval."
+        }
+      ],
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "258e89b9f884d6906a89f8edb7328537dbbb500e"

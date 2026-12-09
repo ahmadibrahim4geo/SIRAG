@@ -802,7 +802,13 @@ def main():
     p.add_argument("--expected-sha256")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
+    p.add_argument("--v10-contract", help="Optional V10 task contract JSON enforcing local permissions and paths")
     a = p.parse_args()
+    if a.v10_contract:
+        from v10_local_policy import require_v10_cli_contract
+        actions = ("read", "run", "write") if a.target else ("read", "run")
+        reads = [x for x in (a.source, a.findings) if x and x != "-"]
+        require_v10_cli_contract(a.v10_contract, actions=actions, read_paths=reads, write_paths=(a.target,) if a.target else ())
     if a.benchmark or a.m2_benchmark:
         source = Path(a.source)
         suffix = ".m2" if a.m2_benchmark else ".json"

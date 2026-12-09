@@ -226,5 +226,10 @@ if __name__ == "__main__":
     import sys
 
     request = json.load(sys.stdin)
+    if isinstance(request, dict) and "contract" in request:
+        contract = request.pop("contract")
+        if isinstance(contract, dict) and ("scope_v10" in contract or "permissions_v10" in contract):
+            from v10_local_policy import require_v10_cli_contract
+            require_v10_cli_contract(contract, actions=("read", "run"), read_paths=(request.get("source_path"),))
     output = process_pdf_document(**request)
     print(json.dumps(output, ensure_ascii=False))

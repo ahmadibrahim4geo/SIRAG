@@ -4,6 +4,8 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 const hash=x=>createHash("sha256").update(x).digest("hex");
 export function reconcileSkillSource(original,draft,coverage,registry){
+ const eolNormalized=original.includes("\r\n")||draft.includes("\r\n");
+ original=original.replace(/\r\n/g,"\n");draft=draft.replace(/\r\n/g,"\n");
  const gitBlob=value=>{const bytes=Buffer.from(value,"utf8");return createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")};
  if(gitBlob(original)!==registry.source_git_blob||gitBlob(draft)!==registry.candidate_git_blob)throw Error("Pinned source or candidate changed");
  const lines=original.split("\n");
@@ -29,7 +31,7 @@ export function reconcileSkillSource(original,draft,coverage,registry){
   const rows=line_receipts.slice(r.start-1,r.end);
   return {...r,sha256:hash(lines.slice(r.start-1,r.end).join("\n")),full_source_preserved:true,candidate_exact_nonblank:rows.filter(x=>x.disposition==="EXACT_IN_DRAFT"&&lines[x.line-1].trim()).length,nonblank:rows.filter(x=>lines[x.line-1].trim()).length,semantic_coverage:"NOT_VERIFIED"};
  });
- return {status:"EXACT_RECONSTRUCTION_VERIFIED",source_sha256:hash(original),candidate_sha256:hash(draft),source_bytes:Buffer.byteLength(original),candidate_bytes:Buffer.byteLength(draft),source_line_count:lines.length,sections:sections.map(({content,...s})=>s),line_receipts,critical,active:false,semantic_coverage:"NOT_VERIFIED",runtime_fallback:"FULL_CANONICAL"};
+ return {status:"EXACT_RECONSTRUCTION_VERIFIED",source_sha256:hash(original),candidate_sha256:hash(draft),source_bytes:Buffer.byteLength(original),candidate_bytes:Buffer.byteLength(draft),source_line_count:lines.length,eol_normalized:eolNormalized,sections:sections.map(({content,...s})=>s),line_receipts,critical,active:false,semantic_coverage:"NOT_VERIFIED",runtime_fallback:"FULL_CANONICAL"};
 }
 export function reviewSkillSource(root="."){
  const read=p=>readFileSync(resolve(root,p),"utf8");

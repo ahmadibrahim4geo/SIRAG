@@ -391,6 +391,17 @@ if __name__ == "__main__":
     parser.add_argument("input_json")
     parser.add_argument("output_docx")
     parser.add_argument("--profile", dest="profile_id", default=None, help="Profile ID from templates/academic-documents/profiles.json")
+    parser.add_argument("--v10-contract", default=None, help="Optional V10 task contract JSON enforcing local permissions and paths")
     args = parser.parse_args()
     data = json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+    if args.v10_contract or (isinstance(data, dict) and isinstance(data.get("contract"), dict) and ("scope_v10" in data["contract"] or "permissions_v10" in data["contract"])):
+        from v10_local_policy import require_v10_cli_contract
+        contract_arg = args.v10_contract if args.v10_contract else data["contract"]
+        reads = [args.input_json]
+        for a in (data.get("approved_assets") or []) + (data.get("result_artifacts") or []):
+            if isinstance(a, dict) and a.get("path"):
+                reads.append(a["path"])
+        if isinstance(data.get("format_template"), dict) and data["format_template"].get("path"):
+            reads.append(data["format_template"]["path"])
+        require_v10_cli_contract(contract_arg, actions=("read", "run", "write"), read_paths=reads, write_paths=(args.output_docx,))
     print(json.dumps(convert_to_docx(data, Path(args.output_docx), profile_id=args.profile_id), ensure_ascii=False, indent=2))

@@ -1,39 +1,61 @@
 {
-  "schema_version": "1.0",
-  "status": "PARTIAL_SELECTED_CLAIMS_ONLY",
-  "source_commit": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
-  "source_matrix_sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1",
+  "schema_version": "1.1",
+  "status": "CANONICAL_CHECK_IN_SYNC_PENDING_ADR_OWNER_APPROVAL",
+  "checked_at": "2026-12-09",
+  "checker": "node scripts/v10_canonical_registry.mjs --check",
+  "checker_status": "IN_SYNC",
+  "product_version": "4.1.0",
+  "derived_counts": {
+    "skills": 61,
+    "methods": 128,
+    "mcp": 39,
+    "board_roles": 16,
+    "runtime_mcp_verified": 39
+  },
+  "drift": [],
   "surfaces": [
     {
+      "path": "docs/V10_CAPABILITY_REGISTRY.md",
+      "status": "EXACT_GENERATED_MATCH",
+      "action": "Byte-for-byte match against renderRegistrySummary(deriveRegistry('.'))"
+    },
+    {
       "path": "README.md",
-      "prior_blob": "8e0a29af2598624987bc95ebf89e7848e2095142",
-      "action": "Development version and historical host evidence labels corrected; selected counts remain 61/128/39; full claims pending"
+      "status": "IN_SYNC",
+      "action": "Verified product version 4.1.0, counts 61/39/128, no SIRAG 10.0 product version confusion"
     },
     {
       "path": "README.ar.md",
-      "prior_blob": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed",
-      "action": "Development version and historical host evidence labels corrected; selected counts remain 61/128/39; full claims pending"
-    },
-    {
-      "path": "index.html",
-      "prior_blob": "41c0118bf9bbb023c62481385880b0eebe6e61cb",
-      "action": "Observed development 4.1.0, 61 and 39 labels; no full check of JS/index claims"
+      "status": "IN_SYNC",
+      "action": "Verified product version 4.1.0, counts 61/39/128, no SIRAG 10.0 product version confusion"
     },
     {
       "path": "SKILL.md",
-      "action": "Full canonical retained; unchanged by this patch"
+      "status": "IN_SYNC",
+      "action": "Full canonical active (69,528 LF bytes, 262 lines); counts 61/39/128 and 4.1.0 verified"
     },
     {
       "path": "standalone/SKILL.md",
-      "action": "No modification; full claim and package readback pending"
+      "status": "IN_SYNC",
+      "action": "61 skill IDs match root SKILL.md identically (69,236 LF bytes, 259 lines); verified in portable archive build"
+    },
+    {
+      "path": "index.html",
+      "status": "IN_SYNC",
+      "action": "Verified product version 4.1.0, counts 61 and 39, no SIRAG 10.0 product version confusion"
+    },
+    {
+      "path": "docs/KNOWLEDGE_INDEX.md",
+      "status": "IN_SYNC",
+      "action": "Present and free of SIRAG 10.0 product version confusion"
     }
   ],
   "normative_adr": {
     "path": "execution/P01/ADR-normative-precedence.md",
-    "git_blob_sha": "a1e49b0cd5e567d34fe7eda67bff9aff45b6380c",
+    "conflict_map": "execution/P01/ADR-normative-precedence-conflict-map.json",
     "status": "PROPOSED_OWNER_APPROVAL_PENDING"
   },
   "limitations": [
-    "Not full automated sync; no claims that historical host verification equals current CI or that V10 product released."
+    "Deterministic canonical counts/version/summary sync passes (V9-T011..T014); ADR-normative-precedence.md and release_policy.md still require explicit owner approval before V9-B11/V9-R16 acceptance."
   ]
 }
