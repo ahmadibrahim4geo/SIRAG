@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "parent_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
+  "source_registry_blob": "bc1f9f8c14307426ef0e4fde530eca20f552d9a3",
+  "unchanged_phrase_blob": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+  "added_function_ids": [
+    "AR-PF-OBSERVED-LEVEL",
+    "AR-PF-OBSERVED-VISUAL",
+    "AR-PF-ASSOCIATION",
+    "AR-PF-NON-DETECTION",
+    "AR-PF-POSSIBLE-MECHANISM",
+    "AR-PF-CONFLICT",
+    "AR-PF-FORECAST",
+    "AR-PF-RECOMMENDATION"
+  ],
+  "registered_before": 76,
+  "registered_after": 84,
+  "phrase_rows_before": 309,
+  "phrase_rows_after": 309,
+  "unmapped_after": 0,
+  "prior_functions_preserved": true,
+  "status": "IMPLEMENTED_PENDING_CI",
+  "limitations": [
+    "Taxonomy reconciliation only, no new cards or linguistic/scientific acceptance."
+  ]
+}

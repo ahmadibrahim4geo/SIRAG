@@ -36,11 +36,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Reconcile eight unmapped phrase function IDs with existing authoring taxonomy; preserve entries",
-    "Complete every remaining Arabic engine and multilingual cell, individual rights and dependency SBOM",
+    "Verify new taxonomy repair CI",
     "Bind atomic requirement tests and evidence, including inherited clauses",
-    "Complete all documentation surfaces, package and host claim receipts; canonical generator P02 after gate",
-    "P01 remains NOT_ACCEPTED due local checkout, full content/rights/traceability and gate evidence gaps"
+    "Complete rights and dependency SBOM, canonical documentation/host gates",
+    "P01 remains NOT_ACCEPTED until critical gates satisfied"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -48,51 +47,27 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "c2c6b1b6b90d8688eda82bb7ab0167b9464018bb",
-    "assertions": 10,
-    "claim_count": 11,
-    "awib_phrase_coverage": {
-      "rows": 309,
-      "mapped_rows": 293,
-      "unmapped_rows": 16,
-      "unmapped_functions": [
-        {
-          "id": "AR-PF-OBSERVED-LEVEL",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-OBSERVED-VISUAL",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-ASSOCIATION",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-NON-DETECTION",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-POSSIBLE-MECHANISM",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-CONFLICT",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-FORECAST",
-          "rows": 2
-        },
-        {
-          "id": "AR-PF-RECOMMENDATION",
-          "rows": 2
-        }
+    "parent_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
+    "ci_verified_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
+    "ci_run": 48315511102,
+    "phrase_registry_repair": {
+      "old_functions": 76,
+      "new_functions": 84,
+      "old_registered_phrases": 293,
+      "new_registered_phrases": 309,
+      "phrase_blob_unchanged": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "added": [
+        "AR-PF-OBSERVED-LEVEL",
+        "AR-PF-OBSERVED-VISUAL",
+        "AR-PF-ASSOCIATION",
+        "AR-PF-NON-DETECTION",
+        "AR-PF-POSSIBLE-MECHANISM",
+        "AR-PF-CONFLICT",
+        "AR-PF-FORECAST",
+        "AR-PF-RECOMMENDATION"
       ],
-      "mismatches": []
+      "local_checks": "V8 positive, idempotence and conflict rejection"
     },
-    "ci_verified_commit": "51636c7ae0ffd9842d991657aad23ee8439dad60",
-    "ci_run": 48314597409,
-    "environment": "V8 fixtures; CI does not cover this commit"
+    "next_ci": "NOT_RUN_AT_COMMIT_CREATION"
   }
 }

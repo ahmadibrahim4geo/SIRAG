@@ -1,7 +1,7 @@
 {
   "version": "v4.1-phase05",
-  "total_functions": 76,
-  "total_original_phrases": 293,
+  "total_functions": 84,
+  "total_original_phrases": 309,
   "policy": "Original contextual academic Arabic seeds conditioned by section, rhetorical_function, claim_form, evidence_state, and avoid_when.",
   "functions": [
     {
@@ -1095,6 +1095,120 @@
       "avoid_when": "حكم قطعي على تركيبين كلاهما جائز في العربية",
       "variant_count": 3,
       "review_state": "VERIFIED_ORIGINAL_SEED"
+    },
+    {
+      "function_id": "AR-PF-OBSERVED-LEVEL",
+      "section": "results",
+      "rhetorical_function": "report-result",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "استخدم قيمة ووحدة ومقامًا موثقة من سجل النتائج، وأبقِ حدود التغطية في الجملة أو بجوارها.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-OBSERVED-VISUAL",
+      "section": "results",
+      "rhetorical_function": "read-visual",
+      "claim_form": "sample-result",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "تحقق من القيم الكامنة ومعرّف المرئية ومقياسها. استخدم الصيغة المكانية لنتيجة جغرافية فعلية.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-ASSOCIATION",
+      "section": "results",
+      "rhetorical_function": "report-association",
+      "claim_form": "association",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "اذكر مقياس الارتباط والنطاق وعدم اليقين بحسب ما تدعمه النتائج. تستعمل الصيغة الثانية إذا تطابق وصف النمط مع القيم.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-NON-DETECTION",
+      "section": "results",
+      "rhetorical_function": "report-non-detection",
+      "claim_form": "absence",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR01-results",
+      "condition": "أثبت أن الرصد وقع ووثّق عتبة الكشف. الصيغة الثانية تتطلب سندًا لحد الفرق من البيانات أو التصميم.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-POSSIBLE-MECHANISM",
+      "section": "discussion",
+      "rhetorical_function": "propose-explanation",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "اربط التفسير بالملاحظة الفعلية واذكر التفسيرات المنافسة حين تكون معقولة.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-CONFLICT",
+      "section": "discussion",
+      "rhetorical_function": "reconcile-conflict",
+      "claim_form": "possible-explanation",
+      "evidence_states": [
+        "conflicting"
+      ],
+      "source_id": "WR02",
+      "condition": "حدد النتائج المتعارضة وسياقها، واذكر أن تفسير الاختلاف مقترح إذا بقي دون تحقق.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-FORECAST",
+      "section": "discussion",
+      "rhetorical_function": "qualify-prediction",
+      "claim_form": "conditional-prediction",
+      "evidence_states": [
+        "reviewed"
+      ],
+      "source_id": "WR02",
+      "condition": "اذكر النموذج والسيناريو والاستجابة عند تغيّر الفرض. استعمل الصيغة الثانية بعد تشغيل المقارنة.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
+    },
+    {
+      "function_id": "AR-PF-RECOMMENDATION",
+      "section": "conclusion",
+      "rhetorical_function": "qualify-recommendation",
+      "claim_form": "recommendation",
+      "evidence_states": [
+        "reviewed",
+        "partial"
+      ],
+      "source_id": "WR02",
+      "condition": "اربط الإجراء بدليل الدراسة وشروط التطبيق. عيّن الاختبار الذي يفصل في إمكانية التوصية.",
+      "avoid_when": "تغيب بيانات الدعم أو الموضع الموثق",
+      "review_state": "VERIFIED_ORIGINAL_SEED",
+      "variant_count": 2
     }
   ]
 }

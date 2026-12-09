@@ -1,0 +1,47 @@
+{
+  "run_id": 48315511102,
+  "head_sha": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148343708535,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    },
+    {
+      "id": 148343709065,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148343709105,
+      "name": "offline",
+      "conclusion": "success"
+    }
+  ],
+  "observed_log_summaries": [
+    {
+      "job_id": 148343708535,
+      "lines": [
+        "2026-12-09T13:44:38.0113880Z Ran 264 tests in 18.181s",
+        "2026-12-09T13:44:38.0114268Z OK (skipped=5)"
+      ]
+    },
+    {
+      "job_id": 148343709105,
+      "lines": [
+        "2026-12-09T13:44:09.5888925Z ✔ V10 reuse and relative path audit fixtures (1.222895ms)",
+        "2026-12-09T13:44:09.5889539Z ✔ V10 AWIB counts, unknowns and source linkage (1.438896ms)",
+        "2026-12-09T13:44:09.5890178Z ✔ V10 audit accounting: 12 positive, negative and integrity assertions (9.550632ms)",
+        "2026-12-09T13:44:09.5890778Z ✔ V10 canonical claim and taxonomy validation (1.049642ms)",
+        "2026-12-09T13:44:09.5891354Z ✔ V10 traceability and rights fail-closed fixtures (1.586041ms)",
+        "2026-12-09T13:44:16.4919888Z Ran 264 tests in 5.900s",
+        "2026-12-09T13:44:16.4920445Z OK (skipped=74)"
+      ]
+    }
+  ],
+  "limitations": [
+    "Evidence for parent commit only; new taxonomy correction needs its own CI. Skipped tests are not PASS."
+  ]
+}
