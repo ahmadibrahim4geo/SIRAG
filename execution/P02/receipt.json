@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "phase": "P02",
+  "status": "PARTIAL_NOT_ACCEPTED",
+  "baseline_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4",
+  "verified_candidate_commit": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
+  "verified_ci": {
+    "run_id": 48331006356,
+    "head_sha": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 148399153129,
+        "name": "offline",
+        "conclusion": "success",
+        "python": {
+          "total": 274,
+          "passed": 200,
+          "skipped": 74,
+          "failed": 0
+        }
+      },
+      {
+        "id": 148399153399,
+        "name": "native-fixtures",
+        "conclusion": "success",
+        "python": {
+          "total": 274,
+          "passed": 269,
+          "skipped": 5,
+          "failed": 0
+        }
+      },
+      {
+        "id": 148399152645,
+        "name": "academic-render",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "selected_test_log_evidence": [
+    "2026-12-09T15:01:36.4434756Z ✔ manifest reader checks real bytes, duplicate entries, traversal and stale files (3.285748ms)",
+    "2026-12-09T15:01:36.5374379Z ✔ opted-in pure local workflow requires both analyze and approved run, with restrictive scope (3.677632ms)",
+    "2026-12-09T15:01:36.5419513Z ✔ annotation never overwrites existing target or bypasses opted-in write deny (2.433307ms)",
+    "2026-12-09T15:01:36.5432184Z ✔ canonical source and inactive candidate must match pinned git blobs (4.619813ms)"
+  ],
+  "prior_artifacts": [
+    {
+      "path": "execution/P02/test-results.json",
+      "git_blob_sha": "54d791f5875e07b522a61404e769095f410f46cb"
+    },
+    {
+      "path": "execution/P02/artifact-manifest.json",
+      "git_blob_sha": "81d20c9abaadf23996f6a4c87978b97a2f3b2cb9"
+    }
+  ],
+  "coverage": "21 source requirement IDs mapped; 54 gate IDs; none accepted in phase",
+  "approval_id": null,
+  "publication_allowed": false,
+  "limitations": [
+    "Verified CI refers to 46cf9cb only. Receipt is not final and its own commit has not been tested. No final raw log archive, all SHA-256 artifact readbacks, actual desktop or independent review evidence."
+  ]
+}

@@ -318,6 +318,108 @@
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
       "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V9-R06",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_role_crosswalk.test.mjs"
+      ],
+      "artifacts": [
+        "scripts/v10_canonical_registry.mjs",
+        "docs/V10_CAPABILITY_REGISTRY.md"
+      ],
+      "blocker": "All numeric and functional claims and package surfaces not reconciled",
+      "local_ids": [
+        "LOCAL-007",
+        "LOCAL-008"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "title_ar": "مولد/مدقق التوثيق canonical",
+      "source_line": 265
+    },
+    {
+      "id": "V9-R14",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_skill_reconcile_workflow.test.mjs"
+      ],
+      "artifacts": [
+        "execution/P01/skill_budget.json",
+        "execution/P02/skill_source_partition.json"
+      ],
+      "blocker": "Actual tokenizer and host loaded-context measurements absent",
+      "local_ids": [
+        "LOCAL-004",
+        "LOCAL-014"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "title_ar": "ميزانية SKILL والتحميل التدريجي",
+      "source_line": 273
+    },
+    {
+      "id": "V9-R15",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_skill_reconcile_workflow.test.mjs"
+      ],
+      "artifacts": [
+        "execution/P02/skill_bootstrap_coverage.json",
+        "execution/P02/operating_contract_rule_bindings.json"
+      ],
+      "blocker": "Semantic rule coverage and real routing comparisons not independently verified",
+      "local_ids": [
+        "LOCAL-019"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "title_ar": "تفكيك التعليمات دون فقد القواعد",
+      "source_line": 274
+    },
+    {
+      "id": "V9-R16",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_p02_handover_guard.test.mjs"
+      ],
+      "artifacts": [
+        "execution/P01/ADR-normative-precedence.md"
+      ],
+      "blocker": "Owner approval and complete conflict-level mapping absent; related structural test is not normative ADR acceptance",
+      "local_ids": [
+        "LOCAL-008"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "title_ar": "قرار السيادة المعيارية",
+      "source_line": 275
+    },
+    {
+      "id": "V9-R17",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_role_crosswalk.test.mjs"
+      ],
+      "artifacts": [
+        "docs/V10_CAPABILITY_REGISTRY.md",
+        "execution/P01/ADR-normative-precedence.md"
+      ],
+      "blocker": "All links and packaged readback after explicit normative approval pending",
+      "local_ids": [
+        "LOCAL-006",
+        "LOCAL-008"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "title_ar": "اتساق الإحالات ومواصفة التشغيل",
+      "source_line": 276
     }
   ],
   "gates": [
@@ -779,5 +881,57 @@
       }
     ],
     "limitation": "All 44 V5, ML, AW and V9 gate IDs enumerated from original plan tables. Individual applicability/closure and additional shared A/AD/V10 gates remain subject to review; no promotion to PASS."
+  },
+  "source_matrix": {
+    "path": "REQUIREMENTS_MATRIX.md",
+    "sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1",
+    "scope": "exact phase-column token P02, including shared rows",
+    "ids": [
+      "P02-R01",
+      "P02-R02",
+      "P02-R03",
+      "P02-R04",
+      "P02-R05",
+      "P02-R06",
+      "V5-R02",
+      "AW-R02",
+      "V9-R06",
+      "V9-R14",
+      "V9-R15",
+      "V9-R16",
+      "V9-R17",
+      "V10-R04",
+      "V10-R05",
+      "V10-R06",
+      "V10-R07",
+      "V10-R08",
+      "V10-R09",
+      "V10-R10",
+      "V10-R11"
+    ],
+    "lines": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      137,
+      169,
+      265,
+      273,
+      274,
+      275,
+      276,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301
+    ],
+    "read_from": "owner-supplied V10 original ZIP"
   }
 }

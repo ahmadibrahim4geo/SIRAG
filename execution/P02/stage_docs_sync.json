@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+  "source_commit": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
+  "source_matrix_sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1",
+  "surfaces": [
+    {
+      "path": "README.md",
+      "prior_blob": "8e0a29af2598624987bc95ebf89e7848e2095142",
+      "action": "Development version and historical host evidence labels corrected; selected counts remain 61/128/39; full claims pending"
+    },
+    {
+      "path": "README.ar.md",
+      "prior_blob": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed",
+      "action": "Development version and historical host evidence labels corrected; selected counts remain 61/128/39; full claims pending"
+    },
+    {
+      "path": "index.html",
+      "prior_blob": "41c0118bf9bbb023c62481385880b0eebe6e61cb",
+      "action": "Observed development 4.1.0, 61 and 39 labels; no full check of JS/index claims"
+    },
+    {
+      "path": "SKILL.md",
+      "action": "Full canonical retained; unchanged by this patch"
+    },
+    {
+      "path": "standalone/SKILL.md",
+      "action": "No modification; full claim and package readback pending"
+    }
+  ],
+  "normative_adr": {
+    "path": "execution/P01/ADR-normative-precedence.md",
+    "git_blob_sha": "a1e49b0cd5e567d34fe7eda67bff9aff45b6380c",
+    "status": "PROPOSED_OWNER_APPROVAL_PENDING"
+  },
+  "limitations": [
+    "Not full automated sync; no claims that historical host verification equals current CI or that V10 product released."
+  ]
+}

@@ -29,7 +29,12 @@
     "V10-R10": "PARTIAL",
     "V10-R11": "PARTIAL",
     "V5-R02": "PARTIAL",
-    "AW-R02": "PARTIAL"
+    "AW-R02": "PARTIAL",
+    "V9-R06": "PARTIAL",
+    "V9-R14": "PARTIAL",
+    "V9-R15": "PARTIAL",
+    "V9-R16": "PARTIAL",
+    "V9-R17": "PARTIAL"
   },
   "first_patch": {
     "files": [
@@ -47,34 +52,26 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify CI for 197a338 and current candidate; repair any failure",
-    "Reconcile source artifact manifest against its immutable snapshot; never count historical CI as current proof",
-    "Complete remaining local, rights, semantic rule and callsite evidence; no phase acceptance"
+    "Verify new CI; keep P01/P02 open",
+    "Owner review for independent P03 work only; no P03 start until explicit approval",
+    "Continue local tasks, scientific/semantic review, complete V9 sync and normative approval"
   ],
   "last_work": {
-    "parent_commit": "197a338a92989845dfc788eccc8a971f6c36e6f9",
+    "parent_commit": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
     "verified_ci": {
-      "run_id": 48329860611,
-      "sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "run_id": 48331006356,
+      "sha": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
       "conclusion": "success"
     },
-    "runtime_edges": "IMPLEMENTED_PENDING_CI",
-    "operating_contract_mapping": 10,
-    "source_pins": "IMPLEMENTED_PENDING_CI",
-    "handover": "PARTIAL_NOT_ACCEPTED",
-    "artifact_manifest": {
-      "source_commit": "197a338a92989845dfc788eccc8a971f6c36e6f9",
-      "records": 52,
-      "status": "PARTIAL_SNAPSHOT"
+    "source_requirement_reconciliation": {
+      "count": 21,
+      "added": 5,
+      "source_sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1"
     },
-    "test_results": {
-      "run_id": 48329860611,
-      "head_sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
-      "offline_pass": 200,
-      "offline_skip": 74,
-      "native_pass": 269,
-      "native_skip": 5
-    }
+    "guard": "HARDENED_PENDING_CI",
+    "docs": "PARTIAL_LABEL_FIXES",
+    "handover": "PARTIAL_NOT_ACCEPTED",
+    "p03_readiness": "READY_FOR_OWNER_REVIEW_ONLY"
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

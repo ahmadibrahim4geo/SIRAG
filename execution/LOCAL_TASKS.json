@@ -119,7 +119,7 @@
         "V10-R01",
         "V10-R02"
       ],
-      "procedure": "شغّل python scripts/v10_plan_source_index.py على الأرشيف الأصلي؛ أكمل كل بنود V3–V9 ومصفوفة الـ233 صفاً و777 سجلًا موروثًا، ثم اربط كل ذرة باختبار فعلي ودليل، ولا تحسب التكرار مرتين.",
+      "procedure": "شغّل python scripts/v10_plan_source_index.py على الأرشيف الأصلي؛ أكمل كل بنود V3–V9 ومصفوفة الـ233 صفاً و777 سجلًا موروثًا، ثم اربط كل ذرة باختبار فعلي ودليل، ولا تحسب التكرار مرتين. استكمل V9-R06/R14/R15/R16/R17 وفق 21 معرفاً أصلياً في P02، لا تسقط متطلبات مشتركة.",
       "evidence": "مصفوفة atomic IDs، مواضع وبصمات المصدر، test IDs، حالات وموانع.",
       "status": "OPEN_LOCAL",
       "actual_receipts": [],
@@ -136,7 +136,7 @@
         "V9-R16",
         "V9-R22"
       ],
-      "procedure": "راجع ADR-normative-precedence وrelease_policy مع المالك؛ بدء P02 ليس اعتماداً تلقائياً لهذه القرارات ولا إذناً بالنشر النهائي.",
+      "procedure": "راجع ADR-normative-precedence وrelease_policy مع المالك؛ بدء P02 ليس اعتماداً تلقائياً لهذه القرارات ولا إذناً بالنشر النهائي. راجع stage_docs_sync.json، وأكمل جميع إحالات runtime canonical والوثائق والحزم قبل أي اعتماد؛ ADR لا يزال مقترحاً.",
       "evidence": "قرار مؤرخ وصريح لكل ADR؛ conflict mapping وmigration/rollback.",
       "status": "OPEN_LOCAL",
       "actual_receipts": [],
@@ -331,7 +331,7 @@
         "V10-R09",
         "V9-R14"
       ],
-      "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة. استخدم reviewSkillSource() من scripts/v10_skill_source_reconcile.mjs للتحقق من إعادة بناء المصدر وبصمات الأسطر؛ لا تعتبر نجاح المطابقة الحرفية تغطية دلالية. راجع execution/P02/operating_contract_rule_bindings.json؛ تحقق من أن التغطية الدلالية لكل حكم لا تُختزل في اختبار مكون واحد.",
+      "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة. استخدم reviewSkillSource() من scripts/v10_skill_source_reconcile.mjs للتحقق من إعادة بناء المصدر وبصمات الأسطر؛ لا تعتبر نجاح المطابقة الحرفية تغطية دلالية. راجع execution/P02/operating_contract_rule_bindings.json؛ تحقق من أن التغطية الدلالية لكل حكم لا تُختزل في اختبار مكون واحد. اجعل خريطة المصدر والـtokens متوافقة صراحة مع V9-R14/R15.",
       "evidence": "before/after source hashes, per-rule semantic coverage, actual host/tokenizer metrics, portable/full/native tests, independent reviewer and approved migration",
       "status": "OPEN_LOCAL",
       "actual_receipts": [],
