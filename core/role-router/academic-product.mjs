@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 const products = Object.freeze({
   book: ["scientific-writing", "scientific-document-architecture"],
   "book-chapter": ["scientific-writing", "scientific-document-architecture"],
@@ -216,4 +217,17 @@ function makePlan(selected){
  if(nodes.length!==selected.length)throw Error("Unmapped role stage");
  return {schema_version:"1.0",status:"PLANNED_NOT_EXECUTED",execution_mode:"ROLE_PASSES",nodes,limitations:["Planning only; existing role receipts still require verified artifacts. No native subagent invocation."]};
 }
-export function planResearchBoard(session,product){return makePlan(academicBoard(session,product));}
+export function planResearchBoard(session,product,options={}){const plan=makePlan(academicBoard(session,product));if(Object.hasOwn(options,"responsibility_ids"))plan.responsibilities=describeResearchResponsibilities(plan,options.responsibility_ids);return plan;}
+
+/* Responsibility aliases are scoped labels over existing roles, not independent runs. */
+const responsibilityRegistry=JSON.parse(readFileSync(new URL("./role-capabilities.json",import.meta.url),"utf8")).responsibilities;
+export function resolveResearchResponsibility(id){
+ const exact=responsibilityRegistry.find(x=>x.id===id);
+ if(!exact)throw Error("Unknown responsibility "+id);
+ return structuredClone(exact);
+}
+export function describeResearchResponsibilities(plan,requestedIds){
+ if(!Array.isArray(requestedIds)||new Set(requestedIds).size!==requestedIds.length)throw Error("Explicit unique responsibility IDs required");
+ const selected=new Set(plan.nodes.map(x=>x.role_id));
+ return requestedIds.map(id=>{const r=resolveResearchResponsibility(id);if(!selected.has(r.role_id))throw Error("Responsibility outside selected board: "+id);return {...r,execution_status:"NOT_RUN"}});
+}

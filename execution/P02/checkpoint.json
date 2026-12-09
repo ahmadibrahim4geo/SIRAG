@@ -47,22 +47,23 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI; review all remaining privileged call sites",
-    "Extend role responsibilities and aliases; preserve critical rule coverage before SKILL compression",
-    "Map inherited gates and handover; no phase acceptance"
+    "Verify candidate CI",
+    "Review responsibility activation and individual role evidence",
+    "Migrate and verify critical rules before any SKILL replacement; inherited gate and handover mapping pending",
+    "Continue full permission coverage and local tests"
   ],
   "last_work": {
-    "parent_commit": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1",
-    "ci_verified": {
-      "run_id": 48327212894,
-      "sha": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1",
-      "conclusion": "success"
+    "parent_commit": "258e89b9f884d6906a89f8edb7328537dbbb500e",
+    "role_responsibilities": 28,
+    "additional_domain_facets": 2,
+    "canonical_roles": 16,
+    "bootstrap_review": {
+      "baseline_bytes": 69528,
+      "draft_bytes": 12009,
+      "active": false,
+      "critical_rule_coverage": "NOT_VERIFIED"
     },
-    "permission": "PUBLIC_ADAPTER_GATES_AND_CHARTER_BOUNDARY_PENDING_CI",
-    "language": "DIA_DETECTED_SPAN_READBACK_PENDING_CI",
-    "limitations": [
-      "Five adapter entrypoints share the public search gate; DOI lookup uses read_public. No complete call-site security proof or filesystem sandbox. Directory check is lexical; host realpath/ACL review required. DIA guard covers modifying operations, not independent linguistic correctness."
-    ]
+    "status": "PENDING_CI"
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

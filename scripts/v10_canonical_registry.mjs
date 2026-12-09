@@ -22,9 +22,11 @@ export function deriveRegistry(root="."){
  const architecture=getSkillArchitecture();
  const branches=[...json("knowledge/branches/human_geography_branches.json").branches,...json("knowledge/branches/physical_geoscience_branches.json").branches].map(x=>x.branch_id).concat(json("knowledge/groundwater/research_field.json").branch_ref);
  validateArchitecture(architecture.skills,architecture.domains,architecture.functions,architecture.capabilities,skills,branches);
- const role_links=json("core/role-router/role-capabilities.json").roles;
+ const role_data=json("core/role-router/role-capabilities.json"),role_links=role_data.roles;
+ const responsibilities=role_data.responsibilities;
+ if(!Array.isArray(responsibilities)||new Set(responsibilities.map(x=>x.id)).size!==responsibilities.length||responsibilities.some(x=>!roles.some(r=>r.id===x.role_id)||!x.input||!x.output||!x.qa||!x.prohibition))throw Error("Invalid role responsibility crosswalk");
  validateRoleLinks(role_links,{roles,skills,mcp,methods},p=>existsSync(resolve(root,p)));
- return {skills,methods,mcp,roles,routes,architecture,role_links,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
+ return {skills,methods,mcp,roles,routes,architecture,role_links,responsibilities,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
 }
 
 export function validateRoleLinks(links,registry,exists){

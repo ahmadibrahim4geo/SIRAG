@@ -320,6 +320,24 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1"
+    },
+    {
+      "id": "LOCAL-019",
+      "phase": "P02/P09",
+      "priority": "P0",
+      "title": "مراجعة مرشح SKILL المختصر قبل التفعيل",
+      "requirements": [
+        "P02-R05",
+        "V10-R09",
+        "V9-R14"
+      ],
+      "procedure": "قارن SKILL_BOOTSTRAP_REVIEW.md مع SKILL.md وخريطة كل سطر. حوّل القواعد إلى IDs، واربط كل حكم منقول بملف محمول ومسار تحميل إلزامي عند الحاجة، واختبر مصفوفة السيناريوهات من 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md. لا تستبدل الأصل قبل صفر قواعد حرجة مفقودة وموافقة المالك عند الحاجة.",
+      "evidence": "before/after source hashes, per-rule semantic coverage, actual host/tokenizer metrics, portable/full/native tests, independent reviewer and approved migration",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "258e89b9f884d6906a89f8edb7328537dbbb500e"
     }
   ]
 }

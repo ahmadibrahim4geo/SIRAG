@@ -380,5 +380,311 @@
   ],
   "limitations": [
     "Related tool, method, and test references are candidate relationships, not verified tool-role execution, complete method coverage, or scientific acceptance. No authority is granted by this registry."
-  ]
+  ],
+  "responsibilities": [
+    {
+      "id": "general-director",
+      "label": "General Director",
+      "role_id": "director",
+      "input": "contract",
+      "output": "DAG and decision record",
+      "prohibition": "Never expand scope",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "data-steward",
+      "label": "Data Manager/Steward",
+      "role_id": "data-collector",
+      "input": "authorized files",
+      "output": "data manifest/DMC",
+      "prohibition": "Never scan whole disk",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "research-designer",
+      "label": "Research Designer",
+      "role_id": "methods-specialist",
+      "input": "question",
+      "output": "Q-D-M-O-V matrix",
+      "prohibition": "No feasibility claim without data",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "domain-specialist",
+      "label": "Domain Specialist",
+      "role_id": "domain-specialist",
+      "input": "domain and period",
+      "output": "definitions and limitations",
+      "prohibition": "No unsupported specialist judgment",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "methodology-reviewer",
+      "label": "Methodology Reviewer",
+      "role_id": "methods-specialist",
+      "input": "design",
+      "output": "method comparison and assumptions",
+      "prohibition": "No selection solely by popularity",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "literature-discovery",
+      "label": "Literature Discovery",
+      "role_id": "literature-researcher",
+      "input": "queries",
+      "output": "candidates and search log",
+      "prohibition": "Metadata is not full text",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "source-verifier",
+      "label": "Source Verifier",
+      "role_id": "source-verifier",
+      "input": "candidates",
+      "output": "source/access/passages",
+      "prohibition": "No fabricated source or locator",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "citation-auditor",
+      "label": "Citation Auditor",
+      "role_id": "source-verifier",
+      "input": "claims",
+      "output": "citation cards",
+      "prohibition": "Do not misclassify secondary sources",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "evidence-led-drafter",
+      "label": "Evidence-led Drafter",
+      "role_id": "academic-writer",
+      "input": "approved outline and ledger",
+      "output": "draft",
+      "prohibition": "No fabricated results",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "translator",
+      "label": "Translator",
+      "role_id": "language-editor",
+      "input": "source and glossary",
+      "output": "draft/TM",
+      "prohibition": "No hidden pivot or altered numbers",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "language-editor",
+      "label": "Language Editor",
+      "role_id": "language-editor",
+      "input": "exact spans",
+      "output": "corrections and rules",
+      "prohibition": "Preserve meaning and quotes",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "proofreader-dia-reviewer",
+      "label": "Proofreader/DIA reviewer",
+      "role_id": "language-editor",
+      "input": "approved wording",
+      "output": "final language/DIA check",
+      "prohibition": "Preserve base letters unless authorized",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "scientific-reviewer",
+      "label": "Scientific Reviewer",
+      "role_id": "scientific-reviewer",
+      "input": "draft/results",
+      "output": "functional review",
+      "prohibition": "Read actual work before review",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "academic-examiner",
+      "label": "Academic Examiner/Discussant",
+      "role_id": "scientific-reviewer",
+      "input": "manuscript",
+      "output": "critique/viva questions",
+      "prohibition": "No false human peer review",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "statistician",
+      "label": "Statistician",
+      "role_id": "statistician",
+      "input": "design and data",
+      "output": "run and uncertainty",
+      "prohibition": "Check assumptions",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "gis-rs-analyst",
+      "label": "GIS/RS analyst",
+      "role_id": "gis-analyst",
+      "input": "spatial contract",
+      "output": "runs and artifacts",
+      "prohibition": "No unknown CRS transformation",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "groundwater-hydro-specialist",
+      "label": "Groundwater/Hydro specialist",
+      "role_id": "domain-specialist",
+      "input": "hydraulic data/model",
+      "output": "validation",
+      "prohibition": "Distinguish hydraulic head and elevation",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "cartographer-illustrator",
+      "label": "Cartographer/Illustrator",
+      "role_id": "cartographer",
+      "input": "measured outputs or concept",
+      "output": "maps/SGI",
+      "prohibition": "Do not represent invented data as measurements",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "figure-table-reviewer",
+      "label": "Figure/Table Reviewer",
+      "role_id": "visualization-specialist",
+      "input": "figures/tables",
+      "output": "parity, units and legends",
+      "prohibition": "No misleading visual adjustments",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "ethics-privacy-reviewer",
+      "label": "Ethics/Privacy Reviewer",
+      "role_id": "integrity-reviewer",
+      "input": "data/design",
+      "output": "restrictions",
+      "prohibition": "Do not disclose sensitive locations",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "license-auditor",
+      "label": "License Auditor",
+      "role_id": "integrity-reviewer",
+      "input": "sources/assets",
+      "output": "rights decisions",
+      "prohibition": "Free access does not mean open rights",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "reproducibility-auditor",
+      "label": "Reproducibility Auditor",
+      "role_id": "integrity-reviewer",
+      "input": "run/env/inputs",
+      "output": "rerun receipt",
+      "prohibition": "No reproducibility claim without rerun",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "document-assembler",
+      "label": "Document Assembler",
+      "role_id": "document-specialist",
+      "input": "reviewed content/profile",
+      "output": "artifact",
+      "prohibition": "No replacement of missing content with fixture",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "preservation-checker",
+      "label": "Preservation Checker",
+      "role_id": "quality-assurance",
+      "input": "original/output",
+      "output": "exact diff",
+      "prohibition": "No overwrite of original",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "accessibility-reviewer",
+      "label": "Accessibility Reviewer",
+      "role_id": "quality-assurance",
+      "input": "map/doc/web",
+      "output": "QA",
+      "prohibition": "Do not rely only on color",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "integrity-reviewer",
+      "label": "Integrity Reviewer",
+      "role_id": "integrity-reviewer",
+      "input": "claims, sources and outputs",
+      "output": "blocking issues",
+      "prohibition": "Do not accept unsupported claim",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "supervisor",
+      "label": "Supervisor",
+      "role_id": "scientific-reviewer",
+      "input": "reviewed issues",
+      "output": "PASS/REVISE/BLOCKED",
+      "prohibition": "No bypass of critical gate",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "final-qa",
+      "label": "Final QA",
+      "role_id": "quality-assurance",
+      "input": "files and receipts",
+      "output": "delivery manifest",
+      "prohibition": "No final delivery with critical gate open",
+      "qa": "Verify current artifacts and scope; automated review only",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "groundwater-specialist",
+      "label": "Groundwater / hydrogeology specialist",
+      "role_id": "domain-specialist",
+      "domain_id": "GROUNDWATER",
+      "branch_id": "BR-24",
+      "input": "aquifer, hydraulic head, well data and model",
+      "output": "groundwater-specific findings and uncertainty",
+      "prohibition": "Do not conflate head, elevation and depth",
+      "qa": "Verify units, datum and evidence",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    },
+    {
+      "id": "surface-hydrology-specialist",
+      "label": "Surface hydrology specialist",
+      "role_id": "domain-specialist",
+      "domain_id": "HYDROLOGY",
+      "input": "catchment, flow and model",
+      "output": "hydrology-specific findings and uncertainty",
+      "prohibition": "Do not treat flow accumulation as measured discharge",
+      "qa": "Check scale, units and observed evidence",
+      "status": "RESPONSIBILITY_MAPPING_NOT_EXECUTION"
+    }
+  ],
+  "responsibility_source": "PHASE_02_GOVERNANCE_ARCHITECTURE/01_DETAILED_PLAN.md §5; two owner-approved independent subject facets"
 }

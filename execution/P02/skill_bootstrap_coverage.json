@@ -1,0 +1,1326 @@
+{
+  "source_commit": "258e89b9f884d6906a89f8edb7328537dbbb500e",
+  "source_blob_sha": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+  "source_path": "SKILL.md",
+  "source_bytes": 69528,
+  "draft_bytes": 12009,
+  "draft_path": "execution/P02/SKILL_BOOTSTRAP_REVIEW.md",
+  "status": "REVIEW_CANDIDATE_NOT_ACTIVE",
+  "source_line_map": [
+    {
+      "line": 1,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 2,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 3,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 4,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 5,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 6,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 7,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 8,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 9,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 10,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 11,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 12,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 13,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 14,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 15,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 16,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 17,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 18,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 19,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 20,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 21,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 22,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 23,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 24,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 25,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 26,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 27,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 28,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 29,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 30,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 31,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 32,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 33,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 34,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 35,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 36,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 37,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 38,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 39,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 40,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 41,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 42,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 43,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 44,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 45,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 46,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 47,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 48,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 49,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 50,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 51,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 52,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 53,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 54,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 55,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 56,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 57,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 58,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 59,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 60,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 61,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 62,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 63,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 64,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 65,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 66,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 67,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 68,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 69,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 70,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 71,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 72,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 73,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 74,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 75,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 76,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 77,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 78,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 79,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 80,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 81,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 82,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 83,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 84,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 85,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 86,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 87,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 88,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 89,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 90,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 91,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 92,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 93,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 94,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 95,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 96,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 97,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 98,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 99,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 100,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 101,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 102,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 103,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 104,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 105,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 106,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 107,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 108,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 109,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 110,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 111,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 112,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 113,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 114,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 115,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 116,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 117,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 118,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 119,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 120,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 121,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 122,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 123,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 124,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 125,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 126,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 127,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 128,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 129,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 130,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 131,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 132,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 133,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 134,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 135,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 136,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 137,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 138,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 139,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 140,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 141,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 142,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 143,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 144,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 145,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 146,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 147,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 148,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 149,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 150,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 151,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 152,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 153,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 154,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 155,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 156,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 157,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 158,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 159,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 160,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 161,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 162,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 163,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 164,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 165,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 166,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 167,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 168,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 169,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 170,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 171,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 172,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 173,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 174,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 175,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 176,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 177,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 178,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 179,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 180,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 181,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 182,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 183,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 184,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 185,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 186,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 187,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 188,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 189,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 190,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 191,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 192,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 193,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 194,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 195,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 196,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 197,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 198,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 199,
+      "status": "EXACT_IN_DRAFT",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 200,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 201,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 202,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 203,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 204,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 205,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 206,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 207,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 208,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 209,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 210,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 211,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 212,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 213,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 214,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 215,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 216,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 217,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 218,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 219,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 220,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 221,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 222,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 223,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 224,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 225,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 226,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 227,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 228,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 229,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 230,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 231,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 232,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 233,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 234,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 235,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 236,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 237,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 238,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 239,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 240,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 241,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 242,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 243,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 244,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 245,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 246,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 247,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 248,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 249,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 250,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 251,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 252,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 253,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 254,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 255,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 256,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 257,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 258,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 259,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 260,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 261,
+      "status": "RETAINED_IN_CANONICAL_NOT_MIGRATED",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "line": 262,
+      "status": "BLANK",
+      "review_status": "NOT_SEMANTICALLY_VERIFIED"
+    }
+  ],
+  "token_count": null,
+  "critical_rule_coverage": "NOT_VERIFIED",
+  "limitations": [
+    "Exact retained lines only; omitted original lines remain canonical and must not be silently skipped. The candidate is not a replacement nor installed entry. Semantic review and host checks required before activation."
+  ]
+}
