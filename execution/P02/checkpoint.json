@@ -19,7 +19,7 @@
     "P02-R03": "PARTIAL",
     "P02-R04": "PARTIAL",
     "P02-R05": "PARTIAL",
-    "P02-R06": "NOT_STARTED",
+    "P02-R06": "PARTIAL",
     "V10-R04": "PARTIAL",
     "V10-R05": "PARTIAL",
     "V10-R06": "PARTIAL",
@@ -47,22 +47,16 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI",
-    "Integrate role execution mode and receipt verification",
-    "Review AWIB schema against all subtype contracts, protected span and retrieval paths",
-    "Complete P02 gates and local tasks"
+    "Verify CI of V5/AWIB and role receipts",
+    "Complete P02 acceptance mapping and source-based coverage audit",
+    "Integrate strict policy with remaining callers and test real host mode execution; local queue remains open"
   ],
   "last_work": {
-    "parent_commit": "c7aa32de5239bfeca95067d8096cbb48291e8a26",
-    "ci_verified": {
-      "run_id": 48325860953,
-      "sha": "c7aa32de5239bfeca95067d8096cbb48291e8a26",
-      "conclusion": "success"
-    },
-    "scope_policy": "IMPLEMENTED_PENDING_CI",
-    "v5_awib": "IMPLEMENTED_STRUCTURAL_VALIDATION_PENDING_CI",
+    "parent_commit": "33d541ccc5d68621bc2cccb2fbd43d0f5bab7e49",
+    "execution_modes": "IMPLEMENTED_PLANNING_AND_STRICT_RECEIPTS_PENDING_CI",
+    "role_receipts": "OPT_IN_OUTPUT_READBACK_PENDING_CI",
     "limitations": [
-      "Opt-in scope overlay, not full operation authorization coverage. Declared spans are not automatic detection; source/rights and review assertions require independent evidence. No new approved AWIB cards."
+      "Host native execution not performed; host capability records are caller supplied and require trusted local verification. Legacy workflow remains supported. Output locator is declared, not format-specific semantic proof. No human certification."
     ]
   },
   "owner_architecture_decision": {

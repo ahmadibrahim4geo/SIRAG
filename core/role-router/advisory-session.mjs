@@ -1,3 +1,4 @@
+import {selectExecutionMode,verifyExecutionMode} from "./execution-mode-v10.mjs";
 import {createWorkflow,resumeWorkflow,recordWorkflowOutcome} from "./workflow-state-v10.mjs";
 import {allowAction} from "../../scripts/core.mjs";
 import {createHash} from "node:crypto";
@@ -578,28 +579,37 @@ function scopedWorkflowReader(s,read){
 }
 function workflowInputs(s){return s.workflow_v10?.step_inputs??{}}
 function workflowPlan(s){return planResearchBoard(s,currentProduct(s))}
-function workflowBinding(s){return roleInputHash(s,currentProduct(s))}
-export function startV10Workflow(s,inputs={}){
+function workflowBinding(s){const base=roleInputHash(s,currentProduct(s));return s.workflow_v10?.execution_mode?createHash("sha256").update(JSON.stringify([base,s.workflow_v10.execution_mode])).digest("hex"):base;}
+export function startV10Workflow(s,inputs={},modeRequest,read){
  if(s.workflow_v10)throw Error("Workflow already exists; resume instead");
  const n=next(s,"v10_workflow_started");
- n.workflow_v10={step_inputs:copy(inputs),state:createWorkflow(workflowPlan(s),workflowBinding(s),inputs)};
+ const mode=modeRequest===undefined?null:selectExecutionMode(modeRequest,s.contract,scopedWorkflowReader(s,read),allowAction);
+ n.workflow_v10={step_inputs:copy(inputs),...(mode?{execution_mode:mode}:{})};
+ n.workflow_v10.state=createWorkflow(workflowPlan(n),workflowBinding(n),inputs);
  return n;
 }
 export function resumeV10Workflow(s,inputs,read){
  if(!s.workflow_v10)throw Error("No workflow checkpoint");
  const selected=inputs??workflowInputs(s),n=next(s,"v10_workflow_resumed");
- n.workflow_v10={step_inputs:copy(selected),state:resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),selected,scopedWorkflowReader(s,read))};
+ const reader=scopedWorkflowReader(s,read),mode=s.workflow_v10.execution_mode??null;
+ if(mode)verifyExecutionMode(mode,s.contract,reader,allowAction);
+ n.workflow_v10={...copy(s.workflow_v10),step_inputs:copy(selected),state:resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),selected,reader,mode)};
  return n;
 }
 export function recordV10WorkflowOutcome(s,outcome,read){
  if(!s.workflow_v10)throw Error("No workflow checkpoint");
  const reader=scopedWorkflowReader(s,read),inputs=workflowInputs(s);
- const current=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),inputs,reader);
- const updated=recordWorkflowOutcome(current,outcome,reader);
+ const mode=s.workflow_v10.execution_mode??null;
+ if(mode)verifyExecutionMode(mode,s.contract,reader,allowAction);
+ const current=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),inputs,reader,mode);
+ const updated=recordWorkflowOutcome(current,outcome,reader,mode);
  const n=next(s,"v10_workflow_outcome",{role_id:outcome.role_id,status:outcome.status});
- n.workflow_v10={step_inputs:copy(inputs),state:updated};return n;
+ n.workflow_v10={...copy(s.workflow_v10),step_inputs:copy(inputs),state:updated};return n;
 }
 function workflowSummary(s,read){
  if(!s.workflow_v10)return null;
- return resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),workflowInputs(s),scopedWorkflowReader(s,read));
+ const mode=s.workflow_v10.execution_mode??null,reader=scopedWorkflowReader(s,read);
+ if(mode){try{verifyExecutionMode(mode,s.contract,reader,allowAction)}catch{return {status:"BLOCKED_MODE_EVIDENCE",execution_mode:mode,steps:s.workflow_v10.state.steps.map(x=>({...x,state:"STALE",receipt:null}))}}}
+ const state=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),workflowInputs(s),reader,mode);
+ return mode?{...state,execution_mode:mode}:state;
 }

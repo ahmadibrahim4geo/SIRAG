@@ -284,6 +284,25 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "c7aa32de5239bfeca95067d8096cbb48291e8a26"
+    },
+    {
+      "id": "LOCAL-017",
+      "phase": "P02/P08/P09",
+      "priority": "P0",
+      "title": "التحقق من إيصالات الأدوار وأنماط الوكلاء في المضيف",
+      "requirements": [
+        "P02-R06",
+        "V10-R06",
+        "V10-R07",
+        "V10-R08"
+      ],
+      "procedure": "شغّل نفس المهمة الاصطناعية في ROLE_PASSES ثم NATIVE_SUBAGENTS/HYBRID حيث تتوفر القدرة والإذن؛ أنشئ إيصال probe فعلي وإيصالات مخرجات مستقلة، واختبر تغير بصمة الملف، رفض ادعاء مراجع بشري أو قضية حرجة، ورفض الإيصال غير المصرح. لا ترفع ملفات بحثية أو سلسلة تفكير أو أسرار.",
+      "evidence": "actual host/version/run IDs/authorized paths (redacted)/output hashes/role receipts/QA; no fabricated IDs",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "33d541ccc5d68621bc2cccb2fbd43d0f5bab7e49"
     }
   ]
 }
