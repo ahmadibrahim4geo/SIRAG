@@ -15,7 +15,7 @@
     "P01-R03": "PARTIAL",
     "P01-R04": "PARTIAL",
     "P01-R05": "PARTIAL",
-    "P01-R06": "NOT_STARTED",
+    "P01-R06": "PARTIAL",
     "V5-R01": "PARTIAL",
     "AW-R01": "PARTIAL",
     "V10-R01": "PARTIAL",
@@ -36,10 +36,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify new taxonomy repair CI",
-    "Bind atomic requirement tests and evidence, including inherited clauses",
-    "Complete rights and dependency SBOM, canonical documentation/host gates",
-    "P01 remains NOT_ACCEPTED until critical gates satisfied"
+    "Verify taxonomy repair and current commit CI; fix any actual regression",
+    "Complete missing local/remote reconciliation with owner-provided sanitized evidence",
+    "Finish atomic requirement/evidence and rights clearance; gate register is provisional and incomplete",
+    "P01 gate acceptance and P02 start only after critical conditions met"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -47,27 +47,12 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
-    "ci_verified_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
-    "ci_run": 48315511102,
-    "phrase_registry_repair": {
-      "old_functions": 76,
-      "new_functions": 84,
-      "old_registered_phrases": 293,
-      "new_registered_phrases": 309,
-      "phrase_blob_unchanged": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
-      "added": [
-        "AR-PF-OBSERVED-LEVEL",
-        "AR-PF-OBSERVED-VISUAL",
-        "AR-PF-ASSOCIATION",
-        "AR-PF-NON-DETECTION",
-        "AR-PF-POSSIBLE-MECHANISM",
-        "AR-PF-CONFLICT",
-        "AR-PF-FORECAST",
-        "AR-PF-RECOMMENDATION"
-      ],
-      "local_checks": "V8 positive, idempotence and conflict rejection"
-    },
-    "next_ci": "NOT_RUN_AT_COMMIT_CREATION"
+    "parent_commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+    "assertions": 10,
+    "dependency_pins": 24,
+    "resolved_distributions": 46,
+    "pin_match": true,
+    "gate_rows": 24,
+    "gate_accepted": false
   }
 }

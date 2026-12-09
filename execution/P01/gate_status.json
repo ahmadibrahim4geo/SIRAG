@@ -1,0 +1,304 @@
+{
+  "source": "P01/06_ACCEPTANCE_CRITERIA.md + V9_REPOSITORY_GATES.md + V6_WRITING_BANK_GATES.md + V10_AGENTIC_GATES.md",
+  "status": "PARTIAL_PROVISIONAL",
+  "candidate": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+  "rows": [
+    {
+      "id": "A01",
+      "status": "PARTIAL",
+      "blocker": "Full runtime MCP, IDs and semantic content not verified",
+      "evidence": [
+        "execution/P01/capability_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "A02",
+      "status": "PARTIAL",
+      "blocker": "233 plan rows indexed, 777 legacy rows and atomic evidence mapping incomplete",
+      "evidence": [
+        "execution/P01/requirements_traceability.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "A30",
+      "status": "PARTIAL",
+      "blocker": "Regression CI prior commits; full benchmark split and dedup preservation not independently verified",
+      "evidence": [
+        "execution/P01/ci_receipt_48315511102.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "AW-A01",
+      "status": "PARTIAL",
+      "blocker": "Card-level rights/identity incomplete",
+      "evidence": [
+        "execution/P01/rights_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "AW-A02",
+      "status": "PARTIAL",
+      "blocker": "90 target cells indexed; eligible actuals unknown",
+      "evidence": [
+        "execution/P01/awib_coverage_baseline.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "AW-A03",
+      "status": "PARTIAL",
+      "blocker": "No AWIB family/split acceptance",
+      "evidence": [
+        "execution/P01/ARABIC_REFERENCE_BASELINE.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V5-A01",
+      "status": "PARTIAL",
+      "blocker": "Individual rights/source reading not independently confirmed",
+      "evidence": [
+        "execution/P01/rights_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B01",
+      "status": "BLOCKED",
+      "blocker": "Local checkout HEAD/tree inaccessible",
+      "evidence": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B02",
+      "status": "BLOCKED",
+      "blocker": "Dirty/untracked status and local/remote reconciliation unavailable",
+      "evidence": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B03",
+      "status": "PARTIAL",
+      "blocker": "Ten observations need full local/remote locators and hashes",
+      "evidence": [
+        "execution/P01/audit_findings.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B04",
+      "status": "PARTIAL",
+      "blocker": "Selected claims only",
+      "evidence": [
+        "execution/P01/canonical_registry_contract.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B05",
+      "status": "PARTIAL",
+      "blocker": "Complete surfaces and generated check mode deferred",
+      "evidence": [
+        "execution/P01/docs_claims_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B06",
+      "status": "PARTIAL",
+      "blocker": "Five desktop tests still deferred; complete suite accounting needed",
+      "evidence": [
+        "execution/P01/test_status_ledger.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B07",
+      "status": "PARTIAL",
+      "blocker": "Prior CI success only; candidate-specific CI pending",
+      "evidence": [
+        "execution/P01/ci_receipt_48315511102.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B08",
+      "status": "PARTIAL",
+      "blocker": "Method evidence ledger not independent acceptance",
+      "evidence": [
+        "execution/P01/method_acceptance_ledger.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B09",
+      "status": "PARTIAL",
+      "blocker": "Host matrix incomplete",
+      "evidence": [
+        "execution/P01/architecture_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B10",
+      "status": "PARTIAL",
+      "blocker": "Bytes observed, tokenizer/context checks absent",
+      "evidence": [
+        "execution/P01/audit_findings.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B11",
+      "status": "PARTIAL",
+      "blocker": "Normative mapping and approved ADR pending",
+      "evidence": [
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B12",
+      "status": "PARTIAL",
+      "blocker": "External source route rights and actual calls not verified",
+      "evidence": [
+        "execution/P01/rights_inventory.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B13",
+      "status": "PARTIAL",
+      "blocker": "Desktop operations unverified",
+      "evidence": [
+        "execution/P01/test_status_ledger.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B14",
+      "status": "NOT_RUN",
+      "blocker": "No release/tag authorization; final gate P11",
+      "evidence": [
+        "execution/P01/checkpoint.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B15",
+      "status": "PARTIAL",
+      "blocker": "Prior CI successful; candidate and inherited gates not complete",
+      "evidence": [
+        "execution/P01/ci_receipt_48315511102.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V9-B16",
+      "status": "BLOCKED",
+      "blocker": "Critical baseline gates remain open",
+      "evidence": [
+        "execution/P01/checkpoint.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    },
+    {
+      "id": "V10-G01",
+      "status": "BLOCKED",
+      "blocker": "Local/remote and full inventory/reuse reconciliation incomplete",
+      "evidence": [
+        "execution/P01/component_crosswalk.json"
+      ],
+      "commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+      "test_ids": [],
+      "scope": "P01 inventory/reconciliation; later phase acceptance not claimed"
+    }
+  ],
+  "decision": {
+    "accepted": false,
+    "missing": [],
+    "open": [
+      "A01",
+      "A02",
+      "A30",
+      "AW-A01",
+      "AW-A02",
+      "AW-A03",
+      "V5-A01",
+      "V9-B01",
+      "V9-B02",
+      "V9-B03",
+      "V9-B04",
+      "V9-B05",
+      "V9-B06",
+      "V9-B07",
+      "V9-B08",
+      "V9-B09",
+      "V9-B10",
+      "V9-B11",
+      "V9-B12",
+      "V9-B13",
+      "V9-B14",
+      "V9-B15",
+      "V9-B16",
+      "V10-G01"
+    ]
+  },
+  "limitations": [
+    "Not exhaustive applicability mapping of all inherited gates; no phase acceptance."
+  ]
+}

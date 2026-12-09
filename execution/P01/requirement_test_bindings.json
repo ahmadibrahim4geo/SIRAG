@@ -1,0 +1,59 @@
+{
+  "status": "PARTIAL",
+  "rows": [
+    {
+      "requirement_id": "P01-R01",
+      "planned_test_id": "P01-R01-T01",
+      "evidence": "execution/P01/BASELINE_AUDIT.json",
+      "status": "PARTIAL",
+      "blocker": "Local HEAD and dirty state unavailable",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    },
+    {
+      "requirement_id": "P01-R02",
+      "planned_test_id": "P01-R02-T01",
+      "evidence": "execution/P01/registry_inventory.json",
+      "status": "PARTIAL",
+      "blocker": "MCP runtime and remaining IDs",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    },
+    {
+      "requirement_id": "P01-R03",
+      "planned_test_id": "P01-R03-T01",
+      "evidence": "execution/P01/test_status_ledger.json",
+      "status": "PARTIAL",
+      "blocker": "Baseline historical CI, not fresh immutable baseline run",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    },
+    {
+      "requirement_id": "P01-R04",
+      "planned_test_id": "P01-R04-T01",
+      "evidence": "execution/P01/requirements_traceability.json",
+      "status": "PARTIAL",
+      "blocker": "Full atomic reconciliation missing",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    },
+    {
+      "requirement_id": "P01-R05",
+      "planned_test_id": "P01-R05-T01",
+      "evidence": "execution/P01/rights_inventory.json",
+      "status": "PARTIAL",
+      "blocker": "Individual and dependency rights missing",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    },
+    {
+      "requirement_id": "P01-R06",
+      "planned_test_id": "P01-R06-T01",
+      "evidence": "execution/P01/priority_backlog.json",
+      "status": "PARTIAL",
+      "blocker": "Owner review and all dependencies unresolved",
+      "owner_role": "P01 audit maintainer",
+      "observed_test": "NOT_FULLY_RUN"
+    }
+  ]
+}

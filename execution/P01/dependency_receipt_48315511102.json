@@ -1,0 +1,343 @@
+{
+  "source_commit": "f6e62641ff53e9c5e1a09db11e159f3fd6e78072",
+  "run_id": 48315511102,
+  "job_id": 148343708535,
+  "source_blobs": {
+    "requirements-core-ci.txt": "a433fc6db1956e8a9d00ca69cbc128360fb4d165",
+    "requirements-ci.txt": "4812c02d0ed57c6509c913734b2f13403f572977"
+  },
+  "pip_check": "No broken requirements found.",
+  "direct_pins": 24,
+  "resolved_count": 46,
+  "missing": [],
+  "mismatch": [],
+  "pin_match": true,
+  "distributions": [
+    {
+      "name": "affine",
+      "version": "3.0.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "arabic-reshaper",
+      "version": "3.1.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cligj",
+      "version": "0.7.2",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "fonttools",
+      "version": "4.63.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "geopandas",
+      "version": "1.1.2",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "narwhals",
+      "version": "2.31.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyarrow",
+      "version": "25.0.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pymupdf",
+      "version": "1.26.7",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyogrio",
+      "version": "0.12.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyproj",
+      "version": "3.7.2",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-bidi",
+      "version": "0.6.12",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "rasterio",
+      "version": "1.5.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "shapely",
+      "version": "2.1.2",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "direct": false,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "xarray",
+      "version": "2026.4.0",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "xgboost-cpu",
+      "version": "3.4.1",
+      "direct": true,
+      "license": "UNKNOWN",
+      "redistribution_authorized": false
+    }
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "Historical isolated CI pip freeze; not all OS/binary or transitive relationship information. No license metadata extracted; this is not a complete SBOM or clearance."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PROPOSED",
+  "parent_commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
+  "items": [
+    {
+      "priority": "P0",
+      "action": "Obtain sanitized local baseline and reconcile remote identity; do not pull/reset/clean",
+      "rollback": "No local edits performed"
+    },
+    {
+      "priority": "P0",
+      "action": "Bind all atomic requirements to actual tests and evidence; no skipped-as-pass",
+      "rollback": "Retain original matrix"
+    },
+    {
+      "priority": "P0",
+      "action": "Verify item-level redistribution and dependency licenses before any new bundle",
+      "rollback": "Do not redistribute uncleared material"
+    },
+    {
+      "priority": "P1",
+      "action": "Complete runtime MCP/host and language catalog checks",
+      "rollback": "Preserve existing IDs"
+    },
+    {
+      "priority": "P1",
+      "action": "Verify current CI and exact candidate SHA",
+      "rollback": "Revert isolated regression commit if needed"
+    },
+    {
+      "priority": "P2",
+      "action": "Canonical generated docs and optimization in assigned phase",
+      "rollback": "Preserve product version and prior public interfaces"
+    }
+  ],
+  "owner_review": "PENDING"
+}
