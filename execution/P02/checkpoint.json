@@ -18,15 +18,15 @@
     "P02-R02": "PARTIAL",
     "P02-R03": "PARTIAL",
     "P02-R04": "PARTIAL",
-    "P02-R05": "NOT_STARTED",
+    "P02-R05": "PARTIAL",
     "P02-R06": "NOT_STARTED",
     "V10-R04": "PARTIAL",
     "V10-R05": "PARTIAL",
     "V10-R06": "PARTIAL",
     "V10-R07": "PARTIAL",
     "V10-R08": "PARTIAL",
-    "V10-R09": "NOT_STARTED",
-    "V10-R10": "NOT_STARTED",
+    "V10-R09": "PARTIAL",
+    "V10-R10": "PARTIAL",
     "V10-R11": "PARTIAL",
     "V5-R02": "NOT_STARTED",
     "AW-R02": "NOT_STARTED"
@@ -47,22 +47,27 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify CI for current and new commit",
-    "Implement context manifest with observed loading versus planning; optional project memory and revocation",
-    "Complete all role/tool/method/evidence crosswalks and canonical claims rendering",
-    "Verify local trust boundary, actual hosts, current gates"
+    "Verify latest CI; repair regressions if any",
+    "Complete source-derived role/tool/method/evidence crosswalk and canonical documentation renderer",
+    "Extend independent audit receipts and role execution modes, scope/version/provenance contracts and critical policy coverage",
+    "Review P02 source requirements and outstanding local tasks; no phase acceptance yet"
   ],
   "last_work": {
-    "parent_commit": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0",
-    "previous_ci": {
+    "parent_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7",
+    "previous_architecture_ci": {
       "run_id": 48323680977,
-      "sha": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0",
-      "conclusion": "IN_PROGRESS; offline and native-fixtures success at check"
+      "conclusion": "success",
+      "sha": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0"
     },
-    "delegation": "IMPLEMENTED_SCOPED_READ_ONLY_PENDING_CI",
-    "workflow": "IMPLEMENTED_OPTIONAL_SESSION_EXTENSION_PENDING_CI",
+    "workflow_ci": {
+      "run_id": 48324785634,
+      "sha": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7",
+      "conclusion": "offline/native-fixtures success; academic-render pending at observation"
+    },
+    "context": "IMPLEMENTED_EXPLICIT_PAYLOAD_PREPARATION_PENDING_CI",
+    "memory": "IMPLEMENTED_LOCAL_PROJECT_SIDECAR_PENDING_CI",
     "limitations": [
-      "No native subagent runner or policy migration of every caller. Delegation is restrictive, decision/receipt approvals must originate in trusted user contract. Workflow reads only explicitly listed receipt paths; input hashes supplied by callers; no automatic execution or full semantic artifact QA."
+      "Context reads intact canonical entry and explicitly selected skills; no tokenizer or actual model load/execution proof. Memory is opt-in and bound to latest private session revision; revocation clears current store, not backups or exported copies. Host privilege/trust, disk ACL and concurrency require local review. No remote sync."
     ]
   },
   "owner_architecture_decision": {

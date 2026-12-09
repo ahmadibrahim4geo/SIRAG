@@ -233,6 +233,40 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0"
+    },
+    {
+      "id": "LOCAL-014",
+      "phase": "P02/P09",
+      "priority": "P1",
+      "title": "قياس التحميل السياقي الحقيقي عبر المضيفات",
+      "requirements": [
+        "P02-R05",
+        "V10-R09"
+      ],
+      "procedure": "اختبر context_payload بعقد صريح ونطاق ضيق وكامل، وقارن البايتات والـtokens بقياس tokenizer فعلي، وتحقق من القواعد الحرجة ومن عدم تحميل البنوك أو أدوات GIS غير المختارة. سجل الفرق بين payload وloaded/executed.",
+      "evidence": "host/tokenizer/model/receipt/loaded IDs/critical rule coverage/bytes/tokens/limits",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7"
+    },
+    {
+      "id": "LOCAL-015",
+      "phase": "P02/P08",
+      "priority": "P0",
+      "title": "اختبار ذاكرة المشروع المحلية وإلغاء الموافقة",
+      "requirements": [
+        "V10-R10",
+        "P02-R06"
+      ],
+      "procedure": "اختبر sidecar في مجلد جلسة خاص خارج Git، صلاحيات نظام التشغيل الفعلية، منع تسرب مشروع آخر، الاستئناف، انتهاء الموافقة وإلغاؤها، التعارض بين العمليات، ونسخ احتياطية أو مخرجات سبق تصديرها. لا تحفظ مواد بحثية في المستودع ولا تعد بإزالة النسخ الخارجية.",
+      "evidence": "synthetic project IDs, consent/expiry/revoke receipts, filesystem/host checks, sanitized hashes and limitations",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7"
     }
   ]
 }

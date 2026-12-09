@@ -1,5 +1,8 @@
+import {randomUUID} from "node:crypto";
+import {allowAction} from "./core.mjs";
+import {createProjectMemory,appendProjectMemory,readProjectMemory,revokeProjectMemory} from "../core/role-router/project-memory-v10.mjs";
 import {startV10Workflow,resumeV10Workflow,recordV10WorkflowOutcome} from "../core/role-router/advisory-session.mjs";
-import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync,openSync,fstatSync,readSync,closeSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync,openSync,fstatSync,readSync,closeSync,readdirSync,renameSync,unlinkSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
 import {startSession,migrateSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,sessionSummary} from "../core/role-router/advisory-session.mjs";
 import {pathToFileURL} from "node:url";
@@ -89,9 +92,41 @@ function main(args){
  const [command,dir,rev,extra]=args;
  if(command==="start"){const s=startSession(json(rev));saveSession(dir,s,{create:true});return sessionSummary(s);}
  const s=loadSession(dir,Number(rev));
+ if(command==="memory")return projectMemoryOperation(dir,Number(rev),json(extra));
  if(command==="summary")return sessionSummary(s,readRoleResult);
  if(command==="event"){const n=applyEvent(s,json(extra),readRoleResult);saveSession(dir,n);return sessionSummary(n,readRoleResult);}
  if(command==="approved"){const e=json(extra);return approvedEdits(s,e.ids,e.sha256);}
  throw Error("Commands: start DIR config.json | summary DIR REV | event DIR REV event.json | approved DIR REV selection.json");
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)console.log(JSON.stringify(main(process.argv.slice(2)),null,2));
+
+/* Same private session directory; one current memory sidecar, never copied into
+   historical session snapshots. An explicit revoke replaces it with a tombstone. */
+export function projectMemoryOperation(dir,revision,request,now=new Date().toISOString()){
+ const d=privateDir(dir),s=loadSession(d,revision);
+ const revisions=readdirSync(d).filter(n=>/^session-\d+\.json$/.test(n)).map(n=>Number(n.slice(8,-5)));
+ if(Math.max(...revisions)!==revision)throw Error("Memory requires latest session revision");
+ if(s.consent!==true||request?.project_id!==s.id||!allowAction(s.contract,"read"))throw Error("Project identity, consent and local read permission required");
+ const operation=request.operation,p=join(d,"project-memory-v10.json");
+ const read=()=>JSON.parse(readRoleResult(p).toString("utf8"));
+ if(operation==="read"||operation==="export")return readProjectMemory(read(),s.id,now);
+ if(!["initialize","append","revoke"].includes(operation)||!allowAction(s.contract,"write"))throw Error("Explicit supported local write operation required");
+ const lock=join(d,"project-memory-v10.lock"),fd=openSync(lock,"wx",0o600);
+ let tmp=null;
+ try{
+  let n;
+  if(operation==="initialize"){
+   if(existsSync(p))throw Error("Memory already exists or consent was revoked");
+   n=createProjectMemory({...request,project_id:s.id},now);
+  }else{
+   const prior=read();
+   if(operation==="revoke"){if(request.confirm_revoke!==true)throw Error("Explicit revocation confirmation required");n=revokeProjectMemory(prior,s.id,now)}
+   else n=appendProjectMemory(prior,s.id,request.record,now);
+  }
+  const bytes=JSON.stringify(n,null,2)+"\n";
+  if(Buffer.byteLength(bytes)>2*1024*1024)throw Error("Memory size limit exceeded");
+  tmp=join(d,".memory-"+randomUUID()+".tmp");
+  writeFileSync(tmp,bytes,{flag:"wx",mode:0o600});renameSync(tmp,p);tmp=null;
+  return {project_id:s.id,status:n.revoked?"REVOKED_CURRENT_STORE":"SAVED_LOCAL",record_count:n.records.length,limitation:"No sync; historical backups or externally exported copies are not erased."};
+ }finally{if(tmp&&existsSync(tmp))unlinkSync(tmp);closeSync(fd);unlinkSync(lock)}
+}

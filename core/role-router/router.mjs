@@ -3,7 +3,7 @@ import {describeSelectedSkillArchitecture} from "./skill-architecture.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluateComputeTier, selectModulesForIntent } from "../capability-discovery/select.mjs";
+import { evaluateComputeTier, selectModulesForIntent, prepareContextPayload } from "../capability-discovery/select.mjs";
 
 const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 let cachedDomainReg = null;
@@ -515,7 +515,7 @@ export function extractTaskContract(prompt, options = {}) {
   const dialogueDepth = options.dialogue_depth || (cls.autonomy === "Quick" || taskProfile === "arabic_text_proofreading" || taskProfile === "foreign_paper_review" || taskProfile === "flood_report_translation" ? "Quick" : cls.autonomy);
   const needsDialogue = dialogueDepth !== "Quick" && !options.input_paths?.length && !raw.includes("تقرير") && cls.mode === "research-planning";
 
-  return {
+  const contract = {
     task_id: options.task_id || `TASK-${Date.now()}`,
     ...(Object.hasOwn(options,"permissions_v10")?{permissions_v10:validatePermissionOverlay(options.permissions_v10)}:{}),
     intent: raw,
@@ -556,6 +556,8 @@ export function extractTaskContract(prompt, options = {}) {
     ...(options.include_skill_architecture===true?{skill_architecture:describeSelectedSkillArchitecture(cls.skills)}:{}),
     auto_install: false
   };
+  if(options.context_payload!==undefined)contract.context_payload=prepareContextPayload(contract,options.context_payload);
+  return contract;
 }
 
 export {routing};

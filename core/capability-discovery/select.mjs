@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+import {getSkillArchitecture} from "../role-router/skill-architecture.mjs";
 // Capability claims must be backed by observed probes and execution evidence.
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -174,4 +176,29 @@ export function selectModulesForIntent({ task_profile, input_language, output_la
         extras_required: ["core"]
       };
   }
+}
+
+
+/* Prepare only the canonical entry and selected skill files. This reads local project
+   resources, not research data, and does not assert that a model loaded the payload. */
+export function prepareContextPayload(contract,{installed_ids,available_ids,max_bytes}={}){
+ const known=new Map(getSkillArchitecture().skills.map(s=>[s.id,s.canonical_path]));
+ const checked=(v,label)=>{if(!Array.isArray(v)||new Set(v).size!==v.length||v.some(id=>!known.has(id)))throw Error("Invalid "+label);return [...v]};
+ const installed=checked(installed_ids,"installed IDs"),available=checked(available_ids,"available IDs"),selected=checked(contract.skills??[],"selected IDs");
+ if(available.some(id=>!installed.includes(id)))throw Error("Available ID not installed");
+ if(!Number.isSafeInteger(max_bytes)||max_bytes<1)throw Error("Explicit positive context byte budget required");
+ const missing=selected.filter(id=>!available.includes(id));
+ const manifest={schema_version:"1.0",installed_ids:installed,available_ids:available,selected_ids:selected,selected_modules:[...new Set(contract.loaded_modules??[])],payload_ids:[],loaded_ids:[],executed_ids:[],rule_coverage_ids:[],loaded_bytes:null,tokens:null,tokenizer:null,payload_bytes:0,base_included:false,files:[],status:"BLOCKED",missing_ids:missing,reason:null,limits:"Caller reports installation/availability; verified file bytes are not model-context or execution receipts."};
+ if(missing.length){manifest.reason="SELECTED_SKILL_UNAVAILABLE";return {manifest,payload:[]}}
+ const requested=[["canonical-entry","SKILL.md"],...selected.map(id=>[id,known.get(id)])];
+ const payload=[];
+ for(const [id,relative] of requested){
+  const bytes=readFileSync(path.join(ROOT,relative));
+  manifest.payload_bytes+=bytes.length;
+  if(manifest.payload_bytes>max_bytes){manifest.reason="BUDGET_EXCEEDED_NO_RULE_TRUNCATION";manifest.payload_bytes=0;return {manifest,payload:[]}}
+  payload.push({id,path:relative,text:new TextDecoder("utf-8",{fatal:true}).decode(bytes),bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});
+ }
+ manifest.status="PAYLOAD_PREPARED_NOT_HOST_LOADED";manifest.base_included=true;manifest.payload_ids=payload.map(x=>x.id);
+ manifest.files=payload.map(({text,...row})=>row);
+ return {manifest,payload};
 }

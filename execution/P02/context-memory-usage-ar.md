@@ -1,0 +1,5 @@
+# P02 — السياق وذاكرة المشروع V10
+
+- `extractTaskContract(..., {context_payload: {installed_ids, available_ids, max_bytes}})` يطلب صراحة تجهيز نص SKILL كاملاً والمهارات المختارة فقط، ويرجع payload وmanifest. لا يثبت أن المضيف حمّل النص في النموذج. عند نقص القدرة أو الميزانية يوقف التجهيز بدلاً من حذف قواعد حرجة. قائمة التثبيت يوردها المضيف، والتحقق من الـtokens والتحميل الفعلي مؤجل.
+- `node scripts/advisory_session.mjs memory DIR REV request.json` يدعم `initialize` (project_id يساوي session ID، consent:true، expires_at، approval_id)، `append` (record)، `read`، `export`، `revoke` (confirm_revoke:true). يستخدم أحدث نسخة جلسة فقط وأذونات read/write؛ يخزن الملف في مجلد الجلسة الخاص خارج Git ولا يضيفه للنسخ التاريخية. القرار يتطلب approval_id وapproved:true؛ الفرضية provisional. إلغاء الموافقة يمحو السجلات من المخزن الحالي ويمنع القراءة، لا يمحو النسخ الاحتياطية أو الصادرات. لا sync ولا نشر.
+- التنفيذ اختياري وتوافقي؛ المضيف موضع ثقة، وليس هذا sandbox أو نظام مصادقة مستخدمين. اختبارات المضيف الفعلية في LOCAL-014/015. لا قبول للمرحلة قبل جميع البوابات.

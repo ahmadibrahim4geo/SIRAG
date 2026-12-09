@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {getSkillArchitecture} from "../core/role-router/skill-architecture.mjs";
+import {extractTaskContract} from "../core/role-router/router.mjs";
+import {prepareContextPayload} from "../core/capability-discovery/select.mjs";
+import {startSession,answer} from "../core/role-router/advisory-session.mjs";
+import {saveSession,projectMemoryOperation} from "../scripts/advisory_session.mjs";
+const installed=getSkillArchitecture().skills.map(x=>x.id);
+test("context payload reads only selected skill and intact canonical entry, without false host load",()=>{
+ const contract={skills:["arabic-proofreading"],loaded_modules:["language"]};
+ const options={installed_ids:installed,available_ids:installed,max_bytes:2000000};
+ const result=prepareContextPayload(contract,options);
+ assert.deepEqual(result.manifest.payload_ids,["canonical-entry","arabic-proofreading"]);
+ assert.equal(result.payload[0].text,readFileSync("SKILL.md","utf8"));
+ assert.equal(result.manifest.payload_bytes,result.payload.reduce((n,x)=>n+x.bytes,0));
+ assert.deepEqual(result.manifest.loaded_ids,[]);
+ assert.deepEqual(result.manifest.executed_ids,[]);
+ assert.equal(result.manifest.tokens,null);
+ assert.equal(prepareContextPayload(contract,{...options,max_bytes:1}).manifest.reason,"BUDGET_EXCEEDED_NO_RULE_TRUNCATION");
+ assert.deepEqual(prepareContextPayload(contract,{...options,available_ids:[]}).payload,[]);
+ assert.throws(()=>prepareContextPayload({skills:["unknown"]},options));
+ const c=extractTaskContract("صحح الأخطاء الإملائية فقط",{task_id:"T",locale:"ar",context_payload:options});
+ assert.ok(c.context_payload.manifest.base_included);
+ assert.deepEqual(c.context_payload.manifest.selected_ids,c.skills);
+});
+test("local project memory keeps decisions separate from assumptions, isolates projects, expires and revokes",()=>{
+ const root=mkdtempSync(join(tmpdir(),"sirag-memory-fixture-")),dir=join(root,"session");
+ try{
+  const s=startSession({id:"PROJECT-A",contract:{task_id:"T",allowed_actions:["read","write"],forbidden_actions:[],network_policy:"DENY",data_policy:"LOCAL_ONLY"},mode:"advise",entry:"idea",categories:["idea"],consent:true});
+  saveSession(dir,s,{create:true});
+  const now="2026-12-09T00:00:00Z",call=(r,at=now,rev=0)=>projectMemoryOperation(dir,rev,{project_id:"PROJECT-A",...r},at);
+  assert.throws(()=>call({operation:"initialize",consent:false,expires_at:"2027-01-01T00:00:00Z",approval_id:"A"}));
+  call({operation:"initialize",consent:true,expires_at:"2027-01-01T00:00:00Z",approval_id:"A"});
+  assert.throws(()=>call({operation:"append",record:{record_id:"D",kind:"decision",value:"APA7",provenance:"fixture"}}));
+  call({operation:"append",record:{record_id:"D",kind:"decision",value:"APA7",provenance:"fixture",approved:true,approval_id:"A-D"}});
+  call({operation:"append",record:{record_id:"H",kind:"assumption",value:"candidate",provenance:"fixture"}});
+  const m=call({operation:"read"});
+  assert.deepEqual(m.decisions,["D"]);assert.deepEqual(m.assumptions,["H"]);
+  assert.equal(m.records[0].value,"APA7");
+  assert.throws(()=>call({operation:"read",project_id:"PROJECT-B"}));
+  assert.throws(()=>call({operation:"read"},"2027-01-02T00:00:00Z"));
+  const n=answer(s,"idea","known","fixture");saveSession(dir,n);
+  assert.throws(()=>call({operation:"read"}));
+  assert.equal(call({operation:"export"},now,1).records.length,2);
+  call({operation:"revoke",confirm_revoke:true},now,1);
+  assert.throws(()=>call({operation:"read"},now,1));
+  assert.ok(!readFileSync(join(dir,"project-memory-v10.json"),"utf8").includes("APA7"));
+  assert.ok(!readFileSync(join(dir,"session-00000001.json"),"utf8").includes("APA7"));
+ }finally{rmSync(root,{recursive:true,force:true})}
+});
