@@ -26,6 +26,15 @@ def path_parts(rel):
         raise ValueError('Unsafe relative path')
     return PurePosixPath(rel).parts
 
+def reject_dependency_payload(rel):
+    parts = path_parts(rel)
+    blocked = {'site-packages', 'dist-packages', 'node_modules', '.venv', 'venv',
+               '__pypackages__', 'vendor', 'vendored', 'wheels'}
+    for part in parts:
+        normalized = part.casefold()
+        if (normalized in blocked or normalized.endswith(('.dist-info', '.egg-info', '.data'))):
+            raise ValueError('Dependency payload excluded: '+rel)
+
 def safe(root,rel):
     parts=path_parts(rel); root=Path(root).resolve(strict=True); p=root
     for part in parts:
@@ -50,6 +59,7 @@ def build(out,root=ROOT,*,native=False):
     if not mandatory<=set(explicit):raise ValueError('Missing mandatory manifest entry')
     if not all('skills/'+n+'/SKILL.md' in explicit for n in modes):raise ValueError('Missing specialist in manifest')
     for n in explicit:
+        reject_dependency_payload(n)
         parts=path_parts(n)
         suffix=Path(n).suffix.lower()
         allowed_asset=suffix in BINARY_EXT and parts[0]=='SIRAG_Brand_Kit'

@@ -1,0 +1,1330 @@
+{
+  "head_sha": "a6d65ef32044e3df36b3d92e1e74d9b4fcf86741",
+  "run_id": 48317295970,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 148350023473,
+      "records": [
+        {
+          "name": "affine",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "arabic-reshaper",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "attrs",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "certifi",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "click",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "cligj",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "cloudpickle",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "contourpy",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "cycler",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: Python Software Foundation License"
+          ],
+          "license_expression": null,
+          "license_metadata": "PSFL",
+          "name": "defusedxml",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.7.1"
+        },
+        {
+          "declared_license_files": [
+            "AUTHORS.txt",
+            "LICENCE.python",
+            "LICENCE.rst"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "et-xmlfile",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.0.0"
+        },
+        {
+          "name": "fonttools",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "geopandas",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "joblib",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "jsonschema",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "kiwisolver",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt",
+            "LICENSES.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "BSD-3-Clause",
+          "name": "lxml",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "6.1.1"
+        },
+        {
+          "name": "matplotlib",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "narwhals",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "networkx",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "numpy",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [
+            "LICENCE.rst"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "openpyxl",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.1.5"
+        },
+        {
+          "name": "packaging",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "pandas",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT-CMU",
+          "license_metadata": null,
+          "name": "pillow",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "12.3.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt",
+            "NOTICE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "Apache-2.0",
+          "license_metadata": null,
+          "name": "pyarrow",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "25.0.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+          "name": "pymupdf",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.26.7"
+        },
+        {
+          "name": "pyogrio",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "pyparsing",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "pyproj",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "python-bidi",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "python-dateutil",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "python-docx",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.2.0"
+        },
+        {
+          "name": "pytz",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "rasterio",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "referencing",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "rpds-py",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "scikit-learn",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "scipy",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "shapely",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "threadpoolctl",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "PSF-2.0",
+          "license_metadata": null,
+          "name": "typing-extensions",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "4.16.0"
+        },
+        {
+          "name": "tzdata",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "xarray",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        },
+        {
+          "name": "xgboost-cpu",
+          "redistribution_authorized": false,
+          "status": "NOT_INSTALLED"
+        }
+      ],
+      "counts": {
+        "NOT_INSTALLED": 37,
+        "DECLARED_METADATA_REVIEW_REQUIRED": 9
+      },
+      "test_log": [
+        "2026-12-09T13:53:36.1031609Z ✔ V10 MCP stdio preserves all 39 baseline tool IDs and input schemas (84.01966ms)",
+        "2026-12-09T13:53:44.2290275Z test_current_ci_metadata_snapshot (test_v10_dependency_licenses.V10DependencyLicenseTests.test_current_ci_metadata_snapshot) ... ok",
+        "2026-12-09T13:53:44.2291285Z test_declared_metadata_never_authorizes_redistribution (test_v10_dependency_licenses.V10DependencyLicenseTests.test_declared_metadata_never_authorizes_redistribution) ... ok",
+        "2026-12-09T13:53:44.2292215Z test_missing_duplicate_and_long_metadata (test_v10_dependency_licenses.V10DependencyLicenseTests.test_missing_duplicate_and_long_metadata) ... ok",
+        "2026-12-09T13:53:44.2406035Z Ran 267 tests in 5.940s",
+        "2026-12-09T13:53:44.2406474Z OK (skipped=74)"
+      ]
+    },
+    {
+      "job_id": 148350024019,
+      "records": [
+        {
+          "declared_license_files": [
+            "AUTHORS.txt",
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "affine",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.0.1"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "arabic-reshaper",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.1.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "attrs",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "26.1.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+          ],
+          "license_expression": null,
+          "license_metadata": "MPL-2.0",
+          "name": "certifi",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2026.11.20"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "click",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "8.5.1"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "BSD",
+          "name": "cligj",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.7.2"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "cloudpickle",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.1.3"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "contourpy",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.4.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+          },
+          "name": "cycler",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.12.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: Python Software Foundation License"
+          ],
+          "license_expression": null,
+          "license_metadata": "PSFL",
+          "name": "defusedxml",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.7.1"
+        },
+        {
+          "declared_license_files": [
+            "AUTHORS.txt",
+            "LICENCE.python",
+            "LICENCE.rst"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "et-xmlfile",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.0.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE",
+            "LICENSE.external"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "fonttools",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "4.63.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": "BSD 3-Clause",
+          "name": "geopandas",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.1.2"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "joblib",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.6.0"
+        },
+        {
+          "declared_license_files": [
+            "COPYING"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "jsonschema",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "4.26.0"
+        },
+        {
+          "declared_license_files": [
+            "COPYING"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "jsonschema-specifications",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2025.9.1"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "9ebedced2216050cefa62c4832c13109a54de9aa3ad9bb0ff42fdb878d80443f"
+          },
+          "name": "kiwisolver",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.5.1"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt",
+            "LICENSES.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "BSD-3-Clause",
+          "name": "lxml",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "6.1.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: Python Software Foundation License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "8208dfa8549769200a76ea7621e2d5703096803ef62ee7d2659ac147d06363c4"
+          },
+          "name": "matplotlib",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.11.2"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.md"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "narwhals",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.31.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "networkx",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.6.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "78882bc652e6b77aea05f1a11b95d3b0e98ca129f46b50dc38abc65e5ada58cb"
+          },
+          "name": "numpy",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.3.5"
+        },
+        {
+          "declared_license_files": [
+            "LICENCE.rst"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "openpyxl",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.1.5"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE",
+            "LICENSE.APACHE",
+            "LICENSE.BSD"
+          ],
+          "license_classifiers": [],
+          "license_expression": "Apache-2.0 OR BSD-2-Clause",
+          "license_metadata": null,
+          "name": "packaging",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "26.4"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+          },
+          "name": "pandas",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.2.3"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT-CMU",
+          "license_metadata": null,
+          "name": "pillow",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "12.3.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt",
+            "NOTICE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "Apache-2.0",
+          "license_metadata": null,
+          "name": "pyarrow",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "25.0.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+          "name": "pymupdf",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.26.7"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "9acf2efe86203dbc19241d3f5461a10b1dfbb68b0dc483b3acb37d7b8dbb0478"
+          },
+          "name": "pyogrio",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.12.1"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "pyparsing",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.3.3"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE",
+            "LICENSE_proj"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "pyproj",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.7.2"
+        },
+        {
+          "declared_license_files": [
+            "AUTHORS.rst",
+            "COPYING",
+            "COPYING.LESSER",
+            "LICENSE-THIRD-PARTY.yml"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+          ],
+          "license_expression": null,
+          "license_metadata": null,
+          "name": "python-bidi",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.6.12"
+        },
+        {
+          "declared_license_files": [
+            "AUTHORS.md",
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "python-dateutil",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "4.0.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "python-docx",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.2.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_expression": null,
+          "license_metadata": "MIT",
+          "name": "pytz",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2026.6"
+        },
+        {
+          "declared_license_files": [
+            "AUTHORS.txt",
+            "LICENSE.txt"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "rasterio",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.5.0"
+        },
+        {
+          "declared_license_files": [
+            "COPYING"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "referencing",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "0.37.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "MIT",
+          "license_metadata": null,
+          "name": "rpds-py",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2026.9.1"
+        },
+        {
+          "declared_license_files": [
+            "COPYING"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "scikit-learn",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.9.1"
+        },
+        {
+          "declared_license_files": [],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": {
+            "kind": "long_metadata_not_reproduced",
+            "sha256": "4136ebfaead04551c4ac966f64f636d6dab052ace0c5a3bd1aa5f2fa45f35de3"
+          },
+          "name": "scipy",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "1.17.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE.txt",
+            "LICENSE_GEOS"
+          ],
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_expression": null,
+          "license_metadata": "BSD 3-Clause",
+          "name": "shapely",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2.1.2"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "BSD-3-Clause",
+          "license_metadata": null,
+          "name": "threadpoolctl",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.8.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "PSF-2.0",
+          "license_metadata": null,
+          "name": "typing-extensions",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "4.16.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE",
+            "licenses/LICENSE_APACHE"
+          ],
+          "license_classifiers": [],
+          "license_expression": null,
+          "license_metadata": "Apache-2.0",
+          "name": "tzdata",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2026.6"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "Apache-2.0",
+          "license_metadata": null,
+          "name": "xarray",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "2026.4.0"
+        },
+        {
+          "declared_license_files": [
+            "LICENSE"
+          ],
+          "license_classifiers": [],
+          "license_expression": "Apache-2.0",
+          "license_metadata": null,
+          "name": "xgboost-cpu",
+          "redistribution_authorized": false,
+          "status": "DECLARED_METADATA_REVIEW_REQUIRED",
+          "version": "3.4.1"
+        }
+      ],
+      "counts": {
+        "DECLARED_METADATA_REVIEW_REQUIRED": 46
+      },
+      "test_log": [
+        "2026-12-09T13:53:50.3705594Z test_current_ci_metadata_snapshot (test_v10_dependency_licenses.V10DependencyLicenseTests.test_current_ci_metadata_snapshot) ... ok",
+        "2026-12-09T13:53:50.3706816Z test_declared_metadata_never_authorizes_redistribution (test_v10_dependency_licenses.V10DependencyLicenseTests.test_declared_metadata_never_authorizes_redistribution) ... ok",
+        "2026-12-09T13:53:50.3707961Z test_missing_duplicate_and_long_metadata (test_v10_dependency_licenses.V10DependencyLicenseTests.test_missing_duplicate_and_long_metadata) ... ok",
+        "2026-12-09T13:53:50.5079152Z Ran 267 tests in 10.491s",
+        "2026-12-09T13:53:50.5079348Z OK (skipped=5)"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "name": "affine",
+      "version": "3.0.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "arabic-reshaper",
+      "version": "3.1.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "review_priority": "HIGH",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cligj",
+      "version": "0.7.2",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "fonttools",
+      "version": "4.63.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "geopandas",
+      "version": "1.1.2",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "narwhals",
+      "version": "2.31.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyarrow",
+      "version": "25.0.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pymupdf",
+      "version": "1.26.7",
+      "review_priority": "HIGH",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyogrio",
+      "version": "0.12.1",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pyproj",
+      "version": "3.7.2",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-bidi",
+      "version": "0.6.12",
+      "review_priority": "HIGH",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "rasterio",
+      "version": "1.5.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0",
+      "review_priority": "LICENSE_TEXT_REQUIRED",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "shapely",
+      "version": "2.1.2",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "xarray",
+      "version": "2026.4.0",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    },
+    {
+      "name": "xgboost-cpu",
+      "version": "3.4.1",
+      "review_priority": "STANDARD_REVIEW",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Installed metadata is a declaration, not item-level or distribution clearance",
+      "redistribution_authorized": false
+    }
+  ],
+  "manifest": {
+    "path": "plugins/full-bundle-files.json",
+    "blob_sha": "6acb2296a9596f7b4c7a335b5578d946b471c1e4",
+    "entries": 1038,
+    "blocked_dependency_paths": [],
+    "scope": "path-level scan only; no binary or data item clearance"
+  },
+  "status": "PARTIAL",
+  "limitations": [
+    "Metadata from installed versions; no upstream license text, transitive native components or redistribution authorization verified. CI success for parent only."
+  ]
+}

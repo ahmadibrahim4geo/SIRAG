@@ -16,3 +16,7 @@ Native extensions optionally use PyMuPDF, python-docx, openpyxl, lxml, numpy, ra
 Scientific native additions: optional SciPy, Xarray, NumPy, Rasterio, GeoPandas, pyogrio, Shapely and openpyxl. Local fixture environment reported SciPy 1.17.0, Xarray 2026.4.0, Rasterio 1.5.0, NumPy 2.3.5. NetCDF fixture used scipy backend; netCDF4/h5netcdf were unavailable. No automatic installation or unsupported backend claim.
 
 The isolated native CI job uses requirements-ci.txt with pinned direct dependencies, not a complete transitive lock or rights audit. No install on the researcher's computer. Optional fixtures must not be skipped in that job.
+
+## Dependency license evidence and distribution boundary
+
+The [CI license receipt](../execution/P01/dependency_license_receipt_48317295970.json) records the installed declarations for 46 Python distributions in the full native fixture environment at commit `a6d65ef`. These are not license approvals. In particular, PyMuPDF declares AGPL/commercial dual licensing, python-bidi declares LGPL, and certifi declares MPL-2.0. The exact applicable obligations and embedded native components require review before any redistribution or integration-policy decision. SIRAG's MIT license does not relicense dependencies. The development archive builder excludes installed/vendored dependency paths; its source manifest is not itself proof that every third-party data item is cleared. No automatic package installation or license change is introduced.
