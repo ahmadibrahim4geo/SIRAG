@@ -36,9 +36,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Run source index against owner archive and compare to recorded rows; reconcile every legacy clause semantically",
-    "Collect host, source route and normative precedence evidence",
-    "Verify current CI; local checkout and rights remain blocked; no P01 acceptance"
+    "Verify new evidence guard CI",
+    "Complete legacy clause decomposition and per-item rights, remaining host/source/engine evidence",
+    "Owner approval of normative ADR and local baseline reconciliation are unresolved",
+    "No phase acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -46,11 +47,13 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "e1c1054c02f2a894a41972b72d963b0fbcae477a",
-    "source_matrix_verified_rows": 233,
-    "p01_source_rows": 27,
-    "v3_sections": 26,
-    "source_index_tool": "IMPLEMENTED_PENDING_CI",
-    "license_receipt": "execution/P01/dependency_license_receipt_48317295970.json"
+    "parent_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+    "ci_run": 48318292177,
+    "ci_verified_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+    "source_index": "PASS_SOURCE_INDEX_ONLY",
+    "host_packages": 16,
+    "isolated_native": 6,
+    "source_routes": 8,
+    "adr_status": "PROPOSED_OWNER_APPROVAL_PENDING"
   }
 }

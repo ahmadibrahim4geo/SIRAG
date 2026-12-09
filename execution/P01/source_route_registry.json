@@ -1,0 +1,241 @@
+{
+  "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+  "routes": [
+    {
+      "provider": "Crossref",
+      "operation": "bibliographic_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/literature_discovery.mjs",
+      "source_blob_sha": "b37acb5aecd0b65880cc582ea69df4a0d130fb84",
+      "entrypoint": "discoverLiterature",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ Crossref distinguishes a retracted work from a notice about another work (6.497841ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "Crossref",
+      "operation": "doi_metadata_lookup",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/crossref.mjs",
+      "source_blob_sha": "a9d5eb5d8a91f0b3e68d3dac2ff209a075b309f4",
+      "entrypoint": "fetchCrossref",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ crossref-metadata-only (1.059101ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "OpenAlex",
+      "operation": "literature_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/literature_discovery.mjs",
+      "source_blob_sha": "b37acb5aecd0b65880cc582ea69df4a0d130fb84",
+      "entrypoint": "discoverOpenAlex",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ OpenAlex abstract decoding, retraction guard, and DOAJ parsing (1.920732ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata and bounded abstract",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "DOAJ",
+      "operation": "literature_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/literature_discovery.mjs",
+      "source_blob_sha": "b37acb5aecd0b65880cc582ea69df4a0d130fb84",
+      "entrypoint": "discoverDoaj",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ OpenAlex abstract decoding, retraction guard, and DOAJ parsing (1.920732ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata and bounded abstract",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "DataCite",
+      "operation": "dataset_catalog_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/geodata_discovery.mjs",
+      "source_blob_sha": "2e1e5a02ce76b347d08117e5e41de241a6628c60",
+      "entrypoint": "providerCatalogSearch",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ DataCite planning and topic routing produce catalog rows without granting access or use rights (18.421813ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "NASA CMR",
+      "operation": "collection_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/geodata_discovery.mjs",
+      "source_blob_sha": "2e1e5a02ce76b347d08117e5e41de241a6628c60",
+      "entrypoint": "providerCatalogSearch",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ CMR collection search returns metadata only (89.976301ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "HDX",
+      "operation": "package_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/geodata_discovery.mjs",
+      "source_blob_sha": "2e1e5a02ce76b347d08117e5e41de241a6628c60",
+      "entrypoint": "providerCatalogSearch",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ HDX package metadata not verified dataset access (1.094023ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    },
+    {
+      "provider": "STAC configured endpoints",
+      "operation": "item_search",
+      "host": "local Node runtime",
+      "category": "DIRECT_ADAPTER",
+      "implementation_path": "scripts/geodata_discovery.mjs",
+      "source_blob_sha": "2e1e5a02ce76b347d08117e5e41de241a6628c60",
+      "entrypoint": "searchStac",
+      "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+      "fixture_status": "PASS_RELATED_COMPONENT",
+      "fixture_log": [
+        "✔ STAC metadata is filtered and never follows or exports signed asset URLs (155.482879ms)"
+      ],
+      "fixture_run": 48318292177,
+      "live_status": "NOT_RUN",
+      "network_opt_in": "required; existing operation-specific contract",
+      "auth": "no credential supplied by inspected path; provider requirements unverified",
+      "license_terms": "UNVERIFIED",
+      "last_checked": "2026-12-09",
+      "allowed_scope": "metadata only",
+      "full_text": false,
+      "download": false,
+      "latency_limit": "15s request timeout in inspected code",
+      "fallback": "local discovery or authorized host-mediated route; no access claim",
+      "errors": "UNVERIFIED or BLOCKED according to operation"
+    }
+  ],
+  "other_registry_candidates": [
+    {
+      "id": "plan-source-8",
+      "url": "https://www.semanticscholar.org/",
+      "status": "LISTED_ONLY_OBSERVED_REGISTRY_ENTRY",
+      "declared_mode": "REFERENCE_ONLY",
+      "live_status": "NOT_RUN",
+      "limitation": "Registry reference does not prove absence of another implementation; no host-mediated claim"
+    },
+    {
+      "id": "plan-source-18",
+      "url": "https://core.ac.uk/",
+      "status": "LISTED_ONLY_OBSERVED_REGISTRY_ENTRY",
+      "declared_mode": "REFERENCE_ONLY",
+      "live_status": "NOT_RUN",
+      "limitation": "Registry reference does not prove absence of another implementation; no host-mediated claim"
+    }
+  ],
+  "stac_endpoint_locators": [
+    "const endpoints=Object.freeze({\"earth-search\":\"https://earth-search.aws.element84.com/v1/search\",\"planetary-computer\":\"https://planetarycomputer.microsoft.com/api/stac/v1/search\",\"cdse\":\"https://stac.dataspace.copernicus.eu/v1/search\"});",
+    "  url=new URL(\"https://cmr.earthdata.nasa.gov/search/collections.json\");url.searchParams.set(\"keyword\",q.keyword);url.searchParams.set(\"page_size\",String(q.limit));",
+    "  url=new URL(\"https://data.humdata.org/api/3/action/package_search\");url.searchParams.set(\"q\",q.keyword);url.searchParams.set(\"rows\",String(q.limit));",
+    "   const recordUrl=new URL(\"https://cmr.earthdata.nasa.gov/search/collections.json\");"
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "Eight selected direct routes, not exhaustive provider inventory; live calls not performed."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "c9001f6a7d25c5f7793c9c172347a6c2a2a1eb98465632a2e13825380dc70569",
+  "script": "scripts/v10_plan_source_index.py",
+  "source_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
+  "script_git_blob": "9937314ec8ea111571588973d79a002e92071dd4",
+  "verified_git_blob_match": true,
+  "environment": "isolated Linux Python 3.13.5",
+  "exit_code": 0,
+  "stdout_sha256": "4304411befad43656c6cbb51fc2cb1bcb639a5348ba52cd1a83dc142f7c7926e",
+  "matrix_rows": 233,
+  "p01_rows": 27,
+  "v3_sections": 26,
+  "v9_rows": 26,
+  "status": "PASS_SOURCE_INDEX_ONLY",
+  "limitation": "Not local owner checkout or atomic acceptance"
+}
