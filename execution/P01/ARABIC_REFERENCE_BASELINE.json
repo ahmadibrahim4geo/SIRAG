@@ -1,0 +1,260 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "scope": "selected Arabic academic registries at baseline; not exhaustive engine audit",
+  "status": "PARTIAL",
+  "inventory": [
+    {
+      "path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "blob_sha": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "kind": "sentence_or_collocation_candidate",
+      "records": 309,
+      "unique_ids": 309,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": 309,
+      "missing_text": 0,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/paragraph-rewrites.jsonl",
+      "blob_sha": "b9c72ef601bbaeb952590ec6ace37fb3a23f1a48",
+      "kind": "paragraph_or_contrastive_candidate",
+      "records": 6,
+      "unique_ids": 6,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": 6,
+      "missing_text": 0,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/error-correction.jsonl",
+      "blob_sha": "8c87eae1db24bc92c72b6eadc174d0694d8f57c7",
+      "kind": "contrastive_candidate",
+      "records": 160,
+      "unique_ids": 160,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": 160,
+      "missing_text": 0,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/valid-counterexamples.jsonl",
+      "blob_sha": "533700543532587a6926958b6c7e0a6ac5f3cd2a",
+      "kind": "linked_counterexample_not_new_family",
+      "records": 160,
+      "unique_ids": 160,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": 160,
+      "missing_text": 0,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/grammar/orthography-rules.jsonl",
+      "blob_sha": "e62a8c7ee9bd66e84295f01d241d002989da4027",
+      "kind": "rule",
+      "records": 6,
+      "unique_ids": 6,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/grammar/syntax-and-agreement.jsonl",
+      "blob_sha": "ce88527e796768c943ed3ac22a7b964068643189",
+      "kind": "rule",
+      "records": 6,
+      "unique_ids": 6,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/rhetoric/claim-strength-rules.jsonl",
+      "blob_sha": "9d44956dde35ce603bb411ce46a3c6022705cf48",
+      "kind": "rule",
+      "records": 12,
+      "unique_ids": 12,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/terminology/concepts.jsonl",
+      "blob_sha": "9419bd9ec839a62e7d36dad819beeb64f5fbcf05",
+      "kind": "terminology_not_AWIB_lexical",
+      "records": 291,
+      "unique_ids": 291,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": 291,
+      "missing_text": 0,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/model-bank/research-model-readings.json",
+      "blob_sha": "81057062b7213737c0680aa066f1a5801fdc69df",
+      "kind": "reading_record_not_AWIB",
+      "records": 32,
+      "unique_ids": 32,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/rhetoric/communicative-functions.json",
+      "blob_sha": "bc1f9f8c14307426ef0e4fde530eca20f552d9a3",
+      "kind": "rhetorical_function",
+      "records": 76,
+      "unique_ids": 76,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    },
+    {
+      "path": "knowledge/arabic-academic/sources/source-registry.json",
+      "blob_sha": "3958f9db7c61494f566e5f54d545fb738ef59290",
+      "kind": "source_metadata",
+      "records": 196,
+      "unique_ids": 196,
+      "duplicate_ids": [],
+      "missing_ids": 0,
+      "unique_normalized_texts": null,
+      "missing_text": null,
+      "awib_accepted": null,
+      "status": "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED"
+    }
+  ],
+  "source_link_exact_match": [
+    {
+      "path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "records": 309,
+      "all_ids_exact_match": 195,
+      "unresolved_exact_ids": [
+        {
+          "id": "WR01-intro",
+          "mentions": 20
+        },
+        {
+          "id": "WR01-methods",
+          "mentions": 28
+        },
+        {
+          "id": "WR01-lit",
+          "mentions": 24
+        },
+        {
+          "id": "WR01-results",
+          "mentions": 24
+        },
+        {
+          "id": "WR01-conc",
+          "mentions": 14
+        },
+        {
+          "id": "WR01-disc",
+          "mentions": 4
+        }
+      ],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/paragraph-rewrites.jsonl",
+      "records": 6,
+      "all_ids_exact_match": 0,
+      "unresolved_exact_ids": [],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/error-correction.jsonl",
+      "records": 160,
+      "all_ids_exact_match": 155,
+      "unresolved_exact_ids": [
+        {
+          "id": "WR01-results",
+          "mentions": 2
+        },
+        {
+          "id": "WR01-lit",
+          "mentions": 3
+        }
+      ],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/examples/valid-counterexamples.jsonl",
+      "records": 160,
+      "all_ids_exact_match": 155,
+      "unresolved_exact_ids": [
+        {
+          "id": "WR01-results",
+          "mentions": 2
+        },
+        {
+          "id": "WR01-lit",
+          "mentions": 3
+        }
+      ],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/grammar/orthography-rules.jsonl",
+      "records": 6,
+      "all_ids_exact_match": 6,
+      "unresolved_exact_ids": [],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/grammar/syntax-and-agreement.jsonl",
+      "records": 6,
+      "all_ids_exact_match": 6,
+      "unresolved_exact_ids": [],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/rhetoric/claim-strength-rules.jsonl",
+      "records": 12,
+      "all_ids_exact_match": 12,
+      "unresolved_exact_ids": [],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    },
+    {
+      "path": "knowledge/arabic-academic/terminology/concepts.jsonl",
+      "records": 291,
+      "all_ids_exact_match": 291,
+      "unresolved_exact_ids": [],
+      "status": "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION"
+    }
+  ],
+  "phrase_count_drift": {
+    "registry_declared": 293,
+    "observed_rows": 309,
+    "state": "RECONCILIATION_REQUIRED"
+  },
+  "limitations": [
+    "No source text independently reviewed here. Exact matching is not proof of source support or redistribution rights.",
+    "Rules, terminology, readings and linked counterexamples must not be counted as new AWIB cards."
+  ]
+}
