@@ -1,0 +1,149 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "gaps": [
+    {
+      "id": "G01",
+      "phase": "P01/P02/P08",
+      "status": "PARTIAL",
+      "evidence": "capability_inventory.json; registry_inventory.json; MCP and host incomplete",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G02",
+      "phase": "P05",
+      "status": "PARTIAL",
+      "evidence": "concept-level counts not recalculated",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G03",
+      "phase": "P06/P09",
+      "status": "PARTIAL",
+      "evidence": "45 observed equation entries not exhaustive of declared 71",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G04",
+      "phase": "P09",
+      "status": "NOT_RUN",
+      "evidence": "Unique suite manifests and fresh runs",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G05",
+      "phase": "P09",
+      "status": "NOT_RUN",
+      "evidence": "Historical diagnostics not replayed",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G06",
+      "phase": "P09",
+      "status": "BLOCKED_HUMAN",
+      "evidence": "Gold independent review pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G07",
+      "phase": "P04/P09",
+      "status": "PARTIAL",
+      "evidence": "Historical holdout; no new metric",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G08",
+      "phase": "P04/P09",
+      "status": "NOT_RUN",
+      "evidence": "Multilingual and DIA independent tests pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G09",
+      "phase": "P02/P08",
+      "status": "PARTIAL",
+      "evidence": "Actual host routing pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G10",
+      "phase": "P08",
+      "status": "PARTIAL",
+      "evidence": "Historical 4.0.1 host evidence; no current host acceptance",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G11",
+      "phase": "P06/P10",
+      "status": "PARTIAL",
+      "evidence": "test_status_ledger.json; five desktop skips",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G12",
+      "phase": "P09/P11",
+      "status": "PARTIAL",
+      "evidence": "ci_receipts.json; no fresh run verified",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G13",
+      "phase": "P01/P07",
+      "status": "PARTIAL",
+      "evidence": "rights_inventory.json; upstream and item rights pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G14",
+      "phase": "P02/P07",
+      "status": "PARTIAL",
+      "evidence": "Enforcement pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G15",
+      "phase": "P08",
+      "status": "NOT_RUN",
+      "evidence": "Onboarding and live demos pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G16",
+      "phase": "P02/P11",
+      "status": "PARTIAL",
+      "evidence": "Canonical generator pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G17",
+      "phase": "P03/P10",
+      "status": "PARTIAL",
+      "evidence": "Annotation readback pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    },
+    {
+      "id": "G18",
+      "phase": "P04/P05",
+      "status": "PARTIAL",
+      "evidence": "Language-bank and rule inventory pending",
+      "owner_role": "phase maintainer (provisional)",
+      "source": "PHASE_01_REPOSITORY_AUDIT/01_DETAILED_PLAN.md"
+    }
+  ]
+}

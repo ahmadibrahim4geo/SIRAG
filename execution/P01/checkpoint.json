@@ -13,11 +13,11 @@
     "P01-R01": "PARTIAL",
     "P01-R02": "PARTIAL",
     "P01-R03": "PARTIAL",
-    "P01-R04": "NOT_STARTED",
+    "P01-R04": "PARTIAL",
     "P01-R05": "PARTIAL",
     "P01-R06": "NOT_STARTED",
-    "V5-R01": "NOT_STARTED",
-    "AW-R01": "NOT_STARTED",
+    "V5-R01": "PARTIAL",
+    "AW-R01": "PARTIAL",
     "V10-R01": "PARTIAL",
     "V10-R02": "PARTIAL",
     "V10-R03": "PARTIAL",
@@ -33,11 +33,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Complete atomic requirement traceability and G01–G18 gap register from original plan",
-    "Inspect MCP runtime listing and workflow IDs; reconcile branch registry scope",
-    "Complete rights and Arabic/AWIB baseline inventory",
-    "Confirm current CI run and reconcile local checkout if available",
-    "Complete V9/V10 gates; no P02 acceptance claim"
+    "Complete component crosswalk, dependency and canonical claims inventory",
+    "Reconcile V3 clauses, assign atomic tests and evidence",
+    "Verify rights upstream and dependencies, language AWIB and host receipts",
+    "Fresh CI and local status remain unavailable"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -45,45 +44,13 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "48f09b6e287adf0a7da8bcbdcb9c57e09494214d",
-    "fixture_assertions": 12,
-    "execution_environment": "V8 JavaScript isolate; Node test wrapper not run here",
-    "new_artifacts": [
-      "scripts/v10_baseline_audit.mjs",
-      "tests/v10_baseline_audit.test.mjs",
-      "execution/P01/test_status_ledger.json",
-      "execution/P01/method_acceptance_ledger.json",
-      "execution/P01/registry_inventory.json"
-    ],
-    "historical_log_accounting": [
-      {
-        "job_id": 146079919362,
-        "complete": true,
-        "accounted": 264,
-        "collected": 264,
-        "counts": {
-          "PASS": 190,
-          "FAIL": 0,
-          "ERROR": 0,
-          "SKIP": 74,
-          "XFAIL": 0,
-          "XPASS": 0
-        }
-      },
-      {
-        "job_id": 146079919608,
-        "complete": true,
-        "accounted": 264,
-        "collected": 264,
-        "counts": {
-          "PASS": 259,
-          "FAIL": 0,
-          "ERROR": 0,
-          "SKIP": 5,
-          "XFAIL": 0,
-          "XPASS": 0
-        }
-      }
-    ]
+    "parent_commit": "a87e35fb02c09a8a53b9ee4a88a4ea6722e05425",
+    "assertions": 9,
+    "source_rows": 233,
+    "legacy_candidates": 777,
+    "atomic_draft": 63,
+    "gaps": 18,
+    "rights_records": 408,
+    "environment": "V8 isolate; Node CI not verified"
   }
 }
