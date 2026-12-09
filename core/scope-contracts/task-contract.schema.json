@@ -411,6 +411,15 @@
         }
       },
       "additionalProperties": false
+    },
+    "output_paths_v10": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Explicit allowed new output paths for opted-in MCP task operations; does not itself grant write."
     }
   },
   "additionalProperties": true

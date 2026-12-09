@@ -752,7 +752,61 @@ function handleBuildFormattedDocx(args) {
   }
 }
 
+
+function v10McpContracts(args){
+ const candidates=[args.contract,args.spec?.contract,args.spec?.options?.contract,args.session_state?.contract,args.spec?.session_state?.contract];
+ return candidates.filter(c=>c&&(Object.hasOwn(c,"scope_v10")||Object.hasOwn(c,"permissions_v10")));
+}
+function requireV10McpAction(args,action){
+ for(const c of v10McpContracts(args))if(!allowAction(c,action))throw Error("V10 task contract forbids "+action);
+}
+function requireV10McpPath(args,raw,action,{directory=false}={}){
+ const contracts=v10McpContracts(args);
+ if(!contracts.length)return;
+ requireV10McpAction(args,action);
+ // Exact canonical paths, never a prefix grant. The existing workspace resolver
+ // is retained; this does not establish OS-level isolation or eliminate races.
+ const resolveOptions={mustExist:action==="read",directory};
+ const candidate=resolveContainedPath(raw,resolveOptions);
+ for(const c of contracts){
+  const allowed=action==="read"?c.input_paths:c.output_paths_v10;
+  if(!Array.isArray(allowed)||!allowed.length||!allowed.every(p=>typeof p==="string"&&p.trim()))throw Error("V10 explicit "+action+" paths required");
+  if(!allowed.some(p=>{try{return resolveContainedPath(p,resolveOptions)===candidate}catch{return false}}))throw Error("V10 path outside task contract");
+ }
+}
+
 export async function callMcpTool(name, args = {}) {
+  // Check before file reads, subprocess execution, or output creation.
+  // Legacy calls without an opted-in contract retain their existing gates.
+  const spec=args.spec??{};
+  switch(name){
+    case "sirag_read_source_folder":
+      requireV10McpAction(args,"run");requireV10McpPath(args,args.folder,"read",{directory:true});break;
+    case "sirag_audit_long_pdf":
+      requireV10McpAction(args,"run");requireV10McpPath(args,spec.source_path,"read");break;
+    case "sirag_repair_academic_numbering":
+    case "sirag_apply_advisory_edits":
+      requireV10McpAction(args,"run");requireV10McpPath(args,spec.source_path,"read");
+      if(spec.target_path!==undefined)requireV10McpPath(args,spec.target_path,"write");break;
+    case "sirag_review_manuscript":
+      requireV10McpAction(args,"run");
+      if(args.source_path!==undefined)requireV10McpPath(args,args.source_path,"read");
+      if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");break;
+    case "sirag_build_formatted_docx":
+      requireV10McpAction(args,"run");requireV10McpPath(args,args.target_path,"write");
+      for(const asset of [...(spec.approved_assets??[]),...(spec.result_artifacts??[])])requireV10McpPath(args,asset.path,"read");
+      if(spec.format_template!==undefined)requireV10McpPath(args,spec.format_template.path,"read");break;
+    case "sirag_verify_reference":
+      if(spec.annotation_target_path!==undefined)requireV10McpPath(args,spec.annotation_target_path,"write");break;
+    case "sirag_numeric_consistency":
+    case "sirag_diacritize_arabic":
+    case "sirag_translate_audit":
+    case "sirag_geolex_lookup":
+    case "sirag_resolve_entity":
+    case "sirag_domain_qa":
+    case "sirag_benchmark_status":
+      requireV10McpAction(args,"run");break;
+  }
   switch (name) {
     case "sirag_data_source_product":
       return dataSourceProduct(handoffSpec(args, "source-product"));

@@ -548,6 +548,7 @@ export function extractTaskContract(prompt, options = {}) {
     forbidden_actions: forbiddenActions,
     action_approvals: options.action_approvals || [],
     input_paths: options.input_paths || [],
+    ...(optedIn&&Object.hasOwn(options,"output_paths_v10")?{output_paths_v10:structuredClone(options.output_paths_v10)}:{}),
     data_sources: options.data_sources || [],
     output_formats: options.output_formats || ["markdown"],
     network_policy: networkAllow ? "ALLOW" : "DENY",

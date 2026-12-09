@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {getSkillArchitecture} from "../role-router/skill-architecture.mjs";
 // Capability claims must be backed by observed probes and execution evidence.
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync, lstatSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -193,7 +193,14 @@ export function prepareContextPayload(contract,{installed_ids,available_ids,max_
  const requested=[["canonical-entry","SKILL.md"],...selected.map(id=>[id,known.get(id)])];
  const payload=[];
  for(const [id,relative] of requested){
-  const bytes=readFileSync(path.join(ROOT,relative));
+  let bytes;
+  try{
+   const root=realpathSync(ROOT),full=path.resolve(root,relative),real=realpathSync(full),rel=path.relative(root,real);
+   if(!rel||path.isAbsolute(rel)||rel===".."||rel.startsWith(".."+path.sep)||real!==full||!lstatSync(full).isFile())throw Error("Unsafe canonical resource");
+   bytes=readFileSync(full);
+  }catch{
+   manifest.reason="CANONICAL_RESOURCE_MISSING_OR_UNSAFE";manifest.payload_bytes=0;return {manifest,payload:[]};
+  }
   manifest.payload_bytes+=bytes.length;
   if(manifest.payload_bytes>max_bytes){manifest.reason="BUDGET_EXCEEDED_NO_RULE_TRUNCATION";manifest.payload_bytes=0;return {manifest,payload:[]}}
   payload.push({id,path:relative,text:new TextDecoder("utf-8",{fatal:true}).decode(bytes),bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});

@@ -327,6 +327,19 @@
     {
       "id": "AW-R02",
       "path": "tests/v10_language_governance.test.mjs"
+    },
+    {
+      "id": "P02-R02-T02",
+      "path": "tests/v10_p02_mcp_context_boundaries.test.mjs"
+    },
+    {
+      "id": "P02-R05-T01",
+      "path": "tests/v10_p02_mcp_context_boundaries.test.mjs"
+    },
+    {
+      "id": "E01/E06",
+      "path": "tests/v10_p02_mcp_context_boundaries.test.mjs",
+      "limitation": "Narrow route refusal fixtures; not full scenario acceptance"
     }
   ],
   "status": "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE",

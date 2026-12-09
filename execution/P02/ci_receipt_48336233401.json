@@ -1,0 +1,23 @@
+{
+  "run_id": 48336233401,
+  "head_sha": "6501ef23aec0c34e88bd78c00ff9e66d1b745d10",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148417946231,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148417946711,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148417946747,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ]
+}

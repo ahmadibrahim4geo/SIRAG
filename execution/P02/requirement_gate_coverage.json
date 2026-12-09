@@ -37,7 +37,8 @@
         "tests/v10_workflow_delegation.test.mjs",
         "tests/v10_language_governance.test.mjs",
         "tests/v10_p02_runtime_edges.test.mjs",
-        "tests/v10_p02_explicit_grants.test.mjs"
+        "tests/v10_p02_explicit_grants.test.mjs",
+        "tests/v10_p02_mcp_context_boundaries.test.mjs"
       ],
       "artifacts": [
         "scripts/core.mjs",
@@ -103,7 +104,8 @@
       "tests": [
         "tests/v10_multi_axis_architecture.test.mjs",
         "tests/v10_context_memory.test.mjs",
-        "tests/v10_p02_runtime_edges.test.mjs"
+        "tests/v10_p02_runtime_edges.test.mjs",
+        "tests/v10_p02_mcp_context_boundaries.test.mjs"
       ],
       "artifacts": [
         "core/capability-discovery/select.mjs",
@@ -204,7 +206,8 @@
         "tests/v10_workflow_delegation.test.mjs",
         "tests/v10_language_governance.test.mjs",
         "tests/v10_p02_runtime_edges.test.mjs",
-        "tests/v10_p02_explicit_grants.test.mjs"
+        "tests/v10_p02_explicit_grants.test.mjs",
+        "tests/v10_p02_mcp_context_boundaries.test.mjs"
       ],
       "artifacts": [
         "core/scope-contracts/task-contract.schema.json",
@@ -281,7 +284,8 @@
       "status": "PARTIAL",
       "tests": [
         "tests/v10_context_memory.test.mjs",
-        "tests/v10_p02_runtime_edges.test.mjs"
+        "tests/v10_p02_runtime_edges.test.mjs",
+        "tests/v10_p02_mcp_context_boundaries.test.mjs"
       ],
       "artifacts": [
         "core/capability-discovery/select.mjs"
