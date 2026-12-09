@@ -30,3 +30,10 @@ test("legacy project-relative charter paths remain compatible without prefix esc
  assert.equal(withinCharterDirectory("data/raw","/data/raw/basin.shp"),false);
  assert.equal(withinCharterDirectory(".","data/raw"),false);
 });
+
+test("direct guarded operations honor blanket network denial",()=>{
+ for(const action of ["search_public","read_public","download","upload","send"]){
+ const c={...legacy,allowed_actions:[action],action_approvals:[action],forbidden_actions:["network"],data_policy:"ALLOW_VERIFIED_EXTERNAL"};
+ assert.equal(allowAction(c,action),false,action);
+ }
+});

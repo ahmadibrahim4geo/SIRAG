@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "source_path": "SKILL.md",
+  "source_git_blob": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+  "source_commit": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
+  "status": "EXACT_SOURCE_PARTITION_NOT_SEMANTIC_APPROVAL",
+  "sections": [
+    {
+      "id": "SKILL-SECTION-01",
+      "title": "frontmatter",
+      "start_line": 1,
+      "end_line": 7
+    },
+    {
+      "id": "SKILL-SECTION-02",
+      "title": "# SIRAG | سِرَاج",
+      "start_line": 8,
+      "end_line": 15
+    },
+    {
+      "id": "SKILL-SECTION-03",
+      "title": "## Quick Intent-to-Action Routing / التوجيه السريع لطلبات الباحث",
+      "start_line": 16,
+      "end_line": 18
+    },
+    {
+      "id": "SKILL-SECTION-04",
+      "title": "### Interactive Speed Modes (`Quick / Guided / Expert`) & Two-Way Dialogue",
+      "start_line": 19,
+      "end_line": 35
+    },
+    {
+      "id": "SKILL-SECTION-05",
+      "title": "## Academic register and applicable checks / الصياغة الأكاديمية والتحقق",
+      "start_line": 36,
+      "end_line": 42
+    },
+    {
+      "id": "SKILL-SECTION-06",
+      "title": "## Integrated Research Institute Workflow / سير العمل المؤسسي المتكامل",
+      "start_line": 43,
+      "end_line": 78
+    },
+    {
+      "id": "SKILL-SECTION-07",
+      "title": "### Two production routes / مسارا التنفيذ",
+      "start_line": 79,
+      "end_line": 84
+    },
+    {
+      "id": "SKILL-SECTION-08",
+      "title": "## Deep-Search Source & Portal Report Protocol / بروتوكول تقارير المصادر والمواقع بالبحث العميق",
+      "start_line": 85,
+      "end_line": 94
+    },
+    {
+      "id": "SKILL-SECTION-09",
+      "title": "## Operating contract / عقد التشغيل",
+      "start_line": 95,
+      "end_line": 106
+    },
+    {
+      "id": "SKILL-SECTION-10",
+      "title": "## Multilingual research policy",
+      "start_line": 107,
+      "end_line": 110
+    },
+    {
+      "id": "SKILL-SECTION-11",
+      "title": "## Academic document production contract",
+      "start_line": 111,
+      "end_line": 114
+    },
+    {
+      "id": "SKILL-SECTION-12",
+      "title": "## Scientific writing and Arabic language depth",
+      "start_line": 115,
+      "end_line": 121
+    },
+    {
+      "id": "SKILL-SECTION-13",
+      "title": "## Mode selection",
+      "start_line": 122,
+      "end_line": 185
+    },
+    {
+      "id": "SKILL-SECTION-14",
+      "title": "### V4.1 Core Contracts: Behavior, Shared Knowledge First, Role E & GRI",
+      "start_line": 186,
+      "end_line": 193
+    },
+    {
+      "id": "SKILL-SECTION-15",
+      "title": "## Framework resources",
+      "start_line": 194,
+      "end_line": 196
+    },
+    {
+      "id": "SKILL-SECTION-16",
+      "title": "## Capability limits",
+      "start_line": 197,
+      "end_line": 199
+    },
+    {
+      "id": "SKILL-SECTION-17",
+      "title": "## Mandatory academic numbering gate",
+      "start_line": 200,
+      "end_line": 202
+    },
+    {
+      "id": "SKILL-SECTION-18",
+      "title": "## Existing academic document repair",
+      "start_line": 203,
+      "end_line": 205
+    },
+    {
+      "id": "SKILL-SECTION-19",
+      "title": "## Interactive research advisory and researcher decisions",
+      "start_line": 206,
+      "end_line": 208
+    },
+    {
+      "id": "SKILL-SECTION-20",
+      "title": "## Dialogue, academic style and pagination",
+      "start_line": 209,
+      "end_line": 211
+    },
+    {
+      "id": "SKILL-SECTION-21",
+      "title": "## Mandatory interactive research and visual integration gate",
+      "start_line": 212,
+      "end_line": 216
+    },
+    {
+      "id": "SKILL-SECTION-22",
+      "title": "## Independent advanced research methodology / المنهجية البحثية المستقلة",
+      "start_line": 217,
+      "end_line": 253
+    },
+    {
+      "id": "SKILL-SECTION-23",
+      "title": "## V4.1 Unified Quality Max V2 Expansion (30 Branches, Groundwater Independent Field, Hydrology/SWMM, GeoAI, IoT & Governance)",
+      "start_line": 254,
+      "end_line": 262
+    }
+  ],
+  "critical_ranges": [
+    {
+      "id": "CR-SCOPE-AND-AUTH",
+      "start": 95,
+      "end": 105
+    },
+    {
+      "id": "CR-EXECUTION-MODES",
+      "start": 19,
+      "end": 23
+    },
+    {
+      "id": "CR-ACADEMIC-DELIVERY",
+      "start": 200,
+      "end": 215
+    },
+    {
+      "id": "CR-ADVANCED-RESEARCH",
+      "start": 217,
+      "end": 252
+    },
+    {
+      "id": "CR-GEO-INTEGRITY",
+      "start": 254,
+      "end": 261
+    },
+    {
+      "id": "CR-LANGUAGE",
+      "start": 107,
+      "end": 120
+    },
+    {
+      "id": "CR-RESEARCH-BOARD",
+      "start": 43,
+      "end": 83
+    },
+    {
+      "id": "CR-SOURCE-RIGHTS",
+      "start": 85,
+      "end": 93
+    }
+  ],
+  "default_loader": "FULL_CANONICAL",
+  "candidate_path": "execution/P02/SKILL_BOOTSTRAP_REVIEW.md",
+  "candidate_active": false,
+  "limitations": [
+    "Ranges are a curated minimum review set, not exhaustive semantic rules. No omitted section may be treated as optional by this inventory."
+  ]
+}

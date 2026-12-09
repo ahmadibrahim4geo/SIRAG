@@ -579,13 +579,13 @@ function scopedWorkflowReader(s,read){
  return path=>{need(s,"read");if(!s.contract.input_paths?.includes(path)||typeof read!=="function")throw Error("Workflow receipt path must be explicitly authorized");return read(path)};
 }
 function workflowInputs(s){return s.workflow_v10?.step_inputs??{}}
-function workflowPlan(s){return planResearchBoard(s,currentProduct(s))}
-function workflowBinding(s){const base=roleInputHash(s,currentProduct(s));return s.workflow_v10?.execution_mode?createHash("sha256").update(JSON.stringify([base,s.workflow_v10.execution_mode])).digest("hex"):base;}
-export function startV10Workflow(s,inputs={},modeRequest,read){
+function workflowPlan(s){return planResearchBoard(s,currentProduct(s),s.workflow_v10?.responsibility_ids===undefined?{}:{responsibility_ids:s.workflow_v10.responsibility_ids})}
+function workflowBinding(s){const base=roleInputHash(s,currentProduct(s)),w=s.workflow_v10;if(w?.responsibility_ids!==undefined)return createHash("sha256").update(JSON.stringify([base,w.execution_mode??null,workflowPlan(s).responsibilities])).digest("hex");return w?.execution_mode?createHash("sha256").update(JSON.stringify([base,w.execution_mode])).digest("hex"):base;}
+export function startV10Workflow(s,inputs={},modeRequest,read,responsibilityIds){
  if(s.workflow_v10)throw Error("Workflow already exists; resume instead");
  const n=next(s,"v10_workflow_started");
  const mode=modeRequest===undefined?null:selectExecutionMode(modeRequest,s.contract,scopedWorkflowReader(s,read),allowAction);
- n.workflow_v10={step_inputs:copy(inputs),...(mode?{execution_mode:mode}:{})};
+ n.workflow_v10={step_inputs:copy(inputs),...(mode?{execution_mode:mode}:{}),...(responsibilityIds===undefined?{}:{responsibility_ids:copy(responsibilityIds)})};
  n.workflow_v10.state=createWorkflow(workflowPlan(n),workflowBinding(n),inputs);
  return n;
 }
@@ -612,7 +612,7 @@ function workflowSummary(s,read){
  const mode=s.workflow_v10.execution_mode??null,reader=scopedWorkflowReader(s,read);
  if(mode){try{verifyExecutionMode(mode,s.contract,reader,allowAction)}catch{return {status:"BLOCKED_MODE_EVIDENCE",execution_mode:mode,steps:s.workflow_v10.state.steps.map(x=>({...x,state:"STALE",receipt:null}))}}}
  const state=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),workflowInputs(s),reader,mode);
- return mode?{...state,execution_mode:mode}:state;
+ return {...state,...(mode?{execution_mode:mode}:{}),...(s.workflow_v10.responsibility_ids===undefined?{}:{responsibilities:workflowPlan(s).responsibilities})};
 }
 
 

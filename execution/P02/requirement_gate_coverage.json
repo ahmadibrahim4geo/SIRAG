@@ -479,13 +479,13 @@
         "id": "V9-B06",
         "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "failed prior CI, current candidate pending; desktop skips"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
       },
       {
         "id": "V9-B07",
-        "status": "NOT_RUN",
+        "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "new candidate not yet verified"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
       },
       {
         "id": "V9-B10",
@@ -509,7 +509,7 @@
         "id": "V9-B15",
         "status": "PARTIAL",
         "evidence": "execution/P02/checkpoint.json",
-        "blocker": "regression correction pending CI"
+        "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending"
       },
       {
         "id": "V9-B16",

@@ -15,6 +15,8 @@ function v10PermissionAllows(contract,action){
 export function allowAction(contract,action){
  if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions)||typeof action!=="string")return false;
  if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;
+ // Explicit public operations must honor a blanket network prohibition even when called directly.
+ if(["search_public","read_public","download","upload","send"].includes(action)&&contract.forbidden_actions.includes("network"))return false;
  if(Object.hasOwn(contract,"scope_v10")&&!scopeAllowsV10(contract.scope_v10,action))return false;
  if(Object.hasOwn(contract,"permissions_v10")){
   if(!v10PermissionAllows(contract,action))return false;

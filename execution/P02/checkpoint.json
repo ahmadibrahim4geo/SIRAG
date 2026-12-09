@@ -47,32 +47,27 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI",
-    "Review responsibility activation and individual role evidence",
-    "Migrate and verify critical rules before any SKILL replacement; inherited gate and handover mapping pending",
-    "Continue full permission coverage and local tests"
+    "Verify CI; generate actual source partition receipt",
+    "Complete remaining operation-level inventory, semantic rule mapping, inherited gates, and local handover",
+    "Do not activate compact SKILL or claim P02 accepted"
   ],
   "last_work": {
-    "parent_commit": "fd7ad96ef94d84d90558346ed8178f6669033ca0",
-    "role_responsibilities": 28,
-    "additional_domain_facets": 2,
-    "canonical_roles": 16,
-    "bootstrap_review": {
-      "baseline_bytes": 69528,
-      "draft_bytes": 12009,
-      "active": false,
-      "critical_rule_coverage": "NOT_VERIFIED"
+    "parent_commit": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
+    "verified_ci": {
+      "run_id": 48328819128,
+      "sha": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
+      "conclusion": "success"
     },
-    "status": "PENDING_CI",
-    "regression": {
-      "run_id": 48328144037,
-      "sha": "258e89b9f884d6906a89f8edb7328537dbbb500e",
-      "job": "offline",
-      "test": "phase12_behaviour_20.test.mjs:76",
-      "cause": "legacy project-relative charter denied",
-      "fix": "lexical relative-path comparison under fixed virtual root, no traversal or absolute mixing",
-      "status": "FIXED_IN_CODE_PENDING_CI"
-    }
+    "regression": "CLOSED_FOR_EXECUTED_FIXTURES",
+    "skill_source_partition": {
+      "sections": 23,
+      "lines": 262,
+      "critical_review_ranges": 8,
+      "status": "PENDING_CI",
+      "active": false
+    },
+    "responsibility_workflow": "IMPLEMENTED_PENDING_CI",
+    "direct_permission_guard": "IMPLEMENTED_PENDING_CI"
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

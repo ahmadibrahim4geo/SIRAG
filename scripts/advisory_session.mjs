@@ -56,7 +56,7 @@ export function applyEvent(s,e,readEvidence){
  case "propose_outline":return proposeAcademicOutline(s,e.proposal);
  case "decide_outline":return decideAcademicOutline(s,e.selection);
  case "record_role":return recordResearchRole(s,e.observation,readEvidence);
- case "v10_workflow_start":return startV10Workflow(s,e.step_inputs??{},e.execution_mode,readEvidence);
+ case "v10_workflow_start":return startV10Workflow(s,e.step_inputs??{},e.execution_mode,readEvidence,e.responsibility_ids);
  case "v10_workflow_resume":return resumeV10Workflow(s,e.step_inputs,readEvidence);
  case "v10_workflow_outcome":return recordV10WorkflowOutcome(s,e.outcome,readEvidence);
  case "answer":return answer(s,e.key,e.status,e.value);
