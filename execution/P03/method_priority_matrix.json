@@ -1,0 +1,2323 @@
+{
+  "schema_version": "1.0",
+  "formula": "score = 4*risk + 3*downstream_dependence + 2*frequency + 3*evidence_gap + readiness (+ safety_override)",
+  "baseline_count": 101,
+  "extension_count": 27,
+  "total_methods": 128,
+  "tier_counts": {
+    "P0": 2,
+    "P1": 31,
+    "P2": 95
+  },
+  "acceptance_status_counts": {
+    "FIXTURE_ONLY": 128
+  },
+  "independent_accepted_count": 0,
+  "methods": [
+    {
+      "method_id": "flood",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P0",
+      "safety_override": true,
+      "factors": {
+        "risk": 3,
+        "downstream_dependence": 3,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 35,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "watershed",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P0",
+      "safety_override": true,
+      "factors": {
+        "risk": 3,
+        "downstream_dependence": 3,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 35,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "areal-interpolation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "climate-extremes",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "climate-interpolation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "climate-mean",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "climate-trend",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "coastal-risk",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "drought",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "horn-slope",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "kriging",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "land-use-transition",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "landsat-c2-qa-scaling",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "landscape-connectivity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "landscape-metrics",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "landslide",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "moran-i",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "population-change",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "population-concentration",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "population-density",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "population-distribution",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-autocorrelation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-equity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-gini",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-join",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-ml",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-regression",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spatial-weights",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spectral-indices",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "terrain-panorama",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "urban-growth",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "urban-sprawl",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "urban-suitability",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P1",
+      "safety_override": false,
+      "factors": {
+        "risk": 2,
+        "downstream_dependence": 2,
+        "frequency": 2,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 28,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "accessibility",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "ahp",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "alphaearth-dequantization",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "aspect",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "buffer",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "capacity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "centrality",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "change-detection",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "change-trend",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "clark-evans-r",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "classification",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "clip",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "closest-facility",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "connectivity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "cooper-jacob-1946",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "coverage",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "crime-rate-per-100k",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "cross-validation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "culvert-inlet-outlet",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "curvature",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "desertification",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "dissolve",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "drainage-morphometry",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "e2sfca-gaussian",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "efficiency",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "efficiency-gap-electoral",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "epa-swmm-5.2-adapter",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "erase",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "erosion",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "euclidean-distance",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "fill-breach",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "flow-accumulation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "flow-direction",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "fragmentation",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "fuzzy-overlay",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "geodesic-distance",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "geomorphometry",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "getis-ord-gi-star",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "gwr-mgwr",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "hillshade",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "hydrochemical-cbe-sar",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "idw",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "intersect",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "kernel-density",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "line-of-sight",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "lisa",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "lst",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "manning-si",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "mgwr-gam-backfitting",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "ml-classification-regression",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "model-diagnostics",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "modflow6-manual-deck-probe",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "muskingum-routing",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "near",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "nearest-neighbor",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "nrcs-cn-si",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "nse-kge-pbias",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "od-cost-matrix",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "ogc-sensorthings-8check-qc",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "overlay",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "point-density",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "point-pattern",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "preprocessing",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "profiles",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "proximity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "quadrat",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "random-forest",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "rational-si",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "rbf",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "reilly-breaking-point",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "seasonal-comparison",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "sensitivity",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "service-area",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "service-indicators",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "shortest-path",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "site-selection",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "space-time",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "space-time-prism-ppa",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "spline",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "stac-cog-zarr-geoparquet",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "step-drawdown-jacob",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "stream-extraction",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "suitability",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "theis-1935",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "theis-recovery",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "thiem-1906",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "time-series",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "topsis",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "tpi",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "tri",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "union",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "viewshed",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "w3c-prov-rocrate-croissant",
+      "source_matrix": "extension_27",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "weighted-overlay",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    },
+    {
+      "method_id": "xgboost",
+      "source_matrix": "baseline_101",
+      "discipline": "UNCLASSIFIED",
+      "priority_tier": "P2",
+      "safety_override": false,
+      "factors": {
+        "risk": 1,
+        "downstream_dependence": 1,
+        "frequency": 1,
+        "evidence_gap": 3,
+        "readiness": 1
+      },
+      "score": 19,
+      "acceptance_status": "FIXTURE_ONLY",
+      "independent_human_review": "BLOCKED_HUMAN",
+      "limitations": "Automated fixture/numeric verification is not independent human scientific acceptance."
+    }
+  ],
+  "limitations": "Priority ordering only; never drops scope or replaces independent qualified scientific review."
+}

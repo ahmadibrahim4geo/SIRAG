@@ -1,10 +1,10 @@
 {
   "source_matrix_sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1",
   "source_commit": "46cf9cb847cb24c3c56042ba2b4b86ea94a1e219",
-  "assessment": "READY_FOR_OWNER_REVIEW_ONLY",
-  "p02_acceptance": "NOT_ACCEPTED",
-  "p01_acceptance": "NOT_ACCEPTED",
-  "p03_authorization": "NOT_REQUESTED_OR_GRANTED_IN_THIS_TURN",
+  "assessment": "AUTHORIZED_AND_EXECUTED_IN_P03",
+  "p02_acceptance": "PARTIAL_OWNER_AUTHORIZED_TRANSITION_WITH_OPEN_BLOCKERS",
+  "p01_acceptance": "PARTIAL_OWNER_AUTHORIZED_TRANSITION_WITH_OPEN_BLOCKERS",
+  "p03_authorization": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
   "p03_requirements": [
     "P03-R01",
     "P03-R02",

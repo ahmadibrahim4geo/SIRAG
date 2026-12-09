@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "adr_path": "execution/P01/ADR-normative-precedence.md",
-  "status": "PROPOSED_CONFLICT_MAPPED_AWAITING_OWNER_APPROVAL",
-  "owner_approval_id": null,
+  "status": "APPROVED_BY_OWNER",
+  "owner_approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
   "hierarchy": [
     {
       "rank": 1,

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence-memory-v10",
+  "type": "object",
+  "required": ["schema_version", "project_id", "consent", "records"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "consent": { "type": "boolean" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "version",
+          "sha256",
+          "rights_status",
+          "access_status",
+          "publication_status",
+          "checked_at",
+          "freshness_ttl_days",
+          "locator"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "rights_status": { "enum": ["CLEARED", "REFERENCE_ONLY", "UNKNOWN", "RESTRICTED"] },
+          "access_status": { "enum": ["FULL_TEXT", "ABSTRACT_AVAILABLE", "METADATA_ONLY", "LINK_ONLY", "UNAVAILABLE"] },
+          "publication_status": { "enum": ["CURRENT", "CORRECTED", "RETRACTED", "WITHDRAWN", "EXPRESSION_OF_CONCERN", "UNVERIFIED"] },
+          "checked_at": { "type": "string", "minLength": 10 },
+          "freshness_ttl_days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+          "locator": { "type": "string", "minLength": 1 },
+          "title": { "type": ["string", "null"] },
+          "doi": { "type": ["string", "null"] },
+          "invalidated": { "type": "boolean" },
+          "invalidation_reason": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

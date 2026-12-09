@@ -1,4 +1,4 @@
-# Release policy — proposal, owner approval pending
+# Release policy — APPROVED_BY_OWNER (`OWNER-LIVE-2026-12-09-P03-AND-ADRS`; no release before P11)
 
 - Plan version 10.0 does not change the product label 4.1.0. Use semantic product versions; separate development, RC and stable channels, source commit, package version and artifact hash.
 - No final release, tag, marketplace publication or tracked package update before P11 and explicit owner approval. Development CI artifacts are not releases.

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "citation-card-v3",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "citation_id",
+    "claim_ids",
+    "quote_type",
+    "source",
+    "locator",
+    "identity_status",
+    "access_status",
+    "extraction_method",
+    "edition_match",
+    "support_status",
+    "quality_status",
+    "review_kind",
+    "rights_status",
+    "verification_status",
+    "requires_manual_check"
+  ],
+  "properties": {
+    "schema_version": { "const": "3.0" },
+    "citation_id": { "type": "string", "minLength": 1 },
+    "claim_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "quote_type": { "enum": ["direct", "paraphrase", "secondary", "self", "data_or_visual", "formal_only"] },
+    "quote_text": { "type": ["string", "null"] },
+    "paraphrase": { "type": ["string", "null"] },
+    "source_kind": { "enum": ["SCIENTIFIC_EVIDENCE", "LANGUAGE_RULE", "LINGUISTIC_WITNESS", "ACADEMIC_STYLE"] },
+    "source": {
+      "type": "object",
+      "required": ["source_id"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "title": { "type": ["string", "null"] },
+        "year": { "type": ["integer", "string", "null"] },
+        "edition": { "type": ["string", "null"] },
+        "doi": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "locator": {
+      "type": "object",
+      "properties": {
+        "physical_page": { "type": ["integer", "string", "null"] },
+        "printed_page": { "type": ["integer", "string", "null"] },
+        "section": { "type": ["string", "null"] },
+        "paragraph": { "type": ["integer", "string", "null"] },
+        "table": { "type": ["string", "null"] },
+        "figure": { "type": ["string", "null"] },
+        "bbox": { "type": ["array", "null"] }
+      }
+    },
+    "identity_status": { "enum": ["MATCHED", "AMBIGUOUS", "NOT_FOUND", "NOT_CHECKED"] },
+    "access_status": { "enum": ["FULL_TEXT", "ABSTRACT_AVAILABLE", "METADATA_ONLY", "LINK_ONLY", "UNAVAILABLE"] },
+    "extraction_method": { "enum": ["NATIVE_TEXT", "OCR", "MANUAL", "NONE"] },
+    "edition_match": { "enum": ["EXACT", "DIFFERENT", "UNKNOWN"] },
+    "support_status": { "enum": ["SUPPORTS", "PARTIAL", "CONTRADICTS", "INSUFFICIENT", "NOT_CHECKED"] },
+    "quality_status": { "enum": ["REVIEWED_WITH_LIMITS", "NOT_REVIEWED", "RETRACTED", "CORRECTED"] },
+    "review_kind": { "enum": ["NONE", "AUTOMATED", "AGENT_REVIEW", "HUMAN_REVIEW"] },
+    "rights_status": { "enum": ["CLEARED", "REFERENCE_ONLY", "UNKNOWN", "RESTRICTED"] },
+    "verification_status": {
+      "enum": [
+        "VERIFIED_LOCAL",
+        "VERIFIED_DIGITALLY",
+        "VERIFIED_OCR",
+        "UNVERIFIABLE_AUTOMATICALLY",
+        "LINK_ONLY",
+        "METADATA_ONLY",
+        "UNVERIFIED",
+        "VERIFIED_MANUALLY"
+      ]
+    },
+    "reason": { "type": ["string", "null"] },
+    "requires_manual_check": { "type": "boolean" },
+    "action_required": { "type": ["string", "null"] },
+    "secondary_source_note": { "type": ["string", "null"] },
+    "reference_version": { "type": ["string", "null"] },
+    "attempt_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

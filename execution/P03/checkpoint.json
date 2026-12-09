@@ -1,0 +1,54 @@
+{
+  "plan_version": "10.0",
+  "phase": "P03",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "092df66178c7431584241b8d0399a01742767e1d",
+  "baseline_verified_ci": {
+    "run_id": 48362116691,
+    "sha": "092df66178c7431584241b8d0399a01742767e1d",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-09",
+    "approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
+    "source": "Explicit live owner reply approving ADRs and authorizing continuation into remaining phases starting with P03",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P03-R01": "PARTIAL",
+    "P03-R02": "PARTIAL",
+    "P03-R03": "PARTIAL",
+    "P03-R04": "PARTIAL",
+    "P03-R05": "PARTIAL",
+    "P03-R06": "PARTIAL",
+    "P03-R07": "PARTIAL",
+    "V5-R03": "PARTIAL",
+    "AW-R03": "PARTIAL",
+    "V9-R10": "PASS_INVENTORY",
+    "V9-R11": "PARTIAL",
+    "V9-R18": "PASS_P03_SCOPE",
+    "V9-R24": "PASS",
+    "V10-R12": "PARTIAL",
+    "V10-R13": "PARTIAL",
+    "V10-R14": "PARTIAL"
+  },
+  "deliverables": [
+    "core/contracts/citation-card.schema.json",
+    "core/contracts/evidence-memory.schema.json",
+    "core/evidence/evidence-ledger-v10.mjs",
+    "core/evidence/evidence-memory-v10.mjs",
+    "core/evidence/data-quality-v10.mjs",
+    "scripts/blue_citation_annotator.py",
+    "scripts/v10_method_priority.mjs",
+    "tests/v10_p03_evidence_research.test.mjs",
+    "tests/test_v10_p03_blue_and_documents.py",
+    "execution/P03/method_priority_matrix.json"
+  ],
+  "open_blockers": [
+    "Independent qualified human scientific/linguistic review (BLOCKED_HUMAN) for 128 methods (independent_accepted_count=0) and blinded AW-A05 rubric",
+    "Local Tesseract OCR binary not installed on host (OCR_UNAVAILABLE_LOCAL; blue manual-check fallback verified)",
+    "P04 entry requires explicit owner approval after reviewing P03 handover"
+  ],
+  "next_phase": "P04_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

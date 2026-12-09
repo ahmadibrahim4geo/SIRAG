@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "phase": "P03",
+  "baseline_commit": "092df66178c7431584241b8d0399a01742767e1d",
+  "requirements": [
+    {"id": "P03-R01", "status": "PARTIAL", "artifacts": ["core/contracts/citation-card.schema.json", "core/evidence/evidence-ledger-v10.mjs"], "test_ids": ["P03-R01-T01", "P03-R01-T02", "P03-R01-T03", "E02", "E04"], "blocker": "Independent human review of real manuscripts open"},
+    {"id": "P03-R02", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs", "scripts/research_source_folder.py"], "test_ids": ["P03-R02-T01", "P03-R02-T02", "P03-R02-T03", "E01", "E05", "E10"], "blocker": "Host-level OS sandbox isolation beyond preflight checks"},
+    {"id": "P03-R03", "status": "PARTIAL", "artifacts": ["scripts/blue_citation_annotator.py"], "test_ids": ["P03-R03-T01", "P03-R03-T02", "P03-R03-T03", "E03", "AW-T005"], "blocker": "Local Tesseract OCR binary not installed (blue manual fallback verified with DOCX/PDF/MD readback)"},
+    {"id": "P03-R04", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs", "scripts/systematic_review_flow.mjs", "scripts/research_plan_orchestrator.mjs"], "test_ids": ["P03-R04-T01", "P03-R04-T02", "P03-R04-T03", "E29"], "blocker": "Human independent dual-screener blinding not automated"},
+    {"id": "P03-R05", "status": "PARTIAL", "artifacts": ["core/evidence/data-quality-v10.mjs"], "test_ids": ["P03-R05-T01", "P03-R05-T02", "P03-R05-T03", "E29"], "blocker": "Geospatial engine integration for P06 datasets deferred to P06"},
+    {"id": "P03-R06", "status": "PARTIAL", "artifacts": ["scripts/blue_citation_annotator.py", "scripts/word_revisions.py", "scripts/academic_document_repair.py", "core/role-router/examiner.mjs"], "test_ids": ["P03-R06-T01", "P03-R06-T02", "P03-R06-T03", "E17", "E18", "E19"], "blocker": "Full visual human typography audit deferred to P10"},
+    {"id": "P03-R07", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs"], "test_ids": ["P03-R07-T01", "P03-R07-T02", "P03-R07-T03"], "blocker": "Real-world publication disclosure audit remains per-manuscript"},
+    {"id": "V5-R03", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs", "scripts/blue_citation_annotator.py"], "test_ids": ["V5-R03-STYLE-SEP", "E03"], "blocker": "Full Arabic linguistic source bank expansion continues in P04"},
+    {"id": "AW-R03", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs", "scripts/blue_citation_annotator.py"], "test_ids": ["AW-T004", "AW-T005"], "blocker": "Blinded human rubric for AW-A05 remains BLOCKED_HUMAN"},
+    {"id": "V9-R10", "status": "PASS_INVENTORY", "artifacts": ["scripts/v10_method_priority.mjs", "execution/P03/method_priority_matrix.json"], "test_ids": ["V9-R10-128-METHODS"], "blocker": null},
+    {"id": "V9-R11", "status": "PARTIAL", "artifacts": ["execution/P03/method_priority_matrix.json"], "test_ids": ["V9-R11-PRIORITY-SCORE"], "blocker": "Independent qualified human scientific review required for INDEPENDENT_ACCEPTED (0/128)"},
+    {"id": "V9-R18", "status": "PASS_P03_SCOPE", "artifacts": ["execution/P01/source_route_registry.json", "execution/P01/local_baseline_receipt.json"], "test_ids": ["LOCAL-010-LIVE-8-ROUTES"], "blocker": "P07 adapter security hardening remains in P07"},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P03/stage_docs_sync.json", "scripts/v10_canonical_registry.mjs"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V10-R12", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs", "core/contracts/citation-card.schema.json"], "test_ids": ["V10-T034", "V10-T035", "V10-T036"], "blocker": "Independent human scientific validation remains open"},
+    {"id": "V10-R13", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-ledger-v10.mjs"], "test_ids": ["V10-T037", "V10-T038", "V10-T039"], "blocker": "Multi-host native subagent E2E deferred to P08"},
+    {"id": "V10-R14", "status": "PARTIAL", "artifacts": ["core/evidence/evidence-memory-v10.mjs", "core/contracts/evidence-memory.schema.json"], "test_ids": ["V10-T040", "V10-T041", "V10-T042"], "blocker": "Host persistent encrypted storage & multi-session E2E deferred to P08"}
+  ],
+  "gates": [
+    {"id": "A05", "status": "PASS_FIXTURES", "evidence": "tests/v10_p03_evidence_research.test.mjs"},
+    {"id": "A06", "status": "PASS_FIXTURES", "evidence": "core/contracts/citation-card.schema.json + tests/v10_p03_evidence_research.test.mjs"},
+    {"id": "A07", "status": "PASS_FIXTURES", "evidence": "scripts/blue_citation_annotator.py + tests/test_v10_p03_blue_and_documents.py"},
+    {"id": "A08", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-ledger-v10.mjs"},
+    {"id": "A09", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-ledger-v10.mjs (buildDisclosureAndIntegrityReport)"},
+    {"id": "A15", "status": "PASS_FIXTURES", "evidence": "core/evidence/data-quality-v10.mjs"},
+    {"id": "A16", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-ledger-v10.mjs (buildSearchLog) + scripts/core.mjs"},
+    {"id": "A18", "status": "PASS_FIXTURES", "evidence": "tests/test_v10_p03_blue_and_documents.py (base text & #C00000 preserved)"},
+    {"id": "V5-A01", "status": "PARTIAL", "evidence": "core/evidence/evidence-ledger-v10.mjs", "blocker": "Full Arabic corpus expansion in P04"},
+    {"id": "V5-A02", "status": "PASS_FIXTURES", "evidence": "tests/test_v10_windows_and_cli_policy.py + tests/test_v10_protected_output.py"},
+    {"id": "V5-A04", "status": "PARTIAL", "evidence": "core/contracts/language-policy-v10.mjs", "blocker": "Rule bank expansion in P04"},
+    {"id": "V5-A05", "status": "PARTIAL", "evidence": "core/evidence/evidence-ledger-v10.mjs", "blocker": "Blinded human rubric"},
+    {"id": "V5-A06", "status": "PASS_FIXTURES", "evidence": "tests/test_v10_p03_blue_and_documents.py"},
+    {"id": "AW-A05", "status": "BLOCKED_HUMAN", "evidence": "tests/v10_p03_evidence_research.test.mjs", "blocker": "Independent blinded human rubric required"},
+    {"id": "AW-A08", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-ledger-v10.mjs"},
+    {"id": "AW-A09", "status": "PASS_FIXTURES", "evidence": "scripts/blue_citation_annotator.py + tests/v10_p03_evidence_research.test.mjs"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P03/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B08", "status": "PARTIAL", "evidence": "execution/P03/method_priority_matrix.json", "blocker": "Independent human scientific review (0/128)"},
+    {"id": "V9-B12", "status": "PASS_P03_SCOPE", "evidence": "execution/P01/local_baseline_receipt.json (8/8 live public metadata routes)"},
+    {"id": "V10-G06", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-memory-v10.mjs + tests/v10_p03_evidence_research.test.mjs"},
+    {"id": "V10-G08", "status": "PASS_FIXTURES", "evidence": "core/evidence/evidence-ledger-v10.mjs + tests/v10_p03_evidence_research.test.mjs"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/academic_evidence.mjs",
+      "scripts/citation_integrity.mjs",
+      "scripts/systematic_review_flow.mjs",
+      "scripts/research_plan_orchestrator.mjs",
+      "scripts/research_source_folder.py",
+      "scripts/word_revisions.py",
+      "core/role-router/examiner.mjs",
+      "core/scientific-reasoning/advanced-research.mjs"
+    ],
+    "new_p03_modules": [
+      "core/contracts/citation-card.schema.json",
+      "core/contracts/evidence-memory.schema.json",
+      "core/evidence/evidence-ledger-v10.mjs",
+      "core/evidence/evidence-memory-v10.mjs",
+      "core/evidence/data-quality-v10.mjs",
+      "scripts/blue_citation_annotator.py",
+      "scripts/v10_method_priority.mjs"
+    ]
+  }
+}

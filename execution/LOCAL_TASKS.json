@@ -187,12 +187,13 @@
       ],
       "procedure": "راجع ADR-normative-precedence وrelease_policy مع المالك؛ بدء P02 ليس اعتماداً تلقائياً لهذه القرارات ولا إذناً بالنشر النهائي. راجع stage_docs_sync.json، وأكمل جميع إحالات runtime canonical والوثائق والحزم قبل أي اعتماد؛ ADR لا يزال مقترحاً.",
       "evidence": "قرار مؤرخ وصريح لكل ADR؛ conflict mapping وmigration/rollback.",
-      "status": "BLOCKED_OWNER_APPROVAL",
+      "status": "PASS",
       "actual_receipts": [
         {
           "path": "execution/P01/ADR-normative-precedence-conflict-map.json",
           "verified_at": "2026-12-09",
-          "summary": "Conflict-level mapping (CONF-001..CONF-005) and canonical docs checker (stage_docs_sync.json IN_SYNC) prepared; awaiting explicit owner sign-off on ADR-normative-precedence.md and release_policy.md."
+          "approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
+          "summary": "Owner explicitly approved ADR-normative-precedence.md (CONF-001..CONF-005) and release_policy.md in live conversation; canonical docs check IN_SYNC."
         }
       ],
       "assigned_to": "local agent",

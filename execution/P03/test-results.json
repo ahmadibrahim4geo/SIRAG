@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "phase": "P03",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "092df66178c7431584241b8d0399a01742767e1d",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 404,
+      "passed": 404,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_p03_and_security_suite": {
+      "command": "python -m unittest tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py -v",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P03 commit to main.",
+    "Independent human scientific/linguistic evaluation remains BLOCKED_HUMAN."
+  ]
+}

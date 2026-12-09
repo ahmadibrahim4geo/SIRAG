@@ -1,0 +1,44 @@
+{
+  "phase": "P03",
+  "requirement_id": "P03-BUNDLE",
+  "status": "PARTIAL",
+  "baseline_commit": "092df66178c7431584241b8d0399a01742767e1d",
+  "candidate_commit": "PENDING_COMMIT_PUSH",
+  "input_hashes": [
+    "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1"
+  ],
+  "artifact_paths": [
+    "core/contracts/citation-card.schema.json",
+    "core/contracts/evidence-memory.schema.json",
+    "core/evidence/evidence-ledger-v10.mjs",
+    "core/evidence/evidence-memory-v10.mjs",
+    "core/evidence/data-quality-v10.mjs",
+    "scripts/blue_citation_annotator.py",
+    "scripts/v10_method_priority.mjs",
+    "tests/v10_p03_evidence_research.test.mjs",
+    "tests/test_v10_p03_blue_and_documents.py",
+    "execution/P03/method_priority_matrix.json"
+  ],
+  "artifact_manifest": "execution/P03/artifact-manifest.json",
+  "test_ids": [
+    "P03-R01-T01", "P03-R01-T02", "P03-R01-T03",
+    "P03-R02-T01", "P03-R02-T02", "P03-R02-T03",
+    "P03-R03-T01", "P03-R03-T02", "P03-R03-T03",
+    "P03-R04-T01", "P03-R04-T02", "P03-R04-T03",
+    "P03-R05-T01", "P03-R05-T02", "P03-R05-T03",
+    "P03-R06-T01", "P03-R06-T02", "P03-R06-T03",
+    "P03-R07-T01", "P03-R07-T02", "P03-R07-T03",
+    "E01", "E02", "E03", "E04", "E05", "E10", "E17", "E18", "E19", "E29",
+    "AW-T004", "AW-T005",
+    "V10-T034", "V10-T035", "V10-T036",
+    "V10-T037", "V10-T038", "V10-T039",
+    "V10-T040", "V10-T041", "V10-T042"
+  ],
+  "runtime": "Windows NT 10.0.26300.0 | Node v26.7.0 | Python 3.14.7",
+  "reviewer_kind": "AUTOMATED",
+  "limitations": [
+    "Automated functional & readback verification only; independent human scientific/linguistic review remains BLOCKED_HUMAN.",
+    "Local Tesseract OCR binary not installed; scanned PDFs trigger blue manual-verification annotations."
+  ],
+  "approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS"
+}
