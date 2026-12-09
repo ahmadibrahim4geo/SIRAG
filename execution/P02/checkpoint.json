@@ -28,8 +28,8 @@
     "V10-R09": "PARTIAL",
     "V10-R10": "PARTIAL",
     "V10-R11": "PARTIAL",
-    "V5-R02": "NOT_STARTED",
-    "AW-R02": "NOT_STARTED"
+    "V5-R02": "PARTIAL",
+    "AW-R02": "PARTIAL"
   },
   "first_patch": {
     "files": [
@@ -47,17 +47,22 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify CI of context-memory and canonical links",
-    "Complete scope/depth/extent and per-operation receipts; map missing roles and real modes",
-    "Complete P02 language/AWIB governance contracts and audit gates",
-    "Continue local task receipts; P01/P02 not accepted"
+    "Verify candidate CI",
+    "Integrate role execution mode and receipt verification",
+    "Review AWIB schema against all subtype contracts, protected span and retrieval paths",
+    "Complete P02 gates and local tasks"
   ],
   "last_work": {
-    "parent_commit": "d018e256363c79159696da0f2eedeb636dca14b3",
-    "role_crosswalk": 16,
-    "canonical_summary": "IMPLEMENTED_PENDING_CI",
+    "parent_commit": "c7aa32de5239bfeca95067d8096cbb48291e8a26",
+    "ci_verified": {
+      "run_id": 48325860953,
+      "sha": "c7aa32de5239bfeca95067d8096cbb48291e8a26",
+      "conclusion": "success"
+    },
+    "scope_policy": "IMPLEMENTED_PENDING_CI",
+    "v5_awib": "IMPLEMENTED_STRUCTURAL_VALIDATION_PENDING_CI",
     "limitations": [
-      "Curated related links, not role invocation proofs; full method/knowledge/evaluation coverage and all documentation surfaces pending."
+      "Opt-in scope overlay, not full operation authorization coverage. Declared spans are not automatic detection; source/rights and review assertions require independent evidence. No new approved AWIB cards."
     ]
   },
   "owner_architecture_decision": {

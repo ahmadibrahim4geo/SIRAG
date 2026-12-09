@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "axes": {
+    "scope": [
+      "SCOPE-L0",
+      "SCOPE-L1",
+      "SCOPE-L2",
+      "SCOPE-L3"
+    ],
+    "depth": [
+      "structural",
+      "evidence_local",
+      "evidence_extended",
+      "methodological"
+    ],
+    "extent": [
+      "span",
+      "section",
+      "subtree",
+      "document",
+      "project"
+    ],
+    "operation": [
+      "ADVISE_ONLY",
+      "EXECUTE_LOCAL",
+      "EXECUTE_AUTHORIZED_REMOTE",
+      "HYBRID"
+    ]
+  },
+  "actions": [
+    "read",
+    "write",
+    "run",
+    "network",
+    "search_public",
+    "read_public",
+    "download",
+    "upload",
+    "install",
+    "sync",
+    "spend",
+    "publish",
+    "delete",
+    "overwrite",
+    "copy_external",
+    "execute_external",
+    "send"
+  ],
+  "local_only": [
+    "read",
+    "write",
+    "run"
+  ],
+  "structural_only": [
+    "read"
+  ],
+  "conflict_order": [
+    "SAFETY_RIGHTS_INTEGRITY",
+    "RESEARCHER_PERMISSION",
+    "MEANING_FACTS",
+    "METHOD",
+    "STYLE",
+    "FORMAT"
+  ],
+  "status": "RESTRICTIVE_OPT_IN_NOT_SANDBOX"
+}

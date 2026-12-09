@@ -267,6 +267,23 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7"
+    },
+    {
+      "id": "LOCAL-016",
+      "phase": "P02/P04",
+      "priority": "P0",
+      "title": "مراجعة حوكمة AWIB والشواهد العربية",
+      "requirements": [
+        "V5-R02",
+        "AW-R02"
+      ],
+      "procedure": "اختبر العقود مع محركات اللغة الحالية وملفات اصطناعية، تحقق من اكتمال اكتشاف المقاطع المحمية وحقوق الطبعة والشاهد والقاعدة وفصل الأسلوب عن الحقيقة. راجع مخطط البطاقة لكل نوع والـfamily/parallel splits ومراجعة بشرية مستقلة؛ لا تروج DRAFT دون دليل.",
+      "evidence": "source/version/locator/rights/fixture IDs/actual semantic review/receipt hashes; no private text",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "c7aa32de5239bfeca95067d8096cbb48291e8a26"
     }
   ]
 }

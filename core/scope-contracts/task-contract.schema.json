@@ -366,6 +366,51 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "scope_v10": {
+      "type": "object",
+      "required": [
+        "scope",
+        "depth",
+        "extent",
+        "operation"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "SCOPE-L0",
+            "SCOPE-L1",
+            "SCOPE-L2",
+            "SCOPE-L3"
+          ]
+        },
+        "depth": {
+          "enum": [
+            "structural",
+            "evidence_local",
+            "evidence_extended",
+            "methodological"
+          ]
+        },
+        "extent": {
+          "enum": [
+            "span",
+            "section",
+            "subtree",
+            "document",
+            "project"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "ADVISE_ONLY",
+            "EXECUTE_LOCAL",
+            "EXECUTE_AUTHORIZED_REMOTE",
+            "HYBRID"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true

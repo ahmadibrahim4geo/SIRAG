@@ -1,3 +1,4 @@
+import {validateScopeV10} from "../scope-contracts/policy-v10.mjs";
 import {validatePermissionOverlay} from "../scope-contracts/delegation-v10.mjs";
 import {describeSelectedSkillArchitecture} from "./skill-architecture.mjs";
 import { readFileSync } from "node:fs";
@@ -518,6 +519,7 @@ export function extractTaskContract(prompt, options = {}) {
   const contract = {
     task_id: options.task_id || `TASK-${Date.now()}`,
     ...(Object.hasOwn(options,"permissions_v10")?{permissions_v10:validatePermissionOverlay(options.permissions_v10)}:{}),
+    ...(Object.hasOwn(options,"scope_v10")?{scope_v10:validateScopeV10(options.scope_v10)}:{}),
     intent: raw,
     mode: cls.mode,
     review_type: cls.subroute?.intent || cls.mode,

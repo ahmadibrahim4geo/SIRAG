@@ -65,6 +65,55 @@
         "NOT_RUN",
         "NOT_APPLICABLE"
       ]
+    },
+    "language_evidence_v5": {
+      "type": "object",
+      "required": [
+        "version",
+        "locator",
+        "actually_read",
+        "register",
+        "rights_status",
+        "source_kind"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actually_read": {
+          "type": "boolean"
+        },
+        "register": {
+          "enum": [
+            "MODERN_ACADEMIC",
+            "CLASSICAL_LANGUAGE",
+            "SACRED_TEXT",
+            "OTHER"
+          ]
+        },
+        "rights_status": {
+          "enum": [
+            "CLEARED",
+            "REFERENCE_ONLY",
+            "UNKNOWN",
+            "RESTRICTED"
+          ]
+        },
+        "source_kind": {
+          "enum": [
+            "LANGUAGE_RULE",
+            "LINGUISTIC_WITNESS",
+            "ACADEMIC_STYLE",
+            "SCIENTIFIC_EVIDENCE"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true

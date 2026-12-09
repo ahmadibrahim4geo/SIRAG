@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AWIB v6 card",
+  "type": "object",
+  "required": [
+    "id",
+    "schema_version",
+    "primary_type",
+    "locale",
+    "domain_ids",
+    "genre",
+    "section",
+    "function_id",
+    "family_id",
+    "parallel_family_id",
+    "parent_id",
+    "text_original",
+    "sense_id",
+    "slots",
+    "context",
+    "counter_context",
+    "allowed_variants",
+    "evidence_condition",
+    "claim_strength",
+    "source_ids",
+    "source_locators",
+    "license_status",
+    "origin",
+    "review_status",
+    "split",
+    "created_at",
+    "hash",
+    "test_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": "6.0"
+    },
+    "primary_type": {
+      "enum": [
+        "lexical",
+        "collocation",
+        "sentence",
+        "paragraph",
+        "argument",
+        "contrastive"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain_ids": {
+      "type": "array"
+    },
+    "genre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "function_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parallel_family_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text_original": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sense_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "slots": {
+      "type": "array"
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counter_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allowed_variants": {
+      "type": "array"
+    },
+    "evidence_condition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_strength": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ids": {
+      "type": "array"
+    },
+    "source_locators": {
+      "type": "array"
+    },
+    "license_status": {
+      "enum": [
+        "CLEARED",
+        "REFERENCE_ONLY",
+        "UNKNOWN",
+        "RESTRICTED",
+        "original_pending_review"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "enum": [
+        "DRAFT",
+        "REVIEWED",
+        "APPROVED",
+        "QUARANTINED",
+        "BLOCKED_HUMAN"
+      ]
+    },
+    "split": {
+      "enum": [
+        "train",
+        "dev",
+        "holdout"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "test_ids": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

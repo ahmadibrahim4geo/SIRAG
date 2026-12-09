@@ -1,3 +1,4 @@
+import {scopeAllowsV10,policyReceipt} from "../core/scope-contracts/policy-v10.mjs";
 // Optional V10 permission constraints narrow legacy grants; never expand them.
 function v10PermissionAllows(contract,action){
  const p=contract.permissions_v10;
@@ -14,6 +15,7 @@ function v10PermissionAllows(contract,action){
 export function allowAction(contract,action){
  if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions)||typeof action!=="string")return false;
  if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;
+ if(Object.hasOwn(contract,"scope_v10")&&!scopeAllowsV10(contract.scope_v10,action))return false;
  if(Object.hasOwn(contract,"permissions_v10")){
   if(!v10PermissionAllows(contract,action))return false;
   if(["write","run","sync","spend","search_public","read_public"].includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
@@ -41,3 +43,5 @@ export function shortestPath(edges,start,goals){if(!Array.isArray(edges)||!Array
 export function checkJoin(left,right){const counts=rows=>{const m=new Map();for(const k of rows){if(k===null||k===undefined||k==="")continue;m.set(k,(m.get(k)??0)+1)}return m};const a=counts(left),b=counts(right);return {duplicate_left:[...a].filter(x=>x[1]>1).map(x=>x[0]),duplicate_right:[...b].filter(x=>x[1]>1).map(x=>x[0]),unmatched_left:left.filter(k=>k==null||k===""||!b.has(k)),missing_right:right.filter(k=>k==null||k==="").length}}
 
 export function sourceSupport(source,claim){if(!source||!claim||!source.verified_metadata)return "UNVERIFIED";if(claim.requires_full_text&&source.access_level!=="FULL_TEXT"&&source.access_level!=="USER_PROVIDED")return "UNVERIFIED";if(!claim.locator||!claim.evidence_summary)return "UNVERIFIED";return "REQUIRES_HUMAN_OR_AGENT_SEMANTIC_REVIEW"}
+
+export function actionDecisionReceipt(contract,action){return policyReceipt(contract,action,allowAction);}
