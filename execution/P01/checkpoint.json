@@ -26,7 +26,8 @@
     "V9-R03": "PARTIAL",
     "V9-R09": "PARTIAL",
     "V9-R16": "PARTIAL",
-    "ML-R01": "PARTIAL"
+    "ML-R01": "PARTIAL",
+    "V9-R05": "PARTIAL"
   },
   "decision": {
     "date": "2026-12-09",
@@ -35,9 +36,11 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Complete canonical claim contract and drift check",
-    "Resolve phrase count mismatch and source ID aliases; inspect remaining language packs/engines",
-    "Verify per-cell eligible cards and atomic acceptance evidence; preserve P01 gate"
+    "Reconcile eight unmapped phrase function IDs with existing authoring taxonomy; preserve entries",
+    "Complete every remaining Arabic engine and multilingual cell, individual rights and dependency SBOM",
+    "Bind atomic requirement tests and evidence, including inherited clauses",
+    "Complete all documentation surfaces, package and host claim receipts; canonical generator P02 after gate",
+    "P01 remains NOT_ACCEPTED due local checkout, full content/rights/traceability and gate evidence gaps"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -45,11 +48,51 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "51636c7ae0ffd9842d991657aad23ee8439dad60",
+    "parent_commit": "c2c6b1b6b90d8688eda82bb7ab0167b9464018bb",
     "assertions": 10,
-    "arabic_registries": 11,
-    "awib_target_cells": 90,
-    "awib_approved": null,
-    "environment": "V8 isolate; Node runner for new tests not verified"
+    "claim_count": 11,
+    "awib_phrase_coverage": {
+      "rows": 309,
+      "mapped_rows": 293,
+      "unmapped_rows": 16,
+      "unmapped_functions": [
+        {
+          "id": "AR-PF-OBSERVED-LEVEL",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-OBSERVED-VISUAL",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-ASSOCIATION",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-NON-DETECTION",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-POSSIBLE-MECHANISM",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-CONFLICT",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-FORECAST",
+          "rows": 2
+        },
+        {
+          "id": "AR-PF-RECOMMENDATION",
+          "rows": 2
+        }
+      ],
+      "mismatches": []
+    },
+    "ci_verified_commit": "51636c7ae0ffd9842d991657aad23ee8439dad60",
+    "ci_run": 48314597409,
+    "environment": "V8 fixtures; CI does not cover this commit"
   }
 }

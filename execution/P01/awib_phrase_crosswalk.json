@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "source_blobs": {
+    "knowledge/arabic-academic/rhetoric/communicative-functions.json": "bc1f9f8c14307426ef0e4fde530eca20f552d9a3",
+    "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl": "c09234546aacdb33f2dd382d7a3788b94131b6ba"
+  },
+  "declared_registry_total": 293,
+  "rows": 309,
+  "mapped_rows": 293,
+  "unmapped_rows": 16,
+  "unmapped_functions": [
+    {
+      "id": "AR-PF-OBSERVED-LEVEL",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-OBSERVED-VISUAL",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-ASSOCIATION",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-NON-DETECTION",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-POSSIBLE-MECHANISM",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-CONFLICT",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-FORECAST",
+      "rows": 2
+    },
+    {
+      "id": "AR-PF-RECOMMENDATION",
+      "rows": 2
+    }
+  ],
+  "mismatches": [],
+  "status": "PARTIAL"
+}

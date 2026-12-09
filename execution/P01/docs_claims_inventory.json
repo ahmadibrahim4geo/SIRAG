@@ -1,0 +1,131 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "surfaces": [
+    {
+      "path": "README.md",
+      "blob_sha": "8e0a29af2598624987bc95ebf89e7848e2095142",
+      "selected_claim_lines": [
+        {
+          "line": 13,
+          "excerpt": "SIRAG is a bilingual research skill and local toolkit for source discovery, academic review, Arabic diacritization, translation auditing, hydrology/groundwater/hydraulics analysis, GeoAI/EO, read-only IoT QC, and geospatial analysis. The **4.1.0 release** includes **61 specialist skills**, **128 tracked methods** (`101` baseline + `27` v2.0), **39 "
+        },
+        {
+          "line": 43,
+          "excerpt": "The GeoLex inventory contains **20,263 concepts** (`134` acronyms, `2,296` aligned glossary entries) alongside `30` §5.1 geographic branch packs, `10` groundwater subfields / `9` interconnected research indexes, `9` Middle East drainage jurisdiction profiles (project-issued code versions required), and `42,000` deterministic Quality Max V2 checks +"
+        },
+        {
+          "line": 49,
+          "excerpt": "- **Portable skill.** Choose a 4.1.0 ZIP from [platform downloads](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) and stage it in your host. Each ZIP carries the canonical workflow and notice. Match the file against the [SHA-256 list](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)."
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    },
+    {
+      "path": "README.ar.md",
+      "blob_sha": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed",
+      "selected_claim_lines": [
+        {
+          "line": 13,
+          "excerpt": "سِراج مهارة بحثية وأدوات محلية بالعربية والإنجليزية لاكتشاف المصادر، ومراجعة الأبحاث، وتشكيل العربية، وتدقيق الترجمة، وهيدرولوجيا الأسطح والسيول والمياه الجوفية والهيدروليكا، والذكاء المكاني والاستشعار السحابي وإنترنت الأشياء للقراءة فقط. يضم **الإصدار 4.1.0** ‏**61 مهارة متخصصة** و**128 منهجية متتبَّعة** (`101` أساسية + `27` v2.0) و**39 أداة MCP م"
+        },
+        {
+          "line": 43,
+          "excerpt": "يضم GeoLex ‏**20,263 مفهوماً** (`134` اختصاراً و`2,296` مدخلاً في المسرد) مع حزم الفروع الجغرافية الـ`30`، ومجال بحوث المياه الجوفية المستقل (`10` فروع و`9` فهارس دون إلزام GIS/MODFLOW)، ومسارات السيول والهيدروليكا و`9` أكواد إقليمية (لا تفترض حدوداً قياسية صامتة)، و`42,000` اختبار جودة قصوى V2 + `2,000` حالة `SIRAG-Bench` (`Q08`) مفصولة عن السجلات"
+        },
+        {
+          "line": 49,
+          "excerpt": "- **المهارة المحمولة.** اختر ملف ZIP للإصدار 4.1.0 من [تنزيلات المنصات](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) وثبّته حسب مضيفك. يحتوي كل ملف على سير العمل المعتمد وإشعار الحقوق. طابق بصمة الملف مع [قائمة SHA-256](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)."
+        },
+        {
+          "line": 50,
+          "excerpt": "- **إضافة مع MCP محلي.** تتوفر حزم لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI مع **39 أداة MCP محلية** (تشمل `sirag_extract_task_contract` و`sirag_export_provenance`). شغّل محلياً عبر `python scripts/build_skill_bundle.py --native` أو نزّل الحزم من Artifacts بعد مرور اختبارات CI على `main`. [دليل التثبيت](plugins/INSTALL_AR."
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    },
+    {
+      "path": "SKILL.md",
+      "blob_sha": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+      "selected_claim_lines": [
+        {
+          "line": 5,
+          "excerpt": "version: \"4.1.0\""
+        },
+        {
+          "line": 31,
+          "excerpt": "- **GeoLex, 10 Geography Domain Packs (`DP-01..DP-10`), & 14 Geoscience Subtracks (`G-01..G-14`)**: Keep strictly **`61` existing functional skills** (no duplicate skill spawning). Load domain depth lazily via `core/role-router/router.mjs` (`matched_domain_packs`, `matched_geoscience_tracks`), `core/knowledge-router/lookup.mjs`, and `scripts/sirag_"
+        },
+        {
+          "line": 257,
+          "excerpt": "- **30 Geographic Branches & 19-Facet Master Indexes:** Consult `knowledge/branches/{human_geography_branches,physical_geoscience_branches}.json`, `knowledge/indexes/master_indexes.json`, `libraries/data-source-registry/v2_sources_r01_r60.json`, and `knowledge/geolex/concepts.jsonl` (`20,263` concepts, `134` acronyms, `2,296` multilingual glossary "
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    },
+    {
+      "path": "standalone/SKILL.md",
+      "blob_sha": "e27d1794f8804c553868289100dbe10b2ae2acf6",
+      "selected_claim_lines": [
+        {
+          "line": 5,
+          "excerpt": "version: \"4.1.0\""
+        },
+        {
+          "line": 31,
+          "excerpt": "- **GeoLex, 10 Geography Domain Packs (`DP-01..DP-10`), & 14 Geoscience Subtracks (`G-01..G-14`)**: Keep strictly **`61` existing functional skills** (no duplicate skill spawning). Load domain depth lazily via `core/role-router/router.mjs` (`matched_domain_packs`, `matched_geoscience_tracks`), `core/knowledge-router/lookup.mjs`, and `scripts/sirag_"
+        },
+        {
+          "line": 254,
+          "excerpt": "- **30 Geographic Branches & 19-Facet Master Indexes:** Consult `knowledge/branches/{human_geography_branches,physical_geoscience_branches}.json`, `knowledge/indexes/master_indexes.json`, `libraries/data-source-registry/v2_sources_r01_r60.json`, and `knowledge/geolex/concepts.jsonl` (`20,263` concepts, `134` acronyms, `2,296` multilingual glossary "
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    },
+    {
+      "path": "index.html",
+      "blob_sha": "41c0118bf9bbb023c62481385880b0eebe6e61cb",
+      "selected_claim_lines": [
+        {
+          "line": 514,
+          "excerpt": "<span class=\"hero-version\" data-i18n=\"heroVersion\">إصدار التطوير 4.1.0</span>"
+        },
+        {
+          "line": 804,
+          "excerpt": "<tr><td><code>V4.1 GeoLex + Entities</code></td><td>GeoLex / Gaz / GeoEntities</td><td><strong>20,263 / 15,873 / 4,741</strong></td><td data-ar=\"جرد السجلات · الاعتماد البشري معلّق\" data-en=\"Inventory counts · human review pending\">جرد السجلات · الاعتماد البشري معلّق</td></tr>"
+        },
+        {
+          "line": 932,
+          "excerpt": "<span class=\"setup-description\" data-ar=\"ملفات ZIP للإصدار 4.1.0 حسب البرنامج الذي تستخدمه\" data-en=\"Version 4.1.0 ZIP files for your host application\">ملفات ZIP للإصدار 4.1.0 حسب البرنامج الذي تستخدمه</span>"
+        },
+        {
+          "line": 1063,
+          "excerpt": "heroVersion: \"إصدار التطوير 4.1.0\","
+        },
+        {
+          "line": 1128,
+          "excerpt": "heroVersion: \"Development version 4.1.0\","
+        },
+        {
+          "line": 1174,
+          "excerpt": "mthTitle: \"Methodology Encyclopedia (101 Methods across 20 Families)\","
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    },
+    {
+      "path": "docs/KNOWLEDGE_INDEX.md",
+      "blob_sha": "b9f3eb4310109d217b5522439f59ec224daba1c1",
+      "selected_claim_lines": [
+        {
+          "line": 26,
+          "excerpt": "- **GeoLex Core (`20,263` unique concepts, `134` acronyms, FTS5):** `knowledge/geolex/` (`concepts.jsonl`, `acronyms.json`, `relations.json`, `summary.json`, `baseline_crosswalk.json`, `policies/governance.json`) · [Architecture](../reports/GEOLEX_ARCHITECTURE.md) · [Coverage](../reports/GEOLEX_COVERAGE_REPORT.md)"
+        }
+      ],
+      "status": "PARTIAL_SELECTED_CLAIMS_ONLY"
+    }
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "No readback of every documentation and package surface; no full bilingual or links acceptance."
+  ]
+}

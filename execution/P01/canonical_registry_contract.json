@@ -1,0 +1,228 @@
+{
+  "status": "PROPOSED_P01_DESIGN",
+  "plan_version": "10.0",
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "canonical_strategy": "derive from original registries; do not create competing live authority; generator implementation is P02",
+  "claim_fields": [
+    "claim_id",
+    "metric",
+    "scope",
+    "unit",
+    "value",
+    "status",
+    "source_path",
+    "source_sha256",
+    "source_blob_sha",
+    "source_commit",
+    "run_id",
+    "observed_at",
+    "applicability",
+    "limitation"
+  ],
+  "unknown_policy": "null with UNKNOWN/NOT_RUN; never infer zero",
+  "hash_policy": "Git blob SHA supplied by GitHub; SHA256 null until raw source bytes independently hashed",
+  "version_policy": "product_version separate from plan_version, package version and channel",
+  "validation": {
+    "status": "STRUCTURAL_ONLY",
+    "count": 11
+  },
+  "claims": [
+    {
+      "claim_id": "PRODUCT.VERSION",
+      "metric": "product_version",
+      "scope": "baseline SKILL frontmatter",
+      "unit": "version",
+      "value": "4.1.0",
+      "status": "DECLARED",
+      "source_path": "SKILL.md",
+      "source_sha256": null,
+      "source_blob_sha": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Version label; not release or tag verification."
+    },
+    {
+      "claim_id": "METHOD.BASELINE",
+      "metric": "method_count",
+      "scope": "baseline acceptance matrix",
+      "unit": "IDs",
+      "value": 101,
+      "status": "OBSERVED",
+      "source_path": "reports/METHOD_ACCEPTANCE_MATRIX.json",
+      "source_sha256": null,
+      "source_blob_sha": "50c9dd36569b3e6d17f47627199033475d0c9bda",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Component evidence is not independent scientific acceptance."
+    },
+    {
+      "claim_id": "METHOD.EXTENSION",
+      "metric": "method_count",
+      "scope": "V2 extension acceptance matrix",
+      "unit": "IDs",
+      "value": 27,
+      "status": "OBSERVED",
+      "source_path": "reports/V2_METHOD_ACCEPTANCE_MATRIX.json",
+      "source_sha256": null,
+      "source_blob_sha": "30b2bb2082c7ba4ae68437314119ad90511ab561",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Component evidence is not independent scientific acceptance."
+    },
+    {
+      "claim_id": "METHOD.UNION",
+      "metric": "method_count",
+      "scope": "union of baseline and extension matrices",
+      "unit": "IDs",
+      "value": 128,
+      "status": "OBSERVED",
+      "source_path": "reports/METHOD_ACCEPTANCE_MATRIX.json",
+      "source_sha256": null,
+      "source_blob_sha": "50c9dd36569b3e6d17f47627199033475d0c9bda",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Second source required; both blob IDs stored.",
+      "additional_sources": [
+        {
+          "path": "reports/V2_METHOD_ACCEPTANCE_MATRIX.json",
+          "blob_sha": "30b2bb2082c7ba4ae68437314119ad90511ab561"
+        }
+      ]
+    },
+    {
+      "claim_id": "GEOLEX.DECLARED",
+      "metric": "concept_count",
+      "scope": "GeoLex summary",
+      "unit": "concepts",
+      "value": 20263,
+      "status": "DECLARED",
+      "source_path": "knowledge/geolex/summary.json",
+      "source_sha256": null,
+      "source_blob_sha": "c95f209c9670927bf1e32ad5bffd2422ac8cb93f",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Summary declaration; JSONL concepts not recounted."
+    },
+    {
+      "claim_id": "MCP.DECLARED",
+      "metric": "mcp_tool_count",
+      "scope": "README claim",
+      "unit": "tools",
+      "value": 39,
+      "status": "DECLARED",
+      "source_path": "README.ar.md",
+      "source_sha256": null,
+      "source_blob_sha": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Not live runtime listing."
+    },
+    {
+      "claim_id": "MCP.RUNTIME",
+      "metric": "mcp_tool_count",
+      "scope": "current runtime",
+      "unit": "tools",
+      "value": null,
+      "status": "NOT_RUN",
+      "source_path": "README.ar.md",
+      "source_sha256": null,
+      "source_blob_sha": "71dd9a0de9eed7434526ce7e12d4bf265135c9ed",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Runtime listing not inspected."
+    },
+    {
+      "claim_id": "AWIB.PHRASE_ROWS",
+      "metric": "phrase_count",
+      "scope": "legacy phrasebank rows",
+      "unit": "rows",
+      "value": 309,
+      "status": "OBSERVED",
+      "source_path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "source_sha256": null,
+      "source_blob_sha": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Not AWIB eligible or approved cards."
+    },
+    {
+      "claim_id": "AWIB.REGISTRY_ROWS",
+      "metric": "phrase_count",
+      "scope": "rows matching registered function IDs",
+      "unit": "rows",
+      "value": 293,
+      "status": "OBSERVED",
+      "source_path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "source_sha256": null,
+      "source_blob_sha": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Function coverage, not independent quality.",
+      "additional_sources": [
+        {
+          "path": "knowledge/arabic-academic/rhetoric/communicative-functions.json",
+          "blob_sha": "bc1f9f8c14307426ef0e4fde530eca20f552d9a3"
+        }
+      ]
+    },
+    {
+      "claim_id": "AWIB.UNMAPPED_ROWS",
+      "metric": "phrase_count",
+      "scope": "rows with function IDs missing from registry",
+      "unit": "rows",
+      "value": 16,
+      "status": "OBSERVED",
+      "source_path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "source_sha256": null,
+      "source_blob_sha": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Requires crosswalk; do not delete entries.",
+      "additional_sources": [
+        {
+          "path": "knowledge/arabic-academic/rhetoric/communicative-functions.json",
+          "blob_sha": "bc1f9f8c14307426ef0e4fde530eca20f552d9a3"
+        }
+      ]
+    },
+    {
+      "claim_id": "AWIB.APPROVED",
+      "metric": "awib_approved_count",
+      "scope": "AWIB schema and acceptance",
+      "unit": "cards",
+      "value": null,
+      "status": "UNKNOWN",
+      "source_path": "knowledge/arabic-academic/phrasebank/arabic-phrasebank.jsonl",
+      "source_sha256": null,
+      "source_blob_sha": "c09234546aacdb33f2dd382d7a3788b94131b6ba",
+      "source_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+      "run_id": null,
+      "observed_at": "2026-12-09",
+      "applicability": "P01 historical baseline",
+      "limitation": "Card-level quality, rights and split validation not performed."
+    }
+  ],
+  "limitations": [
+    "Selected claims only, not exhaustive; no generator wired to documentation. Historical baseline, not live HEAD."
+  ]
+}
