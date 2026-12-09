@@ -47,12 +47,12 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify exact candidate CI; capture executed fixtures, correct regressions",
-    "Complete callsite mediation and independent operating contract/remaining source semantic review",
-    "Complete gate applicability and local handover; no activation or phase acceptance"
+    "Verify CI for 197a338 and current candidate; repair any failure",
+    "Reconcile source artifact manifest against its immutable snapshot; never count historical CI as current proof",
+    "Complete remaining local, rights, semantic rule and callsite evidence; no phase acceptance"
   ],
   "last_work": {
-    "parent_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+    "parent_commit": "197a338a92989845dfc788eccc8a971f6c36e6f9",
     "verified_ci": {
       "run_id": 48329860611,
       "sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
@@ -61,7 +61,20 @@
     "runtime_edges": "IMPLEMENTED_PENDING_CI",
     "operating_contract_mapping": 10,
     "source_pins": "IMPLEMENTED_PENDING_CI",
-    "handover": "PARTIAL_NOT_ACCEPTED"
+    "handover": "PARTIAL_NOT_ACCEPTED",
+    "artifact_manifest": {
+      "source_commit": "197a338a92989845dfc788eccc8a971f6c36e6f9",
+      "records": 52,
+      "status": "PARTIAL_SNAPSHOT"
+    },
+    "test_results": {
+      "run_id": 48329860611,
+      "head_sha": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "offline_pass": 200,
+      "offline_skip": 74,
+      "native_pass": 269,
+      "native_skip": 5
+    }
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

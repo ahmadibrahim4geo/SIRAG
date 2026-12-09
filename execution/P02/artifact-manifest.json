@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "197a338a92989845dfc788eccc8a971f6c36e6f9",
+  "tree_sha": "d775e95e9b8d155ceddd54debfce3844c664c838",
+  "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+  "ci_run_id": 48329860611,
+  "status": "PARTIAL_SNAPSHOT",
+  "artifacts": [
+    {
+      "path": "SKILL.md",
+      "git_blob_sha": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+      "bytes": 69528,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/capability-discovery/select.mjs",
+      "git_blob_sha": "ab39dba8ca7fdfc3a9a34b7189218ea0512f8e34",
+      "bytes": 10389,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/contracts/awib-card.schema.json",
+      "git_blob_sha": "750cd9dc12eddcf9ad4bd28b2128057fb927dc24",
+      "bytes": 2927,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/contracts/language-policy-v10.mjs",
+      "git_blob_sha": "e2d6e36f8994b548fed5cd13bdc2b49ad6197624",
+      "bytes": 5229,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/contracts/role-execution-receipt.schema.json",
+      "git_blob_sha": "a848bae1e312db1b91e5cacec3b7b22cf85e2961",
+      "bytes": 1750,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/contracts/source-record.schema.json",
+      "git_blob_sha": "138b0b0d42b6a95dc0df4ba4935cfe8ca2cb46a6",
+      "bytes": 2242,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/academic-product.mjs",
+      "git_blob_sha": "27b989874c75b0efdb4dce04f68e18bd804f4e07",
+      "bytes": 14903,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/advisory-session.mjs",
+      "git_blob_sha": "a687b664296fdd21c433f2c8f6904ccda097784f",
+      "bytes": 44884,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/execution-mode-v10.mjs",
+      "git_blob_sha": "b0de8593110786a1d20d695c41d034c2273fd696",
+      "bytes": 4497,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/project-memory-v10.mjs",
+      "git_blob_sha": "1e1d7063c98963263e9d10e7156692dedde4352d",
+      "bytes": 3499,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/role-capabilities.json",
+      "git_blob_sha": "ffb0aff542b999ebe7821a74e45f523b348e8248",
+      "bytes": 23608,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/skill-architecture.json",
+      "git_blob_sha": "f24cd2228107cde667574ff5d491fbc7c92ab79b",
+      "bytes": 78749,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/role-router/workflow-state-v10.mjs",
+      "git_blob_sha": "3dea195a81e809746ed8bc04ceafb340a1ce6242",
+      "bytes": 4164,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/scientific-reasoning/workflow.mjs",
+      "git_blob_sha": "d258da1bf3cd3a89ef33cb616e315ae6305e435e",
+      "bytes": 6005,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/scope-contracts/delegation-v10.mjs",
+      "git_blob_sha": "8650410e6a696db6303aa8c0823d5a382335dc16",
+      "bytes": 2804,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/scope-contracts/policy-v10.json",
+      "git_blob_sha": "3fd769445ccf1759c6f86a185eab000f4a173b07",
+      "bytes": 1054,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "core/scope-contracts/task-contract.schema.json",
+      "git_blob_sha": "46a0727dc3be6d33c7eb7889ad78f1913da100ff",
+      "bytes": 8012,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/LOCAL_AGENT_HANDOVER_AR.md",
+      "git_blob_sha": "b25eebc17d60a3d8f4b30868bbf1b2ed2a9214fd",
+      "bytes": 2463,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/LOCAL_TASKS.json",
+      "git_blob_sha": "853f078d78a74270ecfdac6fbbd1d450a2bd4d4f",
+      "bytes": 19194,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "execution/P01/skill_budget.json",
+      "git_blob_sha": "08f89e69e52ca640fd041afa53b64e9f26abfcd2",
+      "bytes": 13057,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/ADR-multi-axis-architecture-ar.md",
+      "git_blob_sha": "cb2fd78779d49fef3188584453450c083c84b849",
+      "bytes": 1212,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/PHASE_REPORT.md",
+      "git_blob_sha": "ec60896c6b670fe36237b2a9120d7ae93a34973d",
+      "bytes": 1193,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/SKILL_BOOTSTRAP_REVIEW.md",
+      "git_blob_sha": "8a8da9543736f8b4cc8b0bf48a570fb67c0d66d0",
+      "bytes": 12009,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/canonical_registry_snapshot.json",
+      "git_blob_sha": "9f79f2530d567c960ee1fa47a99d9e4bdecc5fae",
+      "bytes": 19781,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/checkpoint.json",
+      "git_blob_sha": "67b593bb95f4a5e35393ee192ba0ecf92b80742b",
+      "bytes": 2739,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "execution/P02/ci_receipt_48326646736.json",
+      "git_blob_sha": "b69e7165437bc96d5eeb8d53b7fda243784bac96",
+      "bytes": 527,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/ci_receipt_48328144037.json",
+      "git_blob_sha": "7171e5d83fc1b76f84b045a926709fb6a86dd9d6",
+      "bytes": 762,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/ci_receipt_48328819128.json",
+      "git_blob_sha": "975ff31e86a316f6cf2c65096b0418522c4cea31",
+      "bytes": 546,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/ci_receipt_48329860611.json",
+      "git_blob_sha": "e5bb90e375fcb2a310a56c0b79f005850cff0dce",
+      "bytes": 521,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "execution/P02/context-memory-usage-ar.md",
+      "git_blob_sha": "db16917b6ccbf28f9f154bfc0551f4a1cb467ee9",
+      "bytes": 1593,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/functional_groups.json",
+      "git_blob_sha": "486a9316ebfff232d4b202f960b0c3599c0560e8",
+      "bytes": 12578,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/operating_contract_rule_bindings.json",
+      "git_blob_sha": "0472ec5e16849254948c785615d419a451ccbd6c",
+      "bytes": 9112,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "execution/P02/privileged_callsite_candidates.json",
+      "git_blob_sha": "a35346748829a054263bb54c110951d974817dea",
+      "bytes": 9357,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/requirement_gate_coverage.json",
+      "git_blob_sha": "1887fc1c419aac4a7bf16214f1404aed017eb1bc",
+      "bytes": 26134,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "execution/P02/skill_bootstrap_coverage.json",
+      "git_blob_sha": "699f0523dbb0ff27e940633e63a57a267596905c",
+      "bytes": 34035,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "execution/P02/skill_source_partition.json",
+      "git_blob_sha": "13808057236393cc6de001b591f8ff48dafa6f03",
+      "bytes": 5167,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "scripts/citation_integrity.mjs",
+      "git_blob_sha": "b1484e06d3a8ab74d9cdfdd43246169bbc999b2f",
+      "bytes": 23412,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "scripts/core.mjs",
+      "git_blob_sha": "41b28cd73c503c128f73ca0459498134fd2bb4fb",
+      "bytes": 7981,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "scripts/sirag_mcp.mjs",
+      "git_blob_sha": "d5aa6077b50f9e4e78f65a9380179ac47bfed1c5",
+      "bytes": 47863,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "scripts/v10_canonical_registry.mjs",
+      "git_blob_sha": "8663cd052b425ce952498c641934ec8cdcb9a9a2",
+      "bytes": 4940,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "scripts/v10_p02_handover_guard.mjs",
+      "git_blob_sha": "91565c30c7244e8c54661dad3bcc56ce90532f42",
+      "bytes": 1661,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "scripts/v10_skill_source_reconcile.mjs",
+      "git_blob_sha": "b2726da031b8567bcfc3ee6db98e4e1afcacfc19",
+      "bytes": 3397,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "standalone/SKILL.md",
+      "git_blob_sha": "e27d1794f8804c553868289100dbe10b2ae2acf6",
+      "bytes": 69236,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_board_registry.test.mjs",
+      "git_blob_sha": "4163e31a0c9c6c5b8ed90efcf8075e96708b2f5c",
+      "bytes": 1542,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_context_memory.test.mjs",
+      "git_blob_sha": "8cd289771983f6e76be74a25f0df956d07b702bb",
+      "bytes": 3906,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_execution_modes.test.mjs",
+      "git_blob_sha": "c26f9e5c86dcea5717fd3ea3b7699e69904d60b7",
+      "bytes": 2960,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_language_governance.test.mjs",
+      "git_blob_sha": "8de3fde6c7cf206814c720228cbbe1eaaf15843f",
+      "bytes": 3325,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_multi_axis_architecture.test.mjs",
+      "git_blob_sha": "cddd9375c8eea2c8b57aa1818d588f98dde285c8",
+      "bytes": 2402,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_p02_runtime_edges.test.mjs",
+      "git_blob_sha": "d907e02abd7de54347b55dc7931676ae6bc4b85a",
+      "bytes": 4398,
+      "verified_ci_commit": null,
+      "status": "NEW_OR_CHANGED_PENDING_CI"
+    },
+    {
+      "path": "tests/v10_permission_overlay.test.mjs",
+      "git_blob_sha": "cdf5bada1960b74848e0f0d9fc723d45972229fc",
+      "bytes": 1744,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_role_crosswalk.test.mjs",
+      "git_blob_sha": "3c7a13833345707fa422c7110b6af25099e89696",
+      "bytes": 724,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    },
+    {
+      "path": "tests/v10_workflow_delegation.test.mjs",
+      "git_blob_sha": "d71d5edc401cc85708db1232e2579420c415e108",
+      "bytes": 4750,
+      "verified_ci_commit": "a5adfa8ed1a16ad1cc1386a8675f1de3b75dd351",
+      "status": "UNCHANGED_SINCE_VERIFIED_CANDIDATE"
+    }
+  ],
+  "limitations": [
+    "Git blob identity and byte size establish source identity only; unchanged bytes do not guarantee that all files were exercised by CI. Snapshot excludes the manifest and report files created in its own commit; never claim self-referential hash."
+  ]
+}
