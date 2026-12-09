@@ -47,27 +47,17 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify latest CI; repair regressions if any",
-    "Complete source-derived role/tool/method/evidence crosswalk and canonical documentation renderer",
-    "Extend independent audit receipts and role execution modes, scope/version/provenance contracts and critical policy coverage",
-    "Review P02 source requirements and outstanding local tasks; no phase acceptance yet"
+    "Verify CI of context-memory and canonical links",
+    "Complete scope/depth/extent and per-operation receipts; map missing roles and real modes",
+    "Complete P02 language/AWIB governance contracts and audit gates",
+    "Continue local task receipts; P01/P02 not accepted"
   ],
   "last_work": {
-    "parent_commit": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7",
-    "previous_architecture_ci": {
-      "run_id": 48323680977,
-      "conclusion": "success",
-      "sha": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0"
-    },
-    "workflow_ci": {
-      "run_id": 48324785634,
-      "sha": "6ae690765e922ef7b2435e8cfb488079d1d9ebc7",
-      "conclusion": "offline/native-fixtures success; academic-render pending at observation"
-    },
-    "context": "IMPLEMENTED_EXPLICIT_PAYLOAD_PREPARATION_PENDING_CI",
-    "memory": "IMPLEMENTED_LOCAL_PROJECT_SIDECAR_PENDING_CI",
+    "parent_commit": "d018e256363c79159696da0f2eedeb636dca14b3",
+    "role_crosswalk": 16,
+    "canonical_summary": "IMPLEMENTED_PENDING_CI",
     "limitations": [
-      "Context reads intact canonical entry and explicitly selected skills; no tokenizer or actual model load/execution proof. Memory is opt-in and bound to latest private session revision; revocation clears current store, not backups or exported copies. Host privilege/trust, disk ACL and concurrency require local review. No remote sync."
+      "Curated related links, not role invocation proofs; full method/knowledge/evaluation coverage and all documentation surfaces pending."
     ]
   },
   "owner_architecture_decision": {

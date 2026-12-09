@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "status": "CURATED_CROSSWALK_PARTIAL",
+  "roles": [
+    {
+      "role_id": "director",
+      "skill_ids": [
+        "research-planning",
+        "research-feasibility"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_extract_task_contract",
+        "sirag_advisory_session",
+        "sirag_session_charter"
+      ],
+      "contract_paths": [
+        "core/scope-contracts/task-contract.schema.json",
+        "core/scope-contracts/session-charter.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/v10_workflow_delegation.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "domain-specialist",
+      "skill_ids": [
+        "geographic-analysis",
+        "scientific-review"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_domain_qa",
+        "sirag_geolex_lookup"
+      ],
+      "contract_paths": [
+        "core/contracts/domain-pack.schema.json"
+      ],
+      "knowledge_paths": [
+        "knowledge/domains/domain-registry.json",
+        "knowledge/groundwater/research_field.json"
+      ],
+      "related_test_paths": [
+        "tests/integration/v4_discovery_domains.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "literature-researcher",
+      "skill_ids": [
+        "literature-review",
+        "systematic-review",
+        "research-gap-detection"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_discover_literature",
+        "sirag_review_flow"
+      ],
+      "contract_paths": [
+        "core/contracts/source-record.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/literature-discovery.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "data-collector",
+      "skill_ids": [
+        "data-source-discovery",
+        "local-geospatial-data-discovery",
+        "geospatial-data-inspection"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_discover_data_sources",
+        "sirag_discover_geodata",
+        "sirag_read_source_folder"
+      ],
+      "contract_paths": [
+        "core/contracts/dataset-record.schema.json",
+        "core/contracts/source-manifest-entry.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/geodata-discovery.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "source-verifier",
+      "skill_ids": [
+        "source-verification",
+        "claim-evidence-verification"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_verify_reference",
+        "sirag_verify_claim_support"
+      ],
+      "contract_paths": [
+        "core/contracts/source-record.schema.json",
+        "core/evidence-contracts/claim-evidence.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/sirag-mcp.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "methods-specialist",
+      "skill_ids": [
+        "research-feasibility",
+        "spatial-methodology-discovery",
+        "equation-validation"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_search_methods",
+        "sirag_compute_equation"
+      ],
+      "contract_paths": [
+        "core/contracts/method-card.schema.json",
+        "core/contracts/geo-research-plan.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/general-workflow.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "statistician",
+      "skill_ids": [
+        "statistical-analysis",
+        "equation-validation",
+        "spatial-statistics"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_compute_equation",
+        "sirag_numeric_consistency",
+        "sirag_search_methods"
+      ],
+      "contract_paths": [
+        "core/contracts/analysis-run.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/sirag-mcp.test.mjs"
+      ],
+      "method_candidate_ids": [
+        "mgwr-gam-backfitting"
+      ],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "gis-analyst",
+      "skill_ids": [
+        "spatial-analysis",
+        "geospatial-engine-selection",
+        "geospatial-analysis-review"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_search_methods",
+        "sirag_discover_geodata",
+        "sirag_domain_qa"
+      ],
+      "contract_paths": [
+        "core/contracts/analysis-run.schema.json",
+        "core/contracts/step-execution-record.schema.json"
+      ],
+      "knowledge_paths": [
+        "knowledge/groundwater/research_field.json"
+      ],
+      "related_test_paths": [
+        "tests/integration/geodata-providers.test.mjs"
+      ],
+      "method_candidate_ids": [
+        "buffer"
+      ],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "cartographer",
+      "skill_ids": [
+        "scientific-cartography",
+        "scientific-map-production",
+        "cartographic-quality-assurance"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_domain_qa"
+      ],
+      "contract_paths": [
+        "core/contracts/map-spec.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/documents/visual-delivery-gate.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "visualization-specialist",
+      "skill_ids": [
+        "table-analysis",
+        "chart-analysis",
+        "scientific-visualization"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_numeric_consistency",
+        "sirag_audit_academic_evidence"
+      ],
+      "contract_paths": [
+        "core/contracts/visual-spec.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/documents/visual-delivery-gate.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "academic-writer",
+      "skill_ids": [
+        "scientific-writing",
+        "scientific-report-production"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_advisory_session",
+        "sirag_audit_academic_evidence"
+      ],
+      "contract_paths": [
+        "core/evidence-contracts/claim-evidence.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/documents/advisory-session.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "language-editor",
+      "skill_ids": [
+        "arabic-proofreading",
+        "english-proofreading",
+        "academic-translation",
+        "arabic-diacritization"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_audit_academic_text",
+        "sirag_term_consistency",
+        "sirag_translate_audit",
+        "sirag_diacritize_arabic"
+      ],
+      "contract_paths": [
+        "core/contracts/translation-brief.schema.json",
+        "core/contracts/diacritization-brief.schema.json"
+      ],
+      "knowledge_paths": [
+        "knowledge/arabic-academic/sources/source-registry.json"
+      ],
+      "related_test_paths": [
+        "tests/integration/tr_dia_mcp.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "scientific-reviewer",
+      "skill_ids": [
+        "scientific-review",
+        "contradiction-detection",
+        "thesis-consistency",
+        "peer-review"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_multi_layer_review",
+        "sirag_examiner_review",
+        "sirag_review_reporting"
+      ],
+      "contract_paths": [
+        "core/contracts/review-issue.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/phase13_17_review_advisor.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "integrity-reviewer",
+      "skill_ids": [
+        "publication-ethics",
+        "claim-evidence-verification",
+        "research-reproducibility"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_verify_claim_support",
+        "sirag_export_provenance",
+        "sirag_audit_academic_evidence"
+      ],
+      "contract_paths": [
+        "core/evidence-contracts/claim-evidence.schema.json",
+        "core/contracts/source-record.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/integration/sirag-mcp.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "document-specialist",
+      "skill_ids": [
+        "document-production",
+        "academic-document-indexing",
+        "arabic-academic-formatting"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_build_formatted_docx",
+        "sirag_repair_academic_numbering"
+      ],
+      "contract_paths": [
+        "core/contracts/delivery-manifest.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/documents/document-scope.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    },
+    {
+      "role_id": "quality-assurance",
+      "skill_ids": [
+        "academic-document-quality-assurance",
+        "research-reproducibility"
+      ],
+      "mcp_candidate_ids": [
+        "sirag_review_manuscript",
+        "sirag_export_provenance"
+      ],
+      "contract_paths": [
+        "core/contracts/delivery-manifest.schema.json",
+        "core/contracts/review-issue.schema.json"
+      ],
+      "knowledge_paths": [],
+      "related_test_paths": [
+        "tests/documents/advisory-session.test.mjs"
+      ],
+      "method_candidate_ids": [],
+      "status": "CURATED_LINKS_NOT_EXECUTION_EVIDENCE",
+      "permission_policy": "inherit restricted task contract; no invocation implied"
+    }
+  ],
+  "limitations": [
+    "Related tool, method, and test references are candidate relationships, not verified tool-role execution, complete method coverage, or scientific acceptance. No authority is granted by this registry."
+  ]
+}

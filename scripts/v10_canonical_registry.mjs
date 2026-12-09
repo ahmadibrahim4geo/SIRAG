@@ -22,5 +22,23 @@ export function deriveRegistry(root="."){
  const architecture=getSkillArchitecture();
  const branches=[...json("knowledge/branches/human_geography_branches.json").branches,...json("knowledge/branches/physical_geoscience_branches.json").branches].map(x=>x.branch_id).concat(json("knowledge/groundwater/research_field.json").branch_ref);
  validateArchitecture(architecture.skills,architecture.domains,architecture.functions,architecture.capabilities,skills,branches);
- return {skills,methods,mcp,roles,routes,architecture,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
+ const role_links=json("core/role-router/role-capabilities.json").roles;
+ validateRoleLinks(role_links,{roles,skills,mcp,methods},p=>existsSync(resolve(root,p)));
+ return {skills,methods,mcp,roles,routes,architecture,role_links,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
+}
+
+export function validateRoleLinks(links,registry,exists){
+ const seen=new Set(),expected=new Set(registry.roles.map(r=>r.id));
+ for(const row of links){
+  if(!expected.has(row.role_id)||seen.has(row.role_id))throw Error("Invalid role link "+row.role_id);seen.add(row.role_id);
+  for(const [key,known] of [["skill_ids",registry.skills],["mcp_candidate_ids",registry.mcp],["method_candidate_ids",registry.methods]]){
+   const vals=row[key];if(!Array.isArray(vals)||new Set(vals).size!==vals.length||vals.some(x=>!known.includes(x))||(key!=="method_candidate_ids"&&!vals.length))throw Error("Orphan or empty link "+row.role_id+" "+key);
+  }
+  for(const key of ["contract_paths","knowledge_paths","related_test_paths"]){const values=row[key];if(!Array.isArray(values)||new Set(values).size!==values.length||values.some(x=>!exists(x))||(key!=="knowledge_paths"&&!values.length))throw Error("Missing file link "+row.role_id+" "+key)}
+ }
+ if(seen.size!==expected.size)throw Error("Missing role crosswalk");
+ return seen.size;
+}
+export function renderRegistrySummary(r){
+ return ["# SIRAG — سجل القدرات المستخرج آليًا","","هذا الملف ناتج عن السجل المركزي؛ الأعداد جرد للمعرفات وليست اعتمادًا علميًا أو تشغيليًا.","","| المؤشر | العدد |","|---|---:|","| المهارات | "+r.counts.skills+" |","| أدوار الهيئة القائمة | "+r.counts.board_roles+" |","| المناهج | "+r.counts.methods+" |","| أدوات MCP | "+r.counts.mcp+" |","| المجالات العلمية | "+r.architecture.counts.domains+" |","| الفروع الموروثة | "+r.architecture.counts.branches+" |","| روابط الأدوار المفهرسة | "+r.role_links.length+" |","","روابط الأدوات والمناهج والاختبارات مرشحة، ولا تثبت تشغيلها أو قبولها. لا تتغير الأذونات بسبب السجل.",""].join("\n");
 }

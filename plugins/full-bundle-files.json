@@ -107,6 +107,7 @@
   "core/role-router/document-map.mjs",
   "core/role-router/examiner.mjs",
   "core/role-router/project-memory-v10.mjs",
+  "core/role-router/role-capabilities.json",
   "core/role-router/router.mjs",
   "core/role-router/skill-architecture.json",
   "core/role-router/skill-architecture.mjs",
