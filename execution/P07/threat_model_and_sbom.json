@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "phase": "P07",
+  "threat_model_boundary": {
+    "locally_enforced_controls": [
+      "Path containment & traversal / NTFS ADS / symlink & junction blocking",
+      "ZIP-slip, ZIP-symlink, entry-cap, and compression-ratio bomb screening",
+      "Network Guard deny-by-default, HTTPS-only, SSRF private/loopback & redirect chain blocking",
+      "Prompt-injection screening, secret redaction, and sensitive coordinate masking",
+      "Unsafe pickle model-weight blocking (.pkl/.pt/.pth/.bin/.joblib -> require .safetensors/.onnx)",
+      "Scoped approval token binding (target/action/budget/expiry/nonce/scope_hash) and pre-call cost ceiling",
+      "Strict reference_skills vs runtime_tools vs local_repos separation and ff-only sync quarantine"
+    ],
+    "host_level_guidance_not_locally_provable": [
+      "Cloud LLM inference telemetry/retention policies depend on the host provider (never claim air-gapped on a cloud model)",
+      "OS-level firewall egress outside SIRAG tool processes is governed by host OS/network policy",
+      "True air-gapped execution exists only when both the host OS blocks network egress and the model runs locally"
+    ],
+    "unprovable_claims_forbidden": [
+      "100% free (host model & user compute have real costs)",
+      "absolute air-gapped (unless OS network blocked + local model verified)",
+      "absolute anonymization"
+    ]
+  },
+  "automated_security_fixtures": {
+    "path_contained_ok": true,
+    "path_traversal_blocked": true,
+    "path_ads_blocked": true,
+    "zip_slip_blocked": true,
+    "zip_bomb_blocked": true,
+    "prompt_injection_and_secret_redacted": true,
+    "unsafe_pickle_blocked": true,
+    "safe_safetensors_allowed": true
+  },
+  "sbom_inventory_summary": {
+    "bomFormat": "CycloneDX-Compatible",
+    "specVersion": "1.5-subset",
+    "component_count": 121,
+    "pinned_ci_requirements_files": [
+      "requirements-core-ci.txt",
+      "requirements-ci.txt"
+    ],
+    "sample_components": [
+      {
+        "type": "library",
+        "name": "aenum",
+        "version": "3.1.17",
+        "license": "BSD License"
+      },
+      {
+        "type": "library",
+        "name": "affine",
+        "version": "3.0.1",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "type": "library",
+        "name": "altgraph",
+        "version": "0.17.5",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "anyio",
+        "version": "4.15.1",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "arabic-reshaper",
+        "version": "3.1.0",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "attrs",
+        "version": "26.1.0",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "audioop-lts",
+        "version": "0.2.2",
+        "license": "PSF-2.0"
+      },
+      {
+        "type": "library",
+        "name": "azure-ai-contentunderstanding",
+        "version": "1.2.0b3",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "azure-ai-documentintelligence",
+        "version": "1.0.2",
+        "license": "MIT License"
+      },
+      {
+        "type": "library",
+        "name": "azure-core",
+        "version": "1.41.0",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "azure-identity",
+        "version": "1.25.3",
+        "license": "MIT"
+      },
+      {
+        "type": "library",
+        "name": "beautifulsoup4",
+        "version": "4.15.0",
+        "license": "MIT License"
+      },
+      {
+        "type": "library",
+        "name": "certifi",
+        "version": "2026.7.22",
+        "license": "MPL-2.0"
+      },
+      {
+        "type": "library",
+        "name": "cffi",
+        "version": "2.1.1",
+        "license": "MIT-0"
+      }
+    ]
+  },
+  "all_security_fixtures_pass": true
+}

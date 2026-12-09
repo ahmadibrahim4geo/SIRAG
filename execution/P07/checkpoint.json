@@ -1,0 +1,57 @@
+{
+  "plan_version": "10.0",
+  "phase": "P07",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "cb6aedee5e34e7d70d911a0bb7011a73e1d667d1",
+  "baseline_verified_ci": {
+    "run_id": 48377263016,
+    "sha": "cb6aedee5e34e7d70d911a0bb7011a73e1d667d1",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-09",
+    "approval_id": "OWNER-LIVE-2026-12-09-P07-AUTHORIZED",
+    "source": "Explicit live owner approval ('موافق') to enter Phase P07 while keeping consolidated human blockers visibly open",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P07-R01": "PASS",
+    "P07-R02": "PASS",
+    "P07-R03": "PASS_LOCAL_STDIO",
+    "P07-R04": "PASS_LOCAL_CONTROLS",
+    "P07-R05": "PASS_FIXTURES",
+    "P07-R06": "PASS",
+    "P07-R07": "PASS",
+    "V5-R10": "PARTIAL",
+    "ML-R08": "PARTIAL",
+    "AW-R11": "PARTIAL",
+    "V9-R18": "PASS",
+    "V9-R19": "PASS_SEPARATED_TIERS",
+    "V9-R24": "PASS",
+    "V10-R23": "PASS_LIVE_STDIO_BOTH_VERSIONS",
+    "V10-R24": "PASS_LOCAL_CONTROLS",
+    "V10-R25": "PASS",
+    "V10-R26": "PASS_FIXTURES"
+  },
+  "deliverables": [
+    "core/security/integrations-security-v10.mjs",
+    "scripts/v10_p07_mcp_and_security_audit.mjs",
+    "scripts/v10_p07_threat_sbom.py",
+    "CONTRIBUTING.md",
+    "GOVERNANCE.md",
+    "tests/v10_p07_integrations_and_security.test.mjs",
+    "tests/test_v10_p07_security_and_sbom.py",
+    "execution/P07/mcp_tool_registry_and_handshake.json",
+    "execution/P07/reference_and_local_repos_registry.json",
+    "execution/P07/source_route_registry_p07.json",
+    "execution/P07/threat_model_and_sbom.json",
+    "execution/P07/human_review_queue.json"
+  ],
+  "open_blockers": [
+    "Multi-host native E2E testing across external agent hosts (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode) is deferred to P08",
+    "Legal/API-terms sign-off for any future external third-party MCP server or corpus import remains BLOCKED_HUMAN (zero external MCPs required for portable core)",
+    "P08 entry requires explicit owner approval after reviewing P07 handover"
+  ],
+  "next_phase": "P08_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

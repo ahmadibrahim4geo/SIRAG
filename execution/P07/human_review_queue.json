@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": "P07",
+  "policy": "Consolidated human/external-host items remaining open after P07 automated security, MCP, and governance verification.",
+  "items": [
+    {
+      "queue_id": "HRQ-P07-01",
+      "gate_ids": ["ML-A08", "A29"],
+      "description": "Live multi-host installation and E2E runtime verification across external hosts (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode) — scheduled in P08.",
+      "current_status": "DEFERRED_TO_P08",
+      "artifact": "execution/P07/mcp_tool_registry_and_handshake.json"
+    },
+    {
+      "queue_id": "HRQ-P07-02",
+      "gate_ids": ["V5-R10", "AW-R11", "A24"],
+      "description": "Human legal/API-terms approval before enabling any optional third-party external MCP server or importing external linguistic corpora.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P07/reference_and_local_repos_registry.json"
+    }
+  ]
+}

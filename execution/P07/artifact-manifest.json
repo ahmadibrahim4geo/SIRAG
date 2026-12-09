@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "phase": "P07",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "cb6aedee5e34e7d70d911a0bb7011a73e1d667d1",
+  "artifact_count": 17,
+  "artifacts": [
+    {
+      "path": "core/security/integrations-security-v10.mjs",
+      "bytes_lf": 15021,
+      "sha256_lf": "3066eb1402773d4c4c9c73ff2be2c2a2b8ad4af56dfb29c89fffcdd58ffab2ba"
+    },
+    {
+      "path": "scripts/v10_p07_mcp_and_security_audit.mjs",
+      "bytes_lf": 12167,
+      "sha256_lf": "79ad5cb23759ed2ba18fb60baba3c9ca3150d4cae805b8c1c64729d6ca664d97"
+    },
+    {
+      "path": "scripts/v10_p07_threat_sbom.py",
+      "bytes_lf": 5944,
+      "sha256_lf": "0eb8f2212fefaccc986702fc279ffbe61be714eacb8ad855efa47c64f964eddf"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes_lf": 2259,
+      "sha256_lf": "fe39c63fa78fdf4d9be4991170ba50fa7fa72841f47c677e3cda548917a3d982"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "bytes_lf": 2316,
+      "sha256_lf": "1fb201f33a023fb30aafdeb8796b309496e79db62251d0670d50b7cbc851e2fe"
+    },
+    {
+      "path": "tests/v10_p07_integrations_and_security.test.mjs",
+      "bytes_lf": 10148,
+      "sha256_lf": "5652b543f2b63e36711d2cf560f5fe21ad1818f27454ce7314e2725adc8a3cbe"
+    },
+    {
+      "path": "tests/test_v10_p07_security_and_sbom.py",
+      "bytes_lf": 1655,
+      "sha256_lf": "c68b1ce9317fa77246865d918e4402129ee3f2195cc1308678e2ce388b03a085"
+    },
+    {
+      "path": "execution/P07/mcp_tool_registry_and_handshake.json",
+      "bytes_lf": 12957,
+      "sha256_lf": "f2e64804e387e2c9e78c098f825aecaf44ddace9a49ff8116f42551b2f22ad6d"
+    },
+    {
+      "path": "execution/P07/reference_and_local_repos_registry.json",
+      "bytes_lf": 6587,
+      "sha256_lf": "ca66113ebd037f36b99bc5e5e350a5edc44b70a4230d45b1eebe2502efd2213a"
+    },
+    {
+      "path": "execution/P07/source_route_registry_p07.json",
+      "bytes_lf": 10702,
+      "sha256_lf": "423e69e350a35733e724b59d700e0a0786e245e28399580cde5744a05edd823d"
+    },
+    {
+      "path": "execution/P07/threat_model_and_sbom.json",
+      "bytes_lf": 4031,
+      "sha256_lf": "1687e3bb091a6648872e6203d634c792e9fb634c146fd992ad3206e2459f9f7a"
+    },
+    {
+      "path": "execution/P07/human_review_queue.json",
+      "bytes_lf": 952,
+      "sha256_lf": "51e48663a3b293be066ff7b369c1bf8b65c6e50117ecce1e0039a39b3021476e"
+    },
+    {
+      "path": "execution/P07/checkpoint.json",
+      "bytes_lf": 2167,
+      "sha256_lf": "0b4bb5ec0d4da7eb897ff213e50025516a24d486dfaaf41f7ccf9fcba58ba1c3"
+    },
+    {
+      "path": "execution/P07/requirement_gate_coverage.json",
+      "bytes_lf": 7282,
+      "sha256_lf": "ddc3a51683db519c0482d5f3b4c652888833c8869128c88df9588cdb8b07e806"
+    },
+    {
+      "path": "execution/P07/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "3f25e16dc5e532dd87990baada4d3b00504ce35ef6567077b21822ac3723cc83"
+    },
+    {
+      "path": "execution/P07/test-results.json",
+      "bytes_lf": 1678,
+      "sha256_lf": "2739ed6452ff358b732b2707c19e32a25e1bfa291eab0b49dea56e9da570d4bf"
+    },
+    {
+      "path": "execution/P07/PHASE_REPORT.md",
+      "bytes_lf": 5808,
+      "sha256_lf": "a88d30813ffc1c757cb31b16a0648862e60f3b3999609d1f2dbd379f6cb948be"
+    }
+  ]
+}

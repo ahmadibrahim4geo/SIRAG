@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "phase": "P07",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "cb6aedee5e34e7d70d911a0bb7011a73e1d667d1",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 430,
+      "passed": 430,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_p07_security_and_v10_suite": {
+      "command": "python -m unittest tests/test_v10_p07_security_and_sbom.py tests/test_phase15_security_provenance.py tests/test_tr_dia_security.py tests/test_v10_p06_gis_compute.py tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py -v",
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "live_mcp_stdio_handshake": {
+      "command": "node scripts/v10_p07_mcp_and_security_audit.mjs --write-reports",
+      "protocol_2024_11_05": "PASS",
+      "protocol_2025_03_26": "PASS",
+      "tools_inventoried": 39,
+      "valid_call_v10_t067": "PASS",
+      "unknown_and_invalid_denied_v10_t068": "PASS",
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P07 commit to main.",
+    "Multi-host native E2E testing deferred to P08; human legal/API-terms approval for any future third-party MCP/corpus queued in execution/P07/human_review_queue.json."
+  ]
+}

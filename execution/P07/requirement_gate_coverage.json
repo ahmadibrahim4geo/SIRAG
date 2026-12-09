@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "phase": "P07",
+  "baseline_commit": "cb6aedee5e34e7d70d911a0bb7011a73e1d667d1",
+  "requirements": [
+    {"id": "P07-R01", "status": "PASS", "artifacts": ["execution/P07/reference_and_local_repos_registry.json"], "test_ids": ["P07-R01-T01", "P07-R01-T02", "P07-R01-T03"], "blocker": null},
+    {"id": "P07-R02", "status": "PASS", "artifacts": ["core/security/integrations-security-v10.mjs", "execution/P07/reference_and_local_repos_registry.json"], "test_ids": ["P07-R02-T01", "P07-R02-T02", "P07-R02-T03"], "blocker": null},
+    {"id": "P07-R03", "status": "PASS_LOCAL_STDIO", "artifacts": ["scripts/v10_p07_mcp_and_security_audit.mjs", "execution/P07/mcp_tool_registry_and_handshake.json"], "test_ids": ["P07-R03-T01", "P07-R03-T02", "P07-R03-T03", "E22"], "blocker": null},
+    {"id": "P07-R04", "status": "PASS_LOCAL_CONTROLS", "artifacts": ["core/security/integrations-security-v10.mjs", "scripts/v10_p07_threat_sbom.py", "execution/P07/threat_model_and_sbom.json"], "test_ids": ["P07-R04-T01", "P07-R04-T02", "P07-R04-T03", "E06", "E30"], "blocker": "Host-level OS firewall & cloud model retention remain host-governed (disclosed explicitly)"},
+    {"id": "P07-R05", "status": "PASS_FIXTURES", "artifacts": ["core/security/integrations-security-v10.mjs", "tests/v10_p07_integrations_and_security.test.mjs"], "test_ids": ["P07-R05-T01", "P07-R05-T02", "P07-R05-T03", "E20"], "blocker": null},
+    {"id": "P07-R06", "status": "PASS", "artifacts": ["CONTRIBUTING.md", "GOVERNANCE.md", "SECURITY.md"], "test_ids": ["P07-R06-T01", "P07-R06-T02", "P07-R06-T03"], "blocker": null},
+    {"id": "P07-R07", "status": "PASS", "artifacts": ["execution/P07/reference_and_local_repos_registry.json", "core/security/integrations-security-v10.mjs"], "test_ids": ["P07-R07-T01", "P07-R07-T02", "P07-R07-T03", "E21"], "blocker": null},
+    {"id": "V5-R10", "status": "PARTIAL", "artifacts": ["execution/P07/source_route_registry_p07.json", "execution/P07/reference_and_local_repos_registry.json"], "test_ids": ["E27"], "blocker": "Human legal/license sign-off required before importing any external Arabic corpus"},
+    {"id": "ML-R08", "status": "PARTIAL", "artifacts": ["tests/test_tr_dia_security.py", "execution/P07/threat_model_and_sbom.json"], "test_ids": ["E27", "E30"], "blocker": "Multi-host native E2E compatibility deferred to P08"},
+    {"id": "AW-R11", "status": "PARTIAL", "artifacts": ["core/security/integrations-security-v10.mjs", "execution/P07/source_route_registry_p07.json"], "test_ids": ["AW-T030", "AW-T031"], "blocker": "Human review of external AWIB reference rights remains open"},
+    {"id": "V9-R18", "status": "PASS", "artifacts": ["execution/P07/source_route_registry_p07.json"], "test_ids": ["V9-T037"], "blocker": null},
+    {"id": "V9-R19", "status": "PASS_SEPARATED_TIERS", "artifacts": ["execution/P07/source_route_registry_p07.json", "core/security/integrations-security-v10.mjs"], "test_ids": ["V9-T038", "V9-T039"], "blocker": null},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P07/stage_docs_sync.json"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V10-R23", "status": "PASS_LIVE_STDIO_BOTH_VERSIONS", "artifacts": ["execution/P07/mcp_tool_registry_and_handshake.json"], "test_ids": ["V10-T067", "V10-T068", "V10-T069"], "blocker": null},
+    {"id": "V10-R24", "status": "PASS_LOCAL_CONTROLS", "artifacts": ["core/security/integrations-security-v10.mjs", "execution/P07/threat_model_and_sbom.json"], "test_ids": ["V10-T070", "V10-T071", "V10-T072"], "blocker": null},
+    {"id": "V10-R25", "status": "PASS", "artifacts": ["execution/P07/reference_and_local_repos_registry.json"], "test_ids": ["V10-T073", "V10-T074", "V10-T075"], "blocker": null},
+    {"id": "V10-R26", "status": "PASS_FIXTURES", "artifacts": ["core/security/integrations-security-v10.mjs"], "test_ids": ["V10-T076", "V10-T077", "V10-T078"], "blocker": null}
+  ],
+  "gates": [
+    {"id": "A04", "status": "PASS_FIXTURES", "evidence": "core/security/integrations-security-v10.mjs (createScopedApprovalToken/verifyScopedApproval)"},
+    {"id": "A22", "status": "PASS_FIXTURES", "evidence": "core/security/integrations-security-v10.mjs (evaluateNetworkGuard deny-by-default)"},
+    {"id": "A23", "status": "PASS_FIXTURES", "evidence": "execution/P07/threat_model_and_sbom.json + tests/v10_p07_integrations_and_security.test.mjs"},
+    {"id": "A24", "status": "PASS_LOCAL_SBOM", "evidence": "execution/P07/threat_model_and_sbom.json (121 CycloneDX components + DATA_LICENSES.md)"},
+    {"id": "A25", "status": "PASS_FIXTURES", "evidence": "core/security/integrations-security-v10.mjs (cost_report + honest air-gap/free disclosures)"},
+    {"id": "A28", "status": "PASS_LIVE_STDIO", "evidence": "execution/P07/mcp_tool_registry_and_handshake.json (39 tools, 2024-11-05 & 2025-03-26)"},
+    {"id": "A29", "status": "PASS_FIXTURES", "evidence": "execution/P07/reference_and_local_repos_registry.json (ff-only sync guard + portable zero-MCP)"},
+    {"id": "V5-A01", "status": "PASS_FIXTURES", "evidence": "execution/P07/source_route_registry_p07.json"},
+    {"id": "V5-A03", "status": "PASS_FIXTURES", "evidence": "Zero NC/restricted corpora in bundle + E27 quarantine"},
+    {"id": "V5-A08", "status": "PASS_PORTABLE", "evidence": "Portable zero-external-MCP fallback verified"},
+    {"id": "ML-A01", "status": "PASS_FIXTURES", "evidence": "Reference-only separation & quarantine verified"},
+    {"id": "ML-A08", "status": "PARTIAL", "evidence": "tests/test_tr_dia_security.py", "blocker": "Multi-host native testing deferred to P08"},
+    {"id": "AW-A01", "status": "PASS_FIXTURES", "evidence": "Quarantine & license validation enforced"},
+    {"id": "AW-A08", "status": "PASS_FIXTURES", "evidence": "tests/v10_p07_integrations_and_security.test.mjs (AW-T030 coordinate sanitization + AW-T031 conflict)"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P07/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B12", "status": "PASS", "evidence": "execution/P07/source_route_registry_p07.json (V9-T037..T039 verified)"},
+    {"id": "V10-G03", "status": "PASS_FIXTURES", "evidence": "tests/v10_p07_integrations_and_security.test.mjs + tests/test_v10_p07_security_and_sbom.py"},
+    {"id": "V10-G04", "status": "PASS_FIXTURES", "evidence": "tests/v10_p07_integrations_and_security.test.mjs (V10-T076..T078)"},
+    {"id": "V10-G12", "status": "PASS_LIVE_STDIO", "evidence": "execution/P07/mcp_tool_registry_and_handshake.json + execution/P07/reference_and_local_repos_registry.json"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/sirag_mcp.mjs",
+      "scripts/security_and_provenance.py",
+      "scripts/v10_local_policy.py",
+      "scripts/provider_adapters.mjs",
+      "execution/P01/source_route_registry.json",
+      "execution/P01/local_baseline_receipt.json",
+      "CONTRIBUTING.md",
+      "SECURITY.md",
+      "DATA_LICENSES.md"
+    ],
+    "new_p07_modules": [
+      "core/security/integrations-security-v10.mjs",
+      "scripts/v10_p07_mcp_and_security_audit.mjs",
+      "scripts/v10_p07_threat_sbom.py",
+      "GOVERNANCE.md",
+      "tests/v10_p07_integrations_and_security.test.mjs",
+      "tests/test_v10_p07_security_and_sbom.py"
+    ]
+  }
+}
