@@ -24,7 +24,8 @@
     "V9-R07": "PARTIAL",
     "V9-R10": "PARTIAL",
     "V9-R03": "PARTIAL",
-    "V9-R09": "PARTIAL"
+    "V9-R09": "PARTIAL",
+    "V9-R16": "PARTIAL"
   },
   "decision": {
     "date": "2026-12-09",
@@ -33,10 +34,11 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Complete component crosswalk, dependency and canonical claims inventory",
-    "Reconcile V3 clauses, assign atomic tests and evidence",
-    "Verify rights upstream and dependencies, language AWIB and host receipts",
-    "Fresh CI and local status remain unavailable"
+    "Reconcile V3 clauses and atomic rows with real acceptance tests and evidence",
+    "Complete AWIB and Arabic language baseline by source/rule/engine/target cell",
+    "Verify item rights and dependency SBOM, canonical claims and host matrix",
+    "Complete MCP dynamic registry/runtime and fresh CI; local checkout status unavailable",
+    "P01 critical gates remain open; do not claim acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -44,13 +46,10 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "a87e35fb02c09a8a53b9ee4a88a4ea6722e05425",
-    "assertions": 9,
-    "source_rows": 233,
-    "legacy_candidates": 777,
-    "atomic_draft": 63,
-    "gaps": 18,
-    "rights_records": 408,
-    "environment": "V8 isolate; Node CI not verified"
+    "parent_commit": "318c9395175c10a1eceff85adb5fe95e3a935f3a",
+    "assertions": 7,
+    "component_mappings": 11,
+    "static_dependency_edges": 24,
+    "environment": "V8 isolate; Node test runner not verified"
   }
 }

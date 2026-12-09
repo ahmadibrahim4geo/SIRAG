@@ -1,0 +1,144 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "status": "PARTIAL",
+  "mappings": [
+    {
+      "target": "task-contract",
+      "decision": "EXTEND",
+      "paths": [
+        "core/scope-contracts/task-contract.schema.json",
+        "core/role-router/router.mjs"
+      ],
+      "reason": "Extend existing contract and retain legacy fields.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "permission-policy",
+      "decision": "EXTEND",
+      "paths": [
+        "scripts/core.mjs",
+        "core/scope-contracts/session-charter.schema.json"
+      ],
+      "reason": "Reuse permission checks and charter; separate axes and deny tests pending.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "director-orchestrator",
+      "decision": "EXTEND",
+      "paths": [
+        "core/role-router/router.mjs",
+        "core/role-router/advisory-session.mjs",
+        "core/role-router/academic-product.mjs"
+      ],
+      "reason": "Extend existing routing and advisory state, not a second orchestrator.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "research-role-review",
+      "decision": "EXTEND",
+      "paths": [
+        "core/role-router/supervision.mjs",
+        "core/role-router/examiner.mjs",
+        "core/role-router/document-map.mjs"
+      ],
+      "reason": "Candidate specialist passes; DAG and receipts pending.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "knowledge-retrieval",
+      "decision": "EXTEND",
+      "paths": [
+        "core/knowledge-router/lookup.mjs",
+        "core/knowledge-router/adaptive-profile.mjs"
+      ],
+      "reason": "Reuse lookup; relevance and retrieval evaluation remain open.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "project-memory",
+      "decision": "EXTEND",
+      "paths": [
+        "core/contracts/research-project-memory.schema.json",
+        "scripts/advisory_session.mjs"
+      ],
+      "reason": "Existing session; consent and retention validation pending.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "mcp-protocol",
+      "decision": "EXTEND",
+      "paths": [
+        "scripts/sirag_mcp.mjs"
+      ],
+      "reason": "One MCP server; extend compatible schemas only.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "evidence",
+      "decision": "EXTEND",
+      "paths": [
+        "core/evidence-contracts/claim-evidence.schema.json",
+        "core/contracts/source-record.schema.json"
+      ],
+      "reason": "Extend independent evidence dimensions.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "quality-harness",
+      "decision": "EXTEND",
+      "paths": [
+        "core/quality-gates/quality-max.mjs",
+        "scripts/run_node_tests.mjs",
+        "scripts/run_native_tests.py"
+      ],
+      "reason": "Preserve suites and add evidence-bound gates.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "visual-delivery",
+      "decision": "EXTEND",
+      "paths": [
+        "core/role-router/visual-delivery-gate.mjs",
+        "core/quality-gates/delivery.mjs"
+      ],
+      "reason": "Reuse output gates; native visual acceptance is separate.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    },
+    {
+      "target": "installation",
+      "decision": "EXTEND",
+      "paths": [
+        "scripts/build_skill_bundle.py",
+        "plugins/full-bundle-files.json"
+      ],
+      "reason": "Preserve full install; optional scoped/custom profiles require compatibility checks.",
+      "status": "CANDIDATE_NOT_ACCEPTED",
+      "source": "V10_ARCHITECTURE.md",
+      "rollback": "Keep existing public interfaces; additive migration only."
+    }
+  ],
+  "structural_check": {
+    "mapped": 11,
+    "status": "STRUCTURAL_ONLY"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "baseline_commit": "0604f8737b557d8eb36c5bc4f52926b716484e4a",
+  "source_files": [
+    "core/role-router/router.mjs",
+    "core/role-router/advisory-session.mjs",
+    "scripts/sirag_mcp.mjs"
+  ],
+  "edges": [
+    {
+      "from": "core/role-router/router.mjs",
+      "to": "core/capability-discovery/select.mjs",
+      "specifier": "../capability-discovery/select.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "core/role-router/advisory-session.mjs",
+      "to": "scripts/core.mjs",
+      "specifier": "../../scripts/core.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "core/role-router/advisory-session.mjs",
+      "to": "core/role-router/router.mjs",
+      "specifier": "./router.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "core/role-router/advisory-session.mjs",
+      "to": "core/role-router/academic-product.mjs",
+      "specifier": "./academic-product.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/geodata_discovery.mjs",
+      "specifier": "./geodata_discovery.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/source_products.mjs",
+      "specifier": "./source_products.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/literature_discovery.mjs",
+      "specifier": "./literature_discovery.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/academic_rigor.mjs",
+      "specifier": "./academic_rigor.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/knowledge-router/lookup.mjs",
+      "specifier": "../core/knowledge-router/lookup.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/role-router/router.mjs",
+      "specifier": "../core/role-router/router.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/multilingual.mjs",
+      "specifier": "./multilingual.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/academic_evidence.mjs",
+      "specifier": "./academic_evidence.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/systematic_review_flow.mjs",
+      "specifier": "./systematic_review_flow.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/references.mjs",
+      "specifier": "./references.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/citation_integrity.mjs",
+      "specifier": "./citation_integrity.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/advisor_engine.mjs",
+      "specifier": "./advisor_engine.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/role-router/document-map.mjs",
+      "specifier": "../core/role-router/document-map.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/role-router/examiner.mjs",
+      "specifier": "../core/role-router/examiner.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/role-router/supervision.mjs",
+      "specifier": "../core/role-router/supervision.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/crossref.mjs",
+      "specifier": "./crossref.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/method_index.mjs",
+      "specifier": "./method_index.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/equations.mjs",
+      "specifier": "./equations.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "core/role-router/advisory-session.mjs",
+      "specifier": "../core/role-router/advisory-session.mjs",
+      "status": "PATH_EXISTS"
+    },
+    {
+      "from": "scripts/sirag_mcp.mjs",
+      "to": "scripts/advisory_session.mjs",
+      "specifier": "./advisory_session.mjs",
+      "status": "PATH_EXISTS"
+    }
+  ],
+  "status": "PARTIAL_STATIC",
+  "limitations": [
+    "Only explicit relative imports in three selected modules; no runtime, Python, transitive or dynamic dependency claims."
+  ]
+}
