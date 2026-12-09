@@ -1,0 +1,17 @@
+{
+  "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+  "checked_at": "2026-12-09",
+  "remote_refs": {
+    "endpoint": "/git/matching-refs/tags/",
+    "tags": [],
+    "count": 0
+  },
+  "github_releases": {
+    "endpoint": "/releases?per_page=100",
+    "releases": [],
+    "count": 0
+  },
+  "limitations": [
+    "Direct /tags endpoint rejected by connector; matching refs endpoint returned empty. No local refs checked. No tag or release mutation."
+  ]
+}

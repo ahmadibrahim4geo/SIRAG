@@ -1,0 +1,419 @@
+{
+  "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+  "source_blobs": {
+    "SKILL.md": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
+    "standalone/SKILL.md": "e27d1794f8804c553868289100dbe10b2ae2acf6"
+  },
+  "files": {
+    "SKILL.md": {
+      "utf8_bytes": 69528,
+      "logical_lines": 261,
+      "mode_ids": [
+        "research-planning",
+        "research-feasibility",
+        "literature-review",
+        "systematic-review",
+        "research-gap-detection",
+        "bibliometrics",
+        "source-verification",
+        "claim-evidence-verification",
+        "scientific-document-intelligence",
+        "scientific-writing",
+        "arabic-geographic-academic-writing",
+        "writing-style-learning",
+        "arabic-proofreading",
+        "english-proofreading",
+        "academic-translation",
+        "arabic-diacritization",
+        "academic-writing-authenticity",
+        "scientific-review",
+        "contradiction-detection",
+        "thesis-consistency",
+        "peer-review",
+        "research-defense",
+        "reviewer-response",
+        "field-research",
+        "statistical-analysis",
+        "equation-validation",
+        "data-source-discovery",
+        "local-geospatial-data-discovery",
+        "geospatial-data-inspection",
+        "scientific-data-quality",
+        "data-preparation",
+        "spatial-methodology-discovery",
+        "geographic-analysis",
+        "spatial-analysis",
+        "spatial-statistics",
+        "network-analysis",
+        "terrain-analysis",
+        "hydrological-analysis",
+        "multicriteria-analysis",
+        "remote-sensing-analysis",
+        "geospatial-engine-selection",
+        "map-analysis",
+        "table-analysis",
+        "chart-analysis",
+        "scientific-cartography",
+        "cartographic-color-science",
+        "cartographic-symbolization",
+        "scientific-map-production",
+        "geospatial-analysis-review",
+        "cartographic-quality-assurance",
+        "scientific-visualization",
+        "research-tool-generation",
+        "research-reproducibility",
+        "publication-ethics",
+        "document-production",
+        "scientific-document-architecture",
+        "arabic-academic-formatting",
+        "thesis-dissertation-structure",
+        "scientific-report-production",
+        "academic-document-indexing",
+        "academic-document-quality-assurance"
+      ],
+      "sections": [
+        {
+          "level": 1,
+          "heading": "SIRAG | سِرَاج",
+          "start_line": 8,
+          "end_line": 15
+        },
+        {
+          "level": 2,
+          "heading": "Quick Intent-to-Action Routing / التوجيه السريع لطلبات الباحث",
+          "start_line": 16,
+          "end_line": 18
+        },
+        {
+          "level": 3,
+          "heading": "Interactive Speed Modes (`Quick / Guided / Expert`) & Two-Way Dialogue",
+          "start_line": 19,
+          "end_line": 35
+        },
+        {
+          "level": 2,
+          "heading": "Academic register and applicable checks / الصياغة الأكاديمية والتحقق",
+          "start_line": 36,
+          "end_line": 42
+        },
+        {
+          "level": 2,
+          "heading": "Integrated Research Institute Workflow / سير العمل المؤسسي المتكامل",
+          "start_line": 43,
+          "end_line": 78
+        },
+        {
+          "level": 3,
+          "heading": "Two production routes / مسارا التنفيذ",
+          "start_line": 79,
+          "end_line": 84
+        },
+        {
+          "level": 2,
+          "heading": "Deep-Search Source & Portal Report Protocol / بروتوكول تقارير المصادر والمواقع بالبحث العميق",
+          "start_line": 85,
+          "end_line": 94
+        },
+        {
+          "level": 2,
+          "heading": "Operating contract / عقد التشغيل",
+          "start_line": 95,
+          "end_line": 106
+        },
+        {
+          "level": 2,
+          "heading": "Multilingual research policy",
+          "start_line": 107,
+          "end_line": 110
+        },
+        {
+          "level": 2,
+          "heading": "Academic document production contract",
+          "start_line": 111,
+          "end_line": 114
+        },
+        {
+          "level": 2,
+          "heading": "Scientific writing and Arabic language depth",
+          "start_line": 115,
+          "end_line": 121
+        },
+        {
+          "level": 2,
+          "heading": "Mode selection",
+          "start_line": 122,
+          "end_line": 185
+        },
+        {
+          "level": 3,
+          "heading": "V4.1 Core Contracts: Behavior, Shared Knowledge First, Role E & GRI",
+          "start_line": 186,
+          "end_line": 193
+        },
+        {
+          "level": 2,
+          "heading": "Framework resources",
+          "start_line": 194,
+          "end_line": 196
+        },
+        {
+          "level": 2,
+          "heading": "Capability limits",
+          "start_line": 197,
+          "end_line": 199
+        },
+        {
+          "level": 2,
+          "heading": "Mandatory academic numbering gate",
+          "start_line": 200,
+          "end_line": 202
+        },
+        {
+          "level": 2,
+          "heading": "Existing academic document repair",
+          "start_line": 203,
+          "end_line": 205
+        },
+        {
+          "level": 2,
+          "heading": "Interactive research advisory and researcher decisions",
+          "start_line": 206,
+          "end_line": 208
+        },
+        {
+          "level": 2,
+          "heading": "Dialogue, academic style and pagination",
+          "start_line": 209,
+          "end_line": 211
+        },
+        {
+          "level": 2,
+          "heading": "Mandatory interactive research and visual integration gate",
+          "start_line": 212,
+          "end_line": 216
+        },
+        {
+          "level": 2,
+          "heading": "Independent advanced research methodology / المنهجية البحثية المستقلة",
+          "start_line": 217,
+          "end_line": 253
+        },
+        {
+          "level": 2,
+          "heading": "V4.1 Unified Quality Max V2 Expansion (30 Branches, Groundwater Independent Field, Hydrology/SWMM, GeoAI, IoT & Governance)",
+          "start_line": 254,
+          "end_line": 261
+        }
+      ],
+      "duplicate_exact_long_lines": [],
+      "token_count": null,
+      "tokenizer": null,
+      "token_status": "NOT_RUN"
+    },
+    "standalone/SKILL.md": {
+      "utf8_bytes": 69236,
+      "logical_lines": 258,
+      "mode_ids": [
+        "research-planning",
+        "research-feasibility",
+        "literature-review",
+        "systematic-review",
+        "research-gap-detection",
+        "bibliometrics",
+        "source-verification",
+        "claim-evidence-verification",
+        "scientific-document-intelligence",
+        "scientific-writing",
+        "arabic-geographic-academic-writing",
+        "writing-style-learning",
+        "arabic-proofreading",
+        "english-proofreading",
+        "academic-translation",
+        "arabic-diacritization",
+        "academic-writing-authenticity",
+        "scientific-review",
+        "contradiction-detection",
+        "thesis-consistency",
+        "peer-review",
+        "research-defense",
+        "reviewer-response",
+        "field-research",
+        "statistical-analysis",
+        "equation-validation",
+        "data-source-discovery",
+        "local-geospatial-data-discovery",
+        "geospatial-data-inspection",
+        "scientific-data-quality",
+        "data-preparation",
+        "spatial-methodology-discovery",
+        "geographic-analysis",
+        "spatial-analysis",
+        "spatial-statistics",
+        "network-analysis",
+        "terrain-analysis",
+        "hydrological-analysis",
+        "multicriteria-analysis",
+        "remote-sensing-analysis",
+        "geospatial-engine-selection",
+        "map-analysis",
+        "table-analysis",
+        "chart-analysis",
+        "scientific-cartography",
+        "cartographic-color-science",
+        "cartographic-symbolization",
+        "scientific-map-production",
+        "geospatial-analysis-review",
+        "cartographic-quality-assurance",
+        "scientific-visualization",
+        "research-tool-generation",
+        "research-reproducibility",
+        "publication-ethics",
+        "document-production",
+        "scientific-document-architecture",
+        "arabic-academic-formatting",
+        "thesis-dissertation-structure",
+        "scientific-report-production",
+        "academic-document-indexing",
+        "academic-document-quality-assurance"
+      ],
+      "sections": [
+        {
+          "level": 1,
+          "heading": "SIRAG | سِرَاج",
+          "start_line": 8,
+          "end_line": 15
+        },
+        {
+          "level": 2,
+          "heading": "Quick Intent-to-Action Routing / التوجيه السريع لطلبات الباحث",
+          "start_line": 16,
+          "end_line": 18
+        },
+        {
+          "level": 3,
+          "heading": "Interactive Speed Modes (`Quick / Guided / Expert`) & Two-Way Dialogue",
+          "start_line": 19,
+          "end_line": 35
+        },
+        {
+          "level": 2,
+          "heading": "Academic register and applicable checks / الصياغة الأكاديمية والتحقق",
+          "start_line": 36,
+          "end_line": 42
+        },
+        {
+          "level": 2,
+          "heading": "Integrated Research Institute Workflow / سير العمل المؤسسي المتكامل",
+          "start_line": 43,
+          "end_line": 78
+        },
+        {
+          "level": 3,
+          "heading": "Two production routes / مسارا التنفيذ",
+          "start_line": 79,
+          "end_line": 84
+        },
+        {
+          "level": 2,
+          "heading": "Deep-Search Source & Portal Report Protocol / بروتوكول تقارير المصادر والمواقع بالبحث العميق",
+          "start_line": 85,
+          "end_line": 94
+        },
+        {
+          "level": 2,
+          "heading": "Operating contract / عقد التشغيل",
+          "start_line": 95,
+          "end_line": 106
+        },
+        {
+          "level": 2,
+          "heading": "Multilingual research policy",
+          "start_line": 107,
+          "end_line": 110
+        },
+        {
+          "level": 2,
+          "heading": "Academic document production contract",
+          "start_line": 111,
+          "end_line": 114
+        },
+        {
+          "level": 2,
+          "heading": "Scientific writing and Arabic language depth",
+          "start_line": 115,
+          "end_line": 121
+        },
+        {
+          "level": 2,
+          "heading": "Mode selection",
+          "start_line": 122,
+          "end_line": 185
+        },
+        {
+          "level": 3,
+          "heading": "V4.1 Core Contracts: Behavior, Shared Knowledge First, Role E & GRI",
+          "start_line": 186,
+          "end_line": 193
+        },
+        {
+          "level": 2,
+          "heading": "Capability limits",
+          "start_line": 194,
+          "end_line": 196
+        },
+        {
+          "level": 2,
+          "heading": "Mandatory academic numbering gate",
+          "start_line": 197,
+          "end_line": 199
+        },
+        {
+          "level": 2,
+          "heading": "Existing academic document repair",
+          "start_line": 200,
+          "end_line": 202
+        },
+        {
+          "level": 2,
+          "heading": "Interactive research advisory and researcher decisions",
+          "start_line": 203,
+          "end_line": 205
+        },
+        {
+          "level": 2,
+          "heading": "Dialogue, academic style and pagination",
+          "start_line": 206,
+          "end_line": 208
+        },
+        {
+          "level": 2,
+          "heading": "Mandatory interactive research and visual integration gate",
+          "start_line": 209,
+          "end_line": 213
+        },
+        {
+          "level": 2,
+          "heading": "Independent advanced research methodology / المنهجية البحثية المستقلة",
+          "start_line": 214,
+          "end_line": 250
+        },
+        {
+          "level": 2,
+          "heading": "V4.1 Unified Quality Max V2 Expansion (30 Branches, Groundwater Independent Field, Hydrology/SWMM, GeoAI, IoT & Governance)",
+          "start_line": 251,
+          "end_line": 258
+        }
+      ],
+      "duplicate_exact_long_lines": [],
+      "token_count": null,
+      "tokenizer": null,
+      "token_status": "NOT_RUN"
+    }
+  },
+  "shared_mode_count": 61,
+  "loading_policy": "Preserve full installation and existing instruction text; progressive runtime loading redesign P02/P09 only after rule mapping",
+  "status": "PARTIAL",
+  "limitations": [
+    "Bytes and logical lines measured from connector UTF-8 content; no tokenizer available in isolated local Python check. No context-window or loading-time claims. Sections are inventory units, not complete atomic rule mapping."
+  ]
+}

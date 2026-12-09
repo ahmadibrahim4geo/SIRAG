@@ -1,0 +1,132 @@
+{
+  "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+  "source_report_blob": "a4c2138771903b2ac970d802057065071d47dbc3",
+  "engine_probe_blob": "f3dc6330fe8ab3d7825ee742cd8cd6d78ad33a54",
+  "historical_engine_rows": [
+    {
+      "engine": "gdal_ogr",
+      "environment": "Windows 11 (AMD64)",
+      "source_path": "reports/ENGINE_CAPABILITIES.json",
+      "source_blob_sha": "a4c2138771903b2ac970d802057065071d47dbc3",
+      "evidence_kind": "historical report, date not declared in file",
+      "reported_availability": "NOT_INSTALLED",
+      "version": null,
+      "initialization": "NOT_VERIFIED_IN_THIS_RUN",
+      "algorithm": "NOT_RUN",
+      "render": "NOT_RUN",
+      "license": "UNVERIFIED",
+      "fallback": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+    },
+    {
+      "engine": "qgis",
+      "environment": "Windows 11 (AMD64)",
+      "source_path": "reports/ENGINE_CAPABILITIES.json",
+      "source_blob_sha": "a4c2138771903b2ac970d802057065071d47dbc3",
+      "evidence_kind": "historical report, date not declared in file",
+      "reported_availability": "NOT_INSTALLED",
+      "version": null,
+      "initialization": "NOT_VERIFIED_IN_THIS_RUN",
+      "algorithm": "NOT_RUN",
+      "render": "NOT_RUN",
+      "license": "UNVERIFIED",
+      "fallback": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+    },
+    {
+      "engine": "arcgis_pro",
+      "environment": "Windows 11 (AMD64)",
+      "source_path": "reports/ENGINE_CAPABILITIES.json",
+      "source_blob_sha": "a4c2138771903b2ac970d802057065071d47dbc3",
+      "evidence_kind": "historical report, date not declared in file",
+      "reported_availability": "AVAILABLE",
+      "version": null,
+      "initialization": "NOT_VERIFIED_IN_THIS_RUN",
+      "algorithm": "NOT_RUN",
+      "render": "NOT_RUN",
+      "license": "UNVERIFIED",
+      "fallback": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+    },
+    {
+      "engine": "arcmap_desktop",
+      "environment": "Windows 11 (AMD64)",
+      "source_path": "reports/ENGINE_CAPABILITIES.json",
+      "source_blob_sha": "a4c2138771903b2ac970d802057065071d47dbc3",
+      "evidence_kind": "historical report, date not declared in file",
+      "reported_availability": "AVAILABLE",
+      "version": null,
+      "initialization": "NOT_VERIFIED_IN_THIS_RUN",
+      "algorithm": "NOT_RUN",
+      "render": "NOT_RUN",
+      "license": "UNVERIFIED",
+      "fallback": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+    },
+    {
+      "engine": "microsoft_word_com",
+      "environment": "Windows 11 (AMD64)",
+      "source_path": "reports/ENGINE_CAPABILITIES.json",
+      "source_blob_sha": "a4c2138771903b2ac970d802057065071d47dbc3",
+      "evidence_kind": "historical report, date not declared in file",
+      "reported_availability": "AVAILABLE",
+      "version": "16.0",
+      "initialization": "NOT_VERIFIED_IN_THIS_RUN",
+      "algorithm": "NOT_RUN",
+      "render": "NOT_RUN",
+      "license": "UNVERIFIED",
+      "fallback": "Never require proprietary licenses; emit GUIDE_ONLY or open Python/QGIS alternatives when unavailable (§19.3)."
+    }
+  ],
+  "ci_component_rows": [
+    {
+      "engine": "Python geospatial stack",
+      "environment": "GitHub Actions native-fixtures",
+      "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+      "run_id": 48319416277,
+      "job_id": 148357540272,
+      "evidence_kind": "related component test",
+      "log_lines": [
+        "2026-12-09T14:04:47.5468534Z test_compactness (test_advanced_spatial.Spatial.test_compactness) ... ok"
+      ],
+      "algorithm": "PASS_RELATED_FIXTURE",
+      "native_host_e2e": "NOT_RUN",
+      "license": "UNVERIFIED"
+    },
+    {
+      "engine": "Python raster / vector",
+      "environment": "GitHub Actions native-fixtures",
+      "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+      "run_id": 48319416277,
+      "job_id": 148357540272,
+      "evidence_kind": "related component test",
+      "log_lines": [
+        "2026-12-09T14:04:53.2892387Z test_buffer_clip_reproject (test_native_gis.VectorTest.test_buffer_clip_reproject) ... ok"
+      ],
+      "algorithm": "PASS_RELATED_FIXTURE",
+      "native_host_e2e": "NOT_RUN",
+      "license": "UNVERIFIED"
+    },
+    {
+      "engine": "Python DOCX",
+      "environment": "GitHub Actions native-fixtures",
+      "source_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+      "run_id": 48319416277,
+      "job_id": 148357540272,
+      "evidence_kind": "related component test",
+      "log_lines": [
+        "2026-12-09T14:04:47.4043620Z test_format_and_preservation (test_academic_docx.AcademicDocx.test_format_and_preservation) ... ok"
+      ],
+      "algorithm": "PASS_RELATED_FIXTURE",
+      "native_host_e2e": "NOT_RUN",
+      "license": "UNVERIFIED"
+    }
+  ],
+  "desktop_skips": [
+    "2026-12-09T14:04:47.3235271Z test_word_refreshes_repaired_index_after_pagination_changes (test_academic_document_repair.ExistingRepairTests.test_word_refreshes_repaired_index_after_pagination_changes) ... skipped 'Desktop Word COM host test deferred for this run'",
+    "2026-12-09T14:04:55.0170113Z test_02_capability_probe_and_isolated_pro_honesty (test_phase18_22_gri_engines.TestPhases20To22GRI.test_02_capability_probe_and_isolated_pro_honesty) ... skipped 'Desktop GIS host tests deferred for this run'",
+    "2026-12-09T14:04:55.0180062Z test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun (test_phase18_22_gri_engines.TestPhases20To22GRI.test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun) ... skipped 'Desktop GIS host tests deferred for this run'",
+    "2026-12-09T14:04:55.9954627Z test_02_full_integrated_research_gis_review_examiner_docx_pipeline (test_phase26_27_e2e_pipeline.TestPhases26To27E2EPipelines.test_02_full_integrated_research_gis_review_examiner_docx_pipeline) ... skipped 'Desktop GIS host tests deferred for this run'",
+    "2026-12-09T14:04:57.7635099Z test_microsoft_word_com_opens_and_exports_diacritized_docx (test_tr_dia_documents.TestTrDiaDocuments.test_microsoft_word_com_opens_and_exports_diacritized_docx) ... skipped 'Desktop Word COM host test deferred for this run'"
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "Historical availability not current device or successful operation. CI fixture evidence is not desktop host validation. OCR, LibreOffice, workbench and additional engines require separate scoped evidence."
+  ]
+}

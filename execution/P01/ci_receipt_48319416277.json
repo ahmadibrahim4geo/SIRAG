@@ -1,0 +1,41 @@
+{
+  "run_id": 48319416277,
+  "head_sha": "6766eb56305d2be959c96a1a4783351d53f4885e",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148357539486,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148357540085,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148357540272,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job_id": 148357539486,
+      "lines": [
+        "2026-12-09T14:04:34.3856396Z ✔ host and source evidence cannot be promoted without corresponding proofs (1.320147ms)",
+        "2026-12-09T14:04:42.4761006Z Ran 272 tests in 6.633s",
+        "2026-12-09T14:04:42.4761297Z OK (skipped=74)"
+      ]
+    },
+    {
+      "job_id": 148357540272,
+      "lines": [
+        "2026-12-09T14:04:58.3435732Z Ran 272 tests in 11.147s",
+        "2026-12-09T14:04:58.3436055Z OK (skipped=5)"
+      ]
+    }
+  ],
+  "scope": "Parent commit only"
+}

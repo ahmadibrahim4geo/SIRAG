@@ -27,7 +27,10 @@
     "V9-R09": "PARTIAL",
     "V9-R16": "PARTIAL",
     "ML-R01": "PARTIAL",
-    "V9-R05": "PARTIAL"
+    "V9-R05": "PARTIAL",
+    "V9-R14": "PARTIAL",
+    "V9-R20": "PARTIAL",
+    "V9-R22": "PARTIAL"
   },
   "decision": {
     "date": "2026-12-09",
@@ -36,10 +39,9 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify new evidence guard CI",
-    "Complete legacy clause decomposition and per-item rights, remaining host/source/engine evidence",
-    "Owner approval of normative ADR and local baseline reconciliation are unresolved",
-    "No phase acceptance"
+    "Verify new SKILL/release preflight tests in CI",
+    "Complete semantic atomic mapping, per-item upstream rights and all remaining engine capabilities",
+    "Obtain owner decision on local reconciliation and normative/release ADR; do not claim P01 acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -47,13 +49,20 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
-    "ci_run": 48318292177,
-    "ci_verified_commit": "766f8afb74f72b79ebb1e66c48c0ae121c59a651",
-    "source_index": "PASS_SOURCE_INDEX_ONLY",
-    "host_packages": 16,
-    "isolated_native": 6,
-    "source_routes": 8,
-    "adr_status": "PROPOSED_OWNER_APPROVAL_PENDING"
+    "parent_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+    "ci_verified_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
+    "ci_run": 48319416277,
+    "skill_modes": 61,
+    "skill_bytes": {
+      "root": 69528,
+      "standalone": 69236
+    },
+    "tokens": "NOT_RUN",
+    "engine_historical_rows": 5,
+    "release_refs": {
+      "tags": 0,
+      "releases": 0
+    },
+    "release_policy": "PROPOSED_NO_PUBLICATION"
   }
 }
