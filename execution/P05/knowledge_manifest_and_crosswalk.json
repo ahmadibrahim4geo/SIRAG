@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "recorded_at": "2026-12-09",
+  "knowledge_is_not_scientific_evidence": true,
+  "zero_double_counting_enforced": true,
+  "preserved_inventories_a01": {
+    "branch_coverage_cards": 30,
+    "physical_geoscience_branches": 12,
+    "human_geography_branches": 17,
+    "domain_packs_dp": 10,
+    "geology_tracks_g": 14,
+    "geoscience_entities": 4741,
+    "master_index_facets": 19,
+    "equations_total": 45,
+    "methods_total": 128,
+    "methods_baseline": 101,
+    "methods_extension": 27,
+    "geolex_concepts_separate_ledger": 20263,
+    "geolex_acronyms": 134,
+    "geolex_relations": 0,
+    "arabic_phrasebank_rows": 309,
+    "arabic_source_registry_entries": 196,
+    "awib_pilot_seed_cards_separate_ledger": 21,
+    "middle_east_drainage_jurisdiction_profiles": 9,
+    "middle_east_silent_default_prohibited": true,
+    "iot_read_only_policy_present": true
+  },
+  "groundwater_independent_sector_verification": {
+    "field_id": "groundwater_hydrogeology_research",
+    "branch_ref": "BR-24",
+    "axis_id": "Q15",
+    "requires_gis": false,
+    "requires_modflow": false,
+    "subfields_count": 10,
+    "examiner_lenses_count": 7,
+    "independent_status": "VERIFIED_INDEPENDENT_PRIMARY_SECTOR"
+  },
+  "p05_disambiguation_pairs": {
+    "total_pairs": 12,
+    "all_valid_p05_schema": true,
+    "proposed_pending_human_expert": 12,
+    "expert_reviewed": 0
+  },
+  "v5_ml_awib_geolex_crosswalk": {
+    "schema_version": "1.0",
+    "unique_geolex_concepts_count": 12,
+    "duplicate_language_rows_collapsed": 0,
+    "awib_cards_total_separate_ledger": 21,
+    "awib_cards_linked_to_geolex_senses": 1,
+    "combined_inflated_sum_forbidden": true,
+    "knowledge_is_not_scientific_evidence": true,
+    "links": [
+      {
+        "concept_id": "sirag:geolex:spatial-resolution",
+        "sense_id": "SENSE-RS-SPATIAL-RES",
+        "primary_domain": "remote_sensing",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:positional-accuracy",
+        "sense_id": "SENSE-SURV-POS-ACC",
+        "primary_domain": "surveying_geodesy",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:groundwater-recharge",
+        "sense_id": "SENSE-GW-RECHARGE",
+        "primary_domain": "hydrology_water_resources",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": [
+          "AWIB-AR-LEX-001"
+        ]
+      },
+      {
+        "concept_id": "sirag:geolex:hydraulic-head",
+        "sense_id": "SENSE-GW-HYD-HEAD",
+        "primary_domain": "hydrology_water_resources",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:aquifer",
+        "sense_id": "SENSE-GW-AQUIFER",
+        "primary_domain": "geology_earth_sciences",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:susceptibility-vs-risk",
+        "sense_id": "SENSE-HAZ-SUSCEPTIBILITY",
+        "primary_domain": "soils_environment_hazards",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:georeferencing-vs-reprojection",
+        "sense_id": "SENSE-CRS-GEOREF",
+        "primary_domain": "crs_standards",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:orthorectification",
+        "sense_id": "SENSE-RS-ORTHORECT",
+        "primary_domain": "remote_sensing",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:land-surface-temperature",
+        "sense_id": "SENSE-CLIM-LST",
+        "primary_domain": "climate_arid_cryosphere",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:nodata-vs-zero",
+        "sense_id": "SENSE-GIS-NODATA",
+        "primary_domain": "gis_spatial_analysis",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:transmissivity-vs-conductivity",
+        "sense_id": "SENSE-GW-TRANSMISSIVITY",
+        "primary_domain": "hydrology_water_resources",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      },
+      {
+        "concept_id": "sirag:geolex:terrain-aspect-slope-homonym",
+        "sense_id": "SENSE-GEOMORPH-ASPECT",
+        "primary_domain": "geomorphology_terrain",
+        "locales": [
+          "ar",
+          "en"
+        ],
+        "awib_card_ids": []
+      }
+    ]
+  },
+  "rights_and_quarantine_ledger": {
+    "schema_version": "1.0",
+    "knowledge_is_not_scientific_evidence": true,
+    "awib_targets_preserved": {
+      "total_target": 580000,
+      "arabic_target": 150000,
+      "zero_double_counting": true
+    },
+    "source_rights": {
+      "total": 18,
+      "cleared": 6,
+      "reference_only": 11,
+      "quarantined": 1,
+      "quarantined_items": [
+        {
+          "source_id": "fao-agrovoc",
+          "license": "conflict_quarantined",
+          "action": "QUARANTINED_BLOCKED_FROM_BUNDLE"
+        }
+      ]
+    },
+    "merge_conflicts_e29": [],
+    "batch_counts": {
+      "planned": 580000,
+      "generated": 0,
+      "validated": 21,
+      "unique": 21,
+      "approved": 0,
+      "human_reviewed": 0,
+      "rejected": 0,
+      "executed": 21,
+      "blocked": 21
+    },
+    "approved_surfaceable_cards": [],
+    "blocked_from_approved_surface": [
+      {
+        "id": "AWIB-AR-LEX-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-AR-COL-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-AR-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-AR-PAR-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-AR-ARG-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-AR-CON-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-EN-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-EN-CON-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-FR-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-DE-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-ES-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-RU-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-ZH-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-FA-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-PT-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-IT-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-TR-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-JA-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-KO-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-HI-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      },
+      {
+        "id": "AWIB-UR-SEN-001",
+        "reason": "NOT_HUMAN_APPROVED_OR_MISSING_VERSION"
+      }
+    ]
+  },
+  "external_reference_consultation_ref004": {
+    "reference_id": "REF-004",
+    "name": "KalarisLabs/research-agent-skills",
+    "consultation_mode": "METHODOLOGY_COMPARISON_ONLY_NO_COPY_NO_GLOBAL_INSTALL",
+    "status": "RECORDED_CONSULT_ONLY",
+    "note": "PRISMA, bibliographic verification, paper review, and experimental design frameworks already covered natively in SIRAG P03/P05 registries; no external code imported."
+  }
+}

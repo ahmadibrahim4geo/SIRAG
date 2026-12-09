@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "policy": "Original SIRAG P05-R02/P05-R03 sense-disambiguation cards covering §10.1 critical pairs. All entries are PROPOSED pending independent human EXPERT_REVIEWED sign-off; no external glossary definitions copied.",
+  "license": "MIT",
+  "origin": "sirag_original_p05",
+  "pairs": [
+    {
+      "concept_id": "sirag:geolex:spatial-resolution",
+      "sense_id": "SENSE-RS-SPATIAL-RES",
+      "primary_domain": "remote_sensing",
+      "domain_tags": ["remote_sensing", "gis_spatial_analysis"],
+      "definitions_by_locale": {
+        "ar": "أصغر بُعد أرضي يمثّله عنصر الصورة (البكسل) في المرئية الفضائية أو الشبكة المكانية، ولا يكافئ الدقة الموضعية.",
+        "en": "Smallest ground dimension represented by a single raster pixel or sensor instantaneous field of view; distinct from positional accuracy."
+      },
+      "labels": { "en": "Spatial resolution", "ar": "التمييز المكاني" },
+      "synonyms": { "en": ["ground sampling distance", "pixel size"], "ar": ["دقة التمييز المكاني", "حجم البكسل الأرضي"] },
+      "acronyms": ["GSD"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:positional-accuracy"],
+        "note": "Do not conflate pixel size (spatial resolution) with positional accuracy (measured via RMSE/CE90)."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-01"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "يبلغ التمييز المكاني لمرئية Sentinel-2 عشرة أمتار في النطاقات المرئية.", "en": "Sentinel-2 visible bands provide 10 m spatial resolution." },
+      "related_ids": ["sirag:geolex:positional-accuracy"],
+      "deprecated_aliases": ["الدقة المكانية المطلقة"]
+    },
+    {
+      "concept_id": "sirag:geolex:positional-accuracy",
+      "sense_id": "SENSE-SURV-POS-ACC",
+      "primary_domain": "surveying_geodesy",
+      "domain_tags": ["surveying_geodesy", "gis_spatial_analysis", "cartography_visualization"],
+      "definitions_by_locale": {
+        "ar": "درجة قرب الإحداثيات المقاسة أو المرصودة من القيمة المرجعية الصحيحة، وتُقاس بمؤشرات خطأ مثل RMSE أو CE90.",
+        "en": "Closeness of measured coordinates to reference truth, quantified by an explicit error metric such as RMSE or CE90."
+      },
+      "labels": { "en": "Positional accuracy", "ar": "الدقة الموضعية" },
+      "synonyms": { "en": ["spatial accuracy", "horizontal accuracy"], "ar": ["الدقة الإحداثية"] },
+      "acronyms": ["RMSE", "CE90"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:spatial-resolution"],
+        "note": "Must declare error metric, check-point sample size, and CRS/datum."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-02"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "حققت الخريطة دقة موضعية أفقية بقيمة RMSE = 1.4 متر.", "en": "The orthoimage achieved horizontal positional accuracy of RMSE = 1.4 m." },
+      "related_ids": ["sirag:geolex:spatial-resolution"],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:groundwater-recharge",
+      "sense_id": "SENSE-GW-RECHARGE",
+      "primary_domain": "hydrology_water_resources",
+      "domain_tags": ["GROUNDWATER", "hydrology_water_resources"],
+      "definitions_by_locale": {
+        "ar": "كمية المياه الواصلة فعليًا إلى النطاق المشبع في الخزان الجوفي بعد تجاوز منطقة التربة غير المشبعة، وتُميَّز عن التصريف الجوفي وعن الجريان السطحي.",
+        "en": "Downward water flux reaching the saturated zone of an aquifer; distinct from groundwater discharge and surface runoff."
+      },
+      "labels": { "en": "Groundwater recharge", "ar": "التغذية الجوفية" },
+      "synonyms": { "en": ["aquifer recharge", "deep percolation"], "ar": ["تغذية الخزان الجوفي"] },
+      "acronyms": ["GWR", "MAR"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:groundwater-discharge"],
+        "note": "Natural recharge rate does not equal sustainable safe pumping yield (Bredehoeft water-budget principle)."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-03"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "قُدّرت التغذية الجوفية بطريقة توازن الكلوريد (CMB) بمقدار 18 مم/سنة.", "en": "Groundwater recharge was estimated at 18 mm/yr using chloride mass balance." },
+      "related_ids": ["sirag:geolex:aquifer"],
+      "deprecated_aliases": ["إعادة شحن المياه"]
+    },
+    {
+      "concept_id": "sirag:geolex:hydraulic-head",
+      "sense_id": "SENSE-GW-HYD-HEAD",
+      "primary_domain": "hydrology_water_resources",
+      "domain_tags": ["GROUNDWATER", "hydrology_water_resources"],
+      "definitions_by_locale": {
+        "ar": "الارتفاع الكلي لعمود الماء منسوبًا إلى مرجع رأسي محدد (مجموع طاقة الوضع والضغط)، ويختلف عن عمق الماء من سطح الأرض.",
+        "en": "Total mechanical energy per unit weight of groundwater expressed as elevation above a defined vertical datum (z + psi); distinct from depth to water below ground surface."
+      },
+      "labels": { "en": "Hydraulic head", "ar": "الشحنة الهيدروليكية (المنسوب البيزومتري)" },
+      "synonyms": { "en": ["piezometric head", "potentiometric head"], "ar": ["الجهد الهيدروليكي", "المنسوب البيزومتري"] },
+      "acronyms": ["h"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:depth-to-water", "sirag:geolex:water-level"],
+        "note": "Always state vertical datum (e.g., m asl) and never mix depth-to-water (mbgl) with hydraulic head (masl) on one contour map."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-04"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "يتجه السريان الجوفي من الشحنة الهيدروليكية الأعلى (+45 م فوق سطح البحر) إلى الأدنى (+12 م).", "en": "Groundwater flows down-gradient from higher hydraulic head (+45 m asl) toward +12 m asl." },
+      "related_ids": ["sirag:geolex:aquifer", "sirag:geolex:transmissivity"],
+      "deprecated_aliases": ["رأس الماء"]
+    },
+    {
+      "concept_id": "sirag:geolex:aquifer",
+      "sense_id": "SENSE-GW-AQUIFER",
+      "primary_domain": "geology_earth_sciences",
+      "domain_tags": ["GROUNDWATER", "geology_earth_sciences", "G-09"],
+      "definitions_by_locale": {
+        "ar": "تكوين جيولوجي أو وحدة صخرية مشبعة تمتلك نفاذية كافية لتخزين ونقل كميات مجدية من المياه الجوفية إلى الآبار والينابيع.",
+        "en": "Saturated geological unit with sufficient permeability to store and transmit usable quantities of groundwater to wells or springs."
+      },
+      "labels": { "en": "Aquifer", "ar": "الخزان الجوفي" },
+      "synonyms": { "en": ["water-bearing formation"], "ar": ["الطبقة الحاملة للمياه الجوفية"] },
+      "acronyms": [],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:aquitard", "sirag:geolex:aquiclude"],
+        "note": "Distinguish confined, unconfined, leaky, fractured, and karst aquifers; never merge multi-aquifer screen intervals."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-05"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "يمثّل الحجر الرملي النوبي خزانًا جوفيًا أحفوريًا واسع الامتداد.", "en": "The Nubian Sandstone forms a regional fossil aquifer system." },
+      "related_ids": ["sirag:geolex:groundwater-recharge", "sirag:geolex:transmissivity"],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:susceptibility-vs-risk",
+      "sense_id": "SENSE-HAZ-SUSCEPTIBILITY",
+      "primary_domain": "soils_environment_hazards",
+      "domain_tags": ["soils_environment_hazards", "geomorphology_terrain"],
+      "definitions_by_locale": {
+        "ar": "القابلية (Susceptibility): الاحتمال المكاني لحدوث الظاهرة دون إدماج زمن التكرار أو التعرض أو الهشاشة؛ أما المخاطرة (Risk) فتدمج الخطر والتعرض والهشاشة والخسائر المتوقعة.",
+        "en": "Susceptibility denotes spatial propensity for hazard occurrence without temporal probability, exposure, or vulnerability, whereas Risk integrates hazard, exposure, and vulnerability."
+      },
+      "labels": { "en": "Susceptibility", "ar": "القابلية (التهيؤ المكاني للخطر)" },
+      "synonyms": { "en": ["spatial propensity"], "ar": ["درجة التهيؤ للخطر"] },
+      "acronyms": [],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:hazard-risk"],
+        "note": "Never label a susceptibility map as a risk map unless temporal probability, exposed elements, and vulnerability curves are modeled."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-06"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "تُظهر الخريطة قابلية عالية للانزلاقات الأرضية ولا تمثل تقديرًا للخسائر الاقتصادية.", "en": "The map depicts landslide susceptibility rather than monetized risk." },
+      "related_ids": [],
+      "deprecated_aliases": ["مخاطرة (عند غياب التعرض والهشاشة)"]
+    },
+    {
+      "concept_id": "sirag:geolex:georeferencing-vs-reprojection",
+      "sense_id": "SENSE-CRS-GEOREF",
+      "primary_domain": "crs_standards",
+      "domain_tags": ["crs_standards", "gis_spatial_analysis"],
+      "definitions_by_locale": {
+        "ar": "الإرجاع الجغرافي (Georeferencing): ربط صورة أو خريطة غير مُحداثة بنظام إحداثي عبر نقاط تحكم أرضية؛ أما إعادة الإسقاط (Reprojection) فتحوّل طبقة ذات نظام إحداثي معروف إلى نظام آخر رياضيًا.",
+        "en": "Georeferencing assigns real-world coordinates to an unreferenced image via ground control points, whereas reprojection mathematically transforms data between two known coordinate reference systems."
+      },
+      "labels": { "en": "Georeferencing", "ar": "الإرجاع الجغرافي" },
+      "synonyms": { "en": ["spatial referencing"], "ar": ["التصحيح الإحداثي للخرائط الممسوحة"] },
+      "acronyms": ["GCP", "CRS"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:reprojection", "sirag:geolex:define-projection"],
+        "note": "Never confuse Define Projection (metadata assignment) with Project/Reproject (coordinate transformation)."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-07"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "نُفِّذ الإرجاع الجغرافي للخريطة الورقية ثم أُعيد إسقاطها من WGS84 إلى UTM Zone 36N.", "en": "The scanned map was georeferenced and subsequently reprojected from WGS84 to UTM Zone 36N." },
+      "related_ids": ["sirag:geolex:orthorectification"],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:orthorectification",
+      "sense_id": "SENSE-RS-ORTHORECT",
+      "primary_domain": "remote_sensing",
+      "domain_tags": ["remote_sensing", "surveying_geodesy"],
+      "definitions_by_locale": {
+        "ar": "التصحيح العمودي (الارتو-تصحيح): إزالة تشوهات إزاحة التضاريس وميل المستشعر باستخدام نموذج ارتفاع رقمي ومعاملات التوجيه، بخلاف التصحيح الهندسي ثنائي الأبعاد العام.",
+        "en": "Removal of terrain relief displacement and sensor tilt distortions using a DEM and sensor model, distinct from planar 2D polynomial rectification."
+      },
+      "labels": { "en": "Orthorectification", "ar": "التصحيح العمودي (الأورثوتصحيح)" },
+      "synonyms": { "en": ["differential rectification"], "ar": ["التقويم العمودي للمرئيات"] },
+      "acronyms": ["RPC", "DEM"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:georeferencing-vs-reprojection"],
+        "note": "Requires a DEM/DSM to correct relief displacement in mountainous terrain."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-08"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "استُخدم نموذج ارتفاع رقمي بدقة 30 م لإتمام التصحيح العمودي للمرئية.", "en": "A 30 m DEM was applied to orthorectify the stereo satellite scene." },
+      "related_ids": ["sirag:geolex:georeferencing-vs-reprojection"],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:land-surface-temperature",
+      "sense_id": "SENSE-CLIM-LST",
+      "primary_domain": "climate_arid_cryosphere",
+      "domain_tags": ["climate_arid_cryosphere", "remote_sensing"],
+      "definitions_by_locale": {
+        "ar": "درجة حرارة سطح الأرض الإشعاعية المقاسة حراريًا عن بُعد (LST)، وتختلف فيزيائيًا وقيميًا عن درجة حرارة الهواء المقاسة على ارتفاع مترين في محطات الأرصاد.",
+        "en": "Radiometric skin temperature of the land surface derived from thermal infrared observations; physically distinct from 2 m shelter air temperature."
+      },
+      "labels": { "en": "Land Surface Temperature", "ar": "درجة حرارة سطح الأرض (LST)" },
+      "synonyms": { "en": ["surface skin temperature"], "ar": ["الحرارة الإشعاعية للسطح"] },
+      "acronyms": ["LST"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:air-temperature-2m"],
+        "note": "Do not report satellite LST values as ambient air temperature without empirical calibration and uncertainty reporting."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-09"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "بلغت درجة حرارة سطح الأرض (LST) 46 درجة مئوية بينما سجلت المحطة حرارة هواء 37 درجة.", "en": "MODIS LST reached 46 C while 2 m station air temperature was 37 C." },
+      "related_ids": [],
+      "deprecated_aliases": ["درجة حرارة الجو من القمر الصناعي"]
+    },
+    {
+      "concept_id": "sirag:geolex:nodata-vs-zero",
+      "sense_id": "SENSE-GIS-NODATA",
+      "primary_domain": "gis_spatial_analysis",
+      "domain_tags": ["gis_spatial_analysis", "statistics_research_methods"],
+      "definitions_by_locale": {
+        "ar": "غياب القيمة المرصودة (NoData/Missing) يعني عدم توفر قياس ولا يكافئ القيمة الصفرية المقاسة (0)، وخلطهما يفسد المتوسطات والانحدارات المكانية.",
+        "en": "Absence of a valid observation (NoData/null), which must never be substituted with numerical zero (0) in raster or tabular statistics."
+      },
+      "labels": { "en": "NoData", "ar": "غياب البيانات (NoData)" },
+      "synonyms": { "en": ["missing value", "null raster cell"], "ar": ["قيمة مفقودة"] },
+      "acronyms": ["NA"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:measured-zero"],
+        "note": "Zero precipitation or zero elevation is a measured value; cloud-masked pixels are NoData."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-10"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "عُزلت خلايا الغيوم كقيم NoData ولم تُستبدل بالصفر قبل حساب المتوسط.", "en": "Cloud-masked pixels were coded as NoData rather than zero before averaging." },
+      "related_ids": [],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:transmissivity-vs-conductivity",
+      "sense_id": "SENSE-GW-TRANSMISSIVITY",
+      "primary_domain": "hydrology_water_resources",
+      "domain_tags": ["GROUNDWATER", "hydrology_water_resources", "G-09"],
+      "definitions_by_locale": {
+        "ar": "الناقلية الهيدروليكية للخزان (Transmissivity, T = K*b، وحدتها م²/يوم) تقيس قابلية السماكة المشبعة الكاملة لنقل الماء؛ أما الموصلية الهيدروليكية (Hydraulic Conductivity, K، وحدتها م/يوم) فخاصة بالوسط المسامي لكل وحدة مساحة.",
+        "en": "Transmissivity (T = K*b, L^2/T) integrates hydraulic conductivity (K, L/T) across saturated aquifer thickness b; never confuse T with K."
+      },
+      "labels": { "en": "Transmissivity", "ar": "الناقلية الهيدروليكية (Transmissivity)" },
+      "synonyms": { "en": ["aquifer transmissivity"], "ar": ["معامل الناقلية"] },
+      "acronyms": ["T"],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:hydraulic-conductivity"],
+        "note": "Verify dimensional units: T is m^2/day whereas K is m/day."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-11"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "بلغت الناقلية الهيدروليكية 420 م²/يوم عند سماكة مشبعة 35 م وموصلية 12 م/يوم.", "en": "Transmissivity reached 420 m^2/day for a 35 m saturated thickness (K = 12 m/day)." },
+      "related_ids": ["sirag:geolex:aquifer", "sirag:geolex:hydraulic-head"],
+      "deprecated_aliases": []
+    },
+    {
+      "concept_id": "sirag:geolex:terrain-aspect-slope-homonym",
+      "sense_id": "SENSE-GEOMORPH-ASPECT",
+      "primary_domain": "geomorphology_terrain",
+      "domain_tags": ["geomorphology_terrain", "gis_spatial_analysis"],
+      "definitions_by_locale": {
+        "ar": "اتجاه المنحدر (Aspect): السمت البوصلي لأشد انحدار لسطح التضاريس بالدرجات (0–360°)، ويجب تمييزه عن المعنى العام لكلمة جانب/مظهر وعن درجة الانحدار (Slope).",
+        "en": "Compass azimuth (0-360 deg) of the steepest downslope direction on a terrain surface; disambiguate from general lexical 'aspect' and terrain 'slope' gradient."
+      },
+      "labels": { "en": "Aspect (terrain)", "ar": "اتجاه المنحدر (Aspect)" },
+      "synonyms": { "en": ["slope aspect", "hillslope azimuth"], "ar": ["مواجهة السفح"] },
+      "acronyms": [],
+      "ambiguity": {
+        "distinguish_from": ["sirag:geolex:terrain-slope", "sirag:geolex:lexical-aspect"],
+        "note": "Homonym: terrain azimuth vs grammatical/general aspect; flat cells have undefined aspect (-1)."
+      },
+      "source_ids": ["sirag-original"],
+      "locators": ["SIRAG-P05-§10.1-pair-12"],
+      "source_version": "V10.0-P05",
+      "review_status": "PROPOSED",
+      "translation_status": "PROPOSED",
+      "license": "MIT",
+      "examples": { "ar": "تتلقى السفوح ذات اتجاه المنحدر الجنوبي إشعاعًا شمسيًا أعلى في نصف الكرة الشمالي.", "en": "South-facing terrain aspect receives higher insolation in the Northern Hemisphere." },
+      "related_ids": [],
+      "deprecated_aliases": []
+    }
+  ]
+}

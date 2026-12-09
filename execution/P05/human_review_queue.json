@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "policy": "All human-gated domain, linguistic, and legal approvals for P05 are consolidated here for end-of-program resolution with qualified human specialists (AGENTS.md §4 / V10-T039).",
+  "items": [
+    {
+      "queue_id": "HRQ-P05-01",
+      "gate_ids": ["P05-R02", "P05-R03", "V5-A04"],
+      "description": "Qualified human domain/terminology review to promote 1,057 PROPOSED GeoLex terms + 12 curated §10.1 disambiguation pairs to EXPERT_REVIEWED and gradually translate the 17,954 unresolved Arabic concepts (88.6048%).",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P05/geolex_lexical_audit_and_benchmark.json"
+    },
+    {
+      "queue_id": "HRQ-P05-02",
+      "gate_ids": ["A24", "ML-A01", "V10-R20"],
+      "description": "Legal/license clearance for quarantined FAO AGROVOC conflict and 11 reference-only terminology authorities (Esri, ISO/TC211, OGC, UNTERM, USGS, IUGS/ICS, WMO, GEMET, ALECSO, AGI, IAH) before any redistribution.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P05/knowledge_manifest_and_crosswalk.json"
+    },
+    {
+      "queue_id": "HRQ-P05-03",
+      "gate_ids": ["AW-A05", "P05-R04"],
+      "description": "Independent blinded human evaluation of AWIB/GeoLex domain writing models and 30 branch pack / 128 method cards.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P05/knowledge_manifest_and_crosswalk.json"
+    }
+  ]
+}

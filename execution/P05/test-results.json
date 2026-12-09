@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "0d399ae14d920404652b07287cdb7a1504dca147",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 418,
+      "passed": 418,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_p05_p04_p03_geolex_security_suite": {
+      "command": "python -m unittest tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py tests/test_geolex_core.py tests/test_phase03_geolex_indexes.py -v",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P05 commit to main.",
+    "Independent qualified human domain/terminology/legal review remains consolidated as BLOCKED_HUMAN in execution/P05/human_review_queue.json."
+  ]
+}

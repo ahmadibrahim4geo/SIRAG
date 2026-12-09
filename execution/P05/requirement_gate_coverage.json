@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "baseline_commit": "0d399ae14d920404652b07287cdb7a1504dca147",
+  "requirements": [
+    {"id": "P05-R01", "status": "PASS_AUDIT", "artifacts": ["scripts/v10_geolex_audit_and_benchmark.py", "execution/P05/geolex_lexical_audit_and_benchmark.json"], "test_ids": ["P05-R01-T01", "P05-R01-T02", "P05-R01-T03"], "blocker": null},
+    {"id": "P05-R02", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "knowledge/geolex/disambiguation_pairs_v10.json"], "test_ids": ["P05-R02-T01", "P05-R02-T02", "P05-R02-T03", "AW-T025"], "blocker": "Human EXPERT_REVIEWED sign-off remains BLOCKED_HUMAN"},
+    {"id": "P05-R03", "status": "PARTIAL", "artifacts": ["knowledge/geolex/disambiguation_pairs_v10.json", "execution/P05/geolex_lexical_audit_and_benchmark.json"], "test_ids": ["P05-R03-T01", "P05-R03-T02", "P05-R03-T03"], "blocker": "17,954 unresolved Arabic equivalents require qualified human domain translation (no fabricated translations)"},
+    {"id": "P05-R04", "status": "PARTIAL", "artifacts": ["scripts/v10_knowledge_manifest.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json", "knowledge/groundwater/research_field.json"], "test_ids": ["P05-R04-T01", "P05-R04-T02", "P05-R04-T03", "V10-T054"], "blocker": "Human domain expert sign-off on branch/method cards remains open"},
+    {"id": "P05-R05", "status": "PASS_FIXTURES", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "tests/v10_p05_knowledge_expansion.test.mjs"], "test_ids": ["P05-R05-T01", "P05-R05-T02", "P05-R05-T03", "V10-T053", "E30"], "blocker": null},
+    {"id": "P05-R06", "status": "PASS_BENCHMARK", "artifacts": ["scripts/v10_geolex_audit_and_benchmark.py", "execution/P05/geolex_lexical_audit_and_benchmark.json"], "test_ids": ["P05-R06-T01", "P05-R06-T02", "P05-R06-T03", "V10-T052"], "blocker": null},
+    {"id": "V5-R08", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json"], "test_ids": ["AW-T025", "AW-T026"], "blocker": "Human linguistic/domain approval of linked Arabic phrase cards open"},
+    {"id": "ML-R04", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json"], "test_ids": ["AW-T026"], "blocker": "Human multilingual terminology validation open"},
+    {"id": "AW-R08", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json"], "test_ids": ["V10-T058", "V10-T059", "V10-T060"], "blocker": "Human double-blind AWIB card approval remains BLOCKED_HUMAN"},
+    {"id": "AW-R09", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json"], "test_ids": ["AW-T025", "AW-T026"], "blocker": "AWIB expansion beyond pilot seed remains open"},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P05/stage_docs_sync.json", "scripts/v10_canonical_registry.mjs"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V10-R18", "status": "PASS_LOCAL_BENCHMARK", "artifacts": ["scripts/v10_geolex_audit_and_benchmark.py", "core/knowledge/knowledge-governance-v10.mjs"], "test_ids": ["V10-T052", "V10-T053", "V10-T054"], "blocker": null},
+    {"id": "V10-R19", "status": "PASS_LOCAL_ABLATION_ADR", "artifacts": ["scripts/v10_geolex_audit_and_benchmark.py", "execution/P05/hybrid_rag_ablation_and_adr.json"], "test_ids": ["V10-T055", "V10-T056", "V10-T057"], "blocker": null},
+    {"id": "V10-R20", "status": "PARTIAL", "artifacts": ["core/knowledge/knowledge-governance-v10.mjs", "execution/P05/knowledge_manifest_and_crosswalk.json"], "test_ids": ["V10-T058", "V10-T059", "V10-T060", "E27", "E29"], "blocker": "Human legal clearance for external reference-only glossaries & FAO AGROVOC quarantine remains open"}
+  ],
+  "gates": [
+    {"id": "A01", "status": "PASS", "evidence": "execution/P05/knowledge_manifest_and_crosswalk.json (30 branches, 10 DP, 14 G, 128 methods, 20263 GeoLex, 61 skills, 39 MCP)"},
+    {"id": "A17", "status": "PASS_FIXTURES", "evidence": "core/knowledge/knowledge-governance-v10.mjs + tests/v10_p05_knowledge_expansion.test.mjs"},
+    {"id": "A24", "status": "PASS_FIXTURES", "evidence": "execution/P05/knowledge_manifest_and_crosswalk.json (FAO AGROVOC & NC/UNKNOWN quarantined)"},
+    {"id": "V5-A01", "status": "PASS_FIXTURES", "evidence": "core/knowledge/knowledge-governance-v10.mjs (E27 rights wall)"},
+    {"id": "V5-A03", "status": "PASS_FIXTURES", "evidence": "tests/v10_p05_knowledge_expansion.test.mjs"},
+    {"id": "V5-A04", "status": "PARTIAL", "evidence": "execution/P05/knowledge_manifest_and_crosswalk.json", "blocker": "Human review of proposed terminology open"},
+    {"id": "ML-A01", "status": "PASS_FIXTURES", "evidence": "execution/P05/knowledge_manifest_and_crosswalk.json (11 reference-only, 1 quarantined)"},
+    {"id": "ML-A04", "status": "PASS_FIXTURES", "evidence": "tests/v10_p05_knowledge_expansion.test.mjs (AW-T025/AW-T026)"},
+    {"id": "AW-A01", "status": "PASS_FIXTURES", "evidence": "tests/v10_p05_knowledge_expansion.test.mjs (V10-T058/T059)"},
+    {"id": "AW-A02", "status": "PASS_FIXTURES", "evidence": "tests/v10_p05_knowledge_expansion.test.mjs (V10-T060 580k/150k targets preserved)"},
+    {"id": "AW-A03", "status": "PASS_FIXTURES", "evidence": "core/knowledge/knowledge-governance-v10.mjs (zero count inflation / family isolation)"},
+    {"id": "AW-A05", "status": "BLOCKED_HUMAN", "evidence": "execution/P05/human_review_queue.json", "blocker": "Blinded human rubric required"},
+    {"id": "AW-A11", "status": "PASS_LOCAL_BENCHMARK", "evidence": "execution/P05/geolex_lexical_audit_and_benchmark.json (fresh p50/p95 + FTS5 fallback)"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P05/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V10-G05", "status": "PASS_FIXTURES", "evidence": "core/knowledge/knowledge-governance-v10.mjs (context_manifest progressive loading)"},
+    {"id": "V10-G10", "status": "PASS_LOCAL_BENCHMARK", "evidence": "execution/P05/hybrid_rag_ablation_and_adr.json + tests/test_v10_p05_geolex_and_rag.py"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "core/contracts/geolex-concept.schema.json",
+      "core/knowledge-router/lookup.mjs",
+      "scripts/geolex/index_builder.py",
+      "scripts/geolex/lookup.py",
+      "scripts/geolex/governance.py",
+      "knowledge/geolex/concepts.jsonl",
+      "knowledge/groundwater/research_field.json",
+      "knowledge/quality/branch_coverage_cards.json",
+      "knowledge/domains/domain-registry.json",
+      "knowledge/geoscience/tracks.json",
+      "knowledge/geoscience/geoscience_entities.jsonl",
+      "knowledge/hydraulics/country_profiles.json",
+      "knowledge/iot/sensorthings_contracts.json",
+      "knowledge/indexes/master_indexes.json",
+      "knowledge/awib/pilot-seed.jsonl"
+    ],
+    "new_p05_modules": [
+      "core/knowledge/knowledge-governance-v10.mjs",
+      "knowledge/geolex/disambiguation_pairs_v10.json",
+      "scripts/v10_geolex_audit_and_benchmark.py",
+      "scripts/v10_knowledge_manifest.mjs",
+      "tests/v10_p05_knowledge_expansion.test.mjs",
+      "tests/test_v10_p05_geolex_and_rag.py"
+    ]
+  }
+}

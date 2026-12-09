@@ -226,7 +226,8 @@ export function auditLanguageCorpusRights(registry) {
     const id = s?.source_id || "UNKNOWN";
     const lic = String(s?.license_state || s?.license_status || "UNKNOWN").toLowerCase();
     const storage = String(s?.allowed_storage || "").toLowerCase();
-    if (lic.includes("noncommercial") || lic.includes("nc") || lic === "unknown" || lic.includes("restricted") || lic.includes("gpl")) {
+    const isNc = lic.includes("noncommercial") || /(?:^|[-_\s])nc(?:$|[-_\s0-9])/i.test(lic);
+    if (isNc || lic === "unknown" || lic.includes("restricted") || lic.includes("gpl")) {
       blockedFromImport.push({ source_id: id, license_state: lic, decision: "BLOCKED_BUNDLE_IMPORT_UNTIL_CLEARANCE" });
     } else if (lic.includes("copyright") || storage.includes("metadata_and_original_notes_only") || lic === "reference_only") {
       metadataReferenceOnly.push({ source_id: id, license_state: lic, decision: "METADATA_AND_ORIGINAL_NOTES_ONLY_NO_TEXT_COPY" });

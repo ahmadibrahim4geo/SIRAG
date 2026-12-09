@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "audit": {
+    "schema_version": "1.0",
+    "source_file": "knowledge/geolex/concepts.jsonl",
+    "total_rows": 20263,
+    "unique_concepts": 20263,
+    "duplicate_concept_ids": 0,
+    "checked_in_sqlite_concepts": 20165,
+    "stale_sqlite_missing_concepts_detected": 98,
+    "arabic_coverage_recalculated": {
+      "real_arabic_equivalents": 2309,
+      "missing_arabic_unresolved": 17954,
+      "real_arabic_pct": 11.3952,
+      "missing_arabic_pct": 88.6048,
+      "by_ar_term_status": {
+        "proposed": 1057,
+        "source_imported": 1252,
+        "unresolved": 17954
+      },
+      "human_expert_reviewed_count": 0
+    },
+    "unicode_preservation_in_source": {
+      "records_preserving_original_hamzas": 1143,
+      "records_preserving_original_tashkeel": 348
+    },
+    "by_release_status": {
+      "approved_for_suggestion": 2309,
+      "draft": 17954
+    },
+    "by_license_status": {
+      "redistributable": 20263
+    },
+    "by_source": {
+      "macrostrat": 6665,
+      "openalex": 11022,
+      "sirag-original": 981,
+      "unesco-thesaurus": 3,
+      "wikidata": 770,
+      "worldbank-opendata": 822
+    },
+    "by_language_non_placeholder": {
+      "ar_verified_non_placeholder": 2309,
+      "de": 450,
+      "en": 20263,
+      "es": 496,
+      "fr": 482,
+      "ru": 424,
+      "zh": 541
+    },
+    "by_domain": {
+      "agricultural_rural_geography": {
+        "total": 373,
+        "missing_ar": 351,
+        "real_ar": 22,
+        "missing_ar_pct": 94.1
+      },
+      "biogeography_conservation": {
+        "total": 269,
+        "missing_ar": 260,
+        "real_ar": 9,
+        "missing_ar_pct": 96.65
+      },
+      "cartography_visualization": {
+        "total": 100,
+        "missing_ar": 78,
+        "real_ar": 22,
+        "missing_ar_pct": 78.0
+      },
+      "climate_arid_cryosphere": {
+        "total": 406,
+        "missing_ar": 306,
+        "real_ar": 100,
+        "missing_ar_pct": 75.37
+      },
+      "crs_standards": {
+        "total": 88,
+        "missing_ar": 27,
+        "real_ar": 61,
+        "missing_ar_pct": 30.68
+      },
+      "economic_industrial_energy": {
+        "total": 1099,
+        "missing_ar": 533,
+        "real_ar": 566,
+        "missing_ar_pct": 48.5
+      },
+      "geocomputing_geoai": {
+        "total": 40,
+        "missing_ar": 14,
+        "real_ar": 26,
+        "missing_ar_pct": 35.0
+      },
+      "geology_earth_sciences": {
+        "total": 8203,
+        "missing_ar": 7760,
+        "real_ar": 443,
+        "missing_ar_pct": 94.6
+      },
+      "geomorphology_terrain": {
+        "total": 523,
+        "missing_ar": 421,
+        "real_ar": 102,
+        "missing_ar_pct": 80.5
+      },
+      "gis_spatial_analysis": {
+        "total": 707,
+        "missing_ar": 414,
+        "real_ar": 293,
+        "missing_ar_pct": 58.56
+      },
+      "historical_cultural_regional": {
+        "total": 690,
+        "missing_ar": 683,
+        "real_ar": 7,
+        "missing_ar_pct": 98.99
+      },
+      "hydrology_water_resources": {
+        "total": 555,
+        "missing_ar": 440,
+        "real_ar": 115,
+        "missing_ar_pct": 79.28
+      },
+      "marine_coastal_geography": {
+        "total": 337,
+        "missing_ar": 314,
+        "real_ar": 23,
+        "missing_ar_pct": 93.18
+      },
+      "medical_health_geography": {
+        "total": 498,
+        "missing_ar": 477,
+        "real_ar": 21,
+        "missing_ar_pct": 95.78
+      },
+      "political_electoral_geography": {
+        "total": 2090,
+        "missing_ar": 2084,
+        "real_ar": 6,
+        "missing_ar_pct": 99.71
+      },
+      "remote_sensing": {
+        "total": 973,
+        "missing_ar": 896,
+        "real_ar": 77,
+        "missing_ar_pct": 92.09
+      },
+      "soils_environment_hazards": {
+        "total": 352,
+        "missing_ar": 283,
+        "real_ar": 69,
+        "missing_ar_pct": 80.4
+      },
+      "spatial_db_webgis": {
+        "total": 160,
+        "missing_ar": 84,
+        "real_ar": 76,
+        "missing_ar_pct": 52.5
+      },
+      "statistics_research_methods": {
+        "total": 429,
+        "missing_ar": 397,
+        "real_ar": 32,
+        "missing_ar_pct": 92.54
+      },
+      "surveying_geodesy": {
+        "total": 834,
+        "missing_ar": 818,
+        "real_ar": 16,
+        "missing_ar_pct": 98.08
+      },
+      "tourism_heritage_geography": {
+        "total": 281,
+        "missing_ar": 269,
+        "real_ar": 12,
+        "missing_ar_pct": 95.73
+      },
+      "transport_aviation_mobility": {
+        "total": 469,
+        "missing_ar": 373,
+        "real_ar": 96,
+        "missing_ar_pct": 79.53
+      },
+      "urban_population_services": {
+        "total": 787,
+        "missing_ar": 672,
+        "real_ar": 115,
+        "missing_ar_pct": 85.39
+      }
+    }
+  },
+  "fts5_rebuild_verification": {
+    "concepts_indexed": 20263,
+    "acronyms_indexed": 134,
+    "build_ms": 460.96,
+    "matches_concepts_jsonl_total": true
+  },
+  "unicode_and_fallback_verification": {
+    "arabic_query_hits": 2,
+    "normalized_hamza_query_hits": 0,
+    "hydraulic_head_hits": 4,
+    "groundwater_hits": 5,
+    "fts5_absent_fallback_hits": 5,
+    "fts5_absent_fallback_status": "PASS"
+  },
+  "measured_latency_fresh": {
+    "queries_executed": 72,
+    "p50_ms": 28.071,
+    "p95_ms": 29.537,
+    "max_ms": 31.081,
+    "reused_historical_26ms": false,
+    "hardware_and_runtime": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu_count": 24,
+      "python_version": "3.14.7",
+      "sqlite_version": "3.50.4",
+      "dataset_concepts": 20263
+    }
+  }
+}

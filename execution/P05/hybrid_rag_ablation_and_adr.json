@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "requirement_id": "V10-R19",
+  "heldout_query_count": 12,
+  "strategies": {
+    "exact_only": {
+      "queries": 12,
+      "recall_at_5": 0.6667,
+      "mrr_at_5": 0.6667,
+      "ndcg_at_5": 0.6667,
+      "arabic_recall_at_5": 1.0
+    },
+    "sqlite_fts5": {
+      "queries": 12,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.6944,
+      "ndcg_at_5": 0.7083,
+      "arabic_recall_at_5": 1.0
+    },
+    "hybrid_local_tfidf_metadata_rerank": {
+      "queries": 12,
+      "recall_at_5": 0.8333,
+      "mrr_at_5": 0.7778,
+      "ndcg_at_5": 0.7917,
+      "arabic_recall_at_5": 1.0
+    },
+    "embeddings_unavailable_fallback": {
+      "embeddings_model_available": false,
+      "fallback_engine": "sqlite_fts5_local",
+      "false_semantic_claim": false,
+      "queries": 12,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.6944,
+      "ndcg_at_5": 0.7083,
+      "arabic_recall_at_5": 1.0
+    }
+  },
+  "zero_arabic_regression": true,
+  "measurable_improvement_over_exact": true,
+  "adr_decision": {
+    "adr_id": "ADR-P05-CONDITIONAL-HYBRID-RAG",
+    "decision": "ADOPT_LOCAL_EXACT_FTS5_METADATA_RERANK_DEFER_EXTERNAL_EMBEDDINGS_AND_GRAPH_RAG",
+    "rationale": "Local exact + SQLite FTS5 + token/domain-metadata reranking achieves measurable Recall@5/nDCG@5 gains over exact-only matching with zero Arabic terminology regression, zero paid/external dependencies, and clean fallback when FTS5 or embeddings are absent. External neural embeddings remain disabled by default (permission-gated only), and Graph RAG remains deferred (P3 experimental).",
+    "external_embeddings_enabled_by_default": false,
+    "graph_rag_status": "DEFERRED_EXPERIMENTAL_P3"
+  }
+}

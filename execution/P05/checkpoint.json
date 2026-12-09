@@ -1,0 +1,53 @@
+{
+  "plan_version": "10.0",
+  "phase": "P05",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "0d399ae14d920404652b07287cdb7a1504dca147",
+  "baseline_verified_ci": {
+    "run_id": 48369758337,
+    "sha": "0d399ae14d920404652b07287cdb7a1504dca147",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-09",
+    "approval_id": "OWNER-LIVE-2026-12-09-P05-AUTHORIZED",
+    "source": "Explicit live owner approval ('موافق') to enter Phase P05 while keeping consolidated human blockers visibly open",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P05-R01": "PASS_AUDIT",
+    "P05-R02": "PARTIAL",
+    "P05-R03": "PARTIAL",
+    "P05-R04": "PARTIAL",
+    "P05-R05": "PASS_FIXTURES",
+    "P05-R06": "PASS_BENCHMARK",
+    "V5-R08": "PARTIAL",
+    "ML-R04": "PARTIAL",
+    "AW-R08": "PARTIAL",
+    "AW-R09": "PARTIAL",
+    "V9-R24": "PASS",
+    "V10-R18": "PASS_LOCAL_BENCHMARK",
+    "V10-R19": "PASS_LOCAL_ABLATION_ADR",
+    "V10-R20": "PARTIAL"
+  },
+  "deliverables": [
+    "core/knowledge/knowledge-governance-v10.mjs",
+    "knowledge/geolex/disambiguation_pairs_v10.json",
+    "scripts/v10_geolex_audit_and_benchmark.py",
+    "scripts/v10_knowledge_manifest.mjs",
+    "tests/v10_p05_knowledge_expansion.test.mjs",
+    "tests/test_v10_p05_geolex_and_rag.py",
+    "execution/P05/geolex_lexical_audit_and_benchmark.json",
+    "execution/P05/hybrid_rag_ablation_and_adr.json",
+    "execution/P05/knowledge_manifest_and_crosswalk.json",
+    "execution/P05/human_review_queue.json"
+  ],
+  "open_blockers": [
+    "Independent qualified human specialist review (BLOCKED_HUMAN) required to promote PROPOSED GeoLex terms (1,057 + 12 disambiguation pairs) to EXPERT_REVIEWED and reduce the 88.6048% (17,954/20,263) missing Arabic equivalent ratio without fabricated translations",
+    "FAO AGROVOC remains quarantined due to unresolved license/conflict; external terminology authorities remain reference-only until redistribution rights are cleared",
+    "Checked-in knowledge/geolex/index.sqlite currently indexes 20,165 concepts vs 20,263 in concepts.jsonl (98 gap detected; live lookup_geolex auto-rebuilds source-versioned FTS5 cache with all 20,263 concepts)",
+    "P06 entry requires explicit owner approval after reviewing P05 handover"
+  ],
+  "next_phase": "P06_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

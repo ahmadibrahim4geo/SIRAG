@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "phase": "P05",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "0d399ae14d920404652b07287cdb7a1504dca147",
+  "artifact_count": 16,
+  "artifacts": [
+    {
+      "path": "core/knowledge/knowledge-governance-v10.mjs",
+      "bytes_lf": 14860,
+      "sha256_lf": "70af9b4dbb5a8d6007a856a5eefd6489d00c1d2fe2affd098944fe59d15d3b3c"
+    },
+    {
+      "path": "core/language/language-orchestrator-v10.mjs",
+      "bytes_lf": 11777,
+      "sha256_lf": "f66002db9cb7b4990083cc9df07ec5f01f5d99acb500d03153db2de10805f481"
+    },
+    {
+      "path": "knowledge/geolex/disambiguation_pairs_v10.json",
+      "bytes_lf": 21296,
+      "sha256_lf": "c0791ddca03ae308083955203088e37d4a15e25e396fa0ac3a693d5943be0212"
+    },
+    {
+      "path": "scripts/v10_geolex_audit_and_benchmark.py",
+      "bytes_lf": 21197,
+      "sha256_lf": "ad5558c83cd74788d821167577d0a04fd34edb448833aff90842cbc6fa4fb3c7"
+    },
+    {
+      "path": "scripts/v10_knowledge_manifest.mjs",
+      "bytes_lf": 9187,
+      "sha256_lf": "bdca9813608c1e4f3ee779eb4d2982a489da78b8a7a789637f9aa74f0ec28168"
+    },
+    {
+      "path": "tests/v10_p05_knowledge_expansion.test.mjs",
+      "bytes_lf": 10478,
+      "sha256_lf": "5d19f40e3a5de493e72e691d74ffc3cdf82fea67b79183d0e6c1a918e550a795"
+    },
+    {
+      "path": "tests/test_v10_p05_geolex_and_rag.py",
+      "bytes_lf": 3460,
+      "sha256_lf": "15bf0f17705c0e1716858ac67df52133fbd97f47ab16b6ea3726bc9f666f544f"
+    },
+    {
+      "path": "execution/P05/geolex_lexical_audit_and_benchmark.json",
+      "bytes_lf": 5599,
+      "sha256_lf": "431af4569ba4e186cc4aad4b925a559bee84d3925541c109ad42469ee8105f6e"
+    },
+    {
+      "path": "execution/P05/hybrid_rag_ablation_and_adr.json",
+      "bytes_lf": 1705,
+      "sha256_lf": "a2c8a0fccea5934b4b75b585489e6ff24fb735c8c922ac48289541b099a44f0f"
+    },
+    {
+      "path": "execution/P05/knowledge_manifest_and_crosswalk.json",
+      "bytes_lf": 8544,
+      "sha256_lf": "448936b63286622bc3b0a9b64e5c94b89a1f13eb3c50ba9f54b4f284cdf7d1be"
+    },
+    {
+      "path": "execution/P05/human_review_queue.json",
+      "bytes_lf": 1485,
+      "sha256_lf": "b2043e311221e429a3d0235f028e8a31c4acfb3df0c53a6c4b7e4fe6a2d7bcd1"
+    },
+    {
+      "path": "execution/P05/checkpoint.json",
+      "bytes_lf": 2375,
+      "sha256_lf": "7c2d82a9998f81dc7922ffce616b559340f2070f1da85fdceff8bab4ff005ca8"
+    },
+    {
+      "path": "execution/P05/requirement_gate_coverage.json",
+      "bytes_lf": 7343,
+      "sha256_lf": "9e03bf60597bafcea50bda80ffb40680abef0c15c7b027dc39e23f897c33aa4d"
+    },
+    {
+      "path": "execution/P05/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "2901e251d21669969e8c05c56d93028c250803b27156913b407f3e5e00b84d78"
+    },
+    {
+      "path": "execution/P05/test-results.json",
+      "bytes_lf": 1236,
+      "sha256_lf": "5f4a5251681c8ee165a7a08668d478e702c527e17a39e66fa30b7d4ce156d575"
+    },
+    {
+      "path": "execution/P05/PHASE_REPORT.md",
+      "bytes_lf": 6276,
+      "sha256_lf": "1842a7260d0521f561977cc5705e3e02ca49201568c88e20e9937816ab863bb9"
+    }
+  ]
+}
