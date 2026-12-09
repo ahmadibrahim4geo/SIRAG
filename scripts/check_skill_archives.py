@@ -138,13 +138,49 @@ def verify_native(directory, repo):
             )
             replies = {row['id']: row['result'] for row in map(json.loads,result.stdout.splitlines())}
             tools = {tool['name'] for tool in replies[1]['tools']}
-            required_tools = {'sirag_advisory_session', 'sirag_read_source_folder', 'sirag_diacritize_arabic',
-                              'sirag_translate_audit', 'sirag_benchmark_status', 'sirag_verify_claim_support',
-                              'sirag_review_reporting', 'sirag_audit_long_pdf', 'sirag_supervision',
-                              'sirag_geolex_lookup', 'sirag_resolve_entity', 'sirag_compute_equation', 'sirag_domain_qa',
-                              'sirag_extract_task_contract', 'sirag_export_provenance'}
-            if (replies[0]['protocolVersion'] != '2024-11-05' or not required_tools <= tools
-                    or len(tools) != len(replies[1]['tools']) or len(tools) != 39):
+            required_tools = {
+                'sirag_advisory_session',
+                'sirag_apply_advisory_edits',
+                'sirag_audit_academic_evidence',
+                'sirag_audit_academic_text',
+                'sirag_audit_long_pdf',
+                'sirag_audit_source_report',
+                'sirag_benchmark_status',
+                'sirag_build_formatted_docx',
+                'sirag_compute_equation',
+                'sirag_data_source_product',
+                'sirag_diacritize_arabic',
+                'sirag_discover_data_sources',
+                'sirag_discover_geodata',
+                'sirag_discover_literature',
+                'sirag_domain_qa',
+                'sirag_examiner_review',
+                'sirag_export_provenance',
+                'sirag_export_references',
+                'sirag_extract_task_contract',
+                'sirag_geolex_lookup',
+                'sirag_lookup_knowledge',
+                'sirag_multi_layer_review',
+                'sirag_numeric_consistency',
+                'sirag_plan_page_budget',
+                'sirag_read_source_folder',
+                'sirag_repair_academic_numbering',
+                'sirag_resolve_entity',
+                'sirag_review_flow',
+                'sirag_review_manuscript',
+                'sirag_review_reporting',
+                'sirag_search_methods',
+                'sirag_session_charter',
+                'sirag_source_learning_plan',
+                'sirag_supervision',
+                'sirag_term_consistency',
+                'sirag_translate_audit',
+                'sirag_translation_memory',
+                'sirag_verify_claim_support',
+                'sirag_verify_reference',
+            }
+            if (replies[0]['protocolVersion'] != '2024-11-05' or required_tools != tools
+                    or len(tools) != len(replies[1]['tools'])):
                 raise ValueError(f'Native plugin handshake failed for {host}')
             discovery = json.loads(replies[2]['content'][0]['text'])
             inventory = json.loads(replies[3]['content'][0]['text'])

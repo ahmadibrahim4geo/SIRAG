@@ -36,10 +36,9 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify taxonomy repair and current commit CI; fix any actual regression",
-    "Complete missing local/remote reconciliation with owner-provided sanitized evidence",
-    "Finish atomic requirement/evidence and rights clearance; gate register is provisional and incomplete",
-    "P01 gate acceptance and P02 start only after critical conditions met"
+    "Verify MCP exact-name guard on checkout and packaged native servers",
+    "Bind remaining atomic requirements, gather dependency license evidence",
+    "Local baseline reconciliation blocked; no P01 acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -47,12 +46,16 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "b0766a19bbb99ad2ee5b98a24fd72c04d2133da7",
-    "assertions": 10,
-    "dependency_pins": 24,
-    "resolved_distributions": 46,
-    "pin_match": true,
-    "gate_rows": 24,
-    "gate_accepted": false
+    "parent_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+    "ci_run": 48316414328,
+    "ci_verified_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+    "mcp": {
+      "direct": 29,
+      "mapped": 10,
+      "static_total": 39,
+      "runtime_count_confirmed_by_prior_ci": 39,
+      "exact_name_guard": "IMPLEMENTED_PENDING_CI"
+    },
+    "docs": "historical 4.0.1 vs 4.1.0 CI clarified"
   }
 }

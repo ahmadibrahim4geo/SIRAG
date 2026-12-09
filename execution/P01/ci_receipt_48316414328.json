@@ -1,0 +1,31 @@
+{
+  "run_id": 48316414328,
+  "head_sha": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148346910103,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148346910531,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148346910576,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ],
+  "log_excerpt": [
+    "2026-12-09T13:48:47.5045550Z ✔ MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance (2097.786413ms)",
+    "2026-12-09T13:48:47.5349846Z ✔ Phase 15 §8.5: MCP protocol negotiation, 39 tools, provenance & A2A agent card (21.999982ms)",
+    "2026-12-09T13:48:47.6945453Z ✔ V10 P01 gate rejects missing or stale evidence and dependency drift (1.209483ms)",
+    "2026-12-09T13:48:47.7373864Z ✔ all phrase function IDs registered and variant counts exact (2.280869ms)"
+  ],
+  "url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48316414328",
+  "scope": "CI for parent commit; exact ID guard is new and awaits candidate run"
+}

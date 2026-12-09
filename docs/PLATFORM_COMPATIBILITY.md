@@ -1,6 +1,10 @@
 # Platform compatibility
 
-## Current package checks for 4.0.1
+## Development CI for 4.1.0 (commit `0085e451`)
+
+[Run 48316414328](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48316414328) completed successfully: offline tests, native library fixtures and synthetic academic rendering. The MCP server test reported 39 tools. CI package verification checks freshly built development archives in isolated workspaces; this is not target-host installation, interactive invocation, or certification of tracked release ZIPs. Five desktop fixtures were deferred in the native library suite; their host acceptance remains separate.
+
+## Historical package checks for 4.0.1
 
 | Distribution | Scope verified | Remaining check |
 | --- | --- | --- |

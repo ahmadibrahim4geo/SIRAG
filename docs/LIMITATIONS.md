@@ -1,6 +1,6 @@
 # SIRAG verification limits
 
-Current capability limits for `4.0.1`. Historical host observations below identify their own environments.
+Historical capability limits recorded for `4.0.1`. Host observations below identify their own environments; they are not a live probe of the current checkout. For development CI evidence on `4.1.0`, see [Platform compatibility](PLATFORM_COMPATIBILITY.md#development-ci-for-410-commit-0085e451).
 
 | Component / Gate | Observed Status | Technical Cause & Mitigation |
 | --- | --- | --- |
