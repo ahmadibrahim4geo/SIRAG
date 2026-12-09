@@ -1,0 +1,420 @@
+{
+  "source_commit": "8b97a02d81db1a79bc1c4d67e20452b7b604db63",
+  "source_paths": [
+    "PHASE_02_GOVERNANCE_ARCHITECTURE/02_IMPLEMENTATION_TASKS.md",
+    "PHASE_02_GOVERNANCE_ARCHITECTURE/06_ACCEPTANCE_CRITERIA.md",
+    "PHASE_02_GOVERNANCE_ARCHITECTURE/V10_AGENTIC_EXTENSION.md",
+    "ACCEPTANCE_CRITERIA/V10_AGENTIC_GATES.md"
+  ],
+  "requirements": [
+    {
+      "id": "P02-R01",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_permission_overlay.test.mjs",
+        "tests/v10_language_governance.test.mjs"
+      ],
+      "artifacts": [
+        "core/scope-contracts/policy-v10.json",
+        "core/scope-contracts/task-contract.schema.json"
+      ],
+      "blocker": "Canonical policy and optional migration; normative ADR and all old field migrations incomplete",
+      "local_ids": [
+        "LOCAL-008",
+        "LOCAL-009"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "P02-R02",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_permission_overlay.test.mjs",
+        "tests/v10_workflow_delegation.test.mjs",
+        "tests/v10_language_governance.test.mjs"
+      ],
+      "artifacts": [
+        "scripts/core.mjs",
+        "core/scope-contracts/delegation-v10.mjs"
+      ],
+      "blocker": "Scope/action checks are optional; path-level and all external call-site mediation incomplete",
+      "local_ids": [
+        "LOCAL-009",
+        "LOCAL-013"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "P02-R03",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_board_registry.test.mjs",
+        "tests/v10_role_crosswalk.test.mjs",
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/role-capabilities.json",
+        "core/role-router/academic-product.mjs"
+      ],
+      "blocker": "16 existing board roles linked, additional responsibilities/aliases and native host invocation unresolved",
+      "local_ids": [
+        "LOCAL-011",
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "P02-R04",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_workflow_delegation.test.mjs",
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/workflow-state-v10.mjs",
+        "core/role-router/advisory-session.mjs"
+      ],
+      "blocker": "Full workflow run and host recovery not independently verified",
+      "local_ids": [
+        "LOCAL-013",
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "P02-R05",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_multi_axis_architecture.test.mjs",
+        "tests/v10_context_memory.test.mjs"
+      ],
+      "artifacts": [
+        "core/capability-discovery/select.mjs",
+        "execution/P01/skill_budget.json"
+      ],
+      "blocker": "Canonical entry still exceeds proposed byte target; actual tokenizer, critical rule coverage and portable fallback incomplete",
+      "local_ids": [
+        "LOCAL-004",
+        "LOCAL-014"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "P02-R06",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/contracts/role-execution-receipt.schema.json",
+        "core/role-router/execution-mode-v10.mjs"
+      ],
+      "blocker": "Output bytes verified by opt-in code; real host receipts, redaction and format-specific locator verification incomplete",
+      "local_ids": [
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V5-R02",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_language_governance.test.mjs"
+      ],
+      "artifacts": [
+        "core/contracts/source-record.schema.json",
+        "core/contracts/language-policy-v10.mjs"
+      ],
+      "blocker": "Declared protected spans and source metadata only; actual rule/witness/rights/linguistic engines not fully integrated",
+      "local_ids": [
+        "LOCAL-005",
+        "LOCAL-016"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "AW-R02",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_language_governance.test.mjs"
+      ],
+      "artifacts": [
+        "core/contracts/awib-card.schema.json",
+        "core/contracts/language-policy-v10.mjs"
+      ],
+      "blocker": "Subtype schema, review identity, rights and runtime retrieval/promotion integration incomplete",
+      "local_ids": [
+        "LOCAL-016"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R04",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_board_registry.test.mjs",
+        "tests/v10_workflow_delegation.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/academic-product.mjs",
+        "core/role-router/workflow-state-v10.mjs"
+      ],
+      "blocker": "Director plan and step state exist; end-to-end execution and complete role responsibilities pending",
+      "local_ids": [
+        "LOCAL-011",
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R05",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_workflow_delegation.test.mjs",
+        "tests/v10_language_governance.test.mjs"
+      ],
+      "artifacts": [
+        "core/scope-contracts/task-contract.schema.json",
+        "core/scope-contracts/delegation-v10.mjs"
+      ],
+      "blocker": "Trust of approvals and remaining permission call sites",
+      "local_ids": [
+        "LOCAL-009",
+        "LOCAL-013"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R06",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_role_crosswalk.test.mjs",
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/role-capabilities.json"
+      ],
+      "blocker": "All role aliases/inputs/outputs/methods not fully traced",
+      "local_ids": [
+        "LOCAL-011",
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R07",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/execution-mode-v10.mjs"
+      ],
+      "blocker": "Capability receipt and mode selection only; no live native subagents invoked",
+      "local_ids": [
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R08",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_workflow_delegation.test.mjs",
+        "tests/v10_execution_modes.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/workflow-state-v10.mjs"
+      ],
+      "blocker": "Full real research run and non-idempotent external retry coverage not verified",
+      "local_ids": [
+        "LOCAL-013",
+        "LOCAL-017"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R09",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_context_memory.test.mjs"
+      ],
+      "artifacts": [
+        "core/capability-discovery/select.mjs"
+      ],
+      "blocker": "Host loading, token metrics and full rule coverage unresolved",
+      "local_ids": [
+        "LOCAL-004",
+        "LOCAL-014"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R10",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_context_memory.test.mjs"
+      ],
+      "artifacts": [
+        "core/role-router/project-memory-v10.mjs"
+      ],
+      "blocker": "Host permissions, backups, migration and real research memory review unresolved",
+      "local_ids": [
+        "LOCAL-015"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    },
+    {
+      "id": "V10-R11",
+      "status": "PARTIAL",
+      "tests": [
+        "tests/v10_role_crosswalk.test.mjs",
+        "tests/v10_multi_axis_architecture.test.mjs"
+      ],
+      "artifacts": [
+        "scripts/v10_canonical_registry.mjs",
+        "core/role-router/skill-architecture.json",
+        "core/role-router/role-capabilities.json"
+      ],
+      "blocker": "Incomplete edges for all methods, knowledge, policies and evaluation; all public docs not generated",
+      "local_ids": [
+        "LOCAL-007",
+        "LOCAL-012"
+      ],
+      "owner_role": "P02 maintainer",
+      "acceptance": "NOT_ACCEPTED",
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+    }
+  ],
+  "gates": [
+    {
+      "id": "A03",
+      "requirement_ids": [
+        "P02-R02",
+        "P02-R03"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Routing and scope coverage incomplete"
+    },
+    {
+      "id": "A04",
+      "requirement_ids": [
+        "P02-R02"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "All external call sites not mediated"
+    },
+    {
+      "id": "A10",
+      "requirement_ids": [
+        "P02-R03",
+        "P02-R06"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Actual output receipts across roles and hosts incomplete"
+    },
+    {
+      "id": "A11",
+      "requirement_ids": [
+        "P02-R04",
+        "P02-R06"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Complete conflict and retry policy unresolved"
+    },
+    {
+      "id": "V10-G02",
+      "requirement_ids": [
+        "V10-R04",
+        "V10-R06",
+        "V10-R07"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Native execution and all role receipts unverified"
+    },
+    {
+      "id": "V10-G03",
+      "requirement_ids": [
+        "V10-R05"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Full scope/security and operation coverage incomplete"
+    },
+    {
+      "id": "V10-G04",
+      "requirement_ids": [
+        "V10-R08"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Host recovery and side-effect replay checks incomplete"
+    },
+    {
+      "id": "V10-G05",
+      "requirement_ids": [
+        "V10-R09"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Critical rule coverage and actual token/host metrics absent"
+    },
+    {
+      "id": "V10-G06",
+      "requirement_ids": [
+        "V10-R10"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Host isolation and lifecycle evidence incomplete"
+    },
+    {
+      "id": "V10-G07",
+      "requirement_ids": [
+        "V10-R11"
+      ],
+      "status": "PARTIAL",
+      "critical": true,
+      "blocker": "Canonical links and all documentation claims incomplete"
+    }
+  ],
+  "accepted": false,
+  "limitations": [
+    "Six primary requirements, two language requirements and eight V10 requirements mapped. Ten explicit gates are listed; inherited V5/AW/V9 applicable gates still require full mapping. No new PASS claims."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": 48326646736,
+  "head_sha": "33d541ccc5d68621bc2cccb2fbd43d0f5bab7e49",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148383478374,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148383479124,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148383479234,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "V5/AWIB/scope patch; not subsequent mode or coverage commits"
+}
