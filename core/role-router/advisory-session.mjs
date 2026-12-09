@@ -622,7 +622,16 @@ export function withinCharterDirectory(root,target){
  const win=/^[A-Za-z]:[\\/]|^\\\\/.test(root),targetWin=/^[A-Za-z]:[\\/]|^\\\\/.test(target);
  if(win!==targetWin)return false;
  const api=win?win32:posix;
- if(!api.isAbsolute(root)||!api.isAbsolute(target))return false;
+ const rootAbsolute=api.isAbsolute(root),targetAbsolute=api.isAbsolute(target);
+ if(rootAbsolute!==targetAbsolute)return false;
+ // Historical charters may use relative project paths. Compare both within
+ // an imaginary fixed root, never infer authority over a real working directory.
+ if(!rootAbsolute){
+  if(win||root.includes("\\")||target.includes("\\")||root.includes(":")||target.includes(":")||[".","./"].includes(root))return false;
+  if(root.split("/").includes("..")||target.split("/").includes(".."))return false;
+  root=posix.join("/__sirag_project_scope__",root);
+  target=posix.join("/__sirag_project_scope__",target);
+ }
  // Reject ambiguous traversal and Windows device/drive-relative syntax.
  if(root.split(/[\\/]/).includes("..")||target.split(/[\\/]/).includes("..")||win&&(/^\\\\[?.]\\/.test(root)||/^\\\\[?.]\\/.test(target)))return false;
  const rel=api.relative(api.normalize(root),api.normalize(target));

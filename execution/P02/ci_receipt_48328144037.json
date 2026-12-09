@@ -1,0 +1,28 @@
+{
+  "run_id": 48328144037,
+  "head_sha": "258e89b9f884d6906a89f8edb7328537dbbb500e",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 148388814030,
+      "name": "offline",
+      "conclusion": "failure",
+      "failed_step": "Node component tests",
+      "test_locator": "tests/scenarios/phase12_behaviour_20.test.mjs:76",
+      "actual": "STOP_GATE_TRIGGERED",
+      "expected": "PROCEED_WITH_ASSUMPTIONS_LOGGED"
+    },
+    {
+      "id": 148388814573,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    },
+    {
+      "id": 148388814651,
+      "name": "academic-render",
+      "conclusion": "success"
+    }
+  ],
+  "fix": "Relative path compatibility correction in next candidate; pending CI. No test relaxed."
+}

@@ -53,7 +53,7 @@
     "Continue full permission coverage and local tests"
   ],
   "last_work": {
-    "parent_commit": "258e89b9f884d6906a89f8edb7328537dbbb500e",
+    "parent_commit": "fd7ad96ef94d84d90558346ed8178f6669033ca0",
     "role_responsibilities": 28,
     "additional_domain_facets": 2,
     "canonical_roles": 16,
@@ -63,7 +63,16 @@
       "active": false,
       "critical_rule_coverage": "NOT_VERIFIED"
     },
-    "status": "PENDING_CI"
+    "status": "PENDING_CI",
+    "regression": {
+      "run_id": 48328144037,
+      "sha": "258e89b9f884d6906a89f8edb7328537dbbb500e",
+      "job": "offline",
+      "test": "phase12_behaviour_20.test.mjs:76",
+      "cause": "legacy project-relative charter denied",
+      "fix": "lexical relative-path comparison under fixed virtual root, no traversal or absolute mixing",
+      "status": "FIXED_IN_CODE_PENDING_CI"
+    }
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

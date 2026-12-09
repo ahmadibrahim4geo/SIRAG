@@ -22,3 +22,11 @@ test("public search/read adapter gates distinguish explicit permissions and pres
 test("directory boundaries reject sibling prefixes and traversal in POSIX and Windows",()=>{
  for(const [root,target,expected] of [["/safe","/safe/a",true],["/safe","/safe2/a",false],["/safe","/safe/../secret",false],["/safe","relative",false],["C:\\Research","c:\\Research\\maps",true],["C:\\Research","C:\\Research2",false],["C:\\Research","D:\\Research",false],["C:\\Research","C:Research",false]])assert.equal(withinCharterDirectory(root,target),expected,root+" -> "+target);
 });
+
+test("legacy project-relative charter paths remain compatible without prefix escapes",()=>{
+ assert.equal(withinCharterDirectory("data/raw","data/raw/basin.shp"),true);
+ assert.equal(withinCharterDirectory("data/raw","data/raw2/basin.shp"),false);
+ assert.equal(withinCharterDirectory("data/raw","data/raw/../secret"),false);
+ assert.equal(withinCharterDirectory("data/raw","/data/raw/basin.shp"),false);
+ assert.equal(withinCharterDirectory(".","data/raw"),false);
+});

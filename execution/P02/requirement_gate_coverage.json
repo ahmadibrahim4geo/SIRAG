@@ -416,5 +416,108 @@
   "accepted": false,
   "limitations": [
     "Six primary requirements, two language requirements and eight V10 requirements mapped. Ten explicit gates are listed; inherited V5/AW/V9 applicable gates still require full mapping. No new PASS claims."
-  ]
+  ],
+  "inherited_gate_review": {
+    "status": "PARTIAL",
+    "source": "P02/06_ACCEPTANCE_CRITERIA.md; 09_V9_NORMATIVE_PRECEDENCE_AND_CONTEXT.md; ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md; V9_REPOSITORY_GATES.md",
+    "gates": [
+      {
+        "id": "AW-A01",
+        "status": "PARTIAL",
+        "evidence": "core/contracts/awib-card.schema.json",
+        "blocker": "item rights and independent review"
+      },
+      {
+        "id": "AW-A03",
+        "status": "PARTIAL",
+        "evidence": "core/contracts/language-policy-v10.mjs",
+        "blocker": "full bank and dedup evidence absent"
+      },
+      {
+        "id": "AW-A04",
+        "status": "PARTIAL",
+        "evidence": "scripts/diacritization/operations.py",
+        "blocker": "independent linguistic review and candidate CI"
+      },
+      {
+        "id": "AW-A08",
+        "status": "PARTIAL",
+        "evidence": "scripts/core.mjs",
+        "blocker": "all side-effect call sites and source rights not verified"
+      },
+      {
+        "id": "AW-A09",
+        "status": "PARTIAL",
+        "evidence": "core/contracts/language-policy-v10.mjs",
+        "blocker": "full retrieval/fallback integration"
+      },
+      {
+        "id": "AW-A10",
+        "status": "PARTIAL",
+        "evidence": "core/contracts/awib-card.schema.json",
+        "blocker": "independent human review absent"
+      },
+      {
+        "id": "AW-A11",
+        "status": "PARTIAL",
+        "evidence": "execution/P02/skill_bootstrap_coverage.json",
+        "blocker": "actual context performance and critical rule coverage"
+      },
+      {
+        "id": "V9-B04",
+        "status": "PARTIAL",
+        "evidence": "scripts/v10_canonical_registry.mjs",
+        "blocker": "all numeric/functional claims incomplete"
+      },
+      {
+        "id": "V9-B05",
+        "status": "PARTIAL",
+        "evidence": "docs/V10_CAPABILITY_REGISTRY.md",
+        "blocker": "all docs and package surfaces not generated"
+      },
+      {
+        "id": "V9-B06",
+        "status": "PARTIAL",
+        "evidence": "execution/P02/checkpoint.json",
+        "blocker": "failed prior CI, current candidate pending; desktop skips"
+      },
+      {
+        "id": "V9-B07",
+        "status": "NOT_RUN",
+        "evidence": "execution/P02/checkpoint.json",
+        "blocker": "new candidate not yet verified"
+      },
+      {
+        "id": "V9-B10",
+        "status": "PARTIAL",
+        "evidence": "execution/P02/skill_bootstrap_coverage.json",
+        "blocker": "draft not active and semantic coverage unverified"
+      },
+      {
+        "id": "V9-B11",
+        "status": "PARTIAL",
+        "evidence": "execution/P01/ADR-normative-precedence.md",
+        "blocker": "owner approval and conflict mapping outstanding"
+      },
+      {
+        "id": "V9-B12",
+        "status": "PARTIAL",
+        "evidence": "scripts/literature_discovery.mjs",
+        "blocker": "live route/rights and all side effects unverified"
+      },
+      {
+        "id": "V9-B15",
+        "status": "PARTIAL",
+        "evidence": "execution/P02/checkpoint.json",
+        "blocker": "regression correction pending CI"
+      },
+      {
+        "id": "V9-B16",
+        "status": "BLOCKED",
+        "evidence": "execution/P02/requirement_gate_coverage.json",
+        "blocker": "critical gates open"
+      }
+    ],
+    "limitation": "Selected applicable inherited governance gates; remaining gates require full applicability reconciliation, not silently N/A."
+  }
 }
