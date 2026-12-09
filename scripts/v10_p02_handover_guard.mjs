@@ -1,5 +1,32 @@
+import {createHash} from "node:crypto";
+const sha256=/^[a-f0-9]{64}$/;
+const commitSha=/^[a-f0-9]{40}$/;
+const nonblank=x=>typeof x==="string"&&x.trim().length>0;
+const safePath=p=>nonblank(p)&&!p.startsWith("/")&&!p.includes("\\")&&!p.includes(":")&&!p.includes("\0")&&p.split("/").every(x=>x&&x!=="."&&x!=="..");
+function readBound(ref,readEvidence){
+ if(!ref||!safePath(ref.path)||!sha256.test(ref.sha256)||typeof readEvidence!=="function")throw Error("Scoped receipt reader and SHA-256 reference required");
+ const bytes=readEvidence(ref.path);
+ if(!(bytes instanceof Uint8Array)||createHash("sha256").update(bytes).digest("hex")!==ref.sha256)throw Error("Receipt or artifact digest mismatch");
+ return bytes;
+}
+/* Source: P02/03_TECHNICAL_SPECIFICATIONS.md. This verifies structure and
+   exact bytes only. The caller must enforce authorized paths and establish
+   reviewer/approval identity and scientific adequacy independently. */
+export function verifyP02AcceptanceReceipt(ref,{id,baseline,candidate},readEvidence){
+ if(!nonblank(id)||!commitSha.test(baseline)||!commitSha.test(candidate))throw Error("Locked subject and commits required");
+ const row=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(readBound(ref,readEvidence)));
+ if(row.phase!=="P02"||row.requirement_id!==id||row.status!=="PASS"||row.baseline_commit!==baseline||row.candidate_commit!==candidate)throw Error("Receipt identity, status or commit mismatch");
+ if(!Array.isArray(row.input_hashes)||!row.input_hashes.length||row.input_hashes.some(x=>!sha256.test(x)))throw Error("Input SHA-256 evidence required");
+ const files=row.artifact_paths,digests=row.artifact_sha256,locators=row.artifact_locators;
+ if(!Array.isArray(files)||!files.length||new Set(files).size!==files.length||files.some(p=>!safePath(p)||p===ref.path)||!Array.isArray(digests)||digests.length!==files.length||digests.some(x=>!sha256.test(x))||!Array.isArray(locators)||locators.length!==files.length||!locators.every(nonblank))throw Error("Output paths, digests and locators required");
+ if(!Array.isArray(row.test_ids)||!row.test_ids.length||new Set(row.test_ids).size!==row.test_ids.length||!row.test_ids.every(nonblank)||!nonblank(row.runtime)||!["AUTOMATED","HUMAN","HUMAN_INDEPENDENT"].includes(row.reviewer_kind)||!Array.isArray(row.limitations)||!row.limitations.every(x=>typeof x==="string")||!Object.hasOwn(row,"approval_id")||(row.approval_id!==null&&!nonblank(row.approval_id)))throw Error("Receipt execution or review fields missing");
+ if(/^P02-R0[1-6]$/.test(id)&&!["T01","T02","T03"].every(t=>row.test_ids.includes(id+"-"+t)))throw Error("Required normative test IDs missing");
+ files.forEach((path,i)=>readBound({path,sha256:digests[i]},readEvidence));
+ return {status:"BYTE_READBACK_VERIFIED_NOT_ACCEPTANCE",id,artifacts:files.length,reviewer_kind:row.reviewer_kind};
+}
+
 /* Structural handover guard. A ready shape is not independent gate acceptance. */
-export function inspectP02Handover(checkpoint,coverage,local,ci,candidate){
+export function inspectP02Handover(checkpoint,coverage,local,ci,candidate,readEvidence){
  if(!/^[a-f0-9]{40}$/.test(candidate)||!checkpoint||!Array.isArray(coverage?.requirements)||!Array.isArray(coverage?.gates)||!Array.isArray(coverage?.inherited_gate_review?.gates)||!Array.isArray(local?.tasks))throw Error("Invalid handover records");
  const blockers=[],reqs=coverage.requirements,allGates=[...coverage.gates,...coverage.inherited_gate_review.gates];
  for(const group of [reqs,allGates,local.tasks])if(new Set(group.map(x=>x.id)).size!==group.length)throw Error("Duplicate evidence ID");
@@ -8,9 +35,10 @@ export function inspectP02Handover(checkpoint,coverage,local,ci,candidate){
  if(Object.keys(checkpoint.requirements??{}).length!==expected.length||expected.some(id=>!Object.hasOwn(checkpoint.requirements??{},id)))throw Error("Canonical phase requirement IDs missing");
  if(expectedGates.some(id=>!allGates.some(g=>g.id===id)))throw Error("Canonical inherited or critical gate missing");
  if(expected.length!==reqs.length||expected.some(id=>!reqs.some(r=>r.id===id)))throw Error("Requirement coverage mismatch");
- for(const r of reqs)if(r.status!=="PASS"||r.acceptance!=="ACCEPTED"||checkpoint.requirements[r.id]!=="PASS"||!r.acceptance_receipt)blockers.push("requirement:"+r.id);
- for(const g of allGates)if(g.status!=="PASS"||!g.acceptance_receipt)blockers.push("gate:"+g.id);
- for(const t of local.tasks.filter(x=>x.phase.split("/").includes("P02")))if(t.status!=="PASS"||!t.actual_receipts?.length)blockers.push("local:"+t.id);
+ const valid=(ref,id)=>{try{verifyP02AcceptanceReceipt(ref,{id,baseline:checkpoint.baseline_commit,candidate},readEvidence);return true}catch{return false}};
+ for(const r of reqs)if(r.status!=="PASS"||r.acceptance!=="ACCEPTED"||checkpoint.requirements[r.id]!=="PASS"||!valid(r.acceptance_receipt,r.id))blockers.push("requirement:"+r.id);
+ for(const g of allGates)if(g.status!=="PASS"||!valid(g.acceptance_receipt,g.id))blockers.push("gate:"+g.id);
+ for(const t of local.tasks.filter(x=>x.phase.split("/").includes("P02")))if(t.status!=="PASS"||!Array.isArray(t.actual_receipts)||!t.actual_receipts.length||!t.actual_receipts.every(ref=>valid(ref,t.id)))blockers.push("local:"+t.id);
  if(ci?.head_sha!==candidate||ci?.status!=="completed"||ci?.conclusion!=="success"||!Array.isArray(ci.jobs)||!["offline","native-fixtures","academic-render"].every(name=>ci.jobs.some(j=>j.name===name&&j.conclusion==="success")))blockers.push("candidate_ci");
  if(checkpoint.phase_acceptance!=="ACCEPTED"||coverage.accepted!==true||!checkpoint.approval_id)blockers.push("phase_approval");
  return {status:blockers.length?"BLOCKED":"STRUCTURAL_READY_REQUIRES_INDEPENDENT_REVIEW",candidate,blockers,can_publish:false,can_auto_advance:false};

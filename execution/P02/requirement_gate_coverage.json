@@ -12,7 +12,8 @@
       "status": "PARTIAL",
       "tests": [
         "tests/v10_permission_overlay.test.mjs",
-        "tests/v10_language_governance.test.mjs"
+        "tests/v10_language_governance.test.mjs",
+        "tests/v10_p02_handover_guard.test.mjs"
       ],
       "artifacts": [
         "core/scope-contracts/policy-v10.json",
@@ -116,7 +117,8 @@
       "id": "P02-R06",
       "status": "PARTIAL",
       "tests": [
-        "tests/v10_execution_modes.test.mjs"
+        "tests/v10_execution_modes.test.mjs",
+        "tests/v10_p02_handover_guard.test.mjs"
       ],
       "artifacts": [
         "core/contracts/role-execution-receipt.schema.json",
@@ -250,7 +252,8 @@
       "status": "PARTIAL",
       "tests": [
         "tests/v10_workflow_delegation.test.mjs",
-        "tests/v10_execution_modes.test.mjs"
+        "tests/v10_execution_modes.test.mjs",
+        "tests/v10_p02_handover_guard.test.mjs"
       ],
       "artifacts": [
         "core/role-router/workflow-state-v10.mjs"

@@ -52,12 +52,12 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify exact new CI; address regressions",
-    "Continue P02 only: complete normative test binding, rule coverage, all callsite review and documentation sync",
-    "Actual host and independent acceptance evidence remain open; no P03 authorization"
+    "Verify both new CI runs; fix any regression",
+    "P02 only: complete individual gate applicability, semantic instruction migration and source-based test bindings",
+    "Continue actual local and independent review evidence; no P03 authorization"
   ],
   "last_work": {
-    "parent_commit": "7e3ff2cff1895f91f352cd6bb5e0f7411249656d",
+    "parent_commit": "61e398fc98e8f8b22f43ed7c3c9c8ee2b98d84b0",
     "verified_ci": {
       "run_id": 48332211379,
       "sha": "7e3ff2cff1895f91f352cd6bb5e0f7411249656d",
@@ -67,7 +67,13 @@
     "scope_only_approval": "IMPLEMENTED_PENDING_CI",
     "delegation": "STRICT_COLLECTION_VALIDATION_PENDING_CI",
     "handover": "PARTIAL_NOT_ACCEPTED",
-    "p03": "NOT_STARTED_OWNER_REQUESTED_P02_ONLY"
+    "p03": "NOT_STARTED_OWNER_REQUESTED_P02_ONLY",
+    "handover_guard": "SHA256_READBACK_IMPLEMENTED_PENDING_CI",
+    "phase_scope": "P02_ONLY",
+    "limitations": [
+      "Scoped reader required; no actual acceptance receipts or independent reviewer identity verified by this patch.",
+      "Conservative 54-gate inventory retained; individual applicability and independent evidence remain open."
+    ]
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",
