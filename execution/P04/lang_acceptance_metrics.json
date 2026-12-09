@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "e07_clean_with_quran_and_numbers": {
+    "findings_count": 0,
+    "protected_span_violations": 0,
+    "status": "PASS"
+  },
+  "modern_non_religious_defect_detection": {
+    "findings_count": 2,
+    "status": "PASS"
+  },
+  "e09_diacritization_modes_d0_d5": {
+    "D0": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    },
+    "D1": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    },
+    "D2": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    },
+    "D3": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    },
+    "D4": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    },
+    "D5": {
+      "base_letters_preserved": true,
+      "epsg_preserved": true,
+      "doi_preserved": true
+    }
+  },
+  "dia_9_operations_base_preserved": {
+    "ADD": true,
+    "COMPLETE": true,
+    "REVIEW": true,
+    "CORRECT": true,
+    "REMOVE": true,
+    "COMPARE": true,
+    "EXPLAIN": true,
+    "PRONUNCIATION_GUIDE": true,
+    "CUSTOM_SCOPE": true
+  },
+  "e08_compound_translate_and_diacritize": {
+    "mqm_score": null,
+    "values_and_negation_preserved": true,
+    "base_text_unchanged": true,
+    "status": "PASS"
+  },
+  "multilingual_direct_pairs_no_hidden_pivot": {
+    "fr->ar": {
+      "direct_pair": true,
+      "hidden_pivot_forbidden": true,
+      "assurance_cap": "L2_PENDING_HUMAN_GATE"
+    },
+    "de->ar": {
+      "direct_pair": true,
+      "hidden_pivot_forbidden": true,
+      "assurance_cap": "L2_PENDING_HUMAN_GATE"
+    },
+    "es->ar": {
+      "direct_pair": true,
+      "hidden_pivot_forbidden": true,
+      "assurance_cap": "L2_PENDING_HUMAN_GATE"
+    },
+    "zh-Hans->ar": {
+      "direct_pair": true,
+      "hidden_pivot_forbidden": true,
+      "assurance_cap": "L2_PENDING_HUMAN_GATE"
+    }
+  },
+  "non_arabic_rtl_isolation": {
+    "persian_arabic_dia_blocked": true,
+    "persian_zwnj_audit_status": "PASS"
+  },
+  "human_expert_certification": "BLOCKED_HUMAN",
+  "limitations": "Automated deterministic evaluation on synthetic & repository fixtures only; independent qualified Arabic/multilingual human review remains BLOCKED_HUMAN."
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "phase": "P04",
+  "recorded_at": "2026-12-09",
+  "baseline_commit": "99d87e2ec8a0e09f10a82d578edd3c294bd949c4",
+  "artifact_count": 18,
+  "artifacts": [
+    {
+      "path": "core/language/language-orchestrator-v10.mjs",
+      "bytes_lf": 11730,
+      "sha256_lf": "6659234a48d436e81bd4097a22761a5713fb07808a4fab585ba8aa8f4d933590"
+    },
+    {
+      "path": "core/language/terminology-memory-v10.mjs",
+      "bytes_lf": 6681,
+      "sha256_lf": "cf83697c0a7c21dac5a84795d9da9941955a745c15928972ceb73553ac68fb7a"
+    },
+    {
+      "path": "scripts/v10_awib_pilot_index.mjs",
+      "bytes_lf": 25850,
+      "sha256_lf": "1326d65b705091492ff41a4114941415a87d4eebe7d46efb3c72a3b56ee9d755"
+    },
+    {
+      "path": "scripts/v10_lang_acceptance.py",
+      "bytes_lf": 9512,
+      "sha256_lf": "f8a10b7685187d31553638377b39a22e4b03503ee09c9d9531dd5ab73f5bbba2"
+    },
+    {
+      "path": "knowledge/awib/pilot-seed.jsonl",
+      "bytes_lf": 22849,
+      "sha256_lf": "912f75c812b20ce314b6f71a6aabc3e17caa61c99605416bf63d444ba0a05eb2"
+    },
+    {
+      "path": "tests/v10_p04_language_intelligence.test.mjs",
+      "bytes_lf": 12441,
+      "sha256_lf": "39a2e45c2013fffbe62280f7ac2f8a2ce4c515351febecd0b43e35bf3fbf1252"
+    },
+    {
+      "path": "tests/test_v10_p04_lang_acceptance.py",
+      "bytes_lf": 3813,
+      "sha256_lf": "428304c95b09804eb7e349a4349839d5d660398a14a3dd1b0f0d7ffb3bac3689"
+    },
+    {
+      "path": "execution/P04/awib_pilot_coverage_report.json",
+      "bytes_lf": 36569,
+      "sha256_lf": "30991a2167e411a1d24830934737dd20f953fde5d06afc601c41c3cbd5d278c7"
+    },
+    {
+      "path": "execution/P04/locale_profiles.json",
+      "bytes_lf": 7861,
+      "sha256_lf": "0726f8f53fa98810f5dad2a0ca7d13a1b62b81fa4260431681ea4ad193f1f54f"
+    },
+    {
+      "path": "execution/P04/translation_direction_registry.json",
+      "bytes_lf": 79037,
+      "sha256_lf": "ff0159ea2c2152b647eba40c05c3eac8061ad468c38eea8ec121c9f540b64fff"
+    },
+    {
+      "path": "execution/P04/lang_acceptance_metrics.json",
+      "bytes_lf": 2337,
+      "sha256_lf": "ab924c09ff8424d6879d7de431744dc71eda31fae43e72ece5aa8311264fe77b"
+    },
+    {
+      "path": "execution/P04/LANG_ACCEPTANCE.md",
+      "bytes_lf": 1582,
+      "sha256_lf": "ed9269b98e14f2f096447691bcb9e2feb80306893a7a9bd1ed5e8b541a2517f3"
+    },
+    {
+      "path": "execution/P04/human_review_queue.json",
+      "bytes_lf": 1752,
+      "sha256_lf": "8b5e4e72109a7423f435bfd5a912360170531697e73881a091b55c4ce5fe39b4"
+    },
+    {
+      "path": "execution/P04/checkpoint.json",
+      "bytes_lf": 2566,
+      "sha256_lf": "f5c50c2471c286e3a0331807c4d217219c77aae328e77929c70ddde371468ffe"
+    },
+    {
+      "path": "execution/P04/requirement_gate_coverage.json",
+      "bytes_lf": 12451,
+      "sha256_lf": "e5e94914b893e5f392830ec3981a4ac2aa8ea061bca10148ca013e74b5ac4396"
+    },
+    {
+      "path": "execution/P04/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "e07df451a527d67eceaa9360e48a052e7a8eb92134b58ec65f0d54f255c3f320"
+    },
+    {
+      "path": "execution/P04/test-results.json",
+      "bytes_lf": 1135,
+      "sha256_lf": "d418ea4396d23bd87c265b33ae20eb1eef5b2340f8611814b70e86f0a675ffaf"
+    },
+    {
+      "path": "execution/P04/PHASE_REPORT.md",
+      "bytes_lf": 7228,
+      "sha256_lf": "d02ef6d6a53ff68d06a178515961cae6aa406511df16231e17c78a694ef21ee4"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "phase": "P04",
+  "policy": "AI agents cannot self-certify independent human scientific, legal, or linguistic review (AGENTS.md §4 / V10-T039). All human-gated items are consolidated here for end-of-program resolution with qualified human reviewers.",
+  "items": [
+    {
+      "queue_id": "HRQ-P04-01",
+      "gate_ids": ["AW-A11", "V5-A08"],
+      "description": "Independent human double-blind review of AWIB v6.0 pilot seed cards (21 DRAFT cards) and subsequent expansion toward 5,800 pilot approved cards.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "knowledge/awib/pilot-seed.jsonl"
+    },
+    {
+      "queue_id": "HRQ-P04-02",
+      "gate_ids": ["V5-A07", "V5-A04"],
+      "description": "Dual-rater human Arabic grammar, morphology, syntax, functional balagha, and diacritization DER/WER benchmark evaluation on non-religious academic prose.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P04/LANG_ACCEPTANCE.md"
+    },
+    {
+      "queue_id": "HRQ-P04-03",
+      "gate_ids": ["ML-A07", "A20"],
+      "description": "Native specialist MQM / L2-L3 translation evaluation across priority directions in the 210-direction registry.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P04/translation_direction_registry.json"
+    },
+    {
+      "queue_id": "HRQ-P04-04",
+      "gate_ids": ["A17", "A24", "V5-A01"],
+      "description": "Legal/license clearance for any external Arabic or multilingual linguistic corpus before bundling full text (196 registry sources currently restricted to metadata and original notes only).",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "knowledge/arabic-academic/sources/source-registry.json"
+    }
+  ]
+}

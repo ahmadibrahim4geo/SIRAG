@@ -1,0 +1,69 @@
+{
+  "plan_version": "10.0",
+  "phase": "P04",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "99d87e2ec8a0e09f10a82d578edd3c294bd949c4",
+  "baseline_verified_ci": {
+    "run_id": 48366636544,
+    "sha": "99d87e2ec8a0e09f10a82d578edd3c294bd949c4",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-09",
+    "approval_id": "OWNER-LIVE-2026-12-09-P04-AUTHORIZED",
+    "source": "Explicit live owner instruction to proceed into Phase P04 while deferring independent human review blockers for consolidated resolution",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P04-R01": "PARTIAL",
+    "P04-R02": "PARTIAL",
+    "P04-R03": "PARTIAL",
+    "P04-R04": "PARTIAL",
+    "P04-R05": "PARTIAL",
+    "P04-R06": "PARTIAL",
+    "P04-R07": "PARTIAL",
+    "V5-R04": "PARTIAL",
+    "V5-R05": "PARTIAL",
+    "V5-R06": "PARTIAL",
+    "V5-R07": "PARTIAL",
+    "ML-R01": "PARTIAL",
+    "ML-R02": "PARTIAL",
+    "ML-R03": "PARTIAL",
+    "ML-R04": "PARTIAL",
+    "ML-R05": "PARTIAL",
+    "ML-R06": "PARTIAL",
+    "ML-R07": "PARTIAL",
+    "AW-R04": "PARTIAL",
+    "AW-R05": "PARTIAL",
+    "AW-R06": "PARTIAL",
+    "AW-R07": "PARTIAL",
+    "AW-R08": "PARTIAL",
+    "V9-R24": "PASS",
+    "V10-R15": "PARTIAL",
+    "V10-R16": "PARTIAL",
+    "V10-R17": "PARTIAL"
+  },
+  "deliverables": [
+    "core/language/language-orchestrator-v10.mjs",
+    "core/language/terminology-memory-v10.mjs",
+    "scripts/v10_awib_pilot_index.mjs",
+    "scripts/v10_lang_acceptance.py",
+    "knowledge/awib/pilot-seed.jsonl",
+    "tests/v10_p04_language_intelligence.test.mjs",
+    "tests/test_v10_p04_lang_acceptance.py",
+    "execution/P04/awib_pilot_coverage_report.json",
+    "execution/P04/locale_profiles.json",
+    "execution/P04/translation_direction_registry.json",
+    "execution/P04/lang_acceptance_metrics.json",
+    "execution/P04/LANG_ACCEPTANCE.md",
+    "execution/P04/human_review_queue.json"
+  ],
+  "open_blockers": [
+    "Independent qualified human Arabic/multilingual review (BLOCKED_HUMAN) cannot be certified by an AI agent (AGENTS.md §4 / V10-T039)",
+    "AWIB pilot seed has 21 structurally validated DRAFT cards across 15 languages and 6 types (0 APPROVED / 0 human-reviewed; 5,800 approved cards required for 1% pilot acceptance)",
+    "205 of 210 ordered translation directions remain NOT_RUN pending per-direction benchmarks and qualified L2/L3 human review",
+    "P05 entry requires explicit owner approval after reviewing P04 handover"
+  ],
+  "next_phase": "P05_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

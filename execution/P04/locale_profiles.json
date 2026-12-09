@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "policy": "15 priority locales with explicit script/direction/isolation guards plus universal BCP 47 routing fallback (und / any valid BCP 47 tag). No native human acceptance claimed without human evidence.",
+  "priority_locale_count": 15,
+  "universal_bcp47_fallback": {
+    "enabled": true,
+    "fallback_tag": "und",
+    "assurance_cap": "L1_ROUTABLE_HUMAN_REQUIRED",
+    "arabic_rules_allowed": false
+  },
+  "locales": [
+    {
+      "locale": "ar",
+      "bcp47_default": "ar",
+      "variants": [
+        "ar-EG",
+        "ar-SA",
+        "ar-MA"
+      ],
+      "script": "Arab",
+      "direction": "rtl",
+      "tier": "A1",
+      "wave": 1,
+      "arabic_rules_allowed": true,
+      "guards": [
+        "preserve_quran_hadith_poetry",
+        "preserve_numbers_units_equations_citations"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": true,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "en",
+      "bcp47_default": "en",
+      "variants": [
+        "en-US",
+        "en-GB"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "A1",
+      "wave": 1,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_numbers_units_equations_citations"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "fr",
+      "bcp47_default": "fr",
+      "variants": [
+        "fr-FR",
+        "fr-CA"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "A2",
+      "wave": 1,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_french_diacritics_and_nbsp"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "de",
+      "bcp47_default": "de",
+      "variants": [
+        "de-DE",
+        "de-AT",
+        "de-CH"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "A2",
+      "wave": 1,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_eszett_and_umlauts"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "es",
+      "bcp47_default": "es",
+      "variants": [
+        "es-ES",
+        "es-419"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "A2",
+      "wave": 1,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_inverted_punctuation_and_tildes"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "ru",
+      "bcp47_default": "ru",
+      "variants": [
+        "ru-RU"
+      ],
+      "script": "Cyrl",
+      "direction": "ltr",
+      "tier": "A2",
+      "wave": 2,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_cyrillic_yo_and_case"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "zh",
+      "bcp47_default": "zh-Hans",
+      "variants": [
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "script": "Hans/Hant",
+      "direction": "ltr",
+      "tier": "A2",
+      "wave": 2,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_simplified_vs_traditional",
+        "forbid_whitespace_word_split"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "fa",
+      "bcp47_default": "fa",
+      "variants": [
+        "fa-IR"
+      ],
+      "script": "Arab",
+      "direction": "rtl",
+      "tier": "A2",
+      "wave": 2,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "forbid_arabic_grammar_and_diacritization_rules",
+        "preserve_zwnj",
+        "preserve_persian_kaf_yeh"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "pt",
+      "bcp47_default": "pt",
+      "variants": [
+        "pt-BR",
+        "pt-PT"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 2,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_portuguese_diacritics"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "it",
+      "bcp47_default": "it",
+      "variants": [
+        "it-IT"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 2,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_italian_accents"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "tr",
+      "bcp47_default": "tr",
+      "variants": [
+        "tr-TR"
+      ],
+      "script": "Latn",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 3,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_turkish_dotted_dotless_i"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "ja",
+      "bcp47_default": "ja",
+      "variants": [
+        "ja-JP"
+      ],
+      "script": "Jpan",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 3,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "forbid_whitespace_word_split",
+        "preserve_kanji_kana_scripts"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "ko",
+      "bcp47_default": "ko",
+      "variants": [
+        "ko-KR"
+      ],
+      "script": "Kore",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 3,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_hangul_syllables"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "hi",
+      "bcp47_default": "hi",
+      "variants": [
+        "hi-IN"
+      ],
+      "script": "Deva",
+      "direction": "ltr",
+      "tier": "B",
+      "wave": 3,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "preserve_grapheme_clusters"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    },
+    {
+      "locale": "ur",
+      "bcp47_default": "ur",
+      "variants": [
+        "ur-PK",
+        "ur-IN"
+      ],
+      "script": "Arab",
+      "direction": "rtl",
+      "tier": "B",
+      "wave": 3,
+      "arabic_rules_allowed": false,
+      "guards": [
+        "forbid_arabic_grammar_and_diacritization_rules",
+        "preserve_nastaliq_urdu_letters"
+      ],
+      "routable": true,
+      "component_tested": true,
+      "native_render_tested": false,
+      "human_reviewed": false,
+      "independently_accepted": false
+    }
+  ]
+}
