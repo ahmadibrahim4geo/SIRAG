@@ -47,21 +47,22 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Check latest CI for strict role receipts and coverage inventory",
-    "Finish path-level permission coverage, strict language/AWIB integration, complete responsibility aliases and critical policy receipts",
-    "Resolve all inherited P02 gates, local and human tasks; no false acceptance or transition"
+    "Verify candidate CI; review all remaining privileged call sites",
+    "Extend role responsibilities and aliases; preserve critical rule coverage before SKILL compression",
+    "Map inherited gates and handover; no phase acceptance"
   ],
   "last_work": {
-    "parent_commit": "8b97a02d81db1a79bc1c4d67e20452b7b604db63",
-    "ci_receipt": 48326646736,
-    "mode_ci": {
-      "run_id": 48326988245,
-      "sha": "8b97a02d81db1a79bc1c4d67e20452b7b604db63",
-      "status": "queued at observation"
+    "parent_commit": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1",
+    "ci_verified": {
+      "run_id": 48327212894,
+      "sha": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1",
+      "conclusion": "success"
     },
-    "mapped_requirements": 16,
-    "explicit_gates": 10,
-    "accepted": false
+    "permission": "PUBLIC_ADAPTER_GATES_AND_CHARTER_BOUNDARY_PENDING_CI",
+    "language": "DIA_DETECTED_SPAN_READBACK_PENDING_CI",
+    "limitations": [
+      "Five adapter entrypoints share the public search gate; DOI lookup uses read_public. No complete call-site security proof or filesystem sandbox. Directory check is lexical; host realpath/ACL review required. DIA guard covers modifying operations, not independent linguistic correctness."
+    ]
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

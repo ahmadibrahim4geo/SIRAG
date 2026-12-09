@@ -1,6 +1,6 @@
 """Independent DIA operations dispatcher implementing all 9 §4.3 operations."""
 from .morph_syntax_analyzer import analyze_tokens
-from .protected_spans import find_protected_ranges
+from .protected_spans import find_protected_ranges, verify_protected_ranges
 from .reviewer import review_diacritization
 from .selective_engine import apply_mode_diacritization
 from .unicode_contract import (
@@ -39,13 +39,17 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         custom_set = set(cfg.get("custom_remove_set", []) or [])
         out_text = strip_ordinary_diacritics(text, policy=policy, protected_ranges=prot_ranges, custom_remove_set=custom_set)
         base_ok, errs = check_base_text_preservation(text, out_text, prot_strings)
+        protected_ok = verify_protected_ranges(text, out_text, prot_ranges)
+        if not base_ok or not protected_ok:
+            out_text = text
         return {
             "operation": op,
             "mode": cfg.get("mode", "D0"),
             "remove_policy": policy,
             "output_text": out_text,
             "base_text_unchanged": base_ok,
-            "protected_spans_preserved": all(out_text.count(p) == text.count(p) for p in prot_strings),
+            "protected_spans_preserved": protected_ok,
+            "policy_guard": "PASS_TEXT_INVARIANTS" if base_ok and protected_ok else "BLOCKED_ORIGINAL_RETURNED",
             "invariant_errors": errs,
             "issues": [],
             "abstained_tokens": [],
@@ -160,6 +164,9 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
     res = apply_mode_diacritization(text, cfg)
     out_text = res["output_text"]
     base_ok, errs = check_base_text_preservation(text, out_text, prot_strings)
+    protected_ok = verify_protected_ranges(text, out_text, prot_ranges)
+    if not base_ok or not protected_ok:
+        out_text = text
     rev = review_diacritization(text, candidate_text=out_text, brief=cfg)
     all_issues = list(res["issues"])
     seen_locs = {(i["issue_type"], i["span_start"], i["span_end"]) for i in all_issues}
@@ -183,7 +190,8 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         "mode": res["mode"],
         "output_text": out_text,
         "base_text_unchanged": base_ok,
-        "protected_spans_preserved": all(out_text.count(p) == text.count(p) for p in prot_strings),
+        "protected_spans_preserved": protected_ok,
+            "policy_guard": "PASS_TEXT_INVARIANTS" if base_ok and protected_ok else "BLOCKED_ORIGINAL_RETURNED",
         "existing_marks_preserved": existing_preserved,
         "invariant_errors": errs,
         "abstained_tokens": res["abstained_tokens"],

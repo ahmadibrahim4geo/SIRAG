@@ -1,4 +1,4 @@
-import {allowAction} from "./core.mjs";
+import {allowPublicOperation} from "./core.mjs";
 import {normalizeDoi} from "./research.mjs";
 import {crossrefPublicationUpdates,reportsCrossrefRetraction} from "./crossref.mjs";
 import {createHash} from "node:crypto";
@@ -31,7 +31,7 @@ export function decodeAbstractInvertedIndex(inv,maxTokens=1200){
 }
 
 function checkSearchGate(query,contract,rows,maxRows=50){
- if(!allowAction(contract,"network"))return {status:"BLOCKED",reason:"Network not approved"};
+ if(!allowPublicOperation(contract,"search_public"))return {status:"BLOCKED",reason:"Network not approved"};
  if(typeof query!=="string"||query.trim().length<3||query.length>300||contract.approved_public_search_query!==query||contract.query_contains_private_data!==false)
   return {status:"BLOCKED",reason:"Explicit exact public query and privacy confirmation required"};
  if(!Number.isInteger(rows)||rows<1||rows>maxRows)throw Error("rows must be 1–"+maxRows);

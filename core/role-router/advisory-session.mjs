@@ -1,3 +1,4 @@
+import {win32,posix} from "node:path";
 import {selectExecutionMode,verifyExecutionMode} from "./execution-mode-v10.mjs";
 import {createWorkflow,resumeWorkflow,recordWorkflowOutcome} from "./workflow-state-v10.mjs";
 import {allowAction} from "../../scripts/core.mjs";
@@ -562,7 +563,7 @@ export function checkDelegatedStopGate(s,signal={}){
  if(signal.unclear_license)triggered.push("unclear_license");
  if(signal.download_mb&&charter&&signal.download_mb>charter.max_download_mb)triggered.push("scope_or_size_exceeded");
  if(signal.requires_network&&charter?.network_mode==="OFF")triggered.push("network_disallowed");
- if(signal.target_dir&&charter&&charter.allowed_read_dirs.length&&!charter.allowed_read_dirs.some(d=>signal.target_dir.startsWith(d)))triggered.push("outside_charter_dir");
+ if(signal.target_dir&&charter&&!charter.allowed_read_dirs.some(d=>withinCharterDirectory(d,signal.target_dir)))triggered.push("outside_charter_dir");
  const uniqueReasons=unique(triggered);
  return {
   status:uniqueReasons.length?"STOP_GATE_TRIGGERED":"PROCEED_WITH_ASSUMPTIONS_LOGGED",
@@ -612,4 +613,18 @@ function workflowSummary(s,read){
  if(mode){try{verifyExecutionMode(mode,s.contract,reader,allowAction)}catch{return {status:"BLOCKED_MODE_EVIDENCE",execution_mode:mode,steps:s.workflow_v10.state.steps.map(x=>({...x,state:"STALE",receipt:null}))}}}
  const state=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),workflowInputs(s),reader,mode);
  return mode?{...state,execution_mode:mode}:state;
+}
+
+
+/* Lexical directory scope check; actual filesystem callers must also resolve symlinks. */
+export function withinCharterDirectory(root,target){
+ if(typeof root!=="string"||typeof target!=="string"||!root||!target||root.includes("\0")||target.includes("\0"))return false;
+ const win=/^[A-Za-z]:[\\/]|^\\\\/.test(root),targetWin=/^[A-Za-z]:[\\/]|^\\\\/.test(target);
+ if(win!==targetWin)return false;
+ const api=win?win32:posix;
+ if(!api.isAbsolute(root)||!api.isAbsolute(target))return false;
+ // Reject ambiguous traversal and Windows device/drive-relative syntax.
+ if(root.split(/[\\/]/).includes("..")||target.split(/[\\/]/).includes("..")||win&&(/^\\\\[?.]\\/.test(root)||/^\\\\[?.]\\/.test(target)))return false;
+ const rel=api.relative(api.normalize(root),api.normalize(target));
+ return rel===""||(!api.isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+api.sep));
 }

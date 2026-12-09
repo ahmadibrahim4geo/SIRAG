@@ -303,6 +303,23 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "33d541ccc5d68621bc2cccb2fbd43d0f5bab7e49"
+    },
+    {
+      "id": "LOCAL-018",
+      "phase": "P02/P07",
+      "priority": "P0",
+      "title": "فحص الصلاحيات والمسارات على نظام التشغيل الفعلي",
+      "requirements": [
+        "P02-R02",
+        "V10-R05"
+      ],
+      "procedure": "راجع جميع استدعاءات الملفات والشبكة والتنفيذ والتثبيت والنشر، واختبر symlinks/junctions وUNC وACL ومجلدات Windows المتجاورة، ورفض الإذن العام عند غياب الإذن الخاص. افصل اختبارات المضيف من فحص المسار النصي؛ لا تستخدم بيانات خاصة أو خدمات حية دون إذن.",
+      "evidence": "operation/call site/contract digest/allow-deny result/OS/version/fixture hash/limitations",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "16d4e1eea0d817c05647c31409b800fbeb4ed3a1"
     }
   ]
 }

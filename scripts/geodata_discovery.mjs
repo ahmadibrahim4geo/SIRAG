@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {allowAction} from "./core.mjs";
+import {allowPublicOperation} from "./core.mjs";
 import {normalizeDataCite} from "./provider_adapters.mjs";
 const registry=JSON.parse(readFileSync(new URL("../libraries/data-source-registry/discovery-candidates.json",import.meta.url),"utf8"));
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -50,7 +50,7 @@ async function boundedJson(response,max=8*1024*1024){
 }
 export async function searchStac(q,contract,{fetcher=fetch}={}){
  const plan=requestPlan(q);
- if(!allowAction(contract,"network")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED",reason:"Explicit exact public metadata query approval required; no local-only data search"};
+ if(!allowPublicOperation(contract,"search_public")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED",reason:"Explicit exact public metadata query approval required; no local-only data search"};
  try{
  const res=await fetcher(plan.metadata_url,{headers:{Accept:"application/geo+json, application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});
  const log={...plan,network_performed:true,checked_at:new Date().toISOString()};
@@ -108,7 +108,7 @@ function dataCiteCatalogEntry(row,clean){
 
 export async function providerCatalogSearch(q,contract,{fetcher=fetch}={}){
  const plan=providerCatalogPlan(q);
- if(!allowAction(contract,"network")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED"};
+ if(!allowPublicOperation(contract,"search_public")||!["SUGGEST_MISSING","ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.approved_geodata_query_sha256!==plan.query_sha256||contract.query_contains_private_data!==false)return {...plan,status:"BLOCKED"};
  const clean=(x,n=500)=>safeString(x,n)?x.replace(/[\x00-\x1f\x7f]/gu," ").trim()||null:null;
  try{
  const response=await fetcher(plan.metadata_url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});

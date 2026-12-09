@@ -1,5 +1,5 @@
 import {normalizeDoi,verifyReference} from "./research.mjs";
-import {allowAction} from "./core.mjs";
+import {allowPublicOperation} from "./core.mjs";
 
 export function crossrefPublicationUpdates(record) {
  return ["updated-by","update-to"].flatMap(relation=>{
@@ -17,7 +17,7 @@ export function reportsCrossrefRetraction(updates) {
 }
 
 export async function fetchCrossref(expected,contract,{fetcher=fetch}={}){
- if(!allowAction(contract,"network"))return {status:"BLOCKED",reason:"Network not authorized"};
+ if(!allowPublicOperation(contract,"read_public"))return {status:"BLOCKED",reason:"Network not authorized"};
  const doi=normalizeDoi(expected?.doi);if(!doi)return {status:"UNVERIFIED",reason:"Invalid DOI syntax"};
  const url="https://api.crossref.org/works/"+encodeURIComponent(doi);
  try {

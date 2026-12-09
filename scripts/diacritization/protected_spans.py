@@ -66,3 +66,20 @@ def is_span_protected(start: int, end: int, ranges: list[tuple[int, int]]) -> bo
         if start < e and end > s:
             return True
     return False
+
+
+def verify_protected_ranges(before: str, after: str, ranges: list[tuple[int, int]]) -> bool:
+    """Read back the exact detected spans in sequence and preserve occurrence counts.
+
+    This is a text invariant, not a semantic or theological verification.
+    """
+    last = cursor = 0
+    for start, end in ranges:
+        if not isinstance(start, int) or not isinstance(end, int) or not (last <= start < end <= len(before)):
+            raise ValueError("Invalid protected range")
+        literal = before[start:end]
+        found = after.find(literal, cursor)
+        if found < 0 or after.count(literal) != before.count(literal):
+            return False
+        last, cursor = end, found + len(literal)
+    return True

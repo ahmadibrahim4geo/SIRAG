@@ -21,9 +21,9 @@ export function allowAction(contract,action){
   if(["write","run","sync","spend","search_public","read_public"].includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
   if(["search_public","read_public"].includes(action)&&contract.network_policy!=="ALLOW")return false;
  }
- const guarded=["network","download","upload","send","publish","delete","install","overwrite","copy_external","execute_external"];
+ const guarded=["network","search_public","read_public","download","upload","send","publish","delete","install","overwrite","copy_external","execute_external"];
  if(guarded.includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
- if(["network","download","upload","send"].includes(action)&&contract.network_policy!=="ALLOW")return false;
+ if(["network","search_public","read_public","download","upload","send"].includes(action)&&contract.network_policy!=="ALLOW")return false;
  if(action==="download"&&(!["ALLOW_VERIFIED_EXTERNAL","APPROVE_EACH_SOURCE"].includes(contract.data_policy)||contract.data_policy==="APPROVE_EACH_SOURCE"&&contract.source_approved!==true))return false;
  return true
 }
@@ -45,3 +45,13 @@ export function checkJoin(left,right){const counts=rows=>{const m=new Map();for(
 export function sourceSupport(source,claim){if(!source||!claim||!source.verified_metadata)return "UNVERIFIED";if(claim.requires_full_text&&source.access_level!=="FULL_TEXT"&&source.access_level!=="USER_PROVIDED")return "UNVERIFIED";if(!claim.locator||!claim.evidence_summary)return "UNVERIFIED";return "REQUIRES_HUMAN_OR_AGENT_SEMANTIC_REVIEW"}
 
 export function actionDecisionReceipt(contract,action){return policyReceipt(contract,action,allowAction);}
+
+/* Explicit public operation grants cannot bypass a network denial. Legacy generic
+   grants retain their existing conservative behavior. Query-level checks remain in adapters. */
+export function allowPublicOperation(contract,action){
+ if(!["search_public","read_public"].includes(action)||!contract||contract.network_policy!=="ALLOW"||contract.forbidden_actions?.includes("network")||contract.forbidden_actions?.includes(action))return false;
+ if(Object.hasOwn(contract,"scope_v10")&&!scopeAllowsV10(contract.scope_v10,action))return false;
+ if(Object.hasOwn(contract,"permissions_v10")&&!v10PermissionAllows(contract,action))return false;
+ if(contract.allowed_actions?.includes(action))return allowAction(contract,action);
+ return allowAction(contract,"network");
+}
