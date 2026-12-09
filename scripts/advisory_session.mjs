@@ -1,3 +1,4 @@
+import {startV10Workflow,resumeV10Workflow,recordV10WorkflowOutcome} from "../core/role-router/advisory-session.mjs";
 import {readFileSync,writeFileSync,mkdirSync,realpathSync,existsSync,lstatSync,openSync,fstatSync,readSync,closeSync} from "node:fs";
 import {dirname,join,resolve,basename} from "node:path";
 import {startSession,migrateSession,answer,delegateUnknowns,markAsked,addAssumption,recordDiscovery,recordIssue,decide,setScope,coverage,approvedEdits,recordVersion,recordDirection,chooseDirection,recordMilestone,attachDocument,recordUnderstanding,proposeQuestion,markDialogueAsked,answerDialogue,recordViewpoint,choosePagination,recordStyleGuidance,setDialogueMode,recordGoalCard,chooseFontProfile,recordUserTurn,sessionSummary} from "../core/role-router/advisory-session.mjs";
@@ -52,6 +53,9 @@ export function applyEvent(s,e,readEvidence){
  case "propose_outline":return proposeAcademicOutline(s,e.proposal);
  case "decide_outline":return decideAcademicOutline(s,e.selection);
  case "record_role":return recordResearchRole(s,e.observation,readEvidence);
+ case "v10_workflow_start":return startV10Workflow(s,e.step_inputs??{});
+ case "v10_workflow_resume":return resumeV10Workflow(s,e.step_inputs,readEvidence);
+ case "v10_workflow_outcome":return recordV10WorkflowOutcome(s,e.outcome,readEvidence);
  case "answer":return answer(s,e.key,e.status,e.value);
  case "delegate_unknowns":return delegateUnknowns(s);
  case "asked":return markAsked(s,e.keys);

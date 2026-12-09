@@ -214,6 +214,25 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "f45bf66ce7d587d56101970d834f86d12771a09c"
+    },
+    {
+      "id": "LOCAL-013",
+      "phase": "P02/P08",
+      "priority": "P0",
+      "title": "اختبار استئناف سير البحث وإيصالات التفويض في المضيف المحلي",
+      "requirements": [
+        "P02-R02",
+        "P02-R04",
+        "V10-R05",
+        "V10-R08"
+      ],
+      "procedure": "اختبر جلسات محفوظة خارج Git وإيصالات فعلية لمسارات مصرح بها، وتحقق من مصدر موافقة التفويض، ومن عدم قراءة مسارات غير مصرح بها أو روابط رمزية أو تصعيد الإذن. نفذ حالات تغيير المدخلات وفشل الإخراج واستئناف الأدوار المتأثرة؛ لا ترفع بيانات البحث.",
+      "evidence": "synthetic session/host/version/approved paths (redacted)/receipt digests/transition tests/limitations",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0"
     }
   ]
 }

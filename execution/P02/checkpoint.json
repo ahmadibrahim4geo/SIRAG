@@ -24,7 +24,7 @@
     "V10-R05": "PARTIAL",
     "V10-R06": "PARTIAL",
     "V10-R07": "PARTIAL",
-    "V10-R08": "NOT_STARTED",
+    "V10-R08": "PARTIAL",
     "V10-R09": "NOT_STARTED",
     "V10-R10": "NOT_STARTED",
     "V10-R11": "PARTIAL",
@@ -47,27 +47,23 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify latest CI including bundled module availability",
-    "Extend task contract and permission producer without widening grants",
-    "Implement workflow states and affected-result invalidation, context and local memory",
-    "Complete role/tool/method/evidence crosswalk and canonical claim rendering"
+    "Verify CI for current and new commit",
+    "Implement context manifest with observed loading versus planning; optional project memory and revocation",
+    "Complete all role/tool/method/evidence crosswalks and canonical claims rendering",
+    "Verify local trust boundary, actual hosts, current gates"
   ],
   "last_work": {
-    "parent_commit": "f45bf66ce7d587d56101970d834f86d12771a09c",
+    "parent_commit": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0",
     "previous_ci": {
-      "run_id": 48322502719,
-      "sha": "f45bf66ce7d587d56101970d834f86d12771a09c",
-      "conclusion": "success"
+      "run_id": 48323680977,
+      "sha": "8bb5c901b4c3097fd5727e8a790ad3a476fbc7a0",
+      "conclusion": "IN_PROGRESS; offline and native-fixtures success at check"
     },
-    "architecture": {
-      "skills": 61,
-      "domains": 7,
-      "branches": 30,
-      "functions": 12,
-      "capabilities": 13
-    },
-    "classification": "IMPLEMENTED_PENDING_CI",
-    "runtime": "Optional metadata for selected skills only; no additional activation"
+    "delegation": "IMPLEMENTED_SCOPED_READ_ONLY_PENDING_CI",
+    "workflow": "IMPLEMENTED_OPTIONAL_SESSION_EXTENSION_PENDING_CI",
+    "limitations": [
+      "No native subagent runner or policy migration of every caller. Delegation is restrictive, decision/receipt approvals must originate in trusted user contract. Workflow reads only explicitly listed receipt paths; input hashes supplied by callers; no automatic execution or full semantic artifact QA."
+    ]
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

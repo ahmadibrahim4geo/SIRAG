@@ -1,3 +1,4 @@
+import {createWorkflow,resumeWorkflow,recordWorkflowOutcome} from "./workflow-state-v10.mjs";
 import {allowAction} from "../../scripts/core.mjs";
 import {createHash} from "node:crypto";
 import {resolveRoute} from "./router.mjs";
@@ -377,7 +378,7 @@ export function recordVersion(s,{id,sha256,source_sha256,applied_ids,verificatio
  for(const x of n.issues){if(selected.some(a=>a.id===x.id))x.applied=true;else if(x.decision==="accepted")x.decision="pending";}return n;
 }
 export function sessionSummary(s,readRoleResult){
- return {academic_product:productSummary(s),research_board:boardPlan(s,readRoleResult),research_board_plan:planResearchBoard(s,currentProduct(s)),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
+ return {academic_product:productSummary(s),research_board:boardPlan(s,readRoleResult),research_board_plan:planResearchBoard(s,currentProduct(s)),...(s.workflow_v10?{workflow_v10:workflowSummary(s,readRoleResult)}:{}),revision:s.revision,mode:s.mode,dialogue_mode:s.dialogue_mode??"guided",categories:s.categories,active:s.active,skills:relevantSkills(s),goal_card:s.goal_card??null,font_profile:s.font_profile??null,exchange_log:s.exchange_log??[],next_questions:questionPlan(s),discovery:discoveryPlan(s),issues:s.issues.map(i=>({id:i.id,decision:i.decision,applied:i.applied,stale:i.version!==s.active})),coverage:s.coverage.filter(x=>x.version===s.active),assumptions:s.assumptions,directions:s.directions,chosen_direction:s.chosen_direction,milestones:s.milestones,discovery_records:s.discovery,understanding:(s.understanding??[]).filter(x=>x.version===s.active),dialogue:(s.dialogue??[]).filter(x=>x.version===s.active&&x.scope_revision===(s.scope_revision??0)),viewpoints:s.viewpoints??[],pagination_choices:s.pagination_choices??[],style_guidance:s.style_guidance??[],pagination_options:paginationOptions(s)};
 }
 
 export function recordDirection(s,d){
@@ -568,4 +569,37 @@ export function checkDelegatedStopGate(s,signal={}){
   requires_user_decision:uniqueReasons.length>0,
   assumptions_logged:Array.isArray(s.assumptions)?s.assumptions.length:0
  };
+}
+
+
+/* Optional workflow extension of the existing schema-1 session. */
+function scopedWorkflowReader(s,read){
+ return path=>{need(s,"read");if(!s.contract.input_paths?.includes(path)||typeof read!=="function")throw Error("Workflow receipt path must be explicitly authorized");return read(path)};
+}
+function workflowInputs(s){return s.workflow_v10?.step_inputs??{}}
+function workflowPlan(s){return planResearchBoard(s,currentProduct(s))}
+function workflowBinding(s){return roleInputHash(s,currentProduct(s))}
+export function startV10Workflow(s,inputs={}){
+ if(s.workflow_v10)throw Error("Workflow already exists; resume instead");
+ const n=next(s,"v10_workflow_started");
+ n.workflow_v10={step_inputs:copy(inputs),state:createWorkflow(workflowPlan(s),workflowBinding(s),inputs)};
+ return n;
+}
+export function resumeV10Workflow(s,inputs,read){
+ if(!s.workflow_v10)throw Error("No workflow checkpoint");
+ const selected=inputs??workflowInputs(s),n=next(s,"v10_workflow_resumed");
+ n.workflow_v10={step_inputs:copy(selected),state:resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),selected,scopedWorkflowReader(s,read))};
+ return n;
+}
+export function recordV10WorkflowOutcome(s,outcome,read){
+ if(!s.workflow_v10)throw Error("No workflow checkpoint");
+ const reader=scopedWorkflowReader(s,read),inputs=workflowInputs(s);
+ const current=resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),inputs,reader);
+ const updated=recordWorkflowOutcome(current,outcome,reader);
+ const n=next(s,"v10_workflow_outcome",{role_id:outcome.role_id,status:outcome.status});
+ n.workflow_v10={step_inputs:copy(inputs),state:updated};return n;
+}
+function workflowSummary(s,read){
+ if(!s.workflow_v10)return null;
+ return resumeWorkflow(s.workflow_v10.state,workflowPlan(s),workflowBinding(s),workflowInputs(s),scopedWorkflowReader(s,read));
 }
