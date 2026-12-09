@@ -1,6 +1,24 @@
+// Optional V10 permission constraints narrow legacy grants; never expand them.
+function v10PermissionAllows(contract,action){
+ const p=contract.permissions_v10;
+ if(!p||typeof p!=="object"||Array.isArray(p))return false;
+ const axes=["read_authorized_local","write_local","search_public","read_public","download","upload","run","install","sync","spend","publish","delete","overwrite","copy_external","execute_external","send"];
+ if(Object.keys(p).some(k=>!axes.includes(k)||typeof p[k]!=="boolean"))return false;
+ // A generic network grant must not serve as a stand-in for either distinct public operation.
+ // Existing generic network call sites cannot tell search from read; require both until migrated.
+ if(action==="network")return Object.hasOwn(p,"search_public")&&p.search_public===true&&Object.hasOwn(p,"read_public")&&p.read_public===true;
+ const map={read:"read_authorized_local",write:"write_local",search_public:"search_public",read_public:"read_public",download:"download",upload:"upload",run:"run",install:"install",sync:"sync",spend:"spend",publish:"publish",delete:"delete",overwrite:"overwrite",copy_external:"copy_external",execute_external:"execute_external",send:"send"};
+ return Object.hasOwn(map,action)&&Object.hasOwn(p,map[action])&&p[map[action]]===true;
+}
+
 export function allowAction(contract,action){
  if(!contract||!Array.isArray(contract.allowed_actions)||!Array.isArray(contract.forbidden_actions)||typeof action!=="string")return false;
  if(contract.forbidden_actions.includes(action)||!contract.allowed_actions.includes(action))return false;
+ if(Object.hasOwn(contract,"permissions_v10")){
+  if(!v10PermissionAllows(contract,action))return false;
+  if(["write","run","sync","spend","search_public","read_public"].includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
+  if(["search_public","read_public"].includes(action)&&contract.network_policy!=="ALLOW")return false;
+ }
  const guarded=["network","download","upload","send","publish","delete","install","overwrite","copy_external","execute_external"];
  if(guarded.includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
  if(["network","download","upload","send"].includes(action)&&contract.network_policy!=="ALLOW")return false;

@@ -20,22 +20,40 @@
       "minLength": 1
     },
     "mode": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "review_type": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "domain": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "specialization": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "country_code": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "code_standard": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "allowed_actions": {
       "type": "array",
@@ -64,7 +82,10 @@
     "data_sources": {
       "type": "array",
       "items": {
-        "type": ["string", "object"]
+        "type": [
+          "string",
+          "object"
+        ]
       }
     },
     "output_formats": {
@@ -90,49 +111,94 @@
       ]
     },
     "compute_tier": {
-      "enum": ["T0", "T1", "T2"]
+      "enum": [
+        "T0",
+        "T1",
+        "T2"
+      ]
     },
     "compute_budget": {
       "type": "object",
       "properties": {
-        "max_memory_mb": { "type": "integer", "minimum": 64 },
-        "max_runtime_s": { "type": "integer", "minimum": 1 },
-        "allow_gpu": { "type": "boolean" },
-        "allow_network": { "type": "boolean" },
-        "auto_install": { "type": "boolean", "const": false },
-        "elevated_privileges": { "type": "boolean", "const": false }
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "max_runtime_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allow_gpu": {
+          "type": "boolean"
+        },
+        "allow_network": {
+          "type": "boolean"
+        },
+        "auto_install": {
+          "type": "boolean",
+          "const": false
+        },
+        "elevated_privileges": {
+          "type": "boolean",
+          "const": false
+        }
       },
       "additionalProperties": true
     },
     "dialogue_depth": {
-      "enum": ["Quick", "Guided", "Expert", "Delegated"]
+      "enum": [
+        "Quick",
+        "Guided",
+        "Expert",
+        "Delegated"
+      ]
     },
     "risk_level": {
-      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
     },
     "available_engines": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "loaded_modules": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "excluded_modules": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "extras_required": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "review_steps": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "source_approved": {
       "type": "boolean"
@@ -226,6 +292,61 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "permissions_v10": {
+      "type": "object",
+      "description": "Optional restrictive V10 permission overlay. Omitted or false individual axes deny operations on opted-in contracts; legacy grants and approvals still required. No implicit migration to broader access.",
+      "properties": {
+        "read_authorized_local": {
+          "type": "boolean"
+        },
+        "write_local": {
+          "type": "boolean"
+        },
+        "search_public": {
+          "type": "boolean"
+        },
+        "read_public": {
+          "type": "boolean"
+        },
+        "download": {
+          "type": "boolean"
+        },
+        "upload": {
+          "type": "boolean"
+        },
+        "run": {
+          "type": "boolean"
+        },
+        "install": {
+          "type": "boolean"
+        },
+        "sync": {
+          "type": "boolean"
+        },
+        "spend": {
+          "type": "boolean"
+        },
+        "publish": {
+          "type": "boolean"
+        },
+        "delete": {
+          "type": "boolean"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "copy_external": {
+          "type": "boolean"
+        },
+        "execute_external": {
+          "type": "boolean"
+        },
+        "send": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true

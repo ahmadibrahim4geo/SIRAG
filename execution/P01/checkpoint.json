@@ -39,10 +39,9 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify candidate CI including new rights evidence guard",
-    "Complete remaining V3 sections/archived plan clauses and assign actual test IDs",
-    "Verify upstream license scope at individual item and dependency level",
-    "Local baseline and owner approval remain unresolved; no P01 acceptance"
+    "Independent remaining P01 work recorded in execution/LOCAL_TASKS.json",
+    "P02 independent work authorized; see execution/P02/checkpoint.json",
+    "P01 gates remain open"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -64,5 +63,18 @@
     "source_rights_records": 27,
     "missing_evidence_paths": [],
     "rights_scope": "structural repository evidence only"
+  },
+  "owner_transition": {
+    "date": "2026-12-09",
+    "decision": "ALLOW_INDEPENDENT_P02_WORK",
+    "source": "Owner explicitly requested start of B2/P02, continuing from checkpoint and maintaining local-agent task list",
+    "p01_acceptance": "NOT_ACCEPTED",
+    "no_safety_waiver": true
+  },
+  "local_handoff": "execution/LOCAL_TASKS.json",
+  "last_verified_ci": {
+    "run_id": 48320689307,
+    "sha": "00e70ad381cff2a739eb335577a7e3a03f800eb4",
+    "conclusion": "success"
   }
 }

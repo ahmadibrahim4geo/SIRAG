@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {allowAction} from "../scripts/core.mjs";
+const legacy={allowed_actions:["read","network","download","write","spend","sync"],forbidden_actions:[],network_policy:"ALLOW",data_policy:"ALLOW_VERIFIED_EXTERNAL",action_approvals:["network","download","write","spend","sync"]};
+test("V10 optional permissions narrow existing grants without changing legacy behavior",()=>{
+ assert.equal(allowAction(legacy,"read"),true);
+ assert.equal(allowAction(legacy,"network"),true);
+ assert.equal(allowAction({...legacy,permissions_v10:{read_authorized_local:true}},"read"),true);
+ assert.equal(allowAction({...legacy,permissions_v10:{read_authorized_local:true}},"download"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{search_public:true}},"network"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{search_public:true,read_public:true}},"network"),true);
+ assert.equal(allowAction({...legacy,permissions_v10:{download:true},action_approvals:[]},"download"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{download:true},forbidden_actions:["download"]},"download"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{publish:true}},"publish"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{spend:true},action_approvals:[]},"spend"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{sync:true}},"sync"),true);
+ assert.equal(allowAction({...legacy,permissions_v10:{read_authorized_local:true,unknown:true}},"read"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:{read_authorized_local:"true"}},"read"),false);
+ assert.equal(allowAction({...legacy,permissions_v10:null},"read"),false);
+});

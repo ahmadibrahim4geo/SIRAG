@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "plan_version": "10.0",
+  "repository": "ahmadibrahim4geo/SIRAG",
+  "owner_decision": "P02 independent work authorized with P01 blockers open; local work queue requested",
+  "policy": "append stable IDs; never delete unresolved tasks; mark PASS only on actual evidence; private logs remain local; sanitized evidence only in public repo",
+  "tasks": [
+    {
+      "id": "LOCAL-001",
+      "phase": "P01",
+      "priority": "P0",
+      "title": "مصالحة النسخة المحلية مع main",
+      "requirements": [
+        "V9-R01",
+        "V9-R02",
+        "V10-R01"
+      ],
+      "procedure": "قبل أي تحديث: سجل git status --porcelain=v1 --untracked-files=all وgit rev-parse HEAD وgit rev-parse HEAD^{tree} محلياً، ونقّح المسارات الخاصة. بعد إذن الشبكة نفّذ git fetch origin ثم git merge-base HEAD origin/main وgit rev-list --left-right --count HEAD...origin/main. إن كانت نظيفة وخلف main فقط، يمكن git merge --ff-only origin/main بعد تحقق عدم وجود أعمال محلية؛ وإلا توقف للمصالحة دون reset/clean/rebase.",
+      "evidence": "SHA/tree/merge-base/ahead-behind وقرار مصالحة؛ لا نشر أسماء ملفات خاصة.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-002",
+      "phase": "P01",
+      "priority": "P0",
+      "title": "إعادة تشغيل خط الأساس والمرشح",
+      "requirements": [
+        "P01-R03",
+        "V9-R07",
+        "V10-R03"
+      ],
+      "procedure": "في worktree أو نسخة معزولة مأذون بها، شغّل node scripts/run_node_tests.mjs وpython scripts/run_native_tests.py وفق تعليمات المستودع، وسجل التبعيات الموجودة والاختبارات المعلقة. لا تثبت شيئاً دون إذن.",
+      "evidence": "commit/env/exit code/counts/test IDs/skip reasons/sha256 لكل سجل.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-003",
+      "phase": "P01/P06/P10",
+      "priority": "P0",
+      "title": "اختبارات GIS المكتبية وWord COM المؤجلة",
+      "requirements": [
+        "V9-R20",
+        "V9-B13"
+      ],
+      "procedure": "راجع test_status_ledger.json لاستخراج الاختبارات الخمسة بالمعرف. افحص ArcGIS Pro/ArcMap وWord COM باستخدام نسخة اختبار اصطناعية، مع تفعيل اختبارات المضيف حسب runner الحالي، ولا تعدل مستندات الباحث الأصلية.",
+      "evidence": "نتائج كل test ID والمحرك والإصدار والترخيص والحفظ والـhash.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-004",
+      "phase": "P01/P02/P09",
+      "priority": "P1",
+      "title": "قياس الرموز والسياق الفعلي",
+      "requirements": [
+        "V9-R14",
+        "V10-R09"
+      ],
+      "procedure": "استخدم tokenizer المتاح فعلاً لكل نموذج/مضيف دون تنزيل تلقائي؛ قس SKILL وstandalone والملفات المحملة لكل سيناريو. افحص rule coverage قبل أي اختصار.",
+      "evidence": "tokenizer/version/model/bytes/tokens/loaded IDs والقيود.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-005",
+      "phase": "P01/P07/P11",
+      "priority": "P0",
+      "title": "الحقوق الفردية والتبعيات",
+      "requirements": [
+        "P01-R05",
+        "V9-R18"
+      ],
+      "procedure": "راجع upstream license texts وحقوق كل مادة وattribution وSBOM، خاصة PyMuPDF وpython-bidi وcertifi. لا تنسخ مواد محمية ولا تغيّر الترخيص تلقائياً.",
+      "evidence": "سجل لكل item/version/source/locator/license scope/decision ومراجعة بشرية عند الحاجة.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-006",
+      "phase": "P01/P08",
+      "priority": "P1",
+      "title": "اختبار المضيفات الفعلية",
+      "requirements": [
+        "V9-R12",
+        "V10-R32"
+      ],
+      "procedure": "استخدم مصفوفة host_capability_matrix.json. تحقق من التثبيت والتحميل والاستدعاء وMCP وإلغاء التثبيت والرجوع لكل مضيف متاح ومصرح به.",
+      "evidence": "host/OS/version/profile/package SHA ونتائج E2E؛ الغائب NOT_RUN.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-007",
+      "phase": "P01/P02",
+      "priority": "P0",
+      "title": "مراجعة التتبع الموروث والفجوات",
+      "requirements": [
+        "P01-R04",
+        "V10-R01",
+        "V10-R02"
+      ],
+      "procedure": "شغّل python scripts/v10_plan_source_index.py على الأرشيف الأصلي؛ أكمل كل بنود V3–V9 ومصفوفة الـ233 صفاً و777 سجلًا موروثًا، ثم اربط كل ذرة باختبار فعلي ودليل، ولا تحسب التكرار مرتين.",
+      "evidence": "مصفوفة atomic IDs، مواضع وبصمات المصدر، test IDs، حالات وموانع.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-008",
+      "phase": "P01/P02",
+      "priority": "P0",
+      "title": "مراجعة قرارات السيادة والإصدار",
+      "requirements": [
+        "V9-R16",
+        "V9-R22"
+      ],
+      "procedure": "راجع ADR-normative-precedence وrelease_policy مع المالك؛ بدء P02 ليس اعتماداً تلقائياً لهذه القرارات ولا إذناً بالنشر النهائي.",
+      "evidence": "قرار مؤرخ وصريح لكل ADR؛ conflict mapping وmigration/rollback.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-009",
+      "phase": "P02",
+      "priority": "P0",
+      "title": "التحقق من بوابة الأذونات الجديدة وتغطية الاستدعاءات",
+      "requirements": [
+        "P02-R02",
+        "V10-R05",
+        "V10-G03"
+      ],
+      "procedure": "راجع جميع call sites لـallowAction والـaliases؛ شغّل اختبارات العقد القديم والجديد، واختبر عدم توسع الصلاحيات بالانتقال أو التفويض. لا تغير scope دون إذن.",
+      "evidence": "نتائج الاختبارات وcoverage map لكل عملية وحالة deny.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    },
+    {
+      "id": "LOCAL-010",
+      "phase": "P01/P07",
+      "priority": "P1",
+      "title": "التحقق الحي من مسارات المصادر",
+      "requirements": [
+        "V9-R18"
+      ],
+      "procedure": "نفذ فقط الطلبات العامة الدقيقة المأذونة؛ اختبر Crossref/OpenAlex/DOAJ/DataCite/CMR/HDX/STAC وفق العقود الحالية وحدود التكلفة، دون تنزيل مواد أو رفع بيانات خاصة.",
+      "evidence": "provider/operation/permission/response status/hash/حقوق منفصلة؛ لا ترقية metadata إلى دليل علمي.",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "00e70ad381cff2a739eb335577a7e3a03f800eb4"
+    }
+  ]
+}
