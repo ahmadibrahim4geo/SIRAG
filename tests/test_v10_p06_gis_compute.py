@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import sys
 import unittest
@@ -8,14 +9,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from v10_p06_gis_compute_verification import run_p06_suite
 
+HAS_GIS_LIBS = all(
+    importlib.util.find_spec(m) is not None
+    for m in ("geopandas", "rasterio", "matplotlib", "networkx", "numpy", "shapely")
+)
+
 
 class P06GisAndScientificComputeTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.caps, cls.receipts = run_p06_suite(run_desktop=False, write_reports=False)
-
+    @unittest.skipUnless(HAS_GIS_LIBS, "optional GIS/scientific libraries unavailable")
     def test_a12_a13_e11_e12_e13_e16_v10_t064_library_known_answers(self):
-        checks = self.receipts["library_first"]["known_answer_checks"]
+        caps, receipts = run_p06_suite(run_desktop=False, write_reports=False)
+        checks = receipts["library_first"]["known_answer_checks"]
         self.assertEqual(checks["metric_buffer_epsg32636"]["status"], "PASS")
         self.assertEqual(checks["metric_buffer_epsg32636"]["readback_crs"], "EPSG:32636")
         self.assertTrue(checks["v9_t026_degree_trap_detected"])
@@ -27,8 +31,7 @@ class P06GisAndScientificComputeTests(unittest.TestCase):
         self.assertEqual(checks["e16_groundwater_analytical_and_cbe"]["status"], "PASS")
         self.assertEqual(checks["e12_a13_normalized_choropleth_readback"]["status"], "PASS")
 
-    def test_v9_r20_platform_capabilities_boundaries(self):
-        engines = self.caps["engines"]
+        engines = caps["engines"]
         self.assertEqual(engines["arcgis_pro"]["os_support"], ["Windows"])
         self.assertEqual(engines["arcmap_10x"]["os_support"], ["Windows"])
         self.assertFalse(engines["arcmap_10x"]["personal_gdb_mdb_claimed"])

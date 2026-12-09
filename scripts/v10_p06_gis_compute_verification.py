@@ -30,16 +30,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import geopandas as gpd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import networkx as nx
-import numpy as np
-import rasterio
-from rasterio.transform import from_origin
-from shapely.geometry import Point, Polygon
-
 from scripts.groundwater_pipeline import (
     evaluate_hydrochemistry_sample,
     solve_cooper_jacob,
@@ -57,20 +47,30 @@ def _sha256_file(path: Path) -> str:
 
 def run_library_first_known_answer_suite() -> dict:
     """Execute deterministic library-first GIS/hydrology/groundwater/cartography fixtures (A12, A13, E11-E13, E16, V10-T064)."""
+    import geopandas as gpd
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import networkx as nx
+    import numpy as np
+    import rasterio
+    from rasterio.transform import from_origin
+    from shapely.geometry import Point, Polygon
+
     with tempfile.TemporaryDirectory(prefix="sirag-p06-lib-") as td:
         tmp = Path(td)
 
         # 1. Metric Buffer in UTM EPSG:32636 (radius=1000m -> expected area = pi*1000^2) + V9-T026 degree trap check
         pt_wgs84 = gpd.GeoDataFrame({"id": [1], "name": ["CairoWell"]}, geometry=[Point(31.2357, 30.0444)], crs="EPSG:4326")
         pt_utm = pt_wgs84.to_crs("EPSG:32636")
-        buf_utm = pt_utm.buffer(1000.0, quad_segs=64)
+        buf_poly = pt_utm.geometry.iloc[0].buffer(1000.0, quad_segs=64)
         expected_area = math.pi * (1000.0 ** 2)
-        observed_area = float(buf_utm.iloc[0].area)
+        observed_area = float(buf_poly.area)
         area_rel_err = abs(observed_area - expected_area) / expected_area
 
         # Write GeoPackage & readback CRS + area (V10-T064 / V10-T065)
         gpkg_path = tmp / "buffer_utm.gpkg"
-        buf_gdf = gpd.GeoDataFrame({"id": [1], "area_m2": [observed_area]}, geometry=buf_utm, crs="EPSG:32636")
+        buf_gdf = gpd.GeoDataFrame({"id": [1], "area_m2": [observed_area]}, geometry=[buf_poly], crs="EPSG:32636")
         buf_gdf.to_file(gpkg_path, driver="GPKG")
         buf_readback = gpd.read_file(gpkg_path)
         readback_crs = buf_readback.crs.to_string()

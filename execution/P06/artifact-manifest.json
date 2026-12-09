@@ -12,8 +12,8 @@
     },
     {
       "path": "scripts/v10_p06_gis_compute_verification.py",
-      "bytes_lf": 24026,
-      "sha256_lf": "cb183182c35289754f58cb42fb5a7bda5cdd112d8645fd5b1656e4aa87125953"
+      "bytes_lf": 24076,
+      "sha256_lf": "c4d39166eedccd2b0dffedf09928477f9d9165e63ffbf5d59490ef3c1d958cfa"
     },
     {
       "path": "tests/v10_p06_geospatial_intelligence.test.mjs",
@@ -22,8 +22,8 @@
     },
     {
       "path": "tests/test_v10_p06_gis_compute.py",
-      "bytes_lf": 2530,
-      "sha256_lf": "834fd2fdf9f7a66af29b178df12605f50d296646b5961c6335c6e7e487d40e24"
+      "bytes_lf": 2671,
+      "sha256_lf": "56ba9fab8b5970e8f42a45d4a78139ecd5c8f1fa1360d1d6e14ca917689841d7"
     },
     {
       "path": "execution/P06/platform_capabilities.json",

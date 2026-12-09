@@ -24,7 +24,7 @@
     "execution/P06/PHASE_REPORT.md"
   ],
   "artifact_manifest": "execution/P06/artifact-manifest.json",
-  "artifact_manifest_sha256_lf": "8557f02c276ecc77ced8e289b25666b184ecb181edc4d3e4cc82a823853a80b5",
+  "artifact_manifest_sha256_lf": "1f5bff096fa473406137b93eaa660b124cef3a9606382fcc3f539240e85a0311",
   "test_ids": [
     "P06-R01-T01",
     "P06-R01-T02",
