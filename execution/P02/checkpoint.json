@@ -52,23 +52,28 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI; repair any regression",
-    "Complete MCP schema/tool contracts and session handoff trust boundary, Python native and translation-memory paths, context route precision",
-    "Keep P02 blockers open; do not start P03"
+    "Verify candidate CI and resolve any regressions",
+    "Review remaining direct Python entrypoints and session/payload authority; actual host checks",
+    "Continue P02 semantic and normative scenario review; P03 not authorized"
   ],
   "last_work": {
-    "parent_commit": "6501ef23aec0c34e88bd78c00ff9e66d1b745d10",
-    "verified_ci": {
-      "run_id": 48336233401,
-      "sha": "6501ef23aec0c34e88bd78c00ff9e66d1b745d10",
-      "conclusion": "success"
+    "parent_commit": "3132f0e920e87ef52198db7a74eed465a4b626bf",
+    "prior_ci": {
+      "run_id": 48336985062,
+      "sha": "3132f0e920e87ef52198db7a74eed465a4b626bf",
+      "conclusion": "failure",
+      "failed_test": "annotation never overwrites existing target or bypasses opted-in write deny",
+      "cause": "denial error wording mismatch",
+      "repair": "preserve both previous forbidden and new forbids message forms; no permission relaxation",
+      "status": "FIXED_PENDING_CI"
     },
-    "mcp_boundary": "IMPLEMENTED_PENDING_CI",
-    "context_missing_resource": "FAIL_CLOSED_PENDING_CI",
+    "python_policy": "IMPLEMENTED_PENDING_CI",
+    "translation_memory": "PROJECT_BOUND_OPT_IN_PENDING_CI",
+    "mcp_public_intersection": "IMPLEMENTED_PENDING_CI",
     "phase_scope": "P02_ONLY",
     "handover": "PARTIAL_NOT_ACCEPTED",
     "limitations": [
-      "Opt-in MCP guards cover named routes only. Contract identity and full callsite mediation require further review; lexical/realpath checks do not eliminate filesystem race conditions. Embedded instruction fixture tests conflicting contracts, not model-level injection resilience."
+      "Python local mirror covers native workflow and TR/DIA bridge, not all direct CLI calls. TM in this bridge is ephemeral, not persistent project memory; consent identity supplied by host. Public intersection applies named MCP paths; no live provider calls made. No full E06 or semantic acceptance."
     ]
   },
   "owner_architecture_decision": {

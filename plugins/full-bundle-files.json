@@ -741,6 +741,7 @@
   "scripts/translation/translation_memory.py",
   "scripts/unified_docx_review.py",
   "scripts/upgrade_method_matrix.py",
+  "scripts/v10_local_policy.py",
   "scripts/v41_easi_scan.py",
   "scripts/v41_plan_inventory.mjs",
   "scripts/vector_native.py",

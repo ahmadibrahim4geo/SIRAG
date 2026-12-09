@@ -4,6 +4,7 @@ import argparse,json,math,re,uuid,platform
 from pathlib import Path
 from datetime import datetime,timezone
 from research_io import digest
+from v10_local_policy import require_local_actions, require_output_directory
 from importlib.metadata import version,PackageNotFoundError
 
 def _name(s):
@@ -113,6 +114,8 @@ def execute(spec,target):
     if not _name(spec['id']) or not isinstance(spec['question'],str) or not spec['question'].strip() or len(spec['question'])>4000:raise ValueError('Explicit workflow ID and question required')
     contract=spec['contract']
     if not isinstance(contract,dict) or contract.get('data_policy')!='LOCAL_ONLY' or contract.get('network_policy')!='DENY' or contract.get('contains_personal_data') is not False or not isinstance(contract.get('allowed_actions'),list) or not isinstance(contract.get('forbidden_actions'),list) or not all(k in contract['allowed_actions'] and k not in contract['forbidden_actions'] for k in ('read','analyze','create_output')) or contract.get('output_authorized') is not True:raise ValueError('Explicit local-only read/analyze/create_output authorization and nonpersonal confirmation required')
+    require_local_actions(contract, ('read','run','write'))
+    require_output_directory(contract, target)
     authorized=contract.get('input_paths')
     if not isinstance(authorized,list) or not authorized or any(not isinstance(x,str) for x in authorized):raise ValueError('Explicit authorized input file paths required')
     allowed={_local_file(x) for x in authorized}

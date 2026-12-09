@@ -12,6 +12,7 @@ from scripts.benchmark.runner import run_benchmark
 from scripts.diacritization.operations import run_dia_operation
 from scripts.translation.pipeline import audit_translation_pair
 from scripts.translation.translation_memory import TranslationMemoryStore
+from scripts.v10_local_policy import bridge_contracts, require_local_actions, require_translation_memory
 
 
 def main() -> int:
@@ -19,6 +20,10 @@ def main() -> int:
     req = json.loads(raw) if raw.strip() else {}
     action = req.get("action")
     args = req.get("args") or {}
+    for contract in bridge_contracts(args):
+        require_local_actions(contract, ("run",))
+        if action == "tm":
+            require_translation_memory(contract, args)
 
     if action == "dia":
         text = str(args.get("text", ""))

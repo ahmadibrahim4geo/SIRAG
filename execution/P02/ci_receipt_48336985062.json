@@ -1,0 +1,27 @@
+{
+  "run_id": 48336985062,
+  "head_sha": "3132f0e920e87ef52198db7a74eed465a4b626bf",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 148420657606,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    },
+    {
+      "id": 148420657951,
+      "name": "offline",
+      "conclusion": "failure",
+      "failed_step": "Node component tests",
+      "test": "annotation never overwrites existing target or bypasses opted-in write deny",
+      "failure": "Expected /forbidden/; changed denial wording"
+    },
+    {
+      "id": 148420658130,
+      "name": "academic-render",
+      "conclusion": "success"
+    }
+  ],
+  "repair": "Implemented in next commit, pending exact candidate CI"
+}

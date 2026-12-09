@@ -420,6 +420,16 @@
         "minLength": 1
       },
       "description": "Explicit allowed new output paths for opted-in MCP task operations; does not itself grant write."
+    },
+    "project_id_v10": {
+      "type": "string",
+      "minLength": 1
+    },
+    "translation_memory_consent_v10": {
+      "type": "boolean"
+    },
+    "translation_memory_export_v10": {
+      "type": "boolean"
     }
   },
   "additionalProperties": true

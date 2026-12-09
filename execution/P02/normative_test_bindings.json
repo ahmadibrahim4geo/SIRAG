@@ -340,6 +340,19 @@
       "id": "E01/E06",
       "path": "tests/v10_p02_mcp_context_boundaries.test.mjs",
       "limitation": "Narrow route refusal fixtures; not full scenario acceptance"
+    },
+    {
+      "id": "P02-R02-T02",
+      "path": "tests/v10_p02_python_tm_boundaries.test.mjs"
+    },
+    {
+      "id": "E06",
+      "path": "tests/v10_p02_python_tm_boundaries.test.mjs",
+      "limitation": "conflicting public grants fixture; not model prompt injection evaluation"
+    },
+    {
+      "id": "P02-R02-T02",
+      "path": "tests/test_v10_local_policy.py"
     }
   ],
   "status": "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE",

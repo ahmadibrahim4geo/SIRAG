@@ -1,4 +1,4 @@
-import {allowAction} from "./core.mjs";
+import {allowAction,allowPublicOperation} from "./core.mjs";
 import { existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
@@ -758,7 +758,7 @@ function v10McpContracts(args){
  return candidates.filter(c=>c&&(Object.hasOwn(c,"scope_v10")||Object.hasOwn(c,"permissions_v10")));
 }
 function requireV10McpAction(args,action){
- for(const c of v10McpContracts(args))if(!allowAction(c,action))throw Error("V10 task contract forbids "+action);
+ for(const c of v10McpContracts(args))if(!allowAction(c,action))throw Error("V10 task contract forbids "+action+" (forbidden operation)");
 }
 function requireV10McpPath(args,raw,action,{directory=false}={}){
  const contracts=v10McpContracts(args);
@@ -772,6 +772,25 @@ function requireV10McpPath(args,raw,action,{directory=false}={}){
   const allowed=action==="read"?c.input_paths:c.output_paths_v10;
   if(!Array.isArray(allowed)||!allowed.length||!allowed.every(p=>typeof p==="string"&&p.trim()))throw Error("V10 explicit "+action+" paths required");
   if(!allowed.some(p=>{try{return resolveContainedPath(p,resolveOptions)===candidate}catch{return false}}))throw Error("V10 path outside task contract");
+ }
+}
+
+// Reduce the effective child public grants to the intersection of every opted-in contract.
+function narrowMcpPublicContract(args,child){
+ const parents=v10McpContracts(args);
+ if(!parents.length)return child;
+ if(!child||typeof child!=="object")return {network_policy:"DENY",allowed_actions:[],forbidden_actions:["network"],action_approvals:[]};
+ const grants=["search_public","read_public"].filter(a=>allowPublicOperation(child,a)&&parents.every(c=>allowPublicOperation(c,a)));
+ return {...child,network_policy:grants.length?"ALLOW":"DENY",allowed_actions:grants,action_approvals:grants,forbidden_actions:[...new Set([...(Array.isArray(child.forbidden_actions)?child.forbidden_actions:[]),...["search_public","read_public"].filter(a=>!grants.includes(a))])]};
+}
+function requireV10TranslationMemory(args){
+ for(const c of v10McpContracts(args)){
+  if(!allowAction(c,"read")||!allowAction(c,"run"))throw Error("V10 translation memory operation forbidden");
+  if(typeof c.project_id_v10!=="string"||!c.project_id_v10.trim()||args.project_id!==c.project_id_v10||c.translation_memory_consent_v10!==true)throw Error("V10 translation memory requires explicit project identity and consent");
+  if(args.allow_cross_project!==undefined&&args.allow_cross_project!==false)throw Error("V10 cross-project memory forbidden");
+  if(!Array.isArray(args.units??[])||(args.units??[]).some(u=>!u||u.project_id!==c.project_id_v10))throw Error("V10 foreign project unit forbidden");
+  if(!["lookup","export_tmx","export_csv"].includes(args.sub_action??"lookup"))throw Error("Unknown translation memory operation");
+  if(["export_tmx","export_csv"].includes(args.sub_action)&&c.translation_memory_export_v10!==true)throw Error("V10 translation memory export forbidden");
  }
 }
 
@@ -798,6 +817,8 @@ export async function callMcpTool(name, args = {}) {
       if(spec.format_template!==undefined)requireV10McpPath(args,spec.format_template.path,"read");break;
     case "sirag_verify_reference":
       if(spec.annotation_target_path!==undefined)requireV10McpPath(args,spec.annotation_target_path,"write");break;
+    case "sirag_translation_memory":
+      requireV10TranslationMemory(args);break;
     case "sirag_numeric_consistency":
     case "sirag_diacritize_arabic":
     case "sirag_translate_audit":
@@ -811,7 +832,13 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_data_source_product":
       return dataSourceProduct(handoffSpec(args, "source-product"));
     case "sirag_discover_data_sources":
-      return discoverDataSourceProduct(handoffSpec(args, "discover"));
+      {
+        const input=handoffSpec(args,"discover");
+        if(!v10McpContracts(args).length||input.plan_only===true)return discoverDataSourceProduct(input);
+        const queries=input.provider_queries;
+        if(queries!==undefined&&!Array.isArray(queries))throw Error("Invalid provider queries");
+        return discoverDataSourceProduct({...input,provider_queries:(queries??[]).map(q=>({...q,contract:narrowMcpPublicContract(args,q.contract)}))});
+      }
     case "sirag_read_source_folder": {
       if (args.read_authorized !== true) throw Error("Explicit researcher authorization to read the folder is required");
       if (args.session_state !== undefined) {
@@ -828,6 +855,7 @@ export async function callMcpTool(name, args = {}) {
       return catalogCandidates(args.query, args.limit ?? 20, { access_tier: args.access_tier });
     case "sirag_discover_literature": {
       const approved = args.approve_network === true;
+      if(approved&&v10McpContracts(args).some(c=>!allowPublicOperation(c,"search_public")))throw Error("V10 public search forbidden");
       const safePublic = args.query_contains_private_data === false;
       const contract = {
         allowed_actions: approved ? ["read", "network"] : ["read"],
@@ -872,7 +900,7 @@ export async function callMcpTool(name, args = {}) {
       }
       if (Array.isArray(references)) {
         const result = await verifyBibliographyBatch(references, { ...options, annotate:wantsFile || options?.annotate,
-          contract:contract ?? options?.contract });
+          contract:narrowMcpPublicContract(args,contract ?? options?.contract ?? args.contract) });
         if (target) {
           writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+"\n",
             {encoding:"utf8",flag:"wx"});
@@ -880,7 +908,7 @@ export async function callMcpTool(name, args = {}) {
         }
         return result;
       }
-      return await fetchCrossref(args.spec.expected, args.spec.contract);
+      return await fetchCrossref(args.spec.expected, narrowMcpPublicContract(args,args.spec.contract ?? args.contract));
     }
     case "sirag_verify_claim_support":
       return verifyClaimSupport(args.spec.claim, args.spec.source);

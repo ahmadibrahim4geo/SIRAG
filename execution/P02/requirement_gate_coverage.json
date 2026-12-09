@@ -38,7 +38,9 @@
         "tests/v10_language_governance.test.mjs",
         "tests/v10_p02_runtime_edges.test.mjs",
         "tests/v10_p02_explicit_grants.test.mjs",
-        "tests/v10_p02_mcp_context_boundaries.test.mjs"
+        "tests/v10_p02_mcp_context_boundaries.test.mjs",
+        "tests/v10_p02_python_tm_boundaries.test.mjs",
+        "tests/test_v10_local_policy.py"
       ],
       "artifacts": [
         "scripts/core.mjs",
@@ -146,7 +148,9 @@
       "id": "V5-R02",
       "status": "PARTIAL",
       "tests": [
-        "tests/v10_language_governance.test.mjs"
+        "tests/v10_language_governance.test.mjs",
+        "tests/v10_p02_python_tm_boundaries.test.mjs",
+        "tests/test_v10_local_policy.py"
       ],
       "artifacts": [
         "core/contracts/source-record.schema.json",
@@ -207,7 +211,9 @@
         "tests/v10_language_governance.test.mjs",
         "tests/v10_p02_runtime_edges.test.mjs",
         "tests/v10_p02_explicit_grants.test.mjs",
-        "tests/v10_p02_mcp_context_boundaries.test.mjs"
+        "tests/v10_p02_mcp_context_boundaries.test.mjs",
+        "tests/v10_p02_python_tm_boundaries.test.mjs",
+        "tests/test_v10_local_policy.py"
       ],
       "artifacts": [
         "core/scope-contracts/task-contract.schema.json",
@@ -303,7 +309,9 @@
       "id": "V10-R10",
       "status": "PARTIAL",
       "tests": [
-        "tests/v10_context_memory.test.mjs"
+        "tests/v10_context_memory.test.mjs",
+        "tests/v10_p02_python_tm_boundaries.test.mjs",
+        "tests/test_v10_local_policy.py"
       ],
       "artifacts": [
         "core/role-router/project-memory-v10.mjs"
