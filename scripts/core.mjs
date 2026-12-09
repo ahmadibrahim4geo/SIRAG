@@ -21,9 +21,13 @@ export function allowAction(contract,action){
  // Explicit public operations must honor a blanket network prohibition even when called directly.
  if(["search_public","read_public","download","upload","send"].includes(action)&&contract.forbidden_actions.includes("network"))return false;
  if(Object.hasOwn(contract,"scope_v10")&&!scopeAllowsV10(contract.scope_v10,action))return false;
+ const optedIn=Object.hasOwn(contract,"scope_v10")||Object.hasOwn(contract,"permissions_v10");
+ // A generic network operation is ambiguous: explicit denial of either
+ // constituent operation must block the generic grant in V10 contracts.
+ if(optedIn&&action==="network"&&["search_public","read_public"].some(a=>contract.forbidden_actions.includes(a)))return false;
+ if(optedIn&&["write","run","sync","spend","search_public","read_public"].includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
  if(Object.hasOwn(contract,"permissions_v10")){
   if(!v10PermissionAllows(contract,action))return false;
-  if(["write","run","sync","spend","search_public","read_public"].includes(action)&&(!Array.isArray(contract.action_approvals)||!contract.action_approvals.includes(action)))return false;
   if(["search_public","read_public"].includes(action)&&contract.network_policy!=="ALLOW")return false;
  }
  const guarded=["network","search_public","read_public","download","upload","send","publish","delete","install","overwrite","copy_external","execute_external"];

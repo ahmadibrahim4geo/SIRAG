@@ -34,13 +34,14 @@
         "tests/v10_permission_overlay.test.mjs",
         "tests/v10_workflow_delegation.test.mjs",
         "tests/v10_language_governance.test.mjs",
-        "tests/v10_p02_runtime_edges.test.mjs"
+        "tests/v10_p02_runtime_edges.test.mjs",
+        "tests/v10_p02_explicit_grants.test.mjs"
       ],
       "artifacts": [
         "scripts/core.mjs",
         "core/scope-contracts/delegation-v10.mjs"
       ],
-      "blocker": "Scope/action checks are optional; path-level and all external call-site mediation incomplete",
+      "blocker": "Explicit producer/consumer checks added; full external and filesystem callsite mediation, approval provenance and actual host verification incomplete",
       "local_ids": [
         "LOCAL-009",
         "LOCAL-013"
@@ -192,13 +193,14 @@
       "tests": [
         "tests/v10_workflow_delegation.test.mjs",
         "tests/v10_language_governance.test.mjs",
-        "tests/v10_p02_runtime_edges.test.mjs"
+        "tests/v10_p02_runtime_edges.test.mjs",
+        "tests/v10_p02_explicit_grants.test.mjs"
       ],
       "artifacts": [
         "core/scope-contracts/task-contract.schema.json",
         "core/scope-contracts/delegation-v10.mjs"
       ],
-      "blocker": "Trust of approvals and remaining permission call sites",
+      "blocker": "Explicit producer/consumer checks added; full external and filesystem callsite mediation, approval provenance and actual host verification incomplete",
       "local_ids": [
         "LOCAL-009",
         "LOCAL-013"

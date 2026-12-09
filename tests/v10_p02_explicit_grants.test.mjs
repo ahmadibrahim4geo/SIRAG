@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {allowAction,allowPublicOperation,actionDecisionReceipt} from "../scripts/core.mjs";
+import {extractTaskContract} from "../core/role-router/router.mjs";
+import {delegateTask} from "../core/scope-contracts/delegation-v10.mjs";
+const scope={scope:"SCOPE-L2",depth:"evidence_extended",extent:"section",operation:"HYBRID"};
+test("P02-R02-T01 split public grants survive the contract producer without gaining generic network",()=>{
+ const opts={task_id:"FIXTURE",network_policy:"ALLOW",scope_v10:scope,allowed_actions:["read","search_public"],action_approvals:["search_public"],permissions_v10:{read_authorized_local:true,search_public:true}};
+ const c=extractTaskContract("ابحث عن مراجع عامة",opts);
+ assert.equal(c.network_policy,"ALLOW");
+ assert.equal(allowPublicOperation(c,"search_public"),true);
+ assert.equal(allowPublicOperation(c,"read_public"),false);
+ assert.equal(allowAction(c,"network"),false);
+ assert.equal(actionDecisionReceipt(c,"search_public").execution_status,"NOT_RUN");
+ assert.equal(actionDecisionReceipt(c,"read_public").decision,"DENY");
+ const d=extractTaskContract("Verify a public DOI",{...opts,allowed_actions:["read_public"],action_approvals:["read_public"],permissions_v10:{read_public:true}});
+ assert.equal(allowPublicOperation(d,"read_public"),true);
+ assert.equal(allowPublicOperation(d,"search_public"),false);
+});
+test("P02-R02-T02 scopes and blanket prohibitions deny unapproved side effects",()=>{
+ const base={task_id:"F",allowed_actions:["write","run","sync","spend","network","search_public","read_public"],forbidden_actions:[],network_policy:"ALLOW",scope_v10:scope,action_approvals:[]};
+ for(const a of ["write","run","sync","spend"])assert.equal(allowAction(base,a),false,a);
+ for(const a of ["write","run","sync","spend"])assert.equal(allowAction({...base,action_approvals:[a]},a),true,a);
+ const legacy={...base};delete legacy.scope_v10;
+ assert.equal(allowAction(legacy,"write"),true);
+ const opts={task_id:"F",scope_v10:scope,network_policy:"ALLOW",allowed_actions:["network","search_public"],action_approvals:["network","search_public"],permissions_v10:{search_public:true,read_public:true}};
+ const c=extractTaskContract("public search",{...opts,forbidden_actions:["network"]});
+ assert.equal(c.network_policy,"DENY");
+ assert.equal(allowPublicOperation(c,"search_public"),false);
+ const generic=extractTaskContract("public sources",{...opts,allowed_actions:["network"],forbidden_actions:["read_public"]});
+ assert.equal(generic.network_policy,"DENY");
+ assert.equal(allowAction(generic,"network"),false);
+ const local=extractTaskContract("راجع محليا",{...opts,scope_v10:{scope:"SCOPE-L1",depth:"evidence_local",extent:"section",operation:"EXECUTE_LOCAL"}});
+ assert.equal(local.network_policy,"DENY");
+});
+test("P02-R02-T02 malformed parent delegation collections cannot grant substring approval or path",()=>{
+ const parent={task_id:"P",allowed_actions:["read"],forbidden_actions:[],network_policy:"DENY",data_policy:"LOCAL_ONLY",input_paths:["a.json"],delegated_decisions_v10:["method_selection"],delegation_approval_ids_v10:["A-1"]};
+ const req={role_id:"methods",decision_ids:["method_selection"],actions:["read"],input_paths:["a.json"],approval_id:"A-1"};
+ assert.equal(allowAction(delegateTask(parent,req).contract,"read"),true);
+ for(const bad of [{delegated_decisions_v10:"method_selection"},{delegation_approval_ids_v10:"prefix-A-1-suffix"},{input_paths:"prefix-a.json-suffix"},{input_paths:["a.json","a.json"]}])assert.throws(()=>delegateTask({...parent,...bad},req),/Malformed/);
+ assert.throws(()=>delegateTask(parent,{...req,approval_id:"A"}),/Unapproved/);
+});
+test("P02-R02-T03 legacy local and network routing preserve old explicit approval behavior",()=>{
+ const old=extractTaskContract("راجع الإملاء فقط",{task_id:"F"});
+ assert.equal(old.network_policy,"DENY");assert.deepEqual(old.allowed_actions,["read"]);
+ const approved=extractTaskContract("public literature",{task_id:"F",network_policy:"ALLOW",action_approvals:["network"]});
+ assert.equal(approved.network_policy,"ALLOW");
+ assert.equal(allowAction(approved,"network"),true);
+ assert.equal(allowPublicOperation(approved,"search_public"),true);
+});

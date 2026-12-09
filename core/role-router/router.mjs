@@ -1,3 +1,4 @@
+import {allowAction} from "../../scripts/core.mjs";
 import {validateScopeV10} from "../scope-contracts/policy-v10.mjs";
 import {validatePermissionOverlay} from "../scope-contracts/delegation-v10.mjs";
 import {describeSelectedSkillArchitecture} from "./skill-architecture.mjs";
@@ -500,7 +501,16 @@ export function extractTaskContract(prompt, options = {}) {
     execution_requested: executionRequested
   });
 
-  const networkAllow = options.network_policy === "ALLOW" && Array.isArray(options.action_approvals) && options.action_approvals.includes("network");
+  const legacyNetworkAllow = options.network_policy === "ALLOW" && Array.isArray(options.action_approvals) && options.action_approvals.includes("network");
+  const overlay = Object.hasOwn(options,"permissions_v10") ? {permissions_v10:validatePermissionOverlay(options.permissions_v10)} : {};
+  const scope = Object.hasOwn(options,"scope_v10") ? {scope_v10:validateScopeV10(options.scope_v10)} : {};
+  const optedIn = Object.keys(overlay).length>0 || Object.keys(scope).length>0;
+  const allowedActions=options.allowed_actions || (legacyNetworkAllow?["read","network"]:["read"]);
+  const forbiddenActions=options.forbidden_actions || ["auto_install","overwrite_source","field_control_write"];
+  const permissionContext={...overlay,...scope,allowed_actions:allowedActions,forbidden_actions:forbiddenActions,action_approvals:options.action_approvals||[],network_policy:options.network_policy==="ALLOW"?"ALLOW":"DENY",data_policy:options.data_policy||"LOCAL_ONLY",source_approved:options.source_approved===true};
+  // Explicit public operations require the corresponding grant and approval,
+  // not a redundant generic grant. No inferred or automatic remote permission.
+  const networkAllow=optedIn?["network","search_public","read_public","download","upload","send"].some(a=>allowAction(permissionContext,a)):legacyNetworkAllow;
   const computeTier = options.compute_tier || (networkAllow && options.allow_cloud ? "T2" : (executionRequested || ["spatial_analysis", "imagery_classification", "groundwater_modeling"].includes(taskProfile)) ? "T1" : "T0");
   const tierInfo = evaluateComputeTier({
     compute_tier: computeTier,
@@ -518,8 +528,8 @@ export function extractTaskContract(prompt, options = {}) {
 
   const contract = {
     task_id: options.task_id || `TASK-${Date.now()}`,
-    ...(Object.hasOwn(options,"permissions_v10")?{permissions_v10:validatePermissionOverlay(options.permissions_v10)}:{}),
-    ...(Object.hasOwn(options,"scope_v10")?{scope_v10:validateScopeV10(options.scope_v10)}:{}),
+    ...overlay,
+    ...scope,
     intent: raw,
     mode: cls.mode,
     review_type: cls.subroute?.intent || cls.mode,
@@ -534,14 +544,15 @@ export function extractTaskContract(prompt, options = {}) {
     source_languages: [inputLang],
     search_languages: [inputLang],
     review_languages: [inputLang],
-    allowed_actions: options.allowed_actions || (networkAllow ? ["read", "network"] : ["read"]),
-    forbidden_actions: options.forbidden_actions || ["auto_install", "overwrite_source", "field_control_write"],
+    allowed_actions: allowedActions,
+    forbidden_actions: forbiddenActions,
     action_approvals: options.action_approvals || [],
     input_paths: options.input_paths || [],
     data_sources: options.data_sources || [],
     output_formats: options.output_formats || ["markdown"],
     network_policy: networkAllow ? "ALLOW" : "DENY",
     data_policy: options.data_policy || "LOCAL_ONLY",
+    ...(optedIn&&Object.hasOwn(options,"source_approved")?{source_approved:options.source_approved===true}:{}),
     compute_tier: tierInfo.effective_tier,
     compute_budget: tierInfo.compute_budget,
     dialogue_depth: dialogueDepth,

@@ -1,0 +1,24 @@
+{
+  "run_id": 48332211379,
+  "head_sha": "7e3ff2cff1895f91f352cd6bb5e0f7411249656d",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148403483502,
+      "name": "academic-render",
+      "conclusion": "success"
+    },
+    {
+      "id": 148403483573,
+      "name": "offline",
+      "conclusion": "success"
+    },
+    {
+      "id": 148403483704,
+      "name": "native-fixtures",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Parent commit only; new explicit grant fixtures pending"
+}
