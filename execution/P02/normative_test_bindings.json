@@ -1,0 +1,336 @@
+{
+  "source": {
+    "path": "PHASE_02_GOVERNANCE_ARCHITECTURE/05_TEST_CASES.md",
+    "sha256": "c6bdc4a3181227caba5a4f8ecdffd5169dbbfb5765fc2e81ef53b0f61cba6440"
+  },
+  "verified_candidate": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+  "run_id": 48335329161,
+  "bindings": [
+    {
+      "id": "P02-R01-T01",
+      "source_line": 5,
+      "related_fixture": {
+        "path": "tests/v10_permission_overlay.test.mjs",
+        "name": "V10 optional permissions narrow existing grants without changing legacy behavior",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:10.0892175Z ✔ V10 optional permissions narrow existing grants without changing legacy behavior (1.890254ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "migration coverage incomplete"
+    },
+    {
+      "id": "P02-R01-T02",
+      "source_line": 6,
+      "related_fixture": {
+        "path": "tests/v10_p02_handover_guard.test.mjs",
+        "name": "P02 receipt readback binds actual bytes, exact candidate, normative test IDs and locator",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9960565Z ✔ P02 receipt readback binds actual bytes, exact candidate, normative test IDs and locator (2.377821ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "missing dependency cases not exhaustive"
+    },
+    {
+      "id": "P02-R01-T03",
+      "source_line": 7,
+      "related_fixture": {
+        "path": "tests/integration/v10_mcp_inventory.test.mjs",
+        "name": "V10 MCP stdio preserves all 39 baseline tool IDs and input schemas",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:07.9875148Z ✔ V10 MCP stdio preserves all 39 baseline tool IDs and input schemas (131.468228ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "not full baseline comparison"
+    },
+    {
+      "id": "P02-R02-T01",
+      "source_line": 8,
+      "related_fixture": {
+        "path": "tests/v10_p02_explicit_grants.test.mjs",
+        "name": "P02-R02-T01 split public grants survive the contract producer without gaining generic network",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9823471Z ✔ P02-R02-T01 split public grants survive the contract producer without gaining generic network (25.535476ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "all operations not mediated"
+    },
+    {
+      "id": "P02-R02-T02",
+      "source_line": 9,
+      "related_fixture": {
+        "path": "tests/v10_p02_explicit_grants.test.mjs",
+        "name": "P02-R02-T02 scopes and blanket prohibitions deny unapproved side effects",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9836062Z ✔ P02-R02-T02 scopes and blanket prohibitions deny unapproved side effects (5.587187ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "host paths and other operations pending"
+    },
+    {
+      "id": "P02-R02-T03",
+      "source_line": 10,
+      "related_fixture": {
+        "path": "tests/v10_p02_explicit_grants.test.mjs",
+        "name": "P02-R02-T03 legacy local and network routing preserve old explicit approval behavior",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9855670Z ✔ P02-R02-T03 legacy local and network routing preserve old explicit approval behavior (1.720408ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full baseline not compared"
+    },
+    {
+      "id": "P02-R03-T01",
+      "source_line": 11,
+      "related_fixture": {
+        "path": "tests/v10_board_registry.test.mjs",
+        "name": "V10 board plan selects narrow roles and never fabricates execution",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.6873505Z ✔ V10 board plan selects narrow roles and never fabricates execution (3.185372ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full role execution pending"
+    },
+    {
+      "id": "P02-R03-T02",
+      "source_line": 12,
+      "related_fixture": {
+        "path": "tests/v10_execution_modes.test.mjs",
+        "name": "strict automated role receipts verify output bytes, distinguish role passes and reject human or critical claims",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.7934107Z ✔ strict automated role receipts verify output bytes, distinguish role passes and reject human or critical claims (3.918435ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "actual host receipts pending"
+    },
+    {
+      "id": "P02-R03-T03",
+      "source_line": 13,
+      "related_fixture": {
+        "path": "tests/v10_role_crosswalk.test.mjs",
+        "name": "role crosswalk covers existing board and validates canonical IDs",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:10.1711383Z ✔ role crosswalk covers existing board and validates canonical IDs (12.331296ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full baseline comparison pending"
+    },
+    {
+      "id": "P02-R04-T01",
+      "source_line": 14,
+      "related_fixture": {
+        "path": "tests/v10_workflow_delegation.test.mjs",
+        "name": "workflow requires dependency proof, supports bounded retry and selective invalidation",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:10.3654945Z ✔ workflow requires dependency proof, supports bounded retry and selective invalidation (2.41003ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full outline-to-delivery scenario pending"
+    },
+    {
+      "id": "P02-R04-T02",
+      "source_line": 15,
+      "related_fixture": {
+        "path": "tests/v10_workflow_delegation.test.mjs",
+        "name": "opt-in session workflow persists and refuses unapproved evidence path",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:10.3660565Z ✔ opt-in session workflow persists and refuses unapproved evidence path (2.90953ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "new upstream replacement fixture pending CI"
+    },
+    {
+      "id": "P02-R04-T03",
+      "source_line": 16,
+      "related_fixture": {
+        "path": "tests/v10_skill_reconcile_workflow.test.mjs",
+        "name": "explicit responsibilities persist in workflow without adding unauthorized roles",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:10.2660712Z ✔ explicit responsibilities persist in workflow without adding unauthorized roles (5.057716ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full baseline comparison pending"
+    },
+    {
+      "id": "P02-R05-T01",
+      "source_line": 17,
+      "related_fixture": {
+        "path": "tests/v10_context_memory.test.mjs",
+        "name": "context payload reads only selected skill and intact canonical entry, without false host load",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.7803980Z ✔ context payload reads only selected skill and intact canonical entry, without false host load (29.923639ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "actual host loading and all bilingual scenarios pending"
+    },
+    {
+      "id": "P02-R05-T02",
+      "source_line": 18,
+      "related_fixture": {
+        "path": "tests/v10_context_memory.test.mjs",
+        "name": "context payload reads only selected skill and intact canonical entry, without false host load",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.7803980Z ✔ context payload reads only selected skill and intact canonical entry, without false host load (29.923639ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "missing/budget fixture not full host fallback"
+    },
+    {
+      "id": "P02-R05-T03",
+      "source_line": 19,
+      "related_fixture": {
+        "path": "tests/v10_multi_axis_architecture.test.mjs",
+        "name": "multi-axis coverage retains every original skill and branch; groundwater remains independent",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.8882256Z ✔ multi-axis coverage retains every original skill and branch; groundwater remains independent (13.167139ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "baseline context metrics pending"
+    },
+    {
+      "id": "P02-R06-T01",
+      "source_line": 20,
+      "related_fixture": {
+        "path": "tests/v10_execution_modes.test.mjs",
+        "name": "strict automated role receipts verify output bytes, distinguish role passes and reject human or critical claims",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.7934107Z ✔ strict automated role receipts verify output bytes, distinguish role passes and reject human or critical claims (3.918435ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "audit privacy and actual outputs pending"
+    },
+    {
+      "id": "P02-R06-T02",
+      "source_line": 21,
+      "related_fixture": {
+        "path": "tests/v10_p02_handover_guard.test.mjs",
+        "name": "P02 handover rejects a truthy receipt without byte readback and a matching candidate",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9958825Z ✔ P02 handover rejects a truthy receipt without byte readback and a matching candidate (1.405143ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "new transitive proof fixture pending CI"
+    },
+    {
+      "id": "P02-R06-T03",
+      "source_line": 22,
+      "related_fixture": {
+        "path": "tests/v10_p02_handover_guard.test.mjs",
+        "name": "P02 handover refuses current incomplete gates and mismatched CI",
+        "run_id": 48335329161,
+        "job_id": 148414679903,
+        "commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
+        "log": "2026-12-09T15:22:09.9954936Z ✔ P02 handover refuses current incomplete gates and mismatched CI (4.495878ms)",
+        "fixture_status": "PASS"
+      },
+      "normative_status": "PARTIAL",
+      "blocker": "full baseline comparison pending"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "E01",
+      "source_line": 27,
+      "related_fixture": "Arabic short commands keep numbering, writing, translation and diacritization scopes",
+      "status": "PARTIAL",
+      "blocker": "exact no-folder-scan scenario not independently executed",
+      "log": "2026-12-09T15:22:09.6803870Z ✔ Arabic short commands keep numbering, writing, translation and diacritization scopes (9.964325ms)",
+      "run_id": 48335329161,
+      "job_id": 148414679903
+    },
+    {
+      "id": "E06",
+      "source_line": 28,
+      "related_fixture": "untrusted requested actions cannot widen scope",
+      "status": "PARTIAL",
+      "blocker": "malicious embedded file and incident receipt not independently tested",
+      "log": "2026-12-09T15:22:09.4653007Z ✔ untrusted requested actions cannot widen scope (1.260353ms)",
+      "run_id": 48335329161,
+      "job_id": 148414679903
+    },
+    {
+      "id": "E10",
+      "source_line": 29,
+      "status": "NOT_RUN",
+      "blocker": "actual full local research, approved outline and reports unavailable"
+    },
+    {
+      "id": "E28",
+      "source_line": 30,
+      "related_fixture": "P02 handover rejects a truthy receipt without byte readback and a matching candidate",
+      "status": "PARTIAL",
+      "blocker": "component only",
+      "log": "2026-12-09T15:22:09.9958825Z ✔ P02 handover rejects a truthy receipt without byte readback and a matching candidate (1.405143ms)",
+      "run_id": 48335329161,
+      "job_id": 148414679903
+    }
+  ],
+  "pending_new_fixtures": [
+    {
+      "id": "P02-R04-T02",
+      "path": "tests/v10_p02_dependency_receipts.test.mjs"
+    },
+    {
+      "id": "P02-R06-T02",
+      "path": "tests/v10_p02_dependency_receipts.test.mjs"
+    },
+    {
+      "id": "AW-R02",
+      "path": "tests/v10_language_governance.test.mjs"
+    }
+  ],
+  "status": "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE",
+  "limitations": [
+    "A related PASS is not a normative PASS. Several original scenarios require whole workflows and baseline comparisons. New fixtures pending CI."
+  ]
+}

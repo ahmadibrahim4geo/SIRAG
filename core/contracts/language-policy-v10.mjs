@@ -23,7 +23,9 @@ export function verifyProtectedEdits(before,after,spans){
   if(!Number.isInteger(s.start)||!Number.isInteger(s.end)||s.start<last||s.end<=s.start||s.end>before.length||!["SACRED_TEXT","NUMBER","UNIT","EQUATION","CITATION","QUOTE","IDENTIFIER","NEGATION"].includes(s.kind))throw Error("Invalid protected span");
   const exact=before.slice(s.start,s.end);
   const found=after.indexOf(exact,afterEnd);
-  if(found<0)return {status:"BLOCKED",reason:"PROTECTED_SPAN_CHANGED",kind:s.kind};
+  // Exact occurrence counts prevent a copied protected value from hiding a deletion.
+  const occurrences=(text,value)=>{let count=0,pos=0;while((pos=text.indexOf(value,pos))>=0){count++;pos+=value.length}return count};
+  if(found<0||occurrences(before,exact)!==occurrences(after,exact))return {status:"BLOCKED",reason:"PROTECTED_SPAN_CHANGED",kind:s.kind};
   last=s.end;afterEnd=found+exact.length;
  }
  return {status:"PASS_DECLARED_SPANS_ONLY",checked:spans.length,limitation:"Not detection of all protected spans or semantic fidelity"};
@@ -45,7 +47,16 @@ export function validateAwibCards(cards,sourceIds){
   }
   if(c.review_status==="APPROVED"&&(c.license_status!=="CLEARED"||!c.source_ids.length||!c.test_ids.length||c.private_content!==false||!nonblank(c.independent_review_id)))throw Error("Approval evidence incomplete");
  }
- for(const c of cards)if(c.parent_id!==null&&(!ids.has(c.parent_id)||c.parent_id===c.id))throw Error("Invalid parent reference");
+ const byId=new Map(cards.map(c=>[c.id,c]));
+ for(const c of cards){
+  const visited=new Set([c.id]);let p=c;
+  while(p.parent_id!==null){
+   const parent=byId.get(p.parent_id);
+   if(!parent||visited.has(parent.id))throw Error("Invalid or cyclic parent reference");
+   if(parent.split!==c.split)throw Error("Parent lineage leakage across splits");
+   visited.add(parent.id);p=parent;
+  }
+ }
  return {status:"STRUCTURAL_VALIDATION_ONLY",records:ids.size,approved_claims:cards.filter(c=>c.review_status==="APPROVED").length,verified_approved:null};
 }
 export function awibUseDecision(card,contract,action,allowAction){

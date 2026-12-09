@@ -26,7 +26,8 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "P02-R02",
@@ -49,7 +50,8 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "P02-R03",
@@ -70,14 +72,16 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "P02-R04",
       "status": "PARTIAL",
       "tests": [
         "tests/v10_workflow_delegation.test.mjs",
-        "tests/v10_execution_modes.test.mjs"
+        "tests/v10_execution_modes.test.mjs",
+        "tests/v10_p02_dependency_receipts.test.mjs"
       ],
       "artifacts": [
         "core/role-router/workflow-state-v10.mjs",
@@ -90,7 +94,8 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "P02-R05",
@@ -111,14 +116,16 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "P02-R06",
       "status": "PARTIAL",
       "tests": [
         "tests/v10_execution_modes.test.mjs",
-        "tests/v10_p02_handover_guard.test.mjs"
+        "tests/v10_p02_handover_guard.test.mjs",
+        "tests/v10_p02_dependency_receipts.test.mjs"
       ],
       "artifacts": [
         "core/contracts/role-execution-receipt.schema.json",
@@ -130,7 +137,8 @@
       ],
       "owner_role": "P02 maintainer",
       "acceptance": "NOT_ACCEPTED",
-      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS"
+      "test_binding": "RELATED_COMPONENT_FIXTURES_NOT_ALL_NORMATIVE_TEST_IDS",
+      "normative_test_binding": "execution/P02/normative_test_bindings.json"
     },
     {
       "id": "V5-R02",
@@ -253,7 +261,8 @@
       "tests": [
         "tests/v10_workflow_delegation.test.mjs",
         "tests/v10_execution_modes.test.mjs",
-        "tests/v10_p02_handover_guard.test.mjs"
+        "tests/v10_p02_handover_guard.test.mjs",
+        "tests/v10_p02_dependency_receipts.test.mjs"
       ],
       "artifacts": [
         "core/role-router/workflow-state-v10.mjs"
@@ -538,7 +547,15 @@
         "evidence": "core/contracts/awib-card.schema.json",
         "blocker": "item rights and independent review",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P05/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 4
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A03",
@@ -546,7 +563,15 @@
         "evidence": "core/contracts/language-policy-v10.mjs",
         "blocker": "full bank and dedup evidence absent",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P05/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 6
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A04",
@@ -554,7 +579,15 @@
         "evidence": "scripts/diacritization/operations.py",
         "blocker": "independent linguistic review and candidate CI",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 7
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A08",
@@ -562,7 +595,15 @@
         "evidence": "scripts/core.mjs",
         "blocker": "all side-effect call sites and source rights not verified",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P03/P04/P07",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 11
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A09",
@@ -570,7 +611,15 @@
         "evidence": "core/contracts/language-policy-v10.mjs",
         "blocker": "full retrieval/fallback integration",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 12
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A10",
@@ -578,7 +627,15 @@
         "evidence": "core/contracts/awib-card.schema.json",
         "blocker": "independent human review absent",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 13
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A11",
@@ -586,7 +643,15 @@
         "evidence": "execution/P02/skill_bootstrap_coverage.json",
         "blocker": "actual context performance and critical rule coverage",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P05/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 14
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B04",
@@ -594,7 +659,15 @@
         "evidence": "scripts/v10_canonical_registry.mjs",
         "blocker": "all numeric/functional claims incomplete",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "P02_DIRECT",
+        "proposed_closure_phases": "P02/P09/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 10
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B05",
@@ -602,7 +675,15 @@
         "evidence": "docs/V10_CAPABILITY_REGISTRY.md",
         "blocker": "all docs and package surfaces not generated",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "P02_DIRECT",
+        "proposed_closure_phases": "P02/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 11
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B06",
@@ -610,7 +691,15 @@
         "evidence": "execution/P02/checkpoint.json",
         "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P02/P09/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 12
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B07",
@@ -618,7 +707,15 @@
         "evidence": "execution/P02/checkpoint.json",
         "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P02/P09/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 13
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B10",
@@ -626,7 +723,15 @@
         "evidence": "execution/P02/skill_bootstrap_coverage.json",
         "blocker": "draft not active and semantic coverage unverified",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "P02_DIRECT",
+        "proposed_closure_phases": "P02/P08/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 16
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B11",
@@ -634,7 +739,15 @@
         "evidence": "execution/P01/ADR-normative-precedence.md",
         "blocker": "owner approval and conflict mapping outstanding",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "P02_DIRECT",
+        "proposed_closure_phases": "P02",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 17
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B12",
@@ -642,7 +755,15 @@
         "evidence": "scripts/literature_discovery.mjs",
         "blocker": "live route/rights and all side effects unverified",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P03/P07",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 18
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B15",
@@ -650,7 +771,15 @@
         "evidence": "execution/P02/checkpoint.json",
         "blocker": "CI 48328819128 succeeded on 06de640; current candidate and full host evidence remain pending",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P02/P09/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 21
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B16",
@@ -658,7 +787,15 @@
         "evidence": "execution/P02/requirement_gate_coverage.json",
         "blocker": "critical gates open",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED"
+        "applicability": "RELATED_TO_P02_REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P02/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 22
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A01",
@@ -666,7 +803,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P03/P04/P07/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 91
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A02",
@@ -674,7 +819,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 92
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A03",
@@ -682,7 +835,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 93
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A04",
@@ -690,7 +851,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 94
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A05",
@@ -698,7 +867,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 95
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A06",
@@ -706,7 +883,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 96
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A07",
@@ -714,7 +899,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 97
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V5-A08",
@@ -722,7 +915,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P08/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/ALL_GATES.md",
+          "sha256": "92b34e2a47e31240a3925f4e5bc4c6514a5ed4b81cf804951104c6cb191502fb",
+          "line": 98
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A01",
@@ -730,7 +931,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 5
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A02",
@@ -738,7 +947,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 6
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A03",
@@ -746,7 +963,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 7
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A04",
@@ -754,7 +979,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P05/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 8
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A05",
@@ -762,7 +995,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 9
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A06",
@@ -770,7 +1011,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 10
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A07",
@@ -778,7 +1027,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 11
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "ML-A08",
@@ -786,7 +1043,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P08/P10/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/MULTILINGUAL_GATES.md",
+          "sha256": "5699eb113035b236f3aa2fc3cb24bd8addeae37203cf7fac514a4d1e2f7b229f",
+          "line": 12
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A02",
@@ -794,7 +1059,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P04/P05/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 5
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A05",
@@ -802,7 +1075,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 8
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A06",
@@ -810,7 +1091,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 9
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A07",
@@ -818,7 +1107,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P04/P05/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 10
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "AW-A12",
@@ -826,7 +1123,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P02/P04/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P04/P05/P09/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V6_WRITING_BANK_GATES.md",
+          "sha256": "124e585b40fce176b05ae3c4e9786dfc35ac6bbb78612fa10c8ad1f784c32dfa",
+          "line": 15
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B01",
@@ -834,7 +1139,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "PRIOR_PHASE_DEPENDENCY",
+        "proposed_closure_phases": "P01",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 7
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B02",
@@ -842,7 +1155,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P01/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 8
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B03",
@@ -850,7 +1171,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "PRIOR_PHASE_DEPENDENCY",
+        "proposed_closure_phases": "P01",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 9
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B08",
@@ -858,7 +1187,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "LATER_EVALUATION",
+        "proposed_closure_phases": "P06/P09",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 14
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B09",
@@ -866,7 +1203,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P08/P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 15
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B13",
@@ -874,7 +1219,15 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "SHARED",
+        "proposed_closure_phases": "P06/P08/P10",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 19
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       },
       {
         "id": "V9-B14",
@@ -882,10 +1235,18 @@
         "evidence": null,
         "blocker": "Applicability and source-level acceptance not reconciled; do not infer N/A",
         "closure_phase": "P01/P02/P07/P08/P09/P11",
-        "applicability": "REVIEW_REQUIRED"
+        "applicability": "REVIEW_REQUIRED",
+        "proposed_applicability": "RELEASE_ONLY",
+        "proposed_closure_phases": "P11",
+        "source_locator": {
+          "path": "ACCEPTANCE_CRITERIA/V9_REPOSITORY_GATES.md",
+          "sha256": "97eb684f7c8f5d53865f2e021b4012659b5e8b110d35730d6088789b49d19b9d",
+          "line": 20
+        },
+        "applicability_review": "PROVISIONAL_NO_GATE_WAIVER"
       }
     ],
-    "limitation": "All 44 V5, ML, AW and V9 gate IDs enumerated from original plan tables. Individual applicability/closure and additional shared A/AD/V10 gates remain subject to review; no promotion to PASS."
+    "limitation": "All 44 inherited gate IDs now have source locators and provisional responsibility/phase classification. No N/A, no PASS, no relaxation of the guard; owner and evidence review required to confirm phase applicability."
   },
   "source_matrix": {
     "path": "REQUIREMENTS_MATRIX.md",

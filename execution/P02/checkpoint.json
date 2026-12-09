@@ -52,28 +52,24 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify both new CI runs; fix any regression",
-    "P02 only: complete individual gate applicability, semantic instruction migration and source-based test bindings",
-    "Continue actual local and independent review evidence; no P03 authorization"
+    "Verify exact candidate CI; repair failures",
+    "Review normative scenario completion, phase gate applicability and semantic rule coverage",
+    "Continue remaining callsite and local evidence; P03 not authorized"
   ],
   "last_work": {
-    "parent_commit": "61e398fc98e8f8b22f43ed7c3c9c8ee2b98d84b0",
+    "parent_commit": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
     "verified_ci": {
-      "run_id": 48332211379,
-      "sha": "7e3ff2cff1895f91f352cd6bb5e0f7411249656d",
+      "run_id": 48335329161,
+      "sha": "18c59dc0d021c3bd2c64077bd359e6daa073ebb1",
       "conclusion": "success"
     },
-    "permissions": "IMPLEMENTED_PENDING_CI",
-    "scope_only_approval": "IMPLEMENTED_PENDING_CI",
-    "delegation": "STRICT_COLLECTION_VALIDATION_PENDING_CI",
-    "handover": "PARTIAL_NOT_ACCEPTED",
-    "p03": "NOT_STARTED_OWNER_REQUESTED_P02_ONLY",
-    "handover_guard": "SHA256_READBACK_IMPLEMENTED_PENDING_CI",
+    "normative_test_bindings": 18,
+    "legacy_scenarios": 4,
+    "gate_applicability": "44_PROVISIONAL_SOURCE_LOCATORS",
+    "workflow_dependency_receipts": "IMPLEMENTED_PENDING_CI",
+    "language_invariants": "IMPLEMENTED_PENDING_CI",
     "phase_scope": "P02_ONLY",
-    "limitations": [
-      "Scoped reader required; no actual acceptance receipts or independent reviewer identity verified by this patch.",
-      "Conservative 54-gate inventory retained; individual applicability and independent evidence remain open."
-    ]
+    "handover": "PARTIAL_NOT_ACCEPTED"
   },
   "owner_architecture_decision": {
     "date": "2026-12-09",

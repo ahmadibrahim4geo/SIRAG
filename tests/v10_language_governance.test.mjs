@@ -32,3 +32,11 @@ test("AWIB validates identity, hash, family split and refuses unverified promoti
  assert.equal(awibUseDecision(a,{},"scientific_claim",allowAction),"DENY_STYLE_NOT_SCIENTIFIC_EVIDENCE");
  assert.equal(awibUseDecision(a,{},"download",allowAction),"DENY_PERMISSION");
 });
+
+test("AW-R02 protected occurrences and parent lineage reject disguised loss, split leaks and cycles",()=>{
+ assert.equal(verifyProtectedEdits("قيمة 12 ثم 12","قيمة 12",[{start:5,end:7,kind:"NUMBER"}]).status,"BLOCKED");
+ assert.equal(verifyProtectedEdits("قيمة 12","قيمة 12 ثم 12",[{start:5,end:7,kind:"NUMBER"}]).status,"BLOCKED");
+ assert.throws(()=>validateAwibCards([card(),card({id:"B",text_original:"بديل",family_id:"G",parent_id:"A",split:"holdout"})],[]),/lineage/);
+ assert.throws(()=>validateAwibCards([card({parent_id:"B"}),card({id:"B",text_original:"بديل",parent_id:"A"})],[]),/cyclic/);
+ assert.equal(validateAwibCards([card(),card({id:"B",text_original:"بديل",parent_id:"A"})],[]).records,2);
+});
