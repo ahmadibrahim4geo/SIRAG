@@ -1,3 +1,4 @@
+import {getSkillArchitecture,validateArchitecture} from "../core/role-router/skill-architecture.mjs";
 /* Derive selected registry counts from authoritative source files. */
 import {readFileSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
@@ -18,5 +19,8 @@ export function deriveRegistry(root="."){
  const body=source.slice(start,end);
  const mcp=unique([...body.matchAll(/\bname\s*:\s*["'](sirag_[a-z0-9_]+)["']/g),...body.matchAll(/^\s*\["(sirag_[a-z0-9_]+)",/gm)].map(x=>x[1]),"MCP IDs").sort();
  const roles=researchBoardRegistry();
- return {skills,methods,mcp,roles,routes,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
+ const architecture=getSkillArchitecture();
+ const branches=[...json("knowledge/branches/human_geography_branches.json").branches,...json("knowledge/branches/physical_geoscience_branches.json").branches].map(x=>x.branch_id).concat(json("knowledge/groundwater/research_field.json").branch_ref);
+ validateArchitecture(architecture.skills,architecture.domains,architecture.functions,architecture.capabilities,skills,branches);
+ return {skills,methods,mcp,roles,routes,architecture,counts:{skills:skills.length,methods:methods.length,mcp:mcp.length,board_roles:roles.length},status:"SOURCE_DERIVED_NOT_ACCEPTANCE"};
 }

@@ -107,6 +107,8 @@
   "core/role-router/document-map.mjs",
   "core/role-router/examiner.mjs",
   "core/role-router/router.mjs",
+  "core/role-router/skill-architecture.json",
+  "core/role-router/skill-architecture.mjs",
   "core/role-router/supervision.mjs",
   "core/role-router/visual-delivery-gate.mjs",
   "core/role-router/weak-paragraph-detector.mjs",

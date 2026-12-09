@@ -1,0 +1,3114 @@
+{
+  "schema_version": "2.0",
+  "status": "CURATED_CLASSIFICATION_NOT_CAPABILITY_ACCEPTANCE",
+  "functions": {
+    "PLAN": "التخطيط وتصميم البحث",
+    "LITERATURE": "الأدبيات والفجوات",
+    "EVIDENCE": "المصادر والأدلة",
+    "DATA": "البيانات",
+    "ANALYSIS": "التحليل والمنهجية",
+    "LANGUAGE": "اللغة والترجمة",
+    "WRITING": "الكتابة والإنتاج العلمي",
+    "REVIEW": "المراجعة والمناقشة",
+    "INTEGRITY": "النزاهة والحقوق",
+    "VISUAL": "الخرائط والمرئيات",
+    "DELIVERY": "التنسيق والتسليم",
+    "REPRO": "قابلية إعادة الإنتاج"
+  },
+  "domains": {
+    "PHYSICAL": {
+      "name_ar": "الجغرافيا الطبيعية والبيئية",
+      "branch_ids": [
+        "BR-17",
+        "BR-18",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-22",
+        "BR-23"
+      ]
+    },
+    "HUMAN": {
+      "name_ar": "الجغرافيا البشرية",
+      "branch_ids": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-15",
+        "BR-16",
+        "BR-29"
+      ]
+    },
+    "GEOLOGY": {
+      "name_ar": "الجيولوجيا وعلوم الأرض",
+      "branch_ids": [
+        "BR-25",
+        "BR-26"
+      ]
+    },
+    "GROUNDWATER": {
+      "name_ar": "المياه الجوفية والهيدروجيولوجيا",
+      "branch_ids": [
+        "BR-24"
+      ],
+      "axis_id": "Q15",
+      "field_id": "groundwater_hydrogeology_research",
+      "independent": true
+    },
+    "HYDROLOGY": {
+      "name_ar": "الهيدرولوجيا والمياه السطحية",
+      "branch_ids": [],
+      "related_branch_ids": [
+        "BR-18",
+        "BR-20"
+      ],
+      "note": "Independent subject axis; no invented legacy BR ID."
+    },
+    "GEOMATICS": {
+      "name_ar": "الجيوماتكس والاستشعار عن بعد",
+      "branch_ids": [
+        "BR-27"
+      ]
+    },
+    "INTERDISCIPLINARY": {
+      "name_ar": "العلوم المتداخلة والتطبيقية والإقليمية",
+      "branch_ids": [
+        "BR-28",
+        "BR-30"
+      ]
+    }
+  },
+  "capabilities": {
+    "METHODS": "المنهجية العلمية",
+    "STATISTICS": "الإحصاء",
+    "GIS": "نظم المعلومات الجغرافية",
+    "RS": "الاستشعار عن بعد",
+    "CARTOGRAPHY": "الكارتوجرافيا",
+    "MODELING": "النمذجة والتحليل",
+    "DATA_QA": "جودة البيانات",
+    "LANG_TECH": "معالجة اللغة والمصطلحات",
+    "DOCUMENT": "معالجة المستندات",
+    "VISUALIZATION": "التمثيل البصري",
+    "SOFTWARE": "البرمجة والمحركات",
+    "PROVENANCE": "التوثيق والتتبع",
+    "SEARCH": "اكتشاف المصادر"
+  },
+  "skills": [
+    {
+      "id": "research-planning",
+      "canonical_path": "skills/research-planning/SKILL.md",
+      "primary_group": "GR01",
+      "legacy_primary_group": "GR01",
+      "group_ids": [
+        "GR01"
+      ],
+      "function_ids": [
+        "PLAN"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "research-feasibility",
+      "canonical_path": "skills/research-feasibility/SKILL.md",
+      "primary_group": "GR01",
+      "legacy_primary_group": "GR01",
+      "group_ids": [
+        "GR01",
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "PLAN",
+        "DATA",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "literature-review",
+      "canonical_path": "skills/literature-review/SKILL.md",
+      "primary_group": "GR02",
+      "legacy_primary_group": "GR02",
+      "group_ids": [
+        "GR02",
+        "GR03"
+      ],
+      "function_ids": [
+        "LITERATURE",
+        "EVIDENCE"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "SEARCH",
+        "METHODS",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "systematic-review",
+      "canonical_path": "skills/systematic-review/SKILL.md",
+      "primary_group": "GR02",
+      "legacy_primary_group": "GR02",
+      "group_ids": [
+        "GR02",
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "LITERATURE",
+        "EVIDENCE",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "SEARCH",
+        "METHODS",
+        "STATISTICS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "research-gap-detection",
+      "canonical_path": "skills/research-gap-detection/SKILL.md",
+      "primary_group": "GR02",
+      "legacy_primary_group": "GR02",
+      "group_ids": [
+        "GR01",
+        "GR02"
+      ],
+      "function_ids": [
+        "LITERATURE",
+        "PLAN"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "SEARCH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "bibliometrics",
+      "canonical_path": "skills/bibliometrics/SKILL.md",
+      "primary_group": "GR02",
+      "legacy_primary_group": "GR02",
+      "group_ids": [
+        "GR02",
+        "GR09"
+      ],
+      "function_ids": [
+        "LITERATURE",
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "STATISTICS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "source-verification",
+      "canonical_path": "skills/source-verification/SKILL.md",
+      "primary_group": "GR03",
+      "legacy_primary_group": "GR03",
+      "group_ids": [
+        "GR03"
+      ],
+      "function_ids": [
+        "EVIDENCE",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "SEARCH",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "claim-evidence-verification",
+      "canonical_path": "skills/claim-evidence-verification/SKILL.md",
+      "primary_group": "GR03",
+      "legacy_primary_group": "GR03",
+      "group_ids": [
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "EVIDENCE",
+        "INTEGRITY",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-document-intelligence",
+      "canonical_path": "skills/scientific-document-intelligence/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "DATA",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-writing",
+      "canonical_path": "skills/scientific-writing/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "WRITING",
+        "EVIDENCE"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "arabic-geographic-academic-writing",
+      "canonical_path": "skills/arabic-geographic-academic-writing/SKILL.md",
+      "primary_group": "GR04",
+      "legacy_primary_group": "GR04",
+      "group_ids": [
+        "GR04",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "WRITING"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "writing-style-learning",
+      "canonical_path": "skills/writing-style-learning/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR03",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "WRITING",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "arabic-proofreading",
+      "canonical_path": "skills/arabic-proofreading/SKILL.md",
+      "primary_group": "GR04",
+      "legacy_primary_group": "GR04",
+      "group_ids": [
+        "GR04",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "english-proofreading",
+      "canonical_path": "skills/english-proofreading/SKILL.md",
+      "primary_group": "GR05",
+      "legacy_primary_group": "GR05",
+      "group_ids": [
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "academic-translation",
+      "canonical_path": "skills/academic-translation/SKILL.md",
+      "primary_group": "GR05",
+      "legacy_primary_group": "GR05",
+      "group_ids": [
+        "GR04",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "arabic-diacritization",
+      "canonical_path": "skills/arabic-diacritization/SKILL.md",
+      "primary_group": "GR04",
+      "legacy_primary_group": "GR04",
+      "group_ids": [
+        "GR04",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "academic-writing-authenticity",
+      "canonical_path": "skills/academic-writing-authenticity/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "WRITING",
+        "REVIEW",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "LANG_TECH",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-review",
+      "canonical_path": "skills/scientific-review/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW",
+        "EVIDENCE"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "contradiction-detection",
+      "canonical_path": "skills/contradiction-detection/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR03",
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DATA_QA",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "thesis-consistency",
+      "canonical_path": "skills/thesis-consistency/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "peer-review",
+      "canonical_path": "skills/peer-review/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "research-defense",
+      "canonical_path": "skills/research-defense/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "reviewer-response",
+      "canonical_path": "skills/reviewer-response/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "REVIEW",
+        "WRITING"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "PROVENANCE",
+        "DOCUMENT"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "field-research",
+      "canonical_path": "skills/field-research/SKILL.md",
+      "primary_group": "GR07",
+      "legacy_primary_group": "GR07",
+      "group_ids": [
+        "GR01",
+        "GR03",
+        "GR06",
+        "GR07",
+        "GR08",
+        "GR09"
+      ],
+      "function_ids": [
+        "PLAN",
+        "DATA",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "statistical-analysis",
+      "canonical_path": "skills/statistical-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "STATISTICS",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "equation-validation",
+      "canonical_path": "skills/equation-validation/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "STATISTICS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "data-source-discovery",
+      "canonical_path": "skills/data-source-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "DATA",
+        "EVIDENCE"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "SEARCH",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "local-geospatial-data-discovery",
+      "canonical_path": "skills/local-geospatial-data-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09"
+      ],
+      "function_ids": [
+        "DATA"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "geospatial-data-inspection",
+      "canonical_path": "skills/geospatial-data-inspection/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "DATA",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-data-quality",
+      "canonical_path": "skills/scientific-data-quality/SKILL.md",
+      "primary_group": "GR03",
+      "legacy_primary_group": "GR03",
+      "group_ids": [
+        "GR03",
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "DATA",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DATA_QA",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "data-preparation",
+      "canonical_path": "skills/data-preparation/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "DATA",
+        "REPRO"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "spatial-methodology-discovery",
+      "canonical_path": "skills/spatial-methodology-discovery/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR01",
+        "GR09"
+      ],
+      "function_ids": [
+        "PLAN",
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "geographic-analysis",
+      "canonical_path": "skills/geographic-analysis/SKILL.md",
+      "primary_group": "GR07",
+      "legacy_primary_group": "GR07",
+      "group_ids": [
+        "GR06",
+        "GR07",
+        "GR08",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SUBJECT_FOCUSED"
+        }
+      ],
+      "capability_ids": [
+        "METHODS",
+        "GIS",
+        "STATISTICS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "spatial-analysis",
+      "canonical_path": "skills/spatial-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REPRO"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "MODELING"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "spatial-statistics",
+      "canonical_path": "skills/spatial-statistics/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "STATISTICS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "network-analysis",
+      "canonical_path": "skills/network-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR07",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "HUMAN",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "MODELING"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "terrain-analysis",
+      "canonical_path": "skills/terrain-analysis/SKILL.md",
+      "primary_group": "GR06",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR06",
+        "GR08",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "MODELING"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "hydrological-analysis",
+      "canonical_path": "skills/hydrological-analysis/SKILL.md",
+      "primary_group": "GR08",
+      "legacy_primary_group": "GR08",
+      "group_ids": [
+        "GR06",
+        "GR08",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "MODELING"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "multicriteria-analysis",
+      "canonical_path": "skills/multicriteria-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "MODELING",
+        "STATISTICS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "remote-sensing-analysis",
+      "canonical_path": "skills/remote-sensing-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR06",
+        "GR09"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "DATA"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SUBJECT_FOCUSED"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "RS",
+        "GIS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "geospatial-engine-selection",
+      "canonical_path": "skills/geospatial-engine-selection/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR01",
+        "GR09"
+      ],
+      "function_ids": [
+        "PLAN",
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "SOFTWARE",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "map-analysis",
+      "canonical_path": "skills/map-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "CARTOGRAPHY"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "table-analysis",
+      "canonical_path": "skills/table-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "STATISTICS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "chart-analysis",
+      "canonical_path": "skills/chart-analysis/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "STATISTICS",
+        "VISUALIZATION"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-cartography",
+      "canonical_path": "skills/scientific-cartography/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09"
+      ],
+      "function_ids": [
+        "VISUAL"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "CARTOGRAPHY",
+        "GIS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "cartographic-color-science",
+      "canonical_path": "skills/cartographic-color-science/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "CARTOGRAPHY",
+        "VISUALIZATION"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "cartographic-symbolization",
+      "canonical_path": "skills/cartographic-symbolization/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "CARTOGRAPHY",
+        "GIS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-map-production",
+      "canonical_path": "skills/scientific-map-production/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "CARTOGRAPHY",
+        "GIS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "geospatial-analysis-review",
+      "canonical_path": "skills/geospatial-analysis-review/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "ANALYSIS",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "GIS",
+        "METHODS",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "cartographic-quality-assurance",
+      "canonical_path": "skills/cartographic-quality-assurance/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "REVIEW",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "CARTOGRAPHY",
+        "GIS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-visualization",
+      "canonical_path": "skills/scientific-visualization/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR09",
+        "GR10"
+      ],
+      "function_ids": [
+        "VISUAL",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "VISUALIZATION"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "research-tool-generation",
+      "canonical_path": "skills/research-tool-generation/SKILL.md",
+      "primary_group": "GR09",
+      "legacy_primary_group": "GR09",
+      "group_ids": [
+        "GR03",
+        "GR09"
+      ],
+      "function_ids": [
+        "REPRO",
+        "ANALYSIS"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "SOFTWARE",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "research-reproducibility",
+      "canonical_path": "skills/research-reproducibility/SKILL.md",
+      "primary_group": "GR03",
+      "legacy_primary_group": "GR03",
+      "group_ids": [
+        "GR03"
+      ],
+      "function_ids": [
+        "REPRO",
+        "INTEGRITY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "PROVENANCE",
+        "SOFTWARE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "publication-ethics",
+      "canonical_path": "skills/publication-ethics/SKILL.md",
+      "primary_group": "GR03",
+      "legacy_primary_group": "GR03",
+      "group_ids": [
+        "GR03",
+        "GR10"
+      ],
+      "function_ids": [
+        "INTEGRITY",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "document-production",
+      "canonical_path": "skills/document-production/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-document-architecture",
+      "canonical_path": "skills/scientific-document-architecture/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR01",
+        "GR10"
+      ],
+      "function_ids": [
+        "PLAN",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "arabic-academic-formatting",
+      "canonical_path": "skills/arabic-academic-formatting/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR04",
+        "GR05",
+        "GR10"
+      ],
+      "function_ids": [
+        "LANGUAGE",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "LANG_TECH"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "thesis-dissertation-structure",
+      "canonical_path": "skills/thesis-dissertation-structure/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR01",
+        "GR10"
+      ],
+      "function_ids": [
+        "PLAN",
+        "DELIVERY",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "METHODS"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "scientific-report-production",
+      "canonical_path": "skills/scientific-report-production/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "WRITING",
+        "DELIVERY"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "PROVENANCE"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "academic-document-indexing",
+      "canonical_path": "skills/academic-document-indexing/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "DELIVERY",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    },
+    {
+      "id": "academic-document-quality-assurance",
+      "canonical_path": "skills/academic-document-quality-assurance/SKILL.md",
+      "primary_group": "GR10",
+      "legacy_primary_group": "GR10",
+      "group_ids": [
+        "GR10"
+      ],
+      "function_ids": [
+        "DELIVERY",
+        "REVIEW"
+      ],
+      "domain_links": [
+        {
+          "domain_id": "PHYSICAL",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HUMAN",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GROUNDWATER",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "HYDROLOGY",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "GEOMATICS",
+          "relation": "SHARED_APPLICABILITY"
+        },
+        {
+          "domain_id": "INTERDISCIPLINARY",
+          "relation": "SHARED_APPLICABILITY"
+        }
+      ],
+      "capability_ids": [
+        "DOCUMENT",
+        "DATA_QA"
+      ],
+      "classification_status": "OWNER_APPROVED_ARCHITECTURE_CURATED_MAPPING_REVIEWABLE"
+    }
+  ],
+  "counts": {
+    "skills": 61,
+    "domains": 7,
+    "branches": 30,
+    "functions": 12,
+    "capabilities": 13
+  },
+  "source_commit": "f45bf66ce7d587d56101970d834f86d12771a09c",
+  "source_blobs": {
+    "execution/P02/functional_groups.json": "0414b67764fefb5bbe744c9fad90201b816bb0d3",
+    "execution/P02/canonical_registry_snapshot.json": "08e992a36dc178689ea77edd1fc3c3d7325eec1f",
+    "knowledge/branches/human_geography_branches.json": "92a0962e38c8d5433ce0889bfca3215bfc7782d6",
+    "knowledge/branches/physical_geoscience_branches.json": "0e234d94653f55d7f7fae321c9e6cbb86ef0d34b",
+    "knowledge/groundwater/research_field.json": "0c65503985bea3ecb8ee9b075880aea9163a27ae"
+  },
+  "limitations": [
+    "Classification indicates applicability, not method-specific validation, installed modules, permissions or execution. No new skill, no duplicated implementation. GeoAI is a future capability mapping requiring specific evidence; no unsupported claim of coverage."
+  ]
+}

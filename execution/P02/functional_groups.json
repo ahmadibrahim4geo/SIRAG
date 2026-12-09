@@ -1,7 +1,286 @@
 {
-  "schema_version": "1.0",
-  "status": "PARTIAL_CLASSIFICATION",
+  "schema_version": "2.0",
+  "status": "MULTI_AXIS_COMPATIBILITY_VIEW",
   "groups": {
+    "GR01": [
+      "research-planning",
+      "research-feasibility"
+    ],
+    "GR02": [
+      "literature-review",
+      "systematic-review",
+      "research-gap-detection",
+      "bibliometrics"
+    ],
+    "GR03": [
+      "source-verification",
+      "claim-evidence-verification",
+      "scientific-data-quality",
+      "research-reproducibility",
+      "publication-ethics"
+    ],
+    "GR04": [
+      "arabic-geographic-academic-writing",
+      "arabic-proofreading",
+      "arabic-diacritization"
+    ],
+    "GR05": [
+      "english-proofreading",
+      "academic-translation"
+    ],
+    "GR06": [
+      "terrain-analysis"
+    ],
+    "GR07": [
+      "field-research",
+      "geographic-analysis"
+    ],
+    "GR08": [
+      "hydrological-analysis"
+    ],
+    "GR09": [
+      "statistical-analysis",
+      "equation-validation",
+      "data-source-discovery",
+      "local-geospatial-data-discovery",
+      "geospatial-data-inspection",
+      "data-preparation",
+      "spatial-methodology-discovery",
+      "spatial-analysis",
+      "spatial-statistics",
+      "network-analysis",
+      "multicriteria-analysis",
+      "remote-sensing-analysis",
+      "geospatial-engine-selection",
+      "map-analysis",
+      "table-analysis",
+      "chart-analysis",
+      "scientific-cartography",
+      "cartographic-color-science",
+      "cartographic-symbolization",
+      "scientific-map-production",
+      "geospatial-analysis-review",
+      "cartographic-quality-assurance",
+      "scientific-visualization",
+      "research-tool-generation"
+    ],
+    "GR10": [
+      "scientific-document-intelligence",
+      "scientific-writing",
+      "writing-style-learning",
+      "academic-writing-authenticity",
+      "scientific-review",
+      "contradiction-detection",
+      "thesis-consistency",
+      "peer-review",
+      "research-defense",
+      "reviewer-response",
+      "document-production",
+      "scientific-document-architecture",
+      "arabic-academic-formatting",
+      "thesis-dissertation-structure",
+      "scientific-report-production",
+      "academic-document-indexing",
+      "academic-document-quality-assurance"
+    ]
+  },
+  "secondary_tags": {
+    "research-planning": [],
+    "research-feasibility": [
+      "GR03",
+      "GR09"
+    ],
+    "literature-review": [
+      "GR03"
+    ],
+    "systematic-review": [
+      "GR03",
+      "GR10"
+    ],
+    "research-gap-detection": [
+      "GR01"
+    ],
+    "bibliometrics": [
+      "GR09"
+    ],
+    "source-verification": [],
+    "claim-evidence-verification": [
+      "GR10"
+    ],
+    "scientific-document-intelligence": [
+      "GR09"
+    ],
+    "scientific-writing": [
+      "GR03"
+    ],
+    "arabic-geographic-academic-writing": [
+      "GR05",
+      "GR10"
+    ],
+    "writing-style-learning": [
+      "GR03",
+      "GR05"
+    ],
+    "arabic-proofreading": [
+      "GR05",
+      "GR10"
+    ],
+    "english-proofreading": [
+      "GR10"
+    ],
+    "academic-translation": [
+      "GR04",
+      "GR10"
+    ],
+    "arabic-diacritization": [
+      "GR05",
+      "GR10"
+    ],
+    "academic-writing-authenticity": [
+      "GR03"
+    ],
+    "scientific-review": [
+      "GR03"
+    ],
+    "contradiction-detection": [
+      "GR03",
+      "GR09"
+    ],
+    "thesis-consistency": [],
+    "peer-review": [],
+    "research-defense": [],
+    "reviewer-response": [],
+    "field-research": [
+      "GR01",
+      "GR03",
+      "GR06",
+      "GR08",
+      "GR09"
+    ],
+    "statistical-analysis": [
+      "GR10"
+    ],
+    "equation-validation": [
+      "GR10"
+    ],
+    "data-source-discovery": [
+      "GR03"
+    ],
+    "local-geospatial-data-discovery": [],
+    "geospatial-data-inspection": [
+      "GR10"
+    ],
+    "scientific-data-quality": [
+      "GR09",
+      "GR10"
+    ],
+    "data-preparation": [
+      "GR03"
+    ],
+    "spatial-methodology-discovery": [
+      "GR01"
+    ],
+    "geographic-analysis": [
+      "GR06",
+      "GR08",
+      "GR09"
+    ],
+    "spatial-analysis": [
+      "GR03"
+    ],
+    "spatial-statistics": [
+      "GR10"
+    ],
+    "network-analysis": [
+      "GR07"
+    ],
+    "terrain-analysis": [
+      "GR08",
+      "GR09"
+    ],
+    "hydrological-analysis": [
+      "GR06",
+      "GR09"
+    ],
+    "multicriteria-analysis": [],
+    "remote-sensing-analysis": [
+      "GR06"
+    ],
+    "geospatial-engine-selection": [
+      "GR01"
+    ],
+    "map-analysis": [
+      "GR10"
+    ],
+    "table-analysis": [
+      "GR10"
+    ],
+    "chart-analysis": [
+      "GR10"
+    ],
+    "scientific-cartography": [],
+    "cartographic-color-science": [
+      "GR10"
+    ],
+    "cartographic-symbolization": [
+      "GR03"
+    ],
+    "scientific-map-production": [
+      "GR10"
+    ],
+    "geospatial-analysis-review": [
+      "GR10"
+    ],
+    "cartographic-quality-assurance": [
+      "GR10"
+    ],
+    "scientific-visualization": [
+      "GR10"
+    ],
+    "research-tool-generation": [
+      "GR03"
+    ],
+    "research-reproducibility": [],
+    "publication-ethics": [
+      "GR10"
+    ],
+    "document-production": [],
+    "scientific-document-architecture": [
+      "GR01"
+    ],
+    "arabic-academic-formatting": [
+      "GR04",
+      "GR05"
+    ],
+    "thesis-dissertation-structure": [
+      "GR01"
+    ],
+    "scientific-report-production": [],
+    "academic-document-indexing": [],
+    "academic-document-quality-assurance": []
+  },
+  "role_primary_groups": {
+    "director": "GR01",
+    "domain-specialist": "GR06",
+    "literature-researcher": "GR02",
+    "data-collector": "GR09",
+    "source-verifier": "GR03",
+    "methods-specialist": "GR01",
+    "statistician": "GR09",
+    "gis-analyst": "GR09",
+    "cartographer": "GR09",
+    "visualization-specialist": "GR09",
+    "academic-writer": "GR10",
+    "language-editor": "GR04",
+    "scientific-reviewer": "GR10",
+    "integrity-reviewer": "GR03",
+    "document-specialist": "GR10",
+    "quality-assurance": "GR10"
+  },
+  "limitations": [
+    "Compatibility view derived from canonical multi-axis metadata; primary group is not exclusive scientific jurisdiction. Shared applicability does not prove domain validation."
+  ],
+  "legacy_groups": {
     "GR01": [
       "research-planning",
       "research-feasibility"
@@ -83,51 +362,153 @@
       "academic-document-quality-assurance"
     ]
   },
-  "secondary_tags": {
-    "geographic-analysis": [
-      "GR06",
-      "GR08"
+  "multi_group_memberships": {
+    "GR01": [
+      "research-planning",
+      "research-feasibility",
+      "research-gap-detection",
+      "field-research",
+      "spatial-methodology-discovery",
+      "geospatial-engine-selection",
+      "scientific-document-architecture",
+      "thesis-dissertation-structure"
     ],
-    "field-research": [
-      "GR06",
-      "GR08"
+    "GR02": [
+      "literature-review",
+      "systematic-review",
+      "research-gap-detection",
+      "bibliometrics"
     ],
-    "terrain-analysis": [
-      "GR06",
-      "GR08"
+    "GR03": [
+      "research-feasibility",
+      "literature-review",
+      "systematic-review",
+      "source-verification",
+      "claim-evidence-verification",
+      "scientific-writing",
+      "writing-style-learning",
+      "academic-writing-authenticity",
+      "scientific-review",
+      "contradiction-detection",
+      "field-research",
+      "data-source-discovery",
+      "scientific-data-quality",
+      "data-preparation",
+      "spatial-analysis",
+      "cartographic-symbolization",
+      "research-tool-generation",
+      "research-reproducibility",
+      "publication-ethics"
     ],
-    "remote-sensing-analysis": [
-      "GR06"
+    "GR04": [
+      "arabic-geographic-academic-writing",
+      "arabic-proofreading",
+      "academic-translation",
+      "arabic-diacritization",
+      "arabic-academic-formatting"
     ],
-    "hydrological-analysis": [
-      "GR06"
+    "GR05": [
+      "arabic-geographic-academic-writing",
+      "writing-style-learning",
+      "arabic-proofreading",
+      "english-proofreading",
+      "academic-translation",
+      "arabic-diacritization",
+      "arabic-academic-formatting"
     ],
-    "academic-translation": [
-      "GR04"
+    "GR06": [
+      "field-research",
+      "geographic-analysis",
+      "terrain-analysis",
+      "hydrological-analysis",
+      "remote-sensing-analysis"
     ],
-    "arabic-academic-formatting": [
-      "GR04"
+    "GR07": [
+      "field-research",
+      "geographic-analysis",
+      "network-analysis"
+    ],
+    "GR08": [
+      "field-research",
+      "geographic-analysis",
+      "terrain-analysis",
+      "hydrological-analysis"
+    ],
+    "GR09": [
+      "research-feasibility",
+      "bibliometrics",
+      "scientific-document-intelligence",
+      "contradiction-detection",
+      "field-research",
+      "statistical-analysis",
+      "equation-validation",
+      "data-source-discovery",
+      "local-geospatial-data-discovery",
+      "geospatial-data-inspection",
+      "scientific-data-quality",
+      "data-preparation",
+      "spatial-methodology-discovery",
+      "geographic-analysis",
+      "spatial-analysis",
+      "spatial-statistics",
+      "network-analysis",
+      "terrain-analysis",
+      "hydrological-analysis",
+      "multicriteria-analysis",
+      "remote-sensing-analysis",
+      "geospatial-engine-selection",
+      "map-analysis",
+      "table-analysis",
+      "chart-analysis",
+      "scientific-cartography",
+      "cartographic-color-science",
+      "cartographic-symbolization",
+      "scientific-map-production",
+      "geospatial-analysis-review",
+      "cartographic-quality-assurance",
+      "scientific-visualization",
+      "research-tool-generation"
+    ],
+    "GR10": [
+      "systematic-review",
+      "claim-evidence-verification",
+      "scientific-document-intelligence",
+      "scientific-writing",
+      "arabic-geographic-academic-writing",
+      "writing-style-learning",
+      "arabic-proofreading",
+      "english-proofreading",
+      "academic-translation",
+      "arabic-diacritization",
+      "academic-writing-authenticity",
+      "scientific-review",
+      "contradiction-detection",
+      "thesis-consistency",
+      "peer-review",
+      "research-defense",
+      "reviewer-response",
+      "statistical-analysis",
+      "equation-validation",
+      "geospatial-data-inspection",
+      "scientific-data-quality",
+      "spatial-statistics",
+      "map-analysis",
+      "table-analysis",
+      "chart-analysis",
+      "cartographic-color-science",
+      "scientific-map-production",
+      "geospatial-analysis-review",
+      "cartographic-quality-assurance",
+      "scientific-visualization",
+      "publication-ethics",
+      "document-production",
+      "scientific-document-architecture",
+      "arabic-academic-formatting",
+      "thesis-dissertation-structure",
+      "scientific-report-production",
+      "academic-document-indexing",
+      "academic-document-quality-assurance"
     ]
   },
-  "role_primary_groups": {
-    "director": "GR01",
-    "domain-specialist": "GR06",
-    "literature-researcher": "GR02",
-    "data-collector": "GR09",
-    "source-verifier": "GR03",
-    "methods-specialist": "GR01",
-    "statistician": "GR09",
-    "gis-analyst": "GR09",
-    "cartographer": "GR09",
-    "visualization-specialist": "GR09",
-    "academic-writer": "GR10",
-    "language-editor": "GR04",
-    "scientific-reviewer": "GR10",
-    "integrity-reviewer": "GR03",
-    "document-specialist": "GR10",
-    "quality-assurance": "GR10"
-  },
-  "limitations": [
-    "Functional classification, not deletion or new skills. GR06 has cross-group skills and no distinct primary skill ID in this proposed classification. Domain-specific crosswalk and all aliases remain incomplete."
-  ]
+  "canonical_source": "core/role-router/skill-architecture.json"
 }

@@ -47,24 +47,31 @@
   },
   "local_handoff": "execution/LOCAL_TASKS.json",
   "next": [
-    "Verify candidate CI and registry derivation",
-    "Complete scope axes and contract producer migration",
-    "Extend workflow state/invalidation and local memory",
-    "Bind role aliases and knowledge/tool/test edges; implement canonical docs drift generator",
-    "Preserve P01 blockers and local queue"
+    "Verify latest CI including bundled module availability",
+    "Extend task contract and permission producer without widening grants",
+    "Implement workflow states and affected-result invalidation, context and local memory",
+    "Complete role/tool/method/evidence crosswalk and canonical claim rendering"
   ],
   "last_work": {
-    "parent_commit": "ad7021051d14926bca74dd3f8cd34142956887ae",
-    "registry_counts": {
-      "skills": 61,
-      "board_roles": 16,
-      "methods": 128,
-      "mcp": 39
+    "parent_commit": "f45bf66ce7d587d56101970d834f86d12771a09c",
+    "previous_ci": {
+      "run_id": 48322502719,
+      "sha": "f45bf66ce7d587d56101970d834f86d12771a09c",
+      "conclusion": "success"
     },
-    "board_plan": "IMPLEMENTED_PENDING_CI",
-    "source_derived_registry": "IMPLEMENTED_PENDING_CI",
-    "limitations": [
-      "Role planning, not execution; no actual subagents or full workflow engine yet. Canonical docs rendering and exact claim drift check pending."
-    ]
+    "architecture": {
+      "skills": 61,
+      "domains": 7,
+      "branches": 30,
+      "functions": 12,
+      "capabilities": 13
+    },
+    "classification": "IMPLEMENTED_PENDING_CI",
+    "runtime": "Optional metadata for selected skills only; no additional activation"
+  },
+  "owner_architecture_decision": {
+    "date": "2026-12-09",
+    "decision": "MULTI_AXIS_APPROVED",
+    "scope": "preserve legacy GR identifiers and canonical skills; independent scientific disciplines, functions and technical capabilities; groundwater independent"
   }
 }

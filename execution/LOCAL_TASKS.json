@@ -196,6 +196,24 @@
       "assigned_to": "local agent",
       "created_at": "2026-12-09",
       "source_commit": "ad7021051d14926bca74dd3f8cd34142956887ae"
+    },
+    {
+      "id": "LOCAL-012",
+      "phase": "P02/P06/P08",
+      "priority": "P1",
+      "title": "مراجعة التصنيف متعدد المحاور في الاستخدام الفعلي",
+      "requirements": [
+        "P02-R03",
+        "V10-R06",
+        "V10-R11"
+      ],
+      "procedure": "اختبر حالات المناخ والسكان والجيولوجيا والمياه الجوفية والهيدرولوجيا والجيوماتكس والبحوث البينية؛ تحقق من بقاء BR-24/Q15 مستقلاً، ومن أن روابط المهارات لا توسع نطاق التنفيذ أو الأذونات. راجع الروابط مع متخصصين دون احتساب applicability كقبول علمي.",
+      "evidence": "task/selected IDs/domain IDs/actual host and tests/limitations; independent scientific review where available",
+      "status": "OPEN_LOCAL",
+      "actual_receipts": [],
+      "assigned_to": "local agent",
+      "created_at": "2026-12-09",
+      "source_commit": "f45bf66ce7d587d56101970d834f86d12771a09c"
     }
   ]
 }

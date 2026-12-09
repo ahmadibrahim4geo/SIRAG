@@ -1,3 +1,4 @@
+import {describeSelectedSkillArchitecture} from "./skill-architecture.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -550,6 +551,7 @@ export function extractTaskContract(prompt, options = {}) {
     review_steps: ["scope_lock", "capability_probe", ...(riskLevel === "HIGH" ? ["domain_safety_disclaimer"] : []), "evidence_check"],
     roles: cls.roles,
     skills: cls.skills,
+    ...(options.include_skill_architecture===true?{skill_architecture:describeSelectedSkillArchitecture(cls.skills)}:{}),
     auto_install: false
   };
 }

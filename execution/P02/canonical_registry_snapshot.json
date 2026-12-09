@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "PARTIAL_CANONICAL_CROSSWALK",
+  "status": "PARTIAL_CANONICAL_CROSSWALK_MULTIPLE_AXES",
   "source_commit": "ad7021051d14926bca74dd3f8cd34142956887ae",
   "source_blobs": {
     "core/role-router/academic-product.mjs": "f9a28fe00a20771fe0262980508d8aefaff8c796",
@@ -21,31 +21,43 @@
       "id": "research-feasibility",
       "path": "skills/research-feasibility/SKILL.md",
       "primary_group": "GR01",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03",
+        "GR09"
+      ]
     },
     {
       "id": "literature-review",
       "path": "skills/literature-review/SKILL.md",
       "primary_group": "GR02",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "systematic-review",
       "path": "skills/systematic-review/SKILL.md",
       "primary_group": "GR02",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03",
+        "GR10"
+      ]
     },
     {
       "id": "research-gap-detection",
       "path": "skills/research-gap-detection/SKILL.md",
       "primary_group": "GR02",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR01"
+      ]
     },
     {
       "id": "bibliometrics",
       "path": "skills/bibliometrics/SKILL.md",
       "primary_group": "GR02",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR09"
+      ]
     },
     {
       "id": "source-verification",
@@ -57,75 +69,103 @@
       "id": "claim-evidence-verification",
       "path": "skills/claim-evidence-verification/SKILL.md",
       "primary_group": "GR03",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "scientific-document-intelligence",
       "path": "skills/scientific-document-intelligence/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR09"
+      ]
     },
     {
       "id": "scientific-writing",
       "path": "skills/scientific-writing/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "arabic-geographic-academic-writing",
       "path": "skills/arabic-geographic-academic-writing/SKILL.md",
       "primary_group": "GR04",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR05",
+        "GR10"
+      ]
     },
     {
       "id": "writing-style-learning",
       "path": "skills/writing-style-learning/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03",
+        "GR05"
+      ]
     },
     {
       "id": "arabic-proofreading",
       "path": "skills/arabic-proofreading/SKILL.md",
       "primary_group": "GR04",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR05",
+        "GR10"
+      ]
     },
     {
       "id": "english-proofreading",
       "path": "skills/english-proofreading/SKILL.md",
       "primary_group": "GR05",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "academic-translation",
       "path": "skills/academic-translation/SKILL.md",
       "primary_group": "GR05",
       "secondary_tags": [
-        "GR04"
+        "GR04",
+        "GR10"
       ]
     },
     {
       "id": "arabic-diacritization",
       "path": "skills/arabic-diacritization/SKILL.md",
       "primary_group": "GR04",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR05",
+        "GR10"
+      ]
     },
     {
       "id": "academic-writing-authenticity",
       "path": "skills/academic-writing-authenticity/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "scientific-review",
       "path": "skills/scientific-review/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "contradiction-detection",
       "path": "skills/contradiction-detection/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03",
+        "GR09"
+      ]
     },
     {
       "id": "thesis-consistency",
@@ -156,27 +196,36 @@
       "path": "skills/field-research/SKILL.md",
       "primary_group": "GR07",
       "secondary_tags": [
+        "GR01",
+        "GR03",
         "GR06",
-        "GR08"
+        "GR08",
+        "GR09"
       ]
     },
     {
       "id": "statistical-analysis",
       "path": "skills/statistical-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "equation-validation",
       "path": "skills/equation-validation/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "data-source-discovery",
       "path": "skills/data-source-discovery/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "local-geospatial-data-discovery",
@@ -188,25 +237,34 @@
       "id": "geospatial-data-inspection",
       "path": "skills/geospatial-data-inspection/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "scientific-data-quality",
       "path": "skills/scientific-data-quality/SKILL.md",
       "primary_group": "GR03",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR09",
+        "GR10"
+      ]
     },
     {
       "id": "data-preparation",
       "path": "skills/data-preparation/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "spatial-methodology-discovery",
       "path": "skills/spatial-methodology-discovery/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR01"
+      ]
     },
     {
       "id": "geographic-analysis",
@@ -214,34 +272,41 @@
       "primary_group": "GR07",
       "secondary_tags": [
         "GR06",
-        "GR08"
+        "GR08",
+        "GR09"
       ]
     },
     {
       "id": "spatial-analysis",
       "path": "skills/spatial-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "spatial-statistics",
       "path": "skills/spatial-statistics/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "network-analysis",
       "path": "skills/network-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR07"
+      ]
     },
     {
       "id": "terrain-analysis",
       "path": "skills/terrain-analysis/SKILL.md",
-      "primary_group": "GR09",
+      "primary_group": "GR06",
       "secondary_tags": [
-        "GR06",
-        "GR08"
+        "GR08",
+        "GR09"
       ]
     },
     {
@@ -249,7 +314,8 @@
       "path": "skills/hydrological-analysis/SKILL.md",
       "primary_group": "GR08",
       "secondary_tags": [
-        "GR06"
+        "GR06",
+        "GR09"
       ]
     },
     {
@@ -270,25 +336,33 @@
       "id": "geospatial-engine-selection",
       "path": "skills/geospatial-engine-selection/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR01"
+      ]
     },
     {
       "id": "map-analysis",
       "path": "skills/map-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "table-analysis",
       "path": "skills/table-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "chart-analysis",
       "path": "skills/chart-analysis/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "scientific-cartography",
@@ -300,43 +374,57 @@
       "id": "cartographic-color-science",
       "path": "skills/cartographic-color-science/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "cartographic-symbolization",
       "path": "skills/cartographic-symbolization/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "scientific-map-production",
       "path": "skills/scientific-map-production/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "geospatial-analysis-review",
       "path": "skills/geospatial-analysis-review/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "cartographic-quality-assurance",
       "path": "skills/cartographic-quality-assurance/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "scientific-visualization",
       "path": "skills/scientific-visualization/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "research-tool-generation",
       "path": "skills/research-tool-generation/SKILL.md",
       "primary_group": "GR09",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR03"
+      ]
     },
     {
       "id": "research-reproducibility",
@@ -348,7 +436,9 @@
       "id": "publication-ethics",
       "path": "skills/publication-ethics/SKILL.md",
       "primary_group": "GR03",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR10"
+      ]
     },
     {
       "id": "document-production",
@@ -360,21 +450,26 @@
       "id": "scientific-document-architecture",
       "path": "skills/scientific-document-architecture/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR01"
+      ]
     },
     {
       "id": "arabic-academic-formatting",
       "path": "skills/arabic-academic-formatting/SKILL.md",
       "primary_group": "GR10",
       "secondary_tags": [
-        "GR04"
+        "GR04",
+        "GR05"
       ]
     },
     {
       "id": "thesis-dissertation-structure",
       "path": "skills/thesis-dissertation-structure/SKILL.md",
       "primary_group": "GR10",
-      "secondary_tags": []
+      "secondary_tags": [
+        "GR01"
+      ]
     },
     {
       "id": "scientific-report-production",
@@ -672,5 +767,13 @@
   },
   "limitations": [
     "Source-derived snapshot, not scientific or host acceptance. Router aliases, knowledge/tool/test edges and documentation generator incomplete."
-  ]
+  ],
+  "architecture_source": "core/role-router/skill-architecture.json",
+  "architecture_counts": {
+    "skills": 61,
+    "domains": 7,
+    "branches": 30,
+    "functions": 12,
+    "capabilities": 13
+  }
 }
