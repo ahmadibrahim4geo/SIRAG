@@ -39,9 +39,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify new SKILL/release preflight tests in CI",
-    "Complete semantic atomic mapping, per-item upstream rights and all remaining engine capabilities",
-    "Obtain owner decision on local reconciliation and normative/release ADR; do not claim P01 acceptance"
+    "Verify candidate CI including new rights evidence guard",
+    "Complete remaining V3 sections/archived plan clauses and assign actual test IDs",
+    "Verify upstream license scope at individual item and dependency level",
+    "Local baseline and owner approval remain unresolved; no P01 acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -49,20 +50,19 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
-    "ci_verified_commit": "6766eb56305d2be959c96a1a4783351d53f4885e",
-    "ci_run": 48319416277,
-    "skill_modes": 61,
-    "skill_bytes": {
-      "root": 69528,
-      "standalone": 69236
-    },
-    "tokens": "NOT_RUN",
-    "engine_historical_rows": 5,
-    "release_refs": {
-      "tags": 0,
-      "releases": 0
-    },
-    "release_policy": "PROPOSED_NO_PUBLICATION"
+    "parent_commit": "e04ef47d5e6462e7838a13452bd5b8998767c05b",
+    "legacy_atomic_candidates": 40,
+    "legacy_lines": [
+      14,
+      16,
+      18,
+      574,
+      694,
+      696,
+      708
+    ],
+    "source_rights_records": 27,
+    "missing_evidence_paths": [],
+    "rights_scope": "structural repository evidence only"
   }
 }
