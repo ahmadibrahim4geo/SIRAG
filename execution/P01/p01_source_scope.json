@@ -1,0 +1,362 @@
+{
+  "source_sha256": "99281ae8d4a6bd1eca3a8de79e5afe40cc77723c77ca86eb29676071eab2ccd1",
+  "observed_archive_source_rows": 233,
+  "observed_unique_ids": 233,
+  "v3_source_lines": 808,
+  "v3_nonblank_lines": 638,
+  "v3_section_count": 26,
+  "p01_source_rows": [
+    {
+      "id": "P01-R01",
+      "source_line": 5,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/BASELINE_AUDIT.json",
+      "blocker": "Local checkout and dirty state inaccessible",
+      "test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "P01-R02",
+      "source_line": 6,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/registry_inventory.json",
+      "blocker": "Full semantic inventory incomplete",
+      "test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "P01-R03",
+      "source_line": 7,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/test_status_ledger.json",
+      "blocker": "Fresh immutable baseline rerun and desktop environment missing",
+      "test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "P01-R04",
+      "source_line": 8,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/requirements_traceability.json",
+      "blocker": "V3 and archived requirements need semantic atomic decomposition",
+      "test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "P01-R05",
+      "source_line": 9,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/dependency_license_receipt_48317295970.json",
+      "blocker": "Item-level and upstream rights not verified",
+      "test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "P01-R06",
+      "source_line": 10,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/priority_backlog.json",
+      "blocker": "Owner backlog acceptance not recorded",
+      "test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "test_binding_status": "RELATED_SCENARIOS_ONLY",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V5-R01",
+      "source_line": 136,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/ARABIC_REFERENCE_BASELINE.json",
+      "blocker": "Full source/rule/engine evidence incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "ML-R01",
+      "source_line": 154,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/ARABIC_REFERENCE_BASELINE.json",
+      "blocker": "Language and host-specific coverage incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "AW-R01",
+      "source_line": 168,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/awib_coverage_baseline.json",
+      "blocker": "Card-level actuals and eligibility unknown",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R01",
+      "source_line": 260,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "BLOCKED",
+      "artifact_path": "execution/P01/BASELINE_AUDIT.json",
+      "blocker": "Local SHA unavailable",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R02",
+      "source_line": 261,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "BLOCKED",
+      "artifact_path": "execution/P01/BASELINE_AUDIT.json",
+      "blocker": "Dirty/untracked and divergence unavailable",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R03",
+      "source_line": 262,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/audit_findings.json",
+      "blocker": "All ten observations need full locator/hash reconciliation",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R04",
+      "source_line": 263,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/docs_claims_inventory.json",
+      "blocker": "All surfaces not verified",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R05",
+      "source_line": 264,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/canonical_registry_contract.json",
+      "blocker": "Canonical authority proposal not accepted",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R07",
+      "source_line": 266,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/test_status_ledger.json",
+      "blocker": "Remaining desktop skip causes not resolved",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R09",
+      "source_line": 268,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/ci_receipt_48316414328.json",
+      "blocker": "Candidate-specific current receipts still needed",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R10",
+      "source_line": 269,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/method_acceptance_ledger.json",
+      "blocker": "Priorities and independent acceptance incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R12",
+      "source_line": 271,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/architecture_inventory.json",
+      "blocker": "Host lifecycle matrix incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R14",
+      "source_line": 273,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/architecture_inventory.json",
+      "blocker": "Tokenizer and instruction inventory incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R16",
+      "source_line": 275,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/ADR-reuse-before-rebuild.md",
+      "blocker": "Explicit normative precedence incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R18",
+      "source_line": 277,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/rights_inventory.json",
+      "blocker": "Route-specific adapter/host/listed classification incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R20",
+      "source_line": 279,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/architecture_inventory.json",
+      "blocker": "Current OS/runtime/operation evidence incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R22",
+      "source_line": 281,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/audit_findings.json",
+      "blocker": "Tags and release policy incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V9-R24",
+      "source_line": 283,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/docs_claims_inventory.json",
+      "blocker": "All phase documentation checks incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V10-R01",
+      "source_line": 291,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/architecture_inventory.json",
+      "blocker": "Full architecture and local baseline incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V10-R02",
+      "source_line": 292,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/component_crosswalk.json",
+      "blocker": "Legacy ID reachability and ADR review incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    },
+    {
+      "id": "V10-R03",
+      "source_line": 293,
+      "source_path": "REQUIREMENTS_MATRIX.md",
+      "owner_role": "P01 audit maintainer (provisional)",
+      "status": "PARTIAL",
+      "artifact_path": "execution/P01/test_status_ledger.json",
+      "blocker": "Current run and baseline/claims reconciliation incomplete",
+      "test_ids": [],
+      "test_binding_status": "UNASSIGNED",
+      "note": "Source row coverage is not atomic or acceptance coverage"
+    }
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "Actual owner archive inspected in current chat; parser not executed against original archive in GitHub CI. The row count is not semantic clause count; 27 rows are source-level status mapping, not 100% atomic coverage. No human or upstream license approval."
+  ]
+}

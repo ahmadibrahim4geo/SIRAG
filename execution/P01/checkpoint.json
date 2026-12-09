@@ -36,9 +36,9 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify guard CI, complete source-specific rights verification and V9/V10 requirement mapping",
-    "Reconcile original V3 clauses and exact source row IDs; no blanket PASS",
-    "Local checkout remains inaccessible; P01 gate remains NOT_ACCEPTED"
+    "Run source index against owner archive and compare to recorded rows; reconcile every legacy clause semantically",
+    "Collect host, source route and normative precedence evidence",
+    "Verify current CI; local checkout and rights remain blocked; no P01 acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -46,19 +46,11 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "a6d65ef32044e3df36b3d92e1e74d9b4fcf86741",
-    "ci_run": 48317295970,
-    "ci_verified_commit": "a6d65ef32044e3df36b3d92e1e74d9b4fcf86741",
-    "dependency_license_receipt": {
-      "native": 46,
-      "offline_present": 9,
-      "offline_not_installed": 37,
-      "priority_review": [
-        "certifi",
-        "pymupdf",
-        "python-bidi"
-      ]
-    },
-    "package_dependency_guard": "IMPLEMENTED_PENDING_CI"
+    "parent_commit": "e1c1054c02f2a894a41972b72d963b0fbcae477a",
+    "source_matrix_verified_rows": 233,
+    "p01_source_rows": 27,
+    "v3_sections": 26,
+    "source_index_tool": "IMPLEMENTED_PENDING_CI",
+    "license_receipt": "execution/P01/dependency_license_receipt_48317295970.json"
   }
 }
