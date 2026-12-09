@@ -36,9 +36,10 @@
     "conflict": "Plan originally uses non-published work branches and per-phase owner gates; explicit current direction recorded, safety/quality gates remain binding."
   },
   "next": [
-    "Verify MCP exact-name guard on checkout and packaged native servers",
-    "Bind remaining atomic requirements, gather dependency license evidence",
-    "Local baseline reconciliation blocked; no P01 acceptance"
+    "Read CI exact MCP inventory and license metadata snapshots",
+    "Review upstream licenses and individual material rights; metadata is not clearance",
+    "Complete atomic V3/V4/V5/AW/V9/V10 binding and acceptance evidence",
+    "Local reconciliation blocked; no P01 acceptance"
   ],
   "blockers": [
     "No network access from local runtime to git clone; owner local state not available",
@@ -46,16 +47,10 @@
     "Full semantic content audit incomplete"
   ],
   "last_work": {
-    "parent_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
-    "ci_run": 48316414328,
-    "ci_verified_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
-    "mcp": {
-      "direct": 29,
-      "mapped": 10,
-      "static_total": 39,
-      "runtime_count_confirmed_by_prior_ci": 39,
-      "exact_name_guard": "IMPLEMENTED_PENDING_CI"
-    },
-    "docs": "historical 4.0.1 vs 4.1.0 CI clarified"
+    "parent_commit": "7973516cb27624ee251f6889b7da0e84365e81fb",
+    "normative_test_scenarios_mapped": 18,
+    "atomic_draft_count": 63,
+    "dependency_license_probe": "IMPLEMENTED_PENDING_CI",
+    "dependency_distribution_scope": 46
   }
 }

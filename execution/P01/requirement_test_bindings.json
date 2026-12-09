@@ -1,59 +1,1504 @@
 {
   "status": "PARTIAL",
+  "source": "PHASE_01_REPOSITORY_AUDIT/05_TEST_CASES.md",
+  "source_sha256": "d0af5a9ce0d86ee5ab8983ef35fd1a1c20f13e7957a6c6c2e873b7ac6a399879",
+  "source_task_sha256": "22ed2633e103965b5350d69824dc21d881131540875d0f3edb8d8266e4d8622f",
+  "source_acceptance_sha256": "7d449c04ddcf89dddd5662606a71a5679d73719c6fc8aa2258ea4e3ba07a61d8",
+  "scenario_count": 18,
   "rows": [
     {
       "requirement_id": "P01-R01",
-      "planned_test_id": "P01-R01-T01",
-      "evidence": "execution/P01/BASELINE_AUDIT.json",
+      "test_id": "P01-R01-T01",
+      "source_line": 5,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "جرد Git وحالة النسخة المحلية والبعيدة",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "Local HEAD and dirty state unavailable",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Local checkout, dirty state and merge-base unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R01",
+      "test_id": "P01-R01-T02",
+      "source_line": 6,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "جرد Git وحالة النسخة المحلية والبعيدة",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Local checkout, dirty state and merge-base unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R01",
+      "test_id": "P01-R01-T03",
+      "source_line": 7,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "جرد Git وحالة النسخة المحلية والبعيدة",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Local checkout, dirty state and merge-base unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     },
     {
       "requirement_id": "P01-R02",
-      "planned_test_id": "P01-R02-T01",
-      "evidence": "execution/P01/registry_inventory.json",
+      "test_id": "P01-R02-T01",
+      "source_line": 8,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "جرد المعرفات والواجهات والتبعيات والفجوات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "related_observed_test_names": [
+        "MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance",
+        "V10 reuse and relative path audit fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "MCP runtime and remaining IDs",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R02",
+      "test_id": "P01-R02-T02",
+      "source_line": 9,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "جرد المعرفات والواجهات والتبعيات والفجوات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "related_observed_test_names": [
+        "MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance",
+        "V10 reuse and relative path audit fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R02",
+      "test_id": "P01-R02-T03",
+      "source_line": 10,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "جرد المعرفات والواجهات والتبعيات والفجوات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "related_observed_test_names": [
+        "MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance",
+        "V10 reuse and relative path audit fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     },
     {
       "requirement_id": "P01-R03",
-      "planned_test_id": "P01-R03-T01",
-      "evidence": "execution/P01/test_status_ledger.json",
+      "test_id": "P01-R03-T01",
+      "source_line": 11,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "تشغيل معزول وتسجيل الفشل والتخطي والإصدارات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 audit accounting: 12 positive, negative and integrity assertions"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "Baseline historical CI, not fresh immutable baseline run",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R03",
+      "test_id": "P01-R03-T02",
+      "source_line": 12,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "تشغيل معزول وتسجيل الفشل والتخطي والإصدارات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 audit accounting: 12 positive, negative and integrity assertions"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R03",
+      "test_id": "P01-R03-T03",
+      "source_line": 13,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "تشغيل معزول وتسجيل الفشل والتخطي والإصدارات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 audit accounting: 12 positive, negative and integrity assertions"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     },
     {
       "requirement_id": "P01-R04",
-      "planned_test_id": "P01-R04-T01",
-      "evidence": "execution/P01/requirements_traceability.json",
+      "test_id": "P01-R04-T01",
+      "source_line": 14,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "التتبع الذري ومصفوفة V3/V4 والأرشيف وG01–G18",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "related_observed_test_names": [
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "Full atomic reconciliation missing",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Full clause decomposition and acceptance evidence unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R04",
+      "test_id": "P01-R04-T02",
+      "source_line": 15,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "التتبع الذري ومصفوفة V3/V4 والأرشيف وG01–G18",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "related_observed_test_names": [
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Full clause decomposition and acceptance evidence unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R04",
+      "test_id": "P01-R04-T03",
+      "source_line": 16,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "التتبع الذري ومصفوفة V3/V4 والأرشيف وG01–G18",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "related_observed_test_names": [
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Full clause decomposition and acceptance evidence unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     },
     {
       "requirement_id": "P01-R05",
-      "planned_test_id": "P01-R05-T01",
-      "evidence": "execution/P01/rights_inventory.json",
+      "test_id": "P01-R05-T01",
+      "source_line": 17,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "تطابق الوثائق والحقوق والتبعيات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 canonical claim and taxonomy validation",
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "Individual and dependency rights missing",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Upstream item-level rights and complete surface review not verified",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R05",
+      "test_id": "P01-R05-T02",
+      "source_line": 18,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "تطابق الوثائق والحقوق والتبعيات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 canonical claim and taxonomy validation",
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Upstream item-level rights and complete surface review not verified",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R05",
+      "test_id": "P01-R05-T03",
+      "source_line": 19,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "تطابق الوثائق والحقوق والتبعيات",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "related_observed_test_names": [
+        "V10 canonical claim and taxonomy validation",
+        "V10 traceability and rights fail-closed fixtures"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Upstream item-level rights and complete surface review not verified",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     },
     {
       "requirement_id": "P01-R06",
-      "planned_test_id": "P01-R06-T01",
-      "evidence": "execution/P01/priority_backlog.json",
+      "test_id": "P01-R06-T01",
+      "source_line": 20,
+      "kind": "valid",
+      "expected": "Required evidence artifact exists and task-specific verification holds",
+      "scope": "أولويات الإصلاح والعزل والترحيل والرجوع",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
       "status": "PARTIAL",
-      "blocker": "Owner review and all dependencies unresolved",
-      "owner_role": "P01 audit maintainer",
-      "observed_test": "NOT_FULLY_RUN"
+      "blocker": "Backlog owner approval and critical blockers unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R06",
+      "test_id": "P01-R06-T02",
+      "source_line": 21,
+      "kind": "negative_boundary",
+      "expected": "Missing permission/artifact or changed hash must not produce false PASS or corrupt source",
+      "scope": "أولويات الإصلاح والعزل والترحيل والرجوع",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Backlog owner approval and critical blockers unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
+    },
+    {
+      "requirement_id": "P01-R06",
+      "test_id": "P01-R06-T03",
+      "source_line": 22,
+      "kind": "regression",
+      "expected": "Re-run prior fixture and compare baseline without lost capability",
+      "scope": "أولويات الإصلاح والعزل والترحيل والرجوع",
+      "owner_role": "repository audit maintainer",
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "related_observed_test_names": [
+        "V10 P01 gate rejects missing or stale evidence and dependency drift"
+      ],
+      "related_ci_run": 48316414328,
+      "related_ci_commit": "0085e4517f706af8c7e860a13f0f5d58a7965a68",
+      "status": "PARTIAL",
+      "blocker": "Backlog owner approval and critical blockers unresolved",
+      "limitation": "Related component tests do not establish normative acceptance of this scenario."
     }
+  ],
+  "atomic_p01_bindings": [
+    {
+      "id": "P01-R01.01",
+      "parent": "P01-R01",
+      "task": "Git tree and HEAD",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "blocker": "Local checkout, dirty state and merge-base unavailable"
+    },
+    {
+      "id": "P01-R01.02",
+      "parent": "P01-R01",
+      "task": "remote identity",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "blocker": "Local checkout, dirty state and merge-base unavailable"
+    },
+    {
+      "id": "P01-R01.03",
+      "parent": "P01-R01",
+      "task": "dirty state",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "blocker": "Local checkout, dirty state and merge-base unavailable"
+    },
+    {
+      "id": "P01-R01.04",
+      "parent": "P01-R01",
+      "task": "user files protection",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "blocker": "Local checkout, dirty state and merge-base unavailable"
+    },
+    {
+      "id": "P01-R01.05",
+      "parent": "P01-R01",
+      "task": "version scope",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R01-T01",
+        "P01-R01-T02",
+        "P01-R01-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/BASELINE_AUDIT.json"
+      ],
+      "blocker": "Local checkout, dirty state and merge-base unavailable"
+    },
+    {
+      "id": "P01-R02.01",
+      "parent": "P01-R02",
+      "task": "skill IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.02",
+      "parent": "P01-R02",
+      "task": "method IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.03",
+      "parent": "P01-R02",
+      "task": "MCP IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.04",
+      "parent": "P01-R02",
+      "task": "branch IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.05",
+      "parent": "P01-R02",
+      "task": "DP/G IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.06",
+      "parent": "P01-R02",
+      "task": "GRI IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.07",
+      "parent": "P01-R02",
+      "task": "equation IDs",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.08",
+      "parent": "P01-R02",
+      "task": "interface inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.09",
+      "parent": "P01-R02",
+      "task": "stub and TODO review",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.10",
+      "parent": "P01-R02",
+      "task": "dead link checks",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.11",
+      "parent": "P01-R02",
+      "task": "version conflicts",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R02.12",
+      "parent": "P01-R02",
+      "task": "dependency/test mapping",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R02-T01",
+        "P01-R02-T02",
+        "P01-R02-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/capability_inventory.json",
+        "execution/P01/registry_inventory.json",
+        "execution/P01/dependency_graph.json",
+        "execution/P01/mcp_id_inventory.json"
+      ],
+      "blocker": "Remaining full semantic and runtime inventory; exact MCP guard awaiting CI"
+    },
+    {
+      "id": "P01-R03.01",
+      "parent": "P01-R03",
+      "task": "isolated runner execution",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable"
+    },
+    {
+      "id": "P01-R03.02",
+      "parent": "P01-R03",
+      "task": "failure accounting",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable"
+    },
+    {
+      "id": "P01-R03.03",
+      "parent": "P01-R03",
+      "task": "skip accounting",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable"
+    },
+    {
+      "id": "P01-R03.04",
+      "parent": "P01-R03",
+      "task": "runtime versions",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable"
+    },
+    {
+      "id": "P01-R03.05",
+      "parent": "P01-R03",
+      "task": "immutable baseline receipts",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R03-T01",
+        "P01-R03-T02",
+        "P01-R03-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/test_status_ledger.json",
+        "execution/P01/ci_receipt_48316414328.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Immutable baseline not freshly rerun; five desktop cases unavailable"
+    },
+    {
+      "id": "P01-R04.01",
+      "parent": "P01-R04",
+      "task": "review v3 clauses",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.02",
+      "parent": "P01-R04",
+      "task": "review archive",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.03",
+      "parent": "P01-R04",
+      "task": "review v4 matrix",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.04",
+      "parent": "P01-R04",
+      "task": "split compound requirements",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.05",
+      "parent": "P01-R04",
+      "task": "assign owners",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.06",
+      "parent": "P01-R04",
+      "task": "assign tests",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.07",
+      "parent": "P01-R04",
+      "task": "assign phases",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R04.08",
+      "parent": "P01-R04",
+      "task": "G01-G18 register",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R04-T01",
+        "P01-R04-T02",
+        "P01-R04-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/requirements_traceability.json",
+        "execution/P01/gap_register.json"
+      ],
+      "blocker": "Full clause decomposition and acceptance evidence unresolved"
+    },
+    {
+      "id": "P01-R05.01",
+      "parent": "P01-R05",
+      "task": "documentation versus code",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R05.02",
+      "parent": "P01-R05",
+      "task": "documentation versus tests",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R05.03",
+      "parent": "P01-R05",
+      "task": "item-level licensing",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R05.04",
+      "parent": "P01-R05",
+      "task": "dependency licenses",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R05.05",
+      "parent": "P01-R05",
+      "task": "package licenses",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R05.06",
+      "parent": "P01-R05",
+      "task": "external reference overlap",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R05-T01",
+        "P01-R05-T02",
+        "P01-R05-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/rights_inventory.json",
+        "execution/P01/docs_claims_inventory.json",
+        "execution/P01/canonical_registry_contract.json",
+        "execution/P01/dependency_receipt_48315511102.json"
+      ],
+      "blocker": "Upstream item-level rights and complete surface review not verified"
+    },
+    {
+      "id": "P01-R06.01",
+      "parent": "P01-R06",
+      "task": "P0 priority",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.02",
+      "parent": "P01-R06",
+      "task": "P1 priority",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.03",
+      "parent": "P01-R06",
+      "task": "P2 priority",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.04",
+      "parent": "P01-R06",
+      "task": "isolated fixes",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.05",
+      "parent": "P01-R06",
+      "task": "migration",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.06",
+      "parent": "P01-R06",
+      "task": "rollback",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "P01-R06.07",
+      "parent": "P01-R06",
+      "task": "sanitized snapshot",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [
+        "P01-R06-T01",
+        "P01-R06-T02",
+        "P01-R06-T03"
+      ],
+      "artifact_paths": [
+        "execution/P01/priority_backlog.json",
+        "execution/P01/ADR-reuse-before-rebuild.md"
+      ],
+      "blocker": "Backlog owner approval and critical blockers unresolved"
+    },
+    {
+      "id": "V10-R01.01",
+      "parent": "V10-R01",
+      "task": "local/remote/merge-base",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.02",
+      "parent": "V10-R01",
+      "task": "contract inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.03",
+      "parent": "V10-R01",
+      "task": "route inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.04",
+      "parent": "V10-R01",
+      "task": "role inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.05",
+      "parent": "V10-R01",
+      "task": "skill inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.06",
+      "parent": "V10-R01",
+      "task": "tool inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.07",
+      "parent": "V10-R01",
+      "task": "registry inventory",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.08",
+      "parent": "V10-R01",
+      "task": "installation packages",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R01.09",
+      "parent": "V10-R01",
+      "task": "declared/observed/verified distinction",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R02.01",
+      "parent": "V10-R02",
+      "task": "component crosswalk",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R02.02",
+      "parent": "V10-R02",
+      "task": "reuse/extend/adapter/new/defer rationale",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R02.03",
+      "parent": "V10-R02",
+      "task": "ADR before broad changes",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R02.04",
+      "parent": "V10-R02",
+      "task": "duplicate prevention",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R02.05",
+      "parent": "V10-R02",
+      "task": "legacy ID reachability",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.01",
+      "parent": "V10-R03",
+      "task": "isolated baseline",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.02",
+      "parent": "V10-R03",
+      "task": "exit statuses",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.03",
+      "parent": "V10-R03",
+      "task": "skips and blocked",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.04",
+      "parent": "V10-R03",
+      "task": "environment",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.05",
+      "parent": "V10-R03",
+      "task": "documentation claim drift",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    },
+    {
+      "id": "V10-R03.06",
+      "parent": "V10-R03",
+      "task": "product version unchanged",
+      "phase": "P01",
+      "status": "NOT_ACCEPTED",
+      "owner_role": "repository audit maintainer",
+      "test_status": "PARTIAL_MAPPING_NOT_ACCEPTED",
+      "planned_test_ids": [],
+      "artifact_paths": [],
+      "blocker": "V10 atomic tests need individual decomposition and evidence"
+    }
+  ],
+  "limitations": [
+    "The six primary P01 requirements have all three original test IDs mapped; this is not full atomic acceptance. V5, AW, V9, V10 and inherited E28 still need explicit reconciliation."
   ]
 }
