@@ -276,7 +276,7 @@
     main {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 1.6rem 1.25rem 5.5rem;
+      padding: 1.6rem 1.25rem 3.2rem;
     }
     .overview-strip {
       display: grid;
@@ -329,7 +329,7 @@
       font-size: 0.86rem;
       color: var(--dark-support);
     }
-    .evidence-banner a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+    .evidence-banner a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; flex-shrink: 0; }
     .evidence-banner code { background: #DCECE1; padding: 0.08rem 0.35rem; border-radius: 4px; font-size: 0.84em; }
 
     /* Flagship 6-Pillar Interactive Capabilities Showcase */
@@ -421,8 +421,12 @@
       font-weight: 700;
       color: var(--green-deep);
       background: #EDF5F0;
-      padding: 0.14rem 0.5rem;
+      border: 1px solid #CFE3D3;
+      padding: 0.14rem 0.52rem;
       border-radius: 999px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
     }
     .pillar-action {
       background: transparent;
@@ -546,16 +550,31 @@
       border: 1px solid var(--green-deep);
     }
     .prompt-box {
-      background: #14221B;
-      color: #F4EFE0;
-      padding: 1rem;
+      background: #F6F1E3;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
       border-radius: 10px;
       font-size: 0.9rem;
+      line-height: 1.72;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
       max-width: 100%;
       border-inline-start: 4px solid var(--gold);
       margin: 0.65rem 0 0.9rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    .prompt-box.cli-box,
+    .prompt-box.setup-code {
+      background: #EDF4EF;
+      color: #0B3D26;
+      border: 1px solid #C5DAC9;
+      border-inline-start: 4px solid var(--green-deep);
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.62;
+      direction: ltr;
+      text-align: left;
     }
     .pill-list { display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0.55rem 0 0.75rem; }
     .pill {
@@ -576,9 +595,6 @@
       background: #EDF5F0;
       border-color: #C7DEC9;
       color: var(--green-deep);
-    }
-      font-size: 0.8rem;
-      font-weight: 700;
     }
     .pill.status-tested { background: #D9EFE2; color: #0B4D2C; }
     .pill.status-partial { background: #F5E9C8; color: #7C5604; }
@@ -739,26 +755,6 @@
       .setup-path > summary, .setup-content { padding-inline: .8rem; }
     }
     /* Interactive Side Usage Guide Drawer */
-    .drawer-trigger-fab {
-      position: fixed;
-      inset-block-end: 1.25rem;
-      inset-inline-end: 1.25rem;
-      z-index: 65;
-      background: var(--green-banner);
-      color: var(--gold-light);
-      border: 2px solid var(--gold);
-      border-radius: 999px;
-      padding: 0.62rem 1.15rem;
-      font-weight: 800;
-      font-family: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(6, 47, 40, 0.28);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .drawer-trigger-fab:hover { background: var(--green-deep); color: #fff; }
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -851,7 +847,7 @@
     .drawer-block p { margin: 0.35rem 0; }
     .drawer-shortcuts { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 0.4rem; }
     .drawer-shortcuts th, .drawer-shortcuts td { padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--border); text-align: start; }
-    .drawer-shortcuts code { background: var(--green-banner); color: var(--gold-light); padding: 0.12rem 0.42rem; border-radius: 5px; font-weight: 700; white-space: nowrap; display: inline-block; margin: 0.1rem 0; }
+    .drawer-shortcuts code { background: #EDF5F0; color: var(--green-deep); border: 1px solid #C2DAC7; padding: 0.12rem 0.45rem; border-radius: 5px; font-weight: 700; white-space: nowrap; display: inline-block; margin: 0.1rem 0; }
     .drawer-prompt {
       background: #fff;
       border: 1px solid var(--border);
@@ -927,7 +923,7 @@
       <div class="hero-actions">
         <a class="btn gold" href="#panel-workbench" data-section="workbench" data-i18n="openWorkbench">افتح موجّه الطلبات</a>
         <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل والتثبيت</a>
-        <a class="btn ghost-link" href="guide.html" data-ar="دليل الاستخدام الشامل ↗" data-en="Complete Usage Guide ↗">دليل الاستخدام الشامل ↗</a>
+        <a class="btn ghost-link" href="guide.html" data-ar="دليل الاستخدام الشامل ↗" data-en="Usage Guide ↗">دليل الاستخدام الشامل ↗</a>
       </div>
     </div>
     <div class="hero-visual-card">
@@ -936,7 +932,7 @@
       </div>
       <div class="hero-proof-strip">
         <span class="hero-proof-chip"><span class="dot" aria-hidden="true"></span><span data-ar="4/4 بوابات CI ناجحة" data-en="4/4 CI Jobs Green">4/4 بوابات CI ناجحة</span></span>
-        <span class="hero-proof-chip"><span data-ar="464 Node · 346 Python" data-en="464 Node · 346 Python">464 Node · 346 Python</span></span>
+        <span class="hero-proof-chip" dir="ltr"><span data-ar="464 Node · 346 Python" data-en="464 Node · 346 Python">464 Node · 346 Python</span></span>
         <span class="hero-proof-chip"><span data-ar="18 حزمة · MIT مفتوح" data-en="18 Packages · Open MIT">18 حزمة · MIT مفتوح</span></span>
       </div>
     </div>
@@ -1271,7 +1267,7 @@
           <span id="copyStatus" role="status" style="font-size:0.86rem; font-weight:700; color:var(--green-deep);"></span>
         </div>
         <label style="margin-top:1rem;" data-i18n="lblCli">الأوامر المساعدة المحلية أو أدوات MCP ذات الصلة</label>
-        <div class="prompt-box" style="background:#1F2924; font-size:0.82rem;" id="wbCliOutput"></div>
+        <div class="prompt-box cli-box" id="wbCliOutput" dir="ltr"></div>
       </div>
     </div>
 
@@ -1561,11 +1557,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
   </div>
 </footer>
 
-<!-- Floating Side Usage Guide Button & Slide-Out Drawer -->
-<button type="button" class="drawer-trigger-fab" id="openDrawerFab" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-  <span data-ar="كيف تستخدم سِراج؟" data-en="How to use SIRAG?">كيف تستخدم سِراج؟</span>
-</button>
+<!-- Slide-Out Side Usage Guide Drawer (triggered via topbar Quick Guide button) -->
 <div class="drawer-backdrop" id="usageDrawerBackdrop" hidden onclick="closeUsageDrawer()"></div>
 <aside class="usage-drawer" id="usageDrawer" role="dialog" aria-modal="true" aria-labelledby="usageDrawerTitle" hidden>
   <div class="drawer-header">
@@ -1666,7 +1658,7 @@ const I18N = {
     statMethods: "Tracked Methods",
     statTools: "Local MCP Tools",
     statGeolex: "GeoLex Concepts",
-    releaseEvidence: "<span><strong>Verification Disclosure (<code>v4.2.0-rc.1</code> / <code>4.1.0</code> bundles):</strong> Deterministic automated suites, published external references, and 6 live verified scientific engines; domain-expert human adjudication is deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Full verification limits →</a>",
+    releaseEvidence: "<span><strong>Verification (<code>v4.2.0-rc.1</code> / <code>4.1.0</code> bundles):</strong> Deterministic automated suites, published references &amp; 6 live engines; human expert review deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Verification limits →</a>",
     workbenchNotice: "Build a prompt in your browser and copy it into your SIRAG host. Run Python or MCP locally to process files and data.",
     tabWorkbench: "Prompt builder",
     tabSources: "Data sources",
@@ -2644,7 +2636,7 @@ function renderUsageDrawer() {
       '<p>Locally, stage SIRAG in your host skills folder (e.g. <code>.agents/skills/sirag/</code>), then invoke it in chat:</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>Host</th><th>Chat Shortcut</th></tr></thead><tbody>' +
       '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
-      '<tr><td>Claude Code</td><td><code>/sirag</code> · <code>/sirag:sirag-review</code></td></tr>' +
+      '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
       '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
       '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
       '<tr><td>ChatGPT / Claude.ai Web</td><td>Upload ZIP + mention <code>SIRAG</code></td></tr>' +
@@ -2679,7 +2671,7 @@ function renderUsageDrawer() {
       '<p>محليًا يوضع المجلد داخل مجلد المهارات (الأشهر <code>.agents/skills/sirag/</code>)، ثم يُستدعى في الشات بالاختصار المناسب:</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>المنصة / العميل</th><th>الاختصار في الشات</th></tr></thead><tbody>' +
       '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
-      '<tr><td>Claude Code</td><td><code>/sirag</code> · <code>/sirag:sirag-review</code></td></tr>' +
+      '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
       '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
       '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
       '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>SIRAG</code></td></tr>' +
@@ -2721,14 +2713,12 @@ function openUsageDrawer() {
   document.getElementById("usageDrawer").hidden = false;
   document.getElementById("usageDrawerBackdrop").hidden = false;
   document.getElementById("openDrawerTopBtn")?.setAttribute("aria-expanded", "true");
-  document.getElementById("openDrawerFab")?.setAttribute("aria-expanded", "true");
 }
 
 function closeUsageDrawer() {
   document.getElementById("usageDrawer").hidden = true;
   document.getElementById("usageDrawerBackdrop").hidden = true;
   document.getElementById("openDrawerTopBtn")?.setAttribute("aria-expanded", "false");
-  document.getElementById("openDrawerFab")?.setAttribute("aria-expanded", "false");
 }
 
 function launchPillar(patternKey, dialogueMode) {
