@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "policy": "Design/coverage metrics are strictly separated from scientific accuracy metrics; no 100% full-program claim while human/host blockers remain open.",
+  "axes": [
+    {
+      "axis": "1_Governance_Scope_Contracts",
+      "gates": [
+        "A01-A04",
+        "V10-G01-G05"
+      ],
+      "automated_status": "PASS_AUTOMATED",
+      "human_host_blocker": "Tokenizer & compact SKILL semantic review open"
+    },
+    {
+      "axis": "2_Evidence_Citations_BlueMarks",
+      "gates": [
+        "A05-A09",
+        "V10-G08"
+      ],
+      "automated_status": "PASS_AUTOMATED",
+      "human_host_blocker": "Local Tesseract OCR & independent human review"
+    },
+    {
+      "axis": "3_Language_Arabic_Multilingual_AWIB",
+      "gates": [
+        "A17-A21",
+        "V5-A01-A08",
+        "ML-A01-A07",
+        "AW-A01-A11",
+        "V10-G09"
+      ],
+      "automated_status": "PASS_AUTOMATED",
+      "human_host_blocker": "BLOCKED_HUMAN (AWIB approvals, dual-rater Arabic/MQM)"
+    },
+    {
+      "axis": "4_Knowledge_GeoLex_RAG_Groundwater",
+      "gates": [
+        "A01",
+        "A17",
+        "A24",
+        "V10-G10"
+      ],
+      "automated_status": "PASS_AUTOMATED",
+      "human_host_blocker": "BLOCKED_HUMAN (17,954 unresolved Arabic terms, FAO AGROVOC legal)"
+    },
+    {
+      "axis": "5_GIS_Compute_Desktop_Cartography",
+      "gates": [
+        "A12-A15",
+        "V9-B08",
+        "V9-B13",
+        "V10-G11"
+      ],
+      "automated_status": "PASS_LOCAL_4_ENGINES",
+      "human_host_blocker": "BLOCKED_HUMAN (V9-B08 0/128 human accepted, AW-A05)"
+    },
+    {
+      "axis": "6_Integrations_MCP_Security_SBOM",
+      "gates": [
+        "A04",
+        "A22-A25",
+        "A28-A29",
+        "V9-B12",
+        "V10-G03-G04",
+        "V10-G12"
+      ],
+      "automated_status": "PASS_LIVE_STDIO_AND_SBOM",
+      "human_host_blocker": "Legal review for optional third-party MCPs"
+    },
+    {
+      "axis": "7_Installation_Compatibility_Hosts",
+      "gates": [
+        "A26-A29",
+        "A34",
+        "V9-B09",
+        "V10-G13-G14"
+      ],
+      "automated_status": "PASS_LOCAL_FIXTURES",
+      "human_host_blocker": "External uninstalled host UI E2E NOT_RUN; P11 release deferred"
+    },
+    {
+      "axis": "8_Evaluation_Harness_Observability",
+      "gates": [
+        "A30-A33",
+        "V9-B06-B07",
+        "V9-B15",
+        "V10-G15-G16"
+      ],
+      "automated_status": "PASS_AUTOMATED_HARNESS",
+      "human_host_blocker": "Live multi-model paired A/B trials & Human Gold BLOCKED_HUMAN"
+    },
+    {
+      "axis": "9_Academic_Documents_Templates",
+      "gates": [
+        "E17-E19",
+        "V10-G17"
+      ],
+      "automated_status": "SCHEDULED_P10",
+      "human_host_blocker": "P10 not started yet"
+    },
+    {
+      "axis": "10_Release_Packaging_Final_Signoff",
+      "gates": [
+        "A34",
+        "V9-B16",
+        "V10-G18"
+      ],
+      "automated_status": "SCHEDULED_P11",
+      "human_host_blocker": "P11 not started yet"
+    }
+  ]
+}

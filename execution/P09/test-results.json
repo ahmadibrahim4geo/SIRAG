@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "e7004f63c5b11285dbdab0f5c89ea4298558522e",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 442,
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_v10_p03_to_p09_suite": {
+      "command": "python -m unittest tests/test_v10_p09_eval_bundle.py tests/test_v10_p08_doctor_and_hosts.py tests/test_v10_p07_security_and_sbom.py tests/test_v10_p06_gis_compute.py tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py -v",
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P09 commit to main.",
+    "Independent qualified Human Gold and live multi-model paired A/B Skill-Lift trials remain BLOCKED_HUMAN / NOT_RUN_EXTERNAL_MODELS."
+  ]
+}

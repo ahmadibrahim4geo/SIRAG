@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "policy": "Consolidated human Gold and live multi-model paired A/B evaluation items remaining open after P09 automated harness verification.",
+  "items": [
+    {
+      "queue_id": "HRQ-P09-01",
+      "gate_ids": ["V5-A07", "ML-A07", "AW-A10", "V9-B08", "P09-R07"],
+      "description": "Independent qualified human review pilot (200-500 licensed/public items expanding toward 20k+20k Gold E5, dual-rater Arabic/MQM, and 128-method V9-B08 acceptance).",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "docs/ACADEMIC_USE.md"
+    },
+    {
+      "queue_id": "HRQ-P09-02",
+      "gate_ids": ["A32", "V10-R33", "P09-R03"],
+      "description": "Live multi-model 5-arm (A-E) paired Skill-Lift trials across available external host models under fixed budget and identical tool access.",
+      "current_status": "NOT_RUN_EXTERNAL_MODELS",
+      "artifact": "execution/P09/eval_report.json"
+    }
+  ]
+}

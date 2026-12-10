@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "e7004f63c5b11285dbdab0f5c89ea4298558522e",
+  "artifact_count": 17,
+  "artifacts": [
+    {
+      "path": "core/eval/evaluation-harness-v10.mjs",
+      "bytes_lf": 12789,
+      "sha256_lf": "3ab5c7067dc65cce5bfbb20857d31776ea534e3364efdad2343695d8d90a4728"
+    },
+    {
+      "path": "scripts/v10_p09_eval_harness_runner.py",
+      "bytes_lf": 14636,
+      "sha256_lf": "ad0c60ac62537ae53c2ebdc2cadbaf0cf8c3033e081a0061a71ad523424482ae"
+    },
+    {
+      "path": "docs/ACADEMIC_USE.md",
+      "bytes_lf": 2463,
+      "sha256_lf": "52b85b40f1f64ab969a063d2d912d1b725ea9aa8b15fe515b17609e9d7d063b1"
+    },
+    {
+      "path": "tests/v10_p09_evaluation_harness.test.mjs",
+      "bytes_lf": 8943,
+      "sha256_lf": "25257ff268e74b0d835e60706ebe681ad970c4fc5d9cd256e6351479aa48cadf"
+    },
+    {
+      "path": "tests/test_v10_p09_eval_bundle.py",
+      "bytes_lf": 1624,
+      "sha256_lf": "e6e10a519f936c98ca1148dcd2efa8461701ffe1e5a5599a9aeac2908344307c"
+    },
+    {
+      "path": "execution/P09/suite_inventory_and_targets.json",
+      "bytes_lf": 4697,
+      "sha256_lf": "dd27f0e5345928ae34d4f882edfc9ba0d50aa900cda061bf62327148c69ed157"
+    },
+    {
+      "path": "execution/P09/e01_e30_regression_matrix.json",
+      "bytes_lf": 7256,
+      "sha256_lf": "31a5e49fae014e476eb38a692bef96204b7d25d1133ee83e872f2a8dc0330e77"
+    },
+    {
+      "path": "execution/P09/test_status_ledger.json",
+      "bytes_lf": 1745,
+      "sha256_lf": "50c2f8940b6aca5abb62029022b00ebbf7f2b05d8d661d56ac3e7fbb2f75ca9c"
+    },
+    {
+      "path": "execution/P09/quality_scorecard_p09.json",
+      "bytes_lf": 3033,
+      "sha256_lf": "e88aad675af23529e0a5b68b72de0a889e46de915ad9afda5038c697aaf1e167"
+    },
+    {
+      "path": "execution/P09/eval_report.json",
+      "bytes_lf": 699,
+      "sha256_lf": "69039f8ebf3b0cb5b6230e21bb1c90f743deed4e916b98bd9813078f8bb4c2fc"
+    },
+    {
+      "path": "execution/P09/eval_report.md",
+      "bytes_lf": 749,
+      "sha256_lf": "856fc59dded384773d05ad98b91a2d7a2f25f10c62f1da6fde7bdecd60742ac8"
+    },
+    {
+      "path": "execution/P09/human_review_queue.json",
+      "bytes_lf": 954,
+      "sha256_lf": "dbf22fd6f7b47c6057bc257ea7fbf71219768ce5e735ce3eda677b7668260ade"
+    },
+    {
+      "path": "execution/P09/checkpoint.json",
+      "bytes_lf": 2368,
+      "sha256_lf": "4ee3bdcaf014097572281b8a8c04521e39010d9b4e9a003f58bffd1e95d5ceb0"
+    },
+    {
+      "path": "execution/P09/requirement_gate_coverage.json",
+      "bytes_lf": 8518,
+      "sha256_lf": "b5f536e9996d74834680a5e5f9a2c89eeb5971f468c6d2bd84d6b5e90768dc58"
+    },
+    {
+      "path": "execution/P09/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "d521f3bd1afc3a66c85f009c59b0e7194e08da6cb4685215434cb79f2a705358"
+    },
+    {
+      "path": "execution/P09/test-results.json",
+      "bytes_lf": 1298,
+      "sha256_lf": "38ba623bc6594e480a455883379aa1a877a83b4fe6c894f8fd5f2f092b3bc7bb"
+    },
+    {
+      "path": "execution/P09/PHASE_REPORT.md",
+      "bytes_lf": 4368,
+      "sha256_lf": "edfd132bd4c89d60d3cc633cf99e9976412bd61639b69ca77d5bf9cfcd9bf79b"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "plan_version": "10.0",
+  "phase": "P09",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "e7004f63c5b11285dbdab0f5c89ea4298558522e",
+  "baseline_verified_ci": {
+    "run_id": 48495276282,
+    "sha": "e7004f63c5b11285dbdab0f5c89ea4298558522e",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-10-P09-AUTHORIZED",
+    "source": "Explicit live owner approval ('اوك') to enter Phase P09 while keeping consolidated human/live-host blockers visibly open",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P09-R01": "PASS_INVENTORY",
+    "P09-R02": "PARTIAL",
+    "P09-R03": "PARTIAL",
+    "P09-R04": "PARTIAL",
+    "P09-R05": "PASS_HARNESS_AND_REPORT",
+    "P09-R06": "PARTIAL",
+    "P09-R07": "PARTIAL",
+    "P09-R08": "PASS_ALIGNED_RUNNERS",
+    "V5-R12": "PARTIAL",
+    "V5-R13": "PARTIAL",
+    "ML-R07": "PARTIAL",
+    "ML-R09": "PARTIAL",
+    "AW-R13": "PARTIAL",
+    "AW-R14": "PARTIAL",
+    "V9-R07": "PASS",
+    "V9-R08": "PASS",
+    "V9-R09": "PASS",
+    "V9-R11": "PARTIAL",
+    "V9-R15": "PASS_HONEST_UNMEASURED",
+    "V9-R19": "PASS",
+    "V9-R24": "PASS",
+    "V9-R25": "PASS_FIXTURES",
+    "V10-R33": "PARTIAL",
+    "V10-R34": "PASS_FIXTURES",
+    "V10-R35": "PASS_FIXTURES",
+    "V10-R36": "PASS_FIXTURES"
+  },
+  "deliverables": [
+    "core/eval/evaluation-harness-v10.mjs",
+    "scripts/v10_p09_eval_harness_runner.py",
+    "docs/ACADEMIC_USE.md",
+    "tests/v10_p09_evaluation_harness.test.mjs",
+    "tests/test_v10_p09_eval_bundle.py",
+    "execution/P09/suite_inventory_and_targets.json",
+    "execution/P09/e01_e30_regression_matrix.json",
+    "execution/P09/test_status_ledger.json",
+    "execution/P09/quality_scorecard_p09.json",
+    "execution/P09/eval_report.json",
+    "execution/P09/eval_report.md",
+    "execution/P09/human_review_queue.json"
+  ],
+  "open_blockers": [
+    "Independent qualified human review (Human Gold 20k+20k E5, dual-rater Arabic/MQM, AWIB approvals, 128-method V9-B08) remains BLOCKED_HUMAN",
+    "Live multi-model paired A/B Skill-Lift trials across external host clients remain NOT_RUN (harness & statistical CI/anti-masking contracts verified)",
+    "P10 entry requires explicit owner approval after reviewing P09 handover"
+  ],
+  "next_phase": "P10_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

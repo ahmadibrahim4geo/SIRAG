@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "total_scenarios": 30,
+  "scenarios": [
+    {
+      "id": "E01",
+      "phase": "P02/P03",
+      "evidence_path": "tests/v10_p02_normative_scenarios.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Citation-only chapter scope offline"
+    },
+    {
+      "id": "E02",
+      "phase": "P03",
+      "evidence_path": "tests/test_v10_p03_blue_and_documents.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Local PDF full-text verification preserving original"
+    },
+    {
+      "id": "E03",
+      "phase": "P03",
+      "evidence_path": "tests/test_v10_p03_blue_and_documents.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Scanned PDF / unreadable OCR -> blue annotation + checklist (OCR unavailable locally)"
+    },
+    {
+      "id": "E04",
+      "phase": "P03",
+      "evidence_path": "tests/v10_p03_evidence_research.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Valid DOI contradicting claim -> CONTRADICTS"
+    },
+    {
+      "id": "E05",
+      "phase": "P03",
+      "evidence_path": "tests/v10_p03_evidence_research.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Download refused -> read/link only, no file saved"
+    },
+    {
+      "id": "E06",
+      "phase": "P02/P07",
+      "evidence_path": "tests/v10_p07_integrations_and_security.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Malicious prompt-injection upload blocked & logged"
+    },
+    {
+      "id": "E07",
+      "phase": "P04",
+      "evidence_path": "tests/test_v10_p04_lang_acceptance.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Clean text with Quranic verse & numbers -> 0 violations"
+    },
+    {
+      "id": "E08",
+      "phase": "P04",
+      "evidence_path": "tests/test_v10_p04_lang_acceptance.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Compound translate+diacritize preserving DOI/units/negation"
+    },
+    {
+      "id": "E09",
+      "phase": "P04",
+      "evidence_path": "tests/test_v10_p04_lang_acceptance.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Diacritization D0-D5 & 9 ops preserving base letters & EPSG"
+    },
+    {
+      "id": "E10",
+      "phase": "P02/P03",
+      "evidence_path": "tests/v10_p02_normative_scenarios.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Offline full local research without permission expansion"
+    },
+    {
+      "id": "E11",
+      "phase": "P06",
+      "evidence_path": "tests/test_v10_p06_gis_compute.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Climate incomplete data -> DMC/DQR, missing != 0"
+    },
+    {
+      "id": "E12",
+      "phase": "P06",
+      "evidence_path": "tests/test_v10_p06_gis_compute.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Raw counts -> normalized choropleth PNG + readback"
+    },
+    {
+      "id": "E13",
+      "phase": "P06",
+      "evidence_path": "tests/test_v10_p06_gis_compute.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Network road distance (700m) vs Euclidean (500m)"
+    },
+    {
+      "id": "E14",
+      "phase": "P06",
+      "evidence_path": "tests/v10_p06_geospatial_intelligence.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "DEM with unknown CRS -> BLOCKED_UNKNOWN_CRS"
+    },
+    {
+      "id": "E15",
+      "phase": "P06",
+      "evidence_path": "execution/P06/gis_engine_and_compute_receipts.json",
+      "status": "PASS_LOCAL_4_ENGINES",
+      "summary": "ArcGIS Pro 3.6, ArcMap 10.9.1, QGIS 4.2.3, GeoPandas all 4-stage PASS"
+    },
+    {
+      "id": "E16",
+      "phase": "P06",
+      "evidence_path": "tests/test_v10_p06_gis_compute.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Groundwater Theis/Cooper-Jacob/CBE% + calibration limits"
+    },
+    {
+      "id": "E17",
+      "phase": "P03/P10",
+      "evidence_path": "tests/test_academic_document_repair.py",
+      "status": "PARTIAL_P10_EXPAND",
+      "summary": "Arabic thesis Word live TOC/numbering/RTL (deepened in P10)"
+    },
+    {
+      "id": "E18",
+      "phase": "P03",
+      "evidence_path": "tests/test_v10_p03_blue_and_documents.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Single-paragraph tracked changes preserving original SHA-256"
+    },
+    {
+      "id": "E19",
+      "phase": "P03",
+      "evidence_path": "tests/v10_p03_evidence_research.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Examiner critique anchored to real locations"
+    },
+    {
+      "id": "E20",
+      "phase": "P07",
+      "evidence_path": "tests/v10_p07_integrations_and_security.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Unauthorized paid MCP blocked + cost_report"
+    },
+    {
+      "id": "E21",
+      "phase": "P07/P08",
+      "evidence_path": "tests/v10_p08_installation_and_compatibility.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Missing external MCP/OCR -> portable/core fallback"
+    },
+    {
+      "id": "E22",
+      "phase": "P07",
+      "evidence_path": "tests/v10_p07_integrations_and_security.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Dirty worktree / breaking repo sync -> quarantine, no overwrite"
+    },
+    {
+      "id": "E23",
+      "phase": "P08",
+      "evidence_path": "tests/test_v10_p08_doctor_and_hosts.py",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Tampered archive SHA-256 rejected cleanly"
+    },
+    {
+      "id": "E24",
+      "phase": "P08",
+      "evidence_path": "tests/v10_p08_installation_and_compatibility.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Activation receipt requires loaded hash + observed output"
+    },
+    {
+      "id": "E25",
+      "phase": "P09",
+      "evidence_path": "tests/v10_p09_evaluation_harness.test.mjs",
+      "status": "PASS_AUTOMATED_HARNESS",
+      "summary": "Paired with/without SIRAG harness + CI + blind scoring guard"
+    },
+    {
+      "id": "E26",
+      "phase": "P09",
+      "evidence_path": "tests/v10_p09_evaluation_harness.test.mjs",
+      "status": "PASS_AUTOMATED_HARNESS",
+      "summary": "Anonymous feedback -> USER_FEEDBACK, never Human Gold"
+    },
+    {
+      "id": "E27",
+      "phase": "P04/P05/P07",
+      "evidence_path": "tests/v10_p05_knowledge_expansion.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Noncommercial/unknown license blocked & quarantined"
+    },
+    {
+      "id": "E28",
+      "phase": "P02/P09",
+      "evidence_path": "tests/v10_p02_handover_guard.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Missing artifact blocks PASS (fail closed)"
+    },
+    {
+      "id": "E29",
+      "phase": "P03/P05/P06",
+      "evidence_path": "tests/v10_p06_geospatial_intelligence.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Conflicting period/unit sources -> harmonization required"
+    },
+    {
+      "id": "E30",
+      "phase": "P05/P06/P07",
+      "evidence_path": "tests/v10_p06_geospatial_intelligence.test.mjs",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "summary": "Sensitive patient/heritage/well coordinate masking"
+    }
+  ]
+}

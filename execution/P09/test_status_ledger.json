@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "policy": "Local Windows and CI Linux denominators are reported separately; SKIP/BLOCKED/NOT_RUN are never counted as PASS.",
+  "node_suite_local": {
+    "total": 442,
+    "pass": 442,
+    "fail": 0,
+    "skip": 0,
+    "pass_rate_all_pct": 100.0
+  },
+  "python_v10_and_core_local": {
+    "note": "Updated after full unittest run in P09 verification"
+  },
+  "skip_backlog_local_windows": [
+    {
+      "skip_category": "dependency_missing",
+      "module": "jsonschema / scikit-learn / xgboost / xarray / tiktoken",
+      "severity": "normal",
+      "fix_owner": "CI native-fixtures (installed & passing in Linux CI)",
+      "target_phase": "P09",
+      "status": "RESOLVED_IN_CI_NATIVE_FIXTURES"
+    },
+    {
+      "skip_category": "platform_mismatch",
+      "module": "Pillow RAQM Arabic shaping on Windows",
+      "severity": "normal",
+      "fix_owner": "CI academic-render / Matplotlib RTL fallback",
+      "target_phase": "P10",
+      "status": "PASSES_IN_CI_LINUX"
+    },
+    {
+      "skip_category": "host_unavailable",
+      "module": "External IDE/Web agent hosts not installed locally (Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Claude.ai)",
+      "severity": "critical_for_full_host_claim",
+      "fix_owner": "Researcher/Owner manual 4-probe verification",
+      "target_phase": "P11",
+      "status": "OPEN_NOT_RUN"
+    },
+    {
+      "skip_category": "policy_block",
+      "module": "Independent qualified human review (Gold AWIB, 128 methods V9-B08, Arabic/multilingual human benchmark)",
+      "severity": "critical_for_gold_claim",
+      "fix_owner": "Independent human domain/language specialists",
+      "target_phase": "P11",
+      "status": "BLOCKED_HUMAN"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "reused_runners": [
+    "scripts/run_validation.py",
+    "scripts/run_node_tests.mjs",
+    "scripts/run_native_tests.py",
+    "scripts/sirag_bench.py",
+    "scripts/benchmark/manifest.py"
+  ],
+  "benchmark_manifests_preserved": {
+    "b0_manifest.json": {
+      "path": "benchmarks/manifests/b0_manifest.json",
+      "keys": [
+        "benchmark_stage",
+        "blocked_count",
+        "coverage_by_type",
+        "dataset_hash",
+        "dataset_version",
+        "engine_version",
+        "executed_count",
+        "failed_count",
+        "generated_count",
+        "gold_status",
+        "limitations",
+        "manifest_version",
+        "not_run_count",
+        "passed_count",
+        "reviewed_count",
+        "seed",
+        "skill_version",
+        "skipped_count",
+        "source_families",
+        "sources",
+        "split_policy_ref",
+        "test_executions",
+        "tier_breakdown",
+        "unique_case_count",
+        "unique_source_count"
+      ],
+      "bytes": 5018
+    },
+    "b4_target_manifest.json": {
+      "path": "benchmarks/manifests/b4_target_manifest.json",
+      "keys": [
+        "benchmark_stage",
+        "blocked_count",
+        "coverage_by_type",
+        "dataset_hash",
+        "dataset_version",
+        "engine_version",
+        "executed_count",
+        "failed_count",
+        "generated_count",
+        "gold_status",
+        "limitations",
+        "manifest_version",
+        "not_run_count",
+        "passed_count",
+        "reviewed_count",
+        "seed",
+        "skill_version",
+        "skipped_count",
+        "source_families",
+        "sources",
+        "split_policy_ref",
+        "test_executions",
+        "tier_breakdown",
+        "unique_case_count",
+        "unique_source_count"
+      ],
+      "bytes": 3188
+    },
+    "quality_max_v2.json": {
+      "path": "benchmarks/manifests/quality_max_v2.json",
+      "keys": [
+        "benchmark_stage",
+        "blocked_count",
+        "branch_cards_count",
+        "coverage_by_type",
+        "dataset_hash",
+        "dataset_version",
+        "executed_count",
+        "failed_count",
+        "generated_count",
+        "gold_status",
+        "historical_b0_b1_runs_kept_separate",
+        "human_e5_status",
+        "independent_gold_target",
+        "limitations",
+        "manifest_version",
+        "not_run_count",
+        "passed_count",
+        "reviewed_count",
+        "seed",
+        "sirag_bench_q08_target",
+        "skipped_count",
+        "source_families",
+        "sources",
+        "split_policy_ref",
+        "test_executions",
+        "unique_case_count",
+        "unique_source_count"
+      ],
+      "bytes": 1179
+    },
+    "v4_geoscience_domains_manifest.json": {
+      "path": "benchmarks/manifests/v4_geoscience_domains_manifest.json",
+      "keys": [
+        "elapsed_seconds",
+        "executed_diagnostic_gates",
+        "failed_count",
+        "generated_at",
+        "gold_status",
+        "historical_b0_b1_runs_kept_separate",
+        "latency_benchmark",
+        "passed_count",
+        "schema_version",
+        "suite_name",
+        "suites"
+      ],
+      "bytes": 3198
+    },
+    "v4_silver_holdout_manifest.json": {
+      "path": "benchmarks/manifests/v4_silver_holdout_manifest.json",
+      "keys": [
+        "dataset_tier",
+        "domain_packs_covered",
+        "domains_covered",
+        "geology_tracks_covered",
+        "gold_status",
+        "holdout_count",
+        "independent_retrieval_evaluation",
+        "live_inventory_overlap_count",
+        "overlap_count",
+        "schema_version",
+        "silver_count",
+        "split_isolation_verified"
+      ],
+      "bytes": 411
+    }
+  },
+  "test_files_discovered": {
+    "node_test_files_count": 116,
+    "python_test_files_count": 95
+  },
+  "target_vs_actual_separated_denominators": {
+    "note": "Targets, candidate pools, historical diagnostic receipts, and live executed tests are NEVER pooled or double-counted.",
+    "v3_cross_domain_unique_target": 100000,
+    "v5_arabic_candidate_target": 30000,
+    "v5_multilingual_candidate_target_210_dirs": 43780,
+    "v6_awib_candidate_target": 241000,
+    "legacy_b0_b1_diagnostic_receipts": 218079,
+    "quality_max_v2_checks_and_q08": {
+      "checks": 42000,
+      "tasks": 2000
+    },
+    "b4_synthetic_silver_gold_target": {
+      "total": 2240000,
+      "executed": 0,
+      "status": "TARGET_NOT_CLAIMED_EXECUTED"
+    },
+    "independent_human_gold_e5_target": {
+      "dia": 20000,
+      "tr": 20000,
+      "human_completed": 0,
+      "status": "BLOCKED_HUMAN"
+    },
+    "v10_agentic_catalog_rows": 120,
+    "v9_regression_catalog_rows": 49,
+    "v6_awib_scenarios_rows": 40
+  }
+}

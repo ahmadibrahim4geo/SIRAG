@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "phase": "P09",
+  "baseline_commit": "e7004f63c5b11285dbdab0f5c89ea4298558522e",
+  "requirements": [
+    {"id": "P09-R01", "status": "PASS_INVENTORY", "artifacts": ["execution/P09/suite_inventory_and_targets.json"], "test_ids": ["P09-R01-T01", "P09-R01-T02", "P09-R01-T03"], "blocker": null},
+    {"id": "P09-R02", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs", "execution/P09/suite_inventory_and_targets.json"], "test_ids": ["P09-R02-T01", "P09-R02-T02", "P09-R02-T03", "AW-T034", "AW-T035"], "blocker": "100k unique cross-domain human/corpus population remains a long-term target (never claimed executed)"},
+    {"id": "P09-R03", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["P09-R03-T01", "P09-R03-T02", "P09-R03-T03", "E25", "AW-T037"], "blocker": "Live multi-model A/B trials across external hosts remain NOT_RUN"},
+    {"id": "P09-R04", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["P09-R04-T01", "P09-R04-T02", "P09-R04-T03", "AW-T036", "V9-T027"], "blocker": "Independent qualified human grading remains BLOCKED_HUMAN"},
+    {"id": "P09-R05", "status": "PASS_HARNESS_AND_REPORT", "artifacts": ["execution/P09/eval_report.json", "execution/P09/eval_report.md", "execution/P09/quality_scorecard_p09.json"], "test_ids": ["P09-R05-T01", "P09-R05-T02", "P09-R05-T03", "V10-T103", "V10-T104"], "blocker": null},
+    {"id": "P09-R06", "status": "PARTIAL", "artifacts": ["execution/P09/e01_e30_regression_matrix.json"], "test_ids": ["P09-R06-T01", "P09-R06-T02", "P09-R06-T03", "E01..E30"], "blocker": "E17 deepened in P10; live external host sessions NOT_RUN"},
+    {"id": "P09-R07", "status": "PARTIAL", "artifacts": ["docs/ACADEMIC_USE.md", "execution/P09/human_review_queue.json"], "test_ids": ["P09-R07-T01", "P09-R07-T02", "P09-R07-T03", "E26"], "blocker": "200-500 licensed human pilot remains BLOCKED_HUMAN"},
+    {"id": "P09-R08", "status": "PASS_ALIGNED_RUNNERS", "artifacts": ["execution/P09/test_status_ledger.json", "core/eval/evaluation-harness-v10.mjs"], "test_ids": ["P09-R08-T01", "P09-R08-T02", "P09-R08-T03"], "blocker": null},
+    {"id": "V5-R12", "status": "PARTIAL", "artifacts": ["execution/P09/suite_inventory_and_targets.json"], "test_ids": ["AW-T035"], "blocker": "30k Arabic candidate pool human verification open"},
+    {"id": "V5-R13", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["AW-T036", "AW-T037"], "blocker": "Live model comparison & human blind rubric open"},
+    {"id": "ML-R07", "status": "PARTIAL", "artifacts": ["execution/P09/suite_inventory_and_targets.json"], "test_ids": ["AW-T036"], "blocker": "210-direction human MQM evaluation open"},
+    {"id": "ML-R09", "status": "PARTIAL", "artifacts": ["execution/P09/suite_inventory_and_targets.json"], "test_ids": ["AW-T034", "AW-T035"], "blocker": "43,780 multilingual candidate target not claimed executed"},
+    {"id": "AW-R13", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs", "execution/P09/suite_inventory_and_targets.json"], "test_ids": ["AW-T034", "AW-T035"], "blocker": "241k AWIB candidate target tracked separately from executed fixtures"},
+    {"id": "AW-R14", "status": "PARTIAL", "artifacts": ["execution/P09/eval_report.json"], "test_ids": ["AW-T036", "AW-T037"], "blocker": "Live multi-agent paired trials & Human Gold open"},
+    {"id": "V9-R07", "status": "PASS", "artifacts": ["execution/P09/test_status_ledger.json", "core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V9-T016", "V9-T017"], "blocker": null},
+    {"id": "V9-R08", "status": "PASS", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V9-T016", "V9-T018", "V9-T019", "V9-T020"], "blocker": null},
+    {"id": "V9-R09", "status": "PASS", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V9-T021", "V9-T023"], "blocker": null},
+    {"id": "V9-R11", "status": "PARTIAL", "artifacts": ["execution/P09/quality_scorecard_p09.json"], "test_ids": ["V9-T027"], "blocker": "Independent qualified human scientific review remains BLOCKED_HUMAN"},
+    {"id": "V9-R15", "status": "PASS_HONEST_UNMEASURED", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V9-T034"], "blocker": null},
+    {"id": "V9-R19", "status": "PASS", "artifacts": ["execution/P07/source_route_registry_p07.json"], "test_ids": ["V9-T037", "V9-T038", "V9-T039"], "blocker": null},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P09/stage_docs_sync.json"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V9-R25", "status": "PASS_FIXTURES", "artifacts": ["execution/P09/e01_e30_regression_matrix.json", "execution/P09/quality_scorecard_p09.json"], "test_ids": ["E28"], "blocker": null},
+    {"id": "V10-R33", "status": "PARTIAL", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V10-T097", "V10-T098", "V10-T099"], "blocker": "Live 5-arm A-E model runs remain NOT_RUN"},
+    {"id": "V10-R34", "status": "PASS_FIXTURES", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V10-T100", "V10-T101", "V10-T102"], "blocker": null},
+    {"id": "V10-R35", "status": "PASS_FIXTURES", "artifacts": ["core/eval/evaluation-harness-v10.mjs", "execution/P09/eval_report.json"], "test_ids": ["V10-T103", "V10-T104", "V10-T105"], "blocker": null},
+    {"id": "V10-R36", "status": "PASS_FIXTURES", "artifacts": ["core/eval/evaluation-harness-v10.mjs"], "test_ids": ["V10-T106", "V10-T107", "V10-T108"], "blocker": null}
+  ],
+  "gates": [
+    {"id": "A30", "status": "PASS", "evidence": "execution/P09/suite_inventory_and_targets.json (zero prior suites dropped + dedup/split validator)"},
+    {"id": "A31", "status": "PASS", "evidence": "execution/P09/eval_report.json + core/eval/evaluation-harness-v10.mjs"},
+    {"id": "A32", "status": "PARTIAL_HARNESS_READY", "evidence": "core/eval/evaluation-harness-v10.mjs (live multi-model trials NOT_RUN)"},
+    {"id": "A33", "status": "PASS", "evidence": "CI Run 48495276282 (3/3 success, zero unexpected skips)"},
+    {"id": "V5-A07", "status": "BLOCKED_HUMAN", "evidence": "execution/P09/human_review_queue.json"},
+    {"id": "ML-A07", "status": "BLOCKED_HUMAN", "evidence": "execution/P09/human_review_queue.json"},
+    {"id": "AW-A03", "status": "PASS_FIXTURES", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (AW-T034/T035)"},
+    {"id": "AW-A10", "status": "PASS_HONEST_BOUNDARY", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (AW-T036 BLOCKED_HUMAN)"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P09/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B06", "status": "PASS", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V9-T016..T020)"},
+    {"id": "V9-B07", "status": "PASS", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V9-T021, V9-T023)"},
+    {"id": "V9-B08", "status": "BLOCKED_HUMAN", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V9-T027)"},
+    {"id": "V9-B10", "status": "PASS", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V9-T034 UNMEASURED)"},
+    {"id": "V9-B15", "status": "PASS", "evidence": "execution/P09/e01_e30_regression_matrix.json"},
+    {"id": "V10-G15", "status": "PASS_HARNESS_AND_GATES", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V10-T097..T099, T103..T108)"},
+    {"id": "V10-G16", "status": "PASS_FIXTURES", "evidence": "tests/v10_p09_evaluation_harness.test.mjs (V10-T100..T102)"}
+  ],
+  "external_references_consulted": [
+    {"ref_id": "REF-003", "name": "scientific-agent-skills", "decision": "QUARANTINED_IDENTITY_CONCEPT_ONLY"},
+    {"ref_id": "REF-004", "name": "research-agent-skills", "decision": "REFERENCE_ONLY"},
+    {"ref_id": "REF-007", "name": "360-MDL-Navigator", "decision": "REFERENCE_ONLY"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/run_validation.py",
+      "scripts/run_node_tests.mjs",
+      "scripts/run_native_tests.py",
+      "scripts/sirag_bench.py",
+      "scripts/benchmark/manifest.py",
+      "benchmarks/manifests/b0_manifest.json",
+      "benchmarks/manifests/b4_target_manifest.json",
+      "benchmarks/manifests/quality_max_v2.json"
+    ],
+    "new_p09_modules": [
+      "core/eval/evaluation-harness-v10.mjs",
+      "scripts/v10_p09_eval_harness_runner.py",
+      "docs/ACADEMIC_USE.md",
+      "tests/v10_p09_evaluation_harness.test.mjs",
+      "tests/test_v10_p09_eval_bundle.py"
+    ]
+  }
+}
