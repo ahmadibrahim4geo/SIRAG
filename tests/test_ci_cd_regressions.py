@@ -240,6 +240,17 @@ class CiCdRegressionTests(unittest.TestCase):
             resolved = pol.require_private_file(contract, target, "write")
             self.assertEqual(resolved.name, "memory.json")
 
+        # Regression for #325 windows-offline: overclaim_lint must emit Arabic warnings safely under cp1252 stdout
+        cp1252_env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+        lint_proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/overclaim_lint.py"), "execution", "reports", "--strict-critical"],
+            cwd=str(ROOT),
+            capture_output=True,
+            timeout=30,
+            env=cp1252_env,
+        )
+        self.assertEqual(lint_proc.returncode, 0, lint_proc.stderr.decode("utf-8", errors="replace"))
+
 
 if __name__ == "__main__":
     unittest.main()

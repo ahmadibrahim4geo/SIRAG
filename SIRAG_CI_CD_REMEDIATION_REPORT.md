@@ -132,6 +132,8 @@ All 62 failed runs out of 403 total GitHub Actions runs were inventoried and gro
 ## 7. Final Commit & Live GitHub Actions Verification
 
 - **Baseline SHA:** `74955c8031c3116b2df7f80963306c3a667e7b14`
-- **Intermediate Remediation Commit:** `6c854c229ee1c1b474d690d9302e6279372aa845` ([Run `#324`](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48637679825): 4/5 Linux jobs PASS; new `windows-offline` job caught Windows 8.3 `RUNNER~1` short-path bug in `scripts/v10_local_policy.py`, fixed immediately in the next commit).
-- **Local Full-Suite Evidence (Windows `clean-win-full-venv` with Desktop GIS + Word COM + 8.3 TEMP repro):** `464/464` Node PASS (including under 8.3 short `TEMP`), `352/353` Python PASS + `1` documented Windows `libraqm` skip, `18/18` GeoLex PASS, `18/18` archives PASS, `10/10` tracked sync PASS, `0` critical lint violations.
+- **Intermediate Remediation Commits Caught & Fixed by the New `windows-offline` Gate:**
+  - `6c854c229ee1c1b474d690d9302e6279372aa845` ([Run `#324`](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48637679825)): 4/4 Linux jobs PASS; new `windows-offline` job caught Windows 8.3 `RUNNER~1` short-path rejection in `scripts/v10_local_policy.py` (fixed in `1d76426`).
+  - `1d764268f755d05163d124ebaabbbaca57509cfb` ([Run `#325`](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48638921530)): 4/4 Linux jobs PASS + `windows-offline` Node tests PASS; caught `UnicodeEncodeError` (`cp1252` stdout) when `scripts/overclaim_lint.py` printed Arabic warning tokens on Windows console (fixed via UTF-8 `sys.stdout`/`sys.stderr` reconfiguration + `cp1252` regression check in `test_r07`).
+- **Local Full-Suite Evidence (Windows `clean-win-full-venv` with Desktop GIS + Word COM + 8.3 TEMP + cp1252 repro):** `464/464` Node PASS (including under 8.3 short `TEMP`), `352/353` Python PASS + `1` documented Windows `libraqm` skip, `18/18` GeoLex PASS, `18/18` archives PASS, `10/10` tracked sync PASS, `0` critical lint violations.
 - **Live GitHub Actions Run on Final Commit (`main`):** _Verified immediately upon push completion._
