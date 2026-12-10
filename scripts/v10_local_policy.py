@@ -44,6 +44,24 @@ def _same_path_literal(a: Path, b: Path) -> bool:
     return os.path.normcase(str(a)) == os.path.normcase(str(b))
 
 
+def _expand_windows_short_path(path: Path) -> Path:
+    """Expand Windows 8.3 short aliases (e.g. RUNNER~1) without resolving symlinks or junctions."""
+    if os.name != "nt":
+        return path
+    try:
+        import ctypes
+        raw = str(path)
+        size = ctypes.windll.kernel32.GetLongPathNameW(raw, None, 0)
+        if size <= 0:
+            return path
+        buf = ctypes.create_unicode_buffer(size)
+        if ctypes.windll.kernel32.GetLongPathNameW(raw, buf, size) > 0:
+            return Path(buf.value)
+    except Exception:
+        pass
+    return path
+
+
 def opted_in(contract):
     return isinstance(contract, dict) and ("scope_v10" in contract or "permissions_v10" in contract)
 
@@ -145,14 +163,18 @@ def require_private_file(contract, target, action):
     if _is_reparse_point(raw) or any(_is_reparse_point(p) for p in raw.parents):
         raise ValueError("Symlink or junction path forbidden")
     parent = raw.parent.resolve(strict=True)
-    if not _same_path_literal(parent, raw.parent):
+    if not _same_path_literal(parent, _expand_windows_short_path(raw.parent)):
         raise ValueError("Symlink or junction path forbidden")
     if any((p / ".git").exists() or (p / ".git").is_symlink() for p in (parent, *parent.parents)):
         raise ValueError("Research memory must be outside Git")
+    raw_long = _expand_windows_short_path(raw.parent) / raw.name
     if not any(
         (not str(p).startswith("\\\\") and not str(p).startswith("//"))
         and Path(p).is_absolute()
-        and _same_path_literal(Path(p), raw)
+        and (
+            _same_path_literal(Path(p), raw)
+            or _same_path_literal(_expand_windows_short_path(Path(p).parent) / Path(p).name, raw_long)
+        )
         for p in paths
     ):
         raise ValueError("V10 file outside task contract")

@@ -219,6 +219,27 @@ class CiCdRegressionTests(unittest.TestCase):
                 f"Expected traversal refusal, got: {trav}",
             )
 
+    def test_r07_windows_83_short_path_accepted_while_reparse_remains_blocked(self):
+        """Regression for #324 windows-offline: Windows 8.3 TEMP aliases (RUNNER~1) must not trigger false junction error."""
+        import v10_local_policy as pol
+        with tempfile.TemporaryDirectory(prefix="sirag_long_runneradmin_") as td:
+            target = Path(td) / "memory.json"
+            if os.name == "nt":
+                import ctypes
+                buf = ctypes.create_unicode_buffer(1024)
+                if ctypes.windll.kernel32.GetShortPathNameW(td, buf, 1024) > 0:
+                    target = Path(buf.value) / "memory.json"
+            contract = {
+                "task_id": "R07",
+                "allowed_actions": ["read", "run", "write"],
+                "forbidden_actions": ["network"],
+                "action_approvals": ["run", "write"],
+                "permissions_v10": {"read_authorized_local": True, "run": True, "write_local": True},
+                "output_paths_v10": [str(target)],
+            }
+            resolved = pol.require_private_file(contract, target, "write")
+            self.assertEqual(resolved.name, "memory.json")
+
 
 if __name__ == "__main__":
     unittest.main()
