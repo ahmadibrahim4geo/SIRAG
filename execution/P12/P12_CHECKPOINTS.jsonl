@@ -1,0 +1,10 @@
+{"package": "P12.00", "status": "PASS", "summary": "Synced main 4201edc960f1, verified CI 48501180266 (3/3), preserved untracked owner review file, audited existing modules & ADR."}
+{"package": "P12.01", "status": "PARTIAL", "summary": "Indexed 35 seed sources (metadata-only, 0 full-text piracy) & grounded all 25 ACR-R01..R25 rules; 500-source full expansion & human full-text verification remain open."}
+{"package": "P12.02", "status": "PASS", "summary": "Delivered ACRTaskContract, 6-layer authority hierarchy, 12 modes, Egyptian/MSA/EN intent router, preserving 61 canonical skills & 39 MCP tools."}
+{"package": "P12.03", "status": "PASS", "summary": "Delivered reverse outline, atomic claims, evidence graph, counterfactual deletion simulator, and 12 discipline protection profiles including independent groundwater."}
+{"package": "P12.04", "status": "PARTIAL", "summary": "Delivered Arabic search normalization with offsets, concision/hedging/pronoun/quote guards, summary factuality ledger, and reviewer defense; human Gold remains BLOCKED_HUMAN."}
+{"package": "P12.05", "status": "PARTIAL", "summary": "Built 600 unique deduplicated portable founding seed records across KB01..KB12 (510 Arabic = 85%, 90 multilingual = 15%, 0 duplicates) + SQLite FTS5 index (recall@5=0.95, p95=0.255ms); 1,000,000 expansion target honestly reported as PARTIAL."}
+{"package": "P12.06", "status": "PASS", "summary": "Delivered safe copy-on-write DOCX/PDF adapter (scripts/acr_document_engine.py) with T17-T28/T35-T36 guards & live Section §15 E2E verification."}
+{"package": "P12.07", "status": "PASS", "summary": "Delivered academic-content-reduction recipe (.md/.json), docs/ACADEMIC_CONTENT_RATIONALIZATION.md, docs/ACADEMIC_CONTENT_REDUCTION_LIMITS.md; canonical docs IN_SYNC."}
+{"package": "P12.08", "status": "PARTIAL", "summary": "Executed all 40 mandatory scenarios T01..T40 (Node 454/454 PASS, Python V10+P12 33/33 PASS, 0 skipped); 100k ACR-Bench & 20k GOLD_ADJUDICATED remain BLOCKED_HUMAN."}
+{"package": "P12.09", "status": "PARTIAL", "summary": "Completed P12 handover dossiers, traceability, manifests, and honest PARTIAL acceptance; NO release or Git tag executed."}

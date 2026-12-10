@@ -1,0 +1,13 @@
+req_id,plan_section,package,implementation_file,test_ids,gate_ids,status
+ACR-REQ-01,§0-§2,P12.00,execution/P12/P12_BASELINE.md,baseline_sync,G12-10,PASS
+ACR-REQ-02,§2.3,P12.00,execution/P12/P12_ADR.md,canonical_61_skills_39_mcp,G12-10,PASS
+ACR-REQ-03,§9,P12.01,knowledge/academic-content-reduction/sources/registry.jsonl,T25,G12-06,PARTIAL_SEED_35_OF_500
+ACR-REQ-04,§3.3,P12.01,knowledge/academic-content-reduction/rules/rules.jsonl,T01..T40,G12-06,PASS_25_RULES_GROUNDED
+ACR-REQ-05,§3.1-§4.3,P12.02,core/acr/acr-engine-v12.mjs,T21;T39,G12-01;G12-10,PASS
+ACR-REQ-06,§4.1-§6,P12.03,core/acr/acr-engine-v12.mjs,T03..T16;T19;T20;T32;T38,G12-02,PASS
+ACR-REQ-07,§7-§8,P12.04,core/acr/acr-engine-v12.mjs,T01;T02;T27;T29;T31;T33;T34;T37;T40,G12-02;G12-05,PASS_AUTOMATED_GOLD_BLOCKED
+ACR-REQ-08,§10,P12.05,scripts/v12_acr_knowledge_builder.py,T25;T26,G12-06;G12-07;G12-09,PARTIAL_PORTABLE_SEED_600_OF_1M
+ACR-REQ-09,§11.2,P12.06,scripts/acr_document_engine.py,T17;T18;T19;T21;T22;T23;T24;T28;T35;T36,G12-01;G12-02;G12-08,PASS_LOCAL_FIXTURES
+ACR-REQ-10,§11.3-§13,P12.07,workflows/recipes/academic-content-reduction.json,T29;T39;T40,G12-10,PASS
+ACR-REQ-11,§12,P12.08,tests/v12_p12_acr_engine.test.mjs;tests/test_v12_p12_acr_documents_and_kb.py,T01..T40,G12-01..G12-12,PARTIAL_AUTOMATED_GOLD_BLOCKED
+ACR-REQ-12,§14-§15,P12.09,execution/P12/P12_ACCEPTANCE.md;reports/phases/P12_REPORT.md,G12-12,G12-12,PARTIAL_AWAITING_HUMAN_AND_RELEASE_APPROVAL

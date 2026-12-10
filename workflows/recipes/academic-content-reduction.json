@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "academic-content-reduction",
+  "phase": "P12",
+  "is_new_canonical_skill": false,
+  "preserved_canonical_skill_count": 61,
+  "reused_skills": [
+    "scientific-review",
+    "peer-review",
+    "thesis-dissertation-structure"
+  ],
+  "reused_roles": [
+    "director",
+    "supervisor_advisor",
+    "scientific_reviewer",
+    "methodologist",
+    "source_verifier",
+    "language_editor",
+    "examiner_role_e",
+    "integrity_officer",
+    "qa"
+  ],
+  "optional_domain_specialists": [
+    "groundwater_specialist",
+    "gis_analyst",
+    "cartographer",
+    "statistician"
+  ],
+  "default_mode": "DIAGNOSE_ONLY",
+  "default_write_authorization": false,
+  "default_network_policy": "DENY_BY_DEFAULT",
+  "core_engine": "core/acr/acr-engine-v12.mjs",
+  "document_adapter": "scripts/acr_document_engine.py",
+  "knowledge_manifest": "knowledge/academic-content-reduction/manifest.json",
+  "limits_doc": "docs/ACADEMIC_CONTENT_REDUCTION_LIMITS.md"
+}

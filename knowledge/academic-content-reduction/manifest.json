@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "generated_at": "2026-12-10",
+  "scale_status": "PARTIAL_PORTABLE_FOUNDING_SEED_PRE_BATCH_A",
+  "honest_disclosure": "Long-term plan targets (1,000,000 KB records & 100,000 ACR-Bench cases) are expansion targets, NOT claimed completed here. This portable founding seed supplies 600 unique deduplicated records (510 Arabic = 85%, 90 multilingual = 15%) across all 12 banks.",
+  "targets": {
+    "kb_target_total": 1000000,
+    "kb_target_arabic": 850000,
+    "kb_target_other": 150000,
+    "bench_target_total": 100000,
+    "bench_target_gold_human": 20000
+  },
+  "actuals": {
+    "unique_sources_indexed": 35,
+    "arabic_or_bilingual_sources": 10,
+    "rules_grounded": 25,
+    "actual_unique_total": 600,
+    "actual_arabic": 510,
+    "actual_multilingual": 90,
+    "arabic_ratio": 0.85,
+    "duplicates_rejected": 0,
+    "counterexample_records": 120,
+    "groundwater_records": 51,
+    "human_gold_records": 0,
+    "human_acceptance": "BLOCKED_HUMAN"
+  },
+  "split_group_prefix": "acr-kb-seed-",
+  "disjoint_bench_prefix": "acr-bench-",
+  "per_bank": {
+    "KB01": {
+      "name_ar": "الحشو والتطويل اللفظي",
+      "target_arabic": 110000,
+      "target_other": 15000,
+      "target_total": 125000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB02": {
+      "name_ar": "التكرار الدلالي والمرادفات غير المتكافئة",
+      "target_arabic": 90000,
+      "target_other": 15000,
+      "target_total": 105000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB03": {
+      "name_ar": "البلاغة العلمية والإيجاز غير المخل والتوكيد المشروع",
+      "target_arabic": 90000,
+      "target_other": 10000,
+      "target_total": 100000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB04": {
+      "name_ar": "إعادة الصياغة العلمية الرصينة والانتقالات والترابط",
+      "target_arabic": 85000,
+      "target_other": 15000,
+      "target_total": 100000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB05": {
+      "name_ar": "الاستطراد والتضخم النظري والتاريخي والمكاني والزمني",
+      "target_arabic": 65000,
+      "target_other": 10000,
+      "target_total": 75000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB06": {
+      "name_ar": "الفقرات ووظائف الخطاب والهيكلة والدمج والنقل",
+      "target_arabic": 70000,
+      "target_other": 15000,
+      "target_total": 85000,
+      "actual_unique": 50,
+      "actual_arabic": 43,
+      "actual_multilingual": 7
+    },
+    "KB07": {
+      "name_ar": "التلخيص العلمي الآمن والاستخراجي والتجريدي",
+      "target_arabic": 65000,
+      "target_other": 15000,
+      "target_total": 80000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    },
+    "KB08": {
+      "name_ar": "الحذف المخل والموانع والنتائج السلبية والاحترازات",
+      "target_arabic": 95000,
+      "target_other": 20000,
+      "target_total": 115000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    },
+    "KB09": {
+      "name_ar": "ترشيد الأدلة والاستشهادات والدراسات السابقة",
+      "target_arabic": 40000,
+      "target_other": 10000,
+      "target_total": 50000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    },
+    "KB10": {
+      "name_ar": "الخرائط والجداول والأشكال والمعادلات والملاحق",
+      "target_arabic": 50000,
+      "target_other": 10000,
+      "target_total": 60000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    },
+    "KB11": {
+      "name_ar": "تخصصات الجغرافيا والجيولوجيا والمياه الجوفية وGIS",
+      "target_arabic": 60000,
+      "target_other": 10000,
+      "target_total": 70000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    },
+    "KB12": {
+      "name_ar": "الدفاع عن المحتوى وردود التحكيم والحالات الملتبسة",
+      "target_arabic": 30000,
+      "target_other": 5000,
+      "target_total": 35000,
+      "actual_unique": 50,
+      "actual_arabic": 42,
+      "actual_multilingual": 8
+    }
+  },
+  "fts5_benchmark": {
+    "index_path": "knowledge/academic-content-reduction/indexes/acr_fts5.sqlite",
+    "index_bytes": 1044480,
+    "rules_indexed": 25,
+    "kb_records_indexed": 600,
+    "queries_tested": 20,
+    "recall_at_5": 0.95,
+    "latency_ms_p50": 0.055,
+    "latency_ms_p95": 0.255
+  }
+}

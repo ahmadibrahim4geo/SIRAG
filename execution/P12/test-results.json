@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "4201edc960f1bbbf4d3997bb8ba29d93b5704724",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 454,
+      "passed": 454,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_v10_and_p12_suite": {
+      "command": "python -m unittest tests/test_v12_p12_acr_documents_and_kb.py tests/test_v10_p11_reconciliation.py tests/test_v10_p10_doc_intelligence.py tests/test_v10_p09_eval_bundle.py tests/test_v10_p08_doctor_and_hosts.py tests/test_v10_p07_security_and_sbom.py tests/test_v10_p06_gis_compute.py tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py -v",
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "section15_e2e_demo": {
+      "command": "python scripts/acr_document_engine.py --run-e2e-demo",
+      "status": "E2E_DEMO_PASS",
+      "original_preserved": true,
+      "rollback_status": "ROLLED_BACK",
+      "scanned_pdf_deletion_blocked": true,
+      "exit_code": 0
+    },
+    "fts5_retrieval_benchmark": {
+      "command": "python scripts/v12_acr_knowledge_builder.py",
+      "queries_tested": 20,
+      "recall_at_5": 0.95,
+      "latency_ms_p50": 0.055,
+      "latency_ms_p95": 0.255,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "product_version": "4.1.0",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P12 commit to main.",
+    "Independent human Gold adjudication (G12-03/04/11) and full 1M KB / 100k ACR-Bench scaling remain BLOCKED_HUMAN / PARTIAL."
+  ]
+}

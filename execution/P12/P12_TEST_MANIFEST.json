@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "4201edc960f1bbbf4d3997bb8ba29d93b5704724",
+  "mandatory_scenarios_covered": [
+    "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10",
+    "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20",
+    "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30",
+    "T31", "T32", "T33", "T34", "T35", "T36", "T37", "T38", "T39", "T40"
+  ],
+  "gates_evaluated": {
+    "G12-01": "PASS_DETERMINISTIC",
+    "G12-02": "PASS_ZERO_VIOLATIONS_IN_FIXTURES",
+    "G12-03": "BLOCKED_HUMAN_GOLD_REQUIRED",
+    "G12-04": "BLOCKED_HUMAN_GOLD_REQUIRED",
+    "G12-05": "PASS_FIXTURES_GOLD_BLOCKED_HUMAN",
+    "G12-06": "PASS_100PCT_PROVENANCE_AND_RIGHTS",
+    "G12-07": "PARTIAL_PORTABLE_SEED_600_OF_1M",
+    "G12-08": "PASS_DOCX_PDF_FIXTURES",
+    "G12-09": "PASS_FTS5_RECALL_AT_5_0.95_P95_0.255MS",
+    "G12-10": "PASS_ZERO_REGRESSION_454_NODE_33_PYTHON_IN_SYNC",
+    "G12-11": "BLOCKED_HUMAN",
+    "G12-12": "PASS_HONEST_MEASUREMENT_RECONCILIATION"
+  },
+  "disjoint_bench_split_prefix": "acr-bench-",
+  "kb_seed_split_prefix": "acr-kb-seed-",
+  "gold_human_reviewed_count": 0
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "generated_at": "2026-12-10",
+  "baseline_commit": "4201edc960f1bbbf4d3997bb8ba29d93b5704724",
+  "artifacts": [
+    {
+      "path": "core/acr/acr-engine-v12.mjs",
+      "bytes_lf": 30186,
+      "sha256_lf": "fd09af04f99977d9ee9dd3f1ec4e1a0cdbac1046f9f40b38ed55219bf8409703"
+    },
+    {
+      "path": "scripts/v12_acr_knowledge_builder.py",
+      "bytes_lf": 42369,
+      "sha256_lf": "d1e1432e56d49f845c9aef0b3f1dfca4b6b5b925afb87086ff41ba12a29d8b69"
+    },
+    {
+      "path": "scripts/acr_document_engine.py",
+      "bytes_lf": 19682,
+      "sha256_lf": "fdca4ae30c2e0ab7c60a078d84d436e7b5c0dca36e6be802c35b5527914b5122"
+    },
+    {
+      "path": "docs/ACADEMIC_CONTENT_RATIONALIZATION.md",
+      "bytes_lf": 2525,
+      "sha256_lf": "4bf3c57044951750befc05d1e89e854234e271827a224c502f8474d448b0de1f"
+    },
+    {
+      "path": "docs/ACADEMIC_CONTENT_REDUCTION_LIMITS.md",
+      "bytes_lf": 2220,
+      "sha256_lf": "db8f976bf40be2b73b35e7a324e270c8949ebfb7ab09d272de9fa61ae24019e3"
+    },
+    {
+      "path": "workflows/recipes/academic-content-reduction.md",
+      "bytes_lf": 1705,
+      "sha256_lf": "0c0ea430800b7aca18c4edbe4f9b290d7a0d8f1f6e9b4f1d1f54be163af4dd96"
+    },
+    {
+      "path": "workflows/recipes/academic-content-reduction.json",
+      "bytes_lf": 988,
+      "sha256_lf": "cead46adc4ac7cf423623c3ecab96083e1a04bdc780acbfcffe4c18fdfa3d6b6"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/manifest.json",
+      "bytes_lf": 5007,
+      "sha256_lf": "6895aa6a695c72dd4a5da89afb6d507e6b367be47ec78250fe2b342bd4d97d14"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/sources/registry.jsonl",
+      "bytes_lf": 22916,
+      "sha256_lf": "f4933ce5947beba13ad3ae094dfe7ad6ff3443d4c9ee979039f7d96507e774a5"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/rules/rules.jsonl",
+      "bytes_lf": 15588,
+      "sha256_lf": "db6ef3f6fbfaba937dcd4cb8a531dfcbf197ded823c2b0fd5170f3b4c9ad5be3"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/licenses/RIGHTS_POLICY.md",
+      "bytes_lf": 736,
+      "sha256_lf": "6dc05c1519795e2302b941947cf46147c32e26f75776a1ac4be0492b3acee429"
+    },
+    {
+      "path": "tests/v12_p12_acr_engine.test.mjs",
+      "bytes_lf": 11530,
+      "sha256_lf": "2bee7aae0ebbcb6edcee959f0c24f4b7f917c7b93c4e95b3d67c1f70b7971cda"
+    },
+    {
+      "path": "tests/test_v12_p12_acr_documents_and_kb.py",
+      "bytes_lf": 5579,
+      "sha256_lf": "30f504d44690721048efabf6f4fa658634727020710397ef6d952642631d599b"
+    },
+    {
+      "path": "reports/phases/P12_REPORT.md",
+      "bytes_lf": 2410,
+      "sha256_lf": "585af2f6b36a21efb0bba6751f4c34b565f186ec651c4c27325007c3cd25a6cc"
+    },
+    {
+      "path": "execution/P12/P12_BASELINE.md",
+      "bytes_lf": 2100,
+      "sha256_lf": "7de8209cac2552c9bfc933320e0e80ae4bf3fb1ec09a7145468ea388232f502c"
+    },
+    {
+      "path": "execution/P12/P12_ADR.md",
+      "bytes_lf": 2651,
+      "sha256_lf": "e50764dd928df62977a0d06aad08cfcef20c381758f7c380eaed1aa75ac33fdf"
+    },
+    {
+      "path": "execution/P12/P12_RESEARCH_LEDGER.jsonl",
+      "bytes_lf": 9242,
+      "sha256_lf": "b55d0f7dfef31dbbfd72609ccb7f05c5aea14a5121da3b839c8915a7d2fa2a8d"
+    },
+    {
+      "path": "execution/P12/P12_SOURCE_RIGHTS_LEDGER.jsonl",
+      "bytes_lf": 5728,
+      "sha256_lf": "ddf7ab9e06d42aca29fabd17299331de9dd0622485fc4b9ef75a014c962c01b8"
+    },
+    {
+      "path": "execution/P12/P12_REQUIREMENTS_TRACEABILITY.csv",
+      "bytes_lf": 1451,
+      "sha256_lf": "c865e2f147d70cc072b505dc82addfdc7337f6ea51556be844d37912fdfe69e6"
+    },
+    {
+      "path": "execution/P12/P12_TEST_MANIFEST.json",
+      "bytes_lf": 1203,
+      "sha256_lf": "14071ec1831edfde55715be28cba02f327adfc1c30059a1de9a9d2c77ace3b0d"
+    },
+    {
+      "path": "execution/P12/P12_CHECKPOINTS.jsonl",
+      "bytes_lf": 2174,
+      "sha256_lf": "3817e7b25c756b78f3d96b99c99b164a88d4c18ab497075e3d9c6ccbdb8b7375"
+    },
+    {
+      "path": "execution/P12/P12_EVIDENCE.md",
+      "bytes_lf": 1753,
+      "sha256_lf": "80a15da5a52d25d88d003b1e6de65e810c302d563846b5832f8f08148d82516c"
+    },
+    {
+      "path": "execution/P12/P12_ACCEPTANCE.md",
+      "bytes_lf": 2169,
+      "sha256_lf": "8d29b5f7cf1eaa5264651d4d9246a92431d3726708829073a0cfe52197908723"
+    },
+    {
+      "path": "execution/P12/P12_HANDOFF.md",
+      "bytes_lf": 1542,
+      "sha256_lf": "0be8a934de37c59c43fb1e483f9a91044800f1010ae3d9a2a14383440ad5de36"
+    },
+    {
+      "path": "execution/P12/checkpoint.json",
+      "bytes_lf": 1592,
+      "sha256_lf": "8aa7b00c9d0c0e21493f65d0346598e69d7ec49fa86e1d08643b68574156b4cf"
+    },
+    {
+      "path": "execution/P12/test-results.json",
+      "bytes_lf": 1963,
+      "sha256_lf": "163d9dcc064c141000daeca1ed5e441e763afb8547327f9ddc85b38b94cd03d1"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB01/seed.jsonl",
+      "bytes_lf": 66632,
+      "sha256_lf": "dff413baa94b45816e5f2e56664952b68c9d9427268fc0b3c206c2bd759811d2"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB02/seed.jsonl",
+      "bytes_lf": 71550,
+      "sha256_lf": "c7ae158b78e731c02c2aff4b2318e37d53a05bd2978e09e544e2a5aa50cd8d2b"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB03/seed.jsonl",
+      "bytes_lf": 75969,
+      "sha256_lf": "661fa9ac8cb6a2c79fdabbdffad826f8ae82657758ea96077e77bdf2a9cdb7f2"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB04/seed.jsonl",
+      "bytes_lf": 72505,
+      "sha256_lf": "47edb68bdb0be1a668f4b46ad1c4b664f453702f94fecb1b171002edbc8d0b31"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB05/seed.jsonl",
+      "bytes_lf": 72547,
+      "sha256_lf": "1a8f02851b7dafc07caf973efa897d08451dc4e248372c45e25d0bb5d07b78c4"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB06/seed.jsonl",
+      "bytes_lf": 72068,
+      "sha256_lf": "0ef747de7d31c408c385f6d97215fcd6e71ee3811007e2b66aae133160e305fd"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB07/seed.jsonl",
+      "bytes_lf": 71889,
+      "sha256_lf": "9f435a59231c2016e6a5ea73858d0179a94acafd23cda683334c880db161b32f"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB08/seed.jsonl",
+      "bytes_lf": 75441,
+      "sha256_lf": "571fc755d89606f482e0feca314a7a5a164208594fbb7e9b15f1baaf27fae562"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB09/seed.jsonl",
+      "bytes_lf": 75114,
+      "sha256_lf": "609f9c80568bacceb1e74fcffc52d32a479149238dc3eb27e500b94720c19f0e"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB10/seed.jsonl",
+      "bytes_lf": 69837,
+      "sha256_lf": "c620deae050c74a579bc011a3f1e667e55c2af5e39fe4a42481c170552215da3"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB11/seed.jsonl",
+      "bytes_lf": 75520,
+      "sha256_lf": "ec35438fad5813649148b674d4387441f06a5768def19acce180208f0d15db02"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/banks/KB12/seed.jsonl",
+      "bytes_lf": 69261,
+      "sha256_lf": "061ca848e0391cf233398b34d8bbec7ffbdfb3d6b0e0a4f7be78662c1f66df15"
+    },
+    {
+      "path": "knowledge/academic-content-reduction/indexes/acr_fts5.sqlite",
+      "bytes": 1044480,
+      "sha256": "8c25df27ec54dcfcbc45c70ce5746c6d622fd4ba7c58a4f33e763549cfa746eb"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "plan_version": "10.0+P12",
+  "product_version": "4.1.0",
+  "phase": "P12",
+  "status": "PARTIAL",
+  "phase_acceptance": "PARTIAL_CORE_AND_PORTABLE_SEED_VERIFIED_GOLD_BLOCKED_HUMAN",
+  "baseline_commit": "4201edc960f1bbbf4d3997bb8ba29d93b5704724",
+  "baseline_verified_ci": {
+    "run_id": 48501180266,
+    "sha": "4201edc960f1bbbf4d3997bb8ba29d93b5704724",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-10-P12-ACR-AUTHORIZED",
+    "source": "Explicit live owner instruction ('نفذ') targeting P12_ACADEMIC_CONTENT_RATIONALIZATION_AR.md",
+    "no_prior_gate_waiver": true,
+    "release_authorized": false
+  },
+  "metrics": {
+    "sources_indexed_metadata_only": 35,
+    "rules_grounded": 25,
+    "kb_portable_seed_unique": 600,
+    "kb_portable_seed_arabic": 510,
+    "kb_portable_seed_multilingual": 90,
+    "kb_target_total": 1000000,
+    "fts5_recall_at_5": 0.95,
+    "fts5_latency_ms_p95": 0.255,
+    "mandatory_scenarios_verified": 40,
+    "node_tests_passed": 454,
+    "python_v10_p12_tests_passed": 33,
+    "gold_human_reviewed": 0
+  },
+  "open_blockers": [
+    "G12-03/G12-04/G12-05(Gold)/G12-11: Independent qualified human adjudication for GOLD_ADJUDICATED (target 20,000 cases) remains BLOCKED_HUMAN",
+    "G12-07: Portable founding seed contains 600 unique records (85% Arabic) across KB01..KB12; full 1,000,000 KB Batches A-E & 500 full-text source verification remain open",
+    "Prior P01-P11 gates remain PARTIAL / RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED; NO release or Git tag authorized"
+  ]
+}
