@@ -8,8 +8,14 @@ class MapSeries(unittest.TestCase):
         from shapely.geometry import box
         from map_series import render_series
         from PIL import Image
-        font=Path(os.environ.get("SIRAG_TEST_ARABIC_FONT","/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-        if not font.is_file():self.skipTest("Local fixture font unavailable")
+        candidates = [
+            os.environ.get("SIRAG_TEST_ARABIC_FONT"),
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            r"C:\Windows\Fonts\DejaVuSans.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+        ]
+        font = next((Path(c) for c in candidates if c and Path(c).is_file()), None)
+        if font is None:self.skipTest("Local fixture font unavailable")
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);p=root/"sample.gpkg";o=root/"series"
             gpd.GeoDataFrame({"id":["a","b"],"y1":[2,7],"y2":[6,8]},geometry=[box(0,0,100,100),box(100,0,200,100)],crs="EPSG:6933").to_file(p,layer="zones",driver="GPKG")

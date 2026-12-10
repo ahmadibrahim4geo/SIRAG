@@ -29,7 +29,7 @@ def extract(path, max_pages=100, max_rows=1000, max_chars=500000):
         text=str(text); remaining=max_chars-used; value=text[:max(0,remaining)]; used+=len(value)
         blocks.append(dict(locator=locator,text=value,truncated=len(value)<len(text),**extra))
     if suffix=='.pdf':
-        import fitz
+        import pymupdf as fitz
         with fitz.open(p) as doc:
             if doc.needs_pass: raise ValueError('Encrypted PDF unsupported')
             count=len(doc); limit=min(count,max_pages)

@@ -1,10 +1,10 @@
 import importlib.util,sys,tempfile,unittest,io
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-@unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('fitz','PIL')),'Optional PDF/image dependencies unavailable')
+@unittest.skipUnless((importlib.util.find_spec('pymupdf') or importlib.util.find_spec('fitz')) and importlib.util.find_spec('PIL'),'Optional PDF/image dependencies unavailable')
 class Corpus(unittest.TestCase):
     def test_100_pdfs(self):
-        import fitz
+        import pymupdf as fitz
         from PIL import Image,ImageDraw
         from pdf_corpus import scan
         from research_io import digest

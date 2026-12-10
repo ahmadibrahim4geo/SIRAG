@@ -19,7 +19,13 @@ def netcdf_inventory(path):
         if isinstance(v,(str,int,float,bool)) or v is None:return v
         if isinstance(v,(list,tuple)):return [scalar(x) for x in v[:100]]
         return str(v)[:1000]
-    with xr.open_dataset(p,decode_cf=False,mask_and_scale=False,cache=False) as ds:
+    try:
+        ds_ctx=xr.open_dataset(p,decode_cf=False,mask_and_scale=False,cache=False)
+    except OSError:
+        if not p.is_file():
+            raise
+        ds_ctx=xr.open_dataset(p,engine='scipy',decode_cf=False,mask_and_scale=False,cache=False)
+    with ds_ctx as ds:
         if len(ds.variables)>1000:raise ValueError('Too many variables')
         variables=[]
         for name,v in ds.variables.items():

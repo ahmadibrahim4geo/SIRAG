@@ -3,9 +3,9 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from research_io import extract, digest, bounded_zip
 class NativeExtensions(unittest.TestCase):
-    @unittest.skipUnless(all(importlib.util.find_spec(x) for x in ('fitz',)),'Optional dependencies unavailable')
+    @unittest.skipUnless(importlib.util.find_spec('pymupdf') or importlib.util.find_spec('fitz'),'Optional dependencies unavailable')
     def test_pdf_coverage(self):
-        import fitz
+        import pymupdf as fitz
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'source.pdf'; doc=fitz.open(); doc.new_page().insert_text((30,30),'Measured rainfall 20 mm'); doc.new_page(); doc.save(p); doc.close()
             h=digest(p); r=extract(p,max_pages=1); self.assertEqual(r['coverage']['total_pages'],2); self.assertEqual(r['coverage']['inspected_pages'],1); self.assertIn('20 mm',r['blocks'][0]['text']); self.assertEqual(digest(p),h)

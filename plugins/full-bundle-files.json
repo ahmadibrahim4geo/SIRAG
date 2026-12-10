@@ -651,6 +651,7 @@
   "scripts/check_arabic_dictionary_fixture.py",
   "scripts/check_derived_indexes.py",
   "scripts/check_skill_archives.py",
+  "scripts/check_workflows.py",
   "scripts/citation_integrity.mjs",
   "scripts/climate_indices.py",
   "scripts/climate_landscape.mjs",

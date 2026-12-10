@@ -44,8 +44,10 @@ class RealGeography(unittest.TestCase):
         from map_native import render
         from geometry_repair import repair_polygons
         from research_io import digest
-        g,_=self.data();font=Path(os.environ.get('SIRAG_TEST_ARABIC_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
-        if not font.is_file():self.skipTest('Local test font unavailable')
+        g,_=self.data()
+        candidates=[os.environ.get('SIRAG_TEST_ARABIC_FONT'),'/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',r'C:\Windows\Fonts\DejaVuSans.ttf',r'C:\Windows\Fonts\arial.ttf']
+        font=next((Path(c) for c in candidates if c and Path(c).is_file()),None)
+        if font is None:self.skipTest('Local test font unavailable')
         source=ROOT/'tests'/'fixtures'/'natural-earth-countries.geojson';before=digest(source)
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);input=root/'countries.gpkg';projected=root/'projected.gpkg';out=root/'density.gpkg';png=root/'density.png'

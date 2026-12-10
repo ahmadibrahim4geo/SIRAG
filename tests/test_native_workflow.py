@@ -35,8 +35,9 @@ class NativeWorkflow(unittest.TestCase):
         from shapely.geometry import box
         from native_workflow import execute
         from PIL import Image
-        font=Path(os.environ.get('SIRAG_TEST_ARABIC_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
-        if not font.is_file():self.skipTest('Local font fixture unavailable')
+        candidates=[os.environ.get('SIRAG_TEST_ARABIC_FONT'),'/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',r'C:\Windows\Fonts\DejaVuSans.ttf',r'C:\Windows\Fonts\arial.ttf']
+        font=next((Path(c) for c in candidates if c and Path(c).is_file()),None)
+        if font is None:self.skipTest('Local font fixture unavailable')
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);a=root/'areas.gpkg';b=root/'mask.gpkg'
             gpd.GeoDataFrame({'density':[10.,30.]},geometry=[box(0,0,100,100),box(100,0,200,100)],crs='EPSG:32636').to_file(a,layer='areas',driver='GPKG')

@@ -12,7 +12,7 @@ def ocr_page(page,language):
         if any(x not in langs for x in language.split('+')):return {'status':'BLOCKED','reason':'Local language data unavailable'}
         dpi=200
         if page.rect.width<=0 or page.rect.height<=0 or math.ceil(page.rect.width*dpi/72)*math.ceil(page.rect.height*dpi/72)>8_000_000:return {'status':'BLOCKED','reason':'OCR pixel limit'}
-        import fitz
+        import pymupdf as fitz
         png=page.get_pixmap(dpi=dpi,colorspace=fitz.csGRAY,alpha=False).tobytes('png')
         r=subprocess.run([exe,'stdin','stdout','-l',language,'--psm','6','tsv'],input=png,capture_output=True,timeout=45,check=True)
         if len(r.stdout)>2_000_000:return {'status':'BLOCKED','reason':'OCR output cap'}
@@ -26,7 +26,7 @@ def ocr_page(page,language):
     except (subprocess.SubprocessError,UnicodeError,ValueError,OSError,KeyError) as e:return {'status':'BLOCKED','reason':'Local OCR failed: '+type(e).__name__}
 
 def scan(directory,*,max_files=200,max_total_pages=2000,max_pages_per_file=1000,max_chars=500000,include_text=False,ocr_authorized=False,ocr_language=None,max_ocr_pages=20):
-    import fitz
+    import pymupdf as fitz
     root=Path(directory)
     if root.is_symlink():raise ValueError('Root symlink not permitted')
     root=root.resolve(strict=True)
