@@ -81,7 +81,8 @@ jobs:
         env:
           SIRAG_VALIDATION_DEFER_DESKTOP_GIS: '1'
           SIRAG_VALIDATION_DEFER_WORD_COM: '1'
-        run: python -m unittest discover -s tests -p "test_*.py" -v
+        run: |
+          python -c "import sys, unittest; suite = unittest.defaultTestLoader.discover('tests', pattern='test_*.py'); res = unittest.TextTestRunner(verbosity=2).run(suite); [print(f'::error::{t.id()} :: {tb.strip().splitlines()[-1][:300]}') for t, tb in (res.failures + res.errors)]; sys.exit(0 if res.wasSuccessful() else 1)"
       - name: Build and verify all 18 archives on Windows (CRLF canonical parity)
         run: |
           $distDir = Join-Path $env:RUNNER_TEMP "sirag-dist"
