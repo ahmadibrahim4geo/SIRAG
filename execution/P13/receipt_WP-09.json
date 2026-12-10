@@ -1,0 +1,14 @@
+{
+  "wp": "WP-09",
+  "blocker_id": "B-09",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:04:07.353833+00:00",
+  "status": "PASS_AUTOMATED_FIXTURE",
+  "tier": "AUTOMATED_FIXTURE",
+  "total_cases": 300,
+  "passed": 300,
+  "failed_count": 0,
+  "failed_samples": [],
+  "elapsed_ms": 6097.7,
+  "roadmap_note": "V8 12,000/60,000 planning numbers moved to roadmap R-04 per P13 §6.3."
+}

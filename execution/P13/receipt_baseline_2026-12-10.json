@@ -1,0 +1,82 @@
+{
+  "package": "A",
+  "executed_at": "2026-12-10T09:46:00Z",
+  "repo_root": "D:/My Software/Skills/SIRAG",
+  "branch": "main",
+  "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
+  "remote_origin": "https://github.com/ahmadibrahim4geo/SIRAG.git",
+  "working_tree_dirty_preexisting": true,
+  "environment": {
+    "os": "Windows",
+    "node_version": "v26.7.0",
+    "python_version": "3.14.7",
+    "git_in_path": false,
+    "git_discovered_paths": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.6.10\\resources\\app\\git\\cmd\\git.exe",
+      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.7.1\\resources\\app\\git\\cmd\\git.exe"
+    ],
+    "git_version": "git version 2.56.1.windows.2",
+    "ram_total_gb": 31.8,
+    "ram_free_gb": 16.7,
+    "disk_d_free_gb": 141.1,
+    "disk_c_free_gb": 49.9,
+    "preexisting_cache_files": [
+      "isotc211/isotc211-full.gcr",
+      "quran/cache_manifest.json",
+      "quran/tanzil_simple.download",
+      "ud_arabic_padt/ar_padt-ud-test.conllu"
+    ]
+  },
+  "baseline_ci_checks": {
+    "node_tests": {
+      "command": "node scripts/run_node_tests.mjs",
+      "exit_code": 0,
+      "total": 463,
+      "pass": 463,
+      "fail": 0,
+      "skipped": 0,
+      "duration_s": 6.0
+    },
+    "python_full_unittest": {
+      "command": "python -m unittest discover -s tests -p 'test_*.py'",
+      "exit_code": 1,
+      "total": 314,
+      "pass": 291,
+      "fail": 1,
+      "skipped": 22,
+      "duration_s": 21.7,
+      "failure_detail": "test_anti_stub_scan.py caught EMPTY_FILE at scripts/quran_reference/__init__.py"
+    },
+    "derived_indexes": {
+      "command": "python scripts/check_derived_indexes.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "drift": 0
+    },
+    "canonical_registry": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "exit_code": 0,
+      "status": "IN_SYNC",
+      "product_version": "4.1.0",
+      "counts": {
+        "skills": 61,
+        "methods": 128,
+        "mcp": 39,
+        "board_roles": 16
+      },
+      "drift": []
+    },
+    "critic_ledger": {
+      "file": "execution/P13/critic_ledger.jsonl",
+      "total": 4,
+      "valid": 4,
+      "errors": []
+    },
+    "overclaim_lint": {
+      "command": "python scripts/overclaim_lint.py execution reports",
+      "exit_code": 0,
+      "findings": 22
+    }
+  }
+}

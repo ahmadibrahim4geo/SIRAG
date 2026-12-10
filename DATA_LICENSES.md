@@ -76,3 +76,19 @@ SIRAG withheld coordinates for 136 Pleiades records whose primary or secondary s
 - **AlphaEarth Foundations (`GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`):** Embedding outputs carry `CC-BY-4.0` attribution when accessed under permitted Earth Engine or open GCS mirrors; **Requester Pays** GCS buckets remain explicitly gated behind user billing approval and are never silently fetched by SIRAG.
 - **Hydrogeology & Hydraulics Manuals:** USGS (`MODFLOW 6`, `PHREEQC`), EPA (`SWMM 5.2`), *The Groundwater Project* (`Freeze & Cherry`), `Kruseman & de Ridder` (`ILRI`), and IAEA manuals follow their respective public-domain / open-access attributions without bundling external binaries.
 - **National Engineering Drainage Manuals (`SA`, `AE-*`, `EG`, `QA`, `OM`, `KW`, `BH`):** Authority names are metadata identifiers only; project-specific editions must be supplied by the supervising engineer.
+
+## 6. P13 Reference-Only Policy & Local External Evaluation Caches (`OWNER-DELEGATED-2026-12-10-P13`)
+
+SIRAG officially adopts a **Reference-Only Policy** for third-party linguistic, terminological, and benchmark corpora: no restricted, verbatim-only, copyleft, or share-alike external corpus is redistributed inside this MIT repository or its packaged archives. This policy substantially reduces licensing risk (final legal determinations remain outside automated agent authority).
+
+External evaluation datasets downloaded locally into the out-of-repo cache (`%LOCALAPPDATA%\SIRAG\cache` on Windows, `~/.cache/sirag` otherwise) are read-only, SHA-256 verified, and never committed or bundled:
+
+| External Evaluation Source | License & Conditions | Local-Only Use in SIRAG |
+| --- | --- | --- |
+| **Tanzil Quran Text (`simple`)** (`https://tanzil.net`) | `CC BY 3.0`, verbatim copies only, no modification, attribution + link required | Read-only positive reference for Arabic grammar/diacritization gates (`Q1`, `Q2`, `classical_quranic` stratum) |
+| **Quranic Arabic Corpus 0.4** (`https://corpus.quran.com`) | `GNU GPL`, verbatim copies only, no modification, attribution + link required | Read-only local morphology/syntax reference (`Q3`, `Q4`); never bundled in MIT repo |
+| **FLORES+ `devtest`** (`openlanguagedata/flores_plus`) | `CC BY-SA 4.0` + gated evaluation-integrity terms | Local translation evaluation (`ar<->en`, `ar<->fr`); never committed to prevent benchmark leakage |
+| **ISO/TC 211 Multi-Lingual Glossary of Terms (MLGT)** (`https://github.com/ISO-TC211/TMG`) | Open standards terminology reference | Pair/locator cross-matching only (`SOURCE_ATTESTED`); full glossary never copied |
+| **Crossref / Retraction Watch Database** (`https://gitlab.com/crossref/retraction-watch-data`) | `CC0-1.0` (public domain metadata; attribution requested) | Retraction detection benchmark (`WP-14`) |
+| **UD Arabic-PADT / WikiNews-2024** | `CC BY-NC-SA` / unspecified repo license | Optional local-only MSA evaluation complement; never bundled |
+

@@ -1,0 +1,99 @@
+{
+  "wp": "WP-18",
+  "blocker_id": "B-18",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:25:55.359140+00:00",
+  "status": "SOURCE_ATTESTED",
+  "tier": "SOURCE_CORROBORATED",
+  "core_1000_summary": {
+    "total": 1000,
+    "attested_or_corroborated": 999,
+    "attested_pct": 99.9,
+    "target_pct": 80.0,
+    "gate_pass": true,
+    "tier_breakdown": {
+      "SOURCE_CORROBORATED": 55,
+      "UNATTESTED": 1,
+      "SOURCE_ATTESTED": 944
+    },
+    "exact_isotc211_matches_in_core": 56
+  },
+  "disambiguation_pairs_12": {
+    "total": 12,
+    "pairs": [
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      },
+      {
+        "pair_id": null,
+        "sources_count": 0,
+        "sources": [],
+        "tier": "CURATED_V10_PAIR"
+      }
+    ]
+  },
+  "remaining_geolex_roadmap": "R-07 (remaining 19,263 concepts upgraded in batches; EXPERT_REVIEWED stays human-only)."
+}

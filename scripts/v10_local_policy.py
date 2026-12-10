@@ -164,8 +164,10 @@ def require_private_file(contract, target, action):
 
 
 def require_v10_cli_contract(contract_or_path, *, actions, read_paths=(), write_paths=()):
-    """Opt-in V10 gate for direct Python document/folder CLIs; legacy calls unchanged."""
+    """Opt-in V10 gate for direct Python document/folder CLIs; legacy calls unchanged unless SIRAG_STRICT_V10=1."""
     if contract_or_path is None:
+        if os.environ.get("SIRAG_STRICT_V10", "").strip() == "1":
+            raise ValueError("SIRAG_STRICT_V10=1 requires an explicit V10 task contract")
         return None
     if isinstance(contract_or_path, (str, Path)):
         _reject_unc_or_nul(contract_or_path)

@@ -1,0 +1,44 @@
+{
+  "wp": "WP-21",
+  "blocker_id": "B-21",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:26:00Z",
+  "status": "AI_VISUAL_CRITIC_REVIEWED",
+  "tier": "AI_CRITIC_REVIEWED",
+  "human_reviewed": false,
+  "round_1_defects_caught_and_fixed": [
+    "Removed w:jc='right' inside <w:bidi/> paragraphs (Word OOXML flips right-jc to left edge in bidi mode) in scripts/v10_p10_academic_doc_runner.py and scripts/p13_wp21_visual_and_font_audit.py.",
+    "Added <w:bidiVisual/> + cell-level <w:bidi/>/<w:rtl/> to Arabic tables so column order and parentheses '(م)' / '(ملغم/ل)' render cleanly."
+  ],
+  "tier1_locales": {
+    "ar-EG": {
+      "word_version": "16.0",
+      "pages": 3,
+      "blank_pages": 0,
+      "replacement_char_tofu_hits": 0,
+      "embedded_fonts_count": 11,
+      "pdf_sha256": "e63143cfe9abcfd6ee6393ca38996cce393a7757347c75d6f9e57b4739fc4407",
+      "rendered_pngs": [
+        "execution/P13/visual_samples/ar-EG_p1.png",
+        "execution/P13/visual_samples/ar-EG_p2.png",
+        "execution/P13/visual_samples/ar-EG_p3.png"
+      ],
+      "visual_critic_verdict": "PASS"
+    },
+    "en-US": {
+      "word_version": "16.0",
+      "pages": 3,
+      "blank_pages": 0,
+      "replacement_char_tofu_hits": 0,
+      "embedded_fonts_count": 4,
+      "pdf_sha256": "7fbb39b920fa238d81210e2e6df097f0f9928957dd54123ac3374cb42256d470",
+      "rendered_pngs": [
+        "execution/P13/visual_samples/en-US_p1.png",
+        "execution/P13/visual_samples/en-US_p2.png",
+        "execution/P13/visual_samples/en-US_p3.png"
+      ],
+      "visual_critic_verdict": "PASS"
+    }
+  },
+  "other_13_locales": "NOT_VISUALLY_VERIFIED"
+}

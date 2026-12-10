@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sirag/p13/ai_critic_record.schema.json",
+  "title": "SIRAG AI critic / AI jury review record (addendum P13 §3)",
+  "type": "object",
+  "required": ["record_id", "item_id", "item_type", "tier", "actor", "verdict", "checks", "evidence_locator", "tool_version", "input_sha256", "producer_session_id", "critic_session_id", "created_at"],
+  "properties": {
+    "record_id": { "type": "string", "pattern": "^CRIT-[0-9A-Za-z_-]+$" },
+    "item_id": { "type": "string" },
+    "item_type": { "enum": ["geolex_term", "awib_card", "method", "acr_decision", "map_or_document", "language_correction", "inherited_row", "other"] },
+    "tier": { "enum": ["AI_CRITIC_REVIEWED", "AI_JURY_REVIEWED"] },
+    "actor": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "const": "ai" }, "delegation_id": { "const": "OWNER-DELEGATED-2026-12-10-P13" } }
+    },
+    "models": { "type": "array", "items": { "type": "string" }, "description": "Distinct model identifiers; >= 2 for AI_JURY_REVIEWED" },
+    "single_model": { "type": "boolean" },
+    "agreement": { "type": "number", "description": "Krippendorff alpha (nominal) for jury records" },
+    "verdict": { "enum": ["ACCEPT", "REVISE", "REJECT", "UNRESOLVED"] },
+    "state": { "enum": ["FINAL", "CONFLICTED", "AWAITING_RESEARCHER_FEEDBACK"] },
+    "basis": { "enum": ["EXTERNAL_EVIDENCE", "TOOL_OUTPUT", "NUMBERED_RULE", "MODEL_KNOWLEDGE_ONLY"] },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["check", "result"],
+        "properties": {
+          "check": { "type": "string" },
+          "result": { "enum": ["PASS", "FAIL", "UNRESOLVED"] },
+          "evidence_locator": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "proposed_revision": { "type": "string" },
+    "evidence_locator": { "type": "string", "minLength": 3 },
+    "tool_version": { "type": "string" },
+    "input_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "producer_session_id": { "type": "string" },
+    "critic_session_id": { "type": "string" },
+    "spot_check_of": { "type": "string", "description": "record_id re-checked (10% sampling rule)" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "human_reviewed": { "const": false, "description": "Always false: AI review is never human review" }
+  },
+  "allOf": [
+    { "if": { "properties": { "tier": { "const": "AI_JURY_REVIEWED" } } }, "then": { "required": ["models", "agreement"], "properties": { "models": { "minItems": 2 } } } }
+  ],
+  "additionalProperties": false
+}

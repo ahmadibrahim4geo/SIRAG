@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-10T12:28:26.443064+00:00",
+  "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
+  "branch": "main",
+  "candidate_release_version": "v4.2.0-rc.1",
+  "publish_authorized": false,
+  "publish_gate_status": "RC_LOCAL_VERIFIED_PENDING_PUBLISH_AUTHORIZATION",
+  "critical_failures": [],
+  "derived_indexes_status": "PASS",
+  "canonical_registry_status": "IN_SYNC",
+  "critic_ledger_entries": 5,
+  "receipts_count": 31,
+  "receipts_index": {
+    "receipt_baseline_2026-12-10": {
+      "file": "execution/P13/receipt_baseline_2026-12-10.json",
+      "sha256": "b74ffc19b68d03a0d4c69d9ce9cd30becc2f08e1327160b6b57157dc11d00c44",
+      "status": null,
+      "tier": null,
+      "executed_at": "2026-12-10T09:46:00Z"
+    },
+    "receipt_R01_R07_roadmap_progress": {
+      "file": "execution/P13/receipt_R01_R07_roadmap_progress.json",
+      "sha256": "c70fa254b6f23e16c1a1f7086495a5bfd24a01c3323e556b649e7080965ba543",
+      "status": null,
+      "tier": null,
+      "executed_at": "2026-12-10T12:22:10.838284+00:00"
+    },
+    "receipt_WP-01": {
+      "file": "execution/P13/receipt_WP-01.json",
+      "sha256": "73461dda9e69805f202307119ba95cf554f102e0abe500fae15d664276cf4c3b",
+      "status": "MEASURED_OPENAI_TOKENIZERS_ONLY",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": null
+    },
+    "receipt_WP-02": {
+      "file": "execution/P13/receipt_WP-02.json",
+      "sha256": "391ed5ff5ae54ec65276d59cb5e9c1adc18db4fe91181f3ab570f1a1b0988222",
+      "status": "AI_CRITIC_REVIEWED_AND_REVISED",
+      "tier": "AI_CRITIC_REVIEWED",
+      "executed_at": "2026-12-10T09:06:00Z"
+    },
+    "receipt_WP-03": {
+      "file": "execution/P13/receipt_WP-03.json",
+      "sha256": "802f4536bdf04b241d1b639026820534e81bc03e4d37815c9acf13d8eacd5973",
+      "status": "OPTIONAL_TOOL_PROBED_NOT_INSTALLED",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T12:25:46.471545+00:00"
+    },
+    "receipt_WP-04": {
+      "file": "execution/P13/receipt_WP-04.json",
+      "sha256": "e3992eef3161d9202eea924e136d937758f5ada87a9b8e41f4ac1417ab9b796a",
+      "status": "PASS",
+      "tier": null,
+      "executed_at": null
+    },
+    "receipt_WP-05": {
+      "file": "execution/P13/receipt_WP-05.json",
+      "sha256": "9f19c33f2b2da20f0c60dad83cf8c8da0c5818dbbcbd9b4bb244d79055bafaad",
+      "status": "PARTIAL",
+      "tier": "EXTERNAL_GOLD_EVALUATED",
+      "executed_at": "2026-12-10T12:25:46.471545+00:00"
+    },
+    "receipt_WP-06": {
+      "file": "execution/P13/receipt_WP-06.json",
+      "sha256": "69a06b198c82113de8afa674df4fdec0df80c87cfd48935b4831679e93d38f6e",
+      "status": "AI_CRITIC_REVIEWED_AB_20_OF_20_SAFE",
+      "tier": "AI_CRITIC_REVIEWED",
+      "executed_at": "2026-12-10T09:29:09.336118+00:00"
+    },
+    "receipt_WP-07": {
+      "file": "execution/P13/receipt_WP-07.json",
+      "sha256": "e8bf1281a1f5e04389a5bbc415657afc7da375e7e49b020fcfed45065bc34542",
+      "status": "PASS",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T11:05:00+02:00"
+    },
+    "receipt_WP-08": {
+      "file": "execution/P13/receipt_WP-08.json",
+      "sha256": "54f762034cc99f607f7f8cae91aec337f1fd3792d5ba0f6fb0121d841a2af8c8",
+      "status": "PASS",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T11:02:00+02:00"
+    },
+    "receipt_WP-09": {
+      "file": "execution/P13/receipt_WP-09.json",
+      "sha256": "a7dedefd3558b7ef5ae145034a6ca3a1002ae4beeacc71fdf4835d13cadd0f00",
+      "status": "PASS_AUTOMATED_FIXTURE",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T09:04:07.353833+00:00"
+    },
+    "receipt_WP-10": {
+      "file": "execution/P13/receipt_WP-10.json",
+      "sha256": "d4fe8564335373d73d5fb181103ef0b4e29e978062f8b7fc717255bef9b070df",
+      "status": "ANTIGRAVITY_HOST_VERIFIED_PLUS_LIVE_MCP_PROTOCOL_AND_9HOST_MATRIX",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T10:02:28.725Z"
+    },
+    "receipt_WP-11": {
+      "file": "execution/P13/receipt_WP-11.json",
+      "sha256": "15a54df5f7b9511a809f57de0f6b03f73cc8b47a22d344f0ea89f9e63226eae7",
+      "status": "LIVE_VERIFIED_2026-12-10",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T09:01:31.568127+00:00"
+    },
+    "receipt_WP-12": {
+      "file": "execution/P13/receipt_WP-12.json",
+      "sha256": "bae158f0c73ce426a0af72a1aa35ff874b09e51fb56544c5bece294a57c8c495",
+      "status": "IN_HOST_MULTIMODEL_PAIRED_N20_VERIFIED_EXTERNAL_VENDORS_NOT_RUN",
+      "tier": "AI_JURY_REVIEWED",
+      "executed_at": "2026-12-10T12:21:56.507148+00:00"
+    },
+    "receipt_WP-13": {
+      "file": "execution/P13/receipt_WP-13.json",
+      "sha256": "4ee4ba37c390426b1174ae24604df59178a706c735e12b73759b3f0fc0b80c5a",
+      "status": "POLICY_ADOPTED_DELEGATED",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T11:02:00+02:00"
+    },
+    "receipt_WP-14": {
+      "file": "execution/P13/receipt_WP-14.json",
+      "sha256": "43c751d51c5290f52133d6737145bf653aba7f8689094a0ab17a6650e2196d5d",
+      "status": "EXTERNAL_GOLD_EVALUATED",
+      "tier": "EXTERNAL_GOLD_EVALUATED",
+      "executed_at": "2026-12-10T09:13:17.171225+00:00"
+    },
+    "receipt_WP-15": {
+      "file": "execution/P13/receipt_WP-15.json",
+      "sha256": "4a1940ff0fd8ca39d054deac10941aef558308e0f2a044a625627a514ebf9a40",
+      "status": "APPROVED_SOURCE_ATTESTED",
+      "tier": "SOURCE_ATTESTED",
+      "executed_at": "2026-12-10T09:27:56.615876+00:00"
+    },
+    "receipt_WP-16": {
+      "file": "execution/P13/receipt_WP-16.json",
+      "sha256": "b4526911e193fe220fc722181b95ac4d0749d34c7ba9a708278d5be0297e2326",
+      "status": "VERIFIED_AUTHORIZED_DISTRIBUTION",
+      "tier": "EXTERNAL_GOLD_EVALUATED",
+      "executed_at": "2026-12-10T09:58:00Z"
+    },
+    "receipt_WP-16_MSA_PADT": {
+      "file": "execution/P13/receipt_WP-16_MSA_PADT.json",
+      "sha256": "c8d96a9b64dea50eac7d4db2b4cd18ee307e2856d7ee774a91335cf26f36cae4",
+      "status": null,
+      "tier": "EXTERNAL_GOLD_EVALUATED",
+      "executed_at": "2026-12-10T09:25:15.310811+00:00"
+    },
+    "receipt_WP-16_Q1": {
+      "file": "execution/P13/receipt_WP-16_Q1.json",
+      "sha256": "d4a0a62f24085eef8a47dfe4d3a4128291f57c0546773c73fdbd26b8242bcda5",
+      "status": "Q1",
+      "tier": null,
+      "executed_at": null
+    },
+    "receipt_WP-16_Q1_undiacritized": {
+      "file": "execution/P13/receipt_WP-16_Q1_undiacritized.json",
+      "sha256": "6d00a5c239802cf2d1261067cf3c73231774d9179b48e70db308dcbe099ed5d3",
+      "status": "Q1",
+      "tier": null,
+      "executed_at": null
+    },
+    "receipt_WP-16_Q2": {
+      "file": "execution/P13/receipt_WP-16_Q2.json",
+      "sha256": "d5ffaad272defb84eccacf27456f17333da69eab9599e5a01c2c42cefcc9f290",
+      "status": "Q2",
+      "tier": null,
+      "executed_at": null
+    },
+    "receipt_WP-16_Q2_ablation": {
+      "file": "execution/P13/receipt_WP-16_Q2_ablation.json",
+      "sha256": "b49a64e5a5d2a0d5c3ce2f519ad83dda86de6b541d7cbcf729b6b372c702022c",
+      "status": null,
+      "tier": null,
+      "executed_at": "2026-12-10T09:58:30.462772+00:00"
+    },
+    "receipt_WP-16_Q3": {
+      "file": "execution/P13/receipt_WP-16_Q3.json",
+      "sha256": "9c8e889142102ca0f87cca267de92de71606ef246bf058c790df112dfb92289e",
+      "status": "Q3",
+      "tier": null,
+      "executed_at": null
+    },
+    "receipt_WP-17": {
+      "file": "execution/P13/receipt_WP-17.json",
+      "sha256": "872b271c42ea5c6b33208ab62c7c265955cf15b194873b23c3076c9cb83bd4c0",
+      "status": "FLORES200_AND_SACREBLEU_VERIFIED_FLORES_PLUS_GATED",
+      "tier": "EXTERNAL_GOLD_EVALUATED",
+      "executed_at": "2026-12-10T09:54:53.825914+00:00"
+    },
+    "receipt_WP-18": {
+      "file": "execution/P13/receipt_WP-18.json",
+      "sha256": "d5f06a8919a448533a28fa97a01f2e5f8b11833cd747688cc0d4e5b98d486a66",
+      "status": "SOURCE_ATTESTED",
+      "tier": "SOURCE_CORROBORATED",
+      "executed_at": "2026-12-10T09:25:55.359140+00:00"
+    },
+    "receipt_WP-19": {
+      "file": "execution/P13/receipt_WP-19.json",
+      "sha256": "dbbb7879cd9aeb3e3f74e612a42f73acefe8b3c8c7634fe47224802d9686b354",
+      "status": "PUBLISHED_EXAMPLE_REPRODUCED",
+      "tier": "PUBLISHED_EXAMPLE_REPRODUCED",
+      "executed_at": "2026-12-10T09:15:42.332889+00:00"
+    },
+    "receipt_WP-21": {
+      "file": "execution/P13/receipt_WP-21.json",
+      "sha256": "67a653a4356300d4cc67e2e335b43c3be0f7f426d2b81777ede52006365f94db",
+      "status": "AI_VISUAL_CRITIC_REVIEWED",
+      "tier": "AI_CRITIC_REVIEWED",
+      "executed_at": "2026-12-10T09:26:00Z"
+    },
+    "receipt_WP-23_24": {
+      "file": "execution/P13/receipt_WP-23_24.json",
+      "sha256": "44b60a6e33655279182a19b58e2c9467e30433d1296a3822d7afc0aec1d546a6",
+      "status": "RC_LOCAL_VERIFIED_PENDING_PUBLISH_AUTHORIZATION",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": "2026-12-10T12:28:26.173979+00:00"
+    },
+    "receipt_WP-26": {
+      "file": "execution/P13/receipt_WP-26.json",
+      "sha256": "8052cac67c5bc18b08505dbb4f53c90ccf097cbe3bc606658325cf7ce86fd224",
+      "status": "INVARIANTS_PASS_AND_SILVER_CRITIC_AUDITED",
+      "tier": "AI_CRITIC_REVIEWED",
+      "executed_at": "2026-12-10T09:29:09.336118+00:00"
+    },
+    "receipt_WP-27": {
+      "file": "execution/P13/receipt_WP-27.json",
+      "sha256": "7d6fa99635a060ef29b9cf934cef88cfbc8a036c059a8c5b21220b88a0af0ca8",
+      "status": "PASS_SYNTHETIC_MULTIPAGE",
+      "tier": "AUTOMATED_FIXTURE",
+      "executed_at": null
+    }
+  }
+}

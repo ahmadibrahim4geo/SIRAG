@@ -1,0 +1,25 @@
+{
+  "gate": "Q2",
+  "stratum": "classical_quranic",
+  "verse_alignment_violations": 0,
+  "internal_ref_marked": 201245,
+  "final_ref_marked": 50869,
+  "final_placed": 5528,
+  "final_correct": 5472,
+  "internal_placed": 4695,
+  "internal_correct": 4683,
+  "internal_precision": 0.997444,
+  "internal_coverage": 0.02333,
+  "final_precision": 0.98987,
+  "final_coverage": 0.108671,
+  "targets": {
+    "internal_precision": 0.97,
+    "final_precision": 0.9,
+    "rule": "first run = baseline; then no regression"
+  },
+  "source": {
+    "kind": "tanzil_simple",
+    "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+    "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required"
+  }
+}

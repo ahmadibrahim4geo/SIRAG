@@ -1,0 +1,173 @@
+{
+  "wp": "WP-10",
+  "executed_at": "2026-12-10T10:02:28.725Z",
+  "total_entries": 10,
+  "named_hosts_count": 9,
+  "live_mcp_protocol_suite": {
+    "server_script": "scripts/sirag_mcp.mjs",
+    "initialize": {
+      "ok": true,
+      "protocolVersion": "2024-11-05",
+      "serverInfo": {
+        "name": "sirag-mcp",
+        "version": "4.1.0"
+      }
+    },
+    "tools_list": {
+      "ok": true,
+      "count": 39,
+      "unique_count": 39,
+      "schemas_valid": true
+    },
+    "read_only_arabic_call": {
+      "ok": true,
+      "methods_response_bytes": 321,
+      "arabic_audit_response_bytes": 67,
+      "utf8_preserved": true
+    },
+    "invalid_tool_error": {
+      "ok": true,
+      "code": -32601,
+      "isError": false
+    },
+    "scope_denial_traversal": {
+      "ok": true,
+      "error_or_flagged": true
+    },
+    "clean_shutdown": {
+      "ok": true,
+      "exit_code": 0,
+      "stderr_bytes": 0
+    },
+    "status": "PASS"
+  },
+  "hosts": [
+    {
+      "host_id": "portable",
+      "installed": true,
+      "version": "Agent Skills Spec + stdio MCP",
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": false,
+      "status": "PROTOCOL_AND_PACKAGE_VERIFIED",
+      "evidence": "Portable archive & stdio MCP verified live via independent JSON-RPC client (39/39 tools)."
+    },
+    {
+      "host_id": "codex",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN",
+      "evidence": "Host CLI/UI not installed locally; native plugin manifest & live stdio MCP protocol verified independently; community template at .github/ISSUE_TEMPLATE/host-verification.yml."
+    },
+    {
+      "host_id": "chatgpt",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": false,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PACKAGED_ONLY_CLOUD_UI_NOT_RUN",
+      "evidence": "Cloud web UI host requires owner account login; portable skill archive validated offline; community verification template available."
+    },
+    {
+      "host_id": "claude-code",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN",
+      "evidence": "Host CLI/UI not installed locally; native plugin manifest & live stdio MCP protocol verified independently; community template at .github/ISSUE_TEMPLATE/host-verification.yml."
+    },
+    {
+      "host_id": "claude-ai",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": false,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PACKAGED_ONLY_CLOUD_UI_NOT_RUN",
+      "evidence": "Cloud web UI host requires owner account login; portable skill archive validated offline; community verification template available."
+    },
+    {
+      "host_id": "antigravity",
+      "installed": true,
+      "version": "Active Host Session (Windows)",
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": true,
+      "ui_verified": true,
+      "auth_required": false,
+      "status": "HOST_VERIFIED",
+      "evidence": "Active host discovered .agents/skills/sirag/SKILL.md, loaded AGENTS.md, ran live local tools & isolated subagents, and passed live MCP stdio suite."
+    },
+    {
+      "host_id": "cursor",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN",
+      "evidence": "Host CLI/UI not installed locally; native plugin manifest & live stdio MCP protocol verified independently; community template at .github/ISSUE_TEMPLATE/host-verification.yml."
+    },
+    {
+      "host_id": "gemini-cli",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN",
+      "evidence": "Host CLI/UI not installed locally; native plugin manifest & live stdio MCP protocol verified independently; community template at .github/ISSUE_TEMPLATE/host-verification.yml."
+    },
+    {
+      "host_id": "github-copilot",
+      "installed": false,
+      "version": null,
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN",
+      "evidence": "Host CLI/UI not installed locally; native plugin manifest & live stdio MCP protocol verified independently; community template at .github/ISSUE_TEMPLATE/host-verification.yml."
+    },
+    {
+      "host_id": "opencode",
+      "installed": true,
+      "version": "opencode v2.4.5",
+      "package_verified": true,
+      "mcp_protocol_verified": true,
+      "live_host_verified": false,
+      "ui_verified": false,
+      "auth_required": true,
+      "status": "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED_LLM_AUTH_NOT_RUN",
+      "evidence": "opencode v2.4.5 found at C:\\Users\\ahmad\\AppData\\Roaming\\npm\\opencode; isolated layout verified (true); live LLM session not run to avoid external API auth/cost."
+    }
+  ],
+  "summary_counts": {
+    "installed_locally": 3,
+    "package_verified": 10,
+    "mcp_protocol_verified": 8,
+    "live_host_ui_verified": 1
+  },
+  "separation_notice": "MCP protocol verification is strictly separated from live host UI verification. No uninstalled or cloud-gated host is claimed as UI-verified."
+}

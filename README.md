@@ -44,6 +44,8 @@ The GeoLex inventory contains **20,263 concepts** (`134` acronyms, `2,296` align
 
 The source code uses the [MIT License](LICENSE). Distributed datasets and vocabulary retain their upstream terms and attribution. [Data licenses](DATA_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
+> **Verification Disclosure (P13 §9):** SIRAG has not undergone independent pre-release human expert certification. Verification relies on: (1) deterministic automated test suites, (2) published human-created external references — including the verified Tanzil Quran text (`classical_quranic` stratum), ISO/TC 211 MLGT, Crossref/Retraction Watch (CC0), and worked scientific/USGS examples, and (3) evidence-backed AI critical review (`SILVER`). All outputs remain `suggest-only` under the researcher's final scientific responsibility. Feedback is welcomed via the [Researcher Feedback template](.github/ISSUE_TEMPLATE/researcher-feedback.yml).
+
 ## Platform packages
 
 - **Portable skill.** Choose a 4.1.0 ZIP from [platform downloads](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) and stage it in your host. Each ZIP carries the canonical workflow and notice. Match the file against the [SHA-256 list](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).

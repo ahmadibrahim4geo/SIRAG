@@ -1,0 +1,87 @@
+{
+  "gate_id": "WP-05",
+  "wp": "WP-05",
+  "blocker_id": "B-05",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T12:25:46.471545+00:00",
+  "status": "PARTIAL",
+  "tier": "EXTERNAL_GOLD_EVALUATED",
+  "verified_tools_count": 2,
+  "verified_tools": [
+    "epa_swmm_pyswmm",
+    "qgis_gdal_rasterio"
+  ],
+  "tools": {
+    "modflow6_flopy": {
+      "tool": "modflow6_flopy",
+      "status": "INSTALLED",
+      "flopy_version": "3.12.0",
+      "mf6_binary": null,
+      "reason": "FloPy installed; mf6 binary not yet fetched (run with --allow-network)."
+    },
+    "epa_swmm_pyswmm": {
+      "tool": "epa_swmm_pyswmm",
+      "status": "REFERENCE_VERIFIED",
+      "version": "1.0.1",
+      "reference_benchmark": "10 ha 50%-impervious catchment + 200m circular conduit kinematic-wave storm hydrograph",
+      "result": {
+        "peak_subcatchment_runoff_cms": 0.3539,
+        "peak_outfall_inflow_cms": 0.3464,
+        "runoff_continuity_error_pct": 0.0,
+        "routing_continuity_error_pct": 0.0,
+        "units": "CMS (m3/s)"
+      },
+      "limitation": "Miniature synthetic catchment verification only; not design certification."
+    },
+    "phreeqc_usgs": {
+      "tool": "phreeqc_usgs",
+      "status": "NOT_RUN",
+      "installed": false,
+      "reason": "phreeqpython/IPhreeqc not available for Python 3.14.7: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import phreeqpython; print('ok')\n    ^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No m"
+    },
+    "qgis_gdal_rasterio": {
+      "tool": "qgis_gdal_rasterio",
+      "status": "REFERENCE_VERIFIED",
+      "qgis_installations_discovered": [
+        "C:\\Program Files\\QGIS 4.2.3"
+      ],
+      "gdalinfo_executable": "C:\\Program Files\\QGIS 4.2.3\\bin\\gdalinfo.exe",
+      "gdal_version": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+      "gdalinfo_readback_verified": true,
+      "result": {
+        "rasterio_version": "1.5.2",
+        "crs": "EPSG:32636",
+        "bounds_m": [
+          320000.0,
+          3319940.0,
+          320090.0,
+          3320000.0
+        ],
+        "nodata": -9999.0,
+        "valid_mean_elev_m": 120.0,
+        "polygon_valid": true,
+        "polygon_area_m2": 5400.0,
+        "crs_roundtrip_error_m": 0.0
+      }
+    },
+    "arcgis_pro_arcpy": {
+      "tool": "arcgis_pro_arcpy",
+      "status": "DISCOVERED",
+      "installed": true,
+      "python_exe": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+      "reason": "ArcGIS Pro Python discovered but ArcPy probe did not pass (license/auth): TIMEOUT after 20s"
+    },
+    "google_earth_engine": {
+      "tool": "google_earth_engine",
+      "status": "DISCOVERED",
+      "credentials_present": true,
+      "earthengine_api_installed": false,
+      "local_fallback": "VERIFIED (rasterio/GDAL/PyProj/STAC open pipeline)",
+      "reason": "Pre-existing GEE credentials file detected (never read/printed), but earthengine-api Python client is not installed: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ee; print(ee.__version__)\n    ^^^^^"
+    }
+  },
+  "limitations": [
+    "Miniature analytical/synthetic models verify local execution, convergence, mass balance, CRS, and unit integrity; they do NOT certify any real field hydrogeological or drainage engineering project.",
+    "ArcGIS Pro / ArcPy and QGIS/GDAL are tested independently in their own runtimes without mixing DLLs or conflating products."
+  ]
+}

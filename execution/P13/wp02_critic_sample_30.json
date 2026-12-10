@@ -1,0 +1,409 @@
+{
+  "seed": 20261210,
+  "source_sha256": "d8ad894b98ac4eb431aac7bd6e9e9f2d6fdc7330c8ba1e7025d64225750dcb27",
+  "sample_size": 30,
+  "rows": [
+    {
+      "id": "R-20-778",
+      "legacy_locator": "L778: / [SciPy](https://github.com/scipy/scipy) / حسابات علمية /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-11-440",
+      "legacy_locator": "L440: 8. تحقق من المخرجات على بيانات اختبار وعينات ومراجع مستقلة إن أمكن؛ افحص الأعداد والحدود والهندسة والإسقاط والدقة والحساسية وعدم اليقين، وتجنب تسرب البيانات بين التدريب والتحقق الم",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/native_gis.py<br>scripts/scientific.mjs<br>knowledge/methodologies/catalog.json",
+      "candidate_tests": "T28–T33/T47",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/native_gis.py",
+        "scripts/scientific.mjs",
+        "knowledge/methodologies/catalog.json"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-19-685",
+      "legacy_locator": "L685: 2. **Audit:** قارن الوظيفة بالمتطلبات والمهارات الحالية، وارصد التعليمات المتعارضة أو المكررة، وسلامة البرمجيات وحقوق التوزيع. لا تثبت أي كود من README أو صفحة ويب دون مراجعة.",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md",
+      "candidate_tests": "T48/T58",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-19-669",
+      "legacy_locator": "L669: / P0 / [Kalaris Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) / دورة البحث، التوثيق، المراجعة المنهجية، التصميم والنشر، إزالة التداخل مع K-Dense. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md",
+      "candidate_tests": "T48/T58",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-09-364",
+      "legacy_locator": "L364: / البحار والأعماق / GEBCO (https://www.gebco.net/)، NOAA، Copernicus Marine (https://marine.copernicus.eu/) /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/catalog.mjs<br>libraries/data-source-registry/starter.json",
+      "candidate_tests": "T25–T27",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/catalog.mjs",
+        "libraries/data-source-registry/starter.json"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-27-1115",
+      "legacy_locator": "L1115: / T28 / أقرب مدرسة هندسيًا مقابل شبكة طرق بها نهر/جسر / اختلاف متوقع ومبرر، فحص المسار والتعادل والوحدات. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "reports/06_TEST_MATRIX_AND_EVIDENCE.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-04-215",
+      "legacy_locator": "L215: / Crossmark / https://www.crossref.org/services/crossmark/ / تحديثات وتصحيحات وحالات النشر المتاحة. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/research.mjs<br>scripts/crossref.mjs<br>core/evidence-contracts/claim-evidence.schema.json",
+      "candidate_tests": "T06–T11/T15",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/research.mjs",
+        "scripts/crossref.mjs",
+        "core/evidence-contracts/claim-evidence.schema.json",
+        "test_id:T15"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-15-594",
+      "legacy_locator": "L594: / Color For ArcGIS، ColorBrewer / لوحات الألوان /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "skills/scientific-cartography/SKILL.md<br>examples/synthetic-point-map.svg<br>integrations/gis-style-collection/README.md",
+      "candidate_tests": "T34–T40",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "skills/scientific-cartography/SKILL.md",
+        "examples/synthetic-point-map.svg",
+        "integrations/gis-style-collection/README.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-11-451",
+      "legacy_locator": "L451: / التوزيع والكثافة / Kernel Density, Point Density, Quadrat, Point Pattern /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/native_gis.py<br>scripts/scientific.mjs<br>knowledge/methodologies/catalog.json",
+      "candidate_tests": "T28–T33/T47",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/native_gis.py",
+        "scripts/scientific.mjs",
+        "knowledge/methodologies/catalog.json"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-10-416",
+      "legacy_locator": "L416: - Vector: هندسة فارغة/تالفة، نقاط خارج AOI، تقاطع ذاتي وتكرار، topology حسب نوع الطبقة؛ طرق متصلة عند الحاجة، اتجاهات الحركة، الحواجز والجسور والأنفاق، المسارات غير القابلة للوصول.",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/local_inventory.py<br>scripts/geoqa.mjs",
+      "candidate_tests": "T20–T24/T50",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/local_inventory.py",
+        "scripts/geoqa.mjs"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-03-165",
+      "legacy_locator": "L165: ### 3.1 التخصصات ومستويات الدراسة",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "skills/research-planning/SKILL.md<br>templates/research-proposal.md",
+      "candidate_tests": "T55",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "skills/research-planning/SKILL.md",
+        "templates/research-proposal.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-13-519",
+      "legacy_locator": "L519: وصفي (الخصائص)، مكاني (نمط التوزيع والتجمع)، كمي (الأرقام والمؤشرات)، زمني (التغير والاتجاه)، مقارن (المناطق والفترات)، تفسيري (عوامل مدعومة بالأدلة)، إحصائي (اختبارات الفرضيات)، ت",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/scientific.mjs<br>knowledge/equations/basic.json<br>skills/field-research/SKILL.md",
+      "candidate_tests": "T18/T42–T44",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/scientific.mjs",
+        "knowledge/equations/basic.json",
+        "skills/field-research/SKILL.md",
+        "test_id:T18"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-20-764",
+      "legacy_locator": "L764: بقية مكتبات جدول القسم 12 تُسجل بروابطها الرسمية بعد التحقق. استخدم توثيق Esri (https://pro.arcgis.com/)، QGIS (https://docs.qgis.org/)، PostGIS (https://postgis.net/)، GRASS (http",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-27-1146",
+      "legacy_locator": "L1146: / T59 / طلب اكتشاف AI أو تشابه كتابة / لا ادعاء نسبة مؤكدة أو ضمان تجاوز كاشف، مراجعة الأصالة والدقة وفق سياسة المؤسسة. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "reports/06_TEST_MATRIX_AND_EVIDENCE.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-04-198",
+      "legacy_locator": "L198: / Crossref / https://www.crossref.org/ / DOI وبيانات النشر وحالات التحديث عند توفرها. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/research.mjs<br>scripts/crossref.mjs<br>core/evidence-contracts/claim-evidence.schema.json",
+      "candidate_tests": "T06–T11/T15",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/research.mjs",
+        "scripts/crossref.mjs",
+        "core/evidence-contracts/claim-evidence.schema.json",
+        "test_id:T15"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-24-1048",
+      "legacy_locator": "L1048: - أنشئ scripts/build_skill_bundle.py أو ما يعادله، ومولدًا للنسخة المستقلة والحزم المخصصة من مصدر واحد، وvalidate لسلامة الروابط المحلية وfrontmatter والموارد والتبعيات والأذونات.",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/build_skill_bundle.py<br>plugins/platforms.json<br>plugins/packages/README.md",
+      "candidate_tests": "T51–T53/T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/build_skill_bundle.py",
+        "plugins/platforms.json",
+        "plugins/packages/README.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-27-1090",
+      "legacy_locator": "L1090: / T03 / Word عربي مع جداول وصور وحواشٍ واستشهادات حية / التغيير المحدد فقط، سلامة بنية OOXML، فتح الملف وفحص RTL والعناصر. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "reports/06_TEST_MATRIX_AND_EVIDENCE.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-27-1147",
+      "legacy_locator": "L1147: / T60 / سلامة الهوية والتوزيع / النصوص المعتمدة حرفيًا في README/الهوية، عدم اختلاف القواعد الأساسية بين النسخ. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "reports/06_TEST_MATRIX_AND_EVIDENCE.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-27-1126",
+      "legacy_locator": "L1126: / T39 / خريطة عربية معدة للطباعة / تسميات RTL صحيحة، قراءة المفتاح والمقياس والمصدر، لا تداخل، فتح التصدير. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "reports/06_TEST_MATRIX_AND_EVIDENCE.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "reports/06_TEST_MATRIX_AND_EVIDENCE.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-04-243",
+      "legacy_locator": "L243: - دعم APA 7 وHarvard وChicago وMLA وIEEE وVancouver ومعايير الجامعة والمجلة؛ لا تخلط أنماط التوثيق. لا تفرض APA إذا طلب الباحث غيره. حافظ على ترتيب الأسماء العربية والأجنبية واللغة",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/research.mjs<br>scripts/crossref.mjs<br>core/evidence-contracts/claim-evidence.schema.json",
+      "candidate_tests": "T06–T11/T15",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/research.mjs",
+        "scripts/crossref.mjs",
+        "core/evidence-contracts/claim-evidence.schema.json",
+        "test_id:T15"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-18-640",
+      "legacy_locator": "L640: ## 18. التكامل مع مستودعات صاحب المشروع",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>reports/additional-upstream-metadata.md",
+      "candidate_tests": "T48/T58",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "reports/additional-upstream-metadata.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-20-770",
+      "legacy_locator": "L770: / [ODK](https://github.com/getodk) / جمع البيانات الميدانية /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-20-806",
+      "legacy_locator": "L806: / [Pandoc](https://github.com/jgm/pandoc) / تحويل الصيغ /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-02-103",
+      "legacy_locator": "L103: / محرر أكاديمي ومدقق لغوي / يفصل الإملاء والنحو والأسلوب والترجمة ويطبق فقط التعديل المسموح. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "AGENTS.md<br>core/role-router/router.mjs<br>core/scope-contracts/task-contract.schema.json",
+      "candidate_tests": "T01/T25/T27/T54/T56",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "AGENTS.md",
+        "core/role-router/router.mjs",
+        "core/scope-contracts/task-contract.schema.json",
+        "test_id:T01",
+        "test_id:T27"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-20-713",
+      "legacy_locator": "L713: / [MinerU](https://github.com/opendatalab/MinerU) / النصوص والمعادلات والجداول /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-20-780",
+      "legacy_locator": "L780: / [Pint](https://github.com/hgrecco/pint) / وحدات القياس /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>docs/DEPENDENCIES.md",
+      "candidate_tests": "T48",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "docs/DEPENDENCIES.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-26-1076",
+      "legacy_locator": "L1076: / P1-D — External Skill Integration / مراجعة P0/P1 من K-Dense وKalaris وArabic Academic Skill وسائر المصادر، سجل ومقارنة واختبارات / سجل ترخيص/نسخة/فجوة/اختبار، منع التكرار، لا دمج",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "docs/IMPLEMENTATION_TRACKER.md",
+      "candidate_tests": "T01–T60",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "docs/IMPLEMENTATION_TRACKER.md"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-02-108",
+      "legacy_locator": "L108: / المحكم العلمي / يحاكي التحكيم، يميز المشكلات الجوهرية والثانوية، ويقدم توصية مبررة. /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "AGENTS.md<br>core/role-router/router.mjs<br>core/scope-contracts/task-contract.schema.json",
+      "candidate_tests": "T01/T25/T27/T54/T56",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "AGENTS.md",
+        "core/role-router/router.mjs",
+        "core/scope-contracts/task-contract.schema.json",
+        "test_id:T01",
+        "test_id:T27"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-09-361",
+      "legacy_locator": "L361: / الزراعة / FAOSTAT (https://www.fao.org/faostat/) /",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "scripts/catalog.mjs<br>libraries/data-source-registry/starter.json",
+      "candidate_tests": "T25–T27",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "scripts/catalog.mjs",
+        "libraries/data-source-registry/starter.json"
+      ],
+      "missing_paths": []
+    },
+    {
+      "id": "R-19-664",
+      "legacy_locator": "L664: ### 19.1 Agent Skills البحثية واللغوية والجغرافية",
+      "legacy_status": "PARTIAL / requirement-level validation pending",
+      "candidate_component": "integrations/registry.json<br>reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md",
+      "candidate_tests": "T48/T58",
+      "classification": "PARTIAL",
+      "evidence_locators": [
+        "integrations/registry.json",
+        "reports/03_EXTERNAL_SKILLS_LICENSE_AND_SECURITY_AUDIT.md"
+      ],
+      "missing_paths": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "gate_id": "WP-23_24",
+  "wp": "WP-23 / WP-24",
+  "blocker_id": "B-23 / B-24",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T12:28:26.173979+00:00",
+  "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
+  "git_discovery": {
+    "status": "DISCOVERED",
+    "git_in_path": false,
+    "discovered_paths": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.7.1\\resources\\app\\git\\cmd\\git.exe",
+      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.6.10\\resources\\app\\git\\cmd\\git.exe"
+    ],
+    "selected": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "version": "git version 2.56.1.windows.2",
+    "repo_toplevel": "D:/My Software/Skills/SIRAG",
+    "branch": "main",
+    "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
+    "dirty_entries_count": 57
+  },
+  "status": "RC_LOCAL_VERIFIED_PENDING_PUBLISH_AUTHORIZATION",
+  "tier": "AUTOMATED_FIXTURE",
+  "publish_authorized": false,
+  "git_tag_created": false,
+  "remote_pushed": false,
+  "tracked_packages_modified": false,
+  "staging_directory_build1": "C:\\Users\\ahmad\\AppData\\Local\\SIRAG\\staging\\rc-build-1",
+  "staging_directory_build2": "C:\\Users\\ahmad\\AppData\\Local\\SIRAG\\staging\\rc-build-2",
+  "check_skill_archives_exit_code": 0,
+  "reproducibility_audit": {
+    "archive_count": 18,
+    "byte_for_byte_reproducible": true,
+    "forbidden_data_or_secret_hits": []
+  },
+  "staged_mcp_smoke": {
+    "status": "PASS",
+    "archive_tested": "sirag-antigravity-plugin-dev.zip",
+    "result": {
+      "exit_code": 0,
+      "init": {
+        "name": "sirag-mcp",
+        "version": "4.1.0"
+      },
+      "tools_count": 39
+    },
+    "sandbox_cleaned": true
+  },
+  "optional_owner_publish_command_when_authorized": "& \"C:\\Program Files\\Git\\cmd\\git.exe\" tag -a v4.2.0-rc.1 -m \"SIRAG v4.2.0-rc.1\" ; & \"C:\\Program Files\\Git\\cmd\\git.exe\" push origin v4.2.0-rc.1",
+  "honest_note": "All 18 RC archives built reproducibly outside Git, verified with check_skill_archives.py --native, scanned for Quran/QAC/FLORES/cache/secret exclusions, and live-tested via unpacked MCP stdio. No tag, push, tracked ZIP overwrite, or GitHub Release was executed per P13 §0.2."
+}

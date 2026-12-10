@@ -1,0 +1,13 @@
+{
+  "wp": "WP-08",
+  "blocker_id": "B-08",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T11:02:00+02:00",
+  "status": "PASS",
+  "tier": "AUTOMATED_FIXTURE",
+  "changes": [
+    "Appended adr_approval_addendum (OWNER-LIVE-2026-12-09-P03-AND-ADRS) to execution/P01/checkpoint.json without altering historical blockers.",
+    "Appended adr_approval_addendum (OWNER-LIVE-2026-12-09-P03-AND-ADRS) to execution/P02/checkpoint.json without altering historical limitations.",
+    "Confirmed execution/LOCAL_TASKS.json LOCAL-008 already holds status PASS with OWNER-LIVE-2026-12-09-P03-AND-ADRS."
+  ]
+}

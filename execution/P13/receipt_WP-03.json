@@ -1,0 +1,18 @@
+{
+  "gate_id": "WP-03",
+  "wp": "WP-03",
+  "blocker_id": "B-03",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T12:25:46.471545+00:00",
+  "status": "OPTIONAL_TOOL_PROBED_NOT_INSTALLED",
+  "tier": "AUTOMATED_FIXTURE",
+  "tesseract": {
+    "tool": "tesseract_ocr",
+    "status": "NOT_RUN",
+    "installed": false,
+    "executable": null,
+    "reason": "Tesseract OCR binary not installed locally (Windows official installer requires elevated UAC or explicit user install); Vision-LLM fallback tagged VISION_EXTRACTED_UNVERIFIED_OCR remains active per WP-03.",
+    "official_docs": "https://github.com/tesseract-ocr/tessdoc/blob/main/Installation.md"
+  },
+  "policy": "Vision-LLM fallback tagged VISION_EXTRACTED_UNVERIFIED_OCR (never auto-diacritized or auto-corrected); Tesseract OCR (ara+eng) remains optional without elevated UAC install."
+}

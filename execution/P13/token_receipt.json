@@ -1,0 +1,41 @@
+{
+  "wp": "WP-01",
+  "blocker_id": "B-01",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "measured_at": "2026-12-10T09:01:52.636510+00:00",
+  "status": "MEASURED_OPENAI_TOKENIZERS_ONLY",
+  "tier": "AUTOMATED_FIXTURE",
+  "tiktoken_version": "0.14.0",
+  "disclaimer": "Measured with OpenAI tiktoken (cl100k_base / o200k_base) only; Claude and Gemini tokenizers differ. UTF-8 byte count remains the primary cross-host budget metric.",
+  "files": {
+    "SKILL.md": {
+      "utf8_bytes": 69789,
+      "chars": 68572,
+      "lines": 261,
+      "sha256": "8e870147b415fa6d2743c73e4aab60e40b61b62458b3970ff407ff7111985d21",
+      "tokens_cl100k_base": 14511,
+      "tokens_o200k_base": 14005
+    },
+    "standalone/SKILL.md": {
+      "utf8_bytes": 69236,
+      "chars": 68019,
+      "lines": 258,
+      "sha256": "44e71c0ad52c433abaa9b3b9aec2d021b468217e96d624d1c155764913c72113",
+      "tokens_cl100k_base": 14438,
+      "tokens_o200k_base": 13930
+    },
+    "execution/P02/SKILL_BOOTSTRAP_REVIEW.md": {
+      "utf8_bytes": 12009,
+      "chars": 11152,
+      "lines": 56,
+      "sha256": "4881100aaa4494c8799fba087b23401f0ca8813c47dbc2f12eec73550f46a18f",
+      "tokens_cl100k_base": 3114,
+      "tokens_o200k_base": 2730
+    }
+  },
+  "compact_reduction_pct": {
+    "utf8_bytes": 82.79,
+    "cl100k_base": 78.54,
+    "o200k_base": 80.51
+  }
+}

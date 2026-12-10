@@ -1,0 +1,17 @@
+{
+  "gate": "Q1",
+  "stratum": "classical_quranic",
+  "tokens": 78248,
+  "error_class_flags": 0,
+  "error_flag_rate": 0.0,
+  "flags_by_rule": {},
+  "advisory_by_rule": {},
+  "flags": [],
+  "acceptance": "0 unexplained ERROR flags after triage",
+  "tier_if_pass": "EXTERNAL_GOLD_EVALUATED",
+  "source": {
+    "kind": "tanzil_simple",
+    "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+    "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required"
+  }
+}

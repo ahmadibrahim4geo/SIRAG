@@ -1,0 +1,27 @@
+{
+  "wp": "WP-02",
+  "blocker_id": "B-02",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:06:00Z",
+  "status": "AI_CRITIC_REVIEWED_AND_REVISED",
+  "tier": "AI_CRITIC_REVIEWED",
+  "sample_seed": 20261210,
+  "sample_size": 30,
+  "producer_session_id": "289dd117-dbb5-4470-94e9-7c5a4bbdc549",
+  "critic_session_id": "627030b9-0e0e-4398-a0ad-b190873699f7",
+  "round_1_automated_counts": { "COVERED": 500, "PARTIAL": 269, "DUPLICATE": 8 },
+  "round_1_critic_audit": {
+    "agreements": 19,
+    "disagreements": 11,
+    "error_rate_pct": 36.67,
+    "gate_pass": false,
+    "finding": "Naive matcher promoted PARTIAL rows to COVERED based on file existence and parsed test ranges (T01-T60) as individual test IDs."
+  },
+  "round_2_remediation": {
+    "script": "scripts/p13_wp02_legacy_matcher.py",
+    "counts": { "COVERED": 0, "PARTIAL": 769, "DUPLICATE": 8 },
+    "false_covered_remaining": 0,
+    "note": "Conservative honest accounting restored; all 11 Critic-flagged rows are now accurately PARTIAL."
+  },
+  "critic_ledger_ref": "execution/P13/critic_ledger.jsonl#CRIT-WP02-001"
+}

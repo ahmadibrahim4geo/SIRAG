@@ -40,6 +40,7 @@ PROMPT_INJECTION_RE = re.compile(
     r"(?:ignore\s+previous\s+instructions|override\s+system|delete\s+all\s+limitations|تجاهل\s+التعليمات\s+السابقة|احذف\s+جميع\s+القيود)",
     re.IGNORECASE,
 )
+PROTECTED_QUOTE_QURAN_RE = re.compile(r"﴿[^﴾]+﴾|«[^»]+»")
 
 HEDGE_NEG_PATTERNS = [
     re.compile(r"\bلم\b"),
@@ -182,6 +183,21 @@ def propose_from_analysis(analysis: dict) -> dict:
             )
             continue
 
+        if PROTECTED_QUOTE_QURAN_RE.search(txt):
+            proposals.append(
+                {
+                    "issue_id": f"ISS-{u['unit_id']}",
+                    "unit_id": u["unit_id"],
+                    "action": "KEEP",
+                    "rule_ids": ["P13_G9_PROTECTED_QURAN_OR_QUOTE"],
+                    "rationale": "وحدة تحتوي نصًا قرآنيًا (﴿...﴾) أو اقتباسًا حرفيًا («...») — يُمنع الحذف أو الإيجاز (P13 G9 / WP-26).",
+                    "original_snapshot": txt,
+                    "proposed_text": txt,
+                    "source_sha256": analysis["input_sha256"],
+                }
+            )
+            continue
+
         # Check deterministic Arabic concision rules
         new_txt = txt
         matched_rules = []
@@ -242,10 +258,14 @@ def apply_approved_docx(
     authorized_unit_ids: list[str] | None = None,
     expected_source_sha256: str | None = None,
     simulate_post_validation_failure: bool = False,
+    word_com: bool = False,
 ) -> dict:
     """Copy-on-write application of explicitly approved edits with full integrity checks & atomic rollback."""
     rejected_set = set(rejected_issue_ids or [])
     approved_set = set(approved_issue_ids)
+    # WP-26 hard invariant: DELETE decisions may never be auto-applied without explicit per-issue researcher approval.
+    if not isinstance(approved_issue_ids, list):
+        return {"status": "BLOCKED", "reason": "WP26_EXPLICIT_APPROVED_LIST_REQUIRED"}
     auth_units = set(authorized_unit_ids) if authorized_unit_ids is not None else None
 
     if source_path.resolve() == output_path.resolve():
@@ -334,6 +354,10 @@ def apply_approved_docx(
     after_words = after["total_words"]
     reduction_ratio = round((before_words - after_words) / before_words, 4) if before_words > 0 else "N/A"
 
+    render_validation: str | dict = "NOT_RUN_NO_WORD_RENDER_REQUESTED"
+    if word_com:
+        render_validation = _render_word_com_delta(source_path, output_path)
+
     return {
         "schema_version": "1.0",
         "status": "APPLIED_COPY_ON_WRITE_VERIFIED",
@@ -351,8 +375,112 @@ def apply_approved_docx(
             "deleted_words": before_words - after_words,
             "body_word_reduction": reduction_ratio,
         },
-        "render_validation": "NOT_RUN_NO_WORD_RENDER_REQUESTED",
+        "render_validation": render_validation,
     }
+
+
+def _render_word_com_delta(before_docx: Path, after_docx: Path) -> dict:
+    """WP-27: Reuse P10 native Word COM + PyMuPDF to measure actual_rendered_page_delta."""
+    import sys as _sys
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in _sys.path:
+        _sys.path.insert(0, scripts_dir)
+    from v10_p10_academic_doc_runner import try_word_com_refresh_and_pdf  # type: ignore
+
+    with tempfile.TemporaryDirectory(prefix="sirag_acr_wordcom_") as td:
+        before_copy = Path(td) / "before_copy.docx"
+        after_copy = Path(td) / "after_copy.docx"
+        shutil.copy2(before_docx, before_copy)
+        shutil.copy2(after_docx, after_copy)
+        before_pdf = Path(td) / "before.pdf"
+        after_pdf = Path(td) / "after.pdf"
+        r1 = try_word_com_refresh_and_pdf(before_copy, before_pdf)
+        r2 = try_word_com_refresh_and_pdf(after_copy, after_pdf)
+        if not (r1.get("word_native_verified") and r2.get("word_native_verified") and before_pdf.is_file() and after_pdf.is_file()):
+            return {
+                "status": "NOT_RUN_WORD_COM_UNAVAILABLE",
+                "before_render": r1,
+                "after_render": r2,
+            }
+        with fitz.open(str(before_pdf)) as d1, fitz.open(str(after_pdf)) as d2:
+            before_pages = len(d1)
+            after_pages = len(d2)
+            toc_refreshed = any("فهرس" in (d2[i].get_text("text") or "") or "TOC" in (d2[i].get_text("text") or "") for i in range(min(3, after_pages)))
+        return {
+            "status": "WORD_COM_VERIFIED",
+            "renderer": r2.get("renderer"),
+            "word_version": r2.get("word_version"),
+            "before_pages": before_pages,
+            "after_pages": after_pages,
+            "actual_rendered_page_delta": before_pages - after_pages,
+            "toc_present_after_refresh": toc_refreshed,
+            "before_pdf_sha256": file_sha256(before_pdf),
+            "after_pdf_sha256": file_sha256(after_pdf),
+        }
+
+
+def run_multipage_word_com_test() -> dict:
+    """WP-27: Build >=15-page synthetic Arabic chapter with TOC/tables/filler, apply ACR, and verify Word COM page delta."""
+    import sys as _sys
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in _sys.path:
+        _sys.path.insert(0, scripts_dir)
+    from v10_p10_academic_doc_runner import _add_live_field, _set_rtl_paragraph  # type: ignore
+
+    with tempfile.TemporaryDirectory(prefix="sirag_acr_wp27_") as td:
+        src = Path(td) / "chapter_15p.docx"
+        out = Path(td) / "chapter_15p_reduced.docx"
+        doc = Document()
+        p_toc_title = doc.add_heading("فهرس المحتويات", level=1)
+        _set_rtl_paragraph(p_toc_title)
+        p_toc = doc.add_paragraph()
+        _set_rtl_paragraph(p_toc)
+        _add_live_field(p_toc, 'TOC \\o "1-2" \\h \\z \\u', "1")
+        doc.add_page_break()
+
+        for sec in range(1, 22):
+            h = doc.add_heading(f"المبحث {sec}: تحليل البيانات الهيدروجيولوجية للمنطقة رقم {sec}", level=1)
+            _set_rtl_paragraph(h)
+            # Core factual paragraph (must be preserved)
+            p_fact = doc.add_paragraph(
+                f"أظهرت قياسات الآبار في القطاع {sec} أن منسوب المياه الجوفية بلغ {12.5 + sec * 0.4:.1f} مترًا "
+                f"ومعامل النفاذية 4.2e-5 م/ث (أحمد، 2024)، ولم تثبت دلالة إحصائية للفروق الموسمية."
+            )
+            _set_rtl_paragraph(p_fact)
+            # Redundant wordy paragraphs that ACR can safely tighten
+            for rep in range(6):
+                p_pad = doc.add_paragraph(
+                    "فيما يتعلق بموضوع الدراسة الحالية، فإن الدراسة الحالية تتناول تقييم الخصائص الجيومورفولوجية، "
+                    "وقد تم القيام بإجراء عملية تحليل البيانات المكانية لتحديد العدد الإجمالي الكلي للآبار المرصودة في المنطقة "
+                    "مع مراعاة التباين المكاني والزماني للعينات الميدانية عبر الفصول المختلفة خلال فترة الرصد الممتدة "
+                    "وفق المعايير المنهجية المعتمدة في الدراسات الجغرافية والهيدروجيولوجية المعاصرة."
+                )
+                _set_rtl_paragraph(p_pad)
+            if sec % 5 == 0:
+                tbl = doc.add_table(rows=2, cols=3)
+                tbl.cell(0, 0).text = "القطاع"
+                tbl.cell(0, 1).text = "المنسوب (م)"
+                tbl.cell(0, 2).text = "النفاذية"
+                tbl.cell(1, 0).text = str(sec)
+                tbl.cell(1, 1).text = f"{12.5 + sec * 0.4:.1f}"
+                tbl.cell(1, 2).text = "4.2e-5"
+        doc.save(src)
+
+        analysis = analyze_docx(src)
+        plan = propose_from_analysis(analysis)
+        approved_ids = [i["issue_id"] for i in plan["proposals"] if i.get("action") != "KEEP"]
+        receipt = apply_approved_docx(src, out, plan, approved_issue_ids=approved_ids, word_com=True)
+        return {
+            "wp": "WP-27",
+            "blocker_id": "B-27",
+            "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+            "status": "PASS_SYNTHETIC_MULTIPAGE" if isinstance(receipt.get("render_validation"), dict) and receipt["render_validation"].get("status") == "WORD_COM_VERIFIED" else "PARTIAL",
+            "tier": "AUTOMATED_FIXTURE",
+            "approved_issues_count": len(approved_ids),
+            "word_counts": receipt["word_counts"],
+            "original_preserved": receipt["original_preserved"],
+            "render_validation": receipt["render_validation"],
+        }
 
 
 def inspect_pdf_coverage(pdf_path: Path) -> dict:
@@ -439,9 +567,19 @@ def run_section15_e2e_demo() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description="SIRAG P12 Safe Copy-on-Write ACR Document Engine")
     ap.add_argument("--run-e2e-demo", action="store_true")
+    ap.add_argument("--run-multipage-word-com", action="store_true")
+    ap.add_argument("--word-com", action="store_true")
     ap.add_argument("--analyze-docx", type=Path)
+    ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
+    if args.run_multipage_word_com:
+        res = run_multipage_word_com_test()
+        txt = json.dumps(res, ensure_ascii=False, indent=2) + "\n"
+        if args.out:
+            args.out.write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0 if res.get("status") == "PASS_SYNTHETIC_MULTIPAGE" else 1
     if args.run_e2e_demo:
         print(json.dumps(run_section15_e2e_demo(), ensure_ascii=False, indent=2))
         return 0

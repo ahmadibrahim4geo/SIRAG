@@ -1,0 +1,13 @@
+{
+  "wp": "WP-07",
+  "blocker_id": "B-07",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T11:05:00+02:00",
+  "status": "PASS",
+  "tier": "AUTOMATED_FIXTURE",
+  "changes": [
+    "Added SIRAG_STRICT_V10=1 enforcement mode in scripts/v10_local_policy.py (require_v10_cli_contract) while keeping default opt-in backward compatibility.",
+    "Added hardenWindowsSessionAcl(dir) and optional SIRAG_HARDEN_WINDOWS_ACL=1 hook in scripts/advisory_session.mjs (private non-Git SIRAG session dirs only via icacls).",
+    "Verified with tests/test_p13_wp07_strict_and_acl.mjs (2/2 PASS live on Windows)."
+  ]
+}

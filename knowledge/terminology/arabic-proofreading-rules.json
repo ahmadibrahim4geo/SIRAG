@@ -993,14 +993,15 @@
     "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
   },
   {
-    "id": "hamza-qat-43",
+    "id": "dhal-hatha-01",
     "category": "spelling",
     "original": "هدا",
     "replacement": "هذا",
-    "explanation": "الذال المعجمة في اسم الإشارة هذا",
-    "confidence": "HIGH_CANDIDATE",
+    "explanation": "الذال المعجمة في اسم الإشارة هذا؛ راجع السياق لأن «هَدًّا» (مفعول مطلق من هَدَّ، كما في 19:90) صواب فصيح",
+    "confidence": "CONTEXT_REVIEW",
+    "quranic_counterexample": "19:90 (هَدًّا)",
     "source_ids": ["SIRAG-PLAN-7", "KSAA-ORTHOGRAPHY"],
-    "provenance": "Original SIRAG example, not a quotation or individually source-verified lexical entry"
+    "provenance": "Original SIRAG example; downgraded to CONTEXT_REVIEW after P13 Q1 Quranic gate caught valid classical construction 19:90"
   },
   {
     "id": "hamza-qat-44",

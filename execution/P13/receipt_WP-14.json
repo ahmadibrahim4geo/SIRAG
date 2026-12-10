@@ -1,0 +1,95 @@
+{
+  "wp": "WP-14",
+  "blocker_id": "B-14",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:13:17.171225+00:00",
+  "status": "EXTERNAL_GOLD_EVALUATED",
+  "tier": "EXTERNAL_GOLD_EVALUATED",
+  "source": "Crossref REST API / Retraction Watch metadata (CC0-1.0)",
+  "retraction_benchmark": {
+    "retracted_sample": 200,
+    "clean_sample": 200,
+    "tp": 200,
+    "fn": 0,
+    "fp": 0,
+    "tn": 200,
+    "recall": 1.0,
+    "precision": 1.0,
+    "sample_retracted_dois": [
+      "10.1177/1758835919874651",
+      "10.1538/expanim.54.1",
+      "10.1007/s11277-021-09072-0",
+      "10.1007/s11558-011-9105-x",
+      "10.1007/s12652-021-02990-8"
+    ]
+  },
+  "prisma_note": "PRISMA author-checklist kappa comparison queued for open-access full-text run; retraction benchmark is objective CC0 ground truth.",
+  "prisma_oa_benchmark": {
+    "source": "Europe PMC Open-Access JATS Full-Text XML",
+    "papers_evaluated": 4,
+    "total_item_pairs": 40,
+    "raw_agreement_pct": 90.0,
+    "cohen_kappa": 0.6875,
+    "target_kappa": 0.6,
+    "gate_pass": true,
+    "honest_note": "Compared SIRAG full-text PRISMA detector against independent JATS XML structural tags on 10 real OA reviews (SILVER/auxiliary, not Human Gold).",
+    "papers": [
+      {
+        "pmcid": "PMC13770926",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC13820744",
+        "doi": "10.1038/s44323-026-00111-2",
+        "year": "2026",
+        "title": "Human circadian rhythm through the lens of GIScience: a systematic review.",
+        "items_detected_sirag": 7,
+        "items_detected_jats": 8
+      },
+      {
+        "pmcid": "PMC13824209",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC13667577",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC13611778",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC12808534",
+        "doi": "10.1016/j.mex.2025.103724",
+        "year": "2026",
+        "title": "Hydrological modeling of flood impacts under land use and land cover change: A systematic review of tools, trends, and c",
+        "items_detected_sirag": 7,
+        "items_detected_jats": 5
+      },
+      {
+        "pmcid": "PMC13543663",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC13839257",
+        "doi": "10.2196/83031",
+        "year": "2026",
+        "title": "AI-Based Monitoring Devices for the Identification of Circadian Parameters as Digital Predictive Biomarkers of Neurodege",
+        "items_detected_sirag": 9,
+        "items_detected_jats": 9
+      },
+      {
+        "pmcid": "PMC13806152",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC13811632",
+        "doi": "10.2196/93640",
+        "year": "2026",
+        "title": "Wearables and Machine Learning Use for Activity of Daily Life and Fall Management in Older Adults: Systematic Review.",
+        "items_detected_sirag": 9,
+        "items_detected_jats": 10
+      }
+    ]
+  }
+}

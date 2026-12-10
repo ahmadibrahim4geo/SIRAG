@@ -16,3 +16,10 @@ See [`NOTICE.md`](./NOTICE.md) and [`DATA_LICENSES.md`](./DATA_LICENSES.md) for 
 - **OpenStreetMap / OpenFlights** (`ODbL-1.0`): Referenced with explicit Share-Alike disclosure; never misrepresented as MIT.
 - **Restricted Datasets Never Bundled in MIT Archives:** `GADM`, `WDPA`, `IUCN Red List`, `UNWTO`, `FAO AGROVOC` (pending release license resolution), `openAIP`, `OpenSky`, `WorldClim`, `Tashkeela`, `Mishkal`, `PyArabic`, `Tashkeel-v4`.
 - **V4.1 Open Reference & Standards Attributions (Metadata / Contracts Only):** UNESCO Thesaurus verified `OFFICIAL_DIRECT` entries (`CC-BY-SA-3.0-IGO`), The Groundwater Project (`gw-project.org`), USGS MODFLOW 6 & PHREEQC (`Public Domain`), EPA SWMM 5.2 (`Public Domain`), OGC SensorThings API (`OGC Open Standard`), and Google DeepMind AlphaEarth Foundations attribution guidance (`CC-BY-4.0` / requester-pays caveats).
+- **P13 Local-Only External Evaluation Sources (Downloaded Out-of-Repo Only, Never Bundled):**
+  - **Tanzil Project** (`https://tanzil.net`, `CC BY 3.0`, verbatim copies only, no modification).
+  - **Quranic Arabic Corpus 0.4** (`https://corpus.quran.com`, Copyright (C) 2011 Kais Dukes, `GNU GPL`, verbatim copies only, no modification).
+  - **FLORES+** (`openlanguagedata/flores_plus`, `CC BY-SA 4.0`, gated evaluation-integrity terms).
+  - **ISO/TC 211 Multi-Lingual Glossary of Terms (MLGT)** (`https://isotc211.geolexica.org/`, `https://github.com/ISO-TC211/TMG`, pair/locator cross-matching only).
+  - **Crossref / Retraction Watch Database** (`https://gitlab.com/crossref/retraction-watch-data`, `CC0-1.0`, attribution requested).
+

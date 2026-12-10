@@ -1,0 +1,30 @@
+{
+  "wp": "WP-15",
+  "blocker_id": "B-15",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:27:56.615876+00:00",
+  "status": "APPROVED_SOURCE_ATTESTED",
+  "tier": "SOURCE_ATTESTED",
+  "human_reviewed": false,
+  "input_phrasebank_total": 309,
+  "attested_cards_count": 300,
+  "target_cards": 300,
+  "rejected_count": 0,
+  "rejected_samples": [],
+  "sections_breakdown": {
+    "introduction": 12,
+    "methodology": 64,
+    "framework": 8,
+    "literature": 40,
+    "results": 59,
+    "discussion": 36,
+    "conclusion": 21,
+    "review": 15,
+    "examiner": 12,
+    "cohesion": 26,
+    "advisor": 7
+  },
+  "output_path": "knowledge/awib/source_attested_300.jsonl",
+  "output_sha256": "03da238f29ec9e175247a84ad667fb48d78a59d6af125032e4eb42bfad3d2a8f",
+  "roadmap_note": "5,800 human-adjudicated AWIB target remains on roadmap R-02."
+}

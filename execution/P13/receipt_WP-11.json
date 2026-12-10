@@ -1,0 +1,58 @@
+{
+  "wp": "WP-11",
+  "blocker_id": "B-11",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T09:01:31.568127+00:00",
+  "status": "LIVE_VERIFIED_2026-12-10",
+  "tier": "AUTOMATED_FIXTURE",
+  "private_data_sent": false,
+  "content_stored": false,
+  "user_agent": "SIRAG-P13-WP11/4.1.0 (read-only metadata probe; https://github.com/ahmadibrahim4geo/SIRAG)",
+  "endpoints": [
+    {
+      "name": "crossref",
+      "url": "https://api.crossref.org/works/10.1038/nature12373",
+      "http_status": 200,
+      "elapsed_ms": 684.2,
+      "bytes": 13647,
+      "response_sha256": "cb9bd92c24b817827ecb6b935696a35680cb17dd9667451e5e4055403f44dd80",
+      "ok": true
+    },
+    {
+      "name": "openalex",
+      "url": "https://api.openalex.org/works/W2741809807?select=id,title,publication_year",
+      "http_status": 200,
+      "elapsed_ms": 409.1,
+      "bytes": 169,
+      "response_sha256": "ffd15032737caed7bbb159e045cf3c4f0a866c1c4ad14be4f1a6eae6fbc130a6",
+      "ok": true
+    },
+    {
+      "name": "arxiv",
+      "url": "https://export.arxiv.org/api/query?id_list=1706.03762",
+      "http_status": 200,
+      "elapsed_ms": 320.3,
+      "bytes": 2965,
+      "response_sha256": "c77b3657071498f428cc2d05c5d61aaa7ae59232b474fa9b9f81b9ac6ea25e1a",
+      "ok": true
+    },
+    {
+      "name": "nasa_cmr_stac",
+      "url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD",
+      "http_status": 200,
+      "elapsed_ms": 2241.4,
+      "bytes": 22644,
+      "response_sha256": "2d18d1f2702228c23aec29f0109a8d598a4bdc1f72ec11b4ccdeea2a8865b37c",
+      "ok": true
+    },
+    {
+      "name": "osm_nominatim",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cairo&format=json&limit=1",
+      "http_status": 200,
+      "elapsed_ms": 319.9,
+      "bytes": 415,
+      "response_sha256": "12f0b7cb78588f7a3842a26534544ea01c9c3347a89ee59e046bf137fb4ee588",
+      "ok": true
+    }
+  ]
+}

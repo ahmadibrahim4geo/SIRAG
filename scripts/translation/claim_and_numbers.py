@@ -112,7 +112,7 @@ def audit_pair_deterministic(
     issues: list[dict] = []
     src_norm = normalize_digits_and_decimals(source_text)
     tgt_norm = normalize_digits_and_decimals(target_text)
-    ar_target = direction.endswith("-ar")
+    ar_target = direction.endswith("-ar") or direction.endswith(">ar")
 
     # 1. Protected spans exact parity (URLs, DOIs, EPSG, math, Quran, caller spans)
     req_prot = list(dict.fromkeys((protected_spans or []) + _extract_protected_items(source_text)))
@@ -303,7 +303,7 @@ def audit_pair_deterministic(
             "message": "Scope restriction ('only'/'limited to') dropped or replaced with universal quantifier.",
         })
 
-    # 9. Structural addition / ungrounded length expansion
+    # 9. Structural addition / ungrounded length expansion & severe truncation guard
     src_words = len(src_norm.split())
     tgt_words = len(tgt_norm.split())
     if not direction.startswith("zh") and not direction.startswith("ja"):
@@ -316,6 +316,16 @@ def audit_pair_deterministic(
                 "source_span": source_text[:50],
                 "target_span": target_text,
                 "message": "Target contains ungrounded explanatory/assertive expansion absent from source.",
+            })
+        elif src_words >= 10 and tgt_words <= max(2, int(src_words * 0.25)):
+            issues.append({
+                "issue_id": f"TR-TRUNC-{len(issues) + 1:03d}",
+                "category": "OMISSION_OR_TRUNCATION",
+                "mqm_type": "accuracy/omission",
+                "severity": "CRITICAL",
+                "source_span": source_text[:60],
+                "target_span": target_text[:60],
+                "message": f"Severe truncation suspected: target has {tgt_words} words vs {src_words} source words.",
             })
 
     # 10. Fluency calques

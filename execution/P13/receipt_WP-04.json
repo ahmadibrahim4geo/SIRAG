@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "index": "knowledge/geolex/index.sqlite",
+      "sha256": "f06b5e49581656456c914c1d56f0936421db61e4ae06bcd66de61fdfb9af7064",
+      "tables": {
+        "concepts": {
+          "source": 20263,
+          "indexed": 20263,
+          "drift": 0
+        },
+        "concepts_fts": {
+          "source": 20263,
+          "indexed": 20263,
+          "drift": 0
+        },
+        "acronyms": {
+          "source": 134,
+          "indexed": 134,
+          "drift": 0
+        }
+      },
+      "ok": true
+    },
+    {
+      "index": "knowledge/academic-content-reduction/indexes/acr_fts5.sqlite",
+      "sha256": "8c25df27ec54dcfcbc45c70ce5746c6d622fd4ba7c58a4f33e763549cfa746eb",
+      "tables": {
+        "rules_fts": {
+          "source": 25,
+          "indexed": 25,
+          "drift": 0
+        },
+        "kb_fts": {
+          "source": 600,
+          "indexed": 600,
+          "drift": 0
+        }
+      },
+      "ok": true
+    }
+  ]
+}

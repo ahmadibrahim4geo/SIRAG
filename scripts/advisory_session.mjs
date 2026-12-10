@@ -1,4 +1,6 @@
 import {randomUUID} from "node:crypto";
+import {execFileSync} from "node:child_process";
+import {userInfo} from "node:os";
 import {allowAction} from "./core.mjs";
 import {createProjectMemory,appendProjectMemory,readProjectMemory,revokeProjectMemory} from "../core/role-router/project-memory-v10.mjs";
 import {startV10Workflow,resumeV10Workflow,recordV10WorkflowOutcome} from "../core/role-router/advisory-session.mjs";
@@ -17,7 +19,17 @@ function privateDir(dir,create=false){
  if(create)mkdirSync(target,{mode:0o700});
  const st=lstatSync(target);
  if(st.isSymbolicLink()||!st.isDirectory()||!same(realpathSync(target),target)||existsSync(join(target,".git")))throw Error("Private real session directory required");
+ if(create&&process.platform==="win32"&&process.env.SIRAG_HARDEN_WINDOWS_ACL==="1")hardenWindowsSessionAcl(target);
  return target;
+}
+export function hardenWindowsSessionAcl(dir){
+ if(process.platform!=="win32")return {hardened:false,reason:"not_windows"};
+ const target=privateDir(dir,false);
+ const user=process.env.USERNAME||userInfo().username;
+ if(!user||/[\\/:*?"<>|\0]/.test(user))throw Error("Invalid Windows username for ACL hardening");
+ execFileSync("icacls",[target,"/inheritance:r","/grant:r",`${user}:(OI)(CI)F`],{stdio:"pipe"});
+ const verify=execFileSync("icacls",[target],{encoding:"utf8"});
+ return {hardened:true,target,user,icacls_output:verify.trim()};
 }
 function filename(revision){if(!Number.isSafeInteger(revision)||revision<0)throw Error("Invalid session revision");return "session-"+String(revision).padStart(8,"0")+".json"}
 export function saveSession(dir,s,{create=false}={}){

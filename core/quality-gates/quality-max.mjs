@@ -86,3 +86,14 @@ export function assessEvidenceTier(methodRecord) {
   }
   return { valid: true, effective_tier: tier, blocker: null, status: "VERIFIED_LEVEL" };
 }
+
+// P13 G1: Re-export unified Evidence Tier Ladder (E-T0..E-T5) alongside legacy E0-E5 helper.
+export {
+  TIERS as P13_EVIDENCE_TIERS,
+  LEGACY_ALIASES as P13_LEGACY_TIER_ALIASES,
+  normalizeTier as normalizeP13EvidenceTier,
+  validateRecord as validateP13EvidenceRecord,
+  highestActualTier as highestP13ActualTier,
+  evaluateReleaseReadiness as evaluateP13ReleaseReadiness,
+  STABLE_PROFILE_V4_2,
+} from "./evidence-tiers.mjs";

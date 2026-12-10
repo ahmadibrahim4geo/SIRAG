@@ -11,3 +11,5 @@ dist/
 knowledge/geolex/index.sqlite
 *.key
 *.pem
+.sirag-cache/
+cache_manifest.json

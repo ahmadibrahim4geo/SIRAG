@@ -1,0 +1,26 @@
+{
+  "wp": "WP-27",
+  "blocker_id": "B-27",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "status": "PASS_SYNTHETIC_MULTIPAGE",
+  "tier": "AUTOMATED_FIXTURE",
+  "approved_issues_count": 126,
+  "word_counts": {
+    "before": 7122,
+    "after": 5610,
+    "deleted_words": 1512,
+    "body_word_reduction": 0.2123
+  },
+  "original_preserved": true,
+  "render_validation": {
+    "status": "WORD_COM_VERIFIED",
+    "renderer": "word_com_native_ps",
+    "word_version": "16.0",
+    "before_pages": 18,
+    "after_pages": 15,
+    "actual_rendered_page_delta": 3,
+    "toc_present_after_refresh": true,
+    "before_pdf_sha256": "80d30e0d002ad69c44f18842a609dc52cfc53bc35851385c0ccfc638eafddb02",
+    "after_pdf_sha256": "da51ef2bb3c7bbe30dd5fa199e1b15685ea111bf490fd116f6db2ec3458b80bb"
+  }
+}

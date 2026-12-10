@@ -10,8 +10,49 @@ ROOT = Path(__file__).resolve().parents[2]
 KB_DIR = ROOT / "knowledge" / "arabic" / "diacritization"
 AR_WORD_RE = re.compile(r"[\u0621-\u064a\u064b-\u0655\u0670]+")
 GENITIVE_PREPS = {"في", "من", "إلى", "عن", "على", "عبر", "خلال", "عند", "ضمن", "بعد", "بين", "حول", "حتى"}
+STRICT_GENITIVE_PREPS = {
+    "في", "إلى", "على", "عن", "من", "عبر", "خلال", "ضمن", "نحو", "حول",
+    "بين", "عند", "بعد", "قبل", "فوق", "تحت", "دون", "مع", "سوى", "غير",
+}
+INNA_SISTERS = {"إن", "أن", "لعل", "ليت", "لكن", "كأن"}
 JUSSIVE_PARTS = {"لم", "لما", "لا"}
+STRICT_JUSSIVE_PARTS = {"لم", "لما"}
 SUBJ_PARTS = {"أن", "لن", "كي", "حتى"}
+STRICT_SUBJ_PARTS = {"لن", "كي", "لكي"}
+RELATIVE_PRONS = {"الذي", "التي", "الذين", "اللاتي", "اللائي", "اللواتي", "اللذان", "اللتان", "اللذين", "اللتين"}
+# Known final-geminate definite stems where the final consonant takes shadda+vowel (not bare vowel)
+GEMINATE_DEF_STEMS = {
+    "الحق", "الرب", "البر", "الشر", "الضر", "الجن", "الكل", "الظن", "الظل",
+    "الحد", "العد", "المد", "الرد", "السد", "الود", "الشك", "الفك", "الدم",
+    "الغم", "الهم", "الفن", "السن", "المن", "الحي", "الغي", "الطي", "الكي",
+    "المهم", "العام", "الخاص", "التام", "الضال", "المقر", "الممر", "المفر",
+    "المستقر", "المستمر", "المستقل", "الممتد", "المحتل", "الأقل", "الأشد",
+    "الأهم", "الأحق", "الأحب", "الأضل", "الأذل", "الأعز", "الأبر", "الأشر",
+    "الأعم", "الأتم", "الحج", "الفج", "المس", "الحس", "النص", "القص", "الصف",
+    "الكف", "الرف", "الشق", "الرق", "الدق", "الغل", "الذل", "الحل", "الطل",
+    "الشم", "الضم", "الكم", "اليم", "الصم", "العم", "الأم", "الود", "الجد",
+    "الند", "القد", "البد", "الشد", "الصد", "الكد", "اللذ", "الفظ", "الحظ",
+    "المظ", "الغش", "العش", "الهش", "القش", "الرش", "البث", "الحث", "الرث",
+    "اللب", "الحب", "الجب", "السب", "الصب", "الطب", "العب", "القب", "الكب",
+    "العز", "البز", "الجز", "الرز", "الهز", "الوز", "الفز",
+}
+# Unambiguous indeclinables whose internal+final orthography is invariant across MSA & Classical Arabic
+UNAMBIGUOUS_MABNI = {
+    "في": "فِي",
+    "إلى": "إِلَى",
+    "على": "عَلَى",
+    "حيث": "حَيْثُ",
+    "منذ": "مُنْذُ",
+    "الذي": "الَّذِي",
+    "التي": "الَّتِي",
+    "الذين": "الَّذِينَ",
+    "تلك": "تِلْكَ",
+    "كيف": "كَيْفَ",
+    "أين": "أَيْنَ",
+    "نحن": "نَحْنُ",
+    "اللاتي": "اللَّاتِي",
+    "اللواتي": "اللَّوَاتِي",
+}
 AGENT_CUES = {"الباحث", "الفريق", "المهندس", "المحلل", "المؤلف", "الطالب", "المقياس", "النموذج", "البرنامج", "المستشعر"}
 PASSIVE_PATIENT_CUES = {"التقرير", "المتوسط", "المؤشر", "تغير", "ارتفاع", "انخفاض", "البعد", "النظام", "الانحدار", "البيانات", "الإقليم", "الحوض", "التحليل", "الحجم", "خط", "معدل"}
 UNVERIFIED_NAME_PRECEDERS = {"قرية", "عزبة", "نجع", "كفر", "وادي", "جبل", "شخص", "الدكتور", "الأستاذ"}
@@ -168,54 +209,144 @@ def _internal_morph_vocalize(bare: str, kb: dict) -> str:
     return bare
 
 
-def _infer_case_ending(bare: str, voc_stem: str, prev_bare: str, next_bare: str, kb: dict, pos: str = "") -> str:
-    """Compute final case/mood ending for D4/D5, returning untouched if base already ends with alif/mabni/weak."""
+def _is_clean_declinable_definite_noun(bare: str) -> bool:
+    """Return True only for definite nouns that reliably take a single bare case vowel on their final consonant."""
+    if not bare.startswith("ال") or len(bare) < 4:
+        return False
+    if bare in RELATIVE_PRONS or bare in GEMINATE_DEF_STEMS:
+        return False
+    # Exclude weak finals, dagger alif, final yaa (often nisba/geminate يّ or manqus)
+    if bare[-1] in ("ا", "ى", "و", "ي", "\u0670", "ء"):
+        return False
+    # Exclude dual / sound masculine plural suffixes (invariable/sub-letteral endings)
+    if bare.endswith(("ون", "ين", "ان")):
+        return False
+    # Exclude definite-prefix false matches that are actually verbs/particles (e.g. التقى, التفت, الخ...)
+    if bare.startswith(("التق", "التف", "التم", "التح", "التز", "التص", "التمس")):
+        return False
+    return True
+
+
+def _is_regular_imperfect_verb_for_mood(bare: str) -> bool:
+    """Conservative guard for regular singular imperfect verbs eligible for final sukun/fatha mood marking."""
+    if len(bare) < 4 or bare[0] not in ("ي", "ت", "ن", "أ"):
+        return False
+    if bare[-1] in ("ا", "ى", "و", "ي", "ن", "ة", "\u0670"):
+        return False
+    # Exclude attached object pronouns (هم/كم/ها/نا/ه/ك) where mood mark is internal, not word-final
+    if bare.endswith(("هم", "كم", "ها", "نا", "هما", "هن", "كن", "ه", "ك")):
+        return False
+    # Exclude final-geminate imperfect verbs (يردّ, يمدّ, يظنّ, يضلّ, يحبّ, يمسّ, يفرّ, يضرّ)
+    if len(bare) == 3 or (len(bare) == 4 and bare[1:] in ("رد", "مد", "شد", "عد", "صد", "هد", "ظن", "ضل", "ذل", "حل", "دل", "مل", "حب", "مس", "فر", "ضر", "غر", "مر", "سر", "قر", "شق", "رق", "حق", "عز", "بث", "حث", "كف", "لف", "صف")):
+        return False
+    return True
+
+
+def _infer_case_ending(
+    bare: str,
+    voc_stem: str,
+    prev_bare: str,
+    next_bare: str,
+    kb: dict,
+    pos: str = "",
+    *,
+    legacy_fallback: bool = False,
+) -> str:
+    """Compute final case/mood ending for D4/D5 with disciplined abstention on ambiguous words."""
     if pos in ("verb_active", "verb_passive", "preposition", "adverb_time") and (voc_stem.endswith("\u064e") or voc_stem.endswith("\u0652")):
         return voc_stem
     if "past" in pos or (pos.startswith("verb_") and not bare.startswith(("ي", "ت", "ن", "أ"))):
         if voc_stem.endswith(("\u064e", "\u0652")):
             return voc_stem
         return voc_stem + "\u064e"
-    if bare in kb["mabni"]:
-        return kb["mabni"][bare] if len(voc_stem) == len(bare) else voc_stem
     if not bare:
         return voc_stem
     last = bare[-1]
-    # An ending inferred for the final consonant must not be attached to a written alif.
-    # Alif maqṣūra, long alif, and the alif after accusative tanwin have different analyses.
-    if last in ("ا", "ى") or last in ("و", "ي") and len(bare) <= 3:
+    # Never attach a vocalic case mark to alif, alif maqsura, dagger alif, or short weak words
+    if last in ("ا", "ى", "\u0670") or (last in ("و", "ي") and len(bare) <= 3):
+        if bare in UNAMBIGUOUS_MABNI and len(voc_stem) == len(bare):
+            return UNAMBIGUOUS_MABNI[bare]
         return voc_stem
-    # Check governing particles
-    if prev_bare in GENITIVE_PREPS or prev_bare.startswith(("ب", "ل", "ك")) and len(prev_bare) == 1:
-        end_mark = "\u0650" if bare.startswith("ال") else ("\u064d" if last != "ة" else "\u0650")
-    elif prev_bare in SUBJ_PARTS:
-        end_mark = "\u064e"
-    elif prev_bare in JUSSIVE_PARTS and bare.startswith(("ي", "ت", "ن", "أ")):
-        end_mark = "\u0652"
-    elif prev_bare in ("نظم", "معلومات", "قواعد", "عين", "موقع", "معدل", "شكل", "حد", "تغير", "ارتفاع", "انخفاض") and bare.startswith("ال"):
-        end_mark = "\u0650"
-    elif prev_bare in ("تعد", "يعد", "أداة", "مؤشرا") and not bare.startswith("ال") and prev_bare in ("أداة", "مهمة"):
-        end_mark = "\u064b" if bare in ("أداة", "مهمة", "مؤشرا") else "\u064f"
-    elif bare in ("نظم", "المعلومات", "الجغرافية") and prev_bare == "نظم":
-        end_mark = "\u0650"
-    elif bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
-        # Predicate/adjective agreement
-        end_mark = "\u064b" if voc_stem.endswith("ة") else "\u064f"
-    else:
-        end_mark = "\u064f"
 
-    if bare == "المعلومات" and prev_bare == "نظم":
+    # Unambiguous indeclinables (safe across both MSA and Classical Arabic)
+    if bare in UNAMBIGUOUS_MABNI and len(voc_stem) == len(bare):
+        return UNAMBIGUOUS_MABNI[bare]
+    if bare == "عن" and next_bare.startswith("ال") and len(voc_stem) == len(bare):
+        return "عَنِ"
+
+    # Legacy fallback path retained strictly for paired baseline ablation comparison
+    if legacy_fallback:
+        if bare in kb["mabni"]:
+            return kb["mabni"][bare] if len(voc_stem) == len(bare) else voc_stem
+        if prev_bare in GENITIVE_PREPS or prev_bare.startswith(("ب", "ل", "ك")) and len(prev_bare) == 1:
+            end_mark = "\u0650" if bare.startswith("ال") else ("\u064d" if last != "ة" else "\u0650")
+        elif prev_bare in SUBJ_PARTS:
+            end_mark = "\u064e"
+        elif prev_bare in JUSSIVE_PARTS and bare.startswith(("ي", "ت", "ن", "أ")):
+            end_mark = "\u0652"
+        elif prev_bare in ("نظم", "معلومات", "قواعد", "عين", "موقع", "معدل", "شكل", "حد", "تغير", "ارتفاع", "انخفاض") and bare.startswith("ال"):
+            end_mark = "\u0650"
+        elif prev_bare in ("تعد", "يعد", "أداة", "مؤشرا") and not bare.startswith("ال") and prev_bare in ("أداة", "مهمة"):
+            end_mark = "\u064b" if bare in ("أداة", "مهمة", "مؤشرا") else "\u064f"
+        elif bare in ("نظم", "المعلومات", "الجغرافية") and prev_bare == "نظم":
+            end_mark = "\u0650"
+        elif bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
+            end_mark = "\u064b" if voc_stem.endswith("ة") else "\u064f"
+        else:
+            end_mark = "\u064f"
+        res = voc_stem
+        while res and res[-1] in ("\u064b", "\u064c", "\u064d", "\u064e", "\u064f", "\u0650", "\u0652"):
+            res = res[:-1]
+        if bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
+            end_mark = "\u064b"
+        return (res + end_mark) if res else voc_stem
+
+    # Hybrid v2 syntactic-morphological rules (high-precision governors; abstain when ambiguous)
+    end_mark: str | None = None
+
+    # Rule G1: Explicit genitive preposition + clean definite noun (or لفظ الجلالة الله)
+    if prev_bare in STRICT_GENITIVE_PREPS and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
+        end_mark = "\u0650"
+    # Rule G2: Proclitic genitive prepositions بالـ / كالـ / للـ + clean definite noun
+    elif bare in ("بالله", "لله", "تالله"):
+        end_mark = "\u0650"
+    elif bare.startswith(("بال", "كال")) and len(bare) >= 5 and _is_clean_declinable_definite_noun(bare[1:]):
+        end_mark = "\u0650"
+    elif bare.startswith("لل") and len(bare) >= 4 and _is_clean_declinable_definite_noun("ال" + bare[2:]):
+        end_mark = "\u0650"
+    # Rule G3: Inna-sisters + clean definite noun (or الله); feminine sound plural -ات takes kasra in ACC
+    elif prev_bare in INNA_SISTERS and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
+        if bare.endswith("ات") and len(bare) >= 5:
+            end_mark = "\u0650"
+        else:
+            end_mark = "\u064e"
+    # Rule G4: Jussive (لم / لما) + regular imperfect verb (skip before الـ due to التقاء الساكنين)
+    elif prev_bare in STRICT_JUSSIVE_PARTS and _is_regular_imperfect_verb_for_mood(bare) and not next_bare.startswith("ال"):
+        end_mark = "\u0652"
+    # Rule G5: Subjunctive (لن / كي / لكي) + regular imperfect verb
+    elif prev_bare in STRICT_SUBJ_PARTS and _is_regular_imperfect_verb_for_mood(bare):
+        end_mark = "\u064e"
+    # Rule G6: Idafa construct after known academic head nouns + clean definite noun
+    elif prev_bare in ("نظم", "معلومات", "قواعد", "عين", "موقع", "معدل", "شكل", "حد", "تغير", "ارتفاع", "انخفاض") and _is_clean_declinable_definite_noun(bare):
+        end_mark = "\u0650"
+    # Rule G7: Preserved SIRAG academic phrase rules (B0 contract compatibility)
+    elif bare == "المعلومات" and prev_bare == "نظم":
         end_mark = "\u0650"
     elif bare == "الجغرافية" and prev_bare in ("المعلومات", "الخرائط", "البيانات"):
         end_mark = "\u0650"
+    elif bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
+        end_mark = "\u064b"
+    # Rule G8: Sound masculine plural / five-verbs imperfect ending in ونَ (exclude short/singular stems)
+    elif len(bare) >= 5 and bare[0] in ("ي", "ت") and bare.endswith("ون") and bare not in ("يكون", "تكون"):
+        end_mark = "\u064e"
+
+    if end_mark is None:
+        return voc_stem
 
     # Replace any existing final short vowel on the last letter
     res = voc_stem
     while res and res[-1] in ("\u064b", "\u064c", "\u064d", "\u064e", "\u064f", "\u0650", "\u0652"):
         res = res[:-1]
-    if bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
-        # Ensure tanwin fath before trailing nothing for ة: أداةً مهمةً
-        end_mark = "\u064b"
     if not res:
         return voc_stem
     return res + end_mark

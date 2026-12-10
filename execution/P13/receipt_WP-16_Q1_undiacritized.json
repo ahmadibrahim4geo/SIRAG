@@ -1,0 +1,24 @@
+{
+  "gate": "Q1",
+  "stratum": "classical_quranic",
+  "tokens": 78248,
+  "error_class_flags": 1,
+  "error_flag_rate": 1.278e-05,
+  "flags_by_rule": {
+    "hamza-qat-43": 1
+  },
+  "advisory_by_rule": {
+    "adjacent-repeat": 11
+  },
+  "flags": [
+    {
+      "ref": "19:90",
+      "rule_id": "hamza-qat-43",
+      "original": "هدا",
+      "category": "spelling",
+      "triage": "PENDING"
+    }
+  ],
+  "acceptance": "0 unexplained ERROR flags after triage",
+  "tier_if_pass": "EXTERNAL_GOLD_EVALUATED"
+}

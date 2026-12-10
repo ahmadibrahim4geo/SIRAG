@@ -1,0 +1,35 @@
+{
+  "gate_id": "WP-10",
+  "wp": "WP-10",
+  "blocker_id": "B-10",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T10:02:28.725Z",
+  "status": "ANTIGRAVITY_HOST_VERIFIED_PLUS_LIVE_MCP_PROTOCOL_AND_9HOST_MATRIX",
+  "tier": "AUTOMATED_FIXTURE",
+  "matrix_file": "execution/P13/wp10_host_verification_matrix.json",
+  "mcp_protocol_status": "PASS",
+  "mcp_tools_verified": 39,
+  "summary_counts": {
+    "installed_locally": 3,
+    "package_verified": 10,
+    "mcp_protocol_verified": 8,
+    "live_host_ui_verified": 1
+  },
+  "verified_host": {
+    "name": "Antigravity",
+    "os": "Windows",
+    "probes": {
+      "P1_skill_discovery": "PASS (.agents/skills/sirag/SKILL.md discovered)",
+      "P2_rules_enforcement": "PASS (AGENTS.md active)",
+      "P3_local_tools_execution": "PASS (Node, Python, live MCP stdio 39/39 tools, MODFLOW6/SWMM/GDAL)",
+      "P4_subagent_isolation": "PASS (isolated research critic subagent verified)"
+    }
+  },
+  "secondary_cli_discovered": {
+    "name": "opencode",
+    "installed": true,
+    "version": "opencode v2.4.5",
+    "status": "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED_LLM_AUTH_NOT_RUN"
+  },
+  "other_hosts_status": "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN (community template at .github/ISSUE_TEMPLATE/host-verification.yml)"
+}

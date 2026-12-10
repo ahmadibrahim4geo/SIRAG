@@ -1,0 +1,50 @@
+name: "Researcher Feedback (ملاحظات الباحثين)"
+description: "Report an issue, false positive, terminology correction, or scientific suggestion observed while using SIRAG (P13 G4)."
+title: "[Feedback] "
+labels: ["researcher-feedback", "triage:new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve SIRAG. Please **never** paste unpublished thesis text, private patient/borehole coordinates, or API keys.
+        Triage workflow: `NEW -> REPRODUCED -> FIXED / WONT_FIX / NEEDS_EVIDENCE` (never counted as `Human Gold`, per `docs/ACADEMIC_USE.md`).
+  - type: dropdown
+    id: capability
+    attributes:
+      label: "Capability / القدرة"
+      options:
+        - "Arabic Proofreading / Diacritization (DIA)"
+        - "Academic Writing / AWIB"
+        - "Content Rationalization (ACR)"
+        - "GeoLex / Terminology"
+        - "Geospatial Analysis / Cartography / Hydrogeology"
+        - "Citations / Retraction / PRISMA"
+        - "Document Formatting / Word COM / Numbering"
+        - "Translation (Tier-1 ar<->en / ar<->fr)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: input_sample
+    attributes:
+      label: "Sanitized Input / المدخل (بلا بيانات خاصة)"
+      description: "Provide a short, non-sensitive example that reproduces the issue."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected Behavior / المتوقع"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual Behavior / الفعلي"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Reference / Evidence Locator / الدليل المرجعي (اختياري)"
+      description: "Cite an authoritative standard, dictionary, Quranic witness, or published reference supporting the expected behavior."

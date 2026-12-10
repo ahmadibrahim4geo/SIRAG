@@ -1,0 +1,36 @@
+name: "Community Host Verification (التحقق المجتمعي من المضيف)"
+description: "Submit live manual probe results (execution/P08/manual_host_verification_probes.md) for an agent host (P13 WP-10)."
+title: "[Host Verification] "
+labels: ["host-verification"]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: "Agent Host / المضيف"
+      options:
+        - "Claude Code"
+        - "Claude Desktop"
+        - "Cursor"
+        - "Windsurf"
+        - "Cline / Roo Code"
+        - "GitHub Copilot"
+        - "Codex CLI"
+        - "OpenClaw"
+        - "Antigravity"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Host Version & OS"
+      placeholder: "e.g., Cursor 0.48 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: probes
+    attributes:
+      label: "Results of the 4 Probes (execution/P08/manual_host_verification_probes.md)"
+      description: "Report PASS/FAIL/BLOCKED for Probe 1..4 with exact observed output."
+    validations:
+      required: true

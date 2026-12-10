@@ -86,5 +86,12 @@
     "date": "2026-12-09",
     "decision": "MULTI_AXIS_APPROVED",
     "scope": "preserve legacy GR identifiers and canonical skills; independent scientific disciplines, functions and technical capabilities; groundwater independent"
+  },
+  "adr_approval_addendum": {
+    "recorded_at": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
+    "delegated_sync_id": "OWNER-DELEGATED-2026-12-10-P13",
+    "status": "APPROVED_BY_OWNER",
+    "note": "Historical limitations entry preserved verbatim; ADR-normative-precedence.md and release_policy.md were explicitly approved by owner on 2026-12-09 (see LOCAL-008)."
   }
 }

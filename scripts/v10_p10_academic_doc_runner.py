@@ -36,8 +36,10 @@ def _sha256_file(path: Path) -> str:
 
 
 def _set_rtl_paragraph(p, keep_next: bool = False) -> None:
-    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    # In Word OOXML with <w:bidi/>, omitting w:jc="right" keeps Arabic naturally right-aligned (start edge).
     pPr = p._p.get_or_add_pPr()
+    for jc in list(pPr.findall(f"{W_NS}jc")):
+        pPr.remove(jc)
     pPr.append(OxmlElement("w:bidi"))
     if keep_next:
         pPr.append(OxmlElement("w:keepNext"))

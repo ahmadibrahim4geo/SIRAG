@@ -83,5 +83,12 @@
     "run_id": 48320689307,
     "sha": "00e70ad381cff2a739eb335577a7e3a03f800eb4",
     "conclusion": "success"
+  },
+  "adr_approval_addendum": {
+    "recorded_at": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-09-P03-AND-ADRS",
+    "delegated_sync_id": "OWNER-DELEGATED-2026-12-10-P13",
+    "status": "APPROVED_BY_OWNER",
+    "note": "Historical blockers entry preserved verbatim; ADR-normative-precedence.md and release_policy.md were explicitly approved by owner on 2026-12-09 (see LOCAL-008)."
   }
 }

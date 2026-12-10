@@ -1,0 +1,335 @@
+{
+  "gate": "Q3",
+  "stratum": "classical_quranic",
+  "parsing_valid": true,
+  "qac_inventory": {
+    "total_words": 77429,
+    "total_segments": 128219,
+    "multi_segment_words": 42093,
+    "unique_roots": 1642,
+    "unique_lemmas": 4832,
+    "top_pos_tags": {
+      "N": 25136,
+      "PRON": 24685,
+      "V": 19356,
+      "P": 13006,
+      "CONJ": 9450,
+      "DET": 8377,
+      "PN": 3911,
+      "REL": 3575,
+      "REM": 2925,
+      "NEG": 2688,
+      "ACC": 2283,
+      "ADJ": 1961,
+      "EMPH": 1244,
+      "T": 1166,
+      "DEM": 1059
+    },
+    "case_counts": {
+      "GEN": 12629,
+      "NOM": 8954,
+      "ACC": 10331
+    },
+    "mood_counts": {
+      "JUS": 1418,
+      "SUBJ": 1330
+    }
+  },
+  "verse_alignment": {
+    "aligned_verses": 5768,
+    "orthography_diff_verses": 468,
+    "aligned_words": 69800
+  },
+  "case_mood_evaluation": {
+    "overall_decided": 2141,
+    "overall_correct": 2115,
+    "overall_placed_precision": 0.987856,
+    "abstained_total": 22788,
+    "suffix_clitic_separated": 6121,
+    "by_category": {
+      "NOM": {
+        "total": 7856,
+        "eligible_word_final": 6632,
+        "suffix_clitic_separated": 1224,
+        "decided": 10,
+        "correct": 0,
+        "mismatch": 10,
+        "abstained": 6622,
+        "placed_precision": 0.0,
+        "coverage_on_eligible": 0.001508
+      },
+      "ACC": {
+        "total": 9338,
+        "eligible_word_final": 7846,
+        "suffix_clitic_separated": 1492,
+        "decided": 258,
+        "correct": 257,
+        "mismatch": 1,
+        "abstained": 7588,
+        "placed_precision": 0.996124,
+        "coverage_on_eligible": 0.032883
+      },
+      "GEN": {
+        "total": 11474,
+        "eligible_word_final": 9287,
+        "suffix_clitic_separated": 2187,
+        "decided": 1833,
+        "correct": 1819,
+        "mismatch": 14,
+        "abstained": 7454,
+        "placed_precision": 0.992362,
+        "coverage_on_eligible": 0.197373
+      },
+      "MOOD_IND": {
+        "total": 0,
+        "eligible_word_final": 0,
+        "suffix_clitic_separated": 0,
+        "decided": 0,
+        "correct": 0,
+        "mismatch": 0,
+        "abstained": 0,
+        "placed_precision": null,
+        "coverage_on_eligible": null
+      },
+      "MOOD_SUBJ": {
+        "total": 1191,
+        "eligible_word_final": 579,
+        "suffix_clitic_separated": 612,
+        "decided": 21,
+        "correct": 21,
+        "mismatch": 0,
+        "abstained": 558,
+        "placed_precision": 1.0,
+        "coverage_on_eligible": 0.036269
+      },
+      "MOOD_JUS": {
+        "total": 1191,
+        "eligible_word_final": 585,
+        "suffix_clitic_separated": 606,
+        "decided": 19,
+        "correct": 18,
+        "mismatch": 1,
+        "abstained": 566,
+        "placed_precision": 0.947368,
+        "coverage_on_eligible": 0.032479
+      }
+    }
+  },
+  "sample_discrepancies": [
+    {
+      "ref": "2:149:2",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "2:150:2",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "2:191:6",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "2:199:4",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "2:222:19",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "3:164:3",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "NOM",
+      "sirag_d5": "اللهِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "6:53:8",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "NOM",
+      "sirag_d5": "اللهِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "6:57:15",
+      "bare": "الحكم",
+      "qac_tag": "N",
+      "qac_case": "NOM",
+      "sirag_d5": "الحكمَ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "7:182:6",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "10:10:11",
+      "bare": "الحمد",
+      "qac_tag": "N",
+      "qac_case": "NOM",
+      "sirag_d5": "الحمدَ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "11:43:4",
+      "bare": "جبل",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "جبلَ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "12:40:17",
+      "bare": "الحكم",
+      "qac_tag": "N",
+      "qac_case": "NOM",
+      "sirag_d5": "الحكمَ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "12:68:4",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "12:90:12",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "NOM",
+      "sirag_d5": "اللهِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "16:26:19",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "16:45:14",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "28:82:19",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "NOM",
+      "sirag_d5": "اللهِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "39:25:8",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "54:5:2",
+      "bare": "بالغة",
+      "qac_tag": "N",
+      "qac_case": "NOM",
+      "sirag_d5": "بالغةِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "54:26:4",
+      "bare": "الكذاب",
+      "qac_tag": "N",
+      "qac_case": "NOM",
+      "sirag_d5": "الكذابِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "65:3:3",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "65:6:3",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "68:39:5",
+      "bare": "بالغة",
+      "qac_tag": "ADJ",
+      "qac_case": "NOM",
+      "sirag_d5": "بالغةِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "68:44:8",
+      "bare": "حيث",
+      "qac_tag": "N",
+      "qac_case": "GEN",
+      "sirag_d5": "حَيْثُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "92:13:3",
+      "bare": "للآخرة",
+      "qac_tag": "N",
+      "qac_case": "ACC",
+      "sirag_d5": "للآخرةِ",
+      "classification": "ANALYZER_ERROR"
+    }
+  ],
+  "note": "QAC 0.4 morphology covers 100% of Quranic words/segments; syntactic treebank is separate (~40% in QAC 0.4 release notes) and is not claimed from morphology alone.",
+  "source": {
+    "tanzil_simple": {
+      "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+      "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required"
+    },
+    "qac_morphology": {
+      "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+      "source_url": "https://corpus.quran.com/download/",
+      "distribution_url": "https://raw.githubusercontent.com/q-ran/quran/8abbbb2942f4479a8f314c04192d0c6f575ead15/sources/1.0/quranic-corpus-morphology-0.4.txt",
+      "commit_or_release": "8abbbb2942f4479a8f314c04192d0c6f575ead15 (cross-checked byte-identical against bnjasim/quranic-corpus@c633959d54b4ecee2f1363777f08f1bd55d9dcda)",
+      "integrity_level": "CROSSCHECKED_DISTRIBUTION",
+      "license": "Quranic Arabic Corpus 0.4 (C) Kais Dukes, GNU GPL, verbatim copies only; attribution + link to https://corpus.quran.com required"
+    }
+  }
+}

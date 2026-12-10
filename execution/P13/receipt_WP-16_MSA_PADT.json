@@ -1,0 +1,55 @@
+{
+  "wp": "WP-16-MSA-PADT",
+  "stratum": "msa_news_ud_padt",
+  "tier": "EXTERNAL_GOLD_EVALUATED",
+  "source": {
+    "name": "Universal Dependencies Arabic-PADT test",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Arabic-PADT/master/ar_padt-ud-test.conllu",
+    "license": "CC BY-NC-SA (local eval cache only, never bundled)",
+    "sha256": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+  },
+  "sentences": 680,
+  "tokens": 28264,
+  "q1_msa_flags_total": 121,
+  "q1_msa_top_rules": [
+    [
+      "hamza-qat-42",
+      102
+    ],
+    [
+      "hamza-qat-35",
+      6
+    ],
+    [
+      "hamza-qat-38",
+      4
+    ],
+    [
+      "hamza-qat-49",
+      4
+    ],
+    [
+      "hamza-qat-39",
+      1
+    ],
+    [
+      "hamza-qat-human",
+      1
+    ],
+    [
+      "hamza-qat-36",
+      1
+    ],
+    [
+      "hamza-qat-50",
+      1
+    ],
+    [
+      "hamza-qat-children",
+      1
+    ]
+  ],
+  "q3_morph_sample_arabic_tokens": 0,
+  "q3_morph_tokens_annotated": 0,
+  "executed_at": "2026-12-10T09:25:15.310811+00:00"
+}

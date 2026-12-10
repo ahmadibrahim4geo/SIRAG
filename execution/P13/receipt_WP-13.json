@@ -1,0 +1,22 @@
+{
+  "wp": "WP-13",
+  "blocker_id": "B-13",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T11:02:00+02:00",
+  "status": "POLICY_ADOPTED_DELEGATED",
+  "tier": "AUTOMATED_FIXTURE",
+  "policy": "Reference-Only Policy officially adopted for third-party corpora; FAO AGROVOC remains quarantined; 11 terminology bodies remain reference_only.",
+  "updated_files": [
+    "DATA_LICENSES.md",
+    "NOTICE.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "local_only_eval_sources_documented": [
+    "Tanzil Quran Text simple (CC BY 3.0 verbatim)",
+    "Quranic Arabic Corpus 0.4 (GNU GPL verbatim)",
+    "FLORES+ devtest (CC BY-SA 4.0 gated)",
+    "ISO/TC 211 MLGT (pair/locator cross-matching only)",
+    "Crossref / Retraction Watch Database (CC0-1.0)"
+  ],
+  "legal_caveat": "Substantially reduces licensing risk; final legal determinations remain outside automated agent authority."
+}

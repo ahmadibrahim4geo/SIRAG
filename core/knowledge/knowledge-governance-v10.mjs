@@ -14,7 +14,8 @@ export const GEOLEX_V10_REQUIRED_FIELDS = Object.freeze([
 ]);
 
 export const ALLOWED_GEOLEX_V10_STATUSES = new Set([
-  "SOURCE_IMPORTED", "PROPOSED", "EDITOR_REVIEWED", "EXPERT_REVIEWED", "CONFLICTED", "MISSING"
+  "SOURCE_IMPORTED", "PROPOSED", "SOURCE_ATTESTED", "SOURCE_CORROBORATED",
+  "EDITOR_REVIEWED", "EXPERT_REVIEWED", "CONFLICTED", "MISSING"
 ]);
 
 const SENSITIVE_ENTITY_TYPES = new Set([
@@ -302,10 +303,14 @@ export function auditKnowledgeBankRightsAndCounts({
 
     const licensed = ["CLEARED", "MIT", "CC0", "CC-BY-4.0", "REDISTRIBUTABLE"].includes(String(c.license_status || "").toUpperCase());
     const humanApproved = c.review_status === "APPROVED" && c.human_reviewed === true && nonblank(c.version);
+    const sourceAttestedApproved = c.review_status === "APPROVED_SOURCE_ATTESTED" && c.human_reviewed === false && nonblank(c.version) && Array.isArray(c.source_ids) && c.source_ids.length > 0;
     if (humanApproved && licensed && c.private_content !== true) {
       counts.approved += 1;
       counts.human_reviewed += 1;
       approvedSurfaceable.push({ id: c.id, version: c.version, license_status: c.license_status, review_status: "APPROVED" });
+    } else if (sourceAttestedApproved && licensed && c.private_content !== true) {
+      counts.source_attested = (counts.source_attested || 0) + 1;
+      approvedSurfaceable.push({ id: c.id, version: c.version, license_status: c.license_status, review_status: "APPROVED_SOURCE_ATTESTED", human_reviewed: false });
     } else {
       counts.blocked += 1;
       blockedFromApprovedSurface.push({
