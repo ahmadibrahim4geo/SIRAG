@@ -213,7 +213,7 @@ def assert_outside_repo(path: Path, repo_root: Path | None = None) -> None:
 
 
 def registry_path(cache_root: Path | None = None) -> Path:
-    return (cache_root or get_cache_root()) / "external_resource_registry.json"
+    return (Path(cache_root).resolve() if cache_root is not None else get_cache_root()) / "external_resource_registry.json"
 
 
 @contextlib.contextmanager
@@ -252,7 +252,7 @@ def load_registry(cache_root: Path | None = None) -> dict[str, Any]:
 
 
 def save_registry(data: dict[str, Any], cache_root: Path | None = None) -> Path:
-    root = cache_root or get_cache_root()
+    root = Path(cache_root).resolve() if cache_root is not None else get_cache_root()
     assert_outside_repo(root)
     p = registry_path(root)
     data["schema_version"] = "1.0"
@@ -436,7 +436,7 @@ def register_resource(
     cache_root: Path | None = None,
     dest_relpath: str | None = None,
 ) -> dict[str, Any]:
-    root = cache_root or get_cache_root()
+    root = Path(cache_root).resolve() if cache_root is not None else get_cache_root()
     assert_outside_repo(root)
     src = Path(file_path).resolve()
     if not src.exists():
@@ -572,7 +572,7 @@ def fetch_url_safely(
 
 
 def verify_registry(cache_root: Path | None = None, resource_id: str | None = None) -> dict[str, Any]:
-    root = cache_root or get_cache_root()
+    root = Path(cache_root).resolve() if cache_root is not None else get_cache_root()
     reg = load_registry(root)
     targets = {resource_id: reg["resources"][resource_id]} if resource_id and resource_id in reg["resources"] else reg["resources"]
     results = []

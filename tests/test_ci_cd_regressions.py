@@ -240,6 +240,23 @@ class CiCdRegressionTests(unittest.TestCase):
             resolved = pol.require_private_file(contract, target, "write")
             self.assertEqual(resolved.name, "memory.json")
 
+            # Regression for #328 windows-offline: external_resource_registry must resolve 8.3 cache_root consistently
+            import external_resource_registry as err_reg
+            cache_dir = target.parent / "cache"
+            cache_dir.mkdir(exist_ok=True)
+            sample_src = Path(td) / "sample.txt"
+            sample_src.write_text("Synthetic licensed fixture.\n", encoding="utf-8")
+            entry = err_reg.register_resource(
+                resource_id="r07_fixture",
+                file_path=sample_src,
+                purpose="Regression test",
+                wp="CI",
+                canonical_url="https://example.org/r07",
+                license_id="CC0-1.0",
+                cache_root=cache_dir,
+            )
+            self.assertEqual(entry["resource_id"], "r07_fixture")
+
         # Regression for #325 windows-offline: overclaim_lint must emit Arabic warnings safely under cp1252 stdout
         cp1252_env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
         lint_proc = subprocess.run(
