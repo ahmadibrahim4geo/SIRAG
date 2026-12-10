@@ -804,6 +804,13 @@ def main():
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
     p.add_argument("--v10-contract", help="Optional V10 task contract JSON enforcing local permissions and paths")
     a = p.parse_args()
+    import sys
+    for _stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     if a.v10_contract:
         from v10_local_policy import require_v10_cli_contract
         actions = ("read", "run", "write") if a.target else ("read", "run")

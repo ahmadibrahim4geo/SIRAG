@@ -158,7 +158,7 @@ class V10P03BlueAndDocumentTests(unittest.TestCase):
             }), encoding="utf-8")
             proc = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/blue_citation_annotator.py"), "annotate-docx", str(src), str(tgt), str(it_file), "--write-approved", "--v10-contract", str(c_file)],
-                capture_output=True, text=True, check=False,
+                capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertFalse(tgt.exists())

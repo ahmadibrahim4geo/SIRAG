@@ -110,6 +110,13 @@ def inventory(directory, *, include_text=False, max_files=80, max_chars=300000):
 
 
 if __name__ == "__main__":
+    import sys
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", help="Researcher-authorized local directory")
     parser.add_argument("--include-text", action="store_true")

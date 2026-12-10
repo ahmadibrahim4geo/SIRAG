@@ -131,12 +131,12 @@ class V10WindowsAndCliPolicyTests(unittest.TestCase):
             c_read.write_text(json.dumps(_contract(in_paths=[src_dir], write=False)), encoding="utf-8")
             ok_run = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/research_source_folder.py"), str(src_dir), "--v10-contract", str(c_read)],
-                capture_output=True, text=True, check=False,
+                capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertEqual(ok_run.returncode, 0, ok_run.stderr)
             bad_run = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/research_source_folder.py"), str(other_dir), "--v10-contract", str(c_read)],
-                capture_output=True, text=True, check=False,
+                capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertNotEqual(bad_run.returncode, 0)
 
@@ -151,7 +151,7 @@ class V10WindowsAndCliPolicyTests(unittest.TestCase):
             c_no_write.write_text(json.dumps(_contract(in_paths=[sel_json], out_paths=[out_html], write=False)), encoding="utf-8")
             deny_para = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/advisory_paragraphs.py"), str(sel_json), str(out_html), "--v10-contract", str(c_no_write)],
-                capture_output=True, text=True, check=False,
+                capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertNotEqual(deny_para.returncode, 0)
             self.assertFalse(out_html.exists())
@@ -160,7 +160,7 @@ class V10WindowsAndCliPolicyTests(unittest.TestCase):
             c_write.write_text(json.dumps(_contract(in_paths=[sel_json], out_paths=[out_html], write=True)), encoding="utf-8")
             allow_para = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/advisory_paragraphs.py"), str(sel_json), str(out_html), "--v10-contract", str(c_write)],
-                capture_output=True, text=True, check=False,
+                capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertEqual(allow_para.returncode, 0, allow_para.stderr)
             self.assertTrue(out_html.exists())
@@ -170,7 +170,7 @@ class V10WindowsAndCliPolicyTests(unittest.TestCase):
             c_no_run.write_text(json.dumps(_contract(run=False, write=False)), encoding="utf-8")
             deny_rev = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts/unified_docx_review.py"), "-", "--v10-contract", str(c_no_run)],
-                input="هذا نص اختبارى.", capture_output=True, text=True, check=False,
+                input="هذا نص اختبارى.", capture_output=True, text=True, encoding="utf-8", check=False,
             )
             self.assertNotEqual(deny_rev.returncode, 0)
 

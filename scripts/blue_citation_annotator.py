@@ -442,6 +442,12 @@ def main() -> int:
     p_pdf.add_argument("--v10-contract")
 
     a = p.parse_args()
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     if a.cmd == "inspect-pdf":
         if a.v10_contract:
             from v10_local_policy import require_v10_cli_contract

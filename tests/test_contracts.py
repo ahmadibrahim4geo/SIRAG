@@ -18,13 +18,13 @@ class Contracts(unittest.TestCase):
           'core/contracts/research-project-memory.schema.json':{'project_id':'P1','consent':True,'decisions':[]}}
         for path,example in examples.items():
             with self.subTest(path=path):
-                schema=json.loads((ROOT/path).read_text());Draft202012Validator.check_schema(schema);v=Draft202012Validator(schema);v.validate(example)
+                schema=json.loads((ROOT/path).read_text(encoding='utf-8'));Draft202012Validator.check_schema(schema);v=Draft202012Validator(schema);v.validate(example)
                 for name in schema['required']:
                     bad=copy.deepcopy(example);bad.pop(name);self.assertFalse(v.is_valid(bad))
     def test_method_index_draft_structure(self):
         from jsonschema import Draft202012Validator
-        v=Draft202012Validator(json.loads((ROOT/'core/contracts/method-card.schema.json').read_text()))
-        rows=json.loads((ROOT/'knowledge/methodologies/plan-method-index.json').read_text());self.assertEqual(len(rows),101);self.assertEqual(len({r['method_id'] for r in rows}),101)
+        v=Draft202012Validator(json.loads((ROOT/'core/contracts/method-card.schema.json').read_text(encoding='utf-8')))
+        rows=json.loads((ROOT/'knowledge/methodologies/plan-method-index.json').read_text(encoding='utf-8'));self.assertEqual(len(rows),101);self.assertEqual(len({r['method_id'] for r in rows}),101)
         for row in rows:
             with self.subTest(method=row['method_id']):v.validate(row)
 if __name__=='__main__':unittest.main()
