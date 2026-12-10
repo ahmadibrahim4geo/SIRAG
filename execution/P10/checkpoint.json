@@ -1,0 +1,42 @@
+{
+  "plan_version": "10.0",
+  "phase": "P10",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_P11_RECONCILIATION",
+  "baseline_commit": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+  "baseline_verified_ci": {
+    "run_id": 48497839001,
+    "sha": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-10-P10-AND-P11-AUTHORIZED",
+    "source": "Explicit live owner approval ('نفذ المرحلتين 10 و 11') to execute P10 and P11 while preserving all safety/release boundaries",
+    "no_safety_waiver": true
+  },
+  "requirements_summary": {
+    "v7_core_ad_r01_to_ad_r24": "IMPLEMENTED_AND_VERIFIED_AUTOMATED_WITH_LIVE_WORD_COM",
+    "v8_expansion_ad_r25_to_ad_r60": "CONTRACTS_AND_SEEDS_ACCOUNTED_CANDIDATES_NOT_CLAIMED_EXECUTED",
+    "v9_r08": "PASS",
+    "v9_r21": "PASS_LIVE_WORD_COM_WINDOWS",
+    "v9_r24": "PASS",
+    "v10_r37": "PASS_FIXTURES_AND_WORD_COM",
+    "v10_r38": "PASS_LIVE_WORD_COM_EVERY_PAGE_PYMUPDF"
+  },
+  "live_word_com_verification": {
+    "renderer": "word_com_native_ps",
+    "scenario_a_defects_detected": true,
+    "scenario_b_ooxml_clean": true,
+    "scenario_b_word_verified": true,
+    "scenario_b_pdf_pages": 1,
+    "scenario_b_pdf_blanks": 0,
+    "scenario_f_pages_grew_v10_t112": true
+  },
+  "open_blockers": [
+    "Independent human visual/typographic & scientific sign-off across 15 locales remains BLOCKED_HUMAN",
+    "V8 candidate matrix (12,000 specs) and conditional 60,000 ceiling remain planning/candidate pools (never claimed executed)",
+    "Live external-host E2E document invocation remains NOT_RUN on uninstalled host clients"
+  ],
+  "next_phase": "P11_AUTHORIZED_FOR_RECONCILIATION_AND_RELEASE_CANDIDATE_PREP"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "policy": "Consolidated human typographic/scientific and V8 bulk-scale items remaining open after P10 automated & live Word COM verification.",
+  "items": [
+    {
+      "queue_id": "HRQ-P10-01",
+      "gate_ids": ["AD-A14", "AD-A27", "AD-A32"],
+      "description": "Independent human visual/typographic and Arabic/multilingual document quality sign-off across 15 locales.",
+      "current_status": "BLOCKED_HUMAN",
+      "artifact": "execution/P10/p10_document_verification_receipt.json"
+    },
+    {
+      "queue_id": "HRQ-P10-02",
+      "gate_ids": ["AD-R60", "AD-A32"],
+      "description": "V8 candidate test matrix (300 seeds -> 12,000 candidate specs -> 60,000 conditional ceiling) remains a staged planning/expansion pool and is never counted as executed tests.",
+      "current_status": "CANDIDATE_POOL_NOT_CLAIMED_EXECUTED",
+      "artifact": "execution/P10/p10_document_verification_receipt.json"
+    }
+  ]
+}

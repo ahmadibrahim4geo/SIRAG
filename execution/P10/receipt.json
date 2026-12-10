@@ -1,0 +1,52 @@
+{
+  "phase": "P10",
+  "requirement_id": "P10-BUNDLE",
+  "status": "PARTIAL",
+  "baseline_commit": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+  "candidate_commit": "PENDING_COMMIT_PUSH",
+  "input_hashes": [
+    "5ecef572b33c1a4d024ad7e34dc9e8e1f26a3911b48ac6bb21362b32c631d76e",
+    "9f13301932b587657ecbe5f3fe36e0d251e2e1bc3ecf74423e897af487940bf4"
+  ],
+  "artifact_paths": [
+    "core/documents/academic-document-intelligence-v10.mjs",
+    "scripts/v10_p10_academic_doc_runner.py",
+    "tests/v10_p10_academic_documents.test.mjs",
+    "tests/test_v10_p10_doc_intelligence.py",
+    "execution/P10/p10_document_verification_receipt.json",
+    "execution/P10/RENDER_RECEIPTS.jsonl",
+    "execution/P10/INDEX_LEDGER.json",
+    "execution/P10/checkpoint.json",
+    "execution/P10/requirement_gate_coverage.json",
+    "execution/P10/stage_docs_sync.json",
+    "execution/P10/human_review_queue.json",
+    "execution/P10/test-results.json",
+    "execution/P10/PHASE_REPORT.md"
+  ],
+  "artifact_manifest": "execution/P10/artifact-manifest.json",
+  "artifact_manifest_sha256_lf": "2e1cdf5355ba3eaa4db00b1ef340193193597715c24b6c044a03465942f4d30a",
+  "test_ids": [
+    "AD-R01..AD-R24",
+    "AD-R25..AD-R60",
+    "V9-T041",
+    "V9-T046",
+    "V10-T109",
+    "V10-T110",
+    "V10-T111",
+    "V10-T112",
+    "V10-T113",
+    "V10-T114",
+    "SCENARIO-A",
+    "SCENARIO-B",
+    "SCENARIO-D",
+    "SCENARIO-F",
+    "SCENARIO-G"
+  ],
+  "runtime": "Windows NT 10.0.26300.0 | Node v26.7.0 | Python 3.14.7 | Microsoft Word COM (Office16)",
+  "reviewer_kind": "AUTOMATED",
+  "limitations": [
+    "Live Microsoft Word COM native refresh + PDF export + every-page PyMuPDF inspection verified on Windows; independent human visual/typographic & scientific review across 15 locales remains BLOCKED_HUMAN.",
+    "V8 12,000 candidate specs and 60,000 ceiling remain planning/candidate pools (not claimed executed)."
+  ],
+  "approval_id": "OWNER-LIVE-2026-12-10-P10-AND-P11-AUTHORIZED"
+}

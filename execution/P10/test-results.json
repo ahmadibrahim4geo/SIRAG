@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 446,
+      "passed": 446,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_p10_and_document_suite": {
+      "command": "python -m unittest tests/test_v10_p10_doc_intelligence.py tests/test_academic_document_repair.py tests/test_anti_stub_scan.py -v",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "live_word_com_runner": {
+      "command": "python scripts/v10_p10_academic_doc_runner.py --word-com --write-reports",
+      "renderer": "word_com_native_ps",
+      "scenario_a_defects_detected": true,
+      "scenario_b_ooxml_clean": true,
+      "scenario_b_word_verified": true,
+      "scenario_b_pdf_pages": 1,
+      "scenario_b_pdf_blanks": 0,
+      "scenario_f_pages_grew_v10_t112": true,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P10 commit to main.",
+    "Independent human visual/typographic and scientific peer review across 15 locales remains BLOCKED_HUMAN.",
+    "V8 candidate matrix (12,000 specs) and 60,000 ceiling remain planning/candidate pools (never claimed executed)."
+  ]
+}

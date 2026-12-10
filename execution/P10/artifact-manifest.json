@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "generated_at": "2026-12-10",
+  "baseline_commit": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+  "artifacts": [
+    {
+      "path": "core/documents/academic-document-intelligence-v10.mjs",
+      "bytes_lf": 8782,
+      "sha256_lf": "5ecef572b33c1a4d024ad7e34dc9e8e1f26a3911b48ac6bb21362b32c631d76e"
+    },
+    {
+      "path": "scripts/v10_p10_academic_doc_runner.py",
+      "bytes_lf": 18324,
+      "sha256_lf": "9f13301932b587657ecbe5f3fe36e0d251e2e1bc3ecf74423e897af487940bf4"
+    },
+    {
+      "path": "tests/v10_p10_academic_documents.test.mjs",
+      "bytes_lf": 5509,
+      "sha256_lf": "6ea4d834383cb074f7e03651047e4a5e74d8c924ba7287bbc0ab36c2d380b24e"
+    },
+    {
+      "path": "tests/test_v10_p10_doc_intelligence.py",
+      "bytes_lf": 1701,
+      "sha256_lf": "d16baaa6aa4776980205e47bd2e36e03bae403eff0edf1434a9c0bf4a831cd8f"
+    },
+    {
+      "path": "execution/P10/p10_document_verification_receipt.json",
+      "bytes_lf": 3235,
+      "sha256_lf": "9df470536b33647159c0be11293717366c073a98d2e5aa9926fc56f60815fbeb"
+    },
+    {
+      "path": "execution/P10/RENDER_RECEIPTS.jsonl",
+      "bytes_lf": 2400,
+      "sha256_lf": "1b96c5042a525ecc129af77d238fbca48f45ed868f159a6be265db8222fe287d"
+    },
+    {
+      "path": "execution/P10/INDEX_LEDGER.json",
+      "bytes_lf": 195,
+      "sha256_lf": "e1337149d80d9625a251d1519d3284b1ba68609f0ebbba3c87cb1c8aa14afa01"
+    },
+    {
+      "path": "execution/P10/checkpoint.json",
+      "bytes_lf": 1780,
+      "sha256_lf": "cdd7e4007d3e6dd16d04584397256313a81bd76a6299843b9622d22dc8944e7b"
+    },
+    {
+      "path": "execution/P10/requirement_gate_coverage.json",
+      "bytes_lf": 3472,
+      "sha256_lf": "b6b0b8b68d09219429b2f101a13195179182057ceb94064401a1e7d4518ac390"
+    },
+    {
+      "path": "execution/P10/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "ad88bcd547b10b3ac083f3dbefb6a8ebf9f505f09cef47634ff3268153a930e4"
+    },
+    {
+      "path": "execution/P10/human_review_queue.json",
+      "bytes_lf": 969,
+      "sha256_lf": "1b9abf66d75e7f639a1060d88e7f2080fdb197991fc5719f3d51c487e0586f59"
+    },
+    {
+      "path": "execution/P10/test-results.json",
+      "bytes_lf": 1590,
+      "sha256_lf": "949d1428230e80f8d3735ee13370f69c5de13b688eb8f2230a52d1c9c7b2990e"
+    },
+    {
+      "path": "execution/P10/PHASE_REPORT.md",
+      "bytes_lf": 3525,
+      "sha256_lf": "bdeec5d1bf469225a7450ab0234a5258136c003c0a6d0f7168198056736cf95a"
+    }
+  ]
+}

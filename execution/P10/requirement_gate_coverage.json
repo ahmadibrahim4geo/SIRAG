@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "baseline_commit": "98f0294d294971a6bafd1a4e8e8cd5e2e52c0f05",
+  "requirements": [
+    {"id": "AD-R01..AD-R24", "status": "PARTIAL_AUTOMATED_AND_WORD_COM_PASS", "artifacts": ["core/documents/academic-document-intelligence-v10.mjs", "scripts/v10_p10_academic_doc_runner.py", "execution/P10/p10_document_verification_receipt.json"], "test_ids": ["AD-T01..T24", "Scenario-A/B/D/E/F/G/H"], "blocker": "Independent human visual/linguistic sign-off open"},
+    {"id": "AD-R25..AD-R60", "status": "PARTIAL_CONTRACTS_AND_HARNESS", "artifacts": ["core/documents/academic-document-intelligence-v10.mjs", "execution/P10/RENDER_RECEIPTS.jsonl", "execution/P10/INDEX_LEDGER.json"], "test_ids": ["V10-T109..T114", "V9-T041", "V9-T046"], "blocker": "300 seeds / 12,000 candidate specs / 60,000 conditional ceiling tracked honestly without claiming full bulk execution"},
+    {"id": "V9-R08", "status": "PASS", "artifacts": ["execution/P09/test_status_ledger.json"], "test_ids": ["V9-T016..T020"], "blocker": null},
+    {"id": "V9-R21", "status": "PASS_LIVE_WORD_COM_WINDOWS", "artifacts": ["execution/P10/p10_document_verification_receipt.json"], "test_ids": ["V9-T041"], "blocker": null},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P10/stage_docs_sync.json"], "test_ids": ["V9-T011..T014"], "blocker": null},
+    {"id": "V10-R37", "status": "PASS_LIVE_WORD_COM", "artifacts": ["core/documents/academic-document-intelligence-v10.mjs", "scripts/v10_p10_academic_doc_runner.py"], "test_ids": ["V10-T109", "V10-T110", "V10-T111"], "blocker": null},
+    {"id": "V10-R38", "status": "PASS_LIVE_WORD_COM_PYMUPDF", "artifacts": ["execution/P10/RENDER_RECEIPTS.jsonl", "execution/P10/INDEX_LEDGER.json"], "test_ids": ["V10-T112", "V10-T113", "V10-T114"], "blocker": null}
+  ],
+  "gates": [
+    {"id": "AD-A01..AD-A16", "status": "PASS_AUTOMATED_AND_WORD_COM", "evidence": "tests/v10_p10_academic_documents.test.mjs + execution/P10/p10_document_verification_receipt.json"},
+    {"id": "AD-A17..AD-A32", "status": "PARTIAL_AUTOMATED_PASS", "evidence": "tests/v10_p10_academic_documents.test.mjs + execution/P10/INDEX_LEDGER.json", "blocker": "Human Gold & 12k candidate bulk run open"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P10/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B06", "status": "PASS", "evidence": "Zero skipped tests counted as PASS"},
+    {"id": "V9-B13", "status": "PASS", "evidence": "Native Microsoft Word COM verified on Windows; LibreOffice-as-Word blocked (V9-T041)"},
+    {"id": "V9-B15", "status": "PASS", "evidence": "Blank page & stale TOC regression (Scenario A vs B, V9-T046) verified"},
+    {"id": "V10-G17", "status": "PASS_LIVE_WORD_COM", "evidence": "execution/P10/p10_document_verification_receipt.json + tests/v10_p10_academic_documents.test.mjs"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/academic_document_repair.py",
+      "scripts/academic_index_validator.py",
+      "scripts/create_academic_docx.py",
+      "scripts/render_academic_fixture.py",
+      "scripts/word_revisions.py",
+      "core/role-router/academic-product.mjs",
+      "core/role-router/document-map.mjs"
+    ],
+    "new_p10_modules": [
+      "core/documents/academic-document-intelligence-v10.mjs",
+      "scripts/v10_p10_academic_doc_runner.py",
+      "tests/v10_p10_academic_documents.test.mjs",
+      "tests/test_v10_p10_doc_intelligence.py"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "scenario_a_defective_reproduced": {
+    "ooxml": {
+      "file_sha256": "5b415870fe8c43e1593a6da675742125d5b59bdc4e4a38ebca16a0acceaab6db",
+      "manual_page_breaks": 2,
+      "page_break_before_count": 0,
+      "bidi_paragraphs": 0,
+      "tables_count": 1,
+      "tables_with_repeating_tblHeader": 0,
+      "has_live_toc_field": false,
+      "has_macros": false,
+      "external_ooxml_relationships": 0
+    },
+    "defects_detected": true,
+    "word_render": {
+      "renderer": "word_com_native_ps",
+      "word_version": "16.0",
+      "word_native_verified": true,
+      "pdf_exists": true
+    },
+    "pdf_inspection": {
+      "pdf_sha256": "ab5811144d4f88e233c6b0e94ae28aa4d08c58bf6cbe577436b05aa6ff203e2f",
+      "total_pages": 1,
+      "inspected_pages": 1,
+      "unintended_blank_pages": 0,
+      "epsg_preserved_in_pdf": false,
+      "doi_preserved_in_pdf": false,
+      "per_page": [
+        {
+          "physical_page": 1,
+          "char_count": 183,
+          "is_blank": false
+        }
+      ]
+    }
+  },
+  "scenario_b_fixed_verified": {
+    "ooxml": {
+      "file_sha256": "c007562ecbbe24bae93ebd16e4efbb680e6a0c7a4303849ef735233127889f5b",
+      "manual_page_breaks": 0,
+      "page_break_before_count": 0,
+      "bidi_paragraphs": 15,
+      "tables_count": 1,
+      "tables_with_repeating_tblHeader": 1,
+      "has_live_toc_field": true,
+      "has_macros": false,
+      "external_ooxml_relationships": 0
+    },
+    "ooxml_clean": true,
+    "word_render": {
+      "renderer": "word_com_native_ps",
+      "word_version": "16.0",
+      "word_native_verified": true,
+      "pdf_exists": true
+    },
+    "pdf_inspection": {
+      "pdf_sha256": "7a69d111a0e8e9864226760496de908933db41ced56b6abcd1eb9d2997509d98",
+      "total_pages": 1,
+      "inspected_pages": 1,
+      "unintended_blank_pages": 0,
+      "epsg_preserved_in_pdf": true,
+      "doi_preserved_in_pdf": false,
+      "per_page": [
+        {
+          "physical_page": 1,
+          "char_count": 840,
+          "is_blank": false
+        }
+      ]
+    }
+  },
+  "scenario_f_v10_t112_post_edit_repagination": {
+    "sha_changed_after_edit": true,
+    "word_render": {
+      "renderer": "word_com_native_ps",
+      "word_version": "16.0",
+      "word_native_verified": true,
+      "pdf_exists": true
+    },
+    "pdf_inspection": {
+      "pdf_sha256": "c6448446e186287cb443a8229962d5f8b3ee8165d38e9b7aeee402bd466e4818",
+      "total_pages": 3,
+      "inspected_pages": 3,
+      "unintended_blank_pages": 0,
+      "epsg_preserved_in_pdf": true,
+      "doi_preserved_in_pdf": false,
+      "per_page": [
+        {
+          "physical_page": 1,
+          "char_count": 3265,
+          "is_blank": false
+        },
+        {
+          "physical_page": 2,
+          "char_count": 3803,
+          "is_blank": false
+        },
+        {
+          "physical_page": 3,
+          "char_count": 2592,
+          "is_blank": false
+        }
+      ]
+    },
+    "page_count_increased_after_content_growth": true
+  },
+  "v8_scale_accounting": {
+    "v7_seeds": 120,
+    "v8_seeds_total_inclusive": 300,
+    "v8_candidate_matrix_specs": 12000,
+    "v8_conditional_ceiling": 60000,
+    "candidates_counted_as_executed": false
+  }
+}
