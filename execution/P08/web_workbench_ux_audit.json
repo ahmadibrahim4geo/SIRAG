@@ -1,0 +1,11 @@
+{
+  "file": "index.html",
+  "bytes": 153802,
+  "has_responsive_viewport": true,
+  "has_rtl_ltr_support": true,
+  "has_aria_accessibility_attrs": true,
+  "zero_third_party_trackers": true,
+  "canonical_counts_61_39_410_present": true,
+  "claims_false_browser_file_processing": false,
+  "status": "PASS_STATIC_AUDIT"
+}

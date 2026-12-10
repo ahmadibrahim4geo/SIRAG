@@ -1,0 +1,59 @@
+{
+  "plan_version": "10.0",
+  "phase": "P08",
+  "status": "PARTIAL",
+  "phase_acceptance": "READY_FOR_OWNER_REVIEW",
+  "baseline_commit": "837d96654d5677c6eecb2291b6a7048ee4f5e510",
+  "baseline_verified_ci": {
+    "run_id": 48380069480,
+    "sha": "837d96654d5677c6eecb2291b6a7048ee4f5e510",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-10-P08-AUTHORIZED",
+    "source": "Explicit live owner approval ('موافق') to enter Phase P08 while keeping consolidated human/external-host blockers visibly open",
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P08-R01": "PASS_INVENTORY",
+    "P08-R02": "PASS_ISOLATED_FIXTURES",
+    "P08-R03": "PASS_LOCAL_DOCTOR",
+    "P08-R04": "PASS_FIXTURES",
+    "P08-R05": "PASS_FIXTURES",
+    "P08-R06": "PASS_FIXTURES",
+    "P08-R07": "PARTIAL",
+    "V5-R11": "PASS_LOCAL_DOCTOR",
+    "ML-R08": "PARTIAL",
+    "AW-R12": "PASS_LOCAL_FIXTURES",
+    "V9-R12": "PASS",
+    "V9-R13": "PARTIAL",
+    "V9-R20": "PASS",
+    "V9-R21": "PASS_LOCAL_WINDOWS",
+    "V9-R24": "PASS",
+    "V10-R27": "PASS_FIXTURES",
+    "V10-R28": "PASS_FIXTURES",
+    "V10-R29": "PASS_FIXTURES",
+    "V10-R30": "PASS_LOCAL_SNAPSHOT",
+    "V10-R31": "PASS_FIXTURES",
+    "V10-R32": "PARTIAL"
+  },
+  "deliverables": [
+    "core/install/installer-and-compatibility-v10.mjs",
+    "scripts/v10_p08_doctor_and_host_matrix.py",
+    "tests/v10_p08_installation_and_compatibility.test.mjs",
+    "tests/test_v10_p08_doctor_and_hosts.py",
+    "execution/P08/environment_doctor_report.json",
+    "execution/P08/installer_arabic_path_fixture.json",
+    "execution/P08/web_workbench_ux_audit.json",
+    "execution/P08/host_capability_matrix.json",
+    "execution/P08/manual_host_verification_probes.md",
+    "execution/P08/human_review_queue.json"
+  ],
+  "open_blockers": [
+    "Interactive live E2E installation/invocation inside external agent hosts not installed locally (Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Claude.ai, Copilot CLI) remains NOT_RUN with reproducible 4-probe manual verification pack in execution/P08/manual_host_verification_probes.md (A27 / V9-R13 / V10-R32)",
+    "Final release plugin package rebuilds and publication are strictly deferred to P11 (V10-T096 / P08-R07)",
+    "P09 entry requires explicit owner approval after reviewing P08 handover"
+  ],
+  "next_phase": "P09_NOT_STARTED_AWAITING_OWNER_APPROVAL"
+}

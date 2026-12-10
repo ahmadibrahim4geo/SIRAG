@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": "P08",
+  "policy": "External host UI tests not available on this workstation and P11-only final release builds are tracked transparently here.",
+  "items": [
+    {
+      "queue_id": "HRQ-P08-01",
+      "gate_ids": ["A27", "V9-R13", "ML-A08", "V10-R32"],
+      "description": "Live interactive host E2E runs inside external host UIs not installed locally (Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Claude.ai, Copilot CLI) using the 4 manual probes in execution/P08/manual_host_verification_probes.md.",
+      "current_status": "NOT_RUN_EXTERNAL_HOSTS",
+      "artifact": "execution/P08/host_capability_matrix.json"
+    },
+    {
+      "queue_id": "HRQ-P08-02",
+      "gate_ids": ["P08-R07", "A34", "V10-T096"],
+      "description": "Final release plugin builds, version bump, tagging, and publication strictly reserved for Phase P11 after separate explicit owner approval.",
+      "current_status": "DEFERRED_TO_P11",
+      "artifact": "execution/P08/host_capability_matrix.json"
+    }
+  ]
+}

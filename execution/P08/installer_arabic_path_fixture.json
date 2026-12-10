@@ -1,0 +1,10 @@
+{
+  "arabic_spaces_path_supported": true,
+  "dry_run_wrote_nothing": true,
+  "staged_install_sha256_verified": true,
+  "tampered_archive_rejected_e23": true,
+  "user_config_preserved_after_tamper": true,
+  "corrupt_index_fail_closed_aw_t032": true,
+  "clean_uninstall_preserved_user_config": true,
+  "all_pass": true
+}

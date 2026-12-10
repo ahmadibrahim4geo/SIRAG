@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "phase": "P08",
+  "os": "Windows",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "portable_fallback_available": true,
+  "offline_text_only_supported": true,
+  "requires_admin": false,
+  "components": [
+    {
+      "name": "python",
+      "tier": "required_for_local_tools",
+      "status": "PRESENT",
+      "version": "3.14.7"
+    },
+    {
+      "name": "node",
+      "tier": "required_for_mcp_and_core",
+      "status": "PRESENT"
+    },
+    {
+      "name": "sqlite_fts5",
+      "tier": "required_for_geolex_fast",
+      "status": "PRESENT",
+      "fallback": "JSONL/LIKE scan"
+    },
+    {
+      "name": "sirag_mcp_server",
+      "tier": "optional_native_mcp",
+      "status": "PRESENT",
+      "fallback": "portable SKILL.md"
+    },
+    {
+      "name": "arabic_reference_bank_v5",
+      "tier": "required_for_v5_offline",
+      "status": "PRESENT",
+      "offline_ready": true
+    },
+    {
+      "name": "awib_v6_pilot_seed",
+      "tier": "optional_selective_bank",
+      "status": "PRESENT",
+      "fallback": "original_formulation_without_copying"
+    },
+    {
+      "name": "geolex_concepts",
+      "tier": "required_for_geolex",
+      "status": "PRESENT"
+    },
+    {
+      "name": "geopandas_rasterio",
+      "tier": "optional_gis_libraries",
+      "status": "PRESENT",
+      "fallback": "ADVISE_ONLY guides"
+    },
+    {
+      "name": "tesseract_ocr",
+      "tier": "optional_ocr",
+      "status": "MISSING",
+      "fallback": "blue manual-check annotations (E03/E21)"
+    },
+    {
+      "name": "temp_dir_writable_no_admin",
+      "tier": "required_for_staging",
+      "status": "PRESENT"
+    }
+  ],
+  "host_clis_discovered": {
+    "claude": false,
+    "codex": false,
+    "cursor": false,
+    "gemini": false,
+    "opencode": true,
+    "gh": true,
+    "node": true,
+    "python": true
+  },
+  "desktop_tools_discovered": {
+    "arcgis_pro": true,
+    "arcmap_10x": true,
+    "qgis": true,
+    "word_com_os_supported": true,
+    "tesseract_ocr": false
+  }
+}

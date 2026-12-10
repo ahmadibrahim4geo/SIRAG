@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "phase": "P08",
+  "requirement_ids": [
+    "V9-R12",
+    "V9-R13",
+    "V10-R32"
+  ],
+  "gate_id": "V9-B09",
+  "preserved_portable_packages": 10,
+  "preserved_native_packages": 6,
+  "final_release_packages_built_in_p08": false,
+  "hosts": [
+    {
+      "host": "portable",
+      "bundle_version": "4.1.0",
+      "staging_path": "sirag",
+      "official_documentation": "https://agentskills.io/specification",
+      "package_kind": "portable_only",
+      "local_host_cli_detected": null,
+      "support_tier": "package-built",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "PASS_ISOLATED_ARCHIVE",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "N_A",
+        "UNINSTALL_RESTORE": "PASS_ISOLATED_FIXTURE",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "codex",
+      "bundle_version": "4.1.0",
+      "staging_path": ".agents/skills/sirag",
+      "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": false,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "chatgpt",
+      "bundle_version": "4.1.0",
+      "staging_path": "sirag",
+      "official_documentation": "https://learn.chatgpt.com/docs/build-skills",
+      "package_kind": "portable_only",
+      "local_host_cli_detected": null,
+      "support_tier": "package-built",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "N_A",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "claude-code",
+      "bundle_version": "4.1.0",
+      "staging_path": ".claude/skills/sirag",
+      "official_documentation": "https://code.claude.com/docs/en/skills",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": false,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "claude-ai",
+      "bundle_version": "4.1.0",
+      "staging_path": "sirag",
+      "official_documentation": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "package_kind": "portable_only",
+      "local_host_cli_detected": null,
+      "support_tier": "package-built",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "N_A",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "antigravity",
+      "bundle_version": "4.1.0",
+      "staging_path": ".agents/skills/sirag",
+      "official_documentation": "https://antigravity.google/docs/skills",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": true,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "cursor",
+      "bundle_version": "4.1.0",
+      "staging_path": ".cursor/skills/sirag",
+      "official_documentation": "https://cursor.com/docs/skills",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": false,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "gemini-cli",
+      "bundle_version": "4.1.0",
+      "staging_path": ".gemini/skills/sirag",
+      "official_documentation": "https://geminicli.com/docs/",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": false,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "github-copilot",
+      "bundle_version": "4.1.0",
+      "staging_path": ".github/skills/sirag",
+      "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+      "package_kind": "native_plugin_and_portable",
+      "local_host_cli_detected": true,
+      "support_tier": "package-built_and_isolated_mcp_verified",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "PASS_ISOLATED_STDIO",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "host": "opencode",
+      "bundle_version": "4.1.0",
+      "staging_path": ".opencode/skills/sirag",
+      "official_documentation": "https://opencode.ai/docs",
+      "package_kind": "portable_only",
+      "local_host_cli_detected": true,
+      "support_tier": "package-built",
+      "steps": {
+        "BUILD": "PASS",
+        "INSTALL": "NOT_RUN",
+        "LOAD_DISCOVER": "NOT_RUN",
+        "INVOKE_WORKFLOW": "NOT_RUN",
+        "INVOKE_MCP_TOOL": "N_A",
+        "UNINSTALL_RESTORE": "NOT_RUN",
+        "E2E": "NOT_RUN",
+        "SECURITY": "PASS_ISOLATED_ARCHIVE"
+      },
+      "limitation": "Interactive host UI installation and live E2E model run remain NOT_RUN unless executed inside that host client; see execution/P08/manual_host_verification_probes.md."
+    }
+  ]
+}

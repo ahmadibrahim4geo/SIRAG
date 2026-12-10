@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "phase": "P08",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "837d96654d5677c6eecb2291b6a7048ee4f5e510",
+  "artifact_count": 15,
+  "artifacts": [
+    {
+      "path": "core/install/installer-and-compatibility-v10.mjs",
+      "bytes_lf": 13725,
+      "sha256_lf": "c6b7f31d459a7d6b8951546a19203ae25a2678fbbabcbe41305465f12d75727c"
+    },
+    {
+      "path": "scripts/v10_p08_doctor_and_host_matrix.py",
+      "bytes_lf": 14803,
+      "sha256_lf": "0e0eb54eacdf31f7dc16584a22f24a89fda083f3c431c7322fbdccf66a2e7730"
+    },
+    {
+      "path": "tests/v10_p08_installation_and_compatibility.test.mjs",
+      "bytes_lf": 8559,
+      "sha256_lf": "b1b03210034df436065b14a0109e2b5dd409936d436fbff166507977bc814358"
+    },
+    {
+      "path": "tests/test_v10_p08_doctor_and_hosts.py",
+      "bytes_lf": 1535,
+      "sha256_lf": "0c38d4af0679969cf03692ab88a6fc7fe5db3f0955e3859f66465d126a4df1f9"
+    },
+    {
+      "path": "execution/P08/environment_doctor_report.json",
+      "bytes_lf": 1996,
+      "sha256_lf": "4e4f1b5c6e3347f3d89b1c7fdb5d23357987b2a63e693e007cdd3b3c66985ad1"
+    },
+    {
+      "path": "execution/P08/installer_arabic_path_fixture.json",
+      "bytes_lf": 319,
+      "sha256_lf": "6fae9755c778aea238cc0af0687815f04122ee3c05e1fbb989cfb563bd8581c1"
+    },
+    {
+      "path": "execution/P08/web_workbench_ux_audit.json",
+      "bytes_lf": 317,
+      "sha256_lf": "1aae8835184ccf86b6cc4268415177e878ed480a1054115e5399600b201d6bd5"
+    },
+    {
+      "path": "execution/P08/host_capability_matrix.json",
+      "bytes_lf": 8636,
+      "sha256_lf": "14c2e0ede6b67672a10796ab692d4ead7ca7c4271e1b179df350a3b47adb6e88"
+    },
+    {
+      "path": "execution/P08/manual_host_verification_probes.md",
+      "bytes_lf": 1569,
+      "sha256_lf": "ddb8afa57be8de1b1040ecfb99596680980daf1cfcc79e41acb8c5db71b48388"
+    },
+    {
+      "path": "execution/P08/human_review_queue.json",
+      "bytes_lf": 1037,
+      "sha256_lf": "69c7e0a314d8416efb31ff435e5ab769c15bd3d402eebcb2f9964ead397147ba"
+    },
+    {
+      "path": "execution/P08/checkpoint.json",
+      "bytes_lf": 2424,
+      "sha256_lf": "b30c15cf3f73c8f540391940f6f13c73015ee30bb8a6c1781bb8fdddff82e70c"
+    },
+    {
+      "path": "execution/P08/requirement_gate_coverage.json",
+      "bytes_lf": 7985,
+      "sha256_lf": "7d2d24c2f3fce6a276602e91e8a27e73f0304cd4a39e3f66be56109e41e4f438"
+    },
+    {
+      "path": "execution/P08/stage_docs_sync.json",
+      "bytes_lf": 398,
+      "sha256_lf": "0237fedc340d0dfb4952cab94f8c6376149e98446b57060b721c5c874169e491"
+    },
+    {
+      "path": "execution/P08/test-results.json",
+      "bytes_lf": 1319,
+      "sha256_lf": "a041416e476af3e8dc8b5e2a6148833df14a45cd796ccccf566db1f87b46dda2"
+    },
+    {
+      "path": "execution/P08/PHASE_REPORT.md",
+      "bytes_lf": 5572,
+      "sha256_lf": "12acb6c9df94a6f9a570736efd60c201b89896a515b4571d646602dbcffaaf1e"
+    }
+  ]
+}

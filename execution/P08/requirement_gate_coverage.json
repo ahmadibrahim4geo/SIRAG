@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "phase": "P08",
+  "baseline_commit": "837d96654d5677c6eecb2291b6a7048ee4f5e510",
+  "requirements": [
+    {"id": "P08-R01", "status": "PASS_INVENTORY", "artifacts": ["execution/P08/host_capability_matrix.json", "plugins/platforms.json"], "test_ids": ["P08-R01-T01", "P08-R01-T02", "P08-R01-T03"], "blocker": null},
+    {"id": "P08-R02", "status": "PASS_ISOLATED_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs", "execution/P08/installer_arabic_path_fixture.json"], "test_ids": ["P08-R02-T01", "P08-R02-T02", "P08-R02-T03"], "blocker": null},
+    {"id": "P08-R03", "status": "PASS_LOCAL_DOCTOR", "artifacts": ["scripts/v10_p08_doctor_and_host_matrix.py", "execution/P08/environment_doctor_report.json"], "test_ids": ["P08-R03-T01", "P08-R03-T02", "P08-R03-T03", "E21"], "blocker": null},
+    {"id": "P08-R04", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs"], "test_ids": ["P08-R04-T01", "P08-R04-T02", "P08-R04-T03"], "blocker": null},
+    {"id": "P08-R05", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs", "execution/P08/manual_host_verification_probes.md"], "test_ids": ["P08-R05-T01", "P08-R05-T02", "P08-R05-T03", "E24"], "blocker": null},
+    {"id": "P08-R06", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs", "execution/P08/installer_arabic_path_fixture.json"], "test_ids": ["P08-R06-T01", "P08-R06-T02", "P08-R06-T03", "E23"], "blocker": null},
+    {"id": "P08-R07", "status": "PARTIAL", "artifacts": ["execution/P08/web_workbench_ux_audit.json", "plugins/INSTALL_AR.md", "plugins/INSTALL_EN.md"], "test_ids": ["P08-R07-T01", "P08-R07-T02", "P08-R07-T03", "V9-T042"], "blocker": "Final release plugin builds strictly deferred to P11"},
+    {"id": "V5-R11", "status": "PASS_LOCAL_DOCTOR", "artifacts": ["execution/P08/environment_doctor_report.json"], "test_ids": ["E21"], "blocker": null},
+    {"id": "ML-R08", "status": "PARTIAL", "artifacts": ["execution/P08/host_capability_matrix.json", "execution/P08/manual_host_verification_probes.md"], "test_ids": ["V10-T088"], "blocker": "Live multi-host client sessions not installed on this workstation remain NOT_RUN"},
+    {"id": "AW-R12", "status": "PASS_LOCAL_FIXTURES", "artifacts": ["execution/P08/environment_doctor_report.json", "execution/P08/installer_arabic_path_fixture.json"], "test_ids": ["AW-T032", "AW-T033"], "blocker": null},
+    {"id": "V9-R12", "status": "PASS", "artifacts": ["execution/P08/host_capability_matrix.json"], "test_ids": ["V9-T029", "V9-T030", "V9-T031"], "blocker": null},
+    {"id": "V9-R13", "status": "PARTIAL", "artifacts": ["execution/P08/host_capability_matrix.json", "execution/P08/manual_host_verification_probes.md"], "test_ids": ["V9-T029", "V9-T031"], "blocker": "External host UIs not locally installed remain NOT_RUN"},
+    {"id": "V9-R20", "status": "PASS", "artifacts": ["execution/P06/platform_capabilities.json", "execution/P08/environment_doctor_report.json"], "test_ids": ["V9-T040", "V9-T042"], "blocker": null},
+    {"id": "V9-R21", "status": "PASS_LOCAL_WINDOWS", "artifacts": ["execution/P06/gis_engine_and_compute_receipts.json", "execution/P08/web_workbench_ux_audit.json"], "test_ids": ["V9-T040", "V9-T042"], "blocker": null},
+    {"id": "V9-R24", "status": "PASS", "artifacts": ["execution/P08/stage_docs_sync.json"], "test_ids": ["V9-T011", "V9-T012", "V9-T013", "V9-T014"], "blocker": null},
+    {"id": "V10-R27", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs"], "test_ids": ["V10-T079", "V10-T080", "V10-T081"], "blocker": null},
+    {"id": "V10-R28", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs"], "test_ids": ["V10-T082", "V10-T083", "V10-T084"], "blocker": null},
+    {"id": "V10-R29", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs"], "test_ids": ["V10-T085", "V10-T086", "V10-T087"], "blocker": null},
+    {"id": "V10-R30", "status": "PASS_LOCAL_SNAPSHOT", "artifacts": ["core/install/installer-and-compatibility-v10.mjs", "execution/P08/environment_doctor_report.json"], "test_ids": ["V10-T088", "V10-T089", "V10-T090"], "blocker": null},
+    {"id": "V10-R31", "status": "PASS_FIXTURES", "artifacts": ["core/install/installer-and-compatibility-v10.mjs"], "test_ids": ["V10-T091", "V10-T092", "V10-T093"], "blocker": null},
+    {"id": "V10-R32", "status": "PARTIAL", "artifacts": ["execution/P08/host_capability_matrix.json", "execution/P08/installer_arabic_path_fixture.json"], "test_ids": ["V10-T094", "V10-T095", "V10-T096"], "blocker": "Interactive external host E2E runs remain NOT_RUN; final packages deferred to P11"}
+  ],
+  "gates": [
+    {"id": "A26", "status": "PASS", "evidence": "18/18 native/portable archives verified + SHA-256 tamper fixture"},
+    {"id": "A27", "status": "NOT_RUN_EXTERNAL_HOSTS", "evidence": "execution/P08/host_capability_matrix.json (zero unverified E2E claims made)"},
+    {"id": "A28", "status": "PASS_LIVE_STDIO", "evidence": "execution/P07/mcp_tool_registry_and_handshake.json + 6 native plugin stdio checks"},
+    {"id": "A29", "status": "PASS_FIXTURES", "evidence": "core/install/installer-and-compatibility-v10.mjs (dry-run default + portable fallback)"},
+    {"id": "A34", "status": "PASS_SYNC_DEFERRED_RELEASE", "evidence": "execution/P08/stage_docs_sync.json (final release deferred to P11)"},
+    {"id": "V5-A08", "status": "PASS_LOCAL_DOCTOR", "evidence": "execution/P08/environment_doctor_report.json (offline Arabic bank verified)"},
+    {"id": "ML-A01", "status": "PASS_FIXTURES", "evidence": "Rights/quarantine boundaries preserved across install profiles"},
+    {"id": "ML-A02", "status": "PASS_LOCAL_AND_MATRIX", "evidence": "execution/P08/web_workbench_ux_audit.json + Arabic-path installer fixture"},
+    {"id": "ML-A08", "status": "PARTIAL", "evidence": "execution/P08/host_capability_matrix.json", "blocker": "External host UI E2E not installed locally"},
+    {"id": "AW-A11", "status": "PASS_FIXTURES", "evidence": "execution/P08/installer_arabic_path_fixture.json (AW-T032 corrupt index + rollback)"},
+    {"id": "V9-B05", "status": "PASS", "evidence": "execution/P08/stage_docs_sync.json (IN_SYNC, drift=[])"},
+    {"id": "V9-B09", "status": "PASS", "evidence": "execution/P08/host_capability_matrix.json (10 hosts x 8 independent steps)"},
+    {"id": "V9-B10", "status": "PASS_HONEST_UNMEASURED", "evidence": "core/install/installer-and-compatibility-v10.mjs (UNMEASURED when tokenizer absent)"},
+    {"id": "V9-B13", "status": "PASS", "evidence": "execution/P08/web_workbench_ux_audit.json + tests/v10_p08_installation_and_compatibility.test.mjs"},
+    {"id": "V10-G05", "status": "PASS_FIXTURES", "evidence": "core/install/installer-and-compatibility-v10.mjs (FULL preserved + progressive loading)"},
+    {"id": "V10-G13", "status": "PASS_FIXTURES", "evidence": "tests/v10_p08_installation_and_compatibility.test.mjs (V10-T079..T087, T094..T096)"},
+    {"id": "V10-G14", "status": "PASS_FIXTURES", "evidence": "tests/v10_p08_installation_and_compatibility.test.mjs (V10-T088..T093)"}
+  ],
+  "external_references_consulted": [
+    {"ref_id": "REF-001", "name": "awesome-omni-skills", "decision": "REFERENCE_ONLY_NO_INSTALL"},
+    {"ref_id": "REF-005", "name": "research-plugins", "decision": "REFERENCE_ONLY_NO_INSTALL"}
+  ],
+  "component_crosswalk": {
+    "reused_existing": [
+      "scripts/build_skill_bundle.py",
+      "scripts/check_skill_archives.py",
+      "plugins/platforms.json",
+      "plugins/INSTALL_AR.md",
+      "plugins/INSTALL_EN.md",
+      "docs/PLATFORM_COMPATIBILITY.md",
+      "index.html"
+    ],
+    "new_p08_modules": [
+      "core/install/installer-and-compatibility-v10.mjs",
+      "scripts/v10_p08_doctor_and_host_matrix.py",
+      "tests/v10_p08_installation_and_compatibility.test.mjs",
+      "tests/test_v10_p08_doctor_and_hosts.py"
+    ]
+  }
+}
