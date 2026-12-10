@@ -5,7 +5,8 @@
 **Baseline SHA (recorded before remediation):** `74955c8031c3116b2df7f80963306c3a667e7b14`  
 **Audit Date:** `2026-12-10`  
 **Latest Verified Green Pre-Audit Run:** [`#323` (`48586841859`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48586841859) on `74955c8031c3116b2df7f80963306c3a667e7b14`  
-**Remediation Commit & Post-Push CI Run:** _Recorded below after pushing to `main` and verifying live GitHub Actions execution._
+**Remediation Code SHA (verified 5/5 GREEN on GitHub Actions):** `1a2fb8e7ad4bc474e83023f5079bd742351b9e8b`  
+**Verified Green CI Run (Linux + Windows, 5/5 jobs):** [`#329` (`48644341910`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48644341910) · Pages Deploy [`#86` (`48644340062`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48644340062)
 
 > **Honesty & Verification Disclosure:** Automated CI passes on Linux and Windows verify deterministic code, packaging, workflow, and fixture contracts only. They do **not** constitute independent human expert approval (`HUMAN_GOLD`, `EXPERT_REVIEWED`, `INDEPENDENT_ACCEPTED` remain explicitly `BLOCKED_HUMAN` / `NOT_RUN`). No test was deleted or weakened, no security/governance gate was disabled, no `continue-on-error: true` was introduced, and no `NOT_RUN`, `BLOCKED`, or `SKIPPED` item is counted as `PASS`.
 
@@ -138,4 +139,12 @@ All 62 failed runs out of 403 total GitHub Actions runs were inventoried and gro
   - `882eb035ee6ac6d1f54edcac3470dfa0456949ec` ([Run `#326`](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48639886349)): 4/4 Linux jobs PASS + `windows-offline` workflow/Node/index/overclaim gates PASS; caught US-English Windows (`cp1252`) locale `encoding="utf-8"` omissions in tests and CLI stdio (fixed in `e712e71`).
   - `1c16b3f237184d1a265c496387484ca3139a2283` ([Run `#328`](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48643435487)): 4/4 Linux jobs PASS + 352/353 Windows Python tests PASS; exact failure annotation pinpointed the sole remaining Windows 8.3 short-path (`RUNNER~1`) mismatch in `scripts/external_resource_registry.py::register_resource()` where explicit `cache_root` was compared unresolved against `target.resolve()`. Fixed by resolving `cache_root` consistently and locked in `test_r07`.
 - **Local Full-Suite Evidence (Windows `clean-win-full-venv` with Desktop GIS + Word COM + 8.3 TEMP + cp1252 repro):** `464/464` Node PASS (including under 8.3 short `TEMP`), `352/353` Python PASS + `1` documented Windows `libraqm` skip, `18/18` GeoLex PASS, `18/18` archives PASS, `10/10` tracked sync PASS, `0` critical lint violations.
-- **Live GitHub Actions Run on Final Commit (`main`):** _Verified immediately upon push completion._
+- **Verified Remediation Code SHA:** `1a2fb8e7ad4bc474e83023f5079bd742351b9e8b`
+- **Live GitHub Actions Run on `1a2fb8e7ad4bc474e83023f5079bd742351b9e8b` (`main`):**
+  - [`SIRAG offline validation` Run `#329` (`48644341910`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48644341910): **`conclusion: success` (`5/5` jobs PASS)**
+    - `offline` (`ubuntu-latest`): **PASS**
+    - `windows-offline` (`windows-latest`): **PASS**
+    - `tracked-package-sync` (`ubuntu-latest`): **PASS**
+    - `native-fixtures` (`ubuntu-latest`): **PASS**
+    - `academic-render` (`ubuntu-latest`): **PASS**
+  - [`pages build and deployment` Run `#86` (`48644340062`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48644340062): **`conclusion: success`**
