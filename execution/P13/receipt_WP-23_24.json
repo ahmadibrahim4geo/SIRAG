@@ -2,33 +2,61 @@
   "gate_id": "WP-23_24",
   "wp": "WP-23 / WP-24",
   "blocker_id": "B-23 / B-24",
+  "audit_ids": [
+    "AUD-01",
+    "AUD-02"
+  ],
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T12:28:26.173979+00:00",
-  "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
+  "executed_at": "2026-12-10T15:04:21.842745+00:00",
+  "head_commit": "21ee58d79fcba247dd9219c984879a155b75eb45",
+  "source_tree_sha": "de01cede0a2dc35eab60312e56618e36009bd457",
+  "worktree_clean": false,
+  "snapshot_kind": "DIRTY_SNAPSHOT",
+  "dirty_entries_count": 56,
+  "dirty_diff_sha256": "d0ff2a4c8a00b9186b669e9f6c5d9f8be98aa8e4c2ec3ff7e70a7d7080919d15",
+  "toolchain": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.7",
+    "node": "v26.7.0",
+    "git": "git version 2.56.1.windows.2"
+  },
   "git_discovery": {
     "status": "DISCOVERED",
     "git_in_path": false,
     "discovered_paths": [
-      "C:\\Program Files\\Git\\cmd\\git.exe",
-      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.7.1\\resources\\app\\git\\cmd\\git.exe",
-      "C:\\Users\\ahmad\\AppData\\Local\\GitHubDesktop\\app-3.6.10\\resources\\app\\git\\cmd\\git.exe"
+      "${PROGRAMFILES}/Git/cmd/git.exe",
+      "${LOCALAPPDATA}/GitHubDesktop/app-3.7.1/resources/app/git/cmd/git.exe",
+      "${LOCALAPPDATA}/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe"
     ],
-    "selected": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "selected": "${PROGRAMFILES}/Git/cmd/git.exe",
     "version": "git version 2.56.1.windows.2",
-    "repo_toplevel": "D:/My Software/Skills/SIRAG",
+    "repo_toplevel": "${REPO_ROOT}",
     "branch": "main",
-    "head_commit": "a47a98b03e76a0124b17519ba9a103807b0931fc",
-    "dirty_entries_count": 57
+    "head_commit": "21ee58d79fcba247dd9219c984879a155b75eb45",
+    "dirty_entries_count": 45
   },
-  "status": "RC_LOCAL_VERIFIED_PENDING_PUBLISH_AUTHORIZATION",
+  "fresh_build_integrity": "PASS",
+  "tracked_artifact_sync": "PASS_TRACKED_CANONICAL_BYTES",
+  "release_publish_authorization": "AUTHORIZED_BY_OWNER_P13_0_2_B24",
+  "status": "DIRTY_SNAPSHOT_FRESH_BUILD_OK_NOT_RELEASE_ELIGIBLE",
   "tier": "AUTOMATED_FIXTURE",
-  "publish_authorized": false,
+  "publish_authorized": true,
+  "authorization_ref": "OWNER-PUBLISH-AUTH-P13-0-2-B24-2026-12-10",
   "git_tag_created": false,
   "remote_pushed": false,
-  "tracked_packages_modified": false,
-  "staging_directory_build1": "C:\\Users\\ahmad\\AppData\\Local\\SIRAG\\staging\\rc-build-1",
-  "staging_directory_build2": "C:\\Users\\ahmad\\AppData\\Local\\SIRAG\\staging\\rc-build-2",
-  "check_skill_archives_exit_code": 0,
+  "tracked_packages_modified": true,
+  "staging_directory_build1": "${SIRAG_STAGING}/rc-build-1",
+  "staging_directory_build2": "${SIRAG_STAGING}/rc-build-2",
+  "build_manifest_sha256": "3d1c74bb4086621a0b070e38c47eff4bb3e9e6aed6225ad06532c57ff1662840",
+  "check_skill_archives_built_only_exit_code": 0,
+  "tracked_sync_summary": {
+    "status": "PASS_TRACKED_CANONICAL_BYTES",
+    "tracked_archives_checked": 10,
+    "stale_archives_count": 0,
+    "stale_entries_count": 0,
+    "checksums_match_tracked_zips": true,
+    "diffs_sample": []
+  },
   "reproducibility_audit": {
     "archive_count": 18,
     "byte_for_byte_reproducible": true,
@@ -47,6 +75,11 @@
     },
     "sandbox_cleaned": true
   },
-  "optional_owner_publish_command_when_authorized": "& \"C:\\Program Files\\Git\\cmd\\git.exe\" tag -a v4.2.0-rc.1 -m \"SIRAG v4.2.0-rc.1\" ; & \"C:\\Program Files\\Git\\cmd\\git.exe\" push origin v4.2.0-rc.1",
-  "honest_note": "All 18 RC archives built reproducibly outside Git, verified with check_skill_archives.py --native, scanned for Quran/QAC/FLORES/cache/secret exclusions, and live-tested via unpacked MCP stdio. No tag, push, tracked ZIP overwrite, or GitHub Release was executed per P13 §0.2."
+  "optional_owner_publish_command_when_authorized": "git tag -a v4.2.0-rc.1 21ee58d79fcba247dd9219c984879a155b75eb45 -m \"SIRAG v4.2.0-rc.1\" ; git push origin v4.2.0-rc.1",
+  "publish_prerequisites": [
+    "Clean committed Git worktree (worktree_clean == true, no DIRTY_SNAPSHOT).",
+    "Explicit owner authorization (P13 §0.2 B-24) to refresh plugins/packages/*.zip + SHA256SUMS and sync tracked_artifact_sync == PASS_TRACKED_CANONICAL_BYTES.",
+    "All required CI jobs green on the exact pinned commit SHA before tagging."
+  ],
+  "honest_note": "Fresh build integrity (18/18 archives built reproducibly outside Git + verified with check_skill_archives.py --native --built-only + live MCP smoke) is tracked explicitly alongside tracked_artifact_sync and release_publish_authorization. Human adjudication remains deferred to post-release user evaluation (never fabricated)."
 }

@@ -6,7 +6,11 @@ from .protected_spans import find_protected_ranges
 from .unicode_contract import ORDINARY_DIACRITICS, strip_word_marks
 
 SENT_SPLIT_RE = re.compile(r"[^.!؟?\n]+(?:[.!؟?\n]+|$)")
-MODES = ("D0", "D1", "D2", "D3", "D4", "D5")
+MODES = ("D0", "D1", "D2", "D3", "D4", "D5", "D5_SELECTIVE", "D5_FULL", "SELECTIVE_DIACRITIZATION", "FULL_DIACRITIZATION")
+MODE_ALIASES = {
+    "SELECTIVE_DIACRITIZATION": "D5_SELECTIVE",
+    "FULL_DIACRITIZATION": "D5_FULL",
+}
 
 
 def _sentence_offsets(text: str) -> list[tuple[int, int]]:
@@ -46,6 +50,7 @@ def apply_mode_diacritization(text: str, brief: dict | None = None) -> dict:
     mode = str(cfg.get("mode", "D1")).upper()
     if mode not in MODES:
         raise ValueError(f"Invalid DIA mode: {mode}")
+    form_mode = MODE_ALIASES.get(mode, mode)
 
     preserve_existing = bool(cfg.get("preserve_existing_marks", True))
     allow_correction = bool(cfg.get("allow_mark_correction", False))
@@ -129,15 +134,15 @@ def apply_mode_diacritization(text: str, brief: dict | None = None) -> dict:
         if tok["has_existing_marks"] and preserve_existing and not allow_correction:
             continue
 
-        target = tok["forms"][mode]
+        target = tok["forms"][form_mode]
         if target != tok["original"] and strip_word_marks(target) == tok["bare"]:
             # Enforce max 1 mark added if D1 targets unambiguous clean tokens unless already high-priority
-            if mode == "D1" and not amb and tok["bare"] != "تعد":
+            if form_mode == "D1" and not amb and tok["bare"] != "تعد":
                 continue
             replacements.append((tok["start"], tok["end"], target))
 
     out_text = _apply_span_replacements(text, replacements)
-    partial = bool(abstained) and mode in ("D3", "D4", "D5")
+    partial = bool(abstained) and form_mode in ("D3", "D4", "D5", "D5_SELECTIVE", "D5_FULL")
     return {
         "output_text": out_text,
         "mode": mode,

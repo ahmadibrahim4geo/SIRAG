@@ -1,6 +1,6 @@
 {
   "package": "H",
-  "executed_at": "2026-12-10T12:22:10.838284+00:00",
+  "executed_at": "2026-12-10T14:52:48.047769+00:00",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
   "normative_source": "docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md §6.3",
   "honesty_rule": "No BLOCKED_HUMAN target is converted into PASS; external human-created datasets (E-T1) are strictly separated from AI Critic outputs (E-T2 SILVER).",
@@ -13,7 +13,7 @@
       "staged_batch_a_arabic_ratio": 1.0,
       "dedup_exact_rejected": 0,
       "dedup_near_jaccard_085_rejected": 220,
-      "staged_shard_path": "C:\\Users\\ahmad\\AppData\\Local\\SIRAG\\cache\\acr_batches\\acr_batch_a_staged.jsonl",
+      "staged_shard_path": "${SIRAG_CACHE}/acr_batches/acr_batch_a_staged.jsonl",
       "staged_shard_sha256": "ccda5367f4e9805e9096a0bcfc1b4954443197898a0a5e91829f08ce5f80a652",
       "tracked_git_zip_inflated": false,
       "honest_status": "PARTIAL",
@@ -66,17 +66,25 @@
       "original_target": "17,954 Arabic equivalents upgraded from MACHINE_DRAFT_PENDING_REVIEW",
       "geolex_total_concepts": 20263,
       "concepts_with_ar_field": 20263,
-      "status_distribution_in_canonical_jsonl": {
-        "UNKNOWN": 20263
+      "concepts_with_arabic_script": 2484,
+      "canonical_ar_term_status_distribution": {
+        "unresolved": 17777,
+        "source_imported": 1429,
+        "proposed": 1057
+      },
+      "canonical_release_status_distribution": {
+        "draft": 17777,
+        "approved_for_suggestion": 2486
       },
       "iso_tc211_mlgt_en_ar_pairs_available": 681,
       "corpus_wide_iso_tc211_exact_en_matches": 56,
-      "corpus_wide_iso_corroborated": 27,
-      "corpus_wide_iso_conflicted_needs_review": 29,
+      "corpus_wide_iso_corroborated": 29,
+      "corpus_wide_iso_conflicted_needs_review": 27,
+      "iso_conflicts_review_file": "execution/P13/aud04_iso_conflicts_review.json",
       "terms_500_ar_cross_hits": 501,
-      "core_1000_wp18_attested": "999/1,000 (99.9% >= 80% PASS in execution/P13/receipt_WP-18.json)",
+      "core_1000_wp18_attested": "See execution/P13/receipt_WP-18.json (AUD-04 strict Arabic-source attestation + unbiased stratified sample)",
       "honest_status": "PARTIAL",
-      "limitation": "Full 17,954 automated promotion requires additional open authoritative multilingual glossaries (UNTERM/AGROVOC/GEMET) and/or domain review; no machine drafts were silently promoted to EXPERT_REVIEWED."
+      "limitation": "Full 17,954 automated promotion requires additional open authoritative multilingual glossaries (UNESCO/AGROVOC/UNTERM/GEMET) and/or domain review; no machine drafts were silently promoted to EXPERT_REVIEWED."
     }
   }
 }

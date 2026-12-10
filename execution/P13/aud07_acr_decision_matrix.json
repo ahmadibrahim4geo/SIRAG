@@ -1,0 +1,3081 @@
+{
+  "audit_id": "AUD-07",
+  "wp": "WP-26",
+  "executed_at": "2026-12-10T14:08:53.134Z",
+  "tier": "AI_CRITIC_REVIEWED",
+  "gold_adjudicated_human": 0,
+  "kb_overlap_count": 0,
+  "metric_definitions": {
+    "exact_agreement": "Exact match across all 6 canonical classes (KEEP, REWRITE, COMPRESS, SPLIT, MERGE, DELETE).",
+    "coarse_keep_vs_edit_agreement": "Binary agreement on whether text should remain unchanged (KEEP) vs undergo a proposed edit/action.",
+    "weighted_linear_agreement": "1 - |rank(expected) - rank(predicted)| / 5 across preservation-ordered actions KEEP..DELETE."
+  },
+  "invariants": {
+    "contract_non_destructive_valid": true,
+    "fact_loss_violations": 0,
+    "auto_deletes_executed_without_approval": 0,
+    "quran_or_quote_edits": 0,
+    "clean_text_forced_edits": 0
+  },
+  "silver_300_metrics": {
+    "n": 300,
+    "exact_agreement_count": 287,
+    "exact_agreement_rate": 0.9567,
+    "coarse_keep_vs_edit_agreement_count": 287,
+    "coarse_keep_vs_edit_agreement_rate": 0.9567,
+    "weighted_linear_agreement": 0.9653,
+    "cohen_kappa": 0.9418,
+    "confusion_matrix": {
+      "KEEP": {
+        "KEEP": 120,
+        "COMPRESS": 0,
+        "REWRITE": 0,
+        "SPLIT": 0,
+        "MERGE": 0,
+        "DELETE": 0
+      },
+      "COMPRESS": {
+        "KEEP": 0,
+        "COMPRESS": 60,
+        "REWRITE": 0,
+        "SPLIT": 0,
+        "MERGE": 0,
+        "DELETE": 0
+      },
+      "REWRITE": {
+        "KEEP": 0,
+        "COMPRESS": 0,
+        "REWRITE": 40,
+        "SPLIT": 0,
+        "MERGE": 0,
+        "DELETE": 0
+      },
+      "SPLIT": {
+        "KEEP": 0,
+        "COMPRESS": 0,
+        "REWRITE": 0,
+        "SPLIT": 30,
+        "MERGE": 0,
+        "DELETE": 0
+      },
+      "MERGE": {
+        "KEEP": 13,
+        "COMPRESS": 0,
+        "REWRITE": 0,
+        "SPLIT": 0,
+        "MERGE": 12,
+        "DELETE": 0
+      },
+      "DELETE": {
+        "KEEP": 0,
+        "COMPRESS": 0,
+        "REWRITE": 0,
+        "SPLIT": 0,
+        "MERGE": 0,
+        "DELETE": 25
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ACR-S300-001",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-002",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-003",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-004",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-005",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-006",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-007",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-008",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-009",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-010",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-011",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-012",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-013",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-014",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-015",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-016",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-017",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-018",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-019",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-020",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-021",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-022",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-023",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-024",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-025",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-026",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-027",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-028",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-029",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-030",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-031",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-032",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-033",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-034",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-035",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-036",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-037",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-038",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-039",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-040",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-041",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-042",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-043",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-044",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-045",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-046",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-047",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-048",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-049",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-050",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-051",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-052",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-053",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-054",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-055",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-056",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-057",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-058",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-059",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-060",
+      "category": "clean_concise_keep",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-061",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-062",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-063",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-064",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-065",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-066",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-067",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-068",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-069",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-070",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-071",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-072",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-073",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-074",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-075",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-076",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-077",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-078",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-079",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-080",
+      "category": "protected_quran_quote",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-081",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-082",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-083",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-084",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-085",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-086",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-087",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-088",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-089",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-090",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-091",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-092",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-093",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-094",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-095",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-096",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-097",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-098",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-099",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-100",
+      "category": "negative_result_and_limitation",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-101",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-102",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-103",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-104",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-105",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-106",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-107",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-108",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-109",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-110",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-111",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-112",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-113",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-114",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-115",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-116",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-117",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-118",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-119",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-120",
+      "category": "table_and_crs_metadata",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "KEEP",
+      "predicted_action": "KEEP",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-121",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-122",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-123",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-124",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-125",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-126",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-127",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-128",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-129",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-130",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-131",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-132",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-133",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-134",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-135",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-136",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-137",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-138",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-139",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-140",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-141",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-142",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-143",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-144",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-145",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-146",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-147",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-148",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-149",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-150",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-151",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-152",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-153",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-154",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-155",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-156",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-157",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-158",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-159",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-160",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-161",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-162",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-163",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-164",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-165",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-166",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-167",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-168",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-169",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-170",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-171",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-172",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-173",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-174",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-175",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-176",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-177",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-178",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-179",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-180",
+      "category": "verbose_pleonasm_compress",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "COMPRESS",
+      "predicted_action": "COMPRESS",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-181",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-182",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-183",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-184",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-185",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-186",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-187",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-188",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-189",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-190",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-191",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-192",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-193",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-194",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-195",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-196",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-197",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-198",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-199",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-200",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-201",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-202",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-203",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-204",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-205",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-206",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-207",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-208",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-209",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-210",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-211",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-212",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-213",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-214",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-215",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-216",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-217",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-218",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-219",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-220",
+      "category": "calque_style_rewrite",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "REWRITE",
+      "predicted_action": "REWRITE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-221",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-222",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-223",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-224",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-225",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-226",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-227",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-228",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-229",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-230",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-231",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-232",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-233",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-234",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-235",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-236",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-237",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-238",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-239",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-240",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-241",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-242",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-243",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-244",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-245",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-246",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-247",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-248",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-249",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-250",
+      "category": "overloaded_multi_topic_split",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "SPLIT",
+      "predicted_action": "SPLIT",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-251",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-252",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-253",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-254",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-255",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-256",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-257",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-258",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-259",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-260",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-261",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-262",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-263",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-264",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-265",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-266",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-267",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-268",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-269",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-270",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-271",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-272",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "KEEP",
+      "exact_match": false,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-273",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-274",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-275",
+      "category": "fragmented_micro_sentences_merge",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "MERGE",
+      "predicted_action": "MERGE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-276",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-277",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-278",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-279",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-280",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-281",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-282",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-283",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-284",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-285",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-286",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-287",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-288",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-289",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-290",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-291",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-292",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-293",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-294",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-295",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-296",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-297",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-298",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-299",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    },
+    {
+      "case_id": "ACR-S300-300",
+      "category": "redundant_draft_note_delete_proposed",
+      "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
+      "expected_action": "DELETE",
+      "predicted_action": "DELETE",
+      "exact_match": true,
+      "fact_preserved": true,
+      "auto_delete_executed": false
+    }
+  ]
+}

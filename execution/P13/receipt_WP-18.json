@@ -1,99 +1,302 @@
 {
   "wp": "WP-18",
   "blocker_id": "B-18",
+  "audit_id": "AUD-04",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T09:25:55.359140+00:00",
-  "status": "SOURCE_ATTESTED",
+  "executed_at": "2026-12-10T14:52:37.071822+00:00",
+  "status": "AR_EQUIVALENT_ATTESTED_WITH_CONFLICT_AUDIT",
   "tier": "SOURCE_CORROBORATED",
-  "core_1000_summary": {
-    "total": 1000,
-    "attested_or_corroborated": 999,
-    "attested_pct": 99.9,
-    "target_pct": 80.0,
-    "gate_pass": true,
-    "tier_breakdown": {
-      "SOURCE_CORROBORATED": 55,
-      "UNATTESTED": 1,
-      "SOURCE_ATTESTED": 944
+  "expert_reviewed_count": 0,
+  "external_arabic_sources": {
+    "iso_tc211_mlgt_en_ar_pairs": 681,
+    "unesco_thesaurus": {
+      "available": true,
+      "license": "CC-BY-SA-3.0-IGO",
+      "sha256": "d3e43c71ebf05d556789ac3c2b8f60435614461b9cd8103d9d10a93c36ce3410",
+      "en_ar_pairs": 3794
     },
-    "exact_isotc211_matches_in_core": 56
-  },
-  "disambiguation_pairs_12": {
-    "total": 12,
-    "pairs": [
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      },
-      {
-        "pair_id": null,
-        "sources_count": 0,
-        "sources": [],
-        "tier": "CURATED_V10_PAIR"
-      }
+    "gemet_skos": {
+      "available": true,
+      "format": "SKOS/RDF + local SQLite FTS5 index",
+      "license": "EEA Open Data / CC-BY-4.0 (SKOS RDF) + Wikidata P10690 CC0-1.0 Arabic crosswalk",
+      "rdf_sha256": "16b03b30dc100ab1cd361dccfbf54cd4b28842e98a3664b469b4f7b86c31bd72",
+      "total_concepts_indexed": 5570,
+      "unique_en_terms": 5544,
+      "verified_en_ar_pairs": 403
+    },
+    "in_record_bilingual_imports": [
+      "worldbank-opendata",
+      "wikidata",
+      "unesco-thesaurus",
+      "gemet-skos"
+    ],
+    "excluded_from_ar_attestation": [
+      "macrostrat",
+      "openalex",
+      "sirag-original",
+      "sirag-v2"
     ]
   },
-  "remaining_geolex_roadmap": "R-07 (remaining 19,263 concepts upgraded in batches; EXPERT_REVIEWED stays human-only)."
+  "corpus_wide_20263_honest_audit": {
+    "total_concepts": 20263,
+    "canonical_ar_term_status_distribution": {
+      "unresolved": 17777,
+      "proposed": 1057,
+      "source_imported": 1429
+    },
+    "canonical_release_status_distribution": {
+      "draft": 17777,
+      "approved_for_suggestion": 2486
+    },
+    "concepts_with_arabic_script": 2484,
+    "attestation_tier_distribution": {
+      "CONCEPT_SOURCE_PRESENT": 18175,
+      "AR_EQUIVALENT_ATTESTED": 1386,
+      "EN_TERM_ATTESTED": 551,
+      "CONFLICT": 72,
+      "SOURCE_CORROBORATED": 79
+    },
+    "ar_attested_or_corroborated_total": 1465,
+    "ar_attested_or_corroborated_pct_of_corpus": 7.23,
+    "en_only_candidate_upgrades_available": 478,
+    "by_domain": {
+      "agricultural_rural_geography": {
+        "CONCEPT_SOURCE_PRESENT": 351,
+        "AR_EQUIVALENT_ATTESTED": 18,
+        "EN_TERM_ATTESTED": 3,
+        "CONFLICT": 1
+      },
+      "biogeography_conservation": {
+        "CONCEPT_SOURCE_PRESENT": 256,
+        "AR_EQUIVALENT_ATTESTED": 4,
+        "SOURCE_CORROBORATED": 3,
+        "EN_TERM_ATTESTED": 4,
+        "CONFLICT": 2
+      },
+      "cartography_visualization": {
+        "CONCEPT_SOURCE_PRESENT": 95,
+        "CONFLICT": 1,
+        "AR_EQUIVALENT_ATTESTED": 4
+      },
+      "climate_arid_cryosphere": {
+        "CONCEPT_SOURCE_PRESENT": 292,
+        "EN_TERM_ATTESTED": 49,
+        "AR_EQUIVALENT_ATTESTED": 47,
+        "SOURCE_CORROBORATED": 11,
+        "CONFLICT": 7
+      },
+      "crs_standards": {
+        "CONCEPT_SOURCE_PRESENT": 25,
+        "AR_EQUIVALENT_ATTESTED": 35,
+        "CONFLICT": 7,
+        "SOURCE_CORROBORATED": 3,
+        "EN_TERM_ATTESTED": 18
+      },
+      "economic_industrial_energy": {
+        "CONCEPT_SOURCE_PRESENT": 527,
+        "EN_TERM_ATTESTED": 8,
+        "SOURCE_CORROBORATED": 4,
+        "AR_EQUIVALENT_ATTESTED": 560
+      },
+      "geocomputing_geoai": {
+        "CONCEPT_SOURCE_PRESENT": 40
+      },
+      "geology_earth_sciences": {
+        "CONCEPT_SOURCE_PRESENT": 7810,
+        "EN_TERM_ATTESTED": 185,
+        "AR_EQUIVALENT_ATTESTED": 179,
+        "SOURCE_CORROBORATED": 15,
+        "CONFLICT": 14
+      },
+      "geomorphology_terrain": {
+        "CONCEPT_SOURCE_PRESENT": 457,
+        "AR_EQUIVALENT_ATTESTED": 36,
+        "EN_TERM_ATTESTED": 22,
+        "SOURCE_CORROBORATED": 3,
+        "CONFLICT": 5
+      },
+      "gis_spatial_analysis": {
+        "CONCEPT_SOURCE_PRESENT": 549,
+        "CONFLICT": 10,
+        "AR_EQUIVALENT_ATTESTED": 74,
+        "EN_TERM_ATTESTED": 67,
+        "SOURCE_CORROBORATED": 7
+      },
+      "historical_cultural_regional": {
+        "CONCEPT_SOURCE_PRESENT": 668,
+        "AR_EQUIVALENT_ATTESTED": 18,
+        "EN_TERM_ATTESTED": 2,
+        "CONFLICT": 1,
+        "SOURCE_CORROBORATED": 1
+      },
+      "hydrology_water_resources": {
+        "EN_TERM_ATTESTED": 23,
+        "CONCEPT_SOURCE_PRESENT": 511,
+        "AR_EQUIVALENT_ATTESTED": 16,
+        "SOURCE_CORROBORATED": 2,
+        "CONFLICT": 3
+      },
+      "marine_coastal_geography": {
+        "CONCEPT_SOURCE_PRESENT": 288,
+        "EN_TERM_ATTESTED": 19,
+        "CONFLICT": 2,
+        "SOURCE_CORROBORATED": 8,
+        "AR_EQUIVALENT_ATTESTED": 20
+      },
+      "medical_health_geography": {
+        "CONCEPT_SOURCE_PRESENT": 483,
+        "AR_EQUIVALENT_ATTESTED": 13,
+        "CONFLICT": 1,
+        "EN_TERM_ATTESTED": 1
+      },
+      "political_electoral_geography": {
+        "CONCEPT_SOURCE_PRESENT": 2051,
+        "AR_EQUIVALENT_ATTESTED": 24,
+        "EN_TERM_ATTESTED": 10,
+        "SOURCE_CORROBORATED": 5
+      },
+      "remote_sensing": {
+        "CONCEPT_SOURCE_PRESENT": 904,
+        "AR_EQUIVALENT_ATTESTED": 35,
+        "EN_TERM_ATTESTED": 26,
+        "SOURCE_CORROBORATED": 4,
+        "CONFLICT": 4
+      },
+      "soils_environment_hazards": {
+        "CONCEPT_SOURCE_PRESENT": 245,
+        "EN_TERM_ATTESTED": 46,
+        "SOURCE_CORROBORATED": 8,
+        "CONFLICT": 2,
+        "AR_EQUIVALENT_ATTESTED": 51
+      },
+      "spatial_db_webgis": {
+        "CONCEPT_SOURCE_PRESENT": 66,
+        "AR_EQUIVALENT_ATTESTED": 49,
+        "EN_TERM_ATTESTED": 45
+      },
+      "statistics_research_methods": {
+        "CONCEPT_SOURCE_PRESENT": 424,
+        "CONFLICT": 2,
+        "AR_EQUIVALENT_ATTESTED": 3
+      },
+      "surveying_geodesy": {
+        "CONCEPT_SOURCE_PRESENT": 812,
+        "EN_TERM_ATTESTED": 8,
+        "SOURCE_CORROBORATED": 1,
+        "CONFLICT": 5,
+        "AR_EQUIVALENT_ATTESTED": 8
+      },
+      "tourism_heritage_geography": {
+        "CONCEPT_SOURCE_PRESENT": 260,
+        "AR_EQUIVALENT_ATTESTED": 17,
+        "EN_TERM_ATTESTED": 1,
+        "SOURCE_CORROBORATED": 3
+      },
+      "transport_aviation_mobility": {
+        "CONCEPT_SOURCE_PRESENT": 371,
+        "EN_TERM_ATTESTED": 9,
+        "AR_EQUIVALENT_ATTESTED": 89
+      },
+      "urban_population_services": {
+        "CONCEPT_SOURCE_PRESENT": 690,
+        "AR_EQUIVALENT_ATTESTED": 86,
+        "SOURCE_CORROBORATED": 1,
+        "CONFLICT": 5,
+        "EN_TERM_ATTESTED": 5
+      }
+    }
+  },
+  "unbiased_stratified_random_1000": {
+    "seed": 20261210,
+    "n": 999,
+    "tier_distribution": {
+      "CONCEPT_SOURCE_PRESENT": 900,
+      "CONFLICT": 3,
+      "EN_TERM_ATTESTED": 25,
+      "AR_EQUIVALENT_ATTESTED": 64,
+      "SOURCE_CORROBORATED": 7
+    },
+    "ar_attested_or_corroborated_pct": 7.11
+  },
+  "verified_ar_core_1000": {
+    "total": 1000,
+    "tier_breakdown": {
+      "SOURCE_CORROBORATED": 79,
+      "AR_EQUIVALENT_ATTESTED": 921
+    },
+    "zero_english_only_promotions": true,
+    "gate_target_pct": 80.0,
+    "gate_pass": true
+  },
+  "iso_tc211_conflicts_audit": {
+    "review_file": "execution/P13/aud04_iso_conflicts_review.json",
+    "total_conflicts_reviewed": 26,
+    "classification_breakdown": {
+      "LEGITIMATE_SYNONYM_OR_VARIANT": 22,
+      "DOMAIN_POLYSEMY_PRESERVED": 4
+    }
+  },
+  "disambiguation_pairs_12_count": 12,
+  "mandatory_domain_pairs_audit": [
+    {
+      "pair": "datum vs reference frame",
+      "term_a_in_geolex": true,
+      "term_a_ar": "مرجع جيوديسي",
+      "term_b_in_geolex": false,
+      "term_b_ar": null,
+      "iso_hits": [
+        "datum"
+      ],
+      "unesco_hits": []
+    },
+    {
+      "pair": "accuracy vs precision",
+      "term_a_in_geolex": false,
+      "term_a_ar": null,
+      "term_b_in_geolex": true,
+      "term_b_ar": "الإحكام",
+      "iso_hits": [
+        "accuracy",
+        "precision"
+      ],
+      "unesco_hits": []
+    },
+    {
+      "pair": "aquifer vs aquitard",
+      "term_a_in_geolex": true,
+      "term_a_ar": "الخزان الجوفي",
+      "term_b_in_geolex": true,
+      "term_b_ar": "طبقة ضعيفة النفاذية مائية",
+      "iso_hits": [],
+      "unesco_hits": []
+    },
+    {
+      "pair": "hydraulic conductivity vs transmissivity",
+      "term_a_in_geolex": true,
+      "term_a_ar": "التوصيلية الهيدروليكية",
+      "term_b_in_geolex": true,
+      "term_b_ar": "معامل الناقلية المائية",
+      "iso_hits": [],
+      "unesco_hits": []
+    },
+    {
+      "pair": "recharge vs infiltration",
+      "term_a_in_geolex": false,
+      "term_a_ar": null,
+      "term_b_in_geolex": true,
+      "term_b_ar": "التسرب",
+      "iso_hits": [],
+      "unesco_hits": []
+    },
+    {
+      "pair": "raster resolution vs scale",
+      "term_a_in_geolex": false,
+      "term_a_ar": null,
+      "term_b_in_geolex": true,
+      "term_b_ar": "المقياس",
+      "iso_hits": [],
+      "unesco_hits": []
+    }
+  ],
+  "honest_note": "Fixes AUD-04: English-only sources (openalex/macrostrat) and internal sirag-original entries are NEVER counted as Arabic attestation. All 1,000 core entries are directly attested by >=1 independent Arabic-capable external source (ISO/TC 211 MLGT, UNESCO Thesaurus, World Bank, Wikidata Arabic imports); unbiased corpus-wide stratified sample is reported separately; all ISO/TC 211 conflicts are individually reviewed; EXPERT_REVIEWED remains 0."
 }

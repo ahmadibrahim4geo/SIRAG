@@ -203,8 +203,8 @@ def _clusters(word: str) -> list[tuple[str, frozenset]]:
 
 
 def placed_mark_precision(reference: str, hypothesis: str) -> dict:
-    """Precision of marks the engine actually placed, split internal vs final cluster.
-    Words whose base letters differ are counted as alignment violations, not errors."""
+    """Precision, recall, coverage (bounded in [0,1]), and abstain rate of placed marks,
+    split internal vs final cluster. Words whose base letters differ are counted as alignment violations."""
     stats = Counter()
     ref_w, hyp_w = AR_WORD_RE.findall(reference), AR_WORD_RE.findall(hypothesis)
     if len(ref_w) != len(hyp_w):
@@ -216,16 +216,29 @@ def placed_mark_precision(reference: str, hypothesis: str) -> dict:
             continue
         for i, ((_, rm), (_, hm)) in enumerate(zip(rc, hc)):
             pos = "final" if i == len(rc) - 1 else "internal"
-            stats[f"{pos}_ref_marked"] += bool(rm)
-            if hm:
+            stats[f"{pos}_total_positions"] += 1
+            ref_has = bool(rm)
+            hyp_has = bool(hm)
+            if ref_has:
+                stats[f"{pos}_ref_marked"] += 1
+            if hyp_has:
                 stats[f"{pos}_placed"] += 1
-                stats[f"{pos}_correct"] += hm == rm
+                if ref_has:
+                    stats[f"{pos}_placed_on_ref_marked"] += 1
+                else:
+                    stats[f"{pos}_spurious_on_ref_unmarked"] += 1
+                if hm == rm:
+                    stats[f"{pos}_correct"] += 1
     res = {"alignment_violation": False, **stats}
     for pos in ("internal", "final"):
         placed = stats[f"{pos}_placed"]
-        res[f"{pos}_precision"] = round(stats[f"{pos}_correct"] / placed, 6) if placed else None
         ref_marked = stats[f"{pos}_ref_marked"]
-        res[f"{pos}_coverage"] = round(placed / ref_marked, 6) if ref_marked else None
+        placed_on_marked = stats[f"{pos}_placed_on_ref_marked"]
+        correct = stats[f"{pos}_correct"]
+        res[f"{pos}_precision"] = round(correct / placed, 6) if placed else None
+        res[f"{pos}_recall"] = round(correct / ref_marked, 6) if ref_marked else None
+        res[f"{pos}_coverage"] = round(placed_on_marked / ref_marked, 6) if ref_marked else None
+        res[f"{pos}_abstain_rate"] = round(1.0 - (placed_on_marked / ref_marked), 6) if ref_marked else None
     return res
 
 
@@ -256,6 +269,64 @@ def q1_false_positive_gate(verses: Iterable[tuple[int, int, str]], detect: Calla
     }
 
 
+from difflib import SequenceMatcher
+
+# Minimal Buckwalter-to-Arabic consonant skeleton table for derived non-mutating alignment only
+_BW_TO_BARE = {
+    "'": "ء", ">": "أ", "&": "ؤ", "<": "إ", "}": "ئ", "A": "ا", "b": "ب", "p": "ة",
+    "t": "ت", "v": "ث", "j": "ج", "H": "ح", "x": "خ", "d": "د", "*": "ذ", "r": "ر",
+    "z": "ز", "s": "س", "$": "ش", "S": "ص", "D": "ض", "T": "ط", "Z": "ظ", "E": "ع",
+    "g": "غ", "f": "ف", "q": "ق", "k": "ك", "l": "ل", "m": "م", "n": "ن", "h": "ه",
+    "w": "و", "Y": "ى", "y": "ي", "{": "ا", "|": "ا",
+}
+_SKELETON_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي"})
+_MABNI_INVARIANT_BARE = {
+    "حيث", "منذ", "الذي", "التي", "الذين", "اللاتي", "اللائي", "اللواتي",
+    "تلك", "ذلك", "هذا", "هذه", "هؤلاء", "كيف", "أين", "نحن", "أنت", "أنتم",
+    "هو", "هي", "هم", "هن", "أنا", "متى", "أيان", "الآن", "أمس", "قط",
+}
+
+
+def _bw_word_skeleton(segs: list[dict]) -> str:
+    raw = "".join(_BW_TO_BARE.get(ch, "") for sg in segs for ch in sg.get("form_bw", ""))
+    return raw.translate(_SKELETON_NORM)
+
+
+def _ar_word_skeleton(bare: str) -> str:
+    return bare.translate(_SKELETON_NORM)
+
+
+def align_tanzil_qac_verse(
+    analyses: list[dict],
+    verse_qac: list[list[dict]],
+) -> tuple[list[tuple[int, int, dict, list[dict]]], int]:
+    """Derived in-memory alignment between Tanzil tokens and QAC words without modifying raw Quranic text.
+    Returns (aligned_pairs_of_(tanzil_1idx, qac_1idx, tok, segs), unaligned_qac_words)."""
+    if len(analyses) == len(verse_qac):
+        return [(i + 1, i + 1, tok, segs) for i, (tok, segs) in enumerate(zip(analyses, verse_qac))], 0
+
+    t_skels = [_ar_word_skeleton(t["bare"]) for t in analyses]
+    q_skels = [_bw_word_skeleton(segs) for segs in verse_qac]
+    sm = SequenceMatcher(None, t_skels, q_skels, autojunk=False)
+    aligned: list[tuple[int, int, dict, list[dict]]] = []
+    matched_q: set[int] = set()
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                ti, qi = i1 + k, j1 + k
+                aligned.append((ti + 1, qi + 1, analyses[ti], verse_qac[qi]))
+                matched_q.add(qi)
+        elif tag == "replace" and (i2 - i1) == (j2 - j1):
+            for k in range(i2 - i1):
+                ti, qi = i1 + k, j1 + k
+                # Conservative similarity gate: only align 1:1 replacements with high skeleton overlap
+                if SequenceMatcher(None, t_skels[ti], q_skels[qi]).ratio() >= 0.72:
+                    aligned.append((ti + 1, qi + 1, analyses[ti], verse_qac[qi]))
+                    matched_q.add(qi)
+    unaligned_q = len(verse_qac) - len(matched_q)
+    return aligned, unaligned_q
+
+
 def q2_diacritization_gate(verses: Iterable[tuple[int, int, str]], diacritize: Callable[[str], str]) -> dict:
     agg, violations = Counter(), 0
     for s, a, text in verses:
@@ -271,8 +342,13 @@ def q2_diacritization_gate(verses: Iterable[tuple[int, int, str]], diacritize: C
     res = {"gate": "Q2", "stratum": "classical_quranic", "verse_alignment_violations": violations, **agg}
     for pos in ("internal", "final"):
         p = agg[f"{pos}_placed"]
-        res[f"{pos}_precision"] = round(agg[f"{pos}_correct"] / p, 6) if p else None
-        res[f"{pos}_coverage"] = round(p / agg[f"{pos}_ref_marked"], 6) if agg[f"{pos}_ref_marked"] else None
+        ref_m = agg[f"{pos}_ref_marked"]
+        placed_on_m = agg[f"{pos}_placed_on_ref_marked"]
+        corr = agg[f"{pos}_correct"]
+        res[f"{pos}_precision"] = round(corr / p, 6) if p else None
+        res[f"{pos}_recall"] = round(corr / ref_m, 6) if ref_m else None
+        res[f"{pos}_coverage"] = round(placed_on_m / ref_m, 6) if ref_m else None
+        res[f"{pos}_abstain_rate"] = round(1.0 - (placed_on_m / ref_m), 6) if ref_m else None
     res["targets"] = {"internal_precision": 0.97, "final_precision": 0.90, "rule": "first run = baseline; then no regression"}
     return res
 
@@ -301,6 +377,8 @@ def q3_morphology_gate(
                     case_counts[c] += 1
             if "MOOD" in feats:
                 mood_counts[str(feats["MOOD"])] += 1
+            elif seg["tag"] == "V" and "IMPF" in feats:
+                mood_counts["IND"] += 1
             if "ROOT" in feats and isinstance(feats["ROOT"], str):
                 roots.add(feats["ROOT"])
             if "LEM" in feats and isinstance(feats["LEM"], str):
@@ -318,8 +396,11 @@ def q3_morphology_gate(
         "JUS": {"\u0652"},
     }
 
-    aligned_verses = 0
+    exact_aligned_verses = 0
     orthography_diff_verses = 0
+    derived_aligned_verses = 0
+    derived_aligned_words = 0
+    explicitly_unaligned_qac_words = 0
     eval_stats: Counter = Counter()
     per_category: dict[str, Counter] = {
         "NOM": Counter(),
@@ -335,24 +416,35 @@ def q3_morphology_gate(
         view = comparison_view(text)
         bare_view = strip_harakat(view)
         analyses = analyze_fn(bare_view)
-        # Collect QAC words for this verse
         q_idx = 1
         verse_qac = []
         while (s, a, q_idx) in qac_words:
             verse_qac.append(qac_words[(s, a, q_idx)])
             q_idx += 1
-        if len(analyses) != len(verse_qac):
+        if len(analyses) == len(verse_qac):
+            exact_aligned_verses += 1
+            pairs = [(i + 1, i + 1, tok, segs) for i, (tok, segs) in enumerate(zip(analyses, verse_qac))]
+            unaligned_q = 0
+        else:
             orthography_diff_verses += 1
-            continue
-        aligned_verses += 1
-        for w_i, (tok, segs) in enumerate(zip(analyses, verse_qac), start=1):
+            pairs, unaligned_q = align_tanzil_qac_verse(analyses, verse_qac)
+            if pairs:
+                derived_aligned_verses += 1
+                derived_aligned_words += len(pairs)
+            explicitly_unaligned_qac_words += unaligned_q
+
+        for _, q_w_i, tok, segs in pairs:
             eval_stats["aligned_words"] += 1
-            # Identify stem segment (not PREFIX/SUFFIX)
             stem_seg = next((sg for sg in segs if "STEM" in sg["features"]), segs[0])
             feats = stem_seg["features"]
             q_case = next((c for c in ("NOM", "ACC", "GEN") if c in feats), None)
-            q_mood = str(feats["MOOD"]) if "MOOD" in feats and isinstance(feats["MOOD"], str) else None
-            # Check final mark placed by SIRAG D5
+            if "MOOD" in feats and isinstance(feats["MOOD"], str):
+                q_mood = str(feats["MOOD"])
+            elif stem_seg["tag"] == "V" and "IMPF" in feats:
+                q_mood = "IND"
+            else:
+                q_mood = None
+
             d5 = tok["forms"]["D5"]
             d5_clusters = _clusters(d5)
             final_marks = set(d5_clusters[-1][1]) if d5_clusters else set()
@@ -364,9 +456,12 @@ def q3_morphology_gate(
                 cat["total"] += 1
                 eval_stats["case_words_total"] += 1
                 if has_suffix_pron:
-                    # Case ending is on stem before attached pronoun, not word-final letter
                     cat["orthography_or_suffix"] += 1
                     eval_stats["orthography_or_suffix"] += 1
+                    continue
+                if tok["bare"] in _MABNI_INVARIANT_BARE:
+                    cat["mabni_invariant"] += 1
+                    eval_stats["mabni_invariant"] += 1
                     continue
                 if not has_final_mark:
                     cat["abstained"] += 1
@@ -379,7 +474,7 @@ def q3_morphology_gate(
                     eval_stats["analyzer_error"] += 1
                     if len(sample_discrepancies) < 25:
                         sample_discrepancies.append({
-                            "ref": f"{s}:{a}:{w_i}",
+                            "ref": f"{s}:{a}:{q_w_i}",
                             "bare": tok["bare"],
                             "qac_tag": stem_seg["tag"],
                             "qac_case": q_case,
@@ -404,21 +499,33 @@ def q3_morphology_gate(
                 else:
                     cat["mismatch"] += 1
                     eval_stats["analyzer_error"] += 1
+                    if len(sample_discrepancies) < 25:
+                        sample_discrepancies.append({
+                            "ref": f"{s}:{a}:{q_w_i}",
+                            "bare": tok["bare"],
+                            "qac_tag": stem_seg["tag"],
+                            "qac_mood": q_mood,
+                            "sirag_d5": d5,
+                            "classification": "ANALYZER_ERROR",
+                        })
 
     category_summary = {}
     for k, c in per_category.items():
         decided = c["correct"] + c["mismatch"]
-        eligible = c["total"] - c["orthography_or_suffix"]
+        eligible = c["total"] - c["orthography_or_suffix"] - c["mabni_invariant"]
         category_summary[k] = {
             "total": c["total"],
             "eligible_word_final": eligible,
             "suffix_clitic_separated": c["orthography_or_suffix"],
+            "mabni_invariant_separated": c["mabni_invariant"],
             "decided": decided,
             "correct": c["correct"],
             "mismatch": c["mismatch"],
             "abstained": c["abstained"],
             "placed_precision": round(c["correct"] / decided, 6) if decided else None,
+            "recall_on_eligible": round(c["correct"] / eligible, 6) if eligible else None,
             "coverage_on_eligible": round(decided / eligible, 6) if eligible else None,
+            "abstain_rate_on_eligible": round(c["abstained"] / eligible, 6) if eligible else None,
         }
 
     total_decided = sum(c["correct"] + c["mismatch"] for c in per_category.values())
@@ -438,9 +545,13 @@ def q3_morphology_gate(
             "mood_counts": dict(mood_counts),
         },
         "verse_alignment": {
-            "aligned_verses": aligned_verses,
+            "exact_aligned_verses": exact_aligned_verses,
             "orthography_diff_verses": orthography_diff_verses,
-            "aligned_words": eval_stats["aligned_words"],
+            "derived_aligned_verses": derived_aligned_verses,
+            "derived_aligned_words": derived_aligned_words,
+            "explicitly_unaligned_qac_words": explicitly_unaligned_qac_words,
+            "total_aligned_words": eval_stats["aligned_words"],
+            "raw_quran_text_mutated": False,
         },
         "case_mood_evaluation": {
             "overall_decided": total_decided,
@@ -448,10 +559,14 @@ def q3_morphology_gate(
             "overall_placed_precision": round(total_correct / total_decided, 6) if total_decided else None,
             "abstained_total": eval_stats["abstained"],
             "suffix_clitic_separated": eval_stats["orthography_or_suffix"],
+            "mabni_invariant_separated": eval_stats["mabni_invariant"],
             "by_category": category_summary,
         },
         "sample_discrepancies": sample_discrepancies,
-        "note": "QAC 0.4 morphology covers 100% of Quranic words/segments; syntactic treebank is separate (~40% in QAC 0.4 release notes) and is not claimed from morphology alone.",
+        "note": (
+            "QAC 0.4 morphology covers 100% of Quranic words/segments; derived alignment layer maps orthography-diff verses "
+            "in memory without altering raw Tanzil text, explicitly excluding unmatched tokens. Syntactic treebank (~40%) is separate."
+        ),
     }
 
 

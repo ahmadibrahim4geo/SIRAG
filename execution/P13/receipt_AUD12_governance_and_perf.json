@@ -1,0 +1,44 @@
+{
+  "gate_id": "AUD-12",
+  "audit_id": "AUD-12",
+  "related_wp": [
+    "G6",
+    "G7",
+    "G8",
+    "G11"
+  ],
+  "executed_at": "2026-12-10T15:03:20.500113+00:00",
+  "status": "PASS",
+  "tier": "AUTOMATED_FIXTURE",
+  "governance_checks": {
+    "overclaim_strict_critical_violations": 0,
+    "critical_details": [],
+    "derived_indexes_drift_check": "PASS",
+    "canonical_registry_sync_check": "IN_SYNC",
+    "local_user_path_leaks_in_p13_receipts": 0
+  },
+  "retrieval_performance_baseline": {
+    "geolex_sqlite_fts5": {
+      "db_file": "knowledge/geolex/index.sqlite",
+      "db_bytes": 35176448,
+      "cold_query_ms": 0.5677,
+      "cold_hits": 20,
+      "warm_runs": 30,
+      "warm_p50_ms": 0.0292,
+      "warm_p95_ms": 0.0977,
+      "warm_mean_ms": 0.0427,
+      "warm_total_hits": 425
+    },
+    "acr_sqlite_fts5": {
+      "db_file": "knowledge/academic-content-reduction/indexes/acr_fts5.sqlite",
+      "db_bytes": 1044480,
+      "cold_query_ms": 0.2618,
+      "cold_hits": 0,
+      "warm_runs": 25,
+      "warm_p50_ms": 0.0128,
+      "warm_p95_ms": 0.0274,
+      "warm_mean_ms": 0.0149,
+      "warm_total_hits": 100
+    }
+  }
+}

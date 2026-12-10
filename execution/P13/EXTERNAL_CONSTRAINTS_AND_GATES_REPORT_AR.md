@@ -366,6 +366,24 @@ if ($git) { & $git --version; & $git rev-parse --show-toplevel; & $git status --
 
 ---
 
+## 14. نتائج إغلاق العوائق النهائية وتفويض النشر `v4.2.0-rc.1` (`P13 §0.2 / B-24` — 2026-12-10)
+
+> **التفويض الصريح:** صدر تفويض المالك الصريح وفق `P13 §0.2 / B-24` (`OWNER-PUBLISH-AUTH-P13-0-2-B24-2026-12-10`) لتحديث `plugins/packages/*.zip` و`SHA256SUMS`، وإغلاق فشل GitHub Actions، وبناء الحزم من شجرة نظيفة، والدفع إلى `main`، وإنشاء الوسم `v4.2.0-rc.1` وإصدار GitHub Release بعد نجاح جميع البوابات.
+> **سياسة التحكيم البشري:** تبقى شهادات التحكيم البشري (`HUMAN_GOLD` / `EXPERT_REVIEWED` / `INDEPENDENT_ACCEPTED`) مؤجَّلة صراحةً إلى مرحلة تقييم المستخدمين بعد إتاحة المهارة (`DEFERRED_POST_RELEASE_USER_EVALUATION_NON_BLOCKING`) دون خفض معايير أو ترقية أي نتيجة آلية إلى تحكيم بشري، ودون إنشاء هيئة بحثية جديدة أو تغيير الأدوار الـ`16`.
+
+| البند | الإجراء المنفّذ والأداة الفعلية | النتيجة الموثّقة | الإيصال / الدليل |
+|---|---|---|---|
+| **MODFLOW 6 (`WP-05`)** | استخراج حزمة `bin/` (`mf6.exe`, `libmf6.dll`, `mf5to6.exe`, `zbud6.exe`, `code.json`) من الأرشيف المحلي مع تحقق `CRC-32` والحجم غير المضغوط و`SHA-256`، وربط `mf6.exe 6.8.2` مع `FloPy 3.12.0` في مسألة دارسي التحليلية (`100m -> 90m`). | **`REFERENCE_VERIFIED`** (`max_head_error_m = 0.0`، `q_in = q_out = 111.111111 m³/d`، `percent_mass_balance_discrepancy = 0.0%`). | [`receipt_WP-05.json`](receipt_WP-05.json) |
+| **PHREEQC (`WP-05`)** | تشغيل `phreeqpython 1.6.2` داخل بيئة Python 3.12 معزولة (`${SIRAG_TOOLS}/venv312`) لاختبار اتزان الكالسيت (`Ca-HCO3` عند `25°C`). | **`REFERENCE_VERIFIED`** (`SI_calcite: -0.4429 -> 0.0`, `pH = 7.3212`, `I = 0.004834`). | [`receipt_WP-05.json`](receipt_WP-05.json) |
+| **Tesseract OCR (`WP-03`)** | تنزيل `UB-Mannheim.TesseractOCR 5.4.0.20240606` مع تحقق `SHA-256` واستخراجه داخل مساحة المستخدم عبر `7-Zip` دون صلاحيات Administrator/UAC + تنزيل `tessdata_fast` (`ara`, `eng`, `fra`). | **`REFERENCE_VERIFIED`** (`user_space_no_admin = true`؛ `CER = 0.0` وتطابق حرفي تام في العربية والإنجليزية والفرنسية). | [`receipt_WP-03.json`](receipt_WP-03.json) |
+| **GEMET + UNESCO + ISO/TC 211 (`WP-18 / R-07`)** | تنزيل `gemet.rdf` (`5,570` مفهوم SKOS) وفهرسته محليًا في SQLite FTS5 خارج Git مع ربط `Wikidata P10690` المحروس بمطابقة الإنجليزية (`403` زوجًا عربيًا)، ودمجه مع `UNESCO Thesaurus` (`3,794` زوجًا) و`ISO/TC 211 MLGT` (`681` زوجًا)؛ إثراء `concepts.jsonl` (`+177` مقابل عربي موثّق، `+307` تسمية فرنسية، وإصلاح عيبي `grid` و`affine coordinate system`) وإعادة بناء `knowledge/geolex/index.sqlite`. | **`AR_EQUIVALENT_ATTESTED_WITH_CONFLICT_AUDIT`** (`SOURCE_CORROBORATED: 17 -> 79`، `concepts_with_arabic_script: 2,307 -> 2,484`، العينة الطبقية `N=999: 5.51% -> 7.11%`، `drift = 0`). | [`receipt_WP-18.json`](receipt_WP-18.json)، [`aud04_iso_conflicts_review.json`](aud04_iso_conflicts_review.json) |
+| **الاستشعار عن بُعد المحلي وGEE (`WP-05`)** | إضافة اختبار مرجعي محلي مفتوح (`Rasterio`/`GDAL`/`NumPy`، `EPSG:32636`، `NDVI=0.8`، `NDWI=0.666667`، `NBR=0.5` مع قناع `NoData`)، وتصنيف `Google Earth Engine` تكاملًا اختياريًا خارجيًا (`GEE_NOT_AUTHORIZED`, `release_blocker = false`). | **`REFERENCE_VERIFIED`** للبديل المحلي المفتوح (`6` محركات موثّقة في `WP-05`)؛ `GEE` اختياري دون حجب للنشر. | [`receipt_WP-05.json`](receipt_WP-05.json) |
+| **الترجمة `FLORES-200` و`FLORES+` (`WP-17`)** | اعتماد `FLORES-200` (`CC BY-SA 4.0`) معيارًا مفتوحًا أساسيًا مع التقييم الأعمى المزدوج `N=80` (`Arm A 58.93` مقابل `Arm B 61.12`، `+2.19`) وإبقاء `FLORES+` تكاملًا اختياريًا مقيدًا (`NOT_RUN_FLORES_PLUS_GATED`, `release_blocker = false`). | **`THREE_TRACK_VERIFIED_FLORES200_BLIND_N80_FLORES_PLUS_GATED`**. | [`receipt_WP-17.json`](receipt_WP-17.json) |
+| **`PRISMA-27` (`WP-14`)** | تحسين كواشف البنود `P02/P06/P10/P14/P20/P24/P25/P26` دون المساس باستقلالية المقارن البنيوي `JATS XML` أو خفض العتبة `0.60`. | ارتفع التوافق الخام `83.7% -> 85.93%` و`Cohen κ: 0.4335 -> 0.5107` (`PABAK = 0.7185`) وبقي الوسم الصادق `BELOW_TARGET` (`SILVER_STRUCTURAL_AUXILIARY`). | [`receipt_WP-14.json`](receipt_WP-14.json) |
+| **بوابة النشر وحزم `plugins/packages/*.zip` (`WP-23/24`)** | تحديث الأرشيفات العشرة المتعقّبة و`SHA256SUMS` بتفويض المالك الصريح، وفحص `--built-only` و`--tracked-only`، وإغلاق بوابات CI و`overclaim_lint --strict-critical`. | `fresh_build_integrity = PASS` و`tracked_artifact_sync = PASS_TRACKED_CANONICAL_BYTES` (`stale_archives_count = 0`). | [`receipt_WP-23_24.json`](receipt_WP-23_24.json)، [`release_gate_report.json`](release_gate_report.json) |
+
+---
+
 ## ملحق: سجل التقرير الأصلي قبل المراجعة (للمقارنة التاريخية فقط)
 
 > النص التالي هو التقرير المستلم، وليس أوامر حاكمة جديدة. عند التعارض مع إجراءات العلاج أعلاه يُستخدم عقد P13 الفعلي، وتُحفظ الحالات التاريخية كما وردت حتى إعادة اختبارها.

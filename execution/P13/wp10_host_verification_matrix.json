@@ -160,7 +160,7 @@
       "ui_verified": false,
       "auth_required": true,
       "status": "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED_LLM_AUTH_NOT_RUN",
-      "evidence": "opencode v2.4.5 found at C:\\Users\\ahmad\\AppData\\Roaming\\npm\\opencode; isolated layout verified (true); live LLM session not run to avoid external API auth/cost."
+      "evidence": "opencode v2.4.5 found at ${APPDATA}/npm/opencode; isolated layout verified (true); live LLM session not run to avoid external API auth/cost."
     }
   ],
   "summary_counts": {
@@ -169,5 +169,16 @@
     "mcp_protocol_verified": 8,
     "live_host_ui_verified": 1
   },
-  "separation_notice": "MCP protocol verification is strictly separated from live host UI verification. No uninstalled or cloud-gated host is claimed as UI-verified."
+  "parallel_hardening_suite": {
+    "test_file": "tests/aud10_mcp_hardening.test.mjs",
+    "status": "PASS",
+    "checks": [
+      "two_parallel_isolated_stdio_servers",
+      "malformed_json_rpc_survival",
+      "path_traversal_and_unauthorized_read_denial",
+      "arabic_utf8_and_embedded_prompt_injection_non_escalation",
+      "clean_shutdown_exit_0"
+    ]
+  },
+  "separation_notice": "MCP protocol verification is strictly separated from live host UI verification. No uninstalled or cloud-gated host is claimed as UI-verified. External cloud/paid host UIs remain optional community verification items via .github/ISSUE_TEMPLATE/host-verification.yml."
 }

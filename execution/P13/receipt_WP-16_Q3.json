@@ -31,133 +31,133 @@
       "ACC": 10331
     },
     "mood_counts": {
+      "IND": 5582,
       "JUS": 1418,
       "SUBJ": 1330
     }
   },
   "verse_alignment": {
-    "aligned_verses": 5768,
+    "exact_aligned_verses": 5768,
     "orthography_diff_verses": 468,
-    "aligned_words": 69800
+    "derived_aligned_verses": 465,
+    "derived_aligned_words": 7172,
+    "explicitly_unaligned_qac_words": 457,
+    "total_aligned_words": 76972,
+    "raw_quran_text_mutated": false
   },
   "case_mood_evaluation": {
-    "overall_decided": 2141,
-    "overall_correct": 2115,
-    "overall_placed_precision": 0.987856,
-    "abstained_total": 22788,
-    "suffix_clitic_separated": 6121,
+    "overall_decided": 2827,
+    "overall_correct": 2799,
+    "overall_placed_precision": 0.990096,
+    "abstained_total": 26847,
+    "suffix_clitic_separated": 10136,
+    "mabni_invariant_separated": 24,
     "by_category": {
       "NOM": {
-        "total": 7856,
-        "eligible_word_final": 6632,
-        "suffix_clitic_separated": 1224,
-        "decided": 10,
-        "correct": 0,
-        "mismatch": 10,
-        "abstained": 6622,
-        "placed_precision": 0.0,
-        "coverage_on_eligible": 0.001508
+        "total": 8675,
+        "eligible_word_final": 7328,
+        "suffix_clitic_separated": 1347,
+        "mabni_invariant_separated": 0,
+        "decided": 92,
+        "correct": 83,
+        "mismatch": 9,
+        "abstained": 7236,
+        "placed_precision": 0.902174,
+        "recall_on_eligible": 0.011326,
+        "coverage_on_eligible": 0.012555,
+        "abstain_rate_on_eligible": 0.987445
       },
       "ACC": {
-        "total": 9338,
-        "eligible_word_final": 7846,
-        "suffix_clitic_separated": 1492,
-        "decided": 258,
-        "correct": 257,
-        "mismatch": 1,
-        "abstained": 7588,
-        "placed_precision": 0.996124,
-        "coverage_on_eligible": 0.032883
+        "total": 10243,
+        "eligible_word_final": 8583,
+        "suffix_clitic_separated": 1652,
+        "mabni_invariant_separated": 8,
+        "decided": 391,
+        "correct": 385,
+        "mismatch": 6,
+        "abstained": 8192,
+        "placed_precision": 0.984655,
+        "recall_on_eligible": 0.044856,
+        "coverage_on_eligible": 0.045555,
+        "abstain_rate_on_eligible": 0.954445
       },
       "GEN": {
-        "total": 11474,
-        "eligible_word_final": 9287,
-        "suffix_clitic_separated": 2187,
-        "decided": 1833,
-        "correct": 1819,
-        "mismatch": 14,
-        "abstained": 7454,
-        "placed_precision": 0.992362,
-        "coverage_on_eligible": 0.197373
+        "total": 12588,
+        "eligible_word_final": 10164,
+        "suffix_clitic_separated": 2408,
+        "mabni_invariant_separated": 16,
+        "decided": 2135,
+        "correct": 2134,
+        "mismatch": 1,
+        "abstained": 8029,
+        "placed_precision": 0.999532,
+        "recall_on_eligible": 0.209957,
+        "coverage_on_eligible": 0.210055,
+        "abstain_rate_on_eligible": 0.789945
       },
       "MOOD_IND": {
-        "total": 0,
-        "eligible_word_final": 0,
-        "suffix_clitic_separated": 0,
-        "decided": 0,
-        "correct": 0,
-        "mismatch": 0,
-        "abstained": 0,
-        "placed_precision": null,
-        "coverage_on_eligible": null
+        "total": 5580,
+        "eligible_word_final": 2280,
+        "suffix_clitic_separated": 3300,
+        "mabni_invariant_separated": 0,
+        "decided": 136,
+        "correct": 133,
+        "mismatch": 3,
+        "abstained": 2144,
+        "placed_precision": 0.977941,
+        "recall_on_eligible": 0.058333,
+        "coverage_on_eligible": 0.059649,
+        "abstain_rate_on_eligible": 0.940351
       },
       "MOOD_SUBJ": {
-        "total": 1191,
-        "eligible_word_final": 579,
-        "suffix_clitic_separated": 612,
-        "decided": 21,
-        "correct": 21,
+        "total": 1330,
+        "eligible_word_final": 647,
+        "suffix_clitic_separated": 683,
+        "mabni_invariant_separated": 0,
+        "decided": 34,
+        "correct": 34,
         "mismatch": 0,
-        "abstained": 558,
+        "abstained": 613,
         "placed_precision": 1.0,
-        "coverage_on_eligible": 0.036269
+        "recall_on_eligible": 0.05255,
+        "coverage_on_eligible": 0.05255,
+        "abstain_rate_on_eligible": 0.94745
       },
       "MOOD_JUS": {
-        "total": 1191,
-        "eligible_word_final": 585,
-        "suffix_clitic_separated": 606,
-        "decided": 19,
-        "correct": 18,
-        "mismatch": 1,
-        "abstained": 566,
-        "placed_precision": 0.947368,
-        "coverage_on_eligible": 0.032479
+        "total": 1418,
+        "eligible_word_final": 672,
+        "suffix_clitic_separated": 746,
+        "mabni_invariant_separated": 0,
+        "decided": 39,
+        "correct": 30,
+        "mismatch": 9,
+        "abstained": 633,
+        "placed_precision": 0.769231,
+        "recall_on_eligible": 0.044643,
+        "coverage_on_eligible": 0.058036,
+        "abstain_rate_on_eligible": 0.941964
       }
     }
   },
   "sample_discrepancies": [
     {
-      "ref": "2:149:2",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "2:150:2",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "2:191:6",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "2:199:4",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "2:222:19",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
+      "ref": "2:204:10",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "ACC",
+      "sirag_d5": "اللهُ",
       "classification": "ANALYZER_ERROR"
     },
     {
       "ref": "3:164:3",
+      "bare": "الله",
+      "qac_tag": "PN",
+      "qac_case": "NOM",
+      "sirag_d5": "اللهِ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "4:94:31",
       "bare": "الله",
       "qac_tag": "PN",
       "qac_case": "NOM",
@@ -170,22 +170,6 @@
       "qac_tag": "PN",
       "qac_case": "NOM",
       "sirag_d5": "اللهِ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "6:57:15",
-      "bare": "الحكم",
-      "qac_tag": "N",
-      "qac_case": "NOM",
-      "sirag_d5": "الحكمَ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "7:182:6",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
       "classification": "ANALYZER_ERROR"
     },
     {
@@ -205,19 +189,11 @@
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "12:40:17",
-      "bare": "الحكم",
+      "ref": "11:46:17",
+      "bare": "علم",
       "qac_tag": "N",
       "qac_case": "NOM",
-      "sirag_d5": "الحكمَ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "12:68:4",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
+      "sirag_d5": "علمَ",
       "classification": "ANALYZER_ERROR"
     },
     {
@@ -229,19 +205,51 @@
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "16:26:19",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
+      "ref": "18:16:10",
+      "bare": "ينشر",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "ينشرُ",
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "16:45:14",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
+      "ref": "18:28:12",
+      "bare": "تعد",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "تعدُّ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "18:82:33",
+      "bare": "تسطع",
+      "qac_tag": "V",
+      "qac_mood": "IND",
+      "sirag_d5": "تسطعْ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "19:25:5",
+      "bare": "تساقط",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "تساقطُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "19:42:6",
+      "bare": "تعبد",
+      "qac_tag": "V",
+      "qac_mood": "IND",
+      "sirag_d5": "تعبدْ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "25:69:1",
+      "bare": "يضاعف",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "يضاعفُ",
       "classification": "ANALYZER_ERROR"
     },
     {
@@ -253,19 +261,43 @@
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "39:25:8",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
+      "ref": "33:71:1",
+      "bare": "يصلح",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "يصلحُ",
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "54:5:2",
-      "bare": "بالغة",
+      "ref": "36:5:1",
+      "bare": "تنزيل",
       "qac_tag": "N",
+      "qac_case": "ACC",
+      "sirag_d5": "تنزيلُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "36:65:1",
+      "bare": "اليوم",
+      "qac_tag": "N",
+      "qac_case": "ACC",
+      "sirag_d5": "اليومُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "43:36:6",
+      "bare": "نقيض",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "نقيضُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "52:27:2",
+      "bare": "الله",
+      "qac_tag": "PN",
       "qac_case": "NOM",
-      "sirag_d5": "بالغةِ",
+      "sirag_d5": "اللهِ",
       "classification": "ANALYZER_ERROR"
     },
     {
@@ -277,47 +309,39 @@
       "classification": "ANALYZER_ERROR"
     },
     {
-      "ref": "65:3:3",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "65:6:3",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "68:39:5",
-      "bare": "بالغة",
-      "qac_tag": "ADJ",
-      "qac_case": "NOM",
-      "sirag_d5": "بالغةِ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "68:44:8",
-      "bare": "حيث",
-      "qac_tag": "N",
-      "qac_case": "GEN",
-      "sirag_d5": "حَيْثُ",
-      "classification": "ANALYZER_ERROR"
-    },
-    {
-      "ref": "92:13:3",
-      "bare": "للآخرة",
+      "ref": "56:83:4",
+      "bare": "الحلقوم",
       "qac_tag": "N",
       "qac_case": "ACC",
-      "sirag_d5": "للآخرةِ",
+      "sirag_d5": "الحلقومُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "61:12:1",
+      "bare": "يغفر",
+      "qac_tag": "V",
+      "qac_mood": "JUS",
+      "sirag_d5": "يغفرُ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "66:1:4",
+      "bare": "تحرم",
+      "qac_tag": "V",
+      "qac_mood": "IND",
+      "sirag_d5": "تحرمْ",
+      "classification": "ANALYZER_ERROR"
+    },
+    {
+      "ref": "69:27:3",
+      "bare": "القاضية",
+      "qac_tag": "N",
+      "qac_case": "ACC",
+      "sirag_d5": "القاضيةُ",
       "classification": "ANALYZER_ERROR"
     }
   ],
-  "note": "QAC 0.4 morphology covers 100% of Quranic words/segments; syntactic treebank is separate (~40% in QAC 0.4 release notes) and is not claimed from morphology alone.",
+  "note": "QAC 0.4 morphology covers 100% of Quranic words/segments; derived alignment layer maps orthography-diff verses in memory without altering raw Tanzil text, explicitly excluding unmatched tokens. Syntactic treebank (~40%) is separate.",
   "source": {
     "tanzil_simple": {
       "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",

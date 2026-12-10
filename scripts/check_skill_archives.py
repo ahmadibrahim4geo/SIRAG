@@ -49,29 +49,148 @@ def check_framework_fixture(package):
         cwd=package, check=True, capture_output=True, encoding='utf-8', timeout=120,
     )
 
-def verify_tracked(repo):
-    root=Path(repo).resolve(strict=True); packages=root/'plugins/packages'
+def verify_platform_built(directory, repo):
+    """Verify all freshly built platform skill archives in the output directory."""
+    root = Path(directory).resolve(strict=True)
+    checkout = Path(repo).resolve(strict=True)
+    cache = {name: canonical_bytes(safe(checkout, name), name) for name in ('standalone/SKILL.md', 'NOTICE.md', ANTIGRAVITY_SKILL_PATH)}
+    profiles = json.loads((checkout / 'plugins/platforms.json').read_text(encoding='utf-8'))
+    results = []
+    for profile in profiles:
+        host = profile['id']
+        name = 'sirag-' + host + '-dev.zip'
+        prefix = profile['staging_path']
+        archive_path = root / name
+        if not archive_path.is_file():
+            raise ValueError(f'Missing built platform archive: {name}')
+        expected = {prefix + '/' + dest: cache[src] for dest, src in skill_sources(host, cache).items()}
+        with zipfile.ZipFile(archive_path) as z:
+            names = z.namelist()
+            if len(names) != len(expected) or set(names) != set(expected) or z.testzip() is not None:
+                raise ValueError(f'Built platform ZIP integrity failure: {name}')
+            for entry, data in expected.items():
+                if z.getinfo(entry).file_size != len(data) or z.read(entry) != data:
+                    raise ValueError(f'Built platform archive bytes differ from verified source: {name}: {entry}')
+        results.append({
+            'archive': name,
+            'entries': len(expected),
+            'status': 'PASS_BUILT_PLATFORM_CANONICAL_BYTES',
+            'host_install': 'NOT_RUN',
+        })
+    return results
+
+
+def inspect_tracked(repo):
+    """Inspect ALL tracked platform archives in plugins/packages without stopping on the first mismatch."""
+    root = Path(repo).resolve(strict=True)
+    packages = root / 'plugins/packages'
     cache = {name: canonical_bytes(safe(root, name), name) for name in ('standalone/SKILL.md', 'NOTICE.md', ANTIGRAVITY_SKILL_PATH)}
     frontmatter = cache['standalone/SKILL.md'].decode('utf-8').split('---', 2)[1].splitlines()
     descriptions = [line.removeprefix('description: ').strip('"') for line in frontmatter if line.startswith('description: ')]
     if 'name: sirag' not in frontmatter or len(descriptions) != 1 or not 1 <= len(descriptions[0]) <= 200:
         raise ValueError('Portable skill metadata must fit the Claude custom skill upload limit')
-    profiles=json.loads((root/'plugins/platforms.json').read_text(encoding='utf-8'))
-    expected_names={'sirag-'+p['id']+'-dev.zip' for p in profiles}
-    if {p.name for p in packages.glob('*.zip')}!=expected_names:raise ValueError('Tracked package inventory mismatch')
-    published_checksums = (packages / 'SHA256SUMS').read_text(encoding='ascii').splitlines()
-    actual_checksums = [f"{hashlib.sha256((packages / name).read_bytes()).hexdigest()}  {name}" for name in sorted(expected_names)]
-    if published_checksums != actual_checksums:
-        raise ValueError('Tracked package SHA-256 list differs from the archive files')
-    results=[]
+
+    profiles = json.loads((root / 'plugins/platforms.json').read_text(encoding='utf-8'))
+    expected_names = {'sirag-' + p['id'] + '-dev.zip' for p in profiles}
+    actual_names = {p.name for p in packages.glob('*.zip')}
+    inventory_missing = sorted(expected_names - actual_names)
+    inventory_extra = sorted(actual_names - expected_names)
+
+    published_checksums = (packages / 'SHA256SUMS').read_text(encoding='ascii').splitlines() if (packages / 'SHA256SUMS').is_file() else []
+    actual_checksums = [
+        f"{hashlib.sha256((packages / name).read_bytes()).hexdigest()}  {name}"
+        for name in sorted(expected_names)
+        if (packages / name).is_file()
+    ]
+    checksums_match = (published_checksums == actual_checksums)
+
+    results = []
+    diffs = []
     for profile in profiles:
-        host=profile['id'];name='sirag-'+host+'-dev.zip';prefix=profile['staging_path']
-        with zipfile.ZipFile(packages/name) as z:
-            expected={prefix+'/'+dest:cache[src] for dest,src in skill_sources(host,cache).items()}
-            if len(z.namelist())!=len(expected) or set(z.namelist())!=set(expected) or z.testzip() is not None:raise ValueError('Tracked ZIP integrity failure: '+name)
-            if any(z.read(n)!=data for n,data in expected.items()):raise ValueError('Stale canonical skill bytes: '+name)
-        results.append({'archive':name,'status':'PASS_TRACKED_CANONICAL_BYTES','host_install':'NOT_RUN'})
-    return results
+        host = profile['id']
+        name = 'sirag-' + host + '-dev.zip'
+        prefix = profile['staging_path']
+        archive_path = packages / name
+        if not archive_path.is_file():
+            diffs.append({'archive': name, 'entry': None, 'issue': 'MISSING_TRACKED_ARCHIVE'})
+            results.append({'archive': name, 'status': 'MISSING_TRACKED_ARCHIVE', 'host_install': 'NOT_RUN'})
+            continue
+        source_map = skill_sources(host, cache)
+        expected = {prefix + '/' + dest: (src, cache[src]) for dest, src in source_map.items()}
+        archive_diffs = []
+        with zipfile.ZipFile(archive_path) as z:
+            names = z.namelist()
+            bad_member = z.testzip()
+            if bad_member is not None:
+                archive_diffs.append({'archive': name, 'entry': bad_member, 'issue': 'CORRUPT_ZIP_MEMBER'})
+            missing_entries = sorted(set(expected) - set(names))
+            extra_entries = sorted(set(names) - set(expected))
+            for entry in missing_entries:
+                src, data = expected[entry]
+                archive_diffs.append({
+                    'archive': name, 'entry': entry, 'canonical_source': src, 'issue': 'MISSING_ENTRY',
+                    'canonical_sha256': hashlib.sha256(data).hexdigest(), 'archive_sha256': None,
+                    'canonical_bytes': len(data), 'archive_bytes': None, 'crlf_only_diff': False,
+                })
+            for entry in extra_entries:
+                archive_diffs.append({'archive': name, 'entry': entry, 'issue': 'EXTRA_ENTRY'})
+            order_mismatch = (set(names) == set(expected) and names != list(expected.keys()))
+            for entry, (src, exp_data) in expected.items():
+                if entry not in names:
+                    continue
+                act_data = z.read(entry)
+                if act_data != exp_data:
+                    crlf_only = (act_data.replace(b'\r\n', b'\n') == exp_data)
+                    archive_diffs.append({
+                        'archive': name,
+                        'entry': entry,
+                        'canonical_source': src,
+                        'issue': 'CRLF_ONLY_DIFF' if crlf_only else 'STALE_CANONICAL_BYTES',
+                        'canonical_sha256': hashlib.sha256(exp_data).hexdigest(),
+                        'archive_sha256': hashlib.sha256(act_data).hexdigest(),
+                        'canonical_bytes': len(exp_data),
+                        'archive_bytes': len(act_data),
+                        'crlf_only_diff': crlf_only,
+                        'zip_order_mismatch': order_mismatch,
+                    })
+        diffs.extend(archive_diffs)
+        results.append({
+            'archive': name,
+            'archive_sha256': hashlib.sha256(archive_path.read_bytes()).hexdigest(),
+            'status': 'PASS_TRACKED_CANONICAL_BYTES' if not archive_diffs else 'BLOCKED_TRACKED_SYNC',
+            'stale_entries': len(archive_diffs),
+            'host_install': 'NOT_RUN',
+        })
+
+    synced = (not inventory_missing and not inventory_extra and checksums_match and not diffs)
+    return {
+        'status': 'PASS_TRACKED_CANONICAL_BYTES' if synced else 'BLOCKED_TRACKED_SYNC',
+        'tracked_archives_checked': len(profiles),
+        'stale_archives_count': sum(1 for r in results if r['status'] != 'PASS_TRACKED_CANONICAL_BYTES'),
+        'stale_entries_count': len(diffs),
+        'inventory_missing': inventory_missing,
+        'inventory_extra': inventory_extra,
+        'checksums_match_tracked_zips': checksums_match,
+        'policy_ref': 'P13 §0.2 (B-24): replacing tracked plugins/packages/*.zip requires explicit owner publish authorization.',
+        'archives': results,
+        'diffs': diffs,
+    }
+
+
+def verify_tracked(repo):
+    report = inspect_tracked(repo)
+    if report['inventory_missing'] or report['inventory_extra']:
+        raise ValueError(f"Tracked package inventory mismatch: missing={report['inventory_missing']} extra={report['inventory_extra']}")
+    if not report['checksums_match_tracked_zips']:
+        raise ValueError('Tracked package SHA-256 list differs from the archive files')
+    if report['diffs']:
+        first = report['diffs'][0]
+        stale_names = sorted({d['archive'] for d in report['diffs']})
+        raise ValueError(
+            f"Stale canonical skill bytes across {len(stale_names)}/{report['tracked_archives_checked']} tracked archives "
+            f"(first: {first['archive']}:{first.get('entry')}): {', '.join(stale_names)}"
+        )
+    return report['archives']
 
 
 def verify_native(directory, repo):
@@ -213,10 +332,54 @@ def verify_native(directory, repo):
     return results
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--native',action='store_true')
-    p.add_argument('--built-only', action='store_true', help='Check the fresh artifacts before the platform archives are refreshed')
+    p=argparse.ArgumentParser(description='Verify fresh built archives and/or tracked plugins/packages sync.')
+    p.add_argument('directory', nargs='?', default=None, help='Output directory containing freshly built archives')
+    p.add_argument('--native', action='store_true', help='Also verify native MCP plugin archives')
+    p.add_argument('--built-only', action='store_true', help='Verify fresh build integrity only (all built archives)')
+    p.add_argument('--tracked-only', action='store_true', help='Inspect tracked plugins/packages/*.zip sync only (full diff report)')
+    p.add_argument('--report-json', type=Path, default=None, help='Optional path to write structured gate report JSON')
     a=p.parse_args()
     checkout=Path(__file__).resolve().parents[1]
-    verify(a.directory, checkout)
-    if not a.built_only and (checkout/'.git').exists():print(json.dumps(verify_tracked(checkout),indent=2))
-    if a.native:print(json.dumps(verify_native(a.directory,checkout),indent=2))
+
+    report = {
+        'fresh_build_integrity': 'NOT_RUN',
+        'tracked_artifact_sync': 'NOT_RUN',
+        'release_publish_authorization': 'BLOCKED_POLICY_P13_0_2',
+        'fresh_archives': [],
+        'tracked_report': None,
+    }
+    exit_code = 0
+
+    if not a.tracked_only:
+        if not a.directory:
+            p.error('directory is required unless --tracked-only is set')
+        core_res = verify(a.directory, checkout)
+        plat_res = verify_platform_built(a.directory, checkout)
+        print(json.dumps(plat_res, indent=2))
+        native_res = verify_native(a.directory, checkout) if a.native else []
+        if native_res:
+            print(json.dumps(native_res, indent=2))
+        report['fresh_archives'] = core_res + plat_res + native_res
+        report['fresh_build_integrity'] = 'PASS'
+
+    if not a.built_only and (checkout / '.git').exists():
+        tracked = inspect_tracked(checkout)
+        report['tracked_report'] = tracked
+        report['tracked_artifact_sync'] = tracked['status']
+        print(json.dumps(tracked, indent=2))
+        if tracked['status'] != 'PASS_TRACKED_CANONICAL_BYTES':
+            exit_code = 1
+
+    if a.report_json:
+        a.report_json.parent.mkdir(parents=True, exist_ok=True)
+        a.report_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    if exit_code != 0:
+        tracked = report['tracked_report'] or {}
+        first = (tracked.get('diffs') or [{}])[0]
+        sys.stderr.write(
+            f"BLOCKED_TRACKED_SYNC: {tracked.get('stale_archives_count', 0)}/{tracked.get('tracked_archives_checked', 0)} "
+            f"tracked archives differ from canonical bytes (first: {first.get('archive')}:{first.get('entry')}). "
+            f"Policy: {tracked.get('policy_ref')}\n"
+        )
+        raise SystemExit(exit_code)

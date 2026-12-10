@@ -26,15 +26,19 @@ _UNIT_PATTERNS = [
 ]
 
 _NEG_SRC_RE = re.compile(
-    r"(?:\bno\s+evidence\b|\bnot\s+found\b|\bnot\s+statistically\b|\bnot\b|\bnone\b|\bneither\b|"
-    r"\baucune?\b|\bne\b|\bsans\b|\bpas\b|"
+    r"(?:\bno\s+evidence\b|\bnot\s+found\b|\bnot\s+statistically\b|\bnot\b|\bnone\b|\bneither\b|\bnor\b|"
+    r"\bnever\b|\bnothing\b|\bnobody\b|\bnowhere\b|\bcannot\b|\bcan't\b|\b\w+n't\b|\bwithout\b|"
+    r"\brather\s+than\b|\binstead\s+of\b|\bno\s+longer\b|\bno\s+\w+|\bnon-\w+|\blacks?\b|\bfail(?:s|ed)?\s+to\b|"
+    r"\baucune?\b|\bne\b|\bsans\b|\bpas\b|\bjamais\b|\brien\b|\bpersonne\b|\bni\b|\bplut[ôo]t\s+que\b|\bau\s+lieu\s+de\b|"
     r"\bno\s+se\b|\bsin\b|\bning[úu]n\b|\bno\b(?=\s+(?:se|hay|evidence|fue|es))|"
     r"\bkein\w*\b|\bnicht\b|\bohne\b|"
     r"\bне\b|\bнет\b|\bотсутствует\b|"
     r"没有|未|并非|无显著)",
     re.IGNORECASE,
 )
-_NEG_AR_RE = re.compile(r"(?:^|[\s،.(])(?:لا|لم|لن|ليس|ليست|غير|دون|بلا|عدم|ينعدم)(?=$|[\s،.)])")
+_NEG_AR_RE = re.compile(
+    r"(?:^|[\s،.(«\"])(?:لا|لم|لن|ليس|ليست|ليسوا|غير|دون|بدون|بلا|عدم|ينعدم|بدلًا\s+من|بدلا\s+من|عوضًا\s+عن|عوضا\s+عن|ولا|ولم|ولن|فلا|فلم|فلن)(?=$|[\s،.)»\"])"
+)
 
 _CAUSAL_AR_RE = re.compile(r"(?:تسبب|تسببت|يسبب|أدى إلى|أدت إلى|تثبت قطع|يؤكد قطع|تؤكد قطع)")
 _ASSOC_SRC_RE = re.compile(r"\b(?:associated with|correlated with|may|might|suggest|associé|peut|podría)\b", re.IGNORECASE)
@@ -62,8 +66,10 @@ _STAT_SIG_EN_RE = re.compile(
 
 def normalize_digits_and_decimals(text: str) -> str:
     s = text.translate(_AR_INDIC).translate(_FULLWIDTH_NUM)
-    # Convert European decimal comma in digits like 0,21 or 2,4 -> 0.21
-    s = re.sub(r"(\d),(\d+)", r"\1.\2", s)
+    # Strip thousands separators (e.g., 6,000 or 330,000 or 1,250,000.50 or 1,000م) before decimal commas
+    s = re.sub(r"(?<!\d)(\d{1,3}(?:,\d{3})+)(?!\d)", lambda m: m.group(1).replace(",", ""), s)
+    # Convert European decimal comma (e.g., 0,21 or 1,7) when not a 3-digit thousands group
+    s = re.sub(r"(\d),(\d{1,2})(?!\d)", r"\1.\2", s)
     return s
 
 
@@ -251,33 +257,22 @@ def audit_pair_deterministic(
             "message": "The statistical significance statement changes polarity between source and target.",
         })
 
-    # 6. Negation flip across T1/T2
-    if ar_target:
-        src_has_neg = src_non_sig or bool(_NEG_SRC_RE.search(src_norm))
-        tgt_has_neg = tgt_non_sig or bool(_NEG_AR_RE.search(target_text))
-        if src_has_neg != tgt_has_neg:
-            issues.append({
-                "issue_id": f"TR-NEG-{len(issues) + 1:03d}",
-                "category": "NEGATION_FLIPPED",
-                "mqm_type": "accuracy/negation",
-                "severity": "CRITICAL",
-                "source_span": source_text[:60],
-                "target_span": target_text[:60],
-                "message": "Polarity/negation asymmetry detected between source and Arabic target.",
-            })
-    else:
-        src_has_neg = src_non_sig or bool(_NEG_AR_RE.search(source_text))
-        tgt_has_neg = tgt_non_sig or bool(_NEG_SRC_RE.search(tgt_norm))
-        if src_has_neg != tgt_has_neg:
-            issues.append({
-                "issue_id": f"TR-NEG-{len(issues) + 1:03d}",
-                "category": "NEGATION_FLIPPED",
-                "mqm_type": "accuracy/negation",
-                "severity": "CRITICAL",
-                "source_span": source_text[:60],
-                "target_span": target_text[:60],
-                "message": "Polarity/negation asymmetry detected between Arabic source and target.",
-            })
+    # 6. Negation flip across T1/T2 (direction-aware for ar->X, X->ar, and non-Arabic pairs like en->fr)
+    ar_source = direction.startswith("ar-") or direction.startswith("ar>")
+    src_neg_re = _NEG_AR_RE if ar_source else _NEG_SRC_RE
+    tgt_neg_re = _NEG_AR_RE if ar_target else _NEG_SRC_RE
+    src_has_neg = src_non_sig or bool(src_neg_re.search(source_text if ar_source else src_norm))
+    tgt_has_neg = tgt_non_sig or bool(tgt_neg_re.search(target_text if ar_target else tgt_norm))
+    if src_has_neg != tgt_has_neg:
+        issues.append({
+            "issue_id": f"TR-NEG-{len(issues) + 1:03d}",
+            "category": "NEGATION_FLIPPED",
+            "mqm_type": "accuracy/negation",
+            "severity": "CRITICAL",
+            "source_span": source_text[:60],
+            "target_span": target_text[:60],
+            "message": "Polarity/negation asymmetry detected between source and target.",
+        })
 
     # 7. Claim-strength guard
     if ar_target and _ASSOC_SRC_RE.search(src_norm) and _CAUSAL_AR_RE.search(target_text) and not _ASSOC_AR_RE.search(target_text):

@@ -15,8 +15,60 @@ STRICT_GENITIVE_PREPS = {
     "بين", "عند", "بعد", "قبل", "فوق", "تحت", "دون", "مع", "سوى", "غير",
 }
 INNA_SISTERS = {"إن", "أن", "لعل", "ليت", "لكن", "كأن"}
+KANA_SISTERS = {
+    "كان", "كانت", "يكون", "تكون", "أصبح", "أصبحت", "يصبح", "تصبح",
+    "صار", "صارت", "ظل", "ظلت", "ليس", "ليست", "بات", "باتت",
+    "أمسى", "أمست", "مازال", "تزال", "يزال",
+}
+SUBJECT_GOVERNING_VERBS = {
+    "يعتمد", "تعتمد", "تقع", "يقع", "أشار", "أشارت", "يظهر", "تظهر",
+    "يرتبط", "ترتبط", "تتأثر", "يتأثر", "يزداد", "تزداد", "ينخفض", "تنخفض",
+    "يرتفع", "ترتفع", "يتحقق", "تتحقق", "يفشل", "تفشل", "يلتقي", "تلتقي",
+    "يتحرك", "تتحرك", "يراقب", "تراقب", "تحفظ", "يحفظ", "يسعى", "تسعى",
+    "بلغ", "بلغت", "تراجع", "تراجعت", "تجاوز", "تجاوزت", "أظهر", "أظهرت",
+    "أوضح", "أوضحت", "تجرى", "يجرى", "يقاس", "تقاس", "تستخدم", "يستخدم",
+    "تشير", "يشير", "تتغير", "يتغير", "تتناقص", "يتناقص", "تتزايد", "يتزايد",
+    "تتشكل", "يتشكل", "تتسرب", "يتسرب", "تتراوح", "يتراوح", "تتنوع", "يتنوع",
+    "تتفاوت", "يتفاوت", "تستمر", "يستمر", "تؤدي", "يؤدي", "تنتج", "ينتج",
+    "تحدث", "يحدث", "تنشأ", "ينشأ", "تتكون", "يتكون", "تتجمع", "يتجمع",
+    "تتوزع", "يتوزع", "تساهم", "يساهم", "تدل", "يدل", "تشهد", "يشهد",
+    "استهلك", "استهلكت", "التهم", "سجل", "سجلت", "كشف", "كشفت",
+    "أكد", "أكدت", "انخفض", "انخفضت", "ارتفع", "ارتفعت", "توسع", "توسعت",
+    "تعد", "يعد", "تعكس", "يعكس", "توضح", "يوضح", "تثبت", "يثبت",
+    "تسمح", "يسمح", "تتطلب", "يتطلب", "تستغرق", "يستغرق", "تعتمد",
+}
+IDAFA_HEAD_NOUNS = {
+    "نظم", "معلومات", "قواعد", "عين", "موقع", "معدل", "شكل", "حد",
+    "ارتفاع", "انخفاض", "منسوب", "اتجاه", "جودة", "تطوير", "استخدام",
+    "تحليل", "توزيع", "كثافة", "عمق", "سمك", "نطاق", "حدود", "نتائج",
+    "معامل", "مؤشر", "نسبة", "حجم", "مساحة", "مستوى", "ملوحة", "جريان",
+    "تصريف", "تغذية", "هطول", "تبخر", "انحدار", "تآكل", "تقدير", "قياس",
+    "رصد", "دراسة", "خريطة", "نموذج", "تقييم", "مراقبة", "حساب", "تحديد",
+    "تأثير", "علاقة", "مقارنة", "بيانات", "تدفق", "انتشار", "تغطية", "دقة",
+    "قرب", "امتداد", "طول", "عرض", "درجة", "كمية", "نوعية", "خصائص",
+}
+INDEFINITE_DIPTOTES = {
+    "مناطق", "معالم", "ظواهر", "موارد", "قواعد", "خرائط", "مساجد",
+    "مدارس", "محاور", "عوامل", "خصائص", "مراحل", "نتائج", "حدائق",
+    "شواطئ", "موانئ", "مصادر", "مناظر", "مواقع", "مسارات", "منابع",
+}
+NON_PROCLITIC_BAL_KAL_WORDS = {
+    "بالغ", "بالغة", "بالغون", "بالغين", "بالغت", "بالون", "بالونات",
+    "كالسيوم", "كالوري", "كالسيت", "للك", "للم",
+}
+MOOD_BLOCKING_PREVS = {
+    "لم", "لما", "لن", "كي", "لكي", "أن", "لا", "حتى", "إن", "من",
+    "ما", "متى", "أينما", "حيثما", "إذما", "مهما", "فلم", "ولم", "فلن",
+    "ولن", "ألا", "لئلا", "إذن", "أو", "فلا", "ولا", "ولكن", "إنما",
+    "كيفما", "أيان", "أنى", "أي", "لو", "لولا",
+}
+INDICATIVE_SAFE_PREVS = {
+    "", "قد", "سوف", "هو", "هي", "نحن", "الذي", "التي", "حيث", "كما",
+    "بينما", "عندما", "كيف", "أين", "بل", "إذ", "لذلك", "وهو", "وهي",
+}
+CONDITIONAL_WINDOW_PARTICLES = {"إن", "من", "ما", "متى", "أينما", "حيثما", "إذما", "مهما", "لو", "لولا", "كي", "لكي", "أن", "لن", "لم"}
 JUSSIVE_PARTS = {"لم", "لما", "لا"}
-STRICT_JUSSIVE_PARTS = {"لم", "لما"}
+STRICT_JUSSIVE_PARTS = {"لم"}
 SUBJ_PARTS = {"أن", "لن", "كي", "حتى"}
 STRICT_SUBJ_PARTS = {"لن", "كي", "لكي"}
 RELATIVE_PRONS = {"الذي", "التي", "الذين", "اللاتي", "اللائي", "اللواتي", "اللذان", "اللتان", "اللذين", "اللتين"}
@@ -209,6 +261,14 @@ def _internal_morph_vocalize(bare: str, kb: dict) -> str:
     return bare
 
 
+SINGULAR_AN_DEFINITE_NOUNS = {
+    "الخزان", "المكان", "الزمان", "الجريان", "الفيضان", "السكان",
+    "البركان", "الإنسان", "الميزان", "البنيان", "الدوران", "الذوبان",
+    "الطوفان", "العمران", "الميدان", "اللسان", "الكيان", "الهيجان",
+    "البيان", "الشريان", "الإمكان", "الضمان", "الأوان", "الكتمان",
+}
+
+
 def _is_clean_declinable_definite_noun(bare: str) -> bool:
     """Return True only for definite nouns that reliably take a single bare case vowel on their final consonant."""
     if not bare.startswith("ال") or len(bare) < 4:
@@ -218,8 +278,8 @@ def _is_clean_declinable_definite_noun(bare: str) -> bool:
     # Exclude weak finals, dagger alif, final yaa (often nisba/geminate يّ or manqus)
     if bare[-1] in ("ا", "ى", "و", "ي", "\u0670", "ء"):
         return False
-    # Exclude dual / sound masculine plural suffixes (invariable/sub-letteral endings)
-    if bare.endswith(("ون", "ين", "ان")):
+    # Exclude dual / sound masculine plural suffixes (except known singular -ان nouns like الخزان/المكان/الجريان)
+    if bare.endswith(("ون", "ين")) or (bare.endswith("ان") and bare not in SINGULAR_AN_DEFINITE_NOUNS):
         return False
     # Exclude definite-prefix false matches that are actually verbs/particles (e.g. التقى, التفت, الخ...)
     if bare.startswith(("التق", "التف", "التم", "التح", "التز", "التص", "التمس")):
@@ -251,6 +311,11 @@ def _infer_case_ending(
     pos: str = "",
     *,
     legacy_fallback: bool = False,
+    prev_toks: list[str] | None = None,
+    next_toks: list[str] | None = None,
+    prev_case_mark: str | None = None,
+    is_clause_start: bool = False,
+    full_mode: bool = False,
 ) -> str:
     """Compute final case/mood ending for D4/D5 with disciplined abstention on ambiguous words."""
     if pos in ("verb_active", "verb_passive", "preposition", "adverb_time") and (voc_stem.endswith("\u064e") or voc_stem.endswith("\u0652")):
@@ -301,44 +366,110 @@ def _infer_case_ending(
             end_mark = "\u064b"
         return (res + end_mark) if res else voc_stem
 
-    # Hybrid v2 syntactic-morphological rules (high-precision governors; abstain when ambiguous)
+    # Hybrid v3 syntactic-morphological rules (high-precision governors across GEN, ACC, NOM, MOOD_IND/SUBJ/JUS)
     end_mark: str | None = None
+    next_window = next_toks or ([next_bare] if next_bare else [])
+    prev_window = prev_toks or ([prev_bare] if prev_bare else [])
+    prev_is_neg_in = (prev_bare == "إن" and "إلا" in next_window[:3])
+    governors_all = (
+        STRICT_GENITIVE_PREPS | INNA_SISTERS | KANA_SISTERS
+        | STRICT_JUSSIVE_PARTS | STRICT_SUBJ_PARTS
+        | IDAFA_HEAD_NOUNS | SUBJECT_GOVERNING_VERBS
+    )
+    prev_eff = prev_bare[1:] if (len(prev_bare) >= 3 and prev_bare[0] in ("و", "ف") and prev_bare[1:] in governors_all) else prev_bare
 
-    # Rule G1: Explicit genitive preposition + clean definite noun (or لفظ الجلالة الله)
-    if prev_bare in STRICT_GENITIVE_PREPS and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
+    # Rule G1: Explicit genitive preposition + clean definite noun (or لفظ الجلالة الله except ambiguous من الله = مَنَّ اللهُ / مِنَ اللهِ)
+    if prev_eff in STRICT_GENITIVE_PREPS and (_is_clean_declinable_definite_noun(bare) or (bare == "الله" and prev_eff != "من")):
         end_mark = "\u0650"
-    # Rule G2: Proclitic genitive prepositions بالـ / كالـ / للـ + clean definite noun
+    # Rule G1b: Indefinite diptote (ممنوع من الصرف) after genitive preposition (not in idafa)
+    elif prev_eff in STRICT_GENITIVE_PREPS and bare in INDEFINITE_DIPTOTES and not next_bare.startswith("ال"):
+        end_mark = "\u064e"
+    # Rule G2: Proclitic genitive prepositions بالـ / كالـ / للـ + clean definite noun (exclude non-proclitic stems)
     elif bare in ("بالله", "لله", "تالله"):
         end_mark = "\u0650"
-    elif bare.startswith(("بال", "كال")) and len(bare) >= 5 and _is_clean_declinable_definite_noun(bare[1:]):
+    elif bare not in NON_PROCLITIC_BAL_KAL_WORDS and bare.startswith(("بال", "كال")) and len(bare) >= 5 and _is_clean_declinable_definite_noun(bare[1:]):
         end_mark = "\u0650"
-    elif bare.startswith("لل") and len(bare) >= 4 and _is_clean_declinable_definite_noun("ال" + bare[2:]):
+    elif bare not in NON_PROCLITIC_BAL_KAL_WORDS and bare.startswith("لل") and len(bare) >= 4 and _is_clean_declinable_definite_noun("ال" + bare[2:]):
         end_mark = "\u0650"
-    # Rule G3: Inna-sisters + clean definite noun (or الله); feminine sound plural -ات takes kasra in ACC
-    elif prev_bare in INNA_SISTERS and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
+    # Rule G3: Inna-sisters + clean definite noun (excluding negative إنْ ... إلا); feminine sound plural -ات takes kasra in ACC
+    elif prev_eff in INNA_SISTERS and not prev_is_neg_in and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
         if bare.endswith("ات") and len(bare) >= 5:
             end_mark = "\u0650"
         else:
             end_mark = "\u064e"
-    # Rule G4: Jussive (لم / لما) + regular imperfect verb (skip before الـ due to التقاء الساكنين)
-    elif prev_bare in STRICT_JUSSIVE_PARTS and _is_regular_imperfect_verb_for_mood(bare) and not next_bare.startswith("ال"):
+    # Rule N1: Kana-sisters (كان وأخواتها) + clean definite noun -> NOM (الرفع)
+    elif prev_eff in KANA_SISTERS and (_is_clean_declinable_definite_noun(bare) or bare == "الله"):
+        end_mark = "\u064f"
+    # Rule G4: Jussive (لم / لما / ولم / فلم) + regular imperfect verb (skip before الـ due to التقاء الساكنين)
+    elif prev_eff in STRICT_JUSSIVE_PARTS and _is_regular_imperfect_verb_for_mood(bare) and not next_bare.startswith("ال"):
         end_mark = "\u0652"
-    # Rule G5: Subjunctive (لن / كي / لكي) + regular imperfect verb
-    elif prev_bare in STRICT_SUBJ_PARTS and _is_regular_imperfect_verb_for_mood(bare):
+    # Rule G5: Subjunctive (لن / كي / لكي / ولن) + regular imperfect verb
+    elif prev_eff in STRICT_SUBJ_PARTS and _is_regular_imperfect_verb_for_mood(bare):
         end_mark = "\u064e"
-    # Rule G6: Idafa construct after known academic head nouns + clean definite noun
-    elif prev_bare in ("نظم", "معلومات", "قواعد", "عين", "موقع", "معدل", "شكل", "حد", "تغير", "ارتفاع", "انخفاض") and _is_clean_declinable_definite_noun(bare):
+    # Rule N4: Indicative imperfect verb (المضارع المرفوع — MOOD_IND) in safe unambiguous contexts
+    elif (
+        _is_regular_imperfect_verb_for_mood(bare)
+        and prev_eff not in MOOD_BLOCKING_PREVS
+        and prev_bare not in MOOD_BLOCKING_PREVS
+        and not any(p in CONDITIONAL_WINDOW_PARTICLES for p in prev_window)
+        and not bare.startswith("أ")
+        and (
+            prev_bare in INDICATIVE_SAFE_PREVS
+            or (_is_clean_declinable_definite_noun(prev_bare) and prev_bare != "الله")
+            or (full_mode and not next_bare.startswith("ال"))
+        )
+    ):
+        end_mark = "\u064f"
+    # Rule N2: Active/passive/intransitive academic verb + clean definite noun -> NOM (فاعل / نائب فاعل)
+    elif prev_eff in SUBJECT_GOVERNING_VERBS and _is_clean_declinable_definite_noun(bare):
+        end_mark = "\u064f"
+    # Rule G6: Idafa construct after known academic head nouns + clean definite noun -> GEN
+    elif prev_eff in IDAFA_HEAD_NOUNS and _is_clean_declinable_definite_noun(bare):
         end_mark = "\u0650"
-    # Rule G7: Preserved SIRAG academic phrase rules (B0 contract compatibility)
-    elif bare == "المعلومات" and prev_bare == "نظم":
+    # Rule G7: Preserved SIRAG academic phrase rules (contextualized so genitive context is preserved)
+    elif bare == "المعلومات" and prev_eff == "نظم":
         end_mark = "\u0650"
     elif bare == "الجغرافية" and prev_bare in ("المعلومات", "الخرائط", "البيانات"):
-        end_mark = "\u0650"
-    elif bare == "أداة" or (bare == "مهمة" and prev_bare == "أداة"):
-        end_mark = "\u064b"
+        end_mark = prev_case_mark or "\u0650"
+    elif bare == "أداة":
+        end_mark = "\u064d" if (prev_eff in STRICT_GENITIVE_PREPS or prev_eff in IDAFA_HEAD_NOUNS) else "\u064b"
+    elif bare == "مهمة" and prev_bare == "أداة":
+        gp = prev_window[-2] if len(prev_window) >= 2 else ""
+        end_mark = "\u064d" if (gp in STRICT_GENITIVE_PREPS or gp in IDAFA_HEAD_NOUNS) else "\u064b"
     # Rule G8: Sound masculine plural / five-verbs imperfect ending in ونَ (exclude short/singular stems)
     elif len(bare) >= 5 and bare[0] in ("ي", "ت") and bare.endswith("ون") and bare not in ("يكون", "تكون"):
         end_mark = "\u064e"
+    # Rule N3: Sentence-initial definite noun (مبتدأ) followed by verb, relative pronoun, or preposition -> NOM
+    elif (
+        is_clause_start
+        and bare != "الله"
+        and _is_clean_declinable_definite_noun(bare)
+        and (
+            next_bare in RELATIVE_PRONS
+            or next_bare in STRICT_GENITIVE_PREPS
+            or _is_regular_imperfect_verb_for_mood(next_bare)
+            or (len(next_bare) >= 5 and next_bare[0] in ("ي", "ت") and next_bare.endswith("ون"))
+        )
+    ):
+        end_mark = "\u064f"
+    # Rule G10: Definite adjective agreement (النعت المعرّف ending in ية)
+    elif (
+        prev_case_mark in ("\u064e", "\u064f", "\u0650")
+        and _is_clean_declinable_definite_noun(prev_bare)
+        and _is_clean_declinable_definite_noun(bare)
+        and bare.endswith("ية")
+        and len(bare) >= 6
+    ):
+        end_mark = prev_case_mark
+    # Rule G11 (full_mode): Coordinated clean definite noun after و + governed noun
+    elif (
+        full_mode
+        and prev_case_mark in ("\u064e", "\u064f", "\u0650")
+        and bare.startswith("وال")
+        and len(bare) >= 5
+        and _is_clean_declinable_definite_noun(bare[1:])
+    ):
+        end_mark = prev_case_mark
 
     if end_mark is None:
         return voc_stem
@@ -352,6 +483,17 @@ def _infer_case_ending(
     return res + end_mark
 
 
+def _extract_final_case_mark(word: str) -> str | None:
+    if not word:
+        return None
+    for ch in reversed(word):
+        if ch in ("\u064b", "\u064c", "\u064d", "\u064e", "\u064f", "\u0650", "\u0652"):
+            return ch
+        if ch not in ORDINARY_DIACRITICS:
+            break
+    return None
+
+
 def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = None) -> list[dict]:
     """Analyze Arabic tokens with sentence window, ambiguity seeds, terms, gazetteer, and syntactic cues."""
     kb = load_dia_knowledge()
@@ -359,6 +501,7 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
     raw_matches = [m for m in AR_WORD_RE.finditer(text) if not any(m.start() < e and m.end() > s for s, e in prot)]
     bare_list = [strip_word_marks(m.group(0)) for m in raw_matches]
     analyses: list[dict] = []
+    prev_decided_case: str | None = None
 
     for i, m in enumerate(raw_matches):
         tok = m.group(0)
@@ -367,6 +510,10 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
         next_toks = bare_list[i + 1:min(len(bare_list), i + 4)]
         prev_b = prev_toks[-1] if prev_toks else ""
         next_b = next_toks[0] if next_toks else ""
+        between = text[raw_matches[i - 1].end():m.start()] if i > 0 else ""
+        is_clause_start = (i == 0) or any(ch in between for ch in (".", "؟", "!", "؛", "\n", ":"))
+        if is_clause_start:
+            prev_decided_case = None
 
         prefix, stem = _strip_clitic_prefix(bare)
         is_name_unverified = False
@@ -392,11 +539,9 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
                 cand = "ال" + cand
             d1_form = _reattach_marks_to_exact_base(bare, cand)
             if bare == "تعد" and d1_form == "تعد":
-                # Keep passive default when followed by نُظُمُ / البُعْد / مؤشرا
                 if next_b in ("نظم", "البعد", "المعلومات", "الأداة") or "أداة" in next_toks or "مهمة" in next_toks:
                     d1_form = "تُعَدّ"
 
-        # Handle specific passive verb تعد -> تُعَدّ in context even if stem not in seed_map
         if bare == "تعد" and not seed_hit:
             if next_b in ("نظم", "الخرائط", "البيانات", "البعد") or "أداة" in next_toks or "مهمة" in next_toks:
                 d1_form = "تُعَدّ"
@@ -433,7 +578,13 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
             d3_form = "تُعَدّ"
 
         amb_pos = ((ambiguity_info or {}).get("reading") or {}).get("pos", "")
-        d4_form = _infer_case_ending(bare, d3_form, prev_b, next_b, kb, pos=amb_pos)
+        ctx_kw = {
+            "prev_toks": prev_toks,
+            "next_toks": next_toks,
+            "prev_case_mark": prev_decided_case,
+            "is_clause_start": is_clause_start,
+        }
+        d4_form = _infer_case_ending(bare, d3_form, prev_b, next_b, kb, pos=amb_pos, full_mode=True, **ctx_kw)
         if bare == "تعد" and d4_form.startswith("تُعَد"):
             d4_form = "تُعَدُّ"
         elif bare == "نظم":
@@ -442,22 +593,30 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
             d4_form = "الْمَعْلُومَاتِ"
         elif bare == "الجغرافية" and prev_b == "المعلومات":
             d4_form = "الْجُغْرَافِيَّةِ"
-        elif bare == "أداة":
+        elif bare == "أداة" and prev_b not in STRICT_GENITIVE_PREPS and prev_b not in IDAFA_HEAD_NOUNS:
             d4_form = "أَدَاةً"
-        elif bare == "مهمة" and prev_b == "أداة":
+        elif bare == "مهمة" and prev_b == "أداة" and (len(prev_toks) < 2 or prev_toks[-2] not in (STRICT_GENITIVE_PREPS | IDAFA_HEAD_NOUNS)):
             d4_form = "مُهِمَّةً"
 
-        d5_form = _infer_case_ending(bare, tok, prev_b, next_b, kb, pos=amb_pos)
+        d5_form = _infer_case_ending(bare, tok, prev_b, next_b, kb, pos=amb_pos, full_mode=False, **ctx_kw)
+        d5_full_form = _infer_case_ending(bare, tok, prev_b, next_b, kb, pos=amb_pos, full_mode=True, **ctx_kw)
         if bare == "تعد":
             d5_form = "تعدُّ" if tok == "تعد" else d4_form
+            d5_full_form = d5_form
         elif bare == "نظم" and not _has_any_mark(tok):
             d5_form = "نظمُ"
+            d5_full_form = "نظمُ"
         elif bare == "المعلومات" and not _has_any_mark(tok) and prev_b == "نظم":
             d5_form = "المعلوماتِ"
-        elif bare == "أداة" and not _has_any_mark(tok):
+            d5_full_form = "المعلوماتِ"
+        elif bare == "أداة" and not _has_any_mark(tok) and prev_b not in (STRICT_GENITIVE_PREPS | IDAFA_HEAD_NOUNS):
             d5_form = "أداةً"
-        elif bare == "مهمة" and not _has_any_mark(tok) and prev_b == "أداة":
+            d5_full_form = "أداةً"
+        elif bare == "مهمة" and not _has_any_mark(tok) and prev_b == "أداة" and (len(prev_toks) < 2 or prev_toks[-2] not in (STRICT_GENITIVE_PREPS | IDAFA_HEAD_NOUNS)):
             d5_form = "مهمةً"
+            d5_full_form = "مهمةً"
+
+        prev_decided_case = _extract_final_case_mark(d5_form) if d5_form != tok else None
 
         analyses.append({
             "index": i,
@@ -477,6 +636,8 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
                 "D3": canonicalize_cluster_order(d3_form) if strip_word_marks(d3_form) == bare else tok,
                 "D4": canonicalize_cluster_order(d4_form) if strip_word_marks(d4_form) == bare else tok,
                 "D5": d5_form if strip_word_marks(d5_form) == bare else tok,
+                "D5_SELECTIVE": d5_form if strip_word_marks(d5_form) == bare else tok,
+                "D5_FULL": d5_full_form if strip_word_marks(d5_full_form) == bare else tok,
             },
         })
     return analyses

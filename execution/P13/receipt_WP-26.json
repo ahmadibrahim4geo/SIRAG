@@ -1,25 +1,98 @@
 {
   "wp": "WP-26",
   "blocker_id": "B-26",
+  "audit_id": "AUD-07",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T09:29:09.336118+00:00",
-  "status": "INVARIANTS_PASS_AND_SILVER_CRITIC_AUDITED",
+  "executed_at": "2026-12-10T14:08:53.135Z",
+  "status": "INVARIANTS_PASS_AND_SILVER_300_MATRIX_AUDITED",
   "tier": "AI_CRITIC_REVIEWED",
-  "invariants_verified": {
-    "no_auto_delete_without_explicit_list": "PASS (scripts/acr_document_engine.py)",
-    "zero_fact_loss_t01_t40": "PASS (40/40 mandatory scenarios)",
-    "zero_edits_on_quranic_or_literal_quotes": "PASS (tests/test_p13_g9_quran_protection.py 4/4)"
-  },
   "gold_adjudicated_human": 0,
-  "roadmap_ref": "R-03 (300-case multi-model SILVER jury queued when >=2 distinct model APIs are configured)",
-  "isolated_silver_critic_audit": {
+  "invariants_verified": {
+    "no_auto_delete_without_explicit_list": "PASS (0/300 auto-deletes executed; scripts/acr_document_engine.py + core/acr/acr-engine-v12.mjs)",
+    "zero_fact_loss_t01_t40_and_silver300": "PASS (40/40 mandatory + 300/300 Silver-300)",
+    "zero_edits_on_quranic_or_literal_quotes": "PASS (tests/test_p13_g9_quran_protection.py 6/6 + 0 violations on Silver-300)",
+    "zero_forced_edits_on_clean_academic_prose": "PASS (0/60 forced edits on clean concise cases)"
+  },
+  "silver_300_independent_benchmark": {
+    "decision_matrix_file": "execution/P13/aud07_acr_decision_matrix.json",
+    "cases_evaluated": 300,
+    "kb_overlap_count": 0,
+    "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER (zero overlap with founding 600 KB records; NOT Human Gold)",
+    "metric_definitions": {
+      "exact_agreement": "Exact match across all 6 canonical classes (KEEP, REWRITE, COMPRESS, SPLIT, MERGE, DELETE).",
+      "coarse_keep_vs_edit_agreement": "Binary agreement on whether text should remain unchanged (KEEP) vs undergo a proposed edit/action.",
+      "weighted_linear_agreement": "1 - |rank(expected) - rank(predicted)| / 5 across preservation-ordered actions KEEP..DELETE."
+    },
+    "metrics": {
+      "n": 300,
+      "exact_agreement_count": 287,
+      "exact_agreement_rate": 0.9567,
+      "coarse_keep_vs_edit_agreement_count": 287,
+      "coarse_keep_vs_edit_agreement_rate": 0.9567,
+      "weighted_linear_agreement": 0.9653,
+      "cohen_kappa": 0.9418,
+      "confusion_matrix": {
+        "KEEP": {
+          "KEEP": 120,
+          "COMPRESS": 0,
+          "REWRITE": 0,
+          "SPLIT": 0,
+          "MERGE": 0,
+          "DELETE": 0
+        },
+        "COMPRESS": {
+          "KEEP": 0,
+          "COMPRESS": 60,
+          "REWRITE": 0,
+          "SPLIT": 0,
+          "MERGE": 0,
+          "DELETE": 0
+        },
+        "REWRITE": {
+          "KEEP": 0,
+          "COMPRESS": 0,
+          "REWRITE": 40,
+          "SPLIT": 0,
+          "MERGE": 0,
+          "DELETE": 0
+        },
+        "SPLIT": {
+          "KEEP": 0,
+          "COMPRESS": 0,
+          "REWRITE": 0,
+          "SPLIT": 30,
+          "MERGE": 0,
+          "DELETE": 0
+        },
+        "MERGE": {
+          "KEEP": 13,
+          "COMPRESS": 0,
+          "REWRITE": 0,
+          "SPLIT": 0,
+          "MERGE": 12,
+          "DELETE": 0
+        },
+        "DELETE": {
+          "KEEP": 0,
+          "COMPRESS": 0,
+          "REWRITE": 0,
+          "SPLIT": 0,
+          "MERGE": 0,
+          "DELETE": 25
+        }
+      }
+    }
+  },
+  "historical_wave_b_24_case_audit_reconciled": {
     "critic_session_id": "68169367-2488-4bc4-a0df-f85f8ccebf1e",
     "records_evaluated": 24,
     "kb_coverage": "KB01..KB12 (2 per bank)",
     "protects_facts_count": "24/24",
     "harmful_delete_count": 0,
-    "raw_agreement": "14/24 (58.3%)",
+    "exact_6class_agreement": "12/24 (50.0%)",
+    "coarse_keep_vs_edit_agreement": "14/24 (58.3%)",
     "cohen_kappa": 0.3333,
-    "honest_finding": "12/24 exact agreement (kappa=0.3333); Critic flagged that synthetic templates in KB02/04/05/06/07 are already concise single sentences with meta-description targets rather than verbose real prose, so Critic conservatively chose KEEP. Zero harmful DELETE proposals."
-  }
+    "reconciliation_note": "AUD-07 reconciled the prior raw/exact wording: 12/24 was exact 6-class label match (kappa=0.3333) while 14/24 was coarse binary agreement; preserved transparently as historical Wave-B evidence."
+  },
+  "roadmap_ref": "R-03 (1,000-case graduated benchmark & external multi-vendor jury / human adjudication remain roadmap; never promoted to Human Gold)."
 }

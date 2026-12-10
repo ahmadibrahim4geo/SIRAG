@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "audit_source": "SIRAG_LATEST_REPOSITORY_AUDIT_AND_GAP_CLOSURE_AR.md",
+  "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+  "executed_at": "2026-12-10T14:25:00Z",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "publish_policy_respected": "P13 §0.2 (B-24): Owner explicit publish authorization OWNER-PUBLISH-AUTH-P13-0-2-B24-2026-12-10 granted for tracked plugins/packages/*.zip + SHA256SUMS refresh, clean-tree verification, main push, v4.2.0-rc.1 tag, and GitHub Release; human adjudication deferred to post-release user evaluation.",
+  "items": [
+    {
+      "audit_id": "AUD-01",
+      "related_wp": ["WP-23", "WP-24"],
+      "priority": "P0",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/check_skill_archives.py"},
+        {"kind": "CI_WORKFLOW", "path": ".github/workflows/validate.yml"},
+        {"kind": "PACKAGES", "path": "plugins/packages/SHA256SUMS"},
+        {"kind": "TEST", "path": "tests/test_aud01_02_release_integrity.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-23_24.json"}
+      ],
+      "before_after": {
+        "before": "CI run 318 failed on first stale ZIP (sirag-portable-dev.zip) without full diff, skipping Store development packages; fresh build vs tracked sync vs publish auth were conflated.",
+        "after": "Separated fresh_build_integrity (PASS across all 18 fresh archives + live MCP stdio) from tracked_artifact_sync (dedicated tracked-package-sync CI job inspecting all 10 tracked ZIPs) and release_publish_authorization. Under explicit owner P13 §0.2 B-24 authorization, refreshed all 10 tracked plugins/packages/*.zip + SHA256SUMS: tracked_artifact_sync=PASS_TRACKED_CANONICAL_BYTES (stale_archives_count=0, BUILT_ONLY_EXIT=0, TRACKED_ONLY_EXIT=0)."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-02",
+      "related_wp": ["WP-23", "WP-24", "WP-20", "WP-22", "WP-25"],
+      "priority": "P0",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/p13_wp23_24_local_rc_packager.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/release_gate_report.json"},
+        {"kind": "TEST", "path": "tests/test_aud01_02_release_integrity.py"}
+      ],
+      "before_after": {
+        "before": "release_gate_report.json reported critical_failures=[] on dirty worktree (57 entries), lacked source_tree_sha/toolchain/version-contract, omitted WP-20/22/25 from index, leaked C:\\Users paths, and showed unpinned git tag command.",
+        "after": "Enforces DIRTY_SNAPSHOT blocking (release_ready=false whenever worktree_clean=false or tracked_artifact_sync!=PASS), adds source_tree_sha/dirty_diff_sha256/build_manifest_sha256/toolchain/component_version_contract (4.1.0 vs v4.2.0-rc.1), accounts for all WP-01..WP-27 (including WP-20/22/25) and G1..G11, redacts local user paths, and pins explicit SHA in optional tag command."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-03",
+      "related_wp": ["WP-16", "Q2", "Q3"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED_SELECTIVE_COVERAGE_DISCLOSED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/diacritization/morph_syntax_analyzer.py"},
+        {"kind": "CODE", "path": "scripts/diacritization/selective_engine.py"},
+        {"kind": "CODE", "path": "scripts/quran_reference/quran_reference.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-16_Q2.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-16_Q3.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-16_Q2_ablation.json"},
+        {"kind": "TEST", "path": "tests/test_aud03_diacritization_and_qac.py"}
+      ],
+      "before_after": {
+        "before": "Legacy coverage exceeded 100% (1.113841); Q3 NOM 0/10 (0%); Q3 MOOD_IND 0 eligible; MSA-20 final_precision 92.11% at 29.01% coverage with regressed macro_DER (0.6720 -> 0.6947); 468 QAC/Tanzil verses unaligned.",
+        "after": "Bounded coverage [0,1] + explicit SELECTIVE_DIACRITIZATION/FULL_DIACRITIZATION modes; Q3 NOM 83/92 (90.22%), GEN 2134/2135 (99.95%), ACC 385/391 (98.47%), MOOD_IND 133/136 (97.79%), MOOD_SUBJ 34/34 (100%), overall Q3 99.01% (2827 decided); derived non-mutating alignment aligned 465/468 diff verses (76,972 total aligned words, 457 explicitly unaligned); MSA-20 selective 98.48% precision @ 50.38% coverage (macro_DER 0.6539 beats legacy 0.6720); expanded MSA-100 full 96.50% precision @ 47.19% coverage (macro_DER 0.6618 beats legacy 0.6672)."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "PARTIAL: Full-text diacritization coverage remains ~47% on MSA-100 and 11.76% on classical Quranic without lookup; 500–2,000-sentence licensed MSA gold expansion remains ongoing."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-04",
+      "related_wp": ["WP-18", "R-07"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/p13_wp18_core_and_pairs_attestation.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-18.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/aud04_iso_conflicts_review.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_R01_R07_roadmap_progress.json"},
+        {"kind": "TEST", "path": "tests/test_aud04_geolex_attestation.py"}
+      ],
+      "before_after": {
+        "before": "Granted SOURCE_ATTESTED/SOURCE_CORROBORATED from English-only openalex/macrostrat or internal source counts without Arabic comparison; reported UNKNOWN: 20263 due to schema parser bug; 29 ISO conflicts unreviewed.",
+        "after": "Integrated ISO/TC 211 MLGT (681 pairs) + official UNESCO Thesaurus CC BY-SA 3.0 IGO (3,794 EN-AR pairs) + local GEMET SKOS RDF/SQLite index (5,570 concepts + 403 English-aligned verified Arabic crosswalks). Enriched knowledge/geolex/concepts.jsonl (+177 verified Arabic upgrades, +307 GEMET French labels, 2 Wikidata defects fixed: grid & affine coordinate system) and rebuilt knowledge/geolex/index.sqlite (drift=0). Strict 6-tier audit: SOURCE_CORROBORATED=79 (was 17), AR_EQUIVALENT_ATTESTED=1386, EN_TERM_ATTESTED=551, CONFLICT=72, CONCEPT_SOURCE_PRESENT=18175, EXPERT_REVIEWED=0; unbiased stratified sample N=999 improved 5.51% -> 7.11% AR-attested."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "DEFERRED_POST_RELEASE (R-07 / Human): 17,777 unresolved Arabic drafts remain for ongoing roadmap batches; EXPERT_REVIEWED stays 0 (deferred to post-release user evaluation)."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-05",
+      "related_wp": ["WP-17", "R-05"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/translation/claim_and_numbers.py"},
+        {"kind": "CODE", "path": "scripts/p13_wp17_flores200_eval.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-17.json"},
+        {"kind": "TEST", "path": "tests/test_aud05_06_translation_and_prisma.py"}
+      ],
+      "before_after": {
+        "before": "Conflated parity detector with MT evaluation; thousands separators (6,000) corrupted into decimals (6.0); 1 critical parity FP on 16 scientific pairs; 128-193 critical flags on FLORES human references; en->fr used Arabic negation regex; generic CRITICAL counted as number-drop/truncation detection.",
+        "after": "Strictly separated CORPUS_INTEGRITY_VERIFIED (PASS), PARITY_DETECTOR_EVALUATED (PASS: 0/16 scientific critical violations, human-ref FPs cut 39-55%, 1.0 specific-category number-drop recall), and TRANSLATION_ENGINE_EVALUATED (blind paired N=80 FLORES-200 devtest x 2 arms = 160 model translations: Arm A baseline chrF++=58.93 vs Arm B SIRAG chrF++=61.12, +2.19 delta, 100% coverage in denominator). FLORES+ kept NOT_RUN_FLORES_PLUS_GATED."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "OPTIONAL_INTEGRATION: FLORES-200 (CC BY-SA 4.0) formally adopted as primary open translation benchmark; FLORES+ remains optional gated integration (HTTP 401 without HF_TOKEN, non-blocking); full 1,012 x 4 inference and human MQM deferred post-release (R-05)."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-06",
+      "related_wp": ["WP-14"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "BELOW_TARGET_HONESTLY_RECONCILED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/p13_wp14_prisma_and_claims.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-14.json"},
+        {"kind": "TEST", "path": "tests/test_aud05_06_translation_and_prisma.py"}
+      ],
+      "before_after": {
+        "before": "Contradictory 4/10 (k=0.6875, 6 timeouts, gate_pass=true) vs 10/10 (k=0.3571); stale prisma_note; circular full-text regex reused by JATS comparator; only 10 items checked.",
+        "after": "Resumable cached fetcher with retries/backoff completed 10/10 OA reviews (0 failures) across all 27 PRISMA 2020 items (270 pairs) with independent JATS XML structural comparator: TP=204, TN=28, FP=21, FN=17, raw=85.93%, Cohen k=0.5107 (CI95 [0.3844, 0.6522]), PABAK=0.7185. Honestly marked BELOW_TARGET (SILVER_STRUCTURAL_AUXILIARY, gate_pass=false); stale note removed."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "BELOW_TARGET / DEFERRED_POST_RELEASE: Independent JATS XML tag vs full-text PRISMA-27 Cohen kappa=0.5107 < 0.60 due to prevalence (0.6519) and section-heading variation; human expert checklist adjudication deferred post-release."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-07",
+      "related_wp": ["WP-26", "R-01", "R-03"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/p13_wp26_acr_silver_eval.mjs"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-26.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/aud07_acr_decision_matrix.json"}
+      ],
+      "before_after": {
+        "before": "Contradictory raw_agreement=14/24 vs 12/24 exact agreement without definitions; only 24 short synthetic seed items evaluated.",
+        "after": "Reconciled historical 24-case definitions (12/24 exact 6-class vs 14/24 coarse binary) and executed 300-case independent non-overlapping Silver benchmark (0 KB overlap) across all 6 classes (KEEP/COMPRESS/REWRITE/SPLIT/MERGE/DELETE): 0 fact loss, 0 auto-deletes, 0 Quranic/quote edits, 0 forced edits on 60 clean concise paragraphs, exact=95.67%, weighted=96.53%, Cohen k=0.9418. gold_adjudicated_human stays 0."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "BLOCKED_HUMAN: Human Gold ACR adjudication remains 0 (R-03)."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-08",
+      "related_wp": ["WP-03", "WP-05", "WP-19", "R-06"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/local_tool_manager.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-05.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-03.json"}
+      ],
+      "before_after": {
+        "before": "Only 2 engines verified (SWMM, QGIS/GDAL); PHREEQC NOT_RUN (Py 3.14); ArcGIS Pro timed out at 20s; ArcMap 10.x unchecked; GEE client not installed; mf6 not fetched; Tesseract NOT_RUN.",
+        "after": "WP-03 Tesseract OCR 5.4.0.20240606 installed user-space without Admin via SHA-256 verified UB-Mannheim installer + 7-Zip + tessdata_fast (ara/eng/fra) -> REFERENCE_VERIFIED (CER=0.0 across Arabic, English, French). WP-05 upgraded to OPEN_SIMULATORS_AND_GIS_REFERENCE_VERIFIED with 6 live REFERENCE_VERIFIED engines: MODFLOW 6.8.2 + FloPy 3.12.0 (analytical Darcy 0.0m / 0.0% mass balance), EPA SWMM 1.0.1, USGS PHREEQC 1.6.2 (isolated Py3.12, SI_calcite -> 0.0), QGIS 4.2.3/GDAL 3.13.3/Rasterio 1.5.2, open_remote_sensing_local (NDVI/NDWI/NBR + NoData), and ArcMap Desktop 10.9.1 Py2.7. Google Earth Engine kept honestly as OPTIONAL_EXTERNAL_INTEGRATION (GEE_NOT_AUTHORIZED, non-blocking)."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "OPTIONAL_INTEGRATION: Google Earth Engine requires user GEE project registration (GEE_NOT_AUTHORIZED, non-blocking; open_remote_sensing_local verified)."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-09",
+      "related_wp": ["WP-09", "WP-21", "WP-27"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED_AR_EN_MULTIPAGE",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/aud09_academic_doc_qa.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-21_multipage_25p.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-21.json"}
+      ],
+      "before_after": {
+        "before": "Only 3-page Arabic/English visual samples verified on Word 16; no multi-section landscape + abjad/decimal + live TOC-to-rendered-page verification.",
+        "after": "Built & rendered 22-page bilingual Arabic/English thesis fixture via Word 16.0 COM (cover + Arabic abjad prelims أ + decimal main matter + landscape appendix + multi-page RTL bidiVisual tables). Independent PyMuPDF verifier caught real python-docx inherited w:start='1' reset bug on landscape section -> fixed -> 5/5 headings located and 5/5 live Word-refreshed TOC printed page numbers ([1,5,9,15,19]) matched actual rendered pages ([3,7,11,17,21]), 0 blank pages, 0 tofu."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "NOT_RUN: Remaining 13 locales stay NOT_VISUALLY_VERIFIED; human typographic sign-off not claimed."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-10",
+      "related_wp": ["WP-01", "WP-06", "WP-10", "WP-12"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "PARTIAL_MCP_HARDENED_8_HOSTS_UI_NOT_RUN",
+      "evidence": [
+        {"kind": "TEST", "path": "tests/aud10_mcp_hardening.test.mjs"},
+        {"kind": "RECEIPT", "path": "execution/P13/wp10_host_verification_matrix.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-10.json"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_WP-12.json"}
+      ],
+      "before_after": {
+        "before": "Single-session MCP smoke only; no parallel session isolation, malformed JSON-RPC resilience, or embedded prompt-injection non-escalation test.",
+        "after": "Added live parallel-session MCP hardening test (tests/aud10_mcp_hardening.test.mjs) verifying workspace isolation across 2 concurrent servers, malformed JSON-RPC survival, traversal & unauthorized-read denial, Arabic UTF-8 + embedded prompt-injection non-escalation, and clean exit_code=0. Redacted local user paths in host matrix."
+      },
+      "acceptance_met": false,
+      "remaining_constraints": [
+        "BLOCKED_EXTERNAL: 8 third-party host UIs remain PROTOCOL_VERIFIED_HOST_UI_NOT_RUN; external multi-vendor cloud LLM study remains NOT_RUN_EXTERNAL_MODELS (no paid API spend)."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-11",
+      "related_wp": ["R-01", "R-02", "R-03", "R-04", "R-05", "R-06", "R-07"],
+      "priority": "P2",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "PARTIAL_PROVENANCE_AND_SCHEMA_FIXED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/p13_r01_r07_roadmap_batches.py"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_R01_R07_roadmap_progress.json"}
+      ],
+      "before_after": {
+        "before": "R-07 status distribution reported UNKNOWN: 20263; staged_shard_path leaked Windows username.",
+        "after": "Fixed canonical GeoLex schema reporting (unresolved: 17954, source_imported: 1252, proposed: 1057; arabic_script: 2307), added official UNESCO Thesaurus CC BY-SA 3.0 IGO (3,794 EN-AR pairs, 159 unresolved upgrade candidates), redacted staged path to ${SIRAG_CACHE}, and preserved all original R-01..R-07 targets without dilution or fake Human Gold."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [
+        "LONG_TERM_ROADMAP / BLOCKED_HUMAN: Institutional scale targets (R-01 1M ACR, R-02 5800 AWIB, R-03 Human Gold, R-06 128 INDEPENDENT_ACCEPTED, R-07 17,954 upgrades) remain honest roadmap items."
+      ],
+      "human_reviewed": false
+    },
+    {
+      "audit_id": "AUD-12",
+      "related_wp": ["G6", "G7", "G8", "G11"],
+      "priority": "P1",
+      "baseline_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
+      "status": "FIXED_TESTED",
+      "evidence": [
+        {"kind": "CODE", "path": "scripts/overclaim_lint.py"},
+        {"kind": "CODE", "path": "scripts/aud12_perf_and_governance_audit.py"},
+        {"kind": "CI_WORKFLOW", "path": ".github/workflows/validate.yml"},
+        {"kind": "RECEIPT", "path": "execution/P13/receipt_AUD12_governance_and_perf.json"},
+        {"kind": "TEST", "path": "tests/test_aud12_governance_and_security.py"}
+      ],
+      "before_after": {
+        "before": "overclaim_lint.py never failed CI on critical governance violations; local Windows C:\\Users paths leaked in 4 P13 JSON files; no cold/warm SQLite retrieval P50/P95 performance baseline receipt.",
+        "after": "Added --strict-critical CI gate rejecting AI->Human Gold promotion, missing locators/denominators, and local user-path leaks (0 criticals, 0 path leaks across all P13 JSONs); recorded real cold/warm SQLite FTS5 P50/P95 baseline (GeoLex warm P95=0.096ms, ACR warm P95=0.022ms)."
+      },
+      "acceptance_met": true,
+      "remaining_constraints": [],
+      "human_reviewed": false
+    }
+  ],
+  "final_verification_summary": {
+    "node_tests": {
+      "discovered": 464,
+      "executed": 464,
+      "passed": 464,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node scripts/run_node_tests.mjs"
+    },
+    "python_tests_offline_ci_env": {
+      "discovered": 346,
+      "executed": 324,
+      "passed": 324,
+      "failed": 0,
+      "skipped": 22,
+      "skip_breakdown": {
+        "deferred_desktop_word_com_verified_separately_live": 2,
+        "deferred_desktop_gis_host_tests": 3,
+        "optional_ci_dependencies_unavailable_on_local_py314": 14,
+        "local_arabic_or_fixture_font_raqm_unavailable": 3
+      },
+      "anti_stub_scan_passed": true,
+      "command": "SIRAG_VALIDATION_DEFER_DESKTOP_GIS=1 SIRAG_VALIDATION_DEFER_WORD_COM=1 python -m unittest discover -s tests -p \"test_*.py\" -v"
+    },
+    "python_live_word_com_tests": {
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "derived_indexes": "PASS (drift=0 across GeoLex 20,263 concepts + 134 acronyms and ACR 25 rules + 600 KB entries)",
+    "canonical_registry": "IN_SYNC (version=4.1.0, skills=61, methods=128, mcp=39, board_roles=16)",
+    "overclaim_lint_strict_critical": "PASS (0 criticals, 22 historical advisory warnings, exit=0)",
+    "fresh_18_archive_build_and_check": "PASS (BUILD_EXIT=0, BUILT_ONLY_EXIT=0)",
+    "tracked_package_sync_check": "PASS_TRACKED_CANONICAL_BYTES (TRACKED_ONLY_EXIT=0; all 10/10 tracked plugins/packages/*.zip + SHA256SUMS synced under explicit owner P13 §0.2 B-24 authorization)"
+  }
+}

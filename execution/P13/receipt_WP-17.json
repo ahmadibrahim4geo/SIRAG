@@ -2,12 +2,20 @@
   "gate_id": "WP-17",
   "wp": "WP-17",
   "blocker_id": "B-17",
+  "audit_id": "AUD-05",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T09:54:53.825914+00:00",
+  "executed_at": "2026-12-10T14:55:36.463229+00:00",
   "original_resource_status": "NOT_RUN_FLORES_PLUS_GATED",
+  "primary_open_benchmark_standard": "FLORES-200 (CC-BY-SA-4.0)",
+  "flores_plus_integration_tier": "OPTIONAL_GATED_INTEGRATION",
+  "flores_plus_release_blocker": false,
   "alternative_resource_status": "VERIFIED_ALTERNATIVE",
-  "functional_status": "FLORES200_VERIFIED",
-  "status": "FLORES200_AND_SACREBLEU_VERIFIED_FLORES_PLUS_GATED",
+  "track_statuses": {
+    "CORPUS_INTEGRITY_VERIFIED": "PASS",
+    "PARITY_DETECTOR_EVALUATED": "PASS",
+    "TRANSLATION_ENGINE_EVALUATED": "TRANSLATION_ENGINE_EVALUATED_BLIND_PAIRED_N80"
+  },
+  "status": "THREE_TRACK_VERIFIED_FLORES200_BLIND_N80_FLORES_PLUS_GATED",
   "tier": "EXTERNAL_GOLD_EVALUATED",
   "tier1_scope": [
     "ar->en",
@@ -17,12 +25,10 @@
   ],
   "other_206_directions": "COMMUNITY_EXTENSIBLE / NOT_BENCHMARKED",
   "flores_plus_hf_probe": "GATED_HTTP_401_NO_HF_TOKEN_PRESERVED_SEPARATELY",
-  "flores200_public_source": {
+  "track_1_corpus_integrity": {
     "canonical_url": "https://github.com/facebookresearch/flores/blob/main/flores200/README.md",
     "distribution_url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
     "license_id": "CC-BY-SA-4.0",
-    "archive_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
-    "integrity_level": "LOCAL_HASH_ONLY",
     "splits_verified": {
       "dev": {
         "arb_Arab": {
@@ -58,125 +64,367 @@
           "sha256": "82f5b000db419ef9254eea7857cce82943b361090942f17ed696e3dce2944f42"
         }
       }
-    }
-  },
-  "sacrebleu_parity": {
-    "installed": true,
-    "version": "2.5.1",
-    "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
-    "corpus_chrf_pp": 77.69,
-    "mean_sentence_chrf_pp": 76.89,
-    "mean_sentence_ci95": [
-      72.94,
-      81.23
-    ],
-    "pure_python_mean_chrf_pp": 78.98,
-    "mean_abs_diff_vs_pure_python": 2.08,
-    "max_abs_diff_vs_pure_python": 4.38,
-    "flores200_devtest_self_score_check": {
+    },
+    "sacrebleu_version": "2.5.1",
+    "sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+    "sacrebleu_devtest_self_score_100_check": {
       "arb_Arab": 100.0,
       "eng_Latn": 100.0,
       "fra_Latn": 100.0
     }
   },
-  "flores200_devtest_audit": [
-    {
-      "direction": "ar->en",
-      "tier": "TIER_1",
-      "devtest_sentences": 1012,
-      "human_reference_critical_flags": 128,
-      "human_reference_number_flag_sentences": 0,
-      "planted_number_drop_recall": 1.0,
-      "planted_number_cases": 100,
-      "planted_truncation_flag_rate_100": 0.89
-    },
-    {
-      "direction": "en->ar",
-      "tier": "TIER_1",
-      "devtest_sentences": 1012,
-      "human_reference_critical_flags": 131,
-      "human_reference_number_flag_sentences": 0,
-      "planted_number_drop_recall": 1.0,
-      "planted_number_cases": 100,
-      "planted_truncation_flag_rate_100": 0.96
-    },
-    {
-      "direction": "ar->fr",
-      "tier": "TIER_1",
-      "devtest_sentences": 1012,
-      "human_reference_critical_flags": 107,
-      "human_reference_number_flag_sentences": 0,
-      "planted_number_drop_recall": 1.0,
-      "planted_number_cases": 100,
-      "planted_truncation_flag_rate_100": 0.7
-    },
-    {
-      "direction": "fr->ar",
-      "tier": "TIER_1",
-      "devtest_sentences": 1012,
-      "human_reference_critical_flags": 108,
-      "human_reference_number_flag_sentences": 0,
-      "planted_number_drop_recall": 1.0,
-      "planted_number_cases": 100,
-      "planted_truncation_flag_rate_100": 0.99
-    },
-    {
-      "direction": "en->fr",
-      "tier": "AUXILIARY_EN_FR",
-      "devtest_sentences": 1012,
-      "human_reference_critical_flags": 193,
-      "human_reference_number_flag_sentences": 0,
-      "planted_number_drop_recall": 1.0,
-      "planted_number_cases": 100,
-      "planted_truncation_flag_rate_100": 0.83
-    }
-  ],
-  "scientific_domain_benchmark": {
-    "n_total_sentences": 16,
-    "domains": [
-      "geology",
-      "geomorphology",
-      "gis_crs",
-      "gis_spatial_stats",
-      "human_geography",
-      "hydrogeology",
-      "remote_sensing"
-    ],
-    "total_critical_parity_violations": 1,
-    "by_direction": [
+  "track_2_parity_detector_evaluation": {
+    "note": "Evaluates deterministic parity detector (numbers, units, negation, protected spans, truncation) with specific-category matching — strictly distinct from MT generation quality.",
+    "flores200_devtest_human_ref_and_perturbation": [
       {
         "direction": "ar->en",
-        "n_sentences": 4,
-        "sacrebleu_chrf_pp_mean": 84.71,
-        "pure_python_chrf_pp_mean": 85.78,
-        "critical_parity_violations": 0
+        "tier": "TIER_1",
+        "devtest_sentences": 1012,
+        "human_reference_critical_flag_count": 77,
+        "human_reference_critical_flagged_sentences": 77,
+        "human_reference_critical_fp_rate_pct": 7.61,
+        "human_reference_critical_by_category": {
+          "NEGATION_FLIPPED": 69,
+          "VALUE_CHANGED": 8
+        },
+        "planted_number_cases": 100,
+        "planted_number_drop_specific_recall": 1.0,
+        "planted_truncation_eligible_cases": 100,
+        "planted_truncation_specific_recall": 0.91
       },
       {
         "direction": "en->ar",
-        "n_sentences": 4,
-        "sacrebleu_chrf_pp_mean": 75.15,
-        "pure_python_chrf_pp_mean": 78.24,
-        "critical_parity_violations": 1
+        "tier": "TIER_1",
+        "devtest_sentences": 1012,
+        "human_reference_critical_flag_count": 80,
+        "human_reference_critical_flagged_sentences": 80,
+        "human_reference_critical_fp_rate_pct": 7.91,
+        "human_reference_critical_by_category": {
+          "NEGATION_FLIPPED": 69,
+          "VALUE_CHANGED": 9,
+          "CITATION_OR_PROTECTED_SPAN": 1,
+          "HEDGING_OR_SCOPE_DROPPED": 1
+        },
+        "planted_number_cases": 100,
+        "planted_number_drop_specific_recall": 1.0,
+        "planted_truncation_eligible_cases": 100,
+        "planted_truncation_specific_recall": 0.98
       },
       {
         "direction": "ar->fr",
-        "n_sentences": 4,
-        "sacrebleu_chrf_pp_mean": 77.82,
-        "pure_python_chrf_pp_mean": 79.38,
-        "critical_parity_violations": 0
+        "tier": "TIER_1",
+        "devtest_sentences": 1012,
+        "human_reference_critical_flag_count": 111,
+        "human_reference_critical_flagged_sentences": 109,
+        "human_reference_critical_fp_rate_pct": 10.77,
+        "human_reference_critical_by_category": {
+          "NEGATION_FLIPPED": 86,
+          "VALUE_CHANGED": 25
+        },
+        "planted_number_cases": 100,
+        "planted_number_drop_specific_recall": 1.0,
+        "planted_truncation_eligible_cases": 100,
+        "planted_truncation_specific_recall": 0.64
       },
       {
         "direction": "fr->ar",
-        "n_sentences": 4,
-        "sacrebleu_chrf_pp_mean": 69.9,
-        "pure_python_chrf_pp_mean": 72.5,
-        "critical_parity_violations": 0
+        "tier": "TIER_1",
+        "devtest_sentences": 1012,
+        "human_reference_critical_flag_count": 112,
+        "human_reference_critical_flagged_sentences": 110,
+        "human_reference_critical_fp_rate_pct": 10.87,
+        "human_reference_critical_by_category": {
+          "NEGATION_FLIPPED": 86,
+          "VALUE_CHANGED": 25,
+          "CLAIM_STRENGTH_SHIFTED": 1
+        },
+        "planted_number_cases": 100,
+        "planted_number_drop_specific_recall": 1.0,
+        "planted_truncation_eligible_cases": 100,
+        "planted_truncation_specific_recall": 0.99
+      },
+      {
+        "direction": "en->fr",
+        "tier": "AUXILIARY_EN_FR",
+        "devtest_sentences": 1012,
+        "human_reference_critical_flag_count": 87,
+        "human_reference_critical_flagged_sentences": 86,
+        "human_reference_critical_fp_rate_pct": 8.5,
+        "human_reference_critical_by_category": {
+          "NEGATION_FLIPPED": 57,
+          "VALUE_CHANGED": 29,
+          "CITATION_OR_PROTECTED_SPAN": 1
+        },
+        "planted_number_cases": 100,
+        "planted_number_drop_specific_recall": 1.0,
+        "planted_truncation_eligible_cases": 100,
+        "planted_truncation_specific_recall": 0.82
       }
-    ]
+    ],
+    "scientific_domain_16_synthetic_pairs": {
+      "n_pairs": 16,
+      "note": "16 curated technical ref/hyp pairs test deterministic parity and scorer calibration — NOT counted as FLORES model inference.",
+      "total_critical_parity_violations": 0,
+      "sacrebleu_mean_chrf_pp": 77.41,
+      "auxiliary_pure_python_chrf_pp_mean": 79.42,
+      "scorer_separation_note": "Pure-Python compute_chrf_plus_plus includes spaces in char n-grams and is reported strictly as a separate auxiliary indicator, never equated with official SacreBLEU (space:no).",
+      "by_direction": {
+        "ar->en": [
+          {
+            "domain": "hydrogeology",
+            "sacrebleu_chrf_pp": 75.68,
+            "aux_pure_python_chrf_pp": 77.76,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "gis_crs",
+            "sacrebleu_chrf_pp": 93.74,
+            "aux_pure_python_chrf_pp": 93.99,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "remote_sensing",
+            "sacrebleu_chrf_pp": 86.04,
+            "aux_pure_python_chrf_pp": 86.97,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "geomorphology",
+            "sacrebleu_chrf_pp": 83.37,
+            "aux_pure_python_chrf_pp": 84.42,
+            "critical_parity_violations": 0
+          }
+        ],
+        "en->ar": [
+          {
+            "domain": "hydrogeology",
+            "sacrebleu_chrf_pp": 84.79,
+            "aux_pure_python_chrf_pp": 86.35,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "gis_spatial_stats",
+            "sacrebleu_chrf_pp": 70.12,
+            "aux_pure_python_chrf_pp": 73.75,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "geology",
+            "sacrebleu_chrf_pp": 71.92,
+            "aux_pure_python_chrf_pp": 76.3,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "human_geography",
+            "sacrebleu_chrf_pp": 73.76,
+            "aux_pure_python_chrf_pp": 76.57,
+            "critical_parity_violations": 0
+          }
+        ],
+        "ar->fr": [
+          {
+            "domain": "hydrogeology",
+            "sacrebleu_chrf_pp": 84.88,
+            "aux_pure_python_chrf_pp": 86.22,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "gis_crs",
+            "sacrebleu_chrf_pp": 72.35,
+            "aux_pure_python_chrf_pp": 72.88,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "remote_sensing",
+            "sacrebleu_chrf_pp": 85.62,
+            "aux_pure_python_chrf_pp": 86.97,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "geology",
+            "sacrebleu_chrf_pp": 68.43,
+            "aux_pure_python_chrf_pp": 71.43,
+            "critical_parity_violations": 0
+          }
+        ],
+        "fr->ar": [
+          {
+            "domain": "hydrogeology",
+            "sacrebleu_chrf_pp": 71.89,
+            "aux_pure_python_chrf_pp": 73.47,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "gis_crs",
+            "sacrebleu_chrf_pp": 78.73,
+            "aux_pure_python_chrf_pp": 80.29,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "geomorphology",
+            "sacrebleu_chrf_pp": 72.43,
+            "aux_pure_python_chrf_pp": 75.28,
+            "critical_parity_violations": 0
+          },
+          {
+            "domain": "human_geography",
+            "sacrebleu_chrf_pp": 64.77,
+            "aux_pure_python_chrf_pp": 68.07,
+            "critical_parity_violations": 0
+          }
+        ]
+      }
+    }
+  },
+  "track_3_translation_engine_evaluation": {
+    "status": "TRANSLATION_ENGINE_EVALUATED_BLIND_PAIRED_N80",
+    "sampling_design": "Pre-declared deterministic stride-50 sample across FLORES-200 devtest (indices 0,50,...,950 -> N=20 per direction x 4 Tier-1 directions = 80 blind sentences, 160 model translations). Translators saw ONLY source text and NEVER saw references.",
+    "source_batch_sha256": "c719c145f17cb24ddc6e5e9f175a18e7bba34926a47e0b6374266ec6412bbbc7",
+    "sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+    "mqm_profile": "SIRAG-MQM-derived-1-5-10 (SILVER automated deterministic parity)",
+    "arm_a_baseline_no_skill": {
+      "arm": "arm_a_baseline_no_skill",
+      "subagent_session_id": "7035b6a0-a5a1-49d8-9561-b43243fdbc90",
+      "model_tier": "flash",
+      "blind_to_reference": true,
+      "predictions_sha256": "d3fbf4cf0f6ba2465756b80c81075be5209cbe1fe8d1e9995cc718d424f95366",
+      "total_sentences_evaluated": 80,
+      "empty_or_failed_count": 0,
+      "coverage_pct_in_denominator": 100.0,
+      "overall_mean_sentence_chrf_pp": 58.93,
+      "overall_sentence_ci95": [
+        55.64,
+        61.94
+      ],
+      "overall_critical_parity_flags": 4,
+      "overall_mqm_silver_mean_error_rate_per_1000": 25.29,
+      "by_direction": {
+        "ar->en": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 70.17,
+          "sacrebleu_mean_sentence_chrf_pp": 71.31,
+          "sacrebleu_sentence_ci95": [
+            66.46,
+            76.46
+          ],
+          "critical_parity_flags": 0,
+          "mqm_silver_mean_error_rate_per_1000": 0.0
+        },
+        "en->ar": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 51.66,
+          "sacrebleu_mean_sentence_chrf_pp": 52.62,
+          "sacrebleu_sentence_ci95": [
+            46.55,
+            58.7
+          ],
+          "critical_parity_flags": 1,
+          "mqm_silver_mean_error_rate_per_1000": 20.83
+        },
+        "ar->fr": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 60.97,
+          "sacrebleu_mean_sentence_chrf_pp": 61.81,
+          "sacrebleu_sentence_ci95": [
+            57.11,
+            66.83
+          ],
+          "critical_parity_flags": 2,
+          "mqm_silver_mean_error_rate_per_1000": 52.56
+        },
+        "fr->ar": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 49.0,
+          "sacrebleu_mean_sentence_chrf_pp": 49.98,
+          "sacrebleu_sentence_ci95": [
+            44.4,
+            55.09
+          ],
+          "critical_parity_flags": 1,
+          "mqm_silver_mean_error_rate_per_1000": 27.78
+        }
+      }
+    },
+    "arm_b_with_sirag_rules": {
+      "arm": "arm_b_with_sirag_rules",
+      "subagent_session_id": "ebfe7c90-b3c8-418b-b25c-9544d6d5dc7a",
+      "model_tier": "flash",
+      "blind_to_reference": true,
+      "predictions_sha256": "a57c00d1f21eef060491f26680f41d6f05e66d86990e9525d3de07fd1673a8ee",
+      "total_sentences_evaluated": 80,
+      "empty_or_failed_count": 0,
+      "coverage_pct_in_denominator": 100.0,
+      "overall_mean_sentence_chrf_pp": 61.12,
+      "overall_sentence_ci95": [
+        58.04,
+        64.13
+      ],
+      "overall_critical_parity_flags": 4,
+      "overall_mqm_silver_mean_error_rate_per_1000": 26.16,
+      "by_direction": {
+        "ar->en": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 68.44,
+          "sacrebleu_mean_sentence_chrf_pp": 70.45,
+          "sacrebleu_sentence_ci95": [
+            65.24,
+            76.02
+          ],
+          "critical_parity_flags": 0,
+          "mqm_silver_mean_error_rate_per_1000": 0.0
+        },
+        "en->ar": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 59.15,
+          "sacrebleu_mean_sentence_chrf_pp": 60.12,
+          "sacrebleu_sentence_ci95": [
+            53.4,
+            67.13
+          ],
+          "critical_parity_flags": 1,
+          "mqm_silver_mean_error_rate_per_1000": 20.83
+        },
+        "ar->fr": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 61.84,
+          "sacrebleu_mean_sentence_chrf_pp": 62.47,
+          "sacrebleu_sentence_ci95": [
+            58.21,
+            66.95
+          ],
+          "critical_parity_flags": 2,
+          "mqm_silver_mean_error_rate_per_1000": 52.56
+        },
+        "fr->ar": {
+          "n_sentences": 20,
+          "empty_or_failed": 0,
+          "sacrebleu_corpus_chrf_pp": 49.96,
+          "sacrebleu_mean_sentence_chrf_pp": 51.42,
+          "sacrebleu_sentence_ci95": [
+            46.24,
+            56.84
+          ],
+          "critical_parity_flags": 1,
+          "mqm_silver_mean_error_rate_per_1000": 31.25
+        }
+      }
+    },
+    "paired_comparison": {
+      "delta_mean_sentence_chrf_pp_b_minus_a": 2.19,
+      "delta_critical_parity_flags_b_minus_a": 0,
+      "non_inferiority_met": true
+    }
   },
   "limitations": [
     "FLORES+ (openlanguagedata/flores_plus) remains gated behind Hugging Face login/terms (HTTP 401 without HF_TOKEN) and is NOT equated with FLORES-200.",
-    "FLORES-200 devtest audit verifies corpus integrity, SacreBLEU chrF++ parity, and deterministic numeric/truncation/protected-span invariants across 4,048 Tier-1 pairs; live neural MT generation on 1,012 sentences requires a local/authorized MT model.",
+    "Track 3 blind paired evaluation covers a pre-declared N=80 stratified sample (20 per Tier-1 direction) via in-host flash subagents; full 1,012-sentence x 4-direction inference and human MQM remain roadmap R-05.",
     "Other 206 translation directions remain NOT_BENCHMARKED."
   ]
 }

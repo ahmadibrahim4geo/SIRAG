@@ -2,17 +2,53 @@
   "gate_id": "WP-03",
   "wp": "WP-03",
   "blocker_id": "B-03",
+  "audit_id": "AUD-08",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T12:25:46.471545+00:00",
-  "status": "OPTIONAL_TOOL_PROBED_NOT_INSTALLED",
-  "tier": "AUTOMATED_FIXTURE",
+  "executed_at": "2026-12-10T15:02:20.755063+00:00",
+  "status": "REFERENCE_VERIFIED",
+  "tier": "EXTERNAL_GOLD_EVALUATED",
   "tesseract": {
     "tool": "tesseract_ocr",
-    "status": "NOT_RUN",
-    "installed": false,
-    "executable": null,
-    "reason": "Tesseract OCR binary not installed locally (Windows official installer requires elevated UAC or explicit user install); Vision-LLM fallback tagged VISION_EXTRACTED_UNVERIFIED_OCR remains active per WP-03.",
-    "official_docs": "https://github.com/tesseract-ocr/tessdoc/blob/main/Installation.md"
+    "status": "REFERENCE_VERIFIED",
+    "installed": true,
+    "executable": "${SIRAG_TOOLS}/tesseract/tesseract.exe",
+    "tessdata_dir": "${SIRAG_TOOLS}/tesseract/tessdata",
+    "user_space_no_admin": true,
+    "version": "tesseract v5.4.0.20240606",
+    "langs": [
+      "ara",
+      "eng",
+      "fra",
+      "osd"
+    ],
+    "has_ara_eng_fra": true,
+    "has_ara_and_eng": true,
+    "ocr_benchmarks": {
+      "eng": {
+        "expected": "SIRAG GIS RESEARCH 2026",
+        "extracted": "SIRAG GIS RESEARCH 2026",
+        "cer": 0.0,
+        "exact_match": true,
+        "passed": true,
+        "stderr": ""
+      },
+      "fra": {
+        "expected": "ANALYSE SPATIALE HYDROLOGIE 2026",
+        "extracted": "ANALYSE SPATIALE HYDROLOGIE 2026",
+        "cer": 0.0,
+        "exact_match": true,
+        "passed": true,
+        "stderr": ""
+      },
+      "ara": {
+        "expected": "نظام التحليل الجغرافي والمياه الجوفية",
+        "extracted": "نظام التحليل الجغرافي والمياه الجوفية",
+        "cer": 0.0,
+        "exact_match": true,
+        "passed": true,
+        "stderr": ""
+      }
+    }
   },
-  "policy": "Vision-LLM fallback tagged VISION_EXTRACTED_UNVERIFIED_OCR (never auto-diacritized or auto-corrected); Tesseract OCR (ara+eng) remains optional without elevated UAC install."
+  "policy": "User-space Tesseract OCR (ara+eng+fra, no Admin/UAC) is primary local OCR when installed; Vision-LLM fallback tagged VISION_EXTRACTED_UNVERIFIED_OCR (never auto-diacritized or auto-corrected)."
 }

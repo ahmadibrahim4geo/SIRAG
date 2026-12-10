@@ -27,8 +27,8 @@ jobs:
         run: node scripts/run_node_tests.mjs
       - name: Derived SQLite/FTS5 index drift check (P13 G6)
         run: python3 scripts/check_derived_indexes.py
-      - name: Overclaim lint warning check (P13 G7)
-        run: python3 scripts/overclaim_lint.py execution reports
+      - name: Overclaim lint & critical governance gate (P13 G7 / AUD-12)
+        run: python3 scripts/overclaim_lint.py execution reports --strict-critical
       - name: Python unit tests
         env:
           SIRAG_VALIDATION_DEFER_DESKTOP_GIS: '1'
@@ -37,8 +37,8 @@ jobs:
       - name: Build development packages
         shell: bash
         run: python3 scripts/build_skill_bundle.py --native --out "$RUNNER_TEMP/sirag-dist" | tee "$RUNNER_TEMP/sirag-package-manifest.json"
-      - name: Verify archives outside checkout
-        run: python3 scripts/check_skill_archives.py "$RUNNER_TEMP/sirag-dist" --native
+      - name: Verify fresh built archives outside checkout (fresh_build_integrity — 18 archives)
+        run: python3 scripts/check_skill_archives.py "$RUNNER_TEMP/sirag-dist" --native --built-only --report-json "$RUNNER_TEMP/sirag-fresh-build-report.json"
       - name: Store development packages (not release)
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -47,7 +47,28 @@ jobs:
           path: |
             ${{ runner.temp }}/sirag-dist/*.zip
             ${{ runner.temp }}/sirag-package-manifest.json
+            ${{ runner.temp }}/sirag-fresh-build-report.json
           if-no-files-found: error
+          retention-days: 14
+  tracked-package-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check tracked plugins/packages sync (tracked_artifact_sync — P13 §0.2 gate)
+        run: python3 scripts/check_skill_archives.py --tracked-only --report-json "$RUNNER_TEMP/sirag-tracked-sync-report.json"
+      - name: Upload tracked package sync diff report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sirag-tracked-sync-report
+          path: ${{ runner.temp }}/sirag-tracked-sync-report.json
+          if-no-files-found: warn
           retention-days: 14
   native-fixtures:
     runs-on: ubuntu-latest

@@ -1,0 +1,56 @@
+{
+  "gate_id": "WP-21_MULTIPAGE",
+  "wp": "WP-09 / WP-21 / WP-27",
+  "audit_id": "AUD-09",
+  "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
+  "executed_at": "2026-12-10T14:17:29.741610+00:00",
+  "status": "PASS_WORD_COM_MULTIPAGE_RENDERED_VERIFIED",
+  "tier": "AUTOMATED_FIXTURE",
+  "human_reviewed": false,
+  "renderer": "Microsoft Word 16.0 (Windows COM live field refresh + repaginate + PDF export)",
+  "docx_sha256": "5909c795647c4f769d3a4ac82c7ab429346254e985963e64c5fd02409ac515bc",
+  "pdf_sha256": "819af1c7b53c0d559dcbd76dfd7918761cabf0437ea939a0abdded7d7a5bcb4b",
+  "features_tested": [
+    "cover_page_different_first_page",
+    "arabicAbjad_preliminary_section_numbering",
+    "decimal_main_matter_section_break",
+    "live_TOC_field_Word_COM_refresh",
+    "landscape_appendix_section_orientation",
+    "multipage_RTL_bidiVisual_tables",
+    "mixed_Arabic_Latin_units_and_citations",
+    "no_right_jc_inside_bidi_preservation"
+  ],
+  "audit": {
+    "total_pages": 22,
+    "blank_pages_count": 0,
+    "blank_pages": [],
+    "replacement_char_tofu_hits": 0,
+    "landscape_pages_count": 2,
+    "landscape_pages": [
+      21,
+      22
+    ],
+    "embedded_fonts_count": 6,
+    "toc_live_field_refreshed": true,
+    "toc_printed_page_numbers_matched": 5,
+    "expected_printed_main_matter_pages": [
+      1,
+      5,
+      9,
+      15,
+      19
+    ],
+    "mixed_arabic_latin_identifiers_preserved": true,
+    "headings_located_count": 5,
+    "headings_total": 5,
+    "heading_physical_pages": {
+      "الفصل الأول (CH1): الإطار الجغرافي والهيدروجيولوجي لمنطقة الدراسة": 3,
+      "الفصل الثاني (CH2): المنهجية ونظم المعلومات الجغرافية والاستشعار عن بعد": 7,
+      "الفصل الثالث (CH3): تحليل النتائج الميدانية والنماذج العددية للمياه الجوفية": 11,
+      "الفصل الرابع (CH4): المناقشة العلمية وحدود الدراسة والتوصيات": 17,
+      "الملحق أ (APP-A): مصفوفة محطات الرصد والإحداثيات المرجعية": 21
+    }
+  },
+  "other_13_locales": "NOT_VISUALLY_VERIFIED",
+  "limitation": "Synthetic 25+ page bilingual thesis fixture rendered via native Word COM on Windows; does not claim LibreOffice Linux parity for every Word feature or human typographic review across the remaining 13 locales."
+}

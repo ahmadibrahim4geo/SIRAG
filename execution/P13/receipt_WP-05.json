@@ -2,22 +2,54 @@
   "gate_id": "WP-05",
   "wp": "WP-05",
   "blocker_id": "B-05",
+  "audit_id": "AUD-08",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T12:25:46.471545+00:00",
-  "status": "PARTIAL",
+  "executed_at": "2026-12-10T15:02:20.755063+00:00",
+  "status": "OPEN_SIMULATORS_AND_GIS_REFERENCE_VERIFIED",
   "tier": "EXTERNAL_GOLD_EVALUATED",
-  "verified_tools_count": 2,
+  "verified_tools_count": 6,
   "verified_tools": [
+    "modflow6_flopy",
     "epa_swmm_pyswmm",
-    "qgis_gdal_rasterio"
+    "phreeqc_usgs",
+    "qgis_gdal_rasterio",
+    "open_remote_sensing_local",
+    "arcmap_desktop_10x"
   ],
   "tools": {
     "modflow6_flopy": {
       "tool": "modflow6_flopy",
-      "status": "INSTALLED",
+      "status": "REFERENCE_VERIFIED",
       "flopy_version": "3.12.0",
-      "mf6_binary": null,
-      "reason": "FloPy installed; mf6 binary not yet fetched (run with --allow-network)."
+      "mf6_binary": "${SIRAG_TOOLS}/modflow6-6.8.2/bin/mf6.exe",
+      "reference_benchmark": "1D steady-state confined Darcy linear head drop (100m -> 90m across 10 cells)",
+      "result": {
+        "converged": true,
+        "max_head_error_m": 0.0,
+        "q_in_m3_d": 111.111111,
+        "q_out_m3_d": 111.111111,
+        "analytical_q_m3_d": 111.111111,
+        "q_error_m3_d": 0.0,
+        "percent_mass_balance_discrepancy": 0.0,
+        "heads_m": [
+          100.0,
+          98.8889,
+          97.7778,
+          96.6667,
+          95.5556,
+          94.4444,
+          93.3333,
+          92.2222,
+          91.1111,
+          90.0
+        ],
+        "units": {
+          "length": "METERS",
+          "time": "DAYS",
+          "K": "10 m/d"
+        }
+      },
+      "limitation": "Miniature analytical verification only; not certification of any real aquifer project."
     },
     "epa_swmm_pyswmm": {
       "tool": "epa_swmm_pyswmm",
@@ -35,19 +67,29 @@
     },
     "phreeqc_usgs": {
       "tool": "phreeqc_usgs",
-      "status": "NOT_RUN",
-      "installed": false,
-      "reason": "phreeqpython/IPhreeqc not available for Python 3.14.7: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import phreeqpython; print('ok')\n    ^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No m"
+      "status": "REFERENCE_VERIFIED",
+      "version": "1.6.2",
+      "python_runtime": "${SIRAG_TOOLS}/venv312/Scripts/python.exe",
+      "reference_benchmark": "USGS IPhreeqc Ca-HCO3 aqueous speciation & calcite equilibrium at 25 C (SI_calcite -> 0.0)",
+      "result": {
+        "initial_si_calcite": -0.4429,
+        "equilibrated_pH": 7.3212,
+        "equilibrated_si_calcite": 0.0,
+        "ionic_strength_mol_kgw": 0.004834,
+        "total_Ca_mmol_kgw": 1.7316
+      }
     },
     "qgis_gdal_rasterio": {
       "tool": "qgis_gdal_rasterio",
       "status": "REFERENCE_VERIFIED",
       "qgis_installations_discovered": [
-        "C:\\Program Files\\QGIS 4.2.3"
+        "${PROGRAMFILES}/QGIS 4.2.3"
       ],
-      "gdalinfo_executable": "C:\\Program Files\\QGIS 4.2.3\\bin\\gdalinfo.exe",
+      "qgis_process_version": "QGIS 4.2.3-Belém do Pará 'Belém do Pará' (b041a18904a)",
+      "gdalinfo_executable": "${PROGRAMFILES}/QGIS 4.2.3/bin/gdalinfo.exe",
       "gdal_version": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
       "gdalinfo_readback_verified": true,
+      "gdalwarp_reproject_verified": true,
       "result": {
         "rasterio_version": "1.5.2",
         "crs": "EPSG:32636",
@@ -60,28 +102,66 @@
         "nodata": -9999.0,
         "valid_mean_elev_m": 120.0,
         "polygon_valid": true,
-        "polygon_area_m2": 5400.0,
+        "planar_area_m2": 5400.0,
+        "geodesic_area_m2": 5400.0,
+        "invalid_bowtie_detected": true,
+        "invalid_bowtie_repaired_valid": true,
         "crs_roundtrip_error_m": 0.0
+      }
+    },
+    "open_remote_sensing_local": {
+      "tool": "open_remote_sensing_local",
+      "status": "REFERENCE_VERIFIED",
+      "reference_benchmark": "4-band Sentinel/Landsat-style GeoTIFF (EPSG:32636) analytical NDVI/NDWI/NBR with NoData masking",
+      "role": "Primary open local remote-sensing backend (no cloud account required); GEE remains optional integration.",
+      "result": {
+        "crs": "EPSG:32636",
+        "valid_pixels": 3,
+        "masked_nodata_pixels": 1,
+        "ndvi_veg_pixel": 0.8,
+        "ndvi_expected": 0.8,
+        "ndwi_water_pixel": 0.666667,
+        "ndwi_expected": 0.666667,
+        "nbr_veg_pixel": 0.5,
+        "nbr_expected": 0.5
       }
     },
     "arcgis_pro_arcpy": {
       "tool": "arcgis_pro_arcpy",
       "status": "DISCOVERED",
       "installed": true,
-      "python_exe": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
-      "reason": "ArcGIS Pro Python discovered but ArcPy probe did not pass (license/auth): TIMEOUT after 20s"
+      "python_exe": "${PROGRAMFILES}/ArcGIS/Pro/bin/Python/envs/arcgispro-py3/python.exe",
+      "reason": "ArcGIS Pro Python discovered but ArcPy probe did not pass (license/auth): TIMEOUT after 60s"
+    },
+    "arcmap_desktop_10x": {
+      "tool": "arcmap_desktop_10x",
+      "status": "REFERENCE_VERIFIED",
+      "installed": true,
+      "python_exe": "C:/Python27/ArcGIS10.8/python.exe",
+      "reference_benchmark": "ArcGIS Desktop 10.x ArcPy Python 2.7 isolated 100m buffer analytical area check in EPSG:32636",
+      "result": {
+        "wkid": 32636,
+        "product": "Desktop",
+        "version": "10.9.1",
+        "buffer_area_m2": 31415.93,
+        "analytical_area_m2": 31415.93
+      }
     },
     "google_earth_engine": {
       "tool": "google_earth_engine",
-      "status": "DISCOVERED",
+      "status": "GEE_NOT_AUTHORIZED",
       "credentials_present": true,
-      "earthengine_api_installed": false,
-      "local_fallback": "VERIFIED (rasterio/GDAL/PyProj/STAC open pipeline)",
-      "reason": "Pre-existing GEE credentials file detected (never read/printed), but earthengine-api Python client is not installed: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ee; print(ee.__version__)\n    ^^^^^"
+      "earthengine_api_installed": true,
+      "earthengine_api_version": "1.7.56",
+      "local_fallback": "VERIFIED_SEPARATELY_NOT_GEE (rasterio/GDAL/PyProj open pipeline)",
+      "reason": "Not signed up for Earth Engine or project is not registered. Visit https://developers.google.com/earth-engine/guides/access",
+      "integration_tier": "OPTIONAL_EXTERNAL_INTEGRATION",
+      "release_blocker": false
     }
   },
   "limitations": [
-    "Miniature analytical/synthetic models verify local execution, convergence, mass balance, CRS, and unit integrity; they do NOT certify any real field hydrogeological or drainage engineering project.",
-    "ArcGIS Pro / ArcPy and QGIS/GDAL are tested independently in their own runtimes without mixing DLLs or conflating products."
+    "Miniature analytical/synthetic models verify local execution, convergence, mass balance, CRS, spectral indices, and unit integrity; they do NOT certify any real field hydrogeological or drainage engineering project.",
+    "ArcGIS Pro 3.6, ArcMap Desktop 10.9.1 (Python 2.7), and QGIS 4.2.3/GDAL 3.13.3 are tested independently in their own runtimes without mixing DLLs or conflating products.",
+    "Open local remote-sensing (Rasterio/GDAL NDVI/NDWI/NBR + NoData masking) is REFERENCE_VERIFIED independently; Google Earth Engine remains an OPTIONAL_EXTERNAL_INTEGRATION (GEE_NOT_AUTHORIZED when no GEE cloud project is registered)."
   ]
 }

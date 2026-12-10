@@ -84,12 +84,14 @@ def audit_r07_geolex(cache_root: Path) -> dict:
                 terms_ar_set.add(u)
 
     total = 0
-    has_ar = 0
+    has_ar_field = 0
+    has_ar_script = 0
     iso_exact_matches = 0
     iso_corroborated = 0
     iso_conflicted = 0
     terms_500_corroborated = 0
-    status_counts = Counter()
+    ar_term_status_counts = Counter()
+    release_status_counts = Counter()
 
     with (ROOT / "knowledge" / "geolex" / "concepts.jsonl").open(encoding="utf-8") as f:
         for line in f:
@@ -97,13 +99,16 @@ def audit_r07_geolex(cache_root: Path) -> dict:
                 continue
             total += 1
             rec = json.loads(line)
-            st = str(rec.get("status") or rec.get("review_status") or "UNKNOWN")
-            status_counts[st] += 1
             terms = rec.get("terms") or {}
             en = str((terms.get("en") or {}).get("preferred") or "").strip()
-            ar = str((terms.get("ar") or {}).get("preferred") or "").strip()
+            ar_obj = terms.get("ar") or {}
+            ar = str(ar_obj.get("preferred") or "").strip()
+            ar_term_status_counts[str(ar_obj.get("term_status") or "MISSING")] += 1
+            release_status_counts[str(rec.get("release_status") or "MISSING")] += 1
             if ar:
-                has_ar += 1
+                has_ar_field += 1
+            if any("\u0600" <= ch <= "\u06FF" for ch in ar):
+                has_ar_script += 1
             if ar in terms_ar_set:
                 terms_500_corroborated += 1
             k = en.lower()
@@ -119,16 +124,19 @@ def audit_r07_geolex(cache_root: Path) -> dict:
         "roadmap_id": "R-07",
         "original_target": "17,954 Arabic equivalents upgraded from MACHINE_DRAFT_PENDING_REVIEW",
         "geolex_total_concepts": total,
-        "concepts_with_ar_field": has_ar,
-        "status_distribution_in_canonical_jsonl": dict(status_counts.most_common(10)),
+        "concepts_with_ar_field": has_ar_field,
+        "concepts_with_arabic_script": has_ar_script,
+        "canonical_ar_term_status_distribution": dict(ar_term_status_counts.most_common(10)),
+        "canonical_release_status_distribution": dict(release_status_counts.most_common(10)),
         "iso_tc211_mlgt_en_ar_pairs_available": len(iso_pairs),
         "corpus_wide_iso_tc211_exact_en_matches": iso_exact_matches,
         "corpus_wide_iso_corroborated": iso_corroborated,
         "corpus_wide_iso_conflicted_needs_review": iso_conflicted,
+        "iso_conflicts_review_file": "execution/P13/aud04_iso_conflicts_review.json",
         "terms_500_ar_cross_hits": terms_500_corroborated,
-        "core_1000_wp18_attested": "999/1,000 (99.9% >= 80% PASS in execution/P13/receipt_WP-18.json)",
+        "core_1000_wp18_attested": "See execution/P13/receipt_WP-18.json (AUD-04 strict Arabic-source attestation + unbiased stratified sample)",
         "honest_status": "PARTIAL",
-        "limitation": "Full 17,954 automated promotion requires additional open authoritative multilingual glossaries (UNTERM/AGROVOC/GEMET) and/or domain review; no machine drafts were silently promoted to EXPERT_REVIEWED.",
+        "limitation": "Full 17,954 automated promotion requires additional open authoritative multilingual glossaries (UNESCO/AGROVOC/UNTERM/GEMET) and/or domain review; no machine drafts were silently promoted to EXPERT_REVIEWED.",
     }
 
 
@@ -254,7 +262,7 @@ def build_r01_staged_batch_a(cache_root: Path) -> dict:
         "staged_batch_a_arabic_ratio": round(ar_count / len(accepted), 4) if accepted else 0.0,
         "dedup_exact_rejected": exact_dups,
         "dedup_near_jaccard_085_rejected": near_dups,
-        "staged_shard_path": str(shard_path),
+        "staged_shard_path": "${SIRAG_CACHE}/acr_batches/acr_batch_a_staged.jsonl",
         "staged_shard_sha256": reg.sha256_file(shard_path),
         "tracked_git_zip_inflated": False,
         "honest_status": "PARTIAL",

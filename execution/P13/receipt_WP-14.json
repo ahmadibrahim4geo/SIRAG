@@ -2,7 +2,7 @@
   "wp": "WP-14",
   "blocker_id": "B-14",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T09:13:17.171225+00:00",
+  "executed_at": "2026-12-10T14:54:13.274131+00:00",
   "status": "EXTERNAL_GOLD_EVALUATED",
   "tier": "EXTERNAL_GOLD_EVALUATED",
   "source": "Crossref REST API / Retraction Watch metadata (CC0-1.0)",
@@ -23,73 +23,309 @@
       "10.1007/s12652-021-02990-8"
     ]
   },
-  "prisma_note": "PRISMA author-checklist kappa comparison queued for open-access full-text run; retraction benchmark is objective CC0 ground truth.",
   "prisma_oa_benchmark": {
-    "source": "Europe PMC Open-Access JATS Full-Text XML",
-    "papers_evaluated": 4,
-    "total_item_pairs": 40,
-    "raw_agreement_pct": 90.0,
-    "cohen_kappa": 0.6875,
+    "run_id": "WP14-PRISMA27-20261210T145412Z",
+    "checklist_standard": "PRISMA 2020 (all 27 items)",
+    "evidence_tier": "SILVER_STRUCTURAL_AUXILIARY",
+    "source": "NCBI PMC / Europe PMC Open-Access JATS Full-Text XML (cached outside Git)",
+    "planned_papers": 10,
+    "completed_papers": 10,
+    "failed_papers_count": 0,
+    "failed_papers": [],
     "target_kappa": 0.6,
-    "gate_pass": true,
-    "honest_note": "Compared SIRAG full-text PRISMA detector against independent JATS XML structural tags on 10 real OA reviews (SILVER/auxiliary, not Human Gold).",
+    "prisma_gate_status": "BELOW_TARGET",
+    "gate_pass": false,
+    "overall_confusion_and_agreement": {
+      "n_pairs": 270,
+      "tp": 204,
+      "tn": 28,
+      "fp": 21,
+      "fn": 17,
+      "raw_agreement_pct": 85.93,
+      "cohen_kappa": 0.5107,
+      "cohen_kappa_ci95": [
+        0.3844,
+        0.6522
+      ],
+      "prevalence_index": 0.6519,
+      "bias_index": 0.0148,
+      "pabak": 0.7185
+    },
+    "per_item_27_summary": {
+      "P01_title": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P02_abstract": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1,
+        "raw_agreement_pct": 90.0
+      },
+      "P03_rationale": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P04_objectives": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P05_eligibility": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P06_info_sources": {
+        "tp": 5,
+        "tn": 0,
+        "fp": 2,
+        "fn": 3,
+        "raw_agreement_pct": 50.0
+      },
+      "P07_search_strategy": {
+        "tp": 8,
+        "tn": 0,
+        "fp": 2,
+        "fn": 0,
+        "raw_agreement_pct": 80.0
+      },
+      "P08_selection_process": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P09_data_collection": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P10_data_items": {
+        "tp": 7,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "raw_agreement_pct": 70.0
+      },
+      "P11_risk_of_bias": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P12_effect_measures": {
+        "tp": 7,
+        "tn": 1,
+        "fp": 1,
+        "fn": 1,
+        "raw_agreement_pct": 80.0
+      },
+      "P13_synthesis_methods": {
+        "tp": 8,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P14_reporting_bias_method": {
+        "tp": 3,
+        "tn": 5,
+        "fp": 2,
+        "fn": 0,
+        "raw_agreement_pct": 80.0
+      },
+      "P15_certainty_method": {
+        "tp": 3,
+        "tn": 5,
+        "fp": 1,
+        "fn": 1,
+        "raw_agreement_pct": 80.0
+      },
+      "P16_study_selection_res": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1,
+        "raw_agreement_pct": 90.0
+      },
+      "P17_study_characteristics": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P18_risk_of_bias_res": {
+        "tp": 8,
+        "tn": 1,
+        "fp": 0,
+        "fn": 1,
+        "raw_agreement_pct": 90.0
+      },
+      "P19_individual_studies": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P20_synthesis_results": {
+        "tp": 7,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "raw_agreement_pct": 70.0
+      },
+      "P21_reporting_bias_res": {
+        "tp": 3,
+        "tn": 6,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P22_certainty_results": {
+        "tp": 4,
+        "tn": 5,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P23_discussion_limitations": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      },
+      "P24_registration_protocol": {
+        "tp": 4,
+        "tn": 3,
+        "fp": 3,
+        "fn": 0,
+        "raw_agreement_pct": 70.0
+      },
+      "P25_support_funding": {
+        "tp": 3,
+        "tn": 1,
+        "fp": 3,
+        "fn": 3,
+        "raw_agreement_pct": 40.0
+      },
+      "P26_competing_interests": {
+        "tp": 9,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "raw_agreement_pct": 90.0
+      },
+      "P27_availability_data": {
+        "tp": 10,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "raw_agreement_pct": 100.0
+      }
+    },
+    "honest_note": "Run WP14-PRISMA27-20261210T145412Z: evaluated 10/10 planned OA systematic reviews across all 27 PRISMA 2020 items using an independent JATS structural XML comparator (tags/sec-type/titles/captions/funding/COI/supp — zero full-text regex reuse). JATS structural presence is a SILVER auxiliary signal, NOT independent human expert review of scientific reporting completeness.",
     "papers": [
       {
-        "pmcid": "PMC13770926",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13851188",
+        "doi": "10.2196/92098",
+        "xml_sha256": "90fb9509a66b2d3c2587181605d39f292086ce45273579d1ab5602682db4c50c",
+        "title": "Effects of Biofeedback Interventions on Psychological, Physiological, and Pain-Related Outcomes in Employees: Systematic",
+        "items_detected_sirag_of_27": 27,
+        "items_detected_jats_structural_of_27": 25
       },
       {
-        "pmcid": "PMC13820744",
-        "doi": "10.1038/s44323-026-00111-2",
-        "year": "2026",
-        "title": "Human circadian rhythm through the lens of GIScience: a systematic review.",
-        "items_detected_sirag": 7,
-        "items_detected_jats": 8
+        "pmcid": "PMC13849534",
+        "doi": "10.1155/jdr/9621395",
+        "xml_sha256": "7d1d0c7571182855f78a564bfb7ea105999e7fe0c26084b1cbdbeb8f574923b8",
+        "title": "Treatment Switching Strategies for Diabetic Macular Edema: A Systematic Review of Response Predictors and Outcomes After",
+        "items_detected_sirag_of_27": 22,
+        "items_detected_jats_structural_of_27": 24
       },
       {
-        "pmcid": "PMC13824209",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13849003",
+        "doi": "10.1002/cnr2.70797",
+        "xml_sha256": "e440846a865d2efa9a366bbb54b953394d2b32c7687e2b43f24657c757e7c968",
+        "title": "Predicting Tumor Response to Chemotherapy Using Machine Learning Algorithms: A Systematic Review",
+        "items_detected_sirag_of_27": 21,
+        "items_detected_jats_structural_of_27": 20
       },
       {
-        "pmcid": "PMC13667577",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13849899",
+        "doi": "10.1186/s40360-026-01204-1",
+        "xml_sha256": "b42a7c383747a96db8402765d637dde67e35d341560f7410807987d30f486ac1",
+        "title": "Oral magnesium oxide for postoperative pain management in elective surgery: a systematic review of available evidence",
+        "items_detected_sirag_of_27": 25,
+        "items_detected_jats_structural_of_27": 23
       },
       {
-        "pmcid": "PMC13611778",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13849987",
+        "doi": "10.1186/s12917-026-05910-0",
+        "xml_sha256": "f6fccc570636d48d2bd41d7285525ab65cfa38e7ead584f29f2d3535eb4a91cd",
+        "title": "Epidemiology of small ruminant trypanosomosis in ethiopia: a systematic review and meta-analysis",
+        "items_detected_sirag_of_27": 23,
+        "items_detected_jats_structural_of_27": 22
       },
       {
-        "pmcid": "PMC12808534",
-        "doi": "10.1016/j.mex.2025.103724",
-        "year": "2026",
-        "title": "Hydrological modeling of flood impacts under land use and land cover change: A systematic review of tools, trends, and c",
-        "items_detected_sirag": 7,
-        "items_detected_jats": 5
+        "pmcid": "PMC13849860",
+        "doi": "10.1186/s12911-026-03852-z",
+        "xml_sha256": "021edba531e8d694ec415b84f3dcb9ce05908444b5c890d349b93dc22ff0cbcf",
+        "title": "From data to practice: a systematic review of knowledge transfer in digital health",
+        "items_detected_sirag_of_27": 23,
+        "items_detected_jats_structural_of_27": 23
       },
       {
-        "pmcid": "PMC13543663",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13849666",
+        "doi": "10.1186/s13049-026-01700-7",
+        "xml_sha256": "53a922ba4edbdc75826686dd51cb24b32dd9f0771d6be99cf53aff189ee8c0df",
+        "title": "Effect of modern technologies on ICU resource management in disasters: a systematic review",
+        "items_detected_sirag_of_27": 18,
+        "items_detected_jats_structural_of_27": 18
       },
       {
-        "pmcid": "PMC13839257",
-        "doi": "10.2196/83031",
-        "year": "2026",
-        "title": "AI-Based Monitoring Devices for the Identification of Circadian Parameters as Digital Predictive Biomarkers of Neurodege",
-        "items_detected_sirag": 9,
-        "items_detected_jats": 9
+        "pmcid": "PMC13849842",
+        "doi": "10.1186/s12903-026-09736-y",
+        "xml_sha256": "be62ef38007d827a32b219e5025ced94298bf942bd451c85b31242524d9d4bae",
+        "title": "Systemic antibiotic use in paediatric odontogenic infections: a systematic review of clinical outcomes, prescribing prac",
+        "items_detected_sirag_of_27": 22,
+        "items_detected_jats_structural_of_27": 22
       },
       {
-        "pmcid": "PMC13806152",
-        "error": "The read operation timed out"
+        "pmcid": "PMC13849871",
+        "doi": "10.1186/s12889-026-29355-0",
+        "xml_sha256": "f7b4a608068289ecff88ad263b585bbb5423ec57902b09dcfa6130f4492feaa1",
+        "title": "Five mechanisms linking remote work, social support, and workers’ well-being: a systematic review",
+        "items_detected_sirag_of_27": 18,
+        "items_detected_jats_structural_of_27": 19
       },
       {
-        "pmcid": "PMC13811632",
-        "doi": "10.2196/93640",
-        "year": "2026",
-        "title": "Wearables and Machine Learning Use for Activity of Daily Life and Fall Management in Older Adults: Systematic Review.",
-        "items_detected_sirag": 9,
-        "items_detected_jats": 10
+        "pmcid": "PMC13849835",
+        "doi": "10.1186/s12887-026-07540-9",
+        "xml_sha256": "1a3f82ee0b7003f32e92a22107773a3494b2122fff819616e84a480ec80e274d",
+        "title": "Association of hyperchloremia with mortality and acute kidney injury in critically ill children: a systematic review and",
+        "items_detected_sirag_of_27": 26,
+        "items_detected_jats_structural_of_27": 25
       }
     ]
-  }
+  },
+  "audit_id": "AUD-06",
+  "retraction_benchmark_independence_note": "Retraction benchmark (200 retracted + 200 clean DOIs via Crossref/Retraction Watch CC0) was executed on live API metadata; no DOI list is hardcoded inside production citation_integrity.mjs; unknown retraction metadata returns UNKNOWN (never CLEAN)."
 }
