@@ -7,6 +7,9 @@
   <meta name="description" content="SIRAG — bilingual geographic research, academic review, and spatial analysis. Prepare a request, explore data sources and methods, or run the local tools.">
   <link rel="icon" href="SIRAG_Brand_Kit/02_Icons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="SIRAG_Brand_Kit/02_Icons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --green-deep: #0B4D2C;
@@ -37,7 +40,7 @@
     a { color: var(--green-deep); text-decoration: none; }
     a:hover { text-decoration: underline; }
     code, pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       direction: ltr;
       unicode-bidi: isolate;
     }
@@ -100,38 +103,77 @@
     .nav-links a, .topbar-actions a { display: inline-flex; align-items: center; min-block-size: 44px; color: #F5EED8; font-weight: 600; }
     .nav-links a:hover { color: var(--gold-light); text-decoration: none; }
     .nav-links [aria-current="location"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-    .lang-btn {
-      background: transparent;
+    .topbar-guide-btn {
+      background: rgba(231, 185, 75, 0.14);
       color: var(--gold-light);
-      border: 1px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 0.32rem 0.9rem;
+      border: 1px solid rgba(231, 185, 75, 0.55);
+      border-radius: 9px;
+      padding: 0.34rem 0.85rem;
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
-      min-block-size: 44px;
+      font-size: 0.88rem;
+      min-block-size: 40px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .lang-btn:hover { background: var(--gold-light); color: var(--green-banner); }
+    .topbar-guide-btn:hover { background: var(--gold-light); color: var(--green-banner); }
+    .lang-btn {
+      background: transparent;
+      color: #EAE2CC;
+      border: 1px solid rgba(234, 226, 204, 0.4);
+      border-radius: 9px;
+      padding: 0.32rem 0.85rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-block-size: 40px;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: var(--gold-light); }
 
     .hero {
-      background: linear-gradient(180deg, var(--green-banner) 0%, var(--green-deep) 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 80% at 18% 50%, rgba(231, 185, 75, 0.14) 0%, rgba(6, 47, 40, 0) 70%),
+        radial-gradient(ellipse 55% 70% at 85% 20%, rgba(19, 108, 63, 0.42) 0%, rgba(6, 47, 40, 0) 72%),
+        linear-gradient(155deg, #04241E 0%, var(--green-banner) 48%, var(--green-deep) 100%);
       color: #fff;
-      padding: clamp(2rem, 5vw, 4.75rem) 1.25rem;
-      border-bottom: 4px solid var(--gold);
+      padding: clamp(2.1rem, 4.2vw, 3.6rem) 1.25rem clamp(2.2rem, 4.4vw, 3.7rem);
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cg fill='none' stroke='%23E7B94B' stroke-width='0.9'%3E%3Cpath d='M0 70 Q160 20 320 75 T640 60'/%3E%3Cpath d='M0 130 Q180 85 340 140 T640 120'/%3E%3Cpath d='M0 200 Q150 150 320 210 T640 190'/%3E%3Cpath d='M0 275 Q170 230 350 285 T640 265'/%3E%3Cpath d='M0 330 Q190 295 360 335 T640 320'/%3E%3Cline x1='160' y1='0' x2='160' y2='360' stroke-dasharray='3 7' opacity='0.5'/%3E%3Cline x1='320' y1='0' x2='320' y2='360' stroke-dasharray='3 7' opacity='0.5'/%3E%3Cline x1='480' y1='0' x2='480' y2='360' stroke-dasharray='3 7' opacity='0.5'/%3E%3Ccircle cx='480' cy='140' r='54' stroke-dasharray='4 6' opacity='0.55'/%3E%3Ccircle cx='480' cy='140' r='22' opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 640px 360px;
     }
     .hero-inner {
+      position: relative;
+      z-index: 1;
       max-width: 1220px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
       align-items: center;
-      gap: clamp(1.5rem, 5vw, 4.5rem);
+      gap: clamp(1.5rem, 4vw, 3.4rem);
+    }
+    .hero-visual-card {
+      background: rgba(4, 34, 28, 0.72);
+      border: 1px solid rgba(231, 185, 75, 0.42);
+      border-radius: 16px;
+      padding: 0.7rem;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(231, 185, 75, 0.22);
+      backdrop-filter: blur(6px);
     }
     .banner-frame {
       width: 100%;
-      border-radius: 8px;
+      border-radius: 11px;
       overflow: hidden;
-      border: 1px solid rgba(231, 185, 75, 0.45);
+      border: 1px solid rgba(231, 185, 75, 0.28);
       background: #042821;
     }
     .banner-frame img {
@@ -140,28 +182,90 @@
       height: auto;
       max-width: 100%;
       aspect-ratio: 2172 / 724;
-      object-fit: contain;
+      object-fit: cover;
+    }
+    .hero-proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      justify-content: space-between;
+    }
+    .hero-proof-chip {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(231, 185, 75, 0.22);
+      border-radius: 8px;
+      padding: 0.34rem 0.55rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #F3EAD3;
+      white-space: nowrap;
+    }
+    .hero-proof-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5EE39C;
+      box-shadow: 0 0 8px rgba(94, 227, 156, 0.7);
+      flex-shrink: 0;
     }
     .hero-title { min-width: 0; max-width: 100%; }
+    .hero-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-block-end: 0.85rem;
+      padding: 0.24rem 0.82rem;
+      border-radius: 999px;
+      background: rgba(231, 185, 75, 0.14);
+      border: 1px solid rgba(231, 185, 75, 0.5);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
     .hero-title h1 {
       margin: 0;
-      font-size: clamp(1.85rem, 3.3vw, 3.1rem);
-      line-height: 1.2;
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.24;
       text-wrap: balance;
       color: #fff;
+      letter-spacing: -0.01em;
     }
-    .hero-title p {
-      margin: 0.85rem 0 0;
+    .hero-motto {
+      margin: 0.45rem 0 0;
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      opacity: 0.94;
+    }
+    .hero-title p.hero-desc {
+      margin: 0.75rem 0 0;
       color: #E7DFC8;
-      max-width: 780px;
+      max-width: 640px;
+      font-size: 0.99rem;
+      line-height: 1.72;
     }
-    .hero-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-block-start: 1.3rem; }
-    .hero .btn { min-block-size: 44px; }
-    .hero .btn.outline { color: #fff; border-color: var(--gold-light); }
-    .hero-version { display: inline-block; margin-block-end: .65rem; font-size: .88rem; color: var(--gold-light); }
-    .evidence-link { margin: 0; max-inline-size: 34ch; color: var(--text-muted); font-size: .88rem; }
-    .evidence-link a { text-decoration: underline; text-underline-offset: .2em; }
-    @media (max-width: 860px) {
+    .hero-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-block-start: 1.35rem; align-items: center; }
+    .hero .btn { min-block-size: 44px; padding-inline: 1.15rem; border-radius: 10px; }
+    .hero .btn.gold { box-shadow: 0 8px 22px rgba(231, 185, 75, 0.28); }
+    .hero .btn.outline { color: #fff; background: rgba(255,255,255,0.06); border-color: rgba(231, 185, 75, 0.6); }
+    .hero .btn.outline:hover { background: rgba(231, 185, 75, 0.16); text-decoration: none; }
+    .hero .btn.ghost-link {
+      background: transparent;
+      border-color: transparent;
+      color: var(--gold-light);
+      padding-inline: 0.65rem;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+    .hero .btn.ghost-link:hover { color: #fff; }
+    @media (max-width: 920px) {
       html { scroll-padding-block-start: 1rem; }
       .topbar { position: static; }
       .topbar-inner { grid-template-columns: 1fr auto; gap: .35rem .75rem; padding-inline: .8rem; }
@@ -172,66 +276,203 @@
     main {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 1.6rem 1.25rem 3.5rem;
+      padding: 1.6rem 1.25rem 5.5rem;
     }
     .overview-strip {
+      display: grid;
+      gap: 0.85rem;
+      margin-block-end: 1.5rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .stat-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 6px 18px rgba(6, 47, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .stat-card strong {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.15;
+    }
+    .stat-card span {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .stat-card small {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .evidence-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem 2rem;
+      gap: 0.75rem 1.25rem;
       flex-wrap: wrap;
-      padding: .4rem 0 1.1rem;
-      margin-block-end: 1rem;
-      border-block-end: 1px solid var(--border);
+      background: #EDF5F0;
+      border: 1px solid #C6DEC9;
+      border-inline-start: 4px solid var(--green-deep);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.86rem;
+      color: var(--dark-support);
     }
-    .stats-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .stat-card { display: flex; align-items: baseline; gap: .45rem; }
-    .stat-card + .stat-card { padding-inline-start: 1rem; border-inline-start: 1px solid var(--border); }
-    .stat-card strong {
-      font-size: 1.3rem;
+    .evidence-banner a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+    .evidence-banner code { background: #DCECE1; padding: 0.08rem 0.35rem; border-radius: 4px; font-size: 0.84em; }
+
+    /* Flagship 6-Pillar Interactive Capabilities Showcase */
+    .pillars-section {
+      margin-bottom: 1.6rem;
+    }
+    .pillars-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .pillars-head h2 {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
       color: var(--green-deep);
-      line-height: 1.2;
     }
-    .stat-card span {
+    .pillars-head p {
+      margin: 0;
       font-size: 0.88rem;
       color: var(--text-muted);
-      font-weight: 600;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .pillar-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 1rem 1.05rem;
+      box-shadow: 0 6px 18px rgba(6, 47, 40, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(6, 47, 40, 0.1);
+    }
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #EDF5F0;
+      color: var(--green-deep);
+      border: 1px solid #CBE0CF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pillar-card h3 {
+      margin: 0;
+      font-size: 0.97rem;
+      font-weight: 800;
+      color: var(--green-banner);
+      line-height: 1.3;
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .pillar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid #EFE8D4;
+      margin-top: 0.2rem;
+    }
+    .pillar-proof {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      background: #EDF5F0;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+    }
+    .pillar-action {
+      background: transparent;
+      border: none;
+      color: var(--green-deep);
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0.2rem 0.3rem;
+      border-radius: 6px;
+    }
+    .pillar-action:hover { background: #EFE9D6; color: var(--green-banner); }
+    @media (max-width: 960px) {
+      .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .pillars-grid { grid-template-columns: 1fr; }
     }
 
     .tabs {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.45rem;
       overflow-x: auto;
-      margin-bottom: 1.25rem;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.75rem;
-      padding-inline: .25rem;
+      margin-bottom: 1.2rem;
+      background: #EFE9D8;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0.38rem;
     }
     .tab-btn {
       position: relative;
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--cream-card);
+      flex: 1 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--dark-support);
-      padding: 0.6rem 1.1rem;
-      border-radius: 10px;
+      padding: 0.62rem 1.05rem;
+      border-radius: 9px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      font-size: 0.95rem;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-size: 0.93rem;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
-    .tab-btn:hover { border-color: var(--green-deep); color: var(--green-deep); }
+    .tab-btn:hover { background: rgba(255, 253, 247, 0.72); color: var(--green-deep); }
     .tab-btn[aria-selected="true"] {
       background: var(--green-deep);
       color: #fff;
-      border-color: var(--green-deep);
-    }
-    .tab-btn[aria-selected="true"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 1rem .25rem;
-      border-block-end: 2px solid currentColor;
+      box-shadow: 0 4px 12px rgba(11, 77, 44, 0.24);
     }
 
     .card {
@@ -316,13 +557,26 @@
       border-inline-start: 4px solid var(--gold);
       margin: 0.65rem 0 0.9rem;
     }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.5rem 0; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0.55rem 0 0.75rem; }
     .pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      background: #EAE4D2;
+      background: #EFE9D6;
+      border: 1px solid #DFD5BC;
       color: var(--dark-support);
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.code-pill {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      direction: ltr;
+      background: #EDF5F0;
+      border-color: #C7DEC9;
+      color: var(--green-deep);
+    }
       font-size: 0.8rem;
       font-weight: 700;
     }
@@ -558,6 +812,33 @@
       overflow-y: auto;
       padding: 1rem 1.15rem 1.4rem;
       font-size: 0.91rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .drawer-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+    .drawer-mode-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .drawer-mode-item code {
+      display: inline-block;
+      margin-bottom: 0.2rem;
+      background: #EDF5F0;
+      color: var(--green-deep);
+      border: 1px solid #C6DEC9;
+      padding: 0.08rem 0.4rem;
+      border-radius: 5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .drawer-block {
       background: var(--cream);
@@ -569,8 +850,8 @@
     .drawer-block h3 { margin: 0 0 0.45rem; font-size: 0.97rem; color: var(--green-deep); }
     .drawer-block p { margin: 0.35rem 0; }
     .drawer-shortcuts { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 0.4rem; }
-    .drawer-shortcuts th, .drawer-shortcuts td { padding: 0.35rem 0.45rem; border-bottom: 1px solid var(--border); text-align: start; }
-    .drawer-shortcuts code { background: var(--green-banner); color: var(--gold-light); padding: 0.1rem 0.4rem; border-radius: 5px; font-weight: 700; }
+    .drawer-shortcuts th, .drawer-shortcuts td { padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--border); text-align: start; }
+    .drawer-shortcuts code { background: var(--green-banner); color: var(--gold-light); padding: 0.12rem 0.42rem; border-radius: 5px; font-weight: 700; white-space: nowrap; display: inline-block; margin: 0.1rem 0; }
     .drawer-prompt {
       background: #fff;
       border: 1px solid var(--border);
@@ -629,7 +910,7 @@
       <a href="guide.html" data-i18n="navGuide">دليل الاستخدام</a>
     </nav>
     <div class="topbar-actions">
-      <button type="button" class="lang-btn" id="openDrawerTopBtn" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false" data-ar="شرح سريع" data-en="Quick Guide">شرح سريع</button>
+      <button type="button" class="topbar-guide-btn" id="openDrawerTopBtn" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false" data-ar="شرح سريع" data-en="Quick Guide">شرح سريع</button>
       <a href="https://github.com/ahmadibrahim4geo/SIRAG" target="_blank" rel="noopener">GitHub</a>
       <button type="button" class="lang-btn" id="langToggle" lang="en" onclick="toggleLang()">English</button>
     </div>
@@ -639,17 +920,25 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-title">
-      <span class="hero-version" data-i18n="heroVersion">مرشح الإصدار v4.2.0-rc.1 (حزم 4.1.0)</span>
+      <span class="hero-version" data-i18n="heroVersion">مرشح الإصدار v4.2.0-rc.1 · حزم 4.1.0 · 16 دورًا للهيئة البحثية</span>
       <h1 data-i18n="heroTitle">سِرَاج للبحث والتحليل الجغرافي</h1>
-      <p data-i18n="heroSub">جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والترشيد (`ACR`) والتشكيل والترجمة والتحليل المكاني والهيدرولوجي.</p>
+      <div class="hero-motto" data-ar="إنارة المعرفة الجغرافية — هيئة بحثية متخصصة وأدوات محلية موثَّقة" data-en="Illuminating Geographic Knowledge — 16-Role Research Board &amp; Verified Local Tools">إنارة المعرفة الجغرافية — هيئة بحثية متخصصة وأدوات محلية موثَّقة</div>
+      <p class="hero-desc" data-i18n="heroSub">مهارة بحثية ثنائية اللغة ومنظومة أدوات محلية للمراجعة العلمية وترشيد المحتوى الأكاديمي (ACR) والتشكيل العربي والترجمة العلمية وتحليلات GIS والهيدرولوجيا والمياه الجوفية.</p>
       <div class="hero-actions">
         <a class="btn gold" href="#panel-workbench" data-section="workbench" data-i18n="openWorkbench">افتح موجّه الطلبات</a>
-        <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل المحلي</a>
-        <a class="btn outline" href="guide.html" data-ar="دليل الاستخدام الشامل" data-en="Full Usage Guide">دليل الاستخدام الشامل</a>
+        <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل والتثبيت</a>
+        <a class="btn ghost-link" href="guide.html" data-ar="دليل الاستخدام الشامل ↗" data-en="Complete Usage Guide ↗">دليل الاستخدام الشامل ↗</a>
       </div>
     </div>
-    <div class="banner-frame">
-      <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" width="2172" height="724" onerror="this.onerror=null;this.src='SIRAG_Brand_Kit/03_Banners/sirag-banner-vector.svg';" alt="">
+    <div class="hero-visual-card">
+      <div class="banner-frame">
+        <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" width="2172" height="724" onerror="this.onerror=null;this.src='SIRAG_Brand_Kit/03_Banners/sirag-banner-vector.svg';" alt="SIRAG | سِرَاج">
+      </div>
+      <div class="hero-proof-strip">
+        <span class="hero-proof-chip"><span class="dot" aria-hidden="true"></span><span data-ar="4/4 بوابات CI ناجحة" data-en="4/4 CI Jobs Green">4/4 بوابات CI ناجحة</span></span>
+        <span class="hero-proof-chip"><span data-ar="464 Node · 346 Python" data-en="464 Node · 346 Python">464 Node · 346 Python</span></span>
+        <span class="hero-proof-chip"><span data-ar="18 حزمة · MIT مفتوح" data-en="18 Packages · Open MIT">18 حزمة · MIT مفتوح</span></span>
+      </div>
     </div>
   </div>
 </section>
@@ -660,22 +949,110 @@
       <div class="stat-card">
         <strong>61</strong>
         <span data-i18n="statSkills">مهارة متخصصة</span>
+        <small data-ar="16 دورًا للهيئة البحثية · 30 فرعًا جغرافيًا" data-en="16 Research Board roles · 30 geo branches">16 دورًا للهيئة البحثية · 30 فرعًا جغرافيًا</small>
       </div>
       <div class="stat-card">
         <strong>128</strong>
-        <span data-i18n="statMethods">منهجية متتبَّعة (101 + 27 v2.0)</span>
+        <span data-i18n="statMethods">منهجية متتبَّعة</span>
+        <small data-ar="101 بطاقة أساسية + 27 منهجية v2.0" data-en="101 baseline cards + 27 v2.0 methods">101 بطاقة أساسية + 27 منهجية v2.0</small>
       </div>
       <div class="stat-card">
         <strong>39</strong>
         <span data-i18n="statTools">أداة MCP محلية</span>
+        <small data-ar="MODFLOW · PHREEQC · SWMM · QGIS · Tesseract" data-en="MODFLOW · PHREEQC · SWMM · QGIS · Tesseract">MODFLOW · PHREEQC · SWMM · QGIS · Tesseract</small>
       </div>
       <div class="stat-card">
         <strong>20,263</strong>
-        <span data-i18n="statGeolex">مفهومًا في GeoLex ‏(2,484 عربيًا)</span>
+        <span data-i18n="statGeolex">مفهومًا في GeoLex</span>
+        <small data-ar="2,484 عربيًا موثَّقًا · ISO / UNESCO / GEMET" data-en="2,484 Arabic · ISO / UNESCO / GEMET">2,484 عربيًا موثَّقًا · ISO / UNESCO / GEMET</small>
       </div>
     </div>
-    <p class="evidence-link" data-i18n="releaseEvidence">مرشح الإصدار <code>v4.2.0-rc.1</code> (حزم 4.1.0): 464 اختبار Node و346 اختبار Python و4 بوابات CI ناجحة؛ التحكيم البشري مؤجَّل لما بعد الإتاحة. راجع <a href="docs/LIMITATIONS.md">حدود التحقق</a>.</p>
+    <div class="evidence-banner" data-i18n="releaseEvidence">
+      <span><strong>إفصاح التحقق (<code>v4.2.0-rc.1</code> / حزم <code>4.1.0</code>):</strong> اختبارات آلية حتمية ومراجع منشورة موثَّقة و6 محركات علمية حيّة؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span>
+      <a href="docs/LIMITATIONS.md">حدود التحقق الكاملة ←</a>
+    </div>
   </div>
+
+  <!-- FLAGSHIP INTERACTIVE CAPABILITIES SHOWCASE -->
+  <section class="pillars-section" aria-labelledby="pillarsHeading">
+    <div class="pillars-head">
+      <h2 id="pillarsHeading" data-ar="ماذا تقدّم سِراج فعلًا؟ اختر مسارك لتجهيزه فورًا" data-en="What SIRAG Actually Delivers — Pick a Track to Launch">ماذا تقدّم سِراج فعلًا؟ اختر مسارك لتجهيزه فورًا</h2>
+      <p data-ar="انقر على أي مسار لتهيئة موجّه الطلبات تلقائيًا بالأدوار والأوامر المناسبة" data-en="Click any pillar to pre-configure the workbench with matching roles and commands">انقر على أي مسار لتهيئة موجّه الطلبات تلقائيًا بالأدوار والأوامر المناسبة</p>
+    </div>
+    <div class="pillars-grid">
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3 data-ar="الهيئة البحثية (16 دورًا) والمناقش العلمي" data-en="16-Role Research Board &amp; Examiner (Role E)">الهيئة البحثية (16 دورًا) والمناقش العلمي</h3>
+        </div>
+        <p data-ar="مراجعة مخطوطات، تدقيق أدلة ومراجع (Crossref/Retraction Watch)، وفحص PRISMA 2020 دون تلفيق أي مرجع أو رقم." data-en="Manuscript peer review, Crossref/Retraction Watch citation audits, and 27-item PRISMA structural checks with zero fabrication.">مراجعة مخطوطات، تدقيق أدلة ومراجع (Crossref/Retraction Watch)، وفحص PRISMA 2020 دون تلفيق أي مرجع أو رقم.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">Role E · 464 Tests</span>
+          <button type="button" class="pillar-action" onclick="launchPillar('review','Expert')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+          <h3 data-ar="ترشيد المحتوى (ACR) وإخراج Word حيًا" data-en="Content Rationalization (ACR) &amp; Word COM">ترشيد المحتوى (ACR) وإخراج Word حيًا</h3>
+        </div>
+        <p data-ar="12 بنكًا معرفيًا (600 سجل) لضغط الحشو بلا فقد حقائق أو حذف تلقائي، وإصلاح ترقيم وفهارس DOCX مع تحقق Word 16.0 COM." data-en="12 knowledge banks (600 records) for zero-fact-loss concision plus live Word 16.0 COM multi-page TOC &amp; RTL formatting.">12 بنكًا معرفيًا (600 سجل) لضغط الحشو بلا فقد حقائق أو حذف تلقائي، وإصلاح ترقيم وفهارس DOCX مع تحقق Word 16.0 COM.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">Silver-300 95.67% · 22p TOC</span>
+          <button type="button" class="pillar-action" onclick="launchPillar('docx-format','Quick')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+          <h3 data-ar="GIS والهيدرولوجيا والمياه الجوفية والاستشعار" data-en="GIS, Hydrology, Groundwater &amp; Open EO">GIS والهيدرولوجيا والمياه الجوفية والاستشعار</h3>
+        </div>
+        <p data-ar="تحقق مرجعي حي على MODFLOW 6.8.2، PHREEQC 1.6.2، EPA SWMM، QGIS 4.2.3/GDAL، ArcMap 10.9.1، واستشعار محلي NDVI/NDWI/NBR." data-en="Live verified benchmarks on MODFLOW 6.8.2, PHREEQC 1.6.2, EPA SWMM, QGIS/GDAL, ArcMap 10.9.1, and open local NDVI/NDWI/NBR.">تحقق مرجعي حي على MODFLOW 6.8.2، PHREEQC 1.6.2، EPA SWMM، QGIS 4.2.3/GDAL، ArcMap 10.9.1، واستشعار محلي NDVI/NDWI/NBR.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">6 Engines Verified</span>
+          <button type="button" class="pillar-action" onclick="launchPillar('gis','Delegated')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <h3 data-ar="التشكيل العربي (D0–D5) وQAC 0.4 وOCR" data-en="Arabic Diacritization (D0–D5), QAC 0.4 &amp; OCR">التشكيل العربي (D0–D5) وQAC 0.4 وOCR</h3>
+        </div>
+        <p data-ar="تشكيل انتقائي وكامل بدقة Q3 99.01% وMSA-20 98.48% مع حماية مطلقة للنص القرآني (Tanzil/QAC 0.4) وTesseract 5.4.0 ثلاثي اللغة." data-en="Selective/full Arabic vocalization (Q3 99.01%, MSA-20 98.48%) with Tanzil/QAC 0.4 protection and user-space Tesseract 5.4.0 (ara/eng/fra).">تشكيل انتقائي وكامل بدقة Q3 99.01% وMSA-20 98.48% مع حماية مطلقة للنص القرآني (Tanzil/QAC 0.4) وTesseract 5.4.0 ثلاثي اللغة.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">Q3 99.01% · OCR CER 0.0</span>
+          <button type="button" class="pillar-action" onclick="launchPillar('diacritize','Quick')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <h3 data-ar="الترجمة العلمية (FLORES-200) ومعجم GeoLex" data-en="Scientific Translation (FLORES-200) &amp; GeoLex">الترجمة العلمية (FLORES-200) ومعجم GeoLex</h3>
+        </div>
+        <p data-ar="تدقيق تكافؤ الأرقام والوحدات والنفي (تقييم أعمى N=80: +2.19 chrF++) ومعجم جغرافي مُثرى بـ ISO/TC 211 ومكنز اليونسكو وGEMET." data-en="Numeric/unit/negation parity (blind N=80: +2.19 chrF++) backed by 20,263 GeoLex concepts enriched with ISO/TC 211, UNESCO &amp; GEMET.">تدقيق تكافؤ الأرقام والوحدات والنفي (تقييم أعمى N=80: +2.19 chrF++) ومعجم جغرافي مُثرى بـ ISO/TC 211 ومكنز اليونسكو وGEMET.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">+2.19 chrF++ · 79 Corrob.</span>
+          <button type="button" class="pillar-action" onclick="launchPillar('translate','Quick')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <h3 data-ar="10 منصات و39 أداة MCP محلية" data-en="10 Agent Hosts &amp; 39 Local MCP Tools">10 منصات و39 أداة MCP محلية</h3>
+        </div>
+        <p data-ar="حزم متزامنة لـ Antigravity وClaude Code وCodex وCursor وCopilot وGemini CLI وOpenCode وChatGPT وClaude.ai مع خادم MCP محلي." data-en="Synced archives for Antigravity, Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, ChatGPT &amp; Claude.ai plus local stdio MCP.">حزم متزامنة لـ Antigravity وClaude Code وCodex وCursor وCopilot وGemini CLI وOpenCode وChatGPT وClaude.ai مع خادم MCP محلي.</p>
+        <div class="pillar-footer">
+          <span class="pillar-proof">18 Archives · 39 MCP</span>
+          <button type="button" class="pillar-action" onclick="activateSection('install', {scroll:true})" data-ar="استعرض الحزم ←" data-en="Get Packages →">استعرض الحزم ←</button>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <div class="tabs" role="tablist" aria-label="أقسام سِراج">
     <button type="button" class="tab-btn" id="tab-workbench" role="tab" aria-selected="true" data-tab="workbench" data-i18n="tabWorkbench">موجّه الطلبات</button>
@@ -905,7 +1282,7 @@
       </div>
       <div class="two-col">
         <div>
-          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="diaShowcaseSub">مستويات التشكيل العربي (`D0–D5` — أمثلة ثابتة قبل/بعد)</h3>
+          <h3 style="margin-top:0; color:var(--green-deep);" data-i18n="diaShowcaseSub">مستويات التشكيل العربي (D0–D5 — أمثلة ثابتة قبل/بعد)</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1160,12 +1537,12 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding:0.45rem;">CI &amp; Automated Suites (`v4.2.0-rc.1`, 18 Archives)</td><td style="padding:0.45rem;"><strong>464/464 Node + 346 Python + 4 CI Jobs GREEN</strong></td><td style="padding:0.45rem;"><code>tracked-package-sync</code> &amp; <code>overclaim --strict-critical</code> PASS (0 drift, 0 criticals)</td></tr>
-            <tr><td style="padding:0.45rem;">Hydrology &amp; Hydrochemistry (`MODFLOW 6.8.2`, `PHREEQC 1.6.2`, `EPA SWMM 1.0.1`)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live Analytical)</strong></td><td style="padding:0.45rem;">Darcy 0.0m / 0.0% mass balance; Calcite SI-&gt;0.0; SWMM 0.0% continuity; field projects require PE sign-off</td></tr>
-            <tr><td style="padding:0.45rem;">Desktop GIS &amp; Open Remote Sensing (`QGIS 4.2.3/GDAL 3.13.3`, `ArcMap 10.9.1`, Local RS)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live + NDVI/NDWI/NBR)</strong></td><td style="padding:0.45rem;"><code>Google Earth Engine</code> remains optional external integration (non-blocking)</td></tr>
-            <tr><td style="padding:0.45rem;">OCR &amp; Academic DOCX (`Tesseract 5.4.0` ara/eng/fra, `Word 16.0 COM` 22p)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (CER=0.0, 5/5 TOC)</strong></td><td style="padding:0.45rem;">User-space Tesseract (no Admin); 13 additional locales remain visually unverified</td></tr>
-            <tr><td style="padding:0.45rem;">Arabic `D5` / `QAC 0.4`, Translation (`FLORES-200`), `ACR` &amp; `PRISMA-27`</td><td style="padding:0.45rem;"><strong>Q3 99.01% · Blind N=80 +2.19 chrF++ · ACR 95.67%</strong></td><td style="padding:0.45rem;"><code>FLORES+</code> optional (HTTP 401); <code>PRISMA-27</code> JATS kappa=0.5107 (honestly <code>BELOW_TARGET</code>)</td></tr>
-            <tr><td style="padding:0.45rem;">GeoLex (`20,263` concepts, `2,484` Arabic; `ISO/TC 211` + `UNESCO` + `GEMET SKOS`)</td><td style="padding:0.45rem;"><strong>79 Multi-Source Corroborated · Drift = 0</strong></td><td style="padding:0.45rem;">17,777 unresolved Arabic drafts remain roadmap; Human Gold/Expert review deferred post-release</td></tr>
+            <tr><td style="padding:0.45rem;">CI &amp; Automated Suites (<code>v4.2.0-rc.1</code>, 18 Archives)</td><td style="padding:0.45rem;"><strong>464/464 Node + 346 Python + 4 CI Jobs GREEN</strong></td><td style="padding:0.45rem;"><code>tracked-package-sync</code> &amp; <code>overclaim --strict-critical</code> PASS (0 drift, 0 criticals)</td></tr>
+            <tr><td style="padding:0.45rem;">Hydrology &amp; Hydrochemistry (<code>MODFLOW 6.8.2</code>, <code>PHREEQC 1.6.2</code>, <code>EPA SWMM 1.0.1</code>)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live Analytical)</strong></td><td style="padding:0.45rem;">Darcy 0.0m / 0.0% mass balance; Calcite SI-&gt;0.0; SWMM 0.0% continuity; field projects require PE sign-off</td></tr>
+            <tr><td style="padding:0.45rem;">Desktop GIS &amp; Open Remote Sensing (<code>QGIS 4.2.3/GDAL 3.13.3</code>, <code>ArcMap 10.9.1</code>, Local RS)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live + NDVI/NDWI/NBR)</strong></td><td style="padding:0.45rem;"><code>Google Earth Engine</code> remains optional external integration (non-blocking)</td></tr>
+            <tr><td style="padding:0.45rem;">OCR &amp; Academic DOCX (<code>Tesseract 5.4.0</code> ara/eng/fra, <code>Word 16.0 COM</code> 22p)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (CER=0.0, 5/5 TOC)</strong></td><td style="padding:0.45rem;">User-space Tesseract (no Admin); 13 additional locales remain visually unverified</td></tr>
+            <tr><td style="padding:0.45rem;">Arabic <code>D5</code> / <code>QAC 0.4</code>, Translation (<code>FLORES-200</code>), <code>ACR</code> &amp; <code>PRISMA-27</code></td><td style="padding:0.45rem;"><strong>Q3 99.01% · Blind N=80 +2.19 chrF++ · ACR 95.67%</strong></td><td style="padding:0.45rem;"><code>FLORES+</code> optional (HTTP 401); <code>PRISMA-27</code> JATS kappa=0.5107 (honestly <code>BELOW_TARGET</code>)</td></tr>
+            <tr><td style="padding:0.45rem;">GeoLex (20,263 concepts, 2,484 Arabic; <code>ISO/TC 211</code> + <code>UNESCO</code> + <code>GEMET SKOS</code>)</td><td style="padding:0.45rem;"><strong>79 Multi-Source Corroborated · Drift = 0</strong></td><td style="padding:0.45rem;">17,777 unresolved Arabic drafts remain roadmap; Human Gold/Expert review deferred post-release</td></tr>
           </tbody>
         </table>
       </div>
@@ -1186,7 +1563,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
 
 <!-- Floating Side Usage Guide Button & Slide-Out Drawer -->
 <button type="button" class="drawer-trigger-fab" id="openDrawerFab" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false">
-  <span aria-hidden="true">📘</span>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
   <span data-ar="كيف تستخدم سِراج؟" data-en="How to use SIRAG?">كيف تستخدم سِراج؟</span>
 </button>
 <div class="drawer-backdrop" id="usageDrawerBackdrop" hidden onclick="closeUsageDrawer()"></div>
@@ -1197,8 +1574,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
   </div>
   <div class="drawer-body" id="usageDrawerBody"></div>
   <div class="drawer-footer">
-    <a class="btn gold" href="guide.html" data-ar="افتح صفحة الدليل الشامل ↗" data-en="Open Full Guide Page ↗">افتح صفحة الدليل الشامل ↗</a>
-    <button type="button" class="btn outline" onclick="closeUsageDrawer()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+    <a class="btn gold" style="width:100%;" href="guide.html" data-ar="افتح صفحة الدليل الشامل ↗" data-en="Open Full Guide Page ↗">افتح صفحة الدليل الشامل ↗</a>
   </div>
 </aside>
 
@@ -1214,16 +1590,16 @@ const I18N = {
     navInstall: "التشغيل والتثبيت",
     navGuide: "دليل الاستخدام",
     heroTitle: "سِرَاج للبحث والتحليل الجغرافي",
-    heroSub: "جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والترشيد (ACR) والتشكيل والترجمة والتحليل المكاني والهيدرولوجي.",
-    heroVersion: "مرشح الإصدار v4.2.0-rc.1 (حزم 4.1.0)",
+    heroSub: "مهارة بحثية ثنائية اللغة ومنظومة أدوات محلية للمراجعة العلمية وترشيد المحتوى الأكاديمي (ACR) والتشكيل العربي والترجمة العلمية وتحليلات GIS والهيدرولوجيا والمياه الجوفية.",
+    heroVersion: "مرشح الإصدار v4.2.0-rc.1 · حزم 4.1.0 · 16 دورًا للهيئة البحثية",
     openWorkbench: "افتح موجّه الطلبات",
-    localStart: "التشغيل المحلي",
+    localStart: "التشغيل والتثبيت",
     skipToContent: "انتقل إلى المحتوى",
     statSkills: "مهارة متخصصة",
-    statMethods: "منهجية متتبَّعة (101 + 27 v2.0)",
+    statMethods: "منهجية متتبَّعة",
     statTools: "أداة MCP محلية",
-    statGeolex: "مفهومًا في GeoLex ‏(2,484 عربيًا)",
-    releaseEvidence: "مرشح الإصدار <code>v4.2.0-rc.1</code> (حزم 4.1.0): 464 اختبار Node و346 اختبار Python و4 بوابات CI ناجحة؛ التحكيم البشري مؤجَّل لما بعد الإتاحة. راجع <a href=\"docs/LIMITATIONS.md\">حدود التحقق</a>.",
+    statGeolex: "مفهومًا في GeoLex",
+    releaseEvidence: "<span><strong>إفصاح التحقق (<code>v4.2.0-rc.1</code> / حزم <code>4.1.0</code>):</strong> اختبارات آلية حتمية ومراجع منشورة موثَّقة و6 محركات علمية حيّة؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span><a href=\"docs/LIMITATIONS.md\">حدود التحقق الكاملة ←</a>",
     workbenchNotice: "جهّز الأمر في المتصفح ثم انسخه إلى مضيف سِراج. شغّل أدوات Python أو MCP محليًا لمعالجة الملفات والبيانات.",
     tabWorkbench: "مولّد طلبات سِرَاج",
     tabSources: "مصادر البيانات",
@@ -1280,17 +1656,17 @@ const I18N = {
     navMethods: "Methods & Skills",
     navInstall: "Install & Packages",
     navGuide: "Usage Guide",
-    heroTitle: "SIRAG for geographic research",
-    heroSub: "Prepare a research request, explore data sources and methods, or run local tools for academic review, ACR, Arabic diacritization, translation, GIS, and hydrology.",
-    heroVersion: "Release Candidate v4.2.0-rc.1 (4.1.0 bundles)",
-    openWorkbench: "Open the prompt builder",
-    localStart: "Run locally",
+    heroTitle: "SIRAG for Geographic Research & Analysis",
+    heroSub: "A bilingual research skill and verified local toolkit for scholarly peer review, non-destructive content rationalization (ACR), Arabic diacritization, scientific translation, GIS, hydrology, and groundwater.",
+    heroVersion: "Release Candidate v4.2.0-rc.1 · 4.1.0 Bundles · 16 Board Roles",
+    openWorkbench: "Open Prompt Workbench",
+    localStart: "Install & Run Locally",
     skipToContent: "Skip to content",
-    statSkills: "Specialist skills",
-    statMethods: "Tracked methods (101 + 27 v2.0)",
-    statTools: "Local MCP tools",
-    statGeolex: "GeoLex concepts (2,484 Arabic)",
-    releaseEvidence: "Release candidate <code>v4.2.0-rc.1</code> (4.1.0 manifests): 464 Node &amp; 346 Python tests + 4 green CI jobs; human adjudication deferred post-release. Review <a href=\"docs/LIMITATIONS.md\">verification limits</a>.",
+    statSkills: "Specialist Skills",
+    statMethods: "Tracked Methods",
+    statTools: "Local MCP Tools",
+    statGeolex: "GeoLex Concepts",
+    releaseEvidence: "<span><strong>Verification Disclosure (<code>v4.2.0-rc.1</code> / <code>4.1.0</code> bundles):</strong> Deterministic automated suites, published external references, and 6 live verified scientific engines; domain-expert human adjudication is deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Full verification limits →</a>",
     workbenchNotice: "Build a prompt in your browser and copy it into your SIRAG host. Run Python or MCP locally to process files and data.",
     tabWorkbench: "Prompt builder",
     tabSources: "Data sources",
@@ -1883,8 +2259,11 @@ function buildPrompt() {
   const isSource = ["source-table", "source-report"].includes(genre) && ["create", "continue"].includes(wb.wbWork.value);
   const preset = isSource ? ROUTE_PRESETS["source-report"] : taskPreset();
   const labels = [wb.wbWork.selectedOptions[0].textContent, wb.wbGenre.selectedOptions[0].textContent];
-  const modes = [...labels, ...preset.modes.map(mode => `sirag:${mode}`)].join(" · ");
-  if (wb.wbModes.textContent !== modes) wb.wbModes.textContent = modes;
+  const modePillsHtml = [
+    ...labels.map(l => '<span class="pill">' + escapeHtml(l) + '</span>'),
+    ...preset.modes.map(mode => '<span class="pill code-pill">sirag:' + escapeHtml(mode) + '</span>')
+  ].join("");
+  if (wb.wbModes.innerHTML !== modePillsHtml) wb.wbModes.innerHTML = modePillsHtml;
   const outBox = wb.wbPromptOutput;
   outBox.dir = wb.wbLang.value === "en" ? "ltr" : "rtl";
   const prompt = composePromptText();
@@ -2272,8 +2651,12 @@ function renderUsageDrawer() {
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
       '<h3>3. Four Dialogue Modes</h3>' +
-      '<p><code>[Mode: Guided]</code> discuss &amp; ask 1–2 questions · <code>[Mode: Quick]</code> direct narrow task · <code>[Mode: Expert]</code> strict peer review (<code>Role E</code>) · <code>[Mode: Delegated]</code> multi-step with safety stop gates.</p>' +
-      '</div>' +
+      '<div class="drawer-modes-grid">' +
+      '<div class="drawer-mode-item"><code>[Mode: Guided]</code><div>Discuss first &amp; ask 1–2 focused questions.</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Quick]</code><div>Direct execution inside strict scope lock.</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Expert]</code><div>Deep peer review &amp; Academic Examiner (<code>Role E</code>).</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Delegated]</code><div>Multi-step workflow with explicit safety gates.</div></div>' +
+      '</div></div>' +
       '<div class="drawer-block">' +
       '<h3>4. Have a Paper in Hand? Copy a Ready Prompt</h3>' +
       DRAWER_PROMPTS.map(p => (
@@ -2303,8 +2686,12 @@ function renderUsageDrawer() {
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
       '<h3>3. الأوضاع الأربعة للحوار</h3>' +
-      '<p><code>[Mode: Guided]</code> حوار ومناقشة قبل التنفيذ · <code>[Mode: Quick]</code> تنفيذ مباشر مقيد · <code>[Mode: Expert]</code> تحكيم علمي صارم (<code>Role E</code>) · <code>[Mode: Delegated]</code> تنفيذ متعدد الخطوات ببوابات أمان.</p>' +
-      '</div>' +
+      '<div class="drawer-modes-grid">' +
+      '<div class="drawer-mode-item"><code>[Mode: Guided]</code><div>حوار ومناقشة و1–2 سؤال قبل أي تعديل.</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Quick]</code><div>تنفيذ مباشر مقيد داخل النطاق المطلوب.</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Expert]</code><div>تحكيم علمي صارم ومناقش رسالة (<code>Role E</code>).</div></div>' +
+      '<div class="drawer-mode-item"><code>[Mode: Delegated]</code><div>تنفيذ متعدد الخطوات ببوابات الأمان.</div></div>' +
+      '</div></div>' +
       '<div class="drawer-block">' +
       '<h3>4. لو معاك بحث الآن — صيغ جاهزة للنسخ الفوري</h3>' +
       DRAWER_PROMPTS.map(p => (
@@ -2342,6 +2729,13 @@ function closeUsageDrawer() {
   document.getElementById("usageDrawerBackdrop").hidden = true;
   document.getElementById("openDrawerTopBtn")?.setAttribute("aria-expanded", "false");
   document.getElementById("openDrawerFab")?.setAttribute("aria-expanded", "false");
+}
+
+function launchPillar(patternKey, dialogueMode) {
+  if (typeof activateSection === "function") activateSection("workbench", { scroll: true });
+  const dm = document.getElementById("wbDialogueMode");
+  if (dm && dialogueMode) dm.value = dialogueMode;
+  if (typeof applyPattern === "function") applyPattern(patternKey);
 }
 
 document.addEventListener("keydown", ev => {
