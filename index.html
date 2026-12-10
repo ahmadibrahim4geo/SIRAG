@@ -406,7 +406,7 @@
     :is(#srcMore, #mthMore)[hidden] { display: none; }
     :is(#srcMore, #mthMore) { margin-block-start: 1rem; }
     @media (max-width: 580px) {
-      .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; inline-size: 100%; }
+      .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; inline-size: 100%; }
       .stat-card { align-items: start; flex-direction: column; gap: .25rem; }
       .stat-card + .stat-card { padding-inline-start: .65rem; }
       .tabs { margin-inline: -.25rem; }
@@ -511,9 +511,9 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-title">
-      <span class="hero-version" data-i18n="heroVersion">إصدار التطوير 4.1.0</span>
+      <span class="hero-version" data-i18n="heroVersion">مرشح الإصدار v4.2.0-rc.1 (حزم 4.1.0)</span>
       <h1 data-i18n="heroTitle">سِرَاج للبحث والتحليل الجغرافي</h1>
-      <p data-i18n="heroSub">جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والتحليل المكاني.</p>
+      <p data-i18n="heroSub">جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والترشيد (`ACR`) والتشكيل والترجمة والتحليل المكاني والهيدرولوجي.</p>
       <div class="hero-actions">
         <a class="btn gold" href="#panel-workbench" data-section="workbench" data-i18n="openWorkbench">افتح موجّه الطلبات</a>
         <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل المحلي</a>
@@ -533,15 +533,19 @@
         <span data-i18n="statSkills">مهارة متخصصة</span>
       </div>
       <div class="stat-card">
-        <strong>101</strong>
-        <span data-i18n="statMethods">بطاقة منهجية</span>
+        <strong>128</strong>
+        <span data-i18n="statMethods">منهجية متتبَّعة (101 + 27 v2.0)</span>
       </div>
       <div class="stat-card">
         <strong>39</strong>
         <span data-i18n="statTools">أداة MCP محلية</span>
       </div>
+      <div class="stat-card">
+        <strong>20,263</strong>
+        <span data-i18n="statGeolex">مفهومًا في GeoLex ‏(2,484 عربيًا)</span>
+      </div>
     </div>
-    <p class="evidence-link" data-i18n="releaseEvidence">تجريبي. راجع <a href="docs/LIMITATIONS.md">حدود التحقق</a> قبل استخدام النتائج في النشر العلمي.</p>
+    <p class="evidence-link" data-i18n="releaseEvidence">مرشح الإصدار <code>v4.2.0-rc.1</code> (حزم 4.1.0): 464 اختبار Node و346 اختبار Python و4 بوابات CI ناجحة؛ التحكيم البشري مؤجَّل لما بعد الإتاحة. راجع <a href="docs/LIMITATIONS.md">حدود التحقق</a>.</p>
   </div>
 
   <div class="tabs" role="tablist" aria-label="أقسام سِراج">
@@ -614,7 +618,7 @@
           <option value="domain-pack" data-ar="الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)" data-en="Human & applied geography domain packs (DP-01..DP-10 + HG-W01..16)">الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)</option>
         </select>
 
-        <label for="wbDomainPack" data-i18n="lblDomainPack">حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — v4.0 GeoLex)</label>
+        <label for="wbDomainPack" data-i18n="lblDomainPack">حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex 4.1 / v4.2.0-rc.1)</label>
         <select id="wbDomainPack" onchange="buildPrompt()">
           <option value="" data-ar="تلقائي / عام (GeoLex + جميع التخصصات)" data-en="Auto / General (GeoLex + All Domains)">تلقائي / عام (GeoLex + جميع التخصصات)</option>
           <option value="DP-01" data-ar="DP-01 — الجغرافيا الطبية والصحية والوبائية" data-en="DP-01 — Medical, Health &amp; Spatial Epidemiology Geography">DP-01 — الجغرافيا الطبية والصحية والوبائية</option>
@@ -840,7 +844,7 @@
   <!-- TAB 3: METHODS & SKILLS -->
   <section id="panel-methods" role="tabpanel" aria-labelledby="tab-methods" tabindex="-1" hidden>
     <div class="card">
-      <h2 data-i18n="mthTitle">موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)</h2>
+      <h2 data-i18n="mthTitle">موسوعة البطاقات المنهجية (128 منهجية متتبَّعة: 101 بطاقة أساسية + 27 v2.0)</h2>
       <div class="catalog-controls">
         <input type="text" id="mthSearch" placeholder="ابحث عن طريقة تحليلية (مثال: Kriging, Moran, AHP, D8, NDVI, TOPSIS)..." oninput="renderMethods()">
         <select id="mthStatus" onchange="renderMethods()">
@@ -919,7 +923,8 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
           </details>
           <p data-ar="سجّل الدخول إلى GitHub ونزّل الحزم من قسم Artifacts في تشغيل ناجح خلال 14 يومًا، أو ابنِ الحزم محليًا من دليل التثبيت." data-en="Sign in to GitHub and download from Artifacts in a successful run within 14 days, or build the packages locally using the install guide.">سجّل الدخول إلى GitHub ونزّل الحزم من قسم Artifacts في تشغيل ناجح خلال 14 يومًا، أو ابنِ الحزم محليًا من دليل التثبيت.</p>
           <div class="install-actions">
-            <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="حزم الإضافات على GitHub" data-en="Plugin packages on GitHub">حزم الإضافات على GitHub</a>
+            <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="حزم الإضافات (Artifacts على GitHub)" data-en="Plugin packages (GitHub Artifacts)">حزم الإضافات (Artifacts على GitHub)</a>
+            <a class="btn outline" href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1" data-ar="وسم الإصدار v4.2.0-rc.1" data-en="Release tag v4.2.0-rc.1">وسم الإصدار v4.2.0-rc.1</a>
             <a class="btn outline" href="docs/PLATFORM_COMPATIBILITY.md" data-ar="توافق البرامج ونتائج الفحص" data-en="Host compatibility and checks">توافق البرامج ونتائج الفحص</a>
           </div>
         </div>
@@ -929,7 +934,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
         <summary>
           <span>
             <span class="setup-title" data-ar="نزّل المهارة المحمولة" data-en="Download the portable skill">نزّل المهارة المحمولة</span>
-            <span class="setup-description" data-ar="ملفات ZIP للإصدار 4.1.0 حسب البرنامج الذي تستخدمه" data-en="Version 4.1.0 ZIP files for your host application">ملفات ZIP للإصدار 4.1.0 حسب البرنامج الذي تستخدمه</span>
+            <span class="setup-description" data-ar="ملفات ZIP للإصدار v4.2.0-rc.1 (بيانات 4.1.0) حسب البرنامج الذي تستخدمه" data-en="v4.2.0-rc.1 (4.1.0 manifest) ZIP files for your host application">ملفات ZIP للإصدار v4.2.0-rc.1 (بيانات 4.1.0) حسب البرنامج الذي تستخدمه</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
@@ -1026,10 +1031,12 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding:0.45rem;">Quality Max V2 (Q01–Q20) &amp; SIRAG-Bench Q08</td><td style="padding:0.45rem;"><strong>E2–E3 PASS (42,000 / 42,000)</strong></td><td style="padding:0.45rem;">20,000 Human Gold &amp; E5 = <code>BLOCKED_HUMAN</code></td></tr>
-            <tr><td style="padding:0.45rem;">Desktop GIS (QGIS 4.2.3 / ArcMap 10.8 / ArcGIS Pro Py)</td><td style="padding:0.45rem;"><strong>E4 LIVE VERIFIED (Windows host)</strong></td><td style="padding:0.45rem;">Explicit backend probe required; no silent auto-install</td></tr>
-            <tr><td style="padding:0.45rem;">Hydraulics EPA SWMM 5.2.4 &amp; 9 Country Profiles</td><td style="padding:0.45rem;"><strong>E4 EXECUTED (0.02% flow continuity error)</strong></td><td style="padding:0.45rem;">Requires project-issued code edition + PE sign-off</td></tr>
-            <tr><td style="padding:0.45rem;">Groundwater Research &amp; Analytical (Theis/CBE/MGWR/GeoAI/IoT)</td><td style="padding:0.45rem;"><strong>E3 PYTHON/NODE VERIFIED</strong></td><td style="padding:0.45rem;"><code>mf6</code>/<code>phreeqc</code>/<code>flopy</code> absent locally -> manual deck mode</td></tr>
+            <tr><td style="padding:0.45rem;">CI &amp; Automated Suites (`v4.2.0-rc.1`, 18 Archives)</td><td style="padding:0.45rem;"><strong>464/464 Node + 346 Python + 4 CI Jobs GREEN</strong></td><td style="padding:0.45rem;"><code>tracked-package-sync</code> &amp; <code>overclaim --strict-critical</code> PASS (0 drift, 0 criticals)</td></tr>
+            <tr><td style="padding:0.45rem;">Hydrology &amp; Hydrochemistry (`MODFLOW 6.8.2`, `PHREEQC 1.6.2`, `EPA SWMM 1.0.1`)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live Analytical)</strong></td><td style="padding:0.45rem;">Darcy 0.0m / 0.0% mass balance; Calcite SI-&gt;0.0; SWMM 0.0% continuity; field projects require PE sign-off</td></tr>
+            <tr><td style="padding:0.45rem;">Desktop GIS &amp; Open Remote Sensing (`QGIS 4.2.3/GDAL 3.13.3`, `ArcMap 10.9.1`, Local RS)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (Live + NDVI/NDWI/NBR)</strong></td><td style="padding:0.45rem;"><code>Google Earth Engine</code> remains optional external integration (non-blocking)</td></tr>
+            <tr><td style="padding:0.45rem;">OCR &amp; Academic DOCX (`Tesseract 5.4.0` ara/eng/fra, `Word 16.0 COM` 22p)</td><td style="padding:0.45rem;"><strong>REFERENCE_VERIFIED (CER=0.0, 5/5 TOC)</strong></td><td style="padding:0.45rem;">User-space Tesseract (no Admin); 13 additional locales remain visually unverified</td></tr>
+            <tr><td style="padding:0.45rem;">Arabic `D5` / `QAC 0.4`, Translation (`FLORES-200`), `ACR` &amp; `PRISMA-27`</td><td style="padding:0.45rem;"><strong>Q3 99.01% · Blind N=80 +2.19 chrF++ · ACR 95.67%</strong></td><td style="padding:0.45rem;"><code>FLORES+</code> optional (HTTP 401); <code>PRISMA-27</code> JATS kappa=0.5107 (honestly <code>BELOW_TARGET</code>)</td></tr>
+            <tr><td style="padding:0.45rem;">GeoLex (`20,263` concepts, `2,484` Arabic; `ISO/TC 211` + `UNESCO` + `GEMET SKOS`)</td><td style="padding:0.45rem;"><strong>79 Multi-Source Corroborated · Drift = 0</strong></td><td style="padding:0.45rem;">17,777 unresolved Arabic drafts remain roadmap; Human Gold/Expert review deferred post-release</td></tr>
           </tbody>
         </table>
       </div>
@@ -1059,15 +1066,16 @@ const I18N = {
     navMethods: "المناهج والمهارات",
     navInstall: "التشغيل والتثبيت",
     heroTitle: "سِرَاج للبحث والتحليل الجغرافي",
-    heroSub: "جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والتحليل المكاني.",
-    heroVersion: "إصدار التطوير 4.1.0",
+    heroSub: "جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والترشيد (ACR) والتشكيل والترجمة والتحليل المكاني والهيدرولوجي.",
+    heroVersion: "مرشح الإصدار v4.2.0-rc.1 (حزم 4.1.0)",
     openWorkbench: "افتح موجّه الطلبات",
     localStart: "التشغيل المحلي",
     skipToContent: "انتقل إلى المحتوى",
     statSkills: "مهارة متخصصة",
-    statMethods: "بطاقة منهجية",
+    statMethods: "منهجية متتبَّعة (101 + 27 v2.0)",
     statTools: "أداة MCP محلية",
-    releaseEvidence: "تجريبي. راجع <a href=\"docs/LIMITATIONS.md\">حدود التحقق</a> قبل استخدام النتائج في النشر العلمي.",
+    statGeolex: "مفهومًا في GeoLex ‏(2,484 عربيًا)",
+    releaseEvidence: "مرشح الإصدار <code>v4.2.0-rc.1</code> (حزم 4.1.0): 464 اختبار Node و346 اختبار Python و4 بوابات CI ناجحة؛ التحكيم البشري مؤجَّل لما بعد الإتاحة. راجع <a href=\"docs/LIMITATIONS.md\">حدود التحقق</a>.",
     workbenchNotice: "جهّز الأمر في المتصفح ثم انسخه إلى مضيف سِراج. شغّل أدوات Python أو MCP محليًا لمعالجة الملفات والبيانات.",
     tabWorkbench: "مولّد طلبات سِرَاج",
     tabSources: "مصادر البيانات",
@@ -1090,7 +1098,7 @@ const I18N = {
     lblDialogueMode: "نمط التفاعل والحوار البحثي (Dialogue Mode)",
     lblHost: "المنصة وطريقة الاستدعاء في الشات",
     lblIntent: "نوع المهمة البحثية",
-    lblDomainPack: "حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — v4.0 GeoLex)",
+    lblDomainPack: "حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex 4.1 / v4.2.0-rc.1)",
     lblTopic: "المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)",
     lblRegionTime: "النطاق الجغرافي والفترة الزمنية (اختياري)",
     lblGenre: "الشكل الأكاديمي المطلوب (Academic Genre)",
@@ -1106,7 +1114,7 @@ const I18N = {
     lblCli: "الأوامر المساعدة المحلية أو أدوات MCP ذات الصلة",
     srcTitle: "مستكشف سجل مصادر البيانات المرشحة (Bilingual Discovery Registry)",
     srcNote: "يُميز سِرَاج بين فهرس الاكتشاف (Index/Catalog) والمنتج الأصلي للبيانات (Producer/Portal). تبقى الإتاحة الحية والترخيص بحاجة للتحقق الفعلي عند الاستخدام.",
-    mthTitle: "موسوعة البطاقات المنهجية (101 طريقة عبر 20 عائلة تحليلية)",
+    mthTitle: "موسوعة البطاقات المنهجية (128 منهجية متتبَّعة: 101 بطاقة أساسية + 27 v2.0)",
     sklTitle: "المهارات المتخصصة الـ61 (skills/<mode>/SKILL.md)",
     trDiaTitle: "نماذج توضيحية ثابتة للترجمة العلمية والتشكيل العربي (TR & DIA) وحالة المعايير",
     trDiaDisclosure: "<strong>إفصاح الصدق (Static Illustrations Only):</strong> العينات أدناه مأخوذة من اختبارات سِرَاج المحلية ولا تشغّل محرك تشكيل أو ترجمة سحابيًا داخل المتصفح؛ للتنفيذ الفعلي شغّل <bdi><code>python -m scripts.diacritization.cli</code></bdi> أو <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.",
@@ -1124,15 +1132,16 @@ const I18N = {
     navMethods: "Methods & Skills",
     navInstall: "Install & Packages",
     heroTitle: "SIRAG for geographic research",
-    heroSub: "Prepare a research request, explore data sources and methods, or run the local tools for academic review and spatial analysis.",
-    heroVersion: "Development version 4.1.0",
+    heroSub: "Prepare a research request, explore data sources and methods, or run local tools for academic review, ACR, Arabic diacritization, translation, GIS, and hydrology.",
+    heroVersion: "Release Candidate v4.2.0-rc.1 (4.1.0 bundles)",
     openWorkbench: "Open the prompt builder",
     localStart: "Run locally",
     skipToContent: "Skip to content",
     statSkills: "Specialist skills",
-    statMethods: "Method cards",
+    statMethods: "Tracked methods (101 + 27 v2.0)",
     statTools: "Local MCP tools",
-    releaseEvidence: "Experimental. Review the <a href=\"docs/LIMITATIONS.md\">verification limits</a> before relying on results for publication.",
+    statGeolex: "GeoLex concepts (2,484 Arabic)",
+    releaseEvidence: "Release candidate <code>v4.2.0-rc.1</code> (4.1.0 manifests): 464 Node &amp; 346 Python tests + 4 green CI jobs; human adjudication deferred post-release. Review <a href=\"docs/LIMITATIONS.md\">verification limits</a>.",
     workbenchNotice: "Build a prompt in your browser and copy it into your SIRAG host. Run Python or MCP locally to process files and data.",
     tabWorkbench: "Prompt builder",
     tabSources: "Data sources",
@@ -1155,7 +1164,7 @@ const I18N = {
     lblDialogueMode: "Interaction & Dialogue Mode",
     lblHost: "AI Host & Chat Invocation Syntax",
     lblIntent: "Research Task Type",
-    lblDomainPack: "Geography Domain Pack / Geoscience Track (Optional — v4.0 GeoLex)",
+    lblDomainPack: "Geography Domain Pack / Geoscience Track (Optional — GeoLex 4.1 / v4.2.0-rc.1)",
     lblTopic: "Research Topic / Discipline (leave blank for [fill-in] slot)",
     lblRegionTime: "Study Area & Time Period (Optional)",
     lblGenre: "Target Academic Genre",
@@ -1171,7 +1180,7 @@ const I18N = {
     lblCli: "Related Local CLI / MCP Tool Calls",
     srcTitle: "Candidate Geographic Data Sources Explorer",
     srcNote: "SIRAG separates Discovery Indexes/Catalogs from Original Data Producers. Live access, licensing, and sample quality remain UNVERIFIED until checked directly.",
-    mthTitle: "Methodology Encyclopedia (101 Methods across 20 Families)",
+    mthTitle: "Methodology Encyclopedia (128 Tracked Methods: 101 Baseline + 27 V2)",
     sklTitle: "61 Specialist Workflows (skills/<mode>/SKILL.md)",
     trDiaTitle: "Static Scientific Translation (TR) & Arabic Diacritization (DIA) Showcase & Benchmark Status",
     trDiaDisclosure: "<strong>Honesty Notice (Static Illustrations Only):</strong> These samples show local engine fixtures and do NOT call a browser-side vocalizer or external API; execute locally via <bdi><code>python -m scripts.diacritization.cli</code></bdi> or <bdi><code>scripts/sirag_mcp.mjs</code></bdi>.",
@@ -1650,7 +1659,7 @@ function composePromptText(forceBlank = false) {
       `- المهمة المطلوبة: ${preset.arTask}`,
       `- وضع العمل: ${work} | نوع المنتج: ${genre}.`,
       `- الموضوع / التخصص البحثي: ${topicSlot}`,
-      ...(domainPack ? [`- حزمة التخصص / مسار علوم الأرض (v4.0 GeoLex): ${domainPack}`] : []),
+      ...(domainPack ? [`- حزمة التخصص / مسار علوم الأرض (GeoLex 4.1): ${domainPack}`] : []),
       `- النطاق الجغرافي والفترة الزمنية: ${geoSlot}`,
       `- الحد الأقصى للصفحات: ${pagesSlot}`,
       `- الملفات أو المصادر المرفقة: ${pathSlot}`,
@@ -1688,7 +1697,7 @@ function composePromptText(forceBlank = false) {
     `- Task Objective: ${preset.enTask}`,
     `- Work mode: ${work} | Product: ${genre}.`,
     `- Topic / Discipline: ${topicSlot}`,
-    ...(domainPack ? [`- Domain Pack / Geoscience Track (v4.0 GeoLex): ${domainPack}`] : []),
+    ...(domainPack ? [`- Domain Pack / Geoscience Track (GeoLex 4.1): ${domainPack}`] : []),
     `- Study Area & Time Period: ${geoSlot}`,
     `- Maximum Page Cap: ${pagesSlot}`,
     `- Provided Files / Sources: ${pathSlot}`,

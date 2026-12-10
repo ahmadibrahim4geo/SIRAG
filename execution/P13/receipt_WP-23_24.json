@@ -7,13 +7,13 @@
     "AUD-02"
   ],
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T15:04:21.842745+00:00",
-  "head_commit": "21ee58d79fcba247dd9219c984879a155b75eb45",
-  "source_tree_sha": "de01cede0a2dc35eab60312e56618e36009bd457",
+  "executed_at": "2026-12-10T15:26:53.923673+00:00",
+  "head_commit": "3afaac4701637bc71141107855e2172a0321bcea",
+  "source_tree_sha": "98964da60fe730cfac2fb65696e32fdaff87d4f0",
   "worktree_clean": false,
   "snapshot_kind": "DIRTY_SNAPSHOT",
-  "dirty_entries_count": 56,
-  "dirty_diff_sha256": "d0ff2a4c8a00b9186b669e9f6c5d9f8be98aa8e4c2ec3ff7e70a7d7080919d15",
+  "dirty_entries_count": 11,
+  "dirty_diff_sha256": "4fe7cbb730f1b0a8d298fd17a35e64d6ff3258291427f0cc4c09876a4acc3f92",
   "toolchain": {
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.14.7",
@@ -32,8 +32,8 @@
     "version": "git version 2.56.1.windows.2",
     "repo_toplevel": "${REPO_ROOT}",
     "branch": "main",
-    "head_commit": "21ee58d79fcba247dd9219c984879a155b75eb45",
-    "dirty_entries_count": 45
+    "head_commit": "3afaac4701637bc71141107855e2172a0321bcea",
+    "dirty_entries_count": 11
   },
   "fresh_build_integrity": "PASS",
   "tracked_artifact_sync": "PASS_TRACKED_CANONICAL_BYTES",
@@ -47,7 +47,7 @@
   "tracked_packages_modified": true,
   "staging_directory_build1": "${SIRAG_STAGING}/rc-build-1",
   "staging_directory_build2": "${SIRAG_STAGING}/rc-build-2",
-  "build_manifest_sha256": "3d1c74bb4086621a0b070e38c47eff4bb3e9e6aed6225ad06532c57ff1662840",
+  "build_manifest_sha256": "0485d7425e6ead879573e8af90d0792d30e4add2acd75d0c2a4c103b53297b8c",
   "check_skill_archives_built_only_exit_code": 0,
   "tracked_sync_summary": {
     "status": "PASS_TRACKED_CANONICAL_BYTES",
@@ -75,7 +75,7 @@
     },
     "sandbox_cleaned": true
   },
-  "optional_owner_publish_command_when_authorized": "git tag -a v4.2.0-rc.1 21ee58d79fcba247dd9219c984879a155b75eb45 -m \"SIRAG v4.2.0-rc.1\" ; git push origin v4.2.0-rc.1",
+  "optional_owner_publish_command_when_authorized": "git tag -a v4.2.0-rc.1 3afaac4701637bc71141107855e2172a0321bcea -m \"SIRAG v4.2.0-rc.1\" ; git push origin v4.2.0-rc.1",
   "publish_prerequisites": [
     "Clean committed Git worktree (worktree_clean == true, no DIRTY_SNAPSHOT).",
     "Explicit owner authorization (P13 §0.2 B-24) to refresh plugins/packages/*.zip + SHA256SUMS and sync tracked_artifact_sync == PASS_TRACKED_CANONICAL_BYTES.",

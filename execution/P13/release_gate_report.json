@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-10T15:04:22.063087+00:00",
-  "head_commit": "21ee58d79fcba247dd9219c984879a155b75eb45",
-  "source_tree_sha": "de01cede0a2dc35eab60312e56618e36009bd457",
+  "generated_at": "2026-12-10T15:26:54.128995+00:00",
+  "head_commit": "3afaac4701637bc71141107855e2172a0321bcea",
+  "source_tree_sha": "98964da60fe730cfac2fb65696e32fdaff87d4f0",
   "worktree_clean": false,
   "snapshot_kind": "DIRTY_SNAPSHOT",
-  "dirty_entries_count": 56,
-  "dirty_diff_sha256": "d0ff2a4c8a00b9186b669e9f6c5d9f8be98aa8e4c2ec3ff7e70a7d7080919d15",
+  "dirty_entries_count": 11,
+  "dirty_diff_sha256": "4fe7cbb730f1b0a8d298fd17a35e64d6ff3258291427f0cc4c09876a4acc3f92",
   "branch": "main",
   "candidate_release_version": "v4.2.0-rc.1",
   "component_version_contract": {
@@ -15,7 +15,7 @@
     "candidate_release_tag": "v4.2.0-rc.1",
     "version_alignment_policy": "Skill/plugin/MCP component manifests remain at 4.1.0 until explicit owner publish authorization (P13 §0.2 B-24) approves the v4.2.0-rc.1 tag and tracked package refresh."
   },
-  "build_manifest_sha256": "3d1c74bb4086621a0b070e38c47eff4bb3e9e6aed6225ad06532c57ff1662840",
+  "build_manifest_sha256": "0485d7425e6ead879573e8af90d0792d30e4add2acd75d0c2a4c103b53297b8c",
   "toolchain": {
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.14.7",
@@ -510,12 +510,12 @@
     },
     "receipt_WP-23_24": {
       "file": "execution/P13/receipt_WP-23_24.json",
-      "sha256": "d82d78146865d3b15bb99d724807ce3f007ff41c5ee8ce8fdf248b19b2bf3852",
+      "sha256": "61ec2682337693726356f71b68a5f4a93a2a210f24c54484f962aa9b6e8dce2e",
       "status": "DIRTY_SNAPSHOT_FRESH_BUILD_OK_NOT_RELEASE_ELIGIBLE",
       "tier": "AUTOMATED_FIXTURE",
-      "executed_at": "2026-12-10T14:22:30.344743+00:00",
+      "executed_at": "2026-12-10T15:04:21.842745+00:00",
       "tested_sha": "21ee58d79fcba247dd9219c984879a155b75eb45",
-      "historical_prior_commit": false
+      "historical_prior_commit": true
     },
     "receipt_WP-26": {
       "file": "execution/P13/receipt_WP-26.json",

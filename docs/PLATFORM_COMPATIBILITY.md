@@ -1,6 +1,13 @@
 # Platform compatibility
 
-## Development CI for 4.1.0 (commit `0085e451`)
+## Verified CI & Release Candidate `v4.2.0-rc.1` (`4.1.0` manifests, commit `3afaac4`)
+
+[Run 48576419700](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48576419700) completed with all four jobs green (`offline`, `tracked-package-sync`, `native-fixtures`, and `academic-render`) alongside [GitHub Pages Run 48576414240](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48576414240):
+- **Node & Python suites:** `464/464` Node tests (including live parallel-session MCP hardening in `tests/aud10_mcp_hardening.test.mjs`), `346` Python tests (`324` passed offline + `2/2` live Word COM + full `native-fixtures` library CI), `0` SQLite FTS5 index drift, `0` critical overclaim violations.
+- **Archives:** All `18/18` freshly built development archives (`2` core + `10` platform + `6` native MCP plugins) and all `10/10` tracked `plugins/packages/*.zip` + `SHA256SUMS` verified byte-for-byte (`0` stale entries).
+- **Local host observations (`execution/P13/wp10_host_verification_matrix.json`):** `Antigravity` live `HOST_VERIFIED` (Windows), `opencode v2.4.5` CLI & isolated layout verified, and all `6` native MCP plugin archives verified over isolated stdio (`39/39` unique tools, UTF-8 Arabic, traversal/prompt-injection denial, clean `exit_code=0`). Uninstalled third-party/cloud host UIs remain honestly `PROTOCOL_VERIFIED_HOST_UI_NOT_RUN` / `PACKAGED_ONLY_CLOUD_UI_NOT_RUN` with community feedback template at `.github/ISSUE_TEMPLATE/host-verification.yml`.
+
+## Earlier CI checkpoint for 4.1.0 (commit `0085e451`)
 
 [Run 48316414328](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48316414328) completed successfully: offline tests, native library fixtures and synthetic academic rendering. The MCP server test reported 39 tools. CI package verification checks freshly built development archives in isolated workspaces; this is not target-host installation, interactive invocation, or certification of tracked release ZIPs. Five desktop fixtures were deferred in the native library suite; their host acceptance remains separate.
 

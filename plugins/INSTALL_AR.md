@@ -1,6 +1,6 @@
-# تثبيت سِراج 4.1.0
+# تثبيت سِراج `v4.2.0-rc.1` (حزم 4.1.0)
 
-تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق. تتضمن الإضافات الأصلية الست خادم MCP المحلي. تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج فحص الحزم واختبارات المضيفين السابقة.
+تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق (`10` ملفات ZIP متزامنة مع الفرع `main` ومطابقة لـ`SHA256SUMS`). وتتضمن الإضافات الأصلية الست خادم MCP المحلي (`39` أداة) و`61` مهارة و`12` بنك معرفة لترشيد المحتوى (`ACR`) ومعجم `GeoLex` (`20,263` مفهومًا منها `2,484` عربيًا). تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج CI (`Run 48576419700`) واختبارات المضيفين.
 
 ---
 
@@ -16,7 +16,7 @@
 | **Cursor** | `.cursor/skills/sirag/` أو الإضافة الأصلية، مع إعداد MCP للمشروع | `/sirag` أو إرفاق `SKILL.md` داخل محادثة تطبيق سطح المكتب | [خطوات التهيئة وما تحقق في CLI](cursor/README.md) |
 | **Gemini CLI** | `.gemini/skills/sirag/` أو `gemini extensions install <repo-path>` مع `plugins/gemini-cli/gemini-extension.json` | `@sirag` أو تفعيل الامتداد + استدعاء أدوات MCP | يفعل عبر `activate_skill` تلقائيًا في المجلد |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` أو `#file:standalone/SKILL.md` أو `@workspace` | يتعرف تلقائيًا على `.github/skills/sirag/SKILL.md` |
-| **OpenCode v2** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` أو أداة `skill` بالمعرّف `sirag` | تعرّف الإصدار 2.4.3 على حزمة المشروع في Windows واتصل بخادم MCP المحلي. [اختبار التوافق](opencode/README.md#windows-verification) |
+| **OpenCode v2** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` أو أداة `skill` بالمعرّف `sirag` | تم التحقق من `opencode v2.4.5` وتخطيط المشروع المعزول في Windows؛ واتصل v2.4.3 بخادم MCP المحلي. [اختبار التوافق](opencode/README.md#windows-verification) |
 | **Portable / أي وكيل متوافق مع Agent Skills** | مجلد `sirag/` يحتوي على `SKILL.md` و`NOTICE.md` | ذكر `@sirag/SKILL.md` أو لصق الموجه من `index.html` | حسب دعم العميل لمعيار Agent Skills |
 
 ---
@@ -50,7 +50,8 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ```powershell
 python scripts/build_skill_bundle.py --native --out dist/native
-python scripts/check_skill_archives.py dist/native --native
+python scripts/check_skill_archives.py dist/native --native --built-only
+python scripts/check_skill_archives.py --tracked-only
 python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 ```
 
@@ -72,7 +73,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 4. `sirag_audit_academic_text` — تدقيق المخطوطة الأكاديمية (أقسام النوع العلمي، التوثيق، الحشو، وقواعد النحو والصرف والبلاغة).
 5. `sirag_plan_page_budget` — تخطيط ميزانية الكلمات والأقسام للأبحاث والتقارير ذات سقف الصفحات المحدد.
 6. `sirag_source_learning_plan` — بناء مصفوفة التعلّم من المصادر وفصل `FULL_TEXT/ABSTRACT` عن `METADATA_ONLY` واستبعاد `UNAVAILABLE`.
-7. `sirag_search_methods` — البحث في موسوعة البطاقات المنهجية الـ101 الجغرافية والإحصائية.
+7. `sirag_search_methods` — البحث في موسوعة البطاقات المنهجية الـ101 الأساسية (ضمن `128` منهجية متتبَّعة بإضافة `27` منهجية v2.0).
 8. `sirag_advisory_session` — إدارة الحوار وقرارات المنتج والخطة وأدلة أدوار الهيئة البحثية. [خطوات التشغيل](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board)
 9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (`audit` / `mark-red` / `red-comments` / `track` / `corrected-copy` / `corrected-paragraphs` مع اشتراط `write_approved: true` و`edits_approved: true` في أوضاع التعديل).
 10. `sirag_build_formatted_docx` — بناء ملف DOCX أكاديمي منسّق وفق بروفايل الخطوط المختار عبر `rigor_to_docx.py` (يتطلب `write_approved: true`).
@@ -99,7 +100,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 31. `sirag_audit_long_pdf` — فحص طبقة النص لملف PDF محلي مرخّص مع تجزئة الفصول وبصمة SHA-256.
 32. `sirag_repair_academic_numbering` — تدقيق أو إصلاح الترقيم الأكاديمي والفهارس في ملفات DOCX بنسخة جديدة معتمدة.
 33. `sirag_apply_advisory_edits` — تطبيق التحسينات الاستشارية المقبولة فقط داخل نسخة DOCX جديدة ومقيدة بالمواضع.
-34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,263` مفهومًا و`134` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` والفروع الـ`30` عند الطلب.
+34. `sirag_geolex_lookup` — البحث في معجم `GeoLex` الموحد (`20,263` مفهومًا، `2,484` مقابلًا عربيًا، `134` اختصارًا) عبر فهرس SQLite FTS5 وتحميل حزم `DP-01..10` والفروع الـ`30` عند الطلب.
 35. `sirag_resolve_entity` — فك الالتباس بين الأعلام المكانية (`gazetteer.json` — `15,873` معلمًا مع نطاق زمني وحجب التراث) والتكوينات الجيولوجية (`geoscience_entities.jsonl` — `4,741` وحدة) طبقًا لبوابة `G-A04`.
 36. `sirag_compute_equation` — حساب المعادلات الجغرافية والهيدرولوجية والديموغرافية المحددة (`42` معادلة نطاقية + `3` أساسية) مع حراس الجودة النطاقيين.
 37. `sirag_domain_qa` — تشغيل فحوصات الجودة النطاقية الحتمية (`G-A01..30` و`H-A01..24`: المتوسط الدائري للاتجاهات، حدود الكشف `<LOD`، وفخاخ المنهجية الجغرافية).

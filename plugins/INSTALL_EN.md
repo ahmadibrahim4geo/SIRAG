@@ -1,6 +1,6 @@
-# Install SIRAG 4.1.0
+# Install SIRAG `v4.2.0-rc.1` (4.1.0 bundles)
 
-The [portable downloads](packages/) contain the workflow and notices. The six native archives include the local MCP runtime. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for the checks performed on 4.1.0 and earlier host tests.
+The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`39` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for CI (`Run 48576419700`) and host checks.
 
 ---
 
@@ -16,7 +16,7 @@ The [portable downloads](packages/) contain the workflow and notices. The six na
 | **Cursor** | `.cursor/skills/sirag/` or the native plugin, plus project MCP setup | `/sirag` or attach `SKILL.md` in desktop chat | [Project setup and verified CLI checks](cursor/README.md) |
 | **Gemini CLI** | `.gemini/skills/sirag/` or `plugins/gemini-cli/gemini-extension.json` | `@sirag` + `activate_skill` / MCP tool call | Discovers `.gemini/skills/` or workspace extension |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` or `#file:standalone/SKILL.md` | Reads `.github/skills/sirag/SKILL.md` automatically |
-| **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows v2.4.3 recognized the project archive and connected to local MCP. [Native verification](opencode/README.md#windows-verification) |
+| **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows v2.4.5 CLI & isolated project layout verified; v2.4.3 connected to local MCP. [Native verification](opencode/README.md#windows-verification) |
 | **Portable / Agent Skills** | `sirag/` folder (`SKILL.md` + `NOTICE.md`) | Reference `@sirag/SKILL.md` or copy prompt from `index.html` | Depends on host Agent Skills support |
 
 ---
@@ -46,7 +46,8 @@ Sign in to GitHub and open a successful [GitHub Actions run on main](https://git
 
 ```bash
 python scripts/build_skill_bundle.py --native --out dist/native
-python scripts/check_skill_archives.py dist/native --native
+python scripts/check_skill_archives.py dist/native --native --built-only
+python scripts/check_skill_archives.py --tracked-only
 python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 ```
 
@@ -77,7 +78,7 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**
 4. `sirag_audit_academic_text` — audits academic manuscripts for genre structure, citation reconciliation, fluff, and Arabic/English syntax/rhetoric rules.
 5. `sirag_plan_page_budget` — allocates word and section budgets for page-capped manuscripts.
 6. `sirag_source_learning_plan` — builds analytical source-learning matrices separating `FULL_TEXT/ABSTRACT` from `METADATA_ONLY` and excluding `UNAVAILABLE`.
-7. `sirag_search_methods` — searches SIRAG's 101 bilingual geographic and statistical method cards.
+7. `sirag_search_methods` — searches SIRAG's 101 baseline method cards (part of 128 tracked methods including 27 v2.0 methods).
 8. `sirag_advisory_session` — bidirectional research dialogue, product and outline decisions, and research-board role evidence. See the [dialogue actions](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board).
 9. `sirag_review_manuscript` — reviews raw text or `.docx` manuscripts (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs` with explicit approval flags for writing).
 10. `sirag_build_formatted_docx` — builds formatted academic DOCX manuscripts with profile fallback transparency (`write_approved: true` required).
@@ -104,7 +105,7 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**
 31. `sirag_audit_long_pdf` — inspects text layers of authorized local PDFs with SHA-256 binding and chapter page ranges.
 32. `sirag_repair_academic_numbering` — audits existing DOCX numbering/indexes or writes a reviewed numbering-only repair copy.
 33. `sirag_apply_advisory_edits` — applies only accepted advisory session issues to a new DOCX copy.
-34. `sirag_geolex_lookup` — searches unified GeoLex (`20,263` concepts, `134` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs, `G-01..14` tracks, and `30` §5.1 branches.
+34. `sirag_geolex_lookup` — searches unified GeoLex (`20,263` concepts, `2,484` Arabic equivalents, `134` acronyms) via SQLite FTS5 and lazy-loads `DP-01..10` packs, `G-01..14` tracks, and `30` §5.1 branches.
 35. `sirag_resolve_entity` — disambiguates `gazetteer.json` (`15,873` places with `valid_from`/`valid_to` & heritage masking) from `geoscience_entities.jsonl` (`4,741` lithostratigraphic/geomorphic units, `G-A04`).
 36. `sirag_compute_equation` — computes domain-guarded geographic, hydrological & demographic equations (`42` domain + `3` core equations) with invariant checks.
 37. `sirag_domain_qa` — runs deterministic `G-A01..30` and `H-A01..24` checks (circular azimuth mean `G-A09`, structural conventions `G-A08`, `<LOD` `G-A11`, domain traps).

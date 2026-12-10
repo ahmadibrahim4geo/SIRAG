@@ -54,9 +54,9 @@
     "distribution": "Compact project-local skill with canonical WORKFLOW.md, plus native MCP plugin",
     "staging_path": ".agents/skills/sirag",
     "official_documentation": "https://antigravity.google/docs/skills",
-    "host_test_status": "NOT_RUN",
+    "host_test_status": "HOST_VERIFIED",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Active Windows host verified (.agents/skills/sirag/SKILL.md + AGENTS.md + live MCP stdio 39 tools + parallel hardening). Native archive bundles 39 tools, 61 skills, 12 ACR banks, and GeoLex.",
     "bundle_version": "4.1.0"
   },
   {
@@ -94,9 +94,9 @@
     "distribution": "OpenCode project/global skill + opencode.json local MCP",
     "staging_path": ".opencode/skills/sirag",
     "official_documentation": "https://opencode.ai/docs",
-    "host_test_status": "NOT_RUN",
+    "host_test_status": "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive checked against the canonical workflow. Host upload, installation or interactive use for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive synced & verified; OpenCode v2.4.5 CLI and isolated layout verified on Windows (interactive LLM session not run without external API auth).",
     "bundle_version": "4.1.0"
   }
 ]
