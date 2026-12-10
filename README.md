@@ -1,54 +1,248 @@
 <p align="center">
-  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" alt="SIRAG | سِرَاج" width="100%">
+  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" alt="SIRAG | سِرَاج — Scientific Intelligence for Research and Analysis in Geography" width="960">
 </p>
 
-# SIRAG | سِرَاج
+<h1 align="center">SIRAG | سِرَاج</h1>
 
-**SIRAG — Scientific Intelligence for Research and Analysis in Geography.**
+<p align="center">
+  <strong>Scientific Intelligence for Research and Analysis in Geography</strong><br>
+  <strong>سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي</strong><br>
+  <em>Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية</em>
+</p>
 
-**سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**
+<p align="center">
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml"><img src="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI Validation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1"><img src="https://img.shields.io/badge/Release-v4.2.0--rc.1%20(4.1.0%20manifests)-1e3a5f.svg" alt="Release v4.2.0-rc.1"></a>
+  <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
+  <img src="https://img.shields.io/badge/MCP%20Tools-39%20Local%20Stdio-0d9488.svg" alt="39 MCP Tools">
+  <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
+  <img src="https://img.shields.io/badge/Platforms-10%20Agent%20Hosts-4338ca.svg" alt="10 Platforms">
+</p>
 
-*Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
+<p align="center">
+  <a href="README.ar.md"><strong>العربية (Arabic README)</strong></a> ·
+  <a href="https://ahmadibrahim4geo.github.io/SIRAG/"><strong>Web Workbench</strong></a> ·
+  <a href="https://ahmadibrahim4geo.github.io/SIRAG/guide.html"><strong>Usage Guide</strong></a> ·
+  <a href="standalone/SKILL.md"><strong>Standalone Skill</strong></a> ·
+  <a href="plugins/INSTALL_EN.md"><strong>Install Guide</strong></a> ·
+  <a href="docs/USER_GUIDE_V4.md"><strong>User Guide</strong></a> ·
+  <a href="SIRAG_CI_CD_REMEDIATION_REPORT.md"><strong>CI/CD Audit Report</strong></a>
+</p>
 
-SIRAG is a bilingual research skill and local toolkit for source discovery, academic review, Arabic diacritization, scientific translation auditing, academic content rationalization (`ACR`), hydrology/groundwater/hydraulics analysis, GeoAI/EO, read-only IoT QC, and geospatial analysis. The **`v4.2.0-rc.1` release candidate** (`4.1.0` component manifests) includes **61 specialist skills**, **16 research board roles**, **128 tracked methods** (`101` baseline + `27` v2.0), **39 local MCP tools**, **30 geographic branch packs**, **12 ACR knowledge banks** (`600` seed records + `25` rules), and **20,263 GeoLex concepts** (`2,484` verified Arabic equivalents, `134` acronyms).
+---
 
-[العربية](README.ar.md) · [Web workbench](https://ahmadibrahim4geo.github.io/SIRAG/) · [Complete Usage Guide](https://ahmadibrahim4geo.github.io/SIRAG/guide.html) · [Release tag `v4.2.0-rc.1`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1) · [Standalone skill](standalone/SKILL.md) · [User guide](docs/USER_GUIDE_V4.md) · [Knowledge index](docs/KNOWLEDGE_INDEX.md)
+## Vision & Scientific Identity
 
-## Get started
+**SIRAG** is a bilingual (Arabic / English, multilingual-aware) **open-source research framework, portable AI agent skill, and local MCP toolkit** engineered for **geography, geosciences, hydrology/groundwater, remote sensing, cartography, and rigorous academic manuscript production**.
 
-- **Use the web workbench.** Build a prompt, browse candidate data sources, and explore methods in Arabic or English. The page generates and copies prompts. File processing runs in your host or local toolkit.
-- **Use the standalone skill.** Load [SKILL.md](standalone/SKILL.md) in a compatible host. The workflow uses the tools available in that host.
-- **Run the local toolkit.** From a checkout of the repository, use Python 3.13+ and Node.js 22 or newer. These commands use the bundled examples and knowledge banks.
+Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every scientific task inside an **auditable, evidence-bound, non-destructive research protocol**:
 
-```sh
+1. **Scope Lock & Explicit Authorization:** A spelling-only check never rewrites methods; a report-only audit never mutates files; external network calls remain `DENY` by default until explicitly authorized.
+2. **Evidence-Linked Claims:** Material statements are bound to inspected source locators (`FULL_TEXT`, `ABSTRACT`, `METADATA_ONLY`, or `UNAVAILABLE`), never invented DOIs, pages, coordinates, or results.
+3. **Non-Destructive Copy-on-Write:** Original manuscripts, datasets, and CRS definitions are hashed (`SHA-256`) and preserved untouched; every authorized output is written to a new target path with readback verification.
+4. **Library-First Spatial Rigor:** Spatial workflows default to reproducible open Python libraries (`GeoPandas`, `Shapely`, `Rasterio`, `PyProj`, `FloPy`, `PHREEQC`, `SWMM`), invoking desktop GIS (`QGIS`, `ArcMap`, `ArcGIS Pro`) only when explicitly requested or required for native deliverables.
+5. **Honest Verification Boundaries:** Every output separates deterministic automated evidence (`PASS`), reference benchmarks (`REFERENCE_VERIFIED`), optional/external integrations (`NOT_RUN`), and independent human expert review (`BLOCKED_HUMAN` — `0` fabricated Gold records).
+
+---
+
+## At a Glance (Source-Derived Inventory)
+
+| Dimension | Verified Count | Authoritative Source |
+| --- | ---: | --- |
+| **Specialist Skills** | **61** | [`skills/`](skills/) · [`SKILL.md`](SKILL.md) · [`standalone/SKILL.md`](standalone/SKILL.md) |
+| **Research Board Roles** | **16** | [`core/role-router/academic-product.mjs`](core/role-router/academic-product.mjs) · [`role-capabilities.json`](core/role-router/role-capabilities.json) |
+| **Tracked Scientific Methods** | **128** (`101` core + `27` v2.0) | [`reports/METHOD_ACCEPTANCE_MATRIX.json`](reports/METHOD_ACCEPTANCE_MATRIX.json) · [`V2_METHOD_ACCEPTANCE_MATRIX.json`](reports/V2_METHOD_ACCEPTANCE_MATRIX.json) |
+| **Local Stdio MCP Tools** | **39** | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
+| **Subject Domains & Branches** | **7** domains · **30** branches | [`knowledge/branches/`](knowledge/branches/) · [`knowledge/groundwater/`](knowledge/groundwater/) |
+| **GeoLex Scientific Lexicon** | **20,263** concepts · **2,484** Arabic · **134** acronyms | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
+| **Place & Geoscience Entities** | **15,873** places · **4,741** geological units | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
+| **Academic Content Rationalization (ACR)** | **12** banks · **600** seed records · **25** rules | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
+| **Domain Equations & Workflows** | **45** equations · **34** workflows | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
+| **Distribution Packages & Platforms** | **10** agent hosts · **18** verified archives | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
+| **Automated CI Test Suites** | **464** Node · **353** Python · **5/5** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows) |
+
+---
+
+## System Architecture & Integrated Research Board
+
+```mermaid
+flowchart TB
+    U["Researcher Request (Arabic / English / Multilingual)"] --> TC["TaskContract & Scope Lock Router<br/>core/role-router/router.mjs"]
+    TC --> RB["16-Role Research Board<br/>Director · Verifier · GIS · Cartographer · Writer · Role R vs Role E · QA"]
+    RB --> SK["61 Specialist Skills across 12 Functions<br/>PLAN · LITERATURE · EVIDENCE · DATA · ANALYSIS · LANGUAGE<br/>WRITING · REVIEW · INTEGRITY · VISUAL · DELIVERY · REPRO"]
+    SK --> MCP["39 Local Stdio MCP Tools<br/>scripts/sirag_mcp.mjs (JSON-RPC 2.0)"]
+    MCP --> KB["Local Knowledge & Lexicon Layer<br/>GeoLex (20,263) · Gazetteer (15,873) · Geoscience (4,741)<br/>ACR 12 Banks (600) · Arabic Holdout (300) · Shared Glossary (2,296)"]
+    MCP --> ENG["Verified Compute & Document Engines<br/>Python Geo · MODFLOW 6 · PHREEQC · SWMM · Local RS<br/>QGIS 4.2.3 · ArcMap 10.9.1 · ArcGIS Pro 3.6 · Word 16 COM · Tesseract 5.4"]
+    KB --> QA["Governance, SHA-256 Readback & W3C PROV / RO-Crate<br/>Copy-on-Write · Overclaim Gate · Zero Leakage · Suggest-Only Output"]
+    ENG --> QA
+```
+
+### The 16-Role Research Board (Functional Separation)
+
+SIRAG routes complex research work through only the roles needed for the approved scope, separating drafting (`Role R` / writers) from critical examination (`Role E` / reviewers & QA) without claiming independent human review:
+
+| Stage | Roles | Core Responsibility |
+| --- | --- | --- |
+| **Intake & Design** | `director`, `methods-specialist` | Lock `TaskContract` scope, permissions, approvals, objective–data–method matrices, and reproducibility rules. |
+| **Evidence & Data** | `literature-researcher`, `data-collector`, `source-verifier` | Discover authorized literature & geospatial catalogs, enforce license/access tiers, and verify DOIs, retractions, and exact claim locators. |
+| **Analysis** | `statistician`, `gis-analyst` | Run known-answer validated statistics, spatial statistics (OLS/GWR/MGWR), terrain/hydrology/groundwater, and metric CRS geoprocessing. |
+| **Visuals** | `cartographer`, `visualization-specialist` | Enforce normalized choropleths for rates, proportional symbols for counts, accessible palettes, NoData handling, and narrative cross-reference parity. |
+| **Drafting & Language** | `academic-writer`, `language-editor` | Draft strictly within approved outlines and apply exact-span Arabic/English proofreading, diacritization (`D0–D5`), translation audit (`S0–S8`), and non-destructive `ACR`. |
+| **Review, Integrity & Delivery** | `domain-specialist`, `scientific-reviewer`, `integrity-reviewer`, `document-specialist`, `quality-assurance` | Separate examination pass (`Role E`), provenance/privacy/overclaim checks, bilingual DOCX/TOC/field assembly, and physical readback verification. |
+
+---
+
+## Core Scientific & Engineering Capabilities
+
+| Pillar | Capabilities & Verified Implementations | Key Guides |
+| --- | --- | --- |
+| **Research Discovery & Evidence Synthesis** | Systematic review accounting (`PRISMA 2020` 27-item OA JATS structural audit), `RoB 2` / `ROBINS-I` / `NOS` / `QUADAS-2`, `Crossref` & Retraction Watch (`CC0`) reference verification, claim-to-passage ledgers, and CSL/RIS/BibTeX/Arabic bibliography export. | [`GENERAL_RESEARCH_WORKFLOW.md`](docs/GENERAL_RESEARCH_WORKFLOW.md) · [`SIRAG_Independent_Advanced_Research_Methodology_Addendum.md`](docs/SIRAG_Independent_Advanced_Research_Methodology_Addendum.md) |
+| **Academic Documents, Word COM & ACR** | Scoped manuscript review (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs`), live `Microsoft Word 16.0 COM` + `PyMuPDF` printed-page TOC verification (`22`-page bilingual test: `5/5` TOC pages matched), existing thesis numbering repair, and **Academic Content Rationalization (`ACR`)** (`12` banks, `600` seed records, `Silver-300`: `95.67%` exact, `0` fact loss, `0` auto-deletes). | [`RESEARCH_PRODUCTION_ROUTES.md`](docs/RESEARCH_PRODUCTION_ROUTES.md) · [`SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md`](docs/SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md) |
+| **Arabic Diacritization & Scientific Translation** | Bounded Arabic diacritization (`D0–D5` selective & full modes) preserving base letters, hamza, numbers, `EPSG`/`DOI` tokens, and Quranic verses (`﴿...﴾` cross-module `G9` protection; `Q3 99.01%` vs `QAC 0.4` + `Tanzil`; `MSA-20 98.48%` @ `50.38%`, `MSA-100 96.50%` @ `47.19%`). Scientific translation audit (`S0–S8`) detecting entity–value swaps, negation flips, and unit drift (`FLORES-200` `CC BY-SA 4.0` primary open standard; blind paired `N=80`: `Arm B +2.19 chrF++`). | [`DIACRITIZATION_LIMITS.md`](docs/DIACRITIZATION_LIMITS.md) · [`TRANSLATION_LIMITS.md`](docs/TRANSLATION_LIMITS.md) |
+| **Geospatial, Hydrology, Groundwater & EO** | Library-first vector/raster/network/terrain/MGWR pipelines (`GeoPandas`, `Shapely`, `Rasterio`, `PyProj`, `SciPy`, `Scikit-Learn`, `XGBoost`), open local remote sensing (`NDVI`/`NDWI`/`NBR` + `NoData`), analytical & numerical hydrology/groundwater (`MODFLOW 6.8.2` + `FloPy 3.12.0`, `USGS PHREEQC 1.6.2`, `EPA SWMM 1.0.1`), and isolated desktop adapters verified live on **ArcGIS Pro 3.6.0** (`ArcInfo`, `arcpy.mp`, `arcpy.analysis.Buffer`), **ArcMap 10.9.1** (`Py 2.7`, `arcpy.mapping`), and **QGIS 4.2.3** (`.qgz` + 300-DPI PrintLayout). | [`GEOSPATIAL_RESEARCH_INTELLIGENCE.md`](docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md) · [`BENCHMARKS_AND_QUALITY.md`](docs/BENCHMARKS_AND_QUALITY.md) |
+| **Cartography, OCR & Reproducibility** | Perceptual color palettes, rate-vs-count enforcement, bilingual Arabic/English 300-DPI map rendering, user-space `Tesseract 5.4.0` (`ara`/`eng`/`fra`, `CER = 0.0`, no admin rights), W3C PROV / RO-Crate / Croissant provenance export, and `20` published textbook/USGS/USDA/FAO-56 worked examples (`EX-01`..`EX-20`). | [`SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md`](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) |
+| **Security, Privacy & Governance** | Network-deny-by-default guard, prompt-injection & secret redaction, NTFS junction / symlink / UNC / archive-slip blocking, Windows 8.3 short-path safety, medical patient-coordinate & archaeological heritage masking, workflow YAML gate (`check_workflows.py`), and overclaim lint (`--strict-critical`). | [`SECURITY.md`](SECURITY.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`DATA_LICENSES.md`](DATA_LICENSES.md) |
+
+---
+
+## Skills, MCP Tools & Knowledge Banks
+
+<details>
+<summary><strong>Explore all 61 Specialist Skills (grouped across 12 architectural functions)</strong></summary>
+
+- **Planning & Feasibility (`PLAN`):** `research-planning`, `research-feasibility`, `spatial-methodology-discovery`
+- **Literature & Discovery (`LITERATURE`):** `literature-review`, `systematic-review`, `research-gap-detection`, `bibliometrics`, `data-source-discovery`, `local-geospatial-data-discovery`
+- **Evidence & Verification (`EVIDENCE`):** `source-verification`, `claim-evidence-verification`, `scientific-document-intelligence`
+- **Data Inspection & Quality (`DATA`):** `geospatial-data-inspection`, `scientific-data-quality`, `data-preparation`, `field-research`
+- **Quantitative & Spatial Analysis (`ANALYSIS`):** `statistical-analysis`, `equation-validation`, `geographic-analysis`, `spatial-analysis`, `spatial-statistics`, `network-analysis`, `terrain-analysis`, `hydrological-analysis`, `multicriteria-analysis`, `remote-sensing-analysis`, `geospatial-engine-selection`
+- **Language, Diacritization & Translation (`LANGUAGE`):** `arabic-proofreading`, `english-proofreading`, `academic-translation`, `arabic-diacritization`
+- **Academic Writing (`WRITING`):** `scientific-writing`, `arabic-geographic-academic-writing`, `writing-style-learning`, `academic-writing-authenticity`
+- **Critical Review & Defense (`REVIEW`):** `scientific-review`, `contradiction-detection`, `thesis-consistency`, `peer-review`, `research-defense`, `reviewer-response`, `geospatial-analysis-review`
+- **Integrity & Ethics (`INTEGRITY`):** `publication-ethics`
+- **Cartography & Visual Intelligence (`VISUAL`):** `map-analysis`, `table-analysis`, `chart-analysis`, `scientific-cartography`, `cartographic-color-science`, `cartographic-symbolization`, `scientific-map-production`, `cartographic-quality-assurance`, `scientific-visualization`
+- **Document Architecture & Delivery (`DELIVERY`):** `document-production`, `scientific-document-architecture`, `arabic-academic-formatting`, `thesis-dissertation-structure`, `scientific-report-production`, `academic-document-indexing`, `academic-document-quality-assurance`
+- **Reproducibility & Tooling (`REPRO`):** `research-tool-generation`, `research-reproducibility`
+
+</details>
+
+<details>
+<summary><strong>Explore all 39 Local Stdio MCP Tools (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
+
+- **Discovery & Sources (7):** `sirag_discover_geodata`, `sirag_discover_literature`, `sirag_discover_data_sources`, `sirag_data_source_product`, `sirag_audit_source_report`, `sirag_read_source_folder`, `sirag_source_learning_plan`
+- **Evidence, Review & Supervision (10):** `sirag_audit_academic_evidence`, `sirag_review_flow`, `sirag_export_references`, `sirag_verify_reference`, `sirag_verify_claim_support`, `sirag_review_reporting`, `sirag_multi_layer_review`, `sirag_examiner_review`, `sirag_supervision`, `sirag_numeric_consistency`
+- **Manuscripts, DOCX & Dialogue (8):** `sirag_audit_academic_text`, `sirag_plan_page_budget`, `sirag_advisory_session`, `sirag_session_charter`, `sirag_review_manuscript`, `sirag_build_formatted_docx`, `sirag_audit_long_pdf`, `sirag_repair_academic_numbering`, `sirag_apply_advisory_edits` *(9 tools across manuscript/dialogue lifecycle)*
+- **Arabic Language & Translation (4):** `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, `sirag_term_consistency`
+- **GeoLex, Equations, Methods & Provenance (9):** `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa`, `sirag_search_methods`, `sirag_lookup_knowledge`, `sirag_benchmark_status`, `sirag_extract_task_contract`, `sirag_export_provenance`
+
+Full parameter reference: [`plugins/INSTALL_EN.md#3-local-stdio-mcp-server-scriptssirag_mcpmjs`](plugins/INSTALL_EN.md#3-local-stdio-mcp-server-scriptssirag_mcpmjs)
+
+</details>
+
+### Knowledge Banks & Lexicons
+
+| Bank / Registry | Scale & Coverage | Integrity & Policy |
+| --- | --- | --- |
+| **GeoLex (`knowledge/geolex/`)** | `20,263` concepts · `2,484` verified Arabic equivalents (`79` multi-source `SOURCE_CORROBORATED` across `ISO/TC 211 MLGT`, `UNESCO Thesaurus`, `GEMET SKOS`) · `134` acronyms | `SQLite FTS5` warm P95 `0.098 ms` (`30.96 ms` cold diagnostic); `17,777` unresolved Arabic drafts honestly disclosed as roadmap. |
+| **Gazetteer & Geoscience Entities** | `15,873` historical/modern places (`valid_from`/`valid_to`, heritage masking) + `4,741` lithostratigraphic & geomorphic units (`G-A04`) | Strict disambiguation between place names and geological formations; unknown entities abstain. |
+| **ACR 12 Knowledge Banks** | `12` banks (`KB01`–`KB12`) · `600` deduplicated founding seed records (`510` Arabic + `90` multilingual) · `25` grounded rules | `acr_fts5.sqlite` verified `0` drift; `0` overlap with benchmark splits; long-term 1M-record target disclosed as roadmap. |
+| **Arabic Academic & AWIB Banks** | Frozen `300`-item Arabic holdout (`SHA-256: a6a00056...`) + `160` dev error bank + `160` valid counterexamples + `AWIB` pilot seed | `0` leakage verified across all `22` development files; Quranic spans strictly protected (`G9`). |
+| **Shared Glossary & Domain Packs** | `2,296` aligned multilingual terms · `30` geographic branches · `10` groundwater subfields · `9` drainage jurisdiction profiles · `45` equations · `34` workflows | `42,000` Quality Max V2 checks kept strictly separate from `218,079` historical diagnostic runs. |
+
+---
+
+## Verification Evidence & Honest Boundaries
+
+### 1. Implemented & Verified (Automated CI + Live Desktop/Reference Benchmarks)
+
+| Verification Gate | Environment | Observed Result | Evidence Pointer |
+| --- | --- | --- | --- |
+| **GitHub Actions CI (`5/5` jobs)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [Run `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [Workflow](.github/workflows/validate.yml) |
+| **Node Component & Behavioral Suite** | Linux & Windows (incl. 8.3 `TEMP`) | `464/464` **PASS** (`0` fail, `0` skip) | `node scripts/run_node_tests.mjs` |
+| **Python Unit & Regression Suite** | Linux CI + Windows full venv | `353` tests (`0` fail; `352/353` live on Windows + `test_map_native` Arabic RAQM **PASS** on Linux CI `native-fixtures`) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **Workflow YAML & Archive Integrity** | Linux & Windows | `18/18` built archives (`1,103` framework files) + `10/10` tracked ZIPs & `SHA256SUMS` byte-identical (`0` drift) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
+| **Derived Indexes & Overclaim Gate** | Linux & Windows (`cp1252`-safe) | `0` SQLite FTS5 drift · `0` critical overclaim violations · `0` local path leaks | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
+| **Desktop GIS & Office (Live Windows)** | Local Windows workstation | **ArcGIS Pro 3.6.0** (`Py 3.13.7`, `ArcInfo`, `arcpy.mp`, live `arcpy.analysis.Buffer`), **ArcMap 10.9.1** (`Py 2.7.18`, `ArcInfo`), **QGIS 4.2.3** (`.qgz` + 300-DPI PrintLayout), **Word 16.0 COM** (`2/2` live + `22`p TOC `5/5`), **Tesseract 5.4.0** (`ara`/`eng`/`fra`, `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
+| **Open Hydrology & Remote Sensing** | Local isolated environments | `MODFLOW 6.8.2 + FloPy 3.12.0` (`0.0 m` head err, `0.0%` mass balance), `USGS PHREEQC 1.6.2` (`SI_calcite -> 0.0`), `EPA SWMM 1.0.1` (`0.0%` continuity err), local RS `NDVI`/`NDWI`/`NBR` + `20/20` textbook worked examples (`EX-01`..`EX-20`) — **REFERENCE_VERIFIED** | [`execution/P13/aud01_12_closure_matrix.json`](execution/P13/aud01_12_closure_matrix.json) |
+
+### 2. Explicitly Deferred / Optional / Human-Review-Required
+
+> **Verification Disclosure (P13 §9):** Automated CI passes verify deterministic software, packaging, and analytical reference fixtures only — **not** scientific certification or human approval.
+> - **Independent Human Expert Adjudication (`HUMAN_GOLD`, `EXPERT_REVIEWED`, `INDEPENDENT_ACCEPTED`):** Explicitly `BLOCKED_HUMAN` (`0` fabricated Gold records) and deferred to post-release domain expert & researcher evaluation ([Feedback Template](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
+> - **Optional External / Gated Integrations:** `Google Earth Engine` (requires cloud credentials) and `FLORES+` (HTTP 401 gated; `FLORES-200` `CC BY-SA 4.0` is the primary open standard) remain optional and non-blocking.
+> - **External Cloud / Uninstalled Host UIs:** Interactive UI uploads inside hosts not installed locally (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) remain explicitly `NOT_RUN` (while their packages and isolated 39-tool MCP stdio runtimes are verified).
+
+---
+
+## Supported Platforms & Installation
+
+SIRAG ships **10 platform-staged portable ZIPs** (tracked in [`plugins/packages/`](plugins/packages/) with [`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)) and **6 native MCP plugin bundles** (built via `build_skill_bundle.py --native` or downloadable from GitHub Actions `sirag-development-packages` artifacts).
+
+| Platform | Portable Package | Native MCP Bundle | Local Verification Status | Invocation |
+| --- | --- | --- | --- | --- |
+| **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (Active Windows host + `.agents/skills/sirag` `IN_SYNC` + 39-tool MCP) | `/sirag` |
+| **OpenCode v2** | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | `plugins/opencode/opencode.json` | **`CLI_LIVE_MCP_CONNECTED`** (`opencode v2.4.5` -> `✓ sirag connected`, skill extracted; LLM chat `NOT_RUN`) | `@sirag` |
+| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `$sirag` |
+| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Claude.ai / Desktop** | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `claude_desktop_config.json` | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP in Capabilities -> Skills |
+| **ChatGPT / Custom GPT** | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `custom-gpt-instructions.md` | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP or Custom GPT |
+| **Portable Agent Skills** | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `scripts/sirag_mcp.mjs` | `PASS_TRACKED_CANONICAL_BYTES` + live stdio MCP | `@sirag/SKILL.md` |
+
+### Quick Start
+
+```bash
+# 1. Stage SIRAG into your workspace (.agents/skills/sirag) and verify SHA-256 sync
+python scripts/install_local_skill.py --target workspace --force
+python scripts/install_local_skill.py --target workspace --check
+
+# 2. Run local research, language, and geospatial tools (Python 3.13+ & Node.js 22+)
 python -m scripts.diacritization.cli --op ADD --mode D1 --text "يعد البعد المكاني مؤشرا."
 python -m scripts.geolex.lookup --query "Miocene" --track G-04
 python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
 node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json
+
+# 3. Build & verify all 18 development/native MCP packages outside checkout
+python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native --built-only
+python scripts/check_skill_archives.py --tracked-only
+
+# 4. Run full local CI gates (install requirements-core-ci.txt or requirements-ci.txt in a venv)
+python scripts/check_workflows.py
+node scripts/run_node_tests.mjs
+python scripts/check_derived_indexes.py
+python scripts/overclaim_lint.py execution reports --strict-critical
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-For the full local validation suite, install the pinned dependencies from [requirements-ci.txt](requirements-ci.txt) into an isolated Python environment and run `python scripts/run_validation.py`, or run `node scripts/run_node_tests.mjs` (`464` tests), `python scripts/check_derived_indexes.py`, and `python scripts/overclaim_lint.py execution reports --strict-critical`. See [Dependencies](docs/DEPENDENCIES.md) for local MCP and feature prerequisites.
+See [`plugins/INSTALL_EN.md`](plugins/INSTALL_EN.md), [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md), and [`docs/PLATFORM_COMPATIBILITY.md`](docs/PLATFORM_COMPATIBILITY.md) for host-specific setup and isolated Python environment details.
 
-## Research workflows
+---
 
-| Work | SIRAG support |
-| --- | --- |
-| Sources and evidence | Catalog discovery, reference matching (`Crossref`/Retraction Watch `CC0`), claim-to-passage records, and systematic review (`PRISMA 2020` 27-item OA JATS structural audit). [Research workflows](docs/GENERAL_RESEARCH_WORKFLOW.md) |
-| Manuscripts, Word & ACR | Scoped review, advisory edits, non-destructive Academic Content Rationalization (`ACR`: 12 banks, 600 seed records, Silver-300 `95.67%` exact / `0` fact loss / `0` auto-deletes), and configurable bilingual DOCX output verified via live `Word 16.0 COM` + `PyMuPDF` multi-page TOC checks. [Document workflows](docs/RESEARCH_PRODUCTION_ROUTES.md) |
-| Translation and diacritization | Rule-based verification (`S0–S8`), `FLORES-200` (`CC BY-SA 4.0`) primary open benchmark (blind paired `N=80`: `Arm B +2.19 chrF++`; `FLORES+` optional), and bounded Arabic diacritization (`D0–D5` selective/full modes: `Q3 99.01%` against `QAC 0.4` + `Tanzil`, `MSA-20 98.48%` @ `50.38%`, `MSA-100 96.50%` @ `47.19%`). [Translation limits](docs/TRANSLATION_LIMITS.md) · [Diacritization limits](docs/DIACRITIZATION_LIMITS.md) |
-| GIS, Hydrology, OCR & GeoLex | Library-first spatial workflows, `MODFLOW 6.8.2`/`FloPy 3.12.0`, `USGS PHREEQC 1.6.2`, `EPA SWMM 1.0.1`, `QGIS 4.2.3`/`GDAL 3.13.3`/`Rasterio 1.5.2`, open local remote sensing (`NDVI`/`NDWI`/`NBR`; `GEE` optional), `ArcMap 10.9.1`, user-space `Tesseract 5.4.0` (`ara`/`eng`/`fra`), and GeoLex (`20,263` concepts enriched with `ISO/TC 211 MLGT`, `UNESCO Thesaurus`, and `GEMET SKOS`). [GIS guide](docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md) |
+## Repository Structure
 
-## Verification and data rights
+```text
+SIRAG/
+├── SKILL.md & standalone/SKILL.md   # Canonical root & portable single-file skill definitions
+├── AGENTS.md                        # Operating contract, scope lock, and mandatory research gates
+├── core/                            # Scope contracts, 16-role router, advisory dialogue, quality gates
+├── skills/                          # 61 specialist SKILL.md modules across 12 architectural functions
+├── scripts/                         # 39-tool MCP server (sirag_mcp.mjs), DIA/TR, GeoLex, ACR, CI gates
+├── adapters/                        # Isolated geospatial adapters (Python Geo, QGIS, ArcMap, ArcGIS Pro)
+├── knowledge/                       # 24 knowledge banks (GeoLex, ACR 12 banks, Gazetteer, Arabic Academic, AWIB)
+├── plugins/                         # 10 host adapters, tracked ZIPs + SHA256SUMS, install guides
+├── benchmarks/ & tests/             # Frozen holdouts, 464 Node tests, 353 Python tests, CI/CD regressions
+├── docs/ & reports/ & execution/    # Technical guides, limits, benchmark evidence, and phase receipts
+├── index.html & guide.html          # Bilingual GitHub Pages workbench & complete usage guide
+└── SIRAG_Brand_Kit/                 # Approved logos, icons, and scholarly banners
+```
 
-- **Automated CI & integrity (`v4.2.0-rc.1`):** `464/464` Node tests, `353` Python tests (including CI/CD regression suite `test_ci_cd_regressions.py`, workflow YAML gate `scripts/check_workflows.py`, live `Word 16.0 COM` + `ArcMap 10.9.1` + `QGIS 4.2.3`, and `5/5` CI jobs across Linux & Windows on [GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain)), `0` derived SQLite FTS5 index drift (`GeoLex` warm P95 `0.098 ms`, `ACR` warm P95 `0.027 ms`), `0` critical overclaim violations, and `18/18` byte-for-byte reproducible archives (`10/10` tracked ZIPs synced).
-- **Verified open/desktop engines (`WP-03` & `WP-05`):** Live `REFERENCE_VERIFIED` analytical/reference benchmarks on `MODFLOW 6.8.2 + FloPy 3.12.0` (`0.0 m` head error, `0.0%` mass balance), `USGS PHREEQC 1.6.2` (isolated Py3.12, `SI_calcite -> 0.0`), `EPA SWMM 1.0.1` (`0.0%` continuity error), `QGIS 4.2.3 / GDAL 3.13.3 / Rasterio 1.5.2`, `open_remote_sensing_local` (`NDVI`/`NDWI`/`NBR` + `NoData`), `ArcMap Desktop 10.9.1` (Py2.7), user-space `Tesseract 5.4.0` (`ara`/`eng`/`fra`, `CER = 0.0`, no Admin), and `22`-page bilingual `Microsoft Word 16.0 COM` (`5/5` live TOC printed pages matched). Optional cloud/gated services (`Google Earth Engine`, `FLORES+`) remain clearly separated and non-blocking.
-- **GeoLex & terminology (`WP-18`):** `20,263` concepts (`134` acronyms, `2,484` verified Arabic script equivalents, `79` multi-source `SOURCE_CORROBORATED` across `ISO/TC 211 MLGT`, `UNESCO Thesaurus`, and `GEMET SKOS`, `2,296` multilingual aligned glossary entries) alongside `30` §5.1 geographic branch packs, `10` groundwater subfields / `9` research indexes, `9` drainage jurisdiction profiles, and `42,000` Quality Max V2 checks (`218,079` historical diagnostic runs kept separate). [Limits](docs/LIMITATIONS.md) · [Benchmark methodology](docs/BENCHMARKS_AND_QUALITY.md) · [Closure matrix](execution/P13/aud01_12_closure_matrix.json)
+---
 
-The source code uses the [MIT License](LICENSE). Distributed datasets and vocabulary retain their upstream terms and attribution. [Data licenses](DATA_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+## License, Data Rights & Attribution
 
-> **Verification Disclosure (P13 §9):** Independent pre-release human expert adjudication (`HUMAN_GOLD`, `EXPERT_REVIEWED`, `INDEPENDENT_ACCEPTED`) is explicitly **deferred to post-release researcher/user evaluation** and is never fabricated (`0` claimed human Gold records). Verification relies on: (1) deterministic automated test suites and CI gates, (2) published human-created external references — including `Tanzil` + `QAC 0.4`, `ISO/TC 211 MLGT`, `UNESCO Thesaurus`, `GEMET SKOS`, `FLORES-200`, `Crossref`/Retraction Watch (`CC0`), and worked analytical/USGS benchmarks, and (3) evidence-backed AI critical review (`SILVER`). All outputs remain `suggest-only` under the researcher's final scientific responsibility. Feedback is welcomed via the [Researcher Feedback template](.github/ISSUE_TEMPLATE/researcher-feedback.yml).
-
-## Platform packages
-
-- **Portable skill (`v4.2.0-rc.1` / `4.1.0` manifests).** Choose a ZIP from [platform downloads](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) (10 platform-staged archives) and match it against [SHA256SUMS](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
-- **Native plugin with local MCP.** Codex, Claude Code, Copilot CLI, Cursor, Antigravity, and Gemini CLI have native packages (`39` MCP tools + full `core/` including `ACR` + `knowledge/`). Download `sirag-development-packages` from **Artifacts** in a green [GitHub Actions run on main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain), or build locally via `python scripts/build_skill_bundle.py --native --out dist/native`. [Install guide](plugins/INSTALL_EN.md#native-plugins-with-local-mcp) · [Compatibility](docs/PLATFORM_COMPATIBILITY.md)
+- **Source Code:** Licensed under the [MIT License](LICENSE).
+- **Distributed Datasets & Lexicons:** Retain their upstream licenses and attribution — see [DATA_LICENSES.md](DATA_LICENSES.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [NOTICE.md](NOTICE.md). Out-of-repo evaluation corpora (`Tanzil`, `QAC 0.4`, `FLORES+`, `ISO/TC 211 MLGT`, `Crossref`/Retraction Watch) are strictly reference-only and never redistributed inside SIRAG packages.
+- **Contributing & Security:** See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [LIMITATIONS.md](docs/LIMITATIONS.md).

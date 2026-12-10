@@ -1,54 +1,264 @@
+<div dir="rtl">
+
 <p align="center">
-  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" alt="سِرَاج | SIRAG" width="100%">
+  <img src="SIRAG_Brand_Kit/03_Banners/sirag-banner-approved.webp" alt="SIRAG | سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي" width="960">
 </p>
 
-# سِرَاج | SIRAG
+<h1 align="center">سِرَاج | SIRAG</h1>
 
-**سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**
+<p align="center">
+  <strong>الذكاء العلمي للبحث والتحليل الجغرافي</strong><br>
+  <strong>Scientific Intelligence for Research and Analysis in Geography</strong><br>
+  <em>إنارة المعرفة الجغرافية — Illuminating Geographic Knowledge</em>
+</p>
 
-**SIRAG — Scientific Intelligence for Research and Analysis in Geography.**
+<p align="center" dir="ltr">
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml"><img src="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI Validation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1"><img src="https://img.shields.io/badge/Release-v4.2.0--rc.1%20(4.1.0%20manifests)-1e3a5f.svg" alt="Release v4.2.0-rc.1"></a>
+  <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
+  <img src="https://img.shields.io/badge/MCP%20Tools-39%20Local%20Stdio-0d9488.svg" alt="39 MCP Tools">
+  <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
+  <img src="https://img.shields.io/badge/Platforms-10%20Agent%20Hosts-4338ca.svg" alt="10 Platforms">
+</p>
 
-*إنارة المعرفة الجغرافية — Illuminating Geographic Knowledge.*
+<p align="center">
+  <a href="README.md"><strong>English README</strong></a> ·
+  <a href="https://ahmadibrahim4geo.github.io/SIRAG/"><strong>منصة الويب التفاعلية</strong></a> ·
+  <a href="https://ahmadibrahim4geo.github.io/SIRAG/guide.html"><strong>دليل الاستخدام الكامل</strong></a> ·
+  <a href="standalone/SKILL.md"><strong>المهارة المستقلة</strong></a> ·
+  <a href="plugins/INSTALL_AR.md"><strong>دليل التثبيت</strong></a> ·
+  <a href="docs/USER_GUIDE_V4.md"><strong>دليل المستخدم</strong></a> ·
+  <a href="SIRAG_CI_CD_REMEDIATION_REPORT.md"><strong>تقرير تدقيق CI/CD</strong></a>
+</p>
 
-سِراج مهارة بحثية وأدوات محلية بالعربية والإنجليزية لاكتشاف المصادر، ومراجعة الأبحاث، وترشيد المحتوى الأكاديمي (`ACR`)، وتشكيل العربية، وتدقيق الترجمة العلمية، وهيدرولوجيا الأسطح والسيول والمياه الجوفية والهيدروليكا، والذكاء المكاني والاستشعار عن بُعد وإنترنت الأشياء للقراءة فقط. يضم **مرشح الإصدار `v4.2.0-rc.1`** (ببيانات مكونات **`4.1.0`**) ‏**61 مهارة متخصصة** و**16 دورًا للهيئة البحثية** و**128 منهجية متتبَّعة** (`101` أساسية + `27` v2.0) و**39 أداة MCP محلية** و**30 فرعًا جغرافيًا** و**12 بنك معرفة لترشيد المحتوى الأكاديمي** (`600` سجل تأسيسي + `25` قاعدة) و**20,263 مفهومًا في GeoLex** (`2,484` مقابلًا عربيًا موثّقًا و`134` اختصارًا).
+---
 
-[English](README.md) · [واجهة الويب](https://ahmadibrahim4geo.github.io/SIRAG/) · [دليل الاستخدام الشامل](https://ahmadibrahim4geo.github.io/SIRAG/guide.html) · [وسم الإصدار `v4.2.0-rc.1`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1) · [المهارة المستقلة](standalone/SKILL.md) · [دليل المستخدم](docs/USER_GUIDE_V4.ar.md) · [فهرس المعرفة](docs/KNOWLEDGE_INDEX.md)
+## الرؤية والهوية العلمية
 
-## بداية الاستخدام
+**سِرَاج (SIRAG)** هو **إطار بحثي مفتوح المصدر، ومهارة وكلاء ذكاء اصطناعي محمولة، ومجموعة أدوات MCP محلية** ثنائية اللغة (العربية / الإنجليزية مع دعم متعدد اللغات)، صُمِّم خصيصًا لخدمة **البحث الجغرافي، وعلوم الأرض والجيولوجيا، والهيدرولوجيا والمياه الجوفية، والاستشعار عن بُعد، والخرائط العلمية، وإنتاج وتحكيم المخطوطات والرسائل الأكاديمية**.
 
-- **واجهة الويب.** جهّز طلبًا بحثيًا وتصفّح مصادر البيانات المرشحة والمناهج بالعربية أو الإنجليزية. تولّد الصفحة الطلب وتنسخه. تعمل معالجة الملفات داخل المضيف أو بالأدوات المحلية.
-- **المهارة المستقلة.** حمّل [SKILL.md](standalone/SKILL.md) في مضيف متوافق. يستخدم سير العمل الأدوات المتاحة في ذلك المضيف.
-- **التشغيل المحلي.** من نسخة المستودع، استخدم Python 3.13+ وNode.js 22 أو أحدث. تعمل الأوامر التالية على أمثلة وقواعد معرفة مرفقة.
+بدلًا من التعامل مع النماذج اللغوية كمولِّد نصي حرّ غير منضبط، يُخضِع «سِراج» كل مهمة علمية إلى **بروتوكول بحثي حتمي قابل للتدقيق، ومقيَّد بالأدلة، وغير إتلافي**:
 
-```sh
+1. **قفل النطاق والتفويض الصريح (Scope Lock):** التدقيق الإملائي يبقى إملائيًا فقط، والتقرير النقدي لا يمسّ الملفات، والشبكة الخارجية محظورة افتراضيًا (`DENY`) حتى يفوِّضها الباحث صراحةً.
+2. **ربط الادعاءات بمواضع الأدلة:** يُربط كل ادعاء جوهري بموضع دليل مُعايَن مع تصنيف مستوى الوصول (`FULL_TEXT` أو `ABSTRACT` أو `METADATA_ONLY` أو `UNAVAILABLE`) دون اختلاق مراجع أو أرقام أو إحداثيات أو صفحات.
+3. **الحماية غير الإتلافية (Copy-on-Write):** تُحفظ أصول المخطوطات والبيانات وبصماتها (`SHA-256`) دون تعديل، ويُكتب كل مخرج مصرَّح به في مسار جديد مع قراءة خلفية (`readback`) للتحقق.
+4. **أولوية المكتبات العلمية القابلة للتكرار (Library-First):** تعتمد التحليلات المكانية افتراضيًا على مكتبات Python العلمية (`GeoPandas` و`Shapely` و`Rasterio` و`PyProj` و`FloPy` و`PHREEQC` و`SWMM`)، ولا تُستدعى برمجيات GIS المكتبية (`QGIS` و`ArcMap` و`ArcGIS Pro`) إلا عند الطلب الصريح أو الحاجة لمخرج أصلي.
+5. **الصدق المنهجي وحدود التحقق:** يميّز النظام بوضوح بين الأدلة الآلية الحتمية (`PASS`) والمقاييس المرجعية (`REFERENCE_VERIFIED`) والتكاملات الاختيارية (`NOT_RUN`) والتحكيم البشري المتخصص المؤجَّل لما بعد الإتاحة (`BLOCKED_HUMAN` — `0` سجلات ذهب بشري مُدَّعاة).
+
+---
+
+## نظرة رقمية سريعة (مُستخرَجة من السجل المركزي)
+
+| المكوِّن | العدد الفعلي | المصدر المرجعي في المستودع |
+| --- | ---: | --- |
+| **المهارات التخصصية** | **61** | [`skills/`](skills/) · [`SKILL.md`](SKILL.md) · [`standalone/SKILL.md`](standalone/SKILL.md) |
+| **أدوار الهيئة البحثية** | **16** | [`core/role-router/academic-product.mjs`](core/role-router/academic-product.mjs) · [`role-capabilities.json`](core/role-router/role-capabilities.json) |
+| **المناهج العلمية المفهرسة** | **128** (`101` أساسية + `27` v2.0) | [`reports/METHOD_ACCEPTANCE_MATRIX.json`](reports/METHOD_ACCEPTANCE_MATRIX.json) · [`V2_METHOD_ACCEPTANCE_MATRIX.json`](reports/V2_METHOD_ACCEPTANCE_MATRIX.json) |
+| **أدوات MCP المحلية (`stdio`)** | **39** | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
+| **المجالات والفروع الجغرافية** | **7** مجالات · **30** فرعًا | [`knowledge/branches/`](knowledge/branches/) · [`knowledge/groundwater/`](knowledge/groundwater/) |
+| **معجم GeoLex العلمي** | **20,263** مفهومًا · **2,484** عربيًا · **134** اختصارًا | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
+| **الكيانات الجغرافية والجيولوجية** | **15,873** موضعًا · **4,741** وحدة جيولوجية | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
+| **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
+| **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
+| **المنصات وحزم التوزيع** | **10** منصات وكلاء · **18** حزمة موثَّقة | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
+| **الاختبارات الآلية وبوابات CI** | **464** Node · **353** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
+
+---
+
+## معمارية النظام والهيئة البحثية المتكاملة
+
+<div dir="ltr">
+
+```mermaid
+flowchart TB
+    U["طلب الباحث (عربي / إنجليزي / متعدد اللغات)"] --> TC["عقد المهمة وقفل النطاق (TaskContract)<br/>core/role-router/router.mjs"]
+    TC --> RB["الهيئة البحثية المتكاملة (16 دورًا)<br/>المدير · المدقق المصدري · محلل GIS · الكارتوغرافي · المحرر · Role R مقابل Role E · الجودة"]
+    RB --> SK["61 مهارة تخصصية عبر 12 وظيفة معمارية<br/>PLAN · LITERATURE · EVIDENCE · DATA · ANALYSIS · LANGUAGE<br/>WRITING · REVIEW · INTEGRITY · VISUAL · DELIVERY · REPRO"]
+    SK --> MCP["39 أداة MCP محلية (stdio JSON-RPC 2.0)<br/>scripts/sirag_mcp.mjs"]
+    MCP --> KB["طبقة بنوك المعرفة والمعاجم المحلية<br/>GeoLex (20,263) · Gazetteer (15,873) · Geoscience (4,741)<br/>ACR 12 بنكًا (600) · Holdout عربي (300) · المسرد المشترك (2,296)"]
+    MCP --> ENG["محركات الحوسبة المكانية والمستندات الموثّقة<br/>Python Geo · MODFLOW 6 · PHREEQC · SWMM · الاستشعار المحلي<br/>QGIS 4.2.3 · ArcMap 10.9.1 · ArcGIS Pro 3.6 · Word 16 COM · Tesseract 5.4"]
+    KB --> QA["بوابات الحوكمة وبصمات SHA-256 وW3C PROV / RO-Crate<br/>نسخ عند الكتابة · منع التهويل · عزل Holdout · مخرجات اقتراحية تحت قرار الباحث"]
+    ENG --> QA
+```
+
+</div>
+
+### أدوار الهيئة البحثية الستة عشر (فصل وظيفي بين التنفيذ والفحص)
+
+يوجِّه «سِراج» الطلب البحثي إلى الأدوار اللازمة فقط ضمن النطاق المعتمد، مع فصل وظيفي واضح بين الكتابة والتحرير (`Role R`) والفحص العلمي المستقل (`Role E`) وضمان الجودة دون ادعاء تحكيم بشري:
+
+| المرحلة | الأدوار (`16` دورًا) | المسؤولية الجوهرية |
+| --- | --- | --- |
+| **التوجيه والتصميم** | `director`, `methods-specialist` | قفل عقد المهمة والصلاحيات وموافقات الباحث، وبناء مصفوفة (الهدف ← البيانات ← المنهج ← المخرج ← التحقق). |
+| **الأدلة والبيانات** | `literature-researcher`, `data-collector`, `source-verifier` | البحث المصرَّح به في الأدبيات والبيانات، وضبط التراخيص، والتحقق من الـ DOI والانسحابات ومواضع الأدلة الدقيقة. |
+| **التحليل الكمي والمكاني** | `statistician`, `gis-analyst` | التحقق من الافتراضات والمقامات والمعادلات والإحصاء المكاني (`OLS`/`GWR`/`MGWR`) والإسقاط المتري والمعالجة المكانية. |
+| **الخرائط والمرئيات** | `cartographer`, `visualization-specialist` | فرض التمثيل الكوروبليثي للنسب والرموز النسبية للأعداد، ولوحات الألوان المتاحة، وفحص تطابق التسميات والإحالات مع النص. |
+| **الصياغة واللغة** | `academic-writer`, `language-editor` | الكتابة ضمن المخطط المعتمد فقط، والتدقيق العربي/الإنجليزي، والتشكيل (`D0–D5`)، وتدقيق الترجمة (`S0–S8`)، وترشيد المحتوى (`ACR`). |
+| **التحكيم والسلامة والتسليم** | `domain-specialist`, `scientific-reviewer`, `integrity-reviewer`, `document-specialist`, `quality-assurance` | الفحص النقدي المنفصل (`Role E`)، وبوابات الخصوصية والمنشأ ومنع التهويل، وبناء مستندات Word/الفهارس الحية، والقراءة الخلفية للمخرج. |
+
+---
+
+## الإمكانات العلمية والبحثية والجغرافية واللغوية
+
+| المحور | الإمكانات المنفَّذة والمتحقَّق منها | الأدلة والمرجعيات |
+| --- | --- | --- |
+| **المصادر والأدلة والمراجعات المنهجية** | اكتشاف البيانات، ومطابقة المراجع عبر `Crossref` و`Retraction Watch (CC0)`، وربط الادعاءات بمواضع النصوص، وتدقيق `PRISMA 2020` البنيوي للبنود الـ`27`، وتقييم الانحياز (`RoB 2`/`ROBINS-I`/`NOS`/`QUADAS-2`)، وتصدير `RIS`/`BibTeX`/`CSL JSON`/المراجع العربية. | [`GENERAL_RESEARCH_WORKFLOW.md`](docs/GENERAL_RESEARCH_WORKFLOW.md) · [`SIRAG_Independent_Advanced_Research_Methodology_Addendum.md`](docs/SIRAG_Independent_Advanced_Research_Methodology_Addendum.md) |
+| **المخطوطات ومستندات Word و`ACR`** | المراجعة المقيَّدة بالنطاق (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs`)، وتنسيق وإصلاح ترقيم وفهارس الرسائل والتحقق منها حيًا عبر `Microsoft Word 16.0 COM` + `PyMuPDF` (`22` صفحة ثنائية اللغة: مطابقة `5/5` صفحات فهرس)، و**ترشيد المحتوى الأكاديمي (`ACR`)** (`12` بنكًا، `600` سجل، `Silver-300`: دقة `95.67%`، `0` فقد حقائق، `0` حذف تلقائي). | [`RESEARCH_PRODUCTION_ROUTES.md`](docs/RESEARCH_PRODUCTION_ROUTES.md) · [`SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md`](docs/SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md) |
+| **التشكيل العربي وتدقيق الترجمة العلمية** | تشكيل عربي منضبط (`D0–D5` انتقائي وكامل) يحفظ الحروف الأساسية والهمزات والأرقام و`EPSG`/`DOI` والآيات القرآنية (`﴿...﴾` بحماية `G9` عبر كل الوحدات؛ `Q3 99.01%` مقابل `QAC 0.4` + `Tanzil`؛ `MSA-20 98.48%` عند `50.38%`، و`MSA-100 96.50%` عند `47.19%`). وتدقيق ترجمة (`S0–S8`) يكشف تبديل القيم والكيانات وعكس النفي وتغيّر الوحدات باعتماد `FLORES-200` (`CC BY-SA 4.0`) معيارًا مفتوحًا أساسيًا (تقييم أعمى `N=80`: فرق `+2.19 chrF++`). | [`DIACRITIZATION_LIMITS.md`](docs/DIACRITIZATION_LIMITS.md) · [`TRANSLATION_LIMITS.md`](docs/TRANSLATION_LIMITS.md) |
+| **GIS والهيدرولوجيا والمياه الجوفية والاستشعار** | مسارات تحليل مكاني وإحصاء مكاني (`GeoPandas`, `Shapely`, `Rasterio`, `PyProj`, `SciPy`, `Scikit-Learn`, `XGBoost`)، واستشعار محلي مفتوح (`NDVI`/`NDWI`/`NBR` + `NoData`)، ونمذجة هيدرولوجية وهيدروجيوكيميائية (`MODFLOW 6.8.2 + FloPy 3.12.0`, `USGS PHREEQC 1.6.2`, `EPA SWMM 1.0.1`)، ومحولات مكتبية معزولة مختبَرة حيًا على **ArcGIS Pro 3.6.0** (`ArcInfo`, `arcpy.mp`, `arcpy.analysis.Buffer`) و**ArcMap 10.9.1** (`Py 2.7`, `arcpy.mapping`) و**QGIS 4.2.3** (`.qgz` + طباعة `300-DPI`). | [`GEOSPATIAL_RESEARCH_INTELLIGENCE.md`](docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md) · [`BENCHMARKS_AND_QUALITY.md`](docs/BENCHMARKS_AND_QUALITY.md) |
+| **الكارتوغرافيا وOCR وإعادة الإنتاج** | لوحات ألوان إدراكية، وفحص تمثيل النسب مقابل الأعداد، ورسم خرائط ثنائية اللغة بدقة `300-DPI`، و`Tesseract 5.4.0` في مساحة المستخدم (`ara`/`eng`/`fra`، `CER = 0.0` دون Admin)، وتصدير `W3C PROV` / `RO-Crate` / `Croissant`، و`20` مثالًا علميًا محلولًا من المراجع القياسية (`EX-01`..`EX-20`). | [`SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md`](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) |
+| **الأمن والخصوصية والحوكمة** | حظر الشبكة افتراضيًا، وكشف حقن الأوامر وتنقيح الأسرار، وحظر روابط NTFS وsymlinks ومسارات UNC وZip Slip، ومعالجة مسارات Windows 8.3 بأمان، وإخفاء إحداثيات المرضى والمواقع الأثرية، وبوابة فحص YAML (`check_workflows.py`)، وفاحص منع التهويل (`--strict-critical`). | [`SECURITY.md`](SECURITY.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`DATA_LICENSES.md`](DATA_LICENSES.md) |
+
+---
+
+## المهارات وأدوات MCP وبنوك المعرفة
+
+<details>
+<summary><strong>استعراض المهارات التخصصية الـ61 (موزَّعة على 12 وظيفة معمارية)</strong></summary>
+
+- **التخطيط والجدوى (`PLAN`):** `research-planning`, `research-feasibility`, `spatial-methodology-discovery`
+- **الأدبيات واكتشاف البيانات (`LITERATURE`):** `literature-review`, `systematic-review`, `research-gap-detection`, `bibliometrics`, `data-source-discovery`, `local-geospatial-data-discovery`
+- **الأدلة والتحقق (`EVIDENCE`):** `source-verification`, `claim-evidence-verification`, `scientific-document-intelligence`
+- **فحص وجودة البيانات (`DATA`):** `geospatial-data-inspection`, `scientific-data-quality`, `data-preparation`, `field-research`
+- **التحليل الكمي والمكاني (`ANALYSIS`):** `statistical-analysis`, `equation-validation`, `geographic-analysis`, `spatial-analysis`, `spatial-statistics`, `network-analysis`, `terrain-analysis`, `hydrological-analysis`, `multicriteria-analysis`, `remote-sensing-analysis`, `geospatial-engine-selection`
+- **اللغة والتشكيل والترجمة (`LANGUAGE`):** `arabic-proofreading`, `english-proofreading`, `academic-translation`, `arabic-diacritization`
+- **الكتابة الأكاديمية (`WRITING`):** `scientific-writing`, `arabic-geographic-academic-writing`, `writing-style-learning`, `academic-writing-authenticity`
+- **التحكيم والمراجعة النقدية (`REVIEW`):** `scientific-review`, `contradiction-detection`, `thesis-consistency`, `peer-review`, `research-defense`, `reviewer-response`, `geospatial-analysis-review`
+- **الأخلاقيات والنزاهة (`INTEGRITY`):** `publication-ethics`
+- **الكارتوغرافيا والمرئيات (`VISUAL`):** `map-analysis`, `table-analysis`, `chart-analysis`, `scientific-cartography`, `cartographic-color-science`, `cartographic-symbolization`, `scientific-map-production`, `cartographic-quality-assurance`, `scientific-visualization`
+- **هندسة وإخراج المستندات (`DELIVERY`):** `document-production`, `scientific-document-architecture`, `arabic-academic-formatting`, `thesis-dissertation-structure`, `scientific-report-production`, `academic-document-indexing`, `academic-document-quality-assurance`
+- **إعادة الإنتاج والأدوات (`REPRO`):** `research-tool-generation`, `research-reproducibility`
+
+</details>
+
+<details>
+<summary><strong>استعراض أدوات MCP المحلية الـ39 (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
+
+- **اكتشاف المصادر والبيانات (7):** `sirag_discover_geodata`, `sirag_discover_literature`, `sirag_discover_data_sources`, `sirag_data_source_product`, `sirag_audit_source_report`, `sirag_read_source_folder`, `sirag_source_learning_plan`
+- **الأدلة والتحكيم والإشراف (10):** `sirag_audit_academic_evidence`, `sirag_review_flow`, `sirag_export_references`, `sirag_verify_reference`, `sirag_verify_claim_support`, `sirag_review_reporting`, `sirag_multi_layer_review`, `sirag_examiner_review`, `sirag_supervision`, `sirag_numeric_consistency`
+- **المخطوطات وDOCX والحوار (9):** `sirag_audit_academic_text`, `sirag_plan_page_budget`, `sirag_advisory_session`, `sirag_session_charter`, `sirag_review_manuscript`, `sirag_build_formatted_docx`, `sirag_audit_long_pdf`, `sirag_repair_academic_numbering`, `sirag_apply_advisory_edits`
+- **اللغة العربية والترجمة (4):** `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, `sirag_term_consistency`
+- **GeoLex والمعادلات والمناهج والمنشأ (9):** `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa`, `sirag_search_methods`, `sirag_lookup_knowledge`, `sirag_benchmark_status`, `sirag_extract_task_contract`, `sirag_export_provenance`
+
+للتفاصيل والمعاملات: [`plugins/INSTALL_AR.md`](plugins/INSTALL_AR.md)
+
+</details>
+
+### بنوك المعرفة والمعاجم والمصادر العلمية
+
+| البنك / المعجم | الحجم والتغطية الفعلية | السلامة والحدود المُفصح عنها |
+| --- | --- | --- |
+| **معجم GeoLex (`knowledge/geolex/`)** | `20,263` مفهومًا · `2,484` مقابلًا عربيًا موثَّقًا (منها `79` `SOURCE_CORROBORATED` عبر `ISO/TC 211` و`UNESCO` و`GEMET SKOS`) · `134` اختصارًا | فهرس `SQLite FTS5` بزمن P95 دافئ `0.098 ms` (`30.96 ms` بارد)؛ ويبقى `17,777` مسودة عربية غير محسومة ضمن خارطة التوسع. |
+| **معجم المواضع والكيانات الجيولوجية** | `15,873` موضعًا تاريخيًا وحديثًا (`valid_from`/`valid_to` مع حجب المواقع الأثرية) + `4,741` وحدة ليثوستراتيغرافية وجيومورفولوجية (`G-A04`) | فصل صارم بين أسماء المواضع والتكوينات الجيولوجية مع الامتناع الصريح عند المجهول. |
+| **بنوك `ACR` الاثنا عشر** | `12` بنكًا (`KB01`–`KB12`) · `600` سجل تأسيسي فريد (`510` عربي + `90` متعدد اللغات) · `25` قاعدة مؤصَّلة | `0` انحراف في `acr_fts5.sqlite` و`0` تداخل مع مجموعات الاختبار؛ هدف المليون سجل مُفصح عنه كخارطة طريق مستقبلية. |
+| **بنك العربية الأكاديمية و`AWIB`** | مجموعة `Holdout` مجمدة من `300` جملة (`SHA-256: a6a00056...`) + `160` بنك أخطاء تطوير + `160` أمثلة مقابلة صحيحة + بذرة `AWIB` | `0` تسرب عبر جميع ملفات التطوير الـ`22`، مع حماية كاملة للآيات القرآنية (`G9`). |
+| **المسرد المشترك وحزم الفروع** | `2,296` مدخلًا متعدد اللغات · `30` فرعًا جغرافيًا · `10` فروع مياه جوفية · `9` أكواد تصريف إقليمية · `45` معادلة · `34` مسارًا | `42,000` اختبار Quality Max V2 مفصولة عن السجلات التاريخية (`218,079`). |
+
+---
+
+## أدلة التحقق الفعلية والحدود الصريحة
+
+### 1. الإمكانات المنفَّذة والمتحقَّق منها آليًا ومرجعيًا
+
+| بوابة التحقق | البيئة | النتيجة المُشاهَدة | الدليل |
+| --- | --- | --- | --- |
+| **GitHub Actions CI (`5/5` وظائف)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [التشغيل `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [ملف CI](.github/workflows/validate.yml) |
+| **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `464/464` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
+| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `353` اختبارًا (`0` فشل؛ `352/353` حيًا على Windows + اختبار `test_map_native` العربي عبر `libraqm` **PASS** على Linux CI) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **فحص YAML وسلامة الحزم الـ18** | Linux وWindows | `18/18` حزمة مبنية (`1,103` ملفًا) + `10/10` حزم متعقَّبة مطابقة لـ `SHA256SUMS` بايتًا ببايت (`0` انحراف) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
+| **الفهارس المشتقة ومنع التهويل** | Linux وWindows (متوافق مع `cp1252`) | `0` انحراف FTS5 · `0` مخالفات حرجة · `0` تسريب مسارات محلية | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
+| **محركات GIS وWord وOCR الحية** | محطة عمل Windows المحلية | **ArcGIS Pro 3.6.0** (`Py 3.13.7`، `ArcInfo`، `arcpy.mp`، تنفيذ حي لـ `arcpy.analysis.Buffer`)، **ArcMap 10.9.1** (`Py 2.7.18`، `ArcInfo`)، **QGIS 4.2.3** (`.qgz` + طباعة `300-DPI`)، **Word 16.0 COM** (`2/2` حي + `22` صفحة فهرس `5/5`)، **Tesseract 5.4.0** (`ara`/`eng`/`fra`، `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
+| **الهيدرولوجيا والاستشعار المفتوح** | بيئات محلية معزولة | `MODFLOW 6.8.2 + FloPy 3.12.0` (`0.0 m` خطأ و`0.0%` توازن كتلة)، `USGS PHREEQC 1.6.2` (`SI_calcite -> 0.0`)، `EPA SWMM 1.0.1` (`0.0%` استمرارية)، استشعار محلي `NDVI`/`NDWI`/`NBR` + `20/20` مثالًا علميًا منشورًا (`EX-01`..`EX-20`) — **REFERENCE_VERIFIED** | [`execution/P13/aud01_12_closure_matrix.json`](execution/P13/aud01_12_closure_matrix.json) |
+
+### 2. ما يبقى مؤجَّلًا أو اختياريًا أو يتطلب تحكيمًا بشريًا
+
+> **إفصاح حدود التحقق (P13 §9):** نجاح اختبارات GitHub Actions يثبت سلامة البرمجيات والحزم والمقاييس المرجعية الحتمية فقط، ولا يُعد بديلًا عن التحكيم العلمي البشري.
+> - **التحكيم البشري المتخصص (`HUMAN_GOLD` / `EXPERT_REVIEWED` / `INDEPENDENT_ACCEPTED`):** مؤجَّل صراحةً كـ `BLOCKED_HUMAN` (`0` سجلات ذهب بشري مُدَّعاة) إلى مرحلة تقييم الباحثين والخبراء بعد الإتاحة ([نموذج ملاحظات الباحثين](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
+> - **التكاملات السحابية/المقيَّدة الاختيارية:** `Google Earth Engine` و`FLORES+` (`HTTP 401`، مع اعتماد `FLORES-200` المفتوح أساسيًا) تبقى اختيارية وغير حاجبة.
+> - **واجهات المضيفات السحابية أو غير المثبَّتة محليًا:** الرفع التفاعلي داخل واجهات المضيفات الخارجية غير المثبَّتة على الجهاز (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) يبقى صراحةً `NOT_RUN` مع التحقق الكامل من حزمها وخادم MCP المحلي الـ`39` أداة.
+
+---
+
+## المنصات المدعومة وطرق التثبيت والاستخدام
+
+يوفر «سِراج» **10 حزم محمولة** مهيأة لكل مضيف في [`plugins/packages/`](plugins/packages/) (مع [`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS))، إضافةً إلى **6 إضافات MCP أصلية** قابلة للبناء محليًا أو للتنزيل من `Artifacts` في GitHub Actions.
+
+| المنصة | الحزمة المحمولة | الإضافة الأصلية / MCP | حالة التحقق المحلي | الاستدعاء |
+| --- | --- | --- | --- | --- |
+| **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 39 أداة MCP) | `/sirag` |
+| **OpenCode v2** | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | `plugins/opencode/opencode.json` | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
+| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
+| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Claude.ai / Desktop** | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `claude_desktop_config.json` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
+| **ChatGPT / Custom GPT** | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `custom-gpt-instructions.md` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
+| **Portable Agent Skills** | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `scripts/sirag_mcp.mjs` | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP حي | `@sirag/SKILL.md` |
+
+### البدء السريع
+
+<div dir="ltr">
+
+```bash
+# 1. تثبيت المهارة في مساحة العمل (.agents/skills/sirag) والتحقق من بصماتها
+python scripts/install_local_skill.py --target workspace --force
+python scripts/install_local_skill.py --target workspace --check
+
+# 2. تشغيل أدوات التشكيل وGeoLex والكيانات والمعادلات (Python 3.13+ وNode.js 22+)
 python -m scripts.diacritization.cli --op ADD --mode D1 --text "يعد البعد المكاني مؤشرا."
 python -m scripts.geolex.lookup --query "Miocene" --track G-04
 python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
 node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json
+
+# 3. بناء وفحص جميع الحزم الـ18 (بما فيها 6 إضافات MCP أصلية) خارج المستودع
+python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native --built-only
+python scripts/check_skill_archives.py --tracked-only
+
+# 4. تشغيل بوابات التحقق الكاملة محليًا (داخل بيئة معزولة بـ requirements-core-ci.txt أو requirements-ci.txt)
+python scripts/check_workflows.py
+node scripts/run_node_tests.mjs
+python scripts/check_derived_indexes.py
+python scripts/overclaim_lint.py execution reports --strict-critical
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-للتحقق المحلي الكامل، ثبّت تبعيات [requirements-ci.txt](requirements-ci.txt) في بيئة Python معزولة، ثم شغّل `python scripts/run_validation.py`، أو شغّل `node scripts/run_node_tests.mjs` (`464` اختبارًا)، و`python scripts/check_derived_indexes.py`، و`python scripts/overclaim_lint.py execution reports --strict-critical`. يوضح [دليل الاعتماديات](docs/DEPENDENCIES.md) متطلبات MCP والأدوات المتخصصة.
+</div>
 
-## مسارات العمل
+انظر [`plugins/INSTALL_AR.md`](plugins/INSTALL_AR.md) و[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) و[`docs/PLATFORM_COMPATIBILITY.md`](docs/PLATFORM_COMPATIBILITY.md) لتفاصيل التثبيت حسب كل منصة.
 
-| المهمة | دعم سِراج |
-| --- | --- |
-| المصادر والأدلة | اكتشاف البيانات، ومطابقة المراجع (`Crossref`/Retraction Watch `CC0`)، وربط الادعاءات بمواضع الأدلة، وفحص `PRISMA 2020` البنيوي للبنود الـ`27`. [مسارات البحث](docs/GENERAL_RESEARCH_WORKFLOW.md) |
-| مراجعة الأبحاث وWord وACR | مراجعة ضمن النطاق، وتطبيق التعديلات المعتمدة، وترشيد المحتوى الأكاديمي غير الإتلافي (`ACR`: 12 بنكًا، 600 سجل، `Silver-300` بدقة `95.67%` وصفر فقد حقائق وصفر حذف تلقائي)، وإخراج مستندات DOCX ثنائية اللغة متحقق منها حيًا عبر `Word 16.0 COM` + `PyMuPDF` وفحص الفهارس المطبوعة. [مسارات المستندات](docs/RESEARCH_PRODUCTION_ROUTES.md) |
-| الترجمة والتشكيل | تدقيق الترجمة (`S0–S8`) باعتماد `FLORES-200` (`CC BY-SA 4.0`) معيارًا مفتوحًا أساسيًا (تقييم أعمى `N=80`: فرق `+2.19 chrF++`؛ وبقاء `FLORES+` اختياريًا)، وتشكيل عربي منضبط (`D0–D5` بوضعين انتقائي وكامل: `Q3 99.01%` مقابل `QAC 0.4` + `Tanzil`، و`MSA-20 98.48%` عند تغطية `50.38%`، و`MSA-100 96.50%` عند `47.19%`). [حدود الترجمة](docs/TRANSLATION_LIMITS.md) · [حدود التشكيل](docs/DIACRITIZATION_LIMITS.md) |
-| GIS والهيدرولوجيا وOCR وGeoLex | تحليل مكاني بالمكتبات المحلية، وتشغيل `MODFLOW 6.8.2`/`FloPy 3.12.0` و`USGS PHREEQC 1.6.2` و`EPA SWMM 1.0.1` و`QGIS 4.2.3`/`GDAL 3.13.3`/`Rasterio 1.5.2` والاستشعار المحلي المفتوح (`NDVI`/`NDWI`/`NBR` مع بقاء `GEE` اختياريًا) و`ArcMap 10.9.1` و`Tesseract 5.4.0` في مساحة المستخدم (`ara`/`eng`/`fra`)، ومعجم GeoLex المُثرى بـ`ISO/TC 211 MLGT` ومكنز `اليونسكو` و`GEMET SKOS`. [دليل GIS](docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md) |
+---
 
-## حدود التحقق وحقوق البيانات
+## هيكل المستودع
 
-- **الاختبارات الآلية وبوابات CI (`v4.2.0-rc.1`):** ‏`464/464` اختبار Node، و`353` اختبار Python (تشمل حزمة اختبارات Regression `test_ci_cd_regressions.py` وبوابة فحص YAML/Workflow `scripts/check_workflows.py` واختبارات `Word 16.0 COM` و`ArcMap 10.9.1` و`QGIS 4.2.3` الحية ونجاح وظائف CI الخمس `offline` و`windows-offline` و`tracked-package-sync` و`native-fixtures` و`academic-render` على [GitHub Actions](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain))، وصفر انحراف في فهارس SQLite FTS5 (`GeoLex` P95=`0.098 ms`، `ACR` P95=`0.027 ms`)، وصفر مخالفات حرجة في فاحص منع التهويل، و`18/18` حزمة متطابقة بايت-ببايت (`10/10` حزم متعقّبة متزامنة).
-- **المحركات العلمية والمكتبية الموثَّقة حيًا (`WP-03` و`WP-05`):** ‏`MODFLOW 6.8.2 + FloPy 3.12.0` (`0.0 m` خطأ هيدروليكي و`0.0%` توازن كتلة)، و`USGS PHREEQC 1.6.2` (في بيئة Py3.12 معزولة، `SI_calcite -> 0.0`)، و`EPA SWMM 1.0.1` (`0.0%` خطأ استمرارية)، و`QGIS 4.2.3 / GDAL 3.13.3 / Rasterio 1.5.2`، والاستشعار عن بُعد المحلي المفتوح (`NDVI`/`NDWI`/`NBR` مع قناع `NoData`)، و`ArcMap Desktop 10.9.1`، و`Tesseract 5.4.0` في مساحة المستخدم دون صلاحيات Administrator (`ara`/`eng`/`fra`، `CER = 0.0`)، وتنسيق رسالة ثنائية اللغة من `22` صفحة عبر `Word 16.0 COM` (`5/5` أرقام فهرس مطبوعة مطابقة). وتبقى التكاملات السحابية/المقيدة (`Google Earth Engine` و`FLORES+`) اختيارية وغير حاجبة للنشر.
-- **معجم GeoLex والمعايير (`WP-18`):** يضم GeoLex ‏`20,263` مفهومًا (`134` اختصارًا، `2,484` مقابلًا عربيًا موثَّقًا منها `79` مدعومة بعدة مصادر دولية `SOURCE_CORROBORATED` عبر `ISO/TC 211` و`UNESCO` و`GEMET SKOS`، و`2,296` مدخلًا في المسرد متعدد اللغات) مع الفروع الجغرافية الـ`30` ومجال المياه الجوفية المستقل (`10` فروع و`9` فهارس) و`9` أكواد إقليمية و`42,000` اختبار جودة قصوى V2 مفصولة عن السجلات التاريخية (`218,079`). [حدود التحقق](docs/LIMITATIONS.md) · [منهج القياس](docs/BENCHMARKS_AND_QUALITY.md) · [مصفوفة الإغلاق](execution/P13/aud01_12_closure_matrix.json)
+<div dir="ltr">
 
-الكود المصدري تحت [رخصة MIT](LICENSE). تحتفظ البيانات والمصطلحات الموزعة بتراخيص مصادرها ونسبها. [تراخيص البيانات](DATA_LICENSES.md) · [إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md)
+```text
+SIRAG/
+├── SKILL.md & standalone/SKILL.md   # المهارة الجذرية والمستقلة أحادية الملف
+├── AGENTS.md                        # عقد التشغيل وقفل النطاق وبوابات الجودة الإلزامية
+├── core/                            # عقود النطاق وموجّه الأدوار الـ16 والحوار البحثي
+├── skills/                          # 61 مهارة تخصصية عبر 12 وظيفة معمارية
+├── scripts/                         # خادم MCP (39 أداة)، التشكيل، الترجمة، GeoLex، ACR، بوابات CI
+├── adapters/                        # محولات GIS المعزولة (Python Geo، QGIS، ArcMap، ArcGIS Pro)
+├── knowledge/                       # 24 مجلد معرفة (GeoLex، بنوك ACR الـ12، المواضع، العربية الأكاديمية)
+├── plugins/                         # 10 محولات منصات، الحزم الـ10 المتعقّبة + SHA256SUMS، أدلة التثبيت
+├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 464 اختبار Node، 353 اختبار Python
+├── docs/ & reports/ & execution/    # الأدلة الفنية، الحدود، تقارير القياس، وإيصالات المراحل
+├── index.html & guide.html          # منصة الويب التفاعلية ودليل الاستخدام الكامل
+└── SIRAG_Brand_Kit/                 # الشعارات والأيقونات والبنرات المعتمدة
+```
 
-> **عن طريقة التحقق وتأجيل التحكيم البشري (ملحق P13 §9):** أُجِّل التحكيم البشري المتخصص (`HUMAN_GOLD` / `EXPERT_REVIEWED` / `INDEPENDENT_ACCEPTED`) صراحةً إلى مرحلة تقييم الباحثين والمستخدمين بعد الإتاحة، ولا يُدّعى أي سجل ذهب بشري غير متحقق (`0`). يستند التحقق الحالي إلى: (1) اختبارات آلية حتمية وبوابات CI مكتملة، (2) قياس مقابل مراجع منشورة صنعها بشر — منها نص المصحف المدقق (`Tanzil`) وتحليله الصرفي (`QAC 0.4`)، و`ISO/TC 211 MLGT`، ومكنز `اليونسكو`، و`GEMET SKOS`، و`FLORES-200`، و`Crossref`/Retraction Watch (`CC0`)، وأمثلة علمية محلولة، (3) مراجعة نقدية آلية موثقة بأدلة (`SILVER`). كل اقتراح تقدمه المهارة يبقى اقتراحًا يقبله الباحث أو يرفضه، والمسؤولية العلمية النهائية للباحث. نرحب بملاحظات الباحثين عبر [قناة ملاحظات الباحثين](.github/ISSUE_TEMPLATE/researcher-feedback.yml).
+</div>
 
-## حزم المنصات
+---
 
-- **المهارة المحمولة (`v4.2.0-rc.1` / حزم `4.1.0`).** اختر ملف ZIP من [تنزيلات المنصات](https://github.com/ahmadibrahim4geo/SIRAG/tree/main/plugins/packages) (10 أرشيفات مهيأة لكل مضيف) وطابق بصمته مع [قائمة SHA-256](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS).
-- **إضافة مع MCP محلي.** تتوفر حزم أصلية لـCodex وClaude Code وCopilot CLI وCursor وAntigravity وGemini CLI مع **39 أداة MCP محلية** وكامل نواة التشغيل وبنوك المعرفة (بما فيها `ACR` و`GeoLex`). نزّل `sirag-development-packages` من قسم **Artifacts** في [تشغيل ناجح على `main`](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain) أو ابنِ الحزم محليًا عبر `python scripts/build_skill_bundle.py --native --out dist/native`. [دليل التثبيت](plugins/INSTALL_AR.md#native-plugins) · [جدول التوافق](docs/PLATFORM_COMPATIBILITY.md)
+## الترخيص وحقوق البيانات والمساهمة
+
+- **الكود المصدري:** مرخَّص بموجب [رخصة MIT](LICENSE).
+- **البيانات والمعاجم الموزَّعة:** تحتفظ كل مجموعة بيانات بشروط مصدرها ونسبها — انظر [DATA_LICENSES.md](DATA_LICENSES.md) و[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) و[NOTICE.md](NOTICE.md). تبقى مجموعات القياس الخارجية (`Tanzil`, `QAC 0.4`, `FLORES+`, `ISO/TC 211 MLGT`, `Crossref`/Retraction Watch) مرجعية فقط ولا يُعاد توزيعها داخل حزم SIRAG.
+- **المساهمة والأمن:** انظر [CONTRIBUTING.md](CONTRIBUTING.md) و[GOVERNANCE.md](GOVERNANCE.md) و[SECURITY.md](SECURITY.md) و[LIMITATIONS.md](docs/LIMITATIONS.md).
+
+</div>

@@ -7,4 +7,4 @@
 
 ## Windows verification
 
-OpenCode Desktop v2.4.3, using its bundled server in an isolated project, recognized the prior baseline skill extracted from `sirag-opencode-dev.zip` (`GET /api/skill` + local MCP `connected`). The rebuilt `4.1.0` portable archive & `39`-tool `opencode.json` adapter bytes are verified locally; interactive chat-model invocation remains `NOT_RUN`. [OpenCode API](https://opencode.ai/docs/api)
+OpenCode CLI `v2.4.5` connected live to SIRAG's local MCP server (`opencode mcp list` -> `✓ sirag connected`) in an isolated project with `sirag-opencode-dev.zip` extracted to `.opencode/skills/sirag/SKILL.md` (`69,236` bytes) and `opencode.json` (`mcp.servers.sirag`). Earlier OpenCode Desktop `v2.4.3` also confirmed skill discovery (`GET /api/skill`). Interactive chat-model invocation remains `NOT_RUN` without external LLM provider auth. [OpenCode API](https://opencode.ai/docs/api)

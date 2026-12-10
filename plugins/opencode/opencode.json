@@ -1,12 +1,14 @@
 {
   "mcp": {
-    "sirag": {
-      "type": "local",
-      "command": [
-        "node",
-        "scripts/sirag_mcp.mjs"
-      ],
-      "enabled": true
+    "servers": {
+      "sirag": {
+        "type": "local",
+        "command": [
+          "node",
+          "scripts/sirag_mcp.mjs"
+        ],
+        "disabled": false
+      }
     }
   }
 }

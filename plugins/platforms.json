@@ -94,9 +94,9 @@
     "distribution": "OpenCode project/global skill + opencode.json local MCP",
     "staging_path": ".opencode/skills/sirag",
     "official_documentation": "https://opencode.ai/docs",
-    "host_test_status": "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED",
+    "host_test_status": "CLI_LIVE_MCP_CONNECTED",
     "native_plugin_status": "NOT_APPLICABLE",
-    "notes": "Portable archive synced & verified; OpenCode v2.4.5 CLI and isolated layout verified on Windows (interactive LLM session not run without external API auth).",
+    "notes": "Portable archive synced & verified; OpenCode v2.4.5 CLI connected live to local SIRAG MCP (`✓ sirag connected` via `mcp.servers.sirag`) in isolated Windows workspace (interactive LLM session not run without external API auth).",
     "bundle_version": "4.1.0"
   }
 ]

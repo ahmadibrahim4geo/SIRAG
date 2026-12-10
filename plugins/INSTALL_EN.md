@@ -1,6 +1,6 @@
 # Install SIRAG `v4.2.0-rc.1` (4.1.0 bundles)
 
-The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`39` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for CI (`Run 48576419700`) and host checks.
+The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`39` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
 
 ---
 
@@ -16,7 +16,7 @@ The [portable downloads](packages/) contain the canonical workflow and notices (
 | **Cursor** | `.cursor/skills/sirag/` or the native plugin, plus project MCP setup | `/sirag` or attach `SKILL.md` in desktop chat | [Project setup and verified CLI checks](cursor/README.md) |
 | **Gemini CLI** | `.gemini/skills/sirag/` or `plugins/gemini-cli/gemini-extension.json` | `@sirag` + `activate_skill` / MCP tool call | Discovers `.gemini/skills/` or workspace extension |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` or `#file:standalone/SKILL.md` | Reads `.github/skills/sirag/SKILL.md` automatically |
-| **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows v2.4.5 CLI & isolated project layout verified; v2.4.3 connected to local MCP. [Native verification](opencode/README.md#windows-verification) |
+| **OpenCode v2** | `.opencode/skills/sirag/` or `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` or the `skill` tool with ID `sirag` | Windows `opencode v2.4.5` CLI live MCP connected (`✓ sirag connected`) & isolated layout verified. [Native verification](opencode/README.md#windows-verification) |
 | **Portable / Agent Skills** | `sirag/` folder (`SKILL.md` + `NOTICE.md`) | Reference `@sirag/SKILL.md` or copy prompt from `index.html` | Depends on host Agent Skills support |
 
 ---

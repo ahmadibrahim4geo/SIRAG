@@ -50,7 +50,7 @@ def probe_qgis_runtime(timeout=20):
     return {"engine": "qgis", "status": "DISCOVERED_CLI", "executable": str(qpath)}
 
 def probe_all_geospatial_engines(*, check_esri=False, arcmap_python=None, pro_python=None,
-                                 timeout=18, desktop_engines=()):
+                                 timeout=45, desktop_engines=()):
     requested = set(desktop_engines)
     if not requested.issubset(DESKTOP_ENGINES):
         raise ValueError("Unknown desktop engine")
@@ -66,8 +66,8 @@ def probe_all_geospatial_engines(*, check_esri=False, arcmap_python=None, pro_py
     local_modules_found = any(row["discoverable"] for name, row in mod_map.items() if name != "psycopg")
     desktop = {}
     for name, executable, wait in (
-        ("arcmap", arcmap_python or DEFAULT_ARCMAP_PY, timeout),
-        ("arcgis-pro", pro_python or DEFAULT_PRO_PY, min(timeout, 12)),
+        ("arcmap", arcmap_python or DEFAULT_ARCMAP_PY, min(timeout, 60)),
+        ("arcgis-pro", pro_python or DEFAULT_PRO_PY, min(timeout, 60)),
     ):
         desktop[name] = (probe_esri_runtime(name, str(executable), timeout=wait) if name in requested
                          else {"engine": name, "status": "NOT_REQUESTED"})
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     p.add_argument("--desktop", action="append", choices=DESKTOP_ENGINES, default=[],
                    help="Initialize only this requested desktop backend; repeat for specific backends")
     p.add_argument("--no-esri", action="store_true", help="Suppress Esri checks when selecting desktop backends")
-    p.add_argument("--timeout", type=int, default=15)
+    p.add_argument("--timeout", type=int, default=45)
     a = p.parse_args()
     requested = [engine for engine in a.desktop if not a.no_esri or engine == "qgis"]
     print(json.dumps(probe_all_geospatial_engines(desktop_engines=requested, timeout=a.timeout), ensure_ascii=False, indent=2))

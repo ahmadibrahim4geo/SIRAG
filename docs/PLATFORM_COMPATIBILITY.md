@@ -1,6 +1,13 @@
 # Platform compatibility
 
-## Verified CI & Release Candidate `v4.2.0-rc.1` (`4.1.0` manifests, commit `3afaac4`)
+## Verified Cross-Platform CI & Live Host Update (`v4.2.0-rc.1`, `4.1.0` manifests)
+
+[Run 48645086352 (`#330`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) completed with all **5/5** jobs green across Linux and Windows (`offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, and `academic-render`) alongside [GitHub Pages Run 48645083906](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645083906):
+- **Node & Python suites:** `464/464` Node tests (`0` fail, `0` skip, verified under Windows 8.3 `TEMP`), `353` Python tests (including CI/CD regression suite `tests/test_ci_cd_regressions.py` and workflow YAML gate `scripts/check_workflows.py`), `0` SQLite FTS5 index drift, `0` critical overclaim violations.
+- **Live desktop engines (Windows workstation):** **ArcGIS Pro 3.6.0** (`Python 3.13.7`, `ArcInfo`, `arcpy.mp`, live `arcpy.analysis.Buffer`), **ArcMap 10.9.1** (`Python 2.7.18`, `ArcInfo`), **QGIS 4.2.3** (`.qgz` + 300-DPI PrintLayout), **Microsoft Word 16.0 COM** (`2/2` live), and **Tesseract 5.4.0** (`ara`/`eng`/`fra`).
+- **Live local agent hosts:** `Antigravity` (`HOST_VERIFIED`, `.agents/skills/sirag` `IN_SYNC`), `OpenCode v2.4.5` CLI (`CLI_LIVE_MCP_CONNECTED`: `opencode mcp list` -> `✓ sirag connected` with `plugins/opencode/opencode.json`), plus all `6` native MCP plugin archives verified over isolated stdio (`39/39` unique tools). External cloud/uninstalled host UIs remain honestly `PROTOCOL_VERIFIED_HOST_UI_NOT_RUN` / `PACKAGED_ONLY_CLOUD_UI_NOT_RUN`.
+
+## Earlier `v4.2.0-rc.1` checkpoint (commit `3afaac4`)
 
 [Run 48576419700](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48576419700) completed with all four jobs green (`offline`, `tracked-package-sync`, `native-fixtures`, and `academic-render`) alongside [GitHub Pages Run 48576414240](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48576414240):
 - **Node & Python suites:** `464/464` Node tests (including live parallel-session MCP hardening in `tests/aud10_mcp_hardening.test.mjs`), `346` Python tests (`324` passed offline + `2/2` live Word COM + full `native-fixtures` library CI), `0` SQLite FTS5 index drift, `0` critical overclaim violations.

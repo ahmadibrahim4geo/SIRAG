@@ -130,21 +130,32 @@ class TestPhases20To22OfflinePlan(unittest.TestCase):
 class TestPhases20To22GRI(unittest.TestCase):
     @unittest.skipIf(DESKTOP_GIS_DEFERRED, "Desktop GIS host tests deferred for this run")
     def test_02_capability_probe_and_isolated_pro_honesty(self):
-        caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("arcmap", "arcgis-pro", "qgis"), timeout=12)
+        caps = geospatial_capabilities.probe_all_geospatial_engines(desktop_engines=("arcmap", "arcgis-pro", "qgis"), timeout=45)
         self.assertEqual(caps["status"], "CAPABILITY_PROBE_COMPLETE")
         self.assertEqual(caps["engines"]["python_geo"]["status"], "DISCOVERABLE")
         # Desktop engines must match actual host capability cleanly without spoofing
-        for eng_key in ("qgis", "arcmap_10x"):
+        for eng_key in ("qgis", "arcmap_10x", "arcgis_pro"):
             st = caps["engines"][eng_key]["status"]
             if st == "INITIALIZED":
                 self.assertIn(eng_key, caps["ready_engines"])
             else:
                 self.assertNotIn(eng_key, caps["ready_engines"])
-        # Pro must either pass OR honestly mark BLOCKED / NOT_RUN (never fake PASS)
-        pro_res = arcgis_pro_adapter.probe_pro_isolation(timeout=8)
+        # Pro must either pass (with live arcpy.analysis.Buffer verification) OR honestly mark BLOCKED / NOT_RUN
+        pro_res = arcgis_pro_adapter.probe_pro_isolation(timeout=45)
         self.assertIn(pro_res["status"], ("PASS", "BLOCKED", "NOT_RUN"))
         if caps["engines"]["arcgis_pro"]["status"] != "INITIALIZED":
             self.assertNotEqual(pro_res["status"], "PASS")
+        else:
+            self.assertEqual(pro_res["status"], "PASS")
+            with tempfile.TemporaryDirectory(prefix="sirag-pro-buf-") as td:
+                src_shp = _build_synthetic_projected_districts(Path(td) / "districts.shp")
+                out_shp = Path(td) / "districts_pro_buf.shp"
+                buf_res = arcgis_pro_adapter.run_pro_buffer_geoprocessing(src_shp, out_shp, 250.0, timeout=60)
+                self.assertEqual(buf_res["status"], "PASS", f"ArcGIS Pro live buffer failed: {buf_res}")
+                self.assertEqual(buf_res["feature_count"], 4)
+                self.assertEqual(buf_res["epsg"], 32636)
+                self.assertTrue(buf_res["has_arcpy_mp"])
+                self.assertTrue(out_shp.is_file())
 
     @unittest.skipIf(DESKTOP_GIS_DEFERRED, "Desktop GIS host tests deferred for this run")
     def test_03_live_arcmap_qgis_python_charts_and_gri10_delivery_with_rerun(self):

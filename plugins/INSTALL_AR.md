@@ -1,6 +1,6 @@
 # تثبيت سِراج `v4.2.0-rc.1` (حزم 4.1.0)
 
-تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق (`10` ملفات ZIP متزامنة مع الفرع `main` ومطابقة لـ`SHA256SUMS`). وتتضمن الإضافات الأصلية الست خادم MCP المحلي (`39` أداة) و`61` مهارة و`12` بنك معرفة لترشيد المحتوى (`ACR`) ومعجم `GeoLex` (`20,263` مفهومًا منها `2,484` عربيًا). تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج CI (`Run 48576419700`) واختبارات المضيفين.
+تحتوي [الحزم المحمولة](packages/) على سير العمل وإشعار الحقوق (`10` ملفات ZIP متزامنة مع الفرع `main` ومطابقة لـ`SHA256SUMS`). وتتضمن الإضافات الأصلية الست خادم MCP المحلي (`39` أداة) و`61` مهارة و`12` بنك معرفة لترشيد المحتوى (`ACR`) ومعجم `GeoLex` (`20,263` مفهومًا منها `2,484` عربيًا). تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج CI على Linux وWindows (`Run 48645086352`، `5/5` وظائف) واختبارات المضيفين الحية.
 
 ---
 
@@ -16,7 +16,7 @@
 | **Cursor** | `.cursor/skills/sirag/` أو الإضافة الأصلية، مع إعداد MCP للمشروع | `/sirag` أو إرفاق `SKILL.md` داخل محادثة تطبيق سطح المكتب | [خطوات التهيئة وما تحقق في CLI](cursor/README.md) |
 | **Gemini CLI** | `.gemini/skills/sirag/` أو `gemini extensions install <repo-path>` مع `plugins/gemini-cli/gemini-extension.json` | `@sirag` أو تفعيل الامتداد + استدعاء أدوات MCP | يفعل عبر `activate_skill` تلقائيًا في المجلد |
 | **GitHub Copilot (VS Code / CLI)** | `.github/skills/sirag/` + `.github/plugin/marketplace.json` + `plugins/github-copilot/mcp.json` | `/sirag` أو `#file:standalone/SKILL.md` أو `@workspace` | يتعرف تلقائيًا على `.github/skills/sirag/SKILL.md` |
-| **OpenCode v2** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` أو أداة `skill` بالمعرّف `sirag` | تم التحقق من `opencode v2.4.5` وتخطيط المشروع المعزول في Windows؛ واتصل v2.4.3 بخادم MCP المحلي. [اختبار التوافق](opencode/README.md#windows-verification) |
+| **OpenCode v2** | `.opencode/skills/sirag/` أو `~/.config/opencode/skills/sirag/` + `plugins/opencode/opencode.json` | `@sirag` أو أداة `skill` بالمعرّف `sirag` | تم التحقق الحي من اتصال `opencode v2.4.5` بخادم SIRAG MCP (`✓ sirag connected`) وتخطيط المشروع المعزول في Windows. [اختبار التوافق](opencode/README.md#windows-verification) |
 | **Portable / أي وكيل متوافق مع Agent Skills** | مجلد `sirag/` يحتوي على `SKILL.md` و`NOTICE.md` | ذكر `@sirag/SKILL.md` أو لصق الموجه من `index.html` | حسب دعم العميل لمعيار Agent Skills |
 
 ---
