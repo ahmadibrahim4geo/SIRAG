@@ -1,0 +1,40 @@
+{
+  "plan_version": "10.0",
+  "product_version": "4.1.0",
+  "phase": "P11",
+  "status": "PARTIAL",
+  "phase_acceptance": "RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED",
+  "release_published": false,
+  "git_tag_created": false,
+  "tracked_packages_modified": false,
+  "baseline_commit": "4556f43106ae24ef70f468440a55e3f7feb5ae20",
+  "baseline_verified_ci": {
+    "run_id": 48500323158,
+    "sha": "4556f43106ae24ef70f468440a55e3f7feb5ae20",
+    "conclusion": "success"
+  },
+  "authorization": {
+    "date": "2026-12-10",
+    "approval_id": "OWNER-LIVE-2026-12-10-P10-AND-P11-AUTHORIZED",
+    "source": "Explicit live owner approval ('نفذ المرحلتين 10 و 11') for P10 + P11 preparation without waiving separate publication/tag approval",
+    "separate_publication_approval_received": false,
+    "no_safety_waiver": true
+  },
+  "requirements": {
+    "P11-R01": "PASS_RECONCILED_HONEST_PARTIAL",
+    "P11-R02": "PASS_CANONICAL_DOCS_IN_SYNC",
+    "P11-R03": "PASS_ISOLATED_18_ARCHIVES_VERIFIED_UNPUBLISHED",
+    "P11-R04": "PASS_RELEASE_DOSSIER_SBOM_RIGHTS_ROLLBACK_READY",
+    "P11-R05": "AWAITING_SEPARATE_OWNER_PUBLICATION_APPROVAL",
+    "P11-R06": "PASS_HONEST_FINAL_EVAL_NO_FALSE_STABLE",
+    "V10-R39": "PASS_NO_UNAPPROVED_PUBLISH",
+    "V10-R40": "PASS_PRODUCT_VERSION_4_1_0_PRESERVED"
+  },
+  "open_blockers_counts": {
+    "human_review_blockers": 21,
+    "external_host_ui_not_run": 8,
+    "optional_local_toolchains_not_installed": 4,
+    "owner_publication_decisions_required": 2
+  },
+  "next_action": "AWAIT_SEPARATE_OWNER_DECISION_ON_BLOCKERS_AND_PUBLICATION"
+}

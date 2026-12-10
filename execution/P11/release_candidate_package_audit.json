@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "isolated_out_of_tree_only": true,
+  "tracked_packages_modified": false,
+  "total_archives_built": 18,
+  "check_skill_archives_native_exit_code": 0,
+  "tracked_packages_verified_count": 10,
+  "native_mcp_plugins_verified": 6,
+  "mcp_tools_verified_per_plugin": 39,
+  "live_mcp_calls_per_plugin": 11,
+  "archives": [
+    {
+      "archive": "sirag-antigravity-dev.zip",
+      "entries": 3,
+      "sha256": "83bc682e51e5ad8734c565d33a88319a86b572b7f136d513f718aae86c823012",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-antigravity-plugin-dev.zip",
+      "entries": 1058,
+      "sha256": "04e013682e65378ee38e3abd61f57dd04c2f1c993af5b114ce4f91b080a5fb4e",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-chatgpt-dev.zip",
+      "entries": 2,
+      "sha256": "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-claude-ai-dev.zip",
+      "entries": 2,
+      "sha256": "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-claude-code-dev.zip",
+      "entries": 2,
+      "sha256": "d4f6ae5f183aec8c7b50a29f82186fa6ae8cf31db583ec591fd43d211fb450f4",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-claude-code-plugin-dev.zip",
+      "entries": 1059,
+      "sha256": "2b79f0d892f5e6b4a5004316132483c4bfd42ee9741c620e07ffeb53ae2338fe",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-codex-dev.zip",
+      "entries": 2,
+      "sha256": "c1494bf201b283911d37e0ee5428b818c8b9dbd5a7eb233bd7138d8913cc24f1",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-codex-plugin-dev.zip",
+      "entries": 1057,
+      "sha256": "c5eb606229abb3b49dfe840e02e050e6529deaf76a0b8f39c07f69dc5e931fa7",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-cursor-dev.zip",
+      "entries": 2,
+      "sha256": "872f0cc49f51f4266703d1aaba593bc34955f9f6fce56dc7ada432903e19d638",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-cursor-plugin-dev.zip",
+      "entries": 1057,
+      "sha256": "c97e0deae3ce8b57e87796c0027d45517db96d1dca02fb9267d7d4b8e25cfaa0",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-framework-dev.zip",
+      "entries": 1051,
+      "sha256": "c3339ddf650b33a74c1c76d2a4b6a39c51cf098ae1699d1a01161bb8a12ab748",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-gemini-cli-dev.zip",
+      "entries": 2,
+      "sha256": "982f7622e468698325b989902decdb6dff93bc8e0cf1da3a4475cdfdd71ad60e",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-gemini-cli-plugin-dev.zip",
+      "entries": 1056,
+      "sha256": "c232dcff967d125edfc4182d9354f04ce601b70ba29be7b51a8ad129ce01ca29",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-github-copilot-dev.zip",
+      "entries": 2,
+      "sha256": "c931ca78748e36ee1d89617e7bad9314d71b9cf2cb80d014663c616af5f3974a",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-github-copilot-plugin-dev.zip",
+      "entries": 1057,
+      "sha256": "5b23a6a4b788f2819eea1d8537048b3ccd06017e0ff4d572c00205cf6057c8e9",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-opencode-dev.zip",
+      "entries": 2,
+      "sha256": "de9b5b2d32ce995dcbbbc365e3077d66c7330fbeddd326ea12b57ee9bede1543",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-portable-dev.zip",
+      "entries": 2,
+      "sha256": "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    },
+    {
+      "archive": "sirag-standalone-dev.zip",
+      "entries": 2,
+      "sha256": "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979",
+      "isolated_build_status": "BUILT_NOT_HOST_TESTED"
+    }
+  ],
+  "sha256sums_isolated_rc": [
+    "83bc682e51e5ad8734c565d33a88319a86b572b7f136d513f718aae86c823012  sirag-antigravity-dev.zip",
+    "04e013682e65378ee38e3abd61f57dd04c2f1c993af5b114ce4f91b080a5fb4e  sirag-antigravity-plugin-dev.zip",
+    "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979  sirag-chatgpt-dev.zip",
+    "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979  sirag-claude-ai-dev.zip",
+    "d4f6ae5f183aec8c7b50a29f82186fa6ae8cf31db583ec591fd43d211fb450f4  sirag-claude-code-dev.zip",
+    "2b79f0d892f5e6b4a5004316132483c4bfd42ee9741c620e07ffeb53ae2338fe  sirag-claude-code-plugin-dev.zip",
+    "c1494bf201b283911d37e0ee5428b818c8b9dbd5a7eb233bd7138d8913cc24f1  sirag-codex-dev.zip",
+    "c5eb606229abb3b49dfe840e02e050e6529deaf76a0b8f39c07f69dc5e931fa7  sirag-codex-plugin-dev.zip",
+    "872f0cc49f51f4266703d1aaba593bc34955f9f6fce56dc7ada432903e19d638  sirag-cursor-dev.zip",
+    "c97e0deae3ce8b57e87796c0027d45517db96d1dca02fb9267d7d4b8e25cfaa0  sirag-cursor-plugin-dev.zip",
+    "c3339ddf650b33a74c1c76d2a4b6a39c51cf098ae1699d1a01161bb8a12ab748  sirag-framework-dev.zip",
+    "982f7622e468698325b989902decdb6dff93bc8e0cf1da3a4475cdfdd71ad60e  sirag-gemini-cli-dev.zip",
+    "c232dcff967d125edfc4182d9354f04ce601b70ba29be7b51a8ad129ce01ca29  sirag-gemini-cli-plugin-dev.zip",
+    "c931ca78748e36ee1d89617e7bad9314d71b9cf2cb80d014663c616af5f3974a  sirag-github-copilot-dev.zip",
+    "5b23a6a4b788f2819eea1d8537048b3ccd06017e0ff4d572c00205cf6057c8e9  sirag-github-copilot-plugin-dev.zip",
+    "de9b5b2d32ce995dcbbbc365e3077d66c7330fbeddd326ea12b57ee9bede1543  sirag-opencode-dev.zip",
+    "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979  sirag-portable-dev.zip",
+    "8fb14c076ec76b5da99707abe0eb5236d48db38786e950d717e61e043ed2d979  sirag-standalone-dev.zip"
+  ],
+  "host_ui_install_status": "NOT_RUN"
+}

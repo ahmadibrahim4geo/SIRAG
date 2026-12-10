@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "generated_at": "2026-12-10",
+  "baseline_commit": "4556f43106ae24ef70f468440a55e3f7feb5ae20",
+  "artifacts": [
+    {
+      "path": "core/release/release-reconciliation-v10.mjs",
+      "bytes_lf": 8275,
+      "sha256_lf": "d9aa87140dc871a728583d6b57d49f957b3c2bc221d395c25e23dc21bd58374d"
+    },
+    {
+      "path": "scripts/v10_p11_final_reconciliation.py",
+      "bytes_lf": 28682,
+      "sha256_lf": "24cd24092c049360162d9fe59c9367ffcfc78d80e873b7dcc0f51edae9069cd4"
+    },
+    {
+      "path": "tests/v10_p11_final_release.test.mjs",
+      "bytes_lf": 6234,
+      "sha256_lf": "81356112ae4246f56b13a0bfc54ee573e0b58a0dafa1a5726864b2c5d0fafa8e"
+    },
+    {
+      "path": "tests/test_v10_p11_reconciliation.py",
+      "bytes_lf": 2696,
+      "sha256_lf": "284abc6832342b26a58bb3240573f42e815f17b6400acfe84ebd8ad14ef7ff60"
+    },
+    {
+      "path": "execution/P11/FINAL_CORE_ACCEPTANCE.md",
+      "bytes_lf": 3138,
+      "sha256_lf": "3f8f515975168bea708d208d79866777f207fa60d10c1f963bb71673d6639aec"
+    },
+    {
+      "path": "execution/P11/FINAL_EVAL.md",
+      "bytes_lf": 2045,
+      "sha256_lf": "65a84760cce46187b58b072929ed9505eb0dad60739163716bbf2c63147dcc7f"
+    },
+    {
+      "path": "execution/P11/RELEASE_ACCEPTANCE.md",
+      "bytes_lf": 2077,
+      "sha256_lf": "eaa14202b6b1d3316b535dd947b002053c1a3af23a8344ce0067a164367c646a"
+    },
+    {
+      "path": "execution/P11/PHASE_REPORT.md",
+      "bytes_lf": 1000,
+      "sha256_lf": "397d01415614f91e624fc1331dde2aca1a6bcaf3979f9a613e9270c748cf8a0b"
+    },
+    {
+      "path": "execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json",
+      "bytes_lf": 10406,
+      "sha256_lf": "b8d1c136c00090cb4f6677c4b224a5b7293da3d2d93a395e195f52598fda266b"
+    },
+    {
+      "path": "execution/P11/release_candidate_package_audit.json",
+      "bytes_lf": 6188,
+      "sha256_lf": "3d1f8b4630a66dcec356c8025f089faf8e12f56e69fef6bc439fdef5b863a076"
+    },
+    {
+      "path": "execution/P11/checkpoint.json",
+      "bytes_lf": 1577,
+      "sha256_lf": "b427d8782940babb94e8f4f245226ff0661e7b6b85460362bd385bfc17b17e4f"
+    },
+    {
+      "path": "execution/P11/requirement_gate_coverage.json",
+      "bytes_lf": 613,
+      "sha256_lf": "79fbf886c364828e19ea6189e911075de395ed097633a3a8924f94aae7faaedc"
+    },
+    {
+      "path": "execution/P11/stage_docs_sync.json",
+      "bytes_lf": 624,
+      "sha256_lf": "cc1087a4ba6a6e501e87f22985b00d0e1bb04abfd9278e8cd3642944cfa74cbe"
+    },
+    {
+      "path": "execution/P11/test-results.json",
+      "bytes_lf": 1904,
+      "sha256_lf": "5ac48bf1bf9cd02f2bdb9609b66e59ae2cacfd4249f5542ed793e86d7142696a"
+    }
+  ]
+}

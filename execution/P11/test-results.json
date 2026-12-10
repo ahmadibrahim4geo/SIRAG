@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "recorded_at": "2026-12-10",
+  "baseline_commit": "4556f43106ae24ef70f468440a55e3f7feb5ae20",
+  "baseline_ci_run_id": 48500323158,
+  "local_windows_results": {
+    "node_suite": {
+      "command": "node scripts/run_node_tests.mjs",
+      "total": 449,
+      "passed": 449,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "python_v10_p03_to_p11_suite": {
+      "command": "python -m unittest tests/test_v10_p11_reconciliation.py tests/test_v10_p10_doc_intelligence.py tests/test_v10_p09_eval_bundle.py tests/test_v10_p08_doctor_and_hosts.py tests/test_v10_p07_security_and_sbom.py tests/test_v10_p06_gis_compute.py tests/test_v10_p05_geolex_and_rag.py tests/test_v10_p04_lang_acceptance.py tests/test_v10_p03_blue_and_documents.py tests/test_v10_windows_and_cli_policy.py tests/test_anti_stub_scan.py -v",
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "isolated_release_candidate_audit": {
+      "command": "python scripts/v10_p11_final_reconciliation.py --build-isolated-rc --write-reports",
+      "archives_built_and_verified": 18,
+      "native_mcp_plugins_verified": 6,
+      "mcp_tools_verified_per_plugin": 39,
+      "tracked_packages_modified": false,
+      "rights_scan_clean": true,
+      "exit_code": 0
+    },
+    "canonical_docs_check": {
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status": "IN_SYNC",
+      "product_version": "4.1.0",
+      "drift": [],
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Candidate GitHub Actions CI run will be verified after pushing P11 commit to main.",
+    "Release NOT published and NO Git tag created; awaiting separate explicit owner publication approval and resolution of open BLOCKED_HUMAN / external-host gates listed in execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json."
+  ]
+}

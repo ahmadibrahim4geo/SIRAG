@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "generated_at": "2026-12-10",
+  "product_version": "4.1.0",
+  "plan_version": "10.0",
+  "release_published": false,
+  "release_classification": "RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED",
+  "phases_summary": {
+    "total_prior_phases": 10,
+    "all_prior_phases_present": true,
+    "status_breakdown": {
+      "PARTIAL": 10
+    }
+  },
+  "local_tasks_summary": {
+    "total": 19,
+    "by_status": {
+      "PASS": 4,
+      "PARTIAL": 15
+    }
+  },
+  "counts": {
+    "human_review_blockers": 21,
+    "external_host_ui_not_run": 8,
+    "optional_local_toolchains_not_installed": 4,
+    "owner_publication_decisions_required": 2
+  },
+  "human_review_blockers": [
+    {
+      "phase": "P01",
+      "item_id": "HR-P01-01",
+      "category": "LEGAL_LICENSING_RIGHTS",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent legal/licensing sign-off on third-party source provenance, redistribution rights, and GeoLex/external reference terms."
+    },
+    {
+      "phase": "P02",
+      "item_id": "HR-P02-01",
+      "category": "COMPACT_SKILL_ACTIVATION_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent human semantic review of compact SKILL_BOOTSTRAP_REVIEW.md (12,009 bytes vs 69,528 bytes) and live host token measurement before any activation (kept INACTIVE)."
+    },
+    {
+      "phase": "P03",
+      "item_id": "HR-P03-01",
+      "category": "SCIENTIFIC_EVIDENCE_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent human scientific peer verification of real-world full-text research citations, PRISMA/STROBE reviews, and academic document claims."
+    },
+    {
+      "phase": "P04",
+      "item_id": "HR-P04-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent human double-blind review of AWIB v6.0 pilot seed cards (21 DRAFT cards) and subsequent expansion toward 5,800 pilot approved cards."
+    },
+    {
+      "phase": "P04",
+      "item_id": "HR-P04-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Dual-rater human Arabic grammar, morphology, syntax, functional balagha, and diacritization DER/WER benchmark evaluation on non-religious academic prose."
+    },
+    {
+      "phase": "P04",
+      "item_id": "HR-P04-03",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Native specialist MQM / L2-L3 translation evaluation across priority directions in the 210-direction registry."
+    },
+    {
+      "phase": "P04",
+      "item_id": "HR-P04-04",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Legal/license clearance for any external Arabic or multilingual linguistic corpus before bundling full text (196 registry sources currently restricted to metadata and original notes only)."
+    },
+    {
+      "phase": "P05",
+      "item_id": "HR-P05-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Qualified human domain/terminology review to promote 1,057 PROPOSED GeoLex terms + 12 curated §10.1 disambiguation pairs to EXPERT_REVIEWED and gradually translate the 17,954 unresolved Arabic concepts (88.6048%)."
+    },
+    {
+      "phase": "P05",
+      "item_id": "HR-P05-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Legal/license clearance for quarantined FAO AGROVOC conflict and 11 reference-only terminology authorities (Esri, ISO/TC211, OGC, UNTERM, USGS, IUGS/ICS, WMO, GEMET, ALECSO, AGI, IAH) before any redistribution."
+    },
+    {
+      "phase": "P05",
+      "item_id": "HR-P05-03",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent blinded human evaluation of AWIB/GeoLex domain writing models and 30 branch pack / 128 method cards."
+    },
+    {
+      "phase": "P06",
+      "item_id": "HR-P06-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent qualified human scientific review required to promote verified known-answer methods from FIXTURE_ONLY/NUMERIC_ONLY to INDEPENDENT_ACCEPTED (0/128 currently)."
+    },
+    {
+      "phase": "P06",
+      "item_id": "HR-P06-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent human visual cartography & blinded Arabic/multilingual geospatial narrative review."
+    },
+    {
+      "phase": "P06",
+      "item_id": "HR-P06-03",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Optional installation/authorization of external solvers (MODFLOW 6 / FloPy, EPA SWMM, PHREEQC), remote Google Earth Engine, or large EO foundation model weights if required for a specific live project."
+    },
+    {
+      "phase": "P07",
+      "item_id": "HR-P07-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Live multi-host installation and E2E runtime verification across external hosts (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode) — scheduled in P08."
+    },
+    {
+      "phase": "P07",
+      "item_id": "HR-P07-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Human legal/API-terms approval before enabling any optional third-party external MCP server or importing external linguistic corpora."
+    },
+    {
+      "phase": "P08",
+      "item_id": "HR-P08-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Live interactive host E2E runs inside external host UIs not installed locally (Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Claude.ai, Copilot CLI) using the 4 manual probes in execution/P08/manual_host_verification_probes.md."
+    },
+    {
+      "phase": "P08",
+      "item_id": "HR-P08-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Final release plugin builds, version bump, tagging, and publication strictly reserved for Phase P11 after separate explicit owner approval."
+    },
+    {
+      "phase": "P09",
+      "item_id": "HR-P09-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent qualified human review pilot (200-500 licensed/public items expanding toward 20k+20k Gold E5, dual-rater Arabic/MQM, and 128-method V9-B08 acceptance)."
+    },
+    {
+      "phase": "P09",
+      "item_id": "HR-P09-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Live multi-model 5-arm (A-E) paired Skill-Lift trials across available external host models under fixed budget and identical tool access."
+    },
+    {
+      "phase": "P10",
+      "item_id": "HR-P10-01",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "Independent human visual/typographic and Arabic/multilingual document quality sign-off across 15 locales."
+    },
+    {
+      "phase": "P10",
+      "item_id": "HR-P10-02",
+      "category": "HUMAN_REVIEW",
+      "status": "BLOCKED_HUMAN",
+      "description": "V8 candidate test matrix (300 seeds -> 12,000 candidate specs -> 60,000 conditional ceiling) remains a staged planning/expansion pool and is never counted as executed tests."
+    }
+  ],
+  "external_host_ui_not_run": [
+    {
+      "host": "Claude Code",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally; isolated native MCP & skill archive verified instead."
+    },
+    {
+      "host": "Claude Desktop",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "Cursor",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "Windsurf",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "Cline / Roo Code",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "GitHub Copilot",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "Codex CLI",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    },
+    {
+      "host": "OpenClaw",
+      "status": "NOT_RUN",
+      "reason": "Host client not installed locally."
+    }
+  ],
+  "optional_local_toolchains_not_installed": [
+    {
+      "tool": "tiktoken",
+      "status": "NOT_INSTALLED_LOCALLY",
+      "impact": "Exact tokenizer counts reported as UNMEASURED (UTF-8 bytes measured accurately); zero guessed token counts."
+    },
+    {
+      "tool": "Tesseract / OCR engine",
+      "status": "NOT_INSTALLED_LOCALLY",
+      "impact": "Scanned-PDF OCR benchmark remains NOT_RUN (native PyMuPDF & python-docx text extraction verified)."
+    },
+    {
+      "tool": "Hydrology/Groundwater simulators (MODFLOW 6, EPANET, SWMM, HEC-RAS, PHREEQC)",
+      "status": "NOT_INSTALLED_LOCALLY",
+      "impact": "Analytical groundwater/hydrology equations & 4/4 GIS engines (GeoPython, ArcGIS Pro 3.6, ArcMap 10.9.1, QGIS 4.2.3) verified; external numeric solver bindings remain NOT_RUN."
+    },
+    {
+      "tool": "Paid / External Multi-Model API Keys",
+      "status": "NOT_CONFIGURED_OFFLINE_POLICY",
+      "impact": "Live paired A/B Skill-Lift trials across external LLM providers remain NOT_RUN_EXTERNAL_MODELS."
+    }
+  ],
+  "owner_publication_decisions_required": [
+    {
+      "decision_id": "DEC-PUB-01",
+      "title": "Exact SemVer Product Version & Release Channel",
+      "status": "AWAITING_SEPARATE_OWNER_APPROVAL",
+      "options": [
+        "Option A (Recommended while human/host blockers remain open): Keep product version 4.1.0 (or approve limited pre-release e.g. 4.2.0-rc.1) with explicit limitations disclosure.",
+        "Option B: Complete human scientific/linguistic/legal review + external host checks first, then authorize a stable release."
+      ]
+    },
+    {
+      "decision_id": "DEC-PUB-02",
+      "title": "Git Tag, Tracked Package Refresh & GitHub Release Authorization",
+      "status": "AWAITING_SEPARATE_OWNER_APPROVAL",
+      "description": "Per V9-T045 / V10-R39 / release_policy.md, no Git tag, tracked plugins/packages/*.zip overwrite, or GitHub Release may be executed without separate explicit owner approval naming exact SemVer, channel, and commit SHA."
+    }
+  ]
+}

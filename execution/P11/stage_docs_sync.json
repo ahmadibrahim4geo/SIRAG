@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "canonical_check": {
+    "status": "IN_SYNC",
+    "product_version": "4.1.0",
+    "counts": {
+      "skills": 61,
+      "methods": 128,
+      "mcp": 39,
+      "board_roles": 16
+    },
+    "checked_surfaces": [
+      "README.md",
+      "README.ar.md",
+      "SKILL.md",
+      "standalone/SKILL.md",
+      "index.html",
+      "docs/KNOWLEDGE_INDEX.md"
+    ],
+    "drift": []
+  },
+  "rights_and_privacy_scan": {
+    "manifest_entries_scanned": 1051,
+    "secret_hits": [],
+    "synthetic_test_fixtures_excluded": [],
+    "restricted_nc_corpus_hits": [],
+    "clean": true
+  }
+}

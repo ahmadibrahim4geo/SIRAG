@@ -1,0 +1,63 @@
+{
+  "phase": "P11",
+  "requirement_id": "P11-BUNDLE",
+  "status": "PARTIAL",
+  "phase_acceptance": "RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED",
+  "product_version": "4.1.0",
+  "release_published": false,
+  "git_tag_created": false,
+  "baseline_commit": "4556f43106ae24ef70f468440a55e3f7feb5ae20",
+  "candidate_commit": "PENDING_COMMIT_PUSH",
+  "input_hashes": [
+    "d9aa87140dc871a728583d6b57d49f957b3c2bc221d395c25e23dc21bd58374d",
+    "24cd24092c049360162d9fe59c9367ffcfc78d80e873b7dcc0f51edae9069cd4"
+  ],
+  "artifact_paths": [
+    "core/release/release-reconciliation-v10.mjs",
+    "scripts/v10_p11_final_reconciliation.py",
+    "tests/v10_p11_final_release.test.mjs",
+    "tests/test_v10_p11_reconciliation.py",
+    "execution/P11/FINAL_CORE_ACCEPTANCE.md",
+    "execution/P11/FINAL_EVAL.md",
+    "execution/P11/RELEASE_ACCEPTANCE.md",
+    "execution/P11/PHASE_REPORT.md",
+    "execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json",
+    "execution/P11/release_candidate_package_audit.json",
+    "execution/P11/checkpoint.json",
+    "execution/P11/requirement_gate_coverage.json",
+    "execution/P11/stage_docs_sync.json",
+    "execution/P11/test-results.json"
+  ],
+  "artifact_manifest": "execution/P11/artifact-manifest.json",
+  "artifact_manifest_sha256_lf": "4d602360cc52983bf721430cfd03965e743f78027eae1b40366b0d37a9bb70a9",
+  "test_ids": [
+    "V9-T015",
+    "V9-T022",
+    "V9-T024",
+    "V9-T036",
+    "V9-T043",
+    "V9-T044",
+    "V9-T045",
+    "V9-T047",
+    "V9-T048",
+    "V9-T049",
+    "AW-T038",
+    "AW-T039",
+    "AW-T040",
+    "V10-T115",
+    "V10-T116",
+    "V10-T117",
+    "V10-T118",
+    "V10-T119",
+    "V10-T120",
+    "E23",
+    "E28"
+  ],
+  "runtime": "Windows NT 10.0.26300.0 | Node v26.7.0 | Python 3.14.7",
+  "reviewer_kind": "AUTOMATED",
+  "limitations": [
+    "Release candidate dossiers, 18/18 isolated archive verification, SBOM/rights checks, and consolidated blocker register are complete; release is NOT published and NO Git tag was created.",
+    "Full stable acceptance remains blocked by 21 BLOCKED_HUMAN items and 8 uninstalled external-host UI checks documented in execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json."
+  ],
+  "approval_id": "OWNER-LIVE-2026-12-10-P10-AND-P11-AUTHORIZED"
+}
