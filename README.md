@@ -12,7 +12,7 @@
 
 SIRAG is a bilingual research skill and local toolkit for source discovery, academic review, Arabic diacritization, scientific translation auditing, academic content rationalization (`ACR`), hydrology/groundwater/hydraulics analysis, GeoAI/EO, read-only IoT QC, and geospatial analysis. The **`v4.2.0-rc.1` release candidate** (`4.1.0` component manifests) includes **61 specialist skills**, **16 research board roles**, **128 tracked methods** (`101` baseline + `27` v2.0), **39 local MCP tools**, **30 geographic branch packs**, **12 ACR knowledge banks** (`600` seed records + `25` rules), and **20,263 GeoLex concepts** (`2,484` verified Arabic equivalents, `134` acronyms).
 
-[العربية](README.ar.md) · [Web workbench](https://ahmadibrahim4geo.github.io/SIRAG/) · [Release tag `v4.2.0-rc.1`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1) · [Standalone skill](standalone/SKILL.md) · [User guide](docs/USER_GUIDE_V4.md) · [Knowledge index](docs/KNOWLEDGE_INDEX.md)
+[العربية](README.ar.md) · [Web workbench](https://ahmadibrahim4geo.github.io/SIRAG/) · [Complete Usage Guide](https://ahmadibrahim4geo.github.io/SIRAG/guide.html) · [Release tag `v4.2.0-rc.1`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1) · [Standalone skill](standalone/SKILL.md) · [User guide](docs/USER_GUIDE_V4.md) · [Knowledge index](docs/KNOWLEDGE_INDEX.md)
 
 ## Get started
 

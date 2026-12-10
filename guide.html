@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل استخدام سِرَاج | SIRAG Complete Usage Guide</title>
+  <meta name="description" content="دليل عملي شامل لتثبيت وتشغيل واستدعاء مهارة سِراج (SIRAG) محليًا وعلى منصات الدردشة، مع صيغ جاهزة للباحثين وشرح عمل الهيئة البحثية.">
+  <link rel="icon" href="SIRAG_Brand_Kit/02_Icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="SIRAG_Brand_Kit/02_Icons/favicon-32.png">
+  <style>
+    :root {
+      --green-deep: #0B4D2C;
+      --green-banner: #062F28;
+      --dark-support: #1E2A24;
+      --gold: #C08A14;
+      --gold-light: #E7B94B;
+      --cream: #F8F5E9;
+      --cream-card: #FFFDF7;
+      --border: #D9D1BA;
+      --text-main: #18231D;
+      --text-muted: #4C5B53;
+      --shadow: 0 10px 28px rgba(6, 47, 40, 0.09);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-block-start: 5.5rem; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.72;
+    }
+    html[dir="ltr"] body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+    a { color: var(--green-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    code {
+      background: #EFE9D6;
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--green-banner);
+    }
+    pre {
+      background: #13231D;
+      color: #F4EFE0;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 0.7rem 0;
+      text-align: left;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .topbar {
+      background: var(--green-banner);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .brand-mini img { width: 34px; height: 34px; object-fit: contain; }
+    .topbar-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .topbar-nav a { color: #F5EED8; font-weight: 600; min-block-size: 40px; display: inline-flex; align-items: center; }
+    .topbar-nav a:hover { color: var(--gold-light); text-decoration: none; }
+    .lang-btn {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+      min-block-size: 40px;
+    }
+    .lang-btn:hover { background: var(--gold-light); color: var(--green-banner); }
+    .hero {
+      background: linear-gradient(135deg, var(--green-banner) 0%, var(--green-deep) 100%);
+      color: #fff;
+      padding: 2.3rem 1.25rem 2.1rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner { max-width: 1220px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(231, 185, 75, 0.16);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 { margin: 0 0 0.65rem; font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.3; }
+    .hero p { margin: 0; max-width: 820px; color: #EFE8D5; font-size: 1.03rem; }
+    .hero-cta { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--green-deep);
+      background: var(--green-deep);
+      color: #fff;
+      font-size: 0.92rem;
+    }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn.gold { background: var(--gold-light); color: var(--green-banner); border-color: var(--gold-light); }
+    .btn.outline { background: transparent; color: var(--green-deep); border-color: var(--green-deep); }
+    .hero .btn.outline { color: #fff; border-color: var(--gold-light); }
+    .layout {
+      max-width: 1220px;
+      margin: 1.8rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+    .toc-aside {
+      position: sticky;
+      top: 5.2rem;
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .toc-aside h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+      color: var(--green-deep);
+      border-bottom: 2px solid var(--gold-light);
+      padding-bottom: 0.45rem;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+    .toc-list a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .toc-list a:hover { background: var(--cream); color: var(--green-deep); text-decoration: none; }
+    .toc-box {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: var(--cream);
+      border-radius: 10px;
+      border: 1px dashed var(--gold);
+      font-size: 0.85rem;
+    }
+    .content { display: grid; gap: 1.5rem; min-width: 0; }
+    .section-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.55rem;
+      box-shadow: var(--shadow);
+    }
+    .section-card h2 {
+      margin: 0 0 0.75rem;
+      color: var(--green-deep);
+      font-size: 1.32rem;
+      border-bottom: 2px solid #EDE6D1;
+      padding-bottom: 0.45rem;
+    }
+    .section-card h3 { margin: 1.15rem 0 0.45rem; color: var(--dark-support); font-size: 1.07rem; }
+    .callout {
+      background: #F4EFE0;
+      border-inline-start: 4px solid var(--gold);
+      padding: 0.9rem 1.05rem;
+      border-radius: 8px;
+      margin: 0.85rem 0;
+      font-size: 0.95rem;
+    }
+    .callout.green { border-inline-start-color: var(--green-deep); background: #EDF5F0; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 0.8rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+    th { background: #F2ECE0; color: var(--green-banner); font-weight: 700; }
+    .shortcut-pill {
+      display: inline-block;
+      background: var(--green-banner);
+      color: var(--gold-light);
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.86rem;
+      direction: ltr;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.8rem 0; }
+    .mini-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1rem;
+    }
+    .mini-card h3 { margin-top: 0; color: var(--green-deep); }
+    .prompt-card {
+      border: 1px solid var(--border);
+      background: #FFFEFA;
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+      margin: 0.9rem 0;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .prompt-title { font-weight: 800; color: var(--green-deep); font-size: 1rem; }
+    .prompt-roles {
+      display: inline-block;
+      font-size: 0.8rem;
+      background: #EDF5F0;
+      color: var(--green-deep);
+      border: 1px solid #C6DEC9;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .prompt-quote {
+      background: #F5F0E2;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.65rem;
+      white-space: pre-wrap;
+    }
+    .prompt-meta { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.65rem; }
+    .copy-row { display: flex; align-items: center; gap: 0.65rem; }
+    .copy-btn {
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.42rem 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .copy-btn:hover { background: var(--green-banner); }
+    .copy-msg { font-size: 0.84rem; color: var(--green-deep); font-weight: 700; }
+    .folder-tree {
+      background: #13231D;
+      color: #F4EFE0;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.65;
+    }
+    footer {
+      background: var(--green-banner);
+      color: #EAE2CC;
+      padding: 1.5rem 1.25rem;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--gold-light); }
+    .lang-en { display: none; }
+    html[lang="en"] .lang-ar { display: none; }
+    html[lang="en"] .lang-en { display: block; }
+    html[lang="en"] span.lang-en, html[lang="en"] a.lang-en { display: inline; }
+    span.lang-ar, a.lang-ar { display: inline; }
+    html[lang="en"] span.lang-ar, html[lang="en"] a.lang-ar { display: none; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc-aside { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-mini" href="index.html">
+      <img src="SIRAG_Brand_Kit/02_Icons/sirag-emblem-gold.svg" alt="SIRAG" width="34" height="34">
+      <span>سِرَاج | SIRAG</span>
+    </a>
+    <nav class="topbar-nav" aria-label="التنقل">
+      <a href="index.html"><span class="lang-ar">الواجهة الرئيسية وموجّه الطلبات</span><span class="lang-en">Main Workbench</span></a>
+      <a href="index.html#panel-install"><span class="lang-ar">تنزيل الحزم</span><span class="lang-en">Download Packages</span></a>
+      <a href="plugins/INSTALL_AR.md"><span class="lang-ar">مرجع التثبيت</span><span class="lang-en">Install Reference</span></a>
+      <a href="https://github.com/ahmadibrahim4geo/SIRAG" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" class="lang-btn" id="guideLangBtn" onclick="toggleGuideLang()">English</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">v4.2.0-rc.1 · 61 Skills · 16 Board Roles · 39 MCP Tools</span>
+    <div class="lang-ar">
+      <h1>الدليل العملي الكامل لاستخدام مهارة سِرَاج (SIRAG)</h1>
+      <p>كيف تثبّت سِراج على جهازك أو تستخدمها على منصات الدردشة (ChatGPT / Claude / Antigravity / Codex / Cursor / Copilot)، ما الاختصار الصحيح لاستدعائها، وكيف تخاطبها عندما يكون معك بحث أو رسالة أو بيانات جغرافية — لتعمل الهيئة البحثية تلقائيًا لصالحك.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#prompts">صيغ جاهزة لو معاك بحث الآن</a>
+        <a class="btn outline" href="#shortcuts">جدول اختصارات الاستدعاء</a>
+        <a class="btn outline" href="index.html">العودة لموجّه الطلبات</a>
+      </div>
+    </div>
+    <div class="lang-en">
+      <h1>Complete Practical Guide to Using SIRAG</h1>
+      <p>How to install and invoke SIRAG locally inside a project folder or on web chat platforms (ChatGPT, Claude, Antigravity, Codex, Cursor, Copilot), which exact shortcut to use, and what to write when you have a real paper, thesis, or spatial dataset in hand.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#prompts">Copy-Ready Prompts for Your Paper</a>
+        <a class="btn outline" href="#shortcuts">Invocation Shortcuts Table</a>
+        <a class="btn outline" href="index.html">Back to Prompt Workbench</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="toc-aside" aria-label="فهرس الدليل">
+    <div class="lang-ar">
+      <h2>محتويات الدليل</h2>
+      <ul class="toc-list">
+        <li><a href="#how-it-works">1. كيف تعمل الهيئة البحثية تلقائيًا؟</a></li>
+        <li><a href="#shortcuts">2. المجلد واختصار الاستدعاء لكل منصة</a></li>
+        <li><a href="#install-paths">3. طرق التثبيت والتشغيل (3 مسارات)</a></li>
+        <li><a href="#modes">4. كيف تخاطب المهارة؟ والأوضاع الأربعة</a></li>
+        <li><a href="#prompts">5. لو معاك بحث الآن: 8 صيغ جاهزة للنسخ</a></li>
+        <li><a href="#guarantees">6. ضمانات الأمان وحدود الصدق العلمي</a></li>
+      </ul>
+      <div class="toc-box">
+        <strong>القاعدة الذهبية:</strong><br>
+        لا تحتاج لحفظ أسماء الـ 16 دورًا ولا الـ 61 مهارة؛ اكتب طلبك بالعربية العادية وحدد (1) الملف و(2) نوع التدخل المطلوب فقط.
+      </div>
+    </div>
+    <div class="lang-en">
+      <h2>Guide Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#how-it-works">1. How the 16-Role Board Works</a></li>
+        <li><a href="#shortcuts">2. Folder &amp; Shortcuts by Platform</a></li>
+        <li><a href="#install-paths">3. Three Setup &amp; Launch Paths</a></li>
+        <li><a href="#modes">4. Golden Rule &amp; 4 Dialogue Modes</a></li>
+        <li><a href="#prompts">5. 8 Copy-Ready Prompts for Papers</a></li>
+        <li><a href="#guarantees">6. Safety &amp; Scientific Integrity</a></li>
+      </ul>
+      <div class="toc-box">
+        <strong>Golden Rule:</strong><br>
+        Never memorize the 16 roles or 61 skills. Speak naturally and state (1) your file/text and (2) whether you want read-only review or a new edited copy.
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- SECTION 1 -->
+    <section class="section-card" id="how-it-works">
+      <div class="lang-ar">
+        <h2>1. كيف تعمل سِراج وكيف تشتغل الهيئة البحثية تلقائيًا؟</h2>
+        <p>تعمل مهارة <strong>سِراج (SIRAG)</strong> بمنطق <strong>الهيئة البحثية المتخصصة (16 دورًا بحثيًا)</strong>: المدير البحثي، المتخصص الموضوعي، محقق المصادر والأدلة، خبير المناهج، الإحصائي/محلل GIS، الكارتوجرافي، المحرر الأكاديمي، المدقق العربي، مدقق الترجمة، المناقش العلمي الصارم (<code>Role E</code>)، ومراجع النزاهة والجودة.</p>
+        <div class="callout green">
+          <strong>هل يحتاج الباحث أن يختار الأدوار بنفسه؟ لا أبدًا!</strong><br>
+          بمجرد كتابة طلبك بالعربية العادية (فصحى أو عامية مصرية واضحة) أو بالإنجليزية، يقوم موجّه النوايا داخل سِراج تلقائيًا باختيار الأدوار الضرورية فقط من الهيئة البحثية وتشغيلها دون إغراقك بخطوات غير مطلوبة.
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>مثال: طلبت «تدقيقًا إملائيًا فقط»</h3>
+            <p>يتفعّل <strong>المدقق العربي + حارس النطاق</strong> فقط؛ يمتنع عن إعادة الصياغة العلمية أو لمس الأرقام والمراجع.</p>
+          </div>
+          <div class="mini-card">
+            <h3>مثال: طلبت «تحكيمًا علميًا لرسالة»</h3>
+            <p>يتفعّل <strong>المناقش العلمي (Role E) + محقق المصادر + خبير المنهج والإحصاء</strong> لتقديم ملاحظات محكّمين حقيقية.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>1. How SIRAG &amp; the 16-Role Research Board Work Automatically</h2>
+        <p>SIRAG operates as a coordinated <strong>16-role Research Board</strong> (Research Director, Subject Specialist, Source Verifier, Methods Specialist, Statistician/GIS Analyst, Cartographer, Academic Editor, Arabic Proofreader, Translation Auditor, Academic Examiner <code>Role E</code>, and Integrity/QA Reviewer).</p>
+        <div class="callout green">
+          <strong>Do you have to pick roles or skill IDs manually? No!</strong><br>
+          Write your request in plain Arabic or English. SIRAG's intent router automatically activates only the exact roles needed for your task and respects strict scope lock.
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Example: "Spelling review only"</h3>
+            <p>Activates only the <strong>Arabic Proofreader + Scope Guard</strong>; scientific meaning, numbers, and citations remain untouched.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Example: "Deep peer review of my draft"</h3>
+            <p>Activates the <strong>Academic Examiner (Role E) + Source Verifier + Methods/Stats Reviewer</strong> to audit evidence, design, and coherence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-card" id="shortcuts">
+      <div class="lang-ar">
+        <h2>2. أين يوضع مجلد المهارة وما اختصار الاستدعاء في الدردشة؟</h2>
+        <p>عند تثبيت المهارة داخل مجلد مشروعك المحلي، تستقر داخل مجلد مخفي يبدأ بنقطة حسب البرنامج الذي تستخدمه — والهيكل الأشهر في عملاء الوكلاء هو:</p>
+        <div class="folder-tree">your-research-project/
+├── .agents/          &lt;-- (Antigravity / OpenAI Codex)
+│   └── skills/
+│       └── sirag/
+│           ├── SKILL.md
+│           ├── WORKFLOW.md   (في Antigravity)
+│           └── NOTICE.md
+├── paper.docx        &lt;-- ملفات بحثك أو رسالتك
+└── data/             &lt;-- بياناتك الجغرافية أو الجداول</div>
+        <p>وبعد وضع المجلد أو رفع ملف ZIP، استخدم الاختصار المخصص لمنصتك في بداية الرسالة داخل الدردشة:</p>
+      </div>
+      <div class="lang-en">
+        <h2>2. Folder Placement &amp; Exact Chat Invocation Shortcuts</h2>
+        <p>When staged inside a local project directory, SIRAG sits in your host's hidden skills folder (commonly <code>.agents/skills/sirag/</code>, <code>.claude/skills/sirag/</code>, or <code>.cursor/skills/sirag/</code>):</p>
+        <div class="folder-tree">your-research-project/
+├── .agents/          &lt;-- (Antigravity / OpenAI Codex)
+│   └── skills/
+│       └── sirag/
+│           ├── SKILL.md
+│           ├── WORKFLOW.md   (Antigravity compact loader)
+│           └── NOTICE.md
+├── paper.docx        &lt;-- Your manuscript / thesis
+└── data/             &lt;-- Your local spatial / tabular data</div>
+        <p>Then invoke SIRAG explicitly in chat using your host's shortcut:</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-ar">المنصة / العميل</span><span class="lang-en">Host / Client</span></th>
+              <th><span class="lang-ar">مسار المجلد / التثبيت</span><span class="lang-en">Folder / Staging Path</span></th>
+              <th><span class="lang-ar">الاختصار في الدردشة</span><span class="lang-en">Chat Shortcut</span></th>
+              <th><span class="lang-ar">حزمة التحميل المباشر</span><span class="lang-en">Direct Portable ZIP</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Antigravity</strong></td>
+              <td><code>.agents/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">/sirag</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-antigravity-dev.zip" download>sirag-antigravity-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td><code>.claude/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">/sirag</span> · <span class="shortcut-pill">/sirag:sirag</span> · <span class="shortcut-pill">/sirag:sirag-review</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-claude-code-dev.zip" download>sirag-claude-code-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI Codex</strong></td>
+              <td><code>.agents/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">$sirag</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-codex-dev.zip" download>sirag-codex-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Cursor</strong></td>
+              <td><code>.cursor/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">/sirag</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-cursor-dev.zip" download>sirag-cursor-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Copilot</strong></td>
+              <td><code>.github/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">/sirag</span> · <code>#file:standalone/SKILL.md</code></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-github-copilot-dev.zip" download>sirag-github-copilot-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Gemini CLI</strong></td>
+              <td><code>.gemini/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">@sirag</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-gemini-cli-dev.zip" download>sirag-gemini-cli-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>OpenCode v2</strong></td>
+              <td><code>.opencode/skills/sirag/</code></td>
+              <td><span class="shortcut-pill">@sirag</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-opencode-dev.zip" download>sirag-opencode-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Claude.ai (Web / Desktop)</strong></td>
+              <td>Settings → Capabilities → Skills</td>
+              <td><span class="shortcut-pill">SIRAG</span> + <span class="lang-ar">تفعيل المهارة</span><span class="lang-en">Enable toggle</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-claude-ai-dev.zip" download>sirag-claude-ai-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>ChatGPT (Web / Custom GPT)</strong></td>
+              <td><span class="lang-ar">رفع ZIP في المحادثة أو Custom GPT</span><span class="lang-en">Upload ZIP or Custom GPT</span></td>
+              <td><span class="shortcut-pill">SIRAG</span> + <span class="lang-ar">طلبك</span><span class="lang-en">your prompt</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-chatgpt-dev.zip" download>sirag-chatgpt-dev.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Portable (Agent Skills)</strong></td>
+              <td><code>sirag/SKILL.md</code></td>
+              <td><span class="shortcut-pill">@sirag/SKILL.md</span></td>
+              <td><a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/sirag-portable-dev.zip" download>sirag-portable-dev.zip</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        <span class="lang-ar">للتحقق من سلامة أي ملف قبل فتحه، طابق بصمته مع <a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS">قائمة SHA256SUMS الرسمية</a>.</span>
+        <span class="lang-en">Verify any downloaded archive against <a href="https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS">SHA256SUMS</a>.</span>
+      </p>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section-card" id="install-paths">
+      <div class="lang-ar">
+        <h2>3. ثلاث طرق عملية للتثبيت والتشغيل</h2>
+
+        <h3>المسار الأول: على منصات الدردشة السحابية (ChatGPT أو Claude.ai — أسهل مسار دون برمجة)</h3>
+        <ol>
+          <li>نزّل ملف <code>sirag-chatgpt-dev.zip</code> أو <code>sirag-claude-ai-dev.zip</code> من الجدول أعلاه.</li>
+          <li>في <strong>Claude.ai</strong>: ارفع الملف من <code>Settings → Capabilities → Skills</code> وفعّل المهارة. وفي <strong>ChatGPT</strong>: أرفق الملف في بداية المحادثة أو أنشئ Custom GPT بتعليمات <code>plugins/chatgpt/custom-gpt-instructions.md</code>.</li>
+          <li>أرفق بحثك (DOCX أو PDF) أو الصق نصك، ثم اكتب طلبك مباشرة (أو انسخه من <a href="index.html">موجّه الطلبات</a>).</li>
+        </ol>
+
+        <h3>المسار الثاني: محليًا داخل مجلد مشروعك (للملفات والبيانات المحلية)</h3>
+        <ol>
+          <li>فك ملف ZIP الخاص بمنصتك مباشرة داخل جذر مجلد مشروعك؛ سينشئ تلقائيًا مجلد المهارة الصحيح (مثل <code>.agents/skills/sirag/</code>).</li>
+          <li>أو إذا كان لديك نسخة محلية من مستودع <code>SIRAG</code>، نفّذ أمر التثبيت السريع:</li>
+        </ol>
+        <pre><code>python scripts/install_local_skill.py --target workspace --force
+# أو لمنصات أخرى: claude-code | cursor | gemini-cli | github-copilot | opencode</code></pre>
+        <p>بعدها افتح مجلد مشروعك في العميل، واكتب <code>/sirag</code> أو <code>$sirag</code> أو <code>@sirag</code>.</p>
+
+        <h3>المسار الثالث: الإضافة الأصلية مع خادم MCP المحلي (لتشغيل الـ 39 أداة محليًا)</h3>
+        <p>هذا المسار يمنح العميل قدرة تشغيل أدوات سِراج الـ <strong>39</strong> محليًا مباشرة: تدقيق ملفات Word وتمييز الأخطاء بالأحمر، إصلاح الترقيم والفهارس، البحث الفوري في معجم <code>GeoLex</code> (20,263 مفهومًا)، التشكيل العربي، فحص الترجمة، الترشيد الأكاديمي <code>ACR</code>، والمعادلات الجغرافية.</p>
+        <ol>
+          <li>تأكد من توفر <strong>Node.js 22+</strong> و<strong>Python 3.13+</strong>.</li>
+          <li>نزّل حزم <code>sirag-development-packages</code> من قسم <strong>Artifacts</strong> في آخر تشغيل ناجح على <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" target="_blank" rel="noopener">GitHub Actions</a>، أو ابنِها محليًا من جذر المستودع:</li>
+        </ol>
+        <pre><code>python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native --built-only</code></pre>
+        <ol start="3">
+          <li>فك الحزمة الخاصة بعميلك (مثل <code>sirag-antigravity-plugin-dev.zip</code> أو <code>sirag-claude-code-plugin-dev.zip</code> أو <code>sirag-codex-plugin-dev.zip</code>) وثبّتها بأمر عميلك الموضح في <a href="plugins/INSTALL_AR.md#native-plugins">دليل التثبيت الكامل</a>، مع ضبط <code>SIRAG_WORKSPACE_ROOT</code> على مسار مجلد مشروعك المصرّح به.</li>
+        </ol>
+      </div>
+
+      <div class="lang-en">
+        <h2>3. Three Practical Setup &amp; Launch Paths</h2>
+
+        <h3>Path 1: Web Chat Platforms (ChatGPT / Claude.ai — Zero Terminal)</h3>
+        <ol>
+          <li>Download <code>sirag-chatgpt-dev.zip</code> or <code>sirag-claude-ai-dev.zip</code> from the table above.</li>
+          <li>In <strong>Claude.ai</strong>, upload under <code>Settings → Capabilities → Skills</code>. In <strong>ChatGPT</strong>, attach the ZIP at chat start or configure a Custom GPT using <code>plugins/chatgpt/custom-gpt-instructions.md</code>.</li>
+          <li>Attach your manuscript or paste your text and write your request (or copy a ready prompt from the <a href="index.html">Prompt Workbench</a>).</li>
+        </ol>
+
+        <h3>Path 2: Local Project Folder (Portable Skill)</h3>
+        <p>Extract your host's ZIP into your project root so it creates the expected folder (e.g. <code>.agents/skills/sirag/</code>), or run from a SIRAG checkout:</p>
+        <pre><code>python scripts/install_local_skill.py --target workspace --force
+# Other targets: claude-code | cursor | gemini-cli | github-copilot | opencode</code></pre>
+
+        <h3>Path 3: Native Plugin with Local MCP Server (All 39 Local Tools)</h3>
+        <p>Requires <strong>Node.js 22+</strong> and <strong>Python 3.13+</strong>. Download <code>sirag-development-packages</code> from Artifacts on a green <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" target="_blank" rel="noopener">GitHub Actions run</a> or build locally:</p>
+        <pre><code>python scripts/build_skill_bundle.py --native --out dist/native
+python scripts/check_skill_archives.py dist/native --native --built-only</code></pre>
+        <p>Extract your host's <code>sirag-&lt;host&gt;-plugin-dev.zip</code>, set <code>SIRAG_WORKSPACE_ROOT</code> to your authorized project folder, and follow the per-client install command in <a href="plugins/INSTALL_EN.md#native-plugins-with-local-mcp">INSTALL_EN.md</a>.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-card" id="modes">
+      <div class="lang-ar">
+        <h2>4. كيف تخاطب سِراج؟ وما الأوضاع الأربعة للحوار؟</h2>
+        <p>كلما وضّحت في رسالتك <strong>(1) الملف أو النص</strong> و<strong>(2) مستوى التدخل المطلوب</strong> (قراءة فقط / تقرير أخطاء / تحكيم علمي / تعديل في نسخة جديدة)، كانت النتيجة أدق وأسرع. ويمكنك إضافة أحد الأوضاع الأربعة التالية حسب حاجتك:</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3><code>[Mode: Guided]</code> — حوار موجَّه</h3>
+            <p>الأفضل عندما تبدأ موضوعًا جديدًا أو تريد أن تقرأ المهارة بحثك وتناقشك أولًا. تعرض «بطاقة فهم الهدف» وتطرح سؤالًا أو سؤالين محوريين في كل جولة قبل التنفيذ.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Quick]</code> — تنفيذ مباشر مقيد</h3>
+            <p>عندما يكون طلبك محددًا وواضحًا جدًا (مثل: «دقّق الإملاء فقط في الفصل الثاني وميّز الأخطاء بالأحمر»). تنفّذ فورًا داخل النطاق دون إطالة.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Expert]</code> — تحكيم ومراجعة عميقة</h3>
+            <p>لتشغيل المراجعة المنهجية والإحصائية والمناقش العلمي الصارم (<code>Role E</code>) بمستوى محكّمي المجلات ولجان المناقشة.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Delegated]</code> — تنفيذ مفوَّض منضبط</h3>
+            <p>عندما تريد من المهارة تنفيذ خطوات متعددة بنفسها وتسجيل أي افتراضات مؤقتة مع التوقف الإلزامي عند بوابات الأمان والنشر والشبكة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        <h2>4. How to Talk to SIRAG &amp; the Four Dialogue Modes</h2>
+        <p>State two things clearly: <strong>(1) what file or text you have</strong>, and <strong>(2) your exact level of intervention</strong> (read &amp; discuss, report-only audit, deep peer review, or a new edited copy). You can optionally tag one of four dialogue modes:</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3><code>[Mode: Guided]</code> — Structured Dialogue</h3>
+            <p>Best when starting from scratch or asking SIRAG to read your draft and discuss before editing. Produces a Goal-First card and asks 1–2 focused questions per round.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Quick]</code> — Direct Scoped Execution</h3>
+            <p>Best for explicit narrow requests (e.g., spelling-only redline on Chapter 2). Executes directly within strict scope lock.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Expert]</code> — Deep Peer Review</h3>
+            <p>Engages rigorous methodological, statistical, citation, and Academic Examiner (<code>Role E</code>) scrutiny.</p>
+          </div>
+          <div class="mini-card">
+            <h3><code>[Mode: Delegated]</code> — Bounded Autonomy</h3>
+            <p>Executes multi-step workflows with an explicit assumptions log while respecting mandatory safety/network/write stop gates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COPY-READY PROMPTS -->
+    <section class="section-card" id="prompts">
+      <div class="lang-ar">
+        <h2>5. لو معاك بحث الآن: 8 صيغ جاهزة للنسخ والاستخدام الفوري</h2>
+        <p>استبدل <code>/sirag</code> باختصار منصتك (<code>$sirag</code> في Codex أو <code>@sirag</code> في Gemini/OpenCode)، واستبدل اسم الملف بملفك الفعلي:</p>
+      </div>
+      <div class="lang-en">
+        <h2>5. Have a Paper in Hand? 8 Copy-Ready Prompts</h2>
+        <p>Swap <code>/sirag</code> for your host shortcut (<code>$sirag</code> on Codex, <code>@sirag</code> on Gemini/OpenCode) and replace the filename with your own:</p>
+      </div>
+
+      <div id="guidePromptsContainer"></div>
+    </section>
+
+    <!-- SECTION 6: GUARANTEES -->
+    <section class="section-card" id="guarantees">
+      <div class="lang-ar">
+        <h2>6. ضمانات الأمان وحدود الصدق العلمي في سِراج</h2>
+        <ul>
+          <li><strong>لا تعديل صامت على ملفك الأصلي:</strong> أي إخراج أو تصحيح أو إعادة ترقيم يُحفظ في <strong>نسخة جديدة منفصلة</strong> بعد موافقتك على النطاق.</li>
+          <li><strong>قفل النطاق (Scope Lock):</strong> «إملاء فقط» تعني إملاء فقط، و«تقرير فقط» تعني عدم التعديل، و«تنسيق فقط» لا يغيّر النص العلمي.</li>
+          <li><strong>لا اختلاق مراجع أو أرقام أو خرائط:</strong> كل ادعاء يُربط بدليل وموضع محدد، والمراجع غير المتحقَّق منها تبقى موسومة بصدق (<code>METADATA_ONLY</code> أو <code>UNAVAILABLE</code>).</li>
+          <li><strong>حماية النصوص المحمية:</strong> لا تلمس الآيات القرآنية أو الاقتباسات الحرفية أو المعادلات أو القيم الرقمية أثناء التدقيق أو التشكيل أو الترجمة أو الترشيد (<code>ACR</code>).</li>
+          <li><strong>المسؤولية العلمية والتحكيم البشري:</strong> جميع مخرجات سِراج <code>suggest-only</code> تحت قرار الباحث النهائي؛ والتحكيم البشري المتخصص مؤجَّل صراحةً لمرحلة تقييم الباحثين والمستخدمين. راجع <a href="docs/LIMITATIONS.md">حدود التحقق الكاملة</a>.</li>
+        </ul>
+      </div>
+      <div class="lang-en">
+        <h2>6. Safety Guarantees &amp; Scientific Integrity Boundaries</h2>
+        <ul>
+          <li><strong>Never silently overwrites your original file:</strong> Any edit, redline, or numbering repair writes to a <strong>new copy</strong> only after scope approval.</li>
+          <li><strong>Strict Scope Lock:</strong> Spelling-only means spelling only; report-only means zero file edits; format-only never rewrites your science.</li>
+          <li><strong>Zero fabricated citations, DOIs, numbers, or maps:</strong> Unverified sources stay honestly labeled (<code>METADATA_ONLY</code> / <code>UNAVAILABLE</code>).</li>
+          <li><strong>Protected spans preserved:</strong> Quranic verses, verbatim quotes, equations, and numerical values remain strictly untouched across proofreading, diacritization, translation, and <code>ACR</code>.</li>
+          <li><strong>Suggest-only &amp; deferred human certification:</strong> All outputs remain under the researcher's final scientific responsibility; domain-expert human certification is transparently deferred post-release. See <a href="docs/LIMITATIONS.md">full verification limits</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>سِرَاج | SIRAG</strong> — v4.2.0-rc.1 (4.1.0 bundles) · MIT License</div>
+    <div>
+      <a href="index.html">الواجهة الرئيسية / Workbench</a> ·
+      <a href="README.ar.md">README (AR)</a> ·
+      <a href="README.md">README (EN)</a> ·
+      <a href="plugins/INSTALL_AR.md">دليل التثبيت</a> ·
+      <a href="docs/LIMITATIONS.md">حدود التحقق</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const GUIDE_PROMPTS = [
+  {
+    id: "p1",
+    titleAr: "1) قراءة وفهم ومناقشة قبل أي تعديل (أفضل بداية لبحث جاهز)",
+    titleEn: "1) Initial Read, Assessment & Discussion Before Any Edit",
+    rolesAr: "المدير البحثي + المتخصص الموضوعي + المحرر",
+    rolesEn: "Director + Subject Specialist + Editor",
+    promptAr: "/sirag [Mode: Guided] اقرأ البحث ده (paper.docx) وافهمه كويس، قولي تقييمك المبدئي ونقاط القوة والضعف، وبعدين ناقشني واسألني قبل ما تعدّل أي حاجة.",
+    promptEn: "/sirag [Mode: Guided] Read paper.docx carefully, summarize your understanding and key strengths/weaknesses, then discuss with me and ask before editing anything.",
+    descAr: "مثالي حين لا تكون متأكدًا بعد مما يحتاجه البحث؛ يقرأ الملف الفعلي ويطرح 1–2 سؤالًا مركّزًا للاتفاق على خطة واضحة دون تعديل الأصل.",
+    descEn: "Ideal when you want an honest diagnostic first; inspects the file and asks 1–2 focused questions before any change."
+  },
+  {
+    id: "p2",
+    titleAr: "2) تدقيق لغوي فقط (إملاء ونحو وتمييز بالأحمر بدون تغيير المعنى)",
+    titleEn: "2) Scoped Proofreading Only (Redline Copy, Zero Rewriting)",
+    rolesAr: "المدقق العربي + حارس قفل النطاق",
+    rolesEn: "Arabic Proofreader + Scope-Lock Guard",
+    promptAr: "/sirag [Mode: Quick] دقّق البحث (paper.docx) إملائيًا ونحويًا فقط، وميّز الكلمات الغلط بالأحمر في نسخة جديدة، مع الحفاظ الكامل على الأرقام والمراجع والاقتباسات بدون إعادة صياغة علمية.",
+    promptEn: "/sirag [Mode: Quick] Audit paper.docx for spelling and grammar only, highlight errors in red in a new copy, and preserve all numbers, citations, and scientific wording untouched.",
+    descAr: "يحترم قفل النطاق بصرامة: لا يعيد صياغة الجمل العلمية ولا يلمس المراجع أو الأرقام أو النصوص المحمية.",
+    descEn: "Strictly enforces scope lock: no scientific rewriting and zero mutation of numbers, references, or protected quotes."
+  },
+  {
+    id: "p3",
+    titleAr: "3) تحكيم علمي عميق كمحكّم مجلة أو لجنة مناقشة (Role E)",
+    titleEn: "3) Rigorous Journal Peer Review / Viva Examiner (Role E)",
+    rolesAr: "المناقش العلمي Role E + محقق المصادر + خبير المنهج والإحصاء",
+    rolesEn: "Academic Examiner (Role E) + Source Verifier + Methods/Stats",
+    promptAr: "/sirag [Mode: Expert] راجع البحث (paper.docx) كمحكّم علمي ومناقش أكاديمي: افحص تماسك الأهداف والمنهج والنتائج، وتأكد إن كل ادعاء له دليل ومرجع، وطلّع لي الفجوات والأسئلة الصعبة المتوقعة في المناقشة.",
+    promptEn: "/sirag [Mode: Expert] Review paper.docx as a strict peer reviewer and thesis examiner: check objective-method-result coherence, verify claim-to-evidence alignment, and list methodological gaps and hard viva questions.",
+    descAr: "يقدّم تقرير تحكيم موضوعيًا بلا مجاملة مع فصل واضح بين الادعاءات المؤيَّدة والادعاءات التي تحتاج دليلًا إضافيًا.",
+    descEn: "Delivers an unvarnished peer-review report separating supported claims from unsupported assertions."
+  },
+  {
+    id: "p4",
+    titleAr: "4) تقليل الحشو وتكثيف المحتوى دون حذف حقائق (ACR)",
+    titleEn: "4) Non-Destructive Content Rationalization & Concision (ACR)",
+    rolesAr: "محرك الترشيد ACR + المحرر الأكاديمي + مراجع النزاهة",
+    rolesEn: "ACR Engine + Academic Editor + Integrity Reviewer",
+    promptAr: "/sirag [Mode: Guided] البحث ده طويل وفيه تكرار؛ اعمل لي ترشيد وتكثيف أكاديمي للفقرات الزائدة في (paper.docx) مع الحفاظ على كل الحقائق والأرقام والمراجع، واعرض عليّ المقترحات أولًا قبل أي حذف.",
+    promptEn: "/sirag [Mode: Guided] Perform non-destructive academic content rationalization (ACR) on paper.docx to tighten redundancy while preserving every fact, number, and citation; present proposals before any deletion.",
+    descAr: "يضغط الحشو اللغوي فقط؛ ولا ينفّذ أي حذف تلقائي لأي فقرة إلا بقائمة موافقة صريحة منك.",
+    descEn: "Tightens verbosity while guaranteeing zero fact loss and zero automatic deletions without your explicit list."
+  },
+  {
+    id: "p5",
+    titleAr: "5) إصلاح الترقيم الأكاديمي والفهارس وتنسيق DOCX",
+    titleEn: "5) Academic Numbering, Live TOC & DOCX Formatting Repair",
+    rolesAr: "مهندس المستندات الأكاديمية + مدقق الفهارس",
+    rolesEn: "Academic Document Engineer + Index Validator",
+    promptAr: "/sirag [Mode: Quick] افحص التدرج الهرمي للعناوين وترقيم الصفحات (الأبجدي للتمهيدي والعشري للمتن) والفهارس والجداول والأشكال في (thesis.docx)، وصلّح أي تعارض في نسخة جديدة مع التحقق من مطابقة أرقام الفهرس للصفحات الفعلية.",
+    promptEn: "/sirag [Mode: Quick] Audit heading hierarchy, preliminary/main page numbering, tables/figures captions, and live TOC fields in thesis.docx; write a repaired copy and verify printed index page numbers.",
+    descAr: "يصلح الفهارس الحية والترقيم في نسخة جديدة مع الإبقاء على نصك ومراجعك كما هي.",
+    descEn: "Repairs live TOC fields and pagination in a new copy while preserving your text, citations, and media."
+  },
+  {
+    id: "p6",
+    titleAr: "6) فحص بيانات GIS والخرائط والمنهج المكاني والهيدرولوجي",
+    titleEn: "6) GIS Data Inspection, Cartography & Hydrology Audit",
+    rolesAr: "محلل GIS والإحصاء المكاني + الكارتوجرافي + خبير الهيدرولوجيا",
+    rolesEn: "GIS/Spatial Analyst + Cartographer + Hydrology Specialist",
+    promptAr: "/sirag [Mode: Delegated] افحص بيانات الدراسة في مجلد data/ والخرائط الموجودة في البحث: تحقق من نظام الإحداثيات (CRS) والوحدات وصحة التمثيل الكارتوجرافي (معدلات أم أعداد، تدرج الألوان، NoData)، واقترح التحليلات أو الخرائط الناقصة.",
+    promptEn: "/sirag [Mode: Delegated] Inspect the local datasets in data/ and maps in my draft: audit CRS, units, missingness, and cartographic design (rates vs counts, palettes, NoData), and recommend validated spatial analyses.",
+    descAr: "يفحص ملفاتك المحلية بالمكتبات الجغرافية المفتوحة، ولا يفترض CRS مجهولًا ولا يلفّق أي إحداثيات.",
+    descEn: "Inspects authorized local files using open geospatial libraries; never guesses unknown CRS or invents coordinates."
+  },
+  {
+    id: "p7",
+    titleAr: "7) الترجمة العلمية الدقيقة والتشكيل العربي الانتقائي (TR + DIA)",
+    titleEn: "7) Scientific Translation Audit & Selective Arabic Diacritization",
+    rolesAr: "مدقق الترجمة العلمية + محرك التشكيل DIA + معجم GeoLex",
+    rolesEn: "Translation Auditor + DIA Engine + GeoLex Terminology",
+    promptAr: "/sirag [Mode: Quick] راجع الترجمة الإنجليزية لملخص البحث (أو ترجم الفقرات المرفقة) مع ضبط المصطلحات الجغرافية وفق GeoLex والتحقق من عدم سقوط أي رقم أو وحدة أو نفي؛ ثم شكّل النص العربي تشكيلًا انتقائيًا (D1) لإزالة اللبس فقط مع حماية الآيات والاقتباسات.",
+    promptEn: "/sirag [Mode: Quick] Audit (or draft) the English translation of my abstract using GeoLex geographic terminology, checking for number/unit/negation parity; apply selective Arabic diacritization (D1) while protecting verses and quotes.",
+    descAr: "يدقّق تكافؤ الأرقام والوحدات والنفي والمصطلحات العلمية الجغرافية، ويمتنع عند اللبس بدل التخمين العشوائي.",
+    descEn: "Checks numeric/unit/negation parity and domain terms, and abstains on ambiguous diacritics instead of guessing."
+  },
+  {
+    id: "p8",
+    titleAr: "8) البدء من الصفر (لا يوجد موضوع أو خطة بعد)",
+    titleEn: "8) Starting from Scratch (No Research Topic Yet)",
+    rolesAr: "المدير البحثي + مكتشف المصادر + خبير المناهج",
+    rolesEn: "Research Director + Source Verifier + Methods Specialist",
+    promptAr: "/sirag [Mode: Guided] أنا باحث في الجغرافيا ولم أستقر على عنوان رسالة ماجستير بعد؛ ساعدني في اقتراح 3 موضوعات بحثية قابلة للتنفيذ بمصادر بيانات مفتوحة ومجانية، واسألني سؤالًا واحدًا محوريًا في كل جولة.",
+    promptEn: "/sirag [Mode: Guided] I am a geography graduate student without a finalized thesis topic yet. Propose 3 feasible research directions backed by free/open data sources, and ask me one high-impact question per round.",
+    descAr: "يبدأ ببطاقة فهم الهدف، ويقترح بدائل واقعية مدعومة بمصادر بيانات مفتوحة، ثم يبني معك الخطة خطوة بخطوة.",
+    descEn: "Starts with a Goal-First card, proposes concrete data-backed options, and co-designs your proposal step by step."
+  }
+];
+
+function renderGuidePrompts() {
+  const isEn = document.documentElement.lang === "en";
+  const box = document.getElementById("guidePromptsContainer");
+  if (!box) return;
+  box.innerHTML = GUIDE_PROMPTS.map(p => {
+    const title = isEn ? p.titleEn : p.titleAr;
+    const roles = isEn ? p.rolesEn : p.rolesAr;
+    const text = isEn ? p.promptEn : p.promptAr;
+    const desc = isEn ? p.descEn : p.descAr;
+    const btnLbl = isEn ? "Copy prompt" : "نسخ الصيغة";
+    return (
+      '<article class="prompt-card">' +
+      '<div class="prompt-head">' +
+      '<span class="prompt-title">' + title + '</span>' +
+      '<span class="prompt-roles">' + roles + '</span>' +
+      '</div>' +
+      '<div class="prompt-quote" id="q-' + p.id + '">' + text + '</div>' +
+      '<p class="prompt-meta">' + desc + '</p>' +
+      '<div class="copy-row">' +
+      '<button type="button" class="copy-btn" onclick="copyGuidePrompt(\'' + p.id + '\')">' + btnLbl + '</button>' +
+      '<span class="copy-msg" id="m-' + p.id + '" role="status" aria-live="polite"></span>' +
+      '</div>' +
+      '</article>'
+    );
+  }).join("");
+}
+
+function copyGuidePrompt(id) {
+  const el = document.getElementById("q-" + id);
+  const msg = document.getElementById("m-" + id);
+  if (!el) return;
+  const isEn = document.documentElement.lang === "en";
+  navigator.clipboard.writeText(el.textContent || "").then(() => {
+    if (msg) {
+      msg.textContent = isEn ? "Copied!" : "تم النسخ!";
+      setTimeout(() => { msg.textContent = ""; }, 2200);
+    }
+  }).catch(() => {
+    if (msg) msg.textContent = isEn ? "Select text to copy" : "حدّد النص للنسخ";
+  });
+}
+
+function toggleGuideLang() {
+  const html = document.documentElement;
+  const btn = document.getElementById("guideLangBtn");
+  if (html.lang === "ar") {
+    html.lang = "en";
+    html.dir = "ltr";
+    if (btn) btn.textContent = "العربية";
+  } else {
+    html.lang = "ar";
+    html.dir = "rtl";
+    if (btn) btn.textContent = "English";
+  }
+  renderGuidePrompts();
+}
+
+renderGuidePrompts();
+</script>
+</body>
+</html>

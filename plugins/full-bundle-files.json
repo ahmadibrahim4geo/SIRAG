@@ -240,6 +240,7 @@
   "examples/workflows/environmental-suitability.json",
   "examples/workflows/population-services.json",
   "examples/workflows/urban-change.json",
+  "guide.html",
   "index.html",
   "integrations/a2a/agent-card.json",
   "integrations/atiaf/adapter.json",

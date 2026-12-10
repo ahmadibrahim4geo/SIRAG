@@ -484,6 +484,132 @@
       .setup-columns { grid-template-columns: 1fr; }
       .setup-path > summary, .setup-content { padding-inline: .8rem; }
     }
+    /* Interactive Side Usage Guide Drawer */
+    .drawer-trigger-fab {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      z-index: 65;
+      background: var(--green-banner);
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.62rem 1.15rem;
+      font-weight: 800;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(6, 47, 40, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .drawer-trigger-fab:hover { background: var(--green-deep); color: #fff; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(6, 47, 40, 0.48);
+      backdrop-filter: blur(2px);
+    }
+    .drawer-backdrop[hidden] { display: none; }
+    .usage-drawer {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: min(490px, 94vw);
+      z-index: 80;
+      background: var(--cream-card);
+      border-inline-start: 3px solid var(--gold);
+      box-shadow: -12px 0 36px rgba(6, 47, 40, 0.24);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(0);
+    }
+    .usage-drawer[hidden] { display: none; }
+    .drawer-header {
+      background: var(--green-banner);
+      color: #fff;
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--gold);
+    }
+    .drawer-header h2 { margin: 0; font-size: 1.08rem; color: var(--gold-light); }
+    .drawer-close {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-close:hover { background: var(--gold-light); color: var(--green-banner); }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.15rem 1.4rem;
+      font-size: 0.91rem;
+    }
+    .drawer-block {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+    .drawer-block h3 { margin: 0 0 0.45rem; font-size: 0.97rem; color: var(--green-deep); }
+    .drawer-block p { margin: 0.35rem 0; }
+    .drawer-shortcuts { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 0.4rem; }
+    .drawer-shortcuts th, .drawer-shortcuts td { padding: 0.35rem 0.45rem; border-bottom: 1px solid var(--border); text-align: start; }
+    .drawer-shortcuts code { background: var(--green-banner); color: var(--gold-light); padding: 0.1rem 0.4rem; border-radius: 5px; font-weight: 700; }
+    .drawer-prompt {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.7rem 0.8rem;
+      margin: 0.55rem 0;
+    }
+    .drawer-prompt-title { font-weight: 800; color: var(--green-deep); font-size: 0.88rem; margin-bottom: 0.25rem; }
+    .drawer-prompt-roles { font-size: 0.77rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .drawer-prompt-text {
+      background: #F6F1E3;
+      border-radius: 6px;
+      padding: 0.48rem 0.6rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+    .drawer-copy-btn {
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .drawer-copy-btn:hover { background: var(--green-banner); }
+    .drawer-footer {
+      padding: 0.85rem 1.15rem;
+      background: #F2ECE0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -500,8 +626,10 @@
       <a href="#panel-sources" data-section="sources" data-i18n="navSources">مصادر البيانات</a>
       <a href="#panel-methods" data-section="methods" data-i18n="navMethods">المناهج والمهارات</a>
       <a href="#panel-install" data-section="install" data-i18n="navInstall">التشغيل والتثبيت</a>
+      <a href="guide.html" data-i18n="navGuide">دليل الاستخدام</a>
     </nav>
     <div class="topbar-actions">
+      <button type="button" class="lang-btn" id="openDrawerTopBtn" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false" data-ar="شرح سريع" data-en="Quick Guide">شرح سريع</button>
       <a href="https://github.com/ahmadibrahim4geo/SIRAG" target="_blank" rel="noopener">GitHub</a>
       <button type="button" class="lang-btn" id="langToggle" lang="en" onclick="toggleLang()">English</button>
     </div>
@@ -517,6 +645,7 @@
       <div class="hero-actions">
         <a class="btn gold" href="#panel-workbench" data-section="workbench" data-i18n="openWorkbench">افتح موجّه الطلبات</a>
         <a class="btn outline" href="#panel-install" data-section="install" data-setup-target="setup-local" data-i18n="localStart">التشغيل المحلي</a>
+        <a class="btn outline" href="guide.html" data-ar="دليل الاستخدام الشامل" data-en="Full Usage Guide">دليل الاستخدام الشامل</a>
       </div>
     </div>
     <div class="banner-frame">
@@ -1050,10 +1179,28 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
       <strong>سِرَاج | SIRAG</strong> — Scientific Intelligence for Research and Analysis in Geography · <em>Illuminating Geographic Knowledge</em>
     </div>
     <div>
-      <a href="LICENSE">MIT License</a> · <a href="README.md">README (EN)</a> · <a href="README.ar.md">README (AR)</a> · <a href="docs/KNOWLEDGE_INDEX.md">Knowledge Index</a> · <a href="docs/BENCHMARKS_AND_QUALITY.md">Benchmarks &amp; Gold Gate</a> · <a href="reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md">TR/DIA Acceptance</a> · <a href="docs/PLATFORM_COMPATIBILITY.md">Platforms</a>
+      <a href="guide.html">دليل الاستخدام / Usage Guide</a> · <a href="LICENSE">MIT License</a> · <a href="README.md">README (EN)</a> · <a href="README.ar.md">README (AR)</a> · <a href="docs/KNOWLEDGE_INDEX.md">Knowledge Index</a> · <a href="docs/BENCHMARKS_AND_QUALITY.md">Benchmarks &amp; Gold Gate</a> · <a href="reports/TRANSLATION_DIACRITIZATION_ACCEPTANCE_MATRIX.md">TR/DIA Acceptance</a> · <a href="docs/PLATFORM_COMPATIBILITY.md">Platforms</a>
     </div>
   </div>
 </footer>
+
+<!-- Floating Side Usage Guide Button & Slide-Out Drawer -->
+<button type="button" class="drawer-trigger-fab" id="openDrawerFab" onclick="openUsageDrawer()" aria-controls="usageDrawer" aria-expanded="false">
+  <span aria-hidden="true">📘</span>
+  <span data-ar="كيف تستخدم سِراج؟" data-en="How to use SIRAG?">كيف تستخدم سِراج؟</span>
+</button>
+<div class="drawer-backdrop" id="usageDrawerBackdrop" hidden onclick="closeUsageDrawer()"></div>
+<aside class="usage-drawer" id="usageDrawer" role="dialog" aria-modal="true" aria-labelledby="usageDrawerTitle" hidden>
+  <div class="drawer-header">
+    <h2 id="usageDrawerTitle" data-ar="دليل الاستخدام السريع — كيف تستدعي سِراج وتخاطبها؟" data-en="Quick Usage Guide — Invoke &amp; Talk to SIRAG">دليل الاستخدام السريع — كيف تستدعي سِراج وتخاطبها؟</h2>
+    <button type="button" class="drawer-close" onclick="closeUsageDrawer()" aria-label="إغلاق / Close">×</button>
+  </div>
+  <div class="drawer-body" id="usageDrawerBody"></div>
+  <div class="drawer-footer">
+    <a class="btn gold" href="guide.html" data-ar="افتح صفحة الدليل الشامل ↗" data-en="Open Full Guide Page ↗">افتح صفحة الدليل الشامل ↗</a>
+    <button type="button" class="btn outline" onclick="closeUsageDrawer()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+  </div>
+</aside>
 
 <script>
 let LANG = "ar";
@@ -1065,6 +1212,7 @@ const I18N = {
     navSources: "مصادر البيانات",
     navMethods: "المناهج والمهارات",
     navInstall: "التشغيل والتثبيت",
+    navGuide: "دليل الاستخدام",
     heroTitle: "سِرَاج للبحث والتحليل الجغرافي",
     heroSub: "جهّز طلبك البحثي، واكتشف مصادر البيانات والمناهج. استخدم الأدوات المحلية للتدقيق الأكاديمي والترشيد (ACR) والتشكيل والترجمة والتحليل المكاني والهيدرولوجي.",
     heroVersion: "مرشح الإصدار v4.2.0-rc.1 (حزم 4.1.0)",
@@ -1131,6 +1279,7 @@ const I18N = {
     navSources: "Data Sources",
     navMethods: "Methods & Skills",
     navInstall: "Install & Packages",
+    navGuide: "Usage Guide",
     heroTitle: "SIRAG for geographic research",
     heroSub: "Prepare a research request, explore data sources and methods, or run local tools for academic review, ACR, Arabic diacritization, translation, GIS, and hydrology.",
     heroVersion: "Release Candidate v4.2.0-rc.1 (4.1.0 bundles)",
@@ -1484,6 +1633,7 @@ function toggleLang() {
   });
   for (const el of document.querySelectorAll("[data-ar][data-en]")) el.textContent = el.dataset[LANG];
   document.getElementById("copy-setup-status").textContent = "";
+  if (typeof renderUsageDrawer === "function") renderUsageDrawer();
   buildPrompt();
   if (activeTab === "sources") renderSources();
   if (activeTab === "methods") renderMethods();
@@ -2034,6 +2184,171 @@ if (v2FileInput) {
     reader.readAsText(file);
   });
 }
+const DRAWER_PROMPTS = [
+  {
+    id: "dp1",
+    tAr: "1) قراءة وفهم ومناقشة قبل أي تعديل",
+    tEn: "1) Read, Assess & Discuss First",
+    rAr: "المدير البحثي + المتخصص الموضوعي + المحرر",
+    rEn: "Director + Subject Specialist + Editor",
+    pAr: "/sirag [Mode: Guided] اقرأ البحث ده (paper.docx) وافهمه كويس، قولي تقييمك المبدئي ونقاط القوة والضعف، وبعدين ناقشني واسألني قبل ما تعدّل أي حاجة.",
+    pEn: "/sirag [Mode: Guided] Read paper.docx carefully, summarize strengths/weaknesses, and discuss with me before editing anything."
+  },
+  {
+    id: "dp2",
+    tAr: "2) تدقيق لغوي فقط (تمييز أحمر في نسخة جديدة)",
+    tEn: "2) Scoped Proofreading Only (Redline Copy)",
+    rAr: "المدقق العربي + حارس قفل النطاق",
+    rEn: "Arabic Proofreader + Scope-Lock Guard",
+    pAr: "/sirag [Mode: Quick] دقّق البحث (paper.docx) إملائيًا ونحويًا فقط، وميّز الأخطاء بالأحمر في نسخة جديدة، دون تغيير الأرقام أو المراجع أو الصياغة العلمية.",
+    pEn: "/sirag [Mode: Quick] Audit paper.docx for spelling & grammar only, highlight errors in red in a new copy, preserving all numbers, citations, and scientific wording."
+  },
+  {
+    id: "dp3",
+    tAr: "3) تحكيم علمي ومناقشة رسالة (Role E)",
+    tEn: "3) Deep Peer Review / Viva Examiner (Role E)",
+    rAr: "المناقش العلمي Role E + محقق المصادر + خبير المنهج",
+    rEn: "Examiner Role E + Source Verifier + Methods",
+    pAr: "/sirag [Mode: Expert] راجع البحث (paper.docx) كمحكّم مجلة ومناقش رسالة: افحص الأهداف والمنهج والنتائج والأدلة، وطلّع الفجوات والأسئلة الصعبة.",
+    pEn: "/sirag [Mode: Expert] Review paper.docx as a strict journal reviewer & viva examiner: check objectives, methods, evidence, gaps, and tough defense questions."
+  },
+  {
+    id: "dp4",
+    tAr: "4) تقليل الحشو بدون حذف حقائق (ACR)",
+    tEn: "4) Non-Destructive Content Rationalization (ACR)",
+    rAr: "محرك الترشيد ACR + المحرر الأكاديمي",
+    rEn: "ACR Engine + Academic Editor",
+    pAr: "/sirag [Mode: Guided] اعمل ترشيد وتكثيف أكاديمي للفقرات المكررة في (paper.docx) مع الحفاظ على كل الحقائق والأرقام والمراجع، واقترح التعديلات قبل أي حذف.",
+    pEn: "/sirag [Mode: Guided] Tighten redundancy in paper.docx using ACR while preserving every fact, number, and citation; propose changes before any deletion."
+  },
+  {
+    id: "dp5",
+    tAr: "5) إصلاح الترقيم والفهارس وتنسيق DOCX",
+    tEn: "5) Academic Numbering & Live TOC Repair",
+    rAr: "مهندس المستندات الأكاديمية + مدقق الفهارس",
+    rEn: "Academic Document Engineer + Index Validator",
+    pAr: "/sirag [Mode: Quick] افحص العناوين والترقيم الأبجدي والعشري والفهارس في (thesis.docx) وصلّحها في نسخة جديدة مع مطابقة الصفحات الفعلية.",
+    pEn: "/sirag [Mode: Quick] Audit headings, pagination, and live TOC fields in thesis.docx and write a repaired copy with verified printed page numbers."
+  },
+  {
+    id: "dp6",
+    tAr: "6) فحص بيانات GIS والخرائط والهيدرولوجيا",
+    tEn: "6) GIS, Cartography & Hydrology Audit",
+    rAr: "محلل GIS + الكارتوجرافي + خبير الهيدرولوجيا",
+    rEn: "GIS Analyst + Cartographer + Hydrology",
+    pAr: "/sirag [Mode: Delegated] افحص بيانات مجلد data/ والخرائط في البحث: تأكد من CRS والوحدات والتمثيل الكارتوجرافي واقترح التحليلات المناسبة.",
+    pEn: "/sirag [Mode: Delegated] Inspect data/ and draft maps: check CRS, units, cartographic accuracy, and suggest validated spatial analyses."
+  },
+  {
+    id: "dp7",
+    tAr: "7) ترجمة علمية أو تشكيل عربي انتقائي (TR + DIA)",
+    tEn: "7) Scientific Translation & Selective Diacritization",
+    rAr: "مدقق الترجمة + محرك DIA + معجم GeoLex",
+    rEn: "Translation Auditor + DIA + GeoLex",
+    pAr: "/sirag [Mode: Quick] راجع ترجمة الملخص العلمي مع ضبط مصطلحات GeoLex والأرقام والنفي، وشكّل النص العربي تشكيلًا انتقائيًا (D1) مع حماية الآيات والاقتباسات.",
+    pEn: "/sirag [Mode: Quick] Audit my abstract translation using GeoLex terminology and numeric/negation parity, and apply selective Arabic diacritization (D1)."
+  }
+];
+
+function renderUsageDrawer() {
+  const body = document.getElementById("usageDrawerBody");
+  if (!body) return;
+  const isEn = LANG === "en";
+  if (isEn) {
+    body.innerHTML =
+      '<div class="drawer-block">' +
+      '<h3>1. The 16-Role Research Board Activates Automatically</h3>' +
+      '<p>You do <strong>not</strong> need to memorize role or skill names. State <strong>(1) your file/text</strong> and <strong>(2) what level of help you want</strong> (read-only assessment, spelling redline, peer review, ACR concision, DOCX numbering, GIS audit, or translation). SIRAG routes automatically and never overwrites your original file.</p>' +
+      '</div>' +
+      '<div class="drawer-block">' +
+      '<h3>2. Folder Path &amp; Chat Invocation Shortcuts</h3>' +
+      '<p>Locally, stage SIRAG in your host skills folder (e.g. <code>.agents/skills/sirag/</code>), then invoke it in chat:</p>' +
+      '<table class="drawer-shortcuts"><thead><tr><th>Host</th><th>Chat Shortcut</th></tr></thead><tbody>' +
+      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
+      '<tr><td>Claude Code</td><td><code>/sirag</code> · <code>/sirag:sirag-review</code></td></tr>' +
+      '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
+      '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
+      '<tr><td>ChatGPT / Claude.ai Web</td><td>Upload ZIP + mention <code>SIRAG</code></td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="drawer-block">' +
+      '<h3>3. Four Dialogue Modes</h3>' +
+      '<p><code>[Mode: Guided]</code> discuss &amp; ask 1–2 questions · <code>[Mode: Quick]</code> direct narrow task · <code>[Mode: Expert]</code> strict peer review (<code>Role E</code>) · <code>[Mode: Delegated]</code> multi-step with safety stop gates.</p>' +
+      '</div>' +
+      '<div class="drawer-block">' +
+      '<h3>4. Have a Paper in Hand? Copy a Ready Prompt</h3>' +
+      DRAWER_PROMPTS.map(p => (
+        '<div class="drawer-prompt">' +
+        '<div class="drawer-prompt-title">' + escapeHtml(p.tEn) + '</div>' +
+        '<div class="drawer-prompt-roles">Board roles: ' + escapeHtml(p.rEn) + '</div>' +
+        '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pEn) + '</div>' +
+        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">Copy</button>' +
+        '</div>'
+      )).join("") +
+      '</div>';
+  } else {
+    body.innerHTML =
+      '<div class="drawer-block">' +
+      '<h3>1. الهيئة البحثية (16 دورًا) تشتغل تلقائيًا دون حفظ</h3>' +
+      '<p>لا تحتاج لحفظ أسماء الأدوار ولا المهارات الـ 61؛ اكتب طلبك بالعربي العادي وحدد فقط: <strong>(1) الملف أو النص</strong> و<strong>(2) مستوى التدخل</strong> (قراءة ومناقشة، تدقيق إملائي فقط، تحكيم علمي، ترشيد ACR، تنسيق DOCX، فحص GIS، أو ترجمة/تشكيل). سِراج يختار الأدوار المناسبة تلقائيًا ولا يعدّل ملفك الأصلي أبدًا.</p>' +
+      '</div>' +
+      '<div class="drawer-block">' +
+      '<h3>2. مسار المجلد واختصار الاستدعاء في الدردشة</h3>' +
+      '<p>محليًا يوضع المجلد داخل مجلد المهارات (الأشهر <code>.agents/skills/sirag/</code>)، ثم يُستدعى في الشات بالاختصار المناسب:</p>' +
+      '<table class="drawer-shortcuts"><thead><tr><th>المنصة / العميل</th><th>الاختصار في الشات</th></tr></thead><tbody>' +
+      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
+      '<tr><td>Claude Code</td><td><code>/sirag</code> · <code>/sirag:sirag-review</code></td></tr>' +
+      '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
+      '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
+      '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>SIRAG</code></td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="drawer-block">' +
+      '<h3>3. الأوضاع الأربعة للحوار</h3>' +
+      '<p><code>[Mode: Guided]</code> حوار ومناقشة قبل التنفيذ · <code>[Mode: Quick]</code> تنفيذ مباشر مقيد · <code>[Mode: Expert]</code> تحكيم علمي صارم (<code>Role E</code>) · <code>[Mode: Delegated]</code> تنفيذ متعدد الخطوات ببوابات أمان.</p>' +
+      '</div>' +
+      '<div class="drawer-block">' +
+      '<h3>4. لو معاك بحث الآن — صيغ جاهزة للنسخ الفوري</h3>' +
+      DRAWER_PROMPTS.map(p => (
+        '<div class="drawer-prompt">' +
+        '<div class="drawer-prompt-title">' + escapeHtml(p.tAr) + '</div>' +
+        '<div class="drawer-prompt-roles">الأدوار المفعَّلة تلقائيًا: ' + escapeHtml(p.rAr) + '</div>' +
+        '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pAr) + '</div>' +
+        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">نسخ الصيغة</button>' +
+        '</div>'
+      )).join("") +
+      '</div>';
+  }
+}
+
+function copyDrawerPrompt(id, btn) {
+  const el = document.getElementById("dpt-" + id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent || "").then(() => {
+    const old = btn.textContent;
+    btn.textContent = LANG === "en" ? "Copied!" : "تم النسخ!";
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  }).catch(() => {});
+}
+
+function openUsageDrawer() {
+  renderUsageDrawer();
+  document.getElementById("usageDrawer").hidden = false;
+  document.getElementById("usageDrawerBackdrop").hidden = false;
+  document.getElementById("openDrawerTopBtn")?.setAttribute("aria-expanded", "true");
+  document.getElementById("openDrawerFab")?.setAttribute("aria-expanded", "true");
+}
+
+function closeUsageDrawer() {
+  document.getElementById("usageDrawer").hidden = true;
+  document.getElementById("usageDrawerBackdrop").hidden = true;
+  document.getElementById("openDrawerTopBtn")?.setAttribute("aria-expanded", "false");
+  document.getElementById("openDrawerFab")?.setAttribute("aria-expanded", "false");
+}
+
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && !document.getElementById("usageDrawer")?.hidden) {
+    closeUsageDrawer();
+  }
+});
 </script>
 </body>
 </html>
