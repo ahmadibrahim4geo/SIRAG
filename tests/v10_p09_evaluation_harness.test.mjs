@@ -121,7 +121,7 @@ test("P09-R03..R05, V10-R33, V10-R35, E25, E26, AW-T036, AW-T037, V9-T027 & V10-
     ]
   });
   assert.equal(badExp.status, "EXPERIMENT_REJECTED");
-  assert.equal(badExp.gold_status, "BLOCKED_HUMAN");
+  assert.equal(badExp.gold_status, "DEFERRED_ROADMAP");
   assert.ok(badExp.issues.some(i => i.includes("V10-T098")));
   assert.ok(badExp.issues.some(i => i.includes("V10-T104")));
   assert.ok(badExp.issues.some(i => i.includes("AW-T036_V9-T027")));

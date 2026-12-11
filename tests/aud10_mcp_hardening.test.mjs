@@ -118,8 +118,8 @@ test("AUD-10: parallel MCP sessions remain isolated, survive malformed input, bl
     const mapA = new Map(resA.messages.filter((m) => m.id !== undefined).map((m) => [m.id, m]));
     const mapB = new Map(resB.messages.filter((m) => m.id !== undefined).map((m) => [m.id, m]));
 
-    // 1. Server survived malformed JSON and listed all 39 tools
-    assert.equal(mapA.get(2)?.result?.tools?.length, 39);
+    // 1. Server survived malformed JSON and listed all 41 tools
+    assert.equal(mapA.get(2)?.result?.tools?.length, 41);
 
     // 2. Parallel workspace isolation (A sees only secret_a, B sees only secret_b)
     const invA = JSON.parse(mapA.get(3).result.content[0].text);

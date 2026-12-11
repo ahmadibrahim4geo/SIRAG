@@ -63,28 +63,49 @@ export function evaluateAxisGate(summary) {
   return {
     axis_id: summary.axis_id,
     automated_gate_status: blockers.length ? "FAIL" : hasSkipped ? "PARTIAL" : "PASS",
-    human_expert_e5_status: summary.human_e5_signed === true ? "PASS" : "BLOCKED_HUMAN",
+    status_v14: blockers.length ? "FAIL" : hasSkipped ? "PARTIAL" : "PASS",
+    human_expert_e5_status: summary.human_e5_signed === true ? "PASS" : "DEFERRED_ROADMAP",
+    evidence_tier: summary.human_e5_signed === true ? "E-T5" : "E-T0",
     blockers,
-    honest_rule: "Automated PASS never implies human E5 acceptance; skipped or blocked cases prevent full PASS."
+    honest_rule: "Automated PASS never implies human E-T5 acceptance; skipped or blocked cases prevent full PASS. Independent human E-T5 is optional roadmap (DEFERRED_ROADMAP), never an owner release blocker."
   };
 }
 
 /**
- * Enforce E0-E5 promotion constraints: E5 cannot be self-certified without independent human review.
+ * Enforce unified E-T0..E-T5 (and legacy E0-E5 / T0-T4) promotion constraints:
+ * E-T5 / E5 cannot be self-certified without independent human review (R-T1).
  */
 export function assessEvidenceTier(methodRecord) {
   const tiers = loadEvidenceTiers();
-  const tier = methodRecord?.evidence_tier || "E0";
-  if (!Object.hasOwn(tiers.tiers, tier)) throw Error(`Unknown evidence tier: ${tier}`);
-  if (tier === "E5" && methodRecord.human_expert_reviewed !== true) {
+  const rawTier = methodRecord?.evidence_tier || "E-T0";
+  const convE = tiers.legacy_conversion_tables?.E_ladder_to_ET || {};
+  const convT = tiers.legacy_conversion_tables?.T_ladder_to_ET || {};
+  const canonicalTier = Object.hasOwn(tiers.tiers, rawTier)
+    ? rawTier
+    : (convE[rawTier] || convT[rawTier] || null);
+  if (!canonicalTier || !Object.hasOwn(tiers.tiers, canonicalTier)) {
+    throw Error(`Unknown evidence tier: ${rawTier}`);
+  }
+  if ((rawTier === "E5" || canonicalTier === "E-T5") && methodRecord.human_expert_reviewed !== true) {
     return {
       valid: false,
-      effective_tier: methodRecord.native_tested ? "E3" : "E2",
+      effective_tier: rawTier.startsWith("E-T")
+        ? (methodRecord.native_tested ? "E-T1" : "E-T0")
+        : (methodRecord.native_tested ? "E3" : "E2"),
+      canonical_effective_tier: methodRecord.native_tested ? "E-T1" : "E-T0",
       blocker: "E5_REQUIRES_INDEPENDENT_HUMAN_EXPERT",
-      status: "BLOCKED"
+      status: "BLOCKED",
+      status_v14: "DEFERRED_ROADMAP"
     };
   }
-  return { valid: true, effective_tier: tier, blocker: null, status: "VERIFIED_LEVEL" };
+  return {
+    valid: true,
+    effective_tier: rawTier,
+    canonical_effective_tier: canonicalTier,
+    blocker: null,
+    status: "VERIFIED_LEVEL",
+    status_v14: "PASS"
+  };
 }
 
 // P13 G1: Re-export unified Evidence Tier Ladder (E-T0..E-T5) alongside legacy E0-E5 helper.

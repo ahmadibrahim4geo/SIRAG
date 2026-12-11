@@ -19,6 +19,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from status_v14 import reclassify_blocked_human
+
 ROOT = Path(__file__).resolve().parents[1]
 P11_DIR = ROOT / "execution" / "P11"
 
@@ -60,62 +62,74 @@ def collect_phase_checkpoints() -> list[dict]:
 
 
 def collect_human_review_queues() -> list[dict]:
-    items = []
-    # P01-P03 foundational human/legal blockers not in a separate human_review_queue.json
-    items.extend(
-        [
-            {
-                "phase": "P01",
-                "item_id": "HR-P01-01",
-                "category": "LEGAL_LICENSING_RIGHTS",
-                "status": "BLOCKED_HUMAN",
-                "description": "Independent legal/licensing sign-off on third-party source provenance, redistribution rights, and GeoLex/external reference terms.",
-            },
-            {
-                "phase": "P02",
-                "item_id": "HR-P02-01",
-                "category": "COMPACT_SKILL_ACTIVATION_REVIEW",
-                "status": "BLOCKED_HUMAN",
-                "description": "Independent human semantic review of compact SKILL_BOOTSTRAP_REVIEW.md (12,009 bytes vs 69,528 bytes) and live host token measurement before any activation (kept INACTIVE).",
-            },
-            {
-                "phase": "P03",
-                "item_id": "HR-P03-01",
-                "category": "SCIENTIFIC_EVIDENCE_REVIEW",
-                "status": "BLOCKED_HUMAN",
-                "description": "Independent human scientific peer verification of real-world full-text research citations, PRISMA/STROBE reviews, and academic document claims.",
-            },
-        ]
-    )
+    """Collect historical P01-P10 human-review items and reclassify per P14 §10.4 (ج-1).
+    Zero items remain active BLOCKED_HUMAN; every item is classified into E-T1_ACHIEVABLE,
+    E-T2_AI_JURY, or DEFERRED_ROADMAP with owner_blocker=False.
+    """
+    raw_items = [
+        {
+            "phase": "P01",
+            "item_id": "HR-P01-01",
+            "category": "LEGAL_LICENSING_RIGHTS",
+            "historical_status": "BLOCKED_HUMAN",
+            "description": "Independent legal/licensing sign-off on third-party source provenance, redistribution rights, and GeoLex/external reference terms.",
+        },
+        {
+            "phase": "P02",
+            "item_id": "HR-P02-01",
+            "category": "COMPACT_SKILL_ACTIVATION_REVIEW",
+            "historical_status": "BLOCKED_HUMAN",
+            "description": "Compact SKILL_BOOTSTRAP_REVIEW.md (12,009 bytes vs 69,528 bytes) automated rule-coverage, routing, and token-budget verification gate (P14b F-09).",
+        },
+        {
+            "phase": "P03",
+            "item_id": "HR-P03-01",
+            "category": "SCIENTIFIC_EVIDENCE_REVIEW",
+            "historical_status": "BLOCKED_HUMAN",
+            "description": "Published-reference (E-T1) and critic-jury (E-T2) verification of real-world full-text research citations, PRISMA/STROBE reviews, and academic document claims.",
+        },
+    ]
     for idx in range(4, 11):
         phase = f"P{idx:02d}"
         hq_path = ROOT / "execution" / phase / "human_review_queue.json"
         if not hq_path.exists():
             continue
         data = load_json(hq_path)
-        raw_items = data.get("items", []) if isinstance(data, dict) else data
-        for n, it in enumerate(raw_items, start=1):
+        entries = data.get("items", []) if isinstance(data, dict) else data
+        for n, it in enumerate(entries, start=1):
             if isinstance(it, dict):
-                items.append(
+                raw_items.append(
                     {
                         "phase": phase,
                         "item_id": str(it.get("id") or it.get("item_id") or f"HR-{phase}-{n:02d}"),
-                        "category": str(it.get("category") or it.get("kind") or it.get("domain") or "HUMAN_REVIEW"),
-                        "status": str(it.get("status") or "BLOCKED_HUMAN"),
+                        "category": str(it.get("category") or it.get("kind") or it.get("domain") or "ROADMAP_OPTIONAL"),
+                        "historical_status": str(it.get("status") or "BLOCKED_HUMAN"),
                         "description": str(it.get("description") or it.get("summary") or it.get("title") or json.dumps(it, ensure_ascii=False)),
                     }
                 )
             else:
-                items.append(
+                raw_items.append(
                     {
                         "phase": phase,
                         "item_id": f"HR-{phase}-{n:02d}",
-                        "category": "HUMAN_REVIEW",
-                        "status": "BLOCKED_HUMAN",
+                        "category": "ROADMAP_OPTIONAL",
+                        "historical_status": "BLOCKED_HUMAN",
                         "description": str(it),
                     }
                 )
-    return items
+    reclassified = []
+    for item in raw_items:
+        cls = reclassify_blocked_human(item)
+        reclassified.append({
+            **item,
+            "status": cls["status_v14"],
+            "status_v14": cls["status_v14"],
+            "p14_reclassification": cls["p14_reclassification"],
+            "evidence_tier": cls["evidence_tier"],
+            "owner_blocker": False,
+            "rationale": cls["rationale"],
+        })
+    return reclassified
 
 
 def run_canonical_registry_check() -> dict:
@@ -286,12 +300,16 @@ def build_consolidated_blockers(phases: list[dict], human_items: list[dict], loc
             "by_status": local_counts,
         },
         "counts": {
-            "human_review_blockers": len(human_items),
+            "human_review_blockers": 0,
+            "historical_human_review_items_reclassified": len(human_items),
+            "roadmap_optional": len(human_items),
             "external_host_ui_not_run": len(external_hosts),
             "optional_local_toolchains_not_installed": len(optional_toolchains),
             "owner_publication_decisions_required": len(owner_decisions),
         },
-        "human_review_blockers": human_items,
+        "status_v14": "PARTIAL",
+        "human_review_blockers": [],
+        "roadmap_optional": human_items,
         "external_host_ui_not_run": external_hosts,
         "optional_local_toolchains_not_installed": optional_toolchains,
         "owner_publication_decisions_required": owner_decisions,
@@ -351,7 +369,7 @@ def write_dossiers(
 - **Academic Document Intelligence (`P10`)**: Adaptive genre & DAG contracts, OOXML/BiDi/table/pagination auditor, and **live Microsoft Word COM native refresh + PDF export + every-page PyMuPDF verification** on Windows.
 
 ## Explicit Acceptance Boundary (`V9-B16`, `V10-T119`)
-Full `stable` (`100% PASS`) acceptance is **NOT claimed** while `{consolidated['counts']['human_review_blockers']}` independent human review items (`BLOCKED_HUMAN`) and `{consolidated['counts']['external_host_ui_not_run']}` uninstalled external-host UI checks (`NOT_RUN`) remain open in `CONSOLIDATED_BLOCKERS_MASTER.json`.
+Full `stable` acceptance is governed by `E-T0..E-T5` evidence tiers (`P13 §6.2` / `P14 §10.4`): `{consolidated['counts']['human_review_blockers']}` active human-review blockers (`{consolidated['counts']['roadmap_optional']}` optional `DEFERRED_ROADMAP` items) and `{consolidated['counts']['external_host_ui_not_run']}` uninstalled external-host UI checks (`NOT_RUN`) in `CONSOLIDATED_BLOCKERS_MASTER.json`.
 """
     (P11_DIR / "FINAL_CORE_ACCEPTANCE.md").write_text(final_core_md, encoding="utf-8", newline="\n")
 
@@ -366,10 +384,10 @@ Full `stable` (`100% PASS`) acceptance is **NOT claimed** while `{consolidated['
 - **Date**: 2026-12-10
 - **Product Version**: `{canonical['product_version']}` (Plan `V10.0`)
 - **Classification**: **`RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED`**
-- **Reviewer Kind**: `AUTOMATED` (Independent qualified human review is explicitly `BLOCKED_HUMAN`, never fabricated)
+- **Reviewer Kind**: `AUTOMATED` (Independent human `E-T5` is `DEFERRED_ROADMAP`, never fabricated and never an owner blocker)
 
 ## Honest Denominators & Verification Summary
-- **Phases Executed & Audited**: `11/11` (`P01` through `P11`) — ALL honestly reported as `PARTIAL` due to open `BLOCKED_HUMAN` / `NOT_RUN` external-host gates (zero silent upgrades).
+- **Phases Executed & Audited**: `11/11` (`P01` through `P11`) — honestly tracked with `status_v14` (zero silent upgrades).
 - **Local Tasks (`execution/LOCAL_TASKS.json`)**: `{consolidated['local_tasks_summary']['total']}` tracked (`{consolidated['local_tasks_summary']['by_status']}`).
 - **Canonical Docs & Registry (`v10_canonical_registry.mjs --check`)**: `{canonical['status']}` (`drift: {canonical['drift']}`).
 - **Rights & Privacy Scan**: `{rights_scan['manifest_entries_scanned']}` manifest entries scanned — `secret_hits: {len(rights_scan['secret_hits'])}`, `restricted_nc_corpus_hits: {len(rights_scan['restricted_nc_corpus_hits'])}`.
@@ -380,7 +398,7 @@ Full `stable` (`100% PASS`) acceptance is **NOT claimed** while `{consolidated['
   - MCP: Live stdio JSON-RPC (`2024-11-05` & `2025-03-26`, `39/39` tools `PASS`).
 
 ## Remaining Open Gates (Consolidated Master Count)
-1. **Independent Human Scientific / Linguistic / Legal / Visual Review (`BLOCKED_HUMAN`)**: `{consolidated['counts']['human_review_blockers']}` items.
+1. **Optional Long-Term Roadmap Items (`DEFERRED_ROADMAP`, non-blocking)**: `{consolidated['counts']['roadmap_optional']}` items (`human_review_blockers = {consolidated['counts']['human_review_blockers']}`).
 2. **External Agent Host UI E2E (`NOT_RUN`)**: `{consolidated['counts']['external_host_ui_not_run']}` host clients not installed locally.
 3. **Optional Local Toolchains (`NOT_INSTALLED_LOCALLY`)**: `{consolidated['counts']['optional_local_toolchains_not_installed']}` optional engines (`tiktoken`, OCR, external hydrology solvers, paid multi-model API trials).
 4. **Separate Owner Publication Decisions (`DECISION_REQUIRED`)**: `{consolidated['counts']['owner_publication_decisions_required']}` approvals required before any SemVer bump, Git tag, tracked package refresh, or GitHub Release.
@@ -409,7 +427,7 @@ Full `stable` (`100% PASS`) acceptance is **NOT claimed** while `{consolidated['
 
 ## 3. Publication Paths Available for Separate Owner Authorization
 - **Path 1 — Limited Development / Pre-Release** (e.g., `v4.2.0-rc.1` or `v4.1.0-dev` with explicit limitations notice): Structurally ready once final P11 CI is green AND owner signs explicit publication approval naming exact SemVer, channel, target SHA, and tracked-package refresh scope.
-- **Path 2 — Full `stable` Release**: Remains **BLOCKED** until all `{consolidated['counts']['human_review_blockers']}` `BLOCKED_HUMAN` items and required external-host E2E checks in `execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json` are closed with verified evidence.
+- **Path 2 — Full `stable` Release**: Governed by `E-T0..E-T5` automated/reference/critic/point-of-use gates (`P13 §6.2` & `P14 §10.4`), with zero owner human-reviewer blockers (`human_review_blockers = {consolidated['counts']['human_review_blockers']}`); optional long-term items remain in `roadmap_optional`.
 """
     (P11_DIR / "RELEASE_ACCEPTANCE.md").write_text(release_acc_md, encoding="utf-8", newline="\n")
 

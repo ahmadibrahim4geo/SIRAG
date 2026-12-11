@@ -29,6 +29,92 @@ CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
 CLASSIFICATIONS = ("CONFIRMED_ERROR", "LIKELY_ERROR", "STYLE_SUGGESTION", "SCIENTIFIC_REVIEW")
 CLASS_RANK = {"CONFIRMED_ERROR": 3, "LIKELY_ERROR": 2, "SCIENTIFIC_REVIEW": 2, "STYLE_SUGGESTION": 1}
 
+FINDING_STATUS_MAP = {
+    "CONFIRMED_ERROR": "CONFIRMED_ERROR",
+    "LIKELY_ERROR": "LIKELY_ISSUE",
+    "STYLE_SUGGESTION": "STYLE_OPTION",
+    "SCIENTIFIC_REVIEW": "AUTHOR_INPUT_REQUIRED",
+}
+
+SIRAG_REVIEW_BLOCK_MARKERS = (
+    "[صياغة مقترحة",
+    "[مقترح اختصار",
+    "[مقترح حذف",
+    "[ملاحظة استكمال بيانات",
+    "السبب والدليل:",
+    "[SIRAG-REVIEW-BLOCK",
+)
+
+P14_REDUNDANCY_PATTERNS = (
+    (
+        r"العدد\s+الإجمالي\s+الكلي\s+لل",
+        "إجمالي عدد ال",
+        "redundancy",
+        "ACR-R01-TOTAL-PLEONASM",
+        "إزالة الترادف اللفظي («الإجمالي الكلي») مع حفظ العدد والوحدة.",
+    ),
+    (
+        r"تم\s+القيام\s+بإجراء\s+عملية\s+تحليل",
+        "حُلِّلت",
+        "padding",
+        "ACR-R01-LIGHT-VERB-CHAIN",
+        "استبدال التراكم المصدري («تم القيام بإجراء عملية تحليل») بفعل علمي مباشر.",
+    ),
+    (
+        r"تم\s+القيام\s+بعملية\s+تحليل",
+        "حُلِّلت",
+        "padding",
+        "ACR-R01-LIGHT-VERB-SHORT",
+        "استبدال التركيب المصدري المطوّل بفعل علمي مباشر.",
+    ),
+    (
+        r"فيما\s+يتعلق\s+بموضوع\s+الدراسة\s+الحالية،?\s*فإن\s+الدراسة\s+الحالية\s+تتناول",
+        "تتناول الدراسة",
+        "redundancy",
+        "ACR-R01-CURRENT-STUDY-DUP",
+        "إزالة الحشو الاستهلالي وتكرار «الدراسة الحالية».",
+    ),
+    (
+        r"ومن\s+الجدير\s+بالإشارة\s+في\s+هذا\s+الصدد\s+أن\s+",
+        "",
+        "padding",
+        "ACR-R02-BOILERPLATE-INTRO",
+        "حذف التمهيد الإنشائي غير الوظيفي («ومن الجدير بالإشارة في هذا الصدد أن»).",
+    ),
+    (
+        r"في\s+ضوء\s+ما\s+سبق\s+ذكره\s+آنفًا،?\s*",
+        "",
+        "padding",
+        "ACR-R02-PRIOR-MENTION",
+        "حذف العبارة الاستهلالية المكررة دون تغيير المعنى أو الأرقام.",
+    ),
+    (
+        r"بواسطة\s+استخدام",
+        "باستخدام",
+        "redundancy",
+        "ACR-R01-INSTRUMENT-DUP",
+        "إزالة الترادف الحرفي («بواسطة استخدام» ← «باستخدام»).",
+    ),
+)
+
+SUPPORTED_REVIEW_MODES = (
+    "audit",
+    "mark-red",
+    "red-comments",
+    "comments-only",
+    "red-corrected-copy",
+    "annotated-full-copy",
+    "track",
+    "corrected-copy",
+    "clean-revised-copy",
+    "corrected-paragraphs",
+)
+
+
+def is_sirag_review_block_text(text: str) -> bool:
+    s = (text or "").strip()
+    return any(s.startswith(marker) for marker in SIRAG_REVIEW_BLOCK_MARKERS)
+
 
 def load_shared_rhetoric_rules():
     return json.loads(RHETORIC_RULES_PATH.read_text(encoding="utf-8"))
@@ -65,6 +151,8 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
     if not isinstance(text, str):
         raise ValueError("String text required")
     cats = list(categories or ("spelling", "grammar", "punctuation", "style"))
+    if is_sirag_review_block_text(text):
+        return [], []
     supported_local = [c for c in cats if c in CATS]
     protected = protect_ranges(text, [], protected_terms or [])
     raw = []
@@ -156,6 +244,28 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
                     "rule_id": "EN_DUPLICATE_WORD",
                 })
 
+    if any(c in cats for c in ("redundancy", "padding", "digression")):
+        for pat, repl, cat_name, code, msg in P14_REDUNDANCY_PATTERNS:
+            if cat_name not in cats and not ("redundancy" in cats and cat_name == "padding"):
+                continue
+            for m in re.finditer(pat, text):
+                s, e = m.span()
+                if any(s < b and e > a for a, b in protected):
+                    continue
+                raw.append({
+                    "start": s,
+                    "end": e,
+                    "original": text[s:e],
+                    "suggestion": repl,
+                    "category": cat_name if cat_name in cats else "redundancy",
+                    "classification": "STYLE_SUGGESTION",
+                    "confidence": "high",
+                    "rationale": msg,
+                    "detector": "acr-p14",
+                    "rule_id": code,
+                    "recommended_action": "CONDENSE",
+                })
+
     for ext in (extra_findings or []):
         loc = ext.get("location") or {}
         category = ext.get("category", "style")
@@ -200,9 +310,15 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
     active, deferred = _merge_nonoverlapping(raw)
     findings = []
     for k, item in enumerate(active, start=1):
+        fid = f"P{p_index:03d}-F{k:03d}"
+        rec_action = item.get("recommended_action") or (
+            "CONDENSE" if item["category"] in ("redundancy", "padding", "digression")
+            else ("REPHRASE" if item["category"] == "style" else "CORRECT")
+        )
         findings.append({
             "schema_version": "1.0",
-            "finding_id": f"P{p_index:03d}-F{k:03d}",
+            "finding_id": fid,
+            "issue_id": fid,
             "location": {
                 "part": "document",
                 "paragraph_index": p_index,
@@ -211,15 +327,27 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
                 "end": item["end"],
                 "offset_unit": "codepoint",
             },
+            "paragraph_id": f"P{p_index:03d}",
             "original": item["original"],
+            "original_excerpt": item["original"],
             "suggestion": item["suggestion"],
+            "alternative_text": item["suggestion"],
             "category": item["category"],
             "classification": item["classification"],
+            "finding_status": FINDING_STATUS_MAP.get(item["classification"], "LIKELY_ISSUE"),
+            "context_gate": "SUFFICIENT_FOR_SCOPE",
             "confidence": item["confidence"],
             "rationale": item["rationale"],
+            "problem": item["rationale"],
+            "why_it_matters": item["rationale"],
+            "evidence_refs": [item["rule_id"]],
+            "recommended_action": rec_action,
             "detector": item["detector"],
             "rule_id": item["rule_id"],
             **({"rule_reference": item["rule_reference"]} if "rule_reference" in item else {}),
+            "approval_state": "pending",
+            "application_state": "not_applied",
+            "verification_state": "pending",
             "decision": "pending",
         })
     return findings, deferred
@@ -436,6 +564,158 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
     return list(reversed(applied_ids)), next_cid
 
 
+def _build_red_proposal_paragraph(text: str, *, color_hex: str = "C00000", italic: bool = False) -> etree._Element:
+    """Create a non-heading RTL w:p in red #C00000 (never Heading style so TOC/LOT/LOF stay clean)."""
+    p_el = etree.Element(tag("p"))
+    ppr = etree.SubElement(p_el, tag("pPr"))
+    etree.SubElement(ppr, tag("bidi"))
+    r_el = etree.SubElement(p_el, tag("r"))
+    rpr = etree.SubElement(r_el, tag("rPr"))
+    etree.SubElement(rpr, tag("rtl"))
+    etree.SubElement(rpr, tag("color"), {tag("val"): color_hex})
+    if italic:
+        etree.SubElement(rpr, tag("i"))
+        etree.SubElement(rpr, tag("iCs"))
+    t_el = etree.SubElement(r_el, tag("t"))
+    t_el.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t_el.text = text
+    return p_el
+
+
+def _attach_paragraph_comment(p_el: etree._Element, comments_el: etree._Element, cid: int, author: str, comment_text: str) -> None:
+    """Attach a genuine Word comment anchored across all runs of p_el without mutating text."""
+    k_attr = {tag("id"): str(cid)}
+    runs = p_el.findall(tag("r"))
+    if runs:
+        p_el.insert(p_el.index(runs[0]), etree.Element(tag("commentRangeStart"), k_attr))
+        end_pos = p_el.index(runs[-1]) + 1
+        p_el.insert(end_pos, etree.Element(tag("commentRangeEnd"), k_attr))
+        ref_r = etree.Element(tag("r"))
+        etree.SubElement(ref_r, tag("commentReference"), k_attr)
+        p_el.insert(end_pos + 1, ref_r)
+    else:
+        p_el.append(etree.Element(tag("commentRangeStart"), k_attr))
+        p_el.append(etree.Element(tag("commentRangeEnd"), k_attr))
+        ref_r = etree.Element(tag("r"))
+        etree.SubElement(ref_r, tag("commentReference"), k_attr)
+        p_el.append(ref_r)
+    c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): author})
+    cp = etree.SubElement(c_el, tag("p"))
+    cr = etree.SubElement(cp, tag("r"))
+    ct = etree.SubElement(cr, tag("t"))
+    ct.text = comment_text
+
+
+def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: list[dict], *, red_mode: bool = False, with_comments: bool = False, review_run_id: str = "P14-RUN") -> dict:
+    """Apply multi-category approved span edits in a single atomic pass while keeping per-category evidence separated."""
+    from cross_run_review import signature, run_fragment
+    with zipfile.ZipFile(source_path) as z:
+        safe_members(z)
+        root = load_main(z)
+        paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+        comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist()) if with_comments else (None, 0, {})
+        by_para: dict[int, list[dict]] = {}
+        for f in findings:
+            by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
+
+        applied_ids = []
+        by_category: dict[str, list[str]] = {}
+        for p_idx in sorted(by_para):
+            p = paragraphs[p_idx]
+            orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
+            expected_text = orig_text
+            for f in sorted(by_para[p_idx], key=lambda x: x["location"]["start"], reverse=True):
+                a, b = f["location"]["start"], f["location"]["end"]
+                if orig_text[a:b] != f["original"]:
+                    raise ValueError(f"Span text mismatch for {f['finding_id']}")
+                rep = f["suggestion"]
+                expected_text = expected_text[:a] + rep + expected_text[b:]
+                runs = p.findall(tag("r"))
+                pos = 0
+                overlapping = []
+                for rr in runs:
+                    t_el = rr.find(tag("t"))
+                    if t_el is None:
+                        continue
+                    v = t_el.text or ""
+                    end = pos + len(v)
+                    if pos < b and end > a:
+                        overlapping.append((rr, v, pos, end))
+                    pos = end
+                if not overlapping:
+                    raise ValueError(f"Unable to map runs for {f['finding_id']}")
+                sigs = {signature(rr) for rr, _, _, _ in overlapping}
+                if len(sigs) != 1:
+                    raise ValueError(f"Mixed-formatting cross-run span refused safely for {f['finding_id']}")
+                first_run = overlapping[0][0]
+                insert_at = p.index(first_run)
+                lo = overlapping[0][2]
+                hi = overlapping[-1][3]
+                prefix = overlapping[0][1][: a - lo]
+                suffix = overlapping[-1][1][b - overlapping[-1][2] :]
+                for rr, _, _, _ in overlapping:
+                    p.remove(rr)
+                nodes = []
+                if prefix:
+                    nodes.append(run_fragment(first_run, prefix, mode="clean"))
+                if comments_el is not None:
+                    cid = next_cid
+                    next_cid += 1
+                    k_attr = {tag("id"): str(cid)}
+                    nodes.append(etree.Element(tag("commentRangeStart"), k_attr))
+                    if rep:
+                        nodes.append(run_fragment(first_run, rep, mode="red" if red_mode else "clean"))
+                    nodes.append(etree.Element(tag("commentRangeEnd"), k_attr))
+                    ref_r = etree.Element(tag("r"))
+                    etree.SubElement(ref_r, tag("commentReference"), k_attr)
+                    nodes.append(ref_r)
+                    c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): f"SIRAG ({review_run_id})"})
+                    cp = etree.SubElement(c_el, tag("p"))
+                    cr = etree.SubElement(cp, tag("r"))
+                    ct = etree.SubElement(cr, tag("t"))
+                    ct.text = f"[{f['finding_id']} | {f['category']} | {f['rule_id']}] الأصل: «{f['original']}» ← التصحيح: «{rep}» | السبب: {f['rationale']}"
+                else:
+                    if rep:
+                        nodes.append(run_fragment(first_run, rep, mode="red" if red_mode else "clean"))
+                if suffix:
+                    nodes.append(run_fragment(first_run, suffix, mode="clean"))
+                for off, node in enumerate(nodes):
+                    p.insert(insert_at + off, node)
+                applied_ids.append(f["finding_id"])
+                by_category.setdefault(f["category"], []).append(f["finding_id"])
+
+            after_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
+            if after_text != expected_text:
+                raise RuntimeError(f"Post-edit readback mismatch at paragraph {p_idx}")
+            if _fact_tokens(orig_text) != _fact_tokens(after_text):
+                raise ValueError(f"Protected numeric/URL/DOI token changed at paragraph {p_idx}")
+
+        changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
+        if comments_el is not None:
+            changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
+        with zipfile.ZipFile(target_path, "x", compression=zipfile.ZIP_DEFLATED) as out:
+            for item in z.infolist():
+                if item.filename not in changed:
+                    out.writestr(item, z.read(item.filename))
+            for fname, payload in changed.items():
+                out.writestr(fname, payload)
+
+    with zipfile.ZipFile(target_path) as check_z:
+        if check_z.testzip() is not None:
+            raise RuntimeError("Invalid output DOCX package")
+
+    return {
+        "status": "PARTIAL",
+        "source_sha256": digest(source_path),
+        "output_path": str(target_path),
+        "output_sha256": digest(target_path),
+        "applied_count": len(applied_ids),
+        "applied_ids": applied_ids,
+        "category_evidence_summary": {cat: {"count": len(ids), "finding_ids": ids} for cat, ids in sorted(by_category.items())},
+        "native_rendering": "NOT_RUN",
+    }
+
+
 def run_unified_review(
     source,
     mode="audit",
@@ -449,8 +729,9 @@ def run_unified_review(
     extra_findings=None,
     paragraph_indices=None,
     expected_sha256=None,
+    review_run_id="SIRAG-P14",
 ):
-    if mode not in ("audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"):
+    if mode not in SUPPORTED_REVIEW_MODES:
         raise ValueError(f"Unsupported review mode: {mode}")
     if mode != "audit" and paragraph_indices is not None and expected_sha256 is None:
         raise ValueError("A scoped output requires the SHA-256 of the reviewed source")
@@ -482,8 +763,176 @@ def run_unified_review(
             if f["finding_id"] in selected_set:
                 eligible_findings.append(f)
         else:
-            if f["classification"] in ("CONFIRMED_ERROR", "LIKELY_ERROR") or (include_style and f["classification"] == "STYLE_SUGGESTION"):
+            if (
+                f["classification"] in ("CONFIRMED_ERROR", "LIKELY_ERROR", "SCIENTIFIC_REVIEW")
+                or f["category"] in ("redundancy", "padding", "digression")
+                or (include_style and f["classification"] == "STYLE_SUGGESTION")
+            ):
                 eligible_findings.append(f)
+
+    if mode == "annotated-full-copy":
+        if t.suffix.lower() != ".docx":
+            raise ValueError("DOCX output path required for annotated-full-copy")
+        with zipfile.ZipFile(s) as z:
+            safe_members(z)
+            root = load_main(z)
+            paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+            comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
+            by_para = {}
+            for f in eligible_findings:
+                by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
+
+            inserted_records = []
+            # Process bottom-up so original paragraph indices stay exact while inserting below each target paragraph
+            cumulative_shift = 0
+            para_shifts = {}
+            for p_idx in sorted(by_para):
+                para_shifts[p_idx] = cumulative_shift
+                cumulative_shift += 2  # 1 proposal line + 1 reason/evidence line
+
+            for p_idx in sorted(by_para, reverse=True):
+                p = paragraphs[p_idx]
+                orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
+                group = by_para[p_idx]
+                # Idempotency check: skip if next sibling is already a SIRAG review block
+                nxt = p.getnext()
+                if nxt is not None and nxt.tag == tag("p"):
+                    nxt_txt = "".join(nxt.xpath(".//w:t/text()", namespaces=NS))
+                    if is_sirag_review_block_text(nxt_txt):
+                        continue
+
+                # Build full coherent proposed paragraph preserving all untouched parts
+                replaceable_group = [f for f in group if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
+                issue_ids = [f["finding_id"] for f in group]
+                id_tag = ", ".join(issue_ids)
+                cats_in_para = sorted({f["category"] for f in group})
+                is_delete_prop = any(f.get("recommended_action") == "DELETE" for f in group)
+                is_missing_data = any(f.get("finding_status") == "AUTHOR_INPUT_REQUIRED" and not isinstance(f.get("suggestion"), str) for f in group)
+
+                if is_delete_prop:
+                    proposal_line = f"[مقترح حذف — لم يُنفَّذ — {id_tag}] يبقى الأصل في النسخة التشخيصية؛ لا يُحذف إلا بموافقة صريحة."
+                elif is_missing_data and not replaceable_group:
+                    proposal_line = f"[ملاحظة استكمال بيانات — {id_tag}] يلزم استكمال الدليل أو المصدر قبل تقديم بديل نصي."
+                elif replaceable_group:
+                    proposed_full = orig_text
+                    for f in sorted(replaceable_group, key=lambda x: x["location"]["start"], reverse=True):
+                        a, b = f["location"]["start"], f["location"]["end"]
+                        proposed_full = proposed_full[:a] + f["suggestion"] + proposed_full[b:]
+                    proposed_full = re.sub(r"\s{2,}", " ", proposed_full).strip()
+                    label = "مقترح اختصار" if any(c in ("redundancy", "padding", "digression") for c in cats_in_para) else "صياغة مقترحة"
+                    proposal_line = f"[{label} — {id_tag}] {proposed_full}"
+                else:
+                    proposal_line = f"[صياغة مقترحة — {id_tag}] {group[0]['rationale']}"
+
+                reasons = "؛ ".join(f"{f['finding_id']} ({f['category']}/{f['rule_id']}): {f['rationale']}" for f in group)
+                reason_line = f"السبب والدليل: {reasons}"
+
+                p_prop = _build_red_proposal_paragraph(proposal_line, color_hex="C00000", italic=False)
+                p_reason = _build_red_proposal_paragraph(reason_line, color_hex="8B0000", italic=True)
+                p.addnext(p_reason)
+                p.addnext(p_prop)
+
+                cid = next_cid
+                next_cid += 1
+                comment_body = f"{id_tag} | فئات: {', '.join(cats_in_para)} | {reasons}"
+                _attach_paragraph_comment(p, comments_el, cid, f"SIRAG ({review_run_id})", comment_body)
+
+                inserted_records.append({
+                    "issue_ids": issue_ids,
+                    "categories": cats_in_para,
+                    "original_locator": {
+                        "paragraph_index": p_idx,
+                        "paragraph_id": f"P{p_idx:03d}",
+                        "page_number_status": "رقم الصفحة غير متحقق",
+                    },
+                    "review_output_locator": {
+                        "original_paragraph_index_in_review": p_idx + para_shifts[p_idx],
+                        "proposal_paragraph_index_in_review": p_idx + para_shifts[p_idx] + 1,
+                        "comment_id": cid,
+                        "page_number_status": "رقم الصفحة غير متحقق",
+                    },
+                    "proposal_preview": proposal_line[:240],
+                })
+
+            inserted_records.reverse()
+            doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
+            changed = {
+                "word/document.xml": doc_bytes,
+                "word/comments.xml": etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True),
+                **extra_parts,
+            }
+            with zipfile.ZipFile(t, "x", compression=zipfile.ZIP_DEFLATED) as out:
+                for item in z.infolist():
+                    if item.filename not in changed:
+                        out.writestr(item, z.read(item.filename))
+                for fname, payload in changed.items():
+                    out.writestr(fname, payload)
+
+        with zipfile.ZipFile(t) as check_z:
+            if check_z.testzip() is not None:
+                raise RuntimeError("Invalid output DOCX package")
+
+        cat_summary = {}
+        for f in eligible_findings:
+            cat_summary.setdefault(f["category"], []).append(f["finding_id"])
+
+        return {
+            "status": "PARTIAL",
+            "mode": "annotated-full-copy",
+            "deliverable_profile": "annotated-full-copy",
+            "review_run_id": review_run_id,
+            "source_sha256": audit["source_sha256"],
+            "output_path": str(t),
+            "output_sha256": digest(t),
+            "original_text_preserved": True,
+            "annotated_paragraphs_count": len(inserted_records),
+            "annotations": inserted_records,
+            "category_evidence_summary": {k: {"count": len(v), "finding_ids": v} for k, v in sorted(cat_summary.items())},
+            "unreviewed_parts": audit["unreviewed_parts"],
+            "paragraphs_excluded": audit["paragraphs_excluded"],
+            "native_rendering": "NOT_RUN",
+            "limitations": "Full original document preserved in black; non-heading red #C00000 proposals & Word comments inserted below each target paragraph. Page numbers require native Word/PDF rendering.",
+        }
+
+    if mode == "comments-only":
+        if t.suffix.lower() != ".docx":
+            raise ValueError("DOCX output path required for comments-only")
+        with zipfile.ZipFile(s) as z:
+            safe_members(z)
+            root = load_main(z)
+            paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+            comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
+            commented_ids = []
+            for f in eligible_findings:
+                p = paragraphs[f["location"]["paragraph_index"]]
+                cid = next_cid
+                next_cid += 1
+                sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
+                _attach_paragraph_comment(p, comments_el, cid, f"SIRAG ({review_run_id})", f"[{f['finding_id']} | {f['finding_status']} | {f['category']}] {f['rationale']}{sug}")
+                commented_ids.append(f["finding_id"])
+            changed = {
+                "word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True),
+                "word/comments.xml": etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True),
+                **extra_parts,
+            }
+            with zipfile.ZipFile(t, "x", compression=zipfile.ZIP_DEFLATED) as out:
+                for item in z.infolist():
+                    if item.filename not in changed:
+                        out.writestr(item, z.read(item.filename))
+                for fname, payload in changed.items():
+                    out.writestr(fname, payload)
+        return {
+            "status": "PARTIAL",
+            "mode": "comments-only",
+            "deliverable_profile": "comments-only",
+            "source_sha256": audit["source_sha256"],
+            "output_path": str(t),
+            "output_sha256": digest(t),
+            "original_text_preserved": True,
+            "commented_count": len(commented_ids),
+            "commented_finding_ids": commented_ids,
+            "native_rendering": "NOT_RUN",
+        }
 
     if mode in ("mark-red", "red-comments"):
         if t.suffix.lower() != ".docx":
@@ -528,33 +977,54 @@ def run_unified_review(
             "limitations": "Original text unchanged; #C00000 marking applied cleanly on copy. Visual rendering in Microsoft Word/LibreOffice requires separate inspection.",
         }
 
-    if mode == "corrected-copy":
+    if mode in ("corrected-copy", "clean-revised-copy", "red-corrected-copy"):
         if approved is not True or t.suffix.lower() != ".docx":
-            raise ValueError("Explicit approved=True and new DOCX target required for corrected-copy")
+            raise ValueError(f"Explicit approved=True and new DOCX target required for {mode}")
         replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
         if not replaceable:
             raise ValueError("No eligible replacement edits found within requested selection")
-        first_cat = replaceable[0]["category"]
-        if any(f["category"] != first_cat for f in replaceable):
-            raise ValueError("corrected-copy applies one category per pass for audit isolation")
-        edits_payload = [{
-            "id": f["finding_id"],
-            "paragraph_index": f["location"]["paragraph_index"],
-            "start": f["location"]["start"],
-            "end": f["location"]["end"],
-            "original": f["original"],
-            "replacement": f["suggestion"],
-            "rationale": f["rationale"],
-            "meaning_reviewed": True,
-        } for f in replaceable]
-        res = apply_spans(str(s), str(t), {
-            "approved": True,
-            "source_sha256": audit["source_sha256"],
-            "category": first_cat,
-            "mode": "clean",
-            "edits": edits_payload,
-        })
-        return {"mode": "corrected-copy", "applied_count": len(edits_payload), **res}
+        distinct_cats = sorted({f["category"] for f in replaceable})
+        if mode == "corrected-copy" and len(distinct_cats) == 1 and distinct_cats[0] in CATS:
+            first_cat = distinct_cats[0]
+            edits_payload = [{
+                "id": f["finding_id"],
+                "paragraph_index": f["location"]["paragraph_index"],
+                "start": f["location"]["start"],
+                "end": f["location"]["end"],
+                "original": f["original"],
+                "replacement": f["suggestion"],
+                "rationale": f["rationale"],
+                "meaning_reviewed": True,
+            } for f in replaceable]
+            res = apply_spans(str(s), str(t), {
+                "approved": True,
+                "source_sha256": audit["source_sha256"],
+                "category": first_cat,
+                "mode": "clean",
+                "edits": edits_payload,
+            })
+            return {
+                "mode": mode,
+                "deliverable_profile": "clean-revised-copy",
+                "applied_count": len(edits_payload),
+                "category_evidence_summary": {first_cat: {"count": len(edits_payload), "finding_ids": [e["id"] for e in edits_payload]}},
+                **res,
+            }
+        # Compound multi-category single pass (F-04) or red-corrected-copy / clean-revised-copy
+        res = _apply_compound_spans_docx(
+            s,
+            t,
+            replaceable,
+            red_mode=(mode == "red-corrected-copy"),
+            with_comments=(mode == "red-corrected-copy"),
+            review_run_id=review_run_id,
+        )
+        return {
+            "mode": mode,
+            "deliverable_profile": "red-corrected-copy" if mode == "red-corrected-copy" else "clean-revised-copy",
+            "contains_sirag_proposals": False,
+            **res,
+        }
 
     if mode == "track":
         if approved is not True or t.suffix.lower() != ".docx":
@@ -792,7 +1262,7 @@ def evaluate_m2_corpus(corpus):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source")
-    p.add_argument("--mode", default="audit", choices=("audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"))
+    p.add_argument("--mode", default="audit", choices=SUPPORTED_REVIEW_MODES)
     p.add_argument("--target")
     p.add_argument("--categories", nargs="+")
     p.add_argument("--include-style", action="store_true")

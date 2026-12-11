@@ -152,3 +152,44 @@ All **67** historical failed runs (14 original target runs + 48 pre-audit runs `
     - `native-fixtures` (`ubuntu-latest`): **PASS**
     - `academic-render` (`ubuntu-latest`): **PASS**
   - [`pages build and deployment` Run `#86` (`48644340062`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48644340062): **`conclusion: success`**
+
+---
+
+## 8. Phase 14 (`P14` & `P14b`) CI/CD Reconciliation, Live Desktop Evidence & Updated Inventory
+
+### 8.1 Forensic 66 vs. 67 Historical CI Failure Reconciliation (`P14-CI-01`)
+- Full paginated audit of all `419` GitHub Actions runs (`351` success, `67` failure, `1` cancelled run `#253` id `47160312172`) resolved the exact `66` vs. `67` discrepancy.
+- Root cause: `GET /actions/runs?status=failure` returns `66` because it excludes early zero-job YAML-parse failure **Run `#88` (`id: 46431056847`, workflow `.github/workflows/validate.yml`, SHA `34bb1e6`, `2026-11-30T13:42:07Z`)**, whereas full paginated inspection across all runs counts all `67` failures (`62` in the pre-audit 403-run window + `5` Windows-onboarding runs `#324..#328`). Full machine-readable evidence is recorded in `execution/P14/ci_reconciliation.json`.
+- Python skip parity (`F-15`): Local Windows Python `3.14.7` (with full optional GIS/document packages) records `20` documented skips vs. `75` skips on GitHub `offline` / `windows-offline` minimal `requirements-core-ci.txt` runners (Python `3.13`), while `native-fixtures` executes library fixtures with `0` unexpected skips.
+
+### 8.2 Phase 14 Live Desktop, OCR, Arabic Map & Governance Verification (`P14-CI-02..05`)
+- **Unified Governance (`F-10..F-14`):** Canonical 8-value `status_v14`, unified `E-T0..E-T5` ladder, `0` active `BLOCKED_HUMAN` blockers (`CONSOLIDATED_BLOCKERS_MASTER.json` `human_review_blockers == 0`), `owner_burden` critical guard in `scripts/overclaim_lint.py`, and **`0` warnings / `0` criticals** under `overclaim_lint.py execution reports --strict --strict-critical`.
+- **Windows Arabic RTL Choropleth (`P14-CI-02`):** Verified 300-DPI connected Arabic RTL backend (`scripts/arabic_choropleth_win.py`, `arabic_reshaper` + `python-bidi` + `Pillow`/`Tahoma`) -> `PASS` (`execution/P14/receipt_p14_ci02_win_arabic_map.json`), while continuing to report Pillow `libraqm` honestly as `SKIPPED_NO_LIBRAQM_ON_WINDOWS_WHEEL`.
+- **Live Microsoft Word 16.0 COM (`P14-CI-03`):** Verified P14 `annotated-full-copy` & `clean-revised-copy` DOCX->PDF roundtrip & PyMuPDF inspection -> `PASS` (`execution/P14/receipt_p14_ci03_word_com.json`).
+- **Live Desktop GIS (`P14-CI-03`):** Verified `tests/test_phase18_22_gri_engines.py` -> **5/5 PASS** across `ArcGIS Pro 3.6.0`, `ArcMap 10.9.1`, `QGIS 4.2.3-Riga`, and Python Geo (`execution/P14/receipt_p14_ci03_gis_live.json`).
+- **Live Multilingual Tesseract OCR (`P14-CI-04`):** `tesseract v5.4.0.20240606` verified on `eng` (`CER=0.0`), `fra` (`CER=0.0`), `ara` (`CER=0.0`), and `degraded_eng` (`CER=0.0185`) + SQLite FTS5 indexing (`4/4`) + OCR similarity overlap (`execution/P14/receipt_p14_ci04_ocr.json`).
+- **Science & Compact Packaging (`AUD-06`, `AUD-07`, `F-09`, `F-13`):** PRISMA-27 κ improved `0.5107 -> 0.6067` (`>= 0.60`); ACR MERGE improved `12/25 -> 25/25` and Silver-300 `287/300 -> 300/300`; `SKILL.md` compacted `-74.43%` (61/61 skills, 10/10 rules); `docs/INDEX.md` catalogs all 83 docs with zero drift.
+- **6-Layer Host Matrix (`P14-CI-05`):** All 10 hosts mapped across `PACKAGE_VERIFIED`, `MCP_PROTOCOL_VERIFIED`, `INSTALL_VERIFIED`, `TOOL_CALL_VERIFIED`, `INTERACTIVE_LLM_E2E_VERIFIED`, and `PRODUCT_VERIFIED` in `execution/P14/host_verification_matrix.json`.
+
+### 8.3 Phase 14 Canonical Archive Inventory (`41` MCP Tools, `18` Built / `10` Tracked)
+
+| Archive | Entries | SHA-256 |
+| --- | --- | --- |
+| `sirag-antigravity-dev.zip` | 3 | `c83fce2f753af7550cf021a68b3fc7ab70e9918555b0b5be444134328f695afd` |
+| `sirag-antigravity-plugin-dev.zip` | 1126 | `392d8fc1ad40d8f9affeaa0c759de77e60e8ecb8038704e55ec94795cd6afcb8` |
+| `sirag-chatgpt-dev.zip` | 2 | `53fb570cd78dd1392b620410ece3f33e79d90e5ebfb0692a3014432d6eeca8f6` |
+| `sirag-claude-ai-dev.zip` | 2 | `53fb570cd78dd1392b620410ece3f33e79d90e5ebfb0692a3014432d6eeca8f6` |
+| `sirag-claude-code-dev.zip` | 2 | `aedec19f886f6db7491560eba96fa70941d860480d6cb0f422c448265136725c` |
+| `sirag-claude-code-plugin-dev.zip` | 1127 | `3651199f9907d2662ccb6120e44ab77d13911e638469957d3a31b3cbb27786f3` |
+| `sirag-codex-dev.zip` | 2 | `e1345e54986792b7ddbdcf7fcaa09b231af8fff65ae4216e71b426dcb0356ba6` |
+| `sirag-codex-plugin-dev.zip` | 1125 | `056501a8beba7be399c43e21063264c52b48660419d778a38403c985d79ec40c` |
+| `sirag-cursor-dev.zip` | 2 | `2c5925c2e4d69f971a225dd2eaf42411c228916bfafd4a324ab2498b76c5d86b` |
+| `sirag-cursor-plugin-dev.zip` | 1125 | `ca6c7f9425667d37f3ae3c1348f388039783d0649e6e7347eb683d124792c459` |
+| `sirag-framework-dev.zip` | 1119 | `e15a2dbf0fa46a8ff84a5e0275b05bc1b6f3b49cc8976c2ad4498285e2ff9959` |
+| `sirag-gemini-cli-dev.zip` | 2 | `413cbe2a2ba867abb8622844b865db810f929d3be268d22556475d6d85845fc5` |
+| `sirag-gemini-cli-plugin-dev.zip` | 1124 | `0bd5fc2536bd7ab65591eb178a921135645f2a3e3ceb01d657ee4beaf568c6d3` |
+| `sirag-github-copilot-dev.zip` | 2 | `46fe95b46da9dd869c706fb39d33f5e4a100cd2dd565f5d38b7011088eca2e59` |
+| `sirag-github-copilot-plugin-dev.zip` | 1125 | `06d7f3bbe4666f3242a63e1ced6ba9ccb95177a5b4e9611d018a21f29a62c919` |
+| `sirag-opencode-dev.zip` | 2 | `606edebdcd38e39d4381a01b539d69fdecee91cd2cd65687717a4ef05d8ef0b6` |
+| `sirag-portable-dev.zip` | 2 | `53fb570cd78dd1392b620410ece3f33e79d90e5ebfb0692a3014432d6eeca8f6` |
+| `sirag-standalone-dev.zip` | 2 | `53fb570cd78dd1392b620410ece3f33e79d90e5ebfb0692a3014432d6eeca8f6` |

@@ -93,7 +93,8 @@ def build_kits() -> dict:
     silver_manifest = {
         "schema_version": "1.0.0",
         "dataset_tier": "SILVER_AND_HOLDOUT_UNADJUDICATED",
-        "gold_status": "BLOCKED_HUMAN",
+        "gold_status": "DEFERRED_ROADMAP",
+        "status_v14": "DEFERRED_ROADMAP",
         "split_isolation_verified": True,
         "silver_count": len(silver_rows),
         "holdout_count": len(holdout_rows),
@@ -108,7 +109,7 @@ def build_kits() -> dict:
         json.dumps(silver_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    # Export Honest Human Gold Review Templates (BLOCKED_HUMAN until dual adjudication)
+    # Export Optional Human Gold Review Templates (DEFERRED_ROADMAP; non-blocking per P14 §10.4)
     gold_geolex_sample = silver_rows[:300]
     (REV_DIR / "gold_geolex_sample.csv").write_text(
         safe_csv_rows(
@@ -139,7 +140,7 @@ def build_kits() -> dict:
     guide_text = """# دليل المراجعة البشرية المستقلة واعتماد `Gold` (`§9`, `§22.4`, `§26.3`)
 
 1. **مبدأ الصدق الإلزامي:** لا يرقى أي مدخل مستورد (`SOURCE_IMPORTED`) أو مقترح (`PROPOSED`) أو مجتاز لاختبار آلي إلى `Gold` أو `HUMAN_REVIEWED_DUAL` بدون توقيع مراجعين بشريين مستقلين وفصل التحكيم (`Adjudicator`).
-2. **حالة الاعتماد الحالية:** **`BLOCKED_HUMAN`** — القوالب والاستمارات جاهزة أدناه ولم يُعتمد أي صف كـ`Gold` حاليًا.
+2. **حالة الاعتماد الحالية:** **`DEFERRED_ROADMAP`** — القوالب والاستمارات جاهزة أدناه كهدف بحثي اختياري (`E-T5`) وليست مانعًا للإصدار؛ ولم يُعتمد أي صف كـ`Gold` حاليًا.
 3. **التوزيع الطبقي العادل:** تغطي عينات المراجعة [`gold_geolex_sample.csv`](./gold_geolex_sample.csv) (`300` سجل طبقي) و[`gold_geoscience_sample.csv`](./gold_geoscience_sample.csv) (`140` كيانًا جيولوجيًا) و[`gold_gazetteer_sample.csv`](./gold_gazetteer_sample.csv) (`120` علمًا تاريخيًا وجغرافيًا) جميع الفروع العشر `DP-01..DP-10` والمسارات الجيولوجية الـ`14` `G-01..G-14`.
 4. **بروتوكول التقييم:**
    - **المراجع الأعمى 1 (تخصص علمي: جغرافيا/جيولوجيا):** يتحقق من دقة التعريف، قيد المجال (`H-A01..24 / G-A01..30`)، وعدم الخلط الدلالي.
@@ -152,7 +153,7 @@ def build_kits() -> dict:
     status_md = f"""# حالة المراجعة البشرية واعتماد `Gold` (`D15` — `HUMAN_REVIEW_STATUS`)
 
 - **آخر تحديث:** `2026-12-05`
-- **الحالة الرسمية لاعتماد `Gold`:** **`BLOCKED_HUMAN`** (يستلزم مراجعين متخصصين مستقلين لـGeoLex والجيولوجيا والتشكيل والترجمة؛ صفر ادعاءات اعتماد بشري مزيفة).
+- **الحالة الرسمية لاعتماد `Gold`:** **`DEFERRED_ROADMAP`** (هدف بحثي اختياري `E-T5`؛ صفر ادعاءات اعتماد بشري مزيفة، ولا يُعد مانعًا للإصدار وفق P14 §10.4).
 - **أرصدة `Silver` و`Holdout` المفتوحة/المعزولة الجاهزة:**
   - عينة `Silver` المرخصة والطبقية: **`{len(silver_rows)}`** سجلًا (`benchmarks/v4/silver_sample.jsonl`) مأخوذة من مصادر متحققة الترخيص فقط (`MIT / CC0 / CC-BY-4.0`).
   - عينة `Holdout` الجردية: **`{len(holdout_rows)}`** سجلًا (`benchmarks/v4/holdout_stratified.jsonl`). تداخلها مع `Silver = {len(holdout_ids & silver_ids)}`؛ كل سجلاتها من المعجم المستخدم في البحث، لذلك لا تقيس جودة الاسترجاع المستقل.

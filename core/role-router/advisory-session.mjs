@@ -1,4 +1,6 @@
 import {win32,posix} from "node:path";
+import {appendFileSync,mkdirSync,writeFileSync} from "node:fs";
+import path from "node:path";
 import {selectExecutionMode,verifyExecutionMode} from "./execution-mode-v10.mjs";
 import {createWorkflow,resumeWorkflow,recordWorkflowOutcome} from "./workflow-state-v10.mjs";
 import {allowAction} from "../../scripts/core.mjs";
@@ -22,6 +24,8 @@ const questions={
 const routes={
  spelling:["proofreading"],grammar:["proofreading"],punctuation:["proofreading"],
  style:["academic-editing"],paragraph:["academic-editing"],
+ redundancy:["content-reduction"],padding:["content-reduction"],digression:["content-reduction"],
+ similarity:["similarity"],
  structure:["document-formatting"],formatting:["document-formatting"],numbering:["document-formatting"],
  sources:["reference-verification"],claims:["reference-verification"],
  contradiction:["contradiction-detection"],science:["scientific-review"],
@@ -30,7 +34,7 @@ const routes={
  diacritization:["arabic-diacritization"],translation:["academic-translation"],
  idea:["research-planning","literature-review"],discovery:["source-discovery","data-discovery","research-planning","literature-review"]
 };
-const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","structure","formatting","numbering","diacritization","translation","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","redundancy","padding","digression","similarity","structure","formatting","numbering","diacritization","translation","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const factual=new Set(["sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const modes=new Set(["advise","review-only","propose","edit","create"]);
 const dialogueModes=new Set(["quick","guided","expert"]);
@@ -341,7 +345,7 @@ export function recordIssue(s,issue){
  if(issue.proposed!==null&&issue.proposed!==undefined&&typeof issue.proposed!=="string")throw Error("Invalid proposed replacement");
  const n=next(s,"issue",{id:issue.id});n.issues.push({...copy(issue),version:s.active,decision:"pending",proposal_revision:1,applied:false});return n;
 }
-export function decide(s,id,decision,replacement){
+export function decide(s,id,decision,replacement,options={}){
  if(!["accepted","rejected","deferred","revised","reopened"].includes(decision))throw Error("Unknown decision");
  const n=next(s,"decision",{id,decision});const x=n.issues.find(i=>i.id===id);
  if(!x||x.version!==s.active||x.applied||!has(s,x.category)||!inLocation(s,x.locator))throw Error("Stale, applied or out-of-scope issue");
@@ -349,6 +353,18 @@ export function decide(s,id,decision,replacement){
  if(decision==="accepted"&&typeof x.proposed!=="string")throw Error("No concrete proposed edit");
  if(decision==="revised"){x.proposed=str(replacement,"replacement");x.proposal_revision++;x.decision="pending"}
  else x.decision=decision==="reopened"?"pending":decision;
+ // P14 §10.4 (ج-2 / F-08): record privacy-safe point-of-use decision for E-T3 metrics (no manuscript text).
+ const mappedDecision=decision==="accepted"?"ACCEPT":decision==="rejected"?"REJECT":decision==="deferred"?"DEFER":null;
+ if(mappedDecision){
+  (n.decision_log??=[]).push({
+   capability:x.category,
+   issue_id:x.id,
+   decision:mappedDecision,
+   reason:typeof options?.reason==="string"&&options.reason.trim()?options.reason.trim().slice(0,300):null,
+   sirag_version:"4.2.0",
+   recorded_at:new Date().toISOString()
+  });
+ }
  return n;
 }
 export function setScope(s,{contract,mode,categories,locations=[]}){
@@ -636,4 +652,69 @@ export function withinCharterDirectory(root,target){
  if(root.split(/[\\/]/).includes("..")||target.split(/[\\/]/).includes("..")||win&&(/^\\\\[?.]\\/.test(root)||/^\\\\[?.]\\/.test(target)))return false;
  const rel=api.relative(api.normalize(root),api.normalize(target));
  return rel===""||(!api.isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+api.sep));
+}
+
+/**
+ * P14 §10.4 (ج-2 / F-08): Write opt-in local point-of-use decision JSONL
+ * directly compatible with scripts/export_point_of_use_metrics.mjs (zero manuscript text).
+ */
+export function writeOptInDecisionLog(session, logPath, { append = true } = {}) {
+ if (!session || typeof session !== "object") throw Error("Session object required");
+ if (typeof logPath !== "string" || !logPath.trim()) throw Error("Explicit local logPath required");
+ const entries = (session.decision_log ?? [])
+  .filter((r) => ["ACCEPT", "REJECT", "DEFER"].includes(r?.decision))
+  .map((r) => JSON.stringify({
+   capability: r.capability,
+   decision: r.decision,
+   recorded_at: r.recorded_at,
+   sirag_version: r.sirag_version || "4.2.0"
+  }));
+ mkdirSync(path.dirname(path.resolve(logPath)), { recursive: true });
+ const payload = entries.length ? entries.join("\n") + "\n" : "";
+ if (append) appendFileSync(logPath, payload, "utf8");
+ else writeFileSync(logPath, payload, "utf8");
+ return {
+  status: "WRITTEN_LOCAL_OPT_IN",
+  path: logPath,
+  records_written: entries.length,
+  manuscript_text_included: false,
+  tier: "POINT_OF_USE_ACCEPTED"
+ };
+}
+
+/**
+ * P14 §10.4 (ج-2 / F-08): Build optional sirag_feedback_<date>.json bundle for researcher field feedback.
+ * NEVER includes manuscript text unless explicitConsentForExcerpts === true.
+ */
+export function buildResearcherFeedbackBundle(session, { explicitConsentForExcerpts = false, maxExcerptChars = 160, siragVersion = "4.2.0" } = {}) {
+ if (!session || typeof session !== "object") throw Error("Session object required");
+ const issueById = new Map((session.issues ?? []).map((i) => [i.id, i]));
+ const records = (session.decision_log ?? []).map((entry) => {
+  const issue = issueById.get(entry.issue_id);
+  const rec = {
+   issue_id: entry.issue_id,
+   category: entry.capability,
+   decision: entry.decision,
+   reason: entry.reason ?? null,
+   recorded_at: entry.recorded_at
+  };
+  if (explicitConsentForExcerpts === true && issue?.original) {
+   rec.consented_short_excerpt = String(issue.original).slice(0, maxExcerptChars);
+  }
+  return rec;
+ });
+ const dateStamp = new Date().toISOString().slice(0, 10);
+ return {
+  schema_version: "1.0.0",
+  suggested_filename: `sirag_feedback_${dateStamp}.json`,
+  generated_at: new Date().toISOString(),
+  sirag_version: siragVersion,
+  tier: "E-T3",
+  manuscript_text_included: explicitConsentForExcerpts === true,
+  privacy_guarantee: explicitConsentForExcerpts === true
+   ? "Short excerpts included only under explicit researcher consent."
+   : "Zero manuscript text, paths, or author identities included.",
+  total_decisions: records.length,
+  decisions: records
+ };
 }

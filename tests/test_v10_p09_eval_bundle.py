@@ -12,7 +12,7 @@ from v10_p09_eval_harness_runner import build_p09_eval_bundle
 class P09EvaluationHarnessTests(unittest.TestCase):
     def test_p09_eval_bundle_and_e01_e30_coverage(self):
         rep = build_p09_eval_bundle(write_reports=False)
-        self.assertEqual(rep["human_gold_status"], "BLOCKED_HUMAN")
+        self.assertEqual(rep["human_gold_status"], "DEFERRED_ROADMAP")
         self.assertEqual(rep["suite_inventory_summary"]["e01_e30_mapped"], 30)
         self.assertGreaterEqual(rep["suite_inventory_summary"]["benchmark_manifests"], 5)
         self.assertGreaterEqual(rep["suite_inventory_summary"]["node_test_files"], 30)

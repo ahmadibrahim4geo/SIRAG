@@ -16,7 +16,7 @@ test("all normative responsibility aliases resolve to existing roles without bro
 });
 test("bootstrap review draft is smaller and all original source lines accounted for, never active",()=>{
  const m=JSON.parse(readFileSync("execution/P02/skill_bootstrap_coverage.json","utf8"));
- const original=readFileSync("SKILL.md","utf8").replace(/\r\n/g,"\n"),draft=readFileSync(m.draft_path,"utf8").replace(/\r\n/g,"\n");
+ const original=readFileSync("docs/SKILL_FULL_REFERENCE.md","utf8").replace(/\r\n/g,"\n"),draft=readFileSync(m.draft_path,"utf8").replace(/\r\n/g,"\n");
  assert.equal(Buffer.byteLength(original),m.source_bytes);
  assert.equal(Buffer.byteLength(draft),m.draft_bytes);
  assert.ok(m.draft_bytes<=24*1024);

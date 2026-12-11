@@ -4,7 +4,8 @@
   "total_minimum_cases": 42000,
   "historical_b0_b1_runs_separate": 218079,
   "independent_gold_target": 20000,
-  "independent_gold_status": "BLOCKED_HUMAN",
+  "independent_gold_status": "DEFERRED_ROADMAP",
+  "status_v14": "DEFERRED_ROADMAP",
   "bucket_distribution_min": {
     "typical_valid": 0.35,
     "boundary_missing": 0.20,

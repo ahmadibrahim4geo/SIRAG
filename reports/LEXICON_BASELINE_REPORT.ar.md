@@ -18,7 +18,7 @@
 | **الأعلام الجغرافية** | `knowledge/arabic/diacritization/geographical_names/gazetteer.json` | `20` | عواصم وأنهار عربية كبرى فقط؛ تغيب مدن/قرى/أودية مصر والوطن العربي والعالم، وتغيب الحقول الزمنية `valid_from/valid_to` والتكوينات الجيولوجية. |
 | **بذور الالتباس السياقي** | `knowledge/arabic/diacritization/ambiguity/seeds_and_pairs.json` | `20` | `19` بذرة أصلية + `عرض` المضافة في `ED-13`؛ لم تُوسع بعد إلى `150 → 500 → 1,000` عائلة. |
 | **المسرد العلمي المشترك** | `knowledge/translation/shared_glossary.json` | `302` | `295` مدخلًا `en→ar` (`294` من `concepts+csv` + `1` من UNESCO)، و`7` مدخلات إضافية (`ar→en`, `fr↔ar`, `es↔ar`, `ru↔ar`)؛ لا توجد بعد روابط كاملة للغات السبع أو `GeoLex`. |
-| **المسرد CSV** | `knowledge/terminology/geographic-ar-en.csv` | `294` | تتطابق تمامًا في مصطلحاتها الإنجليزية مع `shared_glossary` (لا يوجد توحيد بمعرّف `GeoLex` بعد). |
+| **المسرد CSV** | `knowledge/terminology/geographic-ar-en.csv` | `294` | تتطابق في مصطلحاتها (`knowledge/terminology/shared_glossary.json`) الإنجليزية مع `shared_glossary` (لا يوجد توحيد بمعرّف `GeoLex` بعد). |
 | **بنك المفاهيم الأكاديمية** | `knowledge/arabic-academic/terminology/concepts.jsonl` | `291` | موزعة على `21` تخصصًا؛ متطابقة بالكامل مع الـ `291` الأولى في `shared_glossary` و`csv`. |
 | **حزم اللغات (`TR`)** | `knowledge/translation/packs/*/pack.json` | `7` | `en`, `fr`, `es`, `de`, `ru`, `zh`, `t3_experimental` (`44` مزلقًا/حزمة)؛ دون مدونات `Silver` أو عينات `Gold`. |
 | **بطاقات المناهج** | `knowledge/methodologies/plan-method-index.json` | `101` | في `20` عائلة؛ لا تغطي بعد الـ `18` مسارًا جيولوجيًا (`GEO-W01..18`) ولا الـ `16` مسارًا جغرافيًا (`HG-W01..16`). |
@@ -42,7 +42,7 @@
   - `geoBoundaries` (`https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM0/`): متاح (`HTTP 200`) وبترخيص `CC-BY-4.0` (بديل مفتوح لـ `GADM`).
   - `FAO AGROVOC`: رُصد تعارض التراخيص حيًا بين صفحة الوصول (`aims.fao.org/standards/agrovoc/access-agrovoc`: `CC-BY IGO 3.0`) وصفحة الصيانة (`fao.org/agrovoc/maintenance`: `CC-BY-4.0`) مع إشارات تاريخية سابقة لـ `CC-BY-NC-SA-3.0-IGO`؛ لذا يُصنَّف `BLOCKED_LICENSE` / معزولًا عن الدمج المباشر حتى فحص وثيقة الإصدار الفعلية للملف.
   - `GEMET` (`eionet.europa.eu/gemet/`): أعاد `HTTP 503 Service Temporarily Unavailable` وقت الفحص (`2026-12-05`)، ويُعامل كغير متاح مؤقتًا (`NOT_RUN` للجلب الحي).
-  - `GADM`, `WDPA`, `IUCN Red List`, `UNWTO`: محجوبة تمامًا عن الدمج في حزم `MIT` (`prohibited` للتوزيع التجاري؛ `REFERENCE` / `LOCAL_OPTIONAL` فقط).
+  - `GADM`, `WDPA`, `IUCN Red List`, `UNWTO`: محجوبة عن الدمج (`DATA_LICENSES.md` / `evidence_locator`) في حزم `MIT` (`prohibited` للتوزيع التجاري؛ `REFERENCE` / `LOCAL_OPTIONAL` فقط).
 
 ---
 

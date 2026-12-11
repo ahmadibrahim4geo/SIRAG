@@ -1,17 +1,75 @@
 {
-  "schema_version": "1.0.0",
-  "title": "SIRAG Evidence Tiers E0-E5",
+  "schema_version": "2.0.0",
+  "title": "SIRAG Unified Evidence Tiers E-T0..E-T5 (F-10)",
+  "canonical_ladder": "E-T0..E-T5",
   "tiers": {
-    "E0": {"label": "Theoretical Only", "description": "Documented conceptually only; no code, unit test, or empirical verification.", "legacy_aliases": ["DISCOVERY_REQUIRED", "theoretical"]},
-    "E1": {"label": "Contract & Unit Tested", "description": "Valid JSON schema, contract invariants, and deterministic unit tests.", "legacy_aliases": ["PARTIAL_COMPOSITION", "unit-tested"]},
-    "E2": {"label": "Known-Answer / Documented Fixture", "description": "Verified against independent analytical solution or documented benchmark fixture.", "legacy_aliases": ["NUMERIC_TESTED", "numeric-tested"]},
-    "E3": {"label": "Native Engine Execution", "description": "Executed on real local/native engine with authorized data and recorded engine version.", "legacy_aliases": ["NATIVE_FIXTURE_TESTED", "NATIVE_CODE_PREEXISTING", "native-fixture-tested"]},
-    "E4": {"label": "Independent Reference Comparison", "description": "Cross-checked against independent library, peer-reviewed study, or reference outputs within pre-registered tolerance.", "legacy_aliases": ["independent-compared"]},
-    "E5": {"label": "Independent Expert Acceptance", "description": "Evaluated by independent qualified human domain/language expert with realistic reproducibility and acceptance record.", "legacy_aliases": ["independent-accepted"], "requires_human_signoff": true}
+    "E-T0": {
+      "level": 0,
+      "canonical_name": "AUTOMATED_FIXTURE",
+      "label": "Automated Contract, Unit & Fixture Verification",
+      "description": "Valid JSON schema, contract invariants, and deterministic unit/fixture tests.",
+      "legacy_aliases": ["E0", "E1", "T0", "DISCOVERY_REQUIRED", "PARTIAL_COMPOSITION", "unit-tested", "FIXTURE_ONLY", "NUMERIC_ONLY"]
+    },
+    "E-T1": {
+      "level": 1,
+      "canonical_name": "EXTERNAL_GOLD_EVALUATED",
+      "label": "Published Human Reference / External Gold / Native Verification",
+      "description": "Verified against independent published human reference datasets (Tanzil, QAC, FLORES-200, USGS examples), authoritative sources, or real local/native engines.",
+      "legacy_aliases": ["E2", "E3", "E4", "T1", "NUMERIC_TESTED", "NATIVE_FIXTURE_TESTED", "SOURCE_ATTESTED", "SOURCE_CORROBORATED", "PUBLISHED_EXAMPLE_REPRODUCED"]
+    },
+    "E-T2": {
+      "level": 2,
+      "canonical_name": "AI_CRITIC_REVIEWED",
+      "label": "AI Critic / AI Jury Reviewed (SILVER)",
+      "description": "Reviewed by an independent critic session or multi-model jury with recorded protocol and agreement; strictly SILVER, never Human Gold.",
+      "legacy_aliases": ["T2", "SILVER", "AI_JURY_REVIEWED"]
+    },
+    "E-T3": {
+      "level": 3,
+      "canonical_name": "POINT_OF_USE_ACCEPTED",
+      "label": "Researcher Point-of-Use Decisions & Field Feedback",
+      "description": "Empirical acceptance/rejection metrics recorded from real researcher decisions during review sessions and field feedback intake.",
+      "legacy_aliases": ["T3", "HUMAN_PILOT_REVIEW"]
+    },
+    "E-T4": {
+      "level": 4,
+      "canonical_name": "OWNER_CHECKED",
+      "label": "Owner Verified",
+      "description": "Explicitly checked by the repository owner where personally exercised; optional and never a release blocker.",
+      "legacy_aliases": ["OWNER_REVIEWED"]
+    },
+    "E-T5": {
+      "level": 5,
+      "canonical_name": "INDEPENDENT_HUMAN_REVIEWED",
+      "label": "Independent Dual-Rater Human Review",
+      "description": "Evaluated by >=2 independent qualified human specialists with inter-rater agreement; optional long-term tier, never required for stable release.",
+      "legacy_aliases": ["E5", "T4", "independent-accepted", "HUMAN_GOLD"],
+      "requires_human_signoff": true,
+      "release_blocking": false
+    }
+  },
+  "legacy_conversion_tables": {
+    "T_ladder_to_ET": {
+      "T0": "E-T0",
+      "T1": "E-T1",
+      "T2": "E-T2",
+      "T3": "E-T3",
+      "T4": "E-T5"
+    },
+    "E_ladder_to_ET": {
+      "E0": "E-T0",
+      "E1": "E-T0",
+      "E2": "E-T1",
+      "E3": "E-T1",
+      "E4": "E-T1",
+      "E5": "E-T5"
+    }
   },
   "policy": {
+    "never_self_certify_e_t5": true,
     "never_self_certify_e5": true,
     "keep_high_risk_advisory_only": true,
-    "skip_never_becomes_pass": true
+    "skip_never_becomes_pass": true,
+    "no_owner_human_review_blocker": true
   }
 }

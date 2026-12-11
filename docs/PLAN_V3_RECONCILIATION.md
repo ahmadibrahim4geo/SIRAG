@@ -1,3 +1,6 @@
+<!-- SIRAG-LIFECYCLE: SUPERSEDED_BY -->
+> **Lifecycle Notice (`SUPERSEDED_BY`):** Replaced for active execution by `docs/V10_CAPABILITY_REGISTRY.md & execution/P14/traceability_matrix.json`. Historical V3 reconciliation superseded by V4.1/P13/P14 unified governance.
+
 # مطابقة قدرات V3 وV4 مع نواة سِراج القائمة
 
 توضيح المالك واعتماد المكتبات البرمجية في التنفيذ الجغرافي الافتراضي موثّقان في [سياسة GRI الحالية](GEOSPATIAL_RESEARCH_INTELLIGENCE.md). يوسّع [جدول المطابقة التفصيلية](../reports/V41_REQUIREMENT_CROSSWALK.ar.md) تدقيق التحقق العلمي واللغوي والمناقش والبوابات الجغرافية على مستوى الشروط.

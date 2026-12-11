@@ -14,7 +14,7 @@ from multilingual_router import check_script_invariants
 class P04LanguageAcceptanceTests(unittest.TestCase):
     def test_p04_acceptance_suite_end_to_end(self):
         metrics = run_p04_language_evaluation()
-        self.assertEqual(metrics["human_expert_certification"], "BLOCKED_HUMAN")
+        self.assertEqual(metrics["human_expert_certification"], "DEFERRED_ROADMAP")
 
         # E07: Clean modern text with Quranic verse + numbers + EPSG
         self.assertEqual(metrics["e07_clean_with_quran_and_numbers"]["status"], "PASS")

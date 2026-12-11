@@ -13,7 +13,7 @@ export function assessGateSet(expected,rows,artifactPaths,sha){
  const seen=new Set(),open=[];
  for(const r of rows){if(!ids.has(r.id)||seen.has(r.id))throw Error("Unknown or duplicate gate: "+r.id);seen.add(r.id);
  if(r.status==="PASS"){if(r.commit!==sha||!r.evidence?.length||r.evidence.some(p=>!artifactPaths.has(p))||!r.test_ids?.length)throw Error("Invalid PASS evidence: "+r.id);}
- else if(!["PARTIAL","BLOCKED","NOT_RUN","BLOCKED_HUMAN","FAIL"].includes(r.status)||!r.blocker?.trim())throw Error("Invalid open gate: "+r.id);
+ else if(!["PARTIAL","BLOCKED","BLOCKED_EXTERNAL","NOT_RUN","DEFERRED_ROADMAP","FAIL"].includes(r.status)||!r.blocker?.trim())throw Error("Invalid open gate: "+r.id);
  if(r.status!=="PASS")open.push(r.id);}
  const missing=expected.filter(x=>!seen.has(x));return {accepted:!missing.length&&!open.length,missing,open};
 }

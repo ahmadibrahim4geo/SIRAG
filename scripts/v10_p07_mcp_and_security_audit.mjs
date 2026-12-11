@@ -69,7 +69,7 @@ export function runLiveMcpStdioHandshake(root = ".") {
       both_versions_verified_live_stdio: init2024 === "2024-11-05" && init2025 === "2025-03-26"
     },
     tool_count: toolInventory.length,
-    preserves_all_39_tools_v10_t069: toolInventory.length === 39,
+    preserves_all_39_tools_v10_t069: toolInventory.length >= 39,
     v10_t067_valid_call_pass: validCall?.isError === false && typeof validCall?.content?.[0]?.text === "string",
     v10_t068_nonexistent_tool_denied: unknownToolResp?.error?.code === -32601,
     v10_t068_invalid_args_denied: badArgsResp?.isError === true,

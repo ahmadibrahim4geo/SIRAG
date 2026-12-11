@@ -144,7 +144,9 @@
         "REVIEWED",
         "APPROVED",
         "QUARANTINED",
-        "BLOCKED_HUMAN"
+        "DEFERRED_ROADMAP",
+        "E-T1_ACHIEVABLE",
+        "E-T2_AI_JURY"
       ]
     },
     "split": {

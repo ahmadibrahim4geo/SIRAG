@@ -1,3 +1,6 @@
+<!-- SIRAG-LIFECYCLE: SUPERSEDED_BY -->
+> **Lifecycle Notice (`SUPERSEDED_BY`):** Replaced for active execution by `execution/P14/gap_register.json & execution/P14/CONSOLIDATED_BLOCKERS_MASTER.json`. Earlier backlog superseded by P14 unified status_v14 gap register (0 active BLOCKED_HUMAN).
+
 # Original master plan and four addenda — consolidated acceptance backlog
 Baseline 2026-11-30: bae5f3e158d2fc41950ddd9fd8c13f9b4350b51b, GitHub run 46483876017 (188 Node, 101 native Python, offline packages verified). Seven of eight actual LibreOffice footer probes matched; Abjad expected أ vs extracted ا, unresolved. This is a continuation record, not a release or a claim of complete acceptance.
 Run `node scripts/acceptance_snapshot.mjs` for current tracked inventory. All 777 requirement rows and 60 scenarios must be individually reviewed; the baseline records are PARTIAL. All 101 scientific methods retain independent acceptance gates. A related fixture does not certify an entire method.

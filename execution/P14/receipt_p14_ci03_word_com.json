@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "P14-CI-03_WORD_COM_P14_PRODUCTS",
+  "executed_at": "2026-12-11T08:42:45.432461+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "original_sha256": "7d198f859f59c4fdff3b988177a6d5abc95d1ab4ae5777173ab88882b910cb54",
+  "showcase_files": [
+    "arabic_choropleth_win_300dpi.png",
+    "chapter_clean_revised.docx",
+    "chapter_comments_only.docx",
+    "chapter_corrected_red.docx",
+    "chapter_marked_original.docx",
+    "chapter_original.docx",
+    "chapter_review_annotated.docx",
+    "chapter_similarity_report.json"
+  ],
+  "word_com_checks": {
+    "annotated_full_copy": {
+      "word_native_verified": true,
+      "renderer": "word_com_native_ps",
+      "word_version": "16.0",
+      "pdf_verification": {
+        "rendered_pages": 1,
+        "pdf_sha256": "0ecf7877d7f7959851b6f9f903a6b183c6c392312528fa8e0519422855d19592",
+        "contains_red_proposal_marker": true,
+        "contains_preserved_number_2_4": true,
+        "contains_preserved_epsg": true,
+        "non_empty_text": true
+      }
+    },
+    "clean_revised_copy": {
+      "word_native_verified": true,
+      "renderer": "word_com_native_ps",
+      "word_version": "16.0",
+      "pdf_verification": {
+        "rendered_pages": 1,
+        "pdf_sha256": "953d7701521f7c6b0b343f0d463c21f983cff744c7f3a0c0f80baa1c9ce4a881",
+        "contains_red_proposal_marker": false,
+        "contains_preserved_number_2_4": true,
+        "contains_preserved_epsg": true,
+        "non_empty_text": true
+      }
+    }
+  },
+  "annotated_summary": {
+    "annotated_paragraphs_count": 2,
+    "original_text_preserved": true
+  },
+  "clean_summary": {
+    "applied_count": 5,
+    "contains_sirag_proposals": false
+  },
+  "similarity_on_annotated_e14_17": {
+    "total_body_paragraphs": 4,
+    "source_overlap_ratio": "NOT_COMPUTABLE_NO_CORPUS"
+  }
+}

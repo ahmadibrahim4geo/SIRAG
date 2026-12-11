@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | `Unicode UAX #15/#29/#9` | Unicode 15/16 (`unicodetools 79657e0d7678`) | Unicode-3.0 | stdlib `unicodedata` | **ADOPT** | اعتمدت في `scripts/diacritization/unicode_contract.py`؛ التطبيع لنسخة التحليل فقط لا للمصدر/الناتج. |
 | `TMX / XLIFF` | OASIS Open Standards | Royalty-free spec | — | **ADOPT** | محول XML محمي من XXE (`defusedxml` / `lxml no_network=True`) في `translation_memory.py`. |
-| `AliOsm/arabic-text-diacritization` | `e083579c03e4` | **MIT** | Tashkeela (GPL-2.0) | **ADAPT** | مفصول تمامًا عن `Shakkala`؛ اقتُبس منه تعريف حساب DER/WER المعياري فقط دون اعتبار Tashkeela مرجعًا ذهبيًا للفصحى العلمية. |
+| `AliOsm/arabic-text-diacritization` | `e083579c03e4` | **MIT** | Tashkeela (GPL-2.0) | **ADAPT** | مفصول عن `Shakkala`؛ اقتُبس منه تعريف حساب DER/WER المعياري فقط دون اعتبار Tashkeela مرجعًا ذهبيًا للفصحى العلمية. |
 | `MQM Council` | Core Typology | **CC BY 4.0** (spec) | — | **ADAPT** | مع تثبيت ملف الأوزان `SIRAG-MQM-derived` (1/5/10) أو `MQM-0-1-5-25` وعدم خلطهما. |
 | `WikiNews-2024` (`2025.emnlp-main.846`) | EMNLP 2025 / `b677f2e35818` | غير محددة في الجذر | WikiNews-2024 (~10k) مفتوحة / مدونة التدريب (4.7M) محظورة التوزيع | **ADAPT_METHODOLOGY** | اقتُبس مبدأ التقييم متعدد الأوجه (`multi_reference_accuracy`) دون إعادة توزيع البيانات. |
 | `Uncertainty-driven` (`2025.uncertainlp-main.1`) & `CCPD` (`2024.arabicnlp-1.8`) | EMNLP/ArabicNLP | **CC BY 4.0** (أوراق) | — | **ADAPT_METHODOLOGY** | اعتُمدا لتصميم `D1` التبايني، والامتناع، ومنحنى `Risk-Coverage` بدرجات نوعية لا احتمالات زائفة. |

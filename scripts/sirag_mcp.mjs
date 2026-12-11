@@ -115,7 +115,7 @@ function workspaceRoot() {
   return root;
 }
 
-const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style"];
+const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style", "redundancy", "padding", "digression"];
 
 function runWithReviewFile(script, spec, argsForPlan) {
   const temporary = mkdtempSync(path.join(os.tmpdir(), "sirag-review-"));
@@ -366,7 +366,7 @@ export const MCP_TOOLS = [
         source_path: { type: "string" },
         session_state: { type: "object" },
         text: { type: "string" },
-        mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "track", "corrected-copy", "corrected-paragraphs"] },
+        mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "comments-only", "red-corrected-copy", "annotated-full-copy", "track", "corrected-copy", "clean-revised-copy", "corrected-paragraphs"] },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_CATEGORIES } },
         include_style: { type: "boolean" },
@@ -551,6 +551,38 @@ export const MCP_TOOLS = [
     name: "sirag_export_provenance",
     description: "Export deterministic W3C PROV-JSON, RO-Crate 1.1, and Croissant provenance metadata for a completed workflow run.",
     inputSchema: { type: "object", properties: { run_spec: { type: "object" } }, required: ["run_spec"] }
+  },
+  {
+    name: "sirag_reduce_content",
+    description: "Run SIRAG Academic Content Rationalization (ACR++) on an authorized .docx file: analyze redundancy/padding/split/merge proposals non-destructively, or apply explicitly approved issue_ids copy-on-write with protected-fact checks & atomic rollback (P14.03 / F-02).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        source_path: { type: "string" },
+        action: { type: "string", enum: ["analyze", "apply"] },
+        target_path: { type: "string" },
+        approved_issue_ids: { type: "array", items: { type: "string" } },
+        expected_sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
+        write_approved: { type: "boolean" },
+        allow_temp: { type: "boolean" }
+      },
+      required: ["source_path"]
+    }
+  },
+  {
+    name: "sirag_similarity_audit",
+    description: "Run SIRAG Pre-Similarity Audit Card on an explicitly authorized manuscript (.docx/.pdf/.txt/.md): separates direct_quotation_ratio, internal_self_overlap_ratio, cited_text_share (non-plagiarism), and local source_overlap_ratio + source_coverage (NOT_COMPUTABLE_NO_CORPUS when no corpus, Turnitin=NOT_RUN) (P14.07 / F-02 / F-06).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        source_path: { type: "string" },
+        corpus_dir: { type: "string" },
+        shingle_k: { type: "integer", minimum: 3, maximum: 12 },
+        quote_cap: { type: "number", minimum: 0, maximum: 1 },
+        allow_temp: { type: "boolean" }
+      },
+      required: ["source_path"]
+    }
   }
 ];
 
@@ -706,7 +738,7 @@ function handleReviewManuscript(args) {
     }
     const tgtPath = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
     cliArgs.push("--target", tgtPath);
-    if (["corrected-copy", "track", "corrected-paragraphs"].includes(mode)) {
+    if (["corrected-copy", "clean-revised-copy", "red-corrected-copy", "track", "corrected-paragraphs"].includes(mode)) {
       if (args.edits_approved !== true) {
         throw Error(`Explicit edits_approved=true required for ${mode}`);
       }
@@ -817,6 +849,14 @@ export async function callMcpTool(name, args = {}) {
       requireV10McpAction(args,"run");
       if(args.source_path!==undefined)requireV10McpPath(args,args.source_path,"read");
       if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");break;
+    case "sirag_reduce_content":
+      requireV10McpAction(args,"run");
+      requireV10McpPath(args,args.source_path,"read");
+      if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");break;
+    case "sirag_similarity_audit":
+      requireV10McpAction(args,"run");
+      requireV10McpPath(args,args.source_path,"read");
+      if(args.corpus_dir!==undefined)requireV10McpPath(args,args.corpus_dir,"read",{directory:true});break;
     case "sirag_build_formatted_docx":
       requireV10McpAction(args,"run");requireV10McpPath(args,args.target_path,"write");
       for(const asset of [...(spec.approved_assets??[]),...(spec.result_artifacts??[])])requireV10McpPath(args,asset.path,"read");
@@ -1036,6 +1076,39 @@ export async function callMcpTool(name, args = {}) {
         },
         ro_crate: { "@context": "https://w3id.org/ro/crate/1.1/context", license: spec.license || "MIT", parts: outputs.map(String) }
       };
+    }
+    case "sirag_reduce_content": {
+      const allowTemp = args.allow_temp === true;
+      const srcPath = resolveContainedPath(args.source_path, { mustExist: true, allowTemp });
+      const act = args.action || "analyze";
+      if (act === "analyze") {
+        return runPythonScript("acr_document_engine.py", ["--analyze-docx", srcPath]);
+      }
+      if (args.write_approved !== true) {
+        throw Error("Explicit write_approved=true required before applying ACR edits to a new DOCX copy");
+      }
+      if (!args.target_path) {
+        throw Error("Explicit new target_path required for ACR apply mode");
+      }
+      if (!Array.isArray(args.approved_issue_ids) || !args.approved_issue_ids.length) {
+        throw Error("Explicit non-empty approved_issue_ids array required for ACR apply mode");
+      }
+      const tgtPath = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
+      const cliArgs = ["--apply-docx", srcPath, "--target", tgtPath, "--approved-ids", ...args.approved_issue_ids.map(String)];
+      if (args.expected_sha256) cliArgs.push("--expected-sha256", String(args.expected_sha256));
+      return runPythonScript("acr_document_engine.py", cliArgs);
+    }
+    case "sirag_similarity_audit": {
+      const allowTemp = args.allow_temp === true;
+      const srcPath = resolveContainedPath(args.source_path, { mustExist: true, allowTemp });
+      const cliArgs = [srcPath];
+      if (args.corpus_dir) {
+        const cdir = resolveContainedPath(args.corpus_dir, { mustExist: true, allowTemp, directory: true });
+        cliArgs.push("--corpus-dir", cdir);
+      }
+      if (Number.isInteger(args.shingle_k)) cliArgs.push("--shingle-k", String(args.shingle_k));
+      if (typeof args.quote_cap === "number") cliArgs.push("--quote-cap", String(args.quote_cap));
+      return runPythonScript("similarity_engine.py", cliArgs);
     }
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });

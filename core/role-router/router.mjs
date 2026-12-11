@@ -72,6 +72,16 @@ const routing={
     "scientific-writing",
     "academic-writing-authenticity"
   ],
+  "content-reduction": [
+    "scientific-review",
+    "academic-writing-authenticity",
+    "thesis-dissertation-structure"
+  ],
+  "similarity": [
+    "academic-writing-authenticity",
+    "source-verification",
+    "claim-evidence-verification"
+  ],
   "scientific-review": [
     "scientific-review"
   ],
@@ -213,8 +223,72 @@ function normPrompt(text){
   .toLowerCase();
 }
 
+function detectDeliverableProfile(raw, p) {
+  const has = (rx) => rx.test(p) || rx.test(raw);
+  const profiles = [];
+  if (has(/(?:اكتب|حط|ضع|اضف|اعرض).*(?:التصحيح|البديل|الصياغ[ةه]\s+المقترح[ةه]|التحسين).*(?:تحت|اسفل).*(?:احمر|الاحمر)|(?:تحته|تحتها|اسفله|اسفلها)\s+بالاحمر|annotated[-_\s]full[-_\s]copy|red\s+below\s+original/iu)) {
+    profiles.push("annotated-full-copy");
+  }
+  if (has(/(?:علم|علّم|لون|لوّن|ميز|ميّز|اظهر)\s+(?:الاخطاء|الخطا).*(?:دون|بدون|من\s+غير)\s+تصحيح|mark[-_\s]?red|marked[-_\s]original/iu)) {
+    profiles.push("marked-original-copy");
+  }
+  if (has(/(?:صحح|تصحيح).*(?:بالاحمر|احمر)|red[-_\s]corrected/iu) && !profiles.includes("annotated-full-copy")) {
+    profiles.push("red-corrected-copy");
+  }
+  if (has(/(?:تعقب\s+التغييرات|track\s*changes)/iu)) {
+    profiles.push("track-changes");
+  }
+  if (has(/(?:نسخ[ةه]\s+نظيف[ةه]|clean[-_\s]revised|clean\s+copy)/iu)) {
+    profiles.push("clean-revised-copy");
+  }
+  if (has(/(?:مقتطفات\s+مصحح[ةه]|الفقرات\s+المصحح[ةه]\s+فقط|corrected[-_\s]paragraphs)/iu)) {
+    profiles.push("corrected-paragraphs");
+  }
+  if (has(/(?:تعليقات\s+فقط|comments[-_\s]only)/iu)) {
+    profiles.push("comments-only");
+  }
+  if (has(/(?:قارن\s+بين\s+(?:اصدارين|نسختين)|comparative[-_\s]review)/iu)) {
+    profiles.push("comparative-review");
+  }
+  if (has(/(?:تقرير\s+(?:التشابه|الاقتباس|الاستلال)|نسب[ةه]\s+(?:الاقتباس|الاستلال|التشابه)|احسب\s+(?:نسب[ةه]\s+)?(?:الاقتباس|التشابه)|similarity[-_\s]report)/iu)) {
+    profiles.push("similarity-report");
+  }
+  if (has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير\s+الملف|دون\s+تعديل|من\s+غير\s+تعديل|تقرير\s+فقط|audit[-_\s]report|report\s+only|راجع\s+فقط)/iu) && profiles.length === 0) {
+    profiles.push("audit-report");
+  }
+  const primary = profiles[0] || "audit-report";
+  const isApply = ["clean-revised-copy", "red-corrected-copy", "track-changes", "production-final"].includes(primary) &&
+    !has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير|دون\s+تعديل|من\s+غير\s+تعديل|اقتراحات\s+فقط|report\s+only)/iu);
+  return {
+    profile: primary,
+    mode_kind: isApply ? "apply" : "suggest",
+    compound_profiles: profiles.length > 1 ? profiles : [primary],
+  };
+}
+
+function detectScopeGranularity(raw, p) {
+  const has = (rx) => rx.test(p) || rx.test(raw);
+  if (has(/(?:كلم[ةه]\s+واحد|الكلم[ةه]\s+دي|single\s+word)/iu)) return "word";
+  if (has(/(?:فقر[ةه]|الفقر[ةه]|paragraph)/iu)) return "paragraph";
+  if (has(/(?:مبحث|قسم|section)/iu)) return "section";
+  if (has(/(?:فصل|الفصل|chapter)/iu)) return "chapter";
+  if (has(/(?:رسال[ةه]|اطروح[ةه]|thesis|dissertation)/iu)) return "thesis";
+  if (has(/(?:مشروع|فولدر|مجلد|project|folder)/iu)) return "project";
+  return "paper";
+}
+
+function detectOperationType(raw, p, readOnly, selectedEdits) {
+  const has = (rx) => rx.test(p) || rx.test(raw);
+  if (readOnly) return "understand";
+  if (selectedEdits || has(/(?:طبق|نفذ|اعمل\s+لي\s+نسخ[ةه]\s+نظيف[ةه]|apply\s+accepted)/iu)) return "apply";
+  if (has(/(?:اكتب\s+(?:بحث|فصل|تقرير|مقترح)|انتج|انشئ|draft|produce|write\s+a\s+(?:paper|chapter))/iu)) return "produce";
+  if (has(/(?:تحقق|اثبت|افحص\s+صحة|verify)/iu)) return "verify";
+  if (has(/(?:اقترح|بديل|صياغ[ةه]\s+مقترح[ةه]|propose|suggest)/iu)) return "propose";
+  return "diagnose";
+}
+
 /**
- * Natural-language multilingual intent & GRI classifier (Phase 12 / §5.2 & §18.1).
+ * Natural-language multilingual intent & GRI classifier (Phase 12 / §5.2 & §18.1 + Phase 14 P14.01 / F-01).
  * Handles MSA Arabic (ar), Egyptian Colloquial (ar-EG), English (en), and mixed (ar-en).
  */
 export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,desktopBackend=null}={}){
@@ -240,10 +314,22 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
 
  const wantsTranslation=has(/(?:^|[\s،.])(?:ترجم|تَرْجِم|ترجمة|translate|translation|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه]|tmx|xliff)/iu);
  const auditTranslation=has(/(?:راجع|دقق|قيم|افحص)\s+(?:ال)?ترجم[ةه]|(?:audit|review|proofread)\s+(?:the\s+)?translation/iu);
- const spellingOnly=has(/(?:الاملاء\s+فقط|املائيا\s+فقط|spelling\s+only)/iu);
+ const spellingOnly=has(/(?:الاملاء\s+فقط|املائيا\s+فقط|صحح\s+الاملاء\s+فقط|spelling\s+only)/iu);
  const readOnly=has(/^(?:اقرا|افهم|اطلع على)(?:\s|$).*(?:فقط|بس|دون تعديل|من غير تعديل)/iu);
+ const explicitNoModify=has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير\s+الملف|دون\s+تعديل|من\s+غير\s+تعديل|راجع\s+فقط\s+ولا\s+تغير|without\s+modifying|do\s+not\s+edit)/iu);
  const indexRepair=has(/(?:اصلح|صحح|اعد|حدث|اضبط|fix|update|repair)\s+(?:ترقيم\s+|تحديث\s+|the\s+)?(?:(?:ال)?فهارس|الفهرس|فهرس|ترقيم\s+الصفحات|قوائم\s+الجداول|table of contents|page numbering)/iu);
- const selectedEdits=has(/(?:طبق|نفذ)\s+(?:فقط\s+)?(?:التعديلات|التصحيحات|الاقتراحات)\s+(?:المختارة|المقبولة|المعتمدة)|apply\s+(?:only\s+)?(?:the\s+)?(?:selected|accepted)\s+edits/iu);
+ const selectedEdits=has(/(?:طبق|نفذ)\s+(?:فقط\s+)?(?:التعديلات|التصحيحات|الاقتراحات|المقترحات)\s+(?:المختارة|المقبولة|المعتمدة|\d)|(?:اعمل\s+لي\s+)?نسخ[ةه]\s+نظيف[ةه]\s+بعد\s+قبول|apply\s+(?:only\s+)?(?:the\s+)?(?:selected|accepted)\s+edits/iu);
+ const wantsContentReduction=has(/(?:شيل|احذف|ازل|قلص|اختصر|رشد|ترشيد|تقليص)\s+(?:ال)?(?:حشو|تكرار|استطراد|اطناب)|(?:ال)?حشو\s+و(?:ال)?تكرار|حشو\s+بس|(?:راجع|افحص)\s+(?:ال)?تكرار\s+بين\s+الفصول|(?:remove|reduce|cut|trim|eliminate)\s+(?:the\s+)?(?:redundanc\w*|padding|fluff|wordiness|repetition|digression)|content\s+reduction|\bacr\b/iu);
+ const wantsSimilarity=has(/(?:احسب|قيس|افحص|فحص|راجع|تقرير)\s+(?:نسب[ةه]\s+)?(?:ال)?(?:اقتباس|استلال|تشابه|انتحال)|نسب[ةه]\s+(?:ال)?(?:اقتباس|استلال|تشابه)|(?:check|compute|calculate|audit|measure)\s+(?:the\s+)?(?:similarity|plagiarism|overlap\s+ratio|quotation\s+ratio)|similarity\s+(?:audit|report|check)/iu);
+ const wantsAnnotatedRedBelow=has(/(?:اكتب|حط|ضع|اعرض).*(?:التصحيح|البديل|الصياغ[ةه]\s+المقترح[ةه]).*(?:تحت|اسفل).*(?:احمر|الاحمر)|(?:تحته|تحتها|اسفله|اسفلها)\s+بالاحمر|annotated[-_\s]full[-_\s]copy/iu);
+ const deliverableProfile=detectDeliverableProfile(raw,p);
+ const scopeGranularity=detectScopeGranularity(raw,p);
+ const operationType=detectOperationType(raw,p,readOnly,selectedEdits);
+ const protectedConstraints=[];
+ if(has(/(?:من\s+غير\s+ما\s+تغير\s+النتائج|دون\s+تغيير\s+النتائج|without\s+changing\s+results|preserve\s+results)/iu))protectedConstraints.push("preserve_results");
+ if(has(/(?:من\s+غير\s+تعديل\s+الارقام|دون\s+تعديل\s+الارقام|without\s+changing\s+numbers)/iu))protectedConstraints.push("preserve_numbers");
+ if(has(/(?:من\s+المراجع\s+المحلية\s+فقط|المراجع\s+الموجودة\s+في\s+الفولدر|local\s+references?\s+only)/iu))protectedConstraints.push("local_corpus_only");
+ const autoExcludedPipelines=[];
  const explicitMapShape=has(/شكل\s+(?:ال)?خريط[ةه]|شكل\s+خرائط|map\s+layout|map\s+form/iu)&&!has(/(?:تشكيل|حركات|diacrit|tashkeel|vocaliz|أواخر الكلمات)/iu);
  const localInspection=has(/(?:جرد|افحص|فحص|كام طبق[ةه]|الاسقاط|الإسقاط|اسقاطهم|قراءة فقط|\b(?:inspect|inventory)\b|\.(?:prj|shx)\b)/iu)
   &&has(/(?:فولدر|مجلد|طبقات|طبق[ةه]|شي[بف]\s*فايل|راستر|\b(?:shapefile|folder|gdb|mdb|raster)\b|\.(?:prj|shx)\b)/iu)
@@ -274,15 +360,32 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
 
  if(readOnly){
   subroute={intent:"document_understanding",write_policy:"read_only"};
+  autoExcludedPipelines.push("similarity","auto_edit");
  } else if(indexRepair){
   roles=["P"];mode="document-formatting";
   subroute={intent:"academic_document_repair",scope:"numbering_and_indexes",preserve_source_text:true};
+  autoExcludedPipelines.push("similarity");
  } else if(spellingOnly){
   roles=["R"];mode="proofreading";
   subroute={intent:"language_review",categories:["spelling"],...(selectedEdits&&{edit_action:"apply_accepted"})};
+  autoExcludedPipelines.push("similarity","content-reduction","rephrasing","web_search");
+ } else if(wantsSimilarity){
+  roles=["R"];mode="similarity";
+  const localOnly=has(/(?:المحلي[ةه]\s+فقط|الفولدر|المجلد|local\s+only|no\s+network)/iu)||!has(/(?:انترنت|شبك[ةه]|crossref|openalex|external\s+web)/iu);
+  subroute={intent:"similarity_audit",categories:["similarity"],corpus_policy:localOnly?"LOCAL_ONLY":"AUTHORIZED_EXTERNAL",explicit_authorization_required:true};
+  autoExcludedPipelines.push("plagiarism_accusation","unauthorized_upload");
+ } else if(wantsContentReduction){
+  roles=["R"];mode="content-reduction";
+  subroute={intent:"content_reduction",categories:["redundancy","padding","digression"],preserve_results:true,requires_context_gate:true};
+  autoExcludedPipelines.push("similarity","delete_evidence_or_results");
  } else if(selectedEdits){
   roles=["R"];mode="academic-editing";
   subroute={intent:"advisory_edits",edit_action:"apply_accepted"};
+  autoExcludedPipelines.push("similarity");
+ } else if(wantsAnnotatedRedBelow){
+  roles=["R"];mode="scientific-review";
+  subroute={intent:"annotated_full_copy_review",deliverable_profile:"annotated-full-copy",preserve_original:true};
+  autoExcludedPipelines.push("similarity","in_place_overwrite");
  } else if(wantsTranslation&&wantsDiacritization){
   roles=["P"];mode="academic-translation";
   subroute={mode_code:"Mode DIA",intent:"diacritization",order:["translation","diacritization"],
@@ -368,7 +471,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["P"];mode="academic-writing";
  } else if(has(/(?:analysis-claim-gate)/iu)){
   roles=["P","R"];mode="scientific-review";
- } else if(has(/(?:فقرات ضعيفة|الفقرات الضعيفة|weak paragraphs|prisma أو strobe|review this manuscript|راجع\s+(?:هذا\s+)?(?:الفصل|البحث|المقال|الورقة)|تدقيق\s+(?:بحث|مقال|ورقة))/iu)){
+ } else if(has(/(?:فقرات ضعيفة|الفقرات الضعيفة|weak paragraphs|prisma أو strobe|review this manuscript|راجع\s+(?:فقط|هذا\s+)?(?:الفصل|البحث|المقال|الورقة)?|راجع\s+علميا|مراجعة\s+فقط|review\s+only|تدقيق\s+(?:بحث|مقال|ورقة))/iu)){
   roles=["R"];mode="scientific-review";
  } else if(hasAttachment){
   roles=["R"];mode="scientific-review";
@@ -381,13 +484,19 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   ? {strategy:["GUIDE_ONLY","RESEARCH_PLAN"].includes(gri_intent)?"PLAN_ONLY":desktopBackend?"DESKTOP_REQUESTED":"LIBRARY_FIRST",
      desktop_backend:desktopBackend}
   : null;
- const proposalOnly=has(/(?:اقتراحات?\s+فقط|اقترح\s+فقط|من غير (?:تعديل|تنفيذ)|دون تعديل|لا تعدل|report only|suggestions only)/iu);
+ const proposalOnly=explicitNoModify||has(/(?:اقتراحات?\s+فقط|اقترح\s+فقط|من غير (?:تعديل|تنفيذ)|دون تعديل|لا تعدل|report only|suggestions only)/iu);
  const lazyMatch = matchLazyPacksAndTracks(raw);
  return {
   primary_role:roles[0],
   roles,
   mode,
   ...(subroute?{subroute}:{}),
+  deliverable_profile:deliverableProfile.profile,
+  deliverable_spec:deliverableProfile,
+  scope_granularity:scopeGranularity,
+  operation_type:operationType,
+  ...(protectedConstraints.length?{protected_constraints:protectedConstraints}:{}),
+  ...(autoExcludedPipelines.length?{auto_excluded_pipelines:autoExcludedPipelines}:{}),
   gri_intent,
   gri_logical_roles,
   ...(lazyMatch.packs.length?{matched_domain_packs:lazyMatch.packs,lazy_domain_loading:true}:{}),
@@ -533,6 +642,11 @@ export function extractTaskContract(prompt, options = {}) {
     intent: raw,
     mode: cls.mode,
     review_type: cls.subroute?.intent || cls.mode,
+    deliverable_profile: cls.deliverable_profile,
+    scope_granularity: cls.scope_granularity,
+    operation_type: cls.operation_type,
+    ...(cls.protected_constraints ? { protected_constraints: cls.protected_constraints } : {}),
+    ...(cls.auto_excluded_pipelines ? { auto_excluded_pipelines: cls.auto_excluded_pipelines } : {}),
     domain,
     specialization,
     task_profile: taskProfile,

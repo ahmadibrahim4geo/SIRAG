@@ -42,7 +42,9 @@ class P11FinalReleaseReconciliationTests(unittest.TestCase):
         self.assertFalse(blockers["release_published"])
         self.assertEqual(blockers["release_classification"], "RELEASE_CANDIDATE_PREPARED_NOT_PUBLISHED")
         self.assertTrue(blockers["phases_summary"]["all_prior_phases_present"])
-        self.assertGreater(blockers["counts"]["human_review_blockers"], 0)
+        self.assertEqual(blockers["counts"]["human_review_blockers"], 0)
+        self.assertEqual(len(blockers["human_review_blockers"]), 0)
+        self.assertGreater(len(blockers["roadmap_optional"]), 0)
         self.assertGreater(blockers["counts"]["external_host_ui_not_run"], 0)
 
         rc = json.loads((P11_DIR / "release_candidate_package_audit.json").read_text(encoding="utf-8"))

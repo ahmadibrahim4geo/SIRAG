@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "P14-CI-05_HOST_VERIFICATION_MATRIX",
+  "executed_at": "2026-12-11T08:42:48.128132+00:00",
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T0",
+  "mcp_tools_verified": 41,
+  "opencode_cli_version": "opencode v2.4.5",
+  "opencode_mcp_connected": false,
+  "hosts_total": 10,
+  "hosts": [
+    {
+      "host_id": "portable",
+      "display_name": "portable",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "NOT_APPLICABLE",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "NOT_APPLICABLE",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "NOT_RUN"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Portable instruction skill archive verified byte-for-byte; external cloud web UI requires user account session."
+    },
+    {
+      "host_id": "codex",
+      "display_name": "codex",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Native plugin archive & isolated 41-tool MCP stdio verified; host desktop client UI not installed locally."
+    },
+    {
+      "host_id": "chatgpt",
+      "display_name": "chatgpt",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "NOT_APPLICABLE",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "NOT_APPLICABLE",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "NOT_RUN"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Portable instruction skill archive verified byte-for-byte; external cloud web UI requires user account session."
+    },
+    {
+      "host_id": "claude-code",
+      "display_name": "claude-code",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Native plugin archive & isolated 41-tool MCP stdio verified; host desktop client UI not installed locally."
+    },
+    {
+      "host_id": "claude-ai",
+      "display_name": "claude-ai",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "NOT_APPLICABLE",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "NOT_APPLICABLE",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "NOT_RUN"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Portable instruction skill archive verified byte-for-byte; external cloud web UI requires user account session."
+    },
+    {
+      "host_id": "antigravity",
+      "display_name": "antigravity",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "PASS",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "PASS",
+        "PRODUCT_VERIFIED": "PASS"
+      },
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "NONE",
+      "note": "Verified live inside active Antigravity workspace session + 41-tool MCP stdio + P14 First Vertical Slice DOCX deliverables."
+    },
+    {
+      "host_id": "cursor",
+      "display_name": "cursor",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Native plugin archive & isolated 41-tool MCP stdio verified; host desktop client UI not installed locally."
+    },
+    {
+      "host_id": "gemini-cli",
+      "display_name": "gemini-cli",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Native plugin archive & isolated 41-tool MCP stdio verified; host desktop client UI not installed locally."
+    },
+    {
+      "host_id": "github-copilot",
+      "display_name": "github-copilot",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PASS",
+        "INSTALL_VERIFIED": "NOT_RUN",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "Native plugin archive & isolated 41-tool MCP stdio verified; host desktop client UI not installed locally."
+    },
+    {
+      "host_id": "opencode",
+      "display_name": "opencode",
+      "layers": {
+        "PACKAGE_VERIFIED": "PASS",
+        "MCP_PROTOCOL_VERIFIED": "PARTIAL",
+        "INSTALL_VERIFIED": "PASS",
+        "TOOL_CALL_VERIFIED": "PASS",
+        "INTERACTIVE_LLM_E2E_VERIFIED": "BLOCKED_EXTERNAL",
+        "PRODUCT_VERIFIED": "PARTIAL"
+      },
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T0",
+      "blocker_type": "OPTIONAL_EXTERNAL",
+      "note": "OpenCode CLI opencode v2.4.5; MCP sirag connected=False. Interactive cloud LLM turn requires external provider auth/billing (not executed without authorization)."
+    }
+  ]
+}

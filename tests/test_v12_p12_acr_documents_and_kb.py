@@ -29,7 +29,7 @@ class P12AcrDocumentsAndKnowledgeBankTests(unittest.TestCase):
         self.assertEqual(m["actuals"]["actual_arabic"], 510)
         self.assertEqual(m["actuals"]["duplicates_rejected"], 0)
         self.assertEqual(m["actuals"]["human_gold_records"], 0)
-        self.assertEqual(m["actuals"]["human_acceptance"], "BLOCKED_HUMAN")
+        self.assertEqual(m["actuals"]["human_acceptance"], "DEFERRED_ROADMAP")
         self.assertGreaterEqual(m["fts5_benchmark"]["recall_at_5"], 0.95)
         self.assertNotEqual(m["split_group_prefix"], m["disjoint_bench_prefix"])
 

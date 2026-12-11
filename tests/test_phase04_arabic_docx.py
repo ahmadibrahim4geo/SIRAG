@@ -90,7 +90,7 @@ class Phase04ArabicDocxTests(unittest.TestCase):
         self.assertEqual(metrics["recall"], 1.0)
         self.assertEqual(metrics["f0_5"], 1.0)
         self.assertEqual(metrics["protected_span_violations"], 0)
-        self.assertIn("BLOCKED_HUMAN", metrics["certification_status"])
+        self.assertIn("DEFERRED_ROADMAP", metrics["certification_status"])
 
 
 if __name__ == "__main__":

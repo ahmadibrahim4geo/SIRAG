@@ -1,0 +1,704 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P14",
+  "generated_at": "2026-12-11T08:07:52.415579+00:00",
+  "baseline_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "current_head_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
+  "runtime": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.7"
+  },
+  "canonical_counts_baseline": {
+    "skills": 61,
+    "methods": 128,
+    "mcp_tools": 39,
+    "board_roles": 16,
+    "built_archives": 18,
+    "tracked_archives": 10
+  },
+  "local_baseline_tests_0d3fd2b": {
+    "node_tests": {
+      "total": 464,
+      "passed": 464,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_tests_deferred_desktop": {
+      "total": 353,
+      "passed": 333,
+      "failed": 0,
+      "skipped": 20
+    },
+    "overclaim_lint_baseline": {
+      "warnings": 22,
+      "criticals": 0
+    }
+  },
+  "execution_legacy_status_audit": {
+    "distinct_legacy_status_count": 167,
+    "legacy_status_counts": {
+      "PASS": 531,
+      "PARTIAL": 331,
+      "NOT_STARTED": 222,
+      "RETAINED_IN_CANONICAL_NOT_MIGRATED": 163,
+      "NOT_ACCEPTED": 126,
+      "RELATED_FIXTURE_RUN_CONFIRMED": 98,
+      "PASS_FIXTURES": 93,
+      "NOT_VERIFIED": 90,
+      "SKIP": 79,
+      "NOT_POPULATED": 69,
+      "DECLARED_METADATA_REVIEW_REQUIRED": 55,
+      "EXACT_IN_DRAFT": 52,
+      "BLANK": 47,
+      "REVIEW_REQUIRED": 46,
+      "NOT_RUN": 43,
+      "UNCHANGED_SINCE_VERIFIED_CANDIDATE": 41,
+      "NOT_INSTALLED": 37,
+      "PASS_AUTOMATED_FIXTURE": 29,
+      "IN_SYNC": 27,
+      "VERIFIED_V2": 27,
+      "PATH_EXISTS": 24,
+      "PILOT_SEED_DRAFT_ONLY": 21,
+      "completed": 15,
+      "BLOCKED_HUMAN": 12,
+      "DEFERRED_ROADMAP": 12,
+      "CANDIDATE_OR_LEGACY_NOT_AWIB_VALIDATED": 11,
+      "CANDIDATE_NOT_ACCEPTED": 11,
+      "NEW_OR_CHANGED_PENDING_CI": 11,
+      "PARTIAL_MAPPING_NOT_ACCEPTED": 11,
+      "REFERENCE_VERIFIED": 10,
+      "PRESENT": 9,
+      "EXACT_MATCH_ONLY_NOT_RIGHTS_OR_EVIDENCE_VERIFICATION": 8,
+      "BLOCKED": 7,
+      "METADATA_CANDIDATES": 7,
+      "FIXED_TESTED": 7,
+      "OBSERVED": 6,
+      "PARTIAL_SELECTED_CLAIMS_ONLY": 6,
+      "PROTOCOL_VERIFIED_HOST_UI_NOT_RUN": 5,
+      "PASS_LOCAL_4_ENGINES": 4,
+      "MEASURED_OPENAI_TOKENIZERS_ONLY": 4,
+      "DIRTY_SNAPSHOT_FRESH_BUILD_OK_NOT_RELEASE_ELIGIBLE": 4,
+      "APPROVED_BY_OWNER": 3,
+      "DECLARED": 3,
+      "PENDING_CI": 3,
+      "PASS_INVENTORY": 3,
+      "PASS_LOCAL_BENCHMARK": 3,
+      "NOT_INSTALLED_OPTIONAL": 3,
+      "PASS_LIVE_STDIO": 3,
+      "PASS_LOCAL_DOCTOR": 3,
+      "NOT_INSTALLED_LOCALLY": 3,
+      "AI_CRITIC_REVIEWED_AND_REVISED": 3,
+      "OPEN_SIMULATORS_AND_GIS_REFERENCE_VERIFIED": 3,
+      "AI_CRITIC_REVIEWED_AB_20_OF_20_SAFE": 3,
+      "ANTIGRAVITY_HOST_VERIFIED_PLUS_LIVE_MCP_PROTOCOL_AND_9HOST_MATRIX": 3,
+      "LIVE_VERIFIED_2026-12-10": 3,
+      "IN_HOST_MULTIMODEL_PAIRED_N20_VERIFIED_EXTERNAL_VENDORS_NOT_RUN": 3,
+      "POLICY_ADOPTED_DELEGATED": 3,
+      "EXTERNAL_GOLD_EVALUATED": 3,
+      "APPROVED_SOURCE_ATTESTED": 3,
+      "VERIFIED_AUTHORIZED_DISTRIBUTION": 3,
+      "THREE_TRACK_VERIFIED_FLORES200_BLIND_N80_FLORES_PLUS_GATED": 3,
+      "AR_EQUIVALENT_ATTESTED_WITH_CONFLICT_AUDIT": 3,
+      "PUBLISHED_EXAMPLE_REPRODUCED": 3,
+      "AI_VISUAL_CRITIC_REVIEWED": 3,
+      "INVARIANTS_PASS_AND_SILVER_300_MATRIX_AUDITED": 3,
+      "PASS_SYNTHETIC_MULTIPAGE": 3,
+      "IMPLEMENTED_AND_TESTED": 3,
+      "STRUCTURAL_ONLY": 2,
+      "LISTED_ONLY_OBSERVED_REGISTRY_ENTRY": 2,
+      "PASS_P03_SCOPE": 2,
+      "PASS_LOCAL_CONTROLS": 2,
+      "PASS_HONEST_UNMEASURED": 2,
+      "PASS_AUTOMATED_HARNESS": 2,
+      "PASS_LIVE_WORD_COM": 2,
+      "AWAITING_SEPARATE_OWNER_APPROVAL": 2,
+      "DISCOVERED": 2,
+      "CLI_INSTALLED_PROTOCOL_AND_LAYOUT_VERIFIED_LLM_AUTH_NOT_RUN": 2,
+      "PASS_SOURCE_ATTESTED": 2,
+      "PASS_WORD_COM_MULTIPAGE_RENDERED_VERIFIED": 2,
+      "DOCUMENTED": 2,
+      "Q1": 2,
+      "PACKAGED_ONLY_CLOUD_UI_NOT_RUN": 2,
+      "PROPOSED_P01_DESIGN": 1,
+      "UNKNOWN": 1,
+      "PARTIAL_STATIC": 1,
+      "PARTIAL_PROVISIONAL": 1,
+      "PASS_METADATA_ONLY": 1,
+      "PARTIAL_METADATA": 1,
+      "IMPLEMENTED_PENDING_CI": 1,
+      "PASS_SOURCE_INDEX_ONLY": 1,
+      "PROPOSED": 1,
+      "PARTIAL_SNAPSHOT": 1,
+      "PARTIAL_CANONICAL_CROSSWALK_MULTIPLE_AXES": 1,
+      "MULTI_AXIS_COMPATIBILITY_VIEW": 1,
+      "RELATED_FIXTURE_EXECUTION_NOT_FULL_NORMATIVE_ACCEPTANCE": 1,
+      "CLASSIFIED_WITH_V10_OPT_IN_GATES_WINDOWS_ACL_LIMITATION_DISCLOSED": 1,
+      "PARTIAL_NOT_ACCEPTED": 1,
+      "REVIEW_CANDIDATE_NOT_ACTIVE": 1,
+      "EXACT_SOURCE_PARTITION_NOT_SEMANTIC_APPROVAL": 1,
+      "CANONICAL_CHECK_IN_SYNC_PENDING_ADR_OWNER_APPROVAL": 1,
+      "EXACT_GENERATED_MATCH": 1,
+      "PROPOSED_OWNER_APPROVAL_PENDING": 1,
+      "PARTIAL_EVIDENCE_NOT_PHASE_ACCEPTANCE": 1,
+      "STRUCTURAL_VALIDATION_ONLY": 1,
+      "RECORDED_CONSULT_ONLY": 1,
+      "PASS_AUDIT": 1,
+      "PASS_BENCHMARK": 1,
+      "PASS_LOCAL_ABLATION_ADR": 1,
+      "REMOTE_AUTHORIZATION_REQUIRED": 1,
+      "PASS_LOCAL_READBACK": 1,
+      "PASS_AUTOMATED_READBACK": 1,
+      "REGISTRY_SEPARATION_PASS": 1,
+      "PASS_LOCAL_STDIO": 1,
+      "PASS_SEPARATED_TIERS": 1,
+      "PASS_LIVE_STDIO_BOTH_VERSIONS": 1,
+      "PASS_LOCAL_SBOM": 1,
+      "PASS_PORTABLE": 1,
+      "MISSING": 1,
+      "PASS_ISOLATED_FIXTURES": 1,
+      "PASS_LOCAL_FIXTURES": 1,
+      "PASS_LOCAL_WINDOWS": 1,
+      "PASS_LOCAL_SNAPSHOT": 1,
+      "NOT_RUN_EXTERNAL_HOSTS": 1,
+      "PASS_SYNC_DEFERRED_RELEASE": 1,
+      "PASS_LOCAL_AND_MATRIX": 1,
+      "PASS_STATIC_AUDIT": 1,
+      "PARTIAL_P10_EXPAND": 1,
+      "PASS_HARNESS_AND_REPORT": 1,
+      "PASS_ALIGNED_RUNNERS": 1,
+      "PARTIAL_HARNESS_READY": 1,
+      "PASS_HONEST_BOUNDARY": 1,
+      "PASS_HARNESS_AND_GATES": 1,
+      "TARGET_NOT_CLAIMED_EXECUTED": 1,
+      "RESOLVED_IN_CI_NATIVE_FIXTURES": 1,
+      "PASSES_IN_CI_LINUX": 1,
+      "OPEN_NOT_RUN": 1,
+      "PARTIAL_AUTOMATED_AND_WORD_COM_PASS": 1,
+      "PARTIAL_CONTRACTS_AND_HARNESS": 1,
+      "PASS_LIVE_WORD_COM_WINDOWS": 1,
+      "PASS_LIVE_WORD_COM_PYMUPDF": 1,
+      "PASS_AUTOMATED_AND_WORD_COM": 1,
+      "PARTIAL_AUTOMATED_PASS": 1,
+      "NOT_CONFIGURED_OFFLINE_POLICY": 1,
+      "E2E_DEMO_PASS": 1,
+      "FIXED_TESTED_SELECTIVE_COVERAGE_DISCLOSED": 1,
+      "BELOW_TARGET_HONESTLY_RECONCILED": 1,
+      "FIXED_TESTED_AR_EN_MULTIPAGE": 1,
+      "PARTIAL_MCP_HARDENED_8_HOSTS_UI_NOT_RUN": 1,
+      "PARTIAL_PROVENANCE_AND_SCHEMA_FIXED": 1,
+      "GEE_NOT_AUTHORIZED": 1,
+      "PASS_AFTER_REMEDIATION": 1,
+      "PRECISION_TARGETS_MET_SELECTIVE_COVERAGE": 1,
+      "PASS (6/6)": 1,
+      "TRANSLATION_ENGINE_EVALUATED_BLIND_PAIRED_N80": 1,
+      "PASS_TRACKED_CANONICAL_BYTES": 1,
+      "WORD_COM_VERIFIED": 1,
+      "HUMAN_GOLD_NOT_CLAIMED": 1,
+      "POLICY_ADOPTED_AI_CRITIC_ROLE_SEPARATED": 1,
+      "PARTIAL_BATCH_A_STAGED_ROADMAP_R01": 1,
+      "IMPLEMENTED": 1,
+      "IMPLEMENTED_WITH_STRICT_CRITICAL_GATE": 1,
+      "RECORDED_27_ENTRIES": 1,
+      "ENFORCED": 1,
+      "Q2": 1,
+      "Q3": 1,
+      "PROTOCOL_AND_PACKAGE_VERIFIED": 1,
+      "HOST_VERIFIED": 1
+    },
+    "mapped_status_v14_counts": {
+      "PASS": 962,
+      "PARTIAL": 1008,
+      "FAIL": 1,
+      "NOT_RUN": 554,
+      "BLOCKED_EXTERNAL": 55,
+      "DEFERRED_ROADMAP": 24,
+      "NOT_APPLICABLE": 0,
+      "SUPERSEDED": 0
+    },
+    "non_pass_records_count": 534,
+    "non_pass_records_sample": [
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[3].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[4].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[5].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[6].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[8].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[9].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[10].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[11].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[12].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[13].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[14].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[15].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[16].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[17].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/LOCAL_TASKS.json",
+        "json_path": "$.tasks[18].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/ARABIC_REFERENCE_BASELINE.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/audit_findings.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/awib_coverage_baseline.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/awib_phrase_crosswalk.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/BASELINE_AUDIT.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/canonical_registry_contract.json",
+        "json_path": "$.validation.status",
+        "legacy_status": "STRUCTURAL_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/canonical_registry_contract.json",
+        "json_path": "$.claims[6].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/capability_inventory.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/checkpoint.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/component_crosswalk.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/component_crosswalk.json",
+        "json_path": "$.structural_check.status",
+        "legacy_status": "STRUCTURAL_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/dependency_graph.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL_STATIC",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/dependency_license_receipt_48317295970.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/dependency_receipt_48315511102.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[0].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[1].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[2].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[3].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[4].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.surfaces[5].status",
+        "legacy_status": "PARTIAL_SELECTED_CLAIMS_ONLY",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/docs_claims_inventory.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[0].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[1].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[2].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[3].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[4].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[5].status",
+        "legacy_status": "BLOCKED_HUMAN",
+        "status_v14": "DEFERRED_ROADMAP"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[6].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[7].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[8].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[9].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[10].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[11].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[12].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[13].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[14].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[15].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[16].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gap_register.json",
+        "json_path": "$.gaps[17].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL_PROVISIONAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[0].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[1].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[2].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[3].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[4].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[5].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[6].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[7].status",
+        "legacy_status": "BLOCKED",
+        "status_v14": "BLOCKED_EXTERNAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[8].status",
+        "legacy_status": "BLOCKED",
+        "status_v14": "BLOCKED_EXTERNAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[9].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[10].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[11].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[12].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[13].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[14].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[15].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[16].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[17].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[18].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[19].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[20].status",
+        "legacy_status": "NOT_RUN",
+        "status_v14": "NOT_RUN"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[21].status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[22].status",
+        "legacy_status": "BLOCKED",
+        "status_v14": "BLOCKED_EXTERNAL"
+      },
+      {
+        "file": "execution/P01/gate_status.json",
+        "json_path": "$.rows[23].status",
+        "legacy_status": "BLOCKED",
+        "status_v14": "BLOCKED_EXTERNAL"
+      },
+      {
+        "file": "execution/P01/host_capability_matrix.json",
+        "json_path": "$.status",
+        "legacy_status": "PARTIAL",
+        "status_v14": "PARTIAL"
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ class TestV4BenchmarksAndIsolation(unittest.TestCase):
         man = json.loads((ROOT / "benchmarks/manifests/v4_silver_holdout_manifest.json").read_text(encoding="utf-8"))
         self.assertTrue(man["split_isolation_verified"])
         self.assertEqual(man["overlap_count"], 0)
-        self.assertEqual(man["gold_status"], "BLOCKED_HUMAN")
+        self.assertEqual(man["gold_status"], "DEFERRED_ROADMAP")
         self.assertEqual(man["domains_covered"], 23)
         self.assertEqual(man["geology_tracks_covered"], 14)
         self.assertEqual(man["domain_packs_covered"], 10)
@@ -33,7 +33,7 @@ class TestV4BenchmarksAndIsolation(unittest.TestCase):
         self.assertEqual(diag["executed_diagnostic_gates"], 18)
         self.assertEqual(diag["failed_count"], 0)
         self.assertEqual(diag["passed_count"], 18)
-        self.assertEqual(diag["gold_status"], "BLOCKED_HUMAN")
+        self.assertEqual(diag["gold_status"], "DEFERRED_ROADMAP")
         self.assertLessEqual(diag["latency_benchmark"]["p95_ms"], 200.0)
 
 

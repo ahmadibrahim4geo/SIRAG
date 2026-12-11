@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "backend": "pillow_arabic_reshaper_python_bidi",
+  "original_pillow_raqm_available": false,
+  "original_pillow_raqm_status": "SKIPPED_NO_LIBRAQM_ON_WINDOWS_WHEEL",
+  "alternative_windows_rtl_status": "PASS",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
+  "output_png": "arabic_choropleth_win_300dpi.png",
+  "output_sha256": "0dd0a0ddfe118bcb1f554d29cad1c82210aa383218e6c4524d9046c614755eec",
+  "image_size": [
+    1200,
+    760
+  ],
+  "dpi": [
+    300,
+    300
+  ],
+  "distinct_colors_rendered": 1294,
+  "title_connected_forms_present": true,
+  "title_digits_preserved": true,
+  "region_checks": [
+    {
+      "name": "القطاع الشمالي",
+      "connected_forms_present": true,
+      "digits_preserved": true
+    },
+    {
+      "name": "القطاع الأوسط",
+      "connected_forms_present": true,
+      "digits_preserved": true
+    },
+    {
+      "name": "القطاع الجنوبي",
+      "connected_forms_present": true,
+      "digits_preserved": true
+    }
+  ],
+  "all_regions_connected_and_digits_preserved": true
+}

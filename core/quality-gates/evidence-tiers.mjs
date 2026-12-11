@@ -2,20 +2,48 @@
 // Reference only: the executing agent moves this to core/quality-gates/evidence-tiers.mjs
 // and wires it into knowledge-governance-v10.mjs / quality-max.mjs.
 
-export const TIERS = Object.freeze({
-  AUTOMATED_FIXTURE: { level: 0, human: false },
-  EXTERNAL_GOLD_EVALUATED: { level: 1, human: false },
-  SOURCE_ATTESTED: { level: 1, human: false },
-  SOURCE_CORROBORATED: { level: 1, human: false },
-  PUBLISHED_EXAMPLE_REPRODUCED: { level: 1, human: false },
-  AI_CRITIC_REVIEWED: { level: 2, human: false, silver: true },
-  AI_JURY_REVIEWED: { level: 2, human: false, silver: true },
-  POINT_OF_USE_ACCEPTED: { level: 3, human: true },
-  OWNER_CHECKED: { level: 4, human: true },
-  INDEPENDENT_HUMAN_REVIEWED: { level: 5, human: true },
+export const E_TIER_CODES = Object.freeze({
+  "E-T0": { level: 0, canonical: "AUTOMATED_FIXTURE", human: false, label: "Automated fixture / unit / contract verification" },
+  "E-T1": { level: 1, canonical: "EXTERNAL_GOLD_EVALUATED", human: false, label: "Published human reference / external gold / source attested" },
+  "E-T2": { level: 2, canonical: "AI_CRITIC_REVIEWED", human: false, silver: true, label: "AI Critic / AI Jury (SILVER)" },
+  "E-T3": { level: 3, canonical: "POINT_OF_USE_ACCEPTED", human: true, label: "Researcher point-of-use decisions & field feedback" },
+  "E-T4": { level: 4, canonical: "OWNER_CHECKED", human: true, label: "Owner verified" },
+  "E-T5": { level: 5, canonical: "INDEPENDENT_HUMAN_REVIEWED", human: true, label: "Independent dual-rater human review (optional, never release-blocking)" },
 });
 
-// Legacy vocabulary -> ladder (G1). OWNER_REVIEWED is mapped conservatively:
+// Explicit conversion tables for legacy ladders in SKILL.md (F-10):
+// T0-T4 (SKILL.md line 23) and E0-E5 (SKILL.md line 261) -> canonical E-T0..E-T5.
+export const LEGACY_T_LADDER_TO_ET = Object.freeze({
+  T0: "E-T0",
+  T1: "E-T1",
+  T2: "E-T2",
+  T3: "E-T3",
+  T4: "E-T5",
+});
+
+export const LEGACY_E_LADDER_TO_ET = Object.freeze({
+  E0: "E-T0",
+  E1: "E-T0",
+  E2: "E-T1",
+  E3: "E-T1",
+  E4: "E-T1",
+  E5: "E-T5",
+});
+
+export const TIERS = Object.freeze({
+  AUTOMATED_FIXTURE: { level: 0, code: "E-T0", human: false },
+  EXTERNAL_GOLD_EVALUATED: { level: 1, code: "E-T1", human: false },
+  SOURCE_ATTESTED: { level: 1, code: "E-T1", human: false },
+  SOURCE_CORROBORATED: { level: 1, code: "E-T1", human: false },
+  PUBLISHED_EXAMPLE_REPRODUCED: { level: 1, code: "E-T1", human: false },
+  AI_CRITIC_REVIEWED: { level: 2, code: "E-T2", human: false, silver: true },
+  AI_JURY_REVIEWED: { level: 2, code: "E-T2", human: false, silver: true },
+  POINT_OF_USE_ACCEPTED: { level: 3, code: "E-T3", human: true },
+  OWNER_CHECKED: { level: 4, code: "E-T4", human: true },
+  INDEPENDENT_HUMAN_REVIEWED: { level: 5, code: "E-T5", human: true },
+});
+
+// Legacy vocabulary -> ladder (G1 & F-10). OWNER_REVIEWED is mapped conservatively:
 // it only becomes OWNER_CHECKED when the record proves the owner personally acted.
 export const LEGACY_ALIASES = Object.freeze({
   AUTOMATED_VERIFIED: "AUTOMATED_FIXTURE",
@@ -25,7 +53,34 @@ export const LEGACY_ALIASES = Object.freeze({
   PASS_AUTOMATED_FIXTURE: "AUTOMATED_FIXTURE",
   HUMAN_PILOT_REVIEW: "POINT_OF_USE_ACCEPTED",
   SILVER: "AI_CRITIC_REVIEWED",
+  "E-T0": "AUTOMATED_FIXTURE",
+  "E-T1": "EXTERNAL_GOLD_EVALUATED",
+  "E-T2": "AI_CRITIC_REVIEWED",
+  "E-T3": "POINT_OF_USE_ACCEPTED",
+  "E-T4": "OWNER_CHECKED",
+  "E-T5": "INDEPENDENT_HUMAN_REVIEWED",
+  T0: "AUTOMATED_FIXTURE",
+  T1: "EXTERNAL_GOLD_EVALUATED",
+  T2: "AI_CRITIC_REVIEWED",
+  T3: "POINT_OF_USE_ACCEPTED",
+  T4: "INDEPENDENT_HUMAN_REVIEWED",
+  E0: "AUTOMATED_FIXTURE",
+  E1: "AUTOMATED_FIXTURE",
+  E2: "EXTERNAL_GOLD_EVALUATED",
+  E3: "PUBLISHED_EXAMPLE_REPRODUCED",
+  E4: "EXTERNAL_GOLD_EVALUATED",
+  E5: "INDEPENDENT_HUMAN_REVIEWED",
 });
+
+export function toCanonicalETier(tierOrLegacy) {
+  const raw = String(tierOrLegacy ?? "").trim().toUpperCase();
+  if (E_TIER_CODES[raw]) return raw;
+  if (LEGACY_T_LADDER_TO_ET[raw]) return LEGACY_T_LADDER_TO_ET[raw];
+  if (LEGACY_E_LADDER_TO_ET[raw]) return LEGACY_E_LADDER_TO_ET[raw];
+  if (TIERS[raw]) return TIERS[raw].code;
+  if (LEGACY_ALIASES[raw] && TIERS[LEGACY_ALIASES[raw]]) return TIERS[LEGACY_ALIASES[raw]].code;
+  throw new Error(`Unknown evidence tier or legacy code: ${raw || "<empty>"}`);
+}
 
 export const BLOCKING_STATES = new Set(["CONFLICTED", "AWAITING_RESEARCHER_FEEDBACK"]);
 

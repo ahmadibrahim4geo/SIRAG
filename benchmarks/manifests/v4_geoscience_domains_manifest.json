@@ -1,17 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-05T04:46:01Z",
+  "generated_at": "2026-12-11T08:07:04Z",
   "suite_name": "V4_STRATIFIED_GEOSCIENCE_AND_DOMAINS",
   "historical_b0_b1_runs_kept_separate": 218079,
-  "gold_status": "BLOCKED_HUMAN",
+  "gold_status": "DEFERRED_ROADMAP",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
   "executed_diagnostic_gates": 18,
   "passed_count": 18,
   "failed_count": 0,
   "latency_benchmark": {
     "queries_run": 25,
-    "p50_ms": 25.58,
-    "p95_ms": 27.26,
-    "max_ms": 27.26
+    "p50_ms": 34.91,
+    "p95_ms": 44.25,
+    "max_ms": 47.59
   },
   "suites": [
     {
@@ -72,7 +74,7 @@
       "suite": "G-T10",
       "title": "GeoLex offline FTS5 lookup latency p95 <= 200ms",
       "passed": true,
-      "detail": "p50=25.58ms, p95=27.26ms"
+      "detail": "p50=34.91ms, p95=44.25ms"
     },
     {
       "suite": "H-T01",
@@ -123,5 +125,5 @@
       "detail": ""
     }
   ],
-  "elapsed_seconds": 0.752
+  "elapsed_seconds": 1.082
 }

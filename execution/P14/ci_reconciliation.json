@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P14",
+  "generated_at": "2026-12-11T08:07:52.587434+00:00",
+  "baseline_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "head_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
+  "github_actions_paginated_audit": {
+    "total_runs_all_workflows": 419,
+    "by_conclusion": {
+      "success": 351,
+      "failure": 67,
+      "cancelled": 1
+    },
+    "by_workflow": {
+      "SIRAG offline validation": 329,
+      "pages build and deployment": 88,
+      ".github/workflows/validate.yml": 2
+    },
+    "failures_total_paginated": 67,
+    "failures_by_workflow": {
+      "SIRAG offline validation": 65,
+      ".github/workflows/validate.yml": 2
+    },
+    "cancelled_runs": [
+      {
+        "run_number": 253,
+        "id": 47160312172,
+        "workflow": "SIRAG offline validation",
+        "head_sha": "d01d534dd8cad4a244211eda50d2f3f49ff87837",
+        "created_at": "2026-12-03T17:15:36Z"
+      }
+    ],
+    "yaml_parse_failures_zero_jobs": [
+      {
+        "run_number": 258,
+        "id": 47483702677,
+        "workflow": ".github/workflows/validate.yml",
+        "head_sha": "b74f70d9117450bae8dec55f3530d61c431fba86",
+        "created_at": "2026-12-05T05:24:53Z"
+      },
+      {
+        "run_number": 88,
+        "id": 46431056847,
+        "workflow": ".github/workflows/validate.yml",
+        "head_sha": "34bb1e6811e7d2d0cad8c0e7a7c19d48e0585276",
+        "created_at": "2026-11-30T13:42:07Z"
+      }
+    ],
+    "historical_pre_audit_window_through_2026_12_10T18_00Z": {
+      "total_runs": 403,
+      "failures": 62,
+      "reconciles_report_403_62": true
+    },
+    "discrepancy_66_vs_67_root_cause": {
+      "paginated_conclusion_failure_count": 67,
+      "api_status_failure_filter_count": 66,
+      "exact_omitted_run": {
+        "id": 46431056847,
+        "run_number": 88,
+        "workflow": ".github/workflows/validate.yml",
+        "head_sha": "34bb1e6",
+        "created_at": "2026-11-30T13:42:07Z",
+        "conclusion": "failure"
+      },
+      "explanation": "Paginating all 419 runs yields 67 runs with conclusion=='failure' (62 pre-audit + 5 Windows-onboarding #324-#328 = 67). GitHub REST query `?status=failure` omits early zero-job YAML-parse failure run #88 (id 46431056847, workflow '.github/workflows/validate.yml'), returning 66. Both numbers are now forensically reconciled without altering historical records."
+    },
+    "key_runs": {
+      "SIRAG offline validation#327": {
+        "id": 48641879802,
+        "run_number": 327,
+        "run_attempt": 1,
+        "conclusion": "failure",
+        "head_sha": "e712e71313f5fc18a50249f36128222b1e02d912",
+        "head_branch": "main",
+        "created_at": "2026-12-10T20:36:24Z"
+      },
+      "SIRAG offline validation#328": {
+        "id": 48643435487,
+        "run_number": 328,
+        "run_attempt": 1,
+        "conclusion": "failure",
+        "head_sha": "1c16b3f237184d1a265c496387484ca3139a2283",
+        "head_branch": "main",
+        "created_at": "2026-12-10T20:44:40Z"
+      },
+      "SIRAG offline validation#329": {
+        "id": 48644341910,
+        "run_number": 329,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "1a2fb8e7ad4bc474e83023f5079bd742351b9e8b",
+        "head_branch": "main",
+        "created_at": "2026-12-10T20:49:27Z"
+      },
+      "SIRAG offline validation#330": {
+        "id": 48645086352,
+        "run_number": 330,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "63adbf49aae44009ebc68cc4e60ba65c2c240e5a",
+        "head_branch": "main",
+        "created_at": "2026-12-10T20:53:25Z"
+      },
+      "SIRAG offline validation#331": {
+        "id": 48649935031,
+        "run_number": 331,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+        "head_branch": "main",
+        "created_at": "2026-12-10T21:18:56Z"
+      },
+      "pages build and deployment#88": {
+        "id": 48649932327,
+        "run_number": 88,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+        "head_branch": "main",
+        "created_at": "2026-12-10T21:18:55Z"
+      }
+    }
+  },
+  "environment_test_denominators_separated": {
+    "ci_run_331_offline_ubuntu_py313": {
+      "node": {
+        "pass": 464,
+        "fail": 0,
+        "skip": 0
+      },
+      "python": {
+        "discovered": 353,
+        "passed": 278,
+        "skipped": 75,
+        "failed": 0
+      }
+    },
+    "ci_run_331_windows_offline_py313": {
+      "node": {
+        "pass": 464,
+        "fail": 0,
+        "skip": 0
+      },
+      "python": {
+        "discovered": 353,
+        "passed": 278,
+        "skipped": 75,
+        "failed": 0
+      }
+    },
+    "ci_run_331_native_fixtures_ubuntu_py313": {
+      "python": {
+        "discovered": 353,
+        "passed": 348,
+        "skipped": 5,
+        "failed": 0
+      },
+      "note": "5 desktop GIS/Word COM tests deferred on Linux CI"
+    },
+    "local_windows_py314_7_baseline_0d3fd2b": {
+      "python_version": "3.14.7",
+      "node": {
+        "pass": 464,
+        "fail": 0,
+        "skip": 0
+      },
+      "python": {
+        "discovered": 353,
+        "passed": 333,
+        "skipped": 20,
+        "failed": 0
+      },
+      "f15_skip_delta_explanation": "Local Windows Python 3.14.7 has core + geopandas/rasterio/pymupdf/docx/openpyxl installed (20 skipped: 3 desktop GIS deferred, 2 Word COM deferred, 1 Windows Pillow libraqm, 14 optional jsonschema/sklearn/xgboost/xarray), whereas offline CI installs only requirements-core-ci.txt (75 skipped, resolved in native-fixtures where 348/353 run)."
+    },
+    "ci_run_328_clarification": {
+      "run_id": 48643435487,
+      "windows_offline_conclusion": "failure",
+      "reason": "windows-offline failed on Windows 8.3 short-path cache_root mismatch in scripts/external_resource_registry.py (fixed in 1a2fb8e, #329 green); 352/353 refers to an isolated local Windows clean-venv run, NOT CI #328."
+    }
+  }
+}

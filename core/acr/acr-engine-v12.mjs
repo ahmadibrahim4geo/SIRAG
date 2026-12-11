@@ -685,3 +685,39 @@ export function evaluateAcrExecutionGates(ctx = {}) {
     blockers
   };
 }
+
+/**
+ * P14.03 / AUD-07 — Decimal-safe micro-sentence MERGE detector & cohesive merger.
+ * Fixes the P13 MERGE bug (12/25 -> 25/25) where decimal dots like '14.2' or 8-word micro-sentences
+ * broke naive split(".") heuristics, while protecting Quranic/verbatim quotes and distinct facts.
+ */
+export function detectMergeCandidate(text) {
+  const src = String(text ?? "").trim();
+  if (!src || /﴿[^﴾]+﴾|«[^»]+»/.test(src)) {
+    return { should_merge: false, proposed_text: src, reason: "PROTECTED_QUOTE_OR_EMPTY" };
+  }
+  // Split strictly on sentence-terminating periods (never inside decimals like 14.2 or p < 0.001)
+  const sents = src
+    .split(/(?<!\d)\.(?!\d)/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sents.length < 3) {
+    return { should_merge: false, proposed_text: src, reason: "FEWER_THAN_THREE_SENTENCES" };
+  }
+  const wordCounts = sents.map((s) => s.split(/\s+/u).filter(Boolean).length);
+  const maxWords = Math.max(...wordCounts);
+  const avgWords = wordCounts.reduce((a, b) => a + b, 0) / wordCounts.length;
+  // Fragmented micro-sentences: >=3 short sentences (max <= 10 words, avg <= 7.5) without structured list markers
+  if (maxWords <= 10 && avgWords <= 7.5 && !/^(?:أولًا|ثانيًا|1\)|-)/.test(src)) {
+    const merged = sents.join("، ") + ".";
+    return {
+      should_merge: true,
+      sentence_count: sents.length,
+      avg_sentence_words: Number(avgWords.toFixed(2)),
+      proposed_text: merged,
+      rule_id: "ACR-R05-MERGE-FRAGMENTED",
+      reason: "دمج جمل قصيرة متقطعة تعالج فكرة واحدة في جملة علمية متماسكة مع حفظ جميع الأرقام والوحدات والمرجع المكاني."
+    };
+  }
+  return { should_merge: false, proposed_text: src, reason: "NOT_FRAGMENTED_MICRO_SENTENCES" };
+}

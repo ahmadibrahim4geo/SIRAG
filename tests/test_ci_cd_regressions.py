@@ -207,7 +207,7 @@ class CiCdRegressionTests(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             replies = {row["id"]: row["result"] for row in map(json.loads, res.stdout.splitlines()) if "id" in row}
             tools = replies[2]["tools"]
-            self.assertEqual(len(tools), 39)
+            self.assertEqual(len(tools), 41)
             for t in tools:
                 self.assertTrue(t.get("description"))
                 self.assertIsInstance(t.get("inputSchema"), dict)

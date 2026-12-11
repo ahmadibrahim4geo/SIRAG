@@ -1,6 +1,6 @@
 # Install SIRAG `v4.2.0-rc.1` (4.1.0 bundles)
 
-The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`39` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
+The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`41` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
 
 ---
 
@@ -70,7 +70,7 @@ Set `SIRAG_WORKSPACE_ROOT` in the MCP process environment to the authorized proj
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **39 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **41 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
 
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).

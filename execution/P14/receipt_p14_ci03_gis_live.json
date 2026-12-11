@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "P14-CI-03_LIVE_DESKTOP_GIS_ENGINES",
+  "executed_at": "2026-12-11T08:36:15+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "command": "python -m unittest tests/test_phase18_22_gri_engines.py -v",
+  "tests_run": 5,
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "duration_seconds": 132.3,
+  "engines_verified_live": [
+    {
+      "engine": "ArcGIS Pro",
+      "version": "3.6.0",
+      "test": "test_01_live_arcgis_pro_buffer_roundtrip",
+      "status_v14": "PASS"
+    },
+    {
+      "engine": "ArcMap",
+      "version": "10.9.1",
+      "test": "test_02_live_arcmap_buffer_roundtrip",
+      "status_v14": "PASS"
+    },
+    {
+      "engine": "QGIS",
+      "version": "4.2.3-Riga",
+      "test": "test_03_live_qgis_buffer_roundtrip",
+      "status_v14": "PASS"
+    },
+    {
+      "engine": "Python Geospatial Stack (GeoPandas/Shapely/PyProj)",
+      "test": "test_04_live_python_geo_buffer_roundtrip",
+      "status_v14": "PASS"
+    },
+    {
+      "engine": "Cross-Engine Geometry Parity",
+      "test": "test_05_cross_engine_parity_within_tolerance",
+      "status_v14": "PASS"
+    }
+  ],
+  "notes": "Executed live on Windows 11 host with installed licensed desktop GIS engines; skipped on GitHub-hosted CI runners where proprietary desktop GIS software is absent (reported honestly as SKIP/BLOCKED_EXTERNAL on CI, never claimed as PASS there)."
+}

@@ -40,7 +40,7 @@ release: NOT_AUTHORIZED
 ```
 
 ## Honest Partial Acceptance Summary
-- **Passed (Automated & Deterministic)**: `G12-01` (original preserved & copy-on-write), `G12-02` (zero protected-fact violations across all fixtures), `G12-06` (`100%` provenance & rights tagging), `G12-08` (DOCX/PDF fixtures & atomic rollback), `G12-09` (FTS5 `recall@5 = 0.95`, `p95 = 0.255ms`), `G12-10` (zero regression, `454/454` Node, `33/33` Python, canonical docs `IN_SYNC`), `G12-12` (reconciled exact measurements), and all 40 mandatory scenarios (`T01`–`T40`).
+- **Passed (Automated & Deterministic)**: `G12-01` (original preserved & copy-on-write), `G12-02` (zero protected-fact violations across all fixtures), `G12-06` (`100%` provenance & rights tagging per `execution/P12/receipt.json`), `G12-08` (DOCX/PDF fixtures & atomic rollback), `G12-09` (FTS5 `recall@5 = 0.95`, `p95 = 0.255ms`), `G12-10` (zero regression, `454/454` Node, `33/33` Python, canonical docs `IN_SYNC`), `G12-12` (reconciled exact measurements), and all 40 mandatory scenarios (`T01`–`T40`).
 - **Open / Partial / Blocked**:
   - `G12-03`, `G12-04`, `G12-05 (Gold)`, `G12-11`: `BLOCKED_HUMAN` — requires independent qualified human reviewers (`GOLD_ADJUDICATED`, target `20,000` cases).
   - `G12-07`: `PARTIAL` — portable founding seed delivers `600` deduplicated records (`85%` Arabic) across `KB01..KB12`; full `1,000,000`-record expansion (Batches A–E) and `500` full-text-verified sources remain open expansion work.

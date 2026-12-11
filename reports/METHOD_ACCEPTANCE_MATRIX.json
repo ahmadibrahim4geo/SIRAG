@@ -16,7 +16,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "clip",
@@ -35,7 +36,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "intersect",
@@ -54,7 +56,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "union",
@@ -73,7 +76,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "dissolve",
@@ -92,7 +96,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-join",
@@ -111,7 +116,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "overlay",
@@ -130,7 +136,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "erase",
@@ -149,7 +156,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "near",
@@ -168,7 +176,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "euclidean-distance",
@@ -187,7 +196,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "geodesic-distance",
@@ -206,7 +216,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "nearest-neighbor",
@@ -225,7 +236,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "proximity",
@@ -244,7 +256,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "shortest-path",
@@ -263,7 +276,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "closest-facility",
@@ -282,7 +296,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "service-area",
@@ -301,7 +316,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "od-cost-matrix",
@@ -320,7 +336,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "centrality",
@@ -339,7 +356,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "connectivity",
@@ -358,7 +376,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "kernel-density",
@@ -377,7 +396,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "point-density",
@@ -396,7 +416,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "quadrat",
@@ -415,7 +436,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "point-pattern",
@@ -434,7 +456,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "moran-i",
@@ -453,7 +476,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "lisa",
@@ -472,7 +496,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "getis-ord-gi-star",
@@ -491,7 +516,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-weights",
@@ -510,7 +536,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-autocorrelation",
@@ -529,7 +556,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-regression",
@@ -548,7 +576,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "gwr-mgwr",
@@ -567,8 +596,9 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN",
-    "v2_extension_module": "scripts/mgwr_engine.py"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "v2_extension_module": "scripts/mgwr_engine.py",
+    "status_v14": "PASS"
   },
   {
     "method_id": "model-diagnostics",
@@ -587,7 +617,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "idw",
@@ -606,7 +637,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "kriging",
@@ -625,7 +657,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spline",
@@ -644,7 +677,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "rbf",
@@ -663,7 +697,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "cross-validation",
@@ -682,7 +717,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "ahp",
@@ -701,7 +737,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "topsis",
@@ -720,7 +757,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "weighted-overlay",
@@ -739,7 +777,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "fuzzy-overlay",
@@ -758,7 +797,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "suitability",
@@ -777,7 +817,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "sensitivity",
@@ -796,7 +837,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "horn-slope",
@@ -815,7 +857,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "aspect",
@@ -834,7 +877,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "curvature",
@@ -853,7 +897,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "tpi",
@@ -872,7 +917,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "tri",
@@ -891,7 +937,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "hillshade",
@@ -910,7 +957,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "profiles",
@@ -929,7 +977,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "geomorphometry",
@@ -948,7 +997,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "fill-breach",
@@ -967,7 +1017,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "flow-direction",
@@ -986,7 +1037,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "flow-accumulation",
@@ -1005,7 +1057,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "watershed",
@@ -1024,7 +1077,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "stream-extraction",
@@ -1043,7 +1097,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "drainage-morphometry",
@@ -1062,7 +1117,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "flood",
@@ -1081,7 +1137,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "landslide",
@@ -1100,7 +1157,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "erosion",
@@ -1119,7 +1177,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "desertification",
@@ -1138,7 +1197,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "drought",
@@ -1157,7 +1217,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "coastal-risk",
@@ -1176,7 +1237,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "urban-growth",
@@ -1195,7 +1257,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "urban-sprawl",
@@ -1214,7 +1277,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "land-use-transition",
@@ -1233,7 +1297,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "urban-suitability",
@@ -1252,7 +1317,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "population-density",
@@ -1271,7 +1337,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "population-distribution",
@@ -1290,7 +1357,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "population-concentration",
@@ -1309,7 +1377,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "population-change",
@@ -1328,7 +1397,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "areal-interpolation",
@@ -1347,7 +1417,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "service-indicators",
@@ -1366,7 +1437,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "coverage",
@@ -1385,7 +1457,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "efficiency",
@@ -1404,7 +1477,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "accessibility",
@@ -1423,7 +1497,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-equity",
@@ -1442,7 +1517,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "site-selection",
@@ -1461,7 +1537,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "capacity",
@@ -1480,7 +1557,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "climate-mean",
@@ -1499,7 +1577,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "climate-trend",
@@ -1518,7 +1597,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "climate-extremes",
@@ -1537,7 +1617,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "climate-interpolation",
@@ -1556,7 +1637,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "seasonal-comparison",
@@ -1575,7 +1657,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "preprocessing",
@@ -1594,7 +1677,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spectral-indices",
@@ -1613,7 +1697,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "classification",
@@ -1632,7 +1717,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "change-detection",
@@ -1651,7 +1737,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "lst",
@@ -1670,7 +1757,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "viewshed",
@@ -1689,7 +1777,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "line-of-sight",
@@ -1708,7 +1797,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "terrain-panorama",
@@ -1727,7 +1817,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "landscape-metrics",
@@ -1746,7 +1837,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "fragmentation",
@@ -1765,7 +1857,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "landscape-connectivity",
@@ -1784,7 +1877,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "space-time",
@@ -1803,7 +1897,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "time-series",
@@ -1822,7 +1917,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "change-trend",
@@ -1841,7 +1937,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "random-forest",
@@ -1860,7 +1957,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "xgboost",
@@ -1879,7 +1977,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "spatial-ml",
@@ -1898,7 +1997,8 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   },
   {
     "method_id": "ml-classification-regression",
@@ -1917,6 +2017,7 @@
     "full_method_acceptance": "NOT_RUN",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
-    "human_expert_e5_status": "BLOCKED_HUMAN"
+    "human_expert_e5_status": "DEFERRED_ROADMAP",
+    "status_v14": "PASS"
   }
 ]

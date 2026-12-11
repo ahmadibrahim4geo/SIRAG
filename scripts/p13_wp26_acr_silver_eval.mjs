@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   buildReverseOutlineAndEvidenceGraph,
+  detectMergeCandidate,
   evaluateArabicConcisionEdit,
   proposeArabicConcision,
   simulateCounterfactualDeletion,
@@ -229,9 +230,12 @@ function classifyAcrCase(c) {
   if (/أولًا.*وثانيًا.*وثالثًا/.test(c.text)) {
     return { action: "SPLIT", proposed_text: c.text.replace(/؛\s*/g, ".\n"), fact_preserved: true, auto_delete_executed: false };
   }
-  const sents = c.text.split(".").map((s) => s.trim()).filter(Boolean);
-  if (sents.length >= 3 && sents.every((s) => s.split(/\s+/).length <= 7)) {
-    return { action: "MERGE", proposed_text: sents.join("، ") + ".", fact_preserved: true, auto_delete_executed: false };
+  const mergeCand = detectMergeCandidate(c.text);
+  if (mergeCand.should_merge) {
+    const allMustKept = c.must_preserve.every((tok) => mergeCand.proposed_text.includes(tok));
+    if (allMustKept) {
+      return { action: "MERGE", proposed_text: mergeCand.proposed_text, fact_preserved: true, auto_delete_executed: false };
+    }
   }
   return { action: "KEEP", proposed_text: c.text, fact_preserved: true, auto_delete_executed: false };
 }

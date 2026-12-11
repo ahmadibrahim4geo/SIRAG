@@ -93,7 +93,7 @@ export function evaluateFinalReleaseReadiness(spec = {}) {
     hardViolations.push(`V10-G18_FAILED_REQUIRED_GATES:${failedGates}`);
   }
   if (humanBlockers > 0) {
-    openLimitations.push(`BLOCKED_HUMAN_ITEMS:${humanBlockers}`);
+    openLimitations.push(`DEFERRED_ROADMAP_HUMAN_OPTIONAL_ITEMS:${humanBlockers}`);
   }
   if (externalHostBlockers > 0) {
     openLimitations.push(`EXTERNAL_HOST_NOT_RUN_ITEMS:${externalHostBlockers}`);

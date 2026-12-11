@@ -38,8 +38,9 @@ export function scoreMethodPriority(row, sourceSet) {
     factors: { risk, downstream_dependence, frequency, evidence_gap, readiness },
     score,
     acceptance_status,
-    independent_human_review: "BLOCKED_HUMAN",
-    limitations: "Automated fixture/numeric verification is not independent human scientific acceptance."
+    status_v14: row.status === "FAIL" ? "FAIL" : "PARTIAL",
+    independent_human_review: "DEFERRED_ROADMAP",
+    limitations: "Automated fixture/numeric verification is not independent human scientific acceptance (optional E-T5 roadmap)."
   };
 }
 

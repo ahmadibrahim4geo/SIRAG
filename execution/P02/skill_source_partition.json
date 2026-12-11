@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_path": "SKILL.md",
+  "source_path": "docs/SKILL_FULL_REFERENCE.md",
   "source_git_blob": "8514afb4bd39507c34cf61f9526e34d73d39cbb6",
   "source_commit": "06de640a5112dc71d4d7e0a23cee4e6e0bd57551",
   "status": "EXACT_SOURCE_PARTITION_NOT_SEMANTIC_APPROVAL",

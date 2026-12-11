@@ -15,7 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1"><img src="https://img.shields.io/badge/Release-v4.2.0--rc.1%20(4.1.0%20manifests)-1e3a5f.svg" alt="Release v4.2.0-rc.1"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
-  <img src="https://img.shields.io/badge/MCP%20Tools-39%20Local%20Stdio-0d9488.svg" alt="39 MCP Tools">
+  <img src="https://img.shields.io/badge/MCP%20Tools-41%20Local%20Stdio-0d9488.svg" alt="41 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
   <img src="https://img.shields.io/badge/Platforms-10%20Agent%20Hosts-4338ca.svg" alt="10 Platforms">
 </p>
@@ -32,6 +32,8 @@
 
 ---
 
+> **Evaluation & Researcher Authority Disclosure (`P14 §10.4`):** SIRAG evaluations are automated and grounded in published references (`E-T0..E-T3`), not independent human peer review. The researcher holds the final decision on every suggestion.
+
 ## Vision & Scientific Identity
 
 **SIRAG** is a bilingual (Arabic / English, multilingual-aware) **open-source research framework, portable AI agent skill, and local MCP toolkit** engineered for **geography, geosciences, hydrology/groundwater, remote sensing, cartography, and rigorous academic manuscript production**.
@@ -42,7 +44,7 @@ Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every
 2. **Evidence-Linked Claims:** Material statements are bound to inspected source locators (`FULL_TEXT`, `ABSTRACT`, `METADATA_ONLY`, or `UNAVAILABLE`), never invented DOIs, pages, coordinates, or results.
 3. **Non-Destructive Copy-on-Write:** Original manuscripts, datasets, and CRS definitions are hashed (`SHA-256`) and preserved untouched; every authorized output is written to a new target path with readback verification.
 4. **Library-First Spatial Rigor:** Spatial workflows default to reproducible open Python libraries (`GeoPandas`, `Shapely`, `Rasterio`, `PyProj`, `FloPy`, `PHREEQC`, `SWMM`), invoking desktop GIS (`QGIS`, `ArcMap`, `ArcGIS Pro`) only when explicitly requested or required for native deliverables.
-5. **Honest Verification Boundaries:** Every output separates deterministic automated evidence (`PASS`), reference benchmarks (`REFERENCE_VERIFIED`), optional/external integrations (`NOT_RUN`), and independent human expert review (`BLOCKED_HUMAN` — `0` fabricated Gold records).
+5. **Honest Verification Boundaries:** Every output separates deterministic automated evidence (`PASS`), reference benchmarks (`REFERENCE_VERIFIED`), optional/external integrations (`NOT_RUN`), and optional independent human expert review (`DEFERRED_ROADMAP`, `E-T5` — `0` fabricated Gold records, never an owner release blocker).
 
 ---
 
@@ -53,7 +55,7 @@ Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every
 | **Specialist Skills** | **61** | [`skills/`](skills/) · [`SKILL.md`](SKILL.md) · [`standalone/SKILL.md`](standalone/SKILL.md) |
 | **Research Board Roles** | **16** | [`core/role-router/academic-product.mjs`](core/role-router/academic-product.mjs) · [`role-capabilities.json`](core/role-router/role-capabilities.json) |
 | **Tracked Scientific Methods** | **128** (`101` core + `27` v2.0) | [`reports/METHOD_ACCEPTANCE_MATRIX.json`](reports/METHOD_ACCEPTANCE_MATRIX.json) · [`V2_METHOD_ACCEPTANCE_MATRIX.json`](reports/V2_METHOD_ACCEPTANCE_MATRIX.json) |
-| **Local Stdio MCP Tools** | **39** | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
+| **Local Stdio MCP Tools** | **41** (`39` baseline + `sirag_reduce_content`, `sirag_similarity_audit`) | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
 | **Subject Domains & Branches** | **7** domains · **30** branches | [`knowledge/branches/`](knowledge/branches/) · [`knowledge/groundwater/`](knowledge/groundwater/) |
 | **GeoLex Scientific Lexicon** | **20,263** concepts · **2,484** Arabic · **134** acronyms | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
 | **Place & Geoscience Entities** | **15,873** places · **4,741** geological units | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
@@ -71,7 +73,7 @@ flowchart TB
     U["Researcher Request (Arabic / English / Multilingual)"] --> TC["TaskContract & Scope Lock Router<br/>core/role-router/router.mjs"]
     TC --> RB["16-Role Research Board<br/>Director · Verifier · GIS · Cartographer · Writer · Role R vs Role E · QA"]
     RB --> SK["61 Specialist Skills across 12 Functions<br/>PLAN · LITERATURE · EVIDENCE · DATA · ANALYSIS · LANGUAGE<br/>WRITING · REVIEW · INTEGRITY · VISUAL · DELIVERY · REPRO"]
-    SK --> MCP["39 Local Stdio MCP Tools<br/>scripts/sirag_mcp.mjs (JSON-RPC 2.0)"]
+    SK --> MCP["41 Local Stdio MCP Tools<br/>scripts/sirag_mcp.mjs (JSON-RPC 2.0)"]
     MCP --> KB["Local Knowledge & Lexicon Layer<br/>GeoLex (20,263) · Gazetteer (15,873) · Geoscience (4,741)<br/>ACR 12 Banks (600) · Arabic Holdout (300) · Shared Glossary (2,296)"]
     MCP --> ENG["Verified Compute & Document Engines<br/>Python Geo · MODFLOW 6 · PHREEQC · SWMM · Local RS<br/>QGIS 4.2.3 · ArcMap 10.9.1 · ArcGIS Pro 3.6 · Word 16 COM · Tesseract 5.4"]
     KB --> QA["Governance, SHA-256 Readback & W3C PROV / RO-Crate<br/>Copy-on-Write · Overclaim Gate · Zero Leakage · Suggest-Only Output"]
@@ -127,7 +129,7 @@ SIRAG routes complex research work through only the roles needed for the approve
 </details>
 
 <details>
-<summary><strong>Explore all 39 Local Stdio MCP Tools (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
+<summary><strong>Explore all 41 Local Stdio MCP Tools (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
 
 - **Discovery & Sources (7):** `sirag_discover_geodata`, `sirag_discover_literature`, `sirag_discover_data_sources`, `sirag_data_source_product`, `sirag_audit_source_report`, `sirag_read_source_folder`, `sirag_source_learning_plan`
 - **Evidence, Review & Supervision (10):** `sirag_audit_academic_evidence`, `sirag_review_flow`, `sirag_export_references`, `sirag_verify_reference`, `sirag_verify_claim_support`, `sirag_review_reporting`, `sirag_multi_layer_review`, `sirag_examiner_review`, `sirag_supervision`, `sirag_numeric_consistency`
@@ -168,7 +170,7 @@ Full parameter reference: [`plugins/INSTALL_EN.md#3-local-stdio-mcp-server-scrip
 ### 2. Explicitly Deferred / Optional / Human-Review-Required
 
 > **Verification Disclosure (P13 §9):** Automated CI passes verify deterministic software, packaging, and analytical reference fixtures only — **not** scientific certification or human approval.
-> - **Independent Human Expert Adjudication (`HUMAN_GOLD`, `EXPERT_REVIEWED`, `INDEPENDENT_ACCEPTED`):** Explicitly `BLOCKED_HUMAN` (`0` fabricated Gold records) and deferred to post-release domain expert & researcher evaluation ([Feedback Template](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
+> - **Independent Human Expert Adjudication (`HUMAN_GOLD`, `EXPERT_REVIEWED`, `INDEPENDENT_ACCEPTED`):** Explicitly `DEFERRED_ROADMAP` (`0` fabricated Gold records) and deferred to post-release domain expert & researcher evaluation ([Feedback Template](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
 > - **Optional External / Gated Integrations:** `Google Earth Engine` (requires cloud credentials) and `FLORES+` (HTTP 401 gated; `FLORES-200` `CC BY-SA 4.0` is the primary open standard) remain optional and non-blocking.
 > - **External Cloud / Uninstalled Host UIs:** Interactive UI uploads inside hosts not installed locally (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) remain explicitly `NOT_RUN` (while their packages and isolated 39-tool MCP stdio runtimes are verified).
 
@@ -182,11 +184,11 @@ SIRAG ships **10 platform-staged portable ZIPs** (tracked in [`plugins/packages/
 | --- | --- | --- | --- | --- |
 | **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (Active Windows host + `.agents/skills/sirag` `IN_SYNC` + 39-tool MCP) | `/sirag` |
 | **OpenCode v2** | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | `plugins/opencode/opencode.json` | **`CLI_LIVE_MCP_CONNECTED`** (`opencode v2.4.5` -> `✓ sirag connected`, skill extracted; LLM chat `NOT_RUN`) | `@sirag` |
-| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `$sirag` |
-| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (39 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 tools; local host UI `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 tools; local host UI `NOT_RUN`) | `$sirag` |
+| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 tools; local host UI `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 tools; local host UI `NOT_RUN`) | `/sirag` |
 | **Claude.ai / Desktop** | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `claude_desktop_config.json` | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP in Capabilities -> Skills |
 | **ChatGPT / Custom GPT** | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `custom-gpt-instructions.md` | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP or Custom GPT |
 | **Portable Agent Skills** | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `scripts/sirag_mcp.mjs` | `PASS_TRACKED_CANONICAL_BYTES` + live stdio MCP | `@sirag/SKILL.md` |

@@ -1,3 +1,6 @@
+<!-- SIRAG-LIFECYCLE: SUPERSEDED_BY -->
+> **Lifecycle Notice (`SUPERSEDED_BY`):** Replaced for active execution by `SKILL.md & docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md`. Foundational v1.0 development plan; operational rules superseded by V4.1/P13/P14 policies (kept as architectural reference).
+
 # سِرَاج | SIRAG
 
 **Scientific Intelligence for Research and Analysis in Geography**  

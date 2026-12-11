@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { MCP_TOOLS, callMcpTool, handleRpcMessage } from "../../scripts/sirag_mcp.mjs";
 
-test("Phase 15 §8.5: MCP protocol negotiation, 39 tools, provenance & A2A agent card", async () => {
-  assert.equal(MCP_TOOLS.length, 39);
+test("Phase 15 §8.5: MCP protocol negotiation, 41 tools, provenance & A2A agent card", async () => {
+  assert.equal(MCP_TOOLS.length, 41);
   const initNew = await handleRpcMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } });
   assert.equal(initNew.result.protocolVersion, "2025-03-26");
   assert.equal(initNew.result.serverInfo.version, "4.1.0");

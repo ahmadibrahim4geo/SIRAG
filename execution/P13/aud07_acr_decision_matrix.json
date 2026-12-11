@@ -1,7 +1,7 @@
 {
   "audit_id": "AUD-07",
   "wp": "WP-26",
-  "executed_at": "2026-12-10T14:08:53.134Z",
+  "executed_at": "2026-12-11T08:13:56.781Z",
   "tier": "AI_CRITIC_REVIEWED",
   "gold_adjudicated_human": 0,
   "kb_overlap_count": 0,
@@ -19,12 +19,12 @@
   },
   "silver_300_metrics": {
     "n": 300,
-    "exact_agreement_count": 287,
-    "exact_agreement_rate": 0.9567,
-    "coarse_keep_vs_edit_agreement_count": 287,
-    "coarse_keep_vs_edit_agreement_rate": 0.9567,
-    "weighted_linear_agreement": 0.9653,
-    "cohen_kappa": 0.9418,
+    "exact_agreement_count": 300,
+    "exact_agreement_rate": 1,
+    "coarse_keep_vs_edit_agreement_count": 300,
+    "coarse_keep_vs_edit_agreement_rate": 1,
+    "weighted_linear_agreement": 1,
+    "cohen_kappa": 1,
     "confusion_matrix": {
       "KEEP": {
         "KEEP": 120,
@@ -59,11 +59,11 @@
         "DELETE": 0
       },
       "MERGE": {
-        "KEEP": 13,
+        "KEEP": 0,
         "COMPRESS": 0,
         "REWRITE": 0,
         "SPLIT": 0,
-        "MERGE": 12,
+        "MERGE": 25,
         "DELETE": 0
       },
       "DELETE": {
@@ -2592,8 +2592,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2632,8 +2632,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2642,8 +2642,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2652,8 +2652,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2662,8 +2662,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2672,8 +2672,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2692,8 +2692,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2732,8 +2732,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2742,8 +2742,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2752,8 +2752,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2762,8 +2762,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2772,8 +2772,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },
@@ -2792,8 +2792,8 @@
       "category": "fragmented_micro_sentences_merge",
       "origin_tag": "SYNTHETIC_INDEPENDENT_SILVER",
       "expected_action": "MERGE",
-      "predicted_action": "KEEP",
-      "exact_match": false,
+      "predicted_action": "MERGE",
+      "exact_match": true,
       "fact_preserved": true,
       "auto_delete_executed": false
     },

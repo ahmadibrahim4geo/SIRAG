@@ -153,7 +153,7 @@ test("P06-R06, V5-R09, ML-R06, AW-R10, E12 & AW-T027..T029: cartographic & geosp
     narrative_text: "بلغ متوسط حرارة سطح الأرض الإشعاعية (LST) 41.2 °C وفق الإسناد EPSG:32636، دون ادعاء سببية حصرية."
   });
   assert.equal(pass.status, "FIDELITY_PASS_AUTOMATED");
-  assert.equal(pass.human_visual_review, "BLOCKED_HUMAN");
+  assert.equal(pass.human_visual_review, "DEFERRED_ROADMAP");
 
   // Trigger E12, P06-R06 schematic trap, AW-T027, AW-T028, AW-T029, V5-R09
   const fail = validateCartographicAndNarrativeFidelity({

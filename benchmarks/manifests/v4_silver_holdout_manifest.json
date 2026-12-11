@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_tier": "SILVER_AND_HOLDOUT_UNADJUDICATED",
-  "gold_status": "BLOCKED_HUMAN",
+  "gold_status": "DEFERRED_ROADMAP",
   "split_isolation_verified": true,
   "silver_count": 1996,
   "holdout_count": 608,
@@ -10,5 +10,6 @@
   "independent_retrieval_evaluation": false,
   "domains_covered": 23,
   "geology_tracks_covered": 14,
-  "domain_packs_covered": 10
+  "domain_packs_covered": 10,
+  "status_v14": "PASS"
 }

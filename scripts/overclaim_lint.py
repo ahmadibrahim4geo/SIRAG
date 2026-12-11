@@ -28,10 +28,133 @@ EVIDENCE = re.compile(
     re.IGNORECASE,
 )
 PATTERN = re.compile("|".join(ABSOLUTE), re.IGNORECASE)
-NEGATION = re.compile(r"(لا|ليس|ولا|not|never)\s+\S*\s*$", re.IGNORECASE)
+NEGATION = re.compile(r"(?:(?:لا|ليس|ولا|غير|not|never)\s+\S*\s*$|do\s+not\s+[^.;:]{0,40}$)", re.IGNORECASE)
 
 USER_PATH_LEAK_RE = re.compile(r"(?:[A-Za-z]:\\\\Users\\\\[^\\\s\"]+|[A-Za-z]:/Users/[^/\s\"]+|/(?:home|Users)/[^/\s\"]+)")
 HUMAN_ONLY_TIERS = {"HUMAN_GOLD", "INDEPENDENT_HUMAN_REVIEWED", "EXPERT_REVIEWED"}
+
+STATUS_V14_ALLOWED = frozenset({
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "NOT_RUN",
+    "BLOCKED_EXTERNAL",
+    "DEFERRED_ROADMAP",
+    "NOT_APPLICABLE",
+    "SUPERSEDED",
+})
+
+# P14 §10.4 (ج-4): owner_burden critical rule — reject requesting human reviewers/specialists from owner
+# or writing BLOCKED_HUMAN as an active current status.
+OWNER_BURDEN_PATTERNS = [
+    re.compile(r"(?:يُطلب|يطلب|مطلوب|يرجى|ينبغي|يجب)\s+(?:من\s+المالك\s+)?(?:إحضار|توفير|تعيين|استقدام)\s+(?:مراجع(?:ين)?|محك[ّ]?م(?:ين)?|متخصص(?:ين)?|خبراء)", re.IGNORECASE),
+    re.compile(r"(?:ينتظر|مقفول\s+على|معلق\s+على)\s+(?:المراجع\s+البشري|مراجعة\s+بشرية|اعتماد\s+بشري|تحكيم\s+بشري)", re.IGNORECASE),
+    re.compile(r"(?:requires?|awaiting|blocked\s+on)\s+(?:the\s+owner\s+to\s+(?:recruit|provide|supply|bring)\s+)?(?:independent\s+)?human\s+(?:reviewers?|specialists?|sign-?off|approval)\s+(?:from\s+owner|before\s+release)", re.IGNORECASE),
+    re.compile(r"\bowner\s+must\s+(?:recruit|provide|obtain|arrange)\s+(?:human|expert|specialist)\s+review", re.IGNORECASE),
+]
+OWNER_BURDEN_NEGATION = re.compile(
+    r"(?:لا\s+(?:يطلب|يُطلب|يشترط|يُشترط|توجد|يوجد|تنتظر|ينتظر)|دون\s+(?:مطالبة|اشتراط|طلب|أي)|بلا\s+|صفر\s+|إلغاء\s+|أُلغي|تاريخي|historical|legacy|never|not|no\s+longer|zero|eliminat|forbid|reject|منع|يُمنع|يحظر)",
+    re.IGNORECASE,
+)
+HISTORICAL_EXEC_PHASES = frozenset({f"P{i:02d}" for i in range(1, 14)})
+
+
+def validate_owner_burden_text(text: str, *, allow_historical_blocked_human: bool = False) -> list[str]:
+    """Validate markdown/report text against P14 §10.4 ج-4 owner_burden critical rule."""
+    errs: list[str] = []
+    in_code = False
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        if OWNER_BURDEN_NEGATION.search(line):
+            continue
+        for pat in OWNER_BURDEN_PATTERNS:
+            m = pat.search(line)
+            if m:
+                errs.append(f"line {n}: OWNER_BURDEN_HUMAN_REQUEST: {m.group(0)}")
+        if not allow_historical_blocked_human and re.search(r"\bBLOCKED_HUMAN\b", line):
+            errs.append(f"line {n}: OWNER_BURDEN_ACTIVE_BLOCKED_HUMAN: {line.strip()[:140]}")
+    return errs
+
+
+def scan_owner_burden(paths: list[Path]) -> list[dict]:
+    """Scan active P14+ markdown/JSON and CONSOLIDATED_BLOCKERS_MASTER.json for owner_burden & status_v14 violations."""
+    criticals: list[dict] = []
+    for root in paths:
+        md_files = [root] if (root.is_file() and root.suffix == ".md") else sorted(root.rglob("*.md"))
+        for mf in md_files:
+            parts = set(mf.parts)
+            is_historical_phase = bool(parts & HISTORICAL_EXEC_PHASES)
+            # Legacy P01..P13 archives are preserved intact; enforce strictly on P14+ and active reports.
+            if is_historical_phase:
+                continue
+            is_reports_legacy = "reports" in parts and not mf.name.startswith("P14")
+            text = mf.read_text(encoding="utf-8", errors="replace")
+            for err in validate_owner_burden_text(text, allow_historical_blocked_human=is_reports_legacy):
+                criticals.append({"file": str(mf), "code": "OWNER_BURDEN_VIOLATION", "detail": err})
+
+        json_files = [root] if (root.is_file() and root.suffix == ".json") else sorted(root.rglob("*.json"))
+        for jf in json_files:
+            parts = set(jf.parts)
+            is_p14 = "P14" in parts
+            is_blockers_master = jf.name == "CONSOLIDATED_BLOCKERS_MASTER.json"
+            if not (is_p14 or is_blockers_master):
+                # Still check any status_v14 key wherever present
+                raw = jf.read_text(encoding="utf-8", errors="replace")
+                if '"status_v14"' not in raw:
+                    continue
+            else:
+                raw = jf.read_text(encoding="utf-8", errors="replace")
+            try:
+                data = json.loads(raw)
+            except Exception as exc:
+                if is_p14 or is_blockers_master:
+                    criticals.append({"file": str(jf), "code": "INVALID_RECEIPT_JSON", "detail": str(exc)})
+                continue
+
+            if is_blockers_master and isinstance(data, dict):
+                hb_count = (data.get("counts") or {}).get("human_review_blockers")
+                if isinstance(hb_count, int) and hb_count > 0:
+                    criticals.append({
+                        "file": str(jf),
+                        "code": "OWNER_BURDEN_BLOCKED_HUMAN",
+                        "detail": f"CONSOLIDATED_BLOCKERS_MASTER.json counts.human_review_blockers={hb_count} (must be 0 per P14 §10.4 ج-1)",
+                    })
+                for idx, item in enumerate(data.get("human_review_blockers") or []):
+                    if isinstance(item, dict) and item.get("status") == "BLOCKED_HUMAN":
+                        criticals.append({
+                            "file": str(jf),
+                            "code": "OWNER_BURDEN_BLOCKED_HUMAN",
+                            "detail": f"human_review_blockers[{idx}] still has active BLOCKED_HUMAN",
+                        })
+
+            def walk(obj, loc="$"):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        cur = f"{loc}.{k}"
+                        if k == "status_v14":
+                            if not isinstance(v, str) or v not in STATUS_V14_ALLOWED:
+                                criticals.append({
+                                    "file": str(jf),
+                                    "code": "INVALID_STATUS_V14",
+                                    "detail": f"{cur}={v!r} not in canonical 8-value status_v14 dictionary",
+                                })
+                        if is_p14 and k in ("status", "status_v14") and v == "BLOCKED_HUMAN":
+                            criticals.append({
+                                "file": str(jf),
+                                "code": "OWNER_BURDEN_BLOCKED_HUMAN",
+                                "detail": f"Active BLOCKED_HUMAN forbidden in P14 artifact at {cur}",
+                            })
+                        walk(v, cur)
+                elif isinstance(obj, list):
+                    for i, x in enumerate(obj):
+                        walk(x, f"{loc}[{i}]")
+
+            walk(data)
+    return criticals
 
 
 def validate_claim_evidence_record(record: dict) -> list[str]:
@@ -81,10 +204,12 @@ def scan(paths: list[Path]) -> list[dict]:
 
 
 def scan_critical_receipts(paths: list[Path]) -> list[dict]:
-    """Scan P13 receipt JSONs for critical governance defects (fake Human Gold promotion, user-path leaks)."""
+    """Scan P13/P14 receipt JSONs for critical governance defects (fake Human Gold promotion, user-path leaks, owner_burden)."""
     criticals: list[dict] = []
     for root in paths:
-        json_files = [root] if (root.is_file() and root.suffix == ".json") else [p for p in root.rglob("*.json") if "P13" in p.parts]
+        json_files = [root] if (root.is_file() and root.suffix == ".json") else [
+            p for p in root.rglob("*.json") if ("P13" in p.parts or "P14" in p.parts)
+        ]
         for jf in sorted(json_files):
             raw = jf.read_text(encoding="utf-8", errors="replace")
             for m in USER_PATH_LEAK_RE.finditer(raw):
@@ -97,6 +222,7 @@ def scan_critical_receipts(paths: list[Path]) -> list[dict]:
             if isinstance(data, dict):
                 for err in validate_claim_evidence_record(data):
                     criticals.append({"file": str(jf), "code": "CRITICAL_INTEGRITY_VIOLATION", "detail": err})
+    criticals.extend(scan_owner_burden(paths))
     return criticals
 
 

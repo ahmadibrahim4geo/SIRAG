@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "P14-CI-04_TESSERACT_OCR_AND_SIMILARITY",
+  "executed_at": "2026-12-11T08:42:47.850152+00:00",
+  "tesseract_version": "tesseract v5.4.0.20240606",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "cases": [
+    {
+      "case_id": "eng",
+      "lang": "eng",
+      "degraded": false,
+      "extraction_method": "OCR",
+      "ocr_confidence": 0.9568,
+      "low_confidence_flagged": false,
+      "words_indexed": 11,
+      "cer_vs_reference": 0.0,
+      "hyp_preview": "Groundwater recharge reached 38.5 mm per year in Wadi Arish basin."
+    },
+    {
+      "case_id": "fra",
+      "lang": "fra",
+      "degraded": false,
+      "extraction_method": "OCR",
+      "ocr_confidence": 0.9628,
+      "low_confidence_flagged": false,
+      "words_indexed": 13,
+      "cer_vs_reference": 0.0,
+      "hyp_preview": "La recharge de la nappe atteint 38.5 mm par an dans le bassin."
+    },
+    {
+      "case_id": "ara",
+      "lang": "ara",
+      "degraded": false,
+      "extraction_method": "OCR",
+      "ocr_confidence": 0.9244,
+      "low_confidence_flagged": false,
+      "words_indexed": 11,
+      "cer_vs_reference": 0.0,
+      "hyp_preview": "معدل التغذية الجوفية في حوض وادي العريش يبلغ 38.5 مم سنويا"
+    },
+    {
+      "case_id": "degraded_eng",
+      "lang": "eng",
+      "degraded": true,
+      "extraction_method": "OCR",
+      "ocr_confidence": 0.912,
+      "low_confidence_flagged": false,
+      "words_indexed": 8,
+      "cer_vs_reference": 0.0185,
+      "hyp_preview": "Low contrast noisy scanned hydrological table page 12-"
+    }
+  ],
+  "sqlite_fts5_indexed_count": 4,
+  "ocr_similarity_overlap_ratio": 0.7143
+}

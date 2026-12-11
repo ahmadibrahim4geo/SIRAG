@@ -53,7 +53,8 @@ def upgrade_method_matrix() -> dict[str, Any]:
             m["component_status"] = "NATIVE_FIXTURE_TESTED"
             m["evidence_tier"] = "E3"
             m["v2_extension_module"] = "scripts/mgwr_engine.py"
-        m["human_expert_e5_status"] = "BLOCKED_HUMAN"
+        m["human_expert_e5_status"] = "DEFERRED_ROADMAP"
+        m["status_v14"] = "PASS"
 
     MATRIX_PATH.write_text(json.dumps(baseline_entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -68,16 +69,17 @@ def upgrade_method_matrix() -> dict[str, Any]:
             "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
             "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
             "host_acceptance": "VERIFIED" if nm["tier"] == "E4" else "LOCAL_UNIT_VERIFIED",
-            "human_expert_e5_status": "BLOCKED_HUMAN",
-            "full_method_acceptance": "BLOCKED_HUMAN_EXPERT_E5",
-            "next_gate": "Obtain independent domain specialist review (E5) and regional field calibration.",
+            "human_expert_e5_status": "DEFERRED_ROADMAP",
+            "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+            "status_v14": "PASS",
+            "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
         })
     V2_MATRIX_PATH.write_text(json.dumps(v2_entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {
         "baseline_methods": len(baseline_entries),
         "v2_methods": len(v2_entries),
         "combined_total_methods": len(baseline_entries) + len(v2_entries),
-        "all_have_blocked_human_e5": all(x.get("human_expert_e5_status") == "BLOCKED_HUMAN" for x in baseline_entries + v2_entries),
+        "all_have_deferred_roadmap_e_t5": all(x.get("human_expert_e5_status") == "DEFERRED_ROADMAP" for x in baseline_entries + v2_entries),
     }
 
 

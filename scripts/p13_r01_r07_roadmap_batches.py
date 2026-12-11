@@ -280,7 +280,7 @@ def main() -> int:
         "executed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
         "normative_source": "docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md §6.3",
-        "honesty_rule": "No BLOCKED_HUMAN target is converted into PASS; external human-created datasets (E-T1) are strictly separated from AI Critic outputs (E-T2 SILVER).",
+        "honesty_rule": "No DEFERRED_ROADMAP target is converted into PASS; external human-created datasets (E-T1) are strictly separated from AI Critic outputs (E-T2 SILVER).",
         "roadmap_items": {
             "R-01": r01,
             "R-02": {
@@ -288,7 +288,8 @@ def main() -> int:
                 "original_target": "5,800 human-adjudicated AWIB cards",
                 "current_verified": "300/300 APPROVED_SOURCE_ATTESTED Arabic academic cards (knowledge/awib/source_attested_300.jsonl, Q1 PASS, 0 excerpts >12 words, human_reviewed=false)",
                 "honest_status": "PARTIAL",
-                "human_adjudication_status": "BLOCKED_HUMAN",
+                "human_adjudication_status": "DEFERRED_ROADMAP",
+                "status_v14": "PARTIAL",
             },
             "R-03": {
                 "roadmap_id": "R-03",
@@ -302,7 +303,8 @@ def main() -> int:
                     "Retraction Watch / Crossref live DOIs (200 retracted + 200 clean, CC0)",
                 ],
                 "sirag_dedicated_human_gold_count": 0,
-                "honest_status": "BLOCKED_HUMAN",
+                "honest_status": "DEFERRED_ROADMAP",
+                "status_v14": "DEFERRED_ROADMAP",
                 "limitation": "External human-created benchmarks verify SIRAG via E-T1; SIRAG-specific 20k+20k Human Gold requires external volunteer human adjudicators per docs/ACADEMIC_USE.md.",
             },
             "R-04": {
@@ -316,14 +318,16 @@ def main() -> int:
                 "original_target": "210 translation directions with human MQM",
                 "current_verified": "4 Tier-1 directions (ar<->en, ar<->fr) verified on FLORES-200 devtest (4,048 pairs) + SacreBLEU 2.5.1 + 16 scientific domain pairs; 206 remaining directions COMMUNITY_EXTENSIBLE / NOT_BENCHMARKED",
                 "honest_status": "PARTIAL",
-                "human_mqm_status": "BLOCKED_HUMAN",
+                "human_mqm_status": "DEFERRED_ROADMAP",
+                "status_v14": "PARTIAL",
             },
             "R-06": {
                 "roadmap_id": "R-06",
                 "original_target": "128 methods INDEPENDENT_ACCEPTED",
                 "current_verified": "20/128 PUBLISHED_EXAMPLE_REPRODUCED (E-T1, tests/test_p13_wp19_published_examples.py); 108/128 NUMERIC_VERIFIED (E-T0); 0/128 INDEPENDENT_ACCEPTED",
                 "honest_status": "PARTIAL",
-                "independent_human_acceptance_status": "BLOCKED_HUMAN",
+                "independent_human_acceptance_status": "DEFERRED_ROADMAP",
+                "status_v14": "PARTIAL",
             },
             "R-07": r07,
         },

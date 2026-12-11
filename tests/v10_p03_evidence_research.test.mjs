@@ -337,7 +337,7 @@ test("V9-R10/R11 & E19: method priority matrix scores all 128 methods without fa
   assert.equal(mat.total_methods, 128);
   assert.equal(mat.independent_accepted_count, 0);
   assert.ok(mat.tier_counts.P0 > 0);
-  assert.ok(mat.methods.every(m => m.independent_human_review === "BLOCKED_HUMAN"));
+  assert.ok(mat.methods.every(m => m.independent_human_review === "DEFERRED_ROADMAP"));
 
   // E19: Examiner critique produces locator-bound observations without fabricating human committee approval
   const critique = runExaminerCritique({

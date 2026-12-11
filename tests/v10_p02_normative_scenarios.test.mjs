@@ -194,7 +194,7 @@ test("V9-T011..T014 canonical docs checker verifies runtime MCP count, detects d
   await withTempWorkspace(async root => {
     const clean = checkCanonicalDocs(".", { runtimeMcpCount: MCP_TOOLS.length });
     assert.equal(clean.status, "IN_SYNC", JSON.stringify(clean.drift));
-    assert.equal(clean.counts.mcp, 39);
+    assert.equal(clean.counts.mcp, 41);
     assert.equal(clean.counts.skills, 61);
     assert.equal(clean.counts.methods, 128);
     // Idempotency (V9-T014)
@@ -238,7 +238,7 @@ test("V9-T032, V9-T033 & V9-T035 compact SKILL rule loss fails, missing lazy ski
   const review = reviewSkillSource(".");
   assert.equal(review.status, "EXACT_RECONSTRUCTION_VERIFIED");
   assert.equal(review.active, false);
-  const orig = readFileSync("SKILL.md", "utf8").replace(/\r\n/g, "\n");
+  const orig = readFileSync("docs/SKILL_FULL_REFERENCE.md", "utf8").replace(/\r\n/g, "\n");
   const draft = readFileSync("execution/P02/SKILL_BOOTSTRAP_REVIEW.md", "utf8").replace(/\r\n/g, "\n");
   const cov = JSON.parse(readFileSync("execution/P02/skill_bootstrap_coverage.json", "utf8"));
   const reg = JSON.parse(readFileSync("execution/P02/skill_source_partition.json", "utf8"));

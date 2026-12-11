@@ -4,6 +4,13 @@
  * Every finding carries locator, quote (<=25 words), why, missing, proposal (no invented references), confidence, and basis.
  */
 
+import {
+  buildDocumentContext,
+  buildParagraphContext,
+  evaluateContextGate,
+  verifyPostEditIntegrity,
+} from "./context-gate.mjs";
+
 function clipQuote(text, maxWords = 25) {
   const words = String(text || "").trim().split(/\s+/u).filter(Boolean);
   return words.length <= maxWords ? words.join(" ") : words.slice(0, maxWords).join(" ") + "…";
@@ -26,8 +33,9 @@ export function weakParagraphLayer(subtype) {
 /**
  * Inspect paragraphs and emit structured WP-01..WP-10 findings cleanly.
  */
-export function detectWeakParagraphs(paragraphs, { objectives = [], section = "unknown" } = {}) {
+export function detectWeakParagraphs(paragraphs, { objectives = [], section = "unknown", meta = {} } = {}) {
   if (!Array.isArray(paragraphs)) throw new Error("paragraphs array required");
+  const docContext = buildDocumentContext(paragraphs, { objectives, ...meta });
   const findings = [];
   const healthMap = [];
 
@@ -37,6 +45,9 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
     const locator = (typeof paragraphs[idx] === "object" && paragraphs[idx]?.locator) || `paragraph:${idx}`;
     const trimmed = raw.trim();
     if (!trimmed) continue;
+
+    const pCtx = buildParagraphContext(docContext, idx);
+    const gateInfo = evaluateContextGate(pCtx, "REPHRASE", docContext);
 
     // Mask protected quotes/code/math from prose flaw heuristics where appropriate
     const clean = trimmed.replace(/«[^»]*»|﴿[^﴾]*﴾|`[^`\n]*`|https?:\/\/\S+/gu, " ");
@@ -54,6 +65,10 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
         severity,
         confidence,
         basis,
+        context_gate: gateInfo.context_gate,
+        discourse_function: pCtx.discourse_function,
+        read_locators: pCtx.read_locators,
+        long_range_dependencies: pCtx.long_range_dependencies,
         why,
         missing,
         proposal: {
@@ -130,8 +145,9 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
     }
 
     // WP-01: Strong factual/empirical conclusion lacking any citation, table, figure, or data locator
+    // P14.02 Context-first guard: do NOT flag if the immediately following paragraph explicitly supplies the citation scope!
     if (/(?:اثبتت النتائج|يتضح ان|توكد الدراسة|اثبت التحليل|تشير المخرجات|يبرز بوضوح ان|خلصت النتائج)/iu.test(norm) &&
-        !hasCitationOrAnchor && !hasNumeric && clean.split(/\s+/u).length >= 10) {
+        !hasCitationOrAnchor && !hasNumeric && !pCtx.next_supplies_citation && clean.split(/\s+/u).length >= 10) {
       pushFlag({
         subtype: "WP-01",
         why: "ادعاء أو استنتاج خبري قوي يفتقر إلى موضع جدول أو خريطة أو مرجع داعم.",
@@ -167,7 +183,9 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
     }
 
     // WP-07: Boilerplate fluff inside academic body prose
-    if (/(?:من خلال ما سبق ذكره اعلاه|في حقيقة الامر فان|مما لا شك فيه ان|في عالمنا المتسارع|delve into|game-changer|needless to say)/iu.test(norm)) {
+    // P14.02 Context-first guard: suppress WP-07 if paragraph introduces a condition/exception/antecedent needed by next paragraph!
+    if (/(?:من خلال ما سبق ذكره اعلاه|في حقيقة الامر فان|مما لا شك فيه ان|في عالمنا المتسارع|delve into|game-changer|needless to say)/iu.test(norm) &&
+        !pCtx.provides_condition_for_next) {
       pushFlag({
         subtype: "WP-07",
         category: "STYLE_SUGGESTION",
@@ -202,9 +220,20 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
   return {
     status: findings.length ? "WEAK_PARAGRAPHS_FLAGGED" : "HEALTH_CHECK_CLEAN",
     numeric_scores_emitted: false,
+    context_gate_enforced: true,
+    document_context: {
+      source_sha256: docContext.source_sha256,
+      total_paragraphs: docContext.total_paragraphs,
+      readable_paragraphs: docContext.readable_paragraphs,
+      read_coverage_ratio: docContext.read_coverage_ratio,
+      is_partial_excerpt: docContext.is_partial_excerpt,
+      unread_gaps: docContext.unread_gaps,
+    },
     paragraph_count: paragraphs.length,
     flagged_paragraphs_count: healthMap.length,
     paragraph_health_map: healthMap,
     findings
   };
 }
+
+export { buildDocumentContext, buildParagraphContext, evaluateContextGate, verifyPostEditIntegrity };

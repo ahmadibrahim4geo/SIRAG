@@ -11,5 +11,5 @@ test("Phase 17 §8.5: index.html includes V2 Wizard, Read-Only Telemetry Viewer,
   assert.match(html, /function updateV2Wizard\(\)/);
   assert.match(html, /function loadSyntheticSensorDemo\(\)/);
   assert.match(html, /function renderV2Branches\(\)/);
-  assert.match(html, /<strong>39<\/strong>/);
+  assert.match(html, /<strong>41<\/strong>/);
 });

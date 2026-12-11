@@ -16,7 +16,7 @@
     "official_documentation": "https://developers.openai.com/plugins/concepts/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive and native package verified. The native archive lists 41 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
     "bundle_version": "4.1.0"
   },
   {
@@ -36,7 +36,7 @@
     "official_documentation": "https://code.claude.com/docs/en/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive and native package verified. The native archive lists 41 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
     "bundle_version": "4.1.0"
   },
   {
@@ -56,7 +56,7 @@
     "official_documentation": "https://antigravity.google/docs/skills",
     "host_test_status": "HOST_VERIFIED",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Active Windows host verified (.agents/skills/sirag/SKILL.md + AGENTS.md + live MCP stdio 39 tools + parallel hardening). Native archive bundles 39 tools, 61 skills, 12 ACR banks, and GeoLex.",
+    "notes": "Active Windows host verified (.agents/skills/sirag/SKILL.md + AGENTS.md + live MCP stdio 41 tools + parallel hardening). Native archive bundles 41 tools, 61 skills, 12 ACR banks, and GeoLex.",
     "bundle_version": "4.1.0"
   },
   {
@@ -66,7 +66,7 @@
     "official_documentation": "https://cursor.com/docs/skills",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive and native package verified. The native archive lists 41 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
     "bundle_version": "4.1.0"
   },
   {
@@ -76,7 +76,7 @@
     "official_documentation": "https://geminicli.com/docs/",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive and native package verified. The native archive lists 41 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
     "bundle_version": "4.1.0"
   },
   {
@@ -86,7 +86,7 @@
     "official_documentation": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
     "host_test_status": "NOT_RUN",
     "native_plugin_status": "PASS_ISOLATED_STDIO",
-    "notes": "Portable archive and native package verified. The native archive lists 39 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
+    "notes": "Portable archive and native package verified. The native archive lists 41 tools; 11 calls were exercised over isolated stdio. Interactive host execution for 4.1.0 remains NOT_RUN.",
     "bundle_version": "4.1.0"
   },
   {

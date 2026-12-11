@@ -114,3 +114,97 @@ export function academicStyleProfile({samples,corrections=[],language,scope,cons
  const aggregate=profileWriting(samples.map(s=>s.text),consent,{language,scope});
  return {...aggregate,provenance:samples.map(({source_id,locator,genre,kind,access})=>({source_id,locator,genre,kind,access})),observations,accepted_correction_rules:rules,scientific_claim_transfer:false,model_training:false,status:"DESCRIPTIVE_REVIEW_REQUIRED"};
 }
+
+/**
+ * P14.04 — Authorized project-scoped Arabic academic style adaptation & discourse templates.
+ * Never copies verbatim distinctive phrases, never learns spelling/grammar errors,
+ * never persists across projects without explicit consent, and preserves Quranic spans & D0..D5.
+ */
+export const ARABIC_ACADEMIC_DISCOURSE_TEMPLATES = Object.freeze({
+  origin_tag: "SYNTHETIC_TEMPLATE",
+  register: "modern_standard_academic_arabic",
+  functions: {
+    transition: [
+      "واستنادًا إلى ما تقدّم من نتائج، ينتقل المبحث التالي إلى تحليل ...",
+      "وبعد استعراض الإطار المنهجي، تتناول الفقرة الآتية ..."
+    ],
+    map_table_intro: [
+      "يوضّح الشكل (رقم) التوزيع المكاني لـ ... وفق نظام الإحداثيات (EPSG:XXXX) خلال الفترة (...).",
+      "يلخّص الجدول (رقم) المؤشرات الإحصائية لـ ... بوحدة القياس (...) لعيّنة قدرها (n = ...)."
+    ],
+    hedging: [
+      "تشير النتائج المرصودة ضمن حدود العينة والفترة المدروسة إلى احتمال ...",
+      "لا تثبت البيانات المتاحة علاقة سببية مباشرة، وإنما تُظهر اقترانًا إحصائيًا مقيدًا بـ ..."
+    ],
+    comparison: [
+      "وتتسق هذه النتيجة جزئيًا مع ما أورده (المؤلف، السنة)، بيد أنها تختلف من حيث ...",
+      "وبالمقارنة مع النطاق المجاور، يُلاحظ تباين في ... قد يُعزى إلى ..."
+    ],
+    limitation: [
+      "تقتصر دلالة هذه النتائج على نطاق الرصد المتاح؛ إذ تحدّ فجوات البيانات من التعميم خارج منطقة الدراسة."
+    ]
+  }
+});
+
+const KNOWN_ERROR_PATTERNS_NEVER_LEARN = [
+  /بإرتفاع|إستخدام|إستخراج|إقتصاد|إنتشار|بواسطة\s+استخدام|العدد\s+الإجمالي\s+الكلي/u,
+  /تم\s+القيام\s+بإجراء\s+عملية/u
+];
+
+export function adaptArabicAcademicStyle(samples, { consent, projectId, language = "ar", allowCrossProject = false } = {}) {
+  if (consent?.approved !== true || consent?.local_only !== true) {
+    throw Error("Explicit local researcher consent required for style adaptation");
+  }
+  if (typeof projectId !== "string" || !projectId.trim()) {
+    throw Error("Explicit projectId required for project-isolated style profile");
+  }
+  if (!Array.isArray(samples) || !samples.length || samples.length > 30) {
+    throw Error("1-30 authorized samples required");
+  }
+  const filteredErrorSignals = [];
+  const cleanedSamples = samples.map((s, idx) => {
+    let txt = String(s ?? "");
+    txt = txt.replace(/﴿[^﴾]+﴾/gu, " ");
+    for (const errRe of KNOWN_ERROR_PATTERNS_NEVER_LEARN) {
+      if (errRe.test(txt)) {
+        filteredErrorSignals.push({ sample_index: idx, pattern: errRe.source, action: "EXCLUDED_NEVER_LEARN_ERROR" });
+        txt = txt.replace(errRe, " ");
+      }
+    }
+    return txt.trim();
+  }).filter(Boolean);
+
+  if (!cleanedSamples.length) throw Error("No usable authorized text after excluding protected/erroneous spans");
+  const base = profileWriting(cleanedSamples, consent, { language, scope: `project:${projectId}` });
+  const connectors = {};
+  for (const s of cleanedSamples) {
+    for (const c of (s.match(/(?:إذ|حيث|بيد أن|غير أن|في حين|واستنادًا إلى|وبالمقارنة مع|وعلى الرغم من|كما|بينما)/gu) || [])) {
+      connectors[c] = (connectors[c] || 0) + 1;
+    }
+  }
+  const hedgingCount = cleanedSamples.reduce((acc, s) => acc + ((s.match(/(?:قد|ربما|يُحتمل|ضمن حدود|تشير|محتمل)/gu) || []).length), 0);
+  const sentenceLen = base.observed_patterns.mean_sentence_words;
+  const preferredSentenceBand = sentenceLen < 14 ? "concise" : sentenceLen <= 26 ? "balanced_academic" : "elaborated";
+
+  return {
+    schema_version: "1.0.0",
+    project_id: projectId,
+    cross_project_persistence: allowCrossProject === true && consent.cross_project_approved === true,
+    language,
+    register_target: "modern_standard_academic_arabic",
+    diacritization_modes_preserved: ["D0", "D1", "D2", "D3", "D4", "D5"],
+    quranic_imitation_forbidden: true,
+    verbatim_phrase_copying: false,
+    observed_style_features: {
+      mean_sentence_words: Number(sentenceLen.toFixed(2)),
+      preferred_sentence_band: preferredSentenceBand,
+      connector_profile: connectors,
+      hedging_markers_observed: hedgingCount,
+      punctuation: base.observed_patterns.punctuation
+    },
+    filtered_errors_never_learned: filteredErrorSignals,
+    discourse_templates: ARABIC_ACADEMIC_DISCOURSE_TEMPLATES,
+    consent: { approved: true, local_only: true, revocable: true, date: consent.date ?? null },
+    status: "AUTHORIZED_PROJECT_STYLE_PROFILE"
+  };
+}

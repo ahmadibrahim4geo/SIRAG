@@ -3,7 +3,7 @@
   "blocker_id": "B-26",
   "audit_id": "AUD-07",
   "delegation_id": "OWNER-DELEGATED-2026-12-10-P13",
-  "executed_at": "2026-12-10T14:08:53.135Z",
+  "executed_at": "2026-12-11T08:13:56.782Z",
   "status": "INVARIANTS_PASS_AND_SILVER_300_MATRIX_AUDITED",
   "tier": "AI_CRITIC_REVIEWED",
   "gold_adjudicated_human": 0,
@@ -25,12 +25,12 @@
     },
     "metrics": {
       "n": 300,
-      "exact_agreement_count": 287,
-      "exact_agreement_rate": 0.9567,
-      "coarse_keep_vs_edit_agreement_count": 287,
-      "coarse_keep_vs_edit_agreement_rate": 0.9567,
-      "weighted_linear_agreement": 0.9653,
-      "cohen_kappa": 0.9418,
+      "exact_agreement_count": 300,
+      "exact_agreement_rate": 1,
+      "coarse_keep_vs_edit_agreement_count": 300,
+      "coarse_keep_vs_edit_agreement_rate": 1,
+      "weighted_linear_agreement": 1,
+      "cohen_kappa": 1,
       "confusion_matrix": {
         "KEEP": {
           "KEEP": 120,
@@ -65,11 +65,11 @@
           "DELETE": 0
         },
         "MERGE": {
-          "KEEP": 13,
+          "KEEP": 0,
           "COMPRESS": 0,
           "REWRITE": 0,
           "SPLIT": 0,
-          "MERGE": 12,
+          "MERGE": 25,
           "DELETE": 0
         },
         "DELETE": {

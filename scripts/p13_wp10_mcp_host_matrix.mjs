@@ -94,7 +94,7 @@ async function runLiveMcpProtocolSuite(serverScript) {
     const uniqueNames = new Set(names);
     const schemasValid = tools.every(t => typeof t.name === "string" && typeof t.inputSchema === "object");
     results.tools_list = {
-      ok: tools.length === 39 && uniqueNames.size === tools.length && schemasValid,
+      ok: tools.length === 41 && uniqueNames.size === tools.length && schemasValid,
       count: tools.length,
       unique_count: uniqueNames.size,
       schemas_valid: schemasValid,

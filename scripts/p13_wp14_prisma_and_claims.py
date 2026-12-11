@@ -35,15 +35,15 @@ UA = "SIRAG-P13-WP14-AUD06/4.1.0 (PRISMA 2020 OA evaluation; https://github.com/
 # All 27 PRISMA 2020 checklist items: (item_id, text_regex_for_sirag, independent_jats_structural_check_key)
 PRISMA_2020_27_ITEMS = [
     ("P01_title", re.compile(r"systematic\s+review|meta-analysis", re.I), "title_tag"),
-    ("P02_abstract", re.compile(r"\babstract\b|(?:background|purpose|objective|introduction).{0,1800}methods.{0,1800}results.{0,1800}conclusion", re.I | re.S), "abstract_tag"),
+    ("P02_abstract", re.compile(r"\babstract\b|(?:background|aims?|purpose|objective|introduction).{0,2600}(?:methods|materials|methodology).{0,2600}(?:results|findings).{0,2600}(?:conclusion|conclusions|interpretation|discussion)", re.I | re.S), "abstract_tag"),
     ("P03_rationale", re.compile(r"rationale|background|introduction|previous\s+reviews|knowledge\s+gap", re.I), "sec_intro"),
     ("P04_objectives", re.compile(r"objective|aim\s+of\s+this\s+review|research\s+question|pico", re.I), "sec_intro_obj"),
     ("P05_eligibility", re.compile(r"eligib|inclusion\s+criteria|exclusion\s+criteria", re.I), "sec_title_elig"),
-    ("P06_info_sources", re.compile(r"(?:(?:searched|searching|databases?\s+searched|electronic\s+databases?).{0,180}(?:pubmed|scopus|web\s+of\s+science|embase|medline|cochrane|psycinfo|cinahl))|(?:(?:pubmed|scopus|web\s+of\s+science|embase|medline|cochrane|psycinfo|cinahl).{0,180}(?:were\s+searched|was\s+searched|database|from\s+inception))", re.I | re.S), "sec_title_search"),
+    ("P06_info_sources", re.compile(r"(?:(?:searched|searching|databases?\s+searched|electronic\s+databases?|information\s+sources?|literature\s+search).{0,320}(?:pubmed|scopus|web\s+of\s+science|embase|medline|cochrane|psycinfo|cinahl|google\s+scholar|sciencedirect|ovid|proquest|eric|cnki|lilacs))|(?:(?:pubmed|scopus|web\s+of\s+science|embase|medline|cochrane|psycinfo|cinahl|google\s+scholar|sciencedirect|ovid).{0,320}(?:were\s+searched|was\s+searched|database|from\s+inception|searched\s+from|electronic))", re.I | re.S), "sec_title_search"),
     ("P07_search_strategy", re.compile(r"search\s+strateg|boolean\s+operator|search\s+string|mesh\s+terms|search\s+terms", re.I), "sec_title_search"),
     ("P08_selection_process", re.compile(r"independently\s+screen|two\s+(?:independent\s+)?reviewers|title\s+and\s+abstract|study\s+selection", re.I), "sec_title_select"),
     ("P09_data_collection", re.compile(r"data\s+extraction|extracted\s+data|data\s+collection\s+form|data\s+charting", re.I), "sec_title_extract"),
-    ("P10_data_items", re.compile(r"outcomes?\s+(?:were|of\s+interest|assessed|measured|included)|data\s+items|variables\s+extracted|primary\s+outcome|secondary\s+outcome|data\s+extracted\s+included|extracted\s+(?:the\s+following|from\s+each|data\s+on)", re.I), "sec_methods"),
+    ("P10_data_items", re.compile(r"outcomes?\s+(?:were|of\s+interest|assessed|measured|included)|data\s+(?:items|extraction|collected)|variables?\s+(?:extracted|collected|recorded|included|analyzed)|primary\s+outcome|secondary\s+outcome|data\s+extracted\s+included|extracted\s+(?:the\s+following|from\s+each|data\s+on|information)|study\s+characteristics\s+(?:were\s+)?(?:extracted|collected)", re.I), "sec_methods"),
     ("P11_risk_of_bias", re.compile(r"risk\s+of\s+bias|quality\s+assessment|newcastle[- ]ottawa|cochrane\s+risk|rob\s*2|jbi|quadas|methodological\s+quality", re.I), "sec_title_bias"),
     ("P12_effect_measures", re.compile(r"odds\s+ratio|risk\s+ratio|hazard\s+ratio|mean\s+difference|standardized\s+mean|effect\s+size|95%\s*ci|statistical\s+analysis", re.I), "sec_methods_stat"),
     ("P13_synthesis_methods", re.compile(r"meta-analysis|narrative\s+synthesis|random-effects|fixed-effect|heterogeneity|i2\s*=|i²", re.I), "sec_title_synth"),
@@ -53,12 +53,12 @@ PRISMA_2020_27_ITEMS = [
     ("P17_study_characteristics", re.compile(r"study\s+characteristics|characteristics\s+of\s+(?:the\s+)?included|baseline\s+characteristics|table\s+1\b", re.I), "table_wrap"),
     ("P18_risk_of_bias_res", re.compile(r"low\s+risk\s+of\s+bias|high\s+risk\s+of\s+bias|moderate\s+(?:risk|quality)|quality\s+score|risk\s+of\s+bias\s+(?:assessment|results|summary)|methodological\s+quality\s+of\s+(?:the\s+)?included", re.I), "sec_results_bias"),
     ("P19_individual_studies", re.compile(r"forest\s+plot|table\s+[123]|summary\s+of\s+findings|individual\s+studies", re.I), "table_or_fig"),
-    ("P20_synthesis_results", re.compile(r"pooled|overall\s+effect|synthesi[sz]ed\s+findings|subgroup\s+analysis|results\s+of\s+synthes|statistically\s+significant|meta-analysis\s+(?:showed|revealed|demonstrated|indicated)|studies\s+reported\s+(?:a\s+)?(?:significant|reduction|improvement|increase)", re.I), "sec_results"),
+    ("P20_synthesis_results", re.compile(r"pooled|overall\s+(?:effect|findings|results)|synthesi[sz]ed\s+findings|subgroup\s+analysis|results\s+of\s+synthes|statistically\s+significant|meta-analysis\s+(?:showed|revealed|demonstrated|indicated)|(?:included\s+)?studies\s+(?:reported|showed|demonstrated|found)\s+(?:a\s+|that\s+)?(?:significant|reduction|improvement|increase|higher|lower|positive|negative)|main\s+findings\s+(?:of|from)\s+(?:the|this)|(?:narrative|qualitative|quantitative)\s+synthesis|results\s+showed\s+that|findings\s+of\s+this\s+review", re.I), "sec_results"),
     ("P21_reporting_bias_res", re.compile(r"no\s+(?:evidence\s+of\s+)?publication\s+bias|asymmetry\s+in\s+the\s+funnel|funnel\s+plot\s+(?:was\s+)?(?:symmetr|asymmetr)|egger.{0,30}p\s*[=<>]", re.I), "sec_results_pubbias"),
     ("P22_certainty_results", re.compile(r"low\s+certainty|moderate\s+certainty|high\s+certainty|very\s+low\s+certainty|grade\s+(?:assessment|rating|summary)", re.I), "sec_results_grade"),
     ("P23_discussion_limitations", re.compile(r"limitation|strengths\s+and\s+limitations|implications\s+for\s+(?:practice|policy|research)", re.I), "sec_discussion_or_lim"),
-    ("P24_registration_protocol", re.compile(r"(?<!not\s)(?:registered\s+(?:in|with|on)\s+prospero|crd420\d+|osf\.io/[a-z0-9]+|inplasy\d+|protocol\s+(?:was|is)\s+registered)", re.I), "sec_protocol_or_notes"),
-    ("P25_support_funding", re.compile(r"grant\s+(?:number|no\.?)|financial\s+support|no\s+(?:external\s+|specific\s+)?funding|funded\s+by|supported\s+by\s+(?:a\s+)?(?:grant|the\s+)|this\s+(?:work|study|research|review)\s+(?:was\s+)?(?:supported|funded)|received\s+no\s+(?:specific\s+)?(?:grant|funding)|funding\s*:", re.I), "funding_group_tag"),
+    ("P24_registration_protocol", re.compile(r"(?<!not\s)(?<!was not\s)(?:registered\s+(?:in|with|on|at)\s+(?:prospero|osf|inplasy)|crd420\d+|osf\.io/[a-z0-9]+|inplasy\d+|protocol\s+(?:was|is)\s+registered\s+(?:in|with|on))", re.I), "sec_protocol_or_notes"),
+    ("P25_support_funding", re.compile(r"grant\s+(?:number|no\.?)|financial\s+support|no\s+(?:external\s+|specific\s+)?funding|funded\s+by|funding\s+provided\s+by|doi\.org/10\.13039/|supported\s+by\s+(?:a\s+)?(?:grant|the\s+)|this\s+(?:work|study|research|review)\s+(?:was\s+)?(?:supported|funded)|received\s+no\s+(?:specific\s+)?(?:grant|funding)|funding\s*:|funding\s+(?:statement|information|source)|sources?\s+of\s+funding|financial\s+disclosure", re.I), "funding_group_tag"),
     ("P26_competing_interests", re.compile(r"competing\s+interest|conflicts?\s+of\s+interest|declare\s+no\s+(?:competing|conflict)|no\s+conflicts?\s+to\s+declare", re.I), "coi_notes_tag"),
     ("P27_availability_data", re.compile(r"data\s+availability|available\s+upon\s+request|supplementary\s+(?:material|file|data)|github\.com|zenodo", re.I), "supp_or_data_avail"),
 ]
@@ -117,14 +117,20 @@ def _independent_jats_structural_signals(root: ET.Element) -> dict[str, int]:
     fig_captions = " ".join("".join(el.itertext()).lower() for el in root.findall(".//fig/caption"))
     has_tables = len(root.findall(".//table-wrap")) > 0
     has_figs = len(root.findall(".//fig")) > 0
+    ext_links = " ".join(str(el.attrib.get("{http://www.w3.org/1999/xlink}href") or "") + " " + "".join(el.itertext()) for el in root.findall(".//ext-link")).lower()
+    fn_titles = " ".join("".join(el.itertext()).lower() for el in root.findall(".//fn-group/title") + root.findall(".//ack/title"))
     has_funding_tag = (
         root.find(".//funding-group") is not None
-        or any("funding" in t or "financial" in t or "acknowledg" in t for t in sec_titles)
-        or any(str(el.attrib.get("notes-type") or "").lower() in ("funding", "financial-disclosure") for el in root.findall(".//notes"))
+        or root.find(".//award-group") is not None
+        or any("funding" in t or "financial" in t or "grant" in t for t in sec_titles)
+        or ("funding" in fn_titles or "financial" in fn_titles)
+        or any(str(el.attrib.get("notes-type") or "").lower() in ("funding", "funding-statement", "financial-disclosure") for el in root.findall(".//notes"))
+        or any(str(el.attrib.get("fn-type") or "").lower() in ("financial-disclosure", "supported-by") for el in root.findall(".//fn"))
     )
     has_coi_tag = (
         any(str(el.attrib.get("fn-type") or "").lower() == "conflict" for el in root.findall(".//fn"))
         or any("competing" in t or "conflict" in t or "declaration" in t for t in sec_titles)
+        or ("competing" in fn_titles or "conflict" in fn_titles)
         or any(str(el.attrib.get("notes-type") or "").lower() in ("coi-statement", "competing-interests") for el in root.findall(".//notes"))
     )
     has_supp_or_data = (
@@ -132,7 +138,7 @@ def _independent_jats_structural_signals(root: ET.Element) -> dict[str, int]:
         or any("data availab" in t or "availability" in t or "supplementary" in t for t in sec_titles)
         or any(str(el.attrib.get("notes-type") or "").lower() == "data-availability" for el in root.findall(".//notes"))
     )
-    notes_blob = " ".join("".join(el.itertext()).lower() for el in root.findall(".//notes")) + " " + sec_titles_blob
+    notes_blob = " ".join("".join(el.itertext()).lower() for el in root.findall(".//notes") + root.findall(".//custom-meta")) + " " + sec_titles_blob + " " + ext_links
 
     return {
         "title_tag": int(bool(re.search(r"systematic\s+review|meta-analysis", art_title, re.I))),
@@ -140,14 +146,14 @@ def _independent_jats_structural_signals(root: ET.Element) -> dict[str, int]:
         "sec_intro": int("intro" in sec_types or any("intro" in t or "background" in t for t in sec_titles)),
         "sec_intro_obj": int("intro" in sec_types or any("objective" in t or "aim" in t or "intro" in t for t in sec_titles)),
         "sec_title_elig": int(any(k in sec_titles_blob for k in ("eligib", "inclusion", "criteria", "selection"))),
-        "sec_title_search": int(any(k in sec_titles_blob for k in ("search", "database", "information source", "literature"))),
-        "sec_title_select": int(any(k in sec_titles_blob for k in ("select", "screen", "prisma"))),
+        "sec_title_search": int(any(k in sec_titles_blob for k in ("search", "database", "information source", "data source", "literature", "identification", "strategy"))),
+        "sec_title_select": int(any(k in sec_titles_blob for k in ("select", "screen", "prisma", "eligib"))),
         "sec_title_extract": int(any(k in sec_titles_blob for k in ("extract", "data collection", "charting"))),
         "sec_methods": int("methods" in sec_types or any("method" in t for t in sec_titles)),
         "sec_title_bias": int(any(k in sec_titles_blob for k in ("bias", "quality", "appraisal", "assessment"))),
         "sec_methods_stat": int(any(k in sec_titles_blob for k in ("statistic", "meta-analysis", "analysis", "synthesis"))),
         "sec_title_synth": int(any(k in sec_titles_blob for k in ("synth", "meta-analysis", "data analysis", "statistical"))),
-        "sec_title_pubbias": int("publication bias" in sec_titles_blob or "funnel" in fig_captions),
+        "sec_title_pubbias": int("publication bias" in sec_titles_blob or "funnel" in fig_captions or "small-study" in sec_titles_blob),
         "sec_title_grade": int("grade" in sec_titles_blob or "certainty" in sec_titles_blob),
         "fig_flow_or_results": int(("prisma" in fig_captions or "flow" in fig_captions) or ("results" in sec_types and has_figs)),
         "table_wrap": int(has_tables),
@@ -157,7 +163,7 @@ def _independent_jats_structural_signals(root: ET.Element) -> dict[str, int]:
         "sec_results_pubbias": int("publication bias" in sec_titles_blob or "funnel" in fig_captions),
         "sec_results_grade": int("certainty" in sec_titles_blob or "grade" in sec_titles_blob),
         "sec_discussion_or_lim": int("discussion" in sec_types or any("discussion" in t or "limitation" in t for t in sec_titles)),
-        "sec_protocol_or_notes": int(any(k in notes_blob for k in ("protocol", "registr", "prospero"))),
+        "sec_protocol_or_notes": int(any(k in notes_blob for k in ("protocol", "registr", "prospero", "crd.york.ac.uk", "osf.io"))),
         "funding_group_tag": int(has_funding_tag),
         "coi_notes_tag": int(has_coi_tag),
         "supp_or_data_avail": int(has_supp_or_data),

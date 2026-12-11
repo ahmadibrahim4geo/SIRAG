@@ -72,7 +72,7 @@ class Phase17CrossDomainIntegrationAndUxTest(unittest.TestCase):
             'id="v2BranchSearch"',
             'id="v2BranchFilter"',
             'id="v2BranchGrid"',
-            "BLOCKED_HUMAN",
+            "DEFERRED_ROADMAP",
             "DISABLED_READ_ONLY",
         ):
             self.assertIn(token, html)

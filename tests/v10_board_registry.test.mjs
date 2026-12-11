@@ -20,6 +20,6 @@ test("V10 board dependencies and source verification order",()=>{
  assert.ok(verify.depends_on.includes("literature-researcher"));
 });
 test("V10 registry counts are source derived",()=>{
- assert.deepEqual(deriveRegistry().counts,{skills:61,methods:128,mcp:39,board_roles:16});
+ assert.deepEqual(deriveRegistry().counts,{skills:61,methods:128,mcp:41,board_roles:16});
  assert.throws(()=>deriveRegistry("nonexistent-fixture-root"));
 });

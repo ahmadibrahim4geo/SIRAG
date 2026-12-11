@@ -66,11 +66,42 @@ REDUNDANCY_RULES = [
     ),
     (
         "ACR-R01",
+        re.compile(r"تم\s+القيام\s+بعملية\s+تحليل"),
+        "حُلِّلت",
+        "استبدال التركيب المصدري المطوّل بفعل علمي مباشر.",
+    ),
+    (
+        "ACR-R01",
         re.compile(r"فيما\s+يتعلق\s+بموضوع\s+الدراسة\s+الحالية،?\s*فإن\s+الدراسة\s+الحالية\s+تتناول"),
         "تتناول الدراسة",
         "إزالة الحشو الاستهلالي وتكرار «الدراسة الحالية».",
     ),
+    (
+        "ACR-R01",
+        re.compile(r"ومن\s+الجدير\s+بالإشارة\s+في\s+هذا\s+الصدد\s+أن\s+"),
+        "",
+        "حذف التمهيد الإنشائي غير الوظيفي («ومن الجدير بالإشارة في هذا الصدد أن»).",
+    ),
+    (
+        "ACR-R01",
+        re.compile(r"في\s+ضوء\s+ما\s+سبق\s+ذكره\s+آنفًا،?\s*"),
+        "",
+        "حذف العبارة الاستهلالية المكررة دون تغيير المعنى أو الأرقام.",
+    ),
+    (
+        "ACR-R01",
+        re.compile(r"بواسطة\s+استخدام"),
+        "باستخدام",
+        "إزالة الترادف الحرفي («بواسطة استخدام» ← «باستخدام»).",
+    ),
 ]
+
+PRIMARY_ACTIONS_V14 = frozenset({"KEEP", "CONDENSE", "REPHRASE", "MERGE", "RELOCATE", "APPENDIX", "DELETE", "DEFER"})
+SECONDARY_ACTIONS_V14 = frozenset({
+    "KEEP_AND_JUSTIFY", "SPLIT", "ADD_CROSS_REFERENCE",
+    "REPLACE_WITH_TABLE", "REPLACE_WITH_FIGURE", "REPLACE_WITH_TEXT",
+    "ADD_SUPPORTED_CONTENT", "NO_CHANGE",
+})
 
 
 def file_sha256(path: Path) -> str:
@@ -227,6 +258,22 @@ def propose_from_analysis(analysis: dict) -> dict:
                         "source_sha256": analysis["input_sha256"],
                     }
                 )
+        elif re.search(r"أولًا.*وثانيًا.*وثالثًا", txt):
+            parts = [s.strip() for s in re.split(r"؛\s*", txt) if s.strip()]
+            proposals.append(
+                {
+                    "issue_id": f"ISS-{u['unit_id']}",
+                    "unit_id": u["unit_id"],
+                    "action": "SPLIT",
+                    "alternative": "KEEP",
+                    "rule_ids": ["ACR-R06-SPLIT-MULTITOPIC"],
+                    "rationale": "فقرة مكدسة تجمع ثلاثة محاور مستقلة؛ يُقترح تقسيمها عند حدود الجمل مع حفظ كل الحقائق.",
+                    "original_snapshot": txt,
+                    "proposed_parts": parts,
+                    "proposed_text": "\n".join(parts),
+                    "source_sha256": analysis["input_sha256"],
+                }
+            )
         elif u["has_hedging_or_negation"] or "EPSG:" in txt or "CRS" in txt or "DEM" in txt:
             proposals.append(
                 {
@@ -303,37 +350,164 @@ def apply_approved_docx(
 
     # Stage copy-on-write in temporary file; rollback cleanly if any validation fails (T36)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    appendix_relocated_words = 0
+    body_deleted_words = 0
     with tempfile.TemporaryDirectory(prefix="sirag-acr-stage-") as tmp_dir:
         staged = Path(tmp_dir) / output_path.name
         shutil.copy2(source_path, staged)
         doc = Document(str(staged))
 
+        def _check_protected_facts(orig_text: str, candidate_text: str, issue_id: str) -> dict | None:
+            if extract_numbers(orig_text) != extract_numbers(candidate_text):
+                return {
+                    "status": "ROLLED_BACK",
+                    "reason": f"G12-02_NUMERIC_MISMATCH_ABORT:{issue_id}",
+                    "output_written": False,
+                    "original_sha256_preserved": file_sha256(source_path) == current_sha,
+                }
+            if any(pat.search(orig_text) and not pat.search(candidate_text) for pat in HEDGE_NEG_PATTERNS):
+                return {
+                    "status": "ROLLED_BACK",
+                    "reason": f"T02_HEDGING_LOST_ABORT:{issue_id}",
+                    "output_written": False,
+                    "original_sha256_preserved": file_sha256(source_path) == current_sha,
+                }
+            for qm in PROTECTED_QUOTE_QURAN_RE.findall(orig_text):
+                if qm not in candidate_text:
+                    return {
+                        "status": "ROLLED_BACK",
+                        "reason": f"P13_G9_PROTECTED_QUOTE_LOST_ABORT:{issue_id}",
+                        "output_written": False,
+                        "original_sha256_preserved": file_sha256(source_path) == current_sha,
+                    }
+            return None
+
+        # Pre-check context_gate for structural actions on partial excerpts
         for prop, u in operations:
-            p = doc.paragraphs[u["index"]]
-            if prop["action"] == "CONDENSE":
+            act = str(prop.get("action", "KEEP")).upper()
+            if prop.get("context_gate") == "LOCAL_ONLY_SAFE" and act in {"DELETE", "MERGE", "RELOCATE", "APPENDIX"}:
+                return {
+                    "status": "BLOCKED",
+                    "reason": f"P14_CONTEXT_GATE_LOCAL_ONLY_SAFE_BLOCKS_{act}:{prop['issue_id']}",
+                    "output_written": False,
+                    "original_sha256_preserved": file_sha256(source_path) == current_sha,
+                }
+
+        # Map original unit_id -> live paragraph object (stable across insertions)
+        para_map = {f"P-{i:04d}": p for i, p in enumerate(doc.paragraphs)}
+        appendix_entries: list[tuple[str, str]] = []
+
+        for prop, u in operations:
+            p = para_map[u["unit_id"]]
+            act = str(prop.get("action", "KEEP")).upper()
+            if act in ("CONDENSE", "REPHRASE"):
                 new_text = prop["proposed_text"]
-                # Post-edit protected-fact verification (G12-02)
-                if extract_numbers(u["text"]) != extract_numbers(new_text):
-                    return {
-                        "status": "ROLLED_BACK",
-                        "reason": f"G12-02_NUMERIC_MISMATCH_ABORT:{prop['issue_id']}",
-                        "output_written": False,
-                        "original_sha256_preserved": file_sha256(source_path) == current_sha,
-                    }
-                if any(pat.search(u["text"]) and not pat.search(new_text) for pat in HEDGE_NEG_PATTERNS):
-                    return {
-                        "status": "ROLLED_BACK",
-                        "reason": f"T02_HEDGING_LOST_ABORT:{prop['issue_id']}",
-                        "output_written": False,
-                        "original_sha256_preserved": file_sha256(source_path) == current_sha,
-                    }
+                err = _check_protected_facts(u["text"], new_text, prop["issue_id"])
+                if err:
+                    return err
+                body_deleted_words += max(0, count_words(u["text"]) - count_words(new_text))
                 p.text = new_text
                 applied.append(prop["issue_id"])
-            elif prop["action"] == "DELETE":
+            elif act == "MERGE":
+                other_uid = prop.get("merge_with_unit_id")
+                combined_orig = u["text"]
+                other_p = None
+                if other_uid:
+                    if other_uid not in para_map:
+                        return {"status": "BLOCKED", "reason": f"UNKNOWN_MERGE_TARGET:{other_uid}"}
+                    other_u = unit_by_id[other_uid]
+                    if other_u["has_bookmark"] or other_u["has_footnote"]:
+                        return {"status": "BLOCKED", "reason": f"T19_MERGE_TARGET_PROTECTED:{other_uid}"}
+                    combined_orig = u["text"] + " " + other_u["text"]
+                    other_p = para_map[other_uid]
+                new_text = prop["proposed_text"]
+                err = _check_protected_facts(combined_orig, new_text, prop["issue_id"])
+                if err:
+                    return err
+                body_deleted_words += max(0, count_words(combined_orig) - count_words(new_text))
+                p.text = new_text
+                if other_p is not None:
+                    other_p.text = ""
+                applied.append(prop["issue_id"])
+            elif act == "SPLIT":
+                parts = prop.get("proposed_parts") or [s.strip() for s in str(prop.get("proposed_text", "")).splitlines() if s.strip()]
+                if len(parts) < 2:
+                    return {"status": "BLOCKED", "reason": f"SPLIT_REQUIRES_AT_LEAST_TWO_PARTS:{prop['issue_id']}"}
+                err = _check_protected_facts(u["text"], " ".join(parts), prop["issue_id"])
+                if err:
+                    return err
+                p.text = parts[0]
+                anchor = p._element
+                for extra_part in parts[1:]:
+                    new_p = doc.add_paragraph(extra_part)
+                    if p.style is not None:
+                        new_p.style = p.style
+                    anchor.addnext(new_p._element)
+                    anchor = new_p._element
+                applied.append(prop["issue_id"])
+            elif act == "RELOCATE":
+                target_uid = prop.get("target_unit_id")
+                if not target_uid or target_uid not in para_map:
+                    return {"status": "BLOCKED", "reason": f"RELOCATE_MISSING_TARGET_UNIT:{prop['issue_id']}"}
+                if u["has_bookmark"] or u["has_footnote"]:
+                    return {"status": "BLOCKED", "reason": f"T19_RELOCATE_SOURCE_PROTECTED:{u['unit_id']}"}
+                target_p = para_map[target_uid]
+                moved_text = prop.get("proposed_text") or u["text"]
+                err = _check_protected_facts(u["text"], moved_text, prop["issue_id"])
+                if err:
+                    return err
+                new_p = doc.add_paragraph(moved_text)
+                if p.style is not None:
+                    new_p.style = p.style
+                target_p._element.addnext(new_p._element)
+                p.text = prop.get("cross_reference_stub") or ""
+                applied.append(prop["issue_id"])
+            elif act == "APPENDIX":
+                if u["has_bookmark"] or u["has_footnote"]:
+                    return {"status": "BLOCKED", "reason": f"T19_APPENDIX_SOURCE_PROTECTED:{u['unit_id']}"}
+                app_label = prop.get("appendix_ref") or f"ملحق ({len(appendix_entries) + 1})"
+                moved_body = prop.get("appendix_text") or u["text"]
+                stub = prop.get("cross_reference_stub") or f"[نُقلت التفاصيل إلى {app_label} مع الإبقاء على الخلاصة العلمية في المتن]."
+                appendix_relocated_words += count_words(moved_body)
+                appendix_entries.append((app_label, moved_body))
+                p.text = stub
+                applied.append(prop["issue_id"])
+            elif act == "ADD_CROSS_REFERENCE":
+                ref_note = str(prop.get("cross_reference_text") or prop.get("proposed_text") or "").strip()
+                if not ref_note:
+                    return {"status": "BLOCKED", "reason": f"ADD_CROSS_REFERENCE_EMPTY:{prop['issue_id']}"}
+                p.text = f"{u['text'].rstrip()} ({ref_note})" if not u["text"].rstrip().endswith(")") else f"{u['text'].rstrip()} {ref_note}"
+                applied.append(prop["issue_id"])
+            elif act in ("REPLACE_WITH_TABLE", "REPLACE_WITH_FIGURE", "REPLACE_WITH_TEXT"):
+                new_text = str(prop.get("proposed_text") or "").strip()
+                if not new_text:
+                    return {"status": "BLOCKED", "reason": f"{act}_MISSING_PROPOSED_TEXT:{prop['issue_id']}"}
+                err = _check_protected_facts(u["text"], new_text, prop["issue_id"])
+                if err:
+                    return err
+                p.text = new_text
+                applied.append(prop["issue_id"])
+            elif act == "ADD_SUPPORTED_CONTENT":
+                ev_refs = prop.get("evidence_refs") or []
+                addition = str(prop.get("proposed_text") or "").strip()
+                if not ev_refs or not addition:
+                    skipped.append({"issue_id": prop["issue_id"], "reason": "AUTHOR_INPUT_REQUIRED_NO_VERIFIED_EVIDENCE"})
+                    continue
+                p.text = f"{u['text'].rstrip()} {addition}"
+                applied.append(prop["issue_id"])
+            elif act == "DELETE":
+                body_deleted_words += count_words(u["text"])
                 p.text = ""
                 applied.append(prop["issue_id"])
+            elif act in ("KEEP", "DEFER", "KEEP_AND_JUSTIFY", "NO_CHANGE"):
+                skipped.append({"issue_id": prop["issue_id"], "reason": f"NON_MUTATING_ACTION:{act}"})
             else:
-                skipped.append({"issue_id": prop["issue_id"], "reason": f"NON_MUTATING_ACTION:{prop['action']}"})
+                skipped.append({"issue_id": prop["issue_id"], "reason": f"UNSUPPORTED_ACTION:{act}"})
+
+        if appendix_entries:
+            doc.add_heading("الملحق (Appendix — مواد منقولة بقرار ترشيد)", level=1)
+            for lbl, body in appendix_entries:
+                doc.add_paragraph(f"{lbl}: {body}")
 
         doc.save(str(staged))
 
@@ -373,6 +547,8 @@ def apply_approved_docx(
             "before": before_words,
             "after": after_words,
             "deleted_words": before_words - after_words,
+            "body_words_deleted_or_condensed": body_deleted_words,
+            "appendix_relocated_words": appendix_relocated_words,
             "body_word_reduction": reduction_ratio,
         },
         "render_validation": render_validation,
@@ -565,11 +741,23 @@ def run_section15_e2e_demo() -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="SIRAG P12 Safe Copy-on-Write ACR Document Engine")
+    import sys as _sys
+    for _stream in (_sys.stdout, _sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+    ap = argparse.ArgumentParser(description="SIRAG P12/P14 Safe Copy-on-Write ACR Document Engine")
     ap.add_argument("--run-e2e-demo", action="store_true")
     ap.add_argument("--run-multipage-word-com", action="store_true")
     ap.add_argument("--word-com", action="store_true")
     ap.add_argument("--analyze-docx", type=Path)
+    ap.add_argument("--apply-docx", type=Path)
+    ap.add_argument("--target", type=Path)
+    ap.add_argument("--approved-ids", nargs="+", default=None)
+    ap.add_argument("--expected-sha256", default=None)
+    ap.add_argument("--plan-json", type=Path, default=None)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
@@ -582,6 +770,21 @@ def main() -> int:
         return 0 if res.get("status") == "PASS_SYNTHETIC_MULTIPAGE" else 1
     if args.run_e2e_demo:
         print(json.dumps(run_section15_e2e_demo(), ensure_ascii=False, indent=2))
+        return 0
+    if args.apply_docx:
+        if not args.target:
+            ap.error("--target required with --apply-docx")
+        plan = json.loads(args.plan_json.read_text(encoding="utf-8")) if args.plan_json else propose_from_analysis(analyze_docx(args.apply_docx))
+        approved_ids = args.approved_ids or []
+        res = apply_approved_docx(
+            args.apply_docx,
+            args.target,
+            plan,
+            approved_issue_ids=approved_ids,
+            expected_source_sha256=args.expected_sha256,
+            word_com=args.word_com,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     if args.analyze_docx:
         a = analyze_docx(args.analyze_docx)

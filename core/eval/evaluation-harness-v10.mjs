@@ -189,12 +189,12 @@ export function evaluatePairedSkillLiftExperiment(experiment = {}) {
     issues.push("P09-R06_SIMULATED_RUN_CANNOT_CLAIM_LIVE_E2E");
   }
 
-  // Reviewer & Gold honesty (AW-T036, V9-T027, E26)
+  // Reviewer & Gold honesty (AW-T036, V9-T027, E26, P14 §10.4 ج-1)
   const reviewerKind = String(experiment.reviewer_kind || "AUTOMATED").toUpperCase();
   let goldStatus = "NOT_CLAIMED";
   if (experiment.claimed_human_gold === true) {
     if (reviewerKind !== "INDEPENDENT_QUALIFIED_HUMAN") {
-      goldStatus = "BLOCKED_HUMAN";
+      goldStatus = "DEFERRED_ROADMAP";
       issues.push(reviewerKind === "USER_FEEDBACK"
         ? "E26_ANONYMOUS_USER_FEEDBACK_IS_NOT_HUMAN_GOLD"
         : "AW-T036_V9-T027_NON_HUMAN_OR_LLM_JUDGE_CANNOT_CERTIFY_HUMAN_GOLD");

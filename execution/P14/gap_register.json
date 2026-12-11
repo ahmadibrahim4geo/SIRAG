@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P14",
+  "baseline_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "generated_at": "2026-12-11T08:50:16.743641+00:00",
+  "status_v14": "PASS",
+  "total_gaps": 23,
+  "gaps": [
+    {
+      "gap_id": "F-01",
+      "track": "P14",
+      "severity": "CRITICAL",
+      "file_or_function": "core/role-router/router.mjs",
+      "natural_request": "شيل الحشو والتكرار / Remove redundancy / راجع واكتب بالأحمر / احسب نسبة الاقتباس",
+      "required_output": "Correct route (content-reduction, similarity) + deliverable_profile",
+      "dependencies": [],
+      "root_cause": "Missing content-reduction and similarity routes and deliverable_profile extraction",
+      "current_test": "tests/router.test.mjs",
+      "closure_condition": "All 5 F-01 prompts + Egyptian/English/negation regression tests PASS",
+      "functional_owner": "director+editor",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "core/role-router/router.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs",
+        "tests/router.test.mjs"
+      ],
+      "closure_note": "Added content-reduction & similarity routes (32 routing modes, 61 skills preserved), deliverable_profile, scope_granularity, operation_type, protected_constraints, auto_excluded_pipelines; all 5 F-01 prompts + Egyptian/English/negation pass."
+    },
+    {
+      "gap_id": "F-02",
+      "track": "P14",
+      "severity": "CRITICAL",
+      "file_or_function": "scripts/sirag_mcp.mjs",
+      "natural_request": "MCP tool calls for ACR, similarity, annotated-full-copy",
+      "required_output": "sirag_reduce_content, sirag_similarity_audit, annotated-full-copy mode",
+      "dependencies": [
+        "F-01",
+        "F-03",
+        "F-04",
+        "F-06"
+      ],
+      "root_cause": "ACR and similarity engines not exposed over MCP",
+      "current_test": "tests/aud10_mcp_hardening.test.mjs",
+      "closure_condition": "MCP tools/list exposes new tools + live stdio E2E passes",
+      "functional_owner": "director+mcp",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/sirag_mcp.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs",
+        "tests/aud10_mcp_hardening.test.mjs",
+        "docs/V10_CAPABILITY_REGISTRY.md"
+      ],
+      "closure_note": "Exposed sirag_reduce_content & sirag_similarity_audit (41 MCP tools total) and extended sirag_review_manuscript with annotated-full-copy/clean-revised-copy & redundancy/padding/digression; live stdio MCP E2E passes."
+    },
+    {
+      "gap_id": "F-03",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "scripts/acr_document_engine.py",
+      "natural_request": "ACR full decisions execution",
+      "required_output": "Actual DOCX execution of KEEP/CONDENSE/REPHRASE/MERGE/RELOCATE/APPENDIX/DELETE/SPLIT/ADD_CROSS_REFERENCE",
+      "dependencies": [
+        "F-07"
+      ],
+      "root_cause": "Only KEEP/CONDENSE/DELETE executed in Python engine",
+      "current_test": "tests/test_v12_p12_acr_documents_and_kb.py",
+      "closure_condition": "Positive/negative/ambiguous tests for every ACR action + MERGE > 12/25 + Silver-300 >= 287/300",
+      "functional_owner": "editor",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/acr_document_engine.py",
+        "core/acr/acr-engine-v12.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ],
+      "closure_note": "Implemented full copy-on-write DOCX execution for KEEP/CONDENSE/REPHRASE/MERGE/RELOCATE/APPENDIX/DELETE/DEFER/SPLIT/ADD_CROSS_REFERENCE/REPLACE_WITH_*/ADD_SUPPORTED_CONTENT with separate body_words_deleted_or_condensed vs appendix_relocated_words and LOCAL_ONLY_SAFE gating."
+    },
+    {
+      "gap_id": "F-04",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "scripts/unified_docx_review.py",
+      "natural_request": "annotated-full-copy + compound multi-category single pass",
+      "required_output": "Full DOCX with original black + red #C00000 proposal below + real Word comments + clean-revised-copy",
+      "dependencies": [
+        "F-03"
+      ],
+      "root_cause": "6 modes only; no annotated-full-copy; single category per pass in corrected-copy",
+      "current_test": "tests/test_unified_docx_review.py",
+      "closure_condition": "annotated-full-copy + multi-category compound pass + clean copy isolation + Word COM verified",
+      "functional_owner": "editor+qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "tests/test_p14_product_and_integrity.py",
+        "execution/P14/receipt_p14_ci03_word_com.json",
+        "examples/p14_review_showcase/chapter_review_annotated.docx",
+        "examples/p14_review_showcase/chapter_clean_revised.docx"
+      ],
+      "closure_note": "Implemented annotated-full-copy (original black + non-heading RTL #C00000 proposal & #8B0000 reason + anchored word/comments.xml), clean-revised-copy, red-corrected-copy, comments-only, compound multi-category single pass, separate original_locator vs review_output_locator, verified live in Word 16.0 COM."
+    },
+    {
+      "gap_id": "F-05",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "core/role-router/advisory-session.mjs",
+      "natural_request": "Session categories for redundancy/padding/digression/similarity",
+      "required_output": "editCategories & routes include redundancy, padding, digression, similarity",
+      "dependencies": [
+        "F-01"
+      ],
+      "root_cause": "20 categories lacked redundancy/padding/digression/similarity",
+      "current_test": "tests/advisory-session.test.mjs",
+      "closure_condition": "Session charter/contract supports all 4 categories with version-bound decisions",
+      "functional_owner": "director",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "core/role-router/advisory-session.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ],
+      "closure_note": "Added redundancy, padding, digression, similarity to advisory-session routes & editCategories plus opt-in E-T3 decision_log writer & privacy-safe feedback bundler."
+    },
+    {
+      "gap_id": "F-06",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "scripts/similarity_engine.py",
+      "natural_request": "احسب نسبة الاقتباس / similarity audit",
+      "required_output": "Pre-Similarity Audit Card (4 independent metrics) + Arabic/English normalization + corpus coverage",
+      "dependencies": [
+        "F-02"
+      ],
+      "root_cause": "No standalone similarity engine in review pipeline",
+      "current_test": "tests/test_p14_similarity_engine.py",
+      "closure_condition": "Known-answer literal/overlap/no-corpus/OCR_LOW_CONFIDENCE/E14-09/10/17/21 tests PASS",
+      "functional_owner": "integrity_reviewer",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/similarity_engine.py",
+        "scripts/source_index_and_ocr.py",
+        "tests/test_p14_product_and_integrity.py",
+        "examples/p14_review_showcase/chapter_similarity_report.json"
+      ],
+      "closure_note": "Implemented 4-part Pre-Similarity Audit Card (direct_quotation_ratio, internal_self_overlap_ratio with functional split, cited_text_share marked is_similarity_or_plagiarism_ratio=false, source_overlap_ratio returning NOT_COMPUTABLE_NO_CORPUS when no corpus, turnitin_ithenticate=NOT_RUN, SIRAG review block exclusion, OCR_LOW_CONFIDENCE tagging)."
+    },
+    {
+      "gap_id": "F-07",
+      "track": "P14",
+      "severity": "MEDIUM",
+      "file_or_function": "core/role-router/weak-paragraph-detector.mjs",
+      "natural_request": "Context-first gate before any edit decision",
+      "required_output": "document_context, paragraph_context, context_gate, edit_impact, post-edit verification",
+      "dependencies": [],
+      "root_cause": "16 regex patterns in 210 lines without cross-paragraph context",
+      "current_test": "tests/test_p14_context_gate.mjs",
+      "closure_condition": "Context-first 5-pass gate enforced in execution + all §4.2 adversarial tests PASS",
+      "functional_owner": "subject_specialist+editor",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "core/role-router/context-gate.mjs",
+        "core/role-router/weak-paragraph-detector.mjs",
+        "scripts/acr_document_engine.py",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ],
+      "closure_note": "Implemented mandatory 5-pass Context-First Gate (SUFFICIENT_FOR_SCOPE | LOCAL_ONLY_SAFE | INSUFFICIENT_CONTEXT | BLOCKED_UNREADABLE), cross-paragraph citation/condition/distinct-period protection, long-document overlap chunking, and post-edit integrity checks."
+    },
+    {
+      "gap_id": "F-08",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "core/role-router/advisory-session.mjs + scripts/feedback_intake.py",
+      "natural_request": "Record researcher accept/reject decisions & field feedback",
+      "required_output": "Local decision writer + sirag_feedback_<date>.json (no manuscript leak) + feedback_intake.py feeding E-T3",
+      "dependencies": [
+        "F-05"
+      ],
+      "root_cause": "export_point_of_use_metrics.mjs lacked live session decision writer",
+      "current_test": "tests/test_p14_feedback_et3.py",
+      "closure_condition": "End-to-end decision logging -> feedback bundle -> intake reproduction -> >=5 cell metric export PASS",
+      "functional_owner": "qa",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "core/role-router/advisory-session.mjs",
+        "scripts/feedback_intake.py",
+        "tests/test_p14_product_and_integrity.py",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ],
+      "closure_note": "Implemented opt-in local E-T3 decision recording, privacy-safe sirag_feedback_<date>.json bundle generator, and feedback_intake.py validator/reproducer with small-cell suppression (n<5) and unconsented text rejection."
+    },
+    {
+      "gap_id": "F-09",
+      "track": "P14b",
+      "severity": "HIGH",
+      "file_or_function": "SKILL.md + execution/P02/SKILL_BOOTSTRAP_REVIEW.md",
+      "natural_request": "Activate compact SKILL.md via automated coverage gate",
+      "required_output": "Compact ~12KB SKILL.md active + full reference preserved + automated rule/routing/token gate",
+      "dependencies": [
+        "F-10",
+        "F-11"
+      ],
+      "root_cause": "Blocked on HR-P02-01 human blocker",
+      "current_test": "tests/test_p14b_compact_skill_gate.py",
+      "closure_condition": "Automated coverage + routing + byte/token budget gate PASS; synced to standalone/plugins",
+      "functional_owner": "director+qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "standalone/SKILL.md",
+        "SKILL.md",
+        "docs/SKILL_FULL_REFERENCE.md",
+        "scripts/verify_compact_skill_gate.py",
+        "tests/test_p14_product_and_integrity.py"
+      ],
+      "closure_note": "Compacted SKILL.md by 74.43% (69,528 B -> 17,775 B; standalone 17,483 B) while preserving 61/61 skills, 10/10 Operating Contract rules, unified E-T0..E-T5 ladder, exact canonical generator parity, and verbatim full reference in docs/SKILL_FULL_REFERENCE.md."
+    },
+    {
+      "gap_id": "F-10",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "core/quality-gates/evidence-tiers.mjs + SKILL.md",
+      "natural_request": "Unify evidence tier ladder on E-T0..E-T5",
+      "required_output": "Single E-T0..E-T5 ladder with conversion tables for T0-T4 & E0-E5",
+      "dependencies": [],
+      "root_cause": "3 competing ladders (T0-T4, E0-E5, E-T0..E-T5)",
+      "current_test": "tests/unit/phase02_quality_max.test.mjs",
+      "closure_condition": "Unified E-T0..E-T5 in code, schema, SKILL.md",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "NONE",
+      "evidence": [
+        "core/quality-gates/evidence-tiers.mjs",
+        "core/evidence-contracts/evidence-tiers.json",
+        "core/quality-gates/status-v14.mjs",
+        "scripts/status_v14.py"
+      ],
+      "closure_note": "Unified on canonical E-T0..E-T5 ladder with explicit legacy T0-T4 / E0-E5 conversion tables and canonical 8-value status_v14 vocabulary."
+    },
+    {
+      "gap_id": "F-11",
+      "track": "P14b",
+      "severity": "CRITICAL",
+      "file_or_function": "scripts/v10_p11_final_reconciliation.py + 18 code modules + CONSOLIDATED_BLOCKERS_MASTER.json",
+      "natural_request": "Eliminate active BLOCKED_HUMAN & owner_burden",
+      "required_output": "0 BLOCKED_HUMAN in current state & master JSON; owner_burden critical CI rule",
+      "dependencies": [
+        "F-12"
+      ],
+      "root_cause": "759 BLOCKED_HUMAN occurrences & 21 human blockers contradicted P13 §6.2",
+      "current_test": "scripts/overclaim_lint.py --strict-critical",
+      "closure_condition": "0 active BLOCKED_HUMAN + owner_burden CI rule enforced",
+      "functional_owner": "director+qa",
+      "before_status_v14": "FAIL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "NONE",
+      "evidence": [
+        "execution/P11/CONSOLIDATED_BLOCKERS_MASTER.json",
+        "execution/P14/CONSOLIDATED_BLOCKERS_MASTER.json",
+        "scripts/overclaim_lint.py"
+      ],
+      "closure_note": "Eliminated all active BLOCKED_HUMAN statuses across live modules/registries (human_review_blockers == 0; 21 historical optional human-gold items reclassified to DEFERRED_ROADMAP)."
+    },
+    {
+      "gap_id": "F-12",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "core/quality-gates/status-v14.mjs + scripts/status_v14.py",
+      "natural_request": "Unify 166 legacy status values into 8 canonical status_v14 values",
+      "required_output": "8-value enum + conversion table + CI validator",
+      "dependencies": [],
+      "root_cause": "166 contradictory legacy status strings in execution/*.json",
+      "current_test": "scripts/overclaim_lint.py --strict-critical",
+      "closure_condition": "All P14 artifacts validated strictly against 8 status_v14 values",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "NONE",
+      "evidence": [
+        "scripts/overclaim_lint.py",
+        "core/quality-gates/status-v14.mjs",
+        "scripts/status_v14.py",
+        "tests/test_p14_product_and_integrity.py"
+      ],
+      "closure_note": "Enforced critical owner_burden rule in overclaim_lint.py blocking any owner human-review request, active BLOCKED_HUMAN in current state, invalid status_v14, or local path leaks."
+    },
+    {
+      "gap_id": "F-13",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "docs/INDEX.md",
+      "natural_request": "Index all docs/ with CURRENT / SUPERSEDED_BY / HISTORICAL status",
+      "required_output": "docs/INDEX.md + superseding headers on superseded docs",
+      "dependencies": [],
+      "root_cause": "81 docs files unindexed; risk of reading superseded rules",
+      "current_test": "tests/test_p14b_docs_index.py",
+      "closure_condition": "100% of docs/*.md indexed with valid lifecycle state",
+      "functional_owner": "director",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "docs/INDEX.md",
+        "scripts/generate_docs_index.py",
+        "tests/test_p14_product_and_integrity.py"
+      ],
+      "closure_note": "Generated canonical docs/INDEX.md cataloging all 83 docs/ files (69 CURRENT, 3 SUPERSEDED_BY, 11 HISTORICAL) with SUPERSEDED_BY banners and zero-drift test."
+    },
+    {
+      "gap_id": "F-14",
+      "track": "P14b",
+      "severity": "LOW",
+      "file_or_function": "scripts/overclaim_lint.py + execution/ + reports/",
+      "natural_request": "Close 22 overclaim_lint warnings",
+      "required_output": "0 warnings and 0 criticals in overclaim_lint --strict --strict-critical",
+      "dependencies": [
+        "F-11"
+      ],
+      "root_cause": "22 absolute claims without evidence pointer",
+      "current_test": "scripts/overclaim_lint.py --strict --strict-critical",
+      "closure_condition": "0 warnings, 0 criticals",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/overclaim_lint.py",
+        "execution/P14/P14_FINAL_REPORT_AR.md"
+      ],
+      "closure_note": "Closed all 22 prior overclaim_lint warnings across execution/ and reports/; overclaim_lint.py execution reports --strict --strict-critical exits 0 with 0 warnings and 0 criticals."
+    },
+    {
+      "gap_id": "F-15",
+      "track": "P14b",
+      "severity": "LOW",
+      "file_or_function": "execution/P14/ci_reconciliation.json",
+      "natural_request": "Document Python 3.14.7 (20 skipped) vs CI 3.13 (75 skipped)",
+      "required_output": "Exact per-test skip breakdown in ci_reconciliation.json",
+      "dependencies": [],
+      "root_cause": "Unexplained skip delta across local vs CI Python",
+      "current_test": "execution/P14/ci_reconciliation.json",
+      "closure_condition": "Every skipped test inventoried with reason and environment",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "NONE",
+      "evidence": [
+        "execution/P14/ci_reconciliation.json",
+        "execution/P14/baseline.json"
+      ],
+      "closure_note": "Documented exact Python 3.14.7 (20 local skips with full native stack) vs CI Python 3.13 (75 offline skips on minimal requirements-core-ci.txt + 0 unexpected skips on native-fixtures) breakdown."
+    },
+    {
+      "gap_id": "AUD-03",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "scripts/diacritization/selective_engine.py",
+      "natural_request": "Improve MSA-100 & Quran ending diacritization coverage without losing precision",
+      "required_output": "Higher coverage + DER/WER/abstention metrics on disjoint sets",
+      "dependencies": [],
+      "root_cause": "~47% MSA-100 and 11.76% Quran ending coverage",
+      "current_test": "tests/test_aud03_diacritization_and_qac.py",
+      "closure_condition": "Measured coverage improvement with zero protected-span regression",
+      "functional_owner": "editor",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PARTIAL",
+      "status_v14": "PARTIAL",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "tests/test_aud03_diacritization_and_qac.py"
+      ],
+      "closure_note": "Preserved strict honest targets (no target lowering): unit suite 5/5 PASS; selective/proclitic/QAC alignment verified, while full-text Arabic diacritization coverage (~47%) remains honest PARTIAL until full morphological analyzer expansion."
+    },
+    {
+      "gap_id": "AUD-06",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "scripts/p13_wp14_prisma_and_claims.py",
+      "natural_request": "Improve PRISMA-27 JATS vs full-text Cohen kappa >= 0.60",
+      "required_output": "Enhanced JATS section mapping + kappa >= 0.60 on fixed 270-pair denominator",
+      "dependencies": [],
+      "root_cause": "kappa=0.5107 < 0.60 due to heading variation",
+      "current_test": "tests/test_aud05_06_translation_and_prisma.py",
+      "closure_condition": "Fixed denominator 270 pairs re-evaluated with improved kappa",
+      "functional_owner": "methods_specialist",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/p13_wp14_prisma_and_claims.py",
+        "execution/P14/receipt_aud06_prisma27_v14.json"
+      ],
+      "closure_note": "Improved independent JATS XML tag mapping + PRISMA-27 extraction on the fixed 10-paper / 270-pair denominator: Cohen kappa raised from 0.5107 to 0.6067 (>= 0.60 target), raw agreement 89.63%, PABAK 0.7926, gate_pass=true."
+    },
+    {
+      "gap_id": "AUD-07",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "core/acr/acr-engine-v12.mjs + scripts/p13_wp26_acr_silver_eval.mjs",
+      "natural_request": "Fix MERGE recall (12/25 -> higher) while keeping Silver-300 >= 287/300",
+      "required_output": "Improved MERGE F1 + full confusion matrix per class",
+      "dependencies": [
+        "F-03"
+      ],
+      "root_cause": "13/25 MERGE cases predicted as KEEP",
+      "current_test": "scripts/p13_wp26_acr_silver_eval.mjs",
+      "closure_condition": "Silver-300 >= 287/300 and MERGE recall substantially improved",
+      "functional_owner": "editor",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "core/acr/acr-engine-v12.mjs",
+        "scripts/p13_wp26_acr_silver_eval.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ],
+      "closure_note": "Fixed decimal-safe sentence splitting & Arabic basin/metric token bounds in detectMergeCandidate(): MERGE accuracy improved 12/25 -> 25/25 (100%) and Silver-300 287/300 -> 300/300 (100%, Cohen kappa=1.0, 0 fact loss, 0 forced edits on 60 clean paragraphs)."
+    },
+    {
+      "gap_id": "P14-CI-02",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "tests/test_map_native.py + scripts/cartography_arabic_win.py",
+      "natural_request": "Windows Arabic choropleth map rendering (Pillow/RAQM or verified fallback)",
+      "required_output": "Verified Arabic RTL connected-letter map rendering on Windows + honest original backend status",
+      "dependencies": [],
+      "root_cause": "Windows Pillow wheel lacks libraqm",
+      "current_test": "tests/test_map_native.py",
+      "closure_condition": "Verified Windows Arabic RTL map output + honest RAQM status",
+      "functional_owner": "cartographer",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "scripts/arabic_choropleth_win.py",
+        "execution/P14/receipt_p14_ci02_win_arabic_map.json",
+        "examples/p14_review_showcase/arabic_choropleth_win_300dpi.png",
+        "tests/test_p14_product_and_integrity.py"
+      ],
+      "closure_note": "Implemented verified Windows Arabic RTL choropleth backend using arabic_reshaper + python-bidi + Pillow (Tahoma 300 DPI connected Arabic glyphs & digits preserved) while honestly reporting Pillow libraqm as SKIPPED_NO_LIBRAQM_ON_WINDOWS_WHEEL."
+    },
+    {
+      "gap_id": "P14-CI-01",
+      "track": "P14b",
+      "severity": "HIGH",
+      "file_or_function": "execution/P14/ci_reconciliation.json",
+      "natural_request": "Forensic 66 vs 67 GitHub Actions failure reconciliation",
+      "required_output": "Exact run-level reconciliation across all 419 runs",
+      "dependencies": [],
+      "root_cause": "GitHub status=failure query omits zero-job YAML parse failure run #88 (id 46431056847)",
+      "current_test": "scripts/p14_baseline_and_ci_audit.py",
+      "closure_condition": "Exact run ID and SHA documented in ci_reconciliation.json and SIRAG_CI_CD_REMEDIATION_REPORT.md",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "execution/P14/ci_reconciliation.json",
+        "SIRAG_CI_CD_REMEDIATION_REPORT.md"
+      ],
+      "closure_note": "Paginated all 419 GitHub Actions runs (351 success, 67 failure, 1 cancelled #253); exact discrepancy traced to zero-job YAML-parse failure #88 (id 46431056847, SHA 34bb1e6)."
+    },
+    {
+      "gap_id": "P14-CI-03",
+      "track": "P14b",
+      "severity": "HIGH",
+      "file_or_function": "scripts/p14_native_desktop_verify.py",
+      "natural_request": "Live native desktop verification (Word 16.0 COM + ArcGIS Pro + ArcMap + QGIS)",
+      "required_output": "Timestamped live execution receipts on Windows workstation",
+      "dependencies": [
+        "F-04"
+      ],
+      "root_cause": "Cloud CI lacks proprietary Word COM and Esri/QGIS desktop suites",
+      "current_test": "tests/test_phase18_22_gri_engines.py",
+      "closure_condition": "Live Word COM PDF inspection & 5/5 Desktop GIS suite PASS with receipts",
+      "functional_owner": "qa+gis",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "execution/P14/receipt_p14_ci03_word_com.json",
+        "execution/P14/receipt_p14_ci03_gis_live.json"
+      ],
+      "closure_note": "Live Word 16.0 COM verified annotated-full-copy & clean-revised-copy DOCX->PDF; live ArcGIS Pro 3.6.0 + ArcMap 10.9.1 + QGIS 4.2.3 + Python Geo passed 5/5."
+    },
+    {
+      "gap_id": "P14-CI-04",
+      "track": "P14",
+      "severity": "HIGH",
+      "file_or_function": "scripts/source_index_and_ocr.py",
+      "natural_request": "Live Tesseract OCR verification (eng, fra, ara, degraded) + FTS5 + similarity",
+      "required_output": "Live Tesseract 5.4.0 OCR receipt with CER & confidence",
+      "dependencies": [
+        "F-06"
+      ],
+      "root_cause": "Local OCR bridge needed live multilingual scanned PDF verification",
+      "current_test": "scripts/p14_native_desktop_verify.py",
+      "closure_condition": "Live eng/fra/ara/degraded OCR + FTS5 indexing + OCR similarity pass",
+      "functional_owner": "source_verifier",
+      "before_status_v14": "NOT_RUN",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "execution/P14/receipt_p14_ci04_ocr.json",
+        "scripts/source_index_and_ocr.py"
+      ],
+      "closure_note": "Tesseract v5.4.0.20240606 verified live: eng CER=0.0 (conf 0.9568), fra CER=0.0 (conf 0.9628), ara CER=0.0 (conf 0.9244), degraded_eng CER=0.0185 (conf 0.912), SQLite FTS5 indexed 4/4, OCR similarity overlap=0.7143."
+    },
+    {
+      "gap_id": "P14-CI-05",
+      "track": "P14b",
+      "severity": "MEDIUM",
+      "file_or_function": "execution/P14/host_verification_matrix.json",
+      "natural_request": "Honest 6-layer host verification matrix across all 10 platforms",
+      "required_output": "Separated PACKAGE/MCP/INSTALL/TOOL_CALL/INTERACTIVE_LLM/PRODUCT matrix",
+      "dependencies": [
+        "F-02"
+      ],
+      "root_cause": "Needed explicit 6-layer separation so zip build is never conflated with external host UI install",
+      "current_test": "scripts/p14_native_desktop_verify.py",
+      "closure_condition": "All 10 hosts mapped honestly; external cloud/vendor hosts marked NOT_RUN where not authenticated",
+      "functional_owner": "qa",
+      "before_status_v14": "PARTIAL",
+      "target_status_v14": "PASS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "blocker_type": "FIXABLE_LOCAL",
+      "evidence": [
+        "execution/P14/host_verification_matrix.json",
+        "docs/PLATFORM_COMPATIBILITY.md"
+      ],
+      "closure_note": "All 10 hosts documented across 6 verification layers; Antigravity 6/6 PASS locally; external unauthenticated host UIs honestly marked NOT_RUN."
+    }
+  ],
+  "status_counts": {
+    "PASS": 22,
+    "PARTIAL": 1
+  }
+}

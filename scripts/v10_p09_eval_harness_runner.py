@@ -85,7 +85,7 @@ def build_p09_eval_bundle(write_reports: bool = False) -> dict:
             "legacy_b0_b1_diagnostic_receipts": 218079,
             "quality_max_v2_checks_and_q08": {"checks": 42000, "tasks": 2000},
             "b4_synthetic_silver_gold_target": {"total": 2240000, "executed": 0, "status": "TARGET_NOT_CLAIMED_EXECUTED"},
-            "independent_human_gold_e5_target": {"dia": 20000, "tr": 20000, "human_completed": 0, "status": "BLOCKED_HUMAN"},
+            "independent_human_gold_e5_target": {"dia": 20000, "tr": 20000, "human_completed": 0, "status": "DEFERRED_ROADMAP", "status_v14": "DEFERRED_ROADMAP"},
             "v10_agentic_catalog_rows": 120,
             "v9_regression_catalog_rows": 49,
             "v6_awib_scenarios_rows": 40,
@@ -113,7 +113,7 @@ def build_p09_eval_bundle(write_reports: bool = False) -> dict:
             {"skip_category": "dependency_missing", "module": "jsonschema / scikit-learn / xgboost / xarray / tiktoken", "severity": "normal", "fix_owner": "CI native-fixtures (installed & passing in Linux CI)", "target_phase": "P09", "status": "RESOLVED_IN_CI_NATIVE_FIXTURES"},
             {"skip_category": "platform_mismatch", "module": "Pillow RAQM Arabic shaping on Windows", "severity": "normal", "fix_owner": "CI academic-render / Matplotlib RTL fallback", "target_phase": "P10", "status": "PASSES_IN_CI_LINUX"},
             {"skip_category": "host_unavailable", "module": "External IDE/Web agent hosts not installed locally (Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Claude.ai)", "severity": "critical_for_full_host_claim", "fix_owner": "Researcher/Owner manual 4-probe verification", "target_phase": "P11", "status": "OPEN_NOT_RUN"},
-            {"skip_category": "policy_block", "module": "Independent qualified human review (Gold AWIB, 128 methods V9-B08, Arabic/multilingual human benchmark)", "severity": "critical_for_gold_claim", "fix_owner": "Independent human domain/language specialists", "target_phase": "P11", "status": "BLOCKED_HUMAN"},
+            {"skip_category": "roadmap_optional", "module": "Optional independent human review (Gold AWIB, 128 methods V9-B08, Arabic/multilingual human benchmark)", "severity": "optional_roadmap", "fix_owner": "Post-release community / researcher feedback (E-T3)", "target_phase": "ROADMAP", "status": "DEFERRED_ROADMAP", "status_v14": "DEFERRED_ROADMAP"},
         ],
     }
 
@@ -124,12 +124,12 @@ def build_p09_eval_bundle(write_reports: bool = False) -> dict:
         "axes": [
             {"axis": "1_Governance_Scope_Contracts", "gates": ["A01-A04", "V10-G01-G05"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "Tokenizer & compact SKILL semantic review open"},
             {"axis": "2_Evidence_Citations_BlueMarks", "gates": ["A05-A09", "V10-G08"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "Local Tesseract OCR & independent human review"},
-            {"axis": "3_Language_Arabic_Multilingual_AWIB", "gates": ["A17-A21", "V5-A01-A08", "ML-A01-A07", "AW-A01-A11", "V10-G09"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "BLOCKED_HUMAN (AWIB approvals, dual-rater Arabic/MQM)"},
-            {"axis": "4_Knowledge_GeoLex_RAG_Groundwater", "gates": ["A01", "A17", "A24", "V10-G10"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "BLOCKED_HUMAN (17,954 unresolved Arabic terms, FAO AGROVOC legal)"},
-            {"axis": "5_GIS_Compute_Desktop_Cartography", "gates": ["A12-A15", "V9-B08", "V9-B13", "V10-G11"], "automated_status": "PASS_LOCAL_4_ENGINES", "human_host_blocker": "BLOCKED_HUMAN (V9-B08 0/128 human accepted, AW-A05)"},
-            {"axis": "6_Integrations_MCP_Security_SBOM", "gates": ["A04", "A22-A25", "A28-A29", "V9-B12", "V10-G03-G04", "V10-G12"], "automated_status": "PASS_LIVE_STDIO_AND_SBOM", "human_host_blocker": "Legal review for optional third-party MCPs"},
-            {"axis": "7_Installation_Compatibility_Hosts", "gates": ["A26-A29", "A34", "V9-B09", "V10-G13-G14"], "automated_status": "PASS_LOCAL_FIXTURES", "human_host_blocker": "External uninstalled host UI E2E NOT_RUN; P11 release deferred"},
-            {"axis": "8_Evaluation_Harness_Observability", "gates": ["A30-A33", "V9-B06-B07", "V9-B15", "V10-G15-G16"], "automated_status": "PASS_AUTOMATED_HARNESS", "human_host_blocker": "Live multi-model paired A/B trials & Human Gold BLOCKED_HUMAN"},
+            {"axis": "3_Language_Arabic_Multilingual_AWIB", "gates": ["A17-A21", "V5-A01-A08", "ML-A01-A07", "AW-A01-A11", "V10-G09"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "DEFERRED_ROADMAP (optional E-T5 human dual-rater; E-T1/E-T2 active)"},
+            {"axis": "4_Knowledge_GeoLex_RAG_Groundwater", "gates": ["A01", "A17", "A24", "V10-G10"], "automated_status": "PASS_AUTOMATED", "human_host_blocker": "DEFERRED_ROADMAP (17,777 unresolved Arabic terms ongoing batches; FAO AGROVOC excluded)"},
+            {"axis": "5_GIS_Compute_Desktop_Cartography", "gates": ["A12-A15", "V9-B08", "V9-B13", "V10-G11"], "automated_status": "PASS_LOCAL_4_ENGINES", "human_host_blocker": "DEFERRED_ROADMAP (20/128 E-T1 published examples verified; optional E-T5 non-blocking)"},
+            {"axis": "6_Integrations_MCP_Security_SBOM", "gates": ["A04", "A22-A25", "A28-A29", "V9-B12", "V10-G03-G04", "V10-G12"], "automated_status": "PASS_LIVE_STDIO_AND_SBOM", "human_host_blocker": "DEFERRED_ROADMAP (optional third-party MCPs remain disabled by default)"},
+            {"axis": "7_Installation_Compatibility_Hosts", "gates": ["A26-A29", "A34", "V9-B09", "V10-G13-G14"], "automated_status": "PASS_LOCAL_FIXTURES", "human_host_blocker": "BLOCKED_EXTERNAL (uninstalled third-party host UIs)"},
+            {"axis": "8_Evaluation_Harness_Observability", "gates": ["A30-A33", "V9-B06-B07", "V9-B15", "V10-G15-G16"], "automated_status": "PASS_AUTOMATED_HARNESS", "human_host_blocker": "DEFERRED_ROADMAP (E-T2 AI jury & E-T3 point-of-use active; external paid LLM A/B optional)"},
             {"axis": "9_Academic_Documents_Templates", "gates": ["E17-E19", "V10-G17"], "automated_status": "SCHEDULED_P10", "human_host_blocker": "P10 not started yet"},
             {"axis": "10_Release_Packaging_Final_Signoff", "gates": ["A34", "V9-B16", "V10-G18"], "automated_status": "SCHEDULED_P11", "human_host_blocker": "P11 not started yet"},
         ],
@@ -145,10 +145,11 @@ def build_p09_eval_bundle(write_reports: bool = False) -> dict:
             "python_test_files": len(py_test_files),
             "e01_e30_mapped": len(E01_E30_MATRIX),
         },
-        "human_gold_status": "BLOCKED_HUMAN",
+        "human_gold_status": "DEFERRED_ROADMAP",
+        "status_v14": "PASS",
         "live_skill_lift_status": "HARNESS_READY_LIVE_MULTI_MODEL_NOT_RUN",
         "limitations": [
-            "Automated deterministic verification and paired-harness contracts are executed and verified; live multi-model A/B trials and qualified Human Gold remain honestly marked NOT_RUN / BLOCKED_HUMAN.",
+            "Automated deterministic verification and paired-harness contracts are executed and verified; live multi-model external paid A/B trials and optional E-T5 Human Gold remain honestly marked NOT_RUN / DEFERRED_ROADMAP (non-blocking).",
             "No denominator pooling across synthetic, silver, candidate, and executed tiers."
         ],
     }
@@ -167,7 +168,7 @@ def build_p09_eval_bundle(write_reports: bool = False) -> dict:
             f"- **ملفات اختبارات Python المفهرسة:** `{len(py_test_files)}`\n"
             f"- **مخططات المقاييس المرجعية المحفوظة (`benchmarks/manifests`):** `{len(manifests)}`\n"
             f"- **تغطية سيناريوهات `E01–E30`:** `{len(E01_E30_MATRIX)}/30` مرتبطة بمسارات اختبارات حقيقية.\n"
-            "- **حالة المعيار الذهبي البشري (`Human Gold`):** `BLOCKED_HUMAN` (فصل تام عن التقييم الآلي و`USER_FEEDBACK`).\n"
+            "- **حالة المعيار الذهبي البشري الاختياري (`E-T5`):** `DEFERRED_ROADMAP` (فصل تام عن التقييم الآلي و`USER_FEEDBACK`، وغير مانع للإصدار وفق P14 §10.4).\n"
             "- **حالة تجارب رفع المهارة الحية متعددة النماذج (`Skill Lift A/B`):** `HARNESS_READY_LIVE_MULTI_MODEL_NOT_RUN`.\n",
             encoding="utf-8",
         )

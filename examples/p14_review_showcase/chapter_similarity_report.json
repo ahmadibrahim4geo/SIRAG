@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "tool": "sirag_similarity_audit",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
+  "algorithm": {
+    "method": "k_word_shingles_interval_union_with_minhash",
+    "shingle_k": 5,
+    "normalization": "arabic_hamza_alif_ta_diacritics_tatweel_and_lowercase_search_layer_only",
+    "ocr_confidence_threshold": 0.8,
+    "excluded_from_denominator": [
+      "sirag_review_blocks",
+      "references_bibliography",
+      "quranic_protected_spans",
+      "pure_numbers"
+    ]
+  },
+  "denominators": {
+    "total_body_paragraphs": 4,
+    "eligible_body_words": 73,
+    "protected_quran_words_separated": 6,
+    "protected_legal_words_separated": 0
+  },
+  "pre_similarity_audit_card": {
+    "1_direct_quotation": {
+      "direct_quotation_ratio": 0.0959,
+      "direct_quotation_words": 7,
+      "denominator_words": 73,
+      "requires_external_corpus": false,
+      "institution_cap": null,
+      "cap_status": "WITHIN_LIMIT",
+      "spans_count": 1,
+      "spans": [
+        {
+          "paragraph_id": "P-0001",
+          "section": "الفصل الثالث: التحليل الهيدروجيولوجي لحوض اصطناعي",
+          "words": 7,
+          "has_citation_in_paragraph": true,
+          "excerpt": "«تتأثر تغذية الخزان الجوفي بمعدلات التبخر السطحي»"
+        }
+      ]
+    },
+    "2_internal_self_overlap": {
+      "internal_self_overlap_ratio": 0.0,
+      "internal_self_overlap_raw_including_functional_ratio": 0.0,
+      "non_functional_repeated_words": 0,
+      "functional_repeated_words_separated": 0,
+      "denominator_words": 73,
+      "requires_external_corpus": false,
+      "matches_count": 0,
+      "matches": []
+    },
+    "3_cited_text_share": {
+      "cited_text_share_words": 0.4247,
+      "cited_text_share_paragraphs": 0.25,
+      "cited_paragraphs": 1,
+      "total_paragraphs": 4,
+      "is_similarity_or_plagiarism_ratio": false,
+      "governing_rule": "وجود التوثيق لكل فقرة لا يتيح حساب نسبة التطابق النصي أو التمييز بين إعادة الصياغة السليمة والنسخ الحرفي دون قراءة نص المرجع الأصلي."
+    },
+    "4_source_overlap_and_coverage": {
+      "source_overlap_ratio": "NOT_COMPUTABLE_NO_CORPUS",
+      "matched_words_non_overlapping": null,
+      "ocr_low_confidence_candidate_words_excluded": 0,
+      "denominator_words": 73,
+      "source_coverage": {
+        "compared_fulltext_sources": 0,
+        "total_listed_sources": 0,
+        "coverage_ratio": 0.0,
+        "coverage_label": "0/0",
+        "access_breakdown": {
+          "FULLTEXT_COMPARED": 0,
+          "ABSTRACT_ONLY": 0,
+          "METADATA_ONLY": 0,
+          "SOURCE_INACCESSIBLE": 0
+        }
+      },
+      "global_commercial_index_status": {
+        "turnitin_ithenticate": "NOT_RUN",
+        "reason": "Commercial global similarity indexes require separate licensed institutional API access; local coverage never represents all published literature."
+      },
+      "matches": []
+    }
+  },
+  "honesty_disclosure": "مؤشرات بطاقة التشابه المتدرجة أداة تشخيص وتوثيق وليست اتهامًا بالانتحال ولا بديلًا عن فحص المؤسسة المعتمد."
+}

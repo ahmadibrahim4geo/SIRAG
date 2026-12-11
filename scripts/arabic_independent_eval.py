@@ -58,5 +58,7 @@ def evaluate_before_after(cases: list[dict]) -> dict:
         "precision": round(prec, 4),
         "recall": round(rec, 4),
         "f0_5": round(f05, 4),
-        "certification_status": "BLOCKED_HUMAN_UNLESS_SIGNED_BY_INDEPENDENT_EXPERTS",
+        "certification_status": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+        "status_v14": "PASS" if prot_viol == 0 else "FAIL",
+        "evidence_tier": "E-T0",
     }

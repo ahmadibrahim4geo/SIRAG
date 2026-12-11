@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T0",
+  "founding_12_banks_records": 600,
+  "all_jsonl_records_under_acr_dir": 660,
+  "file_breakdown": {
+    "banks/KB01/seed.jsonl": 50,
+    "banks/KB02/seed.jsonl": 50,
+    "banks/KB03/seed.jsonl": 50,
+    "banks/KB04/seed.jsonl": 50,
+    "banks/KB05/seed.jsonl": 50,
+    "banks/KB06/seed.jsonl": 50,
+    "banks/KB07/seed.jsonl": 50,
+    "banks/KB08/seed.jsonl": 50,
+    "banks/KB09/seed.jsonl": 50,
+    "banks/KB10/seed.jsonl": 50,
+    "banks/KB11/seed.jsonl": 50,
+    "banks/KB12/seed.jsonl": 50,
+    "rules/rules.jsonl": 25,
+    "sources/registry.jsonl": 35
+  },
+  "r01_external_staged_note": "125 additional external staged records in P13 R-01 live strictly outside MIT bundle in local cache; founding 12 banks = 600, total in-repo JSONL rows counted separately without double-counting."
+}

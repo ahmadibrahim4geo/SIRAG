@@ -273,8 +273,10 @@ export function validateCartographicAndNarrativeFidelity(spec = {}) {
 
   return {
     status: issues.length ? "FIDELITY_FAILED" : "FIDELITY_PASS_AUTOMATED",
+    status_v14: issues.length ? "FAIL" : "PASS",
     issues,
-    human_visual_review: "BLOCKED_HUMAN"
+    human_visual_review: "DEFERRED_ROADMAP",
+    evidence_tier: "E-T0"
   };
 }
 

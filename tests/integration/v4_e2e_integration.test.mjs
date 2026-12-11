@@ -13,7 +13,7 @@ const skillDirs = readdirSync(path.join(process.cwd(), "skills"), { withFileType
 
 test("P6/G5/H5 Router keeps 61 skills and lazily matches colloquial, MSA & English DP/Geoscience queries (H-A23)", () => {
   assert.equal(skillDirs.length, 61);
-  assert.equal(Object.keys(routing).length, 30);
+  assert.equal(Object.keys(routing).length, 32);
 
   const egMed = classifyNaturalIntent("عايز أحلل خريطة توزيع المستشفيات والوفيات في المحافظات", { locale: "ar-EG" });
   assert.ok(egMed.matched_domain_packs?.includes("DP-01"));
@@ -58,8 +58,8 @@ test("Academic rigor rejects environmental determinism (H-A22) and ecological fa
   assert.ok(codes.has("H-A03_ECOLOGICAL_FALLACY"));
 });
 
-test("MCP server exposes 39 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract & Provenance", async () => {
-  assert.equal(MCP_TOOLS.length, 39);
+test("MCP server exposes 41 tools including V4 GeoLex, Entity Resolver, Equations, Domain QA, TaskContract, Provenance & P14 ACR/Similarity", async () => {
+  assert.equal(MCP_TOOLS.length, 41);
 
   const g = await callMcpTool("sirag_geolex_lookup", { query: "الاستبانة المكانية", limit: 3 });
   assert.ok(g.count >= 1);

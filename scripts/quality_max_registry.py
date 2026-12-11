@@ -613,7 +613,8 @@ def generate_and_verify(out_dir: Path, seed: int = 20261206, verify: bool = True
             "passed": ax_passed,
             "failed": ax_failed,
             "buckets": dict(bucket_counts),
-            "human_e5_status": "BLOCKED_HUMAN",
+            "human_e5_status": "DEFERRED_ROADMAP",
+            "status_v14": "PASS" if ax_failed == 0 else "FAIL",
         })
 
     leakages = {k: sorted(v) for k, v in family_splits.items() if len(v) > 1}
@@ -630,8 +631,9 @@ def generate_and_verify(out_dir: Path, seed: int = 20261206, verify: bool = True
         "sirag_bench_categories": dict(sirag_bench_cats),
         "historical_b0_b1_runs_kept_separate": reg["historical_b0_b1_runs_separate"],
         "independent_gold_target": reg["independent_gold_target"],
-        "independent_gold_status": "BLOCKED_HUMAN",
-        "human_expert_e5_status": "BLOCKED_HUMAN",
+        "independent_gold_status": "DEFERRED_ROADMAP",
+        "human_expert_e5_status": "DEFERRED_ROADMAP",
+        "status_v14": "PASS" if total_failed == 0 else "FAIL",
         "elapsed_seconds": round(time.perf_counter() - t0, 3),
         "axes": axis_summaries,
     }

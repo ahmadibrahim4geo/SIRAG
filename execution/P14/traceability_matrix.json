@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P14",
+  "baseline_sha": "0d3fd2b7801a5ce2d3fa8a4663785752eec797f6",
+  "generated_at": "2026-12-11T08:50:16.743641+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "canonical_counts": {
+    "skills": 61,
+    "methods": 128,
+    "mcp_tools": 41,
+    "board_roles": 16,
+    "built_archives": 18,
+    "tracked_archives": 10,
+    "human_review_blockers_active": 0
+  },
+  "summary": {
+    "work_packages_total": 13,
+    "work_packages_pass": 13,
+    "gates_total": 25,
+    "gates_pass": 25,
+    "e2e_scenarios_total": 21,
+    "e2e_scenarios_pass": 21,
+    "aud06_prisma27_kappa": 0.6067,
+    "aud07_acr_silver300_accuracy": 1.0,
+    "ocr_languages_verified": [
+      "eng",
+      "fra",
+      "ara",
+      "degraded_eng"
+    ],
+    "word_com_verified": true,
+    "windows_arabic_map_verified": true,
+    "desktop_gis_live_verified": true
+  },
+  "work_packages": [
+    {
+      "wp_id": "P14b-PRE",
+      "title": "Governance Foundation (status_v14, E-T0..E-T5, owner_burden, 0 BLOCKED_HUMAN)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "core/quality-gates/status-v14.mjs",
+        "scripts/status_v14.py",
+        "core/quality-gates/evidence-tiers.mjs",
+        "scripts/overclaim_lint.py",
+        "execution/P14/CONSOLIDATED_BLOCKERS_MASTER.json"
+      ]
+    },
+    {
+      "wp_id": "P14.00",
+      "title": "Baseline Audit, CI 66/67 Reconciliation & Gap Register",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/baseline.json",
+        "execution/P14/ci_reconciliation.json",
+        "execution/P14/gap_register.json"
+      ]
+    },
+    {
+      "wp_id": "P14.01",
+      "title": "Natural-Language Routing, Deliverable Profiles & Advisory Session Categories",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "core/role-router/router.mjs",
+        "core/role-router/advisory-session.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "wp_id": "P14.02",
+      "title": "Mandatory 5-Pass Context-First Gate & Long-Document Overlap Chunking",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "core/role-router/context-gate.mjs",
+        "core/role-router/weak-paragraph-detector.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "wp_id": "P14.03",
+      "title": "ACR++ Full Copy-on-Write DOCX Decisions & MERGE 25/25 (Silver-300 300/300)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/acr_document_engine.py",
+        "core/acr/acr-engine-v12.mjs",
+        "scripts/p13_wp26_acr_silver_eval.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "wp_id": "P14.04",
+      "title": "Arabic Academic Discourse Templates & Safe Researcher Style Adaptation",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/quality_extensions.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "wp_id": "P14.05",
+      "title": "Unified DOCX Review (annotated-full-copy, clean-revised-copy, compound single pass) + MCP 41 Tools",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "scripts/sirag_mcp.mjs",
+        "execution/P14/receipt_p14_ci03_word_com.json",
+        "tests/test_p14_product_and_integrity.py",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "wp_id": "P14.06",
+      "title": "Project-Isolated SQLite/FTS5 Source Library & Live Tesseract 5.4.0 OCR Bridge",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/source_index_and_ocr.py",
+        "execution/P14/receipt_p14_ci04_ocr.json",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "wp_id": "P14.07",
+      "title": "4-Part Pre-Similarity Audit Card & Honest NOT_COMPUTABLE_NO_CORPUS Boundary",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/similarity_engine.py",
+        "scripts/sirag_mcp.mjs",
+        "tests/test_p14_product_and_integrity.py",
+        "examples/p14_review_showcase/chapter_similarity_report.json"
+      ]
+    },
+    {
+      "wp_id": "P14.08",
+      "title": "Research Production Readiness Gate (objective->data->method->analysis->results->evidence->paragraph)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/research_production_gate.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "wp_id": "P14.09",
+      "title": "Opt-in E-T3 Researcher Feedback Loop & Automated Intake/Reproduction",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/feedback_intake.py",
+        "core/role-router/advisory-session.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "wp_id": "P14.10",
+      "title": "Knowledge Bank Reconciliation (600/660 ACR) + AUD-06 PRISMA-27 (k=0.6067) + Compact SKILL (-74.43%) + docs/INDEX (83)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_10_knowledge_audit.json",
+        "execution/P14/receipt_aud06_prisma27_v14.json",
+        "scripts/verify_compact_skill_gate.py",
+        "docs/INDEX.md"
+      ]
+    },
+    {
+      "wp_id": "P14.11",
+      "title": "Native Desktop Verification, Showcase Fixtures, 18 Archives + 10 Tracked Sync, Docs/README/Pages & CI Closure",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_packages.json",
+        "execution/P14/host_verification_matrix.json",
+        "execution/P14/receipt_p14_ci02_win_arabic_map.json",
+        "execution/P14/receipt_p14_ci03_gis_live.json",
+        "SIRAG_CI_CD_REMEDIATION_REPORT.md",
+        "execution/P14/P14_FINAL_REPORT_AR.md"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G14-01",
+      "description": "Natural-language routing (MSA/Egyptian/English/negation) + deliverable_profile",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-02",
+      "description": "Live MCP protocol exposes 41 tools incl. sirag_reduce_content & sirag_similarity_audit",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/sirag_mcp.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-03",
+      "description": "All ACR actions executed copy-on-write on DOCX with appendix/body word separation",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/acr_document_engine.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-04",
+      "description": "ACR MERGE accuracy raised from 12/25 -> 25/25 and Silver-300 -> 300/300 (k=1.0)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "core/acr/acr-engine-v12.mjs",
+        "scripts/p13_wp26_acr_silver_eval.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-05",
+      "description": "annotated-full-copy preserves original black text + non-heading RTL #C00000 proposal + word/comments.xml",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "tests/test_p14_product_and_integrity.py",
+        "execution/P14/receipt_p14_ci03_word_com.json"
+      ]
+    },
+    {
+      "gate_id": "G14-06",
+      "description": "clean-revised-copy removes all red blocks and comments cleanly with clean readback",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "execution/P14/receipt_p14_ci03_word_com.json"
+      ]
+    },
+    {
+      "gate_id": "G14-07",
+      "description": "Compound multi-category single pass separates category evidence counts accurately",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-08",
+      "description": "Separate original_locator vs review_output_locator with no invented Word page numbers",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/unified_docx_review.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-09",
+      "description": "Pre-Similarity Audit Card separates 4 ratios & marks cited_text_share as non-plagiarism",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/similarity_engine.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-10",
+      "description": "No-corpus similarity returns NOT_COMPUTABLE_NO_CORPUS & turnitin_ithenticate=NOT_RUN (never 0%)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/similarity_engine.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-11",
+      "description": "Mandatory 5-pass Context-First Gate blocks structural edits on insufficient context",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "core/role-router/context-gate.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-12",
+      "description": "Researcher style adaptation requires explicit consent, filters errors, never copies verbatim",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/quality_extensions.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-13",
+      "description": "SQLite/FTS5 project-isolated source index with SHA-256 deduplication and explicit purge",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/source_index_and_ocr.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-14",
+      "description": "Live Tesseract 5.4.0 OCR verified on eng/fra/ara/degraded PDFs + OCR_LOW_CONFIDENCE tagging",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_ci04_ocr.json",
+        "scripts/source_index_and_ocr.py"
+      ]
+    },
+    {
+      "gate_id": "G14-15",
+      "description": "Long-document chunking with overlap preserves cross-paragraph citations & distinct periods",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "core/role-router/context-gate.mjs",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "gate_id": "G14-16",
+      "description": "Research Production Readiness Gate blocks empirical claims without data/sources",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/research_production_gate.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-17",
+      "description": "Opt-in E-T3 decision writer & privacy-safe feedback_intake.py with small-cell suppression",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "scripts/feedback_intake.py",
+        "core/role-router/advisory-session.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-18",
+      "description": "Canonical 8-value status_v14 & unified E-T0..E-T5 ladder + 0 active BLOCKED_HUMAN",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "core/quality-gates/status-v14.mjs",
+        "scripts/status_v14.py",
+        "execution/P14/CONSOLIDATED_BLOCKERS_MASTER.json"
+      ]
+    },
+    {
+      "gate_id": "G14-19",
+      "description": "overclaim_lint --strict --strict-critical exits 0 (0 warnings, 0 criticals, owner_burden enforced)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "scripts/overclaim_lint.py",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-20",
+      "description": "Windows Arabic RTL choropleth backend passes at 300 DPI with honest libraqm disclosure",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "scripts/arabic_choropleth_win.py",
+        "execution/P14/receipt_p14_ci02_win_arabic_map.json"
+      ]
+    },
+    {
+      "gate_id": "G14-21",
+      "description": "Live Desktop verification: Word 16.0 COM + ArcGIS Pro 3.6.0 + ArcMap 10.9.1 + QGIS 4.2.3",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_ci03_word_com.json",
+        "execution/P14/receipt_p14_ci03_gis_live.json"
+      ]
+    },
+    {
+      "gate_id": "G14-22",
+      "description": "AUD-06 PRISMA-27 kappa >= 0.60 on fixed 10-paper / 270-pair denominator (achieved 0.6067)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_aud06_prisma27_v14.json",
+        "scripts/p13_wp14_prisma_and_claims.py"
+      ]
+    },
+    {
+      "gate_id": "G14-23",
+      "description": "Forensic CI 66 vs 67 reconciliation (#88 id 46431056847) & 6-layer 10-host verification matrix",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/ci_reconciliation.json",
+        "execution/P14/host_verification_matrix.json"
+      ]
+    },
+    {
+      "gate_id": "G14-24",
+      "description": "Compact SKILL.md (-74.43%, 61 skills, 10 rules) & docs/INDEX.md (83 docs, 0 drift)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "scripts/verify_compact_skill_gate.py",
+        "docs/INDEX.md",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "gate_id": "G14-25",
+      "description": "Canonical registry IN_SYNC (61/128/41/16), 18 built archives + 10 tracked zips + SHA256SUMS + green CI/Pages",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_packages.json",
+        "plugins/packages/SHA256SUMS",
+        "SIRAG_CI_CD_REMEDIATION_REPORT.md"
+      ]
+    }
+  ],
+  "e2e_scenarios": [
+    {
+      "scenario_id": "E14-01",
+      "title": "Arabic natural request: remove redundancy & padding",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-02",
+      "title": "Egyptian colloquial & English routing with negation read-only guard",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-03",
+      "title": "Single-paragraph context isolation blocks global MERGE/RELOCATE/DELETE",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-04",
+      "title": "Cross-paragraph citation, condition, and distinct-period preservation",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-05",
+      "title": "ACR++ full decision suite on DOCX (KEEP/CONDENSE/REPHRASE/MERGE/RELOCATE/APPENDIX/DELETE/SPLIT/XREF)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-06",
+      "title": "annotated-full-copy preserves original black + red #C00000 proposal + anchored Word comment",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py",
+        "execution/P14/receipt_p14_ci03_word_com.json"
+      ]
+    },
+    {
+      "scenario_id": "E14-07",
+      "title": "Compound multi-category single pass separates spelling/grammar/redundancy/padding/digression evidence",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-08",
+      "title": "clean-revised-copy strips all red review blocks & comments cleanly",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py",
+        "execution/P14/receipt_p14_ci03_word_com.json"
+      ]
+    },
+    {
+      "scenario_id": "E14-09",
+      "title": "Mixed local corpus similarity (FULLTEXT + METADATA_ONLY + low-conf OCR)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-10",
+      "title": "SQLite/FTS5 source indexing, SHA-256 deduplication, Arabic normalization & purge",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py",
+        "execution/P14/receipt_p14_ci04_ocr.json"
+      ]
+    },
+    {
+      "scenario_id": "E14-11",
+      "title": "Full authorized research passes production readiness gate (FULL_RESEARCH_READY)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-12",
+      "title": "Data-less request restricted to PROPOSAL_OR_SKELETON_ONLY with unsupported claims blocked",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-13",
+      "title": "Researcher style adaptation learns clean style only (filters spelling/grammar errors, rejects unconsented)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-14",
+      "title": "Live MCP First Vertical Slice across 41 tools (reduce -> review -> clean -> similarity)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-15",
+      "title": "Long-document chunking with overlap preserves cross-boundary continuity",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    },
+    {
+      "scenario_id": "E14-16",
+      "title": "Opt-in E-T3 researcher feedback intake rejects unconsented text & enforces small-cell suppression",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-17",
+      "title": "Similarity engine excludes SIRAG red review blocks & references from overlap counts",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/p14_core_and_mcp_e2e.test.mjs",
+        "tests/test_p14_product_and_integrity.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-18",
+      "title": "Live Tesseract 5.4.0 OCR on eng/fra/ara/degraded scanned PDFs + FTS5 + similarity",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_ci04_ocr.json"
+      ]
+    },
+    {
+      "scenario_id": "E14-19",
+      "title": "Live Windows 300-DPI Arabic RTL choropleth map + live Word 16.0 COM + live Desktop GIS",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "execution/P14/receipt_p14_ci02_win_arabic_map.json",
+        "execution/P14/receipt_p14_ci03_word_com.json",
+        "execution/P14/receipt_p14_ci03_gis_live.json"
+      ]
+    },
+    {
+      "scenario_id": "E14-20",
+      "title": "owner_burden & status_v14 critical governance lint blocks forbidden owner review requests",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T0",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py",
+        "scripts/overclaim_lint.py"
+      ]
+    },
+    {
+      "scenario_id": "E14-21",
+      "title": "Cited manuscript without local corpus returns NOT_COMPUTABLE_NO_CORPUS (never 0% plagiarism)",
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "evidence": [
+        "tests/test_p14_product_and_integrity.py",
+        "tests/p14_core_and_mcp_e2e.test.mjs"
+      ]
+    }
+  ]
+}

@@ -14,9 +14,9 @@ import { buildP07IntegrationsAndSecurityRegistries } from "../scripts/v10_p07_mc
 
 const ROOT = resolve(".");
 
-test("V10-R23, A28 & V10-T067..T069: live stdio MCP handshake (2024-11-05 & 2025-03-26), 39 tools inventoried, valid call & denied calls", () => {
+test("V10-R23, A28 & V10-T067..T069: live stdio MCP handshake (2024-11-05 & 2025-03-26), 41 tools inventoried, valid call & denied calls", () => {
   const { mcpHandshake, refsAndReposDoc, routesDoc } = buildP07IntegrationsAndSecurityRegistries(ROOT, { writeReports: false });
-  assert.equal(mcpHandshake.tool_count, 39);
+  assert.equal(mcpHandshake.tool_count, 41);
   assert.equal(mcpHandshake.preserves_all_39_tools_v10_t069, true);
   assert.equal(mcpHandshake.protocol_negotiation.both_versions_verified_live_stdio, true);
   assert.equal(mcpHandshake.v10_t067_valid_call_pass, true);

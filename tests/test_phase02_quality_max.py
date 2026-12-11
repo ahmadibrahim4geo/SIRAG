@@ -41,7 +41,7 @@ class Phase02QualityMaxTests(unittest.TestCase):
         self.assertEqual(rec["cross_split_leakage_count"], 0)
         self.assertEqual(rec["sirag_bench_q08_total"], 2000)
         self.assertEqual(len(rec["sirag_bench_categories"]), 10)
-        self.assertEqual(rec["human_expert_e5_status"], "BLOCKED_HUMAN")
+        self.assertEqual(rec["human_expert_e5_status"], "DEFERRED_ROADMAP")
 
 
 if __name__ == "__main__":
