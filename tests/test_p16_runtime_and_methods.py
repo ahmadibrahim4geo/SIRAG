@@ -10,8 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-
-import numpy as np
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -28,6 +27,7 @@ from adapters.geospatial import spatial_db_adapter as db_ad
 from adapters.owner_projects import owner_adapters as own
 
 HAS_GEO = all(importlib.util.find_spec(x) for x in ("geopandas", "rasterio", "pyproj", "shapely"))
+HAS_NUMPY = importlib.util.find_spec("numpy") is not None
 HAS_NC = importlib.util.find_spec("netCDF4") is not None
 HAS_PARQUET = importlib.util.find_spec("pyarrow") is not None
 
@@ -66,7 +66,7 @@ class TestP16PlanCompilerAndDurability(unittest.TestCase):
             "gri_intent": "GUIDE_ONLY",
             "aoi": {"name": "A", "crs": "EPSG:32636"},
             "steps": [
-                {"step_id": "S1", "method_id": "buffer", "depends_on": [], "inputs": ["a.gpkg"], "outputs": ["b.gpkg"], "parameters": {"crs": "EPSG:32636", "distance_m": 100}, "qa_checks": ["count"]},
+                {"step_id": "S1", "method_id": "suitability", "depends_on": [], "inputs": ["a.gpkg"], "outputs": ["b.gpkg"], "parameters": {"crs": "EPSG:32636", "weights": [0.5, 0.5]}, "qa_checks": ["count"]},
             ],
         }
         r3 = geo_research_plan.compile_spatial_plan(guide)
@@ -157,11 +157,13 @@ class TestP16SemanticPrecisionDbAndMethods(unittest.TestCase):
         self.assertEqual(compat["status"], "NON_EQUIVALENT")
         self.assertFalse(compat["silent_fallback_allowed"])
 
-        arr1 = np.array([[1.0, np.nan], [3.0, 4.0]])
-        arr2 = np.array([[1.0, np.nan], [3.0, 4.0]])
-        diff = sem.compare_raster_arrays(arr1, arr2)
-        self.assertTrue(diff["passed"])
-        self.assertEqual(diff["mask_xor_cells"], 0)
+        if HAS_NUMPY:
+            import numpy as np
+            arr1 = np.array([[1.0, np.nan], [3.0, 4.0]])
+            arr2 = np.array([[1.0, np.nan], [3.0, 4.0]])
+            diff = sem.compare_raster_arrays(arr1, arr2)
+            self.assertTrue(diff["passed"])
+            self.assertEqual(diff["mask_xor_cells"], 0)
 
     @unittest.skipUnless(HAS_GEO, "Optional pyproj/geopandas/rasterio unavailable")
     def test_geodesy_precision_and_z_preservation(self):
@@ -186,6 +188,7 @@ class TestP16SemanticPrecisionDbAndMethods(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GEO, "Optional rasterio unavailable")
     def test_scalable_tiled_focal_mean_matches_full_reference(self):
+        import numpy as np
         import rasterio
         from rasterio.transform import from_origin
         import scalable_geo_compute as sgc

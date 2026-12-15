@@ -13,8 +13,6 @@ import json
 import math
 from typing import Any
 
-import numpy as np
-
 
 FINGERPRINT_FIELDS = (
     "operation",
@@ -98,6 +96,7 @@ def compare_vector_geometries(geom_a, geom_b, *, area_tol: float = 1e-3, hausdor
 
 def compare_raster_arrays(arr_a: np.ndarray, arr_b: np.ndarray, *, nodata: float | None = None, rmse_tol: float = 1e-6, max_tol: float = 1e-5) -> dict[str, Any]:
     """Compare two raster grids separating NoData mask XOR from valid-cell MAE/RMSE/Max."""
+    import numpy as np
     a = np.asarray(arr_a, dtype=np.float64)
     b = np.asarray(arr_b, dtype=np.float64)
     if a.shape != b.shape:

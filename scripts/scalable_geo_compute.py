@@ -14,8 +14,6 @@ import tracemalloc
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
 
 def plan_raster_resource_budget(
     width: int,
@@ -26,6 +24,7 @@ def plan_raster_resource_budget(
     halo: int = 0,
     max_memory_mb: float = 512.0,
 ) -> dict[str, Any]:
+    import numpy as np
     itemsize = np.dtype(dtype).itemsize
     full_bytes = width * height * bands * itemsize
     eff_tile = tile_size + 2 * halo
@@ -53,6 +52,7 @@ def plan_raster_resource_budget(
 
 def _focal_mean_3x3(arr: np.ndarray, nodata: float | None = None) -> np.ndarray:
     """Compute exact 3x3 focal mean preserving NoData at boundary/invalid cells."""
+    import numpy as np
     data = arr.astype(np.float64)
     invalid = ~np.isfinite(data)
     if nodata is not None and not math.isnan(nodata):
@@ -86,6 +86,7 @@ def run_tiled_raster_op(
     allow_downsample: bool = False,
 ) -> dict[str, Any]:
     """Run windowed raster operation with halo=1 for focal_mean_3x3 or halo=0 for scale_offset."""
+    import numpy as np
     import rasterio
     from rasterio.windows import Window
 

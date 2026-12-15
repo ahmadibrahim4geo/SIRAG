@@ -16,8 +16,6 @@ from __future__ import annotations
 import math
 from typing import Any
 
-import numpy as np
-
 
 def require_projected_metric(crs: str) -> str:
     from pyproj import CRS
@@ -82,6 +80,7 @@ def strtree_nearest_neighbor(source_xy: list[list[float]], target_xy: list[list[
 
 def local_moran_and_gi_star(values: list[float], weights_matrix: list[list[float]], crs: str) -> dict[str, Any]:
     """Compute Anselin Local Moran's I (LISA) and Getis-Ord Gi* with strict weights validation."""
+    import numpy as np
     require_projected_metric(crs)
     y = np.asarray(values, dtype=np.float64)
     w = np.asarray(weights_matrix, dtype=np.float64)
@@ -128,6 +127,7 @@ def local_moran_and_gi_star(values: list[float], weights_matrix: list[list[float
 
 def spatial_ols_with_diagnostics(y: list[float], x_cols: list[list[float]], weights_matrix: list[list[float]], crs: str) -> dict[str, Any]:
     """OLS regression with residual Moran's I diagnostic & R2/RMSE."""
+    import numpy as np
     require_projected_metric(crs)
     yv = np.asarray(y, dtype=np.float64)
     X = np.asarray(x_cols, dtype=np.float64)
@@ -161,6 +161,7 @@ def spatial_ols_with_diagnostics(y: list[float], x_cols: list[list[float]], weig
 def dem_pit_fill(dem_2d: list[list[float]], vertical_metres: bool = True) -> dict[str, Any]:
     """Priority-flood deterministic DEM pit filling (Barnes et al. 2014 style) preserving NoData."""
     import heapq
+    import numpy as np
 
     if vertical_metres is not True:
         raise ValueError("Explicit vertical_metres=True required")
@@ -204,6 +205,7 @@ def dem_pit_fill(dem_2d: list[list[float]], vertical_metres: bool = True) -> dic
 
 def ahp_weights_and_consistency(pairwise_matrix: list[list[float]]) -> dict[str, Any]:
     """Saaty AHP eigenvector weights and Consistency Ratio (CR < 0.10 gate)."""
+    import numpy as np
     A = np.asarray(pairwise_matrix, dtype=np.float64)
     n = A.shape[0]
     if A.ndim != 2 or A.shape[0] != A.shape[1] or n < 2 or n > 10:
@@ -231,6 +233,7 @@ def ahp_weights_and_consistency(pairwise_matrix: list[list[float]]) -> dict[str,
 
 def lulc_markov_transition(t1_classes: list[int], t2_classes: list[int], labels: list[int]) -> dict[str, Any]:
     """Compute exact LULC transition count and row-normalized Markov probability matrix."""
+    import numpy as np
     a = np.asarray(t1_classes, dtype=int)
     b = np.asarray(t2_classes, dtype=int)
     if a.shape != b.shape or a.size == 0:
@@ -253,6 +256,7 @@ def lulc_markov_transition(t1_classes: list[int], t2_classes: list[int], labels:
 
 def shannon_urban_sprawl_entropy(zone_built_areas: list[float]) -> dict[str, Any]:
     """Compute relative Shannon entropy H_n in [0, 1] for urban sprawl dispersion."""
+    import numpy as np
     a = np.asarray(zone_built_areas, dtype=np.float64)
     n = len(a)
     if n < 2 or np.any(a < 0) or np.sum(a) <= 0:
@@ -266,6 +270,7 @@ def shannon_urban_sprawl_entropy(zone_built_areas: list[float]) -> dict[str, Any
 
 def landscape_fragmentation_metrics(patch_areas_m2: list[float], total_landscape_area_m2: float) -> dict[str, Any]:
     """Compute Patch Density, Mean Patch Size, Effective Mesh Size (Jaeger 2000), and Cohesion proxy."""
+    import numpy as np
     areas = np.asarray(patch_areas_m2, dtype=np.float64)
     if total_landscape_area_m2 <= 0 or areas.size == 0 or np.any(areas <= 0):
         raise ValueError("Positive landscape area and patch areas required")
@@ -283,6 +288,7 @@ def landscape_fragmentation_metrics(patch_areas_m2: list[float], total_landscape
 
 def mann_kendall_sen_trend(series: list[float]) -> dict[str, Any]:
     """Non-parametric Mann-Kendall S/Z statistic and Theil-Sen median slope."""
+    import numpy as np
     x = np.asarray(series, dtype=np.float64)
     n = len(x)
     if n < 4 or not np.isfinite(x).all():
@@ -328,6 +334,7 @@ def coastal_vulnerability_index(ranks: dict[str, int]) -> dict[str, Any]:
 
 def standardized_precipitation_index(precip_series: list[float]) -> dict[str, Any]:
     """Deterministic SPI z-score approximation using log-normal/normal standardization on >= 12 periods."""
+    import numpy as np
     x = np.asarray(precip_series, dtype=np.float64)
     if len(x) < 12 or np.any(x < 0) or not np.isfinite(x).all():
         raise ValueError("SPI requires >= 12 non-negative finite precipitation observations")
@@ -341,6 +348,7 @@ def standardized_precipitation_index(precip_series: list[float]) -> dict[str, An
 
 def population_hoover_and_gini(populations: list[float], areas_km2: list[float]) -> dict[str, Any]:
     """Hoover index of concentration and population-area Lorenz Gini coefficient."""
+    import numpy as np
     p = np.asarray(populations, dtype=np.float64)
     a = np.asarray(areas_km2, dtype=np.float64)
     if p.shape != a.shape or len(p) < 2 or np.any(p < 0) or np.any(a <= 0) or np.sum(p) <= 0:
@@ -360,6 +368,7 @@ def population_hoover_and_gini(populations: list[float], areas_km2: list[float])
 def p_median_site_selection(demand_weights: list[float], dist_matrix: list[list[float]], p_count: int) -> dict[str, Any]:
     """Exact bounded combinatorial p-median facility location solver minimizing weighted travel distance."""
     import itertools
+    import numpy as np
 
     w = np.asarray(demand_weights, dtype=np.float64)
     D = np.asarray(dist_matrix, dtype=np.float64)
@@ -386,6 +395,7 @@ def spatial_block_cv_geoai(
     seed: int = 42,
 ) -> dict[str, Any]:
     """Spatial block cross-validation with simpler baseline comparison & leakage-free ModelCard."""
+    import numpy as np
     X = np.asarray(features, dtype=np.float64)
     y = np.asarray(labels, dtype=np.float64)
     b = np.asarray(blocks, dtype=int)
