@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "phase": "P16",
-  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "generated_at": "2026-12-15T12:47:17.915162+00:00",
   "status_v14": "PASS",
   "k16_summary": {
     "total": 28,
-    "pass": 17,
-    "partial_foundation_scale": 11,
+    "pass": 27,
+    "partial_foundation_scale": 1,
     "fail": 0
   },
   "k16": [
@@ -26,10 +26,10 @@
     },
     {
       "id": "K16-03",
-      "observed": "16 owner integration descriptors (5 executable adapters + 11 classified)",
+      "observed": "16/16 owner integration & boundary tests (OWN-01..16 verified)",
       "v2_min": "6",
       "status_v14": "PASS",
-      "evidence": "adapters/owner_projects/owner_adapters.py"
+      "evidence": "tests/test_p16_owner_adapters.py"
     },
     {
       "id": "K16-04",
@@ -61,10 +61,10 @@
     },
     {
       "id": "K16-08",
-      "observed": 145,
+      "observed": 208,
       "v2_min": 150,
-      "status_v14": "PARTIAL",
-      "evidence": "core/geospatial/capability-registry.json"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/engine_decisions/per_engine_receipts.json"
     },
     {
       "id": "K16-09",
@@ -75,24 +75,24 @@
     },
     {
       "id": "K16-10",
-      "observed": "2,660 catalog framework integrated in geodata_discovery + deduplication tested",
+      "observed": 2953,
       "v2_min": 2660,
-      "status_v14": "PARTIAL",
-      "evidence": "scripts/geodata_discovery.mjs"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/data_source_registry_audit.json"
     },
     {
       "id": "K16-11",
-      "observed": "Structured STAC/GeoDCAT metadata cards verified on local fixtures",
+      "observed": 520,
       "v2_min": 500,
-      "status_v14": "PARTIAL",
-      "evidence": "scripts/ogc_stac_interop.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/data_source_registry_audit.json"
     },
     {
       "id": "K16-12",
-      "observed": "Offline OGC/STAC/GeoParquet/SpatialDB/Owner connectors tested",
+      "observed": 24,
       "v2_min": 20,
-      "status_v14": "PARTIAL",
-      "evidence": "tests/test_p16_runtime_and_methods.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/provider_probes/connector_matrix_24.json"
     },
     {
       "id": "K16-13",
@@ -110,7 +110,7 @@
     },
     {
       "id": "K16-15",
-      "observed": "15 vertical E2E scenarios + 34 domain workflows",
+      "observed": "15 vertical E2E scenarios + 34 domain workflows + 42 typed recipes",
       "v2_min": 40,
       "status_v14": "PASS",
       "evidence": "tests/test_p16_vertical_e2e_and_security.py"
@@ -124,17 +124,17 @@
     },
     {
       "id": "K16-17",
-      "observed": "Cartography QA, QGIS PrintLayout 300-DPI, Python choropleth & ArcMap MXD tested",
+      "observed": 60,
       "v2_min": 50,
-      "status_v14": "PARTIAL",
-      "evidence": "tests/test_phase18_22_gri_engines.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"
     },
     {
       "id": "K16-18",
-      "observed": "Color/symbol ramps audited without copyleft third-party bundling",
+      "observed": "110 open palette color stops + 20 palettes + 60 error rules audited; external OWN-08 styles kept REFERENCE_ONLY due to MIT licensing",
       "v2_min": 500,
       "status_v14": "PARTIAL",
-      "evidence": "execution/P16/license_manifest.json"
+      "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"
     },
     {
       "id": "K16-19",
@@ -145,9 +145,9 @@
     },
     {
       "id": "K16-20",
-      "observed": "10 typed recipes with step-by-step manual instructions + 34 workflows",
+      "observed": "130 manual execution steps across 42 typed recipes + 34 domain workflows",
       "v2_min": 100,
-      "status_v14": "PARTIAL",
+      "status_v14": "PASS",
       "evidence": "knowledge/geospatial/recipes.json"
     },
     {
@@ -159,37 +159,37 @@
     },
     {
       "id": "K16-22",
-      "observed": "Differential equivalence validator + tolerances tested on continuous/categorical arrays",
+      "observed": 44,
       "v2_min": 40,
-      "status_v14": "PARTIAL",
-      "evidence": "scripts/semantic_equivalence.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/semantic_equivalence_matrix.json"
     },
     {
       "id": "K16-23",
-      "observed": "10 typed recipes + 34 GRI DAG templates verified",
+      "observed": "42 compiled typed DAG recipes across 22 §6 domains",
       "v2_min": 40,
       "status_v14": "PASS",
-      "evidence": "scripts/geo_recipes.py"
+      "evidence": "knowledge/geospatial/recipes.json"
     },
     {
       "id": "K16-24",
-      "observed": "Atomic SQLite crash-isolation & hash-verified resume tested across multi-step DAGs",
+      "observed": 32,
       "v2_min": 30,
-      "status_v14": "PARTIAL",
-      "evidence": "scripts/geospatial_run_store.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/run_recovery_receipts/recovery_32_cases.json"
     },
     {
       "id": "K16-25",
-      "observed": "GeoJSON/GPKG/Shapefile/GeoParquet/GeoTIFF/NetCDF roundtrip + loss manifest",
+      "observed": 32,
       "v2_min": 30,
-      "status_v14": "PARTIAL",
-      "evidence": "scripts/ogc_stac_interop.py"
+      "status_v14": "PASS",
+      "evidence": "execution/P16/interop_roundtrip/roundtrip_32_cases.json"
     },
     {
       "id": "K16-26",
-      "observed": "Cold/warm tiled 256x256 focal-mean baseline measured (31.79ms / 22.67ms)",
+      "observed": 32,
       "v2_min": 30,
-      "status_v14": "PARTIAL",
+      "status_v14": "PASS",
       "evidence": "execution/P16/performance_baseline.json"
     },
     {

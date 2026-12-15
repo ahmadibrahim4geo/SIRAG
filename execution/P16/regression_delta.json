@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "phase": "P16",
-  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "generated_at": "2026-12-15T12:47:17.915162+00:00",
   "status_v14": "PASS",
   "baseline_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
   "deltas": {
@@ -33,8 +33,8 @@
     },
     "full_bundle_files": {
       "before": 1119,
-      "after": 1137,
-      "delta": 18
+      "after": 1139,
+      "delta": 20
     },
     "m1_partial_composition_methods": {
       "before": 52,
@@ -46,7 +46,7 @@
       "providers": 8,
       "capabilities": 133,
       "method_bindings": 128,
-      "engine_capability_bindings": 145
+      "engine_capability_bindings": 208
     }
   },
   "zero_non_geo_regressions": true

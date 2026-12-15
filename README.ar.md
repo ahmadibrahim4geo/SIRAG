@@ -64,7 +64,7 @@
 | **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
 | **المنصات وحزم التوزيع** | **10** منصات وكلاء · **18** حزمة موثَّقة | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
-| **الاختبارات الآلية وبوابات CI** | **475** Node · **370** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
+| **الاختبارات الآلية وبوابات CI** | **475** Node · **374** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
 
 ---
 
@@ -170,7 +170,7 @@ flowchart TB
 | **GitHub Actions CI (`5/5` وظائف)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [التشغيل `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [ملف CI](.github/workflows/validate.yml) |
 | **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `464/464` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
 | **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `475/475` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
-| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `370` اختبار `--library-ci` + اختبارات GIS المكتبية الحية و`SGME` (`0` فشل) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `374` اختبار Python + اختبارات GIS المكتبية الحية و`SGME` (`0` فشل) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
 | **فحص YAML وسلامة الحزم الـ18** | Linux وWindows | `18/18` حزمة مبنية (`1,103` ملفًا) + `10/10` حزم متعقَّبة مطابقة لـ `SHA256SUMS` بايتًا ببايت (`0` انحراف) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
 | **الفهارس المشتقة ومنع التهويل** | Linux وWindows (متوافق مع `cp1252`) | `0` انحراف FTS5 · `0` مخالفات حرجة · `0` تسريب مسارات محلية | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
 | **محركات GIS وWord وOCR الحية** | محطة عمل Windows المحلية | **ArcGIS Pro 3.6.0** (`Py 3.13.7`، `ArcInfo`، `arcpy.mp`، تنفيذ حي لـ `arcpy.analysis.Buffer`)، **ArcMap 10.9.1** (`Py 2.7.18`، `ArcInfo`)، **QGIS 4.2.3** (`.qgz` + طباعة `300-DPI`)، **Word 16.0 COM** (`2/2` حي + `22` صفحة فهرس `5/5`)، **Tesseract 5.4.0** (`ara`/`eng`/`fra`، `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
@@ -250,7 +250,7 @@ SIRAG/
 ├── adapters/                        # محولات GIS المعزولة (Python Geo، QGIS، ArcMap، ArcGIS Pro)
 ├── knowledge/                       # 24 مجلد معرفة (GeoLex، بنوك ACR الـ12، المواضع، العربية الأكاديمية)
 ├── plugins/                         # 10 محولات منصات، الحزم الـ10 المتعقّبة + SHA256SUMS، أدلة التثبيت
-├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 475 اختبار Node، 370 اختبار Python
+├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 475 اختبار Node، 374 اختبار Python
 ├── docs/ & reports/ & execution/    # الأدلة الفنية، الحدود، تقارير القياس، وإيصالات المراحل
 ├── index.html & guide.html          # منصة الويب التفاعلية ودليل الاستخدام الكامل
 └── SIRAG_Brand_Kit/                 # الشعارات والأيقونات والبنرات المعتمدة

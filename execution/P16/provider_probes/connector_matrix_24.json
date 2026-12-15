@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.10-P16.12",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "connectors_tested": 24,
+  "connectors_passed": 24,
+  "cases": [
+    {
+      "connector_id": "CONN-01",
+      "kind": "WMS-1.3.0-EPSG4326-valid",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-02",
+      "kind": "WMS-1.3.0-EPSG4326-swapped-axis-reject",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-03",
+      "kind": "WMS-1.1.1-lonlat-valid",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-04",
+      "kind": "OGC-Features-draft-reject",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-05",
+      "kind": "OGC-Features-1.0-valid",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-06",
+      "kind": "STAC-1.0-metadata-card",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-07",
+      "kind": "SpatialDB-SQLite-RO-SELECT",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-08",
+      "kind": "SpatialDB-SQLite-DROP-block",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-09",
+      "kind": "SpatialDB-SQLite-multi-stmt-block",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-10",
+      "kind": "SpatialDB-PRAGMA-write-block",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-11",
+      "kind": "OWN01-MIRSAD-Climate-QC",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-12",
+      "kind": "OWN02-ATIAF-Spectral-QA",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-13",
+      "kind": "OWN03-MDAR-Geodesy",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-14",
+      "kind": "OWN04-DALIL-Token-Strip",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-15",
+      "kind": "OWN05-ZEARTH-KML-XXE",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-16",
+      "kind": "OWN06-CrossSection-Sep",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-17",
+      "kind": "OWN07-FlowArrow-Adverse",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-18",
+      "kind": "OWN08-Style-License-Block",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-19",
+      "kind": "OWN09-Catalog-Metadata",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-20",
+      "kind": "OWN10-SGI-Schematic",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-21",
+      "kind": "OWN11-Storm-Preliminary",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-22",
+      "kind": "OWN12-GeoVision-Privacy",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-23",
+      "kind": "OWN13-OFOQ-No-Actuator",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "connector_id": "CONN-24",
+      "kind": "OWN14-16-IDF-Gully-Net",
+      "expected_pass": true,
+      "passed": true,
+      "detail": "True"
+    }
+  ]
+}

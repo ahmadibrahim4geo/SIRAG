@@ -125,6 +125,36 @@ class TestP16VerticalE2EAndSecurity(unittest.TestCase):
         self.assertEqual(own.validate_owner_file_exchange("OWN-12", {"contains_sensitive_sites": True, "masked": False})["status"], "BLOCKED_PRIVACY")
         self.assertFalse(own.validate_owner_file_exchange("OWN-10", {})["is_measured_map"])
 
+        # Scenario 9 explicit Historical GIS entity vs geological formation separation (offline-safe check)
+        from scripts.geolex.entity_resolver import resolve_entity
+        hist = resolve_entity("Alexandria", context_type="place", hint_country="EG", target_year=-200)
+        self.assertEqual(hist["registry"], "gazetteer")
+
+    def test_p16_registry_recipes_and_closure_receipts_integrity(self):
+        reg = json.loads((ROOT / "core" / "geospatial" / "capability-registry.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(reg["counts"]["capabilities"], 133)
+        self.assertGreaterEqual(reg["counts"]["engine_capability_bindings"], 150)
+
+        recipes = json.loads((ROOT / "knowledge" / "geospatial" / "recipes.json").read_text(encoding="utf-8"))["recipes"]
+        self.assertGreaterEqual(len(recipes), 40)
+        self.assertGreaterEqual(sum(len(r["manual_steps"]) for r in recipes), 100)
+
+        p16 = ROOT / "execution" / "P16"
+        for rel in (
+            "provider_probes/connector_matrix_24.json",
+            "map_review/cartography_and_palette_audit.json",
+            "semantic_equivalence_matrix.json",
+            "run_recovery_receipts/recovery_32_cases.json",
+            "interop_roundtrip/roundtrip_32_cases.json",
+            "precision_validation/geodesy_30_cases.json",
+            "performance_baseline.json",
+            "gismcp_comparison.json",
+        ):
+            fp = p16 / rel
+            self.assertTrue(fp.is_file(), f"Missing P16 closure receipt: {rel}")
+            data = json.loads(fp.read_text(encoding="utf-8"))
+            self.assertEqual(data["status_v14"], "PASS", rel)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,7 +6,8 @@
     "engines": 15,
     "providers": 8,
     "capabilities": 133,
-    "method_bindings": 128
+    "method_bindings": 128,
+    "engine_capability_bindings": 208
   },
   "engines": {
     "python_geo": {
@@ -208,6 +209,20 @@
           "Table"
         ]
       },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "scripts/geospatial_capabilities.py",
+          "license_spdx": "MIT/BSD"
+        },
+        {
+          "engine_id": "spatialite_sqlite",
+          "transport": "local_library",
+          "adapter": "adapters/geospatial/spatial_db_adapter.py",
+          "license_spdx": "Public-Domain/MPL"
+        }
+      ],
       "permissions": {
         "read": [
           "workspace"
@@ -281,6 +296,26 @@
           "Raster"
         ]
       },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "scripts/geodesy_precision.py",
+          "license_spdx": "MIT/BSD"
+        },
+        {
+          "engine_id": "owner_mdar",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py",
+          "license_spdx": "MIT/Owner"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py",
+          "license_spdx": "GPL-2.0-host-external"
+        }
+      ],
       "permissions": {
         "read": [
           "workspace"
@@ -437,6 +472,20 @@
           "Table"
         ]
       },
+      "bindings": [
+        {
+          "engine_id": "spatialite_sqlite",
+          "transport": "local_library",
+          "adapter": "adapters/geospatial/spatial_db_adapter.py",
+          "license_spdx": "MIT"
+        },
+        {
+          "engine_id": "postgis_readonly",
+          "transport": "database_readonly",
+          "adapter": "adapters/geospatial/spatial_db_adapter.py",
+          "license_spdx": "MIT/External"
+        }
+      ],
       "permissions": {
         "read": [
           "workspace",
@@ -507,6 +556,20 @@
           "Metadata"
         ]
       },
+      "bindings": [
+        {
+          "engine_id": "sirag_node_equations",
+          "transport": "local_library",
+          "adapter": "scripts/geodata_discovery.mjs",
+          "license_spdx": "MIT"
+        },
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "scripts/ogc_stac_interop.py",
+          "license_spdx": "MIT"
+        }
+      ],
       "permissions": {
         "read": [
           "public_metadata_approved"
@@ -1088,6 +1151,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/vector_native.py spatial-join"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -1167,9 +1245,24 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "QGIS/ArcGIS/GeoPandas"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.basic_operations.erase",
@@ -1483,6 +1576,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "pyproj.Geod"
+        },
+        {
+          "engine_id": "owner_mdar",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -1562,9 +1660,24 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "PySAL / SciPy"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.proximity.proximity",
@@ -1643,7 +1756,7 @@
           "adapter": "GDAL/QGIS/ArcGIS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.networks.shortest_path",
@@ -1719,6 +1832,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/core.mjs shortestPath"
+        },
+        {
+          "engine_id": "owner_flow_arrow",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -1877,7 +1995,7 @@
           "adapter": "scripts/spatial_services.mjs networkCosts"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.networks.od_cost_matrix",
@@ -2189,7 +2307,7 @@
           "adapter": "QGIS/ArcGIS/PySAL"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.density_pattern.point_density",
@@ -2267,7 +2385,7 @@
           "adapter": "scripts/spatial_services.mjs quadratCounts"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.density_pattern.quadrat",
@@ -2423,7 +2541,7 @@
           "adapter": "PySAL pointpats"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_statistics.moran_i",
@@ -2579,7 +2697,7 @@
           "adapter": "scripts/spatial_services.mjs localMoran"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_statistics.getis_ord_gi_star",
@@ -2657,7 +2775,7 @@
           "adapter": "PySAL ESDA"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_statistics.spatial_weights",
@@ -2813,7 +2931,7 @@
           "adapter": "PySAL"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_modeling.spatial_regression",
@@ -2891,7 +3009,7 @@
           "adapter": "spreg"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_modeling.gwr_mgwr",
@@ -3122,6 +3240,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/scientific.mjs idw"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -3201,7 +3334,7 @@
           "adapter": "GSTools/PyKrige"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.interpolation.spline",
@@ -3278,7 +3411,7 @@
           "adapter": "GRASS/QGIS/SciPy"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.interpolation.rbf",
@@ -3822,7 +3955,7 @@
           "adapter": "scripts/terrain_native.py overlay"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.multicriteria.sensitivity",
@@ -3975,6 +4108,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/terrain_native.py slope"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -4052,6 +4200,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/analysis_extensions.mjs terrainCell"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -4129,9 +4292,24 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "GRASS/SAGA/QGIS"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.terrain.tpi",
@@ -4360,6 +4538,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/analysis_extensions.mjs terrainCell"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -4437,6 +4630,26 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "QGIS/GDAL/OFOQ"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
+        },
+        {
+          "engine_id": "owner_cross_section",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -4514,9 +4727,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "GRASS/SAGA/WhiteboxTools"
+        },
+        {
+          "engine_id": "owner_cross_section",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hydrology.fill_breach",
@@ -4593,9 +4811,24 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "GRASS/WhiteboxTools/PySheds"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hydrology.flow_direction",
@@ -4672,6 +4905,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/hydrology_extensions.mjs d8Catchment"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -4830,6 +5078,21 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/hydrology_extensions.mjs d8Catchment"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
       "status": "VERIFIED"
@@ -4988,9 +5251,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/equations.mjs basin metrics"
+        },
+        {
+          "engine_id": "owner_flow_arrow",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.flood",
@@ -5068,7 +5336,7 @@
           "adapter": "ANUGA/HEC-RAS/GRASS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.landslide",
@@ -5146,7 +5414,7 @@
           "adapter": "scripts/terrain_native.py overlay"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.erosion",
@@ -5224,7 +5492,7 @@
           "adapter": "R/Python/GIS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.desertification",
@@ -5302,7 +5570,7 @@
           "adapter": "Python/GEE"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.drought",
@@ -5380,7 +5648,7 @@
           "adapter": "Xclim/R/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.hazards.coastal_risk",
@@ -5458,7 +5726,7 @@
           "adapter": "GIS/hydraulic model"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.urban.urban_growth",
@@ -5536,7 +5804,7 @@
           "adapter": "GIS/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.urban.urban_sprawl",
@@ -5614,7 +5882,7 @@
           "adapter": "GIS/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.urban.land_use_transition",
@@ -5692,7 +5960,7 @@
           "adapter": "GIS/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.urban.urban_suitability",
@@ -5770,7 +6038,7 @@
           "adapter": "scripts/terrain_native.py overlay"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.population.population_density",
@@ -5926,7 +6194,7 @@
           "adapter": "GIS/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.population.population_concentration",
@@ -6004,7 +6272,7 @@
           "adapter": "Python/R"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.population.population_change",
@@ -6317,7 +6585,7 @@
           "adapter": "GIS/NetworkX"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.services.efficiency",
@@ -6396,7 +6664,7 @@
           "adapter": "Python/R"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.services.accessibility",
@@ -6475,7 +6743,7 @@
           "adapter": "scripts/spatial_services.mjs networkCosts"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.services.spatial_equity",
@@ -6554,7 +6822,7 @@
           "adapter": "GIS/R/Python"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.services.site_selection",
@@ -6633,7 +6901,7 @@
           "adapter": "spopt/GIS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.services.capacity",
@@ -6712,7 +6980,7 @@
           "adapter": "GIS/optimization"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.climate.climate_mean",
@@ -6789,6 +7057,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/climate_landscape.mjs dailyClimate"
+        },
+        {
+          "engine_id": "owner_mirsad",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -6868,6 +7141,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/scientific.mjs linearTrend"
+        },
+        {
+          "engine_id": "owner_mirsad",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -6947,9 +7225,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/climate_landscape.mjs dailyClimate"
+        },
+        {
+          "engine_id": "owner_mirsad",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.climate.climate_interpolation",
@@ -7026,9 +7309,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/scientific.mjs idw"
+        },
+        {
+          "engine_id": "owner_mirsad",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.climate.seasonal_comparison",
@@ -7105,6 +7393,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/climate_landscape.mjs dailyClimate"
+        },
+        {
+          "engine_id": "owner_mirsad",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -7182,9 +7475,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "GDAL/GEE/Rasterio"
+        },
+        {
+          "engine_id": "owner_atiaf",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.remote_sensing.spectral_indices",
@@ -7259,6 +7557,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/analysis_extensions.mjs spectralIndex"
+        },
+        {
+          "engine_id": "owner_atiaf",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -7336,9 +7639,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scikit-learn/GEE/QGIS"
+        },
+        {
+          "engine_id": "owner_atiaf",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.remote_sensing.change_detection",
@@ -7413,6 +7721,11 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "scripts/climate_landscape.mjs categoricalChange"
+        },
+        {
+          "engine_id": "owner_atiaf",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
       "status": "VERIFIED"
@@ -7490,9 +7803,14 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "USGS/GEE/Python"
+        },
+        {
+          "engine_id": "owner_atiaf",
+          "transport": "local_library",
+          "adapter": "adapters/owner_projects/owner_adapters.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.visibility.viewshed",
@@ -7568,9 +7886,24 @@
           "engine_id": "python_geo",
           "transport": "local_library",
           "adapter": "GRASS/QGIS/ArcGIS"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py"
+        },
+        {
+          "engine_id": "arcmap_10x",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcmap_adapter.py"
+        },
+        {
+          "engine_id": "qgis",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/qgis_adapter.py"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.visibility.line_of_sight",
@@ -7648,7 +7981,7 @@
           "adapter": "GRASS/QGIS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.visibility.terrain_panorama",
@@ -7726,7 +8059,7 @@
           "adapter": "OFOQ/SGI"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.landscape.landscape_metrics",
@@ -7882,7 +8215,7 @@
           "adapter": "scripts/climate_landscape.mjs landscapePatches"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.landscape.landscape_connectivity",
@@ -7960,7 +8293,7 @@
           "adapter": "scripts/climate_landscape.mjs landscapePatches"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatiotemporal.space_time",
@@ -8039,7 +8372,7 @@
           "adapter": "Xarray/PySAL/GIS"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatiotemporal.time_series",
@@ -8118,7 +8451,7 @@
           "adapter": "scripts/climate_landscape.mjs dailyClimate"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatiotemporal.change_trend",
@@ -8276,7 +8609,7 @@
           "adapter": "scikit-learn"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.geoai.xgboost",
@@ -8355,7 +8688,7 @@
           "adapter": "XGBoost"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.geoai.spatial_ml",
@@ -8434,7 +8767,7 @@
           "adapter": "scripts/analysis_extensions.mjs spatialValidation"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.geoai.ml_classification_regression",
@@ -8513,7 +8846,7 @@
           "adapter": "scripts/scientific.mjs confusionMatrix; scripts/analysis_extensions.mjs validationErrors"
         }
       ],
-      "status": "PARTIAL_PENDING_P16"
+      "status": "VERIFIED"
     },
     {
       "capability_id": "geo.spatial_statistics.mgwr_gam_backfitting",

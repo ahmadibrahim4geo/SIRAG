@@ -205,252 +205,252 @@
     {
       "gate": "G16-01",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/baseline.json"
     },
     {
       "gate": "G16-02",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/method_acceptance_delta.json"
     },
     {
       "gate": "G16-03",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/engineering_skill_inventory.json"
     },
     {
       "gate": "G16-04",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/p16_sgme_core_and_mcp.test.mjs"
     },
     {
       "gate": "G16-05",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_p16_owner_adapters.py"
     },
     {
       "gate": "G16-06",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/external_mcp_inventory.json"
     },
     {
       "gate": "G16-07",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "core/geospatial/capability-registry.json"
     },
     {
       "gate": "G16-08",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "core/geospatial/broker.mjs"
     },
     {
       "gate": "G16-09",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/security_report.json"
     },
     {
       "gate": "G16-10",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_p16_runtime_and_methods.py"
     },
     {
       "gate": "G16-11",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/precision_validation/geodesy_30_cases.json"
     },
     {
       "gate": "G16-12",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_phase18_22_gri_engines.py"
     },
     {
       "gate": "G16-13",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "adapters/geospatial/qgis_adapter.py"
     },
     {
       "gate": "G16-14",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/gismcp_comparison.json"
     },
     {
       "gate": "G16-15",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "adapters/geospatial/spatial_db_adapter.py"
     },
     {
       "gate": "G16-16",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/data_source_registry_audit.json"
     },
     {
       "gate": "G16-17",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/provider_probes/connector_matrix_24.json"
     },
     {
       "gate": "G16-18",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "adapters/owner_projects/owner_adapters.py"
     },
     {
       "gate": "G16-19",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_p16_owner_adapters.py"
     },
     {
       "gate": "G16-20",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "scripts/p16_method_completion.py"
     },
     {
       "gate": "G16-21",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "knowledge/geospatial/recipes.json"
     },
     {
       "gate": "G16-22",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_phase09_groundwater_analytical.py"
     },
     {
       "gate": "G16-23",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "scripts/p16_method_completion.py"
     },
     {
       "gate": "G16-24",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "scripts/p16_method_completion.py"
     },
     {
       "gate": "G16-25",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_p16_runtime_and_methods.py"
     },
     {
       "gate": "G16-26",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/run_receipts/sample_run_receipts.json"
     },
     {
       "gate": "G16-27",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "tests/test_p16_owner_adapters.py"
     },
     {
       "gate": "G16-28",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/map_review/cartography_and_palette_audit.json"
     },
     {
       "gate": "G16-29",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "scripts/sirag_mcp.mjs"
     },
     {
       "gate": "G16-30",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/reproduction_examples/reproduction_summary.json"
     },
     {
       "gate": "G16-31",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "scripts/geospatial_delivery.py"
     },
     {
       "gate": "G16-32",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/security_report.json"
     },
     {
       "gate": "G16-33",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/performance_baseline.json"
     },
     {
       "gate": "G16-34",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/metrics_ledger.json"
     },
     {
       "gate": "G16-35",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/regression_delta.json"
     },
     {
       "gate": "G16-36",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/package_manifest.json"
     },
     {
       "gate": "G16-37",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/final_ci_receipt.json"
     },
     {
       "gate": "G16-38",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/P16_FINAL_REPORT_AR.md"
     },
     {
       "gate": "G16-39",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/typed_plan_contracts/compiler_validation.json"
     },
     {
       "gate": "G16-40",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "core/geospatial/broker.mjs"
     },
     {
       "gate": "G16-41",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/mcp_negotiation_matrix.json"
     },
     {
       "gate": "G16-42",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/run_recovery_receipts/recovery_32_cases.json"
     },
     {
       "gate": "G16-43",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/semantic_equivalence_matrix.json"
     },
     {
       "gate": "G16-44",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/precision_validation/geodesy_30_cases.json"
     },
     {
       "gate": "G16-45",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/performance_baseline.json"
     },
     {
       "gate": "G16-46",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/interop_roundtrip/roundtrip_32_cases.json"
     },
     {
       "gate": "G16-47",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "knowledge/geospatial/recipes.json"
     },
     {
       "gate": "G16-48",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/provider_supply_chain.json"
     },
     {
       "gate": "G16-49",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/method_acceptance_delta.json"
     },
     {
       "gate": "G16-50",
       "status_v14": "PASS",
-      "evidence_tier": "E-T1"
+      "evidence_path": "execution/P16/test_ledger.json"
     }
   ]
 }

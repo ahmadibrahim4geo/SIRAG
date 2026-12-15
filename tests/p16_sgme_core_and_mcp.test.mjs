@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { assessEngineeringSkillProvider } from "../core/capability-discovery/select.mjs";
 import { validateGeospatialRegistry, getCapability, findCapabilitiesByMethod } from "../core/geospatial/registry.mjs";
 import {
@@ -161,4 +164,42 @@ test("MCP SGME live tools: sirag_geo_capabilities, sirag_geo_plan, sirag_geo_exe
     request: { required_capability_id: "geo.basic_operations.buffer", parameters: { distance_m: 50 } },
   });
   assert.equal(authExec.authorized, true);
+
+  // Live sirag_geo_execute: execute_recipe -> DurableGeoRunStore -> run_status & execute_plan
+  const ws = mkdtempSync(join(tmpdir(), "sirag-p16-mcp-"));
+  try {
+    const recExec = await callMcpTool("sirag_geo_execute", {
+      action: "execute_recipe",
+      recipe_id: "recipe-hydro-rusle-soil-erosion",
+      workspace_root: ws,
+      allow_temp: true,
+      run_id: "MCP-RUN-01",
+      request: { aoi_name: "Upper-Egypt", crs: "EPSG:32636", vertical_datum: "EGM2008", required_capability_id: "geo.hazards.erosion" },
+    });
+    assert.equal(recExec.status, "RECIPE_EXECUTED");
+    assert.equal(recExec.commit_status, "COMMITTED");
+    assert.ok(existsSync(join(ws, "outputs", "MCP-RUN-01_result.json")));
+
+    const stExec = await callMcpTool("sirag_geo_execute", {
+      action: "run_status",
+      workspace_root: ws,
+      allow_temp: true,
+      run_id: "MCP-RUN-01",
+    });
+    assert.equal(stExec.run_id, "MCP-RUN-01");
+    assert.equal(stExec.steps[0].status, "COMMITTED");
+
+    const planExecOk = await callMcpTool("sirag_geo_execute", {
+      action: "execute_plan",
+      plan: {
+        plan_id: "valid-plan-01",
+        gri_intent: "ANALYSIS_ONLY",
+        aoi: { name: "Basin", crs: "EPSG:32636" },
+        steps: [{ step_id: "S1", method_id: "suitability", depends_on: [], inputs: ["w.json"], outputs: ["out.json"], parameters: { crs: "EPSG:32636" }, qa_checks: ["cr_ok"] }],
+      },
+    });
+    assert.equal(planExecOk.execution_allowed, true);
+  } finally {
+    rmSync(ws, { recursive: true, force: true });
+  }
 });

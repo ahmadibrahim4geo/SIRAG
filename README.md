@@ -62,7 +62,7 @@ Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every
 | **Academic Content Rationalization (ACR)** | **12** banks · **600** seed records · **25** rules | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **Domain Equations & Workflows** | **45** equations · **34** workflows | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
 | **Distribution Packages & Platforms** | **10** agent hosts · **18** verified archives | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
-| **Automated CI Test Suites** | **475** Node · **370** Python · **5/5** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows) |
+| **Automated CI Test Suites** | **475** Node · **374** Python · **5/5** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows) |
 
 ---
 
@@ -163,7 +163,7 @@ Full parameter reference: [`plugins/INSTALL_EN.md#3-local-stdio-mcp-server-scrip
 | --- | --- | --- | --- |
 | **GitHub Actions CI (`5/5` jobs)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [Run `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [Workflow](.github/workflows/validate.yml) |
 | **Node Component & Behavioral Suite** | Linux & Windows (incl. 8.3 `TEMP`) | `475/475` **PASS** (`0` fail, `0` skip) | `node scripts/run_node_tests.mjs` |
-| **Python Unit & Regression Suite** | Linux CI + Windows Python 3.14 / Desktop GIS | `370` `--library-ci` tests + live desktop GIS & SGME runtime suites (`0` fail once tracked archives synced) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **Python Unit & Regression Suite** | Linux CI + Windows Python 3.14 / Desktop GIS | `374` `--library-ci`/offline discovery tests + live desktop GIS & SGME runtime suites (`0` fail) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
 | **Workflow YAML & Archive Integrity** | Linux & Windows | `18/18` built archives (`1,103` framework files) + `10/10` tracked ZIPs & `SHA256SUMS` byte-identical (`0` drift) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
 | **Derived Indexes & Overclaim Gate** | Linux & Windows (`cp1252`-safe) | `0` SQLite FTS5 drift · `0` critical overclaim violations · `0` local path leaks | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
 | **Desktop GIS & Office (Live Windows)** | Local Windows workstation | **ArcGIS Pro 3.6.0** (`Py 3.13.7`, `ArcInfo`, `arcpy.mp`, live `arcpy.analysis.Buffer`), **ArcMap 10.9.1** (`Py 2.7.18`, `ArcInfo`), **QGIS 4.2.3** (`.qgz` + 300-DPI PrintLayout), **Word 16.0 COM** (`2/2` live + `22`p TOC `5/5`), **Tesseract 5.4.0** (`ara`/`eng`/`fra`, `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
@@ -237,7 +237,7 @@ SIRAG/
 ├── adapters/                        # Isolated geospatial adapters (Python Geo, QGIS, ArcMap, ArcGIS Pro)
 ├── knowledge/                       # 24 knowledge banks (GeoLex, ACR 12 banks, Gazetteer, Arabic Academic, AWIB)
 ├── plugins/                         # 10 host adapters, tracked ZIPs + SHA256SUMS, install guides
-├── benchmarks/ & tests/             # Frozen holdouts, 475 Node tests, 370 Python tests, CI/CD regressions
+├── benchmarks/ & tests/             # Frozen holdouts, 475 Node tests, 374 Python tests, CI/CD regressions
 ├── docs/ & reports/ & execution/    # Technical guides, limits, benchmark evidence, and phase receipts
 ├── index.html & guide.html          # Bilingual GitHub Pages workbench & complete usage guide
 └── SIRAG_Brand_Kit/                 # Approved logos, icons, and scholarly banners

@@ -320,10 +320,32 @@ class TestP16SemanticPrecisionDbAndMethods(unittest.TestCase):
         self.assertEqual(own.run_geological_cross_section_qa([0, 100], [10, 20], azimuth_deg=90)["subsurface_contacts_label"], "INTERPRETIVE_SUBSURFACE_MODEL")
         self.assertIn("PRELIMINARY", own.run_storm_preliminary_rational(0.5, 50.0, 2.0)["engineering_disclaimer"])
 
-        for rec in geo_recipes.load_recipes():
+        recipes = geo_recipes.load_recipes()
+        self.assertGreaterEqual(len(recipes), 40)
+        self.assertGreaterEqual(sum(len(r["manual_steps"]) for r in recipes), 100)
+        for rec in recipes:
             compiled = geo_recipes.compile_recipe_for_aoi(rec["recipe_id"], aoi_name="Delta", crs="EPSG:32636")
             self.assertTrue(compiled["compiled_plan"]["compiled"], compiled)
         self.assertEqual(geo_recipes.plan_batch_matrix("recipe-watershed-morphometry", aois=["A", "B"], periods=["2024"], parameter_sets=[{}], max_runs=1)["status"], "BLOCKED_BATCH_LIMIT_EXCEEDED")
+
+        # Additional completed M1 methods verification
+        prox = mc.raster_proximity_and_cost([[50.0, 50.0]], [0.0, 50.0, 100.0], [0.0, 50.0], 55.0, "EPSG:32636")
+        self.assertGreater(prox["coverage_fraction"], 0.3)
+        e2 = mc.service_area_accessibility_e2sfca([10.0, 20.0], [100.0, 200.0], [[500.0, 2000.0], [1200.0, 400.0]], 1000.0, "EPSG:32636")
+        self.assertEqual(e2["demand_units_served"], 2)
+        kde = mc.kernel_density_and_point_pattern([[0.0, 0.0], [10.0, 0.0], [5.0, 8.0]], 1000.0, 15.0, "EPSG:32636")
+        self.assertGreater(kde["clark_evans_r"], 0)
+        idw = mc.idw_and_ordinary_kriging_cv([[0.0, 0.0], [10.0, 0.0], [0.0, 10.0], [10.0, 10.0]], [10.0, 12.0, 14.0, 16.0])
+        self.assertGreater(idw["loo_rmse"], 0)
+        curv = mc.terrain_curvature_and_geomorphometry([[10, 10, 10], [10, 12, 10], [10, 10, 10]], 30.0)
+        self.assertGreater(curv["tpi_m"], 0)
+        rus = mc.rusle_and_flood_erosion(100.0, 0.25, 1.5, 0.4, 0.8, 5.0)
+        self.assertAlmostEqual(rus["soil_loss_t_ha_yr"], 12.0)
+        ug = mc.urban_growth_and_suitability(10.0, 20.0, 1000.0, 1500.0, 10.0)
+        self.assertGreater(ug["sdg_11_3_1_lcrpgr"], 1.0)
+        clim = mc.climate_extremes_and_spacetime([28.0, 36.0, 39.0, 31.0], [0.0, 25.0, 5.0, 30.0])
+        self.assertEqual(clim["hot_days_count"], 2)
+        self.assertEqual(clim["heavy_precip_days_r20mm"], 2)
 
 
 if __name__ == "__main__":

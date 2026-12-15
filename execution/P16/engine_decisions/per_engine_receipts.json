@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "engines_count": 15,
+  "total_bindings": 208,
+  "engines": [
+    {
+      "engine_id": "python_geo",
+      "kind": "LIBRARY",
+      "license_spdx": "BSD-3-Clause/MIT",
+      "offline_capable": true,
+      "bindings_count": 119,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "sirag_node_equations",
+      "kind": "LIBRARY",
+      "license_spdx": "MIT",
+      "offline_capable": true,
+      "bindings_count": 9,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "arcgis_pro",
+      "kind": "DESKTOP",
+      "license_spdx": "Commercial-Host",
+      "offline_capable": true,
+      "bindings_count": 18,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "arcmap_10x",
+      "kind": "DESKTOP",
+      "license_spdx": "Commercial-Host",
+      "offline_capable": true,
+      "bindings_count": 18,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "qgis",
+      "kind": "DESKTOP",
+      "license_spdx": "GPL-2.0-Host-External",
+      "offline_capable": true,
+      "bindings_count": 20,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "modflow6",
+      "kind": "HYDRO_CLI",
+      "license_spdx": "CC0-1.0",
+      "offline_capable": true,
+      "bindings_count": 1,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "phreeqc",
+      "kind": "HYDRO_LIB",
+      "license_spdx": "Public-Domain",
+      "offline_capable": true,
+      "bindings_count": 1,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "swmm",
+      "kind": "HYDRO_LIB",
+      "license_spdx": "Public-Domain/BSD",
+      "offline_capable": true,
+      "bindings_count": 3,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "spatialite_sqlite",
+      "kind": "DATABASE",
+      "license_spdx": "Public-Domain/MPL",
+      "offline_capable": true,
+      "bindings_count": 2,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "postgis_readonly",
+      "kind": "DATABASE",
+      "license_spdx": "GPL-2.0-External",
+      "offline_capable": false,
+      "bindings_count": 1,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "owner_mirsad",
+      "kind": "OWNER_ADAPTER",
+      "license_spdx": "MIT",
+      "offline_capable": true,
+      "bindings_count": 5,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "owner_atiaf",
+      "kind": "OWNER_ADAPTER",
+      "license_spdx": "MIT",
+      "offline_capable": true,
+      "bindings_count": 5,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "owner_mdar",
+      "kind": "OWNER_ADAPTER",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "offline_capable": true,
+      "bindings_count": 2,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "owner_cross_section",
+      "kind": "OWNER_ADAPTER",
+      "license_spdx": "MIT",
+      "offline_capable": true,
+      "bindings_count": 2,
+      "status_v14": "PASS"
+    },
+    {
+      "engine_id": "owner_flow_arrow",
+      "kind": "OWNER_ADAPTER",
+      "license_spdx": "MIT",
+      "offline_capable": true,
+      "bindings_count": 2,
+      "status_v14": "PASS"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "phase": "P16",
-  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "generated_at": "2026-12-15T12:47:17.915162+00:00",
   "status_v14": "PASS",
   "evidence_tier": "E-T1",
   "product_version_contract": "4.1.0",
-  "full_bundle_file_count": 1137,
+  "full_bundle_file_count": 1139,
   "built_archives_total": 18,
   "built_native_plugins_verified": 6,
   "tracked_packages_total": 10,

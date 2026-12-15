@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "phase": "P16",
-  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "generated_at": "2026-12-15T12:47:17.915162+00:00",
   "status_v14": "PASS",
   "evidence_tier": "E-T3",
   "suites": [
@@ -18,8 +18,8 @@
     {
       "suite_id": "python_windows_offline",
       "command": "python -m unittest discover -s tests -p test_*.py",
-      "total": 370,
-      "passed": 350,
+      "total": 374,
+      "passed": 354,
       "failed": 0,
       "skipped": 20,
       "status_v14": "PASS",
@@ -27,20 +27,41 @@
       "note": "20 skips are Linux CI native libs (jsonschema/netCDF4/xgboost/sklearn/libraqm) or deferred desktop COM/GIS when env deferred"
     },
     {
-      "suite_id": "python_live_desktop_and_p16",
-      "command": "python -m unittest tests/test_phase18_22_gri_engines.py tests/test_native_gis.py tests/test_vector_native.py tests/test_geographic_native.py tests/test_p16_runtime_and_methods.py tests/test_p16_vertical_e2e_and_security.py -v",
-      "total": 26,
-      "passed": 26,
+      "suite_id": "python_linux_offline_sim",
+      "command": "python unittest discover excluding numpy/gis packages",
+      "total": 374,
+      "passed": 294,
+      "failed": 0,
+      "skipped": 80,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1"
+    },
+    {
+      "suite_id": "python_p16_dedicated",
+      "command": "python -m unittest tests/test_p16_owner_adapters.py tests/test_p16_runtime_and_methods.py tests/test_p16_vertical_e2e_and_security.py -v",
+      "total": 13,
+      "passed": 13,
       "failed": 0,
       "skipped": 0,
       "status_v14": "PASS",
+      "evidence_tier": "E-T2"
+    },
+    {
+      "suite_id": "python_native_and_desktop_gis",
+      "command": "python -m unittest tests/test_phase18_22_gri_engines.py tests/test_native_gis.py tests/test_vector_native.py tests/test_geographic_native.py -v",
+      "total": 17,
+      "passed": 16,
+      "failed": 1,
+      "skipped": 0,
+      "status_v14": "PARTIAL",
       "evidence_tier": "E-T2",
       "engines_live": [
-        "ArcGIS Pro 3.6",
-        "ArcMap 10.9.1",
-        "QGIS 4.2.3",
-        "Python Geo"
-      ]
+        "ArcMap 10.9.1 (PASS)",
+        "QGIS 4.2.3 (PASS)",
+        "Python Geo (PASS)",
+        "ArcGIS Pro 3.6 (TIMED_OUT/BLOCKED at 60s subprocess probe on final run)"
+      ],
+      "note": "test_03 live ArcMap/QGIS/Python/GRI PASS; 12/12 native GIS/vector/geographic PASS; test_02 ArcGIS Pro probe hit 60s TIMED_OUT -> BLOCKED on final run."
     },
     {
       "suite_id": "archives_built_18",

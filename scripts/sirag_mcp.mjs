@@ -619,11 +619,13 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["authorize", "execute_probe", "validate_crs", "run_status"] },
+        action: { type: "string", enum: ["authorize", "execute_probe", "validate_crs", "run_status", "execute_recipe", "execute_plan"] },
         request: { type: "object" },
         contract: { type: "object" },
         scope_v10: { type: "object" },
         delegation: { type: "object" },
+        recipe_id: { type: "string" },
+        plan: { type: "object" },
         workspace_root: { type: "string" },
         run_id: { type: "string" },
         allow_temp: { type: "boolean" }
@@ -1208,6 +1210,42 @@ export async function callMcpTool(name, args = {}) {
         if (!args.workspace_root || !args.run_id) throw Error("workspace_root and run_id required");
         const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
         return runPythonScript("geospatial_run_store.py", ["--workspace", ws, "--run-id", String(args.run_id)]);
+      }
+      if (act === "execute_recipe") {
+        if (!args.recipe_id || !args.workspace_root) throw Error("recipe_id and workspace_root required");
+        const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+        const req = args.request ?? {};
+        const auth = authorizeGeoExecution({ ...req, required_capability_id: req.required_capability_id || "geo.hydrology.watershed" }, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+          delegation: args.delegation ?? null,
+        });
+        if (!auth.authorized) return auth;
+        return runPythonScript("geo_recipes.py", ["--execute-stdin"], JSON.stringify({
+          recipe_id: String(args.recipe_id),
+          workspace_root: ws,
+          aoi_name: req.aoi_name || "AOI",
+          crs: req.crs || "EPSG:32636",
+          vertical_datum: req.vertical_datum || "EGM2008",
+          parameters: req.parameters || {},
+          run_id: args.run_id || null,
+        }));
+      }
+      if (act === "execute_plan") {
+        if (!args.plan || typeof args.plan !== "object" || Array.isArray(args.plan)) {
+          throw Error("Explicit GeoResearchPlan object required");
+        }
+        const compiled = runPythonScript("geo_research_plan.py", [], JSON.stringify({ ...args.plan, _compiler_mode: "compile" }));
+        if (!compiled.execution_allowed) {
+          return { status: compiled.status || "BLOCKED", execution_allowed: false, compiled };
+        }
+        const auth = authorizeGeoExecution({ ...(args.request ?? {}), required_capability_id: compiled.compiled_steps?.[0]?.capability_id || "geo.basic_operations.buffer" }, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+          delegation: args.delegation ?? null,
+        });
+        if (!auth.authorized) return auth;
+        return { status: "PLAN_AUTHORIZED_FOR_EXECUTION", execution_allowed: true, compiled, authorization: auth };
       }
       throw Error(`Unsupported sirag_geo_execute action: ${act}`);
     }

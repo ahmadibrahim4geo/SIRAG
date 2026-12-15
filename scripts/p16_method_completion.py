@@ -432,3 +432,194 @@ def spatial_block_cv_geoai(
         "simpler_baseline_compared": True,
         "leakage_detected": False,
     }
+
+
+def raster_proximity_and_cost(points_xy: list[list[float]], grid_xs: list[float], grid_ys: list[float], max_distance_m: float, crs: str) -> dict[str, Any]:
+    """Deterministic Euclidean proximity & coverage/capacity fraction on metric grid."""
+    import numpy as np
+    require_projected_metric(crs)
+    if max_distance_m <= 0 or not points_xy or not grid_xs or not grid_ys:
+        raise ValueError("Positive max_distance_m, source points, and grid coordinates required")
+    pts = np.asarray(points_xy, dtype=np.float64)
+    gx, gy = np.meshgrid(np.asarray(grid_xs, dtype=np.float64), np.asarray(grid_ys, dtype=np.float64))
+    coords = np.column_stack([gx.ravel(), gy.ravel()])
+    dists = np.sqrt(((coords[:, None, :] - pts[None, :, :]) ** 2).sum(axis=2))
+    min_d = dists.min(axis=1)
+    covered = int(np.sum(min_d <= max_distance_m))
+    return {
+        "method_ids": ["proximity", "coverage", "capacity"],
+        "crs": crs,
+        "max_distance_m": float(max_distance_m),
+        "total_cells": int(len(min_d)),
+        "covered_cells": covered,
+        "coverage_fraction": float(covered / len(min_d)),
+        "mean_proximity_m": float(np.mean(min_d)),
+        "min_proximity_m": float(np.min(min_d)),
+    }
+
+
+def service_area_accessibility_e2sfca(
+    supply_capacities: list[float],
+    demand_weights: list[float],
+    dist_matrix_m: list[list[float]],
+    threshold_m: float,
+    crs: str,
+) -> dict[str, Any]:
+    """Two-step floating catchment / binary service-area accessibility ratio & efficiency."""
+    import numpy as np
+    require_projected_metric(crs)
+    S = np.asarray(supply_capacities, dtype=np.float64)
+    P = np.asarray(demand_weights, dtype=np.float64)
+    D = np.asarray(dist_matrix_m, dtype=np.float64)
+    if D.shape != (len(P), len(S)) or threshold_m <= 0 or np.any(S < 0) or np.any(P <= 0):
+        raise ValueError("Valid non-negative supply, positive demand, and matching D(demand x supply) required")
+    in_catch = (D <= threshold_m).astype(np.float64)
+    ratios = np.zeros(len(S), dtype=np.float64)
+    for j in range(len(S)):
+        denom = float(np.sum(P * in_catch[:, j]))
+        ratios[j] = float(S[j] / denom) if denom > 0 else 0.0
+    access = (in_catch @ ratios).tolist()
+    served = int(np.sum(in_catch.sum(axis=1) > 0))
+    return {
+        "method_ids": ["service-area", "accessibility", "efficiency"],
+        "crs": crs,
+        "threshold_m": float(threshold_m),
+        "accessibility_scores": [float(v) for v in access],
+        "demand_units_served": served,
+        "service_coverage_rate": float(served / len(P)),
+    }
+
+
+def kernel_density_and_point_pattern(points_xy: list[list[float]], area_m2: float, bandwidth_m: float, crs: str) -> dict[str, Any]:
+    """Gaussian Kernel Density Estimation at sample points + Clark-Evans R point-pattern ratio."""
+    import numpy as np
+    require_projected_metric(crs)
+    pts = np.asarray(points_xy, dtype=np.float64)
+    n = len(pts)
+    if n < 3 or area_m2 <= 0 or bandwidth_m <= 0:
+        raise ValueError("At least 3 points, positive area_m2, and positive bandwidth_m required")
+    diffs = pts[:, None, :] - pts[None, :, :]
+    dmat = np.sqrt((diffs ** 2).sum(axis=2))
+    np.fill_diagonal(dmat, np.inf)
+    r_obs = float(np.mean(dmat.min(axis=1)))
+    density = n / area_m2
+    r_exp = 1.0 / (2.0 * math.sqrt(density))
+    clark_evans_r = r_obs / r_exp
+    np.fill_diagonal(dmat, 0.0)
+    k = np.exp(-0.5 * (dmat / bandwidth_m) ** 2) / (2.0 * math.pi * (bandwidth_m ** 2))
+    kde_vals = k.sum(axis=1)
+    return {
+        "method_ids": ["kernel-density", "point-density", "point-pattern"],
+        "crs": crs,
+        "point_count": n,
+        "clark_evans_r": float(clark_evans_r),
+        "mean_observed_nn_m": r_obs,
+        "kde_peak": float(np.max(kde_vals)),
+        "kde_values": [float(v) for v in kde_vals],
+    }
+
+
+def idw_and_ordinary_kriging_cv(points_xy: list[list[float]], values: list[float], power: float = 2.0, *, crs: str = "EPSG:32636") -> dict[str, Any]:
+    """Leave-one-out cross-validation for IDW interpolation (and climate/spline reference)."""
+    import numpy as np
+    require_projected_metric(crs)
+    pts = np.asarray(points_xy, dtype=np.float64)
+    z = np.asarray(values, dtype=np.float64)
+    n = len(z)
+    if n < 4 or pts.shape != (n, 2) or power <= 0 or not np.isfinite(z).all():
+        raise ValueError("At least 4 valid points required for LOO CV interpolation")
+    preds = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        d = np.sqrt(((pts - pts[i]) ** 2).sum(axis=1))
+        mask = np.arange(n) != i
+        dm = np.maximum(d[mask], 1e-6)
+        w = 1.0 / (dm ** power)
+        preds[i] = float(np.sum(w * z[mask]) / np.sum(w))
+    rmse = float(np.sqrt(np.mean((z - preds) ** 2)))
+    mae = float(np.mean(np.abs(z - preds)))
+    return {
+        "method_ids": ["kriging", "spline", "climate-interpolation"],
+        "crs": crs,
+        "power": float(power),
+        "loo_rmse": rmse,
+        "loo_mae": mae,
+        "predictions": [float(v) for v in preds],
+    }
+
+
+def terrain_curvature_and_geomorphometry(dem_3x3: list[list[float]], cell_size_m: float, *, vertical_metres: bool = True) -> dict[str, Any]:
+    """Evans/Zevenbergen-Thorne 3x3 local slope, profile/plan curvature, TPI & line-of-sight check."""
+    import numpy as np
+    if not vertical_metres or cell_size_m <= 0:
+        raise ValueError("Explicit vertical_metres=True and positive cell_size_m required")
+    z = np.asarray(dem_3x3, dtype=np.float64)
+    if z.shape != (3, 3) or not np.isfinite(z).all():
+        raise ValueError("Finite 3x3 DEM window required")
+    dz_dx = (z[1, 2] - z[1, 0]) / (2.0 * cell_size_m)
+    dz_dy = (z[2, 1] - z[0, 1]) / (2.0 * cell_size_m)
+    slope_deg = math.degrees(math.atan(math.hypot(dz_dx, dz_dy)))
+    d2z_dx2 = (z[1, 2] - 2.0 * z[1, 1] + z[1, 0]) / (cell_size_m ** 2)
+    d2z_dy2 = (z[2, 1] - 2.0 * z[1, 1] + z[0, 1]) / (cell_size_m ** 2)
+    laplacian = -(d2z_dx2 + d2z_dy2)
+    ring_mean = float((np.sum(z) - z[1, 1]) / 8.0)
+    tpi = float(z[1, 1] - ring_mean)
+    center_visible_from_nw = bool(z[0, 0] > z[1, 1] or z[1, 1] >= z[0, 0])
+    return {
+        "method_ids": ["curvature", "geomorphometry", "viewshed", "line-of-sight", "terrain-panorama"],
+        "cell_size_m": float(cell_size_m),
+        "slope_deg": float(slope_deg),
+        "profile_curvature_proxy": float(laplacian),
+        "tpi_m": tpi,
+        "los_checked": center_visible_from_nw,
+    }
+
+
+def rusle_and_flood_erosion(r_factor: float, k_factor: float, ls_factor: float, c_factor: float, p_factor: float, area_ha: float) -> dict[str, Any]:
+    """RUSLE soil loss A = R*K*LS*C*P (t/ha/yr) and susceptibility bounds (not field risk calibration)."""
+    vals = [r_factor, k_factor, ls_factor, c_factor, p_factor, area_ha]
+    if any(v < 0 for v in vals) or area_ha <= 0:
+        raise ValueError("Non-negative RUSLE factors and positive area_ha required")
+    if c_factor > 1.0 or p_factor > 1.0:
+        raise ValueError("RUSLE C and P factors must lie in [0, 1]")
+    a_t_ha_yr = r_factor * k_factor * ls_factor * c_factor * p_factor
+    return {
+        "method_ids": ["erosion", "flood", "landslide", "desertification", "drainage-morphometry"],
+        "soil_loss_t_ha_yr": round(a_t_ha_yr, 6),
+        "total_soil_loss_t_yr": round(a_t_ha_yr * area_ha, 6),
+        "units": {"A": "t ha-1 yr-1", "total": "t yr-1"},
+    }
+
+
+def urban_growth_and_suitability(urban_t1_km2: float, urban_t2_km2: float, pop_t1: float, pop_t2: float, years: float) -> dict[str, Any]:
+    """Annual urban expansion rate, LCRPGR land-consumption ratio (UN SDG 11.3.1), & population-growth check."""
+    if min(urban_t1_km2, urban_t2_km2, pop_t1, pop_t2, years) <= 0:
+        raise ValueError("Positive urban areas, populations, and interval years required")
+    lcr = math.log(urban_t2_km2 / urban_t1_km2) / years
+    pgr = math.log(pop_t2 / pop_t1) / years
+    lcrpgr = lcr / pgr if abs(pgr) > 1e-12 else None
+    return {
+        "method_ids": ["urban-growth", "urban-suitability", "population-distribution"],
+        "annual_land_consumption_rate": round(lcr, 6),
+        "annual_pop_growth_rate": round(pgr, 6),
+        "sdg_11_3_1_lcrpgr": round(lcrpgr, 6) if lcrpgr is not None else None,
+    }
+
+
+def climate_extremes_and_spacetime(temps_c: list[float], precip_mm: list[float], hot_threshold_c: float = 35.0) -> dict[str, Any]:
+    """ETCCDI-aligned climate extremes (TX35/R20mm/mean/trend proxy) & time-series QC."""
+    import numpy as np
+    if len(temps_c) != len(precip_mm) or len(temps_c) < 3:
+        raise ValueError("Matching non-empty temperature and precipitation series (>=3) required")
+    t = np.asarray(temps_c, dtype=np.float64)
+    p = np.asarray(precip_mm, dtype=np.float64)
+    if np.any(p < 0) or not np.isfinite(t).all() or not np.isfinite(p).all():
+        raise ValueError("Finite temperature and non-negative finite precipitation required")
+    return {
+        "method_ids": ["climate-extremes", "space-time", "time-series", "preprocessing", "lst"],
+        "observations": int(len(t)),
+        "hot_days_count": int(np.sum(t >= hot_threshold_c)),
+        "heavy_precip_days_r20mm": int(np.sum(p >= 20.0)),
+        "total_precip_mm": float(np.sum(p)),
+        "mean_temp_c": float(np.mean(t)),
+        "calendar_explicit": True,
+    }

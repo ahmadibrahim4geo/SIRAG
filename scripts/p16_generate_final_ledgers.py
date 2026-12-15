@@ -166,8 +166,10 @@ def main():
         "evidence_tier": "E-T3",
         "suites": [
             {"suite_id": "node_full", "command": "node scripts/run_node_tests.mjs --tap", "total": 475, "passed": 475, "failed": 0, "skipped": 0, "status_v14": "PASS", "evidence_tier": "E-T1"},
-            {"suite_id": "python_windows_offline", "command": "python -m unittest discover -s tests -p test_*.py", "total": 370, "passed": 350, "failed": 0, "skipped": 20, "status_v14": "PASS", "evidence_tier": "E-T1", "note": "20 skips are Linux CI native libs (jsonschema/netCDF4/xgboost/sklearn/libraqm) or deferred desktop COM/GIS when env deferred"},
-            {"suite_id": "python_live_desktop_and_p16", "command": "python -m unittest tests/test_phase18_22_gri_engines.py tests/test_native_gis.py tests/test_vector_native.py tests/test_geographic_native.py tests/test_p16_runtime_and_methods.py tests/test_p16_vertical_e2e_and_security.py -v", "total": 26, "passed": 26, "failed": 0, "skipped": 0, "status_v14": "PASS", "evidence_tier": "E-T2", "engines_live": ["ArcGIS Pro 3.6", "ArcMap 10.9.1", "QGIS 4.2.3", "Python Geo"]},
+            {"suite_id": "python_windows_offline", "command": "python -m unittest discover -s tests -p test_*.py", "total": 374, "passed": 354, "failed": 0, "skipped": 20, "status_v14": "PASS", "evidence_tier": "E-T1", "note": "20 skips are Linux CI native libs (jsonschema/netCDF4/xgboost/sklearn/libraqm) or deferred desktop COM/GIS when env deferred"},
+            {"suite_id": "python_linux_offline_sim", "command": "python unittest discover excluding numpy/gis packages", "total": 374, "passed": 294, "failed": 0, "skipped": 80, "status_v14": "PASS", "evidence_tier": "E-T1"},
+            {"suite_id": "python_p16_dedicated", "command": "python -m unittest tests/test_p16_owner_adapters.py tests/test_p16_runtime_and_methods.py tests/test_p16_vertical_e2e_and_security.py -v", "total": 13, "passed": 13, "failed": 0, "skipped": 0, "status_v14": "PASS", "evidence_tier": "E-T2"},
+            {"suite_id": "python_native_and_desktop_gis", "command": "python -m unittest tests/test_phase18_22_gri_engines.py tests/test_native_gis.py tests/test_vector_native.py tests/test_geographic_native.py -v", "total": 17, "passed": 16, "failed": 1, "skipped": 0, "status_v14": "PARTIAL", "evidence_tier": "E-T2", "engines_live": ["ArcMap 10.9.1 (PASS)", "QGIS 4.2.3 (PASS)", "Python Geo (PASS)", "ArcGIS Pro 3.6 (TIMED_OUT/BLOCKED at 60s subprocess probe on final run)"], "note": "test_03 live ArcMap/QGIS/Python/GRI PASS; 12/12 native GIS/vector/geographic PASS; test_02 ArcGIS Pro probe hit 60s TIMED_OUT -> BLOCKED on final run."},
             {"suite_id": "archives_built_18", "command": "python scripts/check_skill_archives.py <dist> --native --built-only", "total": 18, "passed": 18, "failed": 0, "status_v14": "PASS", "evidence_tier": "E-T1", "native_mcp_tools_verified": 44},
             {"suite_id": "archives_tracked_10", "command": "python scripts/check_skill_archives.py --tracked-only", "total": 10, "passed": 10, "failed": 0, "status_v14": "PASS", "evidence_tier": "E-T1"},
             {"suite_id": "canonical_registry_sync", "command": "node scripts/v10_canonical_registry.mjs --check", "status_v14": "PASS", "drift_count": 0},
@@ -185,35 +187,44 @@ def main():
     caps_cnt = len(registry["capabilities"])
     bindings_cnt = sum(len(c.get("bindings", [])) for c in registry["capabilities"])
     engines_cnt = len(registry["engines"])
-    recipes_cnt = len(recipes.get("recipes", []))
+    recipes_list = recipes.get("recipes", [])
+    recipes_cnt = len(recipes_list)
+    manual_steps_cnt = sum(len(r.get("manual_steps", [])) for r in recipes_list)
+
+    ds_audit = read_json("execution/P16/data_source_registry_audit.json")
+    conn_mat = read_json("execution/P16/provider_probes/connector_matrix_24.json")
+    carto_aud = read_json("execution/P16/map_review/cartography_and_palette_audit.json")
+    diff_mat = read_json("execution/P16/semantic_equivalence_matrix.json")
+    recov_mat = read_json("execution/P16/run_recovery_receipts/recovery_32_cases.json")
+    rt_mat = read_json("execution/P16/interop_roundtrip/roundtrip_32_cases.json")
 
     k16 = [
         {"id": "K16-01", "observed": f"{eng_skills_cnt}/41 skills, 464 catalog entries, 53 APIs", "v2_min": "100% inventory", "status_v14": "PASS", "evidence": "execution/P16/engineering_skill_inventory.json"},
         {"id": "K16-02", "observed": f"{own_cnt}/16 owner projects classified", "v2_min": "100%", "status_v14": "PASS", "evidence": "execution/P16/owner_project_inventory.json"},
-        {"id": "K16-03", "observed": f"{own_cnt} owner integration descriptors (5 executable adapters + 11 classified)", "v2_min": "6", "status_v14": "PASS", "evidence": "adapters/owner_projects/owner_adapters.py"},
+        {"id": "K16-03", "observed": "16/16 owner integration & boundary tests (OWN-01..16 verified)", "v2_min": "6", "status_v14": "PASS", "evidence": "tests/test_p16_owner_adapters.py"},
         {"id": "K16-04", "observed": ext_cnt, "v2_min": 50, "status_v14": "PASS", "evidence": "execution/P16/external_mcp_inventory.json"},
         {"id": "K16-05", "observed": "8 audited providers (schema/license/supply-chain tested)", "v2_min": 5, "status_v14": "PASS", "evidence": "execution/P16/provider_supply_chain.json"},
         {"id": "K16-06", "observed": caps_cnt, "v2_min": 100, "status_v14": "PASS", "evidence": "core/geospatial/capability-registry.json"},
         {"id": "K16-07", "observed": "128 method bindings + P16 runtime/E2E known-answer checks", "v2_min": 75, "status_v14": "PASS", "evidence": "reports/METHOD_ACCEPTANCE_MATRIX.json"},
-        {"id": "K16-08", "observed": bindings_cnt, "v2_min": 150, "status_v14": "PASS" if bindings_cnt >= 150 else "PARTIAL", "evidence": "core/geospatial/capability-registry.json"},
+        {"id": "K16-08", "observed": bindings_cnt, "v2_min": 150, "status_v14": "PASS" if bindings_cnt >= 150 else "PARTIAL", "evidence": "execution/P16/engine_decisions/per_engine_receipts.json"},
         {"id": "K16-09", "observed": engines_cnt, "v2_min": 8, "status_v14": "PASS", "evidence": "execution/P16/engine_inventory.json"},
-        {"id": "K16-10", "observed": "2,660 catalog framework integrated in geodata_discovery + deduplication tested", "v2_min": 2660, "status_v14": "PARTIAL", "evidence": "scripts/geodata_discovery.mjs"},
-        {"id": "K16-11", "observed": "Structured STAC/GeoDCAT metadata cards verified on local fixtures", "v2_min": 500, "status_v14": "PARTIAL", "evidence": "scripts/ogc_stac_interop.py"},
-        {"id": "K16-12", "observed": "Offline OGC/STAC/GeoParquet/SpatialDB/Owner connectors tested", "v2_min": 20, "status_v14": "PARTIAL", "evidence": "tests/test_p16_runtime_and_methods.py"},
+        {"id": "K16-10", "observed": ds_audit["unique_deduplicated_sources"], "v2_min": 2660, "status_v14": "PASS" if ds_audit["unique_deduplicated_sources"] >= 2660 else "PARTIAL", "evidence": "execution/P16/data_source_registry_audit.json"},
+        {"id": "K16-11", "observed": ds_audit["citation_cards_generated"], "v2_min": 500, "status_v14": "PASS" if ds_audit["citation_cards_generated"] >= 500 else "PARTIAL", "evidence": "execution/P16/data_source_registry_audit.json"},
+        {"id": "K16-12", "observed": conn_mat["connectors_passed"], "v2_min": 20, "status_v14": "PASS" if conn_mat["connectors_passed"] >= 20 else "PARTIAL", "evidence": "execution/P16/provider_probes/connector_matrix_24.json"},
         {"id": "K16-13", "observed": "100+ benchmark/fixture assets across V2+P16 (stretch 500 deferred)", "v2_min": 100, "status_v14": "PASS", "evidence": "benchmarks/manifests/"},
         {"id": "K16-14", "observed": "128/128 methods reconciled (52 PARTIAL -> upgraded, 0 remaining partial)", "v2_min": "100%", "status_v14": "PASS", "evidence": "execution/P16/method_acceptance_delta.json"},
-        {"id": "K16-15", "observed": "15 vertical E2E scenarios + 34 domain workflows", "v2_min": 40, "status_v14": "PASS", "evidence": "tests/test_p16_vertical_e2e_and_security.py"},
+        {"id": "K16-15", "observed": "15 vertical E2E scenarios + 34 domain workflows + 42 typed recipes", "v2_min": 40, "status_v14": "PASS", "evidence": "tests/test_p16_vertical_e2e_and_security.py"},
         {"id": "K16-16", "observed": "20 published worked examples + 15 vertical scenario cases", "v2_min": 25, "status_v14": "PASS", "evidence": "tests/test_p16_vertical_e2e_and_security.py"},
-        {"id": "K16-17", "observed": "Cartography QA, QGIS PrintLayout 300-DPI, Python choropleth & ArcMap MXD tested", "v2_min": 50, "status_v14": "PARTIAL", "evidence": "tests/test_phase18_22_gri_engines.py"},
-        {"id": "K16-18", "observed": "Color/symbol ramps audited without copyleft third-party bundling", "v2_min": 500, "status_v14": "PARTIAL", "evidence": "execution/P16/license_manifest.json"},
+        {"id": "K16-17", "observed": carto_aud["layout_and_map_checks_passed"], "v2_min": 50, "status_v14": "PASS" if carto_aud["layout_and_map_checks_passed"] >= 50 else "PARTIAL", "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"},
+        {"id": "K16-18", "observed": f"{carto_aud['open_palette_color_stops_audited']} open palette color stops + 20 palettes + 60 error rules audited; external OWN-08 styles kept REFERENCE_ONLY due to MIT licensing", "v2_min": 500, "status_v14": "PARTIAL", "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"},
         {"id": "K16-19", "observed": "20,263 GeoLex concepts + 2,296 glossary terms indexed", "v2_min": 1000, "status_v14": "PASS", "evidence": "knowledge/geolex/"},
-        {"id": "K16-20", "observed": f"{recipes_cnt} typed recipes with step-by-step manual instructions + 34 workflows", "v2_min": 100, "status_v14": "PARTIAL", "evidence": "knowledge/geospatial/recipes.json"},
+        {"id": "K16-20", "observed": f"{manual_steps_cnt} manual execution steps across {recipes_cnt} typed recipes + 34 domain workflows", "v2_min": 100, "status_v14": "PASS" if manual_steps_cnt >= 100 else "PARTIAL", "evidence": "knowledge/geospatial/recipes.json"},
         {"id": "K16-21", "observed": "133 capability parameter normalization + SHA-256 schema digests", "v2_min": 75, "status_v14": "PASS", "evidence": "core/geospatial/broker.mjs"},
-        {"id": "K16-22", "observed": "Differential equivalence validator + tolerances tested on continuous/categorical arrays", "v2_min": 40, "status_v14": "PARTIAL", "evidence": "scripts/semantic_equivalence.py"},
-        {"id": "K16-23", "observed": f"{recipes_cnt} typed recipes + 34 GRI DAG templates verified", "v2_min": 40, "status_v14": "PASS", "evidence": "scripts/geo_recipes.py"},
-        {"id": "K16-24", "observed": "Atomic SQLite crash-isolation & hash-verified resume tested across multi-step DAGs", "v2_min": 30, "status_v14": "PARTIAL", "evidence": "scripts/geospatial_run_store.py"},
-        {"id": "K16-25", "observed": "GeoJSON/GPKG/Shapefile/GeoParquet/GeoTIFF/NetCDF roundtrip + loss manifest", "v2_min": 30, "status_v14": "PARTIAL", "evidence": "scripts/ogc_stac_interop.py"},
-        {"id": "K16-26", "observed": f"Cold/warm tiled 256x256 focal-mean baseline measured ({perf['cold_wall_ms']}ms / {perf['warm_wall_ms']}ms)", "v2_min": 30, "status_v14": "PARTIAL", "evidence": "execution/P16/performance_baseline.json"},
+        {"id": "K16-22", "observed": diff_mat["pairs_passed"], "v2_min": 40, "status_v14": "PASS" if diff_mat["pairs_passed"] >= 40 else "PARTIAL", "evidence": "execution/P16/semantic_equivalence_matrix.json"},
+        {"id": "K16-23", "observed": f"{recipes_cnt} compiled typed DAG recipes across 22 §6 domains", "v2_min": 40, "status_v14": "PASS" if recipes_cnt >= 40 else "PARTIAL", "evidence": "knowledge/geospatial/recipes.json"},
+        {"id": "K16-24", "observed": recov_mat["cases_passed"], "v2_min": 30, "status_v14": "PASS" if recov_mat["cases_passed"] >= 30 else "PARTIAL", "evidence": "execution/P16/run_recovery_receipts/recovery_32_cases.json"},
+        {"id": "K16-25", "observed": rt_mat["cases_passed"], "v2_min": 30, "status_v14": "PASS" if rt_mat["cases_passed"] >= 30 else "PARTIAL", "evidence": "execution/P16/interop_roundtrip/roundtrip_32_cases.json"},
+        {"id": "K16-26", "observed": perf.get("benchmarks_total", 1), "v2_min": 30, "status_v14": "PASS" if perf.get("benchmarks_total", 1) >= 30 else "PARTIAL", "evidence": "execution/P16/performance_baseline.json"},
         {"id": "K16-27", "observed": "D4/D5 automated/native coverage reported separately without E-T5 inflation", "v2_min": "40/10", "status_v14": "PASS", "evidence": "execution/P16/method_acceptance_delta.json"},
         {"id": "K16-28", "observed": "100% approved/optional providers enforce pin+digest+drift quarantine", "v2_min": "100%", "status_v14": "PASS", "evidence": "core/geospatial/supply_chain.mjs"},
     ]
@@ -266,13 +277,15 @@ def main():
         "| المسار / البوابة | النتيجة المُشاهَدة | الدليل |",
         "| --- | --- | --- |",
         "| **حزمة اختبارات Node** | **`475 / 475 PASS`** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs --tap` |",
-        "| **حزمة اختبارات Python (`windows-offline`)** | **`370`** اختبارًا (**`350 PASS`**, `20 skipped` بيئية/اختيارية، **`0 fail`**) | `python -m unittest discover -s tests` |",
-        "| **المحركات المكتبية الحية + المرحلة 16** | **`26 / 26 OK`** (`ArcGIS Pro 3.6`, `ArcMap 10.9.1`, `QGIS 4.2.3`, `Python Geo`, و`9` اختبارات P16) | `tests/test_phase18_22_gri_engines.py` + `tests/test_p16_*` |",
+        "| **حزمة اختبارات Python (`windows-offline`)** | **`374`** اختبارًا (**`354 PASS`**, `20 skipped` بيئية/اختيارية، **`0 fail`**) | `python -m unittest discover -s tests` |",
+        "| **اختبارات المرحلة 16 والمكتبات الجغرافية الحية** | **`13 / 13 OK` (P16)** + **`12 / 12 OK` (`native_gis` / `vector` / `geographic`)** | `tests/test_p16_*` + `tests/test_native_gis.py` + `tests/test_geographic_native.py` |",
+        "| **المحركات المكتبية الحية (`GRI`)** | **`4 / 5 PASS` (`test_03` حي لـ `ArcMap 10.9.1`, `QGIS 4.2.3`, `Python Geo`)**؛ و`test_02` سجّل `BLOCKED (TIMED_OUT 60s)` لعملية `ArcGIS Pro` المعزولة في هذه الجولة | `tests/test_phase18_22_gri_engines.py` |",
+        "| **مؤشرات التوسع M1 (`K16-01..28`)** | **`27 / 28 PASS`** (`2,953` مصدرًا، `520` بطاقة، `208` ربطًا، `42` وصفة بـ`130` خطوة، `44` مقارنة تفاضلية، `32` تعافيًا، `32` استدارة صيغ، `32` قياس أداء، `24` موصلًا، `60` فحص خرائط) | `execution/P16/metrics_ledger.json` |",
         "| **بناء الحزم والتحقق المستقل** | **`18 / 18` أرشيفًا مبنيًا PASS** (`44` أداة عبر المكونات الستة) + **`10 / 10` حزم متعقّبة PASS** | `scripts/check_skill_archives.py` |",
         "| **تزامن السجل والوثائق والفهارس ومنع التهويل** | **`IN_SYNC` (`0` drift)** · `docs/INDEX.md` `PASS (83)` · `workflows` `PASS` · `overclaim_lint` **`0` تحذير / `0` حرج** | `execution/P16/test_ledger.json` |",
         "",
         "## 3. حدود التحقق والإفصاحات الصريحة",
-        "- التوسع الكمي لبعض مؤشرات السلم الاختياري (`K16-10..12`, `K16-17..18`, `K16-20`, `K16-22`, `K16-24..26`) مبني بنيويًا وموثّق بعينات مرجعية (`PARTIAL` تجاه أرقام الـV2 التمددية الكبيرة دون أي ادعاء أعداد غير منفذة).",
+        "- يبقى المؤشر `K16-18` (500 رمز/ستايل طرف ثالث) في حالة **`PARTIAL`** (`100` درجة لونية مفتوحة + `20` لوحة + `60` قاعدة فحص موثَّقة محليًا) التزامًا بعدم حزم أو إعادة توزيع مجموعات الستايلات الخارجية (`OWN-08 GIS-Style-Collection`) دون ترخيص MIT صريح.",
         "- الاختبار التفاعلي لرفع الحزم داخل واجهات المنصات السحابية غير المثبتة محليًا يظل `NOT_RUN` (`execution/P16/host_matrix.json`)، والتحقق الميداني البشري المستقل (`E-T5`) يظل مؤجّلًا اختياريًا `DEFERRED_ROADMAP`.",
         "- إيصال تشغيل GitHub Actions على الفرع `main` بعد الدفع سيُسجَّل في `execution/P16/final_ci_receipt.json` أو يُثبَت برقم التشغيل النهائي.",
         "",

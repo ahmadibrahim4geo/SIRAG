@@ -43,7 +43,7 @@ def build_semantic_fingerprint(spec: dict[str, Any]) -> dict[str, Any]:
 
 def check_semantic_compatibility(fp_a: dict[str, Any], fp_b: dict[str, Any]) -> dict[str, Any]:
     """Compare two engine capability fingerprints; reject silent non-equivalent fallback."""
-    critical_fields = ("operation", "algorithm", "planar_or_geodesic", "units", "nodata_policy", "resampling", "boundary_rule")
+    critical_fields = ("operation", "algorithm", "planar_or_geodesic", "edge_handling", "tolerance_units", "geometry_type", "units", "nodata_policy", "resampling", "boundary_rule", "output_type")
     mismatches = []
     for k in critical_fields:
         va, vb = fp_a.get(k), fp_b.get(k)

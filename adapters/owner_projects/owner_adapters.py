@@ -17,19 +17,27 @@ from pathlib import Path
 from typing import Any
 
 
+def _owner_path(pid: str, default_rel: str) -> Path:
+    env_key = f"SIRAG_OWNER_{pid.replace('-', '_')}_PATH"
+    return Path(os.environ.get(env_key) or default_rel)
+
+
 OWNER_PATHS = {
-    "OWN-01": Path(r"D:\My Software\MIRSAD"),
-    "OWN-02": Path(r"D:\My Software\ATIAF"),
-    "OWN-03": Path(r"D:\My Software\MDAR"),
-    "OWN-04": Path(r"D:\My Software\DALIL Chrome Exstension"),
-    "OWN-05": Path(r"D:\My Software\Z EARTH"),
-    "OWN-06": Path(r"D:\My Software\GeologicalCrossSectionToolbox"),
-    "OWN-07": Path(r"D:\My Software\Create FlowArrow Tool"),
-    "OWN-09": Path(r"D:\My Software\GIS_Data_Repositories_Professional_2026"),
-    "OWN-10": Path(r"D:\My Software\Skills\Scientific Geomorphology Illustration"),
-    "OWN-11": Path(r"D:\My Software\Storm_Drainage_Calculation_dashboard"),
-    "OWN-12": Path(r"D:\My Software\Geovision"),
-    "OWN-13": Path(r"D:\My Software\OFOQ"),
+    "OWN-01": _owner_path("OWN-01", r"D:\My Software\MIRSAD"),
+    "OWN-02": _owner_path("OWN-02", r"D:\My Software\ATIAF"),
+    "OWN-03": _owner_path("OWN-03", r"D:\My Software\MDAR"),
+    "OWN-04": _owner_path("OWN-04", r"D:\My Software\DALIL Chrome Exstension"),
+    "OWN-05": _owner_path("OWN-05", r"D:\My Software\Z EARTH"),
+    "OWN-06": _owner_path("OWN-06", r"D:\My Software\GeologicalCrossSectionToolbox"),
+    "OWN-07": _owner_path("OWN-07", r"D:\My Software\Create FlowArrow Tool"),
+    "OWN-09": _owner_path("OWN-09", r"D:\My Software\GIS_Data_Repositories_Professional_2026"),
+    "OWN-10": _owner_path("OWN-10", r"D:\My Software\Skills\Scientific Geomorphology Illustration"),
+    "OWN-11": _owner_path("OWN-11", r"D:\My Software\Storm_Drainage_Calculation_dashboard"),
+    "OWN-12": _owner_path("OWN-12", r"D:\My Software\Geovision"),
+    "OWN-13": _owner_path("OWN-13", r"D:\My Software\OFOQ"),
+    "OWN-14": _owner_path("OWN-14", r"D:\My Software\IDF-Curve-Tool"),
+    "OWN-15": _owner_path("OWN-15", r"D:\My Software\SmartGully"),
+    "OWN-16": _owner_path("OWN-16", r"D:\My Software\TextFile-StormNetwork-Toolbox"),
 }
 
 
@@ -241,11 +249,81 @@ def validate_owner_file_exchange(project_id: str, payload: dict[str, Any]) -> di
         if payload.get("contains_sensitive_sites") and not payload.get("masked"):
             return {"status": "BLOCKED_PRIVACY", "owner_project_id": "OWN-12", "reason": "Sensitive field GNSS points must be masked before export"}
         return {"status": "PASS", "owner_project_id": "OWN-12", "gnss_accuracy_m": payload.get("hdop_m"), "crs": payload.get("crs", "EPSG:4326")}
-    if project_id in ("OWN-04", "OWN-05", "OWN-13"):
-        return {
-            "status": "PASS",
-            "owner_project_id": project_id,
-            "exchange_format": payload.get("format", "GeoJSON/KML"),
-            "ui_treated_as_engine": False,
-        }
+    if project_id == "OWN-04":
+        # DALIL academic reference/geo bookmark exchange sanitization (strip tokens/private notes)
+        url = str(payload.get("url") or "")
+        if "token=" in url.lower() or "secret=" in url.lower():
+            return {"status": "BLOCKED_CREDENTIAL_LEAK", "owner_project_id": "OWN-04", "reason": "Credential query parameter stripped/blocked from DALIL export"}
+        return {"status": "PASS", "owner_project_id": "OWN-04", "exchange_format": payload.get("format", "JSON"), "ui_treated_as_engine": False}
+    if project_id == "OWN-05":
+        # Z-EARTH 3D globe exchange (KML/GeoJSON) — separates visual camera scene from survey CRS metrics
+        fmt = str(payload.get("format", "KML"))
+        raw_text = str(payload.get("content", ""))
+        if "<!ENTITY" in raw_text or "<!DOCTYPE" in raw_text:
+            return {"status": "BLOCKED_XXE", "owner_project_id": "OWN-05", "reason": "External XML entity forbidden in Z-EARTH KML exchange"}
+        return {"status": "PASS", "owner_project_id": "OWN-05", "exchange_format": fmt, "scene_only_not_planar_measurement": True, "ui_treated_as_engine": False}
+    if project_id == "OWN-13":
+        # OFOQ drone/mission GeoJSON & read-only telemetry boundary check
+        if payload.get("command_type") in ("ARM", "TAKEOFF", "SET_ACTUATOR", "HARDWARE_WRITE"):
+            return {"status": "BLOCKED_HARDWARE_CONTROL", "owner_project_id": "OWN-13", "reason": "SIRAG permits read-only telemetry exchange only"}
+        return {"status": "PASS", "owner_project_id": "OWN-13", "exchange_format": payload.get("format", "GeoJSON"), "ui_treated_as_engine": False}
+    if project_id == "OWN-08":
+        # GIS-Style-Collection external reference catalog — never bundled into MIT archives without upstream SPDX check
+        spdx = str(payload.get("license_spdx", "UNKNOWN"))
+        if payload.get("bundle_into_mit") and spdx not in ("MIT", "CC0-1.0", "BSD-3-Clause"):
+            return {"status": "BLOCKED_LICENSE", "owner_project_id": "OWN-08", "reason": "Unverified third-party style collection cannot be redistributed in MIT archives"}
+        return {"status": "PASS", "owner_project_id": "OWN-08", "mode": "REFERENCE_ONLY", "bundle_into_mit": False}
     raise ValueError(f"Unsupported file-exchange owner project: {project_id}")
+
+
+def run_mdar_crs_catalog_adapter(points: list[list[float]], source_crs: str, target_crs: str, *, root: Path | None = None) -> dict[str, Any]:
+    """Cross-validate MDAR (OWN-03) coordinate transforms via independent SIRAG geodesy_precision checks."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    import geodesy_precision as gp
+
+    base = root or OWNER_PATHS["OWN-03"]
+    mdar_present = (base / "scripts" / "mdar_excel_formulas.py").is_file() or (base / "scripts" / "build_mdar_catalog.py").is_file()
+    tx = gp.transform_points_with_control_qa(points, source_crs, target_crs, vertical_transform_requested=False)
+    return {
+        "status": "PASS" if tx.get("status") == "TRANSFORMED_VERIFIED" else tx.get("status", "BLOCKED"),
+        "owner_project_id": "OWN-03",
+        "owner_module_present": mdar_present,
+        "integration_mode": "LIBRARY_ADAPTER",
+        "transform": tx,
+    }
+
+
+def run_idf_curve_preliminary_adapter(return_period_yr: int, duration_min: float, intensity_mm_hr: float, *, root: Path | None = None) -> dict[str, Any]:
+    """Validate IDF-Curve-Tool (OWN-14) depth/intensity consistency as reference-only hydrologic input."""
+    base = root or OWNER_PATHS["OWN-14"]
+    if return_period_yr < 2 or duration_min <= 0 or intensity_mm_hr <= 0:
+        raise ValueError("Valid return_period_yr >= 2, duration_min > 0, and intensity_mm_hr > 0 required")
+    depth_mm = intensity_mm_hr * (duration_min / 60.0)
+    return {
+        "status": "PASS",
+        "owner_project_id": "OWN-14",
+        "owner_module_present": (base / "IDF_Curve_App.csproj").is_file(),
+        "depth_mm": round(depth_mm, 4),
+        "mode": "REFERENCE_ONLY",
+        "engineering_disclaimer": "Reference IDF intensity-duration depth check; verify authority rainfall curves for final design.",
+    }
+
+
+def run_smartgully_and_stormnetwork_adapter(inlets: list[dict[str, Any]], *, root_gully: Path | None = None, root_textnet: Path | None = None) -> dict[str, Any]:
+    """Validate SmartGully (OWN-15) & TextFile-StormNetwork-Toolbox (OWN-16) inlet/node table topology."""
+    bg = root_gully or OWNER_PATHS["OWN-15"]
+    bt = root_textnet or OWNER_PATHS["OWN-16"]
+    if not inlets:
+        raise ValueError("Non-empty inlet/node list required")
+    missing_z = sum(1 for n in inlets if n.get("invert_m") is None or n.get("ground_m") is None)
+    cover_violations = sum(1 for n in inlets if n.get("invert_m") is not None and n.get("ground_m") is not None and float(n["invert_m"]) > float(n["ground_m"]))
+    return {
+        "status": "BLOCKED_INVALID_LEVELS" if cover_violations else "PASS",
+        "owner_project_ids": ["OWN-15", "OWN-16"],
+        "smartgully_present": bg.is_dir(),
+        "textnet_present": (bt / "Text_File_to_Storm_Network_Shapefile.pyt").is_file(),
+        "node_count": len(inlets),
+        "missing_z_nodes": missing_z,
+        "invert_above_ground_violations": cover_violations,
+        "mode": "REFERENCE_ONLY",
+    }

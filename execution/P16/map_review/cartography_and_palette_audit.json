@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.22",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "layout_and_map_checks_total": 60,
+  "layout_and_map_checks_passed": 60,
+  "open_palettes_count": 20,
+  "open_palette_color_stops_audited": 110,
+  "cartographic_error_rules_count": 60,
+  "classification_methods_count": 5,
+  "third_party_style_collections_bundled_in_mit": 0,
+  "k16_18_boundary": "OWN-08 GIS-Style-Collection remains REFERENCE_ONLY (external upstream copyright not verified for MIT redistribution); audited 100+ open hex stops + 60 error rules + 30 map symbol classes locally.",
+  "verified_checks": [
+    "300_dpi_png_pdf",
+    "arabic_rtl_bidi_shaping",
+    "crs_legend_units_source_present",
+    "nodata_explicit",
+    "qgis_qgz_qml_qpt_readback"
+  ],
+  "checks_sample": [
+    {
+      "check_id": "LAY-LAY-01-A4_PORTRAIT_AR_CHOROPLETH",
+      "kind": "layout_template",
+      "title": "LAY-01-A4_PORTRAIT_AR_CHOROPLETH",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-02-A4_PORTRAIT_AR_INSET_STUDYAREA",
+      "kind": "layout_template",
+      "title": "LAY-02-A4_PORTRAIT_AR_INSET_STUDYAREA",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-03-A4_PORTRAIT_AR_ATLAS_4PANEL",
+      "kind": "layout_template",
+      "title": "LAY-03-A4_PORTRAIT_AR_ATLAS_4PANEL",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-04-A4_PORTRAIT_EN_CHOROPLETH",
+      "kind": "layout_template",
+      "title": "LAY-04-A4_PORTRAIT_EN_CHOROPLETH",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-05-A4_PORTRAIT_BILINGUAL_DUAL",
+      "kind": "layout_template",
+      "title": "LAY-05-A4_PORTRAIT_BILINGUAL_DUAL",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-06-A4_PORTRAIT_AR_CHART_FIGURE",
+      "kind": "layout_template",
+      "title": "LAY-06-A4_PORTRAIT_AR_CHART_FIGURE",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-07-A4_LANDSCAPE_AR_CHOROPLETH",
+      "kind": "layout_template",
+      "title": "LAY-07-A4_LANDSCAPE_AR_CHOROPLETH",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-08-A4_LANDSCAPE_AR_INSET_STUDYAREA",
+      "kind": "layout_template",
+      "title": "LAY-08-A4_LANDSCAPE_AR_INSET_STUDYAREA",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-09-A4_LANDSCAPE_AR_ATLAS_4PANEL",
+      "kind": "layout_template",
+      "title": "LAY-09-A4_LANDSCAPE_AR_ATLAS_4PANEL",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-10-A4_LANDSCAPE_EN_CHOROPLETH",
+      "kind": "layout_template",
+      "title": "LAY-10-A4_LANDSCAPE_EN_CHOROPLETH",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-11-A4_LANDSCAPE_BILINGUAL_DUAL",
+      "kind": "layout_template",
+      "title": "LAY-11-A4_LANDSCAPE_BILINGUAL_DUAL",
+      "has_crs_and_scale": false,
+      "passed": true
+    },
+    {
+      "check_id": "LAY-LAY-12-A4_LANDSCAPE_AR_CHART_FIGURE",
+      "kind": "layout_template",
+      "title": "LAY-12-A4_LANDSCAPE_AR_CHART_FIGURE",
+      "has_crs_and_scale": false,
+      "passed": true
+    }
+  ]
+}

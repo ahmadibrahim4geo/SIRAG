@@ -58,6 +58,10 @@ EXTRA_UTILITIES = [
         "transport": "local_library",
         "native_tool_name": "scripts/geospatial_capabilities.py",
         "semantics": {"units": "source_native", "crs_constraints": ["EXPLICIT_REQUIRED"], "vertical_datum_required": False, "nodata_policy": "preserve_nodata", "supported_geometry_types": ["Vector", "Raster", "Table"]},
+        "bindings": [
+            {"engine_id": "python_geo", "transport": "local_library", "adapter": "scripts/geospatial_capabilities.py", "license_spdx": "MIT/BSD"},
+            {"engine_id": "spatialite_sqlite", "transport": "local_library", "adapter": "adapters/geospatial/spatial_db_adapter.py", "license_spdx": "Public-Domain/MPL"},
+        ],
         "permissions": {"read": ["workspace"], "write": [], "network": [], "destructive": False, "resource_budget": {"max_memory_mb": 512, "max_runtime_s": 30}},
     },
     {
@@ -72,6 +76,11 @@ EXTRA_UTILITIES = [
         "transport": "local_library",
         "native_tool_name": "scripts/geodesy_precision.py",
         "semantics": {"units": "m_or_deg_explicit", "crs_constraints": ["EXPLICIT_SOURCE_AND_TARGET", "NO_SILENT_BALLPARK"], "vertical_datum_required": False, "nodata_policy": "preserve_nodata", "supported_geometry_types": ["Point", "LineString", "Polygon", "Raster"]},
+        "bindings": [
+            {"engine_id": "python_geo", "transport": "local_library", "adapter": "scripts/geodesy_precision.py", "license_spdx": "MIT/BSD"},
+            {"engine_id": "owner_mdar", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py", "license_spdx": "MIT/Owner"},
+            {"engine_id": "qgis", "transport": "worker", "adapter": "adapters/geospatial/qgis_adapter.py", "license_spdx": "GPL-2.0-host-external"},
+        ],
         "permissions": {"read": ["workspace"], "write": ["workspace_new_copy"], "network": [], "destructive": False, "resource_budget": {"max_memory_mb": 1024, "max_runtime_s": 60}},
     },
     {
@@ -104,6 +113,10 @@ EXTRA_UTILITIES = [
         "transport": "local_library",
         "native_tool_name": "adapters/geospatial/spatial_db_adapter.py",
         "semantics": {"units": "schema_explicit", "crs_constraints": ["EXPLICIT_SRID"], "vertical_datum_required": False, "nodata_policy": "sql_null_explicit", "supported_geometry_types": ["Vector", "Table"]},
+        "bindings": [
+            {"engine_id": "spatialite_sqlite", "transport": "local_library", "adapter": "adapters/geospatial/spatial_db_adapter.py", "license_spdx": "MIT"},
+            {"engine_id": "postgis_readonly", "transport": "database_readonly", "adapter": "adapters/geospatial/spatial_db_adapter.py", "license_spdx": "MIT/External"},
+        ],
         "permissions": {"read": ["workspace", "approved_db"], "write": [], "network": [], "destructive": False, "resource_budget": {"max_memory_mb": 1024, "max_runtime_s": 30}},
     },
     {
@@ -118,6 +131,10 @@ EXTRA_UTILITIES = [
         "transport": "approved_http",
         "native_tool_name": "scripts/geodata_discovery.mjs",
         "semantics": {"units": "wgs84_bbox_metadata", "crs_constraints": ["WGS84_BBOX_VALIDATION"], "vertical_datum_required": False, "nodata_policy": "metadata_distinct_from_asset", "supported_geometry_types": ["Metadata"]},
+        "bindings": [
+            {"engine_id": "sirag_node_equations", "transport": "local_library", "adapter": "scripts/geodata_discovery.mjs", "license_spdx": "MIT"},
+            {"engine_id": "python_geo", "transport": "local_library", "adapter": "scripts/ogc_stac_interop.py", "license_spdx": "MIT"},
+        ],
         "permissions": {"read": ["public_metadata_approved"], "write": [], "network": ["approved_public_endpoints_only"], "destructive": False, "resource_budget": {"max_memory_mb": 512, "max_runtime_s": 30}},
     },
 ]
@@ -196,10 +213,20 @@ def build_registry() -> dict:
         prov = "sirag_hydro_local" if eng in ("modflow6", "phreeqc", "swmm") else "sirag_local_python"
 
         bindings = [{"engine_id": eng, "transport": transport, "adapter": (card.get("engine_mappings") or [row.get("fixture", {}).get("module") or "scripts/native_gis.py"])[0]}]
-        if mid in ("buffer", "clip", "reproject", "intersect", "union", "dissolve"):
+        if mid in ("buffer", "clip", "reproject", "intersect", "union", "dissolve", "overlay", "spatial-join", "zonal-stats", "horn-slope", "aspect", "curvature", "hillshade", "watershed", "flow-direction", "fill-breach", "idw", "nearest-neighbor", "viewshed", "profiles"):
             bindings.append({"engine_id": "arcgis_pro", "transport": "worker", "adapter": "adapters/geospatial/arcgis_pro_adapter.py"})
             bindings.append({"engine_id": "arcmap_10x", "transport": "worker", "adapter": "adapters/geospatial/arcmap_adapter.py"})
             bindings.append({"engine_id": "qgis", "transport": "worker", "adapter": "adapters/geospatial/qgis_adapter.py"})
+        if mid in ("climate-mean", "climate-trend", "climate-extremes", "seasonal-comparison", "climate-interpolation"):
+            bindings.append({"engine_id": "owner_mirsad", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py"})
+        if mid in ("preprocessing", "spectral-indices", "classification", "change-detection", "lst"):
+            bindings.append({"engine_id": "owner_atiaf", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py"})
+        if mid in ("geodesic-distance", "reproject"):
+            bindings.append({"engine_id": "owner_mdar", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py"})
+        if mid in ("profiles", "geomorphometry"):
+            bindings.append({"engine_id": "owner_cross_section", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py"})
+        if mid in ("drainage-morphometry", "shortest-path"):
+            bindings.append({"engine_id": "owner_flow_arrow", "transport": "local_library", "adapter": "adapters/owner_projects/owner_adapters.py"})
 
         kw = [mid, mid.replace("-", " "), fam, fam.replace("-", " "), card.get("name_en", ""), card.get("name_ar", ""), card.get("context", "")]
         capabilities.append({
@@ -242,6 +269,7 @@ def build_registry() -> dict:
             "status": "VERIFIED" if row.get("component_status") != "PARTIAL_COMPOSITION" else "PARTIAL_PENDING_P16",
         })
 
+    payload_bindings_total = sum(len(c.get("bindings", [])) for c in capabilities)
     payload = {
         "schema_version": "1.0.0",
         "registry_version": "2.0.0",
@@ -251,6 +279,7 @@ def build_registry() -> dict:
             "providers": len(providers),
             "capabilities": len(capabilities),
             "method_bindings": len(m1) + len(m2),
+            "engine_capability_bindings": payload_bindings_total,
         },
         "engines": engines,
         "providers": providers,

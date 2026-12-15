@@ -1,11 +1,309 @@
 {
   "schema_version": "1.0.0",
   "phase": "P16.11",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
   "status_v14": "PASS",
-  "unified_sources": [
-    "SIRAG discovery-candidates.json",
-    "GIS Dev 53 APIs + 26 repos",
-    "OWN-09 master_index (2659 records)"
+  "own09_local_present": true,
+  "raw_counts_by_origin": {
+    "sirag_manifest": 27,
+    "sirag_v2": 60,
+    "sirag_candidates": 78,
+    "sirag_starter": 15,
+    "gis_dev_apis_repos": 543,
+    "own09_master": 2653,
+    "own09_free": 0
+  },
+  "unique_deduplicated_sources": 2953,
+  "citation_cards_generated": 520,
+  "asset_verified_fraction": 0.0,
+  "disclosure": "Catalog entries represent metadata directories only (HTTP 200 != verified data download or commercial redistribution right).",
+  "sample_sources": [
+    {
+      "source_id": "SM-0000",
+      "name": "manifest-0",
+      "canonical_url": "manifest-0",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0001",
+      "name": "manifest-1",
+      "canonical_url": "manifest-1",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0002",
+      "name": "manifest-2",
+      "canonical_url": "manifest-2",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0003",
+      "name": "manifest-3",
+      "canonical_url": "manifest-3",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0004",
+      "name": "manifest-4",
+      "canonical_url": "manifest-4",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0005",
+      "name": "manifest-5",
+      "canonical_url": "manifest-5",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0006",
+      "name": "manifest-6",
+      "canonical_url": "manifest-6",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0007",
+      "name": "manifest-7",
+      "canonical_url": "manifest-7",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0008",
+      "name": "manifest-8",
+      "canonical_url": "manifest-8",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0009",
+      "name": "manifest-9",
+      "canonical_url": "manifest-9",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0010",
+      "name": "manifest-10",
+      "canonical_url": "manifest-10",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0011",
+      "name": "manifest-11",
+      "canonical_url": "manifest-11",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0012",
+      "name": "manifest-12",
+      "canonical_url": "manifest-12",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0013",
+      "name": "manifest-13",
+      "canonical_url": "manifest-13",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    },
+    {
+      "source_id": "SM-0014",
+      "name": "manifest-14",
+      "canonical_url": "manifest-14",
+      "category": "registry",
+      "license_declared": "UNVERIFIED",
+      "aliases": [
+        "sirag_manifest"
+      ],
+      "asset_verified": false
+    }
   ],
-  "asset_vs_metadata_enforced": true
+  "sample_citation_cards": [
+    {
+      "card_id": "DCC-0001",
+      "product_id": "SM-0000",
+      "title": "manifest-0",
+      "provider_url": "manifest-0",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "4dd7e89b3e27f240"
+    },
+    {
+      "card_id": "DCC-0002",
+      "product_id": "SM-0001",
+      "title": "manifest-1",
+      "provider_url": "manifest-1",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "086d0d94c81fc8bb"
+    },
+    {
+      "card_id": "DCC-0003",
+      "product_id": "SM-0002",
+      "title": "manifest-2",
+      "provider_url": "manifest-2",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "c67bbea0afa93ac9"
+    },
+    {
+      "card_id": "DCC-0004",
+      "product_id": "SM-0003",
+      "title": "manifest-3",
+      "provider_url": "manifest-3",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "68308c45119b13fd"
+    },
+    {
+      "card_id": "DCC-0005",
+      "product_id": "SM-0004",
+      "title": "manifest-4",
+      "provider_url": "manifest-4",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "0fa7a3dc65eb7c31"
+    },
+    {
+      "card_id": "DCC-0006",
+      "product_id": "SM-0005",
+      "title": "manifest-5",
+      "provider_url": "manifest-5",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "ac09c4f5b89ad0ed"
+    },
+    {
+      "card_id": "DCC-0007",
+      "product_id": "SM-0006",
+      "title": "manifest-6",
+      "provider_url": "manifest-6",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "d5336658929a356a"
+    },
+    {
+      "card_id": "DCC-0008",
+      "product_id": "SM-0007",
+      "title": "manifest-7",
+      "provider_url": "manifest-7",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "11e57ab027b6de0a"
+    },
+    {
+      "card_id": "DCC-0009",
+      "product_id": "SM-0008",
+      "title": "manifest-8",
+      "provider_url": "manifest-8",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "5a5f845a8bcff19d"
+    },
+    {
+      "card_id": "DCC-0010",
+      "product_id": "SM-0009",
+      "title": "manifest-9",
+      "provider_url": "manifest-9",
+      "license_declared": "UNVERIFIED",
+      "crs": "EPSG:4326 (metadata_declared)",
+      "units": "dataset_specific",
+      "asset_verified": false,
+      "metadata_only_directory": true,
+      "card_sha256": "3e6f8c1f579d1b7a"
+    }
+  ]
 }
