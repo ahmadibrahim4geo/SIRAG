@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "status_v14": "PASS",
+  "baseline_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "deltas": {
+    "mcp_tools": {
+      "before": 41,
+      "after": 44,
+      "delta": 3
+    },
+    "node_tests": {
+      "before": 469,
+      "after": 475,
+      "delta": 6,
+      "failures": 0,
+      "skipped": 0
+    },
+    "python_windows_offline_tests": {
+      "before": 361,
+      "after": 370,
+      "delta": 9,
+      "failures": 0,
+      "skipped": 20
+    },
+    "live_desktop_and_p16_tests": {
+      "before": 17,
+      "after": 26,
+      "delta": 9,
+      "failures": 0,
+      "skipped": 0
+    },
+    "full_bundle_files": {
+      "before": 1119,
+      "after": 1137,
+      "delta": 18
+    },
+    "m1_partial_composition_methods": {
+      "before": 52,
+      "after": 0,
+      "upgraded": 52
+    },
+    "registry_capabilities": {
+      "engines": 15,
+      "providers": 8,
+      "capabilities": 133,
+      "method_bindings": 128,
+      "engine_capability_bindings": 145
+    }
+  },
+  "zero_non_geo_regressions": true
+}

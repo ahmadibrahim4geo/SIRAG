@@ -92,3 +92,10 @@ External evaluation datasets downloaded locally into the out-of-repo cache (`%LO
 | **Crossref / Retraction Watch Database** (`https://gitlab.com/crossref/retraction-watch-data`) | `CC0-1.0` (public domain metadata; attribution requested) | Retraction detection benchmark (`WP-14`) |
 | **UD Arabic-PADT / WikiNews-2024** | `CC BY-NC-SA` / unspecified repo license | Optional local-only MSA evaluation complement; never bundled |
 
+---
+
+## 7. Phase 16 SGME External Repositories & Owner Projects Boundary
+
+- **External GIS-MCP References (`153` audited candidates across `sparkgeo/geo-mcp-servers`, `aiHelpmate/gisMcp`, `mahdin75/gis-mcp`, `nkarasiak/qgis-mcp`, and catalog seeds):** Metadata and architectural reference audit only (`execution/P16/external_mcp_inventory.json`). **Zero third-party source code is copied, vendored, or relicensed under MIT inside SIRAG packages**; any optional runtime integration uses lazy metadata/schema contracts (`core/geospatial/supply_chain.mjs`) enforcing explicit approval and pinned revision digests.
+- **GIS Development Skills (`D:\My Software\Skills\GIS Development Skills`) & Owner Local Projects (`OWN-01..OWN-16`):** Integrated as strictly **optional local providers** (`engineering-dev` in `core/capability-discovery/extras.json` and `adapters/owner_projects/owner_adapters.py`). Proprietary, AGPL/GPL, or commercial third-party repos (such as `Z EARTH`, `FreeArcGISPro`, or non-redistributable local artifacts) are never bundled into MIT release archives.
+

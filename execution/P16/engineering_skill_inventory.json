@@ -1,0 +1,1564 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.01",
+  "status_v14": "PASS",
+  "provider_id": "ahmadibrahim4geo/GIS-Development-Skills",
+  "availability": "installed",
+  "version": "0.5.0",
+  "commit_sha": "d924a0ba7264597961bfd5add0b260f071a8c60f",
+  "license_spdx": "MIT",
+  "package_rule": "Complete suite required (partial single-skill copy is UNSUPPORTED_PARTIAL); optional for SIRAG users",
+  "counts": {
+    "skills": 41,
+    "catalog_profiles": 464,
+    "public_apis": 53,
+    "curated_repositories": 26,
+    "taxonomy_domains": 11,
+    "taxonomy_capabilities": 104
+  },
+  "skills": [
+    {
+      "skill_id": "agent-development-journal",
+      "rel_path": "skills/agent-development-journal/SKILL.md",
+      "sha256": "ef125410f34a9e8562ced3c2fdbab153257c960b4284c6fac4edf606657d4f17",
+      "bytes": 7371,
+      "category": "orchestration_governance",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Maintain permanent numbered project development history for AI agents. Record user requests, work, verified test evidence, modifications, cancellations, rollback references and handoffs, with append-only logs and context recovery across ses"
+    },
+    {
+      "skill_id": "arcgis-toolbox-engineering",
+      "rel_path": "skills/arcgis-toolbox-engineering/SKILL.md",
+      "sha256": "80cd37a3031783aa82ff9b02d86898bf4d4aa9246af55932872ac32c8a98eefd",
+      "bytes": 8097,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, audit, debug, port and test real ArcGIS Python Toolboxes (.pyt) and script tools for ArcMap and ArcGIS Pro, with runtime-specific ArcPy APIs, reproducible geoprocessing QA, safe geometry edits, scientific/engineering outputs and an "
+    },
+    {
+      "skill_id": "automated-geospatial-research",
+      "rel_path": "skills/automated-geospatial-research/SKILL.md",
+      "sha256": "ece547406f4c4215a4e9424cec2bc3c9f0f9887482879c5f1529a80dd3ed90fe",
+      "bytes": 3415,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, audit, and validate multi-domain automated scientific geospatial studies across flood hazard, LULC change, landslide susceptibility, crop monitoring, urban heat/climate, and spatial health accessibility with rigorous sensor calibrat"
+    },
+    {
+      "skill_id": "clean-room-reference-implementation",
+      "rel_path": "skills/clean-room-reference-implementation/SKILL.md",
+      "sha256": "7533bb067ea334cbfd6fc4d8c00cc4df0a33b9381226b13dbc0bd6abec787460",
+      "bytes": 7107,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Analyze permitted reference behavior and independently build/test interoperable GIS functionality using provenance and evidence gates."
+    },
+    {
+      "skill_id": "completion-evidence",
+      "rel_path": "skills/completion-evidence/SKILL.md",
+      "sha256": "6207881718391703a8473022e6685ba814bae3650d48c02f3dc2df682e076521",
+      "bytes": 3705,
+      "category": "orchestration_governance",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Use whenever an AI agent is about to claim a task is complete, tested, fixed, sent, merged, published or delivered. DoneProof requires observed evidence for each acceptance criterion, with explicit verified, partial, failed, blocked and not"
+    },
+    {
+      "skill_id": "coordinate-reference-systems",
+      "rel_path": "skills/coordinate-reference-systems/SKILL.md",
+      "sha256": "29268e7846ee9053d6e71a30e5e468dadcd8c0f16d7b3cefbcf4943a0035ba87",
+      "bytes": 7165,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Discover, audit, compare and implement GIS coordinate reference systems using the official Esri Projection Engine database, SpatialReference.org and PROJ; preserve ArcGIS Pro's Favorites/Layers/Geographic/Projected/Vertical organization, WK"
+    },
+    {
+      "skill_id": "geospatial-ai-agents",
+      "rel_path": "skills/geospatial-ai-agents/SKILL.md",
+      "sha256": "5da5b616bdc8d6b0f35f82014708800d29f49ecdc9a22fc7f997f53281358818",
+      "bytes": 5471,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer safe auditable GIS agents that orchestrate verified PyQGIS, GeoAI, STAC and Earth Engine tools with schemas, confirmation, provenance, reproducible operations and end-to-end GIS tests."
+    },
+    {
+      "skill_id": "geospatial-api-integration",
+      "rel_path": "skills/geospatial-api-integration/SKILL.md",
+      "sha256": "75fb385ac38464bc93096bd2d2530ad07eb90f1e9d46ef42acf61fdaa1f4ad6d",
+      "bytes": 8773,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer production-safe adapters for free and public GIS REST, STAC, OGC, GeoJSON, raster, population, elevation, climate, hazard and routing APIs in ArcGIS, QGIS, Python and desktop/web software. Enforce credentials, quotas, spatial corre"
+    },
+    {
+      "skill_id": "geospatial-data-catalogs",
+      "rel_path": "skills/geospatial-data-catalogs/SKILL.md",
+      "sha256": "b885926a53beaddd5ad2ee28d4e80f90cfe2b982d319f0f9f11c99a9f9cc2376",
+      "bytes": 3690,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Navigate geographic data repositories and metadata catalogs; identify original datasets, distinguish a directory from an API, verify data licenses, provenance, STAC assets, regional coverage and downstream GIS suitability."
+    },
+    {
+      "skill_id": "geospatial-data-discovery",
+      "rel_path": "skills/geospatial-data-discovery/SKILL.md",
+      "sha256": "d27d0765e39e93ea8419d1140a9ce5c64c4d739f64dfd85f5107e49614aa723a",
+      "bytes": 5706,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Find appropriate, legally usable GIS datasets and working geospatial APIs using verified public metadata catalogs, STAC, NASA, Earth Engine, elevation, weather and basemap providers. Choose by location, time, resolution and license; disting"
+    },
+    {
+      "skill_id": "geospatial-data-processing",
+      "rel_path": "skills/geospatial-data-processing/SKILL.md",
+      "sha256": "b874b5c2d23fa18bb13864f85e3b5f794c8b8a0d729788f397cb909fd81ce03e",
+      "bytes": 2977,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Build robust standalone GIS vector and raster processing pipelines with GDAL, GeoPandas, Shapely, Rasterio, PROJ, topology and batch QA, portable paths, data provenance and deterministic tests."
+    },
+    {
+      "skill_id": "geospatial-engine-selection",
+      "rel_path": "skills/geospatial-engine-selection/SKILL.md",
+      "sha256": "0826b1d63d870a5a228ac391981c52d0fe7edaf17016d85c9ba2338aa7e3ab62",
+      "bytes": 5943,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Select, compare, compose, and reuse GIS engines, kernels, renderers, frameworks, and open-source codebases without inventing nonexistent libraries or forcing a single stack. Use for new GIS apps, engine selection/replacement, source forks ("
+    },
+    {
+      "skill_id": "geospatial-web-mapping",
+      "rel_path": "skills/geospatial-web-mapping/SKILL.md",
+      "sha256": "63a72223851435b2804b7d30d162dfb3b342a40ddc253f50fd6f0cd2d60c0244",
+      "bytes": 8786,
+      "category": "engineering_advisory",
+      "use_mode": "CONDITIONAL_UI_ONLY",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Build and evaluate web maps and desktop-embedded MapLibre/GeoLibre 2D/3D UIs, with real geometry editing, layer state, PWA offline sync, historical imagery time controls, raster/COG rendering and correctly licensed basemaps."
+    },
+    {
+      "skill_id": "gis-architecture-visualization",
+      "rel_path": "skills/gis-architecture-visualization/SKILL.md",
+      "sha256": "670c8b8465b6f1bed0e195ee6159b6b90999eabbe77c5d39f8d4e294b5e5f1ab",
+      "bytes": 7923,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Use Archify to explain GIS project architecture, skill responsibilities, command/data flows, schemas and structural changes as interactive HTML. Trigger on explicit diagram requests, reviewed multi-component feature designs, cross-component"
+    },
+    {
+      "skill_id": "gis-cartography-symbology",
+      "rel_path": "skills/gis-cartography-symbology/SKILL.md",
+      "sha256": "d0dd30b787e46c73d85a4aca0b21f4e6b3d00a28237a539faf0c3f6ef13d3518",
+      "bytes": 11164,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, automate, apply and verify GIS symbols, vector renderers, raster color ramps, labels and accessible layouts in ArcMap, ArcGIS Pro, QGIS, MapLibre, Cesium and desktop GIS, with license-aware reusable style sources."
+    },
+    {
+      "skill_id": "gis-code-discovery",
+      "rel_path": "skills/gis-code-discovery/SKILL.md",
+      "sha256": "ab255d767324e24a86755b8251746032accdc410129c345075c3fa047108bc65",
+      "bytes": 7014,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Discover, evaluate, adapt, and reuse verified GIS code snippets, SDK examples, official cookbooks, algorithms, and recipes across ArcGIS Pro SDK, ArcPy, PyQGIS, GDAL, GeoPandas, and WebGIS. Use for code search, snippet discovery, GIS algori"
+    },
+    {
+      "skill_id": "gis-data-flow-diagnostics",
+      "rel_path": "skills/gis-data-flow-diagnostics/SKILL.md",
+      "sha256": "695fabb449f04dfd2ccf92294f98f6ff1a2d5dfa2666d8789682133ef41e59d1",
+      "bytes": 4640,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Trace and diagnose GIS data lineage from import and format parsing through CRS transforms, analysis, GIS engine, map rendering, project persistence, export and independent readback; distinguish real semantic corruption from UI-only symptoms"
+    },
+    {
+      "skill_id": "gis-desktop-application-development",
+      "rel_path": "skills/gis-desktop-application-development/SKILL.md",
+      "sha256": "bca49f9d5fce23e0bef02e25d2f38f3c66f4095a80ce3b6d01655c7fc938ab98",
+      "bytes": 4147,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Implement desktop GIS/CAD applications (Qt6, C++, WPF, .NET, WebView2/Cesium) cleanly AFTER Strategy Gate G1 selects fork-extend or embed-engine."
+    },
+    {
+      "skill_id": "gis-desktop-e2e-testing",
+      "rel_path": "skills/gis-desktop-e2e-testing/SKILL.md",
+      "sha256": "aad4a72bb993f36883c1426d34b8b66ed0fb8d76e4ea78e7d80db9558bb60b01",
+      "bytes": 5170,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Run evidence-driven end-to-end GIS desktop application tests on a real supported OS, including Windows UI Automation, WPF/WinUI/Qt widgets, WebView2 bridges, native map gestures, project persistence, imports, exports and installers."
+    },
+    {
+      "skill_id": "gis-development",
+      "rel_path": "skills/gis-development/SKILL.md",
+      "sha256": "576df2daecb99f3c5688cd5372f2e2deb085b517ffc64c3b8f6adb178c009cd2",
+      "bytes": 5268,
+      "category": "orchestration_governance",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Route GIS tasks to ArcGIS, QGIS, raster, remote sensing, KML, desktop, web and API specialists with verifiable tests."
+    },
+    {
+      "skill_id": "gis-device-context",
+      "rel_path": "skills/gis-device-context/SKILL.md",
+      "sha256": "8bdd6797d987933c33baf28fc2e0a922dc71f405d18d869debc9f96c8debbf1a",
+      "bytes": 6394,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Safely obtain and normalize runtime system time, date, timezone and consented device geolocation for GIS tools, solar sunlight, scene-aware simulation and desktop/web apps, with explicit source accuracy and privacy controls."
+    },
+    {
+      "skill_id": "gis-internationalization-arabic",
+      "rel_path": "skills/gis-internationalization-arabic/SKILL.md",
+      "sha256": "cd636afa4ea3d85ab98ff03d9f3594bac9e4121aa3a1f7fe11b33e5c249ccd2d",
+      "bytes": 5743,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design and test multilingual GIS applications and datasets, with rigorous Arabic Unicode, bidirectional layout, search, labeling, data interchange and accessibility support."
+    },
+    {
+      "skill_id": "gis-mobile-application-development",
+      "rel_path": "skills/gis-mobile-application-development/SKILL.md",
+      "sha256": "aef0d678dba44e0013d2049f242f31b52f84a15bdd9f8edbb21e7cede6345854",
+      "bytes": 9446,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Plan, engineer, validate and release genuine offline-first Android and iOS GIS field applications with GNSS, spatial data, secure sign-in, synchronization, touch UX and real-device verification."
+    },
+    {
+      "skill_id": "gis-security-guardian",
+      "rel_path": "skills/gis-security-guardian/SKILL.md",
+      "sha256": "dec63267819beb4333e15c105cb1dd304d936c60c3c17e2535806ff16784bb6c",
+      "bytes": 9077,
+      "category": "orchestration_governance",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Apply continuous risk-based security controls across GIS agents, tool execution, untrusted skills and MCP servers, geospatial files, API calls, spatial databases, dependencies, and releases. Require permission boundaries, secure defaults, v"
+    },
+    {
+      "skill_id": "gis-ui-command-audit",
+      "rel_path": "skills/gis-ui-command-audit/SKILL.md",
+      "sha256": "f5e81a7b6213515d8ecd49e617d30468ef50e8e7b8aeac657807f5efc2af834a",
+      "bytes": 4686,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Inventory and audit GIS UI menus, ribbon buttons, toolbar icons, keyboard shortcuts and their real command handlers; diagnose dead controls and produce evidence-based command traceability reports without mistaking static bindings for workin"
+    },
+    {
+      "skill_id": "gis-ui-ux-design-testing",
+      "rel_path": "skills/gis-ui-ux-design-testing/SKILL.md",
+      "sha256": "9c8484c03ff90213e416bec5a8106c75fe41ce31d7e15393dd114b8dfb3bf64e",
+      "bytes": 6396,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, review and test accessible GIS application interfaces and user journeys for desktop, web and mobile, including bilingual RTL/LTR, layers/map interaction, responsive panels, design systems, visual regression and usability acceptance."
+    },
+    {
+      "skill_id": "git-github-repository-engineering",
+      "rel_path": "skills/git-github-repository-engineering/SKILL.md",
+      "sha256": "a9e1ca3d677218c94944beaacd2731806abdcbc165a1285bc461919eaba907e0",
+      "bytes": 2308,
+      "category": "software_engineering_support",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer safe Git and GitHub repository lifecycles across any codebase, classifying working-tree state, blocking leaked secrets and oversized GIS binaries, organizing atomic commits, and managing pull requests, SemVer releases, GitHub Pages"
+    },
+    {
+      "skill_id": "global-mapper-development",
+      "rel_path": "skills/global-mapper-development/SKILL.md",
+      "sha256": "2d7bbd502d2e38b815f585f549449d360707f9124080fea96bc1a97ffe678e74",
+      "bytes": 5803,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Develop and validate Global Mapper GMS automation, Python scripts, licensed SDK integrations and geospatial exports while separating commercial Blue Marble runtimes from independent GitHub forks and open-source 3D geometry tooling."
+    },
+    {
+      "skill_id": "kml-kmz-engineering",
+      "rel_path": "skills/kml-kmz-engineering/SKILL.md",
+      "sha256": "de418db83559efa5015f691405b50496477d75b0bb26c3b7d79669495a93625e",
+      "bytes": 18059,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, diagnose and verify KML and KMZ workflows in Google Earth, ArcGIS, QGIS, desktop and web. Protect styles, icons, hierarchy, assets, time, altitude and extension data during secure import, rendering, editing, conversion and round-tri"
+    },
+    {
+      "skill_id": "mcp-integration-and-tool-orchestration",
+      "rel_path": "skills/mcp-integration-and-tool-orchestration/SKILL.md",
+      "sha256": "532cd05d456af36a97dc0513ef67be22dfb51acb061eb417c42c98dc26ba4fa7",
+      "bytes": 3975,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Safely orchestrate optional Model Context Protocol (MCP) and native tools for GIS agents with explicit capability discovery, schema validation, least-privilege approval, typed command/data handoffs, fallback routing, evidence, and no phanto"
+    },
+    {
+      "skill_id": "modern-web-guidance",
+      "rel_path": "skills/modern-web-guidance/SKILL.md",
+      "sha256": "508cbf0529b5f07e41d70ceb959a503f3739c7fe19070f3c1fb11be96654b308",
+      "bytes": 2494,
+      "category": "web_ui_conditional",
+      "use_mode": "CONDITIONAL_UI_ONLY",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Use GoogleChrome Modern Web Guidance with UI/UX Pro Max for creating, changing, or reviewing browser-based interfaces, standalone HTML, CSS, web components and frontend applications, including WebView interfaces and the frontend part of ful"
+    },
+    {
+      "skill_id": "prompt-intent-orchestrator",
+      "rel_path": "skills/prompt-intent-orchestrator/SKILL.md",
+      "sha256": "a0abfd723faa46891b8bf1c7c9c7f3341a3a81b4613b6f3faf7e6594ed9074ce",
+      "bytes": 13616,
+      "category": "orchestration_governance",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Convert natural-language Arabic or English requests into reviewable requirements, scoped task graphs, skill/tool routing, permission gates, and evidence-backed GIS execution plans. Show the user a faithful plan before implementation; coordi"
+    },
+    {
+      "skill_id": "qgis-engine-integration",
+      "rel_path": "skills/qgis-engine-integration/SKILL.md",
+      "sha256": "3c93d965491dda8d62bad857daac3a7e93db2f034aecaad39f78b6edc6c7270c",
+      "bytes": 8125,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Integrate QGIS Core, GUI, Analysis, Processing, PyQGIS and QGIS Server into independent GIS software with cross-platform architecture selection, safe data interchange, license review and native acceptance tests."
+    },
+    {
+      "skill_id": "qgis-plugin-development",
+      "rel_path": "skills/qgis-plugin-development/SKILL.md",
+      "sha256": "79f581666420e0817938ab0dd69b901cfd85194e3d6983b3591c32e4e4a6eaf0",
+      "bytes": 3603,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design, implement, audit and package functional QGIS plugins and Processing algorithms with version-aware PyQGIS/Qt compatibility, dock panels, STAC integrations and end-to-end UI acceptance tests."
+    },
+    {
+      "skill_id": "remote-sensing-pipelines",
+      "rel_path": "skills/remote-sensing-pipelines/SKILL.md",
+      "sha256": "998be325ee0a1ddb1a7d083bd59b12719d361884808b9193cbd084ae48e74256",
+      "bytes": 8311,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Plan, implement and verify reproducible STAC, Cloud Optimized GeoTIFF, Google Earth Engine and satellite/climate raster pipelines with acquisition metadata, quality masks, correct scaling, spectral index calculation, alias disambiguation an"
+    },
+    {
+      "skill_id": "software-engineering-and-architecture",
+      "rel_path": "skills/software-engineering-and-architecture/SKILL.md",
+      "sha256": "1af691e56a7002c1bc6e1609692f1494d2babfdf4bf3ec7ce7e2fdb16114219e",
+      "bytes": 2711,
+      "category": "software_engineering_support",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Supporting cross-stack software engineering specialist for modular architecture boundaries, architecture fitness checks, test-driven development, systematic debugging, code review, performance reliability, and bounded bilingual technical wr"
+    },
+    {
+      "skill_id": "spatial-databases",
+      "rel_path": "skills/spatial-databases/SKILL.md",
+      "sha256": "0eadbadce187c6f067bafb44d870da914ce7c79fc5d5fe0bc43911a340c59af7",
+      "bytes": 2745,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer, validate, audit and optimize PostGIS or SpatiaLite spatial databases with schema constraints, GiST/R-Tree indexing, explain plans, safe migrations and reproducible geospatial QA."
+    },
+    {
+      "skill_id": "system-capabilities-and-permissions",
+      "rel_path": "skills/system-capabilities-and-permissions/SKILL.md",
+      "sha256": "d986f46b074cbadfcad6318e0a37a67cf60e7a49a342dcaa716946000f651184",
+      "bytes": 4705,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer cross-platform application-to-device capabilities and least-privilege permissions for time, GPS, files, network, sensors, serial, Bluetooth, camera, notifications, and optional trusted external skills with native verification."
+    },
+    {
+      "skill_id": "terrain-hydrology-lidar",
+      "rel_path": "skills/terrain-hydrology-lidar/SKILL.md",
+      "sha256": "35ac6f0ee902d30c752f6633a3a152cef0e67c3a73e73f2f61d25942e938dfc4",
+      "bytes": 4455,
+      "category": "engineering_advisory",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Engineer and independently validate digital elevation, geomorphology, watershed, flow accumulation, contour, bathymetry, LiDAR and point-cloud workflows with correct vertical datum, units and grid alignment."
+    },
+    {
+      "skill_id": "visual-asset-discovery-integration",
+      "rel_path": "skills/visual-asset-discovery-integration/SKILL.md",
+      "sha256": "f4df8c0042dcc735f929e3540f33644eecc535d2b5b124eb0c2988af39b55807",
+      "bytes": 7598,
+      "category": "web_ui_conditional",
+      "use_mode": "ADVISORY_ENGINEERING_CONSULTANT",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Find, inspect, prepare and integrate images, thumbnails, official logos, screenshots, illustrations, covers and backgrounds into desktop, web, mobile and other projects. Use for thumbnail, visual asset, image search, logo sourcing, preview "
+    },
+    {
+      "skill_id": "web-design-development",
+      "rel_path": "skills/web-design-development/SKILL.md",
+      "sha256": "d4a36a35ce822fbbc5ffb53a2814fad7f2a129afdbe0b2652bc2c37080726e48",
+      "bytes": 3658,
+      "category": "web_ui_conditional",
+      "use_mode": "CONDITIONAL_UI_ONLY",
+      "sirag_authority_boundary": "Cannot override SIRAG scientific director, TaskContract, or L0-L3 permissions",
+      "description": "Design and engineer non-GIS websites, landing pages, SaaS interfaces, portals, SEO, structured data, interactive motion, and static or serverless web deployments using Impeccable Primary Design Intelligence (#1), UDIES, Modern Web Guidance,"
+    }
+  ],
+  "apis": [
+    {
+      "id": "open-meteo-forecast",
+      "name": "Open-Meteo Forecast",
+      "category": "climate-weather",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs",
+      "service_url": "https://api.open-meteo.com/v1/forecast"
+    },
+    {
+      "id": "open-meteo-archive",
+      "name": "Open-Meteo Historical Weather",
+      "category": "climate-weather",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "service_url": "https://archive-api.open-meteo.com/v1/archive"
+    },
+    {
+      "id": "nasa-power",
+      "name": "NASA POWER Temporal API",
+      "category": "climate-weather",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://power.larc.nasa.gov/docs/services/api/temporal/",
+      "service_url": "https://power.larc.nasa.gov/api/temporal/daily/point"
+    },
+    {
+      "id": "copernicus-cds",
+      "name": "Copernicus Climate Data Store CDS API",
+      "category": "climate-weather",
+      "access": "free-registration",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://cds.climate.copernicus.eu/how-to-api",
+      "service_url": "https://cds.climate.copernicus.eu/api"
+    },
+    {
+      "id": "open-meteo-elevation",
+      "name": "Open-Meteo Elevation API",
+      "category": "terrain-elevation",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs/elevation-api",
+      "service_url": "https://api.open-meteo.com/v1/elevation"
+    },
+    {
+      "id": "opentopography",
+      "name": "OpenTopography Global DEM API",
+      "category": "terrain-elevation",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://opentopography.org/developers",
+      "service_url": "https://portal.opentopography.org/API/globaldem"
+    },
+    {
+      "id": "open-elevation",
+      "name": "Open-Elevation Hosted API",
+      "category": "terrain-elevation",
+      "access": "free-limited",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.open-elevation.com/",
+      "service_url": "https://api.open-elevation.com/api/v1/lookup"
+    },
+    {
+      "id": "usgs-epqs",
+      "name": "USGS Elevation Point Query Service",
+      "category": "terrain-elevation",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.usgs.gov/the-national-map-data-delivery/gis-data-download",
+      "service_url": "https://epqs.nationalmap.gov/v1/json"
+    },
+    {
+      "id": "earth-search",
+      "name": "Element 84 Earth Search STAC",
+      "category": "satellite-imagery",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://element84.com/earth-search",
+      "service_url": "https://earth-search.aws.element84.com/v1"
+    },
+    {
+      "id": "microsoft-planetary-computer",
+      "name": "Microsoft Planetary Computer STAC",
+      "category": "satellite-imagery",
+      "access": "public-with-asset-restrictions",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://planetarycomputer.microsoft.com/docs/",
+      "service_url": "https://planetarycomputer.microsoft.com/api/stac/v1"
+    },
+    {
+      "id": "copernicus-dataspace",
+      "name": "Copernicus Data Space APIs",
+      "category": "satellite-imagery",
+      "access": "free-registration",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://dataspace.copernicus.eu/analyse/apis",
+      "service_url": "https://catalogue.dataspace.copernicus.eu/stac"
+    },
+    {
+      "id": "nasa-gibs",
+      "name": "NASA GIBS Web Map Services",
+      "category": "satellite-imagery",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api",
+      "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best"
+    },
+    {
+      "id": "openfreemap",
+      "name": "OpenFreeMap Hosted Styles",
+      "category": "basemaps",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://openfreemap.org/quick_start/",
+      "service_url": "https://tiles.openfreemap.org/styles/liberty"
+    },
+    {
+      "id": "osm-tiles",
+      "name": "OSM Foundation Standard Tile Server",
+      "category": "basemaps",
+      "access": "restricted-public",
+      "cost_tier": "restricted",
+      "documentation_url": "https://operations.osmfoundation.org/policies/tiles/",
+      "service_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    },
+    {
+      "id": "overpass",
+      "name": "OSM Overpass Public API",
+      "category": "vector-poi",
+      "access": "restricted-public",
+      "cost_tier": "restricted",
+      "documentation_url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+      "service_url": "https://overpass-api.de/api/interpreter"
+    },
+    {
+      "id": "pelias-self-hosted",
+      "name": "Pelias Open-Source Geocoder",
+      "category": "geocoding",
+      "access": "self-hosted-open-source",
+      "cost_tier": "free-self-hosted",
+      "documentation_url": "https://pelias.github.io/pelias/",
+      "service_url": "https://github.com/pelias/pelias"
+    },
+    {
+      "id": "soilgrids",
+      "name": "ISRIC SoilGrids REST API",
+      "category": "soil",
+      "access": "temporarily-unavailable",
+      "cost_tier": "unavailable",
+      "documentation_url": "https://isric.org/explore/soilgrids",
+      "service_url": "https://rest.isric.org/soilgrids/v2.0"
+    },
+    {
+      "id": "gbif",
+      "name": "GBIF Occurrence API",
+      "category": "biodiversity",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://techdocs.gbif.org/en/openapi/",
+      "service_url": "https://api.gbif.org/v1/occurrence/search"
+    },
+    {
+      "id": "geoboundaries",
+      "name": "geoBoundaries",
+      "category": "administrative-boundaries",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.geoboundaries.org/api.html",
+      "service_url": "https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/"
+    },
+    {
+      "id": "worldpop-v2",
+      "name": "WorldPop API v2",
+      "category": "population-demographics",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://api.worldpop.org/v2/",
+      "service_url": "https://api.worldpop.org/v2/"
+    },
+    {
+      "id": "open-meteo-geocoding",
+      "name": "Open-Meteo Geocoding API",
+      "category": "geocoding",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs/geocoding-api",
+      "service_url": "https://geocoding-api.open-meteo.com/v1/search"
+    },
+    {
+      "id": "nasa-firms",
+      "name": "NASA FIRMS Area API",
+      "category": "hazards-disasters",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://firms.modaps.eosdis.nasa.gov/api/area",
+      "service_url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv"
+    },
+    {
+      "id": "usgs-earthquake",
+      "name": "USGS Earthquake Event API",
+      "category": "hazards-disasters",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "service_url": "https://earthquake.usgs.gov/fdsnws/event/1/query"
+    },
+    {
+      "id": "nasa-cmr",
+      "name": "NASA Earthdata CMR Search",
+      "category": "satellite-imagery",
+      "access": "public-with-asset-restrictions",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+      "service_url": "https://cmr.earthdata.nasa.gov/search/collections.json"
+    },
+    {
+      "id": "openaq-v3",
+      "name": "OpenAQ v3 Observations",
+      "category": "air-quality",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://docs.openaq.org/api",
+      "service_url": "https://api.openaq.org/v3/locations"
+    },
+    {
+      "id": "open-meteo-air-quality",
+      "name": "Open-Meteo Air Quality API",
+      "category": "air-quality",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs/air-quality-api",
+      "service_url": "https://air-quality-api.open-meteo.com/v1/air-quality"
+    },
+    {
+      "id": "open-meteo-flood",
+      "name": "Open-Meteo Flood GloFAS",
+      "category": "hydrology-water",
+      "access": "free-noncommercial",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://open-meteo.com/en/docs/flood-api",
+      "service_url": "https://flood-api.open-meteo.com/v1/flood"
+    },
+    {
+      "id": "ohsome-v2",
+      "name": "HeiGIT ohsome API v2",
+      "category": "osm-history",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://docs.ohsome.org/ohsome-api/v2/",
+      "service_url": "https://api.heigit.org/ohsome-api/v2/"
+    },
+    {
+      "id": "openrouteservice-heigit",
+      "name": "HeiGIT openrouteservice v2",
+      "category": "routing-accessibility",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://api.heigit.org/",
+      "service_url": "https://api.heigit.org/openrouteservice/v2/"
+    },
+    {
+      "id": "hdx-hapi",
+      "name": "HDX Humanitarian API HAPI",
+      "category": "humanitarian-data",
+      "access": "free-registration",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://hdx-hapi.readthedocs.io/en/latest/getting-started/",
+      "service_url": "https://hapi.humdata.org/api/v1/"
+    },
+    {
+      "id": "usgs-waterdata",
+      "name": "USGS Water Data OGC API",
+      "category": "hydrology-water",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://api.waterdata.usgs.gov/docs/ogcapi/migration/",
+      "service_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections"
+    },
+    {
+      "id": "noaa-coops",
+      "name": "NOAA CO-OPS Tides and Currents API",
+      "category": "ocean-coastal",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://api.tidesandcurrents.noaa.gov/api/dev",
+      "service_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+    },
+    {
+      "id": "nasa-eonet",
+      "name": "NASA EONET Natural Events v3",
+      "category": "hazards-disasters",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://eonet.gsfc.nasa.gov/docs/v3",
+      "service_url": "https://eonet.gsfc.nasa.gov/api/v3/events/geojson"
+    },
+    {
+      "id": "worldbank-indicators",
+      "name": "World Bank Indicators API v2",
+      "category": "population-demographics",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "service_url": "https://api.worldbank.org/v2/country/EG/indicator/SP.POP.TOTL"
+    },
+    {
+      "id": "noaa-ncei-cdo",
+      "name": "NOAA NCEI Climate Data Online v2",
+      "category": "climate-weather",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
+      "service_url": "https://www.ncei.noaa.gov/cdo-web/api/v2/datasets"
+    },
+    {
+      "id": "noaa-ncei-erddap",
+      "name": "NOAA NCEI ERDDAP",
+      "category": "ocean-coastal",
+      "access": "public-with-asset-restrictions",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.ncei.noaa.gov/erddap/rest.html",
+      "service_url": "https://www.ncei.noaa.gov/erddap/search/index.json"
+    },
+    {
+      "id": "inaturalist",
+      "name": "iNaturalist Observations API",
+      "category": "biodiversity",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.inaturalist.org/pages/developers",
+      "service_url": "https://api.inaturalist.org/v1/observations"
+    },
+    {
+      "id": "gebco-2026-wms",
+      "name": "GEBCO_2026 Global Seafloor/Land Terrain WMS",
+      "category": "terrain-bathymetry",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.gebco.net/data-products/gebco-web-services/web-map-service",
+      "service_url": "https://wms.gebco.net/mapserv"
+    },
+    {
+      "id": "gebco-2026-ceda-opendap",
+      "name": "GEBCO_2026 Bathymetry/Topography via CEDA OPeNDAP",
+      "category": "terrain-bathymetry",
+      "access": "public-with-asset-restrictions",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "service_url": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2026/ice_surface_elevation/netcdf/GEBCO_2026.nc"
+    },
+    {
+      "id": "nominatim",
+      "name": "OSM Foundation Nominatim Public API",
+      "category": "geocoding",
+      "access": "restricted-public",
+      "cost_tier": "restricted",
+      "documentation_url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "service_url": "https://nominatim.openstreetmap.org"
+    },
+    {
+      "id": "photon-komoot",
+      "name": "Photon OSM Geocoder (public demo / self-host)",
+      "category": "geocoding",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://github.com/komoot/photon",
+      "service_url": "https://photon.komoot.io/api"
+    },
+    {
+      "id": "arcgis-world-geocoding",
+      "name": "Esri ArcGIS World Geocoding Service",
+      "category": "geocoding",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://developers.arcgis.com/rest/geocode/",
+      "service_url": "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates"
+    },
+    {
+      "id": "geoapify-geocoding",
+      "name": "Geoapify Geocoding & Autocomplete",
+      "category": "geocoding",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://apidocs.geoapify.com/docs/geocoding/",
+      "service_url": "https://api.geoapify.com/v1/geocode/search"
+    },
+    {
+      "id": "geocode-maps-co",
+      "name": "geocode.maps.co Geocoding",
+      "category": "geocoding",
+      "access": "free-limited",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://geocode.maps.co/plans/",
+      "service_url": "https://geocode.maps.co/search"
+    },
+    {
+      "id": "geonames",
+      "name": "GeoNames Web Services",
+      "category": "geocoding",
+      "access": "free-registration",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://www.geonames.org/export/",
+      "service_url": "https://secure.geonames.org/searchJSON"
+    },
+    {
+      "id": "locationiq-geocoding",
+      "name": "LocationIQ Geocoding & Autocomplete",
+      "category": "geocoding",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://locationiq.com/geocoding",
+      "service_url": "https://us1.locationiq.com/v1/search"
+    },
+    {
+      "id": "maptiler-geocoding",
+      "name": "MapTiler Geocoding",
+      "category": "geocoding",
+      "access": "free-key-required",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://docs.maptiler.com/cloud/api/geocoding/",
+      "service_url": "https://api.maptiler.com/geocoding/Cairo.json"
+    },
+    {
+      "id": "opencage-geocoding",
+      "name": "OpenCage Geocoding Trial",
+      "category": "geocoding",
+      "access": "free-trial",
+      "cost_tier": "trial",
+      "documentation_url": "https://opencagedata.com/api",
+      "service_url": "https://api.opencagedata.com/geocode/v1/json"
+    },
+    {
+      "id": "google-places-new",
+      "name": "Google Places API (New) Text Search",
+      "category": "geocoding",
+      "access": "commercial-metered",
+      "cost_tier": "commercial",
+      "documentation_url": "https://developers.google.com/maps/documentation/places/web-service/text-search",
+      "service_url": "https://places.googleapis.com/v1/places:searchText"
+    },
+    {
+      "id": "here-search",
+      "name": "HERE Geocoding & Search",
+      "category": "geocoding",
+      "access": "commercial-metered",
+      "cost_tier": "commercial",
+      "documentation_url": "https://docs.here.com/geocoding-and-search/docs",
+      "service_url": "https://geocode.search.hereapi.com/v1/geocode"
+    },
+    {
+      "id": "mapbox-search-box",
+      "name": "Mapbox Search Box API",
+      "category": "geocoding",
+      "access": "commercial-metered",
+      "cost_tier": "commercial",
+      "documentation_url": "https://docs.mapbox.com/api/search/search-box/",
+      "service_url": "https://api.mapbox.com/search/searchbox/v1/suggest"
+    },
+    {
+      "id": "tomtom-search",
+      "name": "TomTom Search / Places Search",
+      "category": "geocoding",
+      "access": "commercial-metered",
+      "cost_tier": "commercial",
+      "documentation_url": "https://docs.tomtom.com/search-api/documentation/product-information/introduction",
+      "service_url": "https://api.tomtom.com/search/2/search/Cairo.json"
+    },
+    {
+      "id": "opengeohub-stac-api",
+      "name": "OpenGeoHub STAC API",
+      "category": "satellite-imagery",
+      "access": "public-fair-use",
+      "cost_tier": "free-conditional",
+      "documentation_url": "https://opengeohub.org/",
+      "service_url": "https://stac.opengeohub.org/v1/"
+    }
+  ],
+  "data_repositories": [
+    {
+      "id": "ahmad-gis-data-repositories",
+      "name": "GIS Data Repositories Professional 2026",
+      "url": "https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026",
+      "type": "directory",
+      "category": "multi-domain",
+      "license": "mixed"
+    },
+    {
+      "id": "opengeos-data-catalogs",
+      "name": "OpenGeoS geospatial-data-catalogs",
+      "url": "https://github.com/opengeos/geospatial-data-catalogs",
+      "type": "directory",
+      "category": "multi-domain",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-aws-open-data-geo",
+      "name": "OpenGeoS AWS Geospatial Open Data List",
+      "url": "https://github.com/opengeos/aws-open-data-geo",
+      "type": "catalog-index",
+      "category": "multi-domain",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-aws-open-data-stac",
+      "name": "OpenGeoS AWS STAC Source List",
+      "url": "https://github.com/opengeos/aws-open-data-stac",
+      "type": "catalog-index",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-stac-index",
+      "name": "OpenGeoS STAC Index Catalogs",
+      "url": "https://github.com/opengeos/stac-index-catalogs",
+      "type": "catalog-index",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-planetary-computer",
+      "name": "OpenGeoS Planetary Computer Catalog",
+      "url": "https://github.com/opengeos/Planetary-Computer-Catalog",
+      "type": "catalog-index",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-earth-engine",
+      "name": "OpenGeoS Earth Engine Catalog",
+      "url": "https://github.com/opengeos/Earth-Engine-Catalog",
+      "type": "catalog-index",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-nasa-cmr-stac",
+      "name": "OpenGeoS NASA CMR STAC Catalog",
+      "url": "https://github.com/opengeos/NASA-CMR-STAC",
+      "type": "catalog-index",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-nasa-earthdata",
+      "name": "OpenGeoS NASA Earth Data Inventory",
+      "url": "https://github.com/opengeos/NASA-Earth-Data",
+      "type": "catalog-index",
+      "category": "earth-observation",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-aws-open-data",
+      "name": "OpenGeoS AWS Open Data Index",
+      "url": "https://github.com/opengeos/aws-open-data",
+      "type": "catalog-index",
+      "category": "multi-domain",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-maxar-open-data",
+      "name": "OpenGeoS Maxar Open Data",
+      "url": "https://github.com/opengeos/maxar-open-data",
+      "type": "data-reference",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "opengeos-open-buildings",
+      "name": "OpenGeoS Open Buildings",
+      "url": "https://github.com/opengeos/open-buildings",
+      "type": "data-reference",
+      "category": "buildings",
+      "license": "varies"
+    },
+    {
+      "id": "aws-open-data-registry",
+      "name": "AWS Registry of Open Data",
+      "url": "https://registry.opendata.aws/",
+      "type": "portal",
+      "category": "multi-domain",
+      "license": "varies"
+    },
+    {
+      "id": "planetary-computer-stac",
+      "name": "Microsoft Planetary Computer STAC",
+      "url": "https://planetarycomputer.microsoft.com/catalog",
+      "type": "portal",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "earth-engine-official",
+      "name": "Google Earth Engine Data Catalog",
+      "url": "https://developers.google.com/earth-engine/datasets",
+      "type": "portal",
+      "category": "earth-observation",
+      "license": "varies"
+    },
+    {
+      "id": "nasa-earthdata",
+      "name": "NASA Earthdata Search",
+      "url": "https://search.earthdata.nasa.gov/",
+      "type": "portal",
+      "category": "earth-observation",
+      "license": "varies"
+    },
+    {
+      "id": "copernicus-data-space",
+      "name": "Copernicus Data Space Ecosystem",
+      "url": "https://dataspace.copernicus.eu/",
+      "type": "portal",
+      "category": "satellite-imagery",
+      "license": "varies"
+    },
+    {
+      "id": "geoboundaries",
+      "name": "geoBoundaries",
+      "url": "https://www.geoboundaries.org/",
+      "type": "portal",
+      "category": "boundaries",
+      "license": "varies"
+    },
+    {
+      "id": "overture-maps",
+      "name": "Overture Maps Foundation",
+      "url": "https://overturemaps.org/",
+      "type": "portal",
+      "category": "buildings-transport",
+      "license": "varies"
+    },
+    {
+      "id": "gebco",
+      "name": "GEBCO Global Bathymetry",
+      "url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "type": "portal",
+      "category": "bathymetry-dem",
+      "license": "varies"
+    },
+    {
+      "id": "opentopography",
+      "name": "OpenTopography",
+      "url": "https://opentopography.org/",
+      "type": "portal",
+      "category": "terrain-lidar",
+      "license": "varies"
+    },
+    {
+      "id": "worldpop",
+      "name": "WorldPop",
+      "url": "https://www.worldpop.org/",
+      "type": "portal",
+      "category": "population",
+      "license": "varies"
+    },
+    {
+      "id": "humanitarian-data",
+      "name": "Humanitarian Data Exchange",
+      "url": "https://data.humdata.org/",
+      "type": "portal",
+      "category": "humanitarian",
+      "license": "varies"
+    },
+    {
+      "id": "natural-earth",
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/",
+      "type": "portal",
+      "category": "cartography",
+      "license": "varies"
+    },
+    {
+      "id": "opengeohub-foundation",
+      "name": "OpenGeoHub Foundation",
+      "url": "https://opengeohub.org/",
+      "type": "portal",
+      "category": "environmental-science",
+      "license": "varies"
+    },
+    {
+      "id": "openlandmap-stac",
+      "name": "OpenLandMap STAC catalog",
+      "url": "https://stac.openlandmap.org/",
+      "type": "catalog-index",
+      "category": "land-cover-and-soil",
+      "license": "varies"
+    }
+  ],
+  "catalog_by_category": {
+    "arcgis": 16,
+    "qgis": 16,
+    "spatial-core": 37,
+    "python": 19,
+    "rust": 5,
+    "desktop-web": 26,
+    "remote-sensing": 52,
+    "curation": 6,
+    "dotnet": 17,
+    "geoai": 11,
+    "r-gis": 1,
+    "rust-gis": 7,
+    "terrain": 31,
+    "data-catalog": 9,
+    "web-mapping": 43,
+    "web-app": 42,
+    "cartography": 10,
+    "3d": 42,
+    "spatial-db": 30,
+    "photogrammetry": 7,
+    "geometry": 15,
+    "3d-model-io": 7,
+    "global-mapper": 1,
+    "mobile": 14
+  },
+  "taxonomy_capabilities": [
+    {
+      "domain": "data_io",
+      "capability_id": "io.vector.read"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.vector.gpkg.read"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.vector.gpkg.write"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.vector.gpkg.roundtrip.zm"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.raster.window"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.cog"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.kml.style_roundtrip"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.cad.dxf"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.bim.ifc"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.pointcloud.laz"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.pointcloud.copc"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.mesh.gltf"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.geoparquet"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.flatgeobuf"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.geoarrow"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.zarr"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.netcdf"
+    },
+    {
+      "domain": "data_io",
+      "capability_id": "io.gpx"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.transform"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.transform.vertical-grid"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.axis_order"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.vertical"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.grid_shift"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "crs.dynamic_epoch"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "geodesy.distance"
+    },
+    {
+      "domain": "crs_geodesy",
+      "capability_id": "geodesy.area"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "vector.buffer"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "geometry.buffer.planar"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "geometry.area.geodesic"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "vector.overlay"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "vector.spatial_join"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "vector.snap"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "vector.validate"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "topology.rules"
+    },
+    {
+      "domain": "vector_topology",
+      "capability_id": "geometry.3d.boolean"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "raster.reproject"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "raster.windowed.read"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "raster.mosaic"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "raster.algebra"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "raster.zonal_stats"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "rs.indices"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "rs.classification"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "rs.sar"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "eo.sar.calibration"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "rs.atmospheric_correction"
+    },
+    {
+      "domain": "raster_scientific",
+      "capability_id": "rs.spectral_library"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "render.2d.projected"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "render.2d.vector_tiles"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "render.labels"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "render.symbology"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "render.selection"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "export.kml.stylemap"
+    },
+    {
+      "domain": "map_2d",
+      "capability_id": "cartography.layout_pdf"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.globe.ellipsoid"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.3d.terrain"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.3d.terrain.quantized-mesh"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.3d.tiles"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.3d.pointcloud"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.camera"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.atmosphere"
+    },
+    {
+      "domain": "globe_3d",
+      "capability_id": "render.3d.local_precision"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "cad.brep"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "cad.brep.boolean"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "cad.parametric"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "bim.ifc"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "city.parcel.subdivide"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "city.building.procedural"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "city.road_geometry"
+    },
+    {
+      "domain": "cad_bim_city",
+      "capability_id": "city.intersections"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "terrain.slope"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "terrain.viewshed"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "terrain.profile"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "hydrology.flow_accumulation"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "hydrology.watershed"
+    },
+    {
+      "domain": "terrain_hydrology",
+      "capability_id": "simulation.stormwater"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "routing.multimodal"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "network.turn-restrictions"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "network.graph"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "simulation.traffic"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "simulation.traffic.microscopic"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "simulation.solar"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "simulation.groundwater"
+    },
+    {
+      "domain": "network_simulation",
+      "capability_id": "simulation.environment"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "db.spatial_sql"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "db.local_transaction"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "db.distributed"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "service.wms"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "service.ogc_api"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "service.tiles"
+    },
+    {
+      "domain": "storage_services",
+      "capability_id": "service.stac"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "ui.ribbon.command-registry"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "ui.dock.layout-persistence"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "ui.rtl"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "runtime.offline"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "offline.no-key"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "runtime.embedding"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "runtime.worker"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "packaging.portable"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "deploy.windows.clean-machine"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "deploy.macos.bundle"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "deploy.linux.package"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "deploy.cross-platform.installer"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "sdk.bindings"
+    },
+    {
+      "domain": "engineering_ui_runtime",
+      "capability_id": "plugin.lifecycle"
+    }
+  ]
+}

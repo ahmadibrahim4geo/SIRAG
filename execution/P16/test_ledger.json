@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T3",
+  "suites": [
+    {
+      "suite_id": "node_full",
+      "command": "node scripts/run_node_tests.mjs --tap",
+      "total": 475,
+      "passed": 475,
+      "failed": 0,
+      "skipped": 0,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1"
+    },
+    {
+      "suite_id": "python_windows_offline",
+      "command": "python -m unittest discover -s tests -p test_*.py",
+      "total": 370,
+      "passed": 350,
+      "failed": 0,
+      "skipped": 20,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "note": "20 skips are Linux CI native libs (jsonschema/netCDF4/xgboost/sklearn/libraqm) or deferred desktop COM/GIS when env deferred"
+    },
+    {
+      "suite_id": "python_live_desktop_and_p16",
+      "command": "python -m unittest tests/test_phase18_22_gri_engines.py tests/test_native_gis.py tests/test_vector_native.py tests/test_geographic_native.py tests/test_p16_runtime_and_methods.py tests/test_p16_vertical_e2e_and_security.py -v",
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T2",
+      "engines_live": [
+        "ArcGIS Pro 3.6",
+        "ArcMap 10.9.1",
+        "QGIS 4.2.3",
+        "Python Geo"
+      ]
+    },
+    {
+      "suite_id": "archives_built_18",
+      "command": "python scripts/check_skill_archives.py <dist> --native --built-only",
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1",
+      "native_mcp_tools_verified": 44
+    },
+    {
+      "suite_id": "archives_tracked_10",
+      "command": "python scripts/check_skill_archives.py --tracked-only",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "status_v14": "PASS",
+      "evidence_tier": "E-T1"
+    },
+    {
+      "suite_id": "canonical_registry_sync",
+      "command": "node scripts/v10_canonical_registry.mjs --check",
+      "status_v14": "PASS",
+      "drift_count": 0
+    },
+    {
+      "suite_id": "compact_skill_gate",
+      "command": "python scripts/verify_compact_skill_gate.py",
+      "status_v14": "PASS"
+    },
+    {
+      "suite_id": "docs_index_and_workflows_and_fts5",
+      "commands": [
+        "python scripts/generate_docs_index.py --check",
+        "python scripts/check_workflows.py",
+        "python scripts/check_derived_indexes.py"
+      ],
+      "status_v14": "PASS",
+      "docs_indexed": 83,
+      "acr_drift": 0
+    },
+    {
+      "suite_id": "overclaim_lint_strict_critical",
+      "command": "python scripts/overclaim_lint.py execution reports --strict --strict-critical",
+      "warnings": 0,
+      "criticals": 0,
+      "status_v14": "PASS"
+    }
+  ]
+}

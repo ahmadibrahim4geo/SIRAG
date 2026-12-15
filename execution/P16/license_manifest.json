@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.25",
+  "status_v14": "PASS",
+  "sirag_core_license": "MIT",
+  "third_party_policy": "Copyleft GPL/AGPL components (QGIS runtime, nkarasiak/qgis-mcp, PostGIS, QAC external cache) remain external/optional and are never bundled inside MIT ZIP packages.",
+  "owner_projects_mit": [
+    "MIRSAD",
+    "ATIAF",
+    "GeologicalCrossSectionToolbox",
+    "Create-FlowArrow-Tool",
+    "gis-data-repositories-professional-2026",
+    "SGI",
+    "Storm_Drainage_Calculation_dashboard",
+    "GeoVision"
+  ],
+  "owner_projects_undeclared_or_exchange": [
+    "MDAR",
+    "DALIL",
+    "Z-EARTH",
+    "GIS-Style-Collection",
+    "OFOQ"
+  ]
+}

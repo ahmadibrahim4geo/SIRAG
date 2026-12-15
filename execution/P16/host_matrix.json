@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T2",
+  "mcp_live_probe": {
+    "status": "PASS",
+    "protocol_version_negotiated": "2025-03-26",
+    "tasks_negotiated": true,
+    "tools_count": 44,
+    "new_sgme_tools": [
+      "sirag_geo_capabilities",
+      "sirag_geo_plan",
+      "sirag_geo_execute"
+    ]
+  },
+  "hosts_total": 10,
+  "hosts": [
+    {
+      "host_id": "portable",
+      "platform": "portable",
+      "staging_path": "sirag",
+      "portable_archive": "plugins/packages/sirag-portable-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PARTIAL"
+    },
+    {
+      "host_id": "codex",
+      "platform": "codex",
+      "staging_path": ".agents/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-codex-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "chatgpt",
+      "platform": "chatgpt",
+      "staging_path": "sirag",
+      "portable_archive": "plugins/packages/sirag-chatgpt-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": false,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PARTIAL"
+    },
+    {
+      "host_id": "claude-code",
+      "platform": "claude-code",
+      "staging_path": ".claude/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-claude-code-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "claude-ai",
+      "platform": "claude-ai",
+      "staging_path": "sirag",
+      "portable_archive": "plugins/packages/sirag-claude-ai-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": false,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PARTIAL"
+    },
+    {
+      "host_id": "antigravity",
+      "platform": "antigravity",
+      "staging_path": ".agents/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-antigravity-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "HOST_WORKSPACE_SYNCED_AND_MCP_LIVE",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "cursor",
+      "platform": "cursor",
+      "staging_path": ".cursor/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-cursor-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "gemini-cli",
+      "platform": "gemini-cli",
+      "staging_path": ".gemini/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-gemini-cli-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "github-copilot",
+      "platform": "github-copilot",
+      "staging_path": ".github/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-github-copilot-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PASS"
+    },
+    {
+      "host_id": "opencode",
+      "platform": "opencode",
+      "staging_path": ".opencode/skills/sirag",
+      "portable_archive": "plugins/packages/sirag-opencode-dev.zip",
+      "mcp_stdio_tools": 44,
+      "mcp_protocol_verified": true,
+      "ui_interactive_status": "NOT_RUN",
+      "status_v14": "PARTIAL"
+    }
+  ],
+  "limitations": "Interactive third-party cloud/desktop host UI uploads remain NOT_RUN; all 6 native plugin bundles and 10 portable tracked archives verified via check_skill_archives.py."
+}

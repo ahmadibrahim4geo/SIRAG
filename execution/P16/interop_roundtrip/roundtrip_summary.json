@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.35",
+  "status_v14": "PASS",
+  "formats_tested": [
+    "GPKG",
+    "SHP (loss manifest)",
+    "GEOPARQUET",
+    "NETCDF4 CF-1.8",
+    "GeoTIFF",
+    "KML/KMZ (XXE/ZIP-slip guarded)"
+  ]
+}

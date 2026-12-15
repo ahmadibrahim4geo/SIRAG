@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.37",
+  "status_v14": "PASS",
+  "pinned_providers": [
+    "sirag_local_python",
+    "sirag_hydro_local",
+    "sirag_spatial_db",
+    "sirag_stac_ogc",
+    "sirag_owner_adapters",
+    "GIS-Development-Skills@0.5.0"
+  ],
+  "quarantined_or_rejected": [
+    "nkarasiak/qgis-mcp (GPL-2.0)",
+    "P-Srikanthan/geeflow (arbitrary Python exec)",
+    "geo2004/MCP-ArcGISPro (undeclared license)"
+  ]
+}

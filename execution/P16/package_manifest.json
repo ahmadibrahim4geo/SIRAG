@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T12:12:04.006218+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "product_version_contract": "4.1.0",
+  "full_bundle_file_count": 1137,
+  "built_archives_total": 18,
+  "built_native_plugins_verified": 6,
+  "tracked_packages_total": 10,
+  "checksums_file": "plugins/packages/SHA256SUMS",
+  "tracked_packages": [
+    {
+      "archive": "sirag-antigravity-dev.zip",
+      "sha256": "dafc8c33cfc5a4138226816054ddafb75d54c27a9ea31e5c8f13b89af7b68889",
+      "size_bytes": 11458,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-chatgpt-dev.zip",
+      "sha256": "c54f23101b1d64abc702c83c2cfc99c92324eb1c07f0db92890d42727612fd95",
+      "size_bytes": 9378,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-claude-ai-dev.zip",
+      "sha256": "c54f23101b1d64abc702c83c2cfc99c92324eb1c07f0db92890d42727612fd95",
+      "size_bytes": 9378,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-claude-code-dev.zip",
+      "sha256": "ed81d62f40ee089118feaabfa189eaad8e6e9b928ca3c2030551054017d37b9f",
+      "size_bytes": 9438,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-codex-dev.zip",
+      "sha256": "e66d5e53c1000ff5efba48bce53be67963680fb4997f0b4522793e5d31a43ba1",
+      "size_bytes": 9438,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-cursor-dev.zip",
+      "sha256": "fe8c7b3cea967cfd6b89ae3e0aea4f8f5f61fb4eec5bf027f979a0518309fa39",
+      "size_bytes": 9438,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-gemini-cli-dev.zip",
+      "sha256": "9d56b135311b75f2bf86ead2199186c2234a8bc0e36f8ec6b5bc1380e7b24261",
+      "size_bytes": 9438,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-github-copilot-dev.zip",
+      "sha256": "c450673309375b196682b659ad72ccdafd128c92a821721e5d9dae7ba2570050",
+      "size_bytes": 9438,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-opencode-dev.zip",
+      "sha256": "af2640e19075d3b7b1843fe9058255b1f7ca76e422d83632d8ddcc677615c67f",
+      "size_bytes": 9446,
+      "status_v14": "PASS"
+    },
+    {
+      "archive": "sirag-portable-dev.zip",
+      "sha256": "c54f23101b1d64abc702c83c2cfc99c92324eb1c07f0db92890d42727612fd95",
+      "size_bytes": 9378,
+      "status_v14": "PASS"
+    }
+  ],
+  "check_skill_archives_built_status": "PASS_ISOLATED_WORKSPACE_AND_MCP_RUNTIME",
+  "check_skill_archives_tracked_status": "PASS_TRACKED_CANONICAL_BYTES"
+}

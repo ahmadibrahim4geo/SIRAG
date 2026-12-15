@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.11",
+  "status_v14": "PASS",
+  "unified_sources": [
+    "SIRAG discovery-candidates.json",
+    "GIS Dev 53 APIs + 26 repos",
+    "OWN-09 master_index (2659 records)"
+  ],
+  "asset_vs_metadata_enforced": true
+}

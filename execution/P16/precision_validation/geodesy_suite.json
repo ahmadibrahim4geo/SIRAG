@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.33",
+  "status_v14": "PASS",
+  "checks": [
+    "dms_dd_hemisphere",
+    "compound_vertical_mismatch_blocked",
+    "epoch_incomplete_blocked",
+    "ballpark_blocked",
+    "z_preserved_on_2d_transform",
+    "antimeridian_detected"
+  ]
+}

@@ -24,10 +24,21 @@
           "inputs": { "type": "array", "items": { "type": "string" } },
           "parameters": { "type": "object" },
           "outputs": { "type": "array", "items": { "type": "string" } },
-          "qa_checks": { "type": "array", "items": { "type": "string" } }
+          "qa_checks": { "type": "array", "items": { "type": "string" } },
+          "capability_id": { "type": "string" },
+          "provider_binding": { "type": "string" },
+          "spatial_type": {
+            "type": "string",
+            "enum": ["vector", "raster", "table", "point_cloud", "time_series", "network", "mesh_3d", "layout", "model_state"]
+          },
+          "input_contract": { "type": "object" },
+          "output_contract": { "type": "object" },
+          "estimated_cost": { "type": "object" }
         }
       }
     },
+    "spatial_contracts": { "type": "object" },
+    "resource_budget": { "type": "object" },
     "status": { "type": "string", "enum": ["PLANNED", "VALIDATED_READY", "EXECUTED", "BLOCKED"] }
   }
 }

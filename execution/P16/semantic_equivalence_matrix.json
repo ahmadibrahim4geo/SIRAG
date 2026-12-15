@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.32",
+  "status_v14": "PASS",
+  "pairs_verified": [
+    {
+      "op": "buffer",
+      "pair": "geodesic vs planar",
+      "result": "NON_EQUIVALENT",
+      "silent_fallback": false
+    },
+    {
+      "op": "focal_mean_3x3",
+      "pair": "full_memory vs tiled_halo1",
+      "result": "SEMANTICALLY_EQUIVALENT",
+      "max_abs_diff": 0.0
+    }
+  ]
+}

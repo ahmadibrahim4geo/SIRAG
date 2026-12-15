@@ -160,3 +160,45 @@ export function datasetSuitability(requirements,candidates){
  }
  return {status:"ASSESSMENT_ONLY",records,download_authorized:false,limitations:"Comparative declared evidence gate, not independent legal/scientific validation. Unknown essential criteria cannot pass; metadata and sample verification remain distinct."};
 }
+
+/**
+ * P16.11: Unify candidate catalogs (SIRAG, GIS Dev APIs/Repos, Owner Catalog) with URL alias deduplication
+ * while strictly separating catalog, provider, dataset, product, collection, asset, and license tiers.
+ */
+export function unifyGeospatialCatalogs(externalEntries = [], { includeLocal = true } = {}) {
+  const unified = new Map();
+  const addEntry = (row, originLayer) => {
+    const rawUrl = String(row.url || row.service_url || row.official_url || "").trim();
+    const normUrl = rawUrl.replace(/\/+$/, "").toLowerCase();
+    const key = normUrl || `${originLayer}:${row.id || row.name || row.title}`;
+    if (!unified.has(key)) {
+      unified.set(key, {
+        catalog_record_id: createHash("sha256").update(key).digest("hex").slice(0, 12),
+        name: row.name || row.title || row.id,
+        canonical_url: rawUrl || null,
+        origin_layers: [originLayer],
+        aliases: row.id ? [row.id] : [],
+        access_tier: row.access_tier || row.access || "UNKNOWN",
+        license_status: row.license || row.license_spdx || "UNVERIFIED",
+        metadata_only: true,
+        asset_verified: false,
+      });
+    } else {
+      const existing = unified.get(key);
+      if (!existing.origin_layers.includes(originLayer)) existing.origin_layers.push(originLayer);
+      if (row.id && !existing.aliases.includes(row.id)) existing.aliases.push(row.id);
+    }
+  };
+  if (includeLocal) {
+    for (const r of registry) addEntry(r, "SIRAG_REGISTRY");
+  }
+  for (const r of externalEntries) {
+    addEntry(r, r.origin_layer || "EXTERNAL_CATALOG");
+  }
+  return {
+    status: "UNIFIED_METADATA_DIRECTORY",
+    total_unique_sources: unified.size,
+    records: [...unified.values()],
+    note: "Directory deduplication does not verify dataset download access, coverage, or license.",
+  };
+}

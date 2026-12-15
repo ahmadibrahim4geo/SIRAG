@@ -209,3 +209,74 @@ export function prepareContextPayload(contract,{installed_ids,available_ids,max_
  manifest.files=payload.map(({text,...row})=>row);
  return {manifest,payload};
 }
+
+/**
+ * P16.01: Assess optional GIS Development Skills engineering provider.
+ * Missing or incompatible provider never blocks SIRAG core offline execution.
+ */
+export function assessEngineeringSkillProvider({
+  present = false,
+  version = null,
+  min_version = "0.5.0",
+  commit_sha = null,
+  complete_suite = false,
+  trust_verified = false,
+  skill_count = 0,
+} = {}) {
+  if (!present) {
+    return {
+      provider_id: "ahmadibrahim4geo/GIS-Development-Skills",
+      status: "missing",
+      required_for_core: false,
+      sirag_director_authority: "UNCHANGED",
+      fallback: "SIRAG core library-first engines & built-in adapters remain active.",
+      status_v14: "NOT_RUN",
+    };
+  }
+  if (!complete_suite || skill_count < 41) {
+    return {
+      provider_id: "ahmadibrahim4geo/GIS-Development-Skills",
+      status: "rejected",
+      reason: "UNSUPPORTED_PARTIAL: Complete GIS Development Skills suite required (single-skill copy forbidden).",
+      required_for_core: false,
+      sirag_director_authority: "UNCHANGED",
+      status_v14: "FAIL",
+    };
+  }
+  if (trust_verified !== true || !commit_sha) {
+    return {
+      provider_id: "ahmadibrahim4geo/GIS-Development-Skills",
+      status: "rejected",
+      reason: "UNTRUSTED_OR_UNPINNED_PROVIDER: Explicit commit SHA and trust verification required.",
+      required_for_core: false,
+      sirag_director_authority: "UNCHANGED",
+      status_v14: "FAIL",
+    };
+  }
+  const parseSemver = v => String(v || "0.0.0").split(".").slice(0, 3).map(n => Number.parseInt(n, 10) || 0);
+  const [majA, minA, patA] = parseSemver(version);
+  const [majB, minB, patB] = parseSemver(min_version);
+  const compatible = majA > majB || (majA === majB && (minA > minB || (minA === minB && patA >= patB)));
+  if (!compatible) {
+    return {
+      provider_id: "ahmadibrahim4geo/GIS-Development-Skills",
+      status: "rejected",
+      reason: `INCOMPATIBLE_VERSION: Found ${version}, require >= ${min_version}.`,
+      required_for_core: false,
+      sirag_director_authority: "UNCHANGED",
+      status_v14: "FAIL",
+    };
+  }
+  return {
+    provider_id: "ahmadibrahim4geo/GIS-Development-Skills",
+    status: "compatible",
+    installed_status: "installed",
+    version,
+    commit_sha,
+    skill_count,
+    required_for_core: false,
+    sirag_director_authority: "UNCHANGED",
+    role_boundary: "Engineering adapter/QA consultant only; cannot override SIRAG scientific method or expand L0-L3 permissions.",
+    status_v14: "PASS",
+  };
+}

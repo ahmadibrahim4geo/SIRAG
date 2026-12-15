@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.09",
+  "status_v14": "PASS",
+  "audited_repos": [
+    "aiHelpmate/gisMcp",
+    "mahdin75/gis-mcp"
+  ],
+  "decision": "SELECTIVE_REIMPLEMENT_CLEAN_MISSING_ONLY",
+  "adopted_cleanly_in_sirag": [
+    "overlay_gpkg",
+    "strtree_nearest_neighbor",
+    "local_moran_and_gi_star",
+    "spatial_ols_with_diagnostics"
+  ],
+  "rejected_from_direct_import": [
+    "unrestricted_98_tool_dump",
+    "cloud_gcs_storage_default"
+  ]
+}

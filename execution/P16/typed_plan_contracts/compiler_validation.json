@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.29",
+  "status_v14": "PASS",
+  "spatial_types_enforced": [
+    "layout",
+    "mesh_3d",
+    "model_state",
+    "network",
+    "point_cloud",
+    "raster",
+    "table",
+    "time_series",
+    "vector"
+  ],
+  "diagnostic_codes_tested": [
+    "E_PLACEHOLDER",
+    "E_CYCLE",
+    "E_MISSING_DEP",
+    "E_METRIC_CRS_REQUIRED",
+    "E_INTENT_SCOPE_VIOLATION",
+    "E_SILENT_CRS_CONVERSION",
+    "E_VERTICAL_DATUM_REQUIRED"
+  ]
+}

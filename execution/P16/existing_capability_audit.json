@@ -1,0 +1,1937 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.00",
+  "status_v14": "PASS",
+  "total_audited": 128,
+  "decisions_summary": {
+    "EXTEND": 53,
+    "RETAIN_REGRESSION": 75
+  },
+  "capabilities": [
+    {
+      "capability_id": "geo.method.buffer",
+      "method_id": "buffer",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/native_gis.py buffer"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.clip",
+      "method_id": "clip",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/native_gis.py clip"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.intersect",
+      "method_id": "intersect",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/vector_native.py intersect",
+        "QGIS/ArcGIS/GeoPandas"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.union",
+      "method_id": "union",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/vector_native.py union",
+        "QGIS/ArcGIS/GeoPandas"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.dissolve",
+      "method_id": "dissolve",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/vector_native.py dissolve",
+        "QGIS/ArcGIS/GeoPandas"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.spatial_join",
+      "method_id": "spatial-join",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/vector_native.py spatial-join",
+        "QGIS/ArcGIS/GeoPandas"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.overlay",
+      "method_id": "overlay",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "QGIS/ArcGIS/GeoPandas",
+        "scripts/vector_native.py#operate"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.erase",
+      "method_id": "erase",
+      "family": "basic-operations",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/vector_native.py erase",
+        "QGIS/ArcGIS/GeoPandas"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.near",
+      "method_id": "near",
+      "family": "proximity",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/research.mjs nearestDirect"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.euclidean_distance",
+      "method_id": "euclidean-distance",
+      "family": "proximity",
+      "matrix": "M1",
+      "existing_paths": [
+        "Python/GeoPandas",
+        "scripts/spatial_weights_extensions.mjs#planarDistance"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.geodesic_distance",
+      "method_id": "geodesic-distance",
+      "family": "proximity",
+      "matrix": "M1",
+      "existing_paths": [
+        "pyproj.Geod",
+        "scripts/geographic_native.py#geodesic"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.nearest_neighbor",
+      "method_id": "nearest-neighbor",
+      "family": "proximity",
+      "matrix": "M1",
+      "existing_paths": [
+        "PySAL / SciPy",
+        "scripts/spatial_weights_extensions.mjs#nearestNeighbors"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.proximity",
+      "method_id": "proximity",
+      "family": "proximity",
+      "matrix": "M1",
+      "existing_paths": [
+        "GDAL/QGIS/ArcGIS",
+        "scripts/raster_operations.py#run",
+        "scripts/raster_science.py#cost_distance"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.shortest_path",
+      "method_id": "shortest-path",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/core.mjs shortestPath"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.closest_facility",
+      "method_id": "closest-facility",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/network_native.py"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.service_area",
+      "method_id": "service-area",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs networkCosts",
+        "QGIS/ArcGIS/NetworkX"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.od_cost_matrix",
+      "method_id": "od-cost-matrix",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs networkCosts",
+        "QGIS/ArcGIS/NetworkX"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.centrality",
+      "method_id": "centrality",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "NetworkX",
+        "scripts/geographic_native.py#centrality"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.connectivity",
+      "method_id": "connectivity",
+      "family": "networks",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs weakComponents",
+        "NetworkX"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.kernel_density",
+      "method_id": "kernel-density",
+      "family": "density-pattern",
+      "matrix": "M1",
+      "existing_paths": [
+        "QGIS/ArcGIS/PySAL",
+        "scripts/geographic_native.py#kernel_density"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.point_density",
+      "method_id": "point-density",
+      "family": "density-pattern",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs quadratCounts",
+        "QGIS/ArcGIS"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.quadrat",
+      "method_id": "quadrat",
+      "family": "density-pattern",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs quadratCounts",
+        "PySAL"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.point_pattern",
+      "method_id": "point-pattern",
+      "family": "density-pattern",
+      "matrix": "M1",
+      "existing_paths": [
+        "PySAL pointpats",
+        "scripts/advanced_spatial.py:point_pattern"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.moran_i",
+      "method_id": "moran-i",
+      "family": "spatial-statistics",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs moranI",
+        "scripts/spatial_inference.py#spatial_permutation"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.lisa",
+      "method_id": "lisa",
+      "family": "spatial-statistics",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs localMoran",
+        "PySAL ESDA",
+        "scripts/spatial_inference.py#spatial_permutation"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.getis_ord_gi_star",
+      "method_id": "getis-ord-gi-star",
+      "family": "spatial-statistics",
+      "matrix": "M1",
+      "existing_paths": [
+        "PySAL ESDA",
+        "scripts/spatial_weights_extensions.mjs#giStar",
+        "scripts/spatial_inference.py#spatial_permutation"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spatial_weights",
+      "method_id": "spatial-weights",
+      "family": "spatial-statistics",
+      "matrix": "M1",
+      "existing_paths": [
+        "libpysal",
+        "scripts/spatial_weights_extensions.mjs#distanceBand"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.spatial_autocorrelation",
+      "method_id": "spatial-autocorrelation",
+      "family": "spatial-statistics",
+      "matrix": "M1",
+      "existing_paths": [
+        "PySAL",
+        "scripts/scientific.mjs#moranI",
+        "scripts/spatial_inference.py#spatial_permutation"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spatial_regression",
+      "method_id": "spatial-regression",
+      "family": "spatial-modeling",
+      "matrix": "M1",
+      "existing_paths": [
+        "spreg",
+        "scripts/spatial_models_native.py#spatial_error",
+        "scripts/gwr_validation.py#gwr_nested_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.gwr_mgwr",
+      "method_id": "gwr-mgwr",
+      "family": "spatial-modeling",
+      "matrix": "M1",
+      "existing_paths": [
+        "mgwr",
+        "scripts/advanced_spatial.py:local_regression",
+        "scripts/gwr_validation.py#gwr_nested_cv"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.model_diagnostics",
+      "method_id": "model-diagnostics",
+      "family": "spatial-modeling",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs validationErrors"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.idw",
+      "method_id": "idw",
+      "family": "interpolation",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs idw",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.kriging",
+      "method_id": "kriging",
+      "family": "interpolation",
+      "matrix": "M1",
+      "existing_paths": [
+        "GSTools/PyKrige",
+        "scripts/advanced_spatial.py:ordinary_kriging",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spline",
+      "method_id": "spline",
+      "family": "interpolation",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/QGIS/SciPy",
+        "scripts/geographic_native.py#rbf",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.rbf",
+      "method_id": "rbf",
+      "family": "interpolation",
+      "matrix": "M1",
+      "existing_paths": [
+        "SciPy RBFInterpolator",
+        "scripts/geographic_native.py#rbf",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.cross_validation",
+      "method_id": "cross-validation",
+      "family": "interpolation",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs spatialValidation/validationErrors",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.ahp",
+      "method_id": "ahp",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/research.mjs validateWeightsMatrix"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.topsis",
+      "method_id": "topsis",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs topsis"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.weighted_overlay",
+      "method_id": "weighted-overlay",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py overlay"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.fuzzy_overlay",
+      "method_id": "fuzzy-overlay",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "QGIS/ArcGIS/Python",
+        "scripts/spatial_weights_extensions.mjs#fuzzyOverlay"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.suitability",
+      "method_id": "suitability",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py overlay"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.sensitivity",
+      "method_id": "sensitivity",
+      "family": "multicriteria",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs overlaySensitivity"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.horn_slope",
+      "method_id": "horn-slope",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py slope"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.aspect",
+      "method_id": "aspect",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs terrainCell",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.curvature",
+      "method_id": "curvature",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/SAGA/QGIS",
+        "scripts/geographic_native.py#curvature",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.tpi",
+      "method_id": "tpi",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs terrainCell",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.tri",
+      "method_id": "tri",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs terrainCell",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.hillshade",
+      "method_id": "hillshade",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs terrainCell",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.profiles",
+      "method_id": "profiles",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "QGIS/GDAL/OFOQ",
+        "scripts/geographic_native.py#profile"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.geomorphometry",
+      "method_id": "geomorphometry",
+      "family": "terrain",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/SAGA/WhiteboxTools",
+        "scripts/analysis_extensions.mjs#terrainCell",
+        "scripts/raster_science.py#terrain_product"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.fill_breach",
+      "method_id": "fill-breach",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/WhiteboxTools/PySheds",
+        "scripts/raster_operations.py#fill_depressions"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.flow_direction",
+      "method_id": "flow-direction",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/hydrology_extensions.mjs d8Catchment",
+        "scripts/terrain_native.py flow",
+        "scripts/raster_science.py#drainage_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.flow_accumulation",
+      "method_id": "flow-accumulation",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py flow",
+        "scripts/raster_science.py#drainage_product"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.watershed",
+      "method_id": "watershed",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/hydrology_extensions.mjs d8Catchment",
+        "GRASS/QGIS/WhiteboxTools",
+        "scripts/raster_science.py#drainage_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.stream_extraction",
+      "method_id": "stream-extraction",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/hydrology_extensions.mjs d8Catchment",
+        "GRASS/QGIS/WhiteboxTools",
+        "scripts/raster_science.py#drainage_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.drainage_morphometry",
+      "method_id": "drainage-morphometry",
+      "family": "hydrology",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/equations.mjs basin metrics",
+        "Python/QGIS",
+        "scripts/basin_morphometry.py#basin_metrics"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.flood",
+      "method_id": "flood",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "ANUGA/HEC-RAS/GRASS",
+        "scripts/environment_native.py#flood_exposure"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.landslide",
+      "method_id": "landslide",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py overlay"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.erosion",
+      "method_id": "erosion",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "R/Python/GIS",
+        "scripts/applied_geography.mjs#rusle"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.desertification",
+      "method_id": "desertification",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "Python/GEE",
+        "scripts/environment_native.py#degradation_screen"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.drought",
+      "method_id": "drought",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "Xclim/R/Python",
+        "scripts/applied_geography.mjs#precipitationAnomaly",
+        "scripts/climate_indices.py#spi_monthly"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.coastal_risk",
+      "method_id": "coastal-risk",
+      "family": "hazards",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/hydraulic model",
+        "scripts/environment_native.py#flood_exposure"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.urban_growth",
+      "method_id": "urban-growth",
+      "family": "urban",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/Python",
+        "scripts/applied_geography.mjs#urbanGrowth"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.urban_sprawl",
+      "method_id": "urban-sprawl",
+      "family": "urban",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/Python",
+        "scripts/advanced_spatial.py:compactness"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.land_use_transition",
+      "method_id": "land-use-transition",
+      "family": "urban",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/Python",
+        "scripts/climate_landscape.mjs#categoricalChange"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.urban_suitability",
+      "method_id": "urban-suitability",
+      "family": "urban",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/terrain_native.py overlay"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.population_density",
+      "method_id": "population-density",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/equations.mjs population-density",
+        "Python/GIS"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.population_distribution",
+      "method_id": "population-distribution",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/Python",
+        "scripts/applied_geography.mjs#populationDistribution"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.population_concentration",
+      "method_id": "population-concentration",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "Python/R",
+        "scripts/applied_geography.mjs#populationDistribution"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.population_change",
+      "method_id": "population-change",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs temporalChange"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.areal_interpolation",
+      "method_id": "areal-interpolation",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "Tobler/GIS",
+        "scripts/geographic_native.py#areal_interpolation"
+      ],
+      "component_status": "NATIVE_FIXTURE_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.service_indicators",
+      "method_id": "service-indicators",
+      "family": "population",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs serviceCoverage",
+        "GIS/Python"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.coverage",
+      "method_id": "coverage",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/NetworkX",
+        "scripts/spatial_services.mjs#serviceCoverage"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.efficiency",
+      "method_id": "efficiency",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "Python/R",
+        "scripts/applied_geography.mjs#efficiency"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.accessibility",
+      "method_id": "accessibility",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/spatial_services.mjs networkCosts",
+        "scripts/network_native.py"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spatial_equity",
+      "method_id": "spatial-equity",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/R/Python",
+        "scripts/applied_geography.mjs#equityGroups"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.site_selection",
+      "method_id": "site-selection",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "spopt/GIS",
+        "scripts/applied_geography.mjs#singleSite"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.capacity",
+      "method_id": "capacity",
+      "family": "services",
+      "matrix": "M1",
+      "existing_paths": [
+        "GIS/optimization",
+        "scripts/applied_geography.mjs#capacityAllocation"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.climate_mean",
+      "method_id": "climate-mean",
+      "family": "climate",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs dailyClimate",
+        "Xarray/Xclim"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.climate_trend",
+      "method_id": "climate-trend",
+      "family": "climate",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs linearTrend"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.climate_extremes",
+      "method_id": "climate-extremes",
+      "family": "climate",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs dailyClimate",
+        "Xclim/R"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.climate_interpolation",
+      "method_id": "climate-interpolation",
+      "family": "climate",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs idw",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.seasonal_comparison",
+      "method_id": "seasonal-comparison",
+      "family": "climate",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs dailyClimate",
+        "Xarray/Xclim"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.preprocessing",
+      "method_id": "preprocessing",
+      "family": "remote-sensing",
+      "matrix": "M1",
+      "existing_paths": [
+        "GDAL/GEE/Rasterio",
+        "scripts/applied_geography.mjs#landsat89Quality",
+        "scripts/raster_science.py#spectral_product"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spectral_indices",
+      "method_id": "spectral-indices",
+      "family": "remote-sensing",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs spectralIndex",
+        "scripts/raster_science.py#spectral_product"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.classification",
+      "method_id": "classification",
+      "family": "remote-sensing",
+      "matrix": "M1",
+      "existing_paths": [
+        "scikit-learn/GEE/QGIS",
+        "scripts/spatial_models_native.py#fit_model",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.change_detection",
+      "method_id": "change-detection",
+      "family": "remote-sensing",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs categoricalChange",
+        "GIS/Python/GEE"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.lst",
+      "method_id": "lst",
+      "family": "remote-sensing",
+      "matrix": "M1",
+      "existing_paths": [
+        "USGS/GEE/Python",
+        "scripts/geographic_native.py#landsat_temperature"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.viewshed",
+      "method_id": "viewshed",
+      "family": "visibility",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/QGIS/ArcGIS",
+        "scripts/environment_native.py#viewshed",
+        "scripts/native_workflow.py#viewshed"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.line_of_sight",
+      "method_id": "line-of-sight",
+      "family": "visibility",
+      "matrix": "M1",
+      "existing_paths": [
+        "GRASS/QGIS",
+        "scripts/geographic_native.py#sampled_los"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.terrain_panorama",
+      "method_id": "terrain-panorama",
+      "family": "visibility",
+      "matrix": "M1",
+      "existing_paths": [
+        "OFOQ/SGI",
+        "scripts/advanced_spatial.py:horizon"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.landscape_metrics",
+      "method_id": "landscape-metrics",
+      "family": "landscape",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs landscapePatches",
+        "PyLandStats"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.fragmentation",
+      "method_id": "fragmentation",
+      "family": "landscape",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs landscapePatches",
+        "PyLandStats"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.landscape_connectivity",
+      "method_id": "landscape-connectivity",
+      "family": "landscape",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs landscapePatches",
+        "GIS/Python",
+        "scripts/raster_science.py#cost_distance"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.space_time",
+      "method_id": "space-time",
+      "family": "spatiotemporal",
+      "matrix": "M1",
+      "existing_paths": [
+        "Xarray/PySAL/GIS",
+        "scripts/applied_geography.mjs#temporalPanel"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.time_series",
+      "method_id": "time-series",
+      "family": "spatiotemporal",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/climate_landscape.mjs dailyClimate",
+        "statsmodels/Xarray"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.change_trend",
+      "method_id": "change-trend",
+      "family": "spatiotemporal",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs temporalChange/linearTrend"
+      ],
+      "component_status": "NUMERIC_TESTED",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Component verified; requires semantic fingerprint & full acceptance receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.random_forest",
+      "method_id": "random-forest",
+      "family": "geoai",
+      "matrix": "M1",
+      "existing_paths": [
+        "scikit-learn",
+        "scripts/spatial_models_native.py#fit_model",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.xgboost",
+      "method_id": "xgboost",
+      "family": "geoai",
+      "matrix": "M1",
+      "existing_paths": [
+        "XGBoost",
+        "scripts/spatial_models_native.py#fit_model",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.spatial_ml",
+      "method_id": "spatial-ml",
+      "family": "geoai",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/analysis_extensions.mjs spatialValidation",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.ml_classification_regression",
+      "method_id": "ml-classification-regression",
+      "family": "geoai",
+      "matrix": "M1",
+      "existing_paths": [
+        "scripts/scientific.mjs confusionMatrix; scripts/analysis_extensions.mjs validationErrors",
+        "scripts/spatial_cross_validation.py#spatial_cv"
+      ],
+      "component_status": "PARTIAL_COMPOSITION",
+      "full_method_acceptance": "NOT_RUN",
+      "status_v14": "PASS",
+      "gap": "Missing independent full-method known-answer & semantic provenance",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.mgwr_gam_backfitting",
+      "method_id": "mgwr-gam-backfitting",
+      "family": "spatial-statistics",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/mgwr_engine.py",
+        "tests/test_phase12_native_gis_mgwr.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.e2sfca_gaussian",
+      "method_id": "e2sfca-gaussian",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.crime_rate_per_100k",
+      "method_id": "crime-rate-per-100k",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.reilly_breaking_point",
+      "method_id": "reilly-breaking-point",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.efficiency_gap_electoral",
+      "method_id": "efficiency-gap-electoral",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.spatial_gini",
+      "method_id": "spatial-gini",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.clark_evans_r",
+      "method_id": "clark-evans-r",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.space_time_prism_ppa",
+      "method_id": "space-time-prism-ppa",
+      "family": "human-geography",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/equations.mjs",
+        "tests/unit/phase06_human_branches.test.mjs"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.theis_1935",
+      "method_id": "theis-1935",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.cooper_jacob_1946",
+      "method_id": "cooper-jacob-1946",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.thiem_1906",
+      "method_id": "thiem-1906",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.step_drawdown_jacob",
+      "method_id": "step-drawdown-jacob",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.theis_recovery",
+      "method_id": "theis-recovery",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.hydrochemical_cbe_sar",
+      "method_id": "hydrochemical-cbe-sar",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.modflow6_manual_deck_probe",
+      "method_id": "modflow6-manual-deck-probe",
+      "family": "groundwater",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/groundwater_pipeline.py",
+        "tests/test_phase09_groundwater_analytical.py"
+      ],
+      "component_status": "PROBE_MANUAL_DECK",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires live MODFLOW 6 runtime binding alongside manual deck fallback",
+      "decision": "EXTEND"
+    },
+    {
+      "capability_id": "geo.method.rational_si",
+      "method_id": "rational-si",
+      "family": "surface-hydrology",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydrology_pipeline.py",
+        "tests/test_phase10_hydrology.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.nrcs_cn_si",
+      "method_id": "nrcs-cn-si",
+      "family": "surface-hydrology",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydrology_pipeline.py",
+        "tests/test_phase10_hydrology.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.muskingum_routing",
+      "method_id": "muskingum-routing",
+      "family": "surface-hydrology",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydrology_pipeline.py",
+        "tests/test_phase10_hydrology.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.nse_kge_pbias",
+      "method_id": "nse-kge-pbias",
+      "family": "surface-hydrology",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydrology_pipeline.py",
+        "tests/test_phase10_hydrology.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.manning_si",
+      "method_id": "manning-si",
+      "family": "hydraulics",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydraulics_pipeline.py",
+        "tests/test_phase11_hydraulics.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.culvert_inlet_outlet",
+      "method_id": "culvert-inlet-outlet",
+      "family": "hydraulics",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydraulics_pipeline.py",
+        "tests/test_phase11_hydraulics.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.epa_swmm_5.2_adapter",
+      "method_id": "epa-swmm-5.2-adapter",
+      "family": "hydraulics",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/hydraulics_pipeline.py",
+        "tests/test_phase11_hydraulics.py"
+      ],
+      "component_status": "REAL_ENGINE_EXECUTED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.alphaearth_dequantization",
+      "method_id": "alphaearth-dequantization",
+      "family": "geoai-eo",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/geoai_eo_pipeline.py",
+        "tests/test_phase13_geoai_eo.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.stac_cog_zarr_geoparquet",
+      "method_id": "stac-cog-zarr-geoparquet",
+      "family": "geoai-eo",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/geoai_eo_pipeline.py",
+        "tests/test_phase13_geoai_eo.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.landsat_c2_qa_scaling",
+      "method_id": "landsat-c2-qa-scaling",
+      "family": "geoai-eo",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/geoai_eo_pipeline.py",
+        "tests/test_phase13_geoai_eo.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.ogc_sensorthings_8check_qc",
+      "method_id": "ogc-sensorthings-8check-qc",
+      "family": "iot-aiot",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/iot_aiot_pipeline.py",
+        "tests/test_phase14_iot_aiot.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    },
+    {
+      "capability_id": "geo.method.w3c_prov_rocrate_croissant",
+      "method_id": "w3c-prov-rocrate-croissant",
+      "family": "security-provenance",
+      "matrix": "M2",
+      "existing_paths": [
+        "scripts/security_and_provenance.py",
+        "tests/test_phase15_security_provenance.py"
+      ],
+      "component_status": "PYTHON_NODE_VERIFIED",
+      "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
+      "status_v14": "PASS",
+      "gap": "Requires unified SGME registry binding & semantic equivalence receipt",
+      "decision": "RETAIN_REGRESSION"
+    }
+  ]
+}

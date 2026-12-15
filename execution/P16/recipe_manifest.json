@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.36",
+  "status_v14": "PASS",
+  "recipe_count": 10,
+  "recipe_ids": [
+    "recipe-watershed-morphometry",
+    "recipe-ahp-mcda-suitability",
+    "recipe-multimodal-service-network",
+    "recipe-temporal-lulc-change",
+    "recipe-terrain-geological-profile",
+    "recipe-geoai-interpolation-blockcv",
+    "recipe-urban-storm-drainage",
+    "recipe-groundwater-modflow6",
+    "recipe-climate-atlas-mirsad",
+    "recipe-historical-georeferencing"
+  ]
+}

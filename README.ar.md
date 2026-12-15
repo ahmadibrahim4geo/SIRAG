@@ -17,7 +17,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1"><img src="https://img.shields.io/badge/Release-v4.2.0--rc.1%20(4.1.0%20manifests)-1e3a5f.svg" alt="Release v4.2.0-rc.1"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
-  <img src="https://img.shields.io/badge/MCP%20Tools-41%20Local%20Stdio-0d9488.svg" alt="41 MCP Tools">
+  <img src="https://img.shields.io/badge/MCP%20Tools-44%20Local%20Stdio-0d9488.svg" alt="44 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
   <img src="https://img.shields.io/badge/Platforms-10%20Agent%20Hosts-4338ca.svg" alt="10 Platforms">
 </p>
@@ -57,14 +57,14 @@
 | **المهارات التخصصية** | **61** | [`skills/`](skills/) · [`SKILL.md`](SKILL.md) · [`standalone/SKILL.md`](standalone/SKILL.md) |
 | **أدوار الهيئة البحثية** | **16** | [`core/role-router/academic-product.mjs`](core/role-router/academic-product.mjs) · [`role-capabilities.json`](core/role-router/role-capabilities.json) |
 | **المناهج العلمية المفهرسة** | **128** (`101` أساسية + `27` v2.0) | [`reports/METHOD_ACCEPTANCE_MATRIX.json`](reports/METHOD_ACCEPTANCE_MATRIX.json) · [`V2_METHOD_ACCEPTANCE_MATRIX.json`](reports/V2_METHOD_ACCEPTANCE_MATRIX.json) |
-| **أدوات MCP المحلية (`stdio`)** | **41** (`39` أساسية + `sirag_reduce_content`, `sirag_similarity_audit`) | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
+| **أدوات MCP المحلية (`stdio`)** | **44** (`41` سابقة + `sirag_geo_capabilities`, `sirag_geo_plan`, `sirag_geo_execute`) | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
 | **المجالات والفروع الجغرافية** | **7** مجالات · **30** فرعًا | [`knowledge/branches/`](knowledge/branches/) · [`knowledge/groundwater/`](knowledge/groundwater/) |
 | **معجم GeoLex العلمي** | **20,263** مفهومًا · **2,484** عربيًا · **134** اختصارًا | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
 | **الكيانات الجغرافية والجيولوجية** | **15,873** موضعًا · **4,741** وحدة جيولوجية | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
 | **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
 | **المنصات وحزم التوزيع** | **10** منصات وكلاء · **18** حزمة موثَّقة | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
-| **الاختبارات الآلية وبوابات CI** | **464** Node · **353** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
+| **الاختبارات الآلية وبوابات CI** | **475** Node · **370** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
 
 ---
 
@@ -77,7 +77,7 @@ flowchart TB
     U["طلب الباحث (عربي / إنجليزي / متعدد اللغات)"] --> TC["عقد المهمة وقفل النطاق (TaskContract)<br/>core/role-router/router.mjs"]
     TC --> RB["الهيئة البحثية المتكاملة (16 دورًا)<br/>المدير · المدقق المصدري · محلل GIS · الكارتوغرافي · المحرر · Role R مقابل Role E · الجودة"]
     RB --> SK["61 مهارة تخصصية عبر 12 وظيفة معمارية<br/>PLAN · LITERATURE · EVIDENCE · DATA · ANALYSIS · LANGUAGE<br/>WRITING · REVIEW · INTEGRITY · VISUAL · DELIVERY · REPRO"]
-    SK --> MCP["41 أداة MCP محلية (stdio JSON-RPC 2.0)<br/>scripts/sirag_mcp.mjs"]
+    SK --> MCP["44 أداة MCP محلية (stdio JSON-RPC 2.0)<br/>scripts/sirag_mcp.mjs"]
     MCP --> KB["طبقة بنوك المعرفة والمعاجم المحلية<br/>GeoLex (20,263) · Gazetteer (15,873) · Geoscience (4,741)<br/>ACR 12 بنكًا (600) · Holdout عربي (300) · المسرد المشترك (2,296)"]
     MCP --> ENG["محركات الحوسبة المكانية والمستندات الموثّقة<br/>Python Geo · MODFLOW 6 · PHREEQC · SWMM · الاستشعار المحلي<br/>QGIS 4.2.3 · ArcMap 10.9.1 · ArcGIS Pro 3.6 · Word 16 COM · Tesseract 5.4"]
     KB --> QA["بوابات الحوكمة وبصمات SHA-256 وW3C PROV / RO-Crate<br/>نسخ عند الكتابة · منع التهويل · عزل Holdout · مخرجات اقتراحية تحت قرار الباحث"]
@@ -135,13 +135,15 @@ flowchart TB
 </details>
 
 <details>
-<summary><strong>استعراض أدوات MCP المحلية الـ39 (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
+<summary><strong>استعراض أدوات MCP المحلية الـ44 (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
 
 - **اكتشاف المصادر والبيانات (7):** `sirag_discover_geodata`, `sirag_discover_literature`, `sirag_discover_data_sources`, `sirag_data_source_product`, `sirag_audit_source_report`, `sirag_read_source_folder`, `sirag_source_learning_plan`
 - **الأدلة والتحكيم والإشراف (10):** `sirag_audit_academic_evidence`, `sirag_review_flow`, `sirag_export_references`, `sirag_verify_reference`, `sirag_verify_claim_support`, `sirag_review_reporting`, `sirag_multi_layer_review`, `sirag_examiner_review`, `sirag_supervision`, `sirag_numeric_consistency`
 - **المخطوطات وDOCX والحوار (9):** `sirag_audit_academic_text`, `sirag_plan_page_budget`, `sirag_advisory_session`, `sirag_session_charter`, `sirag_review_manuscript`, `sirag_build_formatted_docx`, `sirag_audit_long_pdf`, `sirag_repair_academic_numbering`, `sirag_apply_advisory_edits`
 - **اللغة العربية والترجمة (4):** `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, `sirag_term_consistency`
 - **GeoLex والمعادلات والمناهج والمنشأ (9):** `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa`, `sirag_search_methods`, `sirag_lookup_knowledge`, `sirag_benchmark_status`, `sirag_extract_task_contract`, `sirag_export_provenance`
+- **ترشيد المحتوى الأكاديمي (2):** `sirag_reduce_content`, `sirag_similarity_audit`
+- **البيئة المكانية MCP (3):** `sirag_geo_capabilities`, `sirag_geo_plan`, `sirag_geo_execute`
 
 للتفاصيل والمعاملات: [`plugins/INSTALL_AR.md`](plugins/INSTALL_AR.md)
 
@@ -167,7 +169,8 @@ flowchart TB
 | --- | --- | --- | --- |
 | **GitHub Actions CI (`5/5` وظائف)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [التشغيل `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [ملف CI](.github/workflows/validate.yml) |
 | **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `464/464` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
-| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `353` اختبارًا (`0` فشل؛ `352/353` حيًا على Windows + اختبار `test_map_native` العربي عبر `libraqm` **PASS** على Linux CI) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `475/475` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
+| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `370` اختبار `--library-ci` + اختبارات GIS المكتبية الحية و`SGME` (`0` فشل) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
 | **فحص YAML وسلامة الحزم الـ18** | Linux وWindows | `18/18` حزمة مبنية (`1,103` ملفًا) + `10/10` حزم متعقَّبة مطابقة لـ `SHA256SUMS` بايتًا ببايت (`0` انحراف) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
 | **الفهارس المشتقة ومنع التهويل** | Linux وWindows (متوافق مع `cp1252`) | `0` انحراف FTS5 · `0` مخالفات حرجة · `0` تسريب مسارات محلية | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
 | **محركات GIS وWord وOCR الحية** | محطة عمل Windows المحلية | **ArcGIS Pro 3.6.0** (`Py 3.13.7`، `ArcInfo`، `arcpy.mp`، تنفيذ حي لـ `arcpy.analysis.Buffer`)، **ArcMap 10.9.1** (`Py 2.7.18`، `ArcInfo`)، **QGIS 4.2.3** (`.qgz` + طباعة `300-DPI`)، **Word 16.0 COM** (`2/2` حي + `22` صفحة فهرس `5/5`)، **Tesseract 5.4.0** (`ara`/`eng`/`fra`، `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
@@ -178,7 +181,7 @@ flowchart TB
 > **إفصاح حدود التحقق (P13 §9):** نجاح اختبارات GitHub Actions يثبت سلامة البرمجيات والحزم والمقاييس المرجعية الحتمية فقط، ولا يُعد بديلًا عن التحكيم العلمي البشري.
 > - **التحكيم البشري المتخصص (`HUMAN_GOLD` / `EXPERT_REVIEWED` / `INDEPENDENT_ACCEPTED`):** مؤجَّل صراحةً كـ `DEFERRED_ROADMAP` (`0` سجلات ذهب بشري مُدَّعاة) إلى مرحلة تقييم الباحثين والخبراء بعد الإتاحة ([نموذج ملاحظات الباحثين](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
 > - **التكاملات السحابية/المقيَّدة الاختيارية:** `Google Earth Engine` و`FLORES+` (`HTTP 401`، مع اعتماد `FLORES-200` المفتوح أساسيًا) تبقى اختيارية وغير حاجبة.
-> - **واجهات المضيفات السحابية أو غير المثبَّتة محليًا:** الرفع التفاعلي داخل واجهات المضيفات الخارجية غير المثبَّتة على الجهاز (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) يبقى صراحةً `NOT_RUN` مع التحقق الكامل من حزمها وخادم MCP المحلي الـ`39` أداة.
+> - **واجهات المضيفات السحابية أو غير المثبَّتة محليًا:** الرفع التفاعلي داخل واجهات المضيفات الخارجية غير المثبَّتة على الجهاز (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) يبقى صراحةً `NOT_RUN` مع التحقق الكامل من حزمها وخادم MCP المحلي الـ`44` أداة.
 
 ---
 
@@ -188,13 +191,13 @@ flowchart TB
 
 | المنصة | الحزمة المحمولة | الإضافة الأصلية / MCP | حالة التحقق المحلي | الاستدعاء |
 | --- | --- | --- | --- | --- |
-| **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 41 أداة MCP) | `/sirag` |
+| **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP) | `/sirag` |
 | **OpenCode v2** | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | `plugins/opencode/opencode.json` | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
-| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
-| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (41 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
+| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
 | **Claude.ai / Desktop** | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `claude_desktop_config.json` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
 | **ChatGPT / Custom GPT** | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `custom-gpt-instructions.md` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
 | **Portable Agent Skills** | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `scripts/sirag_mcp.mjs` | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP حي | `@sirag/SKILL.md` |
@@ -243,11 +246,11 @@ SIRAG/
 ├── AGENTS.md                        # عقد التشغيل وقفل النطاق وبوابات الجودة الإلزامية
 ├── core/                            # عقود النطاق وموجّه الأدوار الـ16 والحوار البحثي
 ├── skills/                          # 61 مهارة تخصصية عبر 12 وظيفة معمارية
-├── scripts/                         # خادم MCP (41 أداة)، التشكيل، الترجمة، GeoLex، ACR، بوابات CI
+├── scripts/                         # خادم MCP (44 أداة)، التشكيل، الترجمة، GeoLex، ACR، SGME، بوابات CI
 ├── adapters/                        # محولات GIS المعزولة (Python Geo، QGIS، ArcMap، ArcGIS Pro)
 ├── knowledge/                       # 24 مجلد معرفة (GeoLex، بنوك ACR الـ12، المواضع، العربية الأكاديمية)
 ├── plugins/                         # 10 محولات منصات، الحزم الـ10 المتعقّبة + SHA256SUMS، أدلة التثبيت
-├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 464 اختبار Node، 353 اختبار Python
+├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 475 اختبار Node، 370 اختبار Python
 ├── docs/ & reports/ & execution/    # الأدلة الفنية، الحدود، تقارير القياس، وإيصالات المراحل
 ├── index.html & guide.html          # منصة الويب التفاعلية ودليل الاستخدام الكامل
 └── SIRAG_Brand_Kit/                 # الشعارات والأيقونات والبنرات المعتمدة

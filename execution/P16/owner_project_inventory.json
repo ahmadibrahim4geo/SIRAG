@@ -1,0 +1,629 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.02",
+  "status_v14": "PASS",
+  "total_projects": 16,
+  "present_locally": 15,
+  "projects": [
+    {
+      "owner_project_id": "OWN-01",
+      "name": "MIRSAD",
+      "repo": "https://github.com/ahmadibrahim4geo/MIRSAD",
+      "present_locally": true,
+      "release_or_sha": "3a736cb753e71317a7a039195249435dbedee620",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/MIRSAD)",
+      "runtime": "Python/ArcPy/QGIS",
+      "actual_entrypoints": [
+        "mirsad_core/climate_quality.py",
+        "mirsad_core/climate_products.py",
+        "mirsad_core/monthly_reference_et.py",
+        "Toolboxes_ArcGIS/"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "climate-mean",
+        "climate-trend",
+        "climate-extremes",
+        "seasonal-comparison"
+      ],
+      "capability_ids": [
+        "geo.owner.own_01"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-02",
+      "name": "ATIAF",
+      "repo": "https://github.com/ahmadibrahim4geo/ATIAF",
+      "present_locally": true,
+      "release_or_sha": "49ac74d821e174817d7861aff764469a7e26c308",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/ATIAF)",
+      "runtime": "Python/ArcPy/QGIS (1.0.6.dev0)",
+      "actual_entrypoints": [
+        "atiaf_core/basic_composites.py",
+        "atiaf_core/classification.py",
+        "atiaf_core/masks.py",
+        "atiaf_core/landsat.py",
+        "atiaf_core/sentinel2.py"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "preprocessing",
+        "spectral-indices",
+        "classification",
+        "change-detection",
+        "lst"
+      ],
+      "capability_ids": [
+        "geo.owner.own_02"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-03",
+      "name": "MDAR",
+      "repo": "https://github.com/ahmadibrahim4geo/MDAR",
+      "present_locally": true,
+      "release_or_sha": "8a797f95e38cf18dd991147b2933c069013c34fb",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/MDAR)",
+      "runtime": "Node/Web/Excel+PROJ9",
+      "actual_entrypoints": [
+        "scripts/mdar_excel_formulas.py",
+        "scripts/build_mdar_catalog.py",
+        "tests/test_mdar_catalog_proj9.py"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "reproject",
+        "geodesic-distance"
+      ],
+      "capability_ids": [
+        "geo.owner.own_03"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-04",
+      "name": "DALIL",
+      "repo": "https://github.com/ahmadibrahim4geo/DALIL",
+      "present_locally": true,
+      "release_or_sha": "6ab5085cec6255948adc3d4d0b49a99461b67d13",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/DALIL)",
+      "runtime": "Chrome Extension/JS",
+      "actual_entrypoints": [
+        "DALIL Chrome Exstension/background/background.js",
+        "DALIL Chrome Exstension/test/test_export_native.py"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "spatial-join"
+      ],
+      "capability_ids": [
+        "geo.owner.own_04"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "FILE_EXCHANGE",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-05",
+      "name": "Z-EARTH",
+      "repo": "https://github.com/ahmadibrahim4geo/Z-EARTH",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/Z-EARTH)",
+      "runtime": "WPF/.NET/WebView2/Cesium/GDAL",
+      "actual_entrypoints": [
+        "src/",
+        "tests/ZEarth.Tests/"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "terrain-panorama"
+      ],
+      "capability_ids": [
+        "geo.owner.own_05"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "FILE_EXCHANGE",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-06",
+      "name": "GeologicalCrossSectionToolbox",
+      "repo": "https://github.com/ahmadibrahim4geo/GeologicalCrossSectionToolbox",
+      "present_locally": true,
+      "release_or_sha": "4b8a1cb9daf133c9c49873c779fced4369232bfd",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/GeologicalCrossSectionToolbox)",
+      "runtime": "ArcPy Pro/ArcMap 10.8",
+      "actual_entrypoints": [
+        "geo_cross_section_engine.py",
+        "GeologicalCrossSectionToolbox.pyt"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "profiles",
+        "geomorphometry"
+      ],
+      "capability_ids": [
+        "geo.owner.own_06"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-07",
+      "name": "Create-FlowArrow-Tool",
+      "repo": "https://github.com/ahmadibrahim4geo/Create-FlowArrow-Tool",
+      "present_locally": true,
+      "release_or_sha": "de6b5f7982557e0b6675b8dddba375561f3111fd",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/Create-FlowArrow-Tool)",
+      "runtime": "ArcPy Pro/ArcMap",
+      "actual_entrypoints": [
+        "CreateFlowArrow.py",
+        "CreateFlowArrow.pyt"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "flow-direction",
+        "drainage-morphometry"
+      ],
+      "capability_ids": [
+        "geo.owner.own_07"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-08",
+      "name": "GIS-Style-Collection",
+      "repo": "https://github.com/ahmadibrahim4geo/GIS-Style-Collection",
+      "present_locally": false,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "UNDECLARED_UPSTREAM",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/GIS-Style-Collection)",
+      "runtime": "ArcMap .style / Pro .stylx",
+      "actual_entrypoints": [
+        "README.md (GitHub verified)"
+      ],
+      "required_permissions": [
+        "metadata_only"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "choropleth"
+      ],
+      "capability_ids": [
+        "geo.owner.own_08"
+      ],
+      "known_limitations": "Not cloned locally; inspected via GitHub metadata.",
+      "test_fixtures": [],
+      "health_probe": "REMOTE_METADATA_ONLY",
+      "integration_status": "REFERENCE_ONLY",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-09",
+      "name": "gis-data-repositories-professional-2026",
+      "repo": "https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/gis-data-repositories-professional-2026)",
+      "runtime": "JSON/CSV/Python",
+      "actual_entrypoints": [
+        "data/master_index.json",
+        "data/free_gis_data.json",
+        "data/link_audit_results.json"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [],
+      "capability_ids": [
+        "geo.owner.own_09"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "FILE_EXCHANGE",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-10",
+      "name": "SGI",
+      "repo": "https://github.com/ahmadibrahim4geo/SGI",
+      "present_locally": true,
+      "release_or_sha": "2cb8b0b36141f53bb1976c194c8706729cc0aee8",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/SGI)",
+      "runtime": "Python/Node Skill",
+      "actual_entrypoints": [
+        "scripts/build_coastal_atlas.py",
+        "scripts/build_floodplain_atlas.py",
+        "interactive-workflow/camera-model.mjs"
+      ],
+      "required_permissions": [
+        "metadata_only"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "geomorphometry",
+        "terrain-panorama"
+      ],
+      "capability_ids": [
+        "geo.owner.own_10"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "REFERENCE_ONLY",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-11",
+      "name": "Storm_Drainage_Calculation_dashboard",
+      "repo": "https://github.com/ahmadibrahim4geo/Storm_Drainage_Calculation_dashboard",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/Storm_Drainage_Calculation_dashboard)",
+      "runtime": "HTML/JS Preliminary Hydrology",
+      "actual_entrypoints": [
+        "assets/js/app.js",
+        "index.html"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "rational-si",
+        "nrcs-cn-si",
+        "manning-si"
+      ],
+      "capability_ids": [
+        "geo.owner.own_11"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "LIBRARY_ADAPTER",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-12",
+      "name": "GeoVision",
+      "repo": "https://github.com/ahmadibrahim4geo/GeoVision",
+      "present_locally": true,
+      "release_or_sha": "51c7b5cc21ec8bcbd1fb1fd44234a295b634ae5e",
+      "license_spdx": "MIT",
+      "upstream_attribution": "Ahmad Ibrahim (https://github.com/ahmadibrahim4geo/GeoVision)",
+      "runtime": "Android/Kotlin/Flutter",
+      "actual_entrypoints": [
+        "app/",
+        "geovision_flutter/",
+        "testdata/generate_fixtures.py"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "spatial-join"
+      ],
+      "capability_ids": [
+        "geo.owner.own_12"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "FILE_EXCHANGE",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-13",
+      "name": "OFOQ",
+      "repo": "local-only",
+      "present_locally": true,
+      "release_or_sha": "3fb1b3800c3691dfba8308e97a63341afa1b3e06",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (local-only)",
+      "runtime": ".NET 10 Desktop/MapLibre",
+      "actual_entrypoints": [
+        "src/Ofoq.Desktop/",
+        "tests/Ofoq.Tests/"
+      ],
+      "required_permissions": [
+        "read_local_workspace"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "viewshed",
+        "line-of-sight",
+        "terrain-panorama"
+      ],
+      "capability_ids": [
+        "geo.owner.own_13"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [
+        "tests/test_p16_owner_adapters.py"
+      ],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "FILE_EXCHANGE",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-14",
+      "name": "IDF-Curve-Tool",
+      "repo": "local-only",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (local-only)",
+      "runtime": ".NET WPF",
+      "actual_entrypoints": [
+        "IDF_Curve_App.csproj",
+        "GisFileReader.cs"
+      ],
+      "required_permissions": [
+        "metadata_only"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "climate-extremes",
+        "rational-si"
+      ],
+      "capability_ids": [
+        "geo.owner.own_14"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "REFERENCE_ONLY",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-15",
+      "name": "SmartGully",
+      "repo": "local-only",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (local-only)",
+      "runtime": ".NET/Python",
+      "actual_entrypoints": [
+        "src/",
+        "tests/SmartGully.Tests/"
+      ],
+      "required_permissions": [
+        "metadata_only"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "drainage-morphometry",
+        "erosion"
+      ],
+      "capability_ids": [
+        "geo.owner.own_15"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "REFERENCE_ONLY",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "owner_project_id": "OWN-16",
+      "name": "TextFile-StormNetwork-Toolbox",
+      "repo": "local-only",
+      "present_locally": true,
+      "release_or_sha": "UNPINNED_LOCAL",
+      "license_spdx": "UNDECLARED_LOCAL",
+      "upstream_attribution": "Ahmad Ibrahim (local-only)",
+      "runtime": "ArcGIS .pyt",
+      "actual_entrypoints": [
+        "Text_File_to_Storm_Network_Shapefile.pyt"
+      ],
+      "required_permissions": [
+        "metadata_only"
+      ],
+      "available_formats": [
+        "JSON",
+        "CSV",
+        "GeoPackage",
+        "GeoTIFF",
+        "KML/KMZ",
+        "Shapefile"
+      ],
+      "method_ids": [
+        "network"
+      ],
+      "capability_ids": [
+        "geo.owner.own_16"
+      ],
+      "known_limitations": "External owner repo kept unmodified; integrated via adapter or file exchange only.",
+      "test_fixtures": [],
+      "health_probe": "PRESENT_VERIFIED",
+      "integration_status": "REFERENCE_ONLY",
+      "last_evidence": "execution/P16/owner_project_inventory.json"
+    }
+  ]
+}

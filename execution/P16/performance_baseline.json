@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.34",
+  "status_v14": "PASS",
+  "device_scope": "local_workstation_measured",
+  "workload": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "bands": 1,
+    "dtype": "float64",
+    "operation": "focal_mean_3x3",
+    "tile_size": 64,
+    "halo": 1
+  },
+  "cold_wall_ms": 31.79,
+  "warm_wall_ms": 22.67,
+  "peak_traced_mb": 0.3774,
+  "io_read_bytes": 549152,
+  "tiles_processed": 16,
+  "parity_with_full_reference": {
+    "status": "EQUIVALENT",
+    "passed": true,
+    "valid_cells": 64516,
+    "mask_xor_cells": 0,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "max_abs_diff": 0.0,
+    "tolerances": {
+      "rmse_tol": 1e-12,
+      "max_tol": 1e-12
+    }
+  }
+}

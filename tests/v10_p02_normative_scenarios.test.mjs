@@ -194,7 +194,7 @@ test("V9-T011..T014 canonical docs checker verifies runtime MCP count, detects d
   await withTempWorkspace(async root => {
     const clean = checkCanonicalDocs(".", { runtimeMcpCount: MCP_TOOLS.length });
     assert.equal(clean.status, "IN_SYNC", JSON.stringify(clean.drift));
-    assert.equal(clean.counts.mcp, 41);
+    assert.equal(clean.counts.mcp, 44);
     assert.equal(clean.counts.skills, 61);
     assert.equal(clean.counts.methods, 128);
     // Idempotency (V9-T014)

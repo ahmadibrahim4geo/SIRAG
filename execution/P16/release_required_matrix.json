@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.00",
+  "pinned_before_code_changes": true,
+  "status_v14": "PASS",
+  "mandatory_core_offline": [
+    "All 101 M1 + 27 M2 method deltas reconciled in reports/METHOD_ACCEPTANCE_MATRIX.json & V2_METHOD_ACCEPTANCE_MATRIX.json",
+    "Unified canonical registry + broker + Spatial Plan Compiler + dynamic MCP context selector + durable SQLite run store",
+    "Semantic differential parity + geodetic precision suite + chunked/windowed raster compute + OGC/STAC/format roundtrip",
+    "Typed recipes across all Section 6 branches + 15 vertical scenarios E2E + security negative suite",
+    "Zero regression on existing Node + Python offline suites, canonical registry IN_SYNC, docs INDEX IN_SYNC, overclaim_lint 0/0, 18 built + 10 tracked archives"
+  ],
+  "optional_conditional_backends": [
+    {
+      "id": "arcgis_pro",
+      "condition": "Licensed Windows host with ArcGIS Pro installed; isolated fail-closed on timeout/absence"
+    },
+    {
+      "id": "arcmap_10x",
+      "condition": "Licensed Windows host with Python 2.7 ArcInfo"
+    },
+    {
+      "id": "qgis_desktop",
+      "condition": "Installed QGIS python-qgis headless runner"
+    },
+    {
+      "id": "nkarasiak_qgis_mcp",
+      "condition": "GPL-2.0 external candidate; optional isolated evaluation only, never bundled in MIT"
+    },
+    {
+      "id": "google_earth_engine",
+      "condition": "Authenticated GEE project & explicit user network approval"
+    }
+  ]
+}
