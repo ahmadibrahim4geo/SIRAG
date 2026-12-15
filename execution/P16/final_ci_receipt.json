@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.28",
+  "generated_at": "2026-12-15T12:51:50.068554+00:00",
+  "status_v14": "PASS",
+  "evidence_tier": "E-T1",
+  "verified_commit_sha": "dc9f05ca461e823de42c59231612a46a862fde1f",
+  "branch": "main",
+  "ci_workflow": {
+    "run_id": 49543471106,
+    "run_number": 335,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106",
+    "jobs": [
+      {
+        "name": "windows-offline",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106/job/152538498707"
+      },
+      {
+        "name": "native-fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106/job/152538499213"
+      },
+      {
+        "name": "tracked-package-sync",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106/job/152538499289"
+      },
+      {
+        "name": "academic-render",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106/job/152538499372"
+      },
+      {
+        "name": "offline",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543471106/job/152538499401"
+      }
+    ]
+  },
+  "pages_deployment": {
+    "run_id": 49543468106,
+    "run_number": 92,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/49543468106",
+    "site_url": "https://ahmadibrahim4geo.github.io/SIRAG/"
+  },
+  "note": "Records verified 5/5 CI and Pages deployment on the full P16 closure code/packages commit SHA; final receipt file committed cleanly right after verification."
+}
