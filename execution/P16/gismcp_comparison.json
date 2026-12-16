@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.09",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "audited_repos": [
+    {
+      "repo": "aiHelpmate/gisMcp",
+      "license": "MIT",
+      "decision": "REFERENCE_AUDIT_AND_CLEAN_REIMPLEMENTATION"
+    },
+    {
+      "repo": "mahdin75/gis-mcp",
+      "license": "MIT",
+      "decision": "REFERENCE_AUDIT_AND_CLEAN_REIMPLEMENTATION"
+    },
+    {
+      "repo": "nkarasiak/qgis-mcp",
+      "license": "GPL-2.0",
+      "decision": "REJECTED_FROM_MIT_BUNDLE_LOCAL_OPT_IN_ONLY"
+    }
+  ],
+  "capability_comparison": [
+    {
+      "capability": "overlay_gpkg",
+      "sirag_equivalent": "scripts/p16_method_completion.py:vector_overlay_gpkg",
+      "security_improvement": "Enforces matching projected metre CRS, valid geometry & no-overwrite copy"
+    },
+    {
+      "capability": "nearest_neighbor",
+      "sirag_equivalent": "scripts/p16_method_completion.py:strtree_nearest_neighbor",
+      "security_improvement": "Explicit CRS unit check instead of raw planar degrees"
+    },
+    {
+      "capability": "lisa_moran_gistar",
+      "sirag_equivalent": "scripts/p16_method_completion.py:local_moran_and_gi_star",
+      "security_improvement": "Zero-diagonal weight validation + island rejection"
+    },
+    {
+      "capability": "spatial_regression_ols",
+      "sirag_equivalent": "scripts/p16_method_completion.py:spatial_ols_with_diagnostics",
+      "security_improvement": "Mandatory residual Moran's I misspecification check"
+    },
+    {
+      "capability": "unrestricted_tool_dump",
+      "sirag_equivalent": "core/geospatial/broker.mjs",
+      "security_improvement": "Rejected 98-tool raw context dump; >85% dynamic schema reduction"
+    },
+    {
+      "capability": "cloud_gcs_write_default",
+      "sirag_equivalent": "core/scope-contracts/policy-v10.mjs",
+      "security_improvement": "Network deny-by-default & workspace containment"
+    }
+  ],
+  "scenario_13_sandbox_disconnect_test": "PASS (drifted/malicious external tool quarantined in tests/test_p16_vertical_e2e_and_security.py)"
+}

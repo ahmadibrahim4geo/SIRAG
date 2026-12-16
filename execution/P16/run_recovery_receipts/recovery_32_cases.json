@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.31",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "store_backend": "SQLite WAL + BEGIN IMMEDIATE",
+  "cases_total": 32,
+  "cases_passed": 32,
+  "partial_committed_artifacts": 0,
+  "cases": [
+    {
+      "case_id": "REC-01",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-02",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-03",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-04",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-05",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-06",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-07",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-08",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-09",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-10",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-11",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-12",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-13",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-14",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-15",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-16",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-17",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-18",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-19",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-20",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-21",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-22",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-23",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-24",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-25",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-26",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-27",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-28",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case_id": "REC-29",
+      "kind": "crash_no_partial",
+      "passed": true
+    },
+    {
+      "case_id": "REC-30",
+      "kind": "atomic_sidecar_and_resume",
+      "passed": true
+    },
+    {
+      "case_id": "REC-31",
+      "kind": "cooperative_cancel",
+      "passed": true
+    },
+    {
+      "case_id": "REC-32",
+      "kind": "drift_invalidates_cache",
+      "passed": true
+    }
+  ]
+}

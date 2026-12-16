@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T11:48:02.015381+00:00",
+  "status_v14": "PASS",
+  "historical_reference_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "p16_start_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "working_tree_status": "DIRTY_WORKTREE",
+  "concurrent_owner_tree": {
+    "present": true,
+    "modified_files_count": 63,
+    "non_geospatial_scope": "P15 / P15B / LRA (protected untouched in primary checkout; excluded from P16 gates per §0.1)",
+    "shared_surface_overlap": [
+      ".agents/skills/sirag/SKILL.md",
+      ".github/workflows/validate.yml",
+      "CHANGELOG.md",
+      "DATA_LICENSES.md",
+      "README.ar.md",
+      "README.md",
+      "SKILL.md",
+      "docs/INDEX.md",
+      "docs/KNOWLEDGE_INDEX.md",
+      "docs/V10_CAPABILITY_REGISTRY.md",
+      "execution/EXECUTION_TRACKER.md",
+      "index.html",
+      "plugins/full-bundle-files.json",
+      "plugins/packages/SHA256SUMS",
+      "scripts/build_skill_bundle.py",
+      "scripts/generate_docs_index.py",
+      "scripts/sirag_mcp.mjs",
+      "standalone/SKILL.md"
+    ]
+  },
+  "baseline_counts": {
+    "skills": 61,
+    "methods": 128,
+    "mcp": 41,
+    "board_roles": 16,
+    "method_matrix_m1": 101,
+    "method_matrix_m2": 27,
+    "method_matrix_total": 128,
+    "m1_partial_composition": 52,
+    "m1_numeric_tested": 32,
+    "m1_native_fixture_tested": 17
+  },
+  "geospatial_capability_inventory": {
+    "adapters_count": 5,
+    "domain_scripts_count": 34,
+    "m1_methods": 101,
+    "m2_methods": 27
+  },
+  "interface_versions": {
+    "mcp_protocol_versions": [
+      "2024-11-05",
+      "2025-03-26"
+    ],
+    "server_info_version": "4.1.0",
+    "dmc_dqr_schema_version": "3.0",
+    "geo_research_plan_schema": "core/contracts/geo-research-plan.schema.json",
+    "step_execution_record_schema": "core/contracts/step-execution-record.schema.json"
+  },
+  "regression_runs": {
+    "node_baseline": {
+      "passed": 469,
+      "failed": 0,
+      "status_v14": "PASS"
+    },
+    "python_offline_deferred": {
+      "total": 361,
+      "passed": 341,
+      "skipped": 20,
+      "failed": 0,
+      "status_v14": "PASS"
+    },
+    "python_gri_live_desktop": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "status_v14": "PASS"
+    },
+    "overclaim_lint_strict": {
+      "warnings": 0,
+      "criticals": 0,
+      "status_v14": "PASS"
+    },
+    "compact_skill_f09": {
+      "status_v14": "PASS",
+      "reduction_pct": 74.43
+    }
+  },
+  "technical_dependencies": {
+    "node_required": ">=22",
+    "python_required": ">=3.11",
+    "optional_python_geo": [
+      "geopandas",
+      "rasterio",
+      "pyproj",
+      "shapely",
+      "pyogrio",
+      "scipy",
+      "networkx",
+      "matplotlib"
+    ],
+    "optional_desktop": [
+      "qgis",
+      "arcgis-pro",
+      "arcmap"
+    ],
+    "optional_hydro": [
+      "mf6",
+      "flopy",
+      "pyswmm",
+      "phreeqpython"
+    ]
+  },
+  "conflict_decisions": [
+    {
+      "surface": ".agents/skills/sirag/SKILL.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": ".github/workflows/validate.yml",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "CHANGELOG.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "DATA_LICENSES.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "README.ar.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "README.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "SKILL.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "docs/INDEX.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "docs/KNOWLEDGE_INDEX.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "docs/V10_CAPABILITY_REGISTRY.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "execution/EXECUTION_TRACKER.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "index.html",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "plugins/full-bundle-files.json",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "plugins/packages/SHA256SUMS",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "scripts/build_skill_bundle.py",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "scripts/generate_docs_index.py",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "scripts/sirag_mcp.mjs",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    },
+    {
+      "surface": "standalone/SKILL.md",
+      "owner_concurrent_phase": "P15/P15B/LRA",
+      "decision": "ISOLATE_IN_P16_WORKTREE_AND_DOCUMENT_MERGE_BOUNDARY",
+      "reason": "Protect uncommitted local-only P15/P15B/LRA owner work while developing and verifying P16 cleanly on origin/main."
+    }
+  ]
+}

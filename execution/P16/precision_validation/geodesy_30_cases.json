@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "cases_total": 30,
+  "cases": [
+    {
+      "case_id": "GEO-Z-01",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-02",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-03",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-04",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-05",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-06",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-07",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-08",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-09",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-Z-10",
+      "kind": "xyz_z_preserved",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-DMS-01",
+      "kind": "dms_dd_parse",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-DMS-02",
+      "kind": "dms_dd_parse",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-DMS-03",
+      "kind": "dms_dd_parse",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-DMS-04",
+      "kind": "dms_dd_parse",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-DMS-05",
+      "kind": "dms_dd_parse",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-VBLK-01",
+      "kind": "vertical_mismatch_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-EBLK-01",
+      "kind": "epoch_incomplete_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-VBLK-02",
+      "kind": "vertical_mismatch_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-EBLK-02",
+      "kind": "epoch_incomplete_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-VBLK-03",
+      "kind": "vertical_mismatch_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-EBLK-03",
+      "kind": "epoch_incomplete_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-VBLK-04",
+      "kind": "vertical_mismatch_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-EBLK-04",
+      "kind": "epoch_incomplete_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-VBLK-05",
+      "kind": "vertical_mismatch_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-EBLK-05",
+      "kind": "epoch_incomplete_blocked",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-ANTI-01",
+      "kind": "antimeridian_check",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-ANTI-02",
+      "kind": "antimeridian_check",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-ANTI-03",
+      "kind": "antimeridian_check",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-ANTI-04",
+      "kind": "antimeridian_check",
+      "passed": true
+    },
+    {
+      "case_id": "GEO-ANTI-05",
+      "kind": "antimeridian_check",
+      "passed": true
+    }
+  ]
+}

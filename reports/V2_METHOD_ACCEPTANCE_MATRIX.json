@@ -15,7 +15,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "e2sfca-gaussian",
@@ -33,7 +34,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "crime-rate-per-100k",
@@ -51,7 +53,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "reilly-breaking-point",
@@ -69,7 +72,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "efficiency-gap-electoral",
@@ -87,7 +91,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "spatial-gini",
@@ -105,7 +110,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "clark-evans-r",
@@ -123,7 +129,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "space-time-prism-ppa",
@@ -141,7 +148,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "theis-1935",
@@ -159,7 +167,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "cooper-jacob-1946",
@@ -177,7 +186,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "thiem-1906",
@@ -195,7 +205,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "step-drawdown-jacob",
@@ -213,7 +224,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "theis-recovery",
@@ -231,7 +243,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "hydrochemical-cbe-sar",
@@ -249,7 +262,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "modflow6-manual-deck-probe",
@@ -267,7 +281,9 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_runtime_note": "MODFLOW 6.8.2 + FloPy 3.12.0 verified alongside manual deck fallback",
+    "p16_reconciled": true
   },
   {
     "method_id": "rational-si",
@@ -285,7 +301,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "nrcs-cn-si",
@@ -303,7 +320,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "muskingum-routing",
@@ -321,7 +339,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "nse-kge-pbias",
@@ -339,7 +358,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "manning-si",
@@ -357,7 +377,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "culvert-inlet-outlet",
@@ -375,7 +396,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "epa-swmm-5.2-adapter",
@@ -393,7 +415,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "alphaearth-dequantization",
@@ -411,7 +434,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "stac-cog-zarr-geoparquet",
@@ -429,7 +453,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "landsat-c2-qa-scaling",
@@ -447,7 +472,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "ogc-sensorthings-8check-qc",
@@ -465,7 +491,8 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   },
   {
     "method_id": "w3c-prov-rocrate-croissant",
@@ -483,6 +510,7 @@
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "status_v14": "PASS",
-    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking)."
+    "next_gate": "Optional post-release domain specialist calibration (E-T5 DEFERRED_ROADMAP; non-blocking).",
+    "p16_reconciled": true
   }
 ]

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.06-P16.10",
+  "status_v14": "PASS",
+  "strategy": "LIBRARY_FIRST_WITH_SCOPED_NATIVE",
+  "decisions": [
+    {
+      "engine": "python_geo",
+      "decision": "RETAIN_AND_EXTEND",
+      "reason": "Offline MIT/BSD core stack (GeoPandas/Rasterio/PyProj/Shapely/SciPy/NetworkX)"
+    },
+    {
+      "engine": "arcgis_pro",
+      "decision": "RETAIN_ISOLATED",
+      "reason": "Licensed Python 3 arcpy.mp isolated worker; fail-closed on timeout"
+    },
+    {
+      "engine": "arcmap_10x",
+      "decision": "RETAIN_ISOLATED",
+      "reason": "Licensed Python 2.7 arcpy.mapping IPC worker; strictly separated from Pro"
+    },
+    {
+      "engine": "qgis",
+      "decision": "RETAIN_HEADLESS",
+      "reason": "QGIS 4.2.3 headless .qgz/.qml/.qpt + 300-DPI layout runner"
+    },
+    {
+      "engine": "modflow6_flopy_phreeqc_swmm",
+      "decision": "RETAIN_LOCAL_HYDRO",
+      "reason": "Independent groundwater & stormwater physics engines"
+    },
+    {
+      "engine": "spatial_db_sqlite_postgis",
+      "decision": "BUILD_NEW_READONLY_ADAPTER",
+      "reason": "Read-only parameterized SQL + copy-on-write sandboxed transactions"
+    }
+  ]
+}

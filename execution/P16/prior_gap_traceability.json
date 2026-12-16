@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.00",
+  "status_v14": "PASS",
+  "scope_policy": "Only geospatial / shared interface gaps; non-geospatial P14/P15 gaps remain closed/outside P16 scope.",
+  "gaps": [
+    {
+      "prior_gap_id": "M1_PARTIAL_52",
+      "source": "reports/METHOD_ACCEPTANCE_MATRIX.json",
+      "count": 52,
+      "description": "52 M1 geospatial methods at PARTIAL_COMPOSITION; full_method_acceptance=NOT_RUN across all 101 M1 rows.",
+      "assigned_p16_wps": [
+        "P16.06",
+        "P16.12",
+        "P16.13",
+        "P16.14",
+        "P16.15",
+        "P16.17",
+        "P16.18",
+        "P16.19",
+        "P16.20",
+        "P16.32",
+        "P16.38"
+      ],
+      "status_v14": "PARTIAL"
+    },
+    {
+      "prior_gap_id": "M2_DEFERRED_27",
+      "source": "reports/V2_METHOD_ACCEPTANCE_MATRIX.json",
+      "count": 27,
+      "description": "27 V2 methods with SYNTHETIC_KNOWN_ANSWER_ONLY; modflow6-manual-deck-probe only PROBE_MANUAL_DECK.",
+      "assigned_p16_wps": [
+        "P16.16",
+        "P16.21",
+        "P16.32",
+        "P16.38"
+      ],
+      "status_v14": "PARTIAL"
+    },
+    {
+      "prior_gap_id": "DOC_TOOL_COUNT_STALE_39_VS_41",
+      "source": "README.md",
+      "count": 1,
+      "description": "Legacy mentions of 39 tools in some package/host lines while actual MCP_TOOLS count was 41 (to be dynamically synced at P16.27).",
+      "assigned_p16_wps": [
+        "P16.27"
+      ],
+      "status_v14": "PARTIAL"
+    }
+  ]
+}

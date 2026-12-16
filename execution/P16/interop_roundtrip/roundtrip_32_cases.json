@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.35",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "cases_total": 32,
+  "cases_passed": 32,
+  "formats_tested": [
+    "GPKG",
+    "SHP (loss manifest)",
+    "GeoJSON",
+    "GeoParquet",
+    "NetCDF4 CF-1.8"
+  ],
+  "cases": [
+    {
+      "case_id": "RT-GPKG-01",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-01",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-01",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-NETCDF-01",
+      "format": "NetCDF4-CF",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-02",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-02",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-02",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-PARQUET-02",
+      "format": "GeoParquet",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-03",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-03",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-03",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-NETCDF-03",
+      "format": "NetCDF4-CF",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-04",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-04",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-04",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-PARQUET-04",
+      "format": "GeoParquet",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-05",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-05",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-05",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-NETCDF-05",
+      "format": "NetCDF4-CF",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-06",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-06",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-06",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-PARQUET-06",
+      "format": "GeoParquet",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-07",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-07",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-07",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-NETCDF-07",
+      "format": "NetCDF4-CF",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GPKG-08",
+      "format": "GPKG",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    },
+    {
+      "case_id": "RT-SHP-08",
+      "format": "SHP",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-GEOJSON-08",
+      "format": "GeoJSON",
+      "status": "ROUNDTRIP_LOSSY",
+      "loss_count": 1,
+      "passed": true
+    },
+    {
+      "case_id": "RT-PARQUET-08",
+      "format": "GeoParquet",
+      "status": "ROUNDTRIP_LOSSLESS",
+      "loss_count": 0,
+      "passed": true
+    }
+  ]
+}

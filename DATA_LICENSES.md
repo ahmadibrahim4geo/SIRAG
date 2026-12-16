@@ -98,3 +98,10 @@ P15 stores the Tanzil corpus in an external cache. The quotation verifier uses t
 
 The P15 diagnostic ONNX runs used local SHA-256-pinned CATT EO and Rawi v2 weights under Apache-2.0 and libtashkeel weights under MIT. Model files, vocabulary assets and benchmark text stay in external caches. [CATT EO](https://huggingface.co/TigreGotico/catt-diacritizer) · [Rawi v2](https://huggingface.co/TigreGotico/rawi-v2) · [libtashkeel](https://huggingface.co/TigreGotico/libtashkeel-diacritizer)
 
+---
+
+## 7. Phase 16 SGME External Repositories & Owner Projects Boundary
+
+- **External GIS-MCP References (`153` audited candidates across `sparkgeo/geo-mcp-servers`, `aiHelpmate/gisMcp`, `mahdin75/gis-mcp`, `nkarasiak/qgis-mcp`, and catalog seeds):** Metadata and architectural reference audit only (`execution/P16/external_mcp_inventory.json`). **Zero third-party source code is copied, vendored, or relicensed under MIT inside SIRAG packages**; any optional runtime integration uses lazy metadata/schema contracts (`core/geospatial/supply_chain.mjs`) enforcing explicit approval and pinned revision digests.
+- **GIS Development Skills (`D:\My Software\Skills\GIS Development Skills`) & Owner Local Projects (`OWN-01..OWN-16`):** Integrated as strictly **optional local providers** (`engineering-dev` in `core/capability-discovery/extras.json` and `adapters/owner_projects/owner_adapters.py`). Proprietary, AGPL/GPL, or commercial third-party repos (such as `Z EARTH`, `FreeArcGISPro`, or non-redistributable local artifacts) are never bundled into MIT release archives.
+

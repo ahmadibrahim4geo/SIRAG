@@ -1,0 +1,1973 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.36",
+  "note": "Typed executable DAG recipes mapped strictly to existing SIRAG method_ids and capabilities (not counted as separate skills).",
+  "recipes": [
+    {
+      "recipe_id": "recipe-watershed-morphometry",
+      "title_en": "DEM Conditioning, Watershed Delineation & Basin Morphometry",
+      "title_ar": "تهيئة نموذج الارتفاعات الرقمية واستخلاص الأحواض والمورفومترية",
+      "branch": "terrain-hydrology",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "fill-breach",
+        "flow-direction",
+        "flow-accumulation",
+        "watershed",
+        "drainage-morphometry"
+      ],
+      "input_contract": {
+        "dem": "raster_projected_metric_vertical_m",
+        "outlet": "point_projected_metric"
+      },
+      "qc_invariants": [
+        "vertical_metres=true",
+        "metric_crs_verified",
+        "preserve_nodata",
+        "outlet_snapped_to_stream"
+      ],
+      "manual_steps": [
+        "Fill/Breach DEM sinks",
+        "Compute D8 Flow Direction",
+        "Compute Flow Accumulation",
+        "Delineate Watershed at Outlet",
+        "Compute Strahler & Basin Morphometry"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "fill-breach",
+          "capability_id": "geo.hydrology.fill_breach",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "dem.tif"
+          ],
+          "outputs": [
+            "dem_filled.tif"
+          ],
+          "parameters": {
+            "vertical_metres": true,
+            "vertical_datum": "EGM2008"
+          },
+          "qa_checks": [
+            "nodata_preserved"
+          ]
+        },
+        {
+          "step_id": "STEP-02",
+          "method_id": "flow-direction",
+          "capability_id": "geo.hydrology.flow_direction",
+          "depends_on": [
+            "STEP-01"
+          ],
+          "spatial_type": "raster",
+          "inputs": [
+            "dem_filled.tif"
+          ],
+          "outputs": [
+            "fdir.tif"
+          ],
+          "parameters": {
+            "algorithm": "D8",
+            "vertical_datum": "EGM2008"
+          },
+          "qa_checks": [
+            "valid_d8_codes"
+          ]
+        },
+        {
+          "step_id": "STEP-03",
+          "method_id": "watershed",
+          "capability_id": "geo.hydrology.watershed",
+          "depends_on": [
+            "STEP-02"
+          ],
+          "spatial_type": "raster",
+          "inputs": [
+            "fdir.tif"
+          ],
+          "outputs": [
+            "basin.tif"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008"
+          },
+          "qa_checks": [
+            "outlet_included"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-ahp-mcda-suitability",
+      "title_en": "AHP / Multi-Criteria Spatial Suitability with Exclusion Constraints",
+      "title_ar": "نموذج الملاءمة المكانية متعدد المعايير AHP مع قيود الاستبعاد",
+      "branch": "multicriteria",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "ahp",
+        "weighted-overlay",
+        "suitability",
+        "sensitivity"
+      ],
+      "input_contract": {
+        "criteria_rasters": "aligned_projected_rasters",
+        "exclusion_mask": "binary_boolean_mask"
+      },
+      "qc_invariants": [
+        "cr_lt_0_10",
+        "hard_constraints_not_compensated_by_weights",
+        "sensitivity_run"
+      ],
+      "manual_steps": [
+        "Validate pairwise CR < 0.10",
+        "Align & normalize raster layers",
+        "Apply hard exclusion mask",
+        "Compute weighted sum & sensitivity"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "ahp",
+          "capability_id": "geo.multicriteria.ahp",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "pairwise.json"
+          ],
+          "outputs": [
+            "weights.json"
+          ],
+          "parameters": {
+            "cr_threshold": 0.1
+          },
+          "qa_checks": [
+            "cr_below_threshold"
+          ]
+        },
+        {
+          "step_id": "STEP-02",
+          "method_id": "suitability",
+          "capability_id": "geo.multicriteria.suitability",
+          "depends_on": [
+            "STEP-01"
+          ],
+          "spatial_type": "raster",
+          "inputs": [
+            "weights.json"
+          ],
+          "outputs": [
+            "suitability.tif"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "exclusion_mask_zero"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-multimodal-service-network",
+      "title_en": "Multimodal Service Network Accessibility & Isochrones",
+      "title_ar": "تحليل شبكة الخدمات متعددة الوسائط ونطاقات الوصول الزمنية",
+      "branch": "networks-services",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "shortest-path",
+        "service-area",
+        "accessibility",
+        "od-cost-matrix"
+      ],
+      "input_contract": {
+        "network": "topological_network_with_cost_units",
+        "facilities": "snapped_points"
+      },
+      "qc_invariants": [
+        "explicit_cost_units",
+        "oneway_restrictions_honored",
+        "unreachable_explicit"
+      ],
+      "manual_steps": [
+        "Verify network topology & one-way costs",
+        "Snap facilities with tolerance",
+        "Compute OD matrix / service areas"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "shortest-path",
+          "capability_id": "geo.networks.shortest_path",
+          "depends_on": [],
+          "spatial_type": "network",
+          "inputs": [
+            "roads.gpkg"
+          ],
+          "outputs": [
+            "od.json"
+          ],
+          "parameters": {
+            "cost_unit": "minutes"
+          },
+          "qa_checks": [
+            "no_negative_costs"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-temporal-lulc-change",
+      "title_en": "Multi-Date QA-Masked Remote Sensing & LULC Transition",
+      "title_ar": "رصد التغير الزمني واستعمالات الأرض مع قناع السحب والانتقال الماركوفي",
+      "branch": "remote-sensing",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "preprocessing",
+        "spectral-indices",
+        "change-detection",
+        "land-use-transition"
+      ],
+      "input_contract": {
+        "t1": "qa_masked_scaled_raster",
+        "t2": "qa_masked_scaled_raster"
+      },
+      "qc_invariants": [
+        "same_sensor_or_harmonized",
+        "cloud_mask_applied",
+        "nodata_not_change"
+      ],
+      "manual_steps": [
+        "Apply QA mask and scale/offset",
+        "Align grids",
+        "Compute spectral index / classification",
+        "Compute Markov transition matrix"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "preprocessing",
+          "capability_id": "geo.remote_sensing.preprocessing",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "l2_bands.tif"
+          ],
+          "outputs": [
+            "ref.tif"
+          ],
+          "parameters": {
+            "scale": 2.75e-05,
+            "offset": -0.2
+          },
+          "qa_checks": [
+            "qa_mask_applied"
+          ]
+        },
+        {
+          "step_id": "STEP-02",
+          "method_id": "land-use-transition",
+          "capability_id": "geo.urban.land_use_transition",
+          "depends_on": [
+            "STEP-01"
+          ],
+          "spatial_type": "table",
+          "inputs": [
+            "ref.tif"
+          ],
+          "outputs": [
+            "transition.json"
+          ],
+          "parameters": {
+            "season_matched": true
+          },
+          "qa_checks": [
+            "row_sum_equals_1"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-terrain-geological-profile",
+      "title_en": "DEM Terrain Derivatives & Geological Cross-Section Profile",
+      "title_ar": "مشتقات التضاريس والقطاع الجيولوجي الهندسي",
+      "branch": "terrain-geology",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "horn-slope",
+        "aspect",
+        "curvature",
+        "profiles"
+      ],
+      "input_contract": {
+        "dem": "raster_metric_vertical_m",
+        "section_line": "linestring_metric"
+      },
+      "qc_invariants": [
+        "vertical_datum_explicit",
+        "vertical_exaggeration_disclosed",
+        "surface_vs_subsurface_separated"
+      ],
+      "manual_steps": [
+        "Verify DEM vertical datum & units",
+        "Compute slope/aspect/curvature",
+        "Sample terrain profile & record VE"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "profiles",
+          "capability_id": "geo.terrain.profiles",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "dem.tif"
+          ],
+          "outputs": [
+            "profile.json"
+          ],
+          "parameters": {
+            "vertical_metres": true,
+            "vertical_datum": "EGM2008",
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "z_units_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-geoai-interpolation-blockcv",
+      "title_en": "Spatial Interpolation & Leakage-Free Block-CV GeoAI",
+      "title_ar": "الاستيفاء المكاني ونمذجة GeoAI مع التحقق الكتلي ومنع التسرب",
+      "branch": "spatial-statistics-geoai",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "idw",
+        "kriging",
+        "rbf",
+        "spatial-ml",
+        "cross-validation"
+      ],
+      "input_contract": {
+        "samples": "projected_points_with_spatial_blocks"
+      },
+      "qc_invariants": [
+        "spatial_block_holdout",
+        "baseline_compared",
+        "seed_fixed",
+        "no_extrapolation_unflagged"
+      ],
+      "manual_steps": [
+        "Assign disjoint spatial blocks",
+        "Fit baseline + IDW/Kriging/Model",
+        "Evaluate block-CV RMSE & uncertainty"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-ml",
+          "capability_id": "geo.geoai.spatial_ml",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "samples.gpkg"
+          ],
+          "outputs": [
+            "model_card.json"
+          ],
+          "parameters": {
+            "seed": 42,
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "spatial_block_cv_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-urban-storm-drainage",
+      "title_en": "Gravity Network QA & Preliminary Stormwater Runoff (SWMM Ready)",
+      "title_ar": "تدقيق شبكات الجاذبية وحساب الجريان السطحي الأولي",
+      "branch": "hydraulics",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "rational-si",
+        "nrcs-cn-si",
+        "manning-si",
+        "epa-swmm-5.2-adapter"
+      ],
+      "input_contract": {
+        "conduits": "gravity_pipes_with_inverts",
+        "rainfall": "idf_storm_hyetograph"
+      },
+      "qc_invariants": [
+        "invert_drop_checked",
+        "continuity_error_lt_1pct",
+        "preliminary_disclaimer_on_rational"
+      ],
+      "manual_steps": [
+        "Audit gravity network inverts & adverse slopes",
+        "Estimate preliminary peak flow",
+        "Execute SWMM continuity check"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "epa-swmm-5.2-adapter",
+          "capability_id": "geo.hydraulics.epa_swmm_5.2_adapter",
+          "depends_on": [],
+          "spatial_type": "model_state",
+          "inputs": [
+            "network.inp"
+          ],
+          "outputs": [
+            "swmm_summary.json"
+          ],
+          "parameters": {
+            "units": "CMS"
+          },
+          "qa_checks": [
+            "continuity_error_within_tolerance"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-groundwater-modflow6",
+      "title_en": "Independent Groundwater Conceptual Model, MODFLOW 6 & Hydrochemistry",
+      "title_ar": "نموذج المياه الجوفية المستقل وموازنة MODFLOW 6 والهيدروكيمياء",
+      "branch": "groundwater",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "theis-1935",
+        "hydrochemical-cbe-sar",
+        "modflow6-manual-deck-probe"
+      ],
+      "input_contract": {
+        "wells": "points_with_vertical_datum_and_units",
+        "boundaries": "explicit_head_or_flux"
+      },
+      "qc_invariants": [
+        "vertical_datum_explicit",
+        "mass_balance_lt_0_5pct",
+        "convergence_achieved"
+      ],
+      "manual_steps": [
+        "Verify vertical datum & piezometric units",
+        "Run analytical Theis check & CBE",
+        "Execute MODFLOW 6 & verify water budget"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "theis-1935",
+          "capability_id": "geo.groundwater.theis_1935",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "pumping_test.csv"
+          ],
+          "outputs": [
+            "theis.json"
+          ],
+          "parameters": {
+            "vertical_datum": "m_asl",
+            "units": "m"
+          },
+          "qa_checks": [
+            "aquifer_bounds_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-climate-atlas-mirsad",
+      "title_en": "Climate Station QC, Indices, Trends & Atlas Generation",
+      "title_ar": "تدقيق المحطات المناخية وحساب المؤشرات والاتجاه والأطلس المناخي",
+      "branch": "climate",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "climate-mean",
+        "climate-trend",
+        "climate-extremes",
+        "seasonal-comparison"
+      ],
+      "input_contract": {
+        "stations": "time_series_with_units_and_calendar"
+      },
+      "qc_invariants": [
+        "missing_not_zero",
+        "units_explicit",
+        "calendar_verified"
+      ],
+      "manual_steps": [
+        "Run station QC (Tmin <= Tmax, P >= 0)",
+        "Compute means, extremes & Mann-Kendall trend",
+        "Render climate atlas"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "climate-mean",
+          "capability_id": "geo.climate.climate_mean",
+          "depends_on": [],
+          "spatial_type": "time_series",
+          "inputs": [
+            "stations.csv"
+          ],
+          "outputs": [
+            "climate_qc.json"
+          ],
+          "parameters": {
+            "units": "degC_mm"
+          },
+          "qa_checks": [
+            "qc_missingness_reported"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-historical-georeferencing",
+      "title_en": "Historical Map Georeferencing & Gazetteer Entity Resolution",
+      "title_ar": "الإسناد الجغرافي للخرائط التاريخية وتوثيق أسماء الأماكن",
+      "branch": "historical-gis",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "geodesic-distance"
+      ],
+      "input_contract": {
+        "scan": "historical_map_image",
+        "gcp": "fit_and_independent_check_points"
+      },
+      "qc_invariants": [
+        "fit_vs_check_separated",
+        "epoch_explicit",
+        "rmse_reported"
+      ],
+      "manual_steps": [
+        "Separate fit GCPs from independent check points",
+        "Verify positional RMSE & historical epoch",
+        "Resolve historical toponyms via GeoLex"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "geodesic-distance",
+          "capability_id": "geo.proximity.geodesic_distance",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "gcp.json"
+          ],
+          "outputs": [
+            "residuals.json"
+          ],
+          "parameters": {
+            "epoch": 1920
+          },
+          "qa_checks": [
+            "independent_check_points_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-crs-mdar-datum-transform",
+      "title_en": "Precision CRS & Datum Control Transform",
+      "title_ar": "تحويل المرجع الجيوديسي ونقاط التحكم",
+      "branch": "crs-geodesy",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "reproject"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "no_silent_ballpark",
+        "z_preserved"
+      ],
+      "manual_steps": [
+        "Verify source/target EPSG axis order",
+        "Reject ballpark transform when missing grid",
+        "Transform coordinates preserving Z"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "reproject",
+          "capability_id": "geo.crs.reproject",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "reproject_input.json"
+          ],
+          "outputs": [
+            "reproject_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "no_silent_ballpark"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-vector-buffer-overlay",
+      "title_en": "Metric Vector Buffer & Topological Overlay",
+      "title_ar": "نطاقات وتقاطع الطبقات المتجهة",
+      "branch": "vector",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "overlay"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "metric_crs_verified",
+        "is_valid"
+      ],
+      "manual_steps": [
+        "Enforce metric CRS",
+        "Run buffer and topological overlay",
+        "Check output area & validity"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "overlay",
+          "capability_id": "geo.basic_operations.overlay",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "overlay_input.json"
+          ],
+          "outputs": [
+            "overlay_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "metric_crs_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-vector-spatial-join-dissolve",
+      "title_en": "Cardinal Spatial Join & Attribute Dissolve",
+      "title_ar": "الربط المكاني والدمج مع حفظ المقام",
+      "branch": "vector",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "spatial-join"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "cardinality_verified",
+        "zero_silent_drop"
+      ],
+      "manual_steps": [
+        "Audit join cardinality",
+        "Compute dissolved boundaries",
+        "Verify unmatched feature counts"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-join",
+          "capability_id": "geo.basic_operations.spatial_join",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "spatial-join_input.json"
+          ],
+          "outputs": [
+            "spatial-join_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "cardinality_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-raster-clip-resample",
+      "title_en": "Categorical & Continuous Raster Resampling",
+      "title_ar": "قص وإعادة أخذ عينات البيانات الشبكية",
+      "branch": "raster",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "clip"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "preserve_nodata",
+        "grid_aligned"
+      ],
+      "manual_steps": [
+        "Separate categorical nearest from continuous bilinear",
+        "Preserve explicit NoData",
+        "Align target grid origin"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "clip",
+          "capability_id": "geo.basic_operations.clip",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "clip_input.json"
+          ],
+          "outputs": [
+            "clip_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "preserve_nodata"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-raster-zonal-statistics",
+      "title_en": "Polygon Zonal Statistics over Aligned Raster",
+      "title_ar": "الإحصاءات النطاقية للمضلعات على الراستر",
+      "branch": "raster",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "zonal-stats"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "matching_crs",
+        "nodata_excluded"
+      ],
+      "manual_steps": [
+        "Match polygon and raster CRS",
+        "Exclude NoData cells from denominators",
+        "Export zonal stats table"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "zonal-stats",
+          "capability_id": "geo.basic_operations.buffer",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "zonal-stats_input.json"
+          ],
+          "outputs": [
+            "zonal-stats_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "matching_crs"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-rs-spectral-indices-qa",
+      "title_en": "QA-Masked Spectral Indices (NDVI/NDWI/NBR)",
+      "title_ar": "المؤشرات الطيفية المقنَّعة بالسحب والقيود",
+      "branch": "remote-sensing",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "spectral-indices"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "qa_mask_applied",
+        "unit_scale_verified"
+      ],
+      "manual_steps": [
+        "Apply bitmask cloud QA filter",
+        "Scale surface reflectance DN bands",
+        "Compute bounded indices [-1,1]"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spectral-indices",
+          "capability_id": "geo.remote_sensing.spectral_indices",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "spectral-indices_input.json"
+          ],
+          "outputs": [
+            "spectral-indices_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "qa_mask_applied"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-rs-lst-thermal-caution",
+      "title_en": "Land Surface Temperature vs Air Temperature Separation",
+      "title_ar": "حساب حرارة السطح وفصلها عن حرارة الهواء",
+      "branch": "remote-sensing",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "lst"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "lst_not_air_temp",
+        "kelvin_celsius_checked"
+      ],
+      "manual_steps": [
+        "Convert Kelvin to Celsius explicitly",
+        "Apply emissivity correction",
+        "Label LST distinct from meteorological air temp"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "lst",
+          "capability_id": "geo.remote_sensing.lst",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "lst_input.json"
+          ],
+          "outputs": [
+            "lst_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "lst_not_air_temp"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-terrain-curvature-tpi",
+      "title_en": "DEM Curvature, Slope, Aspect & TPI Extraction",
+      "title_ar": "استخراج الانحدار والاتجاه والانحناء ومؤشر الموضع",
+      "branch": "terrain",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "curvature"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "vertical_metres=true",
+        "preserve_nodata"
+      ],
+      "manual_steps": [
+        "Confirm vertical units in metres",
+        "Compute Zevenbergen-Thorne slope & curvature",
+        "Preserve boundary NoData"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "curvature",
+          "capability_id": "geo.terrain.curvature",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "curvature_input.json"
+          ],
+          "outputs": [
+            "curvature_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "vertical_metres=true"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-terrain-viewshed-los",
+      "title_en": "Viewshed & Line-of-Sight Terrain Intervisibility",
+      "title_ar": "تحليل مجال الرؤية وخط البصر الطبوغرافي",
+      "branch": "visibility",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "viewshed"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "vertical_datum_explicit",
+        "binary_visibility_preserved"
+      ],
+      "manual_steps": [
+        "Verify observer height & target vertical datum",
+        "Apply earth curvature refraction check",
+        "Verify explicit visible/hidden classes"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "viewshed",
+          "capability_id": "geo.visibility.viewshed",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "viewshed_input.json"
+          ],
+          "outputs": [
+            "viewshed_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "vertical_datum_explicit"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-hydro-rusle-soil-erosion",
+      "title_en": "RUSLE Potential Soil Erosion Estimation",
+      "title_ar": "تقدير تعرية التربة الكامنة بمعادلة RUSLE",
+      "branch": "hazards",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "erosion"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "factors_unit_consistent",
+        "cp_bounded_0_1"
+      ],
+      "manual_steps": [
+        "Verify factor units (R,K,LS,C,P)",
+        "Restrict C and P within [0,1]",
+        "Disclose potential model limits vs sediment yield"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "erosion",
+          "capability_id": "geo.hazards.erosion",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "erosion_input.json"
+          ],
+          "outputs": [
+            "erosion_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "factors_unit_consistent"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-hydro-rational-peak-runoff",
+      "title_en": "Preliminary Rational Peak Discharge Estimation",
+      "title_ar": "تقدير الجريان السطحي الأولي بالطريقة المنطقية",
+      "branch": "hydraulics",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "rational-si"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "rational_area_bounds",
+        "preliminary_disclaimer"
+      ],
+      "manual_steps": [
+        "Confirm drainage area applicability limit",
+        "Enforce C in (0,1] and SI factor 0.00278",
+        "Emit preliminary engineering disclaimer"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "rational-si",
+          "capability_id": "geo.surface_hydrology.rational_si",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "rational-si_input.json"
+          ],
+          "outputs": [
+            "rational-si_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "rational_area_bounds"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-gw-hydrochemistry-cbe-sar",
+      "title_en": "Groundwater Hydrochemistry CBE% & SAR Assessment",
+      "title_ar": "التوازن الأيوني ونسبة ادمصاص الصوديوم للمياه الجوفية",
+      "branch": "groundwater",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "hydrochemical-cbe-sar"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "ion_balance_checked",
+        "meq_units_verified"
+      ],
+      "manual_steps": [
+        "Convert ion mg/L to meq/L cleanly",
+        "Check charge balance error <= 5%",
+        "Compute Sodium Adsorption Ratio"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "hydrochemical-cbe-sar",
+          "capability_id": "geo.groundwater.hydrochemical_cbe_sar",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "hydrochemical-cbe-sar_input.json"
+          ],
+          "outputs": [
+            "hydrochemical-cbe-sar_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "ion_balance_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-climate-extremes-spi",
+      "title_en": "Climate Extremes & Drought SPI Analysis",
+      "title_ar": "مؤشرات التطرف المناخي ومعيار الجفاف SPI",
+      "branch": "climate",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "drought"
+      ],
+      "input_contract": {
+        "primary": "time_series"
+      },
+      "qc_invariants": [
+        "missing_not_zero",
+        "min_12_periods"
+      ],
+      "manual_steps": [
+        "Check missingness separately from zero precip",
+        "Verify minimum >=12 observation periods",
+        "Compute standardized SPI thresholds"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "drought",
+          "capability_id": "geo.hazards.drought",
+          "depends_on": [],
+          "spatial_type": "time_series",
+          "inputs": [
+            "drought_input.json"
+          ],
+          "outputs": [
+            "drought_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "missing_not_zero"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-climate-trend-mk-sen",
+      "title_en": "Non-Parametric Mann-Kendall & Theil-Sen Trend",
+      "title_ar": "تحليل الاتجاه غير المعلمي لمان-كيندال وسن",
+      "branch": "spatiotemporal",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "time-series"
+      ],
+      "input_contract": {
+        "primary": "time_series"
+      },
+      "qc_invariants": [
+        "calendar_explicit",
+        "finite_series_verified"
+      ],
+      "manual_steps": [
+        "Verify homogeneous calendar intervals",
+        "Compute Mann-Kendall S and Z",
+        "Report Theil-Sen median slope & tie handling"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "time-series",
+          "capability_id": "geo.spatiotemporal.time_series",
+          "depends_on": [],
+          "spatial_type": "time_series",
+          "inputs": [
+            "time-series_input.json"
+          ],
+          "outputs": [
+            "time-series_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "calendar_explicit"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-coastal-cvi-vulnerability",
+      "title_en": "Coastal Vulnerability Index (CVI) Assessment",
+      "title_ar": "مؤشر هشاشة السواحل البحرية CVI",
+      "branch": "hazards",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "coastal-risk"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "vertical_datum_explicit",
+        "ranks_valid_range"
+      ],
+      "manual_steps": [
+        "Align tidal vertical datum vs land DEM",
+        "Score rank factors cleanly [1..5]",
+        "Compute geometric mean CVI"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "coastal-risk",
+          "capability_id": "geo.hazards.coastal_risk",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "coastal-risk_input.json"
+          ],
+          "outputs": [
+            "coastal-risk_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "vertical_datum_explicit"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-geology-cross-section",
+      "title_en": "Subsurface Geological Cross-Section Separation",
+      "title_ar": "توليد القطاع الجيولوجي مع فصل القياس عن التفسير",
+      "branch": "terrain",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "geomorphometry"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "ve_explicit",
+        "surface_vs_subsurface_separated"
+      ],
+      "manual_steps": [
+        "Record azimuth and vertical exaggeration",
+        "Extract surface terrain profile",
+        "Label subsurface contacts as interpretive"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "geomorphometry",
+          "capability_id": "geo.terrain.geomorphometry",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "geomorphometry_input.json"
+          ],
+          "outputs": [
+            "geomorphometry_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "ve_explicit"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-human-population-concentration",
+      "title_en": "Population Hoover & Lorenz Gini Inequality Metrics",
+      "title_ar": "توزيع السكان ومؤشرات التركز هوفر وجيني",
+      "branch": "population",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "population-concentration"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "census_denominator_verified",
+        "maup_disclosed"
+      ],
+      "manual_steps": [
+        "Verify census year & polygon areas > 0",
+        "Compute Hoover & Lorenz Gini indices",
+        "Warn against MAUP & ecological fallacy"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "population-concentration",
+          "capability_id": "geo.population.population_concentration",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "population-concentration_input.json"
+          ],
+          "outputs": [
+            "population-concentration_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "census_denominator_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-human-smr-small-numbers",
+      "title_en": "Epidemiological / Social Rate Stabilization & Privacy",
+      "title_ar": "تثبيت المعدلات السكانية وإخفاء الأعداد الصغيرة",
+      "branch": "human-geography",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "spatial-equity"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "privacy_masked",
+        "small_number_warning"
+      ],
+      "manual_steps": [
+        "Suppress/warn on counts O < 20",
+        "Remove patient coordinate fields",
+        "Normalize rates per reference population"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-equity",
+          "capability_id": "geo.services.spatial_equity",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "spatial-equity_input.json"
+          ],
+          "outputs": [
+            "spatial-equity_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "privacy_masked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-urban-sprawl-shannon",
+      "title_en": "Urban Sprawl Relative Shannon Entropy",
+      "title_ar": "قياس التمدد العمراني عبر إنتروبيا شانون النسبية",
+      "branch": "urban",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "urban-sprawl"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "boundary_consistent",
+        "entropy_normalized"
+      ],
+      "manual_steps": [
+        "Measure zone built areas consistently",
+        "Compute relative entropy H_n in [0,1]",
+        "Record study boundary & year"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "urban-sprawl",
+          "capability_id": "geo.urban.urban_sprawl",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "urban-sprawl_input.json"
+          ],
+          "outputs": [
+            "urban-sprawl_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "boundary_consistent"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-urban-sdg-lcrpgr",
+      "title_en": "Urban Growth Rate & SDG 11.3.1 Land Consumption",
+      "title_ar": "نمو العمران ومعدل استهلاك الأراضي مقارنة بالسكان",
+      "branch": "urban",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "urban-growth"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "aligned_epochs",
+        "positive_denominators"
+      ],
+      "manual_steps": [
+        "Align multi-year built area & population",
+        "Compute LCR, PGR, and LCRPGR ratio",
+        "Report interval duration cleanly"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "urban-growth",
+          "capability_id": "geo.urban.urban_growth",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "urban-growth_input.json"
+          ],
+          "outputs": [
+            "urban-growth_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "aligned_epochs"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-services-e2sfca-access",
+      "title_en": "E2SFCA Facility Coverage & Equity Ratio",
+      "title_ar": "تقييم كفاية الخدمات وتكافؤ الوصول المكاني",
+      "branch": "services",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "accessibility"
+      ],
+      "input_contract": {
+        "primary": "network"
+      },
+      "qc_invariants": [
+        "metric_crs_verified",
+        "positive_demand"
+      ],
+      "manual_steps": [
+        "Verify supply capacity & positive demand",
+        "Enforce metric catchment threshold",
+        "Report underserved zones"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "accessibility",
+          "capability_id": "geo.services.accessibility",
+          "depends_on": [],
+          "spatial_type": "network",
+          "inputs": [
+            "accessibility_input.json"
+          ],
+          "outputs": [
+            "accessibility_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "metric_crs_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-location-allocation-pmedian",
+      "title_en": "Exact Combinatorial p-Median Site Selection",
+      "title_ar": "اختيار المواقع المثلى بنموذج p-Median الموزون",
+      "branch": "services",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "site-selection"
+      ],
+      "input_contract": {
+        "primary": "network"
+      },
+      "qc_invariants": [
+        "positive_weights",
+        "optimal_ties_checked"
+      ],
+      "manual_steps": [
+        "Compute verified travel distance matrix",
+        "Minimize demand-weighted distance",
+        "Inspect ties & sensitivity"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "site-selection",
+          "capability_id": "geo.services.site_selection",
+          "depends_on": [],
+          "spatial_type": "network",
+          "inputs": [
+            "site-selection_input.json"
+          ],
+          "outputs": [
+            "site-selection_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "positive_weights"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-landscape-fragmentation",
+      "title_en": "Landscape Fragmentation & Effective Mesh Size",
+      "title_ar": "مؤشرات تفتت الغطاء الأرضي وحجم الشبكة الفعال",
+      "branch": "landscape",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "fragmentation"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "area_conservation_checked",
+        "metric_crs_verified"
+      ],
+      "manual_steps": [
+        "Validate patch areas <= total extent",
+        "Compute Jaeger Effective Mesh Size & density",
+        "Interpret edge scale sensitivity"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "fragmentation",
+          "capability_id": "geo.landscape.fragmentation",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "fragmentation_input.json"
+          ],
+          "outputs": [
+            "fragmentation_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "area_conservation_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-env-landslide-susceptibility",
+      "title_en": "Landslide Susceptibility Indexing vs Triggering Risk",
+      "title_ar": "نمذجة قابلية الانهيارات وفصلها عن المخاطر التنبؤية",
+      "branch": "hazards",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "landslide"
+      ],
+      "input_contract": {
+        "primary": "raster"
+      },
+      "qc_invariants": [
+        "susceptibility_not_risk",
+        "spatial_split_verified"
+      ],
+      "manual_steps": [
+        "Prepare slope/lithology factors cleanly",
+        "Validate spatial cross-validation AUC",
+        "Label output as relative susceptibility"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "landslide",
+          "capability_id": "geo.hazards.landslide",
+          "depends_on": [],
+          "spatial_type": "raster",
+          "inputs": [
+            "landslide_input.json"
+          ],
+          "outputs": [
+            "landslide_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636",
+            "vertical_datum": "EGM2008",
+            "vertical_metres": true
+          },
+          "qa_checks": [
+            "susceptibility_not_risk"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-spatial-stats-lisa-gistar",
+      "title_en": "Anselin LISA & Getis-Ord Gi* Hotspots",
+      "title_ar": "الترابط المكاني المحلي LISA وبقع التجمع Gi*",
+      "branch": "spatial-statistics",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "lisa"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "weights_validated",
+        "multiple_testing_disclosed"
+      ],
+      "manual_steps": [
+        "Validate zero-diagonal spatial weights",
+        "Detect island units without neighbors",
+        "Adjust interpretation for multiple testing"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "lisa",
+          "capability_id": "geo.spatial_statistics.lisa",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "lisa_input.json"
+          ],
+          "outputs": [
+            "lisa_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "weights_validated"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-spatial-ols-moran-resid",
+      "title_en": "Spatial OLS Regression & Residual Autocorrelation Gate",
+      "title_ar": "الانحدار المكاني وفحص الترابط الذاتي للبواقي",
+      "branch": "spatial-modeling",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "spatial-regression"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "residual_moran_checked",
+        "dof_verified"
+      ],
+      "manual_steps": [
+        "Check regression degrees of freedom",
+        "Fit OLS & compute RMSE / R2",
+        "Test residual Moran I for misspecification"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-regression",
+          "capability_id": "geo.spatial_modeling.spatial_regression",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "spatial-regression_input.json"
+          ],
+          "outputs": [
+            "spatial-regression_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "residual_moran_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-spatial-density-kde-ce",
+      "title_en": "Point Pattern Nearest-Neighbor Clark-Evans & KDE",
+      "title_ar": "تحليل أنماط النقاط كلارك إيفانز وكثافة النواة",
+      "branch": "density-pattern",
+      "gri_intent": "ANALYSIS_AND_MAPS",
+      "method_ids": [
+        "kernel-density"
+      ],
+      "input_contract": {
+        "primary": "vector"
+      },
+      "qc_invariants": [
+        "metric_crs_verified",
+        "bandwidth_explicit"
+      ],
+      "manual_steps": [
+        "Enforce metric CRS & study polygon area",
+        "Compute Clark-Evans R ratio",
+        "Report Gaussian bandwidth cleanly"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "kernel-density",
+          "capability_id": "geo.density_pattern.kernel_density",
+          "depends_on": [],
+          "spatial_type": "vector",
+          "inputs": [
+            "kernel-density_input.json"
+          ],
+          "outputs": [
+            "kernel-density_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "metric_crs_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-geoai-oob-leakage-audit",
+      "title_en": "GeoAI Leakage Audit & Simpler-Baseline Comparison",
+      "title_ar": "تدقيق نماذج GeoAI ومنع التسرب المكاني ومقارنة الأساس",
+      "branch": "geoai",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "spatial-ml"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "beats_baseline_checked",
+        "zero_leakage"
+      ],
+      "manual_steps": [
+        "Enforce disjoint spatial/temporal blocks",
+        "Fit Ridge/OLS vs mean/majority baseline",
+        "Emit W3C provenance & ModelCard limits"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-ml",
+          "capability_id": "geo.geoai.spatial_ml",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "spatial-ml_input.json"
+          ],
+          "outputs": [
+            "spatial-ml_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "beats_baseline_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-cartography-arabic-rtl",
+      "title_en": "Arabic RTL Choropleth Print-Layout QA",
+      "title_ar": "إنتاج الخرائط الكوروبليثية العربية والطباعة الموزونة",
+      "branch": "cartography",
+      "gri_intent": "MAP_ONLY",
+      "method_ids": [
+        "choropleth"
+      ],
+      "input_contract": {
+        "primary": "layout"
+      },
+      "qc_invariants": [
+        "rate_normalized",
+        "arabic_rtl_verified"
+      ],
+      "manual_steps": [
+        "Normalize count rates by denominator",
+        "Verify Arabic BiDi glyph shaping & contrast",
+        "Inspect 300-DPI layout PNG/PDF readback"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "choropleth",
+          "capability_id": "geo.cartography.render",
+          "depends_on": [],
+          "spatial_type": "layout",
+          "inputs": [
+            "choropleth_input.json"
+          ],
+          "outputs": [
+            "choropleth_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "rate_normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-db-readonly-ogc-interop",
+      "title_en": "Read-Only Spatial SQL & OGC Conformance Precheck",
+      "title_ar": "الاستعلام المكاني المقيد للقراءة وفحص توافق OGC",
+      "branch": "basic-operations",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "spatial-query"
+      ],
+      "input_contract": {
+        "primary": "table"
+      },
+      "qc_invariants": [
+        "readonly_sql_enforced",
+        "axis_order_checked"
+      ],
+      "manual_steps": [
+        "Allow SELECT/WITH parameterized queries only",
+        "Reject DROP/DELETE/extension writes",
+        "Verify WMS 1.3.0 / OGC version axis rules"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "spatial-query",
+          "capability_id": "geo.db.query_readonly",
+          "depends_on": [],
+          "spatial_type": "table",
+          "inputs": [
+            "spatial-query_input.json"
+          ],
+          "outputs": [
+            "spatial-query_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "readonly_sql_enforced"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-field-iot-gnss-readonly",
+      "title_en": "Field GNSS Quality & Read-Only Sensor Telemetry",
+      "title_ar": "تدقيق نقاط GNSS الميدانية وبيانات المجسات المقروءة فقط",
+      "branch": "iot-aiot",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "sensorthings-read-only-qc"
+      ],
+      "input_contract": {
+        "primary": "point_cloud"
+      },
+      "qc_invariants": [
+        "privacy_masked",
+        "zero_actuator_writes"
+      ],
+      "manual_steps": [
+        "Validate HDOP/PDOP & mask sensitive sites",
+        "Execute read-only telemetry outlier checks",
+        "Block any physical actuator commands"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "sensorthings-read-only-qc",
+          "capability_id": "geo.basic_operations.buffer",
+          "depends_on": [],
+          "spatial_type": "point_cloud",
+          "inputs": [
+            "sensorthings-read-only-qc_input.json"
+          ],
+          "outputs": [
+            "sensorthings-read-only-qc_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "privacy_masked"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe_id": "recipe-cad-gravity-network-z",
+      "title_en": "CAD/Gravity Sewer Invert & Slope Topology Audit",
+      "title_ar": "تدقيق مناسيب الجاذبية واتجاه الترقيم لشبكات الصرف",
+      "branch": "hydraulics",
+      "gri_intent": "ANALYSIS_ONLY",
+      "method_ids": [
+        "culvert-inlet-outlet"
+      ],
+      "input_contract": {
+        "primary": "network"
+      },
+      "qc_invariants": [
+        "z_preserved",
+        "adverse_slope_flagged"
+      ],
+      "manual_steps": [
+        "Preserve source 3D Z invert elevations",
+        "Detect adverse slopes & missing inverts",
+        "Require hydraulic model verification"
+      ],
+      "steps": [
+        {
+          "step_id": "STEP-01",
+          "method_id": "culvert-inlet-outlet",
+          "capability_id": "geo.hydraulics.culvert_inlet_outlet",
+          "depends_on": [],
+          "spatial_type": "network",
+          "inputs": [
+            "culvert-inlet-outlet_input.json"
+          ],
+          "outputs": [
+            "culvert-inlet-outlet_output.json"
+          ],
+          "parameters": {
+            "crs": "EPSG:32636"
+          },
+          "qa_checks": [
+            "z_preserved"
+          ]
+        }
+      ]
+    }
+  ]
+}

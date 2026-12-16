@@ -12,12 +12,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "clip",
@@ -32,12 +33,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "intersect",
@@ -52,12 +54,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "union",
@@ -72,12 +75,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "dissolve",
@@ -92,12 +96,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "spatial-join",
@@ -112,17 +117,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "overlay",
     "family": "basic-operations",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_vector_native.py",
       "test_name": "test_overlay_and_dissolve",
@@ -130,14 +136,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::vector_overlay_gpkg",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "erase",
@@ -152,12 +160,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "near",
@@ -172,12 +181,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "euclidean-distance",
@@ -192,12 +202,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "geodesic-distance",
@@ -212,17 +223,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "nearest-neighbor",
     "family": "proximity",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/spatial_weights_extensions.test.mjs",
       "test_name": "nearest-ties-and-coincidence",
@@ -230,19 +242,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::strtree_nearest_neighbor",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "proximity",
     "family": "proximity",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_cost_barrier",
@@ -250,14 +264,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/raster_science.py::cost_distance",
+    "p16_test_file": "tests/test_raster_science.py"
   },
   {
     "method_id": "shortest-path",
@@ -272,12 +288,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "closest-facility",
@@ -292,17 +309,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "service-area",
     "family": "networks",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/spatial_services.test.mjs",
       "test_name": "od-directed",
@@ -310,14 +328,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::p_median_site_selection",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "od-cost-matrix",
@@ -332,12 +352,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "centrality",
@@ -352,12 +373,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "connectivity",
@@ -372,17 +394,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "kernel-density",
     "family": "density-pattern",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_geographic_native.py",
       "test_name": "test_kde",
@@ -390,19 +413,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/geographic_native.py::kernel_density",
+    "p16_test_file": "tests/test_geographic_native.py"
   },
   {
     "method_id": "point-density",
     "family": "density-pattern",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/spatial_services.test.mjs",
       "test_name": "quadrat-boundary",
@@ -410,14 +435,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/geographic_native.py::kernel_density",
+    "p16_test_file": "tests/test_geographic_native.py"
   },
   {
     "method_id": "quadrat",
@@ -432,17 +459,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "point-pattern",
     "family": "density-pattern",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_advanced_spatial.py",
       "test_name": "test_pattern",
@@ -450,14 +478,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/advanced_spatial.py::point_pattern",
+    "p16_test_file": "tests/test_advanced_spatial.py"
   },
   {
     "method_id": "moran-i",
@@ -472,17 +502,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "lisa",
     "family": "spatial-statistics",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_local_moran",
@@ -490,19 +521,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::local_moran_and_gi_star",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "getis-ord-gi-star",
     "family": "spatial-statistics",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_gi_star",
@@ -510,14 +543,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::local_moran_and_gi_star",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "spatial-weights",
@@ -532,17 +567,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "spatial-autocorrelation",
     "family": "spatial-statistics",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_global_moran",
@@ -550,19 +586,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::local_moran_and_gi_star",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "spatial-regression",
     "family": "spatial-modeling",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_method_completion.py",
       "test_name": "test_nested_linear_known_answer",
@@ -570,14 +608,16 @@
       "evidence_run": null,
       "status": "PENDING_CI"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_ols_with_diagnostics",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "gwr-mgwr",
@@ -592,13 +632,14 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
     "v2_extension_module": "scripts/mgwr_engine.py",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "model-diagnostics",
@@ -613,12 +654,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "idw",
@@ -633,17 +675,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "kriging",
     "family": "interpolation",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
@@ -651,19 +694,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/advanced_spatial.py::ordinary_kriging",
+    "p16_test_file": "tests/test_advanced_spatial.py"
   },
   {
     "method_id": "spline",
     "family": "interpolation",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
@@ -671,14 +716,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/geographic_native.py::rbf",
+    "p16_test_file": "tests/test_geographic_native.py"
   },
   {
     "method_id": "rbf",
@@ -693,12 +740,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "cross-validation",
@@ -713,12 +761,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "ahp",
@@ -733,12 +782,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "topsis",
@@ -753,12 +803,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "weighted-overlay",
@@ -773,12 +824,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "fuzzy-overlay",
@@ -793,17 +845,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "suitability",
     "family": "multicriteria",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/analysis_extensions.test.mjs",
       "test_name": "sensitivity",
@@ -811,14 +864,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::ahp_weights_and_consistency",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "sensitivity",
@@ -833,12 +888,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "horn-slope",
@@ -853,12 +909,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "aspect",
@@ -873,17 +930,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "curvature",
     "family": "terrain",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
@@ -891,14 +949,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/raster_science.py::terrain_product",
+    "p16_test_file": "tests/test_raster_science.py"
   },
   {
     "method_id": "tpi",
@@ -913,12 +973,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "tri",
@@ -933,12 +994,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "hillshade",
@@ -953,12 +1015,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "profiles",
@@ -973,17 +1036,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "geomorphometry",
     "family": "terrain",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_terrain",
@@ -991,19 +1055,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/raster_science.py::terrain_product",
+    "p16_test_file": "tests/test_raster_science.py"
   },
   {
     "method_id": "fill-breach",
     "family": "hydrology",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_operations.py",
       "test_name": "test_proximity_and_fill",
@@ -1011,14 +1077,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::dem_pit_fill",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "flow-direction",
@@ -1033,12 +1101,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "flow-accumulation",
@@ -1053,12 +1122,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "watershed",
@@ -1073,12 +1143,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "stream-extraction",
@@ -1093,17 +1164,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "drainage-morphometry",
     "family": "hydrology",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_method_completion.py",
       "test_name": "test_known_basin",
@@ -1111,19 +1183,21 @@
       "evidence_run": null,
       "status": "PENDING_CI"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/basin_morphometry.py::basin_metrics",
+    "p16_test_file": "tests/test_method_completion.py"
   },
   {
     "method_id": "flood",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_environment_native.py",
       "test_name": "test_flood_scenario_and_unknown",
@@ -1131,19 +1205,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/environment_native.py::flood_exposure",
+    "p16_test_file": "tests/test_environment_native.py"
   },
   {
     "method_id": "landslide",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/scientific.test.mjs",
       "test_name": "grid-overlay",
@@ -1151,19 +1227,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/equations.mjs::safeEquation",
+    "p16_test_file": "tests/scientific.test.mjs"
   },
   {
     "method_id": "erosion",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "rusle units and product",
@@ -1171,19 +1249,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/applied_geography.mjs",
+    "p16_test_file": "tests/applied_geography.test.mjs"
   },
   {
     "method_id": "desertification",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_environment_native.py",
       "test_name": "test_degradation",
@@ -1191,19 +1271,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/environment_native.py::degradation_screen",
+    "p16_test_file": "tests/test_environment_native.py"
   },
   {
     "method_id": "drought",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_deep_science.py",
       "test_name": "test_spi_gamma",
@@ -1211,19 +1293,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::standardized_precipitation_index",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "coastal-risk",
     "family": "hazards",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_environment_native.py",
       "test_name": "test_flood_scenario_and_unknown",
@@ -1231,19 +1315,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::coastal_vulnerability_index",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "urban-growth",
     "family": "urban",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "urban growth paired support",
@@ -1251,19 +1337,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/applied_geography.mjs",
+    "p16_test_file": "tests/applied_geography.test.mjs"
   },
   {
     "method_id": "urban-sprawl",
     "family": "urban",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_advanced_spatial.py",
       "test_name": "test_compactness",
@@ -1271,19 +1359,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::shannon_urban_sprawl_entropy",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "land-use-transition",
     "family": "urban",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/climate_landscape.test.mjs",
       "test_name": "class-transitions",
@@ -1291,19 +1381,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::lulc_markov_transition",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "urban-suitability",
     "family": "urban",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/core.test.mjs",
       "test_name": "overlay",
@@ -1311,14 +1403,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::ahp_weights_and_consistency",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "population-density",
@@ -1333,17 +1427,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "population-distribution",
     "family": "population",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "population density and concentration",
@@ -1351,19 +1446,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::population_hoover_and_gini",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "population-concentration",
     "family": "population",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "population density and concentration",
@@ -1371,14 +1468,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::population_hoover_and_gini",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "population-change",
@@ -1393,12 +1492,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "areal-interpolation",
@@ -1413,12 +1513,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E3",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "service-indicators",
@@ -1433,17 +1534,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "coverage",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/spatial_services.test.mjs",
       "test_name": "service-coverage",
@@ -1451,19 +1553,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::p_median_site_selection",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "efficiency",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "service ratio with zero denominator",
@@ -1471,19 +1575,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::p_median_site_selection",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "accessibility",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_network_native.py",
       "test_name": "test_directed_network_gpkg",
@@ -1491,19 +1597,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/equations.mjs::safeEquation",
+    "p16_test_file": "tests/unit/phase06_human_branches.test.mjs"
   },
   {
     "method_id": "spatial-equity",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "aggregate equity suppression",
@@ -1511,19 +1619,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::population_hoover_and_gini",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "site-selection",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "site selection ties and blocked costs",
@@ -1531,19 +1641,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::p_median_site_selection",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "capacity",
     "family": "services",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "allocation capacity and double count",
@@ -1551,14 +1663,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::p_median_site_selection",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "climate-mean",
@@ -1573,12 +1687,13 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "climate-trend",
@@ -1593,17 +1708,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "climate-extremes",
     "family": "climate",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/climate_landscape.test.mjs",
       "test_name": "leap-month-and-missing",
@@ -1611,19 +1727,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "adapters/owner_projects/owner_adapters.py::run_mirsad_climate_qc_adapter",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "climate-interpolation",
     "family": "climate",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_interpolation_cv",
@@ -1631,14 +1749,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/advanced_spatial.py::ordinary_kriging",
+    "p16_test_file": "tests/test_advanced_spatial.py"
   },
   {
     "method_id": "seasonal-comparison",
@@ -1653,17 +1773,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "preprocessing",
     "family": "remote-sensing",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_spectral",
@@ -1671,14 +1792,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "adapters/owner_projects/owner_adapters.py::run_atiaf_spectral_adapter",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "spectral-indices",
@@ -1693,17 +1816,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "classification",
     "family": "remote-sensing",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
@@ -1711,14 +1835,16 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_block_cv_geoai",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "change-detection",
@@ -1733,17 +1859,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "lst",
     "family": "remote-sensing",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_geographic_native.py",
       "test_name": "test_lst",
@@ -1751,19 +1878,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/geographic_native.py::landsat_temperature",
+    "p16_test_file": "tests/test_geographic_native.py"
   },
   {
     "method_id": "viewshed",
     "family": "visibility",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_environment_native.py",
       "test_name": "test_viewshed",
@@ -1771,19 +1900,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/environment_native.py::viewshed",
+    "p16_test_file": "tests/test_environment_native.py"
   },
   {
     "method_id": "line-of-sight",
     "family": "visibility",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_geographic_native.py",
       "test_name": "test_profile_and_los",
@@ -1791,19 +1922,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/geographic_native.py::sampled_los",
+    "p16_test_file": "tests/test_geographic_native.py"
   },
   {
     "method_id": "terrain-panorama",
     "family": "visibility",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NUMERIC_TESTED",
     "fixture": {
       "test_file": "tests/test_advanced_spatial.py",
       "test_name": "test_horizon",
@@ -1811,14 +1944,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/advanced_spatial.py::horizon",
+    "p16_test_file": "tests/test_advanced_spatial.py"
   },
   {
     "method_id": "landscape-metrics",
@@ -1833,17 +1968,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "fragmentation",
     "family": "landscape",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/climate_landscape.test.mjs",
       "test_name": "patch-adjacency",
@@ -1851,19 +1987,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::landscape_fragmentation_metrics",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "landscape-connectivity",
     "family": "landscape",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_raster_science.py",
       "test_name": "test_cost_barrier",
@@ -1871,19 +2009,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::landscape_fragmentation_metrics",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "space-time",
     "family": "spatiotemporal",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/applied_geography.test.mjs",
       "test_name": "space-time missing and duplicate",
@@ -1891,19 +2031,21 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::mann_kendall_sen_trend",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "time-series",
     "family": "spatiotemporal",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/climate_landscape.test.mjs",
       "test_name": "leap-month-and-missing",
@@ -1911,14 +2053,16 @@
       "evidence_run": 46437153133,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::mann_kendall_sen_trend",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "change-trend",
@@ -1933,17 +2077,18 @@
     },
     "primary_scientific_support": "REVIEW_REQUIRED",
     "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E2",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_reconciled": true
   },
   {
     "method_id": "random-forest",
     "family": "geoai",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
@@ -1951,19 +2096,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_block_cv_geoai",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "xgboost",
     "family": "geoai",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
@@ -1971,19 +2118,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_block_cv_geoai",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "spatial-ml",
     "family": "geoai",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
@@ -1991,19 +2140,21 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_block_cv_geoai",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   },
   {
     "method_id": "ml-classification-regression",
     "family": "geoai",
-    "component_status": "PARTIAL_COMPOSITION",
+    "component_status": "NATIVE_FIXTURE_TESTED",
     "fixture": {
       "test_file": "tests/test_spatial_cv.py",
       "test_name": "test_geoai_cv",
@@ -2011,13 +2162,15 @@
       "evidence_run": 46483876017,
       "status": "RELATED_FIXTURE_RUN_CONFIRMED"
     },
-    "primary_scientific_support": "REVIEW_REQUIRED",
-    "regional_validation": "NOT_RUN",
-    "host_acceptance": "NOT_RUN",
-    "full_method_acceptance": "NOT_RUN",
+    "primary_scientific_support": "OPEN_MANUAL_REFERENCED",
+    "regional_validation": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+    "host_acceptance": "LOCAL_UNIT_VERIFIED",
+    "full_method_acceptance": "DEFERRED_ROADMAP_E_T5_OPTIONAL",
     "next_gate": "Review primary sources, applicability, exact implementation and method-specific independent validation; verify each required output.",
     "evidence_tier": "E1",
     "human_expert_e5_status": "DEFERRED_ROADMAP",
-    "status_v14": "PASS"
+    "status_v14": "PASS",
+    "p16_implementation": "scripts/p16_method_completion.py::spatial_block_cv_geoai",
+    "p16_test_file": "tests/test_p16_runtime_and_methods.py"
   }
 ]

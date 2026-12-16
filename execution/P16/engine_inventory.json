@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.00",
+  "status_v14": "PASS",
+  "generated_at": "2026-12-15T11:48:36.166622+00:00",
+  "probe": {
+    "status": "CAPABILITY_PROBE_COMPLETE",
+    "execution_strategy": "REQUESTED_DESKTOP_CHECK",
+    "requested_desktop_engines": [
+      "arcgis-pro",
+      "arcmap",
+      "qgis"
+    ],
+    "libraries": [
+      {
+        "module": "numpy",
+        "discoverable": true,
+        "distribution_version": "2.5.3",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "scipy",
+        "discoverable": true,
+        "distribution_version": "1.18.1",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "pandas",
+        "discoverable": true,
+        "distribution_version": "3.0.6",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "geopandas",
+        "discoverable": true,
+        "distribution_version": "1.2.0",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "shapely",
+        "discoverable": true,
+        "distribution_version": "2.1.2",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "pyogrio",
+        "discoverable": true,
+        "distribution_version": "0.13.0",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "pyproj",
+        "discoverable": true,
+        "distribution_version": "3.8.0",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "osgeo",
+        "discoverable": false,
+        "distribution_version": null,
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "rasterio",
+        "discoverable": true,
+        "distribution_version": "1.5.2",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "xarray",
+        "discoverable": false,
+        "distribution_version": null,
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "networkx",
+        "discoverable": true,
+        "distribution_version": "3.7",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "matplotlib",
+        "discoverable": true,
+        "distribution_version": "3.11.2",
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "PIL",
+        "discoverable": true,
+        "distribution_version": null,
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      },
+      {
+        "module": "psycopg",
+        "discoverable": false,
+        "distribution_version": null,
+        "license_status": "UNVERIFIED",
+        "algorithm_status": "NOT_RUN"
+      }
+    ],
+    "ready_engines": [
+      "arcmap_10x",
+      "arcgis_pro",
+      "qgis"
+    ],
+    "engines": {
+      "python_geo": {
+        "status": "DISCOVERABLE",
+        "geopandas": "1.2.0",
+        "rasterio": "1.5.2",
+        "pyproj": "3.8.0",
+        "scipy": "1.18.1",
+        "matplotlib_available": true
+      },
+      "arcmap_10x": {
+        "python": "2.7.18",
+        "status": "INITIALIZED",
+        "mapping_namespace": "mapping",
+        "application_version": "10.9.1",
+        "product_license": "ArcInfo",
+        "engine": "arcmap",
+        "algorithm_status": "NOT_RUN",
+        "map_export_status": "NOT_RUN",
+        "executable": "C:\\Python27\\ArcGIS10.8\\python.exe"
+      },
+      "arcgis_pro": {
+        "python": "3.13.7",
+        "application_version": "3.6",
+        "product_license": "ArcInfo",
+        "mapping_namespace": "mp",
+        "status": "INITIALIZED",
+        "engine": "arcgis-pro",
+        "algorithm_status": "NOT_RUN",
+        "map_export_status": "NOT_RUN",
+        "executable": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe"
+      },
+      "qgis": {
+        "engine": "qgis",
+        "status": "INITIALIZED",
+        "version": "4.2.3-Belém do Pará",
+        "executable": "C:\\Program Files\\QGIS 4.2.3\\bin\\python-qgis.bat"
+      },
+      "gdal_cli": {
+        "status": "UNAVAILABLE"
+      },
+      "r_spatial": {
+        "status": "UNAVAILABLE"
+      },
+      "grass": {
+        "status": "UNAVAILABLE"
+      },
+      "whitebox_tools": {
+        "status": "UNAVAILABLE"
+      },
+      "postgis": {
+        "status": "UNAVAILABLE"
+      }
+    },
+    "strict_separation_note": "ArcMap 10.x (Python 2.7 + arcpy.mapping + MXD/MDB) is strictly isolated from ArcGIS Pro (Python 3 + arcpy.mp + APRX) and QGIS/Python Geo."
+  },
+  "additional_engines": {
+    "modflow6": {
+      "status": "INITIALIZED",
+      "version": "mf6.exe: 6.8.2",
+      "executable": "${LOCALAPPDATA}/SIRAG/tools/modflow6-6.8.2/bin/mf6.exe"
+    },
+    "tesseract_ocr": {
+      "status": "INITIALIZED",
+      "version": "tesseract v5.4.0.20240606",
+      "executable": "${LOCALAPPDATA}/SIRAG/tools/tesseract/tesseract.exe"
+    },
+    "phreeqpython": {
+      "status": "UNAVAILABLE",
+      "version": null
+    },
+    "flopy": {
+      "status": "DISCOVERABLE",
+      "version": "3.12.0",
+      "env": "owner_venv"
+    },
+    "pyswmm": {
+      "status": "DISCOVERABLE",
+      "version": "1.0.1",
+      "env": "owner_venv"
+    }
+  }
+}

@@ -25,6 +25,8 @@ import { initSupervisionProject, addSupervisionRound, verifyActionItemClosure } 
 import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
 import { safeEquation } from "./equations.mjs";
+import { discoverCapabilities, authorizeGeoExecution, negotiateMcpTasksCapability } from "../core/geospatial/broker.mjs";
+import { validateGeospatialRegistry } from "../core/geospatial/registry.mjs";
 import {
   startSession,
   setAcademicProduct,
@@ -605,6 +607,53 @@ export const MCP_TOOLS = [
         allow_temp: { type: "boolean" }
       },
       required: ["source_path"]
+    }
+  },
+  {
+    name: "sirag_geo_capabilities",
+    description: "Discover qualified SGME geospatial capabilities in Arabic/English with context-budgeted top-k selection, provider trust filtering, or registry validation (P16.04/P16.30).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string" },
+        limit: { type: "integer", minimum: 1, maximum: 25 },
+        domain: { type: "string" },
+        offline_only: { type: "boolean" },
+        allow_network: { type: "boolean" },
+        validate_registry: { type: "boolean" }
+      }
+    }
+  },
+  {
+    name: "sirag_geo_plan",
+    description: "Compile and type-check a GeoResearchPlan DAG (cycles, CRS/metric/vertical datum/unit contracts, placeholder rejection, intent scope, and resource estimate) without executing tools (P16.29).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        plan: { type: "object" },
+        dry_run: { type: "boolean" }
+      },
+      required: ["plan"]
+    }
+  },
+  {
+    name: "sirag_geo_execute",
+    description: "Brokered geospatial execution, validation, or run status inspection under SIRAG TaskContract, Scope V10, and sandboxed resource limits (P16.05/P16.31).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["authorize", "execute_probe", "validate_crs", "run_status", "execute_recipe", "execute_plan"] },
+        request: { type: "object" },
+        contract: { type: "object" },
+        scope_v10: { type: "object" },
+        delegation: { type: "object" },
+        recipe_id: { type: "string" },
+        plan: { type: "object" },
+        workspace_root: { type: "string" },
+        run_id: { type: "string" },
+        allow_temp: { type: "boolean" }
+      },
+      required: ["action"]
     }
   }
 ];
@@ -1292,6 +1341,96 @@ export async function callMcpTool(name, args = {}) {
       if (typeof args.quote_cap === "number") cliArgs.push("--quote-cap", String(args.quote_cap));
       return runPythonScript("similarity_engine.py", cliArgs);
     }
+    case "sirag_geo_capabilities": {
+      if (args.validate_registry === true) {
+        return validateGeospatialRegistry();
+      }
+      if (typeof args.query !== "string" || !args.query.trim()) {
+        throw Error("query string or validate_registry=true required");
+      }
+      return discoverCapabilities(args.query, {
+        limit: args.limit ?? 5,
+        domain: args.domain ?? null,
+        offline_only: args.offline_only === true,
+        allow_network: args.allow_network === true,
+      });
+    }
+    case "sirag_geo_plan": {
+      if (!args.plan || typeof args.plan !== "object" || Array.isArray(args.plan)) {
+        throw Error("Explicit GeoResearchPlan object required");
+      }
+      return runPythonScript("geo_research_plan.py", [], JSON.stringify({ ...args.plan, _compiler_mode: "compile" }));
+    }
+    case "sirag_geo_execute": {
+      const act = args.action;
+      if (act === "authorize") {
+        return authorizeGeoExecution(args.request ?? {}, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+          delegation: args.delegation ?? null,
+        });
+      }
+      if (act === "execute_probe") {
+        return runPythonScript("geospatial_capabilities.py", []);
+      }
+      if (act === "validate_crs") {
+        const req = args.request ?? {};
+        const auth = authorizeGeoExecution({ ...req, required_capability_id: "geo.crs.reproject" }, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+        });
+        if (!auth.authorized) return auth;
+        const payload = JSON.stringify({
+          source_crs: req.source_crs,
+          target_crs: req.target_crs,
+          required_accuracy_m: req.required_accuracy_m ?? null,
+          allow_ballpark: req.allow_ballpark === true,
+        });
+        return runPythonScript("geodesy_precision.py", ["--inspect-stdin"], payload);
+      }
+      if (act === "run_status") {
+        if (!args.workspace_root || !args.run_id) throw Error("workspace_root and run_id required");
+        const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+        return runPythonScript("geospatial_run_store.py", ["--workspace", ws, "--run-id", String(args.run_id)]);
+      }
+      if (act === "execute_recipe") {
+        if (!args.recipe_id || !args.workspace_root) throw Error("recipe_id and workspace_root required");
+        const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+        const req = args.request ?? {};
+        const auth = authorizeGeoExecution({ ...req, required_capability_id: req.required_capability_id || "geo.hydrology.watershed" }, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+          delegation: args.delegation ?? null,
+        });
+        if (!auth.authorized) return auth;
+        return runPythonScript("geo_recipes.py", ["--execute-stdin"], JSON.stringify({
+          recipe_id: String(args.recipe_id),
+          workspace_root: ws,
+          aoi_name: req.aoi_name || "AOI",
+          crs: req.crs || "EPSG:32636",
+          vertical_datum: req.vertical_datum || "EGM2008",
+          parameters: req.parameters || {},
+          run_id: args.run_id || null,
+        }));
+      }
+      if (act === "execute_plan") {
+        if (!args.plan || typeof args.plan !== "object" || Array.isArray(args.plan)) {
+          throw Error("Explicit GeoResearchPlan object required");
+        }
+        const compiled = runPythonScript("geo_research_plan.py", [], JSON.stringify({ ...args.plan, _compiler_mode: "compile" }));
+        if (!compiled.execution_allowed) {
+          return { status: compiled.status || "BLOCKED", execution_allowed: false, compiled };
+        }
+        const auth = authorizeGeoExecution({ ...(args.request ?? {}), required_capability_id: compiled.compiled_steps?.[0]?.capability_id || "geo.basic_operations.buffer" }, {
+          contract: args.contract ?? null,
+          scope_v10: args.scope_v10 ?? null,
+          delegation: args.delegation ?? null,
+        });
+        if (!auth.authorized) return auth;
+        return { status: "PLAN_AUTHORIZED_FOR_EXECUTION", execution_allowed: true, compiled, authorization: auth };
+      }
+      throw Error(`Unsupported sirag_geo_execute action: ${act}`);
+    }
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });
   }
@@ -1309,10 +1448,14 @@ export async function handleRpcMessage(msg) {
     if (msg.method === "initialize") {
       const reqVer = msg?.params?.protocolVersion;
       const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.has(reqVer) ? reqVer : PROTOCOL_VERSION;
+      const taskNeg = negotiateMcpTasksCapability(msg?.params?.capabilities || {});
+      const capabilities = taskNeg.negotiated
+        ? { tools: {}, experimental: { "io.modelcontextprotocol/tasks": { supported: true, mode: taskNeg.mode } } }
+        : { tools: {} };
       return {
         jsonrpc: "2.0",
         id: msg.id,
-        result: { protocolVersion, capabilities: { tools: {} }, serverInfo: SERVER_INFO }
+        result: { protocolVersion, capabilities, serverInfo: SERVER_INFO }
       };
     }
     if (msg.method === "ping") {

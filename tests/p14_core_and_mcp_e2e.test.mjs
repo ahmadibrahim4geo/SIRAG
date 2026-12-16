@@ -201,7 +201,7 @@ test("P14.03 & P14.04 & P14b governance: decimal-safe MERGE, style adaptation wi
 test("P14 First Vertical Slice via live MCP (F-02): sirag_reduce_content -> annotated-full-copy -> clean-revised-copy -> sirag_similarity_audit (E14-17/21)", async () => {
   const listRes = await handleRpcMessage({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
   const toolNames = listRes.result.tools.map((t) => t.name);
-  assert.equal(toolNames.length, 41);
+  assert.equal(toolNames.length, 44);
   assert.ok(toolNames.includes("sirag_reduce_content"));
   assert.ok(toolNames.includes("sirag_similarity_audit"));
 

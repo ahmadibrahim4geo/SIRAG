@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.25",
+  "status_v14": "PASS",
+  "controls_tested": [
+    "network_deny_by_default",
+    "ssrf_private_ip_and_non_https_blocked",
+    "workspace_path_traversal_and_symlink_blocked",
+    "kml_xxe_and_kmz_zip_slip_blocked",
+    "sql_ddl_injection_and_filesystem_blocked",
+    "mcp_prompt_injection_description_quarantined",
+    "no_arbitrary_python_or_shell_execution",
+    "copy_on_write_and_atomic_staging_verified"
+  ],
+  "critical_vulnerabilities_found_in_accepted_core": 0,
+  "scan_limits": "Static & negative fixture tests on local workspace; external uninspected third-party MCPs remain REFERENCE_ONLY or REJECT_RISK."
+}

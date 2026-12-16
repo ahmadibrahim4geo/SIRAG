@@ -1,6 +1,6 @@
 # Install SIRAG `v4.2.0-rc.1` (4.1.0 bundles)
 
-The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`41` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
+The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`44` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
 
 ---
 
@@ -70,7 +70,7 @@ Set `SIRAG_WORKSPACE_ROOT` in the MCP process environment to the authorized proj
 
 ## 3. Local Stdio MCP Server (`scripts/sirag_mcp.mjs`)
 
-The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **41 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, and reference-folder operations use the local Python runtime.
+The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **44 tools**. Document, TR, DIA, GeoLex, Entity Resolver, Equation, QA, Benchmark, SGME, and reference-folder operations use the local Python runtime.
 
 1. `sirag_discover_geodata` — bilingual aviation, geospatial, and earth-observation catalog search filtered by `access_tier`.
 2. `sirag_discover_literature` — explicit-gate Crossref, OpenAlex, and DOAJ metadata discovery (`approve_network: true` & `query_contains_private_data: false` required).
@@ -111,6 +111,11 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **41 tools**
 37. `sirag_domain_qa` — runs deterministic `G-A01..30` and `H-A01..24` checks (circular azimuth mean `G-A09`, structural conventions `G-A08`, `<LOD` `G-A11`, domain traps).
 38. `sirag_extract_task_contract` — classifies natural-language requests into typed `TaskContract` JSON (`role_primary`, `mode`, `compute_tier` `T0/T1/T2`, selective `modules`, excluded heavy engines).
 39. `sirag_export_provenance` — exports verifiable W3C PROV / RO-Crate / Croissant metadata manifests and deterministic dependency lineage records.
+40. `sirag_reduce_content` — runs ACR copy-on-write academic content rationalization across text and DOCX while preserving all facts, citations, numbers, and protected spans.
+41. `sirag_similarity_audit` — checks copy/similarity & duplication signals safely without unverified external scraping.
+42. `sirag_geo_capabilities` — queries the SGME unified capability registry (`core/geospatial/capability-registry.json`, `15` engines, `8` providers, `133` capabilities) and runtime readiness.
+43. `sirag_geo_plan` — compiles typed `geo-research-plan` spatial DAGs enforcing metric CRS, vertical datum, units, and strict intent scope locks (`SpatialTypeContract`).
+44. `sirag_geo_execute` — executes authorized local geospatial pipelines and owner/engine adapters with SQLite run-store lineage, geodetic precision checks, and W3C PROV/RO-Crate bundles.
 
 > Note: To extract typography rules from a university guide or sample DOCX, run `python scripts/extract_style_profile.py <path>`.
 

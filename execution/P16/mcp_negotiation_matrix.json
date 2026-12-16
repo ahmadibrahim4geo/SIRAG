@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.30",
+  "status_v14": "PASS",
+  "protocol_versions": [
+    "2024-11-05",
+    "2025-03-26"
+  ],
+  "tasks_extension": {
+    "id": "io.modelcontextprotocol/tasks",
+    "mode_when_client_supports": "MCP_TASKS_EXT",
+    "fallback_when_unsupported": "SIRAG_LOCAL_JOB"
+  },
+  "legacy_41_tools_preserved": true,
+  "total_mcp_tools": 44
+}

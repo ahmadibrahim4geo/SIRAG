@@ -10,4 +10,4 @@
 ## General composition
 Use [general research workflow](../docs/GENERAL_RESEARCH_WORKFLOW.md) for chained authorized local numerical operations across disciplines. Use a reviewed MethodCard and the applicable file adapter or programming library for file-based work. Keep each calculation tied to the actual research question.
 
-For actual local GeoTIFF/GeoPackage steps use [general native workflow](../docs/NATIVE_RESEARCH_WORKFLOW.md). Chain only methodologically compatible operations with explicit parameters and authorization; preserve input and output hashes. The workflow is not a scientific method selector.
+For actual local GeoTIFF/GeoPackage steps use [general native workflow](../docs/NATIVE_RESEARCH_WORKFLOW.md). Chain only methodologically compatible operations with explicit parameters and authorization; preserve input and output hashes. The workflow is not a scientific method selector. For typed geospatial MCP plans, bind `SpatialTypeContract` parameters (`sirag_geo_plan`), inspect engine readiness (`sirag_geo_capabilities`), and record deterministic SQLite lineage (`sirag_geo_execute`).

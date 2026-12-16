@@ -33,6 +33,11 @@ Read the [scientific workflow](../workflows/geospatial-analysis.md) before choos
   - Accounts automatically for mandatory shapefile sidecars (`.dbf`, `.shx`, `.prj`, `.cpg`, `.sbn`, `.sbx`).
   - Rejects orphan outputs not declared in `visual-spec.schema.json` or omitted from the manuscript/report.
   - Compiles `EXECUTION_GUIDE.ar.md` strictly from recorded `StepExecutionRecord` logs.
+  - Exports reproducibility bundles (`write_reproduction_bundle`) binding run-store SQLite lineage (`scripts/geospatial_run_store.py`), geodetic precision receipts (`scripts/geodesy_precision.py`), and cross-engine tolerance audits (`scripts/semantic_equivalence.py`).
+
+- **Geospatial MCP Ecosystem (`SGME`, Phase 16):**
+  - Centralizes `15` engines, `8` providers, `133` capability descriptors, `208` engine bindings, and `128` method bindings in `core/geospatial/capability-registry.json`, exposed via `sirag_geo_capabilities`, `sirag_geo_plan`, and `sirag_geo_execute` in `scripts/sirag_mcp.mjs`.
+  - Enforces `SpatialTypeContract` (`core/contracts/geo-research-plan.schema.json`), `engineering-dev` optional provider gating, all `16` owner-project boundaries (`adapters/owner_projects/owner_adapters.py`), and `42` typed geospatial recipes (`130` manual execution steps in `knowledge/geospatial/recipes.json`).
 
 ## Claim and result validation
 

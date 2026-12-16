@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.38",
+  "status_v14": "PASS",
+  "taxonomy": [
+    "ROUTE_FAILURE",
+    "PREFLIGHT_SEMANTIC",
+    "PROVIDER_PERMISSION",
+    "RUNTIME_RESOURCE",
+    "OUTPUT_VALIDATION",
+    "DELIVERY"
+  ],
+  "secret_redaction_enforced": true
+}

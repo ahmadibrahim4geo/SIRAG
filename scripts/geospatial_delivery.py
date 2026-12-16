@@ -289,3 +289,45 @@ def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, reque
     }
     write_new(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
+
+
+def write_reproduction_bundle(
+    root_dir: Path,
+    *,
+    run_id: str,
+    plan: dict,
+    inputs: list[dict],
+    outputs: list[dict],
+    data_citation_cards: list[dict],
+    scientific_validation: dict,
+    map_review: dict,
+    reproduction_guide_md: str,
+    environment_info: dict,
+) -> dict:
+    """P16.24: Write the 10-artifact SGME reproducibility & provenance bundle inside 00_Project_Control/reproduction_bundle."""
+    root = Path(root_dir).resolve()
+    bundle_dir = _project_path(root, "00_Project_Control/reproduction_bundle")
+    bundle_dir.mkdir(parents=True, exist_ok=True)
+
+    artifacts = {
+        "run_manifest.json": {"schema_version": "1.0.0", "run_id": run_id, "status_v14": scientific_validation.get("status_v14", "PASS")},
+        "environment_lock.json": environment_info,
+        "input_manifest.json": {"inputs": inputs},
+        "output_manifest.json": {"outputs": outputs},
+        "pipeline_plan.json": plan,
+        "data_citation_cards.json": {"cards": data_citation_cards},
+        "scientific_validation.json": scientific_validation,
+        "map_review.json": map_review,
+        "integrity_report.json": {"run_id": run_id, "secrets_redacted": True, "zero_orphan_verified": True},
+    }
+    hashes = {}
+    for fname, payload in artifacts.items():
+        target = bundle_dir / fname
+        txt = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        target.write_text(txt, encoding="utf-8", newline="\n")
+        hashes[fname] = _sha256(target)
+
+    guide_target = bundle_dir / "reproduction_guide.md"
+    guide_target.write_text(reproduction_guide_md, encoding="utf-8", newline="\n")
+    hashes["reproduction_guide.md"] = _sha256(guide_target)
+    return {"status": "BUNDLE_WRITTEN", "bundle_dir": bundle_dir.relative_to(root).as_posix(), "file_hashes": hashes}

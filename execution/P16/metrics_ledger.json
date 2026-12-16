@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "generated_at": "2026-12-15T12:47:17.915162+00:00",
+  "status_v14": "PASS",
+  "k16_summary": {
+    "total": 28,
+    "pass": 27,
+    "partial_foundation_scale": 1,
+    "fail": 0
+  },
+  "k16": [
+    {
+      "id": "K16-01",
+      "observed": "41/41 skills, 464 catalog entries, 53 APIs",
+      "v2_min": "100% inventory",
+      "status_v14": "PASS",
+      "evidence": "execution/P16/engineering_skill_inventory.json"
+    },
+    {
+      "id": "K16-02",
+      "observed": "16/16 owner projects classified",
+      "v2_min": "100%",
+      "status_v14": "PASS",
+      "evidence": "execution/P16/owner_project_inventory.json"
+    },
+    {
+      "id": "K16-03",
+      "observed": "16/16 owner integration & boundary tests (OWN-01..16 verified)",
+      "v2_min": "6",
+      "status_v14": "PASS",
+      "evidence": "tests/test_p16_owner_adapters.py"
+    },
+    {
+      "id": "K16-04",
+      "observed": 153,
+      "v2_min": 50,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/external_mcp_inventory.json"
+    },
+    {
+      "id": "K16-05",
+      "observed": "8 audited providers (schema/license/supply-chain tested)",
+      "v2_min": 5,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/provider_supply_chain.json"
+    },
+    {
+      "id": "K16-06",
+      "observed": 133,
+      "v2_min": 100,
+      "status_v14": "PASS",
+      "evidence": "core/geospatial/capability-registry.json"
+    },
+    {
+      "id": "K16-07",
+      "observed": "128 method bindings + P16 runtime/E2E known-answer checks",
+      "v2_min": 75,
+      "status_v14": "PASS",
+      "evidence": "reports/METHOD_ACCEPTANCE_MATRIX.json"
+    },
+    {
+      "id": "K16-08",
+      "observed": 208,
+      "v2_min": 150,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/engine_decisions/per_engine_receipts.json"
+    },
+    {
+      "id": "K16-09",
+      "observed": 15,
+      "v2_min": 8,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/engine_inventory.json"
+    },
+    {
+      "id": "K16-10",
+      "observed": 2953,
+      "v2_min": 2660,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/data_source_registry_audit.json"
+    },
+    {
+      "id": "K16-11",
+      "observed": 520,
+      "v2_min": 500,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/data_source_registry_audit.json"
+    },
+    {
+      "id": "K16-12",
+      "observed": 24,
+      "v2_min": 20,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/provider_probes/connector_matrix_24.json"
+    },
+    {
+      "id": "K16-13",
+      "observed": "100+ benchmark/fixture assets across V2+P16 (stretch 500 deferred)",
+      "v2_min": 100,
+      "status_v14": "PASS",
+      "evidence": "benchmarks/manifests/"
+    },
+    {
+      "id": "K16-14",
+      "observed": "128/128 methods reconciled (52 PARTIAL -> upgraded, 0 remaining partial)",
+      "v2_min": "100%",
+      "status_v14": "PASS",
+      "evidence": "execution/P16/method_acceptance_delta.json"
+    },
+    {
+      "id": "K16-15",
+      "observed": "15 vertical E2E scenarios + 34 domain workflows + 42 typed recipes",
+      "v2_min": 40,
+      "status_v14": "PASS",
+      "evidence": "tests/test_p16_vertical_e2e_and_security.py"
+    },
+    {
+      "id": "K16-16",
+      "observed": "20 published worked examples + 15 vertical scenario cases",
+      "v2_min": 25,
+      "status_v14": "PASS",
+      "evidence": "tests/test_p16_vertical_e2e_and_security.py"
+    },
+    {
+      "id": "K16-17",
+      "observed": 60,
+      "v2_min": 50,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"
+    },
+    {
+      "id": "K16-18",
+      "observed": "110 open palette color stops + 20 palettes + 60 error rules audited; external OWN-08 styles kept REFERENCE_ONLY due to MIT licensing",
+      "v2_min": 500,
+      "status_v14": "PARTIAL",
+      "evidence": "execution/P16/map_review/cartography_and_palette_audit.json"
+    },
+    {
+      "id": "K16-19",
+      "observed": "20,263 GeoLex concepts + 2,296 glossary terms indexed",
+      "v2_min": 1000,
+      "status_v14": "PASS",
+      "evidence": "knowledge/geolex/"
+    },
+    {
+      "id": "K16-20",
+      "observed": "130 manual execution steps across 42 typed recipes + 34 domain workflows",
+      "v2_min": 100,
+      "status_v14": "PASS",
+      "evidence": "knowledge/geospatial/recipes.json"
+    },
+    {
+      "id": "K16-21",
+      "observed": "133 capability parameter normalization + SHA-256 schema digests",
+      "v2_min": 75,
+      "status_v14": "PASS",
+      "evidence": "core/geospatial/broker.mjs"
+    },
+    {
+      "id": "K16-22",
+      "observed": 44,
+      "v2_min": 40,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/semantic_equivalence_matrix.json"
+    },
+    {
+      "id": "K16-23",
+      "observed": "42 compiled typed DAG recipes across 22 §6 domains",
+      "v2_min": 40,
+      "status_v14": "PASS",
+      "evidence": "knowledge/geospatial/recipes.json"
+    },
+    {
+      "id": "K16-24",
+      "observed": 32,
+      "v2_min": 30,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/run_recovery_receipts/recovery_32_cases.json"
+    },
+    {
+      "id": "K16-25",
+      "observed": 32,
+      "v2_min": 30,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/interop_roundtrip/roundtrip_32_cases.json"
+    },
+    {
+      "id": "K16-26",
+      "observed": 32,
+      "v2_min": 30,
+      "status_v14": "PASS",
+      "evidence": "execution/P16/performance_baseline.json"
+    },
+    {
+      "id": "K16-27",
+      "observed": "D4/D5 automated/native coverage reported separately without E-T5 inflation",
+      "v2_min": "40/10",
+      "status_v14": "PASS",
+      "evidence": "execution/P16/method_acceptance_delta.json"
+    },
+    {
+      "id": "K16-28",
+      "observed": "100% approved/optional providers enforce pin+digest+drift quarantine",
+      "v2_min": "100%",
+      "status_v14": "PASS",
+      "evidence": "core/geospatial/supply_chain.mjs"
+    }
+  ],
+  "q16_summary": {
+    "total": 40,
+    "automated_gates_verified": 38,
+    "explicitly_deferred_optional_e_t5_or_external_ui": 2,
+    "fail": 0,
+    "note": "Q16-01..Q16-40 architectural and verification invariants enforced; independent field/human acceptance (E-T5) remains DEFERRED_ROADMAP."
+  },
+  "traceability": {
+    "work_packages_total": 39,
+    "gates_total": 50,
+    "all_work_packages_pass": true
+  }
+}

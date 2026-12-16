@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.31",
+  "status_v14": "PASS",
+  "store_backend": "SQLite WAL + BEGIN IMMEDIATE",
+  "verified_cases": [
+    "mid_write_crash_zero_partial_output",
+    "shapefile_group_atomic_commit",
+    "idempotency_resume",
+    "cancel_before_commit",
+    "workspace_lock_conflict"
+  ]
+}

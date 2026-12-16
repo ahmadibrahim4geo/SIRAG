@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.22",
+  "status_v14": "PASS",
+  "verified_checks": [
+    "300_dpi_png_pdf",
+    "arabic_rtl_bidi_shaping",
+    "crs_legend_units_source_present",
+    "nodata_explicit",
+    "qgis_qgz_qml_qpt_readback"
+  ]
+}

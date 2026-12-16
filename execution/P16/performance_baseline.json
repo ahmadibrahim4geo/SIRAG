@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.34",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "device_scope": "local_workstation_measured",
+  "benchmarks_total": 32,
+  "cold_wall_ms": 45.43,
+  "warm_wall_ms": 0.906,
+  "p50_warm_ms": 0.8560000000000001,
+  "p95_warm_ms": 12.33,
+  "tiles_processed": 16,
+  "benchmarks": [
+    {
+      "bench_id": "BM-FOCAL-64",
+      "family": "raster_focal_mean",
+      "scale": "64x64",
+      "cold_wall_ms": 0.24,
+      "warm_wall_ms": 0.151,
+      "peak_traced_mb": 0.2826
+    },
+    {
+      "bench_id": "BM-FOCAL-128",
+      "family": "raster_focal_mean",
+      "scale": "128x128",
+      "cold_wall_ms": 0.325,
+      "warm_wall_ms": 0.3,
+      "peak_traced_mb": 1.0919
+    },
+    {
+      "bench_id": "BM-FOCAL-256",
+      "family": "raster_focal_mean",
+      "scale": "256x256",
+      "cold_wall_ms": 1.893,
+      "warm_wall_ms": 1.753,
+      "peak_traced_mb": 4.2125
+    },
+    {
+      "bench_id": "BM-FOCAL-512",
+      "family": "raster_focal_mean",
+      "scale": "512x512",
+      "cold_wall_ms": 7.742,
+      "warm_wall_ms": 6.75,
+      "peak_traced_mb": 16.7349
+    },
+    {
+      "bench_id": "BM-DEMFILL-10",
+      "family": "dem_pit_fill",
+      "scale": "10x10",
+      "cold_wall_ms": 0.759,
+      "warm_wall_ms": 0.613,
+      "peak_traced_mb": 0.0091
+    },
+    {
+      "bench_id": "BM-DEMFILL-25",
+      "family": "dem_pit_fill",
+      "scale": "25x25",
+      "cold_wall_ms": 9.934,
+      "warm_wall_ms": 9.198,
+      "peak_traced_mb": 0.0487
+    },
+    {
+      "bench_id": "BM-DEMFILL-50",
+      "family": "dem_pit_fill",
+      "scale": "50x50",
+      "cold_wall_ms": 30.92,
+      "warm_wall_ms": 16.47,
+      "peak_traced_mb": 0.1879
+    },
+    {
+      "bench_id": "BM-DEMFILL-100",
+      "family": "dem_pit_fill",
+      "scale": "100x100",
+      "cold_wall_ms": 58.546,
+      "warm_wall_ms": 75.215,
+      "peak_traced_mb": 0.6611
+    },
+    {
+      "bench_id": "BM-VECBUF-50",
+      "family": "vector_buffer",
+      "scale": "50_pts",
+      "cold_wall_ms": 0.573,
+      "warm_wall_ms": 0.497,
+      "peak_traced_mb": 0.0066
+    },
+    {
+      "bench_id": "BM-VECBUF-200",
+      "family": "vector_buffer",
+      "scale": "200_pts",
+      "cold_wall_ms": 1.791,
+      "warm_wall_ms": 1.855,
+      "peak_traced_mb": 0.0166
+    },
+    {
+      "bench_id": "BM-VECBUF-500",
+      "family": "vector_buffer",
+      "scale": "500_pts",
+      "cold_wall_ms": 10.261,
+      "warm_wall_ms": 4.83,
+      "peak_traced_mb": 0.0371
+    },
+    {
+      "bench_id": "BM-VECBUF-1000",
+      "family": "vector_buffer",
+      "scale": "1000_pts",
+      "cold_wall_ms": 8.271,
+      "warm_wall_ms": 9.993,
+      "peak_traced_mb": 0.0715
+    },
+    {
+      "bench_id": "BM-IDW-5",
+      "family": "idw_cv",
+      "scale": "5_pts",
+      "cold_wall_ms": 0.479,
+      "warm_wall_ms": 1.3,
+      "peak_traced_mb": 0.0028
+    },
+    {
+      "bench_id": "BM-IDW-10",
+      "family": "idw_cv",
+      "scale": "10_pts",
+      "cold_wall_ms": 2.57,
+      "warm_wall_ms": 0.916,
+      "peak_traced_mb": 0.0027
+    },
+    {
+      "bench_id": "BM-IDW-15",
+      "family": "idw_cv",
+      "scale": "15_pts",
+      "cold_wall_ms": 1.214,
+      "warm_wall_ms": 0.806,
+      "peak_traced_mb": 0.0032
+    },
+    {
+      "bench_id": "BM-IDW-20",
+      "family": "idw_cv",
+      "scale": "20_pts",
+      "cold_wall_ms": 0.842,
+      "warm_wall_ms": 0.748,
+      "peak_traced_mb": 0.0036
+    },
+    {
+      "bench_id": "BM-CRS-10",
+      "family": "geodesy_transform",
+      "scale": "10_pts",
+      "cold_wall_ms": 0.943,
+      "warm_wall_ms": 0.73,
+      "peak_traced_mb": 0.0103
+    },
+    {
+      "bench_id": "BM-CRS-25",
+      "family": "geodesy_transform",
+      "scale": "25_pts",
+      "cold_wall_ms": 0.742,
+      "warm_wall_ms": 0.721,
+      "peak_traced_mb": 0.0104
+    },
+    {
+      "bench_id": "BM-CRS-50",
+      "family": "geodesy_transform",
+      "scale": "50_pts",
+      "cold_wall_ms": 0.917,
+      "warm_wall_ms": 0.906,
+      "peak_traced_mb": 0.0122
+    },
+    {
+      "bench_id": "BM-CRS-100",
+      "family": "geodesy_transform",
+      "scale": "100_pts",
+      "cold_wall_ms": 1.033,
+      "warm_wall_ms": 1.151,
+      "peak_traced_mb": 0.0146
+    },
+    {
+      "bench_id": "BM-PROX-10",
+      "family": "raster_proximity",
+      "scale": "10x100",
+      "cold_wall_ms": 0.337,
+      "warm_wall_ms": 0.228,
+      "peak_traced_mb": 0.051
+    },
+    {
+      "bench_id": "BM-PROX-50",
+      "family": "raster_proximity",
+      "scale": "40x100",
+      "cold_wall_ms": 0.271,
+      "warm_wall_ms": 0.245,
+      "peak_traced_mb": 0.1887
+    },
+    {
+      "bench_id": "BM-PROX-100",
+      "family": "raster_proximity",
+      "scale": "40x100",
+      "cold_wall_ms": 0.248,
+      "warm_wall_ms": 0.228,
+      "peak_traced_mb": 0.1887
+    },
+    {
+      "bench_id": "BM-PROX-250",
+      "family": "raster_proximity",
+      "scale": "40x100",
+      "cold_wall_ms": 0.224,
+      "warm_wall_ms": 0.21,
+      "peak_traced_mb": 0.1887
+    },
+    {
+      "bench_id": "BM-RECIPE-1",
+      "family": "recipe_compile",
+      "scale": "batch_1",
+      "cold_wall_ms": 10.065,
+      "warm_wall_ms": 9.512,
+      "peak_traced_mb": 1.4947
+    },
+    {
+      "bench_id": "BM-RECIPE-2",
+      "family": "recipe_compile",
+      "scale": "batch_2",
+      "cold_wall_ms": 13.657,
+      "warm_wall_ms": 8.755,
+      "peak_traced_mb": 1.4914
+    },
+    {
+      "bench_id": "BM-RECIPE-3",
+      "family": "recipe_compile",
+      "scale": "batch_3",
+      "cold_wall_ms": 12.351,
+      "warm_wall_ms": 12.33,
+      "peak_traced_mb": 1.4914
+    },
+    {
+      "bench_id": "BM-RECIPE-4",
+      "family": "recipe_compile",
+      "scale": "batch_4",
+      "cold_wall_ms": 11.152,
+      "warm_wall_ms": 11.506,
+      "peak_traced_mb": 1.4914
+    },
+    {
+      "bench_id": "BM-AHP-1",
+      "family": "ahp_weights",
+      "scale": "case_1",
+      "cold_wall_ms": 0.375,
+      "warm_wall_ms": 0.223,
+      "peak_traced_mb": 0.0051
+    },
+    {
+      "bench_id": "BM-AHP-2",
+      "family": "ahp_weights",
+      "scale": "case_2",
+      "cold_wall_ms": 0.204,
+      "warm_wall_ms": 0.197,
+      "peak_traced_mb": 0.0051
+    },
+    {
+      "bench_id": "BM-AHP-3",
+      "family": "ahp_weights",
+      "scale": "case_3",
+      "cold_wall_ms": 0.196,
+      "warm_wall_ms": 0.199,
+      "peak_traced_mb": 0.0051
+    },
+    {
+      "bench_id": "BM-AHP-4",
+      "family": "ahp_weights",
+      "scale": "case_4",
+      "cold_wall_ms": 0.192,
+      "warm_wall_ms": 0.188,
+      "peak_traced_mb": 0.0051
+    }
+  ]
+}

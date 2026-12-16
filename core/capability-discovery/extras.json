@@ -165,6 +165,14 @@
       "heavy_dependencies": ["jsonschema", "pytest"],
       "modules": ["scripts/run_node_tests.mjs", "scripts/run_validation.py", "scripts/anti_stub_scan.py"],
       "manual_fallback": "Run core Node tests and stdlib Python unittest discovery."
+    },
+    "engineering-dev": {
+      "tier": "T0",
+      "optional": true,
+      "required_for_core": false,
+      "heavy_dependencies": [],
+      "modules": ["core/geospatial/registry.mjs", "core/geospatial/broker.mjs"],
+      "manual_fallback": "Continue with SIRAG built-in scientific libraries and adapters; GIS Development Skills is an optional engineering consultant."
     }
   }
 }

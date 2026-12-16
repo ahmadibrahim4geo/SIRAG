@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.03",
+  "status_v14": "PASS",
+  "operations": [
+    {
+      "capability": "geo.vector.buffer",
+      "sirag": "native_gis.py + arcmap/pro/qgis",
+      "gismcp": "shapely/geopandas buffer",
+      "qgismcp": "native:buffer (GPL2 TCP)",
+      "owner": "—",
+      "decision": "NATIVE_EXISTING"
+    },
+    {
+      "capability": "geo.vector.overlay",
+      "sirag": "vector_native.py (partial overlay)",
+      "gismcp": "geopandas overlay_gpd",
+      "qgismcp": "processing overlay",
+      "owner": "—",
+      "decision": "REIMPLEMENT_CLEAN"
+    },
+    {
+      "capability": "geo.crs.transform_precision",
+      "sirag": "pyproj basic",
+      "gismcp": "pyproj transform_coordinates",
+      "qgismcp": "reprojectlayer",
+      "owner": "OWN-03 MDAR",
+      "decision": "EXTEND_WITH_MDAR_PROJ"
+    },
+    {
+      "capability": "geo.spatial_stats.lisa_gi",
+      "sirag": "partial deep_science",
+      "gismcp": "pysal_ops (moran, lisa, gi*)",
+      "qgismcp": "—",
+      "owner": "—",
+      "decision": "REIMPLEMENT_CLEAN"
+    },
+    {
+      "capability": "geo.interpolation.kriging_spline",
+      "sirag": "partial spatial_cv + rbf",
+      "gismcp": "pykrige/scipy",
+      "qgismcp": "—",
+      "owner": "—",
+      "decision": "REIMPLEMENT_CLEAN"
+    },
+    {
+      "capability": "geo.rs.indices_qa_classification",
+      "sirag": "raster_science + geoai_eo",
+      "gismcp": "rasterio_ops ndvi",
+      "qgismcp": "raster calculator",
+      "owner": "OWN-02 ATIAF",
+      "decision": "EXTEND_WITH_ATIAF"
+    },
+    {
+      "capability": "geo.climate.qc_et_extremes",
+      "sirag": "climate_indices.py",
+      "gismcp": "climate_grid",
+      "qgismcp": "—",
+      "owner": "OWN-01 MIRSAD",
+      "decision": "EXTEND_WITH_MIRSAD"
+    },
+    {
+      "capability": "geo.terrain.profile_cross_section",
+      "sirag": "geographic_native.py",
+      "gismcp": "—",
+      "qgismcp": "—",
+      "owner": "OWN-06 CrossSection",
+      "decision": "EXTEND_WITH_OWNER"
+    },
+    {
+      "capability": "geo.hydrology.drainage_flow_arrow",
+      "sirag": "hydrology_pipeline + hydraulics",
+      "gismcp": "—",
+      "qgismcp": "—",
+      "owner": "OWN-07 FlowArrow + OWN-11 Storm",
+      "decision": "EXTEND_WITH_OWNER"
+    },
+    {
+      "capability": "geo.groundwater.modflow_phreeqc",
+      "sirag": "mf6 + flopy + phreeqpython",
+      "gismcp": "—",
+      "qgismcp": "—",
+      "owner": "—",
+      "decision": "NATIVE_EXISTING"
+    },
+    {
+      "capability": "geo.db.spatial_sql_readonly",
+      "sirag": "none",
+      "gismcp": "—",
+      "qgismcp": "sqlite/postgis sql",
+      "owner": "—",
+      "decision": "REIMPLEMENT_CLEAN"
+    },
+    {
+      "capability": "geo.cartography.arabic_layout",
+      "sirag": "python_geo_adapter + qgis_adapter",
+      "gismcp": "matplotlib/folium",
+      "qgismcp": "layout/atlas (GPL2)",
+      "owner": "OWN-08 Styles + OWN-10 SGI",
+      "decision": "NATIVE_EXISTING"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.32",
+  "generated_at": "2026-12-15T12:39:08.991287+00:00",
+  "status_v14": "PASS",
+  "pairs_total": 44,
+  "pairs_passed": 44,
+  "pairs": [
+    {
+      "pair_id": "DIFF-VEC-01",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-01",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-VEC-02",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-02",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-VEC-03",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-03",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-VEC-04",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-04",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-VEC-05",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-05",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-VEC-06",
+      "kind": "positive_vector_buffer",
+      "shared_stack": [
+        "GEOS"
+      ],
+      "passed": true,
+      "area_diff": 0.0
+    },
+    {
+      "pair_id": "DIFF-ANALYTIC-06",
+      "kind": "independent_analytical_pi_r2",
+      "shared_stack": [],
+      "passed": true,
+      "rel_err": 0.0001
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-01",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-01",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-02",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-02",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-03",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-03",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-04",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-04",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-05",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-05",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-RAS-EQ-06",
+      "kind": "positive_raster_parity",
+      "passed": true,
+      "rmse": 0.0,
+      "mask_xor": 0
+    },
+    {
+      "pair_id": "DIFF-RAS-MASKFAIL-06",
+      "kind": "negative_nodata_mask_xor",
+      "passed": true,
+      "mask_xor": 1
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-01",
+      "kind": "negative_semantic_mismatch",
+      "field": "planar_or_geodesic",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-02",
+      "kind": "negative_semantic_mismatch",
+      "field": "algorithm",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-03",
+      "kind": "negative_semantic_mismatch",
+      "field": "resampling",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-04",
+      "kind": "negative_semantic_mismatch",
+      "field": "algorithm",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-05",
+      "kind": "negative_semantic_mismatch",
+      "field": "boundary_rule",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-06",
+      "kind": "negative_semantic_mismatch",
+      "field": "units",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-07",
+      "kind": "negative_semantic_mismatch",
+      "field": "algorithm",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-08",
+      "kind": "negative_semantic_mismatch",
+      "field": "nodata_policy",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-09",
+      "kind": "negative_semantic_mismatch",
+      "field": "edge_handling",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-SEM-NE-10",
+      "kind": "negative_semantic_mismatch",
+      "field": "tolerance_units",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-01",
+      "kind": "ols_exact_slope",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-02",
+      "kind": "ahp_weights_sum_1",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-03",
+      "kind": "sen_slope_exact_2",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-04",
+      "kind": "rusle_product",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-05",
+      "kind": "uniform_zero_inequality",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-06",
+      "kind": "pmedian_exact",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-07",
+      "kind": "spi_zero_mean",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-08",
+      "kind": "moran_positive_cluster",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-09",
+      "kind": "shannon_uniform_1",
+      "passed": true
+    },
+    {
+      "pair_id": "DIFF-NUM-10",
+      "kind": "cvi_analytic",
+      "passed": true
+    }
+  ]
+}

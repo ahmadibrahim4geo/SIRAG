@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16",
+  "status_v14": "PASS",
+  "gaps": [
+    {
+      "id": "G16-GAP-01",
+      "description": "52 M1 PARTIAL_COMPOSITION methods completed with deterministic/native fixtures",
+      "before": "PARTIAL",
+      "after": "PASS",
+      "status_v14": "PASS"
+    },
+    {
+      "id": "G16-GAP-02",
+      "description": "Real regional/field human validation (E-T5) remains explicitly deferred optional roadmap",
+      "before": "DEFERRED_ROADMAP",
+      "after": "DEFERRED_ROADMAP",
+      "status_v14": "DEFERRED_ROADMAP"
+    },
+    {
+      "id": "G16-GAP-03",
+      "description": "External unverified Geo-MCP servers & copyleft GPL-2.0 qgis-mcp quarantined/reference-only",
+      "before": "UNVERIFIED",
+      "after": "PASS",
+      "status_v14": "PASS"
+    }
+  ]
+}

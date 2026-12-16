@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "P16.38",
+  "status_v14": "PASS",
+  "tiers": [
+    "deterministic_analytic_truth",
+    "reference_verified",
+    "synthetic",
+    "security_negative",
+    "live_native_optional"
+  ],
+  "never_conflate_mock_with_live": true
+}
