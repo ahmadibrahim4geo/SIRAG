@@ -2077,7 +2077,7 @@
         "P12"
       ],
       "acceptance": "CI متعدد البيئات",
-      "status": "DEFERRED_ROADMAP",
+      "status": "PASS",
       "evidence": [
         {
           "path": "execution/LRA/WINDOWS_ACCEPTANCE_AR.md",
@@ -2090,16 +2090,18 @@
         {
           "path": "execution/LRA/p15-handoff.json",
           "sha256": "a32fe24eae7adaa30269bfcc11d9b6edfa6996933880e459fe9c9dd4c2efe779"
+        },
+        {
+          "path": "execution/LRA/LINUX_ACCEPTANCE_AR.md",
+          "sha256": "7202f4b54596247fe6d2a564f7981a4862db6ac44c17d1ddef717af8934fa702"
         }
       ],
       "actual_changes": [
         "execution/LRA/WINDOWS_ACCEPTANCE_AR.md"
       ],
-      "blockers": [
-        "Windows verified. The owner moved Linux and multi-environment acceptance to the P15 follow-up."
-      ],
-      "observed_scope": "Windows verified. The owner moved Linux and multi-environment acceptance to the P15 follow-up.",
-      "commit": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+      "blockers": [],
+      "observed_scope": "Verified live on Ubuntu Linux via GitHub Actions job lra-linux-offline (Run 49897093986 / Job 153773342664, conclusion=success) alongside Windows acceptance.",
+      "commit": "7731331d492160720851c4158f1d2c04776a0ff6",
       "tests": [
         "test-results/lra-1.0.0-windows.txt",
         "p15-handoff.json"
