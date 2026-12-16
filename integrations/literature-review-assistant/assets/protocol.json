@@ -1,0 +1,12 @@
+{
+  "spec": {
+    "question": "How have studies compared peer feedback methods in secondary education?",
+    "discipline": "education",
+    "review_type": "narrative",
+    "interaction": "Guided",
+    "operation": "plan",
+    "locales": {"output":"ar-EG","search":["ar","en"],"sources":["ar","en"]},
+    "scope": {"population":"secondary education","purpose":"compare methods"},
+    "concepts": [{"locale":"en","terms":["peer feedback","secondary school"]},{"locale":"ar","terms":["تغذية راجعة من الأقران","التعليم الثانوي"]}]
+  }
+}

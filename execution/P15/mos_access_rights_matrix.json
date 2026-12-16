@@ -1,0 +1,1708 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:24:33.379088+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "status_v14": "PARTIAL",
+  "total_sources": 181,
+  "access_status_counts": {
+    "BLOCKED_EXTERNAL": 2,
+    "NOT_RUN": 129,
+    "PARTIAL": 50
+  },
+  "configured_route_sources": 31,
+  "total_configured_routes": 31,
+  "live_probe_receipt": "execution/P15/receipt_p15_foreign_libraries_mos.json",
+  "sources": [
+    {
+      "source_id": "AR01",
+      "name": "المكتبة الشاملة",
+      "access_status": "BLOCKED_EXTERNAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "SHAMELA_AUTHORIZED_LOCAL_EXPORT"
+      ]
+    },
+    {
+      "source_id": "AR02",
+      "name": "جامع الكتب الإسلامية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR03",
+      "name": "المكتبة الوقفية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR04",
+      "name": "خِزانة",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR05",
+      "name": "المكتبة الأم",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR06",
+      "name": "مؤسسة هنداوي",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR07",
+      "name": "Arabic Collections Online",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR08",
+      "name": "الورّاق",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR09",
+      "name": "تراث",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AR10",
+      "name": "أرشيف الشارخ",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "TX01",
+      "name": "OpenITI",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "TX02",
+      "name": "KITAB",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "TX03",
+      "name": "ويكي مصدر العربية",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "TX04",
+      "name": "Project Gutenberg",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "GUTENDEX_METADATA_API"
+      ]
+    },
+    {
+      "source_id": "TX05",
+      "name": "Arabic E-Book Corpus",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC01",
+      "name": "بنك المعرفة المصري",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC02",
+      "name": "المجلات العلمية المصرية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC03",
+      "name": "دار المنظومة",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC04",
+      "name": "المنهل",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC05",
+      "name": "DOAB",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "DOAB_OAI_PMH"
+      ]
+    },
+    {
+      "source_id": "AC06",
+      "name": "OAPEN",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "OAPEN_OAI_PMH"
+      ]
+    },
+    {
+      "source_id": "AC07",
+      "name": "DOAJ",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "DOAJ_METADATA"
+      ]
+    },
+    {
+      "source_id": "AC08",
+      "name": "CORE",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC09",
+      "name": "OpenAlex",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "OPENALEX_METADATA"
+      ]
+    },
+    {
+      "source_id": "AC10",
+      "name": "Google Scholar",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC11",
+      "name": "Crossref",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "CROSSREF_METADATA"
+      ]
+    },
+    {
+      "source_id": "AC12",
+      "name": "DataCite",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "DATACITE_REST_API"
+      ]
+    },
+    {
+      "source_id": "AC13",
+      "name": "Zenodo",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "ZENODO_REST_API"
+      ]
+    },
+    {
+      "source_id": "AC14",
+      "name": "Unpaywall",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "AC15",
+      "name": "OpenAIRE",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "OPENAIRE_GRAPH_API"
+      ]
+    },
+    {
+      "source_id": "AC16",
+      "name": "PubMed Central",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "EUROPE_PMC_AND_PMC_METADATA"
+      ]
+    },
+    {
+      "source_id": "AC17",
+      "name": "arXiv",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "ARXIV_ATOM_API"
+      ]
+    },
+    {
+      "source_id": "EN01",
+      "name": "الموسوعة العربية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN02",
+      "name": "موسوعة المعرفة",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN03",
+      "name": "Britannica",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN04",
+      "name": "ويكيبيديا العربية",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "EN05",
+      "name": "الدرر السنية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN06",
+      "name": "معجم الدوحة التاريخي للغة العربية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN07",
+      "name": "المعجم الطبي الموحد",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN08",
+      "name": "UNTERM",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN09",
+      "name": "AGROVOC",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN10",
+      "name": "Getty Thesaurus of Geographic Names",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "EN11",
+      "name": "Wikidata",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "WIKIDATA_MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "GE01",
+      "name": "مكتبة قطر الرقمية",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE02",
+      "name": "مكتبة الإسكندرية",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE03",
+      "name": "ذاكرة مصر المعاصرة",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE04",
+      "name": "Internet Archive",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE05",
+      "name": "مكتبة الكونغرس",
+      "access_status": "BLOCKED_EXTERNAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "LOC_JSON_CATALOGUE"
+      ]
+    },
+    {
+      "source_id": "GE06",
+      "name": "David Rumsey Map Collection",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE07",
+      "name": "HathiTrust",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE08",
+      "name": "Europeana",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE09",
+      "name": "World Bank Open Knowledge Repository",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "WORLDBANK_WDS_API"
+      ]
+    },
+    {
+      "source_id": "GE10",
+      "name": "FAO Open Knowledge",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE11",
+      "name": "UN Digital Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE12",
+      "name": "USGS Publications Warehouse",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE13",
+      "name": "WMO Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE14",
+      "name": "IPCC",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE15",
+      "name": "NASA Earthdata",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "NASA_CMR_AND_NTRS_API"
+      ]
+    },
+    {
+      "source_id": "GE16",
+      "name": "UNESCO Digital Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE17",
+      "name": "IAEA INIS",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "GE18",
+      "name": "GeoNames",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS001",
+      "name": "Europe PMC",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "EUROPE_PMC_JATS"
+      ]
+    },
+    {
+      "source_id": "MOS002",
+      "name": "PLOS",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "PLOS_JATS"
+      ]
+    },
+    {
+      "source_id": "MOS003",
+      "name": "Open Research Library",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "OAPEN_ORL_OAI_PMH"
+      ]
+    },
+    {
+      "source_id": "MOS004",
+      "name": "SciELO",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS005",
+      "name": "Redalyc",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS006",
+      "name": "OpenEdition",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS007",
+      "name": "Copernicus Publications",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "COPERNICUS_OAI_JATS"
+      ]
+    },
+    {
+      "source_id": "MOS008",
+      "name": "EarthArXiv",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS009",
+      "name": "HAL",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "HAL_REST_AND_ETD_API"
+      ]
+    },
+    {
+      "source_id": "MOS010",
+      "name": "Figshare",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS011",
+      "name": "Open Science Framework (OSF)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS012",
+      "name": "OpenStax",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS013",
+      "name": "Open Textbook Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS014",
+      "name": "LibreTexts",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS015",
+      "name": "NCBI Bookshelf",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS016",
+      "name": "National Academies Press",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS017",
+      "name": "Open Book Publishers",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS018",
+      "name": "MIT OpenCourseWare",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS019",
+      "name": "MIT Press Open Access",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS020",
+      "name": "IntechOpen",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS021",
+      "name": "NASA Technical Reports Server (NTRS)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS022",
+      "name": "NOAA Institutional Repository",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS023",
+      "name": "OSTI",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS024",
+      "name": "ERIC",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "ERIC_REST_API"
+      ]
+    },
+    {
+      "source_id": "MOS025",
+      "name": "NIST Publications",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS026",
+      "name": "RAND Research",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS027",
+      "name": "USDA National Agricultural Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS028",
+      "name": "Persée",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS029",
+      "name": "OpenEdition Journals",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS030",
+      "name": "OpenEdition Books",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS031",
+      "name": "Gallica",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS032",
+      "name": "Érudit",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS033",
+      "name": "TEL / HAL Thèses",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS034",
+      "name": "IRD Horizon",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS035",
+      "name": "Les Classiques des sciences sociales",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS036",
+      "name": "CLACSO",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS037",
+      "name": "Dialnet",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS038",
+      "name": "LA Referencia",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS039",
+      "name": "SciELO Books",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS040",
+      "name": "RCAAP",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS041",
+      "name": "Digital CSIC",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS042",
+      "name": "Biblioteca Virtual Miguel de Cervantes",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS043",
+      "name": "BDTD",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS044",
+      "name": "ChinaXiv",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS045",
+      "name": "Sciencepaper Online",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS046",
+      "name": "National Science and Technology Library (NSTL)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS047",
+      "name": "Chinese Text Project",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS048",
+      "name": "Chinese Wikisource",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS049",
+      "name": "National Philosophy and Social Sciences Documentation Center",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS050",
+      "name": "China Historical GIS",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS051",
+      "name": "CyberLeninka",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS052",
+      "name": "Math-Net.Ru",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS053",
+      "name": "Presidential Library (Президентская библиотека)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS054",
+      "name": "National Electronic Library (Национальная электронная библиотека)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS055",
+      "name": "Fundamental Electronic Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS056",
+      "name": "Russian Wikisource",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "MOS057",
+      "name": "SID",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS058",
+      "name": "Ensani",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS059",
+      "name": "IranDoc",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS060",
+      "name": "Noormags",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS061",
+      "name": "Noor Digital Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS062",
+      "name": "Ganjoor",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS063",
+      "name": "Persian Wikisource",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS064",
+      "name": "SSOAR",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS065",
+      "name": "EconStor",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS066",
+      "name": "peDOCS",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS067",
+      "name": "Deutsches Textarchiv",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS068",
+      "name": "DigiZeitschriften",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS069",
+      "name": "Deutsche Digitale Bibliothek",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS070",
+      "name": "German Wikisource",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "MOS071",
+      "name": "Firenze University Press (الإيطالية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS072",
+      "name": "Liber Liber (الإيطالية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS073",
+      "name": "Italian Wikisource (الإيطالية)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "MOS074",
+      "name": "J-STAGE (اليابانية)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS075",
+      "name": "Jxiv (اليابانية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS076",
+      "name": "Aozora Bunko (اليابانية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS077",
+      "name": "KoreaScience (الكورية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS078",
+      "name": "ScienceON (الكورية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS079",
+      "name": "DergiPark (التركية)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "DERGIPARK_OAI_PMH"
+      ]
+    },
+    {
+      "source_id": "MOS080",
+      "name": "TR Dizin (التركية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS081",
+      "name": "Shodhganga (الهندية ولغات الهند)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS082",
+      "name": "Hindi Wikisource (الهندية)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "MEDIAWIKI_API"
+      ]
+    },
+    {
+      "source_id": "MOS083",
+      "name": "Biblioteka Nauki (البولندية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS084",
+      "name": "Polona (البولندية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS085",
+      "name": "DBNL (الهولندية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS086",
+      "name": "Delpher (الهولندية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS087",
+      "name": "DiVA Portal (السويدية ولغات الشمال)",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS088",
+      "name": "Project Runeberg (السويدية ولغات الشمال)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS089",
+      "name": "GARUDA (الإندونيسية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS090",
+      "name": "Neliti (الإندونيسية والإنجليزية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS091",
+      "name": "Vernadsky National Library (الأوكرانية)",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS092",
+      "name": "WHO IRIS",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS093",
+      "name": "UNEP",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS094",
+      "name": "UN-Habitat",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS095",
+      "name": "UNDP",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS096",
+      "name": "UNCTAD",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS097",
+      "name": "IMF Publications",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS098",
+      "name": "OECD Publications",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS099",
+      "name": "European Commission Publications",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS100",
+      "name": "IAEA Publications",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS101",
+      "name": "IUCN Library",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS102",
+      "name": "OPUS",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS103",
+      "name": "UN Parallel Corpus",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS104",
+      "name": "JRC-Acquis",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS105",
+      "name": "DGT Translation Memory",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS106",
+      "name": "S2ORC",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS107",
+      "name": "CORD-19",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS108",
+      "name": "ACL Anthology",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS109",
+      "name": "Wikimedia Dumps",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS110",
+      "name": "Tatoeba",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS111",
+      "name": "Leipzig Corpora Collection",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS112",
+      "name": "Stanford Encyclopedia of Philosophy",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS113",
+      "name": "Encyclopedia of Mathematics",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS114",
+      "name": "Scholarpedia",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS115",
+      "name": "Internet Encyclopedia of Philosophy",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS116",
+      "name": "NASA Earth Observatory",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS117",
+      "name": "Physical Geography",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS118",
+      "name": "Geosciences LibreTexts",
+      "access_status": "NOT_RUN",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 0,
+      "routes": []
+    },
+    {
+      "source_id": "MOS119",
+      "name": "ISPRS Archives",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "COPERNICUS_OAI_PMH"
+      ]
+    },
+    {
+      "source_id": "MOS120",
+      "name": "ISPRS Annals",
+      "access_status": "PARTIAL",
+      "rights_status": "UNVERIFIED_PER_ITEM",
+      "allowed_storage": "METADATA_ONLY",
+      "configured_route_count": 1,
+      "routes": [
+        "COPERNICUS_OAI_PMH"
+      ]
+    }
+  ]
+}

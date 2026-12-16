@@ -61,13 +61,16 @@ export async function discoverLiterature(query,contract,{fetcher=fetch,rows=10}=
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or malformed provider response",ledger,records:[]}}
 }
 
-export async function discoverOpenAlex(query,contract,{fetcher=fetch,rows=10}={}){
+export async function discoverOpenAlex(query,contract,{fetcher=fetch,rows=10,workType}={}){
  const gate=checkSearchGate(query,contract,rows,50);
  if(gate)return gate;
  const url=new URL("https://api.openalex.org/works");
  url.searchParams.set("search",query);
  url.searchParams.set("per-page",String(rows));
- url.searchParams.set("select","id,doi,title,publication_year,type,authorships,primary_location,open_access,cited_by_count,abstract_inverted_index,is_retracted");
+ const projection = "id,doi,title,publication_year,type,authorships,primary_location,open_access,cited_by_count,abstract_inverted_index,is_retracted";
+ if (workType !== undefined && workType !== "dissertation") throw Error("Unsupported OpenAlex work type filter");
+ if (workType === "dissertation") url.searchParams.set("filter", "type:dissertation");
+ url.searchParams.set("select", workType ? projection + ",locations,language" : projection);
  const ledger={provider:"OpenAlex",query_sha256:createHash("sha256").update(query).digest("hex"),requested_rows:rows,checked_at:new Date().toISOString(),coverage:"bounded open scholarly index search, not exhaustive systematic review"};
  try{
   const response=await fetcher(url.toString(),{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});
@@ -76,6 +79,7 @@ export async function discoverOpenAlex(query,contract,{fetcher=fetch,rows=10}={}
   if(!Array.isArray(raw?.results)||raw.results.length>rows)throw Error("Invalid OpenAlex result set");
   const seen=new Set(),records=[];
   for(const item of raw.results){
+   if (workType && item?.type !== workType) continue;
    const title=clean(item?.title);
    const doi=normalizeDoi(item?.doi);
    const oid=clean(item?.id,200);
@@ -102,6 +106,13 @@ export async function discoverOpenAlex(query,contract,{fetcher=fetch,rows=10}={}
     claim_support:"UNVERIFIED",
     peer_review:"UNVERIFIED",
     publication_status:item?.is_retracted===true?"RETRACTED_NOTICE":"UNVERIFIED",
+    ...(workType ? {metadata_language:clean(item?.language,25), degree:null,
+      institutional_version_verification:"NOT_RUN",
+      repository_candidates:(Array.isArray(item?.locations)?item.locations:[])
+        .filter(location=>location?.source?.type==="repository" && safeUrl(location.landing_page_url))
+        .slice(0,25).map(location=>({name:clean(location.source.display_name,250),
+          url:safeUrl(location.landing_page_url), reported_license:clean(location.license,100),
+          reported_version:clean(location.version,100), access_status:"LINK_ONLY"}))} : {}),
     screening_decision:"PENDING"
    });
   }
@@ -158,25 +169,145 @@ export async function discoverDoaj(query,contract,{fetcher=fetch,rows=10}={}){
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or malformed DOAJ response",ledger,records:[]}}
 }
 
-export async function discoverLiteratureMulti(query,contract,{providers=["crossref","openalex","doaj"],rows=10,fetcher=fetch}={}){
- const allowed=new Set(["crossref","openalex","doaj"]);
- if(!Array.isArray(providers)||!providers.length||providers.some(p=>!allowed.has(p))||new Set(providers).size!==providers.length)
-  throw Error("Unique valid providers (crossref, openalex, doaj) required");
+export const MOS_DISCOVERY_PROVIDERS=Object.freeze(["crossref","openalex","doaj","arxiv","hal","zenodo","datacite","openaire","eric","europe_pmc"]);
+export const DISSERTATION_CAPABLE_PROVIDERS=new Set(["openalex","hal","eric"]);
+
+function parseAtomFeedRecords(xml,rows){
+ if(typeof xml!=="string"||xml.length>2_000_000||/<!DOCTYPE|<!ENTITY/iu.test(xml)||!/<feed\b[^>]*xmlns=["']http:\/\/www\.w3\.org\/2005\/Atom["']/iu.test(xml)){
+  throw Error("Invalid Atom feed");
+ }
+ const decodeXml=s=>String(s??"").replace(/&(amp|lt|gt|quot|apos);/gu,(_,e)=>({amp:"&",lt:"<",gt:">",quot:'"',apos:"'"}[e])).replace(/\s+/gu," ").trim();
+ const tag=(block,name)=>{const m=block.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`,"u"));return m?decodeXml(m[1]):null};
+ const records=[],seen=new Set();
+ for(const [,entry] of xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gu)){
+  const rawId=tag(entry,"id"),title=clean(tag(entry,"title"));
+  if(!rawId||!title||!/^https?:\/\/arxiv\.org\/abs\//iu.test(rawId))continue;
+  const arxivId=rawId.replace(/^https?:\/\/arxiv\.org\/abs\//iu,"");
+  if(seen.has(arxivId))continue;seen.add(arxivId);
+  const authors=[...entry.matchAll(/<author\b[^>]*>[\s\S]*?<name>([^<]+)<\/name>[\s\S]*?<\/author>/gu)].slice(0,50).map(m=>clean(decodeXml(m[1]),150)).filter(Boolean);
+  const pub=tag(entry,"published");const year=pub&&/^\d{4}/.test(pub)?Number(pub.slice(0,4)):null;
+  const abs=clean(tag(entry,"summary"),4000);
+  records.push({doi:null,arxiv_id:arxivId,title,year,authors,type:"preprint",journal:"arXiv",source_url:safeUrl(rawId),oa_url:safeUrl(rawId.replace("/abs/","/pdf/")),is_oa:true,abstract:abs,access_level:abs?"ABSTRACT_AVAILABLE":"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"PREPRINT_NOT_PEER_REVIEWED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+  if(records.length>=rows)break;
+ }
+ return records;
+}
+
+export async function discoverProtocolProvider(provider,query,contract,{fetcher=fetch,rows=10,workType}={}){
  const gate=checkSearchGate(query,contract,rows,50);
  if(gate)return gate;
- const runners={crossref:discoverLiterature,openalex:discoverOpenAlex,doaj:discoverDoaj};
+ const ledger={provider,query_sha256:createHash("sha256").update(query).digest("hex"),requested_rows:rows,checked_at:new Date().toISOString(),coverage:"bounded multilingual MOS metadata search"};
+ const specs={
+  arxiv:()=>{const u=new URL("https://export.arxiv.org/api/query");u.search=new URLSearchParams({search_query:`all:${query}`,start:"0",max_results:String(rows)});return {url:u,accept:"application/atom+xml",format:"atom"};},
+  hal:()=>{const u=new URL("https://api.archives-ouvertes.fr/search/");u.search=new URLSearchParams({q:query,rows:String(rows),wt:"json",fl:"halId_s,doiId_s,title_s,authFullName_s,producedDateY_i,docType_s,language_s,uri_s,licence_s,abstract_s"});if(workType==="dissertation")u.searchParams.set("fq","docType_s:THESE");return {url:u,accept:"application/json",format:"json"};},
+  zenodo:()=>{const u=new URL("https://zenodo.org/api/records");u.search=new URLSearchParams({q:query,size:String(rows)});return {url:u,accept:"application/json",format:"json"};},
+  datacite:()=>{const u=new URL("https://api.datacite.org/dois");u.search=new URLSearchParams({query,"page[size]":String(rows)});return {url:u,accept:"application/vnd.api+json, application/json",format:"json"};},
+  openaire:()=>{const u=new URL("https://api.openaire.eu/graph/v4/research-products");u.search=new URLSearchParams({search:query,pageSize:String(rows)});return {url:u,accept:"application/json",format:"json"};},
+  eric:()=>{const u=new URL("https://api.ies.ed.gov/eric/");u.search=new URLSearchParams({search:workType==="dissertation"?`(${query}) AND publicationtype:"Dissertations/Theses"`:query,rows:String(rows),format:"json"});return {url:u,accept:"application/json",format:"json"};},
+  europe_pmc:()=>{const u=new URL("https://www.ebi.ac.uk/europepmc/webservices/rest/search");u.search=new URLSearchParams({query,format:"json",pageSize:String(rows),resultType:"lite"});return {url:u,accept:"application/json",format:"json"};}
+ };
+ if(!Object.hasOwn(specs,provider))throw Error("Unsupported protocol provider: "+provider);
+ const {url,accept,format}=specs[provider]();
+ try{
+  const response=await fetcher(url.toString(),{headers:{Accept:accept},redirect:"error",signal:AbortSignal.timeout(15000)});
+  if(!response.ok)return {status:"UNVERIFIED",http_status:response.status,ledger,records:[]};
+  if(format==="atom"){
+   const records=parseAtomFeedRecords(await response.text(),rows);
+   return {status:"METADATA_CANDIDATES",ledger,records,discarded:0,reported_total:null,full_text_review:"NOT_RUN",completeness:"NOT_ESTABLISHED"};
+  }
+  const raw=await response.json();
+  const records=[];let reported=null;
+  if(provider==="hal"){
+   const docs=raw?.response?.docs;if(!Array.isArray(docs))throw Error("Invalid HAL payload");
+   reported=Number.isInteger(raw?.response?.numFound)?raw.response.numFound:null;
+   for(const d of docs.slice(0,rows)){
+    const title=clean(Array.isArray(d?.title_s)?d.title_s[0]:d?.title_s);if(!title)continue;
+    const doi=normalizeDoi(d?.doiId_s),abs=clean(Array.isArray(d?.abstract_s)?d.abstract_s[0]:d?.abstract_s,4000);
+    records.push({doi,hal_id:clean(d?.halId_s,80),title,year:Number.isInteger(d?.producedDateY_i)?d.producedDateY_i:null,authors:Array.isArray(d?.authFullName_s)?d.authFullName_s.slice(0,50).map(a=>clean(a,150)).filter(Boolean):[],type:d?.docType_s==="THESE"?"dissertation":clean(d?.docType_s,60),journal:clean(d?.docType_s==="THESE"?"HAL / TEL Theses":"HAL Open Archive"),metadata_language:Array.isArray(d?.language_s)?clean(d.language_s[0],25):clean(d?.language_s,25),license:Array.isArray(d?.licence_s)?clean(d.licence_s[0],120):clean(d?.licence_s,120),source_url:safeUrl(d?.uri_s)??(doi?"https://doi.org/"+encodeURI(doi):null),oa_url:safeUrl(d?.uri_s),is_oa:true,abstract:abs,access_level:abs?"ABSTRACT_AVAILABLE":"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }else if(provider==="zenodo"){
+   const hits=raw?.hits?.hits;if(!Array.isArray(hits))throw Error("Invalid Zenodo payload");
+   reported=Number.isInteger(raw?.hits?.total)?raw.hits.total:null;
+   for(const h of hits.slice(0,rows)){
+    const m=h?.metadata??{};const title=clean(h?.title??m?.title);if(!title)continue;
+    const doi=normalizeDoi(h?.doi??m?.doi);const yStr=String(m?.publication_date??"").slice(0,4);const year=/^\d{4}$/.test(yStr)?Number(yStr):null;
+    const abs=clean(m?.description,4000);const lic=clean(typeof m?.license==="object"?m.license?.id:m?.license,100);
+    records.push({doi,zenodo_id:clean(String(h?.id??""),60),title,year,authors:Array.isArray(m?.creators)?m.creators.slice(0,50).map(c=>clean(c?.name,150)).filter(Boolean):[],type:clean(m?.resource_type?.type??"record",80),journal:"Zenodo",license:lic,source_url:safeUrl(h?.links?.self_html)??(doi?"https://doi.org/"+encodeURI(doi):null),oa_url:safeUrl(h?.links?.self_html),is_oa:m?.access_right==="open",abstract:abs,access_level:abs?"ABSTRACT_AVAILABLE":"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }else if(provider==="datacite"){
+   const items=raw?.data;if(!Array.isArray(items))throw Error("Invalid DataCite payload");
+   reported=Number.isInteger(raw?.meta?.total)?raw.meta.total:null;
+   for(const item of items.slice(0,rows)){
+    const a=item?.attributes??{};const title=clean(a?.titles?.[0]?.title);if(!title)continue;
+    const doi=normalizeDoi(a?.doi);const abs=clean(a?.descriptions?.[0]?.description,4000);
+    records.push({doi,title,year:Number.isInteger(a?.publicationYear)?a.publicationYear:null,authors:Array.isArray(a?.creators)?a.creators.slice(0,50).map(c=>clean(c?.name,150)).filter(Boolean):[],type:clean(a?.types?.resourceTypeGeneral,80),journal:clean(a?.publisher,200),metadata_language:clean(a?.language,25),license:clean(a?.rightsList?.[0]?.rightsUri??a?.rightsList?.[0]?.rights,150),source_url:doi?"https://doi.org/"+encodeURI(doi):safeUrl(a?.url),oa_url:null,is_oa:false,abstract:abs,access_level:abs?"ABSTRACT_AVAILABLE":"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }else if(provider==="openaire"){
+   const items=raw?.results;if(!Array.isArray(items))throw Error("Invalid OpenAIRE payload");
+   reported=Number.isInteger(raw?.header?.numFound)?raw.header.numFound:null;
+   for(const item of items.slice(0,rows)){
+    const title=clean(item?.mainTitle??item?.title);if(!title)continue;
+    const doi=normalizeDoi((item?.pids??[]).find(p=>String(p?.scheme).toLowerCase()==="doi")?.value);
+    const urls=(item?.instances??[]).flatMap(i=>i?.urls??[]).map(safeUrl).filter(Boolean);
+    const yStr=String(item?.publicationDate??"").slice(0,4);
+    records.push({doi,openaire_id:clean(item?.id,120),title,year:/^\d{4}$/.test(yStr)?Number(yStr):null,authors:Array.isArray(item?.authors)?item.authors.slice(0,50).map(a=>clean(a?.fullName??a?.name,150)).filter(Boolean):[],type:clean(item?.type,80),journal:"OpenAIRE Graph",metadata_language:clean(item?.language?.code,25),source_url:doi?"https://doi.org/"+encodeURI(doi):(urls[0]??null),oa_url:urls[0]??null,is_oa:Boolean(urls.length),abstract:clean(Array.isArray(item?.descriptions)?item.descriptions[0]:null,4000),access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }else if(provider==="eric"){
+   const docs=raw?.response?.docs;if(!Array.isArray(docs))throw Error("Invalid ERIC payload");
+   reported=Number.isInteger(raw?.response?.numFound)?raw.response.numFound:null;
+   for(const d of docs.slice(0,rows)){
+    const title=clean(d?.title);if(!title)continue;
+    const eid=clean(d?.id,40),abs=clean(d?.description,4000);
+    records.push({doi:null,eric_id:eid,title,year:Number.isInteger(d?.publicationdateyear)?d.publicationdateyear:null,authors:Array.isArray(d?.author)?d.author.slice(0,50).map(a=>clean(a,150)).filter(Boolean):[],type:workType==="dissertation"?"dissertation":"eric-record",journal:clean(d?.source??"ERIC"),source_url:safeUrl(d?.url)??(eid?`https://eric.ed.gov/?id=${encodeURIComponent(eid)}`:null),oa_url:safeUrl(d?.url),is_oa:Boolean(d?.url),abstract:abs,access_level:abs?"ABSTRACT_AVAILABLE":"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }else if(provider==="europe_pmc"){
+   const docs=raw?.resultList?.result;if(!Array.isArray(docs))throw Error("Invalid Europe PMC payload");
+   reported=Number.isInteger(raw?.hitCount)?raw.hitCount:null;
+   for(const r of docs.slice(0,rows)){
+    const title=clean(r?.title);if(!title)continue;
+    const doi=normalizeDoi(r?.doi),pmcid=clean(r?.pmcid,40);
+    const oaUrl=pmcid&&/^PMC\d+$/u.test(pmcid)?`https://europepmc.org/articles/${pmcid}`:null;
+    const y=Number.parseInt(String(r?.pubYear??""),10);
+    records.push({doi,pmcid,title,year:Number.isInteger(y)?y:null,authors:typeof r?.authorString==="string"?r.authorString.split(", ").slice(0,50).filter(Boolean):[],type:clean(r?.pubType??"journal-article",80),journal:clean(r?.journalTitle,200),source_url:doi?"https://doi.org/"+encodeURI(doi):oaUrl,oa_url:oaUrl,is_oa:r?.isOpenAccess==="Y",abstract:null,access_level:"METADATA_ONLY",claim_support:"UNVERIFIED",peer_review:"UNVERIFIED",publication_status:"UNVERIFIED",screening_decision:"PENDING"});
+   }
+  }
+  return {status:"METADATA_CANDIDATES",ledger,records,discarded:0,reported_total:reported,full_text_review:"NOT_RUN",completeness:"NOT_ESTABLISHED"};
+ }catch{return {status:"UNVERIFIED",reason:`Network, timeout or malformed ${provider} response`,ledger,records:[]}}
+}
+
+export async function discoverLiteratureMulti(query,contract,{providers,rows=10,fetcher=fetch,workType}={}){
+ providers ??= workType === "dissertation" ? ["openalex"] : ["crossref", "openalex", "doaj"];
+ const allowed=new Set(MOS_DISCOVERY_PROVIDERS);
+ if(!Array.isArray(providers)||!providers.length||providers.some(p=>!allowed.has(p))||new Set(providers).size!==providers.length)
+  throw Error(`Unique valid providers (${MOS_DISCOVERY_PROVIDERS.join(", ")}) required`);
+ if (workType !== undefined && (workType !== "dissertation" || providers.some(p=>!DISSERTATION_CAPABLE_PROVIDERS.has(p))))
+  throw Error("Dissertation filtering currently supports openalex, hal, or eric");
+ const gate=checkSearchGate(query,contract,rows,50);
+ if(gate)return gate;
+ const runners={
+  crossref:discoverLiterature,
+  openalex:discoverOpenAlex,
+  doaj:discoverDoaj,
+  arxiv:(q,c,o)=>discoverProtocolProvider("arxiv",q,c,o),
+  hal:(q,c,o)=>discoverProtocolProvider("hal",q,c,o),
+  zenodo:(q,c,o)=>discoverProtocolProvider("zenodo",q,c,o),
+  datacite:(q,c,o)=>discoverProtocolProvider("datacite",q,c,o),
+  openaire:(q,c,o)=>discoverProtocolProvider("openaire",q,c,o),
+  eric:(q,c,o)=>discoverProtocolProvider("eric",q,c,o),
+  europe_pmc:(q,c,o)=>discoverProtocolProvider("europe_pmc",q,c,o),
+ };
  const providerResults=[];
  const merged=new Map();
  const identities=new Map();
  let totalRaw=0;
  for(const p of Object.keys(runners).filter(name=>providers.includes(name))){
-  const res=await runners[p](query,contract,{fetcher,rows});
+  const res=await runners[p](query,contract,{fetcher,rows,workType});
   providerResults.push({provider:p,status:res.status,http_status:res.http_status??null,returned:res.records?.length??0,reported_total:res.reported_total??null,reason:res.reason??null,ledger:res.ledger??null});
   for(const rec of res.records??[]){
    totalRaw++;
    const title=normalizeScholarTitle(rec.title);
    const workKey=title&&rec.year?JSON.stringify([title,rec.year]):null;
-   const key=rec.doi?"doi:"+rec.doi:JSON.stringify([p,rec.openalex_id??rec.doaj_id??totalRaw]);
+   const key=rec.doi?"doi:"+rec.doi:JSON.stringify([p,rec.openalex_id??rec.doaj_id??rec.arxiv_id??rec.hal_id??rec.zenodo_id??rec.openaire_id??rec.eric_id??rec.pmcid??totalRaw]);
    if(workKey){
     if(!identities.has(workKey))identities.set(workKey,new Set());
     identities.get(workKey).add(key);

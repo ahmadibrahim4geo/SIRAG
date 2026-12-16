@@ -1,0 +1,12 @@
+{
+  "literature-review-assistant-0.9.0-rc.1.zip": {
+    "sha256": "bb401d50828f5f47ed19e2f0d41fba4ac1816376b8185ef0ce0dacb1241394fb",
+    "members": 32,
+    "bytes": 74774
+  },
+  "sirag-framework-with-lra-0.9.0-rc.1.zip": {
+    "sha256": "bde774858445c1924d4d36fdb8ac658d01b7e5d6fe6d103cf326401a84da14aa",
+    "members": 1204,
+    "bytes": 6648074
+  }
+}

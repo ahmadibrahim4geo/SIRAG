@@ -680,6 +680,24 @@ python scripts/check_skill_archives.py dist/native --native --built-only</code><
     <!-- SECTION 6: GUARANTEES -->
     <section class="section-card" id="guarantees">
       <div class="lang-ar">
+        <h2>6. حزمة المعرفة اللغوية العربية الموسّعة (ALKP V2.0) وإعدادات §8.3</h2>
+        <p>تعمل حزمة <code>sirag-alkp</code> (الإصدار المرجعي <code>2.0-M0</code>: 50 بنكًا لغويًا <code>AL01..AL50</code>، و111 درسًا، و558 بطاقة قاعدة ذرية، و368 مثالًا مصنفًا، و26 وجهًا وخلافًا) كإضافة اختيارية بالكامل عبر الأوضاع <code>OFF / AUTO / LITE / STANDARD / EXPERT</code>:</p>
+        <pre><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
+python -m scripts.alkp.cli audit --text "شهدت المنطقه إنخفاضاً فى منسوب المياه" --contract-json "{\"allowed_operations\":[\"spelling_only\"]}"</code></pre>
+        <p>وعند ضبط <code>alkp_mode = OFF</code> يتابع <code>SIRAG Core</code> عمله المعتاد دون أي اعتماد على الحزمة أو المدونات الخارجية. راجع <a href="docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md">توثيق الحزمة اللغوية العربية</a>.</p>
+      </div>
+      <div class="lang-en">
+        <h2>6. Extended Arabic Linguistic Knowledge Pack (ALKP V2.0 &amp; §8.3 Settings)</h2>
+        <p>The optional <code>sirag-alkp</code> pack (baseline <code>2.0-M0</code>: 50 banks <code>AL01..AL50</code>, 111 lessons, 558 atomic rules, 368 curated examples, and 26 permissible variants/disputes) runs under explicit budget modes <code>OFF / AUTO / LITE / STANDARD / EXPERT</code>:</p>
+        <pre><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
+python -m scripts.alkp.cli audit --text "شهدت المنطقه إنخفاضاً فى منسوب المياه" --contract-json "{\"allowed_operations\":[\"spelling_only\"]}"</code></pre>
+        <p>With <code>alkp_mode = OFF</code>, <code>SIRAG Core</code> executes identically with zero pack dependency. See <a href="docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md">ALKP documentation</a>.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GUARANTEES -->
+    <section class="section-card" id="safety">
+      <div class="lang-ar">
         <h2>6. ضمانات الأمان وحدود الصدق العلمي في سِراج</h2>
         <ul>
           <li><strong>لا تعديل صامت على ملفك الأصلي:</strong> أي إخراج أو تصحيح أو إعادة ترقيم يُحفظ في <strong>نسخة جديدة منفصلة</strong> بعد موافقتك على النطاق.</li>

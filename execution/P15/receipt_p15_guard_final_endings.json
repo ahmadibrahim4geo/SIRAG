@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "scope": "PAIRED_FINAL_LETTER_DIAGNOSTIC_NO_GOLD_ADMISSION",
+  "plan_lines": [
+    145,
+    191,
+    192,
+    193,
+    235,
+    257,
+    258,
+    259,
+    738
+  ],
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "observed_at": "2026-12-13T18:28:15.229510+00:00",
+  "model": {
+    "format": "catt-encoder-only-stitched-v2",
+    "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "vocab_sha256": null,
+    "min_probability": 0.5,
+    "min_margin": 0.03
+  },
+  "environment": {
+    "python": "3.14.7",
+    "onnxruntime": "1.30.0",
+    "numpy": "2.5.3",
+    "provider": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "baseline_receipt": "execution/P15/receipt_p15_guard_shared_marks.json",
+  "tested_implementation": {
+    "guard_sha256": "d5f3f939a91d5b88a151178b375a566996294553b08250bcb5d5a59005ed3524",
+    "analyzer_sha256": "8569173fc4f1ffc9011e4361fd4663c3baed14c7c2a9f6ac3cc8473b4ec44982"
+  },
+  "private_document_aggregate": {
+    "paragraphs_audited": 37,
+    "final_letters_compared": 1546,
+    "final_letter_disagreements": {
+      "before": 241,
+      "after": 150
+    },
+    "agreement_metrics": {
+      "baseline": {
+        "internal_reference_marked": 4405,
+        "internal_predicted_marked": 4253,
+        "internal_covered": 4253,
+        "internal_correct": 4085,
+        "final_reference_marked": 1253,
+        "final_predicted_marked": 1104,
+        "final_covered": 1103,
+        "final_correct": 1013,
+        "letters": 7263,
+        "letter_errors": 561,
+        "letters_no_case": 5717,
+        "letter_errors_no_case": 320,
+        "words": 1546,
+        "word_errors": 342,
+        "evaluated_cases": 37,
+        "internal_precision": 0.9604984716670586,
+        "internal_coverage": 0.9654937570942111,
+        "final_precision": 0.917572463768116,
+        "final_coverage": 0.8802873104549083,
+        "der": 0.07724080958281702,
+        "der_no_case": 0.055973412629001226,
+        "wer": 0.22121604139715395
+      },
+      "after": {
+        "internal_reference_marked": 4405,
+        "internal_predicted_marked": 4253,
+        "internal_covered": 4253,
+        "internal_correct": 4112,
+        "final_reference_marked": 1253,
+        "final_predicted_marked": 1182,
+        "final_covered": 1181,
+        "final_correct": 1104,
+        "letters": 7263,
+        "letter_errors": 443,
+        "letters_no_case": 5717,
+        "letter_errors_no_case": 293,
+        "words": 1546,
+        "word_errors": 276,
+        "evaluated_cases": 37,
+        "internal_precision": 0.9668469315777098,
+        "internal_coverage": 0.9654937570942111,
+        "final_precision": 0.934010152284264,
+        "final_coverage": 0.942537909018356,
+        "der": 0.06099407958144017,
+        "der_no_case": 0.05125065593842924,
+        "wer": 0.17852522639068563
+      }
+    },
+    "attribution_counts": {
+      "before": {
+        "both_disagree/AMBIGUOUS_READING": 2,
+        "both_disagree/MODEL_UNCHANGED": 65,
+        "both_disagree_differently/AMBIGUOUS_READING": 8,
+        "guard_new_disagreement/AMBIGUOUS_READING": 128,
+        "guard_new_disagreement/RULE_ENDING_CONFLICT": 38,
+        "guard_repair/RULE_ENDING_CONFLICT": 2
+      },
+      "final": {
+        "both_disagree/AMBIGUOUS_READING": 3,
+        "both_disagree/MODEL_UNCHANGED": 65,
+        "both_disagree_differently/AMBIGUOUS_READING": 7,
+        "guard_new_disagreement/AMBIGUOUS_READING": 51,
+        "guard_new_disagreement/RULE_ENDING_CONFLICT": 24,
+        "guard_repair/RULE_ENDING_CONFLICT": 2
+      }
+    },
+    "reference_state": "UNVERIFIED_REVIEW_AND_REUSE_RIGHTS",
+    "gold_paragraphs_admitted": 0,
+    "public_release_overlap_by_split": {
+      "train": {
+        "lines_compared": 1739487,
+        "exact_cases": 0,
+        "long_excerpt_cases": 0,
+        "flagged_body_paragraphs_1_based": []
+      },
+      "val": {
+        "lines_compared": 2500,
+        "exact_cases": 0,
+        "long_excerpt_cases": 0,
+        "flagged_body_paragraphs_1_based": []
+      },
+      "test": {
+        "lines_compared": 2500,
+        "exact_cases": 0,
+        "long_excerpt_cases": 0,
+        "flagged_body_paragraphs_1_based": []
+      }
+    },
+    "privacy": "Aggregate diagnostic evidence only. Document name, text, file hash, and paragraph review details are kept out of the package."
+  },
+  "additional_diagnostic_strata": {
+    "sadeeddiac25_original": {
+      "before": {
+        "internal_reference_marked": 60066,
+        "internal_predicted_marked": 57302,
+        "internal_covered": 57201,
+        "internal_correct": 55143,
+        "final_reference_marked": 16352,
+        "final_predicted_marked": 15027,
+        "final_covered": 14942,
+        "final_correct": 13130,
+        "letters": 98775,
+        "letter_errors": 8331,
+        "letters_no_case": 77328,
+        "letter_errors_no_case": 5024,
+        "words": 21447,
+        "word_errors": 4930,
+        "evaluated_cases": 446,
+        "internal_precision": 0.9623224320268053,
+        "internal_coverage": 0.9523024672859854,
+        "final_precision": 0.8737605643175618,
+        "final_coverage": 0.9137720156555773,
+        "der": 0.08434320425208808,
+        "der_no_case": 0.06496999793089178,
+        "wer": 0.22986897934443046
+      },
+      "after": {
+        "internal_reference_marked": 60066,
+        "internal_predicted_marked": 57302,
+        "internal_covered": 57201,
+        "internal_correct": 55222,
+        "final_reference_marked": 16352,
+        "final_predicted_marked": 15269,
+        "final_covered": 15184,
+        "final_correct": 13432,
+        "letters": 98775,
+        "letter_errors": 7950,
+        "letters_no_case": 77328,
+        "letter_errors_no_case": 4945,
+        "words": 21447,
+        "word_errors": 4699,
+        "evaluated_cases": 446,
+        "internal_precision": 0.9637010924575058,
+        "internal_coverage": 0.9523024672859854,
+        "final_precision": 0.8796908769402056,
+        "final_coverage": 0.9285714285714286,
+        "der": 0.08048595292331055,
+        "der_no_case": 0.06394837575005173,
+        "wer": 0.21909824217839324
+      }
+    },
+    "wikinews2024": {
+      "before": {
+        "internal_reference_marked": 30004,
+        "internal_predicted_marked": 23074,
+        "internal_covered": 23013,
+        "internal_correct": 22086,
+        "final_reference_marked": 7356,
+        "final_predicted_marked": 5925,
+        "final_covered": 5905,
+        "final_correct": 5233,
+        "letters": 45433,
+        "letter_errors": 10121,
+        "letters_no_case": 36292,
+        "letter_errors_no_case": 7979,
+        "words": 9141,
+        "word_errors": 4835,
+        "evaluated_cases": 356,
+        "internal_precision": 0.9571812429574412,
+        "internal_coverage": 0.7669977336355153,
+        "final_precision": 0.8832067510548524,
+        "final_coverage": 0.8027460576400217,
+        "der": 0.22276759183853145,
+        "der_no_case": 0.21985561556265842,
+        "wer": 0.5289355650366481
+      },
+      "after": {
+        "internal_reference_marked": 30004,
+        "internal_predicted_marked": 23074,
+        "internal_covered": 23013,
+        "internal_correct": 22119,
+        "final_reference_marked": 7356,
+        "final_predicted_marked": 5987,
+        "final_covered": 5967,
+        "final_correct": 5312,
+        "letters": 45433,
+        "letter_errors": 10009,
+        "letters_no_case": 36292,
+        "letter_errors_no_case": 7946,
+        "words": 9141,
+        "word_errors": 4766,
+        "evaluated_cases": 356,
+        "internal_precision": 0.958611424113721,
+        "internal_coverage": 0.7669977336355153,
+        "final_precision": 0.8872557207282445,
+        "final_coverage": 0.8111745513866232,
+        "der": 0.22030242334866726,
+        "der_no_case": 0.21894632425878982,
+        "wer": 0.5213871567662182
+      }
+    },
+    "tanzil_heldout_diagnostic": {
+      "before": {
+        "internal_reference_marked": 39155,
+        "internal_predicted_marked": 38913,
+        "internal_covered": 38483,
+        "internal_correct": 37059,
+        "final_reference_marked": 9947,
+        "final_predicted_marked": 10610,
+        "final_covered": 9722,
+        "final_correct": 9235,
+        "letters": 64850,
+        "letter_errors": 4126,
+        "letters_no_case": 49652,
+        "letter_errors_no_case": 2526,
+        "words": 15198,
+        "word_errors": 3404,
+        "evaluated_cases": 1218,
+        "internal_precision": 0.9523552540282167,
+        "internal_coverage": 0.9828374409398545,
+        "final_precision": 0.8704052780395853,
+        "final_coverage": 0.9773801146074194,
+        "der": 0.06362374710871241,
+        "der_no_case": 0.05087408362200918,
+        "wer": 0.22397683905777077
+      },
+      "after": {
+        "internal_reference_marked": 39155,
+        "internal_predicted_marked": 38913,
+        "internal_covered": 38483,
+        "internal_correct": 37061,
+        "final_reference_marked": 9947,
+        "final_predicted_marked": 10646,
+        "final_covered": 9758,
+        "final_correct": 9288,
+        "letters": 64850,
+        "letter_errors": 4071,
+        "letters_no_case": 49652,
+        "letter_errors_no_case": 2524,
+        "words": 15198,
+        "word_errors": 3364,
+        "evaluated_cases": 1218,
+        "internal_precision": 0.952406650733688,
+        "internal_coverage": 0.9828374409398545,
+        "final_precision": 0.8724403531842946,
+        "final_coverage": 0.9809992962702322,
+        "der": 0.06277563608326908,
+        "der_no_case": 0.05083380327076452,
+        "wer": 0.22134491380444796
+      }
+    }
+  },
+  "changes": [
+    "Permit confidence-filtered case only for identical spelling-compatible nominal forms.",
+    "Withhold tanween after the definite article and retain abstention when lexical form or grammatical category differs.",
+    "Prevent singular stem endings from being classified as the plural suffix in attested verbs, avoid indicative endings on recognized nominal terms, apply the established pronunciation of the preposition عن before the article, and remove assimilation shadda when deriving a term's bare alias.",
+    "Nominal complements after direct genitive prepositions do not receive an indicative imperfect ending."
+  ],
+  "live_protection_smoke": {
+    "cases": 5,
+    "protected_kinds": [
+      "Quranic quotation",
+      "EPSG",
+      "URL",
+      "DOI",
+      "Math"
+    ],
+    "result": "PASS_WITHIN_SMOKE_SCOPE"
+  },
+  "upstream_stage_evidence": {
+    "release": "https://github.com/abjadai/catt/releases",
+    "methods": "https://arxiv.org/html/2407.03236#S3.SS1",
+    "finding": "The release identifies the Tashkeela splits, pretrained weights and the Noisy Student ONNX lineage. The release and paper did not provide the model-bound inventories needed for the pretraining and pseudo-label text overlap checks.",
+    "earlier_training_comparison": "execution/P15/receipt_aud03_thesis_and_reference_prep.json"
+  },
+  "acceptance": {
+    "AUD-03": "BLOCKED_EXTERNAL",
+    "G15-01": "BLOCKED_EXTERNAL",
+    "G15-02": "BLOCKED_EXTERNAL",
+    "G15-03": "BLOCKED_EXTERNAL",
+    "required": [
+      "Documented rights and independent review of the supplied reference, across the seven planned academic disciplines and 1,000 eligible paragraphs.",
+      "Complete model-bound source comparison including unpublished stages, and a separate independently reviewed classical benchmark.",
+      "Frozen evaluation on eligible inputs with the thresholds in the plan."
+    ]
+  }
+}

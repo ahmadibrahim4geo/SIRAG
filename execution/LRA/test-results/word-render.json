@@ -1,0 +1,14 @@
+{
+  "word_version": "16.0",
+  "pdf": "synthetic-scoped-chapter.pdf",
+  "sha256": "7c9901ac37163015094c32948fee52e3694df1d2f951481bdbc31b21e623c8d8",
+  "pages": 1,
+  "arabic_text_observed": true,
+  "inline_citation_observed": true,
+  "renderer": "Microsoft Word COM",
+  "native_fields_requested": false,
+  "visual_review": {
+    "kind": "agent",
+    "observed": "One page, RTL Arabic excerpt and cite key legible; fixture title repeats its section heading."
+  }
+}

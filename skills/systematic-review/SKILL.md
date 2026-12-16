@@ -30,3 +30,5 @@ Use `reviewLedger` for explicit screening decisions, duplicate originals, exclus
 See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
 
 See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISCOVERY.md). Distinguish declared record/report counts or service metadata from actual verified research and data access.
+
+For imported records, custody manifests, multi-study reports and appraisal, use the [Literature Review Assistant](../../integrations/literature-review-assistant/SKILL.md). Its screening wrapper reuses this mode's SIRAG reconciler and preserves unresolved decisions.

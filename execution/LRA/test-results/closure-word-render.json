@@ -1,0 +1,25 @@
+{
+  "word_version": "16.0",
+  "source_sha256": "edd6642e6487a017dcb838fab5785fd6c08c0299a968a040bb54d92a1d1419ec",
+  "footer_fields_refreshed": true,
+  "exports": 2,
+  "rendered_pages": [
+    {
+      "file": "closure-scoped-chapter.pdf",
+      "sha256": "9f508a701c6a850c50ab5886bd30923f7219eb6e6ab2c79b72229af497ba6c66",
+      "physical_page": 1,
+      "printed_page": "7",
+      "expected": "7"
+    },
+    {
+      "file": "closure-repeat.pdf",
+      "sha256": "1eafa87483cec8b27e1b3750e76524605b4fb566fc63a54cde7f159c9530efcf",
+      "physical_page": 1,
+      "printed_page": "7",
+      "expected": "7"
+    }
+  ],
+  "stable_after_two_refreshes": true,
+  "visual_review": "The Arabic chapter title appears once. Numeric citation [1] and its bibliography entry are legible.",
+  "bibliography_in_docx": true
+}

@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "benchmark": "B3 / UD Arabic-PADT test",
+  "observed_at": "2026-12-12T14:08:44.278327+00:00",
+  "diacritization_mode": "D5_FULL (rules only)",
+  "source": {
+    "url": "https://universaldependencies.org/treebanks/ar_padt/index.html",
+    "license": "CC BY-NC-SA 3.0; local evaluation, no source data distributed",
+    "sha256": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402",
+    "acquisition": "Previously registered local cache. Original corpus bytes were neither transferred nor bundled.",
+    "dataset_repository": "https://github.com/UniversalDependencies/UD_Arabic-PADT"
+  },
+  "scope": "Rule-based POS family compatibility and ordinary harakat on single aligned Arabic surface words. Dependency pairs reuse the independent UD relation labels and score the two endings, without predicting the dependency itself.",
+  "acceptance_use": "PADT_DIAGNOSTIC_NOT_ACADEMIC_MSA_OR_CLASSICAL_ACCEPTANCE",
+  "counts": {
+    "base_character_errors": 0,
+    "sentences": 680,
+    "fused_surface_ranges": 3864,
+    "fused_syntactic_words": 7927,
+    "syntactic_words": 28264,
+    "eligible_arabic_surface_words": 17758,
+    "aligned_words": 17758,
+    "pos_decisions": 8924,
+    "pos_compatible": 7910,
+    "pos_non_candidate_decisions": 7556,
+    "pos_non_candidate_compatible": 6840,
+    "vform_unaligned_or_missing": 1360
+  },
+  "pos_predicted": {
+    "UNKNOWN": 8834,
+    "PROPN": 86,
+    "NOMINAL": 5498,
+    "PART": 1596,
+    "NOMINAL_CANDIDATE": 1341,
+    "PRON": 285,
+    "VERB": 76,
+    "VERB_CANDIDATE": 27,
+    "NOUN": 15
+  },
+  "pos_confusion": [
+    {
+      "ud": "ADJ",
+      "sirag": "NOMINAL",
+      "count": 1516
+    },
+    {
+      "ud": "ADJ",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 51
+    },
+    {
+      "ud": "ADJ",
+      "sirag": "PROPN",
+      "count": 11
+    },
+    {
+      "ud": "ADJ",
+      "sirag": "UNKNOWN",
+      "count": 1228
+    },
+    {
+      "ud": "ADP",
+      "sirag": "NOMINAL",
+      "count": 8
+    },
+    {
+      "ud": "ADP",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 46
+    },
+    {
+      "ud": "ADP",
+      "sirag": "PART",
+      "count": 1461
+    },
+    {
+      "ud": "ADP",
+      "sirag": "UNKNOWN",
+      "count": 1350
+    },
+    {
+      "ud": "ADV",
+      "sirag": "NOMINAL",
+      "count": 1
+    },
+    {
+      "ud": "ADV",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 6
+    },
+    {
+      "ud": "ADV",
+      "sirag": "UNKNOWN",
+      "count": 80
+    },
+    {
+      "ud": "AUX",
+      "sirag": "PART",
+      "count": 6
+    },
+    {
+      "ud": "AUX",
+      "sirag": "UNKNOWN",
+      "count": 62
+    },
+    {
+      "ud": "CCONJ",
+      "sirag": "NOMINAL",
+      "count": 2
+    },
+    {
+      "ud": "CCONJ",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 1
+    },
+    {
+      "ud": "CCONJ",
+      "sirag": "PART",
+      "count": 61
+    },
+    {
+      "ud": "CCONJ",
+      "sirag": "UNKNOWN",
+      "count": 241
+    },
+    {
+      "ud": "DET",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 70
+    },
+    {
+      "ud": "DET",
+      "sirag": "PRON",
+      "count": 223
+    },
+    {
+      "ud": "DET",
+      "sirag": "UNKNOWN",
+      "count": 217
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "NOMINAL",
+      "count": 3625
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 992
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "NOUN",
+      "count": 15
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "PROPN",
+      "count": 60
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "UNKNOWN",
+      "count": 2722
+    },
+    {
+      "ud": "NOUN",
+      "sirag": "VERB",
+      "count": 17
+    },
+    {
+      "ud": "NUM",
+      "sirag": "NOMINAL",
+      "count": 90
+    },
+    {
+      "ud": "NUM",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 10
+    },
+    {
+      "ud": "NUM",
+      "sirag": "UNKNOWN",
+      "count": 157
+    },
+    {
+      "ud": "PART",
+      "sirag": "PART",
+      "count": 67
+    },
+    {
+      "ud": "PART",
+      "sirag": "UNKNOWN",
+      "count": 99
+    },
+    {
+      "ud": "PRON",
+      "sirag": "PRON",
+      "count": 36
+    },
+    {
+      "ud": "PRON",
+      "sirag": "UNKNOWN",
+      "count": 3
+    },
+    {
+      "ud": "PROPN",
+      "sirag": "UNKNOWN",
+      "count": 25
+    },
+    {
+      "ud": "PUNCT",
+      "sirag": "UNKNOWN",
+      "count": 20
+    },
+    {
+      "ud": "SCONJ",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 68
+    },
+    {
+      "ud": "SCONJ",
+      "sirag": "UNKNOWN",
+      "count": 350
+    },
+    {
+      "ud": "VERB",
+      "sirag": "NOMINAL",
+      "count": 3
+    },
+    {
+      "ud": "VERB",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 14
+    },
+    {
+      "ud": "VERB",
+      "sirag": "UNKNOWN",
+      "count": 1307
+    },
+    {
+      "ud": "VERB",
+      "sirag": "VERB",
+      "count": 59
+    },
+    {
+      "ud": "VERB",
+      "sirag": "VERB_CANDIDATE",
+      "count": 27
+    },
+    {
+      "ud": "X",
+      "sirag": "NOMINAL",
+      "count": 253
+    },
+    {
+      "ud": "X",
+      "sirag": "NOMINAL_CANDIDATE",
+      "count": 83
+    },
+    {
+      "ud": "X",
+      "sirag": "PART",
+      "count": 1
+    },
+    {
+      "ud": "X",
+      "sirag": "PRON",
+      "count": 26
+    },
+    {
+      "ud": "X",
+      "sirag": "PROPN",
+      "count": 15
+    },
+    {
+      "ud": "X",
+      "sirag": "UNKNOWN",
+      "count": 973
+    }
+  ],
+  "diacritics": {
+    "internal_positions": 62107,
+    "internal_reference_marked": 39102,
+    "internal_predicted_marked": 2505,
+    "internal_covered": 2403,
+    "internal_correct": 2403,
+    "internal_errors": 36801,
+    "final_positions": 16398,
+    "final_reference_marked": 11076,
+    "final_predicted_marked": 1661,
+    "final_covered": 1514,
+    "final_correct": 1307,
+    "final_errors": 9916
+  },
+  "rates": {
+    "pos_coverage_over_eligible": 0.5025340691519316,
+    "pos_compatibility_on_decisions": 0.8863738233975795,
+    "pos_compatibility_without_candidates": 0.9052408681842244,
+    "internal_precision": 0.9592814371257485,
+    "internal_coverage": 0.06145465705079024,
+    "internal_der": 0.5925419034891397,
+    "final_precision": 0.7868753762793498,
+    "final_coverage": 0.13669194655110148,
+    "final_der": 0.6047078912062447
+  },
+  "dependency_endings": {
+    "amod": {
+      "total_reference_pairs": 2278,
+      "aligned_pairs_with_both_ends_marked_in_gold": 1508,
+      "both_ends_covered": 124,
+      "both_ends_correct": 116
+    },
+    "nmod": {
+      "total_reference_pairs": 3860,
+      "aligned_pairs_with_both_ends_marked_in_gold": 2005,
+      "both_ends_covered": 9,
+      "both_ends_correct": 0
+    },
+    "conj": {
+      "total_reference_pairs": 1223,
+      "aligned_pairs_with_both_ends_marked_in_gold": 129,
+      "both_ends_covered": 7,
+      "both_ends_correct": 7
+    }
+  },
+  "scorer": {
+    "path": "scripts/evaluate_p15_padt.py",
+    "sha256": "a1f805a7387b1323bef15506f23417dde0acfcd3a51e5f9c5fd51f7e674153bb"
+  },
+  "reproduced_at": "2026-12-12T14:15:27.754640+00:00"
+}

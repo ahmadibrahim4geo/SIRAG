@@ -56,6 +56,8 @@ def build_index_markdown() -> tuple[str, dict]:
     md = "\n".join([
         "# SIRAG `docs/` Lifecycle Index (`F-13` / `G14-23`)",
         "",
+        "- [Literature Review Assistant installation and usage](../integrations/literature-review-assistant/README.md).",
+        "",
         "> **Purpose:** Prevents agents and contributors from applying superseded historical rules. Every file in `docs/` is explicitly classified as `CURRENT`, `SUPERSEDED_BY`, or `HISTORICAL`.",
         "",
         f"- **Total indexed files in `docs/`:** `{len(files)}`",

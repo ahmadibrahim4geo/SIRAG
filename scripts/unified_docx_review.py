@@ -16,9 +16,16 @@ from lxml import etree
 from docx_review import NS, tag, safe_members, load_main, digest, parser
 from academic_docx import R_ORDER, setprop, props
 from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_ranges
-from cross_run_review import apply_spans
+from cross_run_review import apply_spans, run_fragment
 from word_revisions import track as track_revisions, eligible as track_eligible
 import advisory_paragraphs as ap
+from diacritization.quran_verifier import find_quotations, verify_quotations
+from diacritization.morph_syntax_analyzer import AR_WORD_RE
+from diacritization.neural_backend import BackendUnavailable, OnnxDiacritizer
+from diacritization.protected_spans import verify_protected_ranges
+from diacritization.selective_engine import apply_mode_diacritization
+from diacritization.unicode_contract import explain_diacritic_diff, strip_word_marks
+from manuscript_citations import audit_document_citations, audit_text_document_citations, citation_review_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 RHETORIC_RULES_PATH = ROOT / "knowledge" / "terminology" / "arabic-rhetoric-syntax-rules.json"
@@ -41,9 +48,141 @@ SIRAG_REVIEW_BLOCK_MARKERS = (
     "[مقترح اختصار",
     "[مقترح حذف",
     "[ملاحظة استكمال بيانات",
+    "[تنبيه علمي/دلالي",
+    "[مفتاح الألوان",
     "السبب والدليل:",
     "[SIRAG-REVIEW-BLOCK",
 )
+
+CATEGORY_PALETTE = {
+    "spelling": {"color": "C00000", "label_ar": "خطأ إملائي قطعي", "strike": False},
+    "grammar": {"color": "1D4ED8", "label_ar": "خطأ نحوي/صرفي", "strike": False},
+    "punctuation": {"color": "0F766E", "label_ar": "علامات الترقيم", "strike": False},
+    "style": {"color": "B45309", "label_ar": "ركاكة وتحسين أسلوب", "strike": False},
+    "redundancy": {"color": "7C3AED", "label_ar": "حشو وتكرار يُستغنى عنه", "strike": True},
+    "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "strike": True},
+    "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "strike": True},
+    "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "strike": False},
+    "scientific": {"color": "8B0000", "label_ar": "تنبيه علمي/دلالي", "strike": False},
+}
+
+
+def _category_style(category: str, classification: str = "", *, color_by_category: bool = False) -> tuple[str, bool, str]:
+    info = CATEGORY_PALETTE.get(category)
+    if info is None and classification == "SCIENTIFIC_REVIEW":
+        info = CATEGORY_PALETTE["scientific"]
+    if info is None:
+        info = CATEGORY_PALETTE["spelling"]
+    if not color_by_category:
+        return "C00000", False, info["label_ar"]
+    return info["color"], bool(info["strike"]), info["label_ar"]
+
+
+def build_categorized_report_markdown(audit_result: dict) -> str:
+    """Render all findings grouped into 5 clear Arabic researcher sections + optional scientific alerts."""
+    findings = list(audit_result.get("findings") or [])
+    buckets: dict[str, list[dict]] = {
+        "diacritization": [],
+        "spelling": [],
+        "grammar": [],
+        "style": [],
+        "redundancy": [],
+        "scientific": [],
+    }
+    for f in findings:
+        cat = f.get("category", "style")
+        if f.get("classification") == "SCIENTIFIC_REVIEW":
+            buckets["scientific"].append(f)
+        elif cat == "diacritization":
+            buckets["diacritization"].append(f)
+        elif cat == "spelling":
+            buckets["spelling"].append(f)
+        elif cat in ("grammar", "punctuation"):
+            buckets["grammar"].append(f)
+        elif cat in ("redundancy", "padding", "digression"):
+            buckets["redundancy"].append(f)
+        else:
+            buckets["style"].append(f)
+
+    saved_words = sum(
+        max(0, len((f.get("original") or "").split()) - len((f.get("suggestion") or "").split()))
+        for f in buckets["redundancy"]
+    )
+    sections = [
+        ("diacritization", "1. تغييرات التشكيل والضبط (#0B4D2C — أخضر)"),
+        ("spelling", "2. الأخطاء الإملائية القطعية (#C00000 — أحمر)"),
+        ("grammar", "3. الأخطاء النحوية والصرفية والترقيم (#1D4ED8 — أزرق)"),
+        ("style", "4. العبارات الركيكة وتصحيحها الأسلوبي (#B45309 — عنبري)"),
+        ("redundancy", f"5. الحشو والتكرار القابل للاستغناء عنه (#7C3AED — بنفسجي مشطوب | وفر تقديري: {saved_words} كلمة)"),
+        ("scientific", "6. التنبيهات العلمية والدلالية (#8B0000)"),
+    ]
+    lines = [
+        "# التقرير اللغوي المفروز — سِرَاج (SIRAG Categorized Review Report)",
+        "",
+        f"- بصمة الأصل (`SHA-256`): `{audit_result.get('source_sha256', '')}`",
+        f"- إجمالي الملاحظات: `{len(findings)}`",
+        "",
+    ]
+    for key, heading in sections:
+        items = buckets[key]
+        if key == "scientific" and not items:
+            continue
+        lines.append(f"## {heading} — ({len(items)})")
+        if not items:
+            lines.append("- لا توجد ملاحظات في هذه الفئة ضمن النطاق المفحوص.")
+            lines.append("")
+            continue
+        for item in items:
+            loc = item.get("location", {})
+            p_lbl = f"P{loc.get('paragraph_index', 0):03d}" if "paragraph_index" in loc else "N/A"
+            orig = item.get("original", "")
+            sugg = item.get("suggestion")
+            sugg_str = "حذف مقترح" if sugg == "" else (sugg if sugg is not None else "مراجعة دون استبدال تلقائي")
+            diff_note = ""
+            dd = item.get("diacritic_diff")
+            if isinstance(dd, dict) and dd.get("summary_ar"):
+                diff_note = f" | تفصيل الحركات: {dd['summary_ar']}"
+            lines.append(
+                f"- **[{item.get('finding_id', '')}] ({p_lbl})** «{orig}» ← «{sugg_str}» — {item.get('rationale', '')} (`{item.get('rule_id', '')}`){diff_note}"
+            )
+        lines.append("")
+    return "\n".join(lines)
+
+
+def _prepend_legend_block(root, findings: list[dict]) -> None:
+    """Prepend RTL color legend & category counts block to body in color-by-category deliverables."""
+    body = root.find(tag("body"))
+    if body is None:
+        return
+    counts: dict[str, int] = {}
+    for f in findings:
+        k = "scientific" if f.get("classification") == "SCIENTIFIC_REVIEW" else f.get("category", "style")
+        if k in ("padding", "digression"):
+            k = "redundancy"
+        counts[k] = counts.get(k, 0) + 1
+    p_el = etree.Element(tag("p"))
+    p_pr = etree.SubElement(p_el, tag("pPr"))
+    etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
+    r_head = etree.SubElement(p_el, tag("r"))
+    r_pr_h = etree.SubElement(r_head, tag("rPr"))
+    etree.SubElement(r_pr_h, tag("b"))
+    t_h = etree.SubElement(r_head, tag("t"))
+    t_h.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t_h.text = "[مفتاح الألوان وملخص الفئات — SIRAG] "
+    for cat in ("diacritization", "spelling", "grammar", "style", "redundancy", "scientific"):
+        info = CATEGORY_PALETTE[cat]
+        cnt = counts.get(cat, 0)
+        if cnt == 0:
+            continue
+        r_c = etree.SubElement(p_el, tag("r"))
+        r_pr = etree.SubElement(r_c, tag("rPr"))
+        etree.SubElement(r_pr, tag("color"), {tag("val"): info["color"]})
+        if info["strike"]:
+            etree.SubElement(r_pr, tag("strike"), {tag("val"): "1"})
+        t_c = etree.SubElement(r_c, tag("t"))
+        t_c.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        t_c.text = f"■ {info['label_ar']} ({cnt})  "
+    body.insert(0, p_el)
 
 P14_REDUNDANCY_PATTERNS = (
     (
@@ -95,6 +234,34 @@ P14_REDUNDANCY_PATTERNS = (
         "ACR-R01-INSTRUMENT-DUP",
         "إزالة الترادف الحرفي («بواسطة استخدام» ← «باستخدام»).",
     ),
+    (
+        r"مما\s+لا\s+شك\s+فيه\s+أن\s+",
+        "",
+        "padding",
+        "ACR-R02-CERTAINTY-PADDING",
+        "حذف عبارة التوكيد الإنشائية («مما لا شك فيه أن») في الكتابة العلمية المحايدة.",
+    ),
+    (
+        r"ومن\s+الجدير\s+بالذكر\s+أن\s+",
+        "",
+        "padding",
+        "ACR-R02-WORTH-MENTIONING",
+        "حذف العبارة الاستهلالية الإنشائية («ومن الجدير بالذكر أن») والبدء بالمعلومة مباشرة.",
+    ),
+    (
+        r"وتجدر\s+الإشارة\s+في\s+هذا\s+الإطار\s+إلى\s+أن\s+",
+        "",
+        "padding",
+        "ACR-R02-CONTEXT-FRAME-PADDING",
+        "حذف التمهيد الإنشائي («وتجدر الإشارة في هذا الإطار إلى أن»).",
+    ),
+    (
+        r"في\s+حقيقة\s+الأمر،?\s*",
+        "",
+        "padding",
+        "ACR-R02-IN-FACT-PADDING",
+        "حذف الحشو البلاغي («في حقيقة الأمر») لعدم إضافته دلالة علمية.",
+    ),
 )
 
 SUPPORTED_REVIEW_MODES = (
@@ -109,6 +276,8 @@ SUPPORTED_REVIEW_MODES = (
     "clean-revised-copy",
     "corrected-paragraphs",
 )
+DIA_REVIEW_MODES = ("D1", "D2", "D3", "D4", "D5", "D5_FULL", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY")
+DIA_REVIEW_BACKENDS = ("auto", "selective_safe", "morph_rule_enhanced", "hybrid_neural_guarded")
 
 
 def is_sirag_review_block_text(text: str) -> bool:
@@ -147,14 +316,79 @@ def _merge_nonoverlapping(candidates):
     return chosen, deferred
 
 
-def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=None, extra_findings=None):
+def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=None, extra_findings=None, alkp_mode="OFF"):
     if not isinstance(text, str):
         raise ValueError("String text required")
     cats = list(categories or ("spelling", "grammar", "punctuation", "style"))
     if is_sirag_review_block_text(text):
         return [], []
+    if str(alkp_mode or "OFF").upper() != "OFF":
+        import sys
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from scripts.alkp.contextual_auditor import audit_arabic_text_contextual
+        allowed_ops: list[str] = []
+        if cats == ["spelling"]:
+            allowed_ops = ["spelling_only"]
+        elif cats == ["punctuation"]:
+            allowed_ops = ["punctuation"]
+        else:
+            if "grammar" in cats:
+                allowed_ops.append("grammar_morphology")
+            if "punctuation" in cats:
+                allowed_ops.append("punctuation")
+            if any(c in cats for c in ("style", "redundancy", "padding", "digression")):
+                allowed_ops.append("rhetoric_review")
+            if "spelling" in cats:
+                allowed_ops.append("comprehensive_linguistic_review")
+        alkp_res = audit_arabic_text_contextual(
+            text,
+            turn_request={"alkp_mode": str(alkp_mode).upper(), "allowed_operations": allowed_ops or ["comprehensive_linguistic_review"]},
+        )
+        extra_findings = list(extra_findings or [])
+        for af in alkp_res.get("findings", []):
+            if "span" not in af:
+                continue
+            s, e = af["span"]
+            cls_alkp = af.get("classification")
+            if cls_alkp == "DEFINITE_ERROR" and af.get("suggested") is not None:
+                cat_map = "spelling" if af["rule_id"].startswith("ALKP-ORT-") else "grammar"
+                if cat_map in cats:
+                    extra_findings.append({
+                        "location": {"paragraph_index": p_index, "start": s, "end": e},
+                        "original": af["original"],
+                        "suggestion": af["suggested"],
+                        "category": cat_map,
+                        "classification": "CONFIRMED_ERROR",
+                        "confidence": "high",
+                        "rationale": f"{af['rationale']} [{af['source_locator']}]",
+                        "rule_id": af["rule_id"],
+                    })
+            elif cls_alkp == "STYLE_PREFERENCE" and "style" in cats:
+                extra_findings.append({
+                    "location": {"paragraph_index": p_index, "start": s, "end": e},
+                    "original": af["original"],
+                    "suggestion": af.get("suggested"),
+                    "category": "style",
+                    "classification": "STYLE_SUGGESTION",
+                    "confidence": "medium",
+                    "rationale": f"{af['rationale']} [{af['source_locator']}]",
+                    "rule_id": af["rule_id"],
+                })
+            elif cls_alkp == "SEMANTIC_RISK" and ("scientific" in cats or "style" in cats or "grammar" in cats):
+                extra_findings.append({
+                    "location": {"paragraph_index": p_index, "start": s, "end": e},
+                    "original": af["original"],
+                    "suggestion": None,
+                    "category": "style" if "style" in cats else ("grammar" if "grammar" in cats else "scientific"),
+                    "classification": "SCIENTIFIC_REVIEW",
+                    "confidence": "context_required",
+                    "rationale": f"{af['rationale']} [{af['source_locator']}]",
+                    "rule_id": af["rule_id"],
+                })
     supported_local = [c for c in cats if c in CATS]
     protected = protect_ranges(text, [], protected_terms or [])
+    protected = [*protected, *((quote.start, quote.end) for quote in find_quotations(text))]
     raw = []
 
     if supported_local:
@@ -307,7 +541,9 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
             "rule_id": ext.get("rule_id") or ext.get("finding_id") or "AI_CONTEXT",
         })
 
-    active, deferred = _merge_nonoverlapping(raw)
+    active, deferred = _merge_nonoverlapping([
+        item for item in raw if not any(item["start"] < end and item["end"] > start for start, end in protected)
+    ])
     findings = []
     for k, item in enumerate(active, start=1):
         fid = f"P{p_index:03d}-F{k:03d}"
@@ -376,17 +612,96 @@ def _eligible_paragraphs(root):
     return paragraphs, eligible, excluded
 
 
+def _diacritization_findings(text, paragraph, index, config, backend):
+    para_cfg = dict(config)
+    prop_map = para_cfg.pop("proposed_paragraphs", None)
+    if isinstance(prop_map, dict):
+        p_val = prop_map.get(index) if index in prop_map else prop_map.get(str(index))
+        if isinstance(p_val, str) and p_val.strip():
+            para_cfg["proposed_text"] = p_val
+    result = apply_mode_diacritization(text, para_cfg, neural_backend=backend)
+    output = result["output_text"]
+    if strip_word_marks(text) != strip_word_marks(output) or not verify_protected_ranges(text, output, result["protected_ranges"]):
+        raise ValueError("Diacritization proposal changed base text or protected content")
+    originals, proposals = list(AR_WORD_RE.finditer(text)), list(AR_WORD_RE.finditer(output))
+    if len(originals) != len(proposals):
+        raise ValueError("Diacritization proposal changed word boundaries")
+    boundaries = set()
+    offset = 0
+    for run in paragraph.findall(tag("r")):
+        offset += len(run.find(tag("t")).text or "")
+        boundaries.add(offset)
+    findings, deferred = [], []
+    backend_name = result["backend_receipt"]["effective_backend"]
+    analyses = {item["start"]:item for item in result["analyses"]}
+    for original, proposal in zip(originals, proposals):
+        previous, suggested = original[0], proposal[0]
+        if previous == suggested:
+            continue
+        if strip_word_marks(previous) != strip_word_marks(suggested):
+            raise ValueError("Diacritization proposal altered a word across runs")
+        start, end = original.span()
+        if any(start < boundary < end for boundary in boundaries):
+            deferred.append({"paragraph_index":index, "start":start, "end":end, "skipped_reason":"word_crosses_runs"})
+            continue
+        analysis = analyses[start]
+        resolved_mode = result.get("preset_resolved", config["mode"])
+        rule_match = suggested == analysis["forms"].get(resolved_mode, suggested)
+        detector = "morph_rule_enhanced" if rule_match and backend_name == "hybrid_neural_guarded" else backend_name
+        if rule_match:
+            diagnosis = "توافق الاقتراح مع مخرج قواعد الضبط والصرف المحلية في سياق الفقرة."
+        else:
+            diagnosis = "اقترح النموذج حركات إضافية واحتفظ الحارس بحروف الأصل."
+        pos = analysis["contextual_pos"]
+        if pos["tag"] != "UNKNOWN":
+            diagnosis += f" الوسم الصرفي السياقي {pos['tag']} وأساسه {pos['basis']}."
+        findings.append({"location":{"paragraph_index":index, "start":start, "end":end},
+                         "category":"diacritization", "original":previous, "suggestion":suggested,
+                         "classification":"STYLE_SUGGESTION", "confidence":"context_required",
+                         "detector":detector, "rule_id":f"DIA-{config['mode']}-{detector}",
+                         "rationale":diagnosis,
+                         "diacritic_diff":explain_diacritic_diff(previous, suggested)})
+    return findings, deferred, result["backend_receipt"]
+
+
 def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_indices=None, extra_findings=None,
-               paragraph_indices=None, expected_sha256=None):
+               paragraph_indices=None, expected_sha256=None, diacritization_mode=None, diacritization_backend="auto",
+               alkp_mode="OFF", diacritization_proposed_paragraphs=None):
     s = Path(source).resolve(strict=True)
     if s.suffix.lower() != ".docx":
         raise ValueError("DOCX input required")
     before = digest(s)
     if expected_sha256 is not None and before != expected_sha256.lower():
         raise ValueError("Source SHA-256 differs from the authorized review version")
+    is_dia_review = "diacritization" in (categories or ())
+    if is_dia_review != (diacritization_mode is not None) or (is_dia_review and diacritization_mode not in DIA_REVIEW_MODES):
+        raise ValueError("Diacritization review requires the category and an explicit supported mode")
+    dia_review = None
+    dia_backend = None
+    if is_dia_review:
+        if diacritization_backend not in DIA_REVIEW_BACKENDS or (
+                diacritization_backend == "selective_safe"
+                and diacritization_mode not in ("D1", "D2", "CRITICAL", "MEDIUM", "SHADDA_ONLY")):
+            raise ValueError("Invalid diacritization review backend for the selected mode")
+        dia_config = {
+            "mode": diacritization_mode,
+            "backend": diacritization_backend,
+            "protected_spans": protected_terms or [],
+            "alkp_mode": alkp_mode,
+            "proposed_paragraphs": diacritization_proposed_paragraphs,
+        }
+        dia_review = {"mode":diacritization_mode, "requested_backend":diacritization_backend, "paragraph_backends":{}}
+        if diacritization_backend == "hybrid_neural_guarded":
+            try:
+                dia_backend = OnnxDiacritizer.from_environment()
+            except BackendUnavailable as exc:
+                dia_config["backend"] = "morph_rule_enhanced"
+                dia_review["fallback_reason"] = str(exc)
     skip = set(skip_paragraph_indices or [])
     findings = []
     deferred_overlaps = []
+    located_quotes = []
+    citation_audit = None
     with zipfile.ZipFile(s) as z:
         safe_members(z)
         root = load_main(z)
@@ -408,23 +723,36 @@ def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_ind
         for p_idx in sorted(eligible):
             p = eligible[p_idx]
             text = "".join((r.find(tag("t")).text or "") for r in p.findall(tag("r")))
+            current_findings = extra_findings
+            if not is_sirag_review_block_text(text):
+                located_quotes.extend((p_idx, quote) for quote in find_quotations(text))
+                if dia_review is not None:
+                    dia_findings, skipped_spans, probe = _diacritization_findings(text, p, p_idx, dia_config, dia_backend)
+                    current_findings = [*(extra_findings or ()), *dia_findings]
+                    deferred_overlaps.extend(skipped_spans)
+                    dia_review["paragraph_backends"][p_idx] = probe
             f_list, d_list = analyze_paragraph_text(
                 text,
                 p_index=p_idx,
                 categories=categories,
                 protected_terms=protected_terms,
-                extra_findings=extra_findings,
+                extra_findings=current_findings,
+                alkp_mode=alkp_mode,
             )
             findings.extend(f_list)
             for d in d_list:
                 deferred_overlaps.append({"paragraph_index": p_idx, **d})
         unreviewed_parts = [n for n in z.namelist() if re.fullmatch(r"word/(?:header\d+|footer\d+|footnotes|endnotes|comments)\.xml", n)]
+        if "citation" in (categories or ()):
+            citation_audit = ({"status": "NOT_RUN", "reason": "REQUIRES_WHOLE_DOCUMENT_SCOPE"}
+                              if paragraph_indices is not None or skip else
+                              audit_document_citations(z, paragraphs, is_review_block=is_sirag_review_block_text))
 
     if digest(s) != before:
         raise RuntimeError("Source file unexpectedly mutated during audit")
 
     counts = {c: sum(1 for f in findings if f["classification"] == c) for c in CLASSIFICATIONS}
-    return {
+    result = {
         "status": "PARTIAL",
         "source_path": str(s),
         "source_sha256": before,
@@ -443,9 +771,20 @@ def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_ind
             "(including table cells). Protected fields, equations, footnotes, headers/footers, and quoted spans are preserved and reported explicitly."
         ),
     }
+    if located_quotes:
+        verification = verify_quotations([quote for _, quote in located_quotes])
+        for row, (p_idx, _) in zip(verification["findings"], located_quotes):
+            row["paragraph_index"] = p_idx
+        verification["paragraphs_with_quotations"] = sorted({index for index, _ in located_quotes})
+        result["quran_verification"] = verification
+    if citation_audit is not None:
+        result["manuscript_citation_graph"] = {**citation_audit, "source_sha256": before}
+    if dia_review is not None:
+        result["diacritization_review"] = dia_review
+    return result
 
 
-def _clone_run_slice(run, value, mark_red=False):
+def _clone_run_slice(run, value, mark_red=False, *, color_hex="C00000", strike=False):
     r = copy.deepcopy(run)
     t = r.find(tag("t"))
     t.text = value
@@ -455,10 +794,12 @@ def _clone_run_slice(run, value, mark_red=False):
         t.attrib.pop("{http://www.w3.org/XML/1998/namespace}space", None)
     if mark_red:
         rp = props(r, "rPr")
-        c = setprop(rp, "color", {"val": "C00000"}, R_ORDER)
+        c = setprop(rp, "color", {"val": color_hex.upper()}, R_ORDER)
         for k in list(c.attrib):
             if k != tag("val"):
                 del c.attrib[k]
+        if strike:
+            setprop(rp, "strike", {"val": "1"}, R_ORDER)
     return r
 
 
@@ -489,8 +830,8 @@ def _prepare_comments_part(z, namelist):
     return comments, cid, extra_parts
 
 
-def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
-    orig_text = "".join((r.find(tag("t")).text or "") for r in p.findall(tag("r")))
+def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_red=True, comment_author="Reviewer", color_by_category=False):
+    orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
     limit = len(orig_text)
     applied_ids = []
     for f in sorted(spans, key=lambda x: x["location"]["start"], reverse=True):
@@ -516,6 +857,7 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
         for rr, _, _, _ in overlapping:
             p.remove(rr)
 
+        hex_c, strike_flag, lbl_ar = _category_style(f.get("category", "spelling"), f.get("classification", ""), color_by_category=color_by_category)
         fragments = []
         first_target_idx = None
         last_target_idx = None
@@ -525,7 +867,7 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
             if seg_start > 0:
                 fragments.append(_clone_run_slice(rr, v[:seg_start], mark_red=False))
             first_target_idx = len(fragments) if first_target_idx is None else first_target_idx
-            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=True))
+            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=mark_red, color_hex=hex_c, strike=strike_flag))
             last_target_idx = len(fragments) - 1
             if seg_end < len(v):
                 fragments.append(_clone_run_slice(rr, v[seg_end:], mark_red=False))
@@ -545,12 +887,16 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
                     ref_r = etree.Element(tag("r"))
                     etree.SubElement(ref_r, tag("commentReference"), k_attr)
                     nodes_to_insert.append(ref_r)
-            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): "Reviewer"})
+            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): comment_author})
             cp = etree.SubElement(c_el, tag("p"))
             cr = etree.SubElement(cp, tag("r"))
             ct = etree.SubElement(cr, tag("t"))
-            sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") else ""
-            ct.text = f"[{f['classification']} | {f['category']}] {f['rationale']}{sug}"
+            sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
+            diff_str = ""
+            dd = f.get("diacritic_diff")
+            if isinstance(dd, dict) and dd.get("summary_ar"):
+                diff_str = f" | تفصيل الحركات: {dd['summary_ar']}"
+            ct.text = f"[{f['classification']} | {lbl_ar} | {f['category']}] {f['rationale']}{sug}{diff_str}"
         else:
             nodes_to_insert = fragments
 
@@ -562,6 +908,44 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0):
     if after_text != orig_text:
         raise RuntimeError("mark-red / red-comments unexpectedly modified original wording")
     return list(reversed(applied_ids)), next_cid
+
+
+def _comment_citation_graph(root, graph, original_paragraphs, eligible_indices, comments, next_id, selected, author):
+    if graph is None:
+        return next_id, {}
+    annotations, deferred, occupied = [], [], {}
+    output_indices = {p: index for index, p in enumerate(root.xpath(".//w:body//w:p", namespaces=NS))}
+    for group in reversed(citation_review_notes(graph)):
+        group = [(instance, reason) for instance, reason in group if selected is None or instance["instance_id"] in selected]
+        if not group:
+            continue
+        instances = [instance for instance, _ in group]
+        locator = instances[0]["original_locator"]
+        issue_ids = [instance["instance_id"] for instance in instances]
+        index = locator["paragraph_index"]
+        if locator["part"] != "word/document.xml" or index not in eligible_indices:
+            deferred.append({"instance_ids": issue_ids, "original_locator": locator, "reason": "ANCHOR_OUTSIDE_PLAIN_MAIN_STORY"})
+            continue
+        paragraph = original_paragraphs[index]
+        start, end = locator["start"], locator["end"]
+        if any(start < old_end and end > old_start for old_start, old_end in occupied.setdefault(index, [])):
+            deferred.append({"instance_ids":issue_ids, "original_locator":locator, "reason":"OVERLAPPING_CITATION_ANCHOR"})
+            continue
+        text = "".join(paragraph.xpath("./w:r/w:t/text()", namespaces=NS))
+        finding = {"finding_id": ", ".join(issue_ids), "location": {"start":start, "end":end},
+                   "original":text[start:end], "classification":"SCIENTIFIC_REVIEW", "category":"citation",
+                   "rationale":"، ".join(reason for _, reason in group) + ". حالة دعم الادعاء غير مفحوصة."}
+        cid = next_id
+        _, next_id = _mark_paragraph_red_spans(paragraph, [finding], comments, next_id,
+                                              mark_red=False, comment_author=author)
+        output_locator = {**locator, "xml_path":paragraph.getroottree().getpath(paragraph),
+                          "paragraph_index":output_indices[paragraph], "word_comment_id":cid, "page_status":"NOT_RUN"}
+        for instance in instances:
+            instance["review_output_locator"] = output_locator
+        annotations.append({"instance_ids":issue_ids, "original_locator":locator, "review_output_locator":output_locator})
+        occupied[index].append((start, end))
+    return next_id, {"citation_comment_count":len(annotations),
+        "manuscript_citation_graph":{**graph, "annotations":annotations[::-1], "deferred_annotations":deferred[::-1]}}
 
 
 def _build_red_proposal_paragraph(text: str, *, color_hex: str = "C00000", italic: bool = False) -> etree._Element:
@@ -606,7 +990,7 @@ def _attach_paragraph_comment(p_el: etree._Element, comments_el: etree._Element,
     ct.text = comment_text
 
 
-def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: list[dict], *, red_mode: bool = False, with_comments: bool = False, review_run_id: str = "P14-RUN") -> dict:
+def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: list[dict], *, red_mode: bool = False, with_comments: bool = False, review_run_id: str = "P14-RUN", color_by_category: bool = False) -> dict:
     """Apply multi-category approved span edits in a single atomic pass while keeping per-category evidence separated."""
     from cross_run_review import signature, run_fragment
     with zipfile.ZipFile(source_path) as z:
@@ -629,7 +1013,10 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                 if orig_text[a:b] != f["original"]:
                     raise ValueError(f"Span text mismatch for {f['finding_id']}")
                 rep = f["suggestion"]
-                expected_text = expected_text[:a] + rep + expected_text[b:]
+                hex_c, strike_flag, lbl_ar = _category_style(f.get("category", "spelling"), f.get("classification", ""), color_by_category=color_by_category)
+                # In color_by_category review markup, deleted padding renders struck-through so text isn't hidden
+                disp_text = f["original"] if (red_mode and color_by_category and strike_flag and rep == "") else rep
+                expected_text = expected_text[:a] + disp_text + expected_text[b:]
                 runs = p.findall(tag("r"))
                 pos = 0
                 overlapping = []
@@ -658,13 +1045,16 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                 nodes = []
                 if prefix:
                     nodes.append(run_fragment(first_run, prefix, mode="clean"))
+                frag_mode = "red" if red_mode else "clean"
+                frag_color = hex_c if (red_mode and color_by_category) else None
+                frag_strike = bool(red_mode and color_by_category and strike_flag)
                 if comments_el is not None:
                     cid = next_cid
                     next_cid += 1
                     k_attr = {tag("id"): str(cid)}
                     nodes.append(etree.Element(tag("commentRangeStart"), k_attr))
-                    if rep:
-                        nodes.append(run_fragment(first_run, rep, mode="red" if red_mode else "clean"))
+                    if disp_text:
+                        nodes.append(run_fragment(first_run, disp_text, mode=frag_mode, color_hex=frag_color, strike=frag_strike))
                     nodes.append(etree.Element(tag("commentRangeEnd"), k_attr))
                     ref_r = etree.Element(tag("r"))
                     etree.SubElement(ref_r, tag("commentReference"), k_attr)
@@ -673,10 +1063,15 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                     cp = etree.SubElement(c_el, tag("p"))
                     cr = etree.SubElement(cp, tag("r"))
                     ct = etree.SubElement(cr, tag("t"))
-                    ct.text = f"[{f['finding_id']} | {f['category']} | {f['rule_id']}] الأصل: «{f['original']}» ← التصحيح: «{rep}» | السبب: {f['rationale']}"
+                    diff_note = ""
+                    dd = f.get("diacritic_diff")
+                    if isinstance(dd, dict) and dd.get("summary_ar"):
+                        diff_note = f" | تفصيل الحركات: {dd['summary_ar']}"
+                    sugg_disp = "حذف الحشو" if rep == "" else rep
+                    ct.text = f"[{f['finding_id']} | {lbl_ar} | {f['category']} | {f['rule_id']}] الأصل: «{f['original']}» ← التصحيح: «{sugg_disp}» | السبب: {f['rationale']}{diff_note}"
                 else:
-                    if rep:
-                        nodes.append(run_fragment(first_run, rep, mode="red" if red_mode else "clean"))
+                    if disp_text:
+                        nodes.append(run_fragment(first_run, disp_text, mode=frag_mode, color_hex=frag_color, strike=frag_strike))
                 if suffix:
                     nodes.append(run_fragment(first_run, suffix, mode="clean"))
                 for off, node in enumerate(nodes):
@@ -690,6 +1085,8 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
             if _fact_tokens(orig_text) != _fact_tokens(after_text):
                 raise ValueError(f"Protected numeric/URL/DOI token changed at paragraph {p_idx}")
 
+        if red_mode and color_by_category:
+            _prepend_legend_block(root, findings)
         changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
         if comments_el is not None:
             changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
@@ -730,11 +1127,25 @@ def run_unified_review(
     paragraph_indices=None,
     expected_sha256=None,
     review_run_id="SIRAG-P14",
+    diacritization_mode=None,
+    diacritization_backend="auto",
+    color_by_category=False,
+    categorized_report=None,
+    alkp_mode="OFF",
+    diacritization_proposed_paragraphs=None,
 ):
     if mode not in SUPPORTED_REVIEW_MODES:
         raise ValueError(f"Unsupported review mode: {mode}")
+    if Path(source).suffix.lower() in {".pdf", ".md", ".markdown"}:
+        if mode != "audit" or set(categories or ()) != {"citation"} or target is not None or paragraph_indices is not None or skip_paragraph_indices:
+            raise ValueError("PDF and Markdown support read-only, whole-document citation audit")
+        graph = audit_text_document_citations(source, expected_sha256)
+        return {"mode":"audit", "status":graph["status"], "source_sha256":graph["source_sha256"],
+                "manuscript_citation_graph":graph, "native_rendering":"NOT_RUN"}
     if mode != "audit" and paragraph_indices is not None and expected_sha256 is None:
         raise ValueError("A scoped output requires the SHA-256 of the reviewed source")
+    if mode != "audit" and diacritization_mode is not None and expected_sha256 is None:
+        raise ValueError("Diacritization output requires the SHA-256 of the reviewed source")
     audit = audit_docx(
         source,
         categories=categories,
@@ -743,9 +1154,28 @@ def run_unified_review(
         extra_findings=extra_findings,
         paragraph_indices=paragraph_indices,
         expected_sha256=expected_sha256,
+        diacritization_mode=diacritization_mode,
+        diacritization_backend=diacritization_backend,
+        alkp_mode=alkp_mode,
+        diacritization_proposed_paragraphs=diacritization_proposed_paragraphs,
     )
+    categorized_report_written = None
+    if categorized_report is not None:
+        cr_path = Path(categorized_report)
+        if cr_path.exists() or cr_path.is_symlink():
+            raise ValueError(f"New non-existing path required for categorized report: {cr_path}")
+        if cr_path.suffix.lower() == ".json":
+            payload_cr = json.dumps({"source_sha256": audit["source_sha256"], "findings": audit["findings"], "markdown": build_categorized_report_markdown(audit)}, ensure_ascii=False, indent=2)
+        else:
+            payload_cr = build_categorized_report_markdown(audit)
+        with cr_path.open("x", encoding="utf-8") as cr_fh:
+            cr_fh.write(payload_cr)
+        categorized_report_written = str(cr_path)
     if mode == "audit":
-        return {"mode": "audit", **audit}
+        res_aud = {"mode": "audit", **audit}
+        if categorized_report_written:
+            res_aud["categorized_report_path"] = categorized_report_written
+        return res_aud
 
     if target is None:
         raise ValueError("Target output path required for non-audit output mode")
@@ -757,6 +1187,8 @@ def run_unified_review(
         raise ValueError("New non-existing output path required; never overwrite original")
 
     selected_set = set(finding_ids) if finding_ids is not None else None
+    citation_graph = audit.get("manuscript_citation_graph")
+    citation_report = {"manuscript_citation_graph": citation_graph} if citation_graph is not None else {}
     eligible_findings = []
     for f in audit["findings"]:
         if selected_set is not None:
@@ -777,6 +1209,7 @@ def run_unified_review(
             safe_members(z)
             root = load_main(z)
             paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+            citation_eligible = set(_eligible_paragraphs(root)[1]) if citation_graph is not None else set()
             comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
             by_para = {}
             for f in eligible_findings:
@@ -822,12 +1255,14 @@ def run_unified_review(
                     label = "مقترح اختصار" if any(c in ("redundancy", "padding", "digression") for c in cats_in_para) else "صياغة مقترحة"
                     proposal_line = f"[{label} — {id_tag}] {proposed_full}"
                 else:
-                    proposal_line = f"[صياغة مقترحة — {id_tag}] {group[0]['rationale']}"
+                    proposal_line = f"[تنبيه علمي/دلالي — لم تُبدَّل الصياغة — {id_tag}] {group[0]['rationale']}"
 
                 reasons = "؛ ".join(f"{f['finding_id']} ({f['category']}/{f['rule_id']}): {f['rationale']}" for f in group)
                 reason_line = f"السبب والدليل: {reasons}"
 
-                p_prop = _build_red_proposal_paragraph(proposal_line, color_hex="C00000", italic=False)
+                dom_cat = cats_in_para[0] if len(cats_in_para) == 1 else "style"
+                prop_hex, _, _ = _category_style(dom_cat, group[0].get("classification", ""), color_by_category=color_by_category)
+                p_prop = _build_red_proposal_paragraph(proposal_line, color_hex=prop_hex if color_by_category else "C00000", italic=False)
                 p_reason = _build_red_proposal_paragraph(reason_line, color_hex="8B0000", italic=True)
                 p.addnext(p_reason)
                 p.addnext(p_prop)
@@ -855,6 +1290,10 @@ def run_unified_review(
                 })
 
             inserted_records.reverse()
+            _, citation_report = _comment_citation_graph(root, citation_graph, paragraphs, citation_eligible,
+                comments_el, next_cid, selected_set, f"SIRAG ({review_run_id})")
+            if color_by_category:
+                _prepend_legend_block(root, eligible_findings)
             doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             changed = {
                 "word/document.xml": doc_bytes,
@@ -881,12 +1320,15 @@ def run_unified_review(
             "mode": "annotated-full-copy",
             "deliverable_profile": "annotated-full-copy",
             "review_run_id": review_run_id,
+            "color_by_category": color_by_category,
+            **({"categorized_report_path": categorized_report_written} if categorized_report_written else {}),
             "source_sha256": audit["source_sha256"],
             "output_path": str(t),
             "output_sha256": digest(t),
             "original_text_preserved": True,
             "annotated_paragraphs_count": len(inserted_records),
             "annotations": inserted_records,
+            **citation_report,
             "category_evidence_summary": {k: {"count": len(v), "finding_ids": v} for k, v in sorted(cat_summary.items())},
             "unreviewed_parts": audit["unreviewed_parts"],
             "paragraphs_excluded": audit["paragraphs_excluded"],
@@ -901,6 +1343,7 @@ def run_unified_review(
             safe_members(z)
             root = load_main(z)
             paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+            citation_eligible = set(_eligible_paragraphs(root)[1]) if citation_graph is not None else set()
             comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
             commented_ids = []
             for f in eligible_findings:
@@ -910,6 +1353,8 @@ def run_unified_review(
                 sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
                 _attach_paragraph_comment(p, comments_el, cid, f"SIRAG ({review_run_id})", f"[{f['finding_id']} | {f['finding_status']} | {f['category']}] {f['rationale']}{sug}")
                 commented_ids.append(f["finding_id"])
+            _, citation_report = _comment_citation_graph(root, citation_graph, paragraphs, citation_eligible,
+                comments_el, next_cid, selected_set, f"SIRAG ({review_run_id})")
             changed = {
                 "word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True),
                 "word/comments.xml": etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True),
@@ -925,12 +1370,14 @@ def run_unified_review(
             "status": "PARTIAL",
             "mode": "comments-only",
             "deliverable_profile": "comments-only",
+            **({"categorized_report_path": categorized_report_written} if categorized_report_written else {}),
             "source_sha256": audit["source_sha256"],
             "output_path": str(t),
             "output_sha256": digest(t),
             "original_text_preserved": True,
             "commented_count": len(commented_ids),
             "commented_finding_ids": commented_ids,
+            **citation_report,
             "native_rendering": "NOT_RUN",
         }
 
@@ -947,8 +1394,10 @@ def run_unified_review(
                 by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
             marked_ids = []
             for p_idx in sorted(by_para):
-                ids_done, next_cid = _mark_paragraph_red_spans(paragraphs[p_idx], by_para[p_idx], comments_el, next_cid)
+                ids_done, next_cid = _mark_paragraph_red_spans(paragraphs[p_idx], by_para[p_idx], comments_el, next_cid, color_by_category=color_by_category)
                 marked_ids.extend(ids_done)
+            if color_by_category:
+                _prepend_legend_block(root, eligible_findings)
             doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             changed = {"word/document.xml": doc_bytes, **extra_parts}
             if comments_el is not None:
@@ -965,12 +1414,15 @@ def run_unified_review(
         return {
             "status": "PARTIAL",
             "mode": mode,
+            "color_by_category": color_by_category,
+            **({"categorized_report_path": categorized_report_written} if categorized_report_written else {}),
             "source_sha256": audit["source_sha256"],
             "output_path": str(t),
             "output_sha256": digest(t),
             "original_text_preserved": True,
             "marked_count": len(marked_ids),
             "marked_finding_ids": marked_ids,
+            **citation_report,
             "unreviewed_parts": audit["unreviewed_parts"],
             "paragraphs_excluded": audit["paragraphs_excluded"],
             "native_rendering": "NOT_RUN",
@@ -1008,6 +1460,7 @@ def run_unified_review(
                 "deliverable_profile": "clean-revised-copy",
                 "applied_count": len(edits_payload),
                 "category_evidence_summary": {first_cat: {"count": len(edits_payload), "finding_ids": [e["id"] for e in edits_payload]}},
+                **citation_report,
                 **res,
             }
         # Compound multi-category single pass (F-04) or red-corrected-copy / clean-revised-copy
@@ -1018,11 +1471,16 @@ def run_unified_review(
             red_mode=(mode == "red-corrected-copy"),
             with_comments=(mode == "red-corrected-copy"),
             review_run_id=review_run_id,
+            color_by_category=color_by_category,
         )
+        if categorized_report_written:
+            res["categorized_report_path"] = categorized_report_written
         return {
             "mode": mode,
             "deliverable_profile": "red-corrected-copy" if mode == "red-corrected-copy" else "clean-revised-copy",
             "contains_sirag_proposals": False,
+            **citation_report,
+            **({"diacritization_review":audit["diacritization_review"]} if "diacritization_review" in audit else {}),
             **res,
         }
 
@@ -1070,7 +1528,7 @@ def run_unified_review(
         if not edits:
             raise ValueError("No eligible single-run edits available for Track Changes")
         res = track_revisions(str(s), str(t), edits, first_cat)
-        return {"mode": "track", "skipped_cross_run_or_multi": skipped_cross_run, **res}
+        return {"mode": "track", "skipped_cross_run_or_multi": skipped_cross_run, **citation_report, **res}
 
     # corrected-paragraphs mode
     if approved is not True or t.suffix.lower() not in (".docx", ".html", ".json"):
@@ -1089,17 +1547,22 @@ def run_unified_review(
             a, b = f["location"]["start"], f["location"]["end"]
             rep = rep[:a] + f["suggestion"] + rep[b:]
         direction = "rtl" if re.search(r"[\u0600-\u06ff]", orig) else "ltr"
-        rows.append({"id": f"P{p_idx:03d}", "order": order_i, "category": "paragraph", "direction": direction, "original": orig, "replacement": rep})
+        p_cats = [f.get("category", "paragraph") for f in by_p[p_idx]]
+        dom_cat = p_cats[0] if len(set(p_cats)) == 1 and p_cats[0] in ap.LANGUAGE else "paragraph"
+        rows.append({"id": f"P{p_idx:03d}", "order": order_i, "category": dom_cat, "direction": direction, "original": orig, "replacement": rep})
     prepared = ap.prepare(rows)
     if t.suffix.lower() == ".docx":
-        ap.as_docx(prepared, t)
+        ap.as_docx(prepared, t, color_by_category=color_by_category)
     elif t.suffix.lower() == ".html":
         with t.open("x", encoding="utf-8") as f_out:
-            f_out.write(ap.as_html(prepared))
+            f_out.write(ap.as_html(prepared, color_by_category=color_by_category))
     else:
         with t.open("x", encoding="utf-8") as f_out:
             f_out.write(json.dumps(prepared, ensure_ascii=False, indent=2))
-    return {"status": "PARTIAL", "mode": "corrected-paragraphs", "source_sha256": audit["source_sha256"], "output_path": str(t), "paragraphs_written": len(prepared)}
+    res_cp = {"status": "PARTIAL", "mode": "corrected-paragraphs", "source_sha256": audit["source_sha256"], "output_path": str(t), "paragraphs_written": len(prepared), **citation_report}
+    if categorized_report_written:
+        res_cp["categorized_report_path"] = categorized_report_written
+    return res_cp
 
 
 def evaluate_precision_recall(cases, categories=None):
@@ -1268,8 +1731,16 @@ def main():
     p.add_argument("--include-style", action="store_true")
     p.add_argument("--approved", action="store_true")
     p.add_argument("--findings")
+    p.add_argument("--finding-ids", nargs="+")
     p.add_argument("--paragraph-indices", type=int, nargs="+")
     p.add_argument("--expected-sha256")
+    p.add_argument("--diacritization-mode", choices=DIA_REVIEW_MODES)
+    p.add_argument("--diacritization-backend", choices=DIA_REVIEW_BACKENDS, default="auto")
+    p.add_argument("--color-by-category", action="store_true", help="Color-code Word/HTML review outputs by category with legend header")
+    p.add_argument("--categorized-report", help="Optional new .md/.json path for 5-section categorized Arabic findings report")
+    p.add_argument("--alkp-mode", choices=("OFF", "AUTO", "LITE", "STANDARD", "EXPERT"), default="OFF",
+                   help="Optional ALKP contextual Arabic rule auditing mode")
+    p.add_argument("--dia-proposed-json", help="Optional JSON file mapping paragraph indices to guarded candidate vocalized text")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
     p.add_argument("--v10-contract", help="Optional V10 task contract JSON enforcing local permissions and paths")
@@ -1290,7 +1761,7 @@ def main():
         source = Path(a.source)
         suffix = ".m2" if a.m2_benchmark else ".json"
         if (a.benchmark and a.m2_benchmark or source.suffix.lower() != suffix or
-                source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings
+                source.stat().st_size > 10 * 1024 * 1024 or a.target or a.findings or a.finding_ids
                 or a.paragraph_indices is not None or a.expected_sha256 is not None or a.mode != "audit"):
             p.error("Select one benchmark with a bounded local input and read-only mode")
         corpus = source.read_text(encoding="utf-8-sig")
@@ -1298,26 +1769,36 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if a.source == "-":
-        if a.mode != "audit" or a.target or a.findings or a.paragraph_indices is not None or a.expected_sha256 is not None:
+        if a.diacritization_mode is not None or "diacritization" in (a.categories or ()):
+            p.error("Diacritization manuscript review requires a DOCX source")
+        if a.mode != "audit" or a.target or a.findings or a.finding_ids or a.paragraph_indices is not None or a.expected_sha256 is not None:
             p.error("Stdin supports read-only text audit")
         import sys
         text = sys.stdin.read(1_000_001)
         if len(text) > 1_000_000:
             p.error("Text audit limit is 1,000,000 characters")
-        findings, deferred = analyze_paragraph_text(text, categories=a.categories)
+        findings, deferred = analyze_paragraph_text(text, categories=a.categories, alkp_mode=a.alkp_mode)
         print(json.dumps({"findings": findings, "deferred": deferred}, ensure_ascii=False))
         return
     extra = json.loads(Path(a.findings).read_text(encoding="utf-8")) if a.findings else None
+    dia_prop = json.loads(Path(a.dia_proposed_json).read_text(encoding="utf-8")) if a.dia_proposed_json else None
     out = run_unified_review(
         a.source,
         mode=a.mode,
         target=a.target,
         categories=a.categories,
+        finding_ids=a.finding_ids,
         include_style=a.include_style,
         approved=a.approved,
         extra_findings=extra,
         paragraph_indices=a.paragraph_indices,
         expected_sha256=a.expected_sha256,
+        diacritization_mode=a.diacritization_mode,
+        diacritization_backend=a.diacritization_backend,
+        color_by_category=a.color_by_category,
+        categorized_report=a.categorized_report,
+        alkp_mode=a.alkp_mode,
+        diacritization_proposed_paragraphs=dia_prop,
     )
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

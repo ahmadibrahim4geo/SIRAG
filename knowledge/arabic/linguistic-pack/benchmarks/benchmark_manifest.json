@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "disjoint_from_dev_verified": true,
+  "dev_overlap_hits": [],
+  "datasets": {
+    "heldout_contextual_paragraphs.jsonl": 8,
+    "heldout_correction_and_variants.jsonl": 30,
+    "heldout_explanation_comprehension.jsonl": 10,
+    "heldout_geographic_branches.jsonl": 30,
+    "heldout_rules_retrieval.jsonl": 30,
+    "heldout_scope_lock_and_protection.jsonl": 12,
+    "synthetic_property_cases.jsonl": 12
+  },
+  "sha256": {
+    "heldout_contextual_paragraphs.jsonl": "d89534a9e3647bac6ab6d5ad01f88dddbba78878493a8ca6849f2db07a78cbbd",
+    "heldout_correction_and_variants.jsonl": "5b06df1c82981838fa11ef41b4102f593f37a1d60689511efb66b998e01bcb9e",
+    "heldout_explanation_comprehension.jsonl": "7aa4069d4671d4826d1f18fa8af079932d6f2683b4e62afc2002e8be64d704af",
+    "heldout_geographic_branches.jsonl": "ec32d236da1143039c0b0d9b7bb0fde0aba9725f380003968c0bbaf3d2ef2f7e",
+    "heldout_rules_retrieval.jsonl": "7b9c62ad05118fbb500a19c0ea8ea0943b97727050889f4951aee6c658f2e0a6",
+    "heldout_scope_lock_and_protection.jsonl": "c3e57df0364c122eca6e10afdce54dbcb13f0ba71d8cf63705c3f0830d883b6b",
+    "synthetic_property_cases.jsonl": "9be2e1cda0c93d907d8243403327b9d0b92c7fd5d1bb87566f03249314bdfad9"
+  },
+  "total_heldout_cases": 132
+}

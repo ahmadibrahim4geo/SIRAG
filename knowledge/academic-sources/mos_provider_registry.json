@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:22:06.319304+00:00",
+  "policy": "Shared protocol-driven adapters (REST_JSON, ATOM_XML, OAI_PMH, MEDIAWIKI_API); no credential bypass and per-item rights required.",
+  "provider_count": 30,
+  "mapped_crosswalk_sources": 36,
+  "total_crosswalk_sources": 181,
+  "providers": [
+    {
+      "provider_id": "arxiv",
+      "source_ids": [
+        "AC17"
+      ],
+      "protocol": "ATOM_XML",
+      "kind": "preprint_and_article_repository",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "ru",
+        "zh",
+        "ja",
+        "es"
+      ],
+      "endpoint": "https://export.arxiv.org/api/query",
+      "oai_pmh": "https://oaipmh.arxiv.org/oai",
+      "rate_limit_rps": 0.33,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "AC17"
+      ]
+    },
+    {
+      "provider_id": "copernicus_oai",
+      "source_ids": [
+        "MOS007",
+        "MOS119",
+        "MOS120"
+      ],
+      "protocol": "OAI_PMH",
+      "kind": "open_access_geoscience_journals_and_isprs",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "endpoint": "https://oai-pmh.copernicus.org/oai.php",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "CC_BY_ARTICLE_XML_VERIFY",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS007",
+        "MOS119",
+        "MOS120"
+      ]
+    },
+    {
+      "provider_id": "crossref",
+      "source_ids": [
+        "AC11"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "doi_metadata_registry",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "ru",
+        "zh",
+        "ja",
+        "tr"
+      ],
+      "endpoint": "https://api.crossref.org/works",
+      "rate_limit_rps": 2.0,
+      "item_rights_policy": "METADATA_ONLY_CHECK_TARGET",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "AC11"
+      ]
+    },
+    {
+      "provider_id": "datacite",
+      "source_ids": [
+        "AC12"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "doi_metadata_registry",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "ar",
+        "zh",
+        "ja",
+        "ru"
+      ],
+      "endpoint": "https://api.datacite.org/dois",
+      "rate_limit_rps": 2.0,
+      "item_rights_policy": "METADATA_ONLY_CHECK_TARGET",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "AC12"
+      ]
+    },
+    {
+      "provider_id": "dergipark_oai",
+      "source_ids": [
+        "MOS079"
+      ],
+      "protocol": "OAI_PMH",
+      "kind": "turkish_journals_repository",
+      "languages": [
+        "tr",
+        "en",
+        "ar"
+      ],
+      "endpoint": "https://dergipark.org.tr/api/public/oai",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "PER_JOURNAL_ARTICLE_RIGHTS",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS079"
+      ]
+    },
+    {
+      "provider_id": "diva_oai",
+      "source_ids": [
+        "MOS087"
+      ],
+      "protocol": "OAI_PMH",
+      "kind": "nordic_research_and_etd_portal",
+      "languages": [
+        "sv",
+        "no",
+        "en"
+      ],
+      "endpoint": "https://www.diva-portal.org/oai/OAI",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "MOS087"
+      ]
+    },
+    {
+      "provider_id": "doab_oai",
+      "source_ids": [
+        "AC05"
+      ],
+      "protocol": "OAI_PMH",
+      "kind": "open_access_books_directory",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "ar"
+      ],
+      "endpoint": "https://directory.doabooks.org/oai/request",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "PER_BOOK_LICENSE_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "AC05"
+      ]
+    },
+    {
+      "provider_id": "doaj",
+      "source_ids": [
+        "AC07"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "open_access_journals_directory",
+      "languages": [
+        "en",
+        "ar",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "tr",
+        "ru",
+        "id"
+      ],
+      "endpoint": "https://doaj.org/api/search/articles/",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "JOURNAL_AND_ARTICLE_CC_CHECK",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "AC07"
+      ]
+    },
+    {
+      "provider_id": "eric",
+      "source_ids": [
+        "MOS033"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "education_research_and_etd_database",
+      "languages": [
+        "en",
+        "es",
+        "ar"
+      ],
+      "endpoint": "https://api.ies.ed.gov/eric/",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "MOS033"
+      ]
+    },
+    {
+      "provider_id": "europe_pmc",
+      "source_ids": [
+        "MOS001",
+        "AC16"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "biomedical_and_environmental_literature",
+      "languages": [
+        "en",
+        "zh",
+        "fr",
+        "de",
+        "es",
+        "ja"
+      ],
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "rate_limit_rps": 2.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS001",
+        "AC16"
+      ]
+    },
+    {
+      "provider_id": "gutendex",
+      "source_ids": [
+        "TX04"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "public_domain_books_catalogue",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "it",
+        "zh",
+        "fi"
+      ],
+      "endpoint": "https://gutendex.com/books",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PUBLIC_DOMAIN_EDITION_VERIFY",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "TX04"
+      ]
+    },
+    {
+      "provider_id": "hal",
+      "source_ids": [
+        "MOS009",
+        "MOS037",
+        "MOS042"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "multilingual_open_archive_and_etd",
+      "languages": [
+        "fr",
+        "en",
+        "es",
+        "de",
+        "ar",
+        "pt"
+      ],
+      "endpoint": "https://api.archives-ouvertes.fr/search/",
+      "oai_pmh": "https://api.archives-ouvertes.fr/oai/hal",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "MOS009",
+        "MOS037",
+        "MOS042"
+      ]
+    },
+    {
+      "provider_id": "loc",
+      "source_ids": [
+        "GE05"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "historical_maps_and_catalog",
+      "languages": [
+        "en",
+        "ar",
+        "es",
+        "fr"
+      ],
+      "endpoint": "https://www.loc.gov/search/",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "ITEM_RIGHTS_AND_HOLDING_INFO_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "GE05"
+      ]
+    },
+    {
+      "provider_id": "nasa_ntrs",
+      "source_ids": [
+        "GE15"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "aerospace_and_earth_technical_reports",
+      "languages": [
+        "en"
+      ],
+      "endpoint": "https://ntrs.nasa.gov/api/citations/search",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "US_GOV_WORKS_VERIFY_THIRD_PARTY",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "GE15"
+      ]
+    },
+    {
+      "provider_id": "oapen_oai",
+      "source_ids": [
+        "AC06",
+        "MOS003"
+      ],
+      "protocol": "OAI_PMH",
+      "kind": "open_access_monographs_library",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "nl",
+        "it",
+        "es"
+      ],
+      "endpoint": "https://library.oapen.org/oai/request",
+      "rate_limit_rps": 0.5,
+      "item_rights_policy": "PER_BOOK_LICENSE_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "AC06",
+        "MOS003"
+      ]
+    },
+    {
+      "provider_id": "openaire",
+      "source_ids": [
+        "AC15"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "open_research_graph",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "it",
+        "pl",
+        "nl"
+      ],
+      "endpoint": "https://api.openaire.eu/graph/v4/research-products",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "AC15"
+      ]
+    },
+    {
+      "provider_id": "openalex",
+      "source_ids": [
+        "AC09"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "global_scholarly_graph",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "es",
+        "pt",
+        "de",
+        "ru",
+        "zh",
+        "ja",
+        "fa",
+        "tr"
+      ],
+      "endpoint": "https://api.openalex.org/works",
+      "rate_limit_rps": 2.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "AC09"
+      ]
+    },
+    {
+      "provider_id": "openlibrary",
+      "source_ids": [
+        "MOS021"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "multilingual_book_catalogue",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "ar",
+        "ru",
+        "fa",
+        "zh",
+        "ja"
+      ],
+      "endpoint": "https://openlibrary.org/search.json",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "METADATA_ONLY_EDITION_RIGHTS",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS021"
+      ]
+    },
+    {
+      "provider_id": "plos",
+      "source_ids": [
+        "MOS002"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "open_access_journals",
+      "languages": [
+        "en"
+      ],
+      "endpoint": "https://api.plos.org/search",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_ARTICLE_XML_VERIFY",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS002"
+      ]
+    },
+    {
+      "provider_id": "wikidata",
+      "source_ids": [
+        "EN11"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "multilingual_concept_graph",
+      "languages": [
+        "ar",
+        "en",
+        "fr",
+        "es",
+        "de",
+        "ru",
+        "zh",
+        "ja",
+        "fa",
+        "tr"
+      ],
+      "endpoint": "https://www.wikidata.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC0_STRUCTURED_CONCEPTS_VERIFY_TARGETS",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "EN11"
+      ]
+    },
+    {
+      "provider_id": "wikipedia_ar",
+      "source_ids": [
+        "EN04"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "arabic_encyclopedia_reference",
+      "languages": [
+        "ar"
+      ],
+      "endpoint": "https://ar.wikipedia.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_REFERENCE_DISCOVERY_ONLY",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "EN04"
+      ]
+    },
+    {
+      "provider_id": "wikisource_ar",
+      "source_ids": [
+        "TX03"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "arabic_digital_texts",
+      "languages": [
+        "ar"
+      ],
+      "endpoint": "https://ar.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "TX03"
+      ]
+    },
+    {
+      "provider_id": "wikisource_de",
+      "source_ids": [
+        "MOS070"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "german_digital_texts",
+      "languages": [
+        "de"
+      ],
+      "endpoint": "https://de.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS070"
+      ]
+    },
+    {
+      "provider_id": "wikisource_es",
+      "source_ids": [
+        "MOS052"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "spanish_digital_texts",
+      "languages": [
+        "es"
+      ],
+      "endpoint": "https://es.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS052"
+      ]
+    },
+    {
+      "provider_id": "wikisource_fr",
+      "source_ids": [
+        "MOS044"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "french_digital_texts",
+      "languages": [
+        "fr"
+      ],
+      "endpoint": "https://fr.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS044"
+      ]
+    },
+    {
+      "provider_id": "wikisource_hi",
+      "source_ids": [
+        "MOS082"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "hindi_digital_texts",
+      "languages": [
+        "hi"
+      ],
+      "endpoint": "https://hi.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS082"
+      ]
+    },
+    {
+      "provider_id": "wikisource_it",
+      "source_ids": [
+        "MOS073"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "italian_digital_texts",
+      "languages": [
+        "it"
+      ],
+      "endpoint": "https://it.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS073"
+      ]
+    },
+    {
+      "provider_id": "wikisource_ru",
+      "source_ids": [
+        "MOS059"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "kind": "russian_digital_texts",
+      "languages": [
+        "ru"
+      ],
+      "endpoint": "https://ru.wikisource.org/w/api.php",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "MOS059"
+      ]
+    },
+    {
+      "provider_id": "worldbank",
+      "source_ids": [
+        "GE09"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "international_development_reports",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "es",
+        "ru",
+        "zh"
+      ],
+      "endpoint": "https://search.worldbank.org/api/v3/wds",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": false,
+      "linked_crosswalk_source_ids": [
+        "GE09"
+      ]
+    },
+    {
+      "provider_id": "zenodo",
+      "source_ids": [
+        "AC13"
+      ],
+      "protocol": "REST_JSON",
+      "kind": "multidisciplinary_repository",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "de",
+        "ar",
+        "pt",
+        "zh"
+      ],
+      "endpoint": "https://zenodo.org/api/records",
+      "rate_limit_rps": 1.0,
+      "item_rights_policy": "PER_ITEM_LICENSE_REQUIRED",
+      "supports_etd": true,
+      "linked_crosswalk_source_ids": [
+        "AC13"
+      ]
+    }
+  ]
+}

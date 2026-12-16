@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "phase": "PHASE_15B",
+  "status_v14": "PARTIAL",
+  "recorded_at": "2026-12-14T23:20:00+02:00",
+  "plan_file": "D:/My Software/Skills/PHASE_15B_ARABIC_LINGUISTIC_KNOWLEDGE_PACK_V1.0_AR.md",
+  "git_baseline": {
+    "branch": "main",
+    "head_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+    "origin_main_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+    "working_tree_state": "DIRTY_WITH_UNCOMMITTED_P15_AND_LRA_CHANGES",
+    "push_policy": "LOCAL_ONLY_NO_GITHUB_PUSH"
+  },
+  "p15_dependency_status": {
+    "overall_status_v14": "PARTIAL",
+    "work_packages_summary": {
+      "PASS": 2,
+      "PARTIAL": 29,
+      "NOT_RUN": 1
+    },
+    "acceptance_gates_summary": {
+      "PASS": 8,
+      "PARTIAL": 41,
+      "NOT_RUN": 2
+    },
+    "authoritative_receipts": [
+      "execution/P15/P15_FINAL_REPORT_AR.md",
+      "execution/P15/traceability_matrix.json",
+      "execution/P15/receipt_p15_local_closure_20261214.json",
+      "execution/P15/receipt_p15_full_closure_20261214.json",
+      "execution/P15/eval_splits_manifest.json"
+    ]
+  },
+  "canonical_counts_baseline": {
+    "skills": 61,
+    "board_roles": 16,
+    "methods": 128,
+    "mcp_tools": 41,
+    "domains": 7,
+    "branches": 30,
+    "geolex_concepts": 20263,
+    "geolex_acronyms": 134,
+    "gazetteer_entries": 15873,
+    "geoscience_entities": 4741,
+    "acr_banks": 12,
+    "acr_seed_records": 600,
+    "acr_rules": 25,
+    "arabic_academic_sources": 196
+  },
+  "baseline_verification_observed": {
+    "node_tests": "483/483 PASS",
+    "python_tests": "400 ran, OK (skipped=20 with DEFER_DESKTOP_GIS=1 & DEFER_WORD_COM=1)",
+    "derived_indexes": "PASS (geolex/index.sqlite 0 drift; acr_fts5.sqlite 0 drift)",
+    "docs_index": "PASS (84 files: 70 CURRENT, 3 SUPERSEDED_BY, 11 HISTORICAL)",
+    "canonical_registry": "IN_SYNC (product_version=4.1.0)",
+    "overclaim_lint": "0 warning(s), 0 critical(s)",
+    "workflows_check": "PASS",
+    "tracked_skill_archives": "PASS_TRACKED_CANONICAL_BYTES (10/10)"
+  },
+  "external_local_cache_status": {
+    "cache_env_root": "%LOCALAPPDATA%/SIRAG/cache",
+    "available_datasets": [
+      "quran/tanzil_simple.download",
+      "quran/qac_morphology.txt",
+      "quran/qac_dev_abstract_patterns.json",
+      "ud_arabic_padt/ar_padt-ud-test.conllu",
+      "tx05_arabic_ebooks/arabic-ebooks.xml.bz2",
+      "isotc211/isotc211-full.gcr",
+      "unesco_thesaurus/unesco-thesaurus.ttl",
+      "gemet/gemet_skos_index.sqlite",
+      "shamela_authorized_sample/authorized_heritage_export.jsonl",
+      "flores200/flores200_dataset.tar.gz"
+    ],
+    "split_isolation_policy": "Frozen eval_splits_manifest.json separates 4,989 TANZIL_DEV verses from 1,247 TANZIL_HELD_OUT_CLASSICAL verses; held-out verses are blocked from ALKP indexing and rule extraction."
+  }
+}

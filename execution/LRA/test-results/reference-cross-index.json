@@ -1,0 +1,628 @@
+{
+  "status": "PASS",
+  "sample_size": 100,
+  "frozen_doi_order_sha256": "8464439f24f3f8c281c007be0eea5ba90daa477d272861e723ba29d17021f90a",
+  "crossref_search_id": "search:d9b1808cf7d2716ecd1f53dde00407da9ee11317e21cda57f137931f841ba5ca",
+  "source_date": "2026-12-14",
+  "cross_index": "Crossref bibliographic metadata compared to keyless OpenAlex metadata",
+  "verification_counts": {
+    "verified": 74,
+    "mismatches": 3,
+    "missing_second_index": 23
+  },
+  "attempts": [
+    {
+      "offset": 0,
+      "status": 200,
+      "at": "2026-12-14T09:50:00.459Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 15,
+      "status": 200,
+      "at": "2026-12-14T09:50:02.072Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 30,
+      "status": 200,
+      "at": "2026-12-14T09:50:03.723Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 45,
+      "status": 200,
+      "at": "2026-12-14T09:50:05.314Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 60,
+      "status": 200,
+      "at": "2026-12-14T09:50:06.920Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 75,
+      "status": 200,
+      "at": "2026-12-14T09:50:08.522Z",
+      "doi_count": 15
+    },
+    {
+      "offset": 90,
+      "status": 200,
+      "at": "2026-12-14T09:50:10.110Z",
+      "doi_count": 10
+    }
+  ],
+  "comparisons": [
+    {
+      "doi": "10.1067/mje.2000.106078",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2129463611"
+    },
+    {
+      "doi": "10.1067/moe.2000.107054",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2171166609"
+    },
+    {
+      "doi": "10.1067/mva.1992.30864",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W4248515523"
+    },
+    {
+      "doi": "10.1067/mva.1992.33730",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1992.34656",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mem.2000.105659",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2147339901"
+    },
+    {
+      "doi": "10.1067/mem.2000.109167",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2120955438"
+    },
+    {
+      "doi": "10.1067/mhj.2000.107176",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2065156681"
+    },
+    {
+      "doi": "10.1067/moe.2000.107537",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2142300742"
+    },
+    {
+      "doi": "10.1067/msy.1999.99193",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2158931675"
+    },
+    {
+      "doi": "10.1067/mva.1985.avs0020709",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/moe.2000.107446",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1986810774"
+    },
+    {
+      "doi": "10.1067/moe.2000.108798",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2015788570"
+    },
+    {
+      "doi": "10.1067/msy.1998.92005",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2163058544"
+    },
+    {
+      "doi": "10.1067/mtc.2000.108901",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1977971230"
+    },
+    {
+      "doi": "10.1067/mai.2000.110467",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2137986321"
+    },
+    {
+      "doi": "10.1067/mjd.2000.101884",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mjd.2000.103997",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mjd.2000.106505",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2006087533"
+    },
+    {
+      "doi": "10.1067/mmt.2000.104075",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mmt.2000.106866",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mmt.2000.109674",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2088104623"
+    },
+    {
+      "doi": "10.1067/mva.1988.avs0080172",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.2000.110353",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1990669571"
+    },
+    {
+      "doi": "10.1067/mvn.2000.106668",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2075753991"
+    },
+    {
+      "doi": "10.1067/men.2000.109180",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W4232970478"
+    },
+    {
+      "doi": "10.1067/mjd.2001.103036",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2037266034"
+    },
+    {
+      "doi": "10.1067/mjd.2001.104971",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2020886814"
+    },
+    {
+      "doi": "10.1067/mjd.2001.105474",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2157422605"
+    },
+    {
+      "doi": "10.1067/mjd.2001.107471",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2165508970"
+    },
+    {
+      "doi": "10.1067/moe.2001.110698",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1988138045"
+    },
+    {
+      "doi": "10.1067/mpd.2001.110299",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2071300651"
+    },
+    {
+      "doi": "10.1067/mtc.2001.111049",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2063565823"
+    },
+    {
+      "doi": "10.1067/mva.2000.108012",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2053045335"
+    },
+    {
+      "doi": "10.1067/mai.2001.113240",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2023055085"
+    },
+    {
+      "doi": "10.1067/maj.2001.113439",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2086852976"
+    },
+    {
+      "doi": "10.1067/mem.2000.107660",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2034326692"
+    },
+    {
+      "doi": "10.1067/mjd.2001.112220",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2014746863"
+    },
+    {
+      "doi": "10.1067/mje.2001.110780",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1970572935"
+    },
+    {
+      "doi": "10.1067/mmj.2001.112420",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mmt.2001.112559",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2047904837"
+    },
+    {
+      "doi": "10.1067/mmt.2001.112563",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1970687299"
+    },
+    {
+      "doi": "10.1067/moe.2001.112947",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1978504807"
+    },
+    {
+      "doi": "10.1067/moe.2001.113109",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2146214702"
+    },
+    {
+      "doi": "10.1067/mpr.2001.113778",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1996006776"
+    },
+    {
+      "doi": "10.1067/mva.2001.111976",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2073758247"
+    },
+    {
+      "doi": "10.1067/mjd.2000.100536",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2017302724"
+    },
+    {
+      "doi": "10.1067/moe.2000.109778",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2006692941"
+    },
+    {
+      "doi": "10.1067/mva.1985.avs0020312",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1985.avs0020697",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1987.avs0050773",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1988.avs0070647",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1989.vs0090172",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.2000.105679",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2127052976"
+    },
+    {
+      "doi": "10.1067/maj.2001.114450",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2006205851"
+    },
+    {
+      "doi": "10.1067/mem.2001.114903",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2076099363"
+    },
+    {
+      "doi": "10.1067/mge.2001.113276",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2108577998"
+    },
+    {
+      "doi": "10.1067/mjd.2001.114594",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2119549095"
+    },
+    {
+      "doi": "10.1067/mtc.2001.112521",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2074626097"
+    },
+    {
+      "doi": "10.1067/mtc.2001.112634",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2044184545"
+    },
+    {
+      "doi": "10.1067/mva.2001.111977",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2031740633"
+    },
+    {
+      "doi": "10.1067/mva.2001.112327",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2158277945"
+    },
+    {
+      "doi": "10.1067/mge.2001.115317",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2085714304"
+    },
+    {
+      "doi": "10.1067/mmt.2001.114361",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2157814131"
+    },
+    {
+      "doi": "10.1067/mod.2001.112446",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2003842135"
+    },
+    {
+      "doi": "10.1067/moe.2001.115468",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2157739012"
+    },
+    {
+      "doi": "10.1067/mpr.2001.115251",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2133565952"
+    },
+    {
+      "doi": "10.1067/mva.2001.113982",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2108358421"
+    },
+    {
+      "doi": "10.1067/mhj.2000.106624",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2163509232"
+    },
+    {
+      "doi": "10.1067/mhl.2000.106002",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2152867358"
+    },
+    {
+      "doi": "10.1067/mmt.2000.106097",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2026113968"
+    },
+    {
+      "doi": "10.1067/mva.1990.22793",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1990.24161",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1991.26737",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2017409538"
+    },
+    {
+      "doi": "10.1067/mva.1991.27929",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W4233678990"
+    },
+    {
+      "doi": "10.1067/mva.1991.29238",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2058266679"
+    },
+    {
+      "doi": "10.1067/mva.1992.33837",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1992.33990",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W4236296023"
+    },
+    {
+      "doi": "10.1067/mva.1993.38621",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1993.45736",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mva.1993.45889",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1067/mmt.2001.115260",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2147823033"
+    },
+    {
+      "doi": "10.1067/mva.2001.112212",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2064935875"
+    },
+    {
+      "doi": "10.1006/fstl.1993.1019",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1994717763"
+    },
+    {
+      "doi": "10.1007/s005470000045",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1007/s005479900009",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1007/s100210000015",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2134431875"
+    },
+    {
+      "doi": "10.1007/s002469900035",
+      "state": "MISSING_SECOND_INDEX"
+    },
+    {
+      "doi": "10.1007/s002469900243",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2089811486"
+    },
+    {
+      "doi": "10.1007/s100240010110",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2027221824"
+    },
+    {
+      "doi": "10.1007/s100249900021",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1996690372"
+    },
+    {
+      "doi": "10.1007/s100249910026",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2018613280"
+    },
+    {
+      "doi": "10.1007/s002460010067",
+      "state": "mismatch",
+      "conflicts": [
+        "title"
+      ],
+      "second_index_id": "https://openalex.org/W4244846284"
+    },
+    {
+      "doi": "10.1007/s002460010165",
+      "state": "mismatch",
+      "conflicts": [
+        "title"
+      ],
+      "second_index_id": "https://openalex.org/W4253271989"
+    },
+    {
+      "doi": "10.1007/s002460010221",
+      "state": "mismatch",
+      "conflicts": [
+        "title"
+      ],
+      "second_index_id": "https://openalex.org/W4238395377"
+    },
+    {
+      "doi": "10.1007/s002469900395",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2063430039"
+    },
+    {
+      "doi": "10.1007/s002469910032",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1986318653"
+    },
+    {
+      "doi": "10.1007/s002460010071",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1995734763"
+    },
+    {
+      "doi": "10.1007/s002469900393",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W2000889284"
+    },
+    {
+      "doi": "10.1007/s002239900464",
+      "state": "verified",
+      "conflicts": [],
+      "second_index_id": "https://openalex.org/W1994449766"
+    }
+  ],
+  "hybrid_import": {
+    "provided": 4,
+    "live": 100,
+    "discoveries": 104,
+    "distinct_reports": 100,
+    "review_candidates": 0,
+    "conflicts": 0
+  },
+  "limitation": "Title and year differences and absent index records remain explicit. Both indexes may derive metadata from the same publisher."
+}

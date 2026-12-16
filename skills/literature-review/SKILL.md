@@ -30,3 +30,5 @@ Respect independent research, source, search, review and output languages. See [
 ## Reference management implementation
 Preserve source titles and authors in their original language; use the multilingual query ledger and local reference exports.
 See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
+
+For executable review protocols, source custody, claim matrices and chapter delivery, use the [Literature Review Assistant](../../integrations/literature-review-assistant/SKILL.md) when installed. Keep the current SIRAG session and canonical reference and evidence IDs.

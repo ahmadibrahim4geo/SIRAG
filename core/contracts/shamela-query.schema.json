@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Shamela export query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["query", "source_path", "read_approved"],
+  "properties": {
+    "query": {"type": "string", "minLength": 1, "maxLength": 500},
+    "source_path": {"type": "string", "minLength": 1},
+    "read_approved": {"const": true},
+    "track": {"enum": ["grammar_morphology", "rhetoric_style", "lexicon_vocalization", "historical_geography_toponyms", "research"]},
+    "purpose": {"enum": ["metadata", "citation", "vocalization"], "default": "metadata"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALKPExecutionReceipt",
+  "type": "object",
+  "required": [
+    "schema_version", "receipt_id", "wp_id", "status_v14",
+    "generated_at", "baseline_sha", "evidence_tier", "metrics", "limitations"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "receipt_id": { "type": "string", "minLength": 3 },
+    "wp_id": { "type": "string", "pattern": "^P15B-[0-9]{2}$" },
+    "status_v14": { "type": "string", "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN", "BLOCKED_EXTERNAL", "DEFERRED_ROADMAP", "NOT_APPLICABLE", "SUPERSEDED"] },
+    "generated_at": { "type": "string" },
+    "baseline_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "evidence_tier": { "type": "string", "enum": ["E-T0", "E-T1", "E-T2", "E-T3", "E-T4", "E-T5"] },
+    "metrics": { "type": "object" },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

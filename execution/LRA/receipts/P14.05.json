@@ -1,0 +1,38 @@
+{
+  "id": "P14.05",
+  "dependencies": [
+    "P13"
+  ],
+  "acceptance": "تقرير نهائي",
+  "status": "PASS",
+  "evidence": [
+    {
+      "path": "execution/LRA/WINDOWS_ACCEPTANCE_AR.md",
+      "sha256": "52623c6c949989384f31ca8148b99b1b4062c5e5cb2597f812a0ae60b7562b63"
+    },
+    {
+      "path": "execution/LRA/test-results/lra-1.0.0-package-clean-install.json",
+      "sha256": "68c16058ce449bd13bd7f37e765cb400f4ba5aafd8b32bb0fd8f57b450c6f612"
+    }
+  ],
+  "actual_changes": [
+    "execution/LRA/WINDOWS_ACCEPTANCE_AR.md"
+  ],
+  "blockers": [],
+  "observed_scope": null,
+  "commit": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "tests": [
+    "test-results/lra-1.0.0-package-clean-install.json"
+  ],
+  "observed_at_utc": "2026-12-14T10:20:07.151052+00:00",
+  "sha_before": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "sha_after": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "working_tree_delivery": true,
+  "input_sha256": "fe514e76cc18b46d100926760a1ca8f5bc8750230300915a0fe76d793517a5b6",
+  "evidence_tier": "E-T0",
+  "reviewer_kind": "AUTOMATED_AND_AGENT",
+  "tool_versions": {
+    "node": "v26.7.0",
+    "python": "3.14.7"
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"id":"P13.04/E29","status":"DEFERRED_ROADMAP","tracking":"P15_DEFERRED_INTEGRATION_AND_VERIFICATION_AR.md","condition":"بيئة Linux مأذون بها.","verification":"شغّل scripts/run_lra_quality.py على Linux محليًا بالحزم ذات البصمات المسجلة، واحفظ نظام التشغيل ومخرجات الاختبارات."},
+  {"id":"P07.03/E07","status":"DEFERRED_ROADMAP","tracking":"P15_DEFERRED_INTEGRATION_AND_VERIFICATION_AR.md","condition":"موصل أو حساب مرخّص متاح وإذن صريح للاتصال ضمن سياسة سِرَاج.","verification":"اختبر الاتصال والاسترجاع وفق الحقوق. استيراد التصدير القانوني اجتاز التحقق المحلي."}
+]

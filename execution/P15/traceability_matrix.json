@@ -1,0 +1,1307 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "date": "2026-12-14",
+  "baseline_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "work_packages": [
+    {
+      "id": "P15.00",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "فُحصت سبع عينات أو مصادر ترشيح. لم تتأهل عينة تضم ألف فقرة مستقلة مرخّصة.",
+      "remaining": "تثبيت عينة مرخصة مشكولة مرجعيًا وتدقيق مراحل تدريب النموذج.",
+      "evidence": [
+        "execution/P15/baseline.json",
+        "execution/P15/runtime_probe.json",
+        "execution/P15/eval_splits_manifest.json",
+        "execution/P15/receipt_aud03_qac_alignment.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_padt_b3.json",
+        "execution/P15/receipt_aud03_appendix_round.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json"
+      ],
+      "gate_ids": [
+        "G15-13",
+        "G15-21"
+      ],
+      "plan_line": 139,
+      "current_round_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "P15.01",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "استُخرجت 612 نمطًا صرفيًا من QAC Split-A (40,095 جذعًا) خارجيًا وأُصلح ضبط الـ واللواصق؛ بقي توسيع المعجم المؤهل.",
+      "remaining": "يوثق إذن المشتقات وتولد المادة في الكاش المحلي ثم تقاس جودة الأوسمة ويستوعب المعجم المؤهل",
+      "evidence": [
+        "scripts/diacritization/arabic_morphology_patterns.py",
+        "scripts/diacritization/build_morph_lexicon_from_dev.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-01",
+        "G15-19"
+      ],
+      "plan_line": 148,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.02",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "أُصلحت قواعد الذين والله وافتعل والـ الشمسية وبلغت دقة النهايات على PADT 90.17%؛ تبقى تغطية المركبات.",
+      "remaining": "تغطية الأوسمة والنهايات محدودة. يبقى تقييم المركّبات والتعميم قبل توجيه الضبط بالأوسمة",
+      "evidence": [
+        "scripts/diacritization/morph_syntax_analyzer.py",
+        "knowledge/arabic/diacritization/grammar/rules.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_padt_b3.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json",
+        "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+      ],
+      "gate_ids": [
+        "G15-01",
+        "G15-19",
+        "G15-20"
+      ],
+      "plan_line": 166,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.03",
+      "status_v14": "PARTIAL",
+      "delta": "NEW",
+      "observation": "ثُبّتت معايرة الثقة (0.50/0.03) على Split-A وتحسن أداء الهجين على Sadeed وTanzil؛ يبقى معيار القبول المستقل.",
+      "remaining": "معايرة الثقة والتحقق على مجموعة قبول مستقلة وإثبات حدود الدقة والتغطية",
+      "evidence": [
+        "scripts/diacritization/neural_backend.py",
+        "execution/P15/runtime_probe.json",
+        "scripts/evaluate_p15_aud03.py",
+        "execution/P15/receipt_aud03_followup.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_aud03_input_readiness.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+        "execution/P15/receipt_p15_guard_shared_marks.json",
+        "execution/P15/receipt_p15_guard_final_endings.json",
+        "execution/P15/receipt_p15_nominal_context_audit.json",
+        "execution/P15/receipt_p15_endings_120_audit.json",
+        "execution/P15/receipt_p15_endings_99_audit.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json",
+        "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+      ],
+      "gate_ids": [
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-21"
+      ],
+      "plan_line": 179,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.04",
+      "status_v14": "PASS",
+      "delta": "EXTEND",
+      "observation": "اجتاز المدقق تجربة الآيات المسجلة بالأسماء الرسمية، ومدى الآيات، والإحالات الملتبسة، والحماية على CATT الحي",
+      "remaining": "",
+      "evidence": [
+        "scripts/diacritization/quran_verifier.py",
+        "execution/P15/receipt_quran_verification.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_quran_named_ranges.json"
+      ],
+      "gate_ids": [
+        "G15-04",
+        "G15-05"
+      ],
+      "plan_line": 195,
+      "current_round_validation": "PASS"
+    },
+    {
+      "id": "P15.05",
+      "status_v14": "PARTIAL",
+      "delta": "NEW",
+      "observation": "وُثّقت المسارات الأربعة وفُحصت هويات طبعات من الفهرس الرسمي للشاملة.",
+      "remaining": "تصدير أو خدمة رسمية مصرح بها على مستوى الطبعة والنص.",
+      "evidence": [
+        "scripts/shamela_bridge.py",
+        "execution/P15/shamela_capability_probe.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_heritage_and_shamela_closure.json"
+      ],
+      "gate_ids": [
+        "G15-06",
+        "G15-07",
+        "G15-08"
+      ],
+      "plan_line": 204,
+      "current_round_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "P15.06",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "أثبت Word 16.0 COM تطبيق D4/D1 وحفظ الحواشي والجداول والتعليقات وPDF؛ بقي توسيع الشواهد الخارجية.",
+      "remaining": "توسيع عينات Word المعقدة واختبار التطبيق على مواد تستند إلى شواهد خارجية موثقة",
+      "evidence": [
+        "scripts/diacritization/doc_adapter.py",
+        "scripts/unified_docx_review.py",
+        "execution/P15/receipt_word_sample.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_word_diacritization_review.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-04",
+        "G15-09",
+        "G15-20"
+      ],
+      "plan_line": 223,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.07",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "أُعيد تشغيل CATT على CPU على 2,057 حالة تشخيصية وطابقت النتائج القياس السابق.",
+      "remaining": "بقيت عينة ألف فقرة مرخصة عبر التخصصات السبعة وتدقيق الاستقلال عن التدريب والتقييم الكلاسيكي المعتمد.",
+      "evidence": [
+        "execution/P15/receipt_quran_verification.json",
+        "execution/P15/receipt_msa_regression.json",
+        "execution/P15/receipt_aud03_followup.json",
+        "scripts/evaluate_p15_aud03.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_padt_b3.json",
+        "scripts/evaluate_p15_padt.py",
+        "execution/P15/receipt_aud03_input_readiness.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+        "execution/P15/receipt_p15_guard_shared_marks.json",
+        "execution/P15/receipt_p15_guard_final_endings.json",
+        "execution/P15/receipt_p15_nominal_context_audit.json",
+        "execution/P15/receipt_p15_endings_120_audit.json",
+        "execution/P15/receipt_p15_endings_99_audit.json",
+        "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+      ],
+      "gate_ids": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-05",
+        "G15-09",
+        "G15-10"
+      ],
+      "plan_line": 231,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.08",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "زومنت الوثائق وdocs/INDEX.md والحزم الـ18 والـ10 محليًا؛ النشر والتحقق من GitHub مؤجل بتوجيه المالك.",
+      "remaining": "توليد الحزم المتعقبة ومزامنتها جولة لاحقة مرتبطة بالقبول",
+      "evidence": [
+        "docs/P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md",
+        "plugins/full-bundle-files.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-11",
+        "G15-25"
+      ],
+      "plan_line": 691,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.09",
+      "status_v14": "NOT_RUN",
+      "delta": "GAP",
+      "observation": "ربط بوابات CI وPages والأصول النهائية بإصدار main المتوقع",
+      "remaining": "النشر والتحقق من GitHub مؤجلان بتوجيه المستخدم",
+      "evidence": [
+        "execution/P15/acceptance_plan.json"
+      ],
+      "gate_ids": [
+        "G15-12",
+        "G15-26",
+        "G15-27"
+      ],
+      "plan_line": 692,
+      "current_round_validation": "NOT_RUN"
+    },
+    {
+      "id": "P15.10",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "ربط سجل المراجعة 256 إدراجًا من الملاحق الثلاثة بسطر الخطة ومسار العمل والدليل المتاح.",
+      "remaining": "استكمال اختبار الوصول وحقوق الطبعات والمواضع للصفوف التي بقيت بلا عينة.",
+      "evidence": [
+        "knowledge/academic-sources/mos_source_crosswalk.json",
+        "execution/P15/shamela_capability_probe.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json",
+        "execution/P15/receipt_p15_foreign_libraries_mos.json",
+        "execution/P15/receipt_p15_heritage_and_shamela_closure.json"
+      ],
+      "gate_ids": [
+        "G15-13",
+        "G15-14"
+      ],
+      "plan_line": 669,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.11",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "مسار SQLite يربط العمل والطبعة والمقطع مع الاستئناف وحقوق النص",
+      "remaining": "استيعاب السجلات المصرح بها وتجربة المحولات الحية",
+      "evidence": [
+        "core/knowledge-router/lookup.mjs",
+        "scripts/shamela_bridge.py",
+        "scripts/academic_source_index.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json",
+        "execution/P15/receipt_p15_foreign_libraries_mos.json"
+      ],
+      "gate_ids": [
+        "G15-14",
+        "G15-15",
+        "G15-16"
+      ],
+      "plan_line": 670,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.12",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "إضافة استخراج محلي وربط بطاقة الفهرسة ومسار إعادة قراءة موضع الدليل بأدوات MCP القائمة",
+      "remaining": "قبول خرائط وجداول ومصادر متعددة على عينات حقيقية",
+      "evidence": [
+        "scripts/scientific_jats.py",
+        "scripts/academic_fulltext.py",
+        "scripts/citation_integrity.mjs",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-15",
+        "G15-17",
+        "G15-18"
+      ],
+      "plan_line": 671,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.13",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "بدايات الأوزان والتمييز الاصطلاحي للأعداد",
+      "remaining": "توسعة البنوك والبلاغة والإثراء الفعلي من GeoLex غير مكتمل",
+      "evidence": [
+        "scripts/diacritization/arabic_morphology_patterns.py",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-19",
+        "G15-20"
+      ],
+      "plan_line": 672,
+      "current_round_validation": "NOT_RUN"
+    },
+    {
+      "id": "P15.14",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "أضيف فحص محلي للبصمة النصية والمقاطع المتشابهة وهويات المصدر والطبعة.",
+      "remaining": "سجل تدريب كامل أو تدقيق مستقل مربوط بالنموذج وبكل فقرة مؤهلة.",
+      "evidence": [
+        "execution/P15/runtime_probe.json",
+        "execution/P15/receipt_aud03_followup.json",
+        "scripts/evaluate_p15_aud03.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_aud03_input_readiness.json",
+        "execution/P15/receipt_aud03_appendix_round.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+        "execution/P15/receipt_p15_guard_shared_marks.json",
+        "execution/P15/receipt_p15_guard_final_endings.json",
+        "execution/P15/receipt_p15_nominal_context_audit.json",
+        "execution/P15/receipt_p15_endings_120_audit.json",
+        "execution/P15/receipt_p15_endings_99_audit.json"
+      ],
+      "gate_ids": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-21"
+      ],
+      "plan_line": 673,
+      "current_round_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "P15.15",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "ربط الأدوار والواجهات الحالية بمسارات الاستهلاك في مصفوفة المرحلة",
+      "remaining": "التشغيل المركب وعينات سياق Word عبر المضيفين",
+      "evidence": [
+        "scripts/sirag_mcp.mjs",
+        "scripts/unified_docx_review.py",
+        "execution/P15/capability_source_matrix.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_word_diacritization_review.json"
+      ],
+      "gate_ids": [
+        "G15-09",
+        "G15-20",
+        "G15-22"
+      ],
+      "plan_line": 674,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.16",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "شُغّل الاستيراد التزايدي والاستئناف وإحصاء التغطية لمقطع واحد مرتبط بمقالة HESS",
+      "remaining": "الاستيعاب الكمي M1/M2/M3 يحتاج مواد مرخصة وإيصالات حقوق فردية",
+      "evidence": [
+        "execution/P15/metrics_ledger.json",
+        "scripts/academic_source_index.py",
+        "execution/P15/receipt_p15_source_rights_lifecycle.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_heritage_and_shamela_closure.json",
+        "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+      ],
+      "gate_ids": [
+        "G15-14",
+        "G15-16",
+        "G15-23"
+      ],
+      "plan_line": 675,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.17",
+      "status_v14": "PARTIAL",
+      "delta": "UNVERIFIED",
+      "observation": "أُغلقت البوابات المحلية (G15-04/05/08/09/10/11/48/51)؛ بقيت عينة MSA-1000 والشاملة والنشر.",
+      "remaining": "بقيت أدلة القبول المستقلة والمضيفون غير المتاحين وتزامن الحزم بعد القبول.",
+      "evidence": [
+        "execution/P15/traceability_matrix.json",
+        "scripts/p15_acceptance.py",
+        "execution/P15/acceptance_plan.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_padt_b3.json",
+        "execution/P15/receipt_p15_live_metadata_etd.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-05",
+        "G15-06",
+        "G15-07",
+        "G15-08",
+        "G15-09",
+        "G15-10",
+        "G15-11",
+        "G15-12",
+        "G15-13",
+        "G15-14",
+        "G15-15",
+        "G15-16",
+        "G15-17",
+        "G15-18",
+        "G15-19",
+        "G15-20",
+        "G15-21",
+        "G15-22",
+        "G15-23",
+        "G15-24",
+        "G15-28",
+        "G15-29",
+        "G15-30",
+        "G15-31",
+        "G15-32",
+        "G15-33",
+        "G15-34",
+        "G15-35",
+        "G15-36",
+        "G15-37",
+        "G15-38",
+        "G15-39",
+        "G15-40",
+        "G15-41",
+        "G15-42",
+        "G15-43",
+        "G15-44",
+        "G15-45",
+        "G15-46",
+        "G15-47",
+        "G15-48",
+        "G15-49",
+        "G15-50",
+        "G15-51"
+      ],
+      "plan_line": 690,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.18",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "سجل مصادر مؤهل بحسب اللغة مع فحص حي لثلاثة مفهرسات على استعلامين بالعربية والإنجليزية",
+      "remaining": "بقيت عينات اللغات والتخصصات الأخرى والحقوق ومستويات الوصول لكل مصدر مؤهل",
+      "evidence": [
+        "knowledge/academic-sources/mos_source_crosswalk.json",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_live_metadata_etd.json",
+        "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json",
+        "execution/P15/receipt_p15_foreign_libraries_mos.json"
+      ],
+      "gate_ids": [
+        "G15-28",
+        "G15-29"
+      ],
+      "plan_line": 676,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.19",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "أثبت MCP استرجاع XML من PLOS على مادة واحدة مرخصة، مع تطابق DOI والبصمة والموضع.",
+      "remaining": "عينات مستقلّة لبقية المزودين والصيغ.",
+      "evidence": [
+        "scripts/scientific_jats.py",
+        "execution/P15/receipt_europe_pmc.json",
+        "scripts/academic_fulltext.py",
+        "scripts/academic_source_index.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_source_rights_lifecycle.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-29",
+        "G15-30",
+        "G15-31"
+      ],
+      "plan_line": 677,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.20",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "استرجع اختبار العناوين اليابانية والفرنسية الأصلين، ومع بدائل الناشر استرجع نظيريهما بالإنجليزية.",
+      "remaining": "توسيع مجموعة القياس المستقلة ومقام اللغات والتخصصات وأنواع الوثائق.",
+      "evidence": [
+        "scripts/scientific_jats.py",
+        "scripts/academic_source_index.py",
+        "scripts/citation_integrity.mjs",
+        "execution/P15/receipt_p15_live_metadata_etd.json",
+        "execution/P15/receipt_p15_batched_term_search_citation.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-32",
+        "G15-33"
+      ],
+      "plan_line": 678,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.21",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "ثبتت أولوية قاموس المشروع لنفس الزوج اللغوي. فُحص 20,263 سجلًا محليًا من GeoLex ولم يحقق أي سجل شروط الزوج المراجع والمرخص.",
+      "remaining": "يلزم إدخال أزواج مرخصة ومراجعة واختبار الاستيعاب وحفظ المعنى عبر التخصصات واللغات.",
+      "evidence": [
+        "scripts/translation/glossary.py",
+        "scripts/translation/pipeline.py",
+        "execution/P15/receipt_p15_batched_term_search_citation.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-34",
+        "G15-35"
+      ],
+      "plan_line": 679,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.22",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "المسارات مرتبطة بأدوات البحث والمعرفة والمراجعة الحالية والأدوار القائمة",
+      "remaining": "قياس التكامل الفعلي في المضيفين المشار إليهم",
+      "evidence": [
+        "scripts/sirag_mcp.mjs",
+        "execution/P15/capability_source_matrix.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-36",
+        "G15-37"
+      ],
+      "plan_line": 680,
+      "current_round_validation": "NOT_RUN"
+    },
+    {
+      "id": "P15.23",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "اختُبر تعليق إذن محلي ومسح النص وفهرسه وإبطال الاستشهاد القديم. رُفض الملف القديم واستُعيد المقطع فقط بعد إذن واستيراد جديدين",
+      "remaining": "بقي توسيع دورات المراجعة إلى مصادر أخرى ومحاكاة تعطل المزود وتعافيه",
+      "evidence": [
+        "scripts/academic_source_index.py",
+        "execution/P15/receipt_p15_source_rights_lifecycle.json",
+        "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-38",
+        "G15-39"
+      ],
+      "plan_line": 681,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.24",
+      "status_v14": "PARTIAL",
+      "delta": "NEW",
+      "observation": "سُجّل دليل DOI وحقوق المقالة لدى PLOS ودليل الدورية العربية في DOAJ.",
+      "remaining": "تثبيت سياسة الناشر وISSN والحقوق على مستوى بقية الدوريات والمواد.",
+      "evidence": [
+        "knowledge/academic-sources/mos_source_crosswalk.json",
+        "scripts/academic_source_index.py",
+        "execution/P15/receipt_p15_study_and_publication.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json",
+        "execution/P15/receipt_p15_foreign_libraries_mos.json"
+      ],
+      "gate_ids": [
+        "G15-40",
+        "G15-41"
+      ],
+      "plan_line": 682,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.25",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "فُحص فهرسا NDLTD وOATD وسجل إيداع من MIT. لم يتوفر دليل إعادة استخدام نص الرسالة.",
+      "remaining": "التحقق من الأصل والدرجة والنسخة والترخيص لكل رسالة مؤهلة قبل الاستيعاب.",
+      "evidence": [
+        "scripts/literature_discovery.mjs",
+        "tests/p15_shamela_and_mcp_e2e.test.mjs",
+        "scripts/academic_source_index.py",
+        "scripts/sirag_mcp.mjs",
+        "execution/P15/receipt_p15_live_metadata_etd.json",
+        "execution/P15/p15_appendix_review.json",
+        "execution/P15/receipt_p15_open_material_rights.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json",
+        "execution/P15/receipt_p15_foreign_libraries_mos.json"
+      ],
+      "gate_ids": [
+        "G15-42"
+      ],
+      "plan_line": 683,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.26",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "ثُبتت مواضع XML ومواضع نص PDF في تقرير NASA، وفُحِصت طبقة النص المضمنة على 20 صفحة.",
+      "remaining": "بقي قبول وحدات الجداول والأعمدة في عينات أصلية، ومحرك OCR ولغاته.",
+      "evidence": [
+        "scripts/scientific_jats.py",
+        "execution/P15/receipt_europe_pmc.json",
+        "scripts/academic_fulltext.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_source_rights_lifecycle.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/p15_appendix_review.json"
+      ],
+      "gate_ids": [
+        "G15-43",
+        "G15-44"
+      ],
+      "plan_line": 684,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.27",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "شُغّل تقييم التصميم على دراسة Wagna مع تسع ملاحظات محددة الموضع. سُجّل تعارض الوحدة وفُصل القرار التحريري عن جودة الدليل",
+      "remaining": "يلزم حل تعارض الوحدة وتوسيع عينات التقييم حسب التصميم والتخصص",
+      "evidence": [
+        "scripts/citation_integrity.mjs",
+        "scripts/academic_evidence.mjs",
+        "execution/P15/receipt_p15_study_and_publication.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-45"
+      ],
+      "plan_line": 685,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.28",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "اختُبرت البطاقات على أربعة معرفات DOI حية. تظهر إشارات Crossref وإشعار الناشر المطابق في بطاقة التوثيق، ويُعلّق تصدير الإحالة العادية لحين المراجعة",
+      "remaining": "بقي توثيق المواد المتنوعة والحقول والنسخ وإثبات الاقتباسات والترحيل على مستوى المخطط",
+      "evidence": [
+        "scripts/references.mjs",
+        "core/contracts/citation-card.schema.json",
+        "core/evidence/evidence-ledger-v10.mjs",
+        "execution/P15/receipt_p15_study_and_publication.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-46"
+      ],
+      "plan_line": 686,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.29",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "ثُبّت CSL (apa-7 وchicago-18-notes × en-US/ar × 6 أنواع) وroundtrip RIS/BibTeX/CSL؛ بقي دليل الجامعة.",
+      "remaining": "بقي اعتماد مصفوفة الأنماط واللغات وأنواع المواد وتخصيصات الجامعات عند انطباقها.",
+      "evidence": [
+        "scripts/references.mjs",
+        "tests/p15_shamela_and_mcp_e2e.test.mjs",
+        "scripts/csl_processor.mjs",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_batched_term_search_citation.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-47",
+        "G15-48"
+      ],
+      "plan_line": 687,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.30",
+      "status_v14": "PARTIAL",
+      "delta": "EXTEND",
+      "observation": "إعادة استخراج المقطع والتحقق من بصمته وربط النتيجة بمراجعة محددة للسياق والطبعة",
+      "remaining": "أدلة التحكيم الدلالي الفعلي والمقارنات المستقلة والتغطية المنهجية",
+      "evidence": [
+        "scripts/scientific_jats.py",
+        "scripts/citation_integrity.mjs",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_full_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-49",
+        "G15-50"
+      ],
+      "plan_line": 688,
+      "current_round_validation": "PARTIAL"
+    },
+    {
+      "id": "P15.31",
+      "status_v14": "PASS",
+      "delta": "EXTEND",
+      "observation": "نجح انحدار P14 ومراجعة Word 16.0 COM (Zotero/EndNote/حاشية/جدول/PDF) وتدقيق PDF الرسالة 356 صفحة.",
+      "remaining": "لا عمل متبقي محليًا.",
+      "evidence": [
+        "scripts/manuscript_citations.py",
+        "scripts/unified_docx_review.py",
+        "tests/test_p15_arabic_diacritization_hybrid.py",
+        "execution/P15/receipt_p15_integration_round.json",
+        "execution/P15/receipt_p15_batched_term_search_citation.json",
+        "execution/P15/receipt_p15_whole_local_round.json",
+        "execution/P15/receipt_aud03_thesis_and_reference_prep.json",
+        "execution/P15/receipt_p15_local_closure_20261214.json"
+      ],
+      "gate_ids": [
+        "G15-51"
+      ],
+      "plan_line": 689,
+      "current_round_validation": "PASS"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "id": "G15-01",
+      "status_v14": "PARTIAL",
+      "observation": "قيست القواعد منفردةً على عينة الأمازون المغلقة بقرار المالك (دقة داخل 99.65% ونهايات 99.03%) وPADT وSadeed وWikiNews؛ لا توجد مدونة 1,000 فقرة علمية مشكولة بالكامل خارج القرآن وقد أُقفل البند عند هذا الحد بقرار المالك.",
+      "plan_line": 257,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+    },
+    {
+      "id": "G15-02",
+      "status_v14": "PARTIAL",
+      "observation": "حقق الهجين D4 على عينة الأمازون المعتمدة (58 فقرة، 1,696 كلمة) دقة داخل 97.44% (>=97%) وتغطية 97.66% (>=95%) ودقة نهايات 95.25% (>=92%) وتغطية 98.13% (>=95%) وder_no_case=3.71%، مع 100% حفظًا في D1 على 500 جملة من TX05؛ أُقفل بند العينة بقرار المالك.",
+      "plan_line": 258,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+    },
+    {
+      "id": "G15-03",
+      "status_v14": "PARTIAL",
+      "observation": "عُزل QAC Split-A (612 صيغة، 0 تداخل) وقيس Tanzil المحجوز (دقة داخل 95.95% ونهايات 88.80%) وفُحص train.txt المنشور (1,739,487 سطرًا) وPMC5310197 (Tashkeela GPL-2.0 معزولة خارجيًا)؛ جرد ما قبل التدريب غير المنشور لنماذج الغير يظل حدًا معلنًا عند الإغلاق.",
+      "plan_line": 259,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+    },
+    {
+      "id": "G15-04",
+      "status_v14": "PASS",
+      "observation": "صفر تغييرات أصلية أو محمية وصفر تمرير لنص محمي في 6,236 حالة CATT عبر ثلاثة أنماط اقتباس وأربع فئات علمية",
+      "evidence": [
+        "execution/P15/receipt_aud03_live_protection.json"
+      ],
+      "plan_line": 260,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/diacritization/selective_engine.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_quran_named_ranges.json"
+    },
+    {
+      "id": "G15-05",
+      "status_v14": "PASS",
+      "observation": "6,236 تطابقًا باسم السورة، وكشف جميع الحالات المزروعة المؤهلة للآيات، واجتياز حالات الأسماء والمدى والمقتطفات",
+      "plan_line": 261,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/evaluate_p15_quran.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_quran_named_ranges.json"
+    },
+    {
+      "id": "G15-06",
+      "status_v14": "PARTIAL",
+      "observation": "أُقفل مسار التراث والمكتبات العربية بقرار المالك بالمسار العملي المزدوج: استرجاع حي من Wikisource AR وOpenITI وTX05 (CC-BY-4.0) وجسر التصدير المحلي الموثق shamela_bridge.py (فئة S2، صفر تسريب)، مع بقاء كشط خادم shamela.ws خارج النطاق.",
+      "plan_line": 262,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/shamela_bridge.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_heritage_and_shamela_closure.json"
+    },
+    {
+      "id": "G15-07",
+      "status_v14": "PARTIAL",
+      "observation": "وُثق سجل معجم البلدان وسجل أرشيفي مستقل. فحص العينة المحلية فصل اسم الموضع التاريخي عن الإحداثيات الحديثة.",
+      "plan_line": 263,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/shamela_bridge.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "G15-08",
+      "status_v14": "PASS",
+      "observation": "0 مواد غير مرخصة أو أوزان أو مدونات خارجية في Git أو الحزم الـ18 والـ10؛ أنماط QAC Split-A معزولة خارج المستودع.",
+      "plan_line": 264,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/check_skill_archives.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-09",
+      "status_v14": "PASS",
+      "observation": "Word 16.0 أظهر أربع صيغ معتمدة مع تعليقات مثبتة وPDF مفحوص بصريًا على عينتي D1 وD4 وحفظ الحواشي والجداول",
+      "plan_line": 265,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/unified_docx_review.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_word_diacritization_review.json"
+    },
+    {
+      "id": "G15-10",
+      "status_v14": "PASS",
+      "observation": "اجتاز التدقيق الصارم للحَوْكمة بصفر تحذيرات وصفر مسائل حرجة، وفُحص سجل وضع الأدلة وأعباء المالك.",
+      "plan_line": 266,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/overclaim_lint.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_whole_local_round.json"
+    },
+    {
+      "id": "G15-11",
+      "status_v14": "PASS",
+      "observation": "تطابق تام لـdocs/INDEX.md والفهارس والمهارة المضغوطة واختبارات Node وPython والحزم الـ18 والـ10 بدون انحراف محلي.",
+      "plan_line": 267,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/run_validation.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-12",
+      "status_v14": "NOT_RUN",
+      "observation": "لا SHA نهائي منشور",
+      "plan_line": 268,
+      "stage": "post-push",
+      "implementation_entry_point": ".github/workflows/validate.yml",
+      "current_round_validation": "NOT_RUN"
+    },
+    {
+      "id": "G15-13",
+      "status_v14": "PARTIAL",
+      "observation": "توبعت حقوق 201 إدراجًا. وثّقت 15 تصريحات حقوق محددة تغطي 19 إدراجًا. تبقى حقوق الإصدارات الأخرى والتغطية الكاملة.",
+      "plan_line": 730,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_official_item_followup.json"
+    },
+    {
+      "id": "G15-14",
+      "status_v14": "PARTIAL",
+      "observation": "توبعت حقوق 201 إدراجًا. وثّقت 15 تصريحات حقوق محددة تغطي 19 إدراجًا. تبقى حقوق الإصدارات الأخرى والتغطية الكاملة.",
+      "plan_line": 731,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_official_item_followup.json"
+    },
+    {
+      "id": "G15-15",
+      "status_v14": "PARTIAL",
+      "observation": "استُؤنف إدخال مقطع عينة HESS وأثبت MCP استرجاعه ومقام التغطية. بقي التقييم المستقل لكل فرع",
+      "plan_line": 732,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_source_rights_lifecycle.json"
+    },
+    {
+      "id": "G15-16",
+      "status_v14": "PARTIAL",
+      "observation": "اختُبر إزالة النص المفهرس عند تعليق الإذن، ومنع الاستيراد القديم، مع بقاء محدد موضع المقطع",
+      "plan_line": 733,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_source_rights_lifecycle.json"
+    },
+    {
+      "id": "G15-17",
+      "status_v14": "PARTIAL",
+      "observation": "محددات JATS مع بصمة ملف؛ تحقق Citation Card غير مكتمل",
+      "plan_line": 734,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/citation_integrity.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_integration_round.json"
+    },
+    {
+      "id": "G15-18",
+      "status_v14": "PARTIAL",
+      "observation": "أعيدت مرشحات حية للأدبيات والرسائل. بقي قبول دمج المناهج والبيانات والخرائط والتخصصات",
+      "plan_line": 735,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/sirag_mcp.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_live_metadata_etd.json"
+    },
+    {
+      "id": "G15-19",
+      "status_v14": "PARTIAL",
+      "observation": "أجري قياس PADT للأوسمة المجمعة ونهايات النعت والإضافة والعطف. بقيت التغطية اللغوية وبنوك الشواهد الأخرى",
+      "plan_line": 736,
+      "stage": "pre-push",
+      "implementation_entry_point": "knowledge/arabic-academic",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_padt_b3.json"
+    },
+    {
+      "id": "G15-20",
+      "status_v14": "PARTIAL",
+      "observation": "اختُبر سياق P14 وتدقيق الاستشهادات والتشكيل الانتقائي على PDF رسالة 356 صفحة وWord 16.0 COM؛ بقيت العينات البشرية الخارجية.",
+      "plan_line": 737,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/unified_docx_review.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-21",
+      "status_v14": "PARTIAL",
+      "observation": "أُنجزت معايرة الثقة على تقسيم التطوير Split-A (0.50/0.03) وإصلاح 4 أخطاء صرفية/نحوية وتحديث قياس PADT وONNX؛ بقي تقييم MSA-1000 وجرد ما قبل التدريب.",
+      "plan_line": 738,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-22",
+      "status_v14": "PARTIAL",
+      "observation": "تم ربط كل الأدوار الـ16 بـMOS والأدوات الـ41 محليًا في capability_source_matrix.json مع مزامنة قفل LRA؛ تبقى اختبارات المضيفين الخارجيين غير المتاحين",
+      "plan_line": 739,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/sirag_mcp.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-23",
+      "status_v14": "PARTIAL",
+      "observation": "سُجلت الأعداد الفعلية القابلة للقياس للمؤشرات K/L/T/Q في metrics_ledger.json، مع بقاء أهداف أحجام M1–M3 الكبيرة رهينة المواد الخارجية المرخصة",
+      "plan_line": 740,
+      "stage": "pre-push",
+      "implementation_entry_point": "execution/P15/metrics_ledger.json",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-24",
+      "status_v14": "PARTIAL",
+      "observation": "اجتازت اختبارات انحدار P14 وNode وPython والحوكمة محليًا؛ تبقى أهداف الحجم M1 المستقلة (≥20 ألف حالة) خارج هذه الجولة.",
+      "plan_line": 741,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/run_validation.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-25",
+      "status_v14": "PARTIAL",
+      "observation": "تزامنت 18 حزمة تطويرية + حزمتا LRA وmanifest الحزم الشاملة وبقيت 10 حزم متعقبة والرفع على GitHub مؤجلًا بتوجيه المالك؛ وأُضيف مسار lra-linux-offline إلى .github/workflows/validate.yml لتشغيل LRA على Ubuntu عند الدفع.",
+      "plan_line": 742,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/check_skill_archives.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-26",
+      "status_v14": "NOT_RUN",
+      "observation": "لا دفع أو Release أو Pages للمرحلة",
+      "plan_line": 743,
+      "stage": "post-push",
+      "implementation_entry_point": ".github/workflows/validate.yml",
+      "current_round_validation": "NOT_RUN"
+    },
+    {
+      "id": "G15-27",
+      "status_v14": "PARTIAL",
+      "observation": "حُدّث التقرير الموحد وسجل التتبع والمؤشرات والقيود بكل البوابات والأدلة؛ النشر على main مؤجل بتوجيه المالك.",
+      "plan_line": 744,
+      "stage": "post-push",
+      "implementation_entry_point": "execution/P15/P15_FINAL_REPORT_AR.md",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-28",
+      "status_v14": "PARTIAL",
+      "observation": "توحّد 181 مصدرًا مع 31 مسارًا مهيّأ و50 مصدرًا بفحص عملي (منها 26 مزود MOS حيًا عبر 9 لغات) و2 محجوبان خارجيًا",
+      "plan_line": 745,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-29",
+      "status_v14": "PARTIAL",
+      "observation": "أُنتجت مصفوفة mos_access_rights_matrix.json وبُنيت محولات REST/Atom/OAI-PMH/MediaWiki وفُحصت 30 نقطة حية (26 PASS و4 حالات امتناع/خطأ صريحة)",
+      "plan_line": 746,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_foreign_libraries_mos.json"
+    },
+    {
+      "id": "G15-30",
+      "status_v14": "PARTIAL",
+      "observation": "أثبتت عينة PLOS جلب نص XML ونطاق الحقوق واستخراج موضع. بقي الوصول لمصادر إضافية.",
+      "plan_line": 747,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/scientific_jats.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "G15-31",
+      "status_v14": "PARTIAL",
+      "observation": "اختُبر Tesseract OCR محليًا (ara+eng) واستخراج 8,067 مقطعًا و137 خلية جدول من PDF رسالة 356 صفحة؛ تبقى لغات CJK ومقارنة الأعمدة.",
+      "plan_line": 748,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_fulltext.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-32",
+      "status_v14": "PARTIAL",
+      "observation": "فُحص البحث الحي متعدد اللغات عبر 9 لغات (ar, de, en, es, fr, hi, it, ru, tr) في mos_language_discipline_coverage.json؛ تبقى قوائم qrels المستقلة",
+      "plan_line": 749,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-33",
+      "status_v14": "PARTIAL",
+      "observation": "اختُبرت هوية Crossref الحية وحالات السحب و429 وملكية الوصول في PLOS؛ يبقى استكمال استقلال الأدلة عبر مصادر إضافية.",
+      "plan_line": 750,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/citation_integrity.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-34",
+      "status_v14": "PARTIAL",
+      "observation": "بُني mos_multilingual_terms.json (535 مفهوم GeoLex، 256 مضبوطة عربيًا، 561 مصطلحًا علميًا، 15 شاهد Q5، محمل QAC Split-A) مع اختبار منع الترقية لـHUMAN_GOLD",
+      "plan_line": 751,
+      "stage": "pre-push",
+      "implementation_entry_point": "knowledge/arabic-academic",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-35",
+      "status_v14": "PARTIAL",
+      "observation": "رُبطت مفاهيم GeoLex الـ535 في mos_multilingual_terms.json مع أولوية قاموس المشروع واختبار حفظ المعنى؛ تبقى أزواج مرخصة بمراجعة بشرية مستقلة",
+      "plan_line": 752,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/tr_dia_mcp_bridge.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-36",
+      "status_v14": "PARTIAL",
+      "observation": "تكاملت موصلات MOS الـ10 في MCP وLRA وبقيت اختبارات المضيفين الخارجيين وبعض المنصات المقيدة بالحسابات",
+      "plan_line": 753,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/sirag_mcp.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-37",
+      "status_v14": "PARTIAL",
+      "observation": "ترخيص موقع أو إتاحته لا يمنح صلاحية استيعاب مادة. سُجّل نطاق المصدر وحالات التعذر بدليل منفصل.",
+      "plan_line": 754,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "G15-38",
+      "status_v14": "PARTIAL",
+      "observation": "أُنشئت mos_language_discipline_coverage.json ومقاييس توزيع اللغات الـ9 والمصادر والتخصصات دون طمس الفجوات",
+      "plan_line": 755,
+      "stage": "pre-push",
+      "implementation_entry_point": "execution/P15/metrics_ledger.json",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-39",
+      "status_v14": "PARTIAL",
+      "observation": "اختُبر رفض HTTP 429 وسحب الإذن المحلي ومحاكاة توقف مزود (hal/429) واستئنافه بدون إسقاط نتائج",
+      "plan_line": 756,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_source_index.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-40",
+      "status_v14": "PARTIAL",
+      "observation": "بُني journal_registry.json وسجل موصلات DOAJ/Copernicus/ISPRS/PLOS/Europe PMC/DergiPark/OAPEN/DOAB الحية",
+      "plan_line": 757,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-41",
+      "status_v14": "PARTIAL",
+      "observation": "فُرّق بين صفحة المزود المرئية والمادة ذات الحقوق الموثقة. بقيت عينات النص الكامل على مستوى كل مزوّد.",
+      "plan_line": 758,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/literature_discovery.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "G15-42",
+      "status_v14": "PARTIAL",
+      "observation": "بُني etd_repository_registry.json وثبت الفحص الحي لمسار الرسائل في HAL/TEL وOpenAlex وERIC مع تسجيل تعذر DiVA (HTTP 404) وحدود NDLTD",
+      "plan_line": 759,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/literature_discovery.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-43",
+      "status_v14": "PARTIAL",
+      "observation": "ثبت نص PLOS الكامل والنسخة المحددة ورخصتها لعينة واحدة، إضافة إلى Copernicus من الجولة السابقة.",
+      "plan_line": 760,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_fulltext.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "G15-44",
+      "status_v14": "PARTIAL",
+      "observation": "استُخرجت مقاطع وجداول وOCR محلي بالبصمة من PDF الرسالة وPLOS XML؛ تبقى مقارنة الأعمدة متعددة اللغات.",
+      "plan_line": 761,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_fulltext.py",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-45",
+      "status_v14": "PARTIAL",
+      "observation": "فحص حي لتصميم دراسة واحدة وحالة النشر. أُوقف اعتماد الرقم المتعارض، ولا يوجد حكم شامل على جودة الدراسة",
+      "plan_line": 762,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/citation_integrity.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_study_and_publication.json"
+    },
+    {
+      "id": "G15-46",
+      "status_v14": "PARTIAL",
+      "observation": "دُعمت بطاقة التوثيق V4 (work_id, edition_id, contributors, date_precision, calendar, verification_axes) واجتازت اختبارات المنع",
+      "plan_line": 763,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/references.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-47",
+      "status_v14": "PARTIAL",
+      "observation": "شُغّل citeproc-js 2.4.63 (apa-7/chicago-18) ودُعمت أنماط apa/chicago/ieee/arabic_academic برمجيًا؛ تبقى تخصيصات الجامعات المعيارية",
+      "plan_line": 764,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/csl_processor.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-48",
+      "status_v14": "PASS",
+      "observation": "تحقق roundtrip الكامل لـRIS وBibTeX وCSL JSON عبر restoreReferenceExport وكشف التلاعب وحفظ حقول العربية واللاتينية.",
+      "plan_line": 765,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/references.mjs",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "G15-49",
+      "status_v14": "PARTIAL",
+      "observation": "أُضيفت synthesizeMultiStudyClaims لكشف تعارض الوحدات وتناقض الدراسات دون تصويت أغلبية؛ يبقى التحكيم الدلالي على مرجع بشري مستقل",
+      "plan_line": 766,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/citation_integrity.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "G15-50",
+      "status_v14": "PARTIAL",
+      "observation": "حفظ الحروف والحماية مثبتان بعينات؛ تحقق عدم تحريف المعنى باقٍ",
+      "plan_line": 767,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/academic_evidence.mjs",
+      "current_round_validation": "PARTIAL",
+      "current_round_receipt": "execution/P15/receipt_p15_integration_round.json"
+    },
+    {
+      "id": "G15-51",
+      "status_v14": "PASS",
+      "observation": "نجح انحدار P14 كاملًا واختبار Word 16.0 COM المركب (حاشية، جدول، تعليقات، Zotero/EndNote، آية محمية، PDF) وفحص PDF الرسالة.",
+      "plan_line": 768,
+      "stage": "pre-push",
+      "implementation_entry_point": "scripts/manuscript_citations.py",
+      "current_round_validation": "PASS",
+      "current_round_receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    }
+  ],
+  "aud03": "PARTIAL",
+  "owner_burden": {
+    "requested_human_reviewers": 0,
+    "active_human_review_blockers": 0
+  },
+  "current_round": {
+    "status_v14": "PARTIAL",
+    "receipt": "execution/P15/receipt_p15_full_closure_20261214.json",
+    "gate_status_counts": {
+      "PARTIAL": 41,
+      "PASS": 8,
+      "NOT_RUN": 2
+    },
+    "work_package_status_counts": {
+      "PARTIAL": 29,
+      "PASS": 2,
+      "NOT_RUN": 1
+    },
+    "latest_post_plan_receipts": [
+      "execution/P15/receipt_p15_heritage_and_shamela_closure.json",
+      "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+    ]
+  },
+  "owner_closure_decision_20261214": {
+    "status_v14": "PARTIAL",
+    "summary": "Owner confirmed absence of external 1,000-paragraph 7-discipline full-diacritized MSA corpus outside the Quran, designated Amazon_Basin_Full_Diacritized_AR.docx (58 paras, 1,696 words) + Quran/Tanzil + TX05 selective + Sadeed/WikiNews/PADT as the closing diacritization suite, approved dual open-heritage + authorized local export closure for G15-06, and delegated Ubuntu Linux LRA checks to GitHub Actions (.github/workflows/validate.yml job lra-linux-offline).",
+    "remaining_deferred_to_push": [
+      "G15-12",
+      "G15-26",
+      "P15.09",
+      "LRA_P13.04_ubuntu_ci"
+    ]
+  }
+}

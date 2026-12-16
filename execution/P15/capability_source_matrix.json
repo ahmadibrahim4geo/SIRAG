@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "source": "core/role-router/role-capabilities.json",
+  "permission_policy": "inherit the active task contract; no automatic invocation",
+  "roles": [
+    {
+      "role_id": "director",
+      "tools": [
+        "sirag_extract_task_contract",
+        "sirag_advisory_session"
+      ],
+      "related_skill_ids": [
+        "research-planning",
+        "research-feasibility"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC09",
+        "AC11"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "domain-specialist",
+      "tools": [
+        "sirag_lookup_knowledge",
+        "sirag_verify_claim_support"
+      ],
+      "related_skill_ids": [
+        "geographic-analysis",
+        "scientific-review"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "MOS001",
+        "MOS002",
+        "MOS007",
+        "GE15",
+        "AR01"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "literature-researcher",
+      "tools": [
+        "sirag_discover_literature",
+        "sirag_review_flow"
+      ],
+      "related_skill_ids": [
+        "literature-review",
+        "systematic-review",
+        "research-gap-detection"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC09",
+        "AC11",
+        "AC07",
+        "AC17",
+        "MOS009",
+        "MOS001",
+        "AC13",
+        "AC12",
+        "AC15"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "data-collector",
+      "tools": [
+        "sirag_discover_geodata",
+        "sirag_lookup_knowledge"
+      ],
+      "related_skill_ids": [
+        "data-source-discovery",
+        "local-geospatial-data-discovery",
+        "geospatial-data-inspection"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC12",
+        "AC13",
+        "GE09",
+        "GE15",
+        "MOS007"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "source-verifier",
+      "tools": [
+        "sirag_lookup_knowledge",
+        "sirag_verify_reference"
+      ],
+      "related_skill_ids": [
+        "source-verification",
+        "claim-evidence-verification"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC11",
+        "AC12",
+        "AC09",
+        "MOS001",
+        "MOS002",
+        "MOS007",
+        "MOS009"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "methods-specialist",
+      "tools": [
+        "sirag_search_methods",
+        "sirag_review_reporting"
+      ],
+      "related_skill_ids": [
+        "research-feasibility",
+        "spatial-methodology-discovery",
+        "equation-validation"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "MOS001",
+        "MOS002",
+        "AC07",
+        "AC17"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "statistician",
+      "tools": [
+        "sirag_numeric_consistency",
+        "sirag_audit_academic_evidence"
+      ],
+      "related_skill_ids": [
+        "statistical-analysis",
+        "equation-validation",
+        "spatial-statistics"
+      ],
+      "existing_method_ids": [
+        "mgwr-gam-backfitting"
+      ],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "MOS001",
+        "AC09",
+        "AC12"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "gis-analyst",
+      "tools": [
+        "sirag_geolex_lookup",
+        "sirag_discover_geodata"
+      ],
+      "related_skill_ids": [
+        "spatial-analysis",
+        "geospatial-engine-selection",
+        "geospatial-analysis-review"
+      ],
+      "existing_method_ids": [
+        "buffer"
+      ],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "MOS007",
+        "MOS119",
+        "MOS120",
+        "GE15",
+        "GE09"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "cartographer",
+      "tools": [
+        "sirag_lookup_knowledge",
+        "sirag_geolex_lookup"
+      ],
+      "related_skill_ids": [
+        "scientific-cartography",
+        "scientific-map-production",
+        "cartographic-quality-assurance"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "GE05",
+        "MOS007",
+        "EN11"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "visualization-specialist",
+      "tools": [
+        "sirag_lookup_knowledge",
+        "sirag_audit_academic_evidence"
+      ],
+      "related_skill_ids": [
+        "table-analysis",
+        "chart-analysis",
+        "scientific-visualization"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "MOS002",
+        "MOS007",
+        "GE09"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "academic-writer",
+      "tools": [
+        "sirag_export_references",
+        "sirag_verify_claim_support"
+      ],
+      "related_skill_ids": [
+        "scientific-writing",
+        "scientific-report-production"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC09",
+        "AC11",
+        "AC07",
+        "TX03"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "language-editor",
+      "tools": [
+        "sirag_diacritize_arabic",
+        "sirag_translate_audit",
+        "sirag_term_consistency"
+      ],
+      "related_skill_ids": [
+        "arabic-proofreading",
+        "english-proofreading",
+        "academic-translation",
+        "arabic-diacritization"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "TX03",
+        "EN04",
+        "EN11",
+        "MOS044",
+        "MOS052"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "scientific-reviewer",
+      "tools": [
+        "sirag_review_reporting",
+        "sirag_verify_claim_support"
+      ],
+      "related_skill_ids": [
+        "scientific-review",
+        "contradiction-detection",
+        "thesis-consistency",
+        "peer-review"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC09",
+        "AC11",
+        "MOS001",
+        "MOS002",
+        "MOS009"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "integrity-reviewer",
+      "tools": [
+        "sirag_verify_reference",
+        "sirag_audit_academic_evidence"
+      ],
+      "related_skill_ids": [
+        "publication-ethics",
+        "claim-evidence-verification",
+        "research-reproducibility"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC11",
+        "AC12",
+        "MOS001",
+        "MOS002",
+        "AC07"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "document-specialist",
+      "tools": [
+        "sirag_review_manuscript",
+        "sirag_build_formatted_docx",
+        "sirag_export_references"
+      ],
+      "related_skill_ids": [
+        "document-production",
+        "academic-document-indexing",
+        "arabic-academic-formatting"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC11",
+        "AC07",
+        "AC09"
+      ],
+      "verified_locally": true
+    },
+    {
+      "role_id": "quality-assurance",
+      "tools": [
+        "sirag_benchmark_status",
+        "sirag_audit_academic_evidence"
+      ],
+      "related_skill_ids": [
+        "academic-document-quality-assurance",
+        "research-reproducibility"
+      ],
+      "existing_method_ids": [],
+      "phase_15_readiness": "PARTIAL",
+      "mos_source_ids": [
+        "AC09",
+        "AC11",
+        "MOS001",
+        "MOS002",
+        "MOS007",
+        "MOS009"
+      ],
+      "verified_locally": true
+    }
+  ],
+  "updated_at": "2026-12-14T20:24:33.381396+00:00",
+  "verification_receipts": [
+    "execution/P15/receipt_p15_foreign_libraries_mos.json",
+    "execution/P15/receipt_p15_local_closure_20261214.json"
+  ]
+}

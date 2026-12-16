@@ -49,7 +49,7 @@ AR_WORD_RE = re.compile(r"[\u0621-\u064A\u064B-\u0652\u0670\u0671]+")
 
 
 # ----------------------------------------------------------------------------- cache
-def cache_dir() -> Path:
+def cache_dir(*, create: bool = True) -> Path:
     base = os.environ.get("SIRAG_CACHE_DIR")
     if base:
         root = Path(base)
@@ -58,12 +58,13 @@ def cache_dir() -> Path:
     else:
         root = Path.home() / ".cache" / "sirag"
     d = root / "quran"
-    d.mkdir(parents=True, exist_ok=True)
+    if create:
+        d.mkdir(parents=True, exist_ok=True)
     return d
 
 
 def _manifest_path() -> Path:
-    return cache_dir() / "cache_manifest.json"
+    return cache_dir(create=False) / "cache_manifest.json"
 
 
 def _load_manifest() -> dict:
@@ -147,15 +148,53 @@ def _verified_path(kind: str) -> Path:
 # ----------------------------------------------------------------------------- loaders
 def load_tanzil(path: Path | None = None) -> list[tuple[int, int, str]]:
     """Return [(sura, aya, text)] exactly as distributed (license/comment lines skipped)."""
-    p = path or _verified_path("tanzil_simple")
+    if path is None:
+        verses, _ = read_registered_tanzil()
+        return verses
+    return _parse_tanzil(path.read_bytes().decode("utf-8-sig"))
+
+
+def read_registered_tanzil() -> tuple[list[tuple[int, int, str]], dict]:
+    """Read and hash the same bytes used in the comparison, without creating cache files."""
+    entry = _load_manifest().get("tanzil_simple")
+    if not entry:
+        raise FileNotFoundError("tanzil_simple not registered")
+    filename = entry["file"]
+    if not isinstance(filename, str) or Path(filename).name != filename or filename in ("", ".", ".."):
+        raise ValueError("Invalid Tanzil cache filename")
+    root = cache_dir(create=False).resolve(strict=True)
+    path = (root / filename).resolve(strict=True)
+    if path.parent != root:
+        raise ValueError("Registered Tanzil source leaves the cache")
+    _assert_outside_repo(path)
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+        raise RuntimeError("Tanzil cache SHA-256 mismatch")
+    return _parse_tanzil(raw.decode("utf-8-sig")), {
+        "dataset": "tanzil_simple",
+        "source_url": "https://tanzil.net/",
+        "license": LICENSES["tanzil_simple"],
+        "sha256": entry["sha256"],
+        "integrity_level": entry.get("integrity_level"),
+    }
+
+
+def _parse_tanzil(text: str) -> list[tuple[int, int, str]]:
     verses = []
-    for line in p.read_text(encoding="utf-8-sig").splitlines():
+    seen = set()
+    for line in text.splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         parts = line.split("|", 2)
         if len(parts) != 3 or not parts[0].isdigit() or not parts[1].isdigit():
-            raise ValueError(f"Unexpected Tanzil line format: {line[:40]!r}")
-        verses.append((int(parts[0]), int(parts[1]), parts[2]))
+            raise ValueError("Unexpected Tanzil line format")
+        address = int(parts[0]), int(parts[1])
+        if not (1 <= address[0] <= 114 and address[1] >= 1 and parts[2].strip()) or address in seen:
+            raise ValueError("Invalid or duplicate Tanzil verse address")
+        seen.add(address)
+        verses.append((*address, parts[2]))
+    if not verses:
+        raise ValueError("Empty Tanzil text")
     return verses
 
 

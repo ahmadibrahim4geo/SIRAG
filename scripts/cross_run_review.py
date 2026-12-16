@@ -11,17 +11,20 @@ def signature(run):
     rp=run.find(tag("rPr"))
     return b"" if rp is None or not len(rp) and not rp.attrib else etree.tostring(rp,method="c14n",exclusive=True)
 
-def run_fragment(run,value,mode=None):
+def run_fragment(run,value,mode=None,*,color_hex=None,strike=False):
     r=copy.deepcopy(run);t=r.find(tag("t"));t.text=value
     if value!=value.strip():t.set("{http://www.w3.org/XML/1998/namespace}space","preserve")
-    if mode and mode!="clean":
+    if color_hex and not re.fullmatch(r"[0-9A-Fa-f]{6}",str(color_hex)):raise ValueError(f"Invalid hex color: {color_hex}")
+    if (mode and mode!="clean") or color_hex or strike:
         rp=props(r,"rPr")
-        if mode=="highlight":setprop(rp,"highlight",{"val":"yellow"},R_ORDER)
-        else:
-            c=setprop(rp,"color",{"val":"C00000"},R_ORDER)
+        if mode=="highlight" and not color_hex:setprop(rp,"highlight",{"val":"yellow"},R_ORDER)
+        if color_hex or (mode and mode not in ("clean","highlight")):
+            val=(color_hex or "C00000").upper()
+            c=setprop(rp,"color",{"val":val},R_ORDER)
             for k in list(c.attrib):
                 if k!=tag("val"):del c.attrib[k]
             if mode=="red-underline":setprop(rp,"u",{"val":"single"},R_ORDER)
+        if strike:setprop(rp,"strike",{"val":"1"},R_ORDER)
     return r
 
 def apply_spans(source,target,config):

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status_v14": "BLOCKED_EXTERNAL",
+  "observed_at": "2026-12-13T04:49:36.037538+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "scope": "READINESS_AND_TRAINING_OVERLAP_FOLLOWUP",
+  "plan_lines": [
+    145,
+    235,
+    257,
+    258,
+    259,
+    738
+  ],
+  "thesis_intake": {
+    "access": "LOCAL_READ_ONLY",
+    "language": "ar",
+    "candidate_blocks": 399,
+    "authored_marks": 888,
+    "arabic_letter_positions": 151509,
+    "rights_notice_status": "NOT_OBSERVED_IN_MAIN_TEXT",
+    "high_density_candidate": "Religious front matter; excluded from academic reference",
+    "gold_verified_paragraphs": 0,
+    "text_or_identifier_packaged": false
+  },
+  "annotation_prep": {
+    "scope": "PRIVATE_UNREVIEWED_ANNOTATION_DRAFTS",
+    "status_v14": "PARTIAL",
+    "requested_candidate_count": 1000,
+    "drafts_generated": 1000,
+    "gold_paragraphs_admitted": 0,
+    "by_work": {
+      "fao-food-and-agriculture-2020": 491,
+      "fao-solaw-2025": 351,
+      "fao-water-stress-2018": 158
+    },
+    "provisional_disciplines": {
+      "hydrology": 649,
+      "geography": 351
+    },
+    "missing_disciplines": [
+      "engineering",
+      "humanities",
+      "medicine",
+      "remote-sensing",
+      "science"
+    ],
+    "discarded_before_quota": {},
+    "review_packet_sha256": "a477fd528a98f01d3a82b4f7925a5ec1079298c4de08d93f969b01e1606f1f10",
+    "source_dataset_sha256": "829f23c5e6ffffa12870a5f0a07c9f62fa2edfc7aed8cb5446454fcf4752066c",
+    "draft_model_sha256": "52c40d42ca094ff9ff07a091d0a1eafd7baa5cf2388e60a9cc89bacd8e5e955f",
+    "notes": [
+      "The source units are candidate blocks from PDF geometry.",
+      "The tested CATT model was not the drafting model.",
+      "Keep blinded first-pass human transcription, validate letters and alternative readings, and check source scope and training independence before admission.",
+      "Keep noncommercially licensed materials local and follow attribution and share-alike terms if redistribution is separately approved."
+    ],
+    "blind_review_input_sha256": "6fd5907333b01cdad36dbd94bfcf7805c68712c68a07577c84b90cc5a8c2be98"
+  },
+  "training_release_download": {
+    "archive_bytes": 209268505,
+    "archive_sha256": "fa332ca9d3118ed8bc974debc681ba3f9d5ebca3cb824073b24bef0314e5fb00",
+    "train_crc32": "f6849b03"
+  },
+  "overlap_check": {
+    "status_v14": "PARTIAL",
+    "scope": "COMPLETE_PUBLIC_CATT_TRAIN_TXT_DIAGNOSTIC_OVERLAP",
+    "official_release": "https://github.com/abjadai/catt/releases/tag/v2",
+    "official_asset": "https://github.com/abjadai/catt/releases/download/v2/dataset.zip",
+    "archive_sha256": "fa332ca9d3118ed8bc974debc681ba3f9d5ebca3cb824073b24bef0314e5fb00",
+    "train_entry_crc32": "f6849b03",
+    "train_entry_data_bytes": 1091309651,
+    "train_entry_complete_records_compared": 1739487,
+    "source_sha256": {
+      "published_geography": "829f23c5e6ffffa12870a5f0a07c9f62fa2edfc7aed8cb5446454fcf4752066c"
+    },
+    "groups": {
+      "published_geography": {
+        "cases_checked": 1129,
+        "exact_matches": 0,
+        "excerpt_candidates": 0
+      },
+      "private_thesis": {
+        "cases_checked": 399,
+        "exact_matches": 0,
+        "excerpt_candidates": 0
+      }
+    },
+    "stage_coverage": {
+      "published_supervised_split": "FULL_FILE_CRC_VERIFIED",
+      "complete_model_bound_supervised_inventory": "NOT_ESTABLISHED",
+      "pretraining": "NOT_AVAILABLE_FROM_PUBLISHED_RELEASE",
+      "noisy_student": "NOT_AVAILABLE_FROM_PUBLISHED_RELEASE"
+    },
+    "method": "Case comparison uses exact bare Arabic word sequences or at least 80 percent of distinct five-word windows within a training line. Source-level review and OCR/markup variants remain open.",
+    "training_inventory_complete": false,
+    "gold_cases_accepted": 0
+  },
+  "target_model": {
+    "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "method_source": "https://arxiv.org/html/2407.03236#S3.SS1",
+    "release_catalogue": "https://github.com/abjadai/catt/releases/tag/v2"
+  },
+  "other_candidate_reviews": [
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306457325002869",
+      "finding": "Sukoun Corpus describes mixed training material. Independent, rights-cleared seven-discipline academic reference was not established."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1016/j.jksuci.2016.06.004",
+      "finding": "Paper reports a predominantly classical collection with some geography. No suitable independently reviewed academic paragraph release located."
+    },
+    {
+      "url": "https://aclanthology.org/2024.acl-long.792/",
+      "finding": "Contextual word-level labels do not establish fully marked reference paragraphs."
+    },
+    {
+      "url": "https://www.unesco.org/reports/science/2021/en/download-report",
+      "finding": "Arabic executive summary is linked by publisher. The file-specific, fully reviewed diacritization requirement remains unfulfilled."
+    }
+  ],
+  "acceptance": {
+    "G15-01": "BLOCKED_EXTERNAL",
+    "G15-02": "BLOCKED_EXTERNAL",
+    "G15-03": "BLOCKED_EXTERNAL",
+    "required": [
+      "Independent human validation of fully diacritized academic passages",
+      "All seven planned disciplines and disjoint work/author/family/edition groups",
+      "Model-bound pretraining and Noisy Student inventories and overall independence",
+      "Separate classical held-out benchmark and precision/coverage/DER test"
+    ]
+  },
+  "read_only_thesis_citation_probe": {
+    "status_v14": "PARTIAL",
+    "scope": "PRIVATE_THESIS_CITATION_CANDIDATES_OOXML_READ_ONLY",
+    "main_paragraphs_including_table_cells": 12710,
+    "numbered_status": "PARTIAL",
+    "numeric_reason": "NO_EXPLICIT_NUMBERED_REFERENCE_ENTRIES",
+    "numeric_instances": 0,
+    "author_date_status": "PARTIAL",
+    "author_date_targets": 79,
+    "author_date_instances": 0,
+    "author_date_links": {},
+    "native_fields_observed": 0,
+    "footnote_references": 123,
+    "footnote_records": 123,
+    "unresolved_footnote_anchors": 0,
+    "claim_support": "NOT_RUN",
+    "native_render": "NOT_RUN",
+    "bibliography_heading_resolved": true
+  }
+}

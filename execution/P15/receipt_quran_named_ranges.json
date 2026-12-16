@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "status_v14": "PASS",
+  "source": {
+    "dataset": "tanzil_simple",
+    "source_url": "https://tanzil.net/",
+    "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required",
+    "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+    "integrity_level": "LOCAL_HASH_ONLY"
+  },
+  "metadata_sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+  "counts": {
+    "full_named_verse": {
+      "tested": 6236,
+      "detected": 6236,
+      "failures": []
+    },
+    "unknown_name": {
+      "tested": 114,
+      "detected": 114,
+      "failures": []
+    },
+    "named_range": {
+      "tested": 114,
+      "detected": 114,
+      "failures": []
+    },
+    "range_scope_mismatch": {
+      "tested": 114,
+      "detected": 114,
+      "failures": []
+    },
+    "excerpt_full_verse_collision": {
+      "tested": 195,
+      "detected": 195,
+      "failures": []
+    }
+  },
+  "metadata_url": "https://tanzil.net/res/text/metadata/quran-data.xml",
+  "metadata_documentation": "https://tanzil.net/docs/quran_metadata",
+  "base_verifier_regression": {
+    "source": {
+      "dataset": "tanzil_simple",
+      "source_url": "https://tanzil.net/",
+      "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required",
+      "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+      "integrity_level": "LOCAL_HASH_ONLY"
+    },
+    "native_reference_read": true,
+    "evidence_tier": "E-T1",
+    "environment": {
+      "python": "3.14.7",
+      "system": "Windows"
+    },
+    "exact_match": {
+      "tested": 6236,
+      "false_positives": []
+    },
+    "protection": {
+      "tested": 6236,
+      "failures": []
+    },
+    "in_memory_mutations": {
+      "letters": {
+        "tested": 1247,
+        "detected": 1247,
+        "failures": []
+      },
+      "diacritics": {
+        "tested": 1247,
+        "detected": 1247,
+        "failures": []
+      },
+      "reference": {
+        "tested": 1196,
+        "detected": 1196,
+        "failures": []
+      }
+    },
+    "status_v14": "PASS"
+  },
+  "observed_at": "2026-12-12T18:40:56.712080+00:00",
+  "scope": "Named and numeric reference integrity, cited scope, and protected-span regression on registered Tanzil Simple",
+  "live_hybrid_protection": {
+    "schema_version": 1,
+    "status_v14": "PASS",
+    "observed_at": "2026-12-12T18:40:56.712080+00:00",
+    "scope": "All registered verses, three quotation patterns, mixed protected scientific tokens, quote protection option off",
+    "source_sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+    "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "model_format": "catt-encoder-only-stitched-v2",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "counts": {
+      "base_changes": 0,
+      "quotation_changes": 0,
+      "other_protected_changes": 0,
+      "quotation_sent_to_onnx": 0,
+      "other_protected_content_sent_to_onnx": 0,
+      "fallbacks": 0,
+      "trials": 6236,
+      "trials_with_neural_marks": 6236
+    },
+    "quoting_patterns": {
+      "ornate_delimiter": 2079,
+      "attribution": 2079,
+      "recognized_surah_lead": 2078
+    },
+    "other_protected_examples": [
+      "EPSG",
+      "DOI",
+      "URL",
+      "math with Arabic variables"
+    ]
+  },
+  "limitations": [
+    "Resolved full quotations use the registered Tanzil Simple edition. Unrecognized names, incomplete ranges, and excerpts are routed to review.",
+    "This protection run does not measure diacritization accuracy on unseen Quranic or academic text."
+  ]
+}

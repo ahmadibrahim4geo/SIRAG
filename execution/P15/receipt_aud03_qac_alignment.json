@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "date": "2026-12-12",
+  "scope": "QAC 0.4 morphology alignment to frozen Tanzil references for diagnosis, no annotations used during inference.",
+  "source": "https://corpus.quran.com/download/",
+  "license": "Quranic Arabic Corpus 0.4, copyright 2011 Kais Dukes, GNU GPL with verbatim copies only",
+  "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+  "mirrors": [
+    "https://raw.githubusercontent.com/taziksh/quran-frequencies/079cdc74cd494ec1b35011363288d80cae047c51/data/quranic-corpus-morphology-0.4.txt",
+    "https://raw.githubusercontent.com/cltk/arabic_morphology_quranic-corpus/b5abd4d8fadd775f3329f34cbe10531fac71e391/quranic-corpus-morphology-0.4.txt"
+  ],
+  "mirrors_byte_identical": true,
+  "source_qac_words": 77429,
+  "source_qac_segments": 128219,
+  "tanzil_sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+  "split_sha256": "7103a2ae483c15b412e3f2cf385476094a7af987a17322f47404e4dd58740e78",
+  "alignment": "P13 structural alignment followed by pairwise normalized-skeleton verification, accepting exact matches or similarity >= 0.72",
+  "counts": {
+    "verses": 1247,
+    "tanzil_words": 15376,
+    "qac_words": 15217,
+    "exact_skeleton_pairs": 13074,
+    "similar_skeleton_pairs": 2046,
+    "verses_with_accepted_pair": 1247,
+    "unaligned_qac_words": 97,
+    "unaligned_tanzil_words": 256,
+    "rejected_positional_pairs": 6
+  },
+  "training_independence": "UNVERIFIED",
+  "model_training_risk": "CATT training paper reports Quranic quotes in Tashkeela. Occurrence in the held-out verses is unverified.",
+  "model_training_source": "https://arxiv.org/html/2407.03236#S3.SS1"
+}

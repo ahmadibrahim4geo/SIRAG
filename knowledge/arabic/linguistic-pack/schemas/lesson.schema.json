@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALKPLessonMetadata",
+  "type": "object",
+  "required": [
+    "lesson_id", "category", "title_ar", "level", "prerequisites",
+    "terminology", "file_path", "rule_ids", "source_ids",
+    "quranic_evidence_refs", "sections_present", "verification_status",
+    "schema_version"
+  ],
+  "properties": {
+    "lesson_id": { "type": "string", "pattern": "^LES-[A-Z0-9]+-[0-9]{3}$" },
+    "category": { "type": "string", "pattern": "^AL(0[1-9]|[1-4][0-9]|50)$" },
+    "title_ar": { "type": "string", "minLength": 3 },
+    "level": { "type": "string", "enum": ["تمهيدي", "متوسط", "متقدم"] },
+    "prerequisites": { "type": "array", "items": { "type": "string" } },
+    "terminology": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "file_path": { "type": "string", "minLength": 5 },
+    "rule_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "source_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "quranic_evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "sections_present": { "type": "integer", "minimum": 10 },
+    "verification_status": { "type": "string", "enum": ["DRAFT", "REFERENCE_CHECKED", "DISPUTED", "REJECTED", "ACCEPTED"] },
+    "schema_version": { "type": "string", "const": "1.0" }
+  }
+}

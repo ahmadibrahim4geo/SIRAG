@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "date": "2026-12-14",
+  "local_release": "1.0.0",
+  "acceptance_scope": "Windows",
+  "target": "D:/My Software/Skills/P15_DEFERRED_INTEGRATION_AND_VERIFICATION_AR.md",
+  "heading": "ملحق الاستكمال المؤجل | مساعد مراجعة الأدبيات العلمية",
+  "before_sha256": "9a483ab7a56de76cd3cc093ee99bc35eddfb4830ca869658f4fb7df056c6574a",
+  "after_sha256": "5d264b9c9e026e1a31d7dfd80c908a3268aa1a06ff2dc2c4cacdec112d770315",
+  "original_bytes_verified": 17253,
+  "appended_bytes": 2398,
+  "deferred": ["P13.04/E29", "P07.03/E07"],
+  "release_gate": {"id": "P14.06", "status": "PASS", "scope": "Windows"}
+}

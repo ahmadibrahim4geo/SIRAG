@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALKPWritingContract",
+  "type": "object",
+  "required": [
+    "writing_style", "document_genre", "section_role", "register",
+    "intervention_level", "explanation_depth", "term_policy",
+    "alkp_mode", "review_output", "diacritization_mode",
+    "preserve_author_voice", "allowed_operations"
+  ],
+  "properties": {
+    "writing_style": { "type": "string", "enum": ["auto_by_section", "formal_academic", "descriptive_geographic", "analytical", "explanatory", "comparative", "critical", "procedural_technical", "concise", "didactic_plain"] },
+    "document_genre": { "type": "string", "enum": ["masters_thesis", "doctoral_dissertation", "journal_article", "scientific_report", "gis_report", "atlas", "abstract", "instructional_material", "custom"] },
+    "section_role": { "type": "string", "enum": ["title", "abstract", "introduction", "problem_questions", "objectives_hypotheses", "literature_review", "study_area", "data_methods", "results", "discussion", "conclusion", "recommendations", "maps_tables_figures", "footnotes_appendices_refs", "whole_document"] },
+    "register": { "type": "string", "enum": ["clear_msa", "specialized_academic_msa", "high_rigor_msa"] },
+    "intervention_level": { "type": "string", "enum": ["correct_only", "conservative_improvements", "suggest_alternatives", "authorized_rephrase", "authorized_comprehensive_edit"] },
+    "explanation_depth": { "type": "string", "enum": ["brief", "detailed", "didactic_lesson", "with_evidence_and_disputes"] },
+    "institution_profile_id": { "type": ["string", "null"] },
+    "term_policy": { "type": "string", "enum": ["geolex", "institution_guide", "user_glossary", "suggest_on_conflict"] },
+    "alkp_mode": { "type": "string", "enum": ["OFF", "AUTO", "LITE", "STANDARD", "EXPERT", "FULL_REFERENCE"] },
+    "review_output": { "type": "string", "enum": ["report_only", "comments_only", "track_changes", "revised_copy", "alternatives"] },
+    "diacritization_mode": { "type": "string", "enum": ["D0", "D1", "D2", "D3", "D4", "D5", "NONE", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY"] },
+    "preserve_author_voice": { "type": "boolean" },
+    "protected_claims": { "type": "array", "items": { "type": "string" } },
+    "allowed_operations": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["spelling_only", "grammar_morphology", "diacritization_only", "punctuation", "rhetoric_review", "academic_editing", "comprehensive_linguistic_review", "explain_rule", "scientific_translation", "report_only"] } },
+    "connectivity_mode": { "type": "string", "enum": ["LOCAL_ONLY", "AUTHORIZED_EXTERNAL"] },
+    "color_by_category": { "type": "boolean" },
+    "delivery_bundle": { "type": "string", "enum": ["categorized_pack", "visual_only", "clean_only", "report_only"] },
+    "dia_diff_mode": { "type": "string", "enum": ["atomic_breakdown", "word_only", "silent"] }
+  }
+}

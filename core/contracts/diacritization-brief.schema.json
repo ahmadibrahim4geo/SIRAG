@@ -36,7 +36,8 @@
         "CUSTOM_SCOPE"
       ]
     },
-    "mode": { "type": "string", "enum": ["D0", "D1", "D2", "D3", "D4", "D5"] },
+    "mode": { "type": "string", "enum": ["D0", "D1", "D2", "D3", "D4", "D5", "NONE", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY"] },
+    "backend": { "enum": ["auto", "selective_safe", "morph_rule_enhanced", "hybrid_neural_guarded"] },
     "language": { "type": "string", "const": "ar" },
     "variety": {
       "type": "string",
@@ -61,6 +62,7 @@
     "term_occurrence_policy": { "type": "string", "enum": ["first_occurrence", "every_occurrence", "ambiguity_only"] },
     "tanween_style": { "type": "string", "enum": ["before_alif", "on_alif", "preserve_author"] },
     "shadda_style": { "type": "string", "enum": ["shadda_plus_vowel", "preserve_author"] },
+    "proposed_text": { "type": "string" },
     "custom_ranges": {
       "type": "array",
       "items": {

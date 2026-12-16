@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sirag:lra:review:v1",
+  "title": "Literature Review Assistant review exchange v1",
+  "type": "object",
+  "required": ["schema_version", "project"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "project": {"$ref": "#/$defs/ReviewProject"},
+    "searches": {"type": "array", "items": {"$ref": "#/$defs/SearchRun"}},
+    "discoveries": {"type": "array", "items": {"$ref": "#/$defs/DiscoveryRecord"}},
+    "reports": {"type": "array", "items": {"$ref": "#/$defs/Report"}},
+    "studies": {"type": "array", "items": {"$ref": "#/$defs/Study"}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/FileAsset"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/ScreeningDecision"}},
+    "extractions": {"type": "array", "items": {"$ref": "#/$defs/Extraction"}},
+    "appraisals": {"type": "array", "items": {"$ref": "#/$defs/Appraisal"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/Claim"}},
+    "gaps": {"type": "array", "items": {"$ref": "#/$defs/GapRecord"}},
+    "receipts": {"type": "array", "items": {"$ref": "#/$defs/Receipt"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "status": {"enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN", "BLOCKED_EXTERNAL", "DEFERRED_ROADMAP", "NOT_APPLICABLE", "SUPERSEDED"]},
+    "ReviewProject": {
+      "type": "object", "required": ["project_id","question","discipline","review_type","protocol_version","scope","locales"],
+      "properties": {"project_id":{"$ref":"#/$defs/text"},"question":{"$ref":"#/$defs/text"},"discipline":{"$ref":"#/$defs/text"},
+        "review_type":{"enum":["narrative","systematic","scoping","rapid","integrative","evidence-map","umbrella","bibliometric","qualitative","meta-analysis","chapter","audit","update"]},
+        "protocol_version":{"$ref":"#/$defs/text"},"scope":{"type":"object"},"interaction":{"enum":["Quick","Guided","Expert"]},
+        "section_ids":{"$ref":"#/$defs/ids"},"cutoff":{"type":["string","null"],"format":"date"},
+        "locales":{"type":"object","required":["output","search","sources"],"properties":{"output":{"$ref":"#/$defs/text"},"search":{"$ref":"#/$defs/ids"},"sources":{"$ref":"#/$defs/ids"}}}}
+    },
+    "SearchRun": {
+      "type":"object","required":["search_id","provider_id","exact_query","language","request_digest","status"],
+      "properties":{"search_id":{"$ref":"#/$defs/text"},"provider_id":{"$ref":"#/$defs/text"},"exact_query":{"$ref":"#/$defs/text"},
+        "language":{"$ref":"#/$defs/text"},"request_digest":{"$ref":"#/$defs/hash"},"status":{"$ref":"#/$defs/status"},
+        "reported_count":{"type":["integer","null"],"minimum":0},"fetched_count":{"type":"integer","minimum":0},
+        "events":{"type":"array","items":{"type":"object","required":["executed_at","attempt"],"properties":{"executed_at":{"type":"string","format":"date-time"},"attempt":{"type":"integer","minimum":1}}}}}
+    },
+    "DiscoveryRecord": {
+      "type":"object","required":["record_id","route","report_candidate","original_metadata"],
+      "properties":{"record_id":{"$ref":"#/$defs/text"},"route":{"$ref":"#/$defs/text"},"report_candidate":{"$ref":"#/$defs/text"},"original_metadata":{"type":"object"}}
+    },
+    "Report": {
+      "type":"object","required":["report_id","title_original","identity_status","update_status","access_level"],
+      "properties":{"report_id":{"$ref":"#/$defs/text"},"title_original":{"$ref":"#/$defs/text"},"canonical_source_id":{"type":["string","null"]},
+        "authors":{"type":"array"},"year":{"type":["integer","null"]},"identifiers":{"type":"object"},
+        "identity_status":{"enum":["verified","unverified","mismatch"]},"update_status":{"$ref":"#/$defs/text"},
+        "access_level":{"enum":["full","partial","abstract","metadata","unavailable","uninspected"]},"file_ids":{"$ref":"#/$defs/ids"}}
+    },
+    "Study": {
+      "type":"object","required":["study_id","linked_report_ids","design"],
+      "properties":{"study_id":{"$ref":"#/$defs/text"},"linked_report_ids":{"$ref":"#/$defs/ids","minItems":1},"design":{"$ref":"#/$defs/text"}}
+    },
+    "FileAsset": {
+      "type":"object","required":["acquisition_id","retrieval_status","inspected_scope","rights"],
+      "properties":{"acquisition_id":{"$ref":"#/$defs/text"},"file_id":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+        "sha256":{"$ref":"#/$defs/hash"},"size":{"type":"integer","minimum":0},"rights":{"type":"object"},
+        "inspected_scope":{"enum":["uninspected","metadata","abstract","partial","full","unavailable"]},
+        "retrieval_status":{"enum":["not_attempted","link_only","local_original","saved_copy","retrieved","failed","access_denied","rights_restricted"]}},
+      "dependentRequired":{"file_id":["sha256","size"]}
+    },
+    "ScreeningDecision": {
+      "type":"object","required":["decision_id","stage","target_id","decision","protocol_version","reviewer_kind","time"],
+      "properties":{"decision_id":{"$ref":"#/$defs/text"},"target_id":{"$ref":"#/$defs/text"},"stage":{"enum":["deduplication","title_abstract","retrieval","full_text"]},
+        "decision":{"enum":["exclude","include","seek_report","duplicate","not_retrieved","pending","remove_before_screen"]},
+        "protocol_version":{"$ref":"#/$defs/text"},"reviewer_kind":{"$ref":"#/$defs/text"},"time":{"type":"string","format":"date-time"},"reason":{"$ref":"#/$defs/text"}},
+      "if":{"properties":{"decision":{"enum":["exclude","duplicate","not_retrieved","remove_before_screen"]}}},"then":{"required":["reason"]}
+    },
+    "Extraction": {
+      "type":"object","required":["extraction_id","study_id","report_id","field","value_status","extraction_method"],
+      "properties":{"extraction_id":{"$ref":"#/$defs/text"},"study_id":{"$ref":"#/$defs/text"},"report_id":{"$ref":"#/$defs/text"},
+        "field":{"$ref":"#/$defs/text"},"value_status":{"enum":["OBSERVED","NR","NA","UNKNOWN"]},
+        "extraction_method":{"$ref":"#/$defs/text"},"file_sha256":{"$ref":"#/$defs/hash"},"locator":{"$ref":"#/$defs/text"}},
+      "if":{"properties":{"value_status":{"const":"OBSERVED"}}},"then":{"required":["value","file_id","file_sha256","locator","evidence_text"]}
+    },
+    "Appraisal": {
+      "type":"object","required":["appraisal_id","study_id","instrument","instrument_version","domain","judgment","reason","assessor_kind","file_id","file_sha256","locator"],
+      "properties":{"file_sha256":{"$ref":"#/$defs/hash"},"locator":{"$ref":"#/$defs/text"},"reason":{"$ref":"#/$defs/text"}}
+    },
+    "ClaimEvidence": {
+      "type":"object","required":["study_id","report_id","file_sha256","locator","evidence_text","stance","access_level","reviewed","support_summary","verified_by_kind"],
+      "properties":{"study_id":{"$ref":"#/$defs/text"},"report_id":{"$ref":"#/$defs/text"},"file_sha256":{"$ref":"#/$defs/hash"},
+        "locator":{"$ref":"#/$defs/text"},"evidence_text":{"$ref":"#/$defs/text"},"stance":{"enum":["supports","qualifies","contradicts","context","null"]},
+        "access_level":{"enum":["full","partial","abstract","metadata","unavailable"]},"reviewed":{"type":"boolean"},"support_summary":{"$ref":"#/$defs/text"},"verified_by_kind":{"$ref":"#/$defs/text"}}
+    },
+    "Claim": {
+      "type":"object","required":["claim_id","claim_text","section_id","evidence"],
+      "properties":{"claim_id":{"$ref":"#/$defs/text"},"claim_text":{"$ref":"#/$defs/text"},"section_id":{"$ref":"#/$defs/text"},
+        "evidence":{"type":"array","items":{"$ref":"#/$defs/ClaimEvidence"}}}
+    },
+    "GapRecord": {
+      "type":"object","required":["gap_id","gap_type","statement","search_scope","search_ids","supporting_claim_ids","limitations","suggested_question"],
+      "properties":{"gap_id":{"$ref":"#/$defs/text"},"search_ids":{"$ref":"#/$defs/ids"},"supporting_claim_ids":{"$ref":"#/$defs/ids"},"limitations":{"$ref":"#/$defs/text"}}
+    },
+    "Receipt": {
+      "type":"object","required":["output_id","status","role","input_sha256","run_id","protocol_version","method","limitations"],
+      "properties":{"status":{"$ref":"#/$defs/status"},"input_sha256":{"$ref":"#/$defs/hash"},"output_sha256":{"$ref":"#/$defs/hash"}}
+    }
+  }
+}

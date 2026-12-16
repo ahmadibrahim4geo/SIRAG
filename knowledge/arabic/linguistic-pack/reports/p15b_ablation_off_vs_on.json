@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "modes": {
+    "OFF": {
+      "retrieve_status": "NOT_RUN",
+      "rules_returned": 0,
+      "tokens_used": 0,
+      "findings_count": 3,
+      "alkp_source_provenance_count": 0,
+      "preservation_ok": true,
+      "latency_ms": 0.184
+    },
+    "LITE": {
+      "retrieve_status": "PASS",
+      "rules_returned": 3,
+      "tokens_used": 988,
+      "findings_count": 3,
+      "alkp_source_provenance_count": 3,
+      "preservation_ok": true,
+      "latency_ms": 9.789
+    },
+    "AUTO": {
+      "retrieve_status": "PASS",
+      "rules_returned": 3,
+      "tokens_used": 1991,
+      "findings_count": 3,
+      "alkp_source_provenance_count": 3,
+      "preservation_ok": true,
+      "latency_ms": 9.611
+    },
+    "STANDARD": {
+      "retrieve_status": "PASS",
+      "rules_returned": 3,
+      "tokens_used": 2349,
+      "findings_count": 3,
+      "alkp_source_provenance_count": 3,
+      "preservation_ok": true,
+      "latency_ms": 9.755
+    },
+    "EXPERT": {
+      "retrieve_status": "PASS",
+      "rules_returned": 3,
+      "tokens_used": 2349,
+      "findings_count": 3,
+      "alkp_source_provenance_count": 3,
+      "preservation_ok": true,
+      "latency_ms": 9.54
+    }
+  }
+}

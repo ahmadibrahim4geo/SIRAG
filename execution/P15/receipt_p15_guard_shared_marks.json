@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "scope": "PUBLISHED_DIAGNOSTIC_CORPORA_BEFORE_AFTER_GUARD_CHANGE",
+  "observed_at": "2026-12-13T18:18:28.515460+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "plan_lines": [
+    191,
+    192,
+    193,
+    258,
+    738
+  ],
+  "baseline_receipt": "execution/P15/receipt_aud03_catt_eo_int8.json",
+  "baseline_receipt_sha256": "1556616864541535a94a21a59afc3a63fc35b98c338b7c23d7f0f0d65c69fd6d",
+  "current_diagnostic_sha256": "34d5c4f6332f24510952a2b7d20a9b3ed0c8513be27af20564c9f86266fb4a90",
+  "model": {
+    "format": "catt-encoder-only-stitched-v2",
+    "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "vocab_sha256": null,
+    "min_probability": 0.5,
+    "min_margin": 0.03
+  },
+  "environment": {
+    "python": "3.14.7",
+    "onnxruntime": "1.30.0",
+    "numpy": "2.5.3",
+    "provider": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "strata": {
+    "sadeeddiac25_original": {
+      "supplied_cases": 454,
+      "before": {
+        "internal_reference_marked": 60066,
+        "internal_predicted_marked": 56381,
+        "internal_covered": 56280,
+        "internal_correct": 54321,
+        "final_reference_marked": 16352,
+        "final_predicted_marked": 15027,
+        "final_covered": 14942,
+        "final_correct": 13130,
+        "letters": 98775,
+        "letter_errors": 9153,
+        "letters_no_case": 77328,
+        "letter_errors_no_case": 5846,
+        "words": 21447,
+        "word_errors": 4932,
+        "evaluated_cases": 446,
+        "internal_precision": 0.9634628686969015,
+        "internal_coverage": 0.9369693337328938,
+        "final_precision": 0.8737605643175618,
+        "final_coverage": 0.9137720156555773,
+        "der": 0.09266514806378132,
+        "der_no_case": 0.07560004138216429,
+        "wer": 0.22996223248006714
+      },
+      "after": {
+        "internal_reference_marked": 60066,
+        "internal_predicted_marked": 57302,
+        "internal_covered": 57201,
+        "internal_correct": 55143,
+        "final_reference_marked": 16352,
+        "final_predicted_marked": 15027,
+        "final_covered": 14942,
+        "final_correct": 13130,
+        "letters": 98775,
+        "letter_errors": 8331,
+        "letters_no_case": 77328,
+        "letter_errors_no_case": 5024,
+        "words": 21447,
+        "word_errors": 4930,
+        "evaluated_cases": 446,
+        "internal_precision": 0.9623224320268053,
+        "internal_coverage": 0.9523024672859854,
+        "final_precision": 0.8737605643175618,
+        "final_coverage": 0.9137720156555773,
+        "der": 0.08434320425208808,
+        "der_no_case": 0.06496999793089178,
+        "wer": 0.22986897934443046
+      },
+      "guard_before": {
+        "guard_overrides": 585,
+        "neural_marked_clusters": 61117,
+        "predicted_clusters": 73607
+      },
+      "guard_after": {
+        "guard_overrides": 585,
+        "neural_marked_clusters": 62038,
+        "predicted_clusters": 73607
+      }
+    },
+    "wikinews2024": {
+      "supplied_cases": 356,
+      "before": {
+        "internal_reference_marked": 30004,
+        "internal_predicted_marked": 22800,
+        "internal_covered": 22739,
+        "internal_correct": 21826,
+        "final_reference_marked": 7356,
+        "final_predicted_marked": 5925,
+        "final_covered": 5905,
+        "final_correct": 5233,
+        "letters": 45433,
+        "letter_errors": 10381,
+        "letters_no_case": 36292,
+        "letter_errors_no_case": 8239,
+        "words": 9141,
+        "word_errors": 4835,
+        "evaluated_cases": 356,
+        "internal_precision": 0.957280701754386,
+        "internal_coverage": 0.757865617917611,
+        "final_precision": 0.8832067510548524,
+        "final_coverage": 0.8027460576400217,
+        "der": 0.22849030440428764,
+        "der_no_case": 0.22701972886586574,
+        "wer": 0.5289355650366481
+      },
+      "after": {
+        "internal_reference_marked": 30004,
+        "internal_predicted_marked": 23074,
+        "internal_covered": 23013,
+        "internal_correct": 22086,
+        "final_reference_marked": 7356,
+        "final_predicted_marked": 5925,
+        "final_covered": 5905,
+        "final_correct": 5233,
+        "letters": 45433,
+        "letter_errors": 10121,
+        "letters_no_case": 36292,
+        "letter_errors_no_case": 7979,
+        "words": 9141,
+        "word_errors": 4835,
+        "evaluated_cases": 356,
+        "internal_precision": 0.9571812429574412,
+        "internal_coverage": 0.7669977336355153,
+        "final_precision": 0.8832067510548524,
+        "final_coverage": 0.8027460576400217,
+        "der": 0.22276759183853145,
+        "der_no_case": 0.21985561556265842,
+        "wer": 0.5289355650366481
+      },
+      "guard_before": {
+        "guard_overrides": 272,
+        "neural_marked_clusters": 24490,
+        "predicted_clusters": 29285
+      },
+      "guard_after": {
+        "guard_overrides": 272,
+        "neural_marked_clusters": 24764,
+        "predicted_clusters": 29285
+      }
+    },
+    "tanzil_heldout_diagnostic": {
+      "supplied_cases": 1247,
+      "before": {
+        "internal_reference_marked": 39155,
+        "internal_predicted_marked": 38787,
+        "internal_covered": 38357,
+        "internal_correct": 36945,
+        "final_reference_marked": 9947,
+        "final_predicted_marked": 10610,
+        "final_covered": 9722,
+        "final_correct": 9235,
+        "letters": 64850,
+        "letter_errors": 4240,
+        "letters_no_case": 49652,
+        "letter_errors_no_case": 2640,
+        "words": 15198,
+        "word_errors": 3404,
+        "evaluated_cases": 1218,
+        "internal_precision": 0.9525098615515508,
+        "internal_coverage": 0.9796194611160771,
+        "final_precision": 0.8704052780395853,
+        "final_coverage": 0.9773801146074194,
+        "der": 0.0653816499614495,
+        "der_no_case": 0.053170063642954964,
+        "wer": 0.22397683905777077
+      },
+      "after": {
+        "internal_reference_marked": 39155,
+        "internal_predicted_marked": 38913,
+        "internal_covered": 38483,
+        "internal_correct": 37059,
+        "final_reference_marked": 9947,
+        "final_predicted_marked": 10610,
+        "final_covered": 9722,
+        "final_correct": 9235,
+        "letters": 64850,
+        "letter_errors": 4126,
+        "letters_no_case": 49652,
+        "letter_errors_no_case": 2526,
+        "words": 15198,
+        "word_errors": 3404,
+        "evaluated_cases": 1218,
+        "internal_precision": 0.9523552540282167,
+        "internal_coverage": 0.9828374409398545,
+        "final_precision": 0.8704052780395853,
+        "final_coverage": 0.9773801146074194,
+        "der": 0.06362374710871241,
+        "der_no_case": 0.05087408362200918,
+        "wer": 0.22397683905777077
+      },
+      "guard_before": {
+        "guard_overrides": 244,
+        "neural_marked_clusters": 45466,
+        "predicted_clusters": 49972
+      },
+      "guard_after": {
+        "guard_overrides": 244,
+        "neural_marked_clusters": 45592,
+        "predicted_clusters": 49972
+      }
+    }
+  },
+  "method": "Keep unresolved reading and case ending pending. Insert a confidence-filtered internal mark only when all spelling-compatible readings permit it, with no changes to protected spans, existing marks, or the bare text.",
+  "limits": "Observed diagnostic agreement and coverage on these fixed samples only. Slight internal precision reductions are measured. Academic and classical acceptance remain blocked on independent references and model-bound training audit."
+}

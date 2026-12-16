@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-12T19:28:53+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "traceability": {
+    "master_plan_fingerprint_checked": true,
+    "work_packages": 32,
+    "gates": 51,
+    "metrics": 203,
+    "appendix_entries": 199,
+    "canonical_source_ids": 181,
+    "shamela_sections_in_plan": 40,
+    "academic_candidates": 57,
+    "configured_catalogue_routes": 6,
+    "owner_burden": {
+      "requested_human_reviewers": 0,
+      "active_human_review_blockers": 0
+    }
+  },
+  "governance": {
+    "scope": "strict governance lint of execution and reports",
+    "warnings": 0,
+    "critical": 0
+  },
+  "copernicus": {
+    "status": "PASS",
+    "source_sha256": "669d3c522f6c91eebd9ca5e6386cf6b1bfcf632341eedfb7ca444d8eb95be92a",
+    "source": {
+      "pmcid": null,
+      "doi": "10.5194/aab-58-99-2015",
+      "title": "Effects of the level and duration of feeding restriction on carcass components of broilers",
+      "language": null,
+      "article_type": "research-article",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/",
+      "oai_identifier": "oai:publications.copernicus.org:aab28576",
+      "locator_namespaces": {
+        "jats": "http://dtd.nlm.nih.gov/2.0/xsd/archivearticle",
+        "oai": "http://www.openarchives.org/OAI/2.0/"
+      }
+    },
+    "access_level": "FULL_TEXT",
+    "claim_support": "NOT_CHECKED",
+    "paragraph_count": 23,
+    "table_count": 4,
+    "figure_count": 0,
+    "passages": [
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[1]/jats:p[1]",
+        "section": "Introduction",
+        "text_sha256": "47415055b2c59c93b50cf03cfa05033871510a29997cb91378ce73a3f66220de",
+        "offsets_in_normalized_paragraph": [
+          43,
+          50
+        ],
+        "occurrences_in_paragraph": 5
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[1]/jats:p[2]",
+        "section": "Introduction",
+        "text_sha256": "4b7fe3b92c3586a484dabe50fe2236b12d5ff987455cb2944d7a2e387fa79d82",
+        "offsets_in_normalized_paragraph": [
+          55,
+          62
+        ],
+        "occurrences_in_paragraph": 2
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[1]/jats:p[3]",
+        "section": "Introduction",
+        "text_sha256": "693321710f97bf07d36f07b8f28a8a561e76c20cfb4091b6276e4dbd49bc5db3",
+        "offsets_in_normalized_paragraph": [
+          422,
+          429
+        ],
+        "occurrences_in_paragraph": 5
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[2]/jats:sec[1]/jats:p",
+        "section": "Housing and management",
+        "text_sha256": "c615c5c44ed7aec0d4ac5ed0f2ee88dad39d858c5a5c018f9600eba63eed8eca",
+        "offsets_in_normalized_paragraph": [
+          465,
+          472
+        ],
+        "occurrences_in_paragraph": 3
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[3]/jats:p[2]",
+        "section": "Results",
+        "text_sha256": "cb9636f8efac171e17b210a6985fc373fd01d29d503d9212c31b3b3725a51307",
+        "offsets_in_normalized_paragraph": [
+          1001,
+          1008
+        ],
+        "occurrences_in_paragraph": 2
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[4]/jats:p[1]",
+        "section": "Discussion",
+        "text_sha256": "abc534662f2159b3098f521bdaab0f20a47f0f08c7a01b1570750924a08bc71a",
+        "offsets_in_normalized_paragraph": [
+          11,
+          18
+        ],
+        "occurrences_in_paragraph": 6
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[4]/jats:p[2]",
+        "section": "Discussion",
+        "text_sha256": "e0951ceb675e68d5c19ebb858a7a7f87af685b8ead923999d51336cda05072cd",
+        "offsets_in_normalized_paragraph": [
+          190,
+          197
+        ],
+        "occurrences_in_paragraph": 1
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[4]/jats:p[3]",
+        "section": "Discussion",
+        "text_sha256": "2c90d3387bd149825a3d227a384aefe85751963f5940f54c9484c82de4324dc0",
+        "offsets_in_normalized_paragraph": [
+          3,
+          10
+        ],
+        "occurrences_in_paragraph": 1
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[4]/jats:p[4]",
+        "section": "Discussion",
+        "text_sha256": "9bba524b99e24ff803fc12421cc73545e15a7ecca6ef38ac3c30426cd867eeff",
+        "offsets_in_normalized_paragraph": [
+          233,
+          240
+        ],
+        "occurrences_in_paragraph": 2
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[4]/jats:p[6]",
+        "section": "Discussion",
+        "text_sha256": "6edfb06ac45942b96cf8911e23fd90d61e46765427649e68a73e73f9fe604b7c",
+        "offsets_in_normalized_paragraph": [
+          199,
+          206
+        ],
+        "occurrences_in_paragraph": 1
+      },
+      {
+        "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[5]/jats:p",
+        "section": "Conclusions",
+        "text_sha256": "c635f5ddedf8eb9bb018477677a192f6658f837ac35bc788340930617c7fd847",
+        "offsets_in_normalized_paragraph": [
+          46,
+          53
+        ],
+        "occurrences_in_paragraph": 2
+      }
+    ],
+    "matching_paragraph_count": 11,
+    "source_url": "https://oai-pmh.copernicus.org/oai.php?verb=GetRecord&metadataPrefix=pmc&identifier=oai%3Apublications.copernicus.org%3Aaab28576",
+    "approval_negative": "PUBLIC_READ_NOT_APPROVED",
+    "publisher_article": "https://aab.copernicus.org/articles/58/99/2015/",
+    "endpoint_documentation": "https://publications.copernicus.org/services/xml_harvesting_and_oai-pmh.html"
+  },
+  "word": {
+    "scope": "Native Word-generated synthetic Word fields and mixed-direction Word-exported PDF",
+    "word_version": "16.0",
+    "docx_sha256": "ec21ad63e29a02c850603b6711fefbc4d61641a3280c01627d853bd6de147663",
+    "pdf_sha256": "4c454fbb44eec0204c791f6ac7095467fdfad65aa6182a1d5946245d3e9790cb",
+    "fields": [
+      {
+        "manager": "ZOTERO",
+        "links": [
+          {
+            "item_index": 0,
+            "doi": "10.5194/aab-58-99-2015",
+            "link_status": "CANDIDATE_LINK",
+            "candidate_locators": [
+              {
+                "part": "word/document.xml",
+                "paragraph_index": 5,
+                "xml_path": "/w:document/w:body/w:p[6]"
+              }
+            ]
+          },
+          {
+            "item_index": 1,
+            "doi": "10.5194/absent-15",
+            "link_status": "NOT_FOUND_IN_BIBLIOGRAPHY",
+            "candidate_locators": []
+          }
+        ]
+      },
+      {
+        "manager": "ENDNOTE",
+        "links": [
+          {
+            "item_index": 0,
+            "doi": "10.5194/aab-58-99-2015",
+            "link_status": "CANDIDATE_LINK",
+            "candidate_locators": [
+              {
+                "part": "word/document.xml",
+                "paragraph_index": 5,
+                "xml_path": "/w:document/w:body/w:p[6]"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pdf_layout_review_candidates": [
+      {
+        "extracted_page_line": 1,
+        "pdf_page_index": 0,
+        "printed_page": null,
+        "pdf_label": null,
+        "block_index": 0,
+        "line_index_in_block": 0,
+        "source_line_indices_in_block": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "bbox_in_pdf_points": [
+          399.7900085449219,
+          72.01197052001953,
+          505.45001220703125,
+          86.66397094726562
+        ]
+      },
+      {
+        "extracted_page_line": 2,
+        "pdf_page_index": 1,
+        "printed_page": null,
+        "pdf_label": null,
+        "block_index": 1,
+        "line_index_in_block": 0,
+        "source_line_indices_in_block": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "bbox_in_pdf_points": [
+          199.00999450683594,
+          96.99201202392578,
+          505.5159912109375,
+          111.64401245117188
+        ]
+      }
+    ],
+    "pdf_automatic_matches": 0,
+    "source_preserved": true
+  },
+  "csl": {
+    "mode": "published article identity, two footnotes, one bibliography entry",
+    "guide": "https://www.chicagomanualofstyle.org/tools_citationguide/citation-guide-1.html",
+    "source": "https://aab.copernicus.org/articles/58/99/2015/",
+    "DOI": "10.5194/aab-58-99-2015",
+    "style_id": "chicago-18-notes",
+    "engine_version": "2.4.63",
+    "style_sha256": "4b6be4bceaf8f3c31b49331c9f9e38c977f666d6ab80e19a2ac8482c7511abeb",
+    "locale": "en-US",
+    "locale_sha256": "ac864c7c21166b4390d82c31792cdc509400727fa0060b43d8aa17e07f9cb079",
+    "note_indices": [
+      2,
+      4
+    ],
+    "checks": 7
+  },
+  "onnx": {
+    "scope": "DIAGNOSTIC_ONLY",
+    "environment": {
+      "python": "3.14.7",
+      "onnxruntime": "1.30.0",
+      "numpy": "2.5.3",
+      "provider": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "matches_historical_diagnostic_scores": true,
+    "supplied_cases": 2057,
+    "strata": {
+      "sadeeddiac25_original": {
+        "supplied_cases": 454,
+        "guarded_neural": {
+          "internal_reference_marked": 60066,
+          "internal_predicted_marked": 56381,
+          "internal_covered": 56280,
+          "internal_correct": 54321,
+          "final_reference_marked": 16352,
+          "final_predicted_marked": 15027,
+          "final_covered": 14942,
+          "final_correct": 13130,
+          "letters": 98775,
+          "letter_errors": 9153,
+          "letters_no_case": 77328,
+          "letter_errors_no_case": 5846,
+          "words": 21447,
+          "word_errors": 4932,
+          "evaluated_cases": 446,
+          "internal_precision": 0.9634628686969015,
+          "internal_coverage": 0.9369693337328938,
+          "final_precision": 0.8737605643175618,
+          "final_coverage": 0.9137720156555773,
+          "der": 0.09266514806378132,
+          "der_no_case": 0.07560004138216429,
+          "wer": 0.22996223248006714
+        }
+      },
+      "wikinews2024": {
+        "supplied_cases": 356,
+        "guarded_neural": {
+          "internal_reference_marked": 30004,
+          "internal_predicted_marked": 22800,
+          "internal_covered": 22739,
+          "internal_correct": 21826,
+          "final_reference_marked": 7356,
+          "final_predicted_marked": 5925,
+          "final_covered": 5905,
+          "final_correct": 5233,
+          "letters": 45433,
+          "letter_errors": 10381,
+          "letters_no_case": 36292,
+          "letter_errors_no_case": 8239,
+          "words": 9141,
+          "word_errors": 4835,
+          "evaluated_cases": 356,
+          "internal_precision": 0.957280701754386,
+          "internal_coverage": 0.757865617917611,
+          "final_precision": 0.8832067510548524,
+          "final_coverage": 0.8027460576400217,
+          "der": 0.22849030440428764,
+          "der_no_case": 0.22701972886586574,
+          "wer": 0.5289355650366481
+        }
+      },
+      "tanzil_heldout_diagnostic": {
+        "supplied_cases": 1247,
+        "guarded_neural": {
+          "internal_reference_marked": 39155,
+          "internal_predicted_marked": 38787,
+          "internal_covered": 38357,
+          "internal_correct": 36945,
+          "final_reference_marked": 9947,
+          "final_predicted_marked": 10610,
+          "final_covered": 9722,
+          "final_correct": 9235,
+          "letters": 64850,
+          "letter_errors": 4240,
+          "letters_no_case": 49652,
+          "letter_errors_no_case": 2640,
+          "words": 15198,
+          "word_errors": 3404,
+          "evaluated_cases": 1218,
+          "internal_precision": 0.9525098615515508,
+          "internal_coverage": 0.9796194611160771,
+          "final_precision": 0.8704052780395853,
+          "final_coverage": 0.9773801146074194,
+          "der": 0.0653816499614495,
+          "der_no_case": 0.053170063642954964,
+          "wer": 0.22397683905777077
+        }
+      }
+    },
+    "diagnostic_file_sha256": "2bd572e5939bd316f134805f98a8f2b5aa14d1408f959db22a03c88e69bcf80e"
+  },
+  "blocked_inputs": [
+    {
+      "area": "AUD-03",
+      "reason": "1,000 licensed independent academic paragraphs across seven disciplines and a complete model-specific training overlap audit remain unavailable"
+    },
+    {
+      "area": "Classical held-out",
+      "reason": "Requires eligible aligned classical reference with audited model-training independence"
+    },
+    {
+      "area": "Shamela",
+      "reason": "No permission-bound edition text export or authorized MCP endpoint found"
+    },
+    {
+      "area": "OCR",
+      "reason": "Tesseract binary unavailable on this host; new OCR data and engine were not installed"
+    },
+    {
+      "area": "Linux",
+      "reason": "WSL host probe reported the Linux subsystem is not installed"
+    },
+    {
+      "area": "Source ingestion",
+      "reason": "Per-item permissions and independent coverage samples are required before loading materials and counting eligible records"
+    },
+    {
+      "area": "Release",
+      "reason": "Tracked archive synchronization and publication require separate authorization after the gate review"
+    }
+  ]
+}

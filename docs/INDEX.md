@@ -1,9 +1,11 @@
 # SIRAG `docs/` Lifecycle Index (`F-13` / `G14-23`)
 
+- [Literature Review Assistant installation and usage](../integrations/literature-review-assistant/README.md).
+
 > **Purpose:** Prevents agents and contributors from applying superseded historical rules. Every file in `docs/` is explicitly classified as `CURRENT`, `SUPERSEDED_BY`, or `HISTORICAL`.
 
-- **Total indexed files in `docs/`:** `83`
-- **CURRENT:** `69` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
+- **Total indexed files in `docs/`:** `85`
+- **CURRENT:** `71` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
 - **Canonical Rule Priority:** `AGENTS.md` -> `SKILL.md` -> `docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md` (with P14 §10.4 eliminating active `BLOCKED_HUMAN`) -> `CURRENT` domain guides below.
 
 | File | Lifecycle Status | Scope & Notes |
@@ -14,6 +16,7 @@
 | [`ACADEMIC_WRITING_EVIDENCE.md`](./ACADEMIC_WRITING_EVIDENCE.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ADAPTIVE_PLANNING.md`](./ADAPTIVE_PLANNING.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ADVANCED_SPATIAL.md`](./ADVANCED_SPATIAL.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
+| [`ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](./ALKP_ARABIC_LINGUISTIC_PACK_AR.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ANALYSIS_EXTENSIONS.md`](./ANALYSIS_EXTENSIONS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`APPLIED_GEOGRAPHY.md`](./APPLIED_GEOGRAPHY.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ARABIC_ACADEMIC_DOCUMENTS.md`](./ARABIC_ACADEMIC_DOCUMENTS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
@@ -55,6 +58,7 @@
 | [`NATIVE_EXTENSIONS.md`](./NATIVE_EXTENSIONS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`NATIVE_GIS.md`](./NATIVE_GIS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`NATIVE_RESEARCH_WORKFLOW.md`](./NATIVE_RESEARCH_WORKFLOW.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
+| [`P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md`](./P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`PDF_CORPUS.md`](./PDF_CORPUS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`PLAN_V3_RECONCILIATION.md`](./PLAN_V3_RECONCILIATION.md) | `SUPERSEDED_BY` (docs/V10_CAPABILITY_REGISTRY.md & execution/P14/traceability_matrix.json) | Historical V3 reconciliation superseded by V4.1/P13/P14 unified governance. |
 | [`PLATFORM_COMPATIBILITY.md`](./PLATFORM_COMPATIBILITY.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |

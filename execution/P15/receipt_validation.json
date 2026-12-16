@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T0",
+  "node": {
+    "status_v14": "PASS",
+    "tests": 473,
+    "pass": 473,
+    "fail": 0,
+    "skipped": 0
+  },
+  "python": {
+    "status_v14": "FAIL",
+    "tests": 371,
+    "passed": 359,
+    "failed": 1,
+    "skipped": 11,
+    "failures": [
+      "test_r01_tracked_packages_sha256_and_bundle_manifest_integrity"
+    ]
+  },
+  "governance": {
+    "overclaim_lint": {
+      "status_v14": "PASS",
+      "warnings": 0,
+      "critical": 0
+    },
+    "workflow_static_check": "PASS",
+    "derived_indexes": "PASS",
+    "compact_skill": "PASS",
+    "documentation_registry": "IN_SYNC"
+  },
+  "development_archives": {
+    "status_v14": "PASS",
+    "archives_checked": 18,
+    "native_isolated_workspace_checks": 6,
+    "mcp_tools_per_native_workspace": 41,
+    "mcp_calls_per_native_workspace": 11,
+    "actual_host_installation": "NOT_RUN",
+    "archives": [
+      {
+        "archive": "sirag-standalone-dev.zip",
+        "sha256": "ebb24313e9f61010ed5861b0228bca8bb9db38f44dd509f3cd548a15fc11d1d5",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-framework-dev.zip",
+        "sha256": "e07df1df67682dcb42863a6fba789c872a76269c1dc46f998a20d2d6298d0c78",
+        "entries": 1143
+      },
+      {
+        "archive": "sirag-portable-dev.zip",
+        "sha256": "ebb24313e9f61010ed5861b0228bca8bb9db38f44dd509f3cd548a15fc11d1d5",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-codex-dev.zip",
+        "sha256": "9c19480aabb68deded41780fef653acb7f2c9ff331217c64e003bbb41897324a",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-chatgpt-dev.zip",
+        "sha256": "ebb24313e9f61010ed5861b0228bca8bb9db38f44dd509f3cd548a15fc11d1d5",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-claude-code-dev.zip",
+        "sha256": "521268f6401f1cd1e0fd0e0711284ff2bf0cc7c8b9f12bfffa460f952b5c4885",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-claude-ai-dev.zip",
+        "sha256": "ebb24313e9f61010ed5861b0228bca8bb9db38f44dd509f3cd548a15fc11d1d5",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-antigravity-dev.zip",
+        "sha256": "109078796555c721d4eccdf4118f4966562c83273c463f814147193159114a3d",
+        "entries": 3
+      },
+      {
+        "archive": "sirag-cursor-dev.zip",
+        "sha256": "6a6694969cced8f87358d7f2bd4ec10f70bd31920556d5785deb66fbe640b4e5",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-gemini-cli-dev.zip",
+        "sha256": "1f40fd9cb2dede026d721f36b26da539400bb5134178657ecc428ef1143ff5e0",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-github-copilot-dev.zip",
+        "sha256": "fe1ae6262201e3dc85eb393ff83a76974883b3f9db671051c8fdfc23f5c69aba",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-opencode-dev.zip",
+        "sha256": "9a05a49b9da9a4dc6c4930a25341de701260c603efdbe523f0864c51c0447e68",
+        "entries": 2
+      },
+      {
+        "archive": "sirag-codex-plugin-dev.zip",
+        "sha256": "969d3ce888fb85a022d8a266d091ef1755224094de34e769ffc7dda08a0ada4f",
+        "entries": 1149
+      },
+      {
+        "archive": "sirag-github-copilot-plugin-dev.zip",
+        "sha256": "85395c174ec7f9b5c776740c74006e628b45bc512376dd471bf73155ef300a70",
+        "entries": 1149
+      },
+      {
+        "archive": "sirag-claude-code-plugin-dev.zip",
+        "sha256": "b239a4a098a9ca19dc5e497d77a4789ca1a25544c0d2fed006e206e03e81941e",
+        "entries": 1151
+      },
+      {
+        "archive": "sirag-cursor-plugin-dev.zip",
+        "sha256": "3763e6fc96f7bbd4378c2bc35c967e5365b8b41b0d0f799a939384cc1db3c5f4",
+        "entries": 1149
+      },
+      {
+        "archive": "sirag-antigravity-plugin-dev.zip",
+        "sha256": "822ab844d1011e55ea57a7eedfbc30e8850e3485e835a9df8f88ea867284c4c6",
+        "entries": 1150
+      },
+      {
+        "archive": "sirag-gemini-cli-plugin-dev.zip",
+        "sha256": "2558fd8ed876e0b525e5a0dbd60eb5f22835da3d054af6d1c56282d8ba24800b",
+        "entries": 1148
+      }
+    ],
+    "directory": "dist/p15-checkpoint"
+  },
+  "tracked_archives": {
+    "status_v14": "FAIL",
+    "archives_checked": 10,
+    "different_from_candidate": 10,
+    "checksums_match_tracked_files": true,
+    "originals_retained": true
+  },
+  "publication": {
+    "status_v14": "NOT_RUN",
+    "commit": null,
+    "push": false,
+    "final_ci": null,
+    "pages_update": false,
+    "release_update": false
+  }
+}

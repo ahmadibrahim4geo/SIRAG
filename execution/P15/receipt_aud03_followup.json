@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "date": "2026-12-12",
+  "objective": "AUD-03 live ONNX evaluation",
+  "thresholds": {
+    "G15-01": {
+      "internal_precision": 0.97,
+      "internal_coverage": 0.65,
+      "final_precision": 0.9,
+      "final_coverage": 0.55
+    },
+    "G15-02": {
+      "internal_precision": 0.97,
+      "internal_coverage": 0.95,
+      "final_precision": 0.92,
+      "final_coverage": 0.95,
+      "der_no_case": 0.035
+    },
+    "G15-03": {
+      "internal_precision": 0.97,
+      "internal_coverage": 0.95,
+      "final_precision": 0.93,
+      "final_coverage": 0.95
+    }
+  },
+  "models": {
+    "CATT EO INT8": {
+      "artifact_source": "https://huggingface.co/TigreGotico/catt-diacritizer/tree/8ad763613cce96511c099e9943820be7cc80fbc2",
+      "training_source": "https://arxiv.org/html/2407.03236#S3.SS1",
+      "manifest_template": {
+        "format": "catt-encoder-only-stitched-v2",
+        "license": "Apache-2.0",
+        "model_file": "catt_eo.int8.onnx",
+        "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+        "min_probability": 0.5,
+        "min_margin": 0.03
+      },
+      "diagnostic_receipt": "receipt_aud03_catt_eo_int8.json",
+      "receipt_sha256": "1556616864541535a94a21a59afc3a63fc35b98c338b7c23d7f0f0d65c69fd6d",
+      "unmet_thresholds_on_diagnostic_strata": {
+        "sadeeddiac25_original": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "wikinews2024": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "tanzil_heldout_diagnostic": {
+          "G15-03": [
+            "internal_precision",
+            "final_precision"
+          ]
+        }
+      }
+    },
+    "libtashkeel FP32": {
+      "artifact_source": "https://huggingface.co/TigreGotico/libtashkeel-diacritizer/tree/ee43300a96e8fec13d573699d993b76c1aacf983",
+      "upstream_source": "https://github.com/mush42/libtashkeel",
+      "manifest_template": {
+        "format": "libtashkeel-hints-v1",
+        "license": "MIT",
+        "model_file": "libtashkeel.onnx",
+        "sha256": "52c40d42ca094ff9ff07a091d0a1eafd7baa5cf2388e60a9cc89bacd8e5e955f",
+        "vocab_file": "libtashkeel.maps.json",
+        "vocab_sha256": "e7bdde4717cbbedd4b287a6dc13727c51f305dc89da49dcf49163bf113f62b44",
+        "min_probability": 0.5,
+        "min_margin": 0.03
+      },
+      "diagnostic_receipt": "receipt_aud03_libtashkeel_v2.json",
+      "receipt_sha256": "59edafc72db042ffe2a881ec3077b7d6a34ccb16d67adb25da02824ec0483ef4",
+      "unmet_thresholds_on_diagnostic_strata": {
+        "sadeeddiac25_original": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "wikinews2024": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "tanzil_heldout_diagnostic": {
+          "G15-03": [
+            "internal_precision",
+            "final_precision",
+            "final_coverage"
+          ]
+        }
+      }
+    },
+    "Rawi v2 INT8": {
+      "artifact_source": "https://pypi.org/project/text2tashkeel/0.1.0/#files",
+      "training_source": "https://huggingface.co/TigreGotico/rawi-v2",
+      "wheel_sha256": "dd1ad22b6b012a71f1467d95fbaceecc38b22f4882c31389a6d35cdc1669967c",
+      "manifest_template": {
+        "format": "rawi-v2-vocab-v1",
+        "license": "Apache-2.0",
+        "model_file": "rawi_v2.int8.onnx",
+        "sha256": "60eb6e63d061bcafb63af2ed92fb66a8097c347bada300194f1edb45993f74d1",
+        "vocab_file": "rawi_v2.vocab.json",
+        "vocab_sha256": "5a8972bc1c5985092973d543d8b04f4c9317b2d11625c242420baf69bb4bf037",
+        "min_probability": 0.5,
+        "min_margin": 0.03
+      },
+      "diagnostic_receipt": "receipt_aud03_rawi_v2_guard_v2.json",
+      "receipt_sha256": "8ba19a622eda88d33f1a114bc987b44137db5ef0d88643fa55747b36dcc060d0",
+      "unmet_thresholds_on_diagnostic_strata": {
+        "sadeeddiac25_original": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "wikinews2024": {
+          "G15-02": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage",
+            "der_no_case"
+          ],
+          "G15-01": [
+            "internal_precision",
+            "internal_coverage",
+            "final_precision",
+            "final_coverage"
+          ]
+        },
+        "tanzil_heldout_diagnostic": {
+          "G15-03": [
+            "internal_precision",
+            "final_precision",
+            "final_coverage"
+          ]
+        }
+      }
+    }
+  },
+  "linked_receipt_sha256": {
+    "receipt_aud03_live_protection.json": "3a53cd81b35039cca18df2f9b5d35b3b7a166c6f9d0802eefd13e2d85b904880",
+    "receipt_aud03_qac_alignment.json": "47cd769df7f0d8f9e67f537ae2058c34e9f0cabcbe848f855d43205723f3760f",
+    "eval_splits_manifest.json": "7103a2ae483c15b412e3f2cf385476094a7af987a17322f47404e4dd58740e78"
+  },
+  "gate_outcomes": {
+    "live_onnx_runtime": "PASS",
+    "G15-01": "BLOCKED_EXTERNAL",
+    "G15-02": "BLOCKED_EXTERNAL",
+    "G15-03": "BLOCKED_EXTERNAL",
+    "G15-04": "PASS",
+    "G15-21": "PARTIAL",
+    "tracked_package_sync": "NOT_RUN",
+    "main_publication": "NOT_RUN"
+  },
+  "interpretation": "The model thresholds were fixed, not calibrated on these external benchmarks. The MSA studies are curated independently of SIRAG, but domain, sample size and training transparency do not meet the intended academic acceptance set. Quranic references are held out within SIRAG, with later QAC alignment, and model-training overlap is not resolved.",
+  "node_tests": {
+    "total": 473,
+    "passed": 473
+  },
+  "python_tests": {
+    "total": 374,
+    "passed": 362,
+    "skipped": 11,
+    "failed": 1,
+    "failure": "test_r01_tracked_packages_sha256_and_bundle_manifest_integrity"
+  },
+  "source_parent": "cc70d9042f3de5c98549ac55a53398c9b6407084"
+}

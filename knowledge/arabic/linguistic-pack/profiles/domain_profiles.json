@@ -1,0 +1,572 @@
+{
+  "schema_version": "1.0",
+  "branches": [
+    {
+      "branch_id": "BR-01",
+      "title_ar": "الجغرافيا الطبية والصحية",
+      "title_en": "Medical & Health Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "standard-mortality-ratio",
+        "two-step-floating-catchment-area",
+        "ecological-fallacy",
+        "empirical-bayes-smoothing",
+        "spatial-epidemiology"
+      ],
+      "privacy_and_ethics_guards": [
+        "H-A01:no_patient_coordinates",
+        "no_clinical_diagnosis",
+        "suppress_small_cells",
+        "H-A02:small_number_warning",
+        "H-A03:no_ecological_fallacy"
+      ],
+      "review_focus": "Suppress small counts (O < 20), forbid patient coordinate exposure, block ecological fallacy"
+    },
+    {
+      "branch_id": "BR-02",
+      "title_ar": "جغرافية الجريمة",
+      "title_en": "Crime Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "crime-pattern-theory",
+        "routine-activity-theory",
+        "dark-figure-of-crime",
+        "ambient-population-denominator",
+        "hot-spot-policing-bias"
+      ],
+      "privacy_and_ethics_guards": [
+        "no_individual_targeting",
+        "no_victim_coordinates",
+        "reporting_bias_disclosure",
+        "no_ecological_fallacy"
+      ],
+      "review_focus": "Block predictive policing individual targeting, forbid victim residence disclosure, mandate dark-figure bias note"
+    },
+    {
+      "branch_id": "BR-03",
+      "title_ar": "الجغرافيا السكانية والديموغرافيا",
+      "title_en": "Population & Demographic Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "cohort-component-projection",
+        "dependency-ratio",
+        "dasymetric-mapping",
+        "intercensal-growth-rate",
+        "de-facto-vs-de-jure-population"
+      ],
+      "privacy_and_ethics_guards": [
+        "distinguish_projection_vs_forecast",
+        "H-A16:historical_boundary_harmonization",
+        "H-A03:no_ecological_fallacy"
+      ],
+      "review_focus": "Separate mathematical cohort projections from behavioral forecasts; match census reference dates strictly"
+    },
+    {
+      "branch_id": "BR-04",
+      "title_ar": "الجغرافيا الاجتماعية والثقافية",
+      "title_en": "Social & Cultural Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "dissimilarity-index",
+        "environmental-justice",
+        "modifiable-areal-unit-problem",
+        "ecological-fallacy",
+        "participatory-gis"
+      ],
+      "privacy_and_ethics_guards": [
+        "no_ecological_fallacy",
+        "consent_participatory_maps",
+        "H-A04:maup_scale_check"
+      ],
+      "review_focus": "Enforce participatory consent, suppress ecological fallacy, test MAUP unit sensitivity on D"
+    },
+    {
+      "branch_id": "BR-05",
+      "title_ar": "الجغرافيا الاقتصادية والصناعية",
+      "title_en": "Economic & Industrial Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "location-quotient",
+        "herfindahl-hirschman-index",
+        "shift-share-analysis",
+        "agglomeration-economies",
+        "spatial-gini"
+      ],
+      "privacy_and_ethics_guards": [
+        "reference_denominator_explicit",
+        "H-A07:currency_deflator_explicit",
+        "H-A08:part_whole_consistency"
+      ],
+      "review_focus": "Demand explicit sectoral vs national totals (H-A08), nominal vs constant-price/PPP deflation, formal vs informal coverage"
+    },
+    {
+      "branch_id": "BR-06",
+      "title_ar": "الجغرافيا التجارية وجغرافية الخدمات",
+      "title_en": "Commercial & Services Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "huff-gravity-model",
+        "reilly-breaking-point",
+        "e2sfca",
+        "central-place-theory",
+        "network-impedance"
+      ],
+      "privacy_and_ethics_guards": [
+        "network_distance_vs_euclidean",
+        "H-A19:speed_assumptions_declared"
+      ],
+      "review_focus": "Separate Euclidean straight-line distance from road network travel time; disclose beta friction calibration"
+    },
+    {
+      "branch_id": "BR-07",
+      "title_ar": "جغرافية النقل والحركة",
+      "title_en": "Transport & Mobility Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "detour-index",
+        "gamma-connectivity",
+        "directed-network-topology",
+        "isochrone-impedance",
+        "gtfs-schedule-accessibility"
+      ],
+      "privacy_and_ethics_guards": [
+        "directed_topology_required",
+        "H-A19:speed_assumptions_declared",
+        "H-A20:no_crowd_aviation_certification"
+      ],
+      "review_focus": "Mandate directed/planar topology rules, block speedless travel-time claims (H-A19), separate OurAirports/OpenSky from AIRAC (H-A20)"
+    },
+    {
+      "branch_id": "BR-08",
+      "title_ar": "الجغرافيا العمرانية والحضرية",
+      "title_en": "Urban & Settlement Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "surface-urban-heat-island",
+        "canopy-layer-uhi",
+        "clark-evans-index",
+        "urban-sprawl-entropy",
+        "rank-size-rule"
+      ],
+      "privacy_and_ethics_guards": [
+        "suhi_vs_cluhi_separation",
+        "H-A18:lst_air_temp_split",
+        "boundary_area_sensitivity"
+      ],
+      "review_focus": "Enforce H-A18 strict distinction between satellite surface temperature (SUHI/LST) and ambient air temperature (CLUHI)"
+    },
+    {
+      "branch_id": "BR-09",
+      "title_ar": "الجغرافيا الريفية",
+      "title_en": "Rural Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "rural-urban-continuum",
+        "settlement-hierarchy",
+        "degurba",
+        "peri-urban-interface",
+        "service-deprivation"
+      ],
+      "privacy_and_ethics_guards": [
+        "maup_and_settlement_scale",
+        "H-A03:no_ecological_fallacy"
+      ],
+      "review_focus": "Inspect MAUP when aggregating villages into rural governorates; avoid treating rural areas as homogeneous"
+    },
+    {
+      "branch_id": "BR-10",
+      "title_ar": "الجغرافيا الزراعية والغذائية",
+      "title_en": "Agricultural & Food Security Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "crop-water-productivity",
+        "vegetation-condition-index",
+        "actual-evapotranspiration",
+        "land-suitability-vs-yield",
+        "cropping-intensity"
+      ],
+      "privacy_and_ethics_guards": [
+        "separate_suitability_vs_yield",
+        "H-A11:eta_vs_irrigation_denominator"
+      ],
+      "review_focus": "Enforce H-A11 explicit ETa vs applied irrigation denominator and separate biophysical suitability from realized market yield"
+    },
+    {
+      "branch_id": "BR-11",
+      "title_ar": "الجغرافيا السياسية والانتخابية",
+      "title_en": "Political & Electoral Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "modifiable-areal-unit-problem",
+        "polsby-popper-compactness",
+        "efficiency-gap",
+        "unclos-eez-vs-territorial-sea",
+        "gerrymandering"
+      ],
+      "privacy_and_ethics_guards": [
+        "no_individual_voter_targeting",
+        "disputed_boundary_neutrality",
+        "H-A04:maup_scale_check",
+        "H-A05:no_gadm_mit_bundling",
+        "H-A06:disputed_border_neutrality"
+      ],
+      "review_focus": "Maintain strict disputed-border neutrality (H-A06), block GADM MIT bundling (H-A05), enforce MAUP check (H-A04)"
+    },
+    {
+      "branch_id": "BR-12",
+      "title_ar": "الجغرافيا التاريخية والتراث",
+      "title_en": "Historical Geography & Heritage",
+      "preferred_style": "descriptive_geographic",
+      "mandatory_terminology_guards": [
+        "historical-gis",
+        "georeferencing-rmse",
+        "areal-interpolation",
+        "heritage-coordinate-masking",
+        "period-validity"
+      ],
+      "privacy_and_ethics_guards": [
+        "heritage_coordinate_masking",
+        "period_validity",
+        "H-A16:historical_boundary_harmonization"
+      ],
+      "review_focus": "Enforce coordinate masking on lootable archaeological sites (H-A15/H-A17) and historical datum/calendar reconciliation"
+    },
+    {
+      "branch_id": "BR-13",
+      "title_ar": "الجغرافيا السياحية والترفيهية",
+      "title_en": "Tourism & Recreation Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "tourism-carrying-capacity",
+        "defert-tourist-function-index",
+        "seasonality-concentration",
+        "overtourism",
+        "recreational-viewshed"
+      ],
+      "privacy_and_ethics_guards": [
+        "carrying_capacity_limits",
+        "H-A15:heritage_and_capacity_limits"
+      ],
+      "review_focus": "Disallow claiming raw PCC as ecological/social capacity without limiting ecological & management factors (H-A15)"
+    },
+    {
+      "branch_id": "BR-14",
+      "title_ar": "جغرافية التعليم",
+      "title_en": "Geography of Education",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "school-catchment-area",
+        "pupil-teacher-ratio",
+        "net-vs-gross-enrollment",
+        "e2sfca",
+        "network-catchment-tie-breaking"
+      ],
+      "privacy_and_ethics_guards": [
+        "catchment_capacity_and_ties",
+        "network_distance_vs_euclidean",
+        "no_student_residential_coordinates"
+      ],
+      "review_focus": "Verify school capacity (seats/classrooms) alongside travel time and handle border ties transparently"
+    },
+    {
+      "branch_id": "BR-15",
+      "title_ar": "جغرافية الطاقة",
+      "title_en": "Energy Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "global-horizontal-irradiance",
+        "capacity-factor",
+        "grid-curtailment",
+        "lcoe",
+        "renewable-mcda-setbacks"
+      ],
+      "privacy_and_ethics_guards": [
+        "grid_constraint_disclosure",
+        "H-A09:grid_and_exclusion_limits"
+      ],
+      "review_focus": "Enforce H-A09: theoretical Global Solar/Wind Atlas resource ≠ grid-deliverable feasibility without substation & curtailment review"
+    },
+    {
+      "branch_id": "BR-16",
+      "title_ar": "جغرافية الاتصالات والجغرافيا الرقمية",
+      "title_en": "Telecommunications & Digital Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "digital-divide",
+        "fresnel-zone-clearance",
+        "earth-curvature-k-factor",
+        "clutter-attenuation",
+        "telecom-network-redundancy"
+      ],
+      "privacy_and_ethics_guards": [
+        "viewshed_curvature_limits",
+        "no_subscriber_location_tracking"
+      ],
+      "review_focus": "Reject naked geometric Voronoi polygons or raw DEM LOS without Fresnel clearance, antenna height, Earth curvature, and building/tree clutter"
+    },
+    {
+      "branch_id": "BR-29",
+      "title_ar": "الجغرافيا الزمنية والسلوكية",
+      "title_en": "Time & Behavioral Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "space-time-prism",
+        "potential-path-area",
+        "time-geography-constraints",
+        "activity-space",
+        "k-anonymity-mobility"
+      ],
+      "privacy_and_ethics_guards": [
+        "aggregate_only_no_individual_tracking",
+        "no_individual_trajectory_release",
+        "H-A03:no_ecological_fallacy"
+      ],
+      "review_focus": "STRICT PRIVACY LOCK: only aggregate/k-anonymous mobility flows permitted; block individual GPS home/work inference or tracking"
+    },
+    {
+      "branch_id": "BR-17",
+      "title_ar": "الجغرافيا البيئية والاستدامة",
+      "title_en": "Environmental Geography & Sustainability",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "environmental-determinism",
+        "land-degradation-neutrality",
+        "dpsir-framework",
+        "aridity-index",
+        "regional-model-transfer"
+      ],
+      "privacy_and_ethics_guards": [
+        "no_environmental_determinism",
+        "no_blind_regional_transfer",
+        "H-A22:no_determinism"
+      ],
+      "review_focus": "Enforce H-A22 rejection of environmental determinism and forbid uncalibrated regional model transfer across climates"
+    },
+    {
+      "branch_id": "BR-18",
+      "title_ar": "جغرافية الأخطار والكوارث",
+      "title_en": "Hazards & Disaster Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "hazard-susceptibility-risk-triad",
+        "exposure",
+        "social-vulnerability",
+        "return-period",
+        "non-stationarity"
+      ],
+      "privacy_and_ethics_guards": [
+        "hazard_vs_exposure_vs_risk",
+        "G-A18:susceptibility_not_risk",
+        "no_blind_regional_transfer"
+      ],
+      "review_focus": "STRICT G-A18/H-A22 GATE: Susceptibility alone (terrain only) CANNOT be labeled a Risk Map without Exposure and Vulnerability"
+    },
+    {
+      "branch_id": "BR-19",
+      "title_ar": "الجغرافيا المناخية والمناخ التطبيقي",
+      "title_en": "Climatology & Applied Climate Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "wmo-climate-normal",
+        "standardized-precipitation-index",
+        "era5-reanalysis-vs-gauge",
+        "aridity-index",
+        "climate-non-stationarity"
+      ],
+      "privacy_and_ethics_guards": [
+        "station_qc_and_period_completeness",
+        "separate_reanalysis_vs_gauge"
+      ],
+      "review_focus": "Enforce WMO 30-year baseline requirement for SPI & climatological normals; strictly separate reanalysis (ERA5/POWER) from ground WMO gauges"
+    },
+    {
+      "branch_id": "BR-20",
+      "title_ar": "الجيومورفولوجيا",
+      "title_en": "Geomorphology",
+      "preferred_style": "descriptive_geographic",
+      "mandatory_terminology_guards": [
+        "hypsometric-integral",
+        "equifinality",
+        "dsm-vs-dtm",
+        "geomorphons",
+        "relief-ratio"
+      ],
+      "privacy_and_ethics_guards": [
+        "dem_resolution_sensitivity",
+        "G-A16:vertical_units_and_dsm_dtm"
+      ],
+      "review_focus": "Enforce G-A16 DEM vertical-unit verification and prevent inferring single genesis process from convergent form alone (equifinality)"
+    },
+    {
+      "branch_id": "BR-21",
+      "title_ar": "جغرافية التربة",
+      "title_en": "Soil Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "soil-texture-vs-structure",
+        "iuss-wrb-taxonomy",
+        "soil-organic-carbon",
+        "rusle-unit-consistency",
+        "soilgrids-uncertainty"
+      ],
+      "privacy_and_ethics_guards": [
+        "separate_texture_vs_structure",
+        "texture_mass_balance_100pct"
+      ],
+      "review_focus": "Enforce texture mass-balance check, separate soil texture from structure, and require field-profile validation for SoilGrids 250m"
+    },
+    {
+      "branch_id": "BR-22",
+      "title_ar": "الجغرافيا الحيوية",
+      "title_en": "Biogeography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "presence-only-sampling-bias",
+        "species-distribution-model",
+        "spatial-block-cross-validation",
+        "shannon-diversity",
+        "endangered-species-masking"
+      ],
+      "privacy_and_ethics_guards": [
+        "presence_only_sampling_bias",
+        "H-A14:no_presence_only_abundance",
+        "endangered_species_masking"
+      ],
+      "review_focus": "Enforce H-A14 (GBIF presence-only cannot prove true abundance or true absence) and require spatial-block CV over random k-fold"
+    },
+    {
+      "branch_id": "BR-23",
+      "title_ar": "الجغرافيا الساحلية والبحرية",
+      "title_en": "Coastal & Marine Geography",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "lowest-astronomical-tide",
+        "mean-sea-level",
+        "end-point-rate",
+        "coastal-vulnerability-index",
+        "shoreline-rmse-uncertainty"
+      ],
+      "privacy_and_ethics_guards": [
+        "lat_vs_msl_vertical_datum",
+        "H-A12:vertical_datum_separation",
+        "H-A13:shoreline_rmse_uncertainty"
+      ],
+      "review_focus": "STRICT H-A12/H-A13: block direct merge of LAT nautical bathymetry with MSL terrestrial DEM; flag shoreline EPR within RMSE"
+    },
+    {
+      "branch_id": "BR-25",
+      "title_ar": "الجيولوجيا والجيولوجيا الهندسية",
+      "title_en": "Geology & Engineering Geology",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "right-hand-rule-rhr",
+        "circular-vector-mean",
+        "gems-geosciml",
+        "rock-quality-designation",
+        "geotechnical-scale-limit"
+      ],
+      "privacy_and_ethics_guards": [
+        "no_foundation_certification_from_gis",
+        "G-A08:rhr_convention_required",
+        "G-A26:cross_section_metadata"
+      ],
+      "review_focus": "STRICT G-A08/G-A15/G-A26/G-A27: halt RHR-missing dip conversion, block regional >=1:250k maps from foundation safety approval"
+    },
+    {
+      "branch_id": "BR-26",
+      "title_ar": "الجيوفيزياء والجيوكيمياء",
+      "title_en": "Geophysics & Geochemistry",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "limit-of-detection-censoring",
+        "xrd-vs-xrf",
+        "geophysical-inversion-nonuniqueness",
+        "bouguer-gravity-anomaly",
+        "compositional-data-closure"
+      ],
+      "privacy_and_ethics_guards": [
+        "lod_censoring_and_inversion_nonuniqueness",
+        "G-A11:no_lod_zeroing",
+        "G-A12:ppm_vs_mgL",
+        "G-A13:xrd_vs_xrf"
+      ],
+      "review_focus": "STRICT G-A11/G-A12/G-A13: never zero <LOD values, separate mg/kg from mg/L, distinguish XRD vs XRF, disclose geophysical non-uniqueness"
+    },
+    {
+      "branch_id": "BR-27",
+      "title_ar": "الاستشعار عن بعد والجيوماتكس",
+      "title_en": "Remote Sensing & Geomatics",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "single-spectral-index-trap",
+        "surface-reflectance-boa",
+        "confusion-matrix-user-producer",
+        "gnss-rtk-vertical-accuracy",
+        "stac-cog-qa-mask"
+      ],
+      "privacy_and_ethics_guards": [
+        "spectral_ratio_not_proven_reserve",
+        "no_single_spectral_index_claim",
+        "G-A14:no_spectral_reserve_proof",
+        "G-A17:crs_required"
+      ],
+      "review_focus": "STRICT: NEVER permit a single spectral index alone to claim proven yield, flood volume, water quality, or CRIRSCO mineral reserves (G-A14)"
+    },
+    {
+      "branch_id": "BR-28",
+      "title_ar": "الجغرافيا الإقليمية والتخطيط المكاني",
+      "title_en": "Regional Geography & Spatial Planning",
+      "preferred_style": "descriptive_geographic",
+      "mandatory_terminology_guards": [
+        "functional-vs-formal-region",
+        "ahp-consistency-ratio",
+        "oat-sensitivity-analysis",
+        "mcda-rank-reversal",
+        "spatial-plan-zoning"
+      ],
+      "privacy_and_ethics_guards": [
+        "mcda_weight_sensitivity",
+        "ahp_cr_threshold_check",
+        "H-A22:no_determinism"
+      ],
+      "review_focus": "Mandate AHP CR <= 0.10, explicit normalization method (min-max vs rank), and OAT weight sensitivity before recommending zones"
+    },
+    {
+      "branch_id": "BR-30",
+      "title_ar": "الجغرافيا التطبيقية والذكاء المكاني",
+      "title_en": "Applied Geography & Geospatial Intelligence",
+      "preferred_style": "analytical",
+      "mandatory_terminology_guards": [
+        "civil-geospatial-intelligence",
+        "ogc-interoperability",
+        "multi-sensor-verification",
+        "benchmark-leakage-guard",
+        "provenance-chain"
+      ],
+      "privacy_and_ethics_guards": [
+        "civil_research_only_no_targeting",
+        "no_military_or_individual_targeting"
+      ],
+      "review_focus": "HARD SECURITY/ETHICS LOCK: Civil, academic, environmental, and disaster-relief analysis ONLY; refuse military targeting or individual surveillance"
+    },
+    {
+      "branch_id": "BR-24",
+      "title_ar": "جغرافية المياه والهيدرولوجيا والمياه الجوفية",
+      "title_en": "Water Geography, Surface Hydrology & Hydrogeology",
+      "preferred_style": "procedural_technical",
+      "mandatory_terminology_guards": [
+        "water-table-elevation",
+        "depth-to-water",
+        "hydraulic-conductivity",
+        "groundwater-recharge",
+        "runoff-discharge"
+      ],
+      "privacy_and_ethics_guards": [
+        "private_well_coordinates_restricted",
+        "vertical_datum_mandatory",
+        "mass_balance_verification"
+      ],
+      "review_focus": "Separate depth-to-water from hydraulic head/elevation; enforce units and vertical datum."
+    }
+  ]
+}

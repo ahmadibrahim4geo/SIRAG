@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:sirag:lra:permissions:v1",
+  "type":"object",
+  "required":["source_policy","network_policy","mode","permissions"],
+  "properties":{
+    "source_policy":{"enum":["PROVIDED_ONLY","PUBLIC_DISCOVERY","AUTHORIZED_ACCESS","HYBRID"]},
+    "network_policy":{"enum":["ALLOW","DENY"]},
+    "mode":{"enum":["ADVISE_ONLY","EXECUTE_LOCAL","EXECUTE_AUTHORIZED_REMOTE","HYBRID"]},
+    "permissions":{
+      "type":"object","additionalProperties":false,
+      "properties":{
+        "read":{"type":"boolean"},"index":{"type":"boolean"},"extract":{"type":"boolean"},"copy":{"type":"boolean"},
+        "public_discovery":{"type":"boolean"},"public_identity":{"type":"boolean"},"account":{"type":"boolean"},"download":{"type":"boolean"},"save_retrieved":{"type":"boolean"},
+        "send_query":{"type":"boolean"},"send_excerpt":{"type":"boolean"},"send_file":{"type":"boolean"},"write":{"type":"boolean"},
+        "export":{"type":"boolean"},"share":{"type":"boolean"}
+      }
+    },
+    "approved_providers":{"type":"array","uniqueItems":true,"items":{"type":"string"}},"public_query":{"type":"string"},
+    "query_contains_private_data":{"type":"boolean"},"ocr_approved":{"type":"boolean"}
+  },
+  "if":{"properties":{"source_policy":{"const":"PROVIDED_ONLY"}}},
+  "then":{"properties":{"network_policy":{"const":"DENY"}}}
+}

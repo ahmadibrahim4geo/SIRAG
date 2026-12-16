@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "core_chain": [
+    "AL01/AL21 (النحو والإعراب)",
+    "AL02/AL22/AL23 (الصرف والأبنية)",
+    "AL07 (التشكيل والضبط)",
+    "AL08/AL09 (الدلالة والمعاجم)",
+    "AL03/AL04/AL05 (البلاغة)",
+    "AL20/AL43 (لسانيات النص والتماسك)",
+    "AL17/AL34-45 (الكتابة العلمية والجغرافية)"
+  ],
+  "edges": [
+    {
+      "from": "AL02",
+      "to": "AL07",
+      "relation": "determines_internal_vocalization"
+    },
+    {
+      "from": "AL01",
+      "to": "AL07",
+      "relation": "determines_final_case_and_mood_marks"
+    },
+    {
+      "from": "AL07",
+      "to": "AL08",
+      "relation": "minimal_diacritic_change_shifts_lexical_sense"
+    },
+    {
+      "from": "AL08",
+      "to": "AL09",
+      "relation": "lexical_sense_resolves_dictionary_and_geolex_entry"
+    },
+    {
+      "from": "AL03",
+      "to": "AL17",
+      "relation": "qasr_brevity_and_hedging_govern_scientific_claims"
+    },
+    {
+      "from": "AL20",
+      "to": "AL43",
+      "relation": "cohesion_and_anaphora_govern_paragraph_editing"
+    },
+    {
+      "from": "AL06",
+      "to": "AL47",
+      "relation": "orthography_separated_from_pure_diacritization_and_bidi"
+    },
+    {
+      "from": "AL18",
+      "to": "AL19",
+      "relation": "error_classification_consults_academy_decisions"
+    },
+    {
+      "from": "AL19",
+      "to": "AL28",
+      "relation": "academy_decisions_distinguished_from_disputed_variants"
+    },
+    {
+      "from": "AL29",
+      "to": "AL13",
+      "relation": "quranic_evidence_bound_to_verified_riwaya_and_split"
+    },
+    {
+      "from": "AL34",
+      "to": "AL38",
+      "relation": "geographic_subdisciplines_enforce_semantic_risk_matrix"
+    }
+  ]
+}

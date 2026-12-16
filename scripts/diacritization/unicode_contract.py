@@ -139,3 +139,45 @@ def check_base_text_preservation(
         if before.count(span) != after.count(span):
             errors.append(f"Protected span altered or count mismatch: {span!r}")
     return (not errors), errors
+
+
+MARK_NAMES_AR: dict[str, str] = {
+    "\u064b": "تنوين فتح",
+    "\u064c": "تنوين ضم",
+    "\u064d": "تنوين كسر",
+    "\u064e": "فتحة",
+    "\u064f": "ضمة",
+    "\u0650": "كسرة",
+    "\u0651": "شدة",
+    "\u0652": "سكون",
+}
+
+
+def _describe_marks_ar(marks: str) -> str:
+    ord_marks = [MARK_NAMES_AR[ch] for ch in marks if ch in MARK_NAMES_AR]
+    return " + ".join(ord_marks) if ord_marks else "دون حركة"
+
+
+def explain_diacritic_diff(original: str, suggested: str) -> dict:
+    """Return atomic character-level Arabic harakat changes preserving ligatures/base letters."""
+    orig_clusters = split_grapheme_clusters(original)
+    sugg_clusters = split_grapheme_clusters(suggested)
+    changes: list[dict] = []
+    if len(orig_clusters) == len(sugg_clusters):
+        for idx, (oc, sc) in enumerate(zip(orig_clusters, sugg_clusters), start=1):
+            if oc != sc and oc[:1] == sc[:1]:
+                om, sm = oc[1:], sc[1:]
+                olbl, slbl = _describe_marks_ar(om), _describe_marks_ar(sm)
+                changes.append({
+                    "char_index": idx,
+                    "base_char": oc[:1],
+                    "from_marks": om,
+                    "to_marks": sm,
+                    "from_label": olbl,
+                    "to_label": slbl,
+                })
+    summary_ar = "؛ ".join(
+        f"حرف {c['char_index']} ({c['base_char']}): {c['from_label']} ← {c['to_label']}"
+        for c in changes
+    )
+    return {"changed_count": len(changes), "changes": changes, "summary_ar": summary_ar}

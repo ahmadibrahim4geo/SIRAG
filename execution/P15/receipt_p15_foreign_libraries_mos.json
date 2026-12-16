@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-14T20:22:57.355828+00:00",
+  "total_probed": 30,
+  "status_counts": {
+    "PASS": 26,
+    "METADATA_EMPTY": 1,
+    "UNVERIFIED": 1,
+    "HTTP_ERROR": 2
+  },
+  "languages_covered": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "it",
+    "ru",
+    "tr"
+  ],
+  "disciplines_covered": [
+    "ETD/hydrology",
+    "ETD/multilingual",
+    "arabic-encyclopedia",
+    "arabic-heritage",
+    "arabic-hydrology",
+    "datasets/DOIs",
+    "earth-observation",
+    "education/ETD",
+    "french-texts",
+    "geodata/open-science",
+    "geoscience",
+    "geoscience-oai-pmh",
+    "german-texts",
+    "health/water",
+    "hindi-texts",
+    "hydrology",
+    "international-reports",
+    "italian-texts",
+    "multilingual-concepts",
+    "oa-books-oai-pmh",
+    "open-access-journals",
+    "open-science",
+    "russian-texts",
+    "spanish-texts",
+    "turkish-journals-oai-pmh"
+  ],
+  "etd_live_passes": [
+    "hal",
+    "hal",
+    "zenodo",
+    "datacite",
+    "openaire",
+    "eric",
+    "openalex",
+    "nasa_ntrs"
+  ],
+  "recovery_simulation": {
+    "schema_version": 1,
+    "status": "PASS",
+    "injected_failure": {
+      "provider": "hal",
+      "http_status": 429,
+      "status": "RATE_LIMITED"
+    },
+    "resumed_providers": [
+      "crossref",
+      "hal",
+      "arxiv",
+      "zenodo"
+    ],
+    "no_silent_omission": true
+  },
+  "results": [
+    {
+      "provider": "hal",
+      "query": "hydrologie aquifère",
+      "work_type": null,
+      "language": "fr",
+      "discipline": "hydrology",
+      "source_ids": [
+        "MOS009",
+        "MOS037",
+        "MOS042"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "6685e4ec9b7d61ce1f9f2119e28c55725227a4d20a9741f0fafefd5e5bfbacff",
+      "url": "https://api.archives-ouvertes.fr/search/?q=hydrologie+aquif%C3%A8re&rows=3&wt=json&fl=halId_s%2Ctitle_s%2CauthFullName_s%2CproducedDateY_i%2CdocType_s%2Clanguage_s%2Curi_s%2Clicence_s",
+      "elapsed_ms": 345.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "hal",
+          "id": "hal-02575102",
+          "title": "Nappe de la Vistrenque: rapport final. 1. modélisation numérique et simulations. 2. Système automatisé de gestion de l'aquifère (S.A.G.A.)",
+          "doc_type": "REPORT",
+          "languages": [
+            "fr"
+          ],
+          "year": 1990,
+          "url": "https://hal.inrae.fr/hal-02575102v1",
+          "license": null,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "hal",
+          "id": "hal-02609050",
+          "title": "Modélisation de l'aquifère de la basse vallée de l'Orb : rapport préliminaire",
+          "doc_type": "REPORT",
+          "languages": [
+            "fr"
+          ],
+          "year": 1991,
+          "url": "https://hal.inrae.fr/hal-02609050v1",
+          "license": null,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "hal",
+          "id": "tel-01750333",
+          "title": "Modélisation hydrodynamique de la nappe libre des grès du trias inférieur à l'amont d'Épinal : approche directe et approche inverse",
+          "doc_type": "THESE",
+          "languages": [
+            "fr"
+          ],
+          "year": 2001,
+          "url": "https://hal.univ-lorraine.fr/tel-01750333v1",
+          "license": null,
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "hal",
+      "query": "gestion eau souterraine",
+      "work_type": "dissertation",
+      "language": "fr",
+      "discipline": "ETD/hydrology",
+      "source_ids": [
+        "MOS009",
+        "MOS037",
+        "MOS042"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "bba3eb35c42d9dc0ae01d8d681d5ef9671a2206815ba34e3d3f0bdcc8f915fdb",
+      "url": "https://api.archives-ouvertes.fr/search/?q=gestion+eau+souterraine&rows=3&wt=json&fl=halId_s%2Ctitle_s%2CauthFullName_s%2CproducedDateY_i%2CdocType_s%2Clanguage_s%2Curi_s%2Clicence_s&fq=docType_s%3ATHESE",
+      "elapsed_ms": 371.5,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "hal",
+          "id": "tel-01751910",
+          "title": "Méthodologie d'aide a la décision pour l'évaluation et la gestion multicritère des ressources en eau souterraine",
+          "doc_type": "THESE",
+          "languages": [
+            "fr"
+          ],
+          "year": 1993,
+          "url": "https://hal.univ-lorraine.fr/tel-01751910v1",
+          "license": null,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "hal",
+          "id": "pastel-00001750",
+          "title": "Exploitation socio-économique de la modélisation souterraine du transfert des nitrates à l'échelle du bassin de la Seine",
+          "doc_type": "THESE",
+          "languages": [
+            "en"
+          ],
+          "year": 2006,
+          "url": "https://pastel.hal.science/pastel-00001750v1",
+          "license": "https://about.hal.science/hal-authorisation-v1/",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "hal",
+          "id": "tel-02792208",
+          "title": "Gestion d'une ressource en eau souterraine sujette aux sécheresses : analyse des stratégies d'adaptation",
+          "doc_type": "THESE",
+          "languages": [
+            "fr"
+          ],
+          "year": 2014,
+          "url": "https://hal.inrae.fr/tel-02792208v1",
+          "license": "https://about.hal.science/hal-authorisation-v1/",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "arxiv",
+      "query": "groundwater recharge remote sensing",
+      "work_type": null,
+      "language": "en",
+      "discipline": "geoscience",
+      "source_ids": [
+        "AC17"
+      ],
+      "protocol": "ATOM_XML",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "b41468cbff027889e49a467ad4596eaabc89ce7b246ec41977566f32910b1088",
+      "url": "https://export.arxiv.org/api/query?search_query=all%3Agroundwater+recharge+remote+sensing&start=0&max_results=3",
+      "elapsed_ms": 211.2,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "arxiv",
+          "id": "1903.09469v1",
+          "title": "Aggregated Deep Local Features for Remote Sensing Image Retrieval",
+          "year": 2019,
+          "authors": [
+            "Raffaele Imbriaco",
+            "Clint Sebastian",
+            "Egor Bondarev",
+            "Peter H. N. de With"
+          ],
+          "url": "http://arxiv.org/abs/1903.09469v1",
+          "abstract": "Remote Sensing Image Retrieval remains a challenging topic due to the special nature of Remote Sensing Imagery. Such images contain various different semantic objects, which clearly complicates the retrieval task. In this paper, we present an image retrieval pipeline that uses attentive, local convolutional features and aggregates them using the Vector of Locally Aggregated Descriptors (VLAD) to produce a global descriptor. We study various system parameters such as the multiplicative and additive attention mechanisms and descriptor dimensionality. We propose a query expansion method that requires no external inputs. Experiments demonstrate that even without training, the local convolutional features and global representation outperform other systems. After system tuning, we can achieve state-of-the-art or competitive results. Furthermore, we observe that our query expansion method increases overall system performance by about 3%, using only the top-three retrieved images. Finally, we show how dimensionality reduction produces compact descriptors with increased retrieval performance and fast retrieval computation times, e.g. 50% faster than the current systems.",
+          "access_level": "ABSTRACT_AVAILABLE",
+          "rights_status": "PER_ITEM_LICENSE_REQUIRED"
+        },
+        {
+          "provider": "arxiv",
+          "id": "2403.19646v3",
+          "title": "Change-Agent: Towards Interactive Comprehensive Remote Sensing Change Interpretation and Analysis",
+          "year": 2024,
+          "authors": [
+            "Chenyang Liu",
+            "Keyan Chen",
+            "Haotian Zhang",
+            "Zipeng Qi",
+            "Zhengxia Zou",
+            "Zhenwei Shi"
+          ],
+          "url": "http://arxiv.org/abs/2403.19646v3",
+          "abstract": "Monitoring changes in the Earth's surface is crucial for understanding natural processes and human impacts, necessitating precise and comprehensive interpretation methodologies. Remote sensing satellite imagery offers a unique perspective for monitoring these changes, leading to the emergence of remote sensing image change interpretation (RSICI) as a significant research focus. Current RSICI technology encompasses change detection and change captioning, each with its limitations in providing comprehensive interpretation. To address this, we propose an interactive Change-Agent, which can follow user instructions to achieve comprehensive change interpretation and insightful analysis, such as change detection and change captioning, change object counting, change cause analysis, etc. The Change-Agent integrates a multi-level change interpretation (MCI) model as the eyes and a large language model (LLM) as the brain. The MCI model contains two branches of pixel-level change detection and semantic-level change captioning, in which the BI-temporal Iterative Interaction (BI3) layer is proposed to enhance the model's discriminative feature representation capabilities. To support the training of the MCI model, we build the LEVIR-MCI dataset with a large number of change masks and captions of changes. Experiments demonstrate the SOTA performance of the MCI model in achieving both change detection and change description simultaneously, and highlight the promising application value of our",
+          "access_level": "ABSTRACT_AVAILABLE",
+          "rights_status": "PER_ITEM_LICENSE_REQUIRED"
+        },
+        {
+          "provider": "arxiv",
+          "id": "2505.14361v1",
+          "title": "Vision-Language Modeling Meets Remote Sensing: Models, Datasets and Perspectives",
+          "year": 2025,
+          "authors": [
+            "Xingxing Weng",
+            "Chao Pang",
+            "Gui-Song Xia"
+          ],
+          "url": "http://arxiv.org/abs/2505.14361v1",
+          "abstract": "Vision-language modeling (VLM) aims to bridge the information gap between images and natural language. Under the new paradigm of first pre-training on massive image-text pairs and then fine-tuning on task-specific data, VLM in the remote sensing domain has made significant progress. The resulting models benefit from the absorption of extensive general knowledge and demonstrate strong performance across a variety of remote sensing data analysis tasks. Moreover, they are capable of interacting with users in a conversational manner. In this paper, we aim to provide the remote sensing community with a timely and comprehensive review of the developments in VLM using the two-stage paradigm. Specifically, we first cover a taxonomy of VLM in remote sensing: contrastive learning, visual instruction tuning, and text-conditioned image generation. For each category, we detail the commonly used network architecture and pre-training objectives. Second, we conduct a thorough review of existing works, examining foundation models and task-specific adaptation methods in contrastive-based VLM, architectural upgrades, training strategies and model capabilities in instruction-based VLM, as well as generative foundation models with their representative downstream applications. Third, we summarize datasets used for VLM pre-training, fine-tuning, and evaluation, with an analysis of their construction methodologies (including image sources and caption generation) and key properties, such as scale and",
+          "access_level": "ABSTRACT_AVAILABLE",
+          "rights_status": "PER_ITEM_LICENSE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "provider": "zenodo",
+      "query": "remote sensing hydrology",
+      "work_type": null,
+      "language": "en",
+      "discipline": "geodata/open-science",
+      "source_ids": [
+        "AC13"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "bfa9327a2c04b0019b9fbd25ed7396c95b8526999f1bef6b72949dd8c03874ae",
+      "url": "https://zenodo.org/api/records?q=remote+sensing+hydrology&size=3",
+      "elapsed_ms": 1600.5,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "zenodo",
+          "id": "7861614",
+          "doi": "10.5281/zenodo.7861614",
+          "title": "Assessing Eolian Snow Redistribution in Din-Gad Catchment, Central Himalaya, using Remote Sensing and Modelling",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/7861614",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "zenodo",
+          "id": "19847870",
+          "doi": "10.5281/zenodo.19847870",
+          "title": "Application of Remote Sensing and GIS in River Basin Analysis and Management",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/19847870",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "zenodo",
+          "id": "20685492",
+          "doi": "10.59122/EJWST842",
+          "title": "Advances in Remote Sensing and Machine Learning for Land Use/Land  Cover Change Detection and Climate Model Bias Correction: Methods and  Applications",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/20685492",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "datacite",
+      "query": "groundwater recharge",
+      "work_type": null,
+      "language": "en",
+      "discipline": "datasets/DOIs",
+      "source_ids": [
+        "AC12"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "9c29f0346226d11ca9b0bd5684c50372283a6ac52ce052c5cda4abc83a0f737f",
+      "url": "https://api.datacite.org/dois?query=groundwater+recharge&page%5Bsize%5D=3",
+      "elapsed_ms": 509.4,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "datacite",
+          "doi": "10.83197/9059",
+          "title": "Groundwater recharge, flow and discharge in a large crystalline watershed",
+          "year": 2009,
+          "publisher": "Queen's University",
+          "language": "en",
+          "url": "https://queensu.scholaris.ca/handle/1974/1986",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "datacite",
+          "doi": "10.6084/m9.figshare.31113257.v1",
+          "title": "Spatial multi-criteria decision analysis for groundwater recharge in a water-stressed region: a case study of the Guadalupe Valley Basin, Baja California, Mexico",
+          "year": 2026,
+          "publisher": "Taylor & Francis",
+          "language": null,
+          "url": "https://tandf.figshare.com/articles/journal_contribution/Spatial_multi-criteria_decision_analysis_for_groundwater_recharge_in_a_water-stressed_region_a_case_study_of_the_Guadalupe_Valley_Basin_Baja_California_Mexico/31113257/1",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "datacite",
+          "doi": "10.6084/m9.figshare.31113257",
+          "title": "Spatial multi-criteria decision analysis for groundwater recharge in a water-stressed region: a case study of the Guadalupe Valley Basin, Baja California, Mexico",
+          "year": 2026,
+          "publisher": "Taylor & Francis",
+          "language": null,
+          "url": "https://tandf.figshare.com/articles/journal_contribution/Spatial_multi-criteria_decision_analysis_for_groundwater_recharge_in_a_water-stressed_region_a_case_study_of_the_Guadalupe_Valley_Basin_Baja_California_Mexico/31113257",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "openaire",
+      "query": "groundwater recharge",
+      "work_type": null,
+      "language": "en",
+      "discipline": "open-science",
+      "source_ids": [
+        "AC15"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "bdfd9169955e2727c731196c958a5c6819033d364ee6e628bed9b1ac7a43efe8",
+      "url": "https://api.openaire.eu/graph/v4/research-products?search=groundwater+recharge&pageSize=3",
+      "elapsed_ms": 632.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "openaire",
+          "id": "doi_dedup___::b37236baae7200aa0619aa15190ef01b",
+          "title": "Estimation of Groundwater Recharge in Semarang City, Indonesia",
+          "language": "und",
+          "url": "https://doi.org/10.1088/1757-899x/982/1/012035",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "openaire",
+          "id": "dedup_wf_002::8465d546ca3026c695f30c1a54196416",
+          "title": "Ecologically Significant Groundwater Recharge Area (ESGRA) - North - Infilled - 009",
+          "language": "und",
+          "url": "https://opendata.durham.ca/datasets/DurhamRegion::ecologically-significant-groundwater-recharge-area-esgra-north-infilled-009",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "openaire",
+          "id": "dedup_wf_002::4fc4e7864c090e4eda32e0ac7733757e",
+          "title": "Ecologically Significant Groundwater Recharge Area (ESGRA) - North - Infilled - 020",
+          "language": "und",
+          "url": "https://opendata.durham.ca/datasets/DurhamRegion::ecologically-significant-groundwater-recharge-area-esgra-north-infilled-020",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "eric",
+      "query": "geography spatial literacy",
+      "work_type": null,
+      "language": "en",
+      "discipline": "education/ETD",
+      "source_ids": [
+        "MOS033"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "f6eee1404416b9f0cab9e369a163e540421d50bf03d3e90cd3dbc8291cbd6313",
+      "url": "https://api.ies.ed.gov/eric/?search=geography+spatial+literacy&rows=3&format=json",
+      "elapsed_ms": 585.2,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "eric",
+          "id": "EJ1140083",
+          "title": "Hacked Landscapes: Tensions, Borders, and Positionality in Spatial Literacy",
+          "pubtypes": [
+            "Journal Articles",
+            "Reports - Evaluative"
+          ],
+          "year": 2017,
+          "url": "https://eric.ed.gov/?id=EJ1140083",
+          "access_level": "ABSTRACT_AVAILABLE"
+        },
+        {
+          "provider": "eric",
+          "id": "EJ1135110",
+          "title": "Applying Disciplinary Literacy in Elementary Geography",
+          "pubtypes": [
+            "Journal Articles",
+            "Reports - Descriptive"
+          ],
+          "year": 2017,
+          "url": "https://eric.ed.gov/?id=EJ1135110",
+          "access_level": "ABSTRACT_AVAILABLE"
+        },
+        {
+          "provider": "eric",
+          "id": "EJ1391448",
+          "title": "The Effect of Gersmehl&apos;s Spatial Learning on Students&apos; Disaster Spatial Literacy",
+          "pubtypes": [
+            "Journal Articles",
+            "Reports - Research",
+            "Tests/Questionnaires"
+          ],
+          "year": 2023,
+          "url": "https://eric.ed.gov/?id=EJ1391448",
+          "access_level": "ABSTRACT_AVAILABLE"
+        }
+      ]
+    },
+    {
+      "provider": "europe_pmc",
+      "query": "groundwater arsenic contamination",
+      "work_type": null,
+      "language": "en",
+      "discipline": "health/water",
+      "source_ids": [
+        "MOS001",
+        "AC16"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "18c5e7d14a347879f29b69f8c8086fa48568e09f84f889eb3c8b289beb7804f5",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=groundwater+arsenic+contamination&format=json&pageSize=3",
+      "elapsed_ms": 610.6,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "europe_pmc",
+          "id": "41428097",
+          "doi": "10.1007/s10653-025-02955-2",
+          "title": "Machine learning prediction of groundwater arsenic contamination using water quality parameters in the coastal region of Bangladesh.",
+          "year": 2025,
+          "is_oa": false,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "europe_pmc",
+          "id": "38714254",
+          "doi": "10.1016/j.scitotenv.2024.172998",
+          "title": "Geostatistical assessment of groundwater arsenic contamination in the Padana Plain.",
+          "year": 2024,
+          "is_oa": false,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "europe_pmc",
+          "id": "37879555",
+          "doi": "10.1016/j.envpol.2023.122787",
+          "title": "Predicting geogenic groundwater arsenic contamination risk in floodplains using interpretable machine-learning model.",
+          "year": 2024,
+          "is_oa": false,
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "openalex",
+      "query": "Recherches sur les ressources en eau",
+      "work_type": "dissertation",
+      "language": "fr",
+      "discipline": "ETD/multilingual",
+      "source_ids": [
+        "AC09"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "29b680325798d7c9746febad36c9e85969508b304834bd4f6f9c329d591bd3db",
+      "url": "https://api.openalex.org/works?search=Recherches+sur+les+ressources+en+eau&per-page=3&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Clanguage%2Copen_access&filter=type%3Adissertation",
+      "elapsed_ms": 722.7,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "openalex",
+          "id": "https://openalex.org/W4297119127",
+          "doi": null,
+          "title": "Evaluation de l'impact des volumes mobilisés par un système d'alimentation en eau potable sur ses ressources en eau",
+          "type": "dissertation",
+          "language": "en",
+          "year": 2014,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "openalex",
+          "id": "https://openalex.org/W1500636803",
+          "doi": null,
+          "title": "Variabilité hydroclimatique et impacts sur les ressources en eau de grands bassins hydrographiques en zone soudano-sahélienne",
+          "type": "dissertation",
+          "language": "fr",
+          "year": 2004,
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "openalex",
+          "id": "https://openalex.org/W7143460888",
+          "doi": "https://doi.org/10.70675/2150bc0cz6d70z4c78z963czd30571497836",
+          "title": "L’irrigation dans le bassin du Rhône : gestion de l’information géographique sur les ressources en eau et leurs usages",
+          "type": "dissertation",
+          "language": "fr",
+          "year": 2010,
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "doaj",
+      "query": "تغذية المياه الجوفية",
+      "work_type": null,
+      "language": "ar",
+      "discipline": "arabic-hydrology",
+      "source_ids": [
+        "AC07"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "d14eed454993685d525dc6e091b7f0a2848173e097ec28b08d4510f594c36e1a",
+      "url": "https://doaj.org/api/search/articles/%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D8%A7%D9%84%D8%AC%D9%88%D9%81%D9%8A%D8%A9?pageSize=3",
+      "elapsed_ms": 4117.9,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "doaj",
+          "id": "35069d7e65354826b73d8bffe8ee2491",
+          "title": "دراسة تحليلية لتربة حقل شرقي بغداد النفطي (الراشدية -المنطقة الجنوبية)",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "doaj",
+          "id": "69fccb81f8dd4cdfbf97135f8e1bbf8a",
+          "title": "التكامل بين نموذجي HEC-HMS و HAND في النمذجة الجيوهيدرومورفومترية للسيول واخطارها ومناطق الغمر بوادى الطيبة على مدينة أبو زنيمة باستخدام تقنيات RS&GIS",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "doaj",
+          "id": "7764671053d24d10b8728974f207458b",
+          "title": "الجيولوجية والهيدرولوجية لمديرية مدينة حجة محافظة حجة  / الجمهورية اليمنية.",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "openlibrary",
+      "query": "الماء الجغرافيا",
+      "work_type": null,
+      "language": "ar",
+      "discipline": "books",
+      "source_ids": [
+        "MOS021"
+      ],
+      "protocol": "REST_JSON",
+      "status": "METADATA_EMPTY",
+      "http_status": 200,
+      "sha256": "144e7a9cbadd1b738fc7521ca61414b30ef2854d8ce11e8eb651b704900a565c",
+      "url": "https://openlibrary.org/search.json?q=%D8%A7%D9%84%D9%85%D8%A7%D8%A1+%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7&limit=3&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year%2Clanguage%2Cisbn",
+      "elapsed_ms": 8013.3,
+      "returned": 0,
+      "records": []
+    },
+    {
+      "provider": "gutendex",
+      "query": "geography",
+      "work_type": null,
+      "language": "en",
+      "discipline": "public-domain-books",
+      "source_ids": [
+        "TX04"
+      ],
+      "protocol": "REST_JSON",
+      "ok": false,
+      "status": "UNVERIFIED",
+      "reason": "TRANSPORT_ERROR: TimeoutError",
+      "http_status": null,
+      "url": "https://gutendex.com/books?search=geography",
+      "elapsed_ms": 18169.3,
+      "records": []
+    },
+    {
+      "provider": "worldbank",
+      "query": "groundwater irrigation Egypt",
+      "work_type": null,
+      "language": "en",
+      "discipline": "international-reports",
+      "source_ids": [
+        "GE09"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "922296d242bb9b11f492786c35f754d5158dae260a351543db9a5495bde79809",
+      "url": "https://search.worldbank.org/api/v3/wds?qterm=groundwater+irrigation+Egypt&rows=3&format=json&fl=display_title%2Cdocdt%2Cdocty%2Clang%2Curl%2Crepnb",
+      "elapsed_ms": 1302.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "worldbank",
+          "id": "26961941",
+          "title": "Egypt - Second Integrated Sanitation and Sewerage Infrastructure Project : environmental assessment (Vol. 5 of 6) : Executive summary : Sohag governorate",
+          "language": "English",
+          "url": "http://documents.worldbank.org/curated/en/783941479886705003",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "worldbank",
+          "id": "27056630",
+          "title": "Egypt - Integrated Irrigation Improvement and Management Project",
+          "language": "English",
+          "url": "http://documents.worldbank.org/curated/en/260961482852775036",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "worldbank",
+          "id": "26353017",
+          "title": "Egypt, Arab Republic of - Farm-Level Irrigation Modernization Project : environmental assessment : Environmental and social impact assessment and management plan",
+          "language": "English",
+          "url": "http://documents.worldbank.org/curated/en/535721468249031755",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "nasa_ntrs",
+      "query": "SMAP soil moisture",
+      "work_type": null,
+      "language": "en",
+      "discipline": "earth-observation",
+      "source_ids": [
+        "GE15"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "0e815fae84a3f6ab60b7637a84f3b1334c3a3174f3c4a4cc9f3dc4627815050f",
+      "url": "https://ntrs.nasa.gov/api/citations/search?q=SMAP+soil+moisture&page%5Bsize%5D=3",
+      "elapsed_ms": 1213.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "nasa_ntrs",
+          "id": "20190001102",
+          "title": "Soil Moisture Active Passive (SMAP) Mission Level 4 Surface and Root Zone Soil Moisture (L4_SM) Product Specification Document",
+          "doc_type": "OTHER",
+          "rights_status": "US_GOV_WORKS_VERIFY_THIRD_PARTY",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "nasa_ntrs",
+          "id": "20150023285",
+          "title": "An Overview of Production and Validation of the SMAP Passive Soil Moisture Product",
+          "doc_type": "CONFERENCE_PAPER",
+          "rights_status": "US_GOV_WORKS_VERIFY_THIRD_PARTY",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "nasa_ntrs",
+          "id": "20260007170",
+          "title": "Version 8 of the NASA SMAP Level 4 Soil Moisture Product",
+          "doc_type": "PRESENTATION",
+          "rights_status": "US_GOV_WORKS_VERIFY_THIRD_PARTY",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "plos",
+      "query": "aquifer recharge",
+      "work_type": null,
+      "language": "en",
+      "discipline": "open-access-journals",
+      "source_ids": [
+        "MOS002"
+      ],
+      "protocol": "REST_JSON",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "1a3c077c56f1db2ac25db180386a5cbd77e9e1436feecea4f6e90af1418f4c8a",
+      "url": "https://api.plos.org/search?q=title%3Aaquifer+recharge&rows=3&wt=json&fl=id%2Ctitle_display%2Cpublication_date%2Carticle_type",
+      "elapsed_ms": 463.8,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "plos",
+          "doi": "10.1371/journal.pone.0229767",
+          "title": "Multi-well capture zones in strip-shaped aquifers",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "plos",
+          "doi": "10.1371/journal.pone.0162783",
+          "title": "Stochastic Optimization for an Analytical Model of Saltwater Intrusion in Coastal Aquifers",
+          "access_level": "METADATA_ONLY"
+        },
+        {
+          "provider": "plos",
+          "doi": "10.1371/journal.pone.0129004",
+          "title": "Putative Effect of Aquifer Recharge on the Abundance and Taxonomic Composition of Endemic Microbial Communities",
+          "access_level": "METADATA_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_ar",
+      "query": "جغرافية",
+      "work_type": null,
+      "language": "ar",
+      "discipline": "arabic-heritage",
+      "source_ids": [
+        "TX03"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "e81751e6ba7c8428c3a00568069e521f9125b234332b0f2e590ef1df76db4eac",
+      "url": "https://ar.wikisource.org/w/api.php?action=query&list=search&srsearch=%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&format=json&srlimit=3",
+      "elapsed_ms": 344.6,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_ar",
+          "title": "جغرافية مصر",
+          "id": "39956",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_ar",
+          "title": "مجلة الرسالة/العدد 64/الشريف الإدريسي يضع اقدم خريطة جغرافية للدنيا",
+          "id": "107315",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_ar",
+          "title": "مجلة الرسالة/العدد 882/خواطر جغرافية",
+          "id": "119350",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikipedia_ar",
+      "query": "المياه الجوفية",
+      "work_type": null,
+      "language": "ar",
+      "discipline": "arabic-encyclopedia",
+      "source_ids": [
+        "EN04"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "9deda0b07da3427af957234c1caaf3a39958d3b515d56ec9c7a802310f3bcb1f",
+      "url": "https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch=%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87+%D8%A7%D9%84%D8%AC%D9%88%D9%81%D9%8A%D8%A9&format=json&srlimit=3",
+      "elapsed_ms": 443.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikipedia_ar",
+          "title": "مياه جوفية",
+          "id": "50296",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_REFERENCE_DISCOVERY_ONLY"
+        },
+        {
+          "provider": "wikipedia_ar",
+          "title": "طبقة المياه الجوفية",
+          "id": "1058969",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_REFERENCE_DISCOVERY_ONLY"
+        },
+        {
+          "provider": "wikipedia_ar",
+          "title": "تخزين المياه الجوفية",
+          "id": "10433390",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_REFERENCE_DISCOVERY_ONLY"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_fr",
+      "query": "géographie",
+      "work_type": null,
+      "language": "fr",
+      "discipline": "french-texts",
+      "source_ids": [
+        "MOS044"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "1e3450331c35f52372853c484ef29faa09dc85870dba792863bc5ef654cdca64",
+      "url": "https://fr.wikisource.org/w/api.php?action=query&list=search&srsearch=g%C3%A9ographie&format=json&srlimit=3",
+      "elapsed_ms": 393.9,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_fr",
+          "title": "Géographie",
+          "id": "87918",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_fr",
+          "title": "Atlas universel d’histoire et géographie",
+          "id": "1659265",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_fr",
+          "title": "Dictionnaire universel d’histoire et de géographie (Bouillet et Chassang, 1878)",
+          "id": "17810",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_es",
+      "query": "geografía",
+      "work_type": null,
+      "language": "es",
+      "discipline": "spanish-texts",
+      "source_ids": [
+        "MOS052"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "f2c026481176a983ccf87fdc731457667446a3f17f0212adea358ae17e1af7ed",
+      "url": "https://es.wikisource.org/w/api.php?action=query&list=search&srsearch=geograf%C3%ADa&format=json&srlimit=3",
+      "elapsed_ms": 362.7,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_es",
+          "title": "Geografía (DEIE)",
+          "id": "42257",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_es",
+          "title": "La geografía",
+          "id": "46183",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_es",
+          "title": "Geografía (DEIE)/Reino de España/Territorio español",
+          "id": "42334",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_de",
+      "query": "Geographie",
+      "work_type": null,
+      "language": "de",
+      "discipline": "german-texts",
+      "source_ids": [
+        "MOS070"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "8a327b9bf7041e0771812b34da634316dd55587b56c6252f8b80e54e71724fce",
+      "url": "https://de.wikisource.org/w/api.php?action=query&list=search&srsearch=Geographie&format=json&srlimit=3",
+      "elapsed_ms": 372.5,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_de",
+          "title": "Geographie",
+          "id": "225232",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_de",
+          "title": "MKL1888:Geographie",
+          "id": "591287",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_de",
+          "title": "Geographie und Ethnographie",
+          "id": "528992",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_ru",
+      "query": "география",
+      "work_type": null,
+      "language": "ru",
+      "discipline": "russian-texts",
+      "source_ids": [
+        "MOS059"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "166b1b494610f0f5ea16d4d4144dcf02c6150087ad5bc4043b24afd2aab40e18",
+      "url": "https://ru.wikisource.org/w/api.php?action=query&list=search&srsearch=%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F&format=json&srlimit=3",
+      "elapsed_ms": 359.5,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_ru",
+          "title": "ЭСБЕ/Экологическая география растений",
+          "id": "55430",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_ru",
+          "title": "ЭСБЕ/География",
+          "id": "205092",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_ru",
+          "title": "ЭСБЕ/Военная география и Военная статистика",
+          "id": "200273",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_it",
+      "query": "geografia",
+      "work_type": null,
+      "language": "it",
+      "discipline": "italian-texts",
+      "source_ids": [
+        "MOS073"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "a8b9e9164883274de613e7306c6466dea39dd5540ba0b9d6d8114653f6787a68",
+      "url": "https://it.wikisource.org/w/api.php?action=query&list=search&srsearch=geografia&format=json&srlimit=3",
+      "elapsed_ms": 370.0,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_it",
+          "title": "Geografia",
+          "id": "819811",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_it",
+          "title": "Geografia (Strabone) - Volume 2",
+          "id": "352929",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_it",
+          "title": "Geografia (Strabone) - Volume 3",
+          "id": "454516",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikisource_hi",
+      "query": "भूगोल",
+      "work_type": null,
+      "language": "hi",
+      "discipline": "hindi-texts",
+      "source_ids": [
+        "MOS082"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "c15d496ac28cc186228c06cbe9c3e184bccde0fc13e2546fb64ead4e60968bf4",
+      "url": "https://hi.wikisource.org/w/api.php?action=query&list=search&srsearch=%E0%A4%AD%E0%A5%82%E0%A4%97%E0%A5%8B%E0%A4%B2&format=json&srlimit=3",
+      "elapsed_ms": 350.9,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikisource_hi",
+          "title": "अंतर्राष्ट्रीय ज्ञानकोश/क्रोपाटकिन",
+          "id": "155631",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_hi",
+          "title": "साफ़ माथे का समाज/थाली का बैंगन",
+          "id": "145658",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        },
+        {
+          "provider": "wikisource_hi",
+          "title": "सङ्कलन/८ जापान की शिक्षा-प्रणाली",
+          "id": "157588",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC_BY_SA_AND_PUBLIC_DOMAIN_EDITION"
+        }
+      ]
+    },
+    {
+      "provider": "wikidata",
+      "query": "المياه الجوفية",
+      "work_type": null,
+      "language": "ar",
+      "discipline": "multilingual-concepts",
+      "source_ids": [
+        "EN11"
+      ],
+      "protocol": "MEDIAWIKI_API",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "4cf991e4f7835555b56d4193df367ddf83779702ade67d39fe04253a432da482",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87+%D8%A7%D9%84%D8%AC%D9%88%D9%81%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3",
+      "elapsed_ms": 416.3,
+      "returned": 3,
+      "records": [
+        {
+          "provider": "wikidata",
+          "title": "المياه الجوفية على المريخ",
+          "id": "Q5611030",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC0_STRUCTURED_CONCEPTS_VERIFY_TARGETS"
+        },
+        {
+          "provider": "wikidata",
+          "title": "المياه الجوفية في جزر القمر",
+          "id": "Q104843308",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC0_STRUCTURED_CONCEPTS_VERIFY_TARGETS"
+        },
+        {
+          "provider": "wikidata",
+          "title": "المياه الجوفية في مصر",
+          "id": "Q16119973",
+          "access_level": "METADATA_ONLY",
+          "rights_status": "CC0_STRUCTURED_CONCEPTS_VERIFY_TARGETS"
+        }
+      ]
+    },
+    {
+      "provider": "copernicus_oai",
+      "query": "Identify",
+      "work_type": null,
+      "language": "en",
+      "discipline": "geoscience-oai-pmh",
+      "source_ids": [
+        "MOS007",
+        "MOS119",
+        "MOS120"
+      ],
+      "protocol": "OAI_PMH",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "e43c649b8680e61cb2f12dd58d0e14f0dffa9802c6b287c5a8e351df50935a77",
+      "url": "https://oai-pmh.copernicus.org/oai.php?verb=Identify",
+      "elapsed_ms": 431.5,
+      "identify": {
+        "ok": true,
+        "repository_name": "Open Access Journals from Copernicus.org",
+        "protocol_version": "2.0",
+        "earliest_datestamp": "2010-01-01",
+        "granularity": "YYYY-MM-DD"
+      },
+      "records": []
+    },
+    {
+      "provider": "oapen_oai",
+      "query": "Identify",
+      "work_type": null,
+      "language": "en",
+      "discipline": "oa-books-oai-pmh",
+      "source_ids": [
+        "AC06",
+        "MOS003"
+      ],
+      "protocol": "OAI_PMH",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "3faceedc54e41887d7321304a25a4002883ada2d6ea7203556ae7b2e7da37041",
+      "url": "https://library.oapen.org/oai/request?verb=Identify",
+      "elapsed_ms": 320.2,
+      "identify": {
+        "ok": true,
+        "repository_name": "OAPEN Library",
+        "protocol_version": "2.0",
+        "earliest_datestamp": "2020-03-26T09:27:40Z",
+        "granularity": "YYYY-MM-DDThh:mm:ssZ"
+      },
+      "records": []
+    },
+    {
+      "provider": "doab_oai",
+      "query": "Identify",
+      "work_type": null,
+      "language": "en",
+      "discipline": "oa-books-oai-pmh",
+      "source_ids": [
+        "AC05"
+      ],
+      "protocol": "OAI_PMH",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "0a03e55e8d617319e43aeb4df9fc3acc4514446f0f0fc18de7995b46d3d3afce",
+      "url": "https://directory.doabooks.org/oai/request?verb=Identify",
+      "elapsed_ms": 417.9,
+      "identify": {
+        "ok": true,
+        "repository_name": "DOAB PROD Instance",
+        "protocol_version": "2.0",
+        "earliest_datestamp": "2020-04-01T14:43:18Z",
+        "granularity": "YYYY-MM-DDThh:mm:ssZ"
+      },
+      "records": []
+    },
+    {
+      "provider": "dergipark_oai",
+      "query": "Identify",
+      "work_type": null,
+      "language": "tr",
+      "discipline": "turkish-journals-oai-pmh",
+      "source_ids": [
+        "MOS079"
+      ],
+      "protocol": "OAI_PMH",
+      "status": "PASS",
+      "http_status": 200,
+      "sha256": "7d1f53b70b28efa0b49945b57f12b9db6ace8ca3ae8e90d781c8b0457f8305ec",
+      "url": "https://dergipark.org.tr/api/public/oai?verb=Identify",
+      "elapsed_ms": 781.0,
+      "identify": {
+        "ok": true,
+        "repository_name": "\n                            DergiPark\n                    ",
+        "protocol_version": "2.0",
+        "earliest_datestamp": "2026-12-14T23:22:00Z",
+        "granularity": "YYYY-MM-DDThh:mm:ssZ"
+      },
+      "records": []
+    },
+    {
+      "provider": "diva_oai",
+      "query": "Identify",
+      "work_type": null,
+      "language": "sv",
+      "discipline": "nordic-etd-oai-pmh",
+      "source_ids": [
+        "MOS087"
+      ],
+      "protocol": "OAI_PMH",
+      "ok": false,
+      "status": "HTTP_ERROR",
+      "reason": "HTTP_404",
+      "http_status": 404,
+      "url": "https://www.diva-portal.org/oai/OAI?verb=Identify",
+      "elapsed_ms": 574.3,
+      "records": []
+    },
+    {
+      "provider": "loc",
+      "query": "Nile river map",
+      "work_type": null,
+      "language": "en",
+      "discipline": "historic-maps",
+      "source_ids": [
+        "GE05"
+      ],
+      "protocol": "REST_JSON",
+      "ok": false,
+      "status": "HTTP_ERROR",
+      "reason": "HTTP_403",
+      "http_status": 403,
+      "url": "https://www.loc.gov/search/?q=Nile+river+map&fo=json&c=3",
+      "elapsed_ms": 207.8,
+      "records": []
+    }
+  ]
+}

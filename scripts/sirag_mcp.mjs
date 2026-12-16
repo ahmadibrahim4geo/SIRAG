@@ -13,10 +13,11 @@ import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAn
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
-import { academicEvidenceAudit } from "./academic_evidence.mjs";
+import { academicEvidenceAudit, auditStudyEvidence } from "./academic_evidence.mjs";
+import { citationCardFromBibliography } from "../core/evidence/evidence-ledger-v10.mjs";
 import { reviewFlow } from "./systematic_review_flow.mjs";
-import { exportReferences } from "./references.mjs";
-import { verifyBibliographyBatch, verifyClaimSupport, checkReportingChecklist } from "./citation_integrity.mjs";
+import { exportReferences, restoreReferenceExport } from "./references.mjs";
+import { verifyBibliographyBatch, verifyBoundClaimSupport, verifyClaimSupport, checkReportingChecklist } from "./citation_integrity.mjs";
 import { compareFormulations } from "./advisor_engine.mjs";
 import { runMultiLayerReview } from "../core/role-router/document-map.mjs";
 import { runExaminerCritique, evaluateVivaAnswer, runVivaSession, reconcileReviewAndExaminer } from "../core/role-router/examiner.mjs";
@@ -116,6 +117,9 @@ function workspaceRoot() {
 }
 
 const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style", "redundancy", "padding", "digression"];
+const REVIEW_SUPPORTED_CATEGORIES = [...REVIEW_CATEGORIES, "citation", "diacritization"];
+const DOCUMENT_DIA_MODES = ["D1", "D2", "D3", "D4", "D5", "D5_FULL", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY"];
+const DOCUMENT_DIA_BACKENDS = ["auto", "selective_safe", "morph_rule_enhanced", "hybrid_neural_guarded"];
 
 function runWithReviewFile(script, spec, argsForPlan) {
   const temporary = mkdtempSync(path.join(os.tmpdir(), "sirag-review-"));
@@ -200,12 +204,14 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_discover_literature",
-    description: "Run multi-provider scholarly metadata discovery across Crossref, OpenAlex, and DOAJ. Fails closed unless approve_network=true and query_contains_private_data=false.",
+    description: "Discover scholarly metadata from an authorized local index or across Crossref, OpenAlex, DOAJ, arXiv, HAL/TEL, Zenodo, DataCite, OpenAIRE, ERIC and Europe PMC with explicit public-query approval.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Public academic search query." },
-        providers: { type: "array", items: { type: "string", enum: ["crossref", "openalex", "doaj"] } },
+        providers: { type: "array", items: { type: "string", enum: ["crossref", "openalex", "doaj", "arxiv", "hal", "zenodo", "datacite", "openaire", "eric", "europe_pmc"] } },
+        work_type: { const: "dissertation", description: "Filter dissertation metadata and repository leads across OpenAlex, HAL or ERIC." },
+        local_index: { type: "object", description: "Authorized local index path with optional language and query variants." },
         rows: { type: "integer", minimum: 1, maximum: 25 },
         approve_network: { type: "boolean", description: "Explicit network authorization gate (defaults to false)." },
         query_contains_private_data: { type: "boolean", description: "Confirm public query contains no private data (must be false)." }
@@ -268,7 +274,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_lookup_knowledge",
-    description: "Retrieve contextual grammar, phrase frames, source-reviewed reference guidance, claim-strength rules, section models, bilingual concepts, and cartographic guidance. Set query.include_research_models and supply permitted bibliographic IDs to retrieve section-reviewed publication notes.",
+    description: "Retrieve academic and geographic guidance, search candidate sources or an authorized local academic_index or shamela export, or inspect explicitly authorized academic_fulltext, Europe PMC, Copernicus OAI-PMH or PLOS sources.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "object" } },
@@ -368,10 +374,18 @@ export const MCP_TOOLS = [
         text: { type: "string" },
         mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "comments-only", "red-corrected-copy", "annotated-full-copy", "track", "corrected-copy", "clean-revised-copy", "corrected-paragraphs"] },
         target_path: { type: "string" },
-        categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_CATEGORIES } },
+        categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
+        diacritization_mode: { type: "string", enum: DOCUMENT_DIA_MODES },
+        diacritization_backend: { type: "string", enum: DOCUMENT_DIA_BACKENDS },
         include_style: { type: "boolean" },
         paragraph_indices: { type: "array", minItems: 1, maxItems: 500, uniqueItems: true, items: { type: "integer", minimum: 0 } },
+        finding_ids: { type: "array", minItems: 1, maxItems: 500, uniqueItems: true, items: { type: "string" } },
         expected_sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
+        color_by_category: { type: "boolean" },
+        categorized_report_path: { type: "string" },
+        extra_findings_path: { type: "string" },
+        alkp_mode: { type: "string", enum: ["OFF", "AUTO", "LITE", "STANDARD", "EXPERT"] },
+        dia_proposed_paragraphs_path: { type: "string" },
         write_approved: { type: "boolean" },
         edits_approved: { type: "boolean" },
         allow_temp: { type: "boolean" }
@@ -402,10 +416,13 @@ export const MCP_TOOLS = [
       properties: {
         text: { type: "string" },
         operation: { type: "string", enum: ["ADD", "COMPLETE", "REVIEW", "CORRECT", "REMOVE", "COMPARE", "EXPLAIN", "PRONUNCIATION_GUIDE", "CUSTOM_SCOPE"] },
-        mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5"] },
+        mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5", "NONE", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY"] },
+        backend: { type: "string", enum: ["auto", "selective_safe", "morph_rule_enhanced", "hybrid_neural_guarded"] },
         protected_spans: { type: "array", items: { type: "string" } },
         remove_policy: { type: "string", enum: ["all", "keep_shadda", "keep_tanwin", "custom"] },
         allow_mark_correction: { type: "boolean" },
+        proposed_text: { type: "string" },
+        alkp_mode: { type: "string", enum: ["OFF", "AUTO", "LITE", "STANDARD", "EXPERT"] },
         custom_scope: { type: "object" },
         brief: { type: "object" }
       },
@@ -423,6 +440,7 @@ export const MCP_TOOLS = [
         direction: { type: "string" },
         protected_spans: { type: "array", items: { type: "string" } },
         project_glossary: { type: "array", items: { type: "object" } },
+        geolex_concept_ids: { type: "array", minItems: 1, maxItems: 50, uniqueItems: true, items: { type: "string" } },
         locked_entities: { type: "array", items: { type: "object" } },
         requested_level: { type: "string", enum: ["L0", "L1", "L2", "L3"] },
         target_diacritization_mode: { type: "string", enum: ["D0", "D1", "D2", "D3", "D4", "D5"] },
@@ -529,7 +547,7 @@ export const MCP_TOOLS = [
   ...[
     ["sirag_audit_academic_evidence", "Validate claim, paragraph, source and objective links in a supplied evidence ledger."],
     ["sirag_review_flow", "Reconcile supplied systematic review searches, records, reports and studies."],
-    ["sirag_export_references", "Export supplied reference records as draft RIS, BibTeX and CSL JSON."],
+    ["sirag_export_references", "Export supplied references as RIS, BibTeX and CSL JSON, render through a local CSL profile, or restore a SIRAG export with its matching sidecar."],
     ["sirag_verify_reference", "Verify bibliography metadata. Optionally request a new local annotation JSON with spec.annotation_target_path and spec.write_approved. Pass spec.references for batch verification or spec.expected for the legacy single Crossref lookup."],
     ["sirag_verify_claim_support", "Check a reviewed passage against the exact claim in spec.claim using the recorded access and adjudication in spec.source."],
     ["sirag_review_reporting", "List source-linked reporting items or validate section-linked judgments for the manuscript version in spec.metadata. Specify spec.type and the research design."],
@@ -563,6 +581,11 @@ export const MCP_TOOLS = [
         target_path: { type: "string" },
         approved_issue_ids: { type: "array", items: { type: "string" } },
         expected_sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
+        color_by_category: { type: "boolean" },
+        categorized_report_path: { type: "string" },
+        extra_findings_path: { type: "string" },
+        alkp_mode: { type: "string", enum: ["OFF", "AUTO", "LITE", "STANDARD", "EXPERT"] },
+        dia_proposed_paragraphs_path: { type: "string" },
         write_approved: { type: "boolean" },
         allow_temp: { type: "boolean" }
       },
@@ -689,8 +712,16 @@ function handleAdvisorySession(args) {
 function handleReviewManuscript(args) {
   const mode = args.mode || "audit";
   const categories = args.categories ?? REVIEW_CATEGORIES;
-  if (!Array.isArray(categories) || !categories.length || categories.some(category => !REVIEW_CATEGORIES.includes(category)) || new Set(categories).size !== categories.length) {
+  if (!Array.isArray(categories) || !categories.length || categories.some(category => !REVIEW_SUPPORTED_CATEGORIES.includes(category)) || new Set(categories).size !== categories.length) {
     throw Error("Supply unique supported review categories");
+  }
+  const diaReview = categories.includes("diacritization");
+  if (diaReview && (!args.source_path || !DOCUMENT_DIA_MODES.includes(args.diacritization_mode))) {
+    throw Error("Diacritization review requires a DOCX and an explicit supported mode");
+  }
+  if ((!diaReview && (args.diacritization_mode !== undefined || args.diacritization_backend !== undefined)) ||
+      (args.diacritization_backend !== undefined && !DOCUMENT_DIA_BACKENDS.includes(args.diacritization_backend))) {
+    throw Error("Diacritization settings require the diacritization category and a supported backend");
   }
   if (typeof args.text === "string" && !args.source_path) {
     if (mode !== "audit") throw Error("Text-only input supports audit mode only; supply authorized DOCX for Word outputs");
@@ -701,8 +732,10 @@ function handleReviewManuscript(args) {
       rhetoric_alerts: detectRhetoricAndSyntaxAlerts(args.text).filter(alert => categories.includes(alert.category)),
       word_count: args.text.trim() ? args.text.trim().split(/\s+/u).length : 0
     };
+    const stdinArgs = ["-", "--categories", ...categories];
+    if (args.alkp_mode !== undefined) stdinArgs.push("--alkp-mode", String(args.alkp_mode));
     try {
-      return { ...result, ...runPythonScript("unified_docx_review.py", ["-", "--categories", ...categories], args.text), coverage: "LOCAL_RULES_ONLY" };
+      return { ...result, ...runPythonScript("unified_docx_review.py", stdinArgs, args.text), coverage: "LOCAL_RULES_ONLY" };
     } catch (err) {
       if (!["SIRAG_PYTHON_UNAVAILABLE", "SIRAG_DOCUMENT_DEPENDENCY_UNAVAILABLE"].includes(err.code)) throw err;
       return { ...result, status: args.categories ? "PARTIAL" : result.status, findings: [], coverage: "RHETORIC_RULES_ONLY", reason: err.message };
@@ -715,6 +748,10 @@ function handleReviewManuscript(args) {
   const cliArgs = [srcPath, "--mode", mode];
 
   cliArgs.push("--categories", ...categories);
+  if (diaReview) {
+    cliArgs.push("--diacritization-mode", args.diacritization_mode);
+    if (args.diacritization_backend !== undefined) cliArgs.push("--diacritization-backend", args.diacritization_backend);
+  }
   if (args.paragraph_indices !== undefined) {
     const indices = args.paragraph_indices;
     if (!Array.isArray(indices) || !indices.length || indices.length > 500 || new Set(indices).size !== indices.length ||
@@ -727,6 +764,39 @@ function handleReviewManuscript(args) {
   }
   if (args.include_style === true) {
     cliArgs.push("--include-style");
+  }
+  if (args.color_by_category === true) {
+    cliArgs.push("--color-by-category");
+  }
+  if (args.extra_findings_path !== undefined) {
+    const extPath = resolveContainedPath(args.extra_findings_path, { mustExist: true, allowTemp });
+    cliArgs.push("--findings", extPath);
+  }
+  if (args.alkp_mode !== undefined) {
+    if (!["OFF", "AUTO", "LITE", "STANDARD", "EXPERT"].includes(String(args.alkp_mode))) {
+      throw Error("Unsupported alkp_mode");
+    }
+    cliArgs.push("--alkp-mode", String(args.alkp_mode));
+  }
+  if (args.dia_proposed_paragraphs_path !== undefined) {
+    const dpPath = resolveContainedPath(args.dia_proposed_paragraphs_path, { mustExist: true, allowTemp });
+    cliArgs.push("--dia-proposed-json", dpPath);
+  }
+  if (args.categorized_report_path !== undefined) {
+    if (args.write_approved !== true) {
+      throw Error("Explicit write_approved=true required before writing categorized_report_path");
+    }
+    const repPath = resolveContainedPath(args.categorized_report_path, { mustExist: false, allowTemp });
+    cliArgs.push("--categorized-report", repPath);
+  }
+  if (args.finding_ids !== undefined) {
+    if (mode === "audit" || !Array.isArray(args.finding_ids) || !args.finding_ids.length || args.finding_ids.length > 500 ||
+        new Set(args.finding_ids).size !== args.finding_ids.length ||
+        args.finding_ids.some(id => typeof id !== "string" || !/^(?:P\d{3,}-F\d{3,}|C\d+|AD\d+)$/.test(id))) {
+      throw Error("Finding IDs require a selected Word output mode and exact IDs from the audit");
+    }
+    if (args.expected_sha256 === undefined) throw Error("Selected findings require the original audit SHA-256");
+    cliArgs.push("--finding-ids", ...args.finding_ids);
   }
 
   if (mode !== "audit") {
@@ -848,7 +918,10 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_review_manuscript":
       requireV10McpAction(args,"run");
       if(args.source_path!==undefined)requireV10McpPath(args,args.source_path,"read");
-      if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");break;
+      if(args.extra_findings_path!==undefined)requireV10McpPath(args,args.extra_findings_path,"read");
+      if(args.dia_proposed_paragraphs_path!==undefined)requireV10McpPath(args,args.dia_proposed_paragraphs_path,"read");
+      if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");
+      if(args.categorized_report_path!==undefined)requireV10McpPath(args,args.categorized_report_path,"write");break;
     case "sirag_reduce_content":
       requireV10McpAction(args,"run");
       requireV10McpPath(args,args.source_path,"read");
@@ -911,6 +984,19 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_discover_geodata":
       return catalogCandidates(args.query, args.limit ?? 20, { access_tier: args.access_tier });
     case "sirag_discover_literature": {
+      if (args.local_index !== undefined) {
+        if (args.approve_network === true || args.providers !== undefined) throw Error("Select either local or public-provider discovery");
+        const local = args.local_index;
+        if (local?.read_approved !== true || !v10McpContracts(args).length) throw Error("Local discovery requires local read authorization and a V10 contract");
+        requireV10McpAction(args, "run");
+        requireV10McpPath(args, local.source_path, "read");
+        const input = resolveContainedPath(local.source_path, {mustExist:true, allowTemp:args.allow_temp === true});
+        const queries = [{text:args.query, language:local.language, origin:"ORIGINAL"}, ...(local.variants ?? [])];
+        return runPythonScript("academic_source_index.py", ["--search-json"], JSON.stringify({
+          source_path:input, queries, limit:args.rows ?? 10, work_kind:args.work_type ?? local.work_kind,
+          discipline:local.discipline, permitted_source_ids:local.permitted_source_ids
+        }));
+      }
       const approved = args.approve_network === true;
       if(approved&&v10McpContracts(args).some(c=>!allowPublicOperation(c,"search_public")))throw Error("V10 public search forbidden");
       const safePublic = args.query_contains_private_data === false;
@@ -923,7 +1009,7 @@ export async function callMcpTool(name, args = {}) {
         approved_public_search_query: approved && safePublic ? args.query : null,
         query_contains_private_data: safePublic ? false : true
       };
-      return await discoverLiteratureMulti(args.query, contract, { providers: args.providers ?? ["crossref", "openalex", "doaj"], rows: args.rows ?? 10 });
+      return await discoverLiteratureMulti(args.query, contract, { providers: args.providers, rows: args.rows ?? 10, workType: args.work_type });
     }
     case "sirag_audit_source_report":
       return auditSourceReport(args.spec);
@@ -934,11 +1020,11 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_source_learning_plan":
       return buildSourceLearningMatrix(args.sources);
     case "sirag_audit_academic_evidence":
-      return academicEvidenceAudit(args.spec);
+      return args.spec.study_evidence === undefined ? academicEvidenceAudit(args.spec) : auditStudyEvidence(args.spec.study_evidence);
     case "sirag_review_flow":
       return reviewFlow(args.spec);
     case "sirag_export_references":
-      return exportReferences(args.spec.records, args.spec.options);
+      return args.spec.restore ? restoreReferenceExport(args.spec.restore) : exportReferences(args.spec.records, args.spec.options);
     case "sirag_verify_reference": {
       const { annotation_target_path, write_approved, references, options, contract } = args.spec;
       const wantsFile = annotation_target_path !== undefined;
@@ -958,6 +1044,13 @@ export async function callMcpTool(name, args = {}) {
       if (Array.isArray(references)) {
         const result = await verifyBibliographyBatch(references, { ...options, annotate:wantsFile || options?.annotate,
           contract:narrowMcpPublicContract(args,contract ?? options?.contract ?? args.contract) });
+        if (options?.card_contexts !== undefined) {
+          if (!Array.isArray(options.card_contexts) || options.card_contexts.length !== references.length) {
+            throw Error("Supply one citation card context per requested reference");
+          }
+          result.citation_cards = references.map((reference, index) =>
+            citationCardFromBibliography(reference, result.results[index], options.card_contexts[index]));
+        }
         if (target) {
           writeFileSync(target, JSON.stringify({references:result.annotated_references}, null, 2)+"\n",
             {encoding:"utf8",flag:"wx"});
@@ -967,8 +1060,22 @@ export async function callMcpTool(name, args = {}) {
       }
       return await fetchCrossref(args.spec.expected, narrowMcpPublicContract(args,args.spec.contract ?? args.contract));
     }
-    case "sirag_verify_claim_support":
-      return verifyClaimSupport(args.spec.claim, args.spec.source);
+    case "sirag_verify_claim_support": {
+      const {claim, source, local_evidence:local} = args.spec;
+      if (local === undefined) return verifyClaimSupport(claim, source);
+      if (local?.read_approved !== true || !v10McpContracts(args).length) {
+        throw Error("Claim evidence reread requires local read authorization and a V10 contract");
+      }
+      if (typeof source?.quote !== "string" || source.quote.trim().length < 3) throw Error("Evidence quote required");
+      requireV10McpAction(args, "run");
+      requireV10McpPath(args, local.source_path, "read");
+      const input = resolveContainedPath(local.source_path, {mustExist:true, allowTemp:args.allow_temp === true});
+      const extraction = runPythonScript("academic_fulltext.py", [], JSON.stringify({
+        source_path:input, work_id:source.work_id, edition_id:source.edition_id, digital_copy_id:source.digital_copy_id,
+        rights:local.rights, expected_sha256:source.document_sha256, quote:source.quote, include_text:false, limit:250
+      }));
+      return verifyBoundClaimSupport(claim, source, extraction);
+    }
     case "sirag_review_reporting":
       return checkReportingChecklist(args.spec.type, args.spec.checklist_text, args.spec.metadata);
     case "sirag_supervision": {
@@ -1010,8 +1117,83 @@ export async function callMcpTool(name, args = {}) {
     }
     case "sirag_search_methods":
       return searchMethods(getMethodCards(), args.query, { limit: args.limit ?? 12 });
-    case "sirag_lookup_knowledge":
+    case "sirag_lookup_knowledge": {
+      const local = args.query?.shamela;
+      const article = args.query?.europe_pmc;
+      const copernicus = args.query?.copernicus_oai;
+      const plos = args.query?.plos_jats;
+      const fulltext = args.query?.academic_fulltext;
+      const index = args.query?.academic_index;
+      const alkp = args.query?.alkp ?? args.query?.linguistic_pack;
+      if ([local, article, copernicus, plos, fulltext, index, alkp, args.query?.source_inventory].filter(value=>value !== undefined).length > 1) {
+        throw Error("Choose one knowledge lookup scope");
+      }
+      if (alkp !== undefined) {
+        if (String(alkp.mode || "AUTO").toUpperCase() === "OFF") {
+          return { status_v14: "NOT_RUN", mode: "OFF", reason: "ALKP disabled", rules: [], lessons: [], disputed_variants: [] };
+        }
+        return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({
+          action: "alkp_retrieve",
+          args: {
+            query: alkp.query ?? alkp.text ?? "",
+            scope: alkp.scope ?? { category: alkp.category ?? alkp.bank_id, include_lesson_markdown: alkp.include_lesson_markdown === true },
+            budget: alkp.budget,
+            mode: alkp.mode ?? "AUTO",
+            limit: alkp.limit ?? 8,
+            contracts: v10McpContracts(args)
+          }
+        }));
+      }
+      if (fulltext !== undefined || index !== undefined) {
+        const input = fulltext ?? index;
+        if (input?.read_approved !== true || !v10McpContracts(args).length) {
+          throw Error("Academic lookup requires explicit local read authorization and a V10 contract");
+        }
+        requireV10McpAction(args, "run");
+        requireV10McpPath(args, input.source_path, "read");
+        const source = resolveContainedPath(input.source_path, {mustExist:true, allowTemp:args.allow_temp === true});
+        if (fulltext !== undefined) {
+          return runPythonScript("academic_fulltext.py", [], JSON.stringify({...fulltext, source_path:source}));
+        }
+        const scope = args.query?.permitted_source_ids ?? args.query?.permitted_source_scope;
+        return runPythonScript("academic_source_index.py", ["--search-json"], JSON.stringify({
+          ...index, source_path:source, permitted_source_ids:scope
+        }));
+      }
+      if (article !== undefined || copernicus !== undefined || plos !== undefined) {
+        const input = article ?? copernicus ?? plos;
+        if (input?.approve_public_read !== true) return {status:"BLOCKED_EXTERNAL", reason:"PUBLIC_READ_NOT_APPROVED"};
+        requireV10McpAction(args, "run");
+        if (v10McpContracts(args).some(contract=>!allowPublicOperation(contract, "read_public"))) {
+          throw Error("V10 public article read forbidden");
+        }
+        if (copernicus !== undefined) {
+          return runPythonScript("scientific_jats.py", ["--copernicus-json"], JSON.stringify({
+            identifier:input.identifier, doi:input.doi, quote:input.quote, approve_public_read:true
+          }));
+        }
+        if (plos !== undefined) {
+          return runPythonScript("scientific_jats.py", ["--plos-json"], JSON.stringify({
+            doi:input.doi, quote:input.quote, approve_public_read:true
+          }));
+        }
+        return runPythonScript("scientific_jats.py", ["--europe-pmc-json"], JSON.stringify({
+          pmcid:input.pmcid, quote:input.quote, approve_public_read:true
+        }));
+      }
+      if (local !== undefined) {
+        if (local?.read_approved !== true || !v10McpContracts(args).length) {
+          throw Error("Shamela lookup requires explicit local read authorization and a V10 contract");
+        }
+        requireV10McpAction(args, "run");
+        requireV10McpPath(args, local.source_path, "read");
+        const source = resolveContainedPath(local.source_path, {mustExist:true, allowTemp:args.allow_temp === true});
+        return runPythonScript("shamela_bridge.py", ["--json"], JSON.stringify({
+          ...local, source_path: source, contracts: v10McpContracts(args)
+        }));
+      }
       return queryAcademicAndGeoKnowledge(args.query);
+    }
     case "sirag_term_consistency":
       return checkTermConsistency(args.text, args.preferred_terms ?? {});
     case "sirag_session_charter": {
@@ -1040,7 +1222,7 @@ export async function callMcpTool(name, args = {}) {
       return handleAdvisorySession(args);
     case "sirag_review_manuscript":
       return handleReviewManuscript(args.session_state === undefined ? args :
-        manuscriptReviewHandoff(migrateSession(args.session_state), args, REVIEW_CATEGORIES));
+        manuscriptReviewHandoff(migrateSession(args.session_state), args, REVIEW_SUPPORTED_CATEGORIES));
     case "sirag_build_formatted_docx":
       return handleBuildFormattedDocx(args);
     case "sirag_diacritize_arabic":

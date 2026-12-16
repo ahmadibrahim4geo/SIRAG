@@ -161,3 +161,18 @@ jobs:
           path: ${{ runner.temp }}/sirag-academic-render/*
           if-no-files-found: error
           retention-days: 14
+  lra-linux-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Build and verify LRA standalone and integrated bundles on Ubuntu Linux (P13.04)
+        shell: bash
+        run: |
+          python3 scripts/build_lra_bundles.py --out "$RUNNER_TEMP/lra-dist"
+          python3 scripts/run_lra_quality.py "$RUNNER_TEMP/lra-dist"

@@ -1,0 +1,38 @@
+{
+  "prior_paths": 113,
+  "same_fingerprints": 108,
+  "changed": [
+    {
+      "path": "docs/INDEX.md",
+      "before": "29a8c1952adca387c4f8f8bd07c8021211e89448bcb3ef9f56f27c477c9b9b57",
+      "after": "9e773cb871abc7309e8f1cdef948272e860aa0d85779ea54f746ebaa54ed2b25",
+      "expected_link_or_manifest_edit": true
+    },
+    {
+      "path": "execution/EXECUTION_TRACKER.md",
+      "before": "a41bc43d345e60e8496d5980a5a317d90df10f8f5060abed245cd60832a562e5",
+      "after": "948a822af9d111eb21f2c9f27b06a55fb10b350ea5a8004d7c8eefcd770656ad",
+      "expected_link_or_manifest_edit": true
+    },
+    {
+      "path": "plugins/full-bundle-files.json",
+      "before": "a44257a0846563b9af9b5a3199cf407816301d5a27b2865ce102117c8be0829d",
+      "after": "99b1f1dbdbef7eedc3561b623b100a083bf4e391c4df37209cafb091d1c7c094",
+      "expected_link_or_manifest_edit": true
+    },
+    {
+      "path": "README.ar.md",
+      "before": "7c74efb4bbb2e7c08ba9ea6290043f0346f111d117199ab24af2485f4f5d4d52",
+      "after": "cb4564e667eb317388901192e4110032d7b6cc290d6c171831a8b62474cb3bd4",
+      "expected_link_or_manifest_edit": true
+    },
+    {
+      "path": "README.md",
+      "before": "f7324aef6aaf72f85254cb18e32ad07ce79824a244d74d62e75fffd110f7d411",
+      "after": "4170418b6117585227bc4ad23cfb3d5e19efad67b4b72e6b06b7518fb9d45ff6",
+      "expected_link_or_manifest_edit": true
+    }
+  ],
+  "missing": [],
+  "unexpected_changes": []
+}

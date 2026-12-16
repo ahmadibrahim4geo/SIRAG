@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:24:33.380803+00:00",
+  "policy": "Journal ISSN, OA policy and OAI-PMH endpoints remain scoped per article license before text ingestion.",
+  "platforms": [
+    {
+      "id": "doaj",
+      "protocol": "REST_JSON",
+      "source_ids": [
+        "AC07"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "copernicus_oai",
+      "protocol": "OAI_PMH",
+      "source_ids": [
+        "MOS007",
+        "MOS119",
+        "MOS120"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "plos",
+      "protocol": "REST_JSON",
+      "source_ids": [
+        "MOS002"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "europe_pmc",
+      "protocol": "REST_JSON",
+      "source_ids": [
+        "MOS001",
+        "AC16"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "dergipark_oai",
+      "protocol": "OAI_PMH",
+      "source_ids": [
+        "MOS079"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "oapen_oai",
+      "protocol": "OAI_PMH",
+      "source_ids": [
+        "AC06",
+        "MOS003"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "doab_oai",
+      "protocol": "OAI_PMH",
+      "source_ids": [
+        "AC05"
+      ],
+      "live_status": "PASS",
+      "http_status": 200
+    }
+  ]
+}

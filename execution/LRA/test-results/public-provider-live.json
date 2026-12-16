@@ -1,0 +1,1453 @@
+{
+  "observed_at": "2026-12-14T09:41:20.777Z",
+  "scope": "public bibliographic metadata and access links; no source file transfer",
+  "crossref": {
+    "provider_id": "crossref",
+    "exact_query": "systematic review reporting PRISMA",
+    "language": "en",
+    "limit": 100,
+    "max_pages": 4,
+    "filters": {},
+    "protocol_sha256": null,
+    "search_id": "search:d9b1808cf7d2716ecd1f53dde00407da9ee11317e21cda57f137931f841ba5ca",
+    "request_digest": "d9b1808cf7d2716ecd1f53dde00407da9ee11317e21cda57f137931f841ba5ca",
+    "status": "PARTIAL",
+    "records": [
+      {
+        "record_id": "record:376cb55f55b18d5ceea86d062e5a5db78ea8fe2f10977ddeb948a8c7d4bd4e04",
+        "title": "Is the Technically Limited Echocardiographic Study an Endangered Species? Endocardial Border Definition with Native Tissue Harmonic Imaging and Optison Contrast: A Review of 200 Cases",
+        "year": 2000,
+        "doi": "10.1067/mje.2000.106078",
+        "url": "https://doi.org/10.1067/mje.2000.106078",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:74a6479a4780983d3478d209f63ce1262375f7d59e3fcf10a103fee0be0e43ae",
+        "title": "Critical review of lymphomatoid papulosis of the oral cavity with case report",
+        "year": 2000,
+        "doi": "10.1067/moe.2000.107054",
+        "url": "https://doi.org/10.1067/moe.2000.107054",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:9f4d6f8342f20ae15981367304ff56cf2d2303b09bef9bd979163e581fded77a",
+        "title": "Splenic artery dissection: A case report and review of the literature",
+        "year": 1992,
+        "doi": "10.1067/mva.1992.30864",
+        "url": "https://doi.org/10.1067/mva.1992.30864",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:c35a70ae5f9ab8a97af3db40e13258a2c2f1463ec9346c36cd148c7177eb94a5",
+        "title": "Mycotic aneurysm of the tibioperoneal trunk: Case report and review of the literature",
+        "year": 1992,
+        "doi": "10.1067/mva.1992.33730",
+        "url": "https://doi.org/10.1067/mva.1992.33730",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:7bcbe59553e130402df51279b8352e047762cc6414db103efd1cbbb48f1576a5",
+        "title": "Congenital pelvic arteriovenous malformations: Long-term follow-up in two cases and a review of the literature",
+        "year": 1992,
+        "doi": "10.1067/mva.1992.34656",
+        "url": "https://doi.org/10.1067/mva.1992.34656",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:40341c31cff3b1a58cda2dec6d9a5c53815b071ade50e9a56cc1cd0b7a409296",
+        "title": "Intravenous Magnesium Sulfate Treatment for Acute Asthma in the Emergency Department: A Systematic Review of the Literature",
+        "year": 2000,
+        "doi": "10.1067/mem.2000.105659",
+        "url": "https://doi.org/10.1067/mem.2000.105659",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:22cb9ae1ab46df4047dd6cc528d27fd547a736aacaec2d79fc3f083717781bbd",
+        "title": "Results of Provider Self-Adjudication Using the Prudent Layperson Standard Compared With the Managed Care Organization’s Emergency Department Claim Review Process",
+        "year": 2000,
+        "doi": "10.1067/mem.2000.109167",
+        "url": "https://doi.org/10.1067/mem.2000.109167",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:ede87e51c21255493163ded582ce8976ac831b58c5f706355f8ece122ab2a183",
+        "title": "Histopathologic and clinical characterization of cardiac myxoma: Review of 53 cases from a single institution",
+        "year": 2000,
+        "doi": "10.1067/mhj.2000.107176",
+        "url": "https://doi.org/10.1067/mhj.2000.107176",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:1e69218ea921b04f38f3b0228f7ae86546e14d651d096f7a50400b98456b8ba1",
+        "title": "Erdheim-Chester disease of the jaws: Literature review and case report",
+        "year": 2000,
+        "doi": "10.1067/moe.2000.107537",
+        "url": "https://doi.org/10.1067/moe.2000.107537",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:babab6bc7686ec248d9253b0be7847e929703973fb0f9f0a1eaffd3bfb3c0251",
+        "title": "Tumoral calcinosis regression after subtotal parathyroidectomy: A case presentation and review of the literature",
+        "year": 1999,
+        "doi": "10.1067/msy.1999.99193",
+        "url": "https://doi.org/10.1067/msy.1999.99193",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:d472929437a97a8c070c9d720652bbff3579a8f5c2c9a7337be7ce7e7babb5fd",
+        "title": "External carotid revascularization: Review of a ten-year experience",
+        "year": 1985,
+        "doi": "10.1067/mva.1985.avs0020709",
+        "url": "https://doi.org/10.1067/mva.1985.avs0020709",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:5ff6da276ced8a746a38c92dd0d9a53d0d4cb8be5e36736d8c7af268b4bd2724",
+        "title": "Unusual gingival presentation of post-transplantation lymphoproliferative disorder: A case report and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/moe.2000.107446",
+        "url": "https://doi.org/10.1067/moe.2000.107446",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:0692eb938cb6c7215cc0f36cd74222e2f2a9f50b578122b666ef5364bccfa151",
+        "title": "Painful trigeminal neuropathy caused by severe mandibular resorption and nerve compression in a patient with systemic sclerosis: Case report and literature review",
+        "year": 2000,
+        "doi": "10.1067/moe.2000.108798",
+        "url": "https://doi.org/10.1067/moe.2000.108798",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:d9a6cce73eab5ad83022cc15c249e85863267d9f779a63385a6c23715076f6ad",
+        "title": "Vasoactive intestinal polypeptide secreting islet cell tumors: A 15-year experience and review of the literature",
+        "year": 1998,
+        "doi": "10.1067/msy.1998.92005",
+        "url": "https://doi.org/10.1067/msy.1998.92005",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:707c32f7f8d57ee2f53f9301546b6ec0db4b9bbf725320cebbcba13b52a9d0e1",
+        "title": "Neurocognitive dysfunction after coronary artery bypass surgery: A systematic review",
+        "year": 2000,
+        "doi": "10.1067/mtc.2000.108901",
+        "url": "https://doi.org/10.1067/mtc.2000.108901",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:2748df8e16f2a9470f04439387458ef906a182aa9397326e6ec7e2880e373c92",
+        "title": "Randomized, double-blind, crossover challenge study in 53 subjects reporting adverse reactions to melon (Cucumis melo)",
+        "year": 2000,
+        "doi": "10.1067/mai.2000.110467",
+        "url": "https://doi.org/10.1067/mai.2000.110467",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:401334e48b5fca5e5e0514d8e4e2012ccd674791c14b65e49e31b4dbe1404cbe",
+        "title": "Aortic angiosarcoma presenting with cutaneous metastasis: Case report and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mjd.2000.101884",
+        "url": "https://doi.org/10.1067/mjd.2000.101884",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:841a16ba05b917122aa39e7bc569828c540d18efda73d27c467b99326342ef16",
+        "title": "Primary cutaneous plasmacytoma: Report of a case with review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mjd.2000.103997",
+        "url": "https://doi.org/10.1067/mjd.2000.103997",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:1b0464f3d5d56707a6d195c52e9a63a1ee7730c9160f5bbbabbf02482f40b041",
+        "title": "Merkel cell carcinoma: Report of 10 cases and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mjd.2000.106505",
+        "url": "https://doi.org/10.1067/mjd.2000.106505",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:de690c50510d91bbf77ae35d3e171f84cd50a2c103b574d4c89cd227e97f1375",
+        "title": "Qualitative Review of Studies of Manipulation-Induced Hypoalgesia",
+        "year": 2000,
+        "doi": "10.1067/mmt.2000.104075",
+        "url": "https://doi.org/10.1067/mmt.2000.104075",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:461728d882ae377fe182300748199288456f59132093e288739602d81da43db1",
+        "title": "Alcohol and low-back pain: A systematic literature review",
+        "year": 2000,
+        "doi": "10.1067/mmt.2000.106866",
+        "url": "https://doi.org/10.1067/mmt.2000.106866",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:404c508e1cec9bb4c985ec87fa7e2fe3fee784057796c0ba9d35943202be385a",
+        "title": "The role of the γ-motor system in increasing muscle tone and muscle pain syndromes: A review of the Johansson/Sojka hypothesis",
+        "year": 2000,
+        "doi": "10.1067/mmt.2000.109674",
+        "url": "https://doi.org/10.1067/mmt.2000.109674",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:dad8d36860f3edc992e5b73906f48a956d091c3b2f430e46bdfbf33e5dae0d65",
+        "title": "Reporting standards in venous disease",
+        "year": 1988,
+        "doi": "10.1067/mva.1988.avs0080172",
+        "url": "https://doi.org/10.1067/mva.1988.avs0080172",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a9293845ffbd018e914792bbc32fbb66a4fec7b0ffc44baff9394142c236be81",
+        "title": "Management of symptomatic and asymptomatic popliteal venous aneurysms: A retrospective analysis of 25 patients and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mva.2000.110353",
+        "url": "https://doi.org/10.1067/mva.2000.110353",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:c625bdc742990b86e42ed2ff30ededd9c49f0ef5c47420f6e272875719c407e0",
+        "title": "Retroperitoneal fibrosis presenting as bilateral leg swelling resulting from compression of the inferior vena cava: A case study and review",
+        "year": 2000,
+        "doi": "10.1067/mvn.2000.106668",
+        "url": "https://doi.org/10.1067/mvn.2000.106668",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:6b53d73d8ff7b9a5dc33ac359f5739ec656b7c4a6b9d01c761da184535e2c64f",
+        "title": "CEN Review Questions",
+        "year": 2000,
+        "doi": "10.1067/men.2000.109180",
+        "url": "https://doi.org/10.1067/men.2000.109180",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:13f9728a70f52172e05ad835b155f42f4ccb2bd598e14fc1d320ba9f537020e6",
+        "title": "Treatment of minocycline-induced cutaneous pigmentation with the Q-switched Alexandrite laser and a review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.103036",
+        "url": "https://doi.org/10.1067/mjd.2001.103036",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:2fadf0463a33fb3c9c5e0aed36bd64591fbe1b53579cc78db1d02d53295b6193",
+        "title": "Pseudoainhum of all fingers associated with Reynolds' syndrome and breast cancer: Report of a case and review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.104971",
+        "url": "https://doi.org/10.1067/mjd.2001.104971",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:eaf04db3887e9f33ebc4d65e9984f68116272b0f9b07a927251aae9bb7b0bad9",
+        "title": "Pilomatrix carcinoma: A report of a case arising from a previously excised pilomatrixoma and a review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.105474",
+        "url": "https://doi.org/10.1067/mjd.2001.105474",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:be49f3b3dad3c0b4836889ae46a95dc239429acb3c2192cad3d5eca939e797db",
+        "title": "Malignant spiradenoma: Report of two cases and literature review",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.107471",
+        "url": "https://doi.org/10.1067/mjd.2001.107471",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:30c8ec397600e09ded8d2daf99935d16447c84acb5291a4f2d612b66e41b521f",
+        "title": "Nasopharyngeal carcinoma: Clinical assessment and review of 176 cases",
+        "year": 2001,
+        "doi": "10.1067/moe.2001.110698",
+        "url": "https://doi.org/10.1067/moe.2001.110698",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:8f06a3c45bc87b6bae7c62513af0d192ea7d3d4da7452fe1043f5a36d4a65bc9",
+        "title": "Do we measure the right end points? A systematic review of primary outcomes in recent neonatal randomized clinical trials",
+        "year": 2001,
+        "doi": "10.1067/mpd.2001.110299",
+        "url": "https://doi.org/10.1067/mpd.2001.110299",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:df52832f6c232aa45c86f896a78e0ae89382ce7cf74152c44df501b789273d39",
+        "title": "Operation for partial atrioventricular septal defect: A forty-year review",
+        "year": 2001,
+        "doi": "10.1067/mtc.2001.111049",
+        "url": "https://doi.org/10.1067/mtc.2001.111049",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:2bfa316cb158ac755276fb5b4083d563ebdf94bc9df6da93af5b43f38fba82f8",
+        "title": "Kommerell’s diverticulum and aneurysmal right-sided aortic arch: A case report and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mva.2000.108012",
+        "url": "https://doi.org/10.1067/mva.2000.108012",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:b6fafb93c79271831e32f95f3cd633067a8ea912e4157cce4f3da890c279fc02",
+        "title": "Systematic review: Exposure to pets and risk of asthma and asthma-like symptoms",
+        "year": 2001,
+        "doi": "10.1067/mai.2001.113240",
+        "url": "https://doi.org/10.1067/mai.2001.113240",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:ca81299d73d59dcd9b920ab5fa939fc963141189f67ee0fc0e3585ae9f2e734a",
+        "title": "The effect of hypothermia on coagulation and its implications for infiltration in lipoplasty: A review",
+        "year": 2001,
+        "doi": "10.1067/maj.2001.113439",
+        "url": "https://doi.org/10.1067/maj.2001.113439",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:6fd0c65aa987fc32bcc8594a01c1bd6b9caf5c2794186cce9a5d2454d146efbf",
+        "title": "Lifetime sexual assault prevalence rates and reporting practices in an emergency department population",
+        "year": 2000,
+        "doi": "10.1067/mem.2000.107660",
+        "url": "https://doi.org/10.1067/mem.2000.107660",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:6f27636971cc459ab7a8d97058da1e93f091cb35d09e899d4a67c8fc59d9be77",
+        "title": "Chromoblastomycosis: A review of 100 cases in the state of Rio Grande do Sul, Brazil",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.112220",
+        "url": "https://doi.org/10.1067/mjd.2001.112220",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:b147910410455b0c56c27c90947551ce9bd58b231645f3b6c7c2259a057bdd5d",
+        "title": "Unusual form of cardiac rupture: Sealed subacute left ventricular free wall rupture, evolving to intramyocardial dissecting hematoma and to pseudoaneurysm formation— A case report and review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mje.2001.110780",
+        "url": "https://doi.org/10.1067/mje.2001.110780",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4e1bf5752d72140ae718512d098d01a2287232decada3856374c7be0d1e0d074",
+        "title": "The impact of fatigue in air medical and other types of operations: A review of fatigue facts and potential countermeasures",
+        "year": 2001,
+        "doi": "10.1067/mmj.2001.112420",
+        "url": "https://doi.org/10.1067/mmj.2001.112420",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:82410c500e0770c5b693cadb79928904c8bf5bc6e9a8eddfbbcfe746b79565e4",
+        "title": "Evidence-based clinical guidelines submitted to the Australian National Health and Medical Research Council for the management of acute low back pain: A critical review",
+        "year": 2001,
+        "doi": "10.1067/mmt.2001.112559",
+        "url": "https://doi.org/10.1067/mmt.2001.112559",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a92c43d075976f4928d3f91f032ed5945e1a02300930ea20a73344787c67a322",
+        "title": "Isometric Back Extension Endurance Tests: A Review of the Literature",
+        "year": 2001,
+        "doi": "10.1067/mmt.2001.112563",
+        "url": "https://doi.org/10.1067/mmt.2001.112563",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:6cf8f79bf1f5712c2c0d818fc0797fd21eec2f7416c8e1de15a6d0482f671430",
+        "title": "Primary extracranial meningioma of the mandible: A report of 2 cases and a review of the literature",
+        "year": 2001,
+        "doi": "10.1067/moe.2001.112947",
+        "url": "https://doi.org/10.1067/moe.2001.112947",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:8fc64cff6f9c2ee9b9b0df2fce9848acdc3285efb24b488d38927e8043f9407e",
+        "title": "Odontogenic keratocyst: Review of 256 cases for recurrence and clinicopathologic parameters",
+        "year": 2001,
+        "doi": "10.1067/moe.2001.113109",
+        "url": "https://doi.org/10.1067/moe.2001.113109",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:8bcc8fc9843c33033af48a305275708b7f3c5871576227de26fb0ee0b2b6220b",
+        "title": "A review of saliva: Normal composition, flow, and function",
+        "year": 2001,
+        "doi": "10.1067/mpr.2001.113778",
+        "url": "https://doi.org/10.1067/mpr.2001.113778",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:190568fb9ba5ef2470f8acae7c312178b001137ba455f337a6557f8498a64769",
+        "title": "Aortic aneurysms in children and young adults with tuberous sclerosis: Report of two cases and review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mva.2001.111976",
+        "url": "https://doi.org/10.1067/mva.2001.111976",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:e6899512d65a1e7c955156103ea55b7522898666c2f429936c9a39fd25e842fd",
+        "title": "Porokeratotic eccrine ostial and dermal duct nevus: A case report and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mjd.2000.100536",
+        "url": "https://doi.org/10.1067/mjd.2000.100536",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:9223457a46e73b5fb8b0212ed145abd4c23c291e52906df6ceb1fc3b8aa0c3b2",
+        "title": "A review of perioperative corticosteroid use in dentoalveolar surgery",
+        "year": 2000,
+        "doi": "10.1067/moe.2000.109778",
+        "url": "https://doi.org/10.1067/moe.2000.109778",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:1f69cf0fec7e1a8a78e71415e465c09e849fb729f881125ed3c87a35f2fc9ead",
+        "title": "Extracranial carotid aneurysms: Report of six cases and review of the literature",
+        "year": 1985,
+        "doi": "10.1067/mva.1985.avs0020312",
+        "url": "https://doi.org/10.1067/mva.1985.avs0020312",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:059693955e14297f9499d14ede966ed1895230b44153003f74c22d425a454bfc",
+        "title": "Renal failure after embolization of a prosthetic mitral valve disc and review of systemic disc embolization",
+        "year": 1985,
+        "doi": "10.1067/mva.1985.avs0020697",
+        "url": "https://doi.org/10.1067/mva.1985.avs0020697",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4681445a6457d6c3b3e70dc58b7dba11d84b546cea94ac89689ac211ac101f62",
+        "title": "Peripheral arterial missile embolization: A case report and 22-year literature review",
+        "year": 1987,
+        "doi": "10.1067/mva.1987.avs0050773",
+        "url": "https://doi.org/10.1067/mva.1987.avs0050773",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:e0eebbae99e8021be40acd3f0bc061772b94240f7e2361c65b94954862ef5185",
+        "title": "Microsurgical lymphovenous anastomosis for treatment of lymphedema: A critical review",
+        "year": 1988,
+        "doi": "10.1067/mva.1988.avs0070647",
+        "url": "https://doi.org/10.1067/mva.1988.avs0070647",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:da5d931ccc6afa4610a58582e3b5dbb5864781d35f0cb2296b76479eb807eb16",
+        "title": "Abdominal aortic and multiple iliac aneurysms associated with crossed-fused ectopia of the kidney: A case report and review",
+        "year": 1989,
+        "doi": "10.1067/mva.1989.vs0090172",
+        "url": "https://doi.org/10.1067/mva.1989.vs0090172",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:44e7067f2ab18396c34b41f78eb946e873bfad28449b44d06e6da25995dbd64d",
+        "title": "Pseudoaneurysm of the popliteal artery caused by exostosis of the femur: Case report and review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mva.2000.105679",
+        "url": "https://doi.org/10.1067/mva.2000.105679",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:f860447db09e73cc3c511205b03380c56ceb63e5ca6b9a860976eb210af2914f",
+        "title": "Current pharmacotherapy for weight loss: A review and implications for plastic surgeons",
+        "year": 2001,
+        "doi": "10.1067/maj.2001.114450",
+        "url": "https://doi.org/10.1067/maj.2001.114450",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:bd83754ecfe5225979cca4ad88008a9b337b96448f25a71da54a6b8e3769fa82",
+        "title": "Diagnosing acute cardiac ischemia in the emergency department: A systematic review of the accuracy and clinical effect of current technologies",
+        "year": 2001,
+        "doi": "10.1067/mem.2001.114903",
+        "url": "https://doi.org/10.1067/mem.2001.114903",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:82a9b04eb484a11e9c9c05eefc2e0c078e44e364507bbd2b6ec45db960f9a7b4",
+        "title": "Acute recurring pancreatitis: A manifestation of duodenal amyloid deposition. Case report and review",
+        "year": 2001,
+        "doi": "10.1067/mge.2001.113276",
+        "url": "https://doi.org/10.1067/mge.2001.113276",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:14b17ae479aa67fc8f92ec1701570fbcbe7396066a6ada8f77d18f7051c5e773",
+        "title": "Ultraviolet A and melanoma: A review",
+        "year": 2001,
+        "doi": "10.1067/mjd.2001.114594",
+        "url": "https://doi.org/10.1067/mjd.2001.114594",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4e806966b1fd802aa5f3a59d41780b123427021d54d01805838efc110b3e2e5e",
+        "title": "A bypass for the Institutional Review Board: Reflections on the Cleveland Clinic study of the Batista operation",
+        "year": 2001,
+        "doi": "10.1067/mtc.2001.112521",
+        "url": "https://doi.org/10.1067/mtc.2001.112521",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4f7b48a316ac7c2be3784ac8142b5ae513e80ef3a619cd734fd67c0890b174ad",
+        "title": "Rupture and dissection in pulmonary artery aneurysms: Incidence, cause, and treatment—Review and case report",
+        "year": 2001,
+        "doi": "10.1067/mtc.2001.112634",
+        "url": "https://doi.org/10.1067/mtc.2001.112634",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:d0f2ff79b69749bc9bba8fd064998eb506bf9c4e4ccfdd5f8542ae7d250cc402",
+        "title": "Ruptured mycotic thoracoabdominal aortic aneurysms: A report of three cases and a systematic review",
+        "year": 2001,
+        "doi": "10.1067/mva.2001.111977",
+        "url": "https://doi.org/10.1067/mva.2001.111977",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:b3bcb50e61a78a519435434d69219a6e5fd505a21c9a5c7daf13e11d87e7a496",
+        "title": "Primary aortoduodenal fistula in a patient with a history of intravesical therapy for bladder cancer with bacillus Calmette-Guérin: Review of primary aortoduodenal fistula without abdominal aortic aneurysm",
+        "year": 2001,
+        "doi": "10.1067/mva.2001.112327",
+        "url": "https://doi.org/10.1067/mva.2001.112327",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:d0f54adca7b6ae16c38453d46536779e621e27a55ffcaff537e4fe32f630744a",
+        "title": "Multiple asymptomatic plexiform schwannomas of the sigmoid colon: A case report and review",
+        "year": 2001,
+        "doi": "10.1067/mge.2001.115317",
+        "url": "https://doi.org/10.1067/mge.2001.115317",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:76a7a3c3bc852eaef689ff0608d3cee09d2dbe345aa522234d30021b9668bf20",
+        "title": "Prognostic values of physical examination findings in patients with chronic low back pain treated conservatively: A systematic literature review",
+        "year": 2001,
+        "doi": "10.1067/mmt.2001.114361",
+        "url": "https://doi.org/10.1067/mmt.2001.114361",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:bcf77c8f6ff41492699326cbb4860b4713d1dd2ab573328a7b2888dadca518aa",
+        "title": "Pseudoelasticity and thermoelasticity of nickel-titanium alloys: A clinically oriented review. Part I: Temperature transitional ranges",
+        "year": 2001,
+        "doi": "10.1067/mod.2001.112446",
+        "url": "https://doi.org/10.1067/mod.2001.112446",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:7cf1bf41e94aa812de86bc7384830c50d323adfba1dc58df2f8612103237c7a3",
+        "title": "Metastatic calcification of the nasal septum presenting as an intraoral mass: A case report with a review of the literature",
+        "year": 2001,
+        "doi": "10.1067/moe.2001.115468",
+        "url": "https://doi.org/10.1067/moe.2001.115468",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:c8d777acbfd4010102cd206eb576e4dd7ec8c50edf3c657f832bb95e71a8d45f",
+        "title": "Application of finite element analysis in implant dentistry: A review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mpr.2001.115251",
+        "url": "https://doi.org/10.1067/mpr.2001.115251",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:87bc456dfe5bdbe2077125ae23970fb2e644d389ce3e15c59047c4a597f10ec0",
+        "title": "Lower extremity arterial injury: Results of 550 cases and review of risk factors associated with limb loss",
+        "year": 2001,
+        "doi": "10.1067/mva.2001.113982",
+        "url": "https://doi.org/10.1067/mva.2001.113982",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:9a6499eae16d78aa80580b2d2141fadb9c441ca43d683c99ff731f285e00951f",
+        "title": "Review of immediate angioplasty after fibrinolytic therapy for acute myocardial infarction: Insights from the RESCUE I, RESCUE II, and other contemporary clinical experiences",
+        "year": 2000,
+        "doi": "10.1067/mhj.2000.106624",
+        "url": "https://doi.org/10.1067/mhj.2000.106624",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:39db758dee437c4ad9720ed341d2bc27de0b2ab676926e30158fab53530cf78b",
+        "title": "Perceived learning needs of the patient undergoing coronary angioplasty: An integrative review of the literature",
+        "year": 2000,
+        "doi": "10.1067/mhl.2000.106002",
+        "url": "https://doi.org/10.1067/mhl.2000.106002",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:22272c76411093959cb7facf23f0d9af375ed67dfcb85c066befaa3eb86d2ddf",
+        "title": "Are chiropractic tests for the lumbo-pelvic spine reliable and valid? A systematic critical literature review",
+        "year": 2000,
+        "doi": "10.1067/mmt.2000.106097",
+        "url": "https://doi.org/10.1067/mmt.2000.106097",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:02c204678fce372384e0e632679e6f5dbda673edbf53dc56461a2ffc0d4bd5d5",
+        "title": "The use of composite grafts in femorocrural bypasses performed for limb salvage: A review of 108 consecutive cases and comparison with 57 in situ saphenous vein bypasses",
+        "year": 1990,
+        "doi": "10.1067/mva.1990.22793",
+        "url": "https://doi.org/10.1067/mva.1990.22793",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:85fd0c774eecab37fe4be11ddae12579b238765c122ec0ea19f74f153cea8424",
+        "title": "Perspectives from the Residency Review Committee",
+        "year": 1990,
+        "doi": "10.1067/mva.1990.24161",
+        "url": "https://doi.org/10.1067/mva.1990.24161",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:2ffd19014f6bae101322ed0006a1bd6bf615174fd4d0129e7d9f8a86a04970d9",
+        "title": "Suggested standards for reporting on arterial aneurysms",
+        "year": 1991,
+        "doi": "10.1067/mva.1991.26737",
+        "url": "https://doi.org/10.1067/mva.1991.26737",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:e602e8b4afa997667bf5558badfd6510602695cee3e58278fa3aec41821d92d8",
+        "title": "Prevention of stenosis after vascular reconstruction: Pharmacologic control of intimal hyperplasia[mdash ]A review",
+        "year": 1991,
+        "doi": "10.1067/mva.1991.27929",
+        "url": "https://doi.org/10.1067/mva.1991.27929",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a0925e86fb5e54df1f00cf40c907a55ce45af6186187a0025c07ea04265a639d",
+        "title": "Thermal laser-assisted balloon angioplasty of the superficial femoral artery: A multicenter review of 602 cases",
+        "year": 1991,
+        "doi": "10.1067/mva.1991.29238",
+        "url": "https://doi.org/10.1067/mva.1991.29238",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a987a4957aee576e629449ec0eb1b566a62301c8372840f9802f26ffd70b2f82",
+        "title": "Thoracoabdominal aortic aneurysm associated with umbilical artery catheterization: Case report and review of the literature",
+        "year": 1992,
+        "doi": "10.1067/mva.1992.33837",
+        "url": "https://doi.org/10.1067/mva.1992.33837",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4d62701f93479041d0291e46aeeecfab9f34c2eb0c2d263c432e55e462c724cf",
+        "title": "Aortoesophageal fistula: Report of a successfully managed case and review of the literature",
+        "year": 1992,
+        "doi": "10.1067/mva.1992.33990",
+        "url": "https://doi.org/10.1067/mva.1992.33990",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:4e9412684fd0a926d856e1bf810cf8249a07faa4de5948cd47aebab6571fe1f5",
+        "title": "Vascular graft infection caused by species: Case report and review of the literature",
+        "year": 1993,
+        "doi": "10.1067/mva.1993.38621",
+        "url": "https://doi.org/10.1067/mva.1993.38621",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a1bd39579eb1673d1b32f94269e41d42da5fcec224ca6ecc32ed611ce3a81f78",
+        "title": "Popliteal venous aneurysm: Report of two cases and review of the world literature",
+        "year": 1993,
+        "doi": "10.1067/mva.1993.45736",
+        "url": "https://doi.org/10.1067/mva.1993.45736",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:9e7ea4ff8658e0f7db13352e1ffc5a48e49451fbb673b70a27d6241e31e036c4",
+        "title": "Reporting standards for lower extremity arterial endovascular procedures",
+        "year": 1993,
+        "doi": "10.1067/mva.1993.45889",
+        "url": "https://doi.org/10.1067/mva.1993.45889",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:54e3d237641ab7a3c77795c3f545dab7424fa5653ea287002a051bfe1ad01b12",
+        "title": "Posttraumatic osteolysis of the distal clavicle: Analysis of 7 cases and a review of the literature",
+        "year": 2001,
+        "doi": "10.1067/mmt.2001.115260",
+        "url": "https://doi.org/10.1067/mmt.2001.115260",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:87bc20dc995339fbba983810d6fc104793144034f0e7b5c4303608e3c38607e8",
+        "title": "Absence of the brachial artery: Report of a rare human variation and review of upper extremity arterial anomalies",
+        "year": 2001,
+        "doi": "10.1067/mva.2001.112212",
+        "url": "https://doi.org/10.1067/mva.2001.112212",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:5530bd64efcf12fe438afc7ad5ab93a9664efecca0726c77b718a211dcda371c",
+        "title": "Review of Food Biotechnology—Techniques and Applications, by Gauri S. Mittal; Advances in Seafood Biochemistry—Composition and Quality, by G. J. Flick, Jr. and R. E. Martin; Food Science and Human Nutrition (Developments in Food Science, Volume 29), by George Charalambous, Elsevier; Food Machinery for the Production of Cereal Foods, Snack Foods and Confectionery, by Ling-Min Cheng and Proteins Interactions, by H. Visser",
+        "year": 1993,
+        "doi": "10.1006/fstl.1993.1019",
+        "url": "https://doi.org/10.1006/fstl.1993.1019",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:0a964c22106f9a1541a0fa268545601bcfdf3766fd821784208dcb34dc400830",
+        "title": "Unusual Case of Klippel-Trenaunay Syndrome A Case Report and Review of the Literature",
+        "year": 2000,
+        "doi": "10.1007/s005470000045",
+        "url": "https://doi.org/10.1007/s005470000045",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:31bf45ea349601e0adbf963ce5ea40f85b176ab4ffc959991ce854889c40c962",
+        "title": "Locoregional Fibrinolytic Treatment in Renal Artery Embolism: Case Report and Literature Review",
+        "year": 1997,
+        "doi": "10.1007/s005479900009",
+        "url": "https://doi.org/10.1007/s005479900009",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:effa6efc7107ff6efe5643868eca52125088ee27863e694d7e2f56d332b4b141",
+        "title": "Mini-Review: Nutrient Cycling in Lakes and Streams: Insights from a Comparative Analysis",
+        "year": 2000,
+        "doi": "10.1007/s100210000015",
+        "url": "https://doi.org/10.1007/s100210000015",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:2eb32cc534cfc1e35bb0fa075fbc9b5c8a244eeeef49195b8d2f5914fc24f883",
+        "title": "Respiratory Syncytial Virus Infection in Children with Congenital Heart Disease: A Review",
+        "year": 1996,
+        "doi": "10.1007/s002469900035",
+        "url": "https://doi.org/10.1007/s002469900035",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:e277811ca308bbf3c6f6df09976f932017b40bc154a2f5ec2e0bbf9785c9db48",
+        "title": "Transcatheter Treatment of Coarctation of the Aorta: A Review",
+        "year": 1998,
+        "doi": "10.1007/s002469900243",
+        "url": "https://doi.org/10.1007/s002469900243",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:5a491d01b4637f83cfc0e8cdee18f583b8bbd1ebfbfde82abe9de8ab98d1bfc7",
+        "title": "Histopathology of Vascular Lesions Found in Kasabach-Merritt Syndrome: Review Based on 13 Cases",
+        "year": 2000,
+        "doi": "10.1007/s100240010110",
+        "url": "https://doi.org/10.1007/s100240010110",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:deb794039a3ece594fefe9167284690005a53830ce07316a47044017924eb3d4",
+        "title": "Juvenile-Onset Recurrent Respiratory Papillomatosis Involving the Lung: A Case Report and Review of the Literature",
+        "year": 1998,
+        "doi": "10.1007/s100249900021",
+        "url": "https://doi.org/10.1007/s100249900021",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:446d26ed8614741beb13b301b7739a9621cd27f62c910e87e2acc4909aa8f304",
+        "title": "Ewing's Family of Tumors Involving Structures Related to the Central Nervous System: A Review",
+        "year": 2000,
+        "doi": "10.1007/s100249910026",
+        "url": "https://doi.org/10.1007/s100249910026",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:630ee87809e79c901a8d9fc8efd3b36fd06d881cc42b057950ffb7b1ad9c27b1",
+        "title": "From Other Journals",
+        "year": 2000,
+        "doi": "10.1007/s002460010067",
+        "url": "https://doi.org/10.1007/s002460010067",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:869a34293c48a60ada7f9711888bfd34bb721788ecc39107538ff06fdbed9127",
+        "title": "From Other Journals",
+        "year": 2001,
+        "doi": "10.1007/s002460010165",
+        "url": "https://doi.org/10.1007/s002460010165",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:68b5ac5600ec886c5c341f5425496f01443c96ff9254bfd81878a4dbc36bdf9c",
+        "title": "From Other Journals",
+        "year": 2001,
+        "doi": "10.1007/s002460010221",
+        "url": "https://doi.org/10.1007/s002460010221",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:247c9bde1885eb0bf654c258f7a3b5a8fb37755a00622033f2a629310f937ae3",
+        "title": "Exercise Studies in Patients with Transposition of the Great Arteries After Atrial Repair Operations (Mustard/Senning): A Review",
+        "year": 1999,
+        "doi": "10.1007/s002469900395",
+        "url": "https://doi.org/10.1007/s002469900395",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:e722f4815a0c3d27fca68f291dc5d8da5f19f23ab458f249a83a628fd081a1f3",
+        "title": "Isolated Congenital Left Ventricular Diverticulum with Perinatal Dysrhythmia: A Case Report and Review of the Literature",
+        "year": 2000,
+        "doi": "10.1007/s002469910032",
+        "url": "https://doi.org/10.1007/s002469910032",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:a3c0abbe0137cd65147bf0bd7ca90d80cfea9927c202866a59016cfd92ff792f",
+        "title": "Primary Heart Tumors in the Pediatric Age Group: A Review of Salient Pathologic Features Relevant for Clinicians",
+        "year": 2000,
+        "doi": "10.1007/s002460010071",
+        "url": "https://doi.org/10.1007/s002460010071",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:fcada7112462cfa1177788ccce22b0495ef1f64f53ffb800a5199edc33a20c45",
+        "title": "Exercise Studies in Tetralogy of Fallot: A Review",
+        "year": 1999,
+        "doi": "10.1007/s002469900393",
+        "url": "https://doi.org/10.1007/s002469900393",
+        "language": "en",
+        "route": "crossref"
+      },
+      {
+        "record_id": "record:9316d79d6c4c453d3348bd09d36d0388417472d0daebb2613d4bc7e60d179525",
+        "title": "Is Parathyroid Hormone a Therapeutic Option for Osteoporosis? A Review of the Clinical Evidence",
+        "year": 1998,
+        "doi": "10.1007/s002239900464",
+        "url": "https://doi.org/10.1007/s002239900464",
+        "route": "crossref"
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "requested_cursor": null,
+        "returned": 25
+      },
+      {
+        "page": 2,
+        "requested_cursor": "MTAyNzU1NjIzMjAwMCwxMC4xMDY3JTJGbXZuLjIwMDAuMTA2NjY4",
+        "returned": 25
+      },
+      {
+        "page": 3,
+        "requested_cursor": "MTAyNzU1NjQxMzAwMCwxMC4xMDY3JTJGbXZhLjE5ODUuYXZzMDAyMDY5Nw==",
+        "returned": 25
+      },
+      {
+        "page": 4,
+        "requested_cursor": "MTAyNzU1NjUwNDAwMCwxMC4xMDY3JTJGbXZhLjE5OTEuMjc5Mjk=",
+        "returned": 25
+      }
+    ],
+    "events": [
+      {
+        "executed_at": "2026-12-14T09:41:20.779Z",
+        "request_url": "https://api.crossref.org/works?query.bibliographic=systematic+review+reporting+PRISMA&rows=25&cursor=*",
+        "attempt": 1,
+        "http_status": 200
+      },
+      {
+        "executed_at": "2026-12-14T09:41:25.917Z",
+        "request_url": "https://api.crossref.org/works?query.bibliographic=systematic+review+reporting+PRISMA&rows=25&cursor=MTAyNzU1NjIzMjAwMCwxMC4xMDY3JTJGbXZuLjIwMDAuMTA2NjY4",
+        "attempt": 1,
+        "http_status": 200
+      },
+      {
+        "executed_at": "2026-12-14T09:41:31.621Z",
+        "request_url": "https://api.crossref.org/works?query.bibliographic=systematic+review+reporting+PRISMA&rows=25&cursor=MTAyNzU1NjQxMzAwMCwxMC4xMDY3JTJGbXZhLjE5ODUuYXZzMDAyMDY5Nw%3D%3D",
+        "attempt": 1,
+        "http_status": 200
+      },
+      {
+        "executed_at": "2026-12-14T09:41:35.882Z",
+        "request_url": "https://api.crossref.org/works?query.bibliographic=systematic+review+reporting+PRISMA&rows=25&cursor=MTAyNzU1NjUwNDAwMCwxMC4xMDY3JTJGbXZhLjE5OTEuMjc5Mjk%3D",
+        "attempt": 1,
+        "http_status": 200
+      }
+    ],
+    "next_cursor": "MTAyNzU2NTg3MjAwMCwxMC4xMDA3JTJGczAwMjIzOTkwMDQ2NA==",
+    "reported_count": 7963952,
+    "fetched_count": 100,
+    "dropped_without_title": 0,
+    "completed": false,
+    "failure_reason": null,
+    "coverage": "BOUNDED_OR_INTERRUPTED"
+  },
+  "europe_pmc": {
+    "provider_id": "europe_pmc",
+    "exact_query": "TITLE_ABS:\"systematic review reporting\"",
+    "language": "en",
+    "limit": 40,
+    "max_pages": 2,
+    "filters": {},
+    "protocol_sha256": null,
+    "search_id": "search:da38d0f525ce7d47b8917fdd4a1d93ed8fda943b6e0157ea2ebe02bc31f8be4f",
+    "request_digest": "da38d0f525ce7d47b8917fdd4a1d93ed8fda943b6e0157ea2ebe02bc31f8be4f",
+    "status": "BLOCKED_EXTERNAL",
+    "records": [],
+    "pages": [],
+    "events": [
+      {
+        "executed_at": "2026-12-14T09:41:39.275Z",
+        "request_url": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query=%28TITLE_ABS%3A%22systematic+review+reporting%22%29&format=json&pageSize=25&cursorMark=*",
+        "attempt": 1,
+        "http_status": 404
+      }
+    ],
+    "next_cursor": null,
+    "reported_count": null,
+    "fetched_count": 0,
+    "dropped_without_title": 0,
+    "completed": false,
+    "failure_reason": "HTTP_404",
+    "retry_after": null,
+    "coverage": "BOUNDED_OR_INTERRUPTED"
+  },
+  "crossref_identity": {
+    "status": "PARTIAL_METADATA",
+    "mismatches": [],
+    "doi": "10.1136/bmj.n71",
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "year": 2021,
+    "access_level": "METADATA_ONLY",
+    "publication_status": "UNVERIFIED",
+    "peer_review": "UNVERIFIED",
+    "claim_support": "UNVERIFIED",
+    "publication_updates": [],
+    "author_families": [
+      "Page",
+      "McKenzie",
+      "Bossuyt",
+      "Boutron",
+      "Hoffmann",
+      "Mulrow",
+      "Shamseer",
+      "Tetzlaff",
+      "Akl",
+      "Brennan",
+      "Chou",
+      "Glanville",
+      "Grimshaw",
+      "Hróbjartsson",
+      "Lalu",
+      "Li",
+      "Loder",
+      "Mayo-Wilson",
+      "McDonald",
+      "McGuinness",
+      "Stewart",
+      "Thomas",
+      "Tricco",
+      "Welch",
+      "Whiting",
+      "Moher"
+    ],
+    "source_url": "https://api.crossref.org/works/10.1136%2Fbmj.n71",
+    "checked_at": "2026-12-14T09:41:39.968Z"
+  },
+  "openaire_access": {
+    "status": "PASS",
+    "access_candidates": [
+      "https://doi.org/10.1186/s13643-021-01626-4",
+      "https://systematicreviewsjournal.biomedcentral.com/track/pdf/10.1186/s13643-021-01626-4",
+      "https://doi.org/10.1016/j.jclinepi.2021.03.001",
+      "https://doi.org/10.31222/osf.io/v7gm2_v1",
+      "https://pure.bond.edu.au/ws/files/73563879/The_PRISMA_2020_statement_an_updated_guideline_for_reporting.pdf",
+      "https://doi.org/10.1371/journal.pmed.1003583",
+      "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1003583&type=printable",
+      "https://doi.org/10.1136/bmj.n71",
+      "https://www.bmj.com/content/bmj/372/bmj.n71.full.pdf",
+      "https://doi.org/10.31222/osf.io/v7gm2",
+      "https://osf.io/v7gm2/download",
+      "https://pubmed.ncbi.nlm.nih.gov/33781348",
+      "https://pubmed.ncbi.nlm.nih.gov/33780438",
+      "https://eprints.whiterose.ac.uk/173324/1/s13643_021_01626_4.pdf",
+      "https://eprints.whiterose.ac.uk/173304/1/journal.pmed.1003583.pdf",
+      "https://eprints.whiterose.ac.uk/173303/1/bmj.n71.full.pdf",
+      "https://eprints.whiterose.ac.uk/173287/1/PIIS0895435621000731.pdf",
+      "https://doaj.org/article/804dff25355b47578163be7d63870688",
+      "https://doaj.org/article/f8d74c8b9e1c45f8b7273c3c9a9fbbc7",
+      "https://pure.amsterdamumc.nl/en/publications/38ceac65-7900-498c-a479-83152a6f8db6",
+      "https://doi.org/10.1016/j.rec.2021.07.010",
+      "https://pure.amsterdamumc.nl/en/publications/80059bce-8927-4524-bb23-73617b7610c7",
+      "https://doi.org/10.1016/j.ijsu.2021.105906",
+      "https://pure.amsterdamumc.nl/en/publications/25a55dcd-7904-4fdf-8ec7-c5ef0ece12c6",
+      "https://pure.amsterdamumc.nl/en/publications/6afd6ddf-1a35-46ed-b99a-d66f05c002ec",
+      "https://hdl.handle.net/1983/3dfc9ce0-9352-4575-bed3-b63776773fd4",
+      "https://research-information.bris.ac.uk/ws/files/278760665/1_s2.0_S1743919121000406_main.pdf",
+      "https://research-information.bris.ac.uk/en/publications/3dfc9ce0-9352-4575-bed3-b63776773fd4",
+      "https://zenodo.org/records/20244664",
+      "https://portal.findresearcher.sdu.dk/da/publications/8f8f4aaa-4243-4377-9f1f-b4c12b33fcd9",
+      "https://portal.findresearcher.sdu.dk/da/publications/72fdcf20-a175-4c39-bc91-f3ceaec3d712",
+      "https://portal.findresearcher.sdu.dk/da/publications/23485361-ee6c-4f37-981f-ff44dca87bb9",
+      "https://findresearcher.sdu.dk/ws/files/181336143/s13643_021_01626_4.pdf",
+      "https://findresearcher.sdu.dk/ws/files/181550143/journal.pmed.1003583.pdf",
+      "https://findresearcher.sdu.dk/ws/files/181944060/bmj.n71.full.pdf",
+      "https://portal.findresearcher.sdu.dk/da/publications/5b3f3557-9ca0-48a7-b1ba-f346b2eff8c1",
+      "https://findresearcher.sdu.dk/ws/files/183281604/PIIS0895435621000731.pdf",
+      "https://discovery-pp.ucl.ac.uk/id/eprint/10130719/",
+      "https://discovery-pp.ucl.ac.uk/id/eprint/10130720/",
+      "https://discovery-pp.ucl.ac.uk/id/eprint/10130723/",
+      "https://discovery-pp.ucl.ac.uk/id/eprint/10126163/",
+      "https://discovery-pp.ucl.ac.uk/id/eprint/10130721/",
+      "https://eprints.whiterose.ac.uk/id/eprint/173324/",
+      "https://eprints.whiterose.ac.uk/id/eprint/173304/",
+      "https://eprints.whiterose.ac.uk/id/eprint/173303/",
+      "https://eprints.whiterose.ac.uk/id/eprint/173287/",
+      "https://doi.org/https://doi.org/10.1016/j.ijsu.2021.105906"
+    ],
+    "provenance": [
+      {
+        "url": "https://doi.org/10.1186/s13643-021-01626-4",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://systematicreviewsjournal.biomedcentral.com/track/pdf/10.1186/s13643-021-01626-4",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.1016/j.jclinepi.2021.03.001",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.31222/osf.io/v7gm2_v1",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://pure.bond.edu.au/ws/files/73563879/The_PRISMA_2020_statement_an_updated_guideline_for_reporting.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.1371/journal.pmed.1003583",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1003583&type=printable",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.1136/bmj.n71",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://www.bmj.com/content/bmj/372/bmj.n71.full.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.31222/osf.io/v7gm2",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://osf.io/v7gm2/download",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33781348",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33780438",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/173324/1/s13643_021_01626_4.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/173304/1/journal.pmed.1003583.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/173303/1/bmj.n71.full.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/173287/1/PIIS0895435621000731.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doaj.org/article/804dff25355b47578163be7d63870688",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doaj.org/article/f8d74c8b9e1c45f8b7273c3c9a9fbbc7",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://pure.amsterdamumc.nl/en/publications/38ceac65-7900-498c-a479-83152a6f8db6",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.1016/j.rec.2021.07.010",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://pure.amsterdamumc.nl/en/publications/80059bce-8927-4524-bb23-73617b7610c7",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/10.1016/j.ijsu.2021.105906",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://pure.amsterdamumc.nl/en/publications/25a55dcd-7904-4fdf-8ec7-c5ef0ece12c6",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://pure.amsterdamumc.nl/en/publications/6afd6ddf-1a35-46ed-b99a-d66f05c002ec",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://hdl.handle.net/1983/3dfc9ce0-9352-4575-bed3-b63776773fd4",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://research-information.bris.ac.uk/ws/files/278760665/1_s2.0_S1743919121000406_main.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://research-information.bris.ac.uk/en/publications/3dfc9ce0-9352-4575-bed3-b63776773fd4",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://zenodo.org/records/20244664",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://portal.findresearcher.sdu.dk/da/publications/8f8f4aaa-4243-4377-9f1f-b4c12b33fcd9",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://portal.findresearcher.sdu.dk/da/publications/72fdcf20-a175-4c39-bc91-f3ceaec3d712",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://portal.findresearcher.sdu.dk/da/publications/23485361-ee6c-4f37-981f-ff44dca87bb9",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://findresearcher.sdu.dk/ws/files/181336143/s13643_021_01626_4.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://findresearcher.sdu.dk/ws/files/181550143/journal.pmed.1003583.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://findresearcher.sdu.dk/ws/files/181944060/bmj.n71.full.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://portal.findresearcher.sdu.dk/da/publications/5b3f3557-9ca0-48a7-b1ba-f346b2eff8c1",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://findresearcher.sdu.dk/ws/files/183281604/PIIS0895435621000731.pdf",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10130719/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10130720/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10130723/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10126163/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10130721/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/173324/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/173304/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/173303/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/173287/",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": "CC BY"
+      },
+      {
+        "url": "https://doi.org/https://doi.org/10.1016/j.ijsu.2021.105906",
+        "provider_record_id": "doi_dedup___::fbb73e9cb56395b7776846809ed36f99",
+        "declared_license": null
+      }
+    ],
+    "matched_products": 1,
+    "rights": "UNVERIFIED",
+    "downloaded": false,
+    "events": [
+      {
+        "executed_at": "2026-12-14T09:41:39.968Z",
+        "request_url": "https://api.openaire.eu/graph/v4/research-products?filter=type%3Apublication%2Cids.doi%3A10.1136%2Fbmj.n71&page_size=5&select=id%2Cpids%2Cinstances",
+        "attempt": 1,
+        "http_status": 200
+      }
+    ]
+  },
+  "sirag": {
+    "crossref": {
+      "status": "PARTIAL",
+      "coverage": "SIRAG_BOUNDED_SINGLE_CALL",
+      "executed_at": "2026-12-14T09:41:41.673Z",
+      "providers": [
+        {
+          "provider": "crossref",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 4,
+          "reported_total": null,
+          "reason": null,
+          "ledger": {
+            "provider": "Crossref",
+            "query_sha256": "d1acb35d37d63db4af87cc5f2e110af5fccec7c825a0e940da357296702f6645",
+            "requested_rows": 4,
+            "checked_at": "2026-12-14T09:41:41.673Z",
+            "coverage": "bounded metadata search, not systematic review"
+          }
+        }
+      ],
+      "records": [
+        {
+          "title": "Review for \"PRISMA 2020 is a reporting guideline for systematic reviews but is often misused to guide review content\"",
+          "year": 2026,
+          "doi": "10.1002/cesm.70095/v1/review1"
+        },
+        {
+          "title": "Figure 4: Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) flow diagram (Moher et al., 2009) for the double-headed popliteus systematic review.",
+          "year": null,
+          "doi": "10.7717/peerj.10028/fig-4"
+        },
+        {
+          "title": "Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015: elaboration and explanation",
+          "year": 2016,
+          "doi": "10.1136/bmj.i4086"
+        },
+        {
+          "title": "Figure 1: Preferred reporting items for systematic reviews and meta-analyses (PRISMA) flowchart.",
+          "year": null,
+          "doi": "10.7717/peerj.15039/fig-1"
+        }
+      ]
+    },
+    "openalex": {
+      "status": "PARTIAL",
+      "coverage": "SIRAG_BOUNDED_SINGLE_CALL",
+      "executed_at": "2026-12-14T09:41:46.984Z",
+      "providers": [
+        {
+          "provider": "openalex",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 4,
+          "reported_total": 696996,
+          "reason": null,
+          "ledger": {
+            "provider": "OpenAlex",
+            "query_sha256": "d1acb35d37d63db4af87cc5f2e110af5fccec7c825a0e940da357296702f6645",
+            "requested_rows": 4,
+            "checked_at": "2026-12-14T09:41:46.985Z",
+            "coverage": "bounded open scholarly index search, not exhaustive systematic review"
+          }
+        }
+      ],
+      "records": [
+        {
+          "title": "PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews",
+          "year": 2021,
+          "doi": "10.1186/s13643-020-01542-z"
+        },
+        {
+          "title": "Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement",
+          "year": 2009,
+          "doi": "10.1136/bmj.b2535"
+        },
+        {
+          "title": "Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement",
+          "year": 2010,
+          "doi": "10.1016/j.ijsu.2010.02.007"
+        },
+        {
+          "title": "PRISMA-S: an extension to the PRISMA statement for reporting literature searches in systematic reviews",
+          "year": 2021,
+          "doi": "10.5195/jmla.2021.962"
+        }
+      ]
+    },
+    "doaj": {
+      "status": "PARTIAL",
+      "coverage": "SIRAG_BOUNDED_SINGLE_CALL",
+      "executed_at": "2026-12-14T09:41:49.356Z",
+      "providers": [
+        {
+          "provider": "doaj",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 4,
+          "reported_total": 16866,
+          "reason": null,
+          "ledger": {
+            "provider": "DOAJ",
+            "query_sha256": "d1acb35d37d63db4af87cc5f2e110af5fccec7c825a0e940da357296702f6645",
+            "requested_rows": 4,
+            "checked_at": "2026-12-14T09:41:49.357Z",
+            "coverage": "open-access journal index capped at 1000 results per query"
+          }
+        }
+      ],
+      "records": [
+        {
+          "title": "Efficacy of integrative medicine using Yinhua-based herbal granules on herpangina: A Bayesian network meta-analysis of randomized controlled trials",
+          "year": 2022,
+          "doi": "10.1016/j.phyplu.2022.100351"
+        },
+        {
+          "title": "Clinical yarning with Aboriginal and/or Torres Strait Islander peoples—a systematic scoping review of its use and impacts",
+          "year": 2022,
+          "doi": "10.1186/s13643-022-02008-0"
+        },
+        {
+          "title": "Evaluation of nutrients in bread: a systematic review",
+          "year": 2022,
+          "doi": "10.1186/s41043-022-00329-3"
+        },
+        {
+          "title": "Efficacy and Safety of Growth Hormone (GH) Therapy in Patients with SHOX Gene Variants",
+          "year": 2025,
+          "doi": "10.3390/children12030325"
+        }
+      ]
+    }
+  }
+}

@@ -240,15 +240,32 @@ export function evaluateCitationRecord(expected, indexedCandidate = null, { prov
       : arxivMatched ? "ARXIV_RECORD" : null,
     is_fabricated_proof: false,
     title_matched: exactTitle ? indexedCandidate.title : null,
-    year_matched: expected.year && indexedCandidate.year ? indexedCandidate.year : null
+    year_matched: expected.year && indexedCandidate.year ? indexedCandidate.year : null,
+    matched_fields: [exactTitle && "title", expected.year && indexedCandidate.year && "year",
+      authorMatched && "author", doiMatched && "doi", isbnMatched && "isbn", arxivMatched && "arxiv_id"].filter(Boolean)
   };
 }
 
 /**
- * Batch N6 pipeline supporting local indexed fixtures + optional authorized live Crossref lookup.
+ * Batch N6 pipeline supporting local indexed records and optional authorized live lookup.
+ * Supplied publisher notices can only request review of a matched DOI.
  */
-export async function verifyBibliographyBatch(references, { indexed_records = {}, contract = { network_policy: "DENY", allowed_actions: ["read"], forbidden_actions: [] }, annotate = false } = {}, { lookupCrossref = fetchCrossref, fetcher = fetch } = {}) {
+export async function verifyBibliographyBatch(references, { indexed_records = {}, publisher_notices = [], contract = { network_policy: "DENY", allowed_actions: ["read"], forbidden_actions: [] }, annotate = false } = {}, { lookupCrossref = fetchCrossref, fetcher = fetch } = {}) {
   if (!Array.isArray(references)) throw new Error("references array required");
+  if (!Array.isArray(publisher_notices) || publisher_notices.length > 1000) throw Error("Expected a bounded array of publisher notices");
+  const noticesByDoi = new Map();
+  for (const notice of publisher_notices) {
+    const doi = normalizeDoi(notice?.doi);
+    if (!doi || typeof notice.source_url !== "string" || !URL.canParse(notice.source_url) ||
+        new URL(notice.source_url).protocol !== "https:" || typeof notice.checked_at !== "string" ||
+        !Number.isFinite(Date.parse(notice.checked_at)) || !/^[a-f0-9]{64}$/.test(notice.source_sha256 ?? "")) {
+      throw Error("Publisher notices require an exact DOI, HTTPS locator, review time and source fingerprint");
+    }
+    const notices = noticesByDoi.get(doi) ?? [];
+    notices.push({doi, source_url:notice.source_url, checked_at:notice.checked_at,
+      source_sha256:notice.source_sha256, status:"SUPPLIED_NOTICE_REVIEW_REQUIRED"});
+    noticesByDoi.set(doi, notices);
+  }
   const report = [];
   const counts = {};
   const publicArxiv = contract?.query_contains_private_data === false && allowPublicOperation(contract, "read_public");
@@ -264,6 +281,7 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
     let candidate = key ? indexed_records[key] : null;
     const providersAttempted = [];
     let lookupStatus = null;
+    let publication;
     if (!candidate && doi && allowPublicOperation(contract, "read_public")) {
       const cr = await lookupCrossref(ref, contract, {fetcher});
       providersAttempted.push("crossref");
@@ -279,6 +297,16 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
           report.push({ ref_id: ref.ref_id || ref.id || "ref-unknown", status, mismatched_fields: fields,
             provider: "crossref", providers_attempted:providersAttempted, locator: ref.locator || "references", is_fabricated_proof: false });
           continue;
+        }
+        if (typeof cr.checked_at === "string" && typeof cr.source_url === "string" && Array.isArray(cr.publication_updates)) {
+          publication = {
+            provider: "crossref",
+            source_url: cr.source_url,
+            checked_at: cr.checked_at,
+            status: cr.publication_status,
+            signals: cr.publication_updates,
+            coverage_limit: "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately.",
+          };
         }
       } else {
         const dc = await lookupDataCite(doi, {fetcher});
@@ -319,6 +347,11 @@ export async function verifyBibliographyBatch(references, { indexed_records = {}
     }
     const res = evaluateCitationRecord(ref, candidate, { providerTried: providersAttempted, lookupStatus });
     res.providers_attempted = providersAttempted;
+    if (publication && res.verified_scope) res.publication = publication;
+    if (res.verified_scope && doi && normalizeDoi(candidate?.doi) === doi && noticesByDoi.has(doi)) {
+      res.publisher_notices = noticesByDoi.get(doi);
+      if (res.status === "VERIFIED") res.status = "UPDATE_RELATION_REVIEW_REQUIRED";
+    }
     counts[res.status] = (counts[res.status] || 0) + 1;
     report.push(res);
   }
@@ -367,6 +400,53 @@ export function verifyClaimSupport(claimText, sourceRecord = null) {
       locator, reason: sourceRecord.evidence_summary, access_level: access };
   }
   return { status: "CANNOT_VERIFY", locator, reason: "The reviewed passage has no supported adjudication within its access limits." };
+}
+
+/** Bind a recorded adjudication to a passage re-read from the same local edition. */
+export function verifyBoundClaimSupport(claim, source, extraction) {
+  if (typeof claim?.id !== "string" || typeof claim?.text !== "string" || !claim.text.trim() || !claim.manuscript_locator) {
+    throw Error("An exact, located manuscript claim is required");
+  }
+  const decision = source?.adjudication;
+  const result = {claim_id:claim.id, manuscript_locator:claim.manuscript_locator, work_id:extraction?.work_id ?? null,
+    edition_id:extraction?.edition_id ?? null, document_sha256:extraction?.sha256 ?? null};
+  const refuse = reason => ({...result,status:"CANNOT_VERIFY",reason});
+  if (!extraction || extraction.access_level !== "LOCAL_TEXT_EXTRACTED" ||
+      extraction.sha256 !== source.document_sha256 || extraction.edition_id !== source.edition_id || extraction.work_id !== source.work_id) {
+    return refuse("CURRENT_EDITION_NOT_REPRODUCED");
+  }
+  const passage = extraction.passages?.find(candidate => candidate.passage_id === source.passage_id &&
+    candidate.text_sha256 === source.text_sha256 && candidate.quote_match);
+  if (!passage) return refuse("PASSAGE_OR_QUOTE_NOT_REPRODUCED");
+  if (passage.locator?.extraction_method === "OCR" || passage.locator?.kind === "table-cell-candidate") {
+    return refuse("ORIGINAL_LAYOUT_READBACK_REQUIRED");
+  }
+  if (!decision || decision.claim_id !== claim.id || decision.exact_claim !== claim.text ||
+      decision.document_sha256 !== extraction.sha256 || decision.passage_id !== passage.passage_id ||
+      decision.text_sha256 !== passage.text_sha256 ||
+      typeof decision.prepared_by !== "string" || !decision.prepared_by ||
+      typeof decision.reviewed_by !== "string" || !decision.reviewed_by || decision.prepared_by === decision.reviewed_by ||
+      typeof decision.review_id !== "string" || !decision.review_id ||
+      !Array.isArray(decision.context_locators) || !decision.context_locators.length ||
+      !["AGENT_REVIEW","HUMAN_REVIEW"].includes(decision.review_kind)) return refuse("VERSION_BOUND_CONTEXT_REVIEW_REQUIRED");
+  if (source.publication?.status !== "CHECKED_NO_NOTICE_FOUND" && source.publication?.status !== "CORRECTED_VERSION_REVIEWED") {
+    return refuse("PUBLICATION_UPDATE_REVIEW_REQUIRED");
+  }
+  if (source.publication.document_sha256 !== extraction.sha256 || !source.publication.checked_at ||
+      !Array.isArray(source.publication.sources) || !source.publication.sources.length) {
+    return refuse("PUBLICATION_RECEIPT_NOT_BOUND_TO_EDITION");
+  }
+  if (decision.support_status === "SUPPORTED" && claim.measurements?.length &&
+      (!Array.isArray(decision.measurements) || claim.measurements.some(required =>
+        !decision.measurements.some(checked => checked.entity === required.entity && checked.value === required.value &&
+          checked.unit === required.unit && checked.population === required.population && checked.period === required.period &&
+          checked.region === required.region && checked.locator)))) return refuse("MEASUREMENT_SCOPE_NOT_RECONCILED");
+  const assessment = verifyClaimSupport(claim.text, {source_locator:passage.locator, access_level:"SECTION_REVIEWED",
+    reviewed:true, exact_claim:decision.exact_claim, passage:source.quote, support_status:decision.support_status,
+    evidence_summary:decision.rationale});
+  return {...result,...assessment,passage_id:passage.passage_id,review_id:decision.review_id,
+    review_kind:decision.review_kind,publication_checked_at:source.publication.checked_at,
+    independent_human_review_established:false};
 }
 
 /**

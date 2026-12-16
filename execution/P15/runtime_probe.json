@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status_v14": "PARTIAL",
+  "python_local": "3.14.7",
+  "sqlite_local": "3.50.4",
+  "python_document_probe": "3.13.7",
+  "node": "26.7.0",
+  "git": "2.56.1.windows.2",
+  "neural": {
+    "onnxruntime_importable": false,
+    "camel_tools_importable": false,
+    "catt_importable": false,
+    "available_onnx_providers": null,
+    "configured_compatible_model": false,
+    "live_status": "BLOCKED_EXTERNAL"
+  },
+  "neural_followup": {
+    "python": "3.13.7",
+    "onnxruntime": "1.32.0",
+    "provider": "CPUExecutionProvider",
+    "live_status": "PASS",
+    "acceptance_use": "DIAGNOSTIC_ONLY",
+    "receipts": [
+      "execution/P15/receipt_aud03_catt_eo_int8.json",
+      "execution/P15/receipt_aud03_libtashkeel_v2.json",
+      "execution/P15/receipt_aud03_rawi_v2_guard_v2.json"
+    ]
+  },
+  "quran": {
+    "tanzil_registered": true,
+    "qac_registered": true,
+    "qac_dev_abstract_patterns_cached": true,
+    "tanzil_receipt": "execution/P15/receipt_quran_verification.json"
+  },
+  "ocr": {
+    "tesseract_available": true,
+    "languages": ["ara", "eng", "fra"],
+    "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+  },
+  "csl": {
+    "engine": "citeproc-js",
+    "version": "2.4.63",
+    "styles": ["apa-7", "chicago-18-notes"],
+    "locales": ["en-US", "ar"]
+  },
+  "word": {
+    "version": "16.0",
+    "native_readback": "execution/P15/receipt_p15_local_closure_20261214.json"
+  }
+}

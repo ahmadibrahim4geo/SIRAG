@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-12T14:02:33.954757+00:00",
+  "source_parent": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "checkout_state": "MODIFIED_WORKTREE",
+  "evidence_tier": "E-T1",
+  "scope": "Phase 15 local integration round. Fixture results do not qualify all document types, providers, languages or hosts.",
+  "checks": {
+    "workflows": 0,
+    "derived-indexes": 0,
+    "compact-skill": 0,
+    "governance": 0,
+    "node-and-python": 1,
+    "build-archives": 0,
+    "built-archives": 0,
+    "tracked-archives": 1
+  },
+  "tests": {
+    "node": {
+      "total": 473,
+      "passed": 473,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "python": {
+      "total": 375,
+      "passed": 363,
+      "failed": 1,
+      "skipped": 11,
+      "expected_failures": 0
+    }
+  },
+  "python_failures": [
+    "test_r01_tracked_packages_sha256_and_bundle_manifest_integrity (test_ci_cd_regressions.CiCdRegressionTests.test_r01_tracked_packages_sha256_and_bundle_manifest_integrity)"
+  ],
+  "synthetic_samples": {
+    "html_table": {
+      "sha256": "0e2d4372b705c2e918cfc661941be6a3b059202b03cdfcdf84988d87c0fc0789",
+      "matched": 1,
+      "locator": {
+        "member": null,
+        "xpath": "/html/body/section/table/tr[2]/td",
+        "anchor": null,
+        "section_path": [
+          "Study"
+        ],
+        "kind": "table-cell",
+        "table_xpath": "/html/body/section/table",
+        "row_index": 1,
+        "column_index": 0,
+        "row_span": 1,
+        "column_span": 1,
+        "index_base": 0,
+        "declared_header_ids": [
+          "units"
+        ],
+        "declared_unit": "m3/s",
+        "header_xpaths": [
+          "/html/body/section/table/tr[1]/th"
+        ]
+      }
+    },
+    "academic_index": {
+      "checkpoint_steps": [
+        2,
+        3
+      ],
+      "initial_matches": 2,
+      "rights_revocation_detected": true
+    },
+    "word_ooxml": {
+      "citation_comments": 2,
+      "source_sha256": "c1dec6b9357242f2c7b7965f505dde2948c94abd57b6026d1524c3e833cff8d5",
+      "source_preserved": true,
+      "output_sha256": "3275bbabe90ecec62ff9d481e213b37f5d0837b7ac4f659e161a476c15e66ac0",
+      "fields_recognized": 2
+    },
+    "pdf_table": {
+      "match_count": 2,
+      "details": {
+        "table_detection": [
+          {
+            "page": 0,
+            "status": "DETECTED_CANDIDATES",
+            "candidates": 1
+          }
+        ],
+        "ocr": [],
+        "pdf_pages": 1
+      }
+    },
+    "quran_named_reference": {
+      "match": true,
+      "reference": [
+        1,
+        1
+      ],
+      "reference_sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089"
+    },
+    "mcp_local": {
+      "fixture_only": true,
+      "search_matches": 1,
+      "extracted_passages": 1,
+      "authorized_mcp_source_reread": true,
+      "changed_version_refused": true,
+      "unauthorized_read_refused": true
+    },
+    "ocr": {
+      "source_sha256": "6c76c26374a4e7e555cef0011b9920d3be2b545edd68f3fed80f87c8abcdd6e5",
+      "tesseract_present": true,
+      "pages": [
+        {
+          "page": 0,
+          "status": "OCR_OK",
+          "confidence": 0.9646
+        }
+      ],
+      "matched_passages": 1,
+      "claim_support": "NOT_CHECKED"
+    }
+  },
+  "word_native_fixture": {
+    "word_version": "16.0",
+    "comments": 2,
+    "detectable_range_text": [
+      "[2]",
+      "(Missing, 2021)"
+    ],
+    "pdf_exists": true,
+    "source_preserved_after_native_read": true,
+    "pdf_sha256": "0c768978a4a1fc123437e79a7aa3dc2ab55ef2a81a565d07afd2185ca91b026e",
+    "pdf_pages": 1,
+    "pdf_page_visually_checked": true
+  },
+  "apa_citeproc": {
+    "engine": "citeproc-js",
+    "version": "2.4.63",
+    "style_sha256": "3917def5fc951b104d64216c3373096042368b9704ba269ca83c14ebaba889fc",
+    "locale_sha256": [
+      "ac864c7c21166b4390d82c31792cdc509400727fa0060b43d8aa17e07f9cb079",
+      "4b9240652d3bbf9eb2d9a5fc5894810c2180c40624c55e605f3297f4d8f03215"
+    ],
+    "official_apa_example": "https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references",
+    "checks": {
+      "official_example_parenthetical": true,
+      "official_example_bibliography_selected_fields": true,
+      "arabic_fixture_unicode": true,
+      "sidecar_roundtrip_formats": [
+        "RIS",
+        "BibTeX",
+        "CSL JSON"
+      ]
+    }
+  },
+  "europe_pmc": [
+    {
+      "pmcid": "PMC3886731",
+      "status": "BLOCKED_EXTERNAL",
+      "access_level": null,
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3886731/fullTextXML",
+      "license_url": null,
+      "sha256": null,
+      "paragraph_count": null,
+      "matches": null,
+      "reason": "PROVIDER_UNREACHABLE"
+    },
+    {
+      "pmcid": "PMC5480810",
+      "status": "PASS",
+      "access_level": "FULL_TEXT",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5480810/fullTextXML",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "sha256": "84235a7c4464f16791b3ae26e10490b1bed18ff2af8cf8d3679b2903a7694622",
+      "paragraph_count": 234,
+      "matches": 0,
+      "reason": null
+    }
+  ],
+  "europe_pmc_passage_retry": {
+    "status": "BLOCKED_EXTERNAL",
+    "access_level": null,
+    "source_sha256": null,
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5480810/fullTextXML",
+    "reason": "PROVIDER_UNREACHABLE",
+    "paragraph_count": null,
+    "matching_paragraph_count": null,
+    "license_url": null,
+    "passage_locator": []
+  },
+  "catt_cpu_diagnostic": {
+    "sha256": "1556616864541535a94a21a59afc3a63fc35b98c338b7c23d7f0f0d65c69fd6d",
+    "cases": {
+      "sadeeddiac25_original": 446,
+      "wikinews2024": 356,
+      "tanzil_heldout_diagnostic": 1218
+    },
+    "scores_equal_to_prior_reference_run": true,
+    "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "G15-01_through_G15-03": "BLOCKED_EXTERNAL"
+  },
+  "quran_reference_rerun": {
+    "status_v14": "PASS",
+    "receipt_sha256": "8bda7ffa5371af867a5c4b030103ec787e8af7bcd82a4c82684a9ec0ebe79ecd",
+    "registered_cases": 6236,
+    "held_out_references": 1247
+  },
+  "packages": {
+    "fresh_archives": 18,
+    "isolated_mcp_archives": 6,
+    "tracked_archives": 10,
+    "tracked_stale": 10,
+    "tracked_sync": "NOT_RUN",
+    "publication": "NOT_RUN"
+  },
+  "source_file_sha256": {
+    "scripts/academic_fulltext.py": "19f242f2677bd0bb8101bc192e58a15befebcc77ee31ff42a16b745d40cdc5f4",
+    "scripts/academic_source_index.py": "b434eb62cc352882462362d66f030f7760f88dbea8a7fe1c4b334699097270d4",
+    "scripts/manuscript_citations.py": "4efee601cb115afb9708439994606781e5fcd9dafe55c9feff3ded0963d3ca65",
+    "scripts/unified_docx_review.py": "fac636430b988150628dd45169bc6c7d77fa1e25c1721c649e3b0dc85bd895f5",
+    "scripts/diacritization/protected_spans.py": "6941f32f1221f6ea08e2d40c15c9c5d3ffbba3fd856ad732d1189ed7bc9b35e7",
+    "scripts/csl_processor.mjs": "771e01b6eac2599419523a7d68660ac35072f800f879f18e748cb1f0825c65b8",
+    "scripts/evaluate_p15_aud03.py": "74a50b53d89fb1bab7894b0bc03a6b48c06ac23f513fee667dfd7c3bcf65a816",
+    "scripts/p15_acceptance.py": "3ea6883a4b1e4f61dd9d69babaabddabfd81cde0a2d27183e0377f2ede16c84f"
+  },
+  "raw_evidence_sha256": {
+    "node.log": "84b15473e51a24bc27884f084e46b44c4d01102e94c420fe933633751c395e00",
+    "python.log": "ca9b32002c50ac4b054c6090d7364dc818a53bb4e0087b6cb11c3589e4909eb3",
+    "built-archives.log": "4859ec3e68b27c25aa16703e0f23303471911e4ce1053582428c7cb8bba77241",
+    "governance.log": "cfa3a6aa3f222d8b56d85030231f2bc1f77e4715f4cde055e81b16316dd5fb95"
+  }
+}

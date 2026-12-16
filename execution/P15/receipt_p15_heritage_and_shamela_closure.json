@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-14T20:58:24.222994+00:00",
+  "scope": "Practical heritage & open Arabic library verification combining open Arabic heritage repositories (Wikisource AR, OpenITI), authorized local Shamela-format export via shamela_bridge.py, and PMC5310197/Crossref verification.",
+  "pmc5310197_tashkeela_paper": {
+    "pmcid": "PMC5310197",
+    "doi": "10.1016/j.dib.2017.01.011",
+    "title": "Tashkeela: Novel corpus of Arabic vocalized texts, data for auto-diacritization systems.",
+    "epmc_ok": true,
+    "crossref_ok": true,
+    "sha256_metadata": "6b43a21012bafb0e40e21dcf5339f8c4b0aeaeca19217e7fa3213f29ff8b5fe7",
+    "fulltext_xml_status": "BLOCKED_EXTERNAL (Europe PMC fullTextXML unavailable/timeout for Elsevier Data in Brief record; bibliographic DOI/PMC identity verified)"
+  },
+  "wikisource_ar_live": {
+    "status": "PASS",
+    "sha256": "e3c9a13f40a50b916185e9bce8494863d8c2396d21ec6832aec55853ac4908d8",
+    "matches": [
+      {
+        "pageid": 29832,
+        "title": "معجم البلدان"
+      },
+      {
+        "pageid": 58272,
+        "title": "معجم البلدان/الجزء الأول/الباب الخامس: في جمل من أخبار البلدان"
+      },
+      {
+        "pageid": 122282,
+        "title": "مجلة المقتبس/العدد 87/معجم البلدان"
+      }
+    ]
+  },
+  "openiti_release_catalog_live": {
+    "status": "PASS",
+    "sample_files": [
+      "README.md"
+    ]
+  },
+  "local_shamela_export_bridge": {
+    "status": "PASS",
+    "source_sha256": "eed304826b77ed02790b9547feb62def886414ff5ba36c8317c3da671df6f61b",
+    "match_count": 1,
+    "tier": "S2",
+    "locator": {
+      "book_id": "sh-9001",
+      "edition": "طبعة دار صادر الموثقة بالهوية",
+      "part": "4",
+      "page": "210"
+    },
+    "text_leaked_in_metadata_only": false
+  },
+  "remaining_external_constraint": "Hosted shamela.ws server or third-party full book redistribution remains outside repository scope; researcher-supplied local export + open Wikisource/OpenITI/TX05 routes cover practical usage cleanly."
+}

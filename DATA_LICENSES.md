@@ -86,9 +86,15 @@ External evaluation datasets downloaded locally into the out-of-repo cache (`%LO
 | External Evaluation Source | License & Conditions | Local-Only Use in SIRAG |
 | --- | --- | --- |
 | **Tanzil Quran Text (`simple`)** (`https://tanzil.net`) | `CC BY 3.0`, verbatim copies only, no modification, attribution + link required | Read-only positive reference for Arabic grammar/diacritization gates (`Q1`, `Q2`, `classical_quranic` stratum) |
+
 | **Quranic Arabic Corpus 0.4** (`https://corpus.quran.com`) | `GNU GPL`, verbatim copies only, no modification, attribution + link required | Read-only local morphology/syntax reference (`Q3`, `Q4`); never bundled in MIT repo |
 | **FLORES+ `devtest`** (`openlanguagedata/flores_plus`) | `CC BY-SA 4.0` + gated evaluation-integrity terms | Local translation evaluation (`ar<->en`, `ar<->fr`); never committed to prevent benchmark leakage |
 | **ISO/TC 211 Multi-Lingual Glossary of Terms (MLGT)** (`https://github.com/ISO-TC211/TMG`) | Open standards terminology reference | Pair/locator cross-matching only (`SOURCE_ATTESTED`); full glossary never copied |
 | **Crossref / Retraction Watch Database** (`https://gitlab.com/crossref/retraction-watch-data`) | `CC0-1.0` (public domain metadata; attribution requested) | Retraction detection benchmark (`WP-14`) |
 | **UD Arabic-PADT / WikiNews-2024** | `CC BY-NC-SA` / unspecified repo license | Optional local-only MSA evaluation complement; never bundled |
+| **SadeedDiac-25** | `CC BY-NC-SA 4.0` as specified by the dataset publisher | Local noncommercial diagnostic evaluation of the original benchmark partition. [Dataset and license](https://huggingface.co/datasets/Misraj/SadeedDiac-25) |
+
+P15 stores the Tanzil corpus in an external cache. The quotation verifier uses the SHA-256-registered verbatim bytes and evidence receipts omit the corpus. The MOS crosswalk stores owner-supplied catalogue metadata. Shamela text requires documented edition-specific rights and remains outside Git. Europe PMC inspections check the item-level JATS license, and the rights decision and storage policy apply to each retrieved article separately.
+
+The P15 diagnostic ONNX runs used local SHA-256-pinned CATT EO and Rawi v2 weights under Apache-2.0 and libtashkeel weights under MIT. Model files, vocabulary assets and benchmark text stay in external caches. [CATT EO](https://huggingface.co/TigreGotico/catt-diacritizer) · [Rawi v2](https://huggingface.co/TigreGotico/rawi-v2) · [libtashkeel](https://huggingface.co/TigreGotico/libtashkeel-diacritizer)
 

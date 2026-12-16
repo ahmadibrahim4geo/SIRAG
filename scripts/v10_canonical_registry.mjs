@@ -43,7 +43,7 @@ export function validateRoleLinks(links,registry,exists){
  return seen.size;
 }
 export function renderRegistrySummary(r){
- return ["# SIRAG — سجل القدرات المستخرج آليًا","","هذا الملف ناتج عن السجل المركزي؛ الأعداد جرد للمعرفات وليست اعتمادًا علميًا أو تشغيليًا.","","| المؤشر | العدد |","|---|---:|","| المهارات | "+r.counts.skills+" |","| أدوار الهيئة القائمة | "+r.counts.board_roles+" |","| المناهج | "+r.counts.methods+" |","| أدوات MCP | "+r.counts.mcp+" |","| المجالات العلمية | "+r.architecture.counts.domains+" |","| الفروع الموروثة | "+r.architecture.counts.branches+" |","| روابط الأدوار المفهرسة | "+r.role_links.length+" |","","روابط الأدوات والمناهج والاختبارات مرشحة، ولا تثبت تشغيلها أو قبولها. لا تتغير الأذونات بسبب السجل.",""].join("\n");
+ return ["# SIRAG — سجل القدرات المستخرج آليًا","","هذا الملف ناتج عن السجل المركزي؛ الأعداد جرد للمعرفات وليست اعتمادًا علميًا أو تشغيليًا.","","| المؤشر | العدد |","|---|---:|","| المهارات | "+r.counts.skills+" |","| أدوار الهيئة القائمة | "+r.counts.board_roles+" |","| المناهج | "+r.counts.methods+" |","| أدوات MCP | "+r.counts.mcp+" |","| المجالات العلمية | "+r.architecture.counts.domains+" |","| الفروع الموروثة | "+r.architecture.counts.branches+" |","| روابط الأدوار المفهرسة | "+r.role_links.length+" |","","روابط الأدوات والمناهج والاختبارات مرشحة، ولا تثبت تشغيلها أو قبولها. لا تتغير الأذونات بسبب السجل.","","تستخدم استعلامات المصادر والتشكيل وتدقيق المراجع في المرحلة 15 الأدوات القائمة. راجع [دليل التشغيل](P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md) و[مصفوفة التحقق](../execution/P15/traceability_matrix.json).",""].join("\n");
 }
 
 /* Read-only deterministic docs drift checker (V9-R06 / V9-B05).

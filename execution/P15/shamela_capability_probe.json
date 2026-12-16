@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status_v14": "PARTIAL",
+  "public_index": {
+    "source_url": "https://shamela.ws/",
+    "level": "INDEX_METADATA",
+    "published_section_count_observed": 40,
+    "plan_display_counts_total": 8598,
+    "single_section_url": "https://shamela.ws/category/32",
+    "sampled_books_rights": "NOT_RUN"
+  },
+  "mcp_exposed_in_session": false,
+  "shamela_entry_in_readable_codex_config": false,
+  "authorized_local_corpus_identified": false,
+  "live_shamela_mcp": "BLOCKED_EXTERNAL",
+  "bridge_fixture": "tests/p15_shamela_and_mcp_e2e.test.mjs",
+  "scope": "Public catalogue and one section landing page inspected. No credentials, URL for an MCP server, rights-cleared book export or bulk text ingested."
+}

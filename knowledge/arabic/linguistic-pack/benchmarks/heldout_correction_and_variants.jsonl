@@ -1,0 +1,30 @@
+{"id": "CV-E01", "kind": "DEFINITE_ERROR", "text": "اعتمد المختبر إستخدام صور لاندسات الحديثة.", "scope": "comprehensive_linguistic_review", "expected_substr": "استخدام"}
+{"id": "CV-E02", "kind": "DEFINITE_ERROR", "text": "أظهرت القراءات إنخفاضاً واضحا في التخزين الجوفي.", "scope": "spelling_only", "expected_substr": "انخفاضاً"}
+{"id": "CV-E03", "kind": "DEFINITE_ERROR", "text": "تتوزع نقاط الرصد فى السهل الرسوبي الشمالي.", "scope": "spelling_only", "expected_substr": "في"}
+{"id": "CV-E04", "kind": "DEFINITE_ERROR", "text": "تحتاج القرية الى شبكة صرف زراعي منتظمة.", "scope": "spelling_only", "expected_substr": "إلى"}
+{"id": "CV-E05", "kind": "DEFINITE_ERROR", "text": "تفسر هذة الطبقة التباين الحراري بين الأحياء.", "scope": "spelling_only", "expected_substr": "هذه"}
+{"id": "CV-E06", "kind": "DEFINITE_ERROR", "text": "صُمم المسار بناءاً على نموذج الارتفاع الرقمي.", "scope": "spelling_only", "expected_substr": "بناءً"}
+{"id": "CV-E07", "kind": "DEFINITE_ERROR", "text": "ارتفع انتاج الحبوب المروية خلال فصل الشتاء.", "scope": "spelling_only", "expected_substr": "إنتاج"}
+{"id": "CV-E08", "kind": "DEFINITE_ERROR", "text": "سُجلت البيانات في ثلاثة محطات رصد مناخية.", "scope": "comprehensive_linguistic_review", "expected_substr": "ثلاث محطات"}
+{"id": "CV-E09", "kind": "DEFINITE_ERROR", "text": "ناقش باحثوا الجغرافيا الحيوية حدود المحمية.", "scope": "comprehensive_linguistic_review", "expected_substr": "باحثو"}
+{"id": "CV-E10", "kind": "DEFINITE_ERROR", "text": "أكدت المراجعة أن لم يبقى أثر للتسرب السطحي.", "scope": "comprehensive_linguistic_review", "expected_substr": "لم يبقَ"}
+{"id": "CV-C01", "kind": "CLEAN", "text": "حلّل الفريق الخرائط الطبوغرافية لتقدير الانحدار العام للحوض.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C02", "kind": "CLEAN", "text": "استُخدمت بيانات الحقل المرجعية في تقويم دقة التصنيف الطيفي.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C03", "kind": "CLEAN", "text": "بلغت نسبة الغطاء النباتي في القطاع الغربي ثلاثة وثلاثين في المئة.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C04", "kind": "CLEAN", "text": "تُظهر الخريطة التوزيع المكاني لكثافة الطرق الرئيسة والفرعية.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C05", "kind": "CLEAN", "text": "اختُبرت الفرضية المكانية باستخدام معامل موران الذاتي للارتباط.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C06", "kind": "CLEAN", "text": "تزداد ملوحة التربة كلما اقتربنا من السبخات الساحلية المنخفضة.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C07", "kind": "CLEAN", "text": "اعتمدت الخطة على ثلاث ركائز لضبط الزحف العمراني فوق الأراضي الزراعية.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C08", "kind": "CLEAN", "text": "أشار الباحثون إلى تراجع التدفق الفصلي في المجرى الأوسط للوادي.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C09", "kind": "CLEAN", "text": "رُبطت محطات القياس بشبكة الإحداثيات الوطنية الموحدة.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-C10", "kind": "CLEAN", "text": "لا يكفي المتوسط السنوي وحده لوصف التذبذب المطري الفصلي.", "scope": "comprehensive_linguistic_review"}
+{"id": "CV-V01", "kind": "VARIANT", "text": "يتولى الفريق المسئول مراجعة جداول الصرف.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V02", "kind": "VARIANT", "text": "تنظّم شئون المساحة وفق الدليل المعتمد.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V03", "kind": "VARIANT", "text": "شمِل المسح مائة موقع ميداني في الإقليم.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V04", "kind": "VARIANT", "text": "تتوزع خِدْمات الإطفاء في الأحياء المكتظة.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V05", "kind": "VARIANT", "text": "شهدت خِدَمات النقل العام توسعًا مرحليًا.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V06", "kind": "VARIANT", "text": "تتحسن خِدِمات الصرف في المدن الصاعدة.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V07", "kind": "VARIANT", "text": "أثرت الرطوبة على تماسك التربة الطينية.", "scope": "comprehensive_linguistic_review", "expected_cls": "DISPUTED"}
+{"id": "CV-V08", "kind": "VARIANT", "text": "تؤثر الرياح الموسمية على توجيه الكثبان.", "scope": "comprehensive_linguistic_review", "expected_cls": "DISPUTED"}
+{"id": "CV-V09", "kind": "VARIANT", "text": "تم جمع عينات المياه من اثنتي عشرة بئرًا.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}
+{"id": "CV-V10", "kind": "VARIANT", "text": "تم قياس الأعماق على امتداد القطاع الساحلي.", "scope": "comprehensive_linguistic_review", "expected_cls": "VALID_VARIANT"}

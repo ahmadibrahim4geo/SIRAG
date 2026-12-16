@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALKPRuleCard",
+  "type": "object",
+  "required": [
+    "rule_id", "lesson_id", "category", "subtopics", "title_ar", "terminology",
+    "summary_ar", "explanation_ar", "rationale", "conditions", "decision_steps",
+    "exceptions", "counterexamples", "allowed_variants", "disputed_variants",
+    "preferred_register", "semantic_impact", "quranic_evidence_refs",
+    "classical_refs", "modern_refs", "examples", "academic_examples",
+    "applicability", "protected_spans", "related_rule_ids", "source_locators",
+    "license_status", "verification_tier", "verification_status", "test_ids",
+    "context_requirements", "abstain_when", "operation_scope", "evidence_kind",
+    "derived_from", "change_log", "schema_version", "revision", "content_sha256"
+  ],
+  "properties": {
+    "rule_id": { "type": "string", "pattern": "^ALKP-[A-Z0-9]+-[0-9]{6}$" },
+    "lesson_id": { "type": "string", "pattern": "^LES-[A-Z0-9]+-[0-9]{3}$" },
+    "category": { "type": "string", "pattern": "^AL(0[1-9]|[1-4][0-9]|50)$" },
+    "subtopics": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "title_ar": { "type": "string", "minLength": 3 },
+    "terminology": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "summary_ar": { "type": "string", "minLength": 10 },
+    "explanation_ar": { "type": "string", "minLength": 20 },
+    "rationale": { "type": "string", "minLength": 5 },
+    "conditions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "decision_steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "exceptions": { "type": "array", "items": { "type": "string" } },
+    "counterexamples": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "allowed_variants": { "type": "array", "items": { "type": "string" } },
+    "disputed_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form", "condition"],
+        "properties": {
+          "form": { "type": "string", "minLength": 1 },
+          "condition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "preferred_register": { "type": "string", "minLength": 2 },
+    "semantic_impact": { "type": "string", "minLength": 5 },
+    "quranic_evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "classical_refs": { "type": "array", "items": { "type": "string" } },
+    "modern_refs": { "type": "array", "items": { "type": "string" } },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text", "example_kind", "acceptability", "analysis"],
+        "properties": {
+          "text": { "type": "string", "minLength": 2 },
+          "example_kind": { "type": "string", "enum": ["QURAN", "CLASSICAL", "MODERN", "SYNTHETIC"] },
+          "acceptability": { "type": "string", "enum": ["CORRECT", "VALID_VARIANT", "DISPUTED", "DEFINITE_ERROR", "AMBIGUOUS"] },
+          "analysis": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "academic_examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text", "discipline", "branch_id", "example_kind"],
+        "properties": {
+          "text": { "type": "string", "minLength": 5 },
+          "discipline": { "type": "string", "minLength": 2 },
+          "branch_id": { "type": "string" },
+          "example_kind": { "type": "string", "enum": ["CLASSICAL", "MODERN", "SYNTHETIC"] }
+        }
+      }
+    },
+    "applicability": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "protected_spans": { "type": "array", "items": { "type": "string" } },
+    "related_rule_ids": { "type": "array", "items": { "type": "string" } },
+    "source_locators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "locator", "access_status"],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 2 },
+          "locator": { "type": "string", "minLength": 2 },
+          "access_status": { "type": "string", "enum": ["DISCOVERED", "ACCESS_CHECKED", "LICENSE_CHECKED", "TEXT_INSPECTED", "VERIFIED_LOCAL_CACHE", "REJECTED"] }
+        }
+      }
+    },
+    "license_status": { "type": "string", "enum": ["MIT_ORIGINAL", "OPEN_ATTRIBUTION", "REFERENCE_METADATA_ONLY", "LOCAL_CACHE_RESTRICTED", "UNVERIFIED"] },
+    "verification_tier": { "type": "string", "enum": ["E-T0", "E-T1", "E-T2", "E-T3", "E-T4", "E-T5"] },
+    "verification_status": { "type": "string", "enum": ["DRAFT", "REFERENCE_CHECKED", "DISPUTED", "REJECTED", "ACCEPTED"] },
+    "status_v14": { "type": "string", "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN", "BLOCKED_EXTERNAL", "DEFERRED_ROADMAP", "NOT_APPLICABLE", "SUPERSEDED"] },
+    "test_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "context_requirements": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "abstain_when": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "operation_scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "evidence_kind": { "type": "string", "enum": ["NORMATIVE_RULE", "CORPUS_OBSERVATION", "ACADEMY_DECISION", "STYLE_GUIDELINE", "LEXICAL_ATTESTATION", "SEMANTIC_INVARIANT"] },
+    "derived_from": { "type": "array", "items": { "type": "string" } },
+    "change_log": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

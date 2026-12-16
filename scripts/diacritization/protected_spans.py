@@ -1,19 +1,20 @@
 """Protected span detection (URLs, DOIs, EPSG/CRS, math, code, Quranic spans, literal quotes, numbers)."""
 import re
 
+from .quran_verifier import find_quotations
+
 PROTECT_PATTERNS = [
     re.compile(r"```[\s\S]*?```"),
     re.compile(r"`[^`\n]+`"),
     re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$"),
-    re.compile(r"﴿[^﴾]+﴾"),
     re.compile(r"https?://[^\s\)\]>»\"']+"),
     re.compile(r"\b10\.\d{4,9}/[^\s,;\"'<>]+", re.IGNORECASE),
     re.compile(r"\b(?:EPSG|CRS|ORCID)[:\s_-]*[0-9X-]{3,20}\b", re.IGNORECASE),
     re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
     re.compile(r"[A-Za-z]:\\[^\s,;\"']+"),
-    re.compile(r"\b[A-Za-z_][A-Za-z0-9_/-]{1,}\b"),
-    re.compile(r"[-+]?\d+(?:[.,:/]\d+)*%?(?!\w)"),
 ]
+LATIN_IDENTIFIER_PATTERN = re.compile(r"\b[A-Za-z_][A-Za-z0-9_/-]{1,}\b")
+NUMBER_PATTERN = re.compile(r"[-+]?\d+(?:[.,:/]\d+)*%?(?!\w)")
 QUOTE_PATTERNS = [
     re.compile(r"«[^»]+»"),
     re.compile(r'"[^"\n]+"'),
@@ -38,12 +39,19 @@ def find_protected_ranges(
     text: str,
     explicit_spans: list[str] | tuple[str, ...] = (),
     protect_quotes: bool = True,
+    *,
+    protect_numbers: bool = True,
+    protect_latin_identifiers: bool = True,
 ) -> list[tuple[int, int]]:
     """Return sorted non-overlapping (start, end) offsets of immutable text spans."""
-    ranges: list[tuple[int, int]] = []
+    ranges = [(quote.start, quote.end) for quote in find_quotations(text)]
     for pat in PROTECT_PATTERNS:
         for m in pat.finditer(text):
             ranges.append((m.start(), m.end()))
+    if protect_latin_identifiers:
+        ranges.extend(match.span() for match in LATIN_IDENTIFIER_PATTERN.finditer(text))
+    if protect_numbers:
+        ranges.extend(match.span() for match in NUMBER_PATTERN.finditer(text))
     if protect_quotes:
         for pat in QUOTE_PATTERNS:
             for m in pat.finditer(text):

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T1",
+  "observed_at": "2026-12-12T14:32:48.282953+00:00",
+  "scope": "Public article retrieval plus a disposable, offline local indexing-policy lifecycle through SQLite and MCP.",
+  "publisher_probe": {
+    "observed_at": "2026-12-12T14:31:32.495233+00:00",
+    "article_doi": "10.5194/hess-25-2931-2021",
+    "publisher_policy": "https://www.hydrology-and-earth-system-sciences.net/about/xml_harvesting_and_oai-pmh.html",
+    "license_evidence_url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.html",
+    "article_license": "https://creativecommons.org/licenses/by/4.0/",
+    "transports": {
+      "html": {
+        "url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.html",
+        "http_status": 200,
+        "content_type": "text/html",
+        "byte_count": 367689,
+        "sha256": "fba5b8448251c2c73db7ecf67fa1259311528df77fe51b3d0aeb7c86dc8e4850",
+        "paragraph_candidates": 173,
+        "matched_paragraph_count": 1,
+        "result": "LOCATED_BODY_PARAGRAPH",
+        "locator": {
+          "member": null,
+          "xpath": "/html/body/main/div/div/div[1]/div[1]/div[19]/div[2]/p[1]",
+          "anchor": "d1e250",
+          "section_path": [
+            "Estimation of groundwater recharge from groundwater levels using nonlinear transfer function noise models and comparison to lysimeter data"
+          ],
+          "kind": "paragraph"
+        },
+        "text_sha256": "7eef82155efde076e2204cd2ad76a1920918f55a17f66ffda5574f4393427f3f",
+        "language": "en"
+      },
+      "xml": {
+        "url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.xml",
+        "http_status": 200,
+        "content_type": "application/xml",
+        "byte_count": 207387,
+        "sha256": "05bf016670e974dc3acc158f02e09b0537a7a014a9213476192b784aea6a7fff",
+        "result": "XML_DTD_BLOCKED"
+      }
+    }
+  },
+  "checkpoints": {
+    "next_line": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "lines_processed": [
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  "counts": {
+    "licensed_source_articles": 1,
+    "eligible_source_paragraphs_tested": 1,
+    "search_before_local_hold": 1,
+    "search_during_local_hold": 0,
+    "search_after_stale_policy_replay": 0,
+    "search_after_reapproval_before_reingest": 0,
+    "search_after_reapproval_and_explicit_reingest": 1,
+    "out_of_scope_results": 0
+  },
+  "local_hold": {
+    "status": "PARTIAL",
+    "edition_id": "hess-wagna-vor",
+    "changes": [
+      "rights_sha256",
+      "local_text_indexing_not_allowed"
+    ],
+    "current_fingerprints": {
+      "document_sha256": "fba5b8448251c2c73db7ecf67fa1259311528df77fe51b3d0aeb7c86dc8e4850",
+      "rights_sha256": "b5ce2cd082bbfd42e28f857e0d40cf963ba527fb45071e93e8226895ae01d75f"
+    },
+    "requires_evidence_rereview": true,
+    "network_checked": false
+  },
+  "checks": {
+    "replay_rejected": true,
+    "passage_removed_from_search_table": true,
+    "stored_text_cleared": true,
+    "metadata_locator_retained": true,
+    "restored_passage_hash_matches": true,
+    "network_in_local_mcp_steps": false
+  },
+  "limitations": [
+    "The rights hold and reapproval were local test decisions. The publisher did not withdraw its CC BY license.",
+    "The public XML used a DTD. The existing XML reader refused it; the inspected HTML supplied the matched body passage.",
+    "The probe counts extractor candidates, including publisher page markup. One body anchor was located; no exhaustive extraction accuracy or live-provider outage recovery was measured."
+  ]
+}

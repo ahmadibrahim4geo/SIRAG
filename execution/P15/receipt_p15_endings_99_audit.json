@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-13T19:06:49.472257+00:00",
+  "scope": "PAIRED_ENDING_DIAGNOSTIC_AND_EXTERNAL_INPUT_REVIEW",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "plan_lines": [
+    166,
+    179,
+    191,
+    192,
+    193,
+    235,
+    258,
+    259,
+    689,
+    738
+  ],
+  "baseline_receipt": "execution/P15/receipt_p15_endings_120_audit.json",
+  "model": {
+    "format": "catt-encoder-only-stitched-v2",
+    "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "vocab_sha256": null,
+    "min_probability": 0.5,
+    "min_margin": 0.03
+  },
+  "implementation_sha256": {
+    "scripts/diacritization/morph_syntax_analyzer.py": "b9655226ffb3ad65db91eac0829160ca04539c46bdc2072e40599b87612fd8b0",
+    "scripts/diacritization/selective_engine.py": "b3eae78d0b3b5b371360b585c05a439efbc95cfd90c80dbf726469d385e22955",
+    "scripts/manuscript_citations.py": "ac199cb464b0f15f74bf1eccb6dc2c35e3642377cbd87640b0207439a51ae404",
+    "scripts/p15_acceptance.py": "c21d14e69562af978681a2bcda7e6ffcbdb560c2f3697618fd4dc442066d97e0"
+  },
+  "private_diagnostic": {
+    "word_ending_positions": 1546,
+    "paragraphs": 37,
+    "prior_disagreements_rechecked": 99,
+    "prior_groups": {
+      "MODEL_DISAGREEMENT_PRESERVED": {
+        "MODEL_DISAGREEMENT_PRESERVED": 62,
+        "AGREES_AFTER_CHANGE": 1
+      },
+      "UNRESOLVED_READING": {
+        "AGREES_AFTER_CHANGE": 23,
+        "UNRESOLVED_READING": 13
+      }
+    },
+    "prior_disagreements_now_agree": 24,
+    "new_disagreements": 0,
+    "current_disagreements": 75,
+    "outcome_counts": {
+      "MODEL_DISAGREEMENT_PRESERVED": 62,
+      "AGREES_AFTER_CHANGE": 24,
+      "UNRESOLVED_READING": 13
+    },
+    "guarded_before": {
+      "internal_reference_marked": 4405,
+      "internal_predicted_marked": 4275,
+      "internal_covered": 4275,
+      "internal_correct": 4152,
+      "final_reference_marked": 1253,
+      "final_predicted_marked": 1207,
+      "final_covered": 1206,
+      "final_correct": 1155,
+      "letters": 7263,
+      "letter_errors": 352,
+      "letters_no_case": 5717,
+      "letter_errors_no_case": 253,
+      "words": 1546,
+      "word_errors": 221,
+      "evaluated_cases": 37,
+      "internal_precision": 0.9712280701754386,
+      "internal_coverage": 0.9704880817253121,
+      "final_precision": 0.9569179784589892,
+      "final_coverage": 0.9624900239425379,
+      "der": 0.04846482169902244,
+      "der_no_case": 0.044253979359804095,
+      "wer": 0.1429495472186287
+    },
+    "guarded_after": {
+      "internal_reference_marked": 4405,
+      "internal_predicted_marked": 4275,
+      "internal_covered": 4275,
+      "internal_correct": 4152,
+      "final_reference_marked": 1253,
+      "final_predicted_marked": 1232,
+      "final_covered": 1231,
+      "final_correct": 1179,
+      "letters": 7263,
+      "letter_errors": 328,
+      "letters_no_case": 5717,
+      "letter_errors_no_case": 253,
+      "words": 1546,
+      "word_errors": 219,
+      "evaluated_cases": 37,
+      "internal_precision": 0.9712280701754386,
+      "internal_coverage": 0.9704880817253121,
+      "final_precision": 0.9569805194805194,
+      "final_coverage": 0.9824421388667198,
+      "der": 0.04516040203772546,
+      "der_no_case": 0.044253979359804095,
+      "wer": 0.14165588615782665
+    },
+    "reference_scope": "Private local paired diagnosis. The file's pointing, reuse rights, and independent review are unverified for gold use.",
+    "gold_paragraphs_admitted": 0
+  },
+  "aud03_external_evidence": {
+    "status_v14": "BLOCKED_EXTERNAL",
+    "scope": "New source screening with no corpus material downloaded or admitted.",
+    "candidates": [
+      {
+        "name": "NEMLAR Written Corpus",
+        "source": "https://www.medar.info/The_Nemlar_Project/Publications/WC_design_final.pdf",
+        "rights_source": "https://catalogue.elra.info/en-us/repository/browse/ELRA-W0042/",
+        "locator": "Specifications sec. 1, 2.1 and 2.2, ELRA-W0042 catalogue and terms",
+        "observation": "Includes a fully vowelized layer and scientific press text. The consortium retains copyright and ELRA distributes the corpus under controlled licensing. A corpus-level licence, independent case-ending adjudication and the seven-discipline academic split were not established."
+      },
+      {
+        "name": "Arabic Punctuation Dataset, Arabic Book Chapters",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10859254/",
+        "rights_source": "https://huggingface.co/datasets/asas-ai/arabic_punctuation",
+        "locator": "Data collection, component ABC and original source terms",
+        "observation": "Authors report item sources with CC BY-NC 4.0 and manual punctuation labels. Independent Arabic vowel and case-ending labels were not established."
+      }
+    ],
+    "open_requirements": [
+      "1000 licensed academic paragraphs across all seven disciplines and independent reference review, including written case-ending policy and allowable variants.",
+      "Complete model-bound training inventory and overlap audit, including supervised, MLM and pseudo-labeled inputs, at text, work, family and edition level.",
+      "Independent classical holdout and final benchmark receipts. Diagnostic scores do not certify the acceptance thresholds."
+    ],
+    "training_scope_baseline": "Previously screened released Tashkeela train, val and test against the 37 private paragraphs. Complete model-bound MLM and noisy-student inventories remain unavailable."
+  }
+}

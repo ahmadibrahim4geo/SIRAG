@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status_v14": "PASS",
+  "date": "2026-12-12",
+  "gate": "G15-04",
+  "scope": "All registered Tanzil verses wrapped as protected quotes, each with unprotected Arabic and one fixed protected example (EPSG, DOI, URL, math).",
+  "source_sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+  "model_format": "catt-encoder-only-stitched-v2",
+  "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "source_characters_changed": 0,
+  "protected_quotes_changed": 0,
+  "protected_other_examples_changed": 0,
+  "fixture_types": [
+    "Quran",
+    "EPSG",
+    "DOI",
+    "URL",
+    "math"
+  ],
+  "cases": 6236,
+  "neural_marked_clusters": 18708,
+  "trials_with_neural_marks": 6236
+}

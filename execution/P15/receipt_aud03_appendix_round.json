@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "status_v14": "BLOCKED_EXTERNAL",
+  "observed_at": "2026-12-12T20:28:23+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "scope": "Licensed independent academic held-out discovery, CATT training provenance and appendix evidence",
+  "academic_paragraphs_required": 1000,
+  "qualified_paragraphs_admitted": 0,
+  "required_disciplines": [
+    "geography",
+    "hydrology",
+    "remote-sensing",
+    "science",
+    "medicine",
+    "engineering",
+    "humanities"
+  ],
+  "search_scope": [
+    "Arabic and English: Arabic diacritization, academic prose, paragraphs and gold annotations",
+    "ACL Anthology and public dataset cards for new 2025–2026 corpora",
+    "Publisher and repository records with separate licensing and provenance review",
+    "مدونة نصوص أكاديمية عربية مشكولة بالكامل فقرات علمية تشكيل يدوي مجموعة بيانات الاختبار",
+    "مدونة عربية نصوص علمية مشكولة حركات فقرات مرجعية التشكيل الآلي"
+  ],
+  "candidates": [
+    {
+      "id": "DIA2",
+      "url": "https://aclanthology.org/volumes/2026.osact-1/",
+      "scope": "paper abstract and release data card",
+      "dataset_url": "https://huggingface.co/datasets/DIA2-Arabic/DIA2-Tashkeela-Gold",
+      "finding": "General release uses automatic diacritization; gold subset declares Tashkeela lineage. Its source family is also named by CATT."
+    },
+    {
+      "id": "BAREC",
+      "url": "https://huggingface.co/datasets/CAMeL-Lab/BAREC-Corpus-v1.0",
+      "scope": "release card, data-field schema",
+      "finding": "CC BY-SA 4.0; readability labels at sentence level. No aligned full human-reference academic paragraph column."
+    },
+    {
+      "id": "MultiDiac",
+      "url": "https://aclanthology.org/2026.lrec-1.40.pdf",
+      "locator": "§3, p. 2 of PDF",
+      "dataset_url": "https://huggingface.co/datasets/herwoww/MultiDiac582",
+      "finding": "106 manually constructed and reviewed Arabic sentences. Academic paragraph and domain denominators are absent.",
+      "dataset_registry_probe": {
+        "status": 401,
+        "reason": "HTTPError"
+      },
+      "dataset_license": "UNVERIFIED"
+    },
+    {
+      "id": "Wild2MaxDiacs",
+      "url": "https://aclanthology.org/2024.acl-long.792/",
+      "scope": "paper description",
+      "finding": "Word diacritization in context, including partially diacritized source genres. Different evaluation unit and domain."
+    },
+    {
+      "id": "Wiki proper names",
+      "url": "https://aclanthology.org/2025.wikinlp-1.8/",
+      "scope": "abstract",
+      "finding": "Manually pointed names, not academic paragraphs."
+    },
+    {
+      "id": "Arabian Journal of Scientific Research",
+      "url": "https://doaj.org/toc/2708-0463",
+      "scope": "journal record",
+      "finding": "Publisher lead for lawful text selection. Item-by-item licensing and gold annotation must be established before admitting paragraphs."
+    },
+    {
+      "id": "VoiceOfArabic-2026",
+      "url": "https://voiceofarabic.net/articles/1807",
+      "scope": "method and sample description",
+      "finding": "Twenty texts split equally between full and selective pointing. The fully pointed group is mainly poetry. It does not supply the academic paragraph denominator."
+    }
+  ],
+  "model": {
+    "sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "publication": "https://arxiv.org/html/2407.03236#S3.SS1",
+    "release": "https://github.com/abjadai/catt/releases/tag/v2",
+    "named_training_stages": [
+      "BERT pretraining from X and news",
+      "Tashkeela supervised data",
+      "Noisy Student pseudo-labelled pretraining subset"
+    ],
+    "known_family_overlap": [
+      "DIA2-Tashkeela-Gold and reported CATT supervised Tashkeela: shared family; exact case count unavailable"
+    ],
+    "official_training_asset": {
+      "url": "https://github.com/abjadai/catt/releases/download/v2/dataset.zip",
+      "size_bytes": 209268505,
+      "github_reported_digest": null,
+      "archive_index_probe": {
+        "first_status": 302,
+        "redirect_host": "release-assets.githubusercontent.com",
+        "redirect_path": "/github-production-release-asset/823001365/fff5e145-fd81-4378-bd6c-03bec0c61e9a",
+        "followup_status": 501
+      },
+      "complete_model_bound_inventory": false,
+      "verified_archive_directory": {
+        "asset_bytes": 209268505,
+        "range": "bytes=209202948-209268504",
+        "github_status": 302,
+        "status": 206,
+        "content_range": "bytes 209202948-209268504/209268505",
+        "central_list": [
+          "dataset/",
+          "dataset/train/",
+          "dataset/train/train.txt",
+          "dataset/val/",
+          "dataset/val/val.txt",
+          "dataset/test/",
+          "dataset/test/test.txt"
+        ],
+        "advertised_entries": 7,
+        "bytes_read": 65557
+      },
+      "inspection_limit": "ZIP directory and range metadata only. Train/validation/test files are named; no model-bound stage inventory or corpus contents inspected."
+    },
+    "exact_overlap_checks_on_eligible_cases": 0,
+    "training_inventory_complete": false
+  },
+  "acceptance": "NOT_RUN",
+  "appendices_review": "execution/P15/p15_appendix_review.json",
+  "plos_live": {
+    "status": "PASS",
+    "source_sha256": "ca86baee690b37a4c872b95ed3f1314437f51dbebc7efdee89f69f3d0f7c923b",
+    "source": {
+      "pmcid": null,
+      "doi": "10.1371/journal.pone.0170929",
+      "title": "A new osteichthyan from the late Silurian of Yunnan, China",
+      "language": "en",
+      "article_type": "research-article",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    "access_level": "FULL_TEXT",
+    "claim_support": "NOT_CHECKED",
+    "paragraph_count": 45,
+    "table_count": 0,
+    "figure_count": 9,
+    "passages": [
+      {
+        "locator": "/article/body/sec[4]/sec[1]/p",
+        "section": "Field methods and preparation",
+        "text_sha256": "8116610f865219b9ea2692b36a4ce936aa1768515e3789d16c0bdc7fea599c3c",
+        "offsets_in_normalized_paragraph": [
+          520,
+          525
+        ],
+        "occurrences_in_paragraph": 1
+      }
+    ],
+    "matching_paragraph_count": 1,
+    "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0170929&type=manuscript",
+    "resolved_url": "https://plos-corpus-prod.storage.googleapis.com/10.1371/journal.pone.0170929/1/pone.0170929.xml"
+  },
+  "local_overlap_entry_point": "python -m scripts.evaluate_p15_aud03 --audit-training-overlap MANIFEST --out NEW_JSON",
+  "required_to_resume": [
+    "Rights-cleared academic gold with work, author, edition and source-family provenance",
+    "Model-bound complete training inventory or a documented independent overlap report for each stage",
+    "Resolve flags and run the frozen benchmark before updating G15-01–03"
+  ],
+  "observed_followup_at": "2026-12-13T03:48:39+00:00",
+  "appendix_rights_followup": {
+    "observed_at": "2026-12-13T04:03:45+00:00",
+    "qualified_paragraphs_admitted": 0,
+    "checked_new_candidate": "Arabic E-Book Corpus version 1",
+    "rights_record": "https://researchdata.se/en/catalogue/dataset/2024-145",
+    "finding": "CC BY 4.0 release record points to mixed-genre books. It does not document frozen human-annotated gold paragraphs in all seven disciplines.",
+    "training_overlap": "CATT stage coverage still unverified. Full academic inference and gate admission remain pending.",
+    "related_endpoint_receipt": "execution/P15/receipt_p15_appendix_endpoint_checks.json"
+  },
+  "published_geography_followup": {
+    "receipt": "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+    "onnx_processed_cases": 1085,
+    "training_prefix_complete_records_compared": 373412,
+    "training_prefix_exact_matches": 0,
+    "gold_paragraphs_admitted": 0,
+    "full_acceptance": "BLOCKED_EXTERNAL"
+  }
+}

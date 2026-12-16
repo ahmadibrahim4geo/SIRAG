@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-14T20:28:18.226779+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "scope": "Unified local closure across both Phase 15 master plan and Literature Review Assistant (LRA) plan on Windows, excluding deferred GitHub push/release, paid provider credentials, Linux runner, and external Shamela/AUD03-1000 corpora.",
+  "foreign_libraries_mos": {
+    "providers_registered": 30,
+    "mapped_crosswalk_sources": 36,
+    "configured_catalogue_routes": 31,
+    "crosswalk_access_counts": {
+      "BLOCKED_EXTERNAL": 2,
+      "NOT_RUN": 129,
+      "PARTIAL": 50
+    },
+    "live_probe_total": 30,
+    "live_status_counts": {
+      "PASS": 26,
+      "METADATA_EMPTY": 1,
+      "UNVERIFIED": 1,
+      "HTTP_ERROR": 2
+    },
+    "languages_passing": 9,
+    "languages_list": [
+      "ar",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ru",
+      "tr"
+    ],
+    "etd_live_passes": [
+      "hal",
+      "hal",
+      "zenodo",
+      "datacite",
+      "openaire",
+      "eric",
+      "openalex",
+      "nasa_ntrs"
+    ],
+    "recovery_simulation_status": "PASS",
+    "registries": [
+      "knowledge/academic-sources/mos_provider_registry.json",
+      "knowledge/academic-sources/etd_repository_registry.json",
+      "knowledge/academic-sources/journal_registry.json",
+      "execution/P15/mos_access_rights_matrix.json",
+      "execution/P15/mos_language_discipline_coverage.json"
+    ]
+  },
+  "arabic_and_geolex_mos": {
+    "geolex_concepts": 535,
+    "concepts_with_vocalized_arabic": 256,
+    "scientific_terms_total": 561,
+    "rhetoric_bank_q5_devices": 15,
+    "qac_split_a_cache_patterns": 612,
+    "catt_diagnostics": {
+      "sadeeddiac25_original": {
+        "internal_precision": 0.9651610430783703,
+        "internal_coverage": 0.9540505444011588,
+        "final_precision": 0.8979880439673459,
+        "final_coverage": 0.9461839530332681,
+        "der_no_case": 0.06155596937719843
+      },
+      "wikinews2024": {
+        "internal_precision": 0.9588815789473685,
+        "internal_coverage": 0.7679976003199573,
+        "final_precision": 0.8961811869730534,
+        "final_coverage": 0.8196030451332246,
+        "der_no_case": 0.21798192439105038
+      },
+      "tanzil_heldout_diagnostic": {
+        "internal_precision": 0.9595025182444239,
+        "internal_coverage": 0.9829140595070872,
+        "final_precision": 0.8880149812734083,
+        "final_coverage": 0.984417412285111,
+        "der_no_case": 0.04521469427213405
+      }
+    }
+  },
+  "sacee_and_citation_v4": {
+    "citation_card_v4_supported": true,
+    "csl_styles": [
+      "apa",
+      "chicago",
+      "ieee",
+      "arabic_academic"
+    ],
+    "multi_study_synthesis": "unit_conflict_and_contradiction_retention",
+    "capability_roles_updated": 16
+  },
+  "lra_closure": {
+    "version": "1.0.0",
+    "tasks_pass": 77,
+    "tasks_deferred_roadmap": 2,
+    "deferred_ids": [
+      "P07.03",
+      "P13.04"
+    ],
+    "tests_passed": 192,
+    "tests_skipped": 1,
+    "tests_failed": 0,
+    "mcp_tools": 41,
+    "mcp_lock_synced": true
+  },
+  "deferred_or_external_blockers": {
+    "G15-01..G15-03": "BLOCKED_EXTERNAL (no independent 1000-paragraph 7-discipline human-gold academic corpus nor full CATT pretraining inventory)",
+    "G15-06": "BLOCKED_EXTERNAL (no live Shamela authorized export or official service)",
+    "G15-12_G15-26_P15.09": "NOT_RUN (GitHub push, CI, Pages, and Release explicitly deferred by owner instruction)",
+    "LRA_P07.03_P13.04": "DEFERRED_ROADMAP (no paid provider accounts; Windows host without Linux)"
+  }
+}

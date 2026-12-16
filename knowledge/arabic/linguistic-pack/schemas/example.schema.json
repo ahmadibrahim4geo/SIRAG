@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALKPExampleRecord",
+  "type": "object",
+  "required": [
+    "example_id", "rule_id", "category", "example_kind",
+    "acceptability", "text", "context", "analysis", "rationale",
+    "discipline", "branch_id", "source_id", "schema_version"
+  ],
+  "properties": {
+    "example_id": { "type": "string", "pattern": "^EX-[A-Z0-9-]+-[0-9]{4,}$" },
+    "rule_id": { "type": "string" },
+    "category": { "type": "string", "pattern": "^AL(0[1-9]|[1-4][0-9]|50)$" },
+    "example_kind": { "type": "string", "enum": ["QURAN", "CLASSICAL", "MODERN", "SYNTHETIC"] },
+    "acceptability": { "type": "string", "enum": ["CORRECT", "VALID_VARIANT", "DISPUTED", "DEFINITE_ERROR", "AMBIGUOUS"] },
+    "text": { "type": "string", "minLength": 2 },
+    "context": { "type": "string", "minLength": 2 },
+    "analysis": { "type": "string", "minLength": 3 },
+    "rationale": { "type": "string", "minLength": 3 },
+    "discipline": { "type": "string", "minLength": 2 },
+    "branch_id": { "type": "string" },
+    "source_id": { "type": "string", "minLength": 1 },
+    "is_geographic_scientific": { "type": "boolean" },
+    "split_id": { "type": "string" },
+    "schema_version": { "type": "string", "const": "1.0" }
+  }
+}

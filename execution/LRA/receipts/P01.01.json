@@ -1,0 +1,38 @@
+{
+  "id": "P01.01",
+  "dependencies": [
+    "P00"
+  ],
+  "acceptance": "قرار معماري",
+  "status": "PASS",
+  "evidence": [
+    {
+      "path": "execution/LRA/policy-decisions.md",
+      "sha256": "9c7532323eed610c00629e596991a074d67286a2f9d20668c351789be0317378"
+    },
+    {
+      "path": "execution/LRA/test-results/lra-1.0.0-windows.txt",
+      "sha256": "4adfd0e7676e3eccac6acaec4dc64df5a3c1155827b94fde5d10f7bda58ce48b"
+    }
+  ],
+  "actual_changes": [
+    "execution/LRA/policy-decisions.md"
+  ],
+  "blockers": [],
+  "observed_scope": null,
+  "commit": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "tests": [
+    "test-results/lra-1.0.0-windows.txt"
+  ],
+  "observed_at_utc": "2026-12-14T10:20:07.151052+00:00",
+  "sha_before": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "sha_after": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "working_tree_delivery": true,
+  "input_sha256": "fe514e76cc18b46d100926760a1ca8f5bc8750230300915a0fe76d793517a5b6",
+  "evidence_tier": "E-T0",
+  "reviewer_kind": "AUTOMATED_AND_AGENT",
+  "tool_versions": {
+    "node": "v26.7.0",
+    "python": "3.14.7"
+  }
+}

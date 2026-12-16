@@ -1,0 +1,24 @@
+✔ E03 DOCX + PDF local extraction verifies original hashes and physical page/OOXML locators (522.2901ms)
+✔ E04 unavailable folder returns a real blocker (49.6478ms)
+✔ E24 isolated DOCX reader treats written instructions as text (242.5327ms)
+✔ E24 macro archive refused (246.935ms)
+✔ E25 traversal member refused (236.3083ms)
+✔ E25 linked directory refused (167.696ms)
+✔ E21 no source modifications or output when approval is missing (49.0124ms)
+✔ incremental custody keeps versions, identifies missing originals and copies by digest (477.5426ms)
+✔ copy refuses conflicting content already stored under the content name (198.6651ms)
+✔ scanned PDF uses approved local OCR and preserves unreviewed status (868.2663ms)
+✔ FTS is incremental, normalized Arabic hits return original text and locator (827.0543ms)
+✔ index cannot mutate an existing unrelated SQLite database (259.6567ms)
+✔ checkpoint publication writes approved file once (108.0262ms)
+✔ E26 metadata share filters private title/path and both private or signed files (51.8456ms)
+✔ E27 native MCP tools/list schema pins and stale session denial (74.7825ms)
+✔ E20 real SIRAG MCP produces a scoped DOCX with canonical evidence (389.3816ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5937.3584

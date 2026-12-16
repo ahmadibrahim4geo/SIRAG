@@ -3,7 +3,7 @@ from scripts.diacritization.morph_syntax_analyzer import analyze_tokens
 from scripts.diacritization.operations import run_dia_operation
 from .claim_and_numbers import audit_pair_deterministic
 from .evaluator import compute_mqm_score
-from .glossary import check_glossary_compliance
+from .glossary import check_glossary_compliance, glossary_term_key, load_shared_glossary, select_reviewed_geolex_terms
 from .multilingual_router import assess_translation_pair, check_script_invariants
 
 T1_DIRS = {"en-ar", "ar-en"}
@@ -31,6 +31,7 @@ def audit_translation_pair(
     target_diacritization_mode: str = "D0",
     mqm_profile: str = "SIRAG-MQM-derived-1-5-10",
     allow_hidden_pivot: bool = False,
+    geolex_concept_ids: list[str] | None = None,
 ) -> dict:
     """Audit a supplied source/target pair and report only the assurance reached."""
     if requested_level not in {"L0", "L1", "L2", "L3"}:
@@ -92,6 +93,32 @@ def audit_translation_pair(
 
     # S7: Deterministic verification (numbers, units, entities, claims, negations, glossary, BiDi, protected)
     det_issues = audit_pair_deterministic(source_text, final_target, direction=direction, protected_spans=protected_spans)
+    alignment = None
+    if geolex_concept_ids is not None:
+        geolex_terms, unresolved = select_reviewed_geolex_terms(geolex_concept_ids, direction)
+        inherited = project_glossary or [row for row in load_shared_glossary().get("entries", []) if row.get("status") == "LOCKED"]
+        source_language, target_language = direction.split("-", 1)
+        protected_lemmas = {glossary_term_key(row.get("lemma") or "") for row in inherited
+                            if row.get("source_language", source_language) == source_language and
+                            row.get("target_language", target_language) == target_language}
+        left_to_project, alternatives = [], {}
+        for row in geolex_terms:
+            lemma = glossary_term_key(row["lemma"])
+            if lemma in protected_lemmas:
+                left_to_project.append(row["term_id"])
+            else:
+                alternatives.setdefault(lemma, []).append(row)
+        additions = []
+        for candidates in alternatives.values():
+            forms = {glossary_term_key(row["approved_forms"][0]) for row in candidates}
+            if len(forms) == 1:
+                additions.extend(candidates)
+            else:
+                unresolved.extend({"concept_id":row["term_id"], "reason":"CONFLICTING_REVIEWED_TRANSLATIONS"}
+                                  for row in candidates)
+        project_glossary = [*inherited, *additions]
+        alignment = {"applied":additions, "unresolved":unresolved,
+                     "left_to_project_terms":left_to_project}
     gloss_issues = check_glossary_compliance(source_text, final_target, project_glossary=project_glossary,
                                            locked_entities=locked_entities, direction=direction)
     src_lang, _, tgt_lang = direction.partition("-")
@@ -111,6 +138,7 @@ def audit_translation_pair(
 
     return {
         "status": "DRAFT_AUDIT_COMPLETE",
+        **({"geolex_alignment":alignment} if alignment is not None else {}),
         "pipeline_stages_executed": [
             "S0", *(["S1b"] if direction.startswith("ar-") else []),
             "S2", *(["S6b_DIA"] if s6b_dia else []), "S7",

@@ -1,0 +1,10 @@
+{
+  "contract": {
+    "source_policy":"PROVIDED_ONLY",
+    "network_policy":"DENY",
+    "mode":"EXECUTE_LOCAL",
+    "source_root":"C:/replace-with-authorized-folder",
+    "permissions":{"read":true,"extract":true}
+  },
+  "spec": {"root":"C:/replace-with-authorized-folder","custody_id":"reviewer-local-library","include_text":true}
+}

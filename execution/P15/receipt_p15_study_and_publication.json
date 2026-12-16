@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T1",
+  "observed_at": "2026-12-12T14:24:51.665Z",
+  "scope": "One groundwater case study, one journal identity, four live DOI records and a publisher-only correction control.",
+  "journal": {
+    "candidate_id": "P15C-5519b7d54a7b2e26",
+    "plan_line": 1612,
+    "title": "Hydrology and Earth System Sciences",
+    "publisher": "Copernicus Publications",
+    "published_on_behalf_of": "European Geosciences Union",
+    "print_issn": "1027-5606",
+    "electronic_issn": "1607-7938",
+    "sources": [
+      "https://www.hydrology-and-earth-system-sciences.net/imprint.html",
+      "https://publishers.issn.org/resource/issn/1607-7938",
+      "https://publishers.issn.org/resource/ISSN-L/1027-5606"
+    ],
+    "article_license": "https://creativecommons.org/licenses/by/4.0/",
+    "article_license_source": "https://hess.copernicus.org/articles/25/2931/2021/"
+  },
+  "study": {
+    "article": {
+      "url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.html",
+      "http_status": 200,
+      "sha256": "fba5b8448251c2c73db7ecf67fa1259311528df77fe51b3d0aeb7c86dc8e4850",
+      "bytes": 367689,
+      "doi": "10.5194/hess-25-2931-2021",
+      "title": "Estimation of groundwater recharge from groundwater levels using nonlinear transfer function noise models and comparison to lysimeter data",
+      "version": "PUBLISHER_VERSION_OF_RECORD_HTML",
+      "pdf_url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.pdf"
+    },
+    "peer_review": {
+      "status": "PUBLISHER_RECORD_OBSERVED",
+      "source_url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021-discussion.html",
+      "final_decision_date": "2021-04-25",
+      "published_date": "2021-05-31"
+    },
+    "checked_scope": "Publisher sections 1–6, figures and tables cited in the audit. No raw series or model reproduction.",
+    "publication": {
+      "status": "UNVERIFIED",
+      "document_sha256": "fba5b8448251c2c73db7ecf67fa1259311528df77fe51b3d0aeb7c86dc8e4850",
+      "checked_at": "2026-12-12T14:22:33.103Z",
+      "sources": [
+        "https://hess.copernicus.org/articles/25/2931/2021/",
+        "https://api.crossref.org/works/10.5194%2Fhess-25-2931-2021"
+      ],
+      "coverage_limit": "No updates were returned by Crossref for this DOI. The unit discrepancy observed in the published versions remains unresolved."
+    },
+    "study": {
+      "status": "PARTIAL",
+      "study_id": "hess-wagna-case-study",
+      "work_id": "10.5194/hess-25-2931-2021",
+      "edition_id": "10.5194/hess-25-2931-2021:publisher-html",
+      "design": "observational-case-study",
+      "suggested_appraisal_tool": null,
+      "review": [
+        {
+          "domain": "selection",
+          "status": "PARTIAL",
+          "locator": "§§1–2, Fig. 1",
+          "recorded_rationale": "Observational proof of concept at one agricultural field in Wagna, Austria, with two lysimeters and one nearby well."
+        },
+        {
+          "domain": "measurement",
+          "status": "PARTIAL",
+          "locator": "§2, Fig. 2; §4.1",
+          "recorded_rationale": "Lysimeter seepage is a proxy for recharge at the well, about 12 m away. The paper reports outages and potential effects of different surrounding land use."
+        },
+        {
+          "domain": "analysis",
+          "status": "PARTIAL",
+          "locator": "§§3.5–3.6, Fig. 5",
+          "recorded_rationale": "The authors fitted a transfer-function noise model by nonlinear least squares, then assessed residual autocorrelation before choosing a 10-day step."
+        },
+        {
+          "domain": "limitations",
+          "status": "PARTIAL",
+          "locator": "§§4.3, 5.1–5.3",
+          "recorded_rationale": "Calibration subsets reuse one time series and parameter identifiability is limited. The paper reports site-specific assumptions about evaporation, runoff, snow and pumping."
+        },
+        {
+          "domain": "applicability",
+          "status": "PARTIAL",
+          "locator": "§§2, 5.2–5.3, 6",
+          "recorded_rationale": "The case supports comparison at this site. Independent tests in other hydrogeological and land-use settings are needed for transfer."
+        },
+        {
+          "domain": "aquifer",
+          "status": "PARTIAL",
+          "locator": "§2, Fig. 1",
+          "recorded_rationale": "The site is in the Mur valley with a shallow water table and coarse gravel; effects from a nearby abstraction are assumed small by the authors."
+        },
+        {
+          "domain": "period",
+          "status": "PARTIAL",
+          "locator": "§4.1, Table 2",
+          "recorded_rationale": "Temporal calibration in 2007–2016 and validation in 2017–2019, at the same site."
+        },
+        {
+          "domain": "depth_units",
+          "status": "PARTIAL",
+          "locator": "§2; §4.2; Fig. A2",
+          "recorded_rationale": "The paper reports a water-table depth of about 4 m. The rate at the same site and period is labelled per year in §2 and per day in §4.2."
+        },
+        {
+          "domain": "model_validation",
+          "status": "PARTIAL",
+          "locator": "§§3.4, 4.1, Table 2",
+          "recorded_rationale": "Comparison includes a separate time interval and local lysimeter data. Lysimeters were withheld during setup and calibration of the recharge-estimation models."
+        }
+      ],
+      "publication": {
+        "status": "UNVERIFIED",
+        "revision_bound": true,
+        "coverage_limit": "No updates were returned by Crossref for this DOI. The unit discrepancy observed in the published versions remains unresolved."
+      },
+      "requires_evidence_rereview": true,
+      "appraisal_decision": "NOT_RUN",
+      "claim_support": "NOT_CHECKED"
+    },
+    "units": {
+      "status": "CONFLICTING",
+      "quantity": "Mean recharge measured with two lysimeters at Wagna during 2007–2019",
+      "reported_value": 322,
+      "observed": [
+        {
+          "locator": "§2 Study site and field data",
+          "unit": "mm yr⁻¹"
+        },
+        {
+          "locator": "§4.2 Annual recharge rates",
+          "unit": "mm d⁻¹"
+        }
+      ],
+      "evidence_urls": [
+        "https://hess.copernicus.org/articles/25/2931/2021/",
+        "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.pdf"
+      ],
+      "outcome": "WITHHOLD_NUMERIC_REUSE_PENDING_CLARIFICATION"
+    },
+    "independent_human_appraisal": "NOT_RUN"
+  },
+  "live_cards": [
+    {
+      "ref_id": "hess-collenteur-2021",
+      "status": "VERIFIED",
+      "provider": "crossref",
+      "locator": "references",
+      "access_level": "METADATA_ONLY",
+      "verified_scope": "TITLE_AUTHOR_YEAR",
+      "is_fabricated_proof": false,
+      "title_matched": "Estimation of groundwater recharge from groundwater levels using nonlinear transfer function noise models and comparison to lysimeter data",
+      "year_matched": 2021,
+      "matched_fields": [
+        "title",
+        "year",
+        "author",
+        "doi"
+      ],
+      "providers_attempted": [
+        "crossref"
+      ],
+      "publication": {
+        "provider": "crossref",
+        "source_url": "https://api.crossref.org/works/10.5194%2Fhess-25-2931-2021",
+        "checked_at": "2026-12-12T14:22:33.103Z",
+        "status": "UNVERIFIED",
+        "signals": [],
+        "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+      },
+      "citation_card": {
+        "card": {
+          "schema_version": "3.0",
+          "citation_id": "cite-hess-collenteur-2021",
+          "claim_ids": [
+            "p15-study-scope-hess-collenteur-2021"
+          ],
+          "quote_type": "formal_only",
+          "source": {
+            "source_id": "hess-collenteur-2021",
+            "title": "Estimation of groundwater recharge from groundwater levels using nonlinear transfer function noise models and comparison to lysimeter data",
+            "year": 2021,
+            "doi": "10.5194/hess-25-2931-2021"
+          },
+          "locator": {},
+          "identity_status": "MATCHED",
+          "access_status": "METADATA_ONLY",
+          "extraction_method": "NONE",
+          "edition_match": "UNKNOWN",
+          "support_status": "NOT_CHECKED",
+          "quality_status": "NOT_REVIEWED",
+          "review_kind": "AUTOMATED",
+          "rights_status": "UNKNOWN",
+          "verification_status": "METADATA_ONLY",
+          "requires_manual_check": true
+        },
+        "audit": {
+          "valid": true,
+          "citation_id": "cite-hess-collenteur-2021",
+          "source_kind": "SCIENTIFIC_EVIDENCE",
+          "display_color": "ORANGE_DISCOVERY_ONLY",
+          "violations": [],
+          "support_established": false
+        },
+        "field_provenance": [
+          {
+            "field": "title",
+            "value": "Estimation of groundwater recharge from groundwater levels using nonlinear transfer function noise models and comparison to lysimeter data",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          },
+          {
+            "field": "year",
+            "value": 2021,
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          },
+          {
+            "field": "doi",
+            "value": "10.5194/hess-25-2931-2021",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          }
+        ],
+        "publication_signal": "VERIFIED",
+        "publication": {
+          "provider": "crossref",
+          "source_url": "https://api.crossref.org/works/10.5194%2Fhess-25-2931-2021",
+          "checked_at": "2026-12-12T14:22:33.103Z",
+          "status": "UNVERIFIED",
+          "signals": [],
+          "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+        },
+        "scope": "BIBLIOGRAPHIC_METADATA"
+      }
+    },
+    {
+      "ref_id": "hess-heudorfer-2024",
+      "status": "VERIFIED",
+      "provider": "crossref",
+      "locator": "references",
+      "access_level": "METADATA_ONLY",
+      "verified_scope": "TITLE_AUTHOR_YEAR",
+      "is_fabricated_proof": false,
+      "title_matched": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+      "year_matched": 2024,
+      "matched_fields": [
+        "title",
+        "year",
+        "author",
+        "doi"
+      ],
+      "providers_attempted": [
+        "crossref"
+      ],
+      "publication": {
+        "provider": "crossref",
+        "source_url": "https://api.crossref.org/works/10.5194%2Fhess-28-525-2024",
+        "checked_at": "2026-12-12T14:22:33.340Z",
+        "status": "UNVERIFIED",
+        "signals": [],
+        "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+      },
+      "citation_card": {
+        "card": {
+          "schema_version": "3.0",
+          "citation_id": "cite-hess-heudorfer-2024",
+          "claim_ids": [
+            "p15-study-scope-hess-heudorfer-2024"
+          ],
+          "quote_type": "formal_only",
+          "source": {
+            "source_id": "hess-heudorfer-2024",
+            "title": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+            "year": 2024,
+            "doi": "10.5194/hess-28-525-2024"
+          },
+          "locator": {},
+          "identity_status": "MATCHED",
+          "access_status": "METADATA_ONLY",
+          "extraction_method": "NONE",
+          "edition_match": "UNKNOWN",
+          "support_status": "NOT_CHECKED",
+          "quality_status": "NOT_REVIEWED",
+          "review_kind": "AUTOMATED",
+          "rights_status": "UNKNOWN",
+          "verification_status": "METADATA_ONLY",
+          "requires_manual_check": true
+        },
+        "audit": {
+          "valid": true,
+          "citation_id": "cite-hess-heudorfer-2024",
+          "source_kind": "SCIENTIFIC_EVIDENCE",
+          "display_color": "ORANGE_DISCOVERY_ONLY",
+          "violations": [],
+          "support_established": false
+        },
+        "field_provenance": [
+          {
+            "field": "title",
+            "value": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          },
+          {
+            "field": "year",
+            "value": 2024,
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          },
+          {
+            "field": "doi",
+            "value": "10.5194/hess-28-525-2024",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          }
+        ],
+        "publication_signal": "VERIFIED",
+        "publication": {
+          "provider": "crossref",
+          "source_url": "https://api.crossref.org/works/10.5194%2Fhess-28-525-2024",
+          "checked_at": "2026-12-12T14:22:33.340Z",
+          "status": "UNVERIFIED",
+          "signals": [],
+          "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+        },
+        "scope": "BIBLIOGRAPHIC_METADATA"
+      }
+    },
+    {
+      "ref_id": "crossref-documented-updated-record",
+      "status": "RETRACTED",
+      "provider": "crossref",
+      "locator": "references",
+      "access_level": "METADATA_ONLY",
+      "verified_scope": "DOI",
+      "is_fabricated_proof": false,
+      "title_matched": null,
+      "year_matched": null,
+      "matched_fields": [
+        "doi"
+      ],
+      "providers_attempted": [
+        "crossref"
+      ],
+      "publication": {
+        "provider": "crossref",
+        "source_url": "https://api.crossref.org/works/10.1186%2F1752-2897-7-8",
+        "checked_at": "2026-12-12T14:22:33.507Z",
+        "status": "RETRACTED_NOTICE",
+        "signals": [
+          {
+            "relation": "updated-by",
+            "doi": "10.1186/s13032-016-0032-y",
+            "type": "retraction"
+          },
+          {
+            "relation": "updated-by",
+            "doi": "10.1186/s13032-016-0032-y",
+            "type": "retraction"
+          },
+          {
+            "relation": "updated-by",
+            "doi": "10.1186/1752-2897-7-8",
+            "type": "retraction"
+          }
+        ],
+        "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+      },
+      "citation_card": {
+        "card": {
+          "schema_version": "3.0",
+          "citation_id": "cite-crossref-documented-updated-record",
+          "claim_ids": [
+            "p15-study-scope-crossref-documented-updated-record"
+          ],
+          "quote_type": "formal_only",
+          "source": {
+            "source_id": "crossref-documented-updated-record",
+            "title": null,
+            "year": null,
+            "doi": "10.1186/1752-2897-7-8"
+          },
+          "locator": {},
+          "identity_status": "MATCHED",
+          "access_status": "METADATA_ONLY",
+          "extraction_method": "NONE",
+          "edition_match": "UNKNOWN",
+          "support_status": "NOT_CHECKED",
+          "quality_status": "RETRACTED",
+          "review_kind": "AUTOMATED",
+          "rights_status": "UNKNOWN",
+          "verification_status": "METADATA_ONLY",
+          "requires_manual_check": true
+        },
+        "audit": {
+          "valid": true,
+          "citation_id": "cite-crossref-documented-updated-record",
+          "source_kind": "SCIENTIFIC_EVIDENCE",
+          "display_color": "ORANGE_DISCOVERY_ONLY",
+          "violations": [],
+          "support_established": false
+        },
+        "field_provenance": [
+          {
+            "field": "doi",
+            "value": "10.1186/1752-2897-7-8",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          }
+        ],
+        "publication_signal": "RETRACTED",
+        "publication": {
+          "provider": "crossref",
+          "source_url": "https://api.crossref.org/works/10.1186%2F1752-2897-7-8",
+          "checked_at": "2026-12-12T14:22:33.507Z",
+          "status": "RETRACTED_NOTICE",
+          "signals": [
+            {
+              "relation": "updated-by",
+              "doi": "10.1186/s13032-016-0032-y",
+              "type": "retraction"
+            },
+            {
+              "relation": "updated-by",
+              "doi": "10.1186/s13032-016-0032-y",
+              "type": "retraction"
+            },
+            {
+              "relation": "updated-by",
+              "doi": "10.1186/1752-2897-7-8",
+              "type": "retraction"
+            }
+          ],
+          "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+        },
+        "scope": "BIBLIOGRAPHIC_METADATA"
+      }
+    },
+    {
+      "ref_id": "crossref-documented-notice",
+      "status": "UPDATE_NOTICE_REVIEW_REQUIRED",
+      "provider": "crossref",
+      "locator": "references",
+      "access_level": "METADATA_ONLY",
+      "verified_scope": "DOI",
+      "is_fabricated_proof": false,
+      "title_matched": null,
+      "year_matched": null,
+      "matched_fields": [
+        "doi"
+      ],
+      "providers_attempted": [
+        "crossref"
+      ],
+      "publication": {
+        "provider": "crossref",
+        "source_url": "https://api.crossref.org/works/10.1186%2Fs13032-016-0032-y",
+        "checked_at": "2026-12-12T14:22:33.668Z",
+        "status": "UPDATE_NOTICE_REVIEW_REQUIRED",
+        "signals": [
+          {
+            "relation": "update-to",
+            "doi": "10.1186/1752-2897-7-8",
+            "type": "retraction"
+          },
+          {
+            "relation": "update-to",
+            "doi": "10.1186/1752-2897-7-8",
+            "type": "retraction"
+          }
+        ],
+        "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+      },
+      "citation_card": {
+        "card": {
+          "schema_version": "3.0",
+          "citation_id": "cite-crossref-documented-notice",
+          "claim_ids": [
+            "p15-study-scope-crossref-documented-notice"
+          ],
+          "quote_type": "formal_only",
+          "source": {
+            "source_id": "crossref-documented-notice",
+            "title": null,
+            "year": null,
+            "doi": "10.1186/s13032-016-0032-y"
+          },
+          "locator": {},
+          "identity_status": "MATCHED",
+          "access_status": "METADATA_ONLY",
+          "extraction_method": "NONE",
+          "edition_match": "UNKNOWN",
+          "support_status": "NOT_CHECKED",
+          "quality_status": "NOT_REVIEWED",
+          "review_kind": "AUTOMATED",
+          "rights_status": "UNKNOWN",
+          "verification_status": "METADATA_ONLY",
+          "requires_manual_check": true
+        },
+        "audit": {
+          "valid": true,
+          "citation_id": "cite-crossref-documented-notice",
+          "source_kind": "SCIENTIFIC_EVIDENCE",
+          "display_color": "ORANGE_DISCOVERY_ONLY",
+          "violations": [],
+          "support_established": false
+        },
+        "field_provenance": [
+          {
+            "field": "doi",
+            "value": "10.1186/s13032-016-0032-y",
+            "origin": "crossref",
+            "status": "MATCHED_METADATA"
+          }
+        ],
+        "publication_signal": "UPDATE_NOTICE_REVIEW_REQUIRED",
+        "publication": {
+          "provider": "crossref",
+          "source_url": "https://api.crossref.org/works/10.1186%2Fs13032-016-0032-y",
+          "checked_at": "2026-12-12T14:22:33.668Z",
+          "status": "UPDATE_NOTICE_REVIEW_REQUIRED",
+          "signals": [
+            {
+              "relation": "update-to",
+              "doi": "10.1186/1752-2897-7-8",
+              "type": "retraction"
+            },
+            {
+              "relation": "update-to",
+              "doi": "10.1186/1752-2897-7-8",
+              "type": "retraction"
+            }
+          ],
+          "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+        },
+        "scope": "BIBLIOGRAPHIC_METADATA"
+      }
+    }
+  ],
+  "publisher_correction": {
+    "original_url": "https://hess.copernicus.org/articles/28/525/2024/",
+    "notice_locators": [
+      "Corrigendum §§2–4",
+      "Publisher article notice before download"
+    ],
+    "reported_scope": "Station-feature pairing error in the out-of-sample code. The notice identifies revised figures and performance tables, and says in-sample results remain unchanged.",
+    "publisher_notice_bytes": 1774180,
+    "bibliography": {
+      "status": "CITATION_AUDIT_COMPLETE",
+      "total": 1,
+      "status_counts": {
+        "UPDATE_RELATION_REVIEW_REQUIRED": 1
+      },
+      "planned_provider_chain": [
+        "crossref",
+        "datacite",
+        "openalex",
+        "arxiv",
+        "openlibrary"
+      ],
+      "annotate_copy_requested": false,
+      "results": [
+        {
+          "ref_id": "hess-heudorfer-2024",
+          "status": "UPDATE_RELATION_REVIEW_REQUIRED",
+          "provider": "crossref",
+          "locator": "references",
+          "access_level": "METADATA_ONLY",
+          "verified_scope": "TITLE_AUTHOR_YEAR",
+          "is_fabricated_proof": false,
+          "title_matched": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+          "year_matched": 2024,
+          "matched_fields": [
+            "title",
+            "year",
+            "author",
+            "doi"
+          ],
+          "providers_attempted": [
+            "crossref"
+          ],
+          "publication": {
+            "provider": "crossref",
+            "source_url": "https://api.crossref.org/works/10.5194%2Fhess-28-525-2024",
+            "checked_at": "2026-12-12T14:23:55.456Z",
+            "status": "UNVERIFIED",
+            "signals": [],
+            "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+          },
+          "publisher_notices": [
+            {
+              "doi": "10.5194/hess-28-525-2024",
+              "source_url": "https://hess.copernicus.org/articles/28/525/2024/hess-28-525-2024-corrigendum.pdf",
+              "checked_at": "2026-12-12T14:23:54.834Z",
+              "source_sha256": "1693bfbe2701bec5cb157cae38feb5acdf9d12bdc18b827cc544a1947e76caee",
+              "status": "SUPPLIED_NOTICE_REVIEW_REQUIRED"
+            }
+          ]
+        }
+      ],
+      "citation_cards": [
+        {
+          "card": {
+            "schema_version": "3.0",
+            "citation_id": "cite-corrected",
+            "claim_ids": [
+              "affected-oos-results"
+            ],
+            "quote_type": "formal_only",
+            "source": {
+              "source_id": "hess-heudorfer-2024",
+              "title": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+              "year": 2024,
+              "doi": "10.5194/hess-28-525-2024"
+            },
+            "locator": {},
+            "identity_status": "MATCHED",
+            "access_status": "METADATA_ONLY",
+            "extraction_method": "NONE",
+            "edition_match": "UNKNOWN",
+            "support_status": "NOT_CHECKED",
+            "quality_status": "NOT_REVIEWED",
+            "review_kind": "AUTOMATED",
+            "rights_status": "UNKNOWN",
+            "verification_status": "METADATA_ONLY",
+            "requires_manual_check": true
+          },
+          "audit": {
+            "valid": true,
+            "citation_id": "cite-corrected",
+            "source_kind": "SCIENTIFIC_EVIDENCE",
+            "display_color": "ORANGE_DISCOVERY_ONLY",
+            "violations": [],
+            "support_established": false
+          },
+          "field_provenance": [
+            {
+              "field": "title",
+              "value": "On the challenges of global entity-aware deep learning models for groundwater level prediction",
+              "origin": "crossref",
+              "status": "MATCHED_METADATA"
+            },
+            {
+              "field": "year",
+              "value": 2024,
+              "origin": "crossref",
+              "status": "MATCHED_METADATA"
+            },
+            {
+              "field": "doi",
+              "value": "10.5194/hess-28-525-2024",
+              "origin": "crossref",
+              "status": "MATCHED_METADATA"
+            }
+          ],
+          "publication_signal": "UPDATE_RELATION_REVIEW_REQUIRED",
+          "publication": {
+            "provider": "crossref",
+            "source_url": "https://api.crossref.org/works/10.5194%2Fhess-28-525-2024",
+            "checked_at": "2026-12-12T14:23:55.456Z",
+            "status": "UNVERIFIED",
+            "signals": [],
+            "coverage_limit": "Updates present in the Crossref DOI record at lookup time. Check the publisher and other registers separately."
+          },
+          "publisher_notices": [
+            {
+              "doi": "10.5194/hess-28-525-2024",
+              "source_url": "https://hess.copernicus.org/articles/28/525/2024/hess-28-525-2024-corrigendum.pdf",
+              "checked_at": "2026-12-12T14:23:54.834Z",
+              "source_sha256": "1693bfbe2701bec5cb157cae38feb5acdf9d12bdc18b827cc544a1947e76caee",
+              "status": "SUPPLIED_NOTICE_REVIEW_REQUIRED"
+            }
+          ],
+          "scope": "BIBLIOGRAPHIC_METADATA"
+        }
+      ]
+    },
+    "export": {
+      "scope": "ordinary citation drafting",
+      "accepted_count": 0,
+      "excluded": [
+        {
+          "id": "hess-heudorfer-2024",
+          "reason": "Identity or publication status requires review"
+        }
+      ],
+      "rendered_count": 0
+    }
+  },
+  "limitations": [
+    "The publisher notice was observed against the publisher page and supplied explicitly to the route. No automated scanning of arbitrary publisher sites was performed.",
+    "A metadata match or a read publisher notice does not establish claim support. No exhaustive review of publication updates or study quality was performed."
+  ]
+}

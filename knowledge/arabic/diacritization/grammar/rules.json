@@ -1,5 +1,13 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "numeric_complements": {
+    "id": "GRAM-NUM-P15-01",
+    "source_ref": "GRAM-ACC-01 / GRAM-GEN-01",
+    "singular_accusative": {"مترا": "مترًا", "كيلومترا": "كيلومترًا", "مليمترا": "مليمترًا", "سنتيمترا": "سنتيمترًا", "محطة": "محطةً", "عينة": "عينةً", "درجة": "درجةً"},
+    "decimal_units": ["مترا", "كيلومترا", "مليمترا", "سنتيمترا"],
+    "plural_genitive": ["أحواض", "محطات", "عينات", "درجات", "أمتار"],
+    "singular_genitive": ["متر", "كيلومتر", "مليمتر", "سنتيمتر", "محطة", "عينة", "درجة"]
+  },
   "shared_sirag_refs": ["AR-SYN-001", "AR-SYN-002", "AR-SYN-003", "AR-SYN-004", "AR-SYN-005", "AR-SYN-006", "VAR-HAMZA-MASOOL", "VAR-KILTA-AGREEMENT"],
   "case_and_mood_rules": [
     {"id": "GRAM-NOM-01", "role": "nominative_subject_or_naib", "mark": "\u064f", "tanwin": "\u064c", "triggers": ["مبتدأ", "خبر", "فاعل", "نائب فاعل", "اسم كان"], "source_ref": "AR07/AlNahwAlWafi"},

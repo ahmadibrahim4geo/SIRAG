@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T1",
+  "attempts": [
+    {
+      "pmcid": "PMC12444015",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444015/fullTextXML",
+      "doi": "10.12688/gatesopenres.16363.1",
+      "source_sha256": "bdefc2c1c5fe696c50646a316cded716b06447b1a16bc43fd1701d913903225a",
+      "observed_access": "ABSTRACT_AVAILABLE",
+      "status_v14": "PARTIAL",
+      "reason": "ITEM_RIGHTS_UNVERIFIED on initial parser; no passage exported"
+    },
+    {
+      "pmcid": "PMC12444015",
+      "status_v14": "BLOCKED_EXTERNAL",
+      "reason": "Provider unreachable on retry after expanded license parsing"
+    },
+    {
+      "pmcid": "PMC6743742",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6743742/fullTextXML",
+      "status_v14": "BLOCKED_EXTERNAL",
+      "reason": "Provider unreachable"
+    }
+  ],
+  "live_rights_cleared_passages": 0,
+  "fixture_extraction_test": "tests/test_p15_arabic_diacritization_hybrid.py"
+}

@@ -1,0 +1,413 @@
+{
+  "europe_pmc": {
+    "provider_id": "europe_pmc",
+    "exact_query": "TITLE_ABS:\"systematic review reporting\"",
+    "language": "en",
+    "limit": 40,
+    "max_pages": 2,
+    "filters": {},
+    "protocol_sha256": null,
+    "search_id": "search:da38d0f525ce7d47b8917fdd4a1d93ed8fda943b6e0157ea2ebe02bc31f8be4f",
+    "request_digest": "da38d0f525ce7d47b8917fdd4a1d93ed8fda943b6e0157ea2ebe02bc31f8be4f",
+    "status": "PARTIAL",
+    "records": [
+      {
+        "record_id": "record:a84dd241742de2311c766df27d67a2a62654f8c559d6d12ac7c9da59c6ea5153",
+        "title": "Autonomic symptom burden in adults with tilt-table test-confirmed postural orthostatic tachycardia syndrome and migraine versus tension-type headache: a cross-sectional pilot study",
+        "year": 2026,
+        "doi": "10.21203/rs.3.rs-11470249/v1",
+        "url": null,
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:5bf5589d13555061b1af89043d928e4088a107ac91150bf009f3a32e0955bf92",
+        "title": "Letter to the editor on: \"Formal joint preparation appears to not be necessary for surgical treatment of ankle fractures with tibiotalocalcaneal nailing: a systematic review\".",
+        "year": 2026,
+        "doi": "10.1007/s00590-026-04973-x",
+        "url": "https://europepmc.org/article/MED/42782388",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:003d143289ce4e0bb58524159d8a53b5df1a0ccae542b6e990bf0e9ce40b9df6",
+        "title": "Deep learning reconstruction for accelerated spine MRI: a systematic review and exploratory meta-analysis.",
+        "year": 2026,
+        "doi": "10.1016/j.ejrad.2026.113379",
+        "url": "https://europepmc.org/article/MED/43166153",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:add930d53539c2ab293cc89c6e735fdb10be60cc36fe40a89b777be20ae91590",
+        "title": "Health risk assessment of inorganic arsenic: an umbrella review.",
+        "year": 2026,
+        "doi": "10.1515/reveh-2025-0124",
+        "url": "https://europepmc.org/article/MED/42494104",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:6a0081f227766a213f23035bdb38f9110020fe4ca407b695e2c3827da41fa28a",
+        "title": "Articular compliance and tolerance to residual incongruity after intra-articular fracture: A hypothesis-driven narrative review.",
+        "year": 2026,
+        "doi": "10.1016/j.injury.2026.113850",
+        "url": "https://europepmc.org/article/MED/42976428",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:60de87da5c7ab630997bd908280ce468b1325b6643e136b2497b096777a37ca1",
+        "title": "Effectiveness of Palliative Care Approaches in the Community: A Systematic Review.",
+        "year": 2026,
+        "doi": "10.1177/08258597261497091",
+        "url": "https://europepmc.org/article/MED/42873542",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:19dfe07bb40c9155d67effeb60ea6832f1da54bec74eac24fa835e6f625cca4b",
+        "title": "Exploring stigma of physical health conditions across low and lower-middle income countries: a secondary analysis of a global systematic review.",
+        "year": 2026,
+        "doi": "10.3389/fpubh.2026.1912141",
+        "url": "https://europepmc.org/articles/PMC13713842",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:3e9821e8843681a1b034751e9a0ffd375df5d2b85acdac0f4dce9412ec2f063a",
+        "title": "Evidence summary and nurse-led algorithm development of clinical guidance documents on sexual health for female breast cancer survivors: A systematic review.",
+        "year": 2026,
+        "doi": "10.1016/j.apnr.2026.152116",
+        "url": "https://europepmc.org/article/MED/42547143",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:57752736291c647e124e9256809bd4deec8aba147eaaa5fc36c4fcbd52ea203a",
+        "title": "Diagnostic Yield of Sequencing for Prenatal Diagnosis of Fetal Structural Anomalies: An Updated Systematic Review.",
+        "year": 2026,
+        "doi": "10.1002/pd.70112",
+        "url": "https://europepmc.org/articles/PMC13170049",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:43de2e2a9b644e29f16b16edd88bfb9de929df1dd2bb47f36dd09aa0672067fb",
+        "title": "Exercise-induced irisin-BDNF signaling in aging: implications for cognitive decline, sarcopenia, and neurodegeneration. A narrative review.",
+        "year": 2026,
+        "doi": "10.4081/ejtm.2026.15846",
+        "url": "https://europepmc.org/articles/PMC13688303",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:36a30d4fdd808175e1ba9da6d17d321db5114a4b59e882c9d6e9815a1a37be96",
+        "title": "Post-pneumonectomy syndrome in adults: a qualitative systematic review of treatment evidence, pathophysiology, and diagnosis.",
+        "year": 2026,
+        "doi": "10.21037/jtd-2026-1196",
+        "url": "https://europepmc.org/articles/PMC13559437",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:dc2fabdcfc5e0db332210b95c47c3ed13e49478276ac0078690a82be5090c75c",
+        "title": "Wearable sensing in eating episode monitoring: an updated systematic review protocol.",
+        "year": 2025,
+        "doi": "10.1136/bmjopen-2024-092175",
+        "url": "https://europepmc.org/articles/PMC12207139",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:55730a50e9110553d3c0e92ae46d7fec961db9559ac27952ba800c49e15e60b6",
+        "title": "Evolution and Prospects of Sustainable Investment in Emerging Economies: A Literature Review",
+        "year": 2025,
+        "doi": "10.20944/preprints202503.2066.v1",
+        "url": null,
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:9580f224ace333b6f9f1d651acdfaba0ceb6f49cf7c190d95ab9c0d1ed1c5552",
+        "title": "Endoscopic-Assisted Chronic Subdural Hematoma Evacuation as an Adjunct to Middle Meningeal Artery Embolization: A Case Series and Systematic Review.",
+        "year": 2026,
+        "doi": "10.5137/1019-5149.jtn.49362-25.2",
+        "url": "https://europepmc.org/article/MED/42541773",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:60236d4a3585ee8a9a6c7509c34b87ce193fefb8930381d50915010bf105a5d4",
+        "title": "Systematic review reporting quality within dermatology: Bibliometric trends compared with general medicine and general surgery from 2008 to 2017.",
+        "year": 2022,
+        "doi": "10.1016/j.jaad.2021.07.056",
+        "url": "https://europepmc.org/article/MED/34403704",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:6fc82484dc991e8bacfb6972ec06f692b12cad1ca477344a4a14de71387b6888",
+        "title": "Demystifying upper limb hybrid prostheses-a scoping review.",
+        "year": 2025,
+        "doi": "10.3389/fresc.2025.1610336",
+        "url": "https://europepmc.org/articles/PMC12665667",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:9e95e1c1645d74440b790407a07b9d8b76ab73b6be597da29f8a1e331fd7d449",
+        "title": "Predictive model for CRT risk in cancer patients with central venous access devices: a systematic review and meta-analysis.",
+        "year": 2025,
+        "doi": "10.3389/fmed.2025.1580920",
+        "url": "https://europepmc.org/articles/PMC12245904",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:02cb91af7528792bb6a7923a337c78ac103ed09d5fe7279f5d2dab27de549b03",
+        "title": "Interventions to prevent or treat obesity in adult Indigenous Australians: A systematic review.",
+        "year": 2025,
+        "doi": "10.1016/j.orcp.2025.04.003",
+        "url": "https://europepmc.org/article/MED/40240214",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:8a8400290437d41ee17f1501334e78df0d1542730196e0a3573752266c5372c4",
+        "title": "Journal instructions to authors submitting veterinary systematic reviews are inconsistent and often inadequate.",
+        "year": 2025,
+        "doi": "10.2460/ajvr.24.10.0304",
+        "url": "https://europepmc.org/article/MED/39892401",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:a0b5af48dc5f10fd85d5f5e91eb76ffde527b7a7caab30f822b2a1e0f29c5ab0",
+        "title": "Effect of vaccine education intervention on vaccine uptake and vaccine knowledge among older adults: A systematic review with meta-analysis.",
+        "year": 2025,
+        "doi": "10.1016/j.vaccine.2025.127182",
+        "url": "https://europepmc.org/article/MED/40318347",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:3d5a70e9d3dc684467e4acec54d437fc5e18e3566facd12ede9855495aabb7f8",
+        "title": "Physical and psychological predictors for persistent and recurrent non-specific neck pain: a protocol for a systematic review and meta-analysis.",
+        "year": 2025,
+        "doi": "10.1136/bmjopen-2024-094967",
+        "url": "https://europepmc.org/articles/PMC12083338",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:32c10678566f33bab3866b2371ec7730098736488a071d26bd15264cfe99f578",
+        "title": "Four-strain probiotic exerts a positive effect on irritable bowel syndrome symptoms occurring in inflammatory bowel diseases in absence of inflammation (train-IBD trial).",
+        "year": 2025,
+        "doi": "10.4292/wjgpt.v16.i2.101268",
+        "url": "https://europepmc.org/articles/PMC12188889",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:b77c034e50e209f9071f2c6534cd07154d13b8d9d9faf8fbbaec1ce032ff7542",
+        "title": "Effect of Abutment Height on Marginal Bone Loss Around Dental Implants: A Systematic Review.",
+        "year": 2024,
+        "doi": "10.11607/ijp.8174",
+        "url": "https://europepmc.org/article/MED/38381988",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:f14eb2e674f82b3ffc001c66ea0fa035cd180d9743662e7fbbf07d1b3d1e4e8f",
+        "title": "Efficacy and Safety of Amivantamab in Advanced or Metastatic EGFR-Mutant Non-Small Cell Lung Cancer: A Systematic Review.",
+        "year": 2024,
+        "doi": "10.3390/jcm13185489",
+        "url": "https://europepmc.org/articles/PMC11432208",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:e0f7f0983e1c380d9ebf0b27477b45b48f02b726907daad5a5e575368e64f75c",
+        "title": "Food waste management practices in hospital foodservices and their associated greenhouse gas emissions: potential for increased environmental sustainability.",
+        "year": 2025,
+        "doi": "10.3389/fnut.2025.1541657",
+        "url": "https://europepmc.org/articles/PMC12106006",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:7075ba6a1b3246b87e16707454d307814611a7e22228a6c5b004cf14ac034f1c",
+        "title": "Patient-Reported Outcome Measures for Pelvic Organ Prolapse: A Systematic Review Using the COnsensus-Based Standards for the Selection of Health Measurement Instruments (COSMIN) Checklist.",
+        "year": 2025,
+        "doi": "10.1111/1471-0528.17971",
+        "url": "https://europepmc.org/articles/PMC11625655",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:1aff8d586305d6421f2753f9fdee4cfcb2963b411292180739acc2b4a8cd6a48",
+        "title": "Implementing the 27 PRISMA 2020 Statement items for systematic reviews in the sport and exercise medicine, musculoskeletal rehabilitation and sports science fields: the PERSiST (implementing Prisma in Exercise, Rehabilitation, Sport medicine and SporTs science) guidance.",
+        "year": 2022,
+        "doi": "10.1136/bjsports-2021-103987",
+        "url": "https://europepmc.org/articles/PMC8862073",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:a6e3e5dd8b9a8ac5fe6c54bd7376ced9bccd2d90965462808607529320539687",
+        "title": "Understanding service users and other stakeholders' engagement in maternal and newborn health services research: A systematic review of evidence from low- and middle-income countries.",
+        "year": 2024,
+        "doi": "10.1371/journal.pone.0309888",
+        "url": "https://europepmc.org/articles/PMC11602069",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:8ec31b9a655f1a8efe5d4a3142f357393346eafb976bd10d9abd5bfd09d89773",
+        "title": "Cost-effectiveness of neuropsychological rehabilitation for acquired brain injuries: Update of Stolwyk et al.'s (2019) review.",
+        "year": 2025,
+        "doi": "10.1111/jnp.12387",
+        "url": "https://europepmc.org/articles/PMC11891378",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:1545586d15540dd6fdc7dcf1f67dc9baea03dcf3e7a6f23d0decbe2af33792cd",
+        "title": "Long-term results of staged management of complex lisfranc and chopart injury: a retrospective cohort study and systematic literature review.",
+        "year": 2025,
+        "doi": "10.1007/s00068-024-02747-w",
+        "url": "https://europepmc.org/articles/PMC11761783",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:27e0119a40c195deb7b03e188ebfc7fab490b3e06a38bbd2b8fa4fa6f294e175",
+        "title": "Healthcare Professionals' Knowledge, Attitudes, and Practices in the Assessment, and Management of Sickle-Cell Disease: A Meta-Aggregative Review.",
+        "year": 2024,
+        "doi": "10.3390/diseases12070156",
+        "url": "https://europepmc.org/articles/PMC11276276",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:4a6bd8cd5aef7ae17480adc0efe874f20ad7cc207ad0d096b2ae546438154483",
+        "title": "Author instructions in biomedical journals infrequently address systematic review reporting and methodology: a cross-sectional study.",
+        "year": 2024,
+        "doi": "10.1016/j.jclinepi.2023.11.008",
+        "url": "https://europepmc.org/article/MED/37993073",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:9154c1991d27ce1752652a48a89dd0bec6c6832d4ae3262dc40423a51cb1094c",
+        "title": "Systematic reviews: Structure, form and content.",
+        "year": 2021,
+        "doi": "10.1177/1750458921994693",
+        "url": "https://europepmc.org/articles/PMC8406371",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:131fbc0d1044b4e32deac3b5856abf3c6afd045914b2c7f2a045204bb85a6464",
+        "title": "Beau's Lines and COVID-19; A Systematic Review on Their Association.",
+        "year": 2024,
+        "doi": "10.3390/pathogens13030265",
+        "url": "https://europepmc.org/articles/PMC10974365",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:79fe409172e6c879bc1410dca701f49220d9006e2aa1f31f0c4bbba1ce03a1d0",
+        "title": "Genetically modified animals as models of neurodevelopmental conditions: A review of systematic review reporting quality.",
+        "year": 2024,
+        "doi": "10.1177/23982128241287279",
+        "url": "https://europepmc.org/articles/PMC11489925",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:4447943ac8ab20f24a4d4de92dcf00971b610189013d1ab850b2c418df2f1583",
+        "title": "Genetically-modified animals as models of neurodevelopmental conditions: a review of systematic review reporting quality",
+        "year": 2023,
+        "doi": "10.31222/osf.io/s5xd4",
+        "url": null,
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:920c0b99b8fc79e9c1156e06ddb38fe4bf7c2cdc67da5247d5add8f29040f38c",
+        "title": "Systematic review reporting: how can we do better?",
+        "year": 2018,
+        "doi": "10.11124/jbisrir-2017-003959",
+        "url": "https://europepmc.org/article/MED/30335035",
+        "access_candidate": "unknown"
+      },
+      {
+        "record_id": "record:a7dc5df773978adc803bcd94ad8d3a5e1278256d1d0c4643f48148fb2507b8e6",
+        "title": "Effect of librarian collaboration on otolaryngology systematic review and meta-analysis quality.",
+        "year": 2024,
+        "doi": "10.5195/jmla.2024.1774",
+        "url": "https://europepmc.org/articles/PMC11412119",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:3eb5a69bfdd0efbf8e19b85e6603dbe19e492a3e9a661bbeb40e3180e2efda3d",
+        "title": "Impact of healthcare interventions on distress following acute musculoskeletal/orthopaedic injury: a scoping review of systematic reviews.",
+        "year": 2024,
+        "doi": "10.1136/bmjopen-2024-085778",
+        "url": "https://europepmc.org/articles/PMC11261706",
+        "access_candidate": "provider_reports_open"
+      },
+      {
+        "record_id": "record:e8b2db11c6866a9715550167d33ace2366b74d82fd9415874d4376766469d446",
+        "title": "Rates of venous thromboembolism and use of thromboprophylaxis after major orthopedic surgery in patients with congenital hemophilia A or B: a systematic review.",
+        "year": 2024,
+        "doi": "10.1016/j.jtha.2023.12.036",
+        "url": "https://europepmc.org/article/MED/38215910",
+        "access_candidate": "unknown"
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "requested_cursor": null,
+        "returned": 25
+      },
+      {
+        "page": 2,
+        "requested_cursor": "AoIIP268fCg1MzA1NzAyOQ==",
+        "returned": 25
+      }
+    ],
+    "events": [
+      {
+        "executed_at": "2026-12-14T09:45:12.238Z",
+        "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22systematic+review+reporting%22%29&format=json&pageSize=25&cursorMark=*",
+        "attempt": 1,
+        "http_status": 200
+      },
+      {
+        "executed_at": "2026-12-14T09:45:15.901Z",
+        "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22systematic+review+reporting%22%29&format=json&pageSize=25&cursorMark=AoIIP268fCg1MzA1NzAyOQ%3D%3D",
+        "attempt": 1,
+        "reason": "TIMEOUT"
+      },
+      {
+        "executed_at": "2026-12-14T09:45:24.913Z",
+        "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22systematic+review+reporting%22%29&format=json&pageSize=25&cursorMark=AoIIP268fCg1MzA1NzAyOQ%3D%3D",
+        "attempt": 2,
+        "http_status": 200
+      }
+    ],
+    "next_cursor": "AoIIPzx/eyg0Nzk5MjgyNg==",
+    "reported_count": 117,
+    "fetched_count": 50,
+    "dropped_without_title": 0,
+    "completed": false,
+    "failure_reason": null,
+    "coverage": "BOUNDED_OR_INTERRUPTED"
+  },
+  "crossref_retraction": {
+    "status": "PARTIAL_METADATA",
+    "mismatches": [],
+    "doi": "10.1007/s11277-021-09072-0",
+    "title": "RETRACTED ARTICLE: Deep Reinforcement Learning-Based Smart Manufacturing Plants with a Novel Digital Twin Training Model",
+    "year": 2021,
+    "access_level": "METADATA_ONLY",
+    "publication_status": "RETRACTED_NOTICE",
+    "peer_review": "UNVERIFIED",
+    "claim_support": "UNVERIFIED",
+    "publication_updates": [
+      {
+        "relation": "updated-by",
+        "doi": "10.1007/s11277-021-09072-0",
+        "type": "retraction"
+      },
+      {
+        "relation": "updated-by",
+        "doi": "10.1007/s11277-021-09072-0",
+        "type": "retraction"
+      },
+      {
+        "relation": "update-to",
+        "doi": "10.1007/s11277-021-09072-0",
+        "type": "retraction"
+      },
+      {
+        "relation": "update-to",
+        "doi": "10.1007/s11277-021-09072-0",
+        "type": "retraction"
+      }
+    ],
+    "author_families": [
+      "She"
+    ],
+    "source_url": "https://api.crossref.org/works/10.1007%2Fs11277-021-09072-0",
+    "checked_at": "2026-12-14T09:45:32.480Z"
+  }
+}

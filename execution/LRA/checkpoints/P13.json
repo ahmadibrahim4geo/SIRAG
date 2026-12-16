@@ -1,0 +1,19 @@
+{
+  "phase": "P13",
+  "status": "PASS",
+  "scope": "Windows",
+  "deferred_task_ids": [
+    "P13.04"
+  ],
+  "checked_at_utc": "2026-12-14T10:20:07.151052+00:00",
+  "task_ids": [
+    "P13.01",
+    "P13.02",
+    "P13.03",
+    "P13.04",
+    "P13.05"
+  ],
+  "dependencies": [
+    "P12"
+  ]
+}

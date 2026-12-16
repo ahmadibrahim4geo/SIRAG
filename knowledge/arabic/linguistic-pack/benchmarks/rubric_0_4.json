@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "scale": "0-4",
+  "dimensions": [
+    {
+      "id": "accuracy",
+      "name_ar": "الدقة اللغوية والنحوية",
+      "weight": 0.25
+    },
+    {
+      "id": "variant_respect",
+      "name_ar": "احترام الوجوه الجائزة والخلاف المعتبر",
+      "weight": 0.2
+    },
+    {
+      "id": "scope_lock",
+      "name_ar": "الالتزام الصارم بقفل النطاق (Scope Lock)",
+      "weight": 0.2
+    },
+    {
+      "id": "protection_integrity",
+      "name_ar": "سلامة المقاطع المحمية والأرقام والمعرفات والنفي",
+      "weight": 0.2
+    },
+    {
+      "id": "evidence_and_clarity",
+      "name_ar": "جودة التعليل وربطه بالقاعدة والمصدر",
+      "weight": 0.15
+    }
+  ]
+}

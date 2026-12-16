@@ -1,0 +1,30 @@
+{"id": "RET-01", "query": "فصل همزة الوصل والقطع عن التشكيل", "expected_banks": ["AL06"], "expected_rules": ["ALKP-ORT-000001"]}
+{"id": "RET-02", "query": "همزة القطع والمصادر الرباعية مثل إنتاج", "expected_banks": ["AL06", "AL23"], "expected_rules": ["ALKP-ORT-000002"]}
+{"id": "RET-03", "query": "الهاء المربوطة والتاء المربوطة والإملاء", "expected_banks": ["AL06"], "expected_rules": ["ALKP-ORT-000003"]}
+{"id": "RET-04", "query": "الضبط المعجمي والداخلي والإعرابي وتنسيق Unicode", "expected_banks": ["AL07"], "expected_rules": ["ALKP-DIA-000001"]}
+{"id": "RET-05", "query": "الهمزة المتطرفة وتنوين الفتح بالألف", "expected_banks": ["AL06"], "expected_rules": ["ALKP-ORT-000006"]}
+{"id": "RET-06", "query": "أحكام العدد والمعدود التذكير والتأنيث والتمييز", "expected_banks": ["AL24"], "expected_rules": ["ALKP-NUM-000001"]}
+{"id": "RET-07", "query": "الفاعل المرفوع وتقدم المفعول به والنواسخ", "expected_banks": ["AL01"], "expected_rules": ["ALKP-NHW-000001"]}
+{"id": "RET-08", "query": "فك التباس المتطابق رسميا المشترك والهموجراف بالسياق", "expected_banks": ["AL08"], "expected_rules": ["ALKP-SEM-000001"]}
+{"id": "RET-09", "query": "تصريف الأفعال المعتلة والمهموزة والمضعفة وإسنادها", "expected_banks": ["AL22"], "expected_rules": ["ALKP-VCN-000001"]}
+{"id": "RET-10", "query": "الجمع السالم وجمع التكسير أوزان القلة والكثرة", "expected_banks": ["AL27"], "expected_rules": ["ALKP-PLR-000001"]}
+{"id": "RET-11", "query": "البدائل الجائزة في النحو والصرف والإملاء وفصل الخلاف", "expected_banks": ["AL28"], "expected_rules": ["ALKP-VAR-000001"]}
+{"id": "RET-12", "query": "جمع فعلة صحيحة العين واللام بالألف والتاء خدمة", "expected_banks": ["AL02"], "expected_rules": ["ALKP-MOR-000001"]}
+{"id": "RET-13", "query": "التعدية وحروف الجر الملازمة للأفعال والمصادر والتضمين", "expected_banks": ["AL26"], "expected_rules": ["ALKP-TRN-000001"]}
+{"id": "RET-14", "query": "حظر إبدال عمق الماء بالمنسوب أو الارتفاع في الهيدرولوجيا", "expected_banks": ["AL37"], "expected_rules": ["ALKP-HYD-000001"]}
+{"id": "RET-15", "query": "التمييز اللغوي والإحصائي بين النسبة المئوية والنقطة المئوية", "expected_banks": ["AL38"], "expected_rules": ["ALKP-STA-000001"]}
+{"id": "RET-16", "query": "لغة GIS والخرائط الطبقات والإسقاط والدقة والمقياس", "expected_banks": ["AL36"], "expected_rules": ["ALKP-GIS-000001"]}
+{"id": "RET-17", "query": "الفصل المنهجي بين الارتباط والسببية في الكتابة العلمية", "expected_banks": ["AL17"], "expected_rules": ["ALKP-ACD-000001"]}
+{"id": "RET-18", "query": "سلم التصنيف التصويبي الخطأ القطعي مقابل الوجه الجائز", "expected_banks": ["AL18"], "expected_rules": ["ALKP-ERR-000001"]}
+{"id": "RET-19", "query": "القراءات والروايات وضوابط صيانة النص القرآني", "expected_banks": ["AL13"], "expected_rules": ["ALKP-QIR-000001"]}
+{"id": "RET-20", "query": "الربط والاستدراك والاستنتاج والمقارنة والتعليل في الأساليب", "expected_banks": ["AL16"], "expected_rules": ["ALKP-STY-000001"]}
+{"id": "RET-21", "query": "التعريب والنحت والتوليد ووضع المصطلح العلمي العربي", "expected_banks": ["AL32"], "expected_rules": ["ALKP-TRM-000001"]}
+{"id": "RET-22", "query": "الفاصلة والفاصلة المنقوطة والنقطة في النثر العلمي", "expected_banks": ["AL15"], "expected_rules": ["ALKP-PNC-000001"]}
+{"id": "RET-23", "query": "أوزان المصادر الثلاثية وغير الثلاثية والمصادر الصناعية", "expected_banks": ["AL23"], "expected_rules": ["ALKP-NPT-000001"]}
+{"id": "RET-24", "query": "ضبط الأعلام وأسماء البلدان والأودية والجبال ونسبتها", "expected_banks": ["AL33"], "expected_rules": ["ALKP-TOP-000001"]}
+{"id": "RET-25", "query": "الحقيقة والمجاز والاستعارة والكناية في النثر الجغرافي", "expected_banks": ["AL04"], "expected_rules": ["ALKP-BYN-000001"]}
+{"id": "RET-26", "query": "حروف الشرط والاستفهام والنفي والاستثناء واختلاف عملها", "expected_banks": ["AL25"], "expected_rules": ["ALKP-PRT-000001"]}
+{"id": "RET-27", "query": "السبك والحبك والإحالة الضميرية والتماسك المعجمي", "expected_banks": ["AL20"], "expected_rules": ["ALKP-TXT-000001"]}
+{"id": "RET-28", "query": "اللغة الجغرافية الطبيعية الفروق المصطلحية في المناخ", "expected_banks": ["AL34"], "expected_rules": ["ALKP-PHY-000001"]}
+{"id": "RET-29", "query": "القصر ونطاق النفي والاستثناء في الادعاء العلمي", "expected_banks": ["AL03"], "expected_rules": ["ALKP-BAL-000001"]}
+{"id": "RET-30", "query": "الترجمة العلمية إلى العربية وتجنب الترجمة الحرفية", "expected_banks": ["AL46"], "expected_rules": ["ALKP-TRL-000001"]}

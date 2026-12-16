@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-14T20:05:00+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "scope": "LOCAL_CLOSURE_AND_VERIFICATION_ROUND_2026_12_14",
+  "diacritization_and_qac": {
+    "fixes_applied": [
+      "UNAMBIGUOUS_MABNI lookup in _internal_morph_vocalize fixing الذين -> الَّذِينَ and preventing double-shadda in hybrid guard",
+      "Canonical sun-letter gemination helper attach_definite_article shared across morph_syntax_analyzer and selective_engine (النَّقْل, الرَّصْد, التَّحَقُّق)",
+      "Exclusion of افتعل/انفعل verbs starting with التـ (التقى, التزم) from definite-article assimilation",
+      "Proper internal handling of الله (اللَّه) and proclitic و/ف + invariant/attested forms"
+    ],
+    "qac_split_a_dev_extraction": {
+      "status_v14": "PASS",
+      "external_artifact": "qac_dev_abstract_patterns.json",
+      "sha256": "acacc481f61070f98897a0b62d0f7fdada421a55df2fb3cfcae0cc1e34df0a4",
+      "development_verses": 4989,
+      "held_out_overlap": 0,
+      "considered_stems": 40095,
+      "abstract_templates": 612,
+      "kept_outside_repo": true
+    },
+    "dev_confidence_calibration": {
+      "status_v14": "PASS",
+      "stratum": "TANZIL_DEV_200_SLICE",
+      "artifact_sha256": "b4afe8a0e4376a52ba9b9bb0c3fee96a385cbc78815217a5295138a78fddee69",
+      "selected_operating_point": {
+        "min_probability": 0.5,
+        "min_margin": 0.03,
+        "internal_precision": 0.9702,
+        "internal_coverage": 0.9791,
+        "final_precision": 0.9183,
+        "final_coverage": 0.9843,
+        "der_no_case": 0.039
+      }
+    },
+    "padt_after_fixes": {
+      "status_v14": "PARTIAL",
+      "artifact_sha256": "8d0e05a0526db16d52865066a88b88aada9b38691b600a2410d3df2ade0fe1c1",
+      "sentences": 680,
+      "eligible_arabic_surface_words": 17758,
+      "pos_coverage_over_eligible": 0.5011,
+      "pos_compatibility_on_decisions": 0.8871,
+      "internal_precision": 0.9387,
+      "internal_coverage": 0.0642,
+      "final_precision": 0.9017,
+      "final_coverage": 0.1007
+    },
+    "aud03_catt_eo_int8_diagnostic": {
+      "status_v14": "BLOCKED_EXTERNAL",
+      "artifact_sha256": "ff1655908b3c11316c62e70c4bb5fbafabfc52bcc838dca9340747e2ca5fb8d2",
+      "sadeeddiac25_original": {
+        "rule_only": {"internal_precision": 0.8565, "internal_coverage": 0.1675, "final_precision": 0.8800, "final_coverage": 0.1585, "der_no_case": 0.6653},
+        "guarded_neural": {"internal_precision": 0.9652, "internal_coverage": 0.9541, "final_precision": 0.8980, "final_coverage": 0.9462, "der_no_case": 0.0616}
+      },
+      "wikinews2024": {
+        "rule_only": {"internal_precision": 0.8632, "internal_coverage": 0.1317, "final_precision": 0.9817, "final_coverage": 0.1190, "der_no_case": 0.7327},
+        "guarded_neural": {"internal_precision": 0.9589, "internal_coverage": 0.7680, "final_precision": 0.8962, "final_coverage": 0.8196, "der_no_case": 0.2180}
+      },
+      "tanzil_heldout_diagnostic": {
+        "rule_only": {"internal_precision": 0.8164, "internal_coverage": 0.1012, "final_precision": 0.7440, "final_coverage": 0.1614, "der_no_case": 0.7235},
+        "guarded_neural": {"internal_precision": 0.9595, "internal_coverage": 0.9829, "final_precision": 0.8880, "final_coverage": 0.9844, "der_no_case": 0.0452}
+      },
+      "remaining_blocker": "No independent 1,000-paragraph reference-diacritized MSA corpus across the 7 planned disciplines, and no complete model-bound pretraining overlap inventory."
+    }
+  },
+  "csl_and_roundtrip": {
+    "status_v14": "PASS",
+    "engine": "citeproc-js",
+    "engine_version": "2.4.63",
+    "styles_tested": ["apa-7", "chicago-18-notes"],
+    "locales_tested": ["en-US", "ar"],
+    "item_types_tested": ["article-journal", "book", "thesis", "report", "dataset", "paper-conference"],
+    "roundtrip_formats": ["ris", "bibtex", "csl"],
+    "tamper_detection_verified": true,
+    "university_custom_csl_guide": "BLOCKED_EXTERNAL: no institutional CSL guide supplied"
+  },
+  "ocr_and_pdf_readback": {
+    "status_v14": "PASS",
+    "tesseract_sha256": "babb405f4366b480d02cd8ff2bac8d497170f6c1711ce6f3d5d8bf0fb7fa6ed9",
+    "ocr_languages": "ara+eng",
+    "thesis_pdf_sha256": "bddb632e53deacb42b1efc84259fac6156b71505a4f67eadd8428797680e09de",
+    "thesis_pdf_pages": 356,
+    "native_text_pages": 349,
+    "image_only_pages": 7,
+    "selective_diacritics_profile": {
+      "arabic_letters": 461209,
+      "arabic_marks": 100935,
+      "overall_mark_ratio": 0.2188,
+      "full_diacritization_blocks_ge_65pct": 0,
+      "suitable_for": ["PDF_EXTRACTION", "LOCAL_OCR", "SELECTIVE_DIACRITIZATION_SAFETY", "READ_ONLY_CITATION_AUDIT"],
+      "unsuitable_for": ["GOLD_FULL_DIACRITIZATION_BENCHMARK"]
+    },
+    "pdf_passages_extracted": 8067,
+    "table_cell_candidates": 137,
+    "raster_ocr_verified_pages": 3,
+    "private_text_stored_in_repo": false
+  },
+  "word_com_complex_verification": {
+    "status_v14": "PASS",
+    "word_version": "16.0",
+    "source_sha256": "94a0b9612e6fd025f9125521e5bf497233bc45bfae09159d86763bbf27ad1b2e",
+    "reviewed_docx_sha256": "5b0c95f3f77b1215d560fae6c26bcf0f8c9770abb9064047ef06710c8d604728",
+    "rendered_pdf_sha256": "1195ce62bb798d9050f6f0ed20a67edd986f44b60418c705205f3843fc7bb018",
+    "footnotes": 1,
+    "tables": 1,
+    "comments": 3,
+    "managed_fields": ["ZOTERO", "ENDNOTE"],
+    "quran_quotations_preserved": 1,
+    "red_highlight_runs": true,
+    "pdf_readback_verified": true
+  },
+  "live_open_sources_and_mcp": {
+    "mcp_tools": 41,
+    "discovery_en_records": 30,
+    "discovery_ar_records": 30,
+    "discovery_etd_records": 10,
+    "plos_fulltext_status": "PASS",
+    "plos_paragraphs": 45,
+    "plos_license": "http://creativecommons.org/licenses/by/4.0/",
+    "copernicus_live_probe": "BLOCKED_EXTERNAL",
+    "europe_pmc_live_probe": "BLOCKED_EXTERNAL"
+  },
+  "deferred_external_items": {
+    "shamela_live_corpus": "BLOCKED_EXTERNAL",
+    "aud03_1000_paragraph_7_discipline_gold": "BLOCKED_EXTERNAL",
+    "lra_linux_e29_p13_04": "DEFERRED_ROADMAP",
+    "lra_paid_provider_e07_p07_03": "DEFERRED_ROADMAP",
+    "git_push_ci_pages_release_p15_09": "NOT_RUN"
+  }
+}

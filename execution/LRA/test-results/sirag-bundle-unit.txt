@@ -1,0 +1,10 @@
+test_antigravity_stages_the_short_entry_and_exact_full_workflow (test_build_skill_bundle.BundleTests.test_antigravity_stages_the_short_entry_and_exact_full_workflow) ... ok
+test_archive_verifier_checks_source_bytes_before_running_fixtures (test_build_skill_bundle.BundleTests.test_archive_verifier_checks_source_bytes_before_running_fixtures) ... ok
+test_build_integrity_and_refusal (test_build_skill_bundle.BundleTests.test_build_integrity_and_refusal) ... ok
+test_linked_ancestor_cannot_escape_repository (test_build_skill_bundle.BundleTests.test_linked_ancestor_cannot_escape_repository) ... skipped 'Directory symlink and NTFS junction unavailable'
+test_secret_and_missing_manifest_rejected_before_output (test_build_skill_bundle.BundleTests.test_secret_and_missing_manifest_rejected_before_output) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.752s
+
+OK (skipped=1)

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "audit_scope": "knowledge/arabic/linguistic-pack",
+  "authored_pack_license": "MIT",
+  "distributable_in_mit_pack": true,
+  "bundled_restricted_corpora_count": 0,
+  "local_cache_policy": "external_reference_only_never_bundled",
+  "source_license_classes": {
+    "MIT_SIRAG_ORIGINAL": {
+      "bundled": true,
+      "commercial_ok": true,
+      "components": ["schemas", "rules", "lessons", "profiles", "scripts/alkp", "authored_examples"]
+    },
+    "CC_BY_3_0": {
+      "bundled": false,
+      "external_reference": "Tanzil Quran Simple",
+      "attribution_required": true,
+      "dev_citations_in_pack": 20,
+      "full_corpus_bundled": false
+    },
+    "GPL_3_0": {
+      "bundled": false,
+      "external_reference": "Quranic Arabic Corpus 0.4",
+      "policy": "REFERENCE_ONLY_OUTSIDE_REPO",
+      "full_corpus_bundled": false
+    },
+    "CC_BY_NC_SA_4_0": {
+      "bundled": false,
+      "external_reference": "UD Arabic PADT",
+      "policy": "NON_COMMERCIAL_EVAL_ONLY_OUTSIDE_REPO",
+      "full_corpus_bundled": false
+    },
+    "NON_COMMERCIAL_EVAL": {
+      "bundled": false,
+      "external_reference": "SadeedDiac-25",
+      "policy": "LOCAL_EVAL_ONLY_NEVER_BUNDLED",
+      "full_corpus_bundled": false
+    }
+  },
+  "checks": {
+    "no_raw_nc_or_gpl_files_in_repo_pack": true,
+    "tanzil_split_isolation_verified": true,
+    "sqlite_excluded_from_full_bundle_zip": true
+  }
+}

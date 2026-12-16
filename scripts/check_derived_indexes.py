@@ -92,6 +92,49 @@ def check_all(repo: Path = ROOT) -> dict:
         "ok": db_rules == src_rules and db_kb == src_kb,
     })
 
+    # 3. ALKP FTS5 index (Phase 15B)
+    alkp_root = repo / "knowledge/arabic/linguistic-pack"
+    alkp_db = alkp_root / "indexes/alkp_fts5.sqlite"
+    if alkp_db.exists():
+        alkp_rules_files = sorted((alkp_root / "rules").glob("AL*.jsonl"))
+        alkp_lessons_idx = alkp_root / "lessons/lessons_index.jsonl"
+        alkp_variants = alkp_root / "exceptions/permissible_variants_and_disputes.jsonl"
+        alkp_examples_files = [p for p in sorted((alkp_root / "examples").glob("*.jsonl")) if "scenario" not in p.name]
+        con = sqlite3.connect(alkp_db)
+        try:
+            db_alkp_rules = con.execute("SELECT count(*) FROM rules_fts").fetchone()[0]
+            db_alkp_lessons = con.execute("SELECT count(*) FROM lessons_fts").fetchone()[0]
+            db_alkp_variants = con.execute("SELECT count(*) FROM variants_fts").fetchone()[0]
+            db_alkp_examples = con.execute("SELECT count(*) FROM examples_fts").fetchone()[0]
+        finally:
+            con.close()
+        src_alkp_rules = _jsonl_count(alkp_rules_files)
+        src_alkp_lessons = _jsonl_count([alkp_lessons_idx])
+        src_alkp_variants = _jsonl_count([alkp_variants])
+        src_alkp_examples = _jsonl_count(alkp_examples_files)
+        checks.append({
+            "index": "knowledge/arabic/linguistic-pack/indexes/alkp_fts5.sqlite",
+            "sha256": _sha256(alkp_db),
+            "tables": {
+                "rules_fts": {"source": src_alkp_rules, "indexed": db_alkp_rules, "drift": src_alkp_rules - db_alkp_rules},
+                "lessons_fts": {"source": src_alkp_lessons, "indexed": db_alkp_lessons, "drift": src_alkp_lessons - db_alkp_lessons},
+                "variants_fts": {"source": src_alkp_variants, "indexed": db_alkp_variants, "drift": src_alkp_variants - db_alkp_variants},
+                "examples_fts": {"source": src_alkp_examples, "indexed": db_alkp_examples, "drift": src_alkp_examples - db_alkp_examples},
+            },
+            "ok": (
+                db_alkp_rules == src_alkp_rules
+                and db_alkp_lessons == src_alkp_lessons
+                and db_alkp_variants == src_alkp_variants
+                and db_alkp_examples == src_alkp_examples
+            ),
+        })
+    else:
+        checks.append({
+            "index": "knowledge/arabic/linguistic-pack/indexes/alkp_fts5.sqlite",
+            "status": "SKIPPED_NOT_BUILT_IN_CHECKOUT",
+            "ok": True,
+        })
+
     all_ok = all(c["ok"] for c in checks)
     return {"status": "PASS" if all_ok else "FAIL", "checks": checks}
 

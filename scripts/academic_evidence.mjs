@@ -13,6 +13,39 @@ const claimForms = new Set([
 const evidenceStates = new Set(["reviewed","partial","conflicting","unavailable","none"]);
 const literatureForms = new Set(["literature-absence","literature-scarcity","novelty"]);
 
+export function auditStudyEvidence(spec) {
+  if (!nonempty(spec?.study_id) || !nonempty(spec.work_id) || !nonempty(spec.edition_id) ||
+      typeof spec.document_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(spec.document_sha256)) {
+    throw Error("Specify the study, work, edition and exact document SHA-256");
+  }
+  const tools = new Map([
+    ["randomized-intervention", "ROB_2"], ["nonrandomized-intervention", "ROBINS_I"],
+    ["diagnostic-accuracy", "QUADAS_2"], ["cohort", "NOS"], ["case-control", "NOS"],
+  ]);
+  const domains = ["selection", "measurement", "analysis", "limitations", "applicability"];
+  if (spec.design === "nonrandomized-intervention" || spec.design === "cohort" || spec.design === "case-control") domains.push("confounding");
+  if (spec.discipline === "GIS" || spec.discipline === "remote-sensing") domains.push("crs", "spatial_accuracy", "validation_split", "uncertainty");
+  if (spec.discipline === "groundwater") domains.push("aquifer", "period", "depth_units", "model_validation");
+  if (spec.discipline === "history") domains.push("period", "edition_provenance", "conflicting_sources");
+  const observations = indexed(spec.observations ?? [], "study-review observations");
+  const review = domains.map(domain => {
+    const record = observations.get(domain);
+    if (!record || record.document_sha256 !== spec.document_sha256 || !nonempty(record.locator) || !nonempty(record.rationale)) {
+      return {domain,status:"NOT_RUN"};
+    }
+    return {domain,status:"PARTIAL",locator:record.locator,recorded_rationale:record.rationale};
+  });
+  const publication = spec.publication;
+  const revision_bound = publication?.document_sha256 === spec.document_sha256 && nonempty(publication.checked_at) &&
+    Array.isArray(publication.sources) && publication.sources.length > 0;
+  const status = revision_bound ? publication.status : "NOT_RUN";
+  const requires_evidence_rereview = !["CHECKED_NO_NOTICE_FOUND","CORRECTED_VERSION_REVIEWED"].includes(status);
+  return {status:"PARTIAL",study_id:spec.study_id,work_id:spec.work_id,edition_id:spec.edition_id,
+    design:spec.design ?? null, suggested_appraisal_tool:tools.get(spec.design) ?? null,review,
+    publication:{status,revision_bound,coverage_limit:revision_bound ? publication.coverage_limit ?? null : null},
+    requires_evidence_rereview, appraisal_decision:"NOT_RUN", claim_support:"NOT_CHECKED"};
+}
+
 export function claimStrengthPreflight(spec) {
  if (!nonempty(spec?.claim) || !claimForms.has(spec.form) || !evidenceStates.has(spec.evidence_state)) {
   throw Error("Exact claim, explicit epistemic form and evidence state required");

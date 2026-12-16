@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-12T14:08:05.534Z",
+  "scope": "Bounded approved public metadata discovery; full text, institution authority and claim support not inferred",
+  "cases": [
+    {
+      "kind": "english-metadata",
+      "query": "groundwater recharge Egypt",
+      "status": "METADATA_CANDIDATES",
+      "providers": [
+        {
+          "provider": "crossref",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": null,
+          "reason": null
+        },
+        {
+          "provider": "openalex",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": 14032,
+          "reason": null
+        },
+        {
+          "provider": "doaj",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": 100,
+          "reason": null
+        }
+      ],
+      "access_levels": [
+        "METADATA_ONLY",
+        "ABSTRACT_AVAILABLE"
+      ],
+      "counts": {
+        "unique": 9,
+        "repository_candidates": 0
+      }
+    },
+    {
+      "kind": "arabic-metadata",
+      "query": "تغذية المياه الجوفية",
+      "status": "METADATA_CANDIDATES",
+      "providers": [
+        {
+          "provider": "crossref",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": null,
+          "reason": null
+        },
+        {
+          "provider": "openalex",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": 42,
+          "reason": null
+        },
+        {
+          "provider": "doaj",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": 7,
+          "reason": null
+        }
+      ],
+      "access_levels": [
+        "METADATA_ONLY",
+        "ABSTRACT_AVAILABLE"
+      ],
+      "counts": {
+        "unique": 6,
+        "repository_candidates": 0
+      }
+    },
+    {
+      "kind": "dissertation",
+      "query": "groundwater recharge",
+      "status": "METADATA_CANDIDATES",
+      "providers": [
+        {
+          "provider": "openalex",
+          "status": "METADATA_CANDIDATES",
+          "http_status": null,
+          "returned": 3,
+          "reported_total": 18903,
+          "reason": null
+        }
+      ],
+      "access_levels": [
+        "ABSTRACT_AVAILABLE"
+      ],
+      "counts": {
+        "unique": 3,
+        "repository_candidates": 7
+      }
+    }
+  ],
+  "etd_original_source_review": {
+    "access_level_reviewed": "METADATA_AND_ABSTRACT",
+    "full_text_files_downloaded": 0,
+    "verified_institutional_work_count": 1,
+    "verified_institutional_record_count": 2,
+    "works": [
+      {
+        "openalex": "https://openalex.org/W150676918",
+        "title": "Groundwater recharge to aquifers of the Sana'a Basin, Yemen.",
+        "thesis_year_as_listed": 1996,
+        "language": "en",
+        "qualification": "Doctoral thesis",
+        "awarding_body_verification": "Repository citation labels differ. Record both separately.",
+        "citation_status_review": "Repository metadata and abstracts inspected. No version-specific locator or claim support audited.",
+        "versions": [
+          {
+            "repository_record": "https://discovery.ucl.ac.uk/id/eprint/10101381/",
+            "digitizer": "ProQuest",
+            "author_as_listed": "Ahmed Mohammed A. Alderwish",
+            "institution_as_listed": "UCL (University College London)",
+            "degree_as_listed": "Ph.D",
+            "access_statement": "Open access listed by repository",
+            "redistribution_license": null
+          },
+          {
+            "repository_record": "https://discovery.ucl.ac.uk/id/eprint/1349873/",
+            "digitizer": "British Library EThOS",
+            "author_as_listed": "AMA Alderwish",
+            "institution_as_listed": "University of London",
+            "degree_as_listed": "Doctoral thesis",
+            "access_statement": "Open access listed by repository",
+            "redistribution_license": null,
+            "version_limit": "Repository reports omitted images and original page 491 because of third-party copyright."
+          }
+        ]
+      }
+    ],
+    "unresolved_candidates": [
+      {
+        "openalex": "https://openalex.org/W3004271494",
+        "candidate_original": "https://doi.org/10.11575/prism/37328",
+        "status": "ORIGINAL_RECORD_UNVERIFIED",
+        "note": "DOI and PRISM handle did not resolve in the review environment."
+      },
+      {
+        "openalex": "https://openalex.org/W2519587237",
+        "candidate_original": "https://hdl.handle.net/20.500.14446/33451",
+        "status": "DOCUMENT_TYPE_UNVERIFIED",
+        "note": "The candidate handle did not resolve. A same-title university record is labelled a technical report, so the search index's dissertation type requires review.",
+        "same_title_record": "https://ojs.library.okstate.edu/osu/index.php/OWRC/article/view/2348"
+      }
+    ]
+  }
+}

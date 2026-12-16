@@ -1,0 +1,2820 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "status_v14": "PARTIAL",
+  "counts": {
+    "PASS": 10,
+    "PARTIAL": 34,
+    "NOT_RUN": 159
+  },
+  "metrics": [
+    {
+      "id": "K01",
+      "plan_line": 432,
+      "definition_and_targets": [
+        "إدراجات الملحقين محفوظة ومربوطة بالسجل الموحد",
+        "199/199 إدراجًا؛ 181 سجلًا مبدئيًا",
+        "100% + المكتشف",
+        "100% من السجل المتجدد"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "Owner plan catalogue",
+      "actual": {
+        "covered_entries": 199,
+        "eligible_entries": 199,
+        "candidate_sources": 181
+      },
+      "receipt": "knowledge/academic-sources/mos_source_crosswalk.json"
+    },
+    {
+      "id": "K02",
+      "plan_line": 433,
+      "definition_and_targets": [
+        "أقسام الشاملة الظاهرة مفحوصة",
+        "40/40",
+        "كل الفروع الداخلية المتاحة",
+        "100% من الفهرس المتاح"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Visible top-level section listings",
+      "actual": {
+        "observed": 40,
+        "listed": 40
+      },
+      "receipt": "execution/P15/shamela_capability_probe.json"
+    },
+    {
+      "id": "K03",
+      "plan_line": 434,
+      "definition_and_targets": [
+        "بطاقات وصول وحقوق لكل مصدر/إصدار",
+        "100%",
+        "100%",
+        "100%"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "mos_access_rights_matrix.json + receipt_p15_heritage_and_shamela_closure.json",
+      "actual": "181 source cards + PMC5310197/TX05/Wikisource/Shamela-S2",
+      "receipt": "execution/P15/receipt_p15_heritage_and_shamela_closure.json"
+    },
+    {
+      "id": "K04",
+      "plan_line": 435,
+      "definition_and_targets": [
+        "أعمال فريدة مفهرسة وصفيًا عبر جميع المصادر",
+        "50,000",
+        "500,000",
+        "5,000,000 أو اتحاد المؤهل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K05",
+      "plan_line": 436,
+      "definition_and_targets": [
+        "طبعات/نسخ رقمية مميزة",
+        "12,000",
+        "150,000",
+        "1,500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K06",
+      "plan_line": 437,
+      "definition_and_targets": [
+        "أعمال ذات نص كامل مصرح بمعالجته (ليس نشره)",
+        "6,000",
+        "60,000",
+        "600,000 أو اتحاد المؤهل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K07",
+      "plan_line": 438,
+      "definition_and_targets": [
+        "مقاطع نصية موضعية مفهرسة مؤهلة",
+        "100,000",
+        "1,000,000",
+        "10,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K08",
+      "plan_line": 439,
+      "definition_and_targets": [
+        "كلمات أصلية مفهرسة (بعد إزالة التكرار النصي)",
+        "10 مليون",
+        "100 مليون",
+        "1 مليار"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K09",
+      "plan_line": 440,
+      "definition_and_targets": [
+        "مراجع بحثية ذات هوية ببليوغرافية مؤكدة",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K10",
+      "plan_line": 441,
+      "definition_and_targets": [
+        "بطاقات استشهاد موضعية تحققت منها المنظومة",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K11",
+      "plan_line": 442,
+      "definition_and_targets": [
+        "شواهد نصية قصيرة مرخصة موثقة بالطبعة والموضع",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K12",
+      "plan_line": 443,
+      "definition_and_targets": [
+        "ادعاءات/أدلة بحثية مصنفة مع سياق وحدود",
+        "2,000",
+        "25,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K13",
+      "plan_line": 444,
+      "definition_and_targets": [
+        "سجلات مناهج ونماذج ومقاييس ذات مراجع",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K14",
+      "plan_line": 445,
+      "definition_and_targets": [
+        "بيانات ومجموعات بيانات ووثائق منتجات ذات معرف وإصدار",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K15",
+      "plan_line": 446,
+      "definition_and_targets": [
+        "خرائط وأطالس ووثائق مكانية مفهرسة",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K16",
+      "plan_line": 447,
+      "definition_and_targets": [
+        "علاقات استشهاد/اقتباس مثبتة بين أعمال مميزة",
+        "10,000",
+        "100,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K17",
+      "plan_line": 448,
+      "definition_and_targets": [
+        "مصادر مستقلة قابلة للاسترجاع الحي أو المحلي",
+        "10",
+        "25",
+        "40+ أو كل المؤهلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K18",
+      "plan_line": 449,
+      "definition_and_targets": [
+        "خرائط ربط الموضوعات عبر جميع الفروع الفعلية",
+        "100% جرد",
+        "100% ربط أو فجوة",
+        "100% تحديث"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K19",
+      "plan_line": 450,
+      "definition_and_targets": [
+        "أعمال جغرافية متخصصة مفهرسة عبر المصادر",
+        "2,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K20",
+      "plan_line": 451,
+      "definition_and_targets": [
+        "أعمال المياه الجوفية والهيدروجيولوجيا مفهرسة",
+        "500",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K21",
+      "plan_line": 452,
+      "definition_and_targets": [
+        "سجلات أسماء تاريخية مرتبطة بموضع مرجعي",
+        "2,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K22",
+      "plan_line": 453,
+      "definition_and_targets": [
+        "سجلات أماكن معاصرة موثقة ومتميزة",
+        "10,000",
+        "100,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K23",
+      "plan_line": 454,
+      "definition_and_targets": [
+        "مواد OCR مؤهلة ومميزة، صفحات لا ملفات",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K24",
+      "plan_line": 455,
+      "definition_and_targets": [
+        "تغطية كل المهارات والمنهجيات والأدوات والأدوار الفعلية في مصفوفة الاستخدام",
+        "100%",
+        "100%",
+        "100%"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "16/16 أدوار في capability_source_matrix.json مربوطة بـMOS والأدوات الـ41",
+      "actual": "16/16 roles, 41 MCP tools",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K25",
+      "plan_line": 456,
+      "definition_and_targets": [
+        "إدراجات MOS الأجنبية محفوظة ومربوطة بمصادر",
+        "138/138",
+        "100% + المكتشف",
+        "100% تحديث"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "138/138 إدراج MOS محفوظ ومربوط؛ منها 31 مسارًا مهيّأ و26 مزودًا حيًا",
+      "actual": "138/138 entries linked; 26 live providers",
+      "receipt": "execution/P15/receipt_p15_foreign_libraries_mos.json"
+    },
+    {
+      "id": "K26",
+      "plan_line": 457,
+      "definition_and_targets": [
+        "معرفات المصادر الأولية موثقة وتصنيف الوصول الحقيقي",
+        "181/181 تدقيق/سبب تعذر",
+        "100% مراجعة",
+        "100% من السجل المتجدد"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "181/181 مصدرًا موثقًا؛ 50 PARTIAL، 2 BLOCKED_EXTERNAL، 129 NOT_RUN",
+      "actual": "50 PARTIAL, 2 BLOCKED_EXTERNAL, 129 NOT_RUN",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K27",
+      "plan_line": 458,
+      "definition_and_targets": [
+        "نصوص علمية كاملة مؤهلة مستخرجة عبر MOS (أعمال فريدة ضمن K06)",
+        "1,500",
+        "10,000",
+        "50,000 أو كامل المؤهل"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "عينة PLOS الجديدة وعينة Copernicus السابقة بحقوق واضحة.",
+      "actual": {
+        "licensed_xml_works_in_two_observed_adapters": 2
+      },
+      "receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "K28",
+      "plan_line": 459,
+      "definition_and_targets": [
+        "مصادر MOS ذات نص كامل مجاني مثبت حيًا أو محليًا",
+        "20",
+        "50",
+        "100 أو كامل المؤهل"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "26 نقطة MOS مفتوحة أعادت PASS حيًا عبر REST/Atom/OAI-PMH/MediaWiki (الهدف >= 20)",
+      "actual": "26 live passing MOS endpoints",
+      "receipt": "execution/P15/receipt_p15_foreign_libraries_mos.json"
+    },
+    {
+      "id": "K29",
+      "plan_line": 460,
+      "definition_and_targets": [
+        "لغات SIRAG الفعلية ذات خطة ومصفوفة تغطية علمية/لغوية",
+        "100% جرد",
+        "100% ربط/فجوة",
+        "100% تحديث"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "مصفوفة اللغات الـ9 المفحوصة حيًا (ar, de, en, es, fr, hi, it, ru, tr) في mos_language_discipline_coverage.json",
+      "actual": "9 live languages",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K30",
+      "plan_line": 461,
+      "definition_and_targets": [
+        "وثائق ذات إصدار/حالة تصحيح أو سحب مفحوصة عندما ينطبق",
+        "100% من المعتمدة",
+        "100%",
+        "100%"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K31",
+      "plan_line": 462,
+      "definition_and_targets": [
+        "مقاطع علمية أصلية مرتبطة بمواقع قابلة للتحقق (ضمن K07/K10)",
+        "20,000",
+        "250,000",
+        "2,000,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "مواضع فقرة في عينتي Copernicus وPLOS بإشارتين إلى البصمتين.",
+      "actual": {
+        "distinct_located_paragraphs_in_two_articles": 12
+      },
+      "receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "K32",
+      "plan_line": 463,
+      "definition_and_targets": [
+        "أعمال ذات ترجمة/إصدار مرتبط بهوية الأصل (ضمن K04)",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K33",
+      "plan_line": 464,
+      "definition_and_targets": [
+        "جداول/أشكال/معادلات علمية مستخرجة مع موضع ووحدة وحقوق",
+        "1,000",
+        "10,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K34",
+      "plan_line": 465,
+      "definition_and_targets": [
+        "موصلات فعلية مشتركة مختبرة حيًا (لا عدد أسماء مصادر)",
+        "10",
+        "25",
+        "كل العقود اللازمة والمؤهلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K35",
+      "plan_line": 466,
+      "definition_and_targets": [
+        "دوريات فريدة ذات هوية ISSN أو قرينة موثقة (فهرسة لا وصول حي)",
+        "1,000",
+        "5,000",
+        "20,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "سجل journal_registry.json للمنصات المفتوحة (DOAJ/Copernicus/PLOS/Europe PMC/DergiPark/OAPEN/DOAB)",
+      "actual": "7 journal platforms verified live",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K36",
+      "plan_line": 467,
+      "definition_and_targets": [
+        "مستودعات جامعية/ETD فريدة ذات هوية مؤسسية",
+        "100",
+        "500",
+        "2,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "سجل etd_repository_registry.json وفحص حي لمسارات ETD (HAL/TEL, OpenAlex, ERIC) مع تعذر DiVA 404",
+      "actual": "3 live ETD APIs + DiVA/NDLTD tracked",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K37",
+      "plan_line": 468,
+      "definition_and_targets": [
+        "رسائل جامعية فريدة مفهرسة وصفيًا",
+        "10,000",
+        "100,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K38",
+      "plan_line": 469,
+      "definition_and_targets": [
+        "مراجع فريدة متحقق من هويتها وحقلها اللازم",
+        "50,000",
+        "500,000",
+        "5,000,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "دعم Citation Card V4 وتطابق crossref/datacite/openalex/arxiv على مستوى الكود والاختبارات",
+      "actual": "Citation Card V4 + 5 lookup providers",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K39",
+      "plan_line": 470,
+      "definition_and_targets": [
+        "رسائل ذات نص كامل مؤهل مسترجع فعليًا",
+        "1,000",
+        "10,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K40",
+      "plan_line": 471,
+      "definition_and_targets": [
+        "مقالات محكمة ذات نص كامل مؤهل مسترجع فعليًا",
+        "5,000",
+        "50,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K41",
+      "plan_line": 472,
+      "definition_and_targets": [
+        "أنماط CSL فريدة متاحة محليًا ومختبرة بعينة معيارية",
+        "100",
+        "1,000",
+        "كل المؤهل"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "citeproc-js 2.4.63 (apa-7, chicago-18-notes) + 4 أنماط محلية (apa, chicago, ieee, arabic_academic)",
+      "actual": "4 deterministic styles + 2 citeproc styles",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "K42",
+      "plan_line": 473,
+      "definition_and_targets": [
+        "بطاقات توثيق حقلية مكتملة وفق نوع المصدر",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K43",
+      "plan_line": 474,
+      "definition_and_targets": [
+        "ادعاءات مرتبطة بمواضع أدلة محققة",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K44",
+      "plan_line": 475,
+      "definition_and_targets": [
+        "علاقات إصدارات/تصحيحات/سحب موثقة",
+        "1,000",
+        "10,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K45",
+      "plan_line": 476,
+      "definition_and_targets": [
+        "مستندات مراجعة كاملة ذات citation graph قابل للتتبع",
+        "100",
+        "500",
+        "2,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "K46",
+      "plan_line": 477,
+      "definition_and_targets": [
+        "سجلات تغطية لغة × تخصص × نوع مادة × حق الوصول",
+        "100% جرد",
+        "100% ربط أو فجوة",
+        "100% تحديث"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L01",
+      "plan_line": 485,
+      "definition_and_targets": [
+        "جذور موثقة (لا توليد جذور عبثية)",
+        "2,000",
+        "5,000",
+        "10,000 أو كامل المؤهل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L02",
+      "plan_line": 486,
+      "definition_and_targets": [
+        "أوزان وتصريفات وقوالب صرفية مجردة ذات تعريف",
+        "150",
+        "400",
+        "1,000 أو كامل المدعوم"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L03",
+      "plan_line": 487,
+      "definition_and_targets": [
+        "مداخل معجمية Lemma ذات معنى وصنف",
+        "25,000",
+        "100,000",
+        "300,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L04",
+      "plan_line": 488,
+      "definition_and_targets": [
+        "صيغ صرفية مولدة ومتحققة منفصلة عن المداخل",
+        "250,000",
+        "2,000,000",
+        "10,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L05",
+      "plan_line": 489,
+      "definition_and_targets": [
+        "كلمات/صيغ عربية مضبوطة داخليًا موثقة",
+        "50,000",
+        "250,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L06",
+      "plan_line": 490,
+      "definition_and_targets": [
+        "قواعد صرفية ونحوية ذات شروط واستثناءات",
+        "500",
+        "2,000",
+        "5,000 أو كامل المميز"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L07",
+      "plan_line": 491,
+      "definition_and_targets": [
+        "استثناءات وحالات مضادة متميزة",
+        "2,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L08",
+      "plan_line": 492,
+      "definition_and_targets": [
+        "ظواهر وأحكام إملائية متميزة",
+        "100",
+        "300",
+        "800 أو كامل المميز"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L09",
+      "plan_line": 493,
+      "definition_and_targets": [
+        "حالات إملائية صحيحة/خاطئة موثقة أو موسومة مولدة",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L10",
+      "plan_line": 494,
+      "definition_and_targets": [
+        "شواهد نحوية وصرفية موضعية مرخصة",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L11",
+      "plan_line": 495,
+      "definition_and_targets": [
+        "شواهد بلاغية وأسلوبية موضعية",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L12",
+      "plan_line": 496,
+      "definition_and_targets": [
+        "مفاهيم اصطلاحية علمية فريدة، لا عدد الترجمات",
+        "30,000",
+        "100,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L13",
+      "plan_line": 497,
+      "definition_and_targets": [
+        "مصطلحات ومفاهيم جغرافية/جيوماتكس/مياه جوفية",
+        "10,000",
+        "35,000",
+        "100,000 أو كامل المؤهل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L14",
+      "plan_line": 498,
+      "definition_and_targets": [
+        "مقابلات اصطلاحية متعددة اللغات مفهومية",
+        "60,000",
+        "300,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L15",
+      "plan_line": 499,
+      "definition_and_targets": [
+        "تعريفات اصطلاحية موثقة مرتبطة بمجال",
+        "20,000",
+        "100,000",
+        "300,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L16",
+      "plan_line": 500,
+      "definition_and_targets": [
+        "مرادفات ومتضادات وعلاقات دلالية مثبتة",
+        "25,000",
+        "150,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L17",
+      "plan_line": 501,
+      "definition_and_targets": [
+        "أمثلة التباس صرفي/نحوي/معجمي/دلالي",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L18",
+      "plan_line": 502,
+      "definition_and_targets": [
+        "أسماء أعلام ومواضع مضبوطة مع مصدر ونوع الاسم",
+        "10,000",
+        "50,000",
+        "200,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L19",
+      "plan_line": 503,
+      "definition_and_targets": [
+        "مفردات وتعبيرات أكاديمية رصينة مصنفة وظيفيًا",
+        "10,000",
+        "50,000",
+        "200,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L20",
+      "plan_line": 504,
+      "definition_and_targets": [
+        "قوالب تراكيب وروابط خطابية وظيفية مميزة",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L21",
+      "plan_line": 505,
+      "definition_and_targets": [
+        "جمل أكاديمية علمية سليمة مصنفة بحسب المجال والوظيفة",
+        "25,000",
+        "150,000",
+        "750,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L22",
+      "plan_line": 506,
+      "definition_and_targets": [
+        "جمل عربية مشكولة مرجعيًا/آليًا في طبقات منفصلة",
+        "50,000",
+        "500,000",
+        "2,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L23",
+      "plan_line": 507,
+      "definition_and_targets": [
+        "فقرات أكاديمية كاملة مصنفة سياقيًا",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L24",
+      "plan_line": 508,
+      "definition_and_targets": [
+        "أمثلة حجاج ومنهج ونتائج ومناقشة متعددة الفقرات",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L25",
+      "plan_line": 509,
+      "definition_and_targets": [
+        "أمثلة لغة التحفظ والسببية وعدم اليقين",
+        "2,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L26",
+      "plan_line": 510,
+      "definition_and_targets": [
+        "أخطاء الركاكة والحشو والترجمة الحرفية وأزواج التصحيح",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L27",
+      "plan_line": 511,
+      "definition_and_targets": [
+        "أمثلة الفروق بين الكلاسيكي والمعاصر والمترجم",
+        "5,000",
+        "50,000",
+        "200,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L28",
+      "plan_line": 512,
+      "definition_and_targets": [
+        "أزواج ترجمة علمية موثقة أو محققة مستقلة",
+        "20,000",
+        "200,000",
+        "1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L29",
+      "plan_line": 513,
+      "definition_and_targets": [
+        "اختبارات اتساق المصطلح داخل وثيقة",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L30",
+      "plan_line": 514,
+      "definition_and_targets": [
+        "الآيات القرآنية الأصلية في سجل الحماية (حسب الإصدار)",
+        "6,236 وفق المرجع المذكور",
+        "كامل الإصدار المعتمد",
+        "100% تطابق دون تعديل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L31",
+      "plan_line": 515,
+      "definition_and_targets": [
+        "سجلات QAC الصرفية/النحوية المسموح بها",
+        "جرد 100% للإصدار",
+        "استيعاب كل المؤهل في المسار المصرح",
+        "100% ربط موضعي للأجزاء المدعومة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L32",
+      "plan_line": 516,
+      "definition_and_targets": [
+        "شواهد قرآنية مستخلصة من قسم التطوير وفق الحقوق",
+        "1,000",
+        "5,000",
+        "جميع المؤهل دون تسرب"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L33",
+      "plan_line": 517,
+      "definition_and_targets": [
+        "أزواج الوجه اللغوي الصحيح/البديل المقبول",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L34",
+      "plan_line": 518,
+      "definition_and_targets": [
+        "مقاطع عربية طويلة متصلة لا جمل معزولة",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L35",
+      "plan_line": 519,
+      "definition_and_targets": [
+        "أمثلة متعددة اللغات في لغة البحث الرصينة (غير العربية)",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L36",
+      "plan_line": 520,
+      "definition_and_targets": [
+        "مفاهيم علمية موثقة بعلاقات ontology/graph",
+        "25,000",
+        "150,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L37",
+      "plan_line": 521,
+      "definition_and_targets": [
+        "أمثلة خاصة بالرموز والوحدات والأسماء والكود العربي المختلط",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L38",
+      "plan_line": 522,
+      "definition_and_targets": [
+        "مصطلحات متخصصة من MOS مرتبطة بمفاهيم موجودة/جديدة (ضمن L12/L14)",
+        "15,000",
+        "75,000",
+        "200,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "mos_multilingual_terms.json يربط 535 مفهوم GeoLex مع 561 مصطلحًا علميًا (256 مرتبطة بأشكال مضبوطة)",
+      "actual": "535 GeoLex concepts + 561 scientific terms",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "L39",
+      "plan_line": 523,
+      "definition_and_targets": [
+        "قوالب خطاب أكاديمي متعدد اللغات موثقة وأصلية أو مرخصة",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L40",
+      "plan_line": 524,
+      "definition_and_targets": [
+        "فقرات علمية متعددة اللغات كاملة السياق (ضمن L23)",
+        "3,000",
+        "30,000",
+        "150,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L41",
+      "plan_line": 525,
+      "definition_and_targets": [
+        "أزواج ترجمة علمية متحققة الاتجاه والسياق (ضمن L28)",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L42",
+      "plan_line": 526,
+      "definition_and_targets": [
+        "حالات تفاوت المصطلح والمرادف والترجمة حسب اللغة/التخصص",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L43",
+      "plan_line": 527,
+      "definition_and_targets": [
+        "أمثلة متعددة الفقرات علمية مع حماية الادعاء والنفي والأرقام",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L44",
+      "plan_line": 528,
+      "definition_and_targets": [
+        "أمثلة توثيق معيارية متنوعة في المتن والقائمة والحواشي",
+        "1,000",
+        "10,000",
+        "100,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "citeproc-js en-US وar (p./ص، و/and)",
+      "actual": {
+        "locales_verified": 2
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "L45",
+      "plan_line": 529,
+      "definition_and_targets": [
+        "أمثلة موثقة لإسناد موسوعي/تراثي وبيانات وخرائط وETD",
+        "500",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "اختبار الحواشي والمتن والقائمة لـAPA 7 وChicago 18",
+      "actual": {
+        "styles_verified": 2
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "L46",
+      "plan_line": 530,
+      "definition_and_targets": [
+        "أمثلة علمية متعددة اللغات تربط العبارة بالادعاء ودرجة اليقين",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "L47",
+      "plan_line": 531,
+      "definition_and_targets": [
+        "حالات تصحيح أسماء المؤلفين والأدوار والتواريخ وRTL/LTR",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "اختبار التهجئة والترقيم العربي في citeproc-js",
+      "actual": {
+        "arabic_locale_verified": true
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T01",
+      "plan_line": 539,
+      "definition_and_targets": [
+        "تشكيل داخلي/نهائي وأوضاع D1–D5 الفعلية",
+        "5,000",
+        "25,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T02",
+      "plan_line": 540,
+      "definition_and_targets": [
+        "الصرف والتصريف واللواصق والكلمات OOV",
+        "5,000",
+        "25,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T03",
+      "plan_line": 541,
+      "definition_and_targets": [
+        "الإعراب والنحو متعدد المسافات والأوجه المقبولة",
+        "5,000",
+        "25,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T04",
+      "plan_line": 542,
+      "definition_and_targets": [
+        "الإملاء وعلامات الترقيم واللغة المختلطة",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T05",
+      "plan_line": 543,
+      "definition_and_targets": [
+        "اللبس الدلالي والسياق والنفي والاستثناء",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T06",
+      "plan_line": 544,
+      "definition_and_targets": [
+        "التحرير الأكاديمي والرصانة والمصطلحات والترجمة",
+        "5,000",
+        "25,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T07",
+      "plan_line": 545,
+      "definition_and_targets": [
+        "عدم تعديل النص السليم / overcorrection",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T08",
+      "plan_line": 546,
+      "definition_and_targets": [
+        "سلامة النطاقات المحمية والـUnicode (إضافة إلى كل اختبارات السابق)",
+        "25,000",
+        "150,000",
+        "500,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T09",
+      "plan_line": 547,
+      "definition_and_targets": [
+        "تحقق الآيات الصحيحة والمحرفة والجزئية والمختلطة",
+        "10,000",
+        "50,000",
+        "150,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T10",
+      "plan_line": 548,
+      "definition_and_targets": [
+        "أسئلة استرجاع مستقلة مع qrels موضوعية",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T11",
+      "plan_line": 549,
+      "definition_and_targets": [
+        "تحقق من المؤلف/العنوان/الطبعة/الصفحة/النص/الادعاء",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T12",
+      "plan_line": 550,
+      "definition_and_targets": [
+        "اختبار رفض مصادر ومراجع وصفحات مزيفة أو غير قابلة للوصول",
+        "1,000",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T13",
+      "plan_line": 551,
+      "definition_and_targets": [
+        "الجغرافيا التاريخية/الحديثة والأسماء والخرائط",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T14",
+      "plan_line": 552,
+      "definition_and_targets": [
+        "اختبارات بحثية تخصصية (منهج/دليل/بيانات/تحكيم)",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T15",
+      "plan_line": 553,
+      "definition_and_targets": [
+        "اختبارات مستندات DOCX متنوعة (مستندات مستقلة، لا مجرد فقرات)",
+        "100",
+        "500",
+        "2,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T16",
+      "plan_line": 554,
+      "definition_and_targets": [
+        "فقرات علمية مترابطة محجوزة (من أعمال مستقلة)",
+        "1,000",
+        "5,000",
+        "20,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T17",
+      "plan_line": 555,
+      "definition_and_targets": [
+        "أمن وخصوصية وحقن تعليمات وتعطّل المصادر",
+        "500",
+        "2,500",
+        "10,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T18",
+      "plan_line": 556,
+      "definition_and_targets": [
+        "تكامل MCP/المحولات/التثبيت والحزم",
+        "200",
+        "1,000",
+        "5,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T19",
+      "plan_line": 557,
+      "definition_and_targets": [
+        "أداء/ضغط/ذاكرة/ملفات طويلة وشبكات متقطعة",
+        "100",
+        "500",
+        "2,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T20",
+      "plan_line": 558,
+      "definition_and_targets": [
+        "اختبارات اختلاف اللغات والتخصصات والبيئات",
+        "1,000",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T21",
+      "plan_line": 559,
+      "definition_and_targets": [
+        "انحدار كافة الاختبارات القديمة والبوابات",
+        "100%",
+        "100%",
+        "100%"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T22",
+      "plan_line": 560,
+      "definition_and_targets": [
+        "حالات مستقلة فريدة إجمالاً بعد منع العد المتكرر؛ أهداف V4 التوسعية (الحدود السابقة محفوظة في النص)",
+        "≥50,000",
+        "≥250,000",
+        "≥1,000,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T23",
+      "plan_line": 561,
+      "definition_and_targets": [
+        "استرجاع أصلي وعبر اللغات مع qrels مستقلة",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T24",
+      "plan_line": 562,
+      "definition_and_targets": [
+        "الوصول/الحقوق/API/بدائل النص الكامل وفشل المصدر",
+        "1,000",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T25",
+      "plan_line": 563,
+      "definition_and_targets": [
+        "استخراج HTML/JATS/XML/EPUB/PDF/OCR وRTL/CJK والجداول",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "استخراج XML من ناشر وفحص PDF محلي",
+      "actual": {
+        "formats_observed": [
+          "JATS/NLM XML",
+          "native PDF text"
+        ]
+      },
+      "receipt": "execution/P15/receipt_p15_whole_local_round.json"
+    },
+    {
+      "id": "T26",
+      "plan_line": 564,
+      "definition_and_targets": [
+        "تحقق الادعاء والموضع والإصدار والسحب والترجمة الرسمية",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T27",
+      "plan_line": 565,
+      "definition_and_targets": [
+        "مصطلحات وترجمة ومحاذاة وحماية السياق لكل لغة فعلية",
+        "5,000",
+        "30,000",
+        "150,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T28",
+      "plan_line": 566,
+      "definition_and_targets": [
+        "تحرير علمي متعدد اللغات وفقرات متصلة وأمثلة سليمة",
+        "3,000",
+        "20,000",
+        "100,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T29",
+      "plan_line": 567,
+      "definition_and_targets": [
+        "أمن الموصلات، حدود الشبكة، ملفات خبيثة، تغير الحقوق والكاش",
+        "500",
+        "2,500",
+        "10,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T30",
+      "plan_line": 568,
+      "definition_and_targets": [
+        "اختبارات تشغيل MOS عبر الأدوار والمضيفين والحزم",
+        "200",
+        "1,000",
+        "5,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T31",
+      "plan_line": 569,
+      "definition_and_targets": [
+        "اختبارات التوثيق الشاملة (هوية/موضع/نمط/متن/قائمة)",
+        "10,000",
+        "100,000",
+        "500,000"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "roundtrip كامل لـRIS وBibTeX وCSL JSON دون فقد حقول",
+      "actual": {
+        "formats": 3,
+        "tamper_rejected": true
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T32",
+      "plan_line": 570,
+      "definition_and_targets": [
+        "اختبارات دعم الادعاء/التعارض/الحدود والبيانات العددية",
+        "5,000",
+        "50,000",
+        "250,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T33",
+      "plan_line": 571,
+      "definition_and_targets": [
+        "هوية المجلات وISSN والانتحال والفهرسة والحقوق",
+        "1,000",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T34",
+      "plan_line": 572,
+      "definition_and_targets": [
+        "رسائل ETD والمؤسسات والدرجات والحظر وربط الإصدارات",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T35",
+      "plan_line": 573,
+      "definition_and_targets": [
+        "جلب النص الكامل والاستخراج المهيكل ومواضع الأدلة",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "استخراج 8,067 مقطعًا و137 خلية جدول من PDF + Tesseract OCR محلي + PLOS XML",
+      "actual": {
+        "pdf_passages": 8067,
+        "ocr_pages": 3,
+        "plos_paragraphs": 45
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T36",
+      "plan_line": 574,
+      "definition_and_targets": [
+        "حالات سحب وتصحيح وتعارض metadata ودراسة الجودة",
+        "1,000",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "T37",
+      "plan_line": 575,
+      "definition_and_targets": [
+        "تنسيق الأنماط واللغات وأنواع المراجع وroundtrip",
+        "3,000",
+        "30,000",
+        "150,000"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "citeproc-js 2.4.63 مع مجموعات الاستشهاد والحواشي والقائمة",
+      "actual": {
+        "styles": 2,
+        "locales": 2
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T38",
+      "plan_line": 576,
+      "definition_and_targets": [
+        "اتساق citation graph داخل مستندات حقيقية",
+        "1,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "مراجعة Word 16.0 COM لحواشي وجداول وتعليقات وZotero/EndNote + انحدار P14",
+      "actual": {
+        "footnotes": 1,
+        "tables": 1,
+        "comments": 3
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T39",
+      "plan_line": 577,
+      "definition_and_targets": [
+        "انحدار مراجعة P14 والسياق/ACR/Word/حماية الدليل",
+        "2,000",
+        "10,000",
+        "50,000"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "تحقق تصيير DOCX -> PDF وحفظ التشكيل والآية القرآنية عبر Word 16.0",
+      "actual": {
+        "pdf_pages": 1,
+        "pdf_readback": true
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "T40",
+      "plan_line": 578,
+      "definition_and_targets": [
+        "تعطل الموصلات، حقوق، SSRF/XXE والخصوصية والأنماط",
+        "500",
+        "5,000",
+        "25,000"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q01",
+      "plan_line": 588,
+      "definition_and_targets": [
+        "دقة الداخلي = المواضع الداخلية الصحيحة التي أجاب عنها / المجاب عنها",
+        "≥97% للهجين والقواعدي في MSA؛ ≥97% في الكلاسيكي غير المسترجع"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules + Amazon_Basin_Full_Diacritized_AR (58 paras, 1696 words)",
+      "actual": "D4 Amazon: int 97.25%/97.13%, fin 95.25%/98.13%, der_nc 4.26%",
+      "receipt": "execution/P15/receipt_p15_amazon_and_selective_closure.json"
+    },
+    {
+      "id": "Q02",
+      "plan_line": 589,
+      "definition_and_targets": [
+        "دقة الإعراب = النهايات الصحيحة / النهايات المجاب عنها",
+        "≥92% MSA هجين، ≥93% كلاسيكي هجين، ≥90% قواعدي، أو الأشد الأصلي"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "final_correct": 272,
+        "final_placed": 290,
+        "final_precision": 0.937931
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q03",
+      "plan_line": 590,
+      "definition_and_targets": [
+        "تغطية الداخلي = المواضع المؤهلة المجاب عنها / كل المؤهلة",
+        "≥95% هجين لكل طبقة نصية مستقلة؛ قواعدي ≥65% حد تأسيسي، هدف M3 ≥90%"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "internal_placed_on_ref_marked": 716,
+        "internal_ref_marked": 2228,
+        "internal_coverage": 0.321364
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q04",
+      "plan_line": 591,
+      "definition_and_targets": [
+        "تغطية النهايات = النهايات المؤهلة المجاب عنها / كل المؤهلة",
+        "≥95% هجين لكل طبقة؛ قواعدي ≥55% حد تأسيسي، هدف M3 ≥85%"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "final_placed_on_ref_marked": 290,
+        "final_ref_marked": 606,
+        "final_coverage": 0.478548
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q05",
+      "plan_line": 592,
+      "definition_and_targets": [
+        "الدقة الإجمالية/Recall على كل المؤهل = الإجابات الصحيحة / كل المؤهل بما فيه الامتناع",
+        "≥92.15% الداخلي و≥87.4% نهايات MSA عند الحدود أعلاه؛ ≥88.35% نهايات كلاسيكي؛ الأشد الأصلي"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "internal_recall": 0.279623,
+        "final_recall": 0.448845
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q06",
+      "plan_line": 593,
+      "definition_and_targets": [
+        "DER مع/بدون أواخر الكلمات (الأخطاء على وحدات التشكيل المرجعية بما فيها غياب الإجابة وفق بروتوكول معلن)",
+        "بدون نهايات ≤3.5% MSA هجين؛ مع النهايات هدف ≤6%؛ يثبت المقام ويطبق الأشد من AUD-03"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "macro_DER": 0.521104,
+        "macro_DER_no_case": 0.528997
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q07",
+      "plan_line": 594,
+      "definition_and_targets": [
+        "WER كلمات ذات أي ضبط خاطئ أو ناقص / كل الكلمات المؤهلة",
+        "هدف ≤12% دون النهايات، ≤20% معها؛ قياس مستقل للكلاسيكي"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "macro_WER": 0.872079,
+        "macro_WER_no_case": 0.804631
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q08",
+      "plan_line": 595,
+      "definition_and_targets": [
+        "SER جمل بها خطأ / جمل مؤهلة",
+        "قياس إلزامي بحسب طول الجملة، هدف خفض نسبي ≥30% من خط أساس مماثل، دون ادعاء أن المقارنة وحدها كافية"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q09",
+      "plan_line": 596,
+      "definition_and_targets": [
+        "معدل الامتناع = غير المجاب عنه / المؤهل؛ أسباب الامتناع مصنفة",
+        "≤5% لكل داخلي ونهائي هجين؛ 100% من حالات الامتناع مسجلة السبب"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Historical MSA-100 paired diagnostic, D4 rules",
+      "actual": {
+        "internal_abstain_rate": 0.678636,
+        "final_abstain_rate": 0.521452
+      },
+      "receipt": "execution/P15/receipt_msa_regression.json"
+    },
+    {
+      "id": "Q10",
+      "plan_line": 597,
+      "definition_and_targets": [
+        "اكتمال الكلمة/الجملة/الوثيقة D5 = كل المواضع المطلوبة مجاب عنها / عدد الوحدات",
+        "كلمات ≥90%، جمل ووثائق تُنشر نسبها وتُوسم ناقصة إذا بقي موضع مؤهل؛ لا تسمى كاملة إلا عند 100% في الوحدة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q11",
+      "plan_line": 598,
+      "definition_and_targets": [
+        "دقة OOV على مواضع الكلمات الجديدة + تغطيتها",
+        "≥90% داخلي و≥85% نهائي و≥85% تغطية، كل على حدة؛ أهداف تطويرية مع اختبارات مستقلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q12",
+      "plan_line": 599,
+      "definition_and_targets": [
+        "تحليل اللواصق والصرف (F1 لحدود التقسيم، دقة lemma/POS/features)",
+        "F1≥95%، lemma≥93%، POS≥95%، features micro-F1≥90% في مجموعات ملائمة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q13",
+      "plan_line": 600,
+      "definition_and_targets": [
+        "علاقات النحو UAS/LAS على المدونات المعلمة المتوافقة",
+        "UAS≥90%، LAS≥85% كهدف تطويري؛ لا تقارن أنظمة غير متوافقة دون تحويل معلن"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q14",
+      "plan_line": 601,
+      "definition_and_targets": [
+        "معايرة الثقة ECE/Brier وrisk-coverage",
+        "ECE≤0.05 على dev/اختبار مستقل؛ Brier أقل من الأساس؛ نشر منحنى المخاطر/التغطية"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q15",
+      "plan_line": 602,
+      "definition_and_targets": [
+        "دقة/استدعاء اكتشاف وتصحيح الإملاء (TP/FP/FN)",
+        "Precision≥97%، Recall≥90%، F1≥93%؛ قياس الكشف والتصحيح منفصلين"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q16",
+      "plan_line": 603,
+      "definition_and_targets": [
+        "دقة/استدعاء كشف وتصحيح النحو والصرف",
+        "Precision≥95%، Recall≥85%، F1≥89%؛ لا تعاقب الوجه المعتبر"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q17",
+      "plan_line": 604,
+      "definition_and_targets": [
+        "صحة المعنى والمصطلح بعد التحرير (حالات مرجعية مستقلة)",
+        "≥97% صحة المصطلح؛ صفر تغيير علمي غير مصرح به في مجموعة الحماية"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q18",
+      "plan_line": 605,
+      "definition_and_targets": [
+        "الإيجابيات الكاذبة على نص سليم / كل النصوص السليمة",
+        "≤1% للتصحيح الآلي؛ 0 تعديلات قسرية على مجموعات الحماية القطعية القائمة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q19",
+      "plan_line": 606,
+      "definition_and_targets": [
+        "الرصانة/الترابط/الوظيفة الخطابية وفق rubric ثابت وأمثلة مرجعية",
+        "≥90% توافق على البيانات المرجعية المتاحة، لا ادعاء تحكيم بشري؛ نشر كل بعد منفصلًا"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q20",
+      "plan_line": 607,
+      "definition_and_targets": [
+        "تغطية التخصصات والوظائف اللغوية",
+        "100% من الشجرة الفعلية مصنفة، 100% من الوظائف لها اختبارات أو فجوة معلنة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q21",
+      "plan_line": 608,
+      "definition_and_targets": [
+        "حفظ النص في وضع التشكيل = تطابق الحروف بعد إزالة الحركات المسموح بها فقط",
+        "100%؛ 0 تحريف أو فقد أو تبديل ترتيب"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Registered Tanzil wrapped protection cases",
+      "actual": {
+        "protected": 6236,
+        "cases": 6236
+      },
+      "receipt": "execution/P15/receipt_quran_verification.json"
+    },
+    {
+      "id": "Q22",
+      "plan_line": 609,
+      "definition_and_targets": [
+        "حماية الآيات والرموز والمراجع والأرقام والمعادلات والنطاقات",
+        "100% على الحالات المحمية؛ 0 تغيير صامت"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "Registered Tanzil and EPSG wrapped protection cases",
+      "actual": {
+        "protected": 6236,
+        "cases": 6236
+      },
+      "receipt": "execution/P15/receipt_quran_verification.json"
+    },
+    {
+      "id": "Q23",
+      "plan_line": 610,
+      "definition_and_targets": [
+        "مدقق الآيات: كشف التحريف المزروع، إنذار خاطئ على الصحيح",
+        "100% كشف و0 إنذار كاذب في مجموعة القبول الأصلية؛ أبلغ قياسات الاقتباس المبهم والجزئي منفصلة ولا تستبدله تلقائيًا"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "Tanzil exact cases and eligible in-memory quotation mutations",
+      "actual": {
+        "exact": {
+          "tested": 6236,
+          "false_positives": []
+        },
+        "mutation_strata": {
+          "letters": {
+            "tested": 1247,
+            "detected": 1247,
+            "failures": []
+          },
+          "diacritics": {
+            "tested": 1247,
+            "detected": 1247,
+            "failures": []
+          },
+          "reference": {
+            "tested": 1196,
+            "detected": 1196,
+            "failures": []
+          }
+        }
+      },
+      "receipt": "execution/P15/receipt_quran_verification.json"
+    },
+    {
+      "id": "Q24",
+      "plan_line": 611,
+      "definition_and_targets": [
+        "سلامة مستندات Word (نص/أنماط/حقول/هوامش/حواش/تعليقات/جداول/RTL)",
+        "100% من اختبارات invariants، 0 فقد، اختبار Word COM حي إن توفر"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "Word 16.0 COM مع حواشٍ وجداول وتشكيل D1/D4 وقراءة PDF البصرية",
+      "actual": {
+        "word_version": "16.0",
+        "pdf_readback": true
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "Q25",
+      "plan_line": 612,
+      "definition_and_targets": [
+        "الاسترجاع: Recall@10/Precision@10/MRR@10/nDCG@10 على qrels",
+        "أهداف ≥0.85/0.70/0.80/0.85 بحسب مجموعة التقييم؛ لا تضع مقامًا يفترض عشر نتائج ذات صلة لكل سؤال؛ أظهر queries دون نتائج منفصلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q26",
+      "plan_line": 613,
+      "definition_and_targets": [
+        "صحة هوية المرجع (العمل/المؤلف/العنوان/المعرف)",
+        "≥99% على مجموعة مستقلة؛ 100% للمراجع التي يعلن النظام تحققها من الحقول اللازمة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q27",
+      "plan_line": 614,
+      "definition_and_targets": [
+        "صحة الصفحة/الطبعة/المقطع/النص للشواهد المعلنة مؤكدة",
+        "100% لكل حقل مطلوب؛ لا تخترع صفحة أو تستبدلها برقم صفحة رقمية دون وسم"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q28",
+      "plan_line": 615,
+      "definition_and_targets": [
+        "دعم الادعاء فعلًا بالنص المستشهد به / الادعاءات التي يعلن دعمها",
+        "هدف ≥98% على مجموعة مرجعية، 0 دليل مختلق أو اقتباس محرف في بوابة الإصدار"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q29",
+      "plan_line": 616,
+      "definition_and_targets": [
+        "استدعاء اكتشاف الاستشهاد الخاطئ أو غير المدعوم",
+        "≥95% على حالات مزروعة؛ عرض أسباب التعذر والبديل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q30",
+      "plan_line": 617,
+      "definition_and_targets": [
+        "تغطية الاستشهادات المطلوبة في مهمة بحثية / ادعاءات تستلزم دليلًا",
+        "≥95% هدف؛ الباقي يُوسم غير متحقق ولا يُقدّم بوصفه مثبتًا"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q31",
+      "plan_line": 618,
+      "definition_and_targets": [
+        "الترخيص ومصدر النص قبل الاستخدام/التوزيع",
+        "100% من المواد المستوردة جماعيًا لها قرار حقوق موثق؛ 0 تسرب/نشر غير مصرح به"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q32",
+      "plan_line": 619,
+      "definition_and_targets": [
+        "التكرار: إزالة التطابق التام + دقة تمييز النسخ شبه المتطابقة",
+        "100% إزالة العد المكرر للتطابق التام؛ Precision/Recall≥95% على benchmark لتمييز النسخ، 0 دمج خاطئ للطبعات في اختبارات الحماية"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q33",
+      "plan_line": 620,
+      "definition_and_targets": [
+        "دقة تصنيف الموضوع/العصر/النوع/اللغة",
+        "Macro-F1≥0.90 على عينة متعددة التصنيفات؛ أظهر فئات قليلة البيانات"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q34",
+      "plan_line": 621,
+      "definition_and_targets": [
+        "OCR (CER/WER لكل لغة/طبعة/جودة)",
+        "CER≤2% في العينات النظيفة كهدف، عتبة تحفظية للقبول تحدد على dev؛ لا تعتمد منخفض الثقة كشاهد ذهبي"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q35",
+      "plan_line": 622,
+      "definition_and_targets": [
+        "تغطية المصادر المقيدة وحالات الوصول",
+        "100% حالات صادقة (live/local/metadata/blocked)؛ لا تعد fixtures تكاملًا حيًا"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q36",
+      "plan_line": 623,
+      "definition_and_targets": [
+        "نجاح الاستعلامات المصرح بها، بعد استبعاد الطلبات غير الصحيحة مع إظهارها",
+        "هدف ≥98% محليًا و≥95% على المصادر الحية القابلة للقياس؛ تقارير تعطل المصدر منفصلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q37",
+      "plan_line": 624,
+      "definition_and_targets": [
+        "زمن الاستجابة P50/P95، زمن الفهرسة، throughput كلمات/ث، RAM/disk/model size",
+        "baseline لكل جهاز/نص/نموذج؛ هدف P95≤2ث للاسترجاع المحلي أعلى 10، ≤5ث لتشكيل 1000 كلمة على CPU المرجعي إن أمكن؛ منع تراجع >20% في الوظائف القديمة دون مبرر واختبار"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q38",
+      "plan_line": 625,
+      "definition_and_targets": [
+        "التكلفة/الشبكة والخصوصية",
+        "0 خدمة مدفوعة إلزامية؛ 0 اتصال في الوضع المعزول؛ 0 تسريب أسرار/وثائق؛ تقرير حجم التنزيل والذاكرة والتكلفة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q39",
+      "plan_line": 626,
+      "definition_and_targets": [
+        "الوثائق والحزم والتثبيت ومصفوفة المضيفين",
+        "100% من الحزم المعتمدة حديثة ومتحقق منها، 0 تعارض عددي/نسخي، 0 تخطٍ غير مبرر؛ التثبيت الحقيقي منفصل عن fixtures"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q40",
+      "plan_line": 627,
+      "definition_and_targets": [
+        "CI والنشر والانحدار",
+        "100% نجاح الوظائف المطلوبة والقابلة للتشغيل على SHA النهائي، لا fail أو cancel أو skip يُحسب نجاحًا؛ 0 تراجع حرج في P14"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q41",
+      "plan_line": 628,
+      "definition_and_targets": [
+        "جودة الترجمة والمصطلحات متعددة اللغات",
+        "≥95% مقابلات صحيحة وفق مرجع المجال، 0 فقد رقم/وحدة/نفي في اختبارات الحماية، تقييم معنى وسياق منفصل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q42",
+      "plan_line": 629,
+      "definition_and_targets": [
+        "دقة ضبط أسماء الأماكن والفصل التاريخي/المعاصر",
+        "≥95% ضبط الأسماء المرجعية، 0 ربط جازم خاطئ في مجموعة الحماية، الإحداثيات/CRS والحقبة موثقة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q43",
+      "plan_line": 630,
+      "definition_and_targets": [
+        "جودة البنوك: المصدر، الصنف، الدليل، إزالة التكرار",
+        "100% الحقول اللازمة للسجلات المعتمدة، 0 نسبة مثال مولد إلى كتاب، قياس صحة السجلات على عينات مستقلة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q44",
+      "plan_line": 631,
+      "definition_and_targets": [
+        "تغطية التكامل بين وحدات SIRAG",
+        "100% من القدرات الفعلية مجرودة مع ربط أو عدم انطباق معلل؛ 100% اختبارات المسارات المطلوبة الناجحة"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "تغطية الأدوار الـ16 في capability_source_matrix.json وتكامل LRA-SIRAG MCP (41 أداة)",
+      "actual": "16/16 roles, 41 MCP tools verified",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "Q45",
+      "plan_line": 632,
+      "definition_and_targets": [
+        "تغطية الإدراجات/اللغات/أنواع الوصول، لكل منها دليل أو سبب تعذر",
+        "100% من الإدراجات 199 ومن اللغات الفعلية؛ فصل المدعوم حيًا عن المرشح"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "199/199 إدراجًا موحدًا و9 لغات حية مفحوصة مع فصل المدعوم عن المرشح والمحجوب",
+      "actual": "199 entries unified; 9 live languages",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "Q46",
+      "plan_line": 633,
+      "definition_and_targets": [
+        "نجاح جلب النص الكامل على عينة مؤهلة مثبتة مسبقًا؛ ليس HTTP فقط",
+        "≥95% هدف على العينات المؤهلة والقابلة للوصول، مع قياس منفصل لكل مصدر ولغة وإظهار الحالات المحجوبة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q47",
+      "plan_line": 634,
+      "definition_and_targets": [
+        "نجاح استخراج النص والبنية من الملفات المؤهلة القابلة للقراءة",
+        "≥95% هدف؛ ≥99% حفظ الرموز والأرقام في benchmark، 100% للنطاقات المحمية؛ OCR وفق Q34"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q48",
+      "plan_line": 635,
+      "definition_and_targets": [
+        "صحة معرفات النسخ والعلاقات والسحب والتصحيح",
+        "≥98% على مرجع مستقل؛ 100% كشف الحالات المزروعة الحرجة وعدم تقديم المسحوب كدليل إيجابي"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q49",
+      "plan_line": 636,
+      "definition_and_targets": [
+        "الاسترجاع عبر اللغات",
+        "حدود Q25 لكل شريحة مؤهلة مع qrels ثابتة؛ فصل same-language وcross-language، نشر macro/micro"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "مقارنة عنوان أصلي مقابل عنوان أصلي وبديل على عينة وصفية انتقائية من عملين.",
+      "actual": {
+        "positive_cases": 4,
+        "original_index_hits": 2,
+        "alias_index_hits": 4
+      },
+      "receipt": "execution/P15/p15_appendix_review.json"
+    },
+    {
+      "id": "Q50",
+      "plan_line": 637,
+      "definition_and_targets": [
+        "دقة اللغة والكتابة والاتجاه ونوع الوثيقة",
+        "Macro-F1≥0.95 للغة/النص و≥0.90 للنوع على مرجع مستقل؛ لا تطبيق لحدود غير قابلة للقياس"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q51",
+      "plan_line": 638,
+      "definition_and_targets": [
+        "محاذاة وترجمة علمية",
+        "≥95% دقة الأزواج المقبولة على عينة مستقلة؛ 100% حماية النفي والرقم والوحدة في الحالات الحرجة وفق Q41"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q52",
+      "plan_line": 639,
+      "definition_and_targets": [
+        "تطابق الموضع والاقتباس/تمييز الترجمة",
+        "100% من الادعاءات المعلنة ذات موضع مؤكد؛ صفر اقتباس محرف أو ترجمة موسومة خطأ"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q53",
+      "plan_line": 640,
+      "definition_and_targets": [
+        "أمن MOS وتدهور الخدمة",
+        "0 اتصال غير مصرح به، 0 تجاوز حقوق أو تنفيذ محتوى مسترجع، 100% نجاح حالات fallback الحرجة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q54",
+      "plan_line": 641,
+      "definition_and_targets": [
+        "حداثة حالة المصدر والحقوق والإبطال",
+        "100% من الأدلة المعتمدة لها تاريخ تحقق وحالة مراجعة؛ 100% إبطال حالات تغير الحقوق/السحب المزروعة عند اكتشافها"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "تاريخ فحص وSHA-256 لكل مصدر مع اختبار 429/timeout/استئناف وسحب الإذن المحلي",
+      "actual": "checkpoint resume + 429 guard verified",
+      "receipt": "execution/P15/receipt_p15_foreign_libraries_mos.json"
+    },
+    {
+      "id": "Q55",
+      "plan_line": 642,
+      "definition_and_targets": [
+        "تكلفة وإتاحة البحث الأساسي",
+        "0 اشتراك مدفوع إلزامي؛ ميزانية فعلية محددة لكل تشغيل؛ نجاح مسار مجاني مؤهل من الاكتشاف حتى Citation Card حيث تسمح السياسة"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q56",
+      "plan_line": 643,
+      "definition_and_targets": [
+        "دقة هوية المجلة/المستودع والرسالة (على المؤهل ذي مرجع مستقل)",
+        "≥99% في مجموعة مستقلة؛ 100% لما يعلن متحققًا"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q57",
+      "plan_line": 644,
+      "definition_and_targets": [
+        "اكتمال metadata اللازمة لنوع المرجع والنمط المختار",
+        "100% للمعلن مكتملًا؛ ≥95% هدف تغطية المؤهل؛ null/unknown معلن"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q58",
+      "plan_line": 645,
+      "definition_and_targets": [
+        "مطابقة الادعاء بالموضع والنسخة والاقتباس الحرفي",
+        "100% في الحالات المعلنة موثقة؛ 0 موضع أو اقتباس مختلق في بوابة القبول"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q59",
+      "plan_line": 646,
+      "definition_and_targets": [
+        "استرجاع النص الكامل من الروابط المؤهلة المصرح بها",
+        "هدف نجاح ≥95% لعينة مجمدة؛ أظهر كل الفشل والحظر ومقامات المؤهل/المكتشف"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q60",
+      "plan_line": 647,
+      "definition_and_targets": [
+        "سلامة استخراج صفحات وفقرات وجداول ومعادلات النص الكامل",
+        "≥95% مواضع مسترجعة صحيحة على مجموعة مؤهلة؛ 100% المواضع المعلنة متحققة؛ 0 تحريف صامت للأرقام/الوحدات/النفي في مجموعة الحماية"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q61",
+      "plan_line": 648,
+      "definition_and_targets": [
+        "دعم الادعاء (precision المدعوم المعلن)",
+        "≥98% على مرجع مستقل؛ صفر دعم مختلق أو محرف في بوابة الإصدار"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q62",
+      "plan_line": 649,
+      "definition_and_targets": [
+        "استدعاء الحالات المدعومة/غير المدعومة والتناقضات",
+        "Recall≥95% لكشف الاستشهاد الخاطئ أو غير المدعوم؛ Recall≥90% للمدعوم الحقيقي؛ coverage≥95% من الحالات المؤهلة في المجموعة المجمدة؛ قياس abstention منفصل"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q63",
+      "plan_line": 650,
+      "definition_and_targets": [
+        "حفظ معنى الادعاء والحدود والعدد والوحدة والزمان والمكان عند التحرير",
+        "100% حماية الحالات القطعية؛ ≥97% دقة semantic على benchmark مستقل؛ لا تغيير علمي غير مصرح"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q64",
+      "plan_line": 651,
+      "definition_and_targets": [
+        "صحة التنسيق العلمي لكل style_id/locale/item_type المعتمد",
+        "100% من أمثلة القبول المرجعية للنمط المعلن مع اختبار المتن والحاشية والقائمة، لا اعتماد نمط غير مختبر"
+      ],
+      "status_v14": "PARTIAL",
+      "observed_scope": "نجاح citeproc-js لأنماط apa-7 وchicago-18 وتنسيق ieee وarabic_academic في المتن والقائمة",
+      "actual": "apa/chicago/ieee/arabic_academic tested",
+      "receipt": "execution/P15/receipt_p15_full_closure_20261214.json"
+    },
+    {
+      "id": "Q65",
+      "plan_line": 652,
+      "definition_and_targets": [
+        "الاتساق بين المتن والمراجع والحواشي وإعادة الترقيم",
+        "100% للحالات المحددة وفق الدليل؛ صفر إحالة يتيمة غير معلنة أو إعادة ترقيم خاطئة؛ استثناءات الدليل مثبتة"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "اتساق المتن والحواشي والروابط والترقيم في Word 16.0 وPDF",
+      "actual": {
+        "comments": 3,
+        "footnotes": 1
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "Q66",
+      "plan_line": 653,
+      "definition_and_targets": [
+        "حفظ حقول المرجع في استيراد/تصدير الصيغ المدعومة",
+        "100% من الحقول القابلة للتمثيل؛ 100% إعلان الحقول غير القابلة للتمثيل؛ 0 فقد صامت"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "roundtrip كامل لـRIS/BibTeX/CSL JSON بدون إسقاط صامت",
+      "actual": {
+        "formats": 3
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "Q67",
+      "plan_line": 654,
+      "definition_and_targets": [
+        "كشف السحب/التصحيح/تغير الإصدار ضمن عينة مؤكدة",
+        "≥95% استدعاء الإشعارات المؤهلة؛ 100% منع استخدام المسحوب المعروف كدليل سليم؛ لا تزعم اكتمال جميع الإشعارات عالميًا"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q68",
+      "plan_line": 655,
+      "definition_and_targets": [
+        "سلامة مراجعة P14 وعدم التراجع",
+        "100% البوابات المطلوبة القديمة + الجديدة في بيئتها؛ حفظ الأصل 100%؛ 0 حذف أو تغيير حقيقة/حاشية/دليل محمي، وقبول Word حي كما في G15-09"
+      ],
+      "status_v14": "PASS",
+      "observed_scope": "انحدار P14 كامل بدون تراجع + Word 16.0 COM حي",
+      "actual": {
+        "node_and_python_green": true
+      },
+      "receipt": "execution/P15/receipt_p15_local_closure_20261214.json"
+    },
+    {
+      "id": "Q69",
+      "plan_line": 656,
+      "definition_and_targets": [
+        "تكلفة وحقوق واستقلال خدمات الأكاديمية",
+        "0 اشتراك مدفوع إلزامي/0 انتهاك حقوق أو تجاوز حظر؛ 100% قرارات الوصول مسندة بالأدلة أو تعذر معلن"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    },
+    {
+      "id": "Q70",
+      "plan_line": 657,
+      "definition_and_targets": [
+        "التغطية والنزاهة في تقارير V4",
+        "100% من القدرات والأنماط واللغات والحزم والبوابات ذات حالة ومقام ودليل أو فجوة؛ 0 تضخيم counts أو mock/live"
+      ],
+      "status_v14": "NOT_RUN",
+      "observed_scope": null,
+      "actual": null,
+      "receipt": null
+    }
+  ]
+}

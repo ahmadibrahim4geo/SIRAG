@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "date": "2026-12-12",
+  "acceptance_use": "DIAGNOSTIC_ONLY",
+  "source_inputs": {
+    "acceptance_use": "DIAGNOSTIC_ONLY",
+    "date": "2026-12-12",
+    "sadeeddiac25_original": {
+      "file": "sadeed-train-00000-of-00001.parquet",
+      "sha256": "d727d08f1e18ac514526ad572c26d9647bdc08395ef9aceb8673c0f69fdd08a9",
+      "source": "https://huggingface.co/datasets/Misraj/SadeedDiac-25",
+      "revision": "aa311213e44e4cab6cc3f2848daacd753adc1ce1",
+      "rights": "CC BY-NC-SA 4.0; local noncommercial evaluation",
+      "filter": "Our-Benchmark.csv: 454 curated general MSA paragraphs; excludes 600 Fadel and 146 WikiNews-2014 rows",
+      "independence": "Externally curated and expert-reviewed; no tuning performed on this partition; CATT training overlap not exhaustively certified."
+    },
+    "wikinews2024": {
+      "file": "wikinews-2024.txt.diac",
+      "sha256": "f750fa11ad7c8b775dff7a5054e24b36bf6587881ffa02c2919cf7321be87587",
+      "source": "https://github.com/qcri/advancing-arabic-diacritization/blob/b677f2e35818fe1cc8c71c06a250416e5e4622d1/WikiNews_Benchmarks/WikiNews_2024_Multi_Ref.txt.diac",
+      "revision": "b677f2e35818fe1cc8c71c06a250416e5e4622d1",
+      "rights": "Published by authors for research; local evaluation only; no redistribution of annotated text",
+      "independence": "2024 news sample reviewed by two linguists; distinct from CATT paper’s 2013–14 WikiNews benchmark, pretraining overlap not exhaustively certified."
+    },
+    "tanzil_heldout_diagnostic": {
+      "source": "https://tanzil.net/docs/Text_License",
+      "independence": "Frozen SIRAG 20% reference split; model-training contamination unknown; QAC not aligned. All prediction is without reference lookup."
+    },
+    "gate_status": {
+      "G15-01": "BLOCKED_EXTERNAL: no independent 1000-paragraph academic corpus",
+      "G15-02": "BLOCKED_EXTERNAL: no independent 1000-paragraph academic corpus",
+      "G15-03": "BLOCKED_EXTERNAL: no QAC-aligned and training-overlap-verified classical corpus"
+    }
+  },
+  "environment": {
+    "python": "3.13.7",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.2.0",
+    "provider": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "model": {
+    "format": "rawi-v2-vocab-v1",
+    "sha256": "60eb6e63d061bcafb63af2ed92fb66a8097c347bada300194f1edb45993f74d1",
+    "vocab_sha256": "5a8972bc1c5985092973d543d8b04f4c9317b2d11625c242420baf69bb4bf037",
+    "min_probability": 0.5,
+    "min_margin": 0.03
+  },
+  "tanzil_source": {
+    "dataset": "tanzil_simple",
+    "source_url": "https://tanzil.net/",
+    "license": "Tanzil Quran Text, CC BY 3.0, verbatim copies only; attribution + link to https://tanzil.net required",
+    "sha256": "b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089",
+    "integrity_level": "LOCAL_HASH_ONLY"
+  },
+  "strata": {
+    "sadeeddiac25_original": {
+      "scores": {
+        "rule_only": {
+          "internal_reference_marked": 60066,
+          "internal_predicted_marked": 8987,
+          "internal_covered": 8980,
+          "internal_correct": 7286,
+          "final_reference_marked": 16352,
+          "final_predicted_marked": 2745,
+          "final_covered": 2745,
+          "final_correct": 2261,
+          "letters": 98775,
+          "letter_errors": 66878,
+          "letters_no_case": 77328,
+          "letter_errors_no_case": 52787,
+          "words": 21447,
+          "word_errors": 19292,
+          "evaluated_cases": 446,
+          "internal_precision": 0.8107266050962502,
+          "internal_coverage": 0.14950221423101256,
+          "final_precision": 0.8236794171220401,
+          "final_coverage": 0.16786937377690803,
+          "der": 0.677074158440901,
+          "der_no_case": 0.6826375956962549,
+          "wer": 0.899519746351471
+        },
+        "neural_only": {
+          "internal_reference_marked": 60066,
+          "internal_predicted_marked": 59567,
+          "internal_covered": 59415,
+          "internal_correct": 57043,
+          "final_reference_marked": 16352,
+          "final_predicted_marked": 15757,
+          "final_covered": 15684,
+          "final_correct": 14075,
+          "letters": 98775,
+          "letter_errors": 5525,
+          "letters_no_case": 77328,
+          "letter_errors_no_case": 3175,
+          "words": 21447,
+          "word_errors": 4134,
+          "evaluated_cases": 446,
+          "internal_precision": 0.9576275454530193,
+          "internal_coverage": 0.9891619218859254,
+          "final_precision": 0.8932537919654756,
+          "final_coverage": 0.9591487279843445,
+          "der": 0.05593520627689193,
+          "der_no_case": 0.04105886612869853,
+          "wer": 0.1927542313610295
+        },
+        "guarded_neural": {
+          "internal_reference_marked": 60066,
+          "internal_predicted_marked": 56217,
+          "internal_covered": 56103,
+          "internal_correct": 53599,
+          "final_reference_marked": 16352,
+          "final_predicted_marked": 14645,
+          "final_covered": 14574,
+          "final_correct": 12637,
+          "letters": 98775,
+          "letter_errors": 10367,
+          "letters_no_case": 77328,
+          "letter_errors_no_case": 6581,
+          "words": 21447,
+          "word_errors": 5851,
+          "evaluated_cases": 446,
+          "internal_precision": 0.9534304569792056,
+          "internal_coverage": 0.9340225751673159,
+          "final_precision": 0.8628883578012974,
+          "final_coverage": 0.8912671232876712,
+          "der": 0.10495570741584409,
+          "der_no_case": 0.08510500724187875,
+          "wer": 0.27281204830512423
+        }
+      },
+      "skipped_cases": {
+        "empty_or_duplicate": 7,
+        "reference_alignment": 1
+      },
+      "guard_metrics": {
+        "guard_overrides": 600,
+        "neural_marked_clusters": 60575,
+        "predicted_clusters": 73090
+      },
+      "supplied_cases": 454
+    },
+    "wikinews2024": {
+      "scores": {
+        "rule_only": {
+          "internal_reference_marked": 30004,
+          "internal_predicted_marked": 3726,
+          "internal_covered": 3724,
+          "internal_correct": 3091,
+          "final_reference_marked": 7356,
+          "final_predicted_marked": 1019,
+          "final_covered": 1019,
+          "final_correct": 897,
+          "letters": 45433,
+          "letter_errors": 33363,
+          "letters_no_case": 36292,
+          "letter_errors_no_case": 26915,
+          "words": 9141,
+          "word_errors": 8275,
+          "evaluated_cases": 356,
+          "internal_precision": 0.8295759527643586,
+          "internal_coverage": 0.12411678442874284,
+          "final_precision": 0.8802747791952895,
+          "final_coverage": 0.13852637302882,
+          "der": 0.7343340743512425,
+          "der_no_case": 0.7416234982916345,
+          "wer": 0.9052620063450388
+        },
+        "neural_only": {
+          "internal_reference_marked": 30004,
+          "internal_predicted_marked": 26963,
+          "internal_covered": 26858,
+          "internal_correct": 25973,
+          "final_reference_marked": 7356,
+          "final_predicted_marked": 7019,
+          "final_covered": 7000,
+          "final_correct": 6465,
+          "letters": 45433,
+          "letter_errors": 5042,
+          "letters_no_case": 36292,
+          "letter_errors_no_case": 4136,
+          "words": 9141,
+          "word_errors": 3946,
+          "evaluated_cases": 356,
+          "internal_precision": 0.9632830174683826,
+          "internal_coverage": 0.8951473136915078,
+          "final_precision": 0.9210713776891295,
+          "final_coverage": 0.9516041326808048,
+          "der": 0.11097660290977923,
+          "der_no_case": 0.11396451008486719,
+          "wer": 0.43168143529154357
+        },
+        "guarded_neural": {
+          "internal_reference_marked": 30004,
+          "internal_predicted_marked": 22752,
+          "internal_covered": 22666,
+          "internal_correct": 21756,
+          "final_reference_marked": 7356,
+          "final_predicted_marked": 5824,
+          "final_covered": 5810,
+          "final_correct": 5168,
+          "letters": 45433,
+          "letter_errors": 10532,
+          "letters_no_case": 36292,
+          "letter_errors_no_case": 8334,
+          "words": 9141,
+          "word_errors": 4996,
+          "evaluated_cases": 356,
+          "internal_precision": 0.9562236286919831,
+          "internal_coverage": 0.7554326089854686,
+          "final_precision": 0.8873626373626373,
+          "final_coverage": 0.789831430125068,
+          "der": 0.23181387977901524,
+          "der_no_case": 0.22963738564972996,
+          "wer": 0.5465485176676512
+        }
+      },
+      "skipped_cases": {},
+      "guard_metrics": {
+        "guard_overrides": 242,
+        "neural_marked_clusters": 24340,
+        "predicted_clusters": 29037
+      },
+      "supplied_cases": 356
+    },
+    "tanzil_heldout_diagnostic": {
+      "scores": {
+        "rule_only": {
+          "internal_reference_marked": 39155,
+          "internal_predicted_marked": 3217,
+          "internal_covered": 3214,
+          "internal_correct": 1877,
+          "final_reference_marked": 9947,
+          "final_predicted_marked": 1719,
+          "final_covered": 1374,
+          "final_correct": 1162,
+          "letters": 64850,
+          "letter_errors": 46411,
+          "letters_no_case": 49652,
+          "letter_errors_no_case": 37281,
+          "words": 15198,
+          "word_errors": 14732,
+          "evaluated_cases": 1218,
+          "internal_precision": 0.5834628535903015,
+          "internal_coverage": 0.08208402502873197,
+          "final_precision": 0.6759744037230948,
+          "final_coverage": 0.13813210013069266,
+          "der": 0.7156669236700077,
+          "der_no_case": 0.7508458873761379,
+          "wer": 0.9693380707987893
+        },
+        "neural_only": {
+          "internal_reference_marked": 39155,
+          "internal_predicted_marked": 37944,
+          "internal_covered": 37227,
+          "internal_correct": 33766,
+          "final_reference_marked": 9947,
+          "final_predicted_marked": 10221,
+          "final_covered": 9235,
+          "final_correct": 8245,
+          "letters": 64850,
+          "letter_errors": 8794,
+          "letters_no_case": 49652,
+          "letter_errors_no_case": 6106,
+          "words": 15198,
+          "word_errors": 6168,
+          "evaluated_cases": 1218,
+          "internal_precision": 0.8898903647480497,
+          "internal_coverage": 0.9507598007917252,
+          "final_precision": 0.8066725369337638,
+          "final_coverage": 0.9284206293354781,
+          "der": 0.13560524286815728,
+          "der_no_case": 0.1229759123499557,
+          "wer": 0.4058428740623766
+        },
+        "guarded_neural": {
+          "internal_reference_marked": 39155,
+          "internal_predicted_marked": 38203,
+          "internal_covered": 37555,
+          "internal_correct": 33914,
+          "final_reference_marked": 9947,
+          "final_predicted_marked": 10073,
+          "final_covered": 9120,
+          "final_correct": 7991,
+          "letters": 64850,
+          "letter_errors": 8798,
+          "letters_no_case": 49652,
+          "letter_errors_no_case": 5889,
+          "words": 15198,
+          "word_errors": 6028,
+          "evaluated_cases": 1218,
+          "internal_precision": 0.8877313300002617,
+          "internal_coverage": 0.9591367641425106,
+          "final_precision": 0.7933088454283729,
+          "final_coverage": 0.9168593545792701,
+          "der": 0.1356669236700077,
+          "der_no_case": 0.11860549423990978,
+          "wer": 0.3966311356757468
+        }
+      },
+      "skipped_cases": {
+        "empty_or_duplicate": 29
+      },
+      "guard_metrics": {
+        "guard_overrides": 233,
+        "neural_marked_clusters": 44415,
+        "predicted_clusters": 48165
+      },
+      "supplied_cases": 1247
+    }
+  }
+}

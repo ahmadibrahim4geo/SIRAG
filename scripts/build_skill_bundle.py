@@ -7,7 +7,7 @@ else:
     from native_plugin_profiles import PROFILES, native_files, skill_sources
 ROOT=Path(__file__).resolve().parents[1]
 EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.geojson','.svg','.html'}
-TEXT_EXT=EXT
+TEXT_EXT=EXT | {'.yaml'}
 BINARY_EXT={'.webp','.ico','.png'}
 SPECIAL_TEXT_FILES={'LICENSE','requirements-ci.txt','requirements-core-ci.txt','.gitattributes','.gitignore','.nojekyll'}
 SECRET=re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
@@ -63,7 +63,8 @@ def build(out,root=ROOT,*,native=False):
         parts=path_parts(n)
         suffix=Path(n).suffix.lower()
         allowed_asset=suffix in BINARY_EXT and parts[0]=='SIRAG_Brand_Kit'
-        if (suffix not in EXT and not allowed_asset and n not in SPECIAL_TEXT_FILES) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
+        allowed_agent_metadata = n == 'integrations/literature-review-assistant/agents/openai.yaml'
+        if (suffix not in EXT and not allowed_asset and not allowed_agent_metadata and n not in SPECIAL_TEXT_FILES) or any(x.lower() in {'.git','.env','__pycache__','research-private','participants','secrets','credentials'} for x in parts):raise ValueError('Excluded manifest entry: '+n)
     # Read and inspect every allowed file before creating any archive.
     cache={};total=0
     for n in explicit:

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-12T18:49:49.477819+00:00",
+  "scope": "Synthetic native Word fixture with CATT on selected manuscript words",
+  "source_sha256": "66d09a52970c0acee63038e92969757ccc252aee24096554becd100ec0573c2e",
+  "output_sha256": "fd2a57c76780ade32169c4ae22db94669ac46df254e271da34bd7a54dd2fe517",
+  "pdf_sha256": "b42eb8e02240a21d9b2881d9a3407502544dee0ba2b00b604def6aeb7116e355",
+  "word_version": "16.0",
+  "pdf_pages": 1,
+  "footnotes": 1,
+  "tables": 1,
+  "comments_with_expected_targets": 2,
+  "red_range_count": 2,
+  "proposal_basis_readback": true,
+  "paragraph_backends": {
+    "0": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 20,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 5
+    },
+    "2": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 3,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 3
+    },
+    "3": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 13,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 2
+    },
+    "4": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 3,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 2
+    },
+    "5": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 8,
+      "guard_overrides": 1,
+      "neural_marked_clusters": 3
+    },
+    "6": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 0,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 0
+    },
+    "7": {
+      "requested_backend": "hybrid_neural_guarded",
+      "effective_backend": "hybrid_neural_guarded",
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "predicted_clusters": 0,
+      "guard_overrides": 0,
+      "neural_marked_clusters": 0
+    }
+  },
+  "other_modes": {
+    "D1": {
+      "backend": "selective_safe",
+      "proposal_count": 0
+    },
+    "D5": {
+      "backend": "morph_rule_enhanced",
+      "proposal_count": 4
+    },
+    "D5_FULL": {
+      "backend": "morph_rule_enhanced",
+      "proposal_count": 4
+    }
+  },
+  "fonts": [
+    "Aptos",
+    "ArialMT",
+    "TimesNewRomanPSMT"
+  ],
+  "original_text_and_quotation_preserved": true,
+  "footnotes_styles_and_table_preserved": true,
+  "pdf_visual_readback": "PASS_ONE_PAGE",
+  "visual_scope": "Selected red Arabic words and marks, RTL body, protected quotation, table, and printed footnote",
+  "limitations": [
+    "Two Windows/Word 16.0 synthetic documents. Native comments were verified through Word, with separate PDF layout checks.",
+    "D5 and D5_FULL were exercised for proposals. Existing citations and notes were preserved in the tested copies.",
+    "This gate does not certify other Word layouts, hosts or the use of external Shawahid corpora."
+  ],
+  "selective_positive_word_fixture": {
+    "mode": "D1",
+    "backend": "selective_safe",
+    "word_version": "16.0",
+    "comments_with_expected_targets": 2,
+    "source_sha256": "cad99b9b87c4e34ba735a3547347ac52962f4df1e7c2f9509564b8c9db76746d",
+    "output_sha256": "655dbf3ca8c3f6b33857c1771e003460e26591276f2dad3b5726cb7bf1250db4",
+    "pdf_sha256": "f9d93a89b218296a62a73380fa9eadea1873838bc7b3076182b8f7cb26757d0a",
+    "pdf_pages": 1,
+    "original_document_footnote_and_letters_preserved": true,
+    "table_count": 1,
+    "pdf_visual_readback": "PASS_ONE_PAGE"
+  },
+  "word_gate_status_v14": "PASS"
+}

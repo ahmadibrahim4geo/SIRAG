@@ -16,6 +16,16 @@ export function reportsCrossrefRetraction(updates) {
  return updates.some(update=>update.relation==="updated-by"&&update.type==="retraction");
 }
 
+function publicationStatus(updates, fallback) {
+ const types = new Set(updates.filter(update => update.relation === "updated-by")
+  .map(update => update.type?.replace(/[ _]+/g, "-")));
+ if (types.has("reinstatement")) return "UPDATE_RELATION_REVIEW_REQUIRED";
+ if (reportsCrossrefRetraction(updates)) return "RETRACTED_NOTICE";
+ if (types.has("withdrawal")) return "WITHDRAWN";
+ if (types.has("expression-of-concern")) return "EXPRESSION_OF_CONCERN";
+ return fallback;
+}
+
 export async function fetchCrossref(expected,contract,{fetcher=fetch}={}){
  if(!allowPublicOperation(contract,"read_public"))return {status:"BLOCKED",reason:"Network not authorized"};
  const doi=normalizeDoi(expected?.doi);if(!doi)return {status:"UNVERIFIED",reason:"Invalid DOI syntax"};
@@ -28,7 +38,7 @@ export async function fetchCrossref(expected,contract,{fetcher=fetch}={}){
   const authorFamilies=Array.isArray(raw.message?.author)
    ?raw.message.author.slice(0,100).flatMap(author=>typeof author?.family==="string"?[author.family]:[]):[];
   const updates=crossrefPublicationUpdates(raw.message);
-  return {...verified,publication_status:reportsCrossrefRetraction(updates)?"RETRACTED_NOTICE":verified.publication_status,
+  return {...verified,publication_status:publicationStatus(updates,verified.publication_status),
    publication_updates:updates,author_families:authorFamilies,source_url:url,checked_at:new Date().toISOString()};
  }catch{return {status:"UNVERIFIED",reason:"Network, timeout or invalid response"}}
 }

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-14T21:11:59.824443+00:00",
+  "status_v14": "PARTIAL",
+  "amazon_basin_diagnostic": {
+    "source_file": "Amazon_Basin_Full_Diacritized_AR.docx",
+    "source_sha256": "3589d24a3c57240af9f267265c4c139b9fc1667bfa21d850c81e12d217ab157b",
+    "rules_d5_full": {
+      "paragraphs": 58,
+      "words": 1696,
+      "base_character_errors": 0,
+      "internal_precision": 0.9965,
+      "internal_coverage": 0.0566,
+      "final_precision": 0.9903,
+      "final_coverage": 0.0874,
+      "der_no_case": 0.7253
+    },
+    "selective_d1_preserve": {
+      "mode": "D1",
+      "paragraphs": 58,
+      "words": 1696,
+      "base_character_errors": 0,
+      "previously_marked_words": 1681,
+      "existing_mark_exact_preservation_rate": 1.0,
+      "newly_disambiguated_words": 0,
+      "abstained_tokens": 130
+    },
+    "selective_d1_from_bare": {
+      "mode": "D1",
+      "paragraphs": 58,
+      "words": 1696,
+      "base_character_errors": 0,
+      "previously_marked_words": 0,
+      "existing_mark_exact_preservation_rate": 1.0,
+      "newly_disambiguated_words": 50,
+      "abstained_tokens": 130
+    },
+    "hybrid_d4_catt": {
+      "paragraphs": 58,
+      "words": 1696,
+      "base_character_errors": 0,
+      "internal_precision": 0.9744,
+      "internal_coverage": 0.9766,
+      "final_precision": 0.9525,
+      "final_coverage": 0.9813,
+      "der_no_case": 0.0371
+    }
+  },
+  "tx05_arabic_ebooks_diagnostic": {
+    "status": "SAMPLED_FROM_PREFIX",
+    "license": "CC-BY-4.0 (Sprakbanken / The Arabic E-Book Corpus TX05)",
+    "file_bytes_on_disk": 20709376,
+    "sampled_sentences": 500,
+    "sentences_with_natural_diacritics": 288,
+    "natural_diacritic_sentence_ratio": 0.576,
+    "selective_d1": {
+      "mode": "D1",
+      "paragraphs": 500,
+      "words": 6681,
+      "base_character_errors": 0,
+      "previously_marked_words": 1128,
+      "existing_mark_exact_preservation_rate": 1.0,
+      "newly_disambiguated_words": 14,
+      "abstained_tokens": 89
+    }
+  }
+}

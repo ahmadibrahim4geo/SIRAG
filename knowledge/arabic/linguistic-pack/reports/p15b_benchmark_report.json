@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "status_v14": "PASS",
+  "bench_manifest": {
+    "schema_version": "1.0.0",
+    "disjoint_from_dev_verified": true,
+    "dev_overlap_hits": [],
+    "datasets": {
+      "heldout_contextual_paragraphs.jsonl": 8,
+      "heldout_correction_and_variants.jsonl": 30,
+      "heldout_explanation_comprehension.jsonl": 10,
+      "heldout_geographic_branches.jsonl": 30,
+      "heldout_rules_retrieval.jsonl": 30,
+      "heldout_scope_lock_and_protection.jsonl": 12,
+      "synthetic_property_cases.jsonl": 12
+    },
+    "sha256": {
+      "heldout_contextual_paragraphs.jsonl": "d89534a9e3647bac6ab6d5ad01f88dddbba78878493a8ca6849f2db07a78cbbd",
+      "heldout_correction_and_variants.jsonl": "5b06df1c82981838fa11ef41b4102f593f37a1d60689511efb66b998e01bcb9e",
+      "heldout_explanation_comprehension.jsonl": "7aa4069d4671d4826d1f18fa8af079932d6f2683b4e62afc2002e8be64d704af",
+      "heldout_geographic_branches.jsonl": "ec32d236da1143039c0b0d9b7bb0fde0aba9725f380003968c0bbaf3d2ef2f7e",
+      "heldout_rules_retrieval.jsonl": "7b9c62ad05118fbb500a19c0ea8ea0943b97727050889f4951aee6c658f2e0a6",
+      "heldout_scope_lock_and_protection.jsonl": "c3e57df0364c122eca6e10afdce54dbcb13f0ba71d8cf63705c3f0830d883b6b",
+      "synthetic_property_cases.jsonl": "9be2e1cda0c93d907d8243403327b9d0b92c7fd5d1bb87566f03249314bdfad9"
+    },
+    "total_heldout_cases": 132
+  },
+  "retrieval": {
+    "queries": 30,
+    "recall_at_10": 1.0,
+    "precision_at_10": 0.9833,
+    "cold_latency_ms": 11.27,
+    "warm_queries_measured": 55,
+    "warm_p50_ms": 4.852,
+    "warm_p95_ms": 7.125
+  },
+  "correction_and_variants": {
+    "definite_error_caught": 10,
+    "definite_error_total": 10,
+    "definite_error_rate": 1.0,
+    "clean_unnecessary_edit_count": 0,
+    "clean_total": 10,
+    "unnecessary_edit_rate": 0.0,
+    "variant_false_positive_count": 0,
+    "variant_total": 10,
+    "variant_false_positive_rate": 0.0
+  },
+  "scope_lock_and_protection": {
+    "passed": 12,
+    "total": 12,
+    "rate": 1.0
+  },
+  "geographic_branches": {
+    "passed": 30,
+    "total": 30,
+    "branches_covered": 30
+  },
+  "contextual_paragraphs": {
+    "passed": 8,
+    "total": 8
+  },
+  "explanation_comprehension": {
+    "passed": 10,
+    "total": 10
+  },
+  "synthetic_properties": {
+    "passed": 12,
+    "total": 12
+  },
+  "rubric_mean_score_0_4": 4.0
+}

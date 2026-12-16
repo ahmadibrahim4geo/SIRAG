@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-13T04:25:51.458571+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "plan_lines": [
+    139,
+    179,
+    231,
+    257,
+    258,
+    259,
+    738,
+    749,
+    1034,
+    1369
+  ],
+  "scope": "DESCRIPTIVE_ARABIC_WATER_AND_LAND_DIAGNOSTIC_AND_BILINGUAL_TITLE_RETRIEVAL",
+  "acceptance_status": "BLOCKED_EXTERNAL",
+  "qualified_gold_paragraphs_admitted": 0,
+  "editions": [
+    {
+      "work_id": "fao-water-stress-2018",
+      "language": "ar",
+      "source_url": "https://www.unwater.org/sites/default/files/app/uploads/2018/12/SDG6_Indicator_Report_642_Progress-on-Level-of-Water-Stress_2018_ARABIC.pdf.pdf",
+      "license_page": 4,
+      "license": "CC-BY-NC-SA-3.0-IGO",
+      "terms_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "document_sha256": "b64b18e312b9db8bb313538df9ec48aa7f2f6e4b90e7431b92284d343d183c79",
+      "physical_pages": 60,
+      "allow_local_diagnostic": true,
+      "title": "التقدّم المحرز في مستوى الإجهاد المائي"
+    },
+    {
+      "work_id": "fao-water-stress-2018",
+      "language": "en",
+      "source_url": "https://www.unwater.org/sites/default/files/app/uploads/2018/12/SDG6_Indicator_Report_642_Progress-on-Level-of-Water-Stress_2018_ENGLISH.pdf.pdf",
+      "license_page": 4,
+      "license": "CC-BY-NC-SA-3.0-IGO",
+      "terms_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "document_sha256": "4ef2f07751599a3ffcf85df7bdd900c98d073884d2bc567b9bc3c179ea8ff2ae",
+      "physical_pages": 62,
+      "allow_local_diagnostic": true,
+      "title": "Progress on Level of Water Stress"
+    },
+    {
+      "work_id": "fao-food-and-agriculture-2020",
+      "language": "ar",
+      "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/d5cbee13-4859-4d79-822f-8f8678724ecf/content",
+      "catalogue_url": "https://doi.org/10.4060/cb1447ar",
+      "license_page": 2,
+      "license": "CC-BY-NC-SA-3.0-IGO",
+      "terms_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "document_sha256": "c9074297ed10445cbb92b000bdb33f483ab35cf47eae862eb0899699c0694d6e",
+      "physical_pages": 210,
+      "allow_local_diagnostic": true,
+      "title": "حالة الأغذية والزراعة 2020 — التغلب على تحديات المياه في الزراعة"
+    },
+    {
+      "work_id": "fao-solaw-2025",
+      "language": "ar",
+      "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/407bf993-a1f8-4eb9-9b1e-2a9cf280e931/content",
+      "catalogue_url": "https://doi.org/10.4060/cd7488ar",
+      "license_page": 2,
+      "license": "CC-BY-4.0",
+      "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+      "document_sha256": "e1b254e2adfc641a2a0a8b2e5615ccb41e356687ccb5760be750ad84412f831d",
+      "physical_pages": 146,
+      "allow_local_diagnostic": true,
+      "title": "حالة الموارد من الأراضي والمياه في العالم للأغذية والزراعة 2025"
+    }
+  ],
+  "local_use": "Noncommercial local diagnostic. No source text, predictions, third-party visuals, or corpus segments are included in the repository. Attribution and notice locations are recorded per copy.",
+  "extraction": {
+    "method": "PyMuPDF native blocks via academic_fulltext.pdf_passages. Each locator has the zero-based physical page, block index and bounding box. Use at least 24 Arabic tokens and an Arabic-token ratio of at least 0.80, at most 3,600 text characters, discard replacement/private characters and common caption headings. No artificially split cases.",
+    "physical_page_ranges_1_based": {
+      "fao-water-stress-2018": [
+        12,
+        51
+      ],
+      "fao-food-and-agriculture-2020": [
+        8,
+        157
+      ],
+      "fao-solaw-2025": [
+        16,
+        126
+      ]
+    },
+    "candidates_before_deduplication": 1132,
+    "limitation": "PDF geometry may split or merge prose, and legacy Arabic glyph order can be imperfect. The candidates have not undergone visual or linguistic reference verification."
+  },
+  "onnx": {
+    "schema_version": 1,
+    "status_v14": "PARTIAL",
+    "scope": "PUBLISHED_TEXT_DIAGNOSTIC_ONLY",
+    "dataset_sha256": "829f23c5e6ffffa12870a5f0a07c9f62fa2edfc7aed8cb5446454fcf4752066c",
+    "rights_receipt_sha256": "d7f8009e5ae0964aa48aebf7c8f1c645040e4a13806386ebe82cc7102e168e78",
+    "model": {
+      "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+      "model_format": "catt-encoder-only-stitched-v2",
+      "vocab_sha256": null,
+      "onnxruntime": "1.30.0",
+      "python": "3.14.7",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "min_probability": 0.5,
+      "min_margin": 0.03
+    },
+    "bare_characters_changed": 0,
+    "counts": {
+      "attempted_cases": 1129,
+      "internal_positions": 308366,
+      "internal_predicted_marked": 186561,
+      "internal_authored_marked": 2761,
+      "internal_authored_exact_agreement": 753,
+      "final_positions": 66346,
+      "final_predicted_marked": 49210,
+      "final_authored_marked": 1495,
+      "final_authored_exact_agreement": 64,
+      "processed_cases": 1085,
+      "empty_or_duplicate": 3
+    },
+    "units_by_kind": {
+      "PDF_GEOMETRY_CANDIDATE": 1085
+    },
+    "works": {
+      "fao-water-stress-2018": 161,
+      "fao-food-and-agriculture-2020": 564,
+      "fao-solaw-2025": 360
+    },
+    "excluded_backend_fallbacks": {
+      "MODEL_CONTEXT_LIMIT": 44
+    },
+    "prediction_rates": {
+      "internal_prediction_rate": 0.6049986055531414,
+      "final_prediction_rate": 0.7417176619539987
+    },
+    "accuracy": "NOT_RUN_NO_FULL_GOLD",
+    "training_overlap": "NOT_RUN_NO_COMPLETE_BOUND_INVENTORY"
+  },
+  "published_training_prefix_overlap": {
+    "status_v14": "PARTIAL",
+    "scope": "OFFICIAL_PUBLISHED_TRAIN_ENTRY_PREFIX_DIAGNOSTIC",
+    "official_url": "https://github.com/abjadai/catt/releases/download/v2/dataset.zip",
+    "stage_evidence": "Public CATT train.txt entry, Tashkeela-derived. No model-bound inventory supplied.",
+    "archive_prefix_sha256": "46cb91e8b890e58a1dcd0a29dd55537be95436aa9c4ff9c35fe50843f938bc05",
+    "archive_bytes_inspected": 43629759,
+    "archive_advertised_bytes": 209268505,
+    "train_entry_compressed_bytes_inspected": 43629540,
+    "train_entry_compressed_bytes_expected": 208448980,
+    "train_entry_uncompressed_bytes_inspected": 225895562,
+    "train_entry_uncompressed_bytes_expected": 1091309651,
+    "train_complete_records_compared": 373412,
+    "train_full_crc_verified": false,
+    "text_dataset_sha256": "829f23c5e6ffffa12870a5f0a07c9f62fa2edfc7aed8cb5446454fcf4752066c",
+    "unique_diagnostic_cases_checked": 1129,
+    "exact_matches": 0,
+    "excerpt_candidates": 0,
+    "distinct_flagged_cases": 0,
+    "method": "Exact bare Arabic word sequence or at least 80% distinct contiguous five-word windows in a single train record. Complete newline-terminated train records from the downloaded ZIP prefix.",
+    "unresolved_cases": 1129,
+    "training_inventory_complete": false,
+    "missing": [
+      "remaining supervised corpus",
+      "work/author/edition/family identifiers",
+      "complete pretraining and pseudo-label corpora",
+      "binding between release inventory and checkpoint"
+    ]
+  },
+  "bilingual_lookup": {
+    "status_v14": "PASS",
+    "scope": "BILINGUAL_LOCAL_TITLE_RETRIEVAL_SINGLE_WORK",
+    "observations": [
+      {
+        "query": {
+          "text": "مستوى الإجهاد المائي",
+          "language": "ar",
+          "origin": "ORIGINAL"
+        },
+        "work_ids": [
+          "fao-water-stress-2018"
+        ],
+        "matching_queries": [
+          {
+            "origin": "ORIGINAL",
+            "language": "ar"
+          }
+        ]
+      },
+      {
+        "query": {
+          "text": "level of water stress",
+          "language": "en",
+          "origin": "ORIGINAL"
+        },
+        "work_ids": [
+          "fao-water-stress-2018"
+        ],
+        "matching_queries": [
+          {
+            "origin": "ORIGINAL",
+            "language": "en",
+            "matched_title_alias": {
+              "language": "en",
+              "origin": "SOURCE_RECORD",
+              "source_locator": "https://www.unwater.org/sites/default/files/app/uploads/2018/12/SDG6_Indicator_Report_642_Progress-on-Level-of-Water-Stress_2018_ENGLISH.pdf.pdf#page=1",
+              "title": "Progress on Level of Water Stress"
+            }
+          }
+        ]
+      }
+    ],
+    "scope_exclusion_expected": 0,
+    "scope_exclusion_actual": 0,
+    "editions": [
+      "ar",
+      "en"
+    ],
+    "work_id": "fao-water-stress-2018",
+    "paired_source_record": "https://www.unwater.org/publications/progress-level-water-stress-global-baseline-sdg-indicator-642",
+    "copy_links": {
+      "ar": "https://www.unwater.org/sites/default/files/app/uploads/2018/12/SDG6_Indicator_Report_642_Progress-on-Level-of-Water-Stress_2018_ARABIC.pdf.pdf",
+      "en": "https://www.unwater.org/sites/default/files/app/uploads/2018/12/SDG6_Indicator_Report_642_Progress-on-Level-of-Water-Stress_2018_ENGLISH.pdf.pdf"
+    },
+    "mcp": {
+      "tool": "sirag_lookup_knowledge",
+      "work_ids": [
+        "fao-water-stress-2018"
+      ],
+      "matched_languages": [
+        "ar",
+        "en"
+      ],
+      "excluded_scope_matches": 0
+    }
+  },
+  "excluded_discovery": [
+    {
+      "url": "https://aladabj.uobaghdad.edu.iq/index.php/aladabjournal/article/view/5303",
+      "id": "10.31973/1jcj5e94",
+      "reason": "Network fetch to journal returned HTTP 403. Official article record and CC BY 4.0 statement were visible through web research. No PDF ingested."
+    },
+    {
+      "url": "https://doi.org/10.4060/cb7654ar",
+      "reason": "Official PDF retrieved, but unsupported legacy glyph encoding made the native text unsuitable for inference."
+    },
+    {
+      "url": "https://www.worldbank.org/en/country/iraq/publication/iraq-country-climate-and-development-report",
+      "reason": "Publisher identifies two language editions. Exact locally usable rights were not established and the English PDF transfer was incomplete."
+    }
+  ],
+  "remaining": [
+    "1,000 independently reviewed, rights-cleared, fully diacritized academic gold paragraphs spanning the seven plan disciplines",
+    "Work, author, version and family disjointness plus complete model-bound inventories or independent audit of the three training stages",
+    "Run frozen precision, coverage and DER gates and the separately scoped classical reference benchmark"
+  ]
+}

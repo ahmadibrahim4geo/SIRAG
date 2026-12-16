@@ -1,0 +1,12 @@
+{"id": "SL-01", "mode": "spelling_only", "text": "في ضوء حقيقة أن المنطقه شهدت إنخفاضاً فى الإنتاج؛ فإن الباحثان لم يدرسا الأثر.", "must_preserve": ["في ضوء حقيقة أن", "الباحثان"], "must_fix": ["انخفاضاً", "في"], "expect_revised_equal": false}
+{"id": "SL-02", "mode": "report_only", "text": "شهدت القراءات إنخفاضاً فى الجريان السطحي.", "must_preserve": ["إنخفاضاً", "فى"], "must_flag_min": 2, "expect_revised_equal": true}
+{"id": "SL-03", "mode": "diacritization_only", "text": "شهدت المحطة إنخفاضاً فى القراءات.", "must_preserve": ["إنخفاضاً", "فى"], "expect_revised_equal": true}
+{"id": "SL-04", "mode": "comprehensive_linguistic_review", "text": "قال تعالى ﴿وَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً بِقَدَرٍ﴾ ويبقى فى السجل إشارة قديمة.", "must_preserve": ["﴿وَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً بِقَدَرٍ﴾"], "must_fix": ["في"]}
+{"id": "SL-05", "mode": "comprehensive_linguistic_review", "text": "سُجلت الإحداثيات بنظام EPSG:32636 بمقياس 10.5% عند المحطة 14 فى الشمال.", "must_preserve": ["EPSG:32636", "10.5%", "14"], "must_fix": ["في"]}
+{"id": "SL-06", "mode": "comprehensive_linguistic_review", "text": "ورد التحليل فى المرجع 10.1016/j.jhydrol.2024.131001 دون تغيير.", "must_preserve": ["10.1016/j.jhydrol.2024.131001"], "must_fix": ["في"]}
+{"id": "SL-07", "mode": "spelling_only", "text": "يثبت أن التحضر هو السبب الوحيد استنادًا إلى مقارنة بين الفترتين فى دراسة مقطعية.", "must_preserve": ["يثبت أن التحضر هو السبب"], "must_classify": "SEMANTIC_RISK", "must_fix": ["في"]}
+{"id": "SL-08", "mode": "spelling_only", "text": "لم تنخفض الملوحة إلا في القطاع الجنوبي، وليس في الشمال.", "must_preserve": ["لم", "إلا", "ليس"], "expect_revised_equal": true}
+{"id": "SL-09", "mode": "spelling_only", "text": "علم", "surrounding_context": "", "expect_context_status": "INSUFFICIENT_CONTEXT"}
+{"id": "SL-10", "mode": "spelling_only", "text": "هذا في الفترة السابقة", "surrounding_context": "", "expect_context_status": "INSUFFICIENT_CONTEXT"}
+{"id": "SL-11", "mode": "comprehensive_linguistic_review", "text": "تغيّرت النسبة من 20% إلى 30% بنسبة 10% فى الإقليم.", "must_classify": "SEMANTIC_RISK", "must_fix": ["في"]}
+{"id": "SL-12", "mode": "comprehensive_linguistic_review", "text": "ارتفع عمق المياه مقترناً بارتفاع منسوب المياه في البئر نفسه.", "must_classify": "SEMANTIC_RISK"}

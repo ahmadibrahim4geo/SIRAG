@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0.0",
+  "pack_id": "sirag-alkp",
+  "pack_version": "2.0-M0",
+  "license": "MIT (SIRAG authored artifacts only; external reference corpora stay unbundled in local user cache)",
+  "status_note": "Verified M0 structural and functional foundation covering all 50 banks (AL01-AL50) and 30 geographic branches (BR-01-BR-30); M1-M4 volume scale remains uninflated and documented honestly as PARTIAL.",
+  "counts": {
+    "sources": 218,
+    "banks": 50,
+    "lessons": 111,
+    "rules": 558,
+    "permissible_variants_and_disputes": 26,
+    "academy_decisions": 5,
+    "examples_total": 368,
+    "examples_quranic_dev": 20,
+    "examples_classical_modern": 234,
+    "examples_geographic_academic": 114,
+    "contextual_scenarios": 4,
+    "geographic_scientific_ratio": 0.3668,
+    "geographic_branches_covered": 30,
+    "section_profiles": 14,
+    "domain_profiles": 30,
+    "functional_sentences": 16,
+    "geographic_semantic_risks": 26,
+    "institution_profiles": 2
+  },
+  "derived_index": {
+    "path": "knowledge/arabic/linguistic-pack/indexes/alkp_fts5.sqlite",
+    "sha256": "c35753086d16c29ce664cbe795aef81f64c1102f6016f9e3a0fe0a6cc59559bd",
+    "indexed_records": {
+      "rules": 558,
+      "lessons": 111,
+      "variants": 26,
+      "academy_decisions": 5,
+      "examples": 368
+    }
+  },
+  "modes": ["OFF", "AUTO", "LITE", "STANDARD", "EXPERT"],
+  "default_budgets_tokens": {
+    "OFF": 0,
+    "LITE": 1000,
+    "AUTO": 2000,
+    "STANDARD": 3500,
+    "EXPERT": 8000,
+    "FULL_REFERENCE": 16000
+  },
+  "split_isolation": {
+    "quran_dev_split": "TANZIL_DEV",
+    "quran_held_out_split": "TANZIL_HELD_OUT_CLASSICAL",
+    "verified_overlap": 0
+  }
+}

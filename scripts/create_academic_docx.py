@@ -21,6 +21,9 @@ def create_document(target,c):
     if not isinstance(c,dict) or c.get("creation_approved") is not True or c.get("content_approved") is not True:raise ValueError("Explicit creation and supplied-content approval required")
     if c.get("document_type") not in ("research-paper","thesis","scientific-report","research-proposal","standalone-chapter","book","book-chapter","literature-review"):raise ValueError("Explicit document type required")
     p=c["profile"];validate_profile(p);title=require_text(c["title"],"title",500)
+    show_title=c.get("show_document_title",True)
+    if type(show_title) is not bool or (not show_title and c.get("title_page") is True):
+        raise ValueError("Document title display must agree with the title page option")
     numbering=c.get("numbering",{})
     if not isinstance(numbering,dict) or set(numbering)-{"headings","captions","page_sections","continuous_pages"} or type(numbering.get("headings",False)) is not bool or numbering.get("captions","continuous") not in ("continuous","chapter"):
         raise ValueError("Invalid optional numbering profile")
@@ -207,7 +210,8 @@ def create_document(target,c):
             section._sectPr.insert_element_before(pg,"w:cols","w:formProt","w:vAlign","w:noEndnote","w:titlePg","w:textDirection","w:bidi","w:rtlGutter","w:docGrid")
         pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
         q=section.footer.paragraphs[0];para_style(q,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
-    q=d.add_paragraph(title,style="Title");para_style(q,doc_dir,p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
+    if show_title:
+        q=d.add_paragraph(title,style="Title");para_style(q,doc_dir,p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
     if author is not None and c.get("title_page") is True:
         paragraph(author,dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER)
     if continuous is not None:

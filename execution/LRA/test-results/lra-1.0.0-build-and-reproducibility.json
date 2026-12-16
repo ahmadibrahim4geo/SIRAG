@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "verified_platform": "Windows",
+  "builds_compared": 2,
+  "packages": {
+    "literature-review-assistant-1.0.0.zip": {
+      "sha256": "5a0e6c1e38b0595f7c253b0ca948c99a739fb3d4021e595bbd33a9de46e1125f",
+      "members": 33,
+      "bytes": 81788
+    },
+    "sirag-framework-with-lra-1.0.0.zip": {
+      "sha256": "40c8168df43fc57a7a89d7075110ac444322bc079cd136352fafbff68fe296ff",
+      "members": 1205,
+      "bytes": 6655268
+    }
+  }
+}

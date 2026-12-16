@@ -30,11 +30,14 @@ def main() -> int:
         brief = args.get("brief") or {
             "operation": args.get("operation", "ADD"),
             "mode": args.get("mode", "D1"),
+            "backend": args.get("backend", "auto"),
             "protected_spans": args.get("protected_spans", []),
             "preserve_existing_marks": args.get("preserve_existing_marks", True),
             "allow_mark_correction": args.get("allow_mark_correction", False),
             "remove_policy": args.get("remove_policy", "all"),
             "custom_scope": args.get("custom_scope"),
+            "proposed_text": args.get("proposed_text"),
+            "alkp_mode": args.get("alkp_mode", "OFF"),
             "external_services_allowed": False,
         }
         out = run_dia_operation(text, brief)
@@ -49,6 +52,7 @@ def main() -> int:
             requested_level=str(args.get("requested_level", "L2")),
             target_diacritization_mode=str(args.get("target_diacritization_mode", "D0")),
             mqm_profile=str(args.get("mqm_profile", "SIRAG-MQM-derived-1-5-10")),
+            geolex_concept_ids=args.get("geolex_concept_ids"),
         )
     elif action == "tm":
         contracts = bridge_contracts(args)
@@ -151,6 +155,23 @@ def main() -> int:
         else:
             claims_findings = audit_domain_claims(str(args.get("text", "")), args.get("metadata") or {})
             out = {"finding_count": len(claims_findings), "findings": claims_findings}
+    elif action == "alkp_retrieve":
+        from scripts.alkp.retriever import retrieve_rules
+        out = retrieve_rules(
+            str(args.get("query", "")),
+            scope=args.get("scope") or {},
+            budget=args.get("budget"),
+            mode=str(args.get("mode", "AUTO")),
+            limit=int(args.get("limit", 10)),
+        )
+    elif action == "alkp_audit":
+        from scripts.alkp.contextual_auditor import audit_arabic_text_contextual
+        out = audit_arabic_text_contextual(
+            str(args.get("text", "")),
+            saved_profile=args.get("saved_profile"),
+            turn_request=args.get("turn_request") or args.get("writing_contract"),
+            surrounding_context=str(args.get("surrounding_context", "")),
+        )
     else:
         raise ValueError(f"Unsupported bridge action: {action}")
 

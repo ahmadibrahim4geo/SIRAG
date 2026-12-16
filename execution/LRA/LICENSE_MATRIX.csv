@@ -1,0 +1,12 @@
+material,where,status,evidence,disposition
+SIRAG first-party source,local checkout,reviewed,LICENSE MIT and NOTICE.md,reuse scoped modules with existing notices
+BASE-A external assistant,plan section 1.1,unavailable,no explicit license documented in plan,no imported files or code
+BASE-B 0.1 archive,plan section 1.1,unavailable,archive absent from inspected location,use schema semantics and original fixtures
+BASE-C 0.2 archive,plan section 1.1,unavailable,archive absent from inspected location,use custody semantics and original fixtures
+PyMuPDF 1.28.2,existing host runtime,tested locally,installed external dependency under its upstream terms,excluded from both archives
+python-docx 1.2.0 and Pillow 12.3.0,existing host runtime,tested locally,installed external SIRAG DOCX prerequisites,excluded from both archives
+Tesseract and ara/eng/fra language data,existing host runtime,tested locally,installed native dependency upstream rights apply,excluded from both archives
+jsonschema 4.26.0,existing host runtime,tested locally,installed optional validator under upstream terms,excluded from both archives
+Reporting frameworks and instruments,official entry points listed in the plan,documented only,scope-specific revisions and licenses require verification,link or identify framework without copying forms
+Synthetic examples and tests,LRA new files,original,authored code and data fixtures in parent project,software verification only
+SciFact original test corpus,public release verified by SHA-256 and published dataset card,noncommercial local evaluation,CC BY-NC 2.0 per publisher dataset card,processed in memory; metrics and identifiers retained; texts excluded from packages

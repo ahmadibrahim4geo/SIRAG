@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "local_head": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "local_origin_main": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "remote_main_connector": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "remote_verification_url": "https://github.com/ahmadibrahim4geo/SIRAG/commit/cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "current_branch": "main",
+  "initial_status": "clean",
+  "git_fetch": "FETCH_HEAD permission denied in the default sandbox; remote main verified via read-only GitHub connector",
+  "initial_p15_directory_present": false,
+  "prior_evidence": "execution/P14/P14_FINAL_REPORT_AR.md",
+  "mode": "HYBRID"
+}

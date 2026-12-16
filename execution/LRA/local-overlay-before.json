@@ -1,0 +1,454 @@
+[
+  {
+    "path": ".agents/skills/sirag/SKILL.md",
+    "sha256": "d77d6a63aab727f963c5f624ac539ee7da71deb387e53609e99918b3115319f5"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "b1a09bfd091ac4035474b642eb65fda5b363cd12bda96189d7ac848bd7884090"
+  },
+  {
+    "path": "core/contracts/diacritization-brief.schema.json",
+    "sha256": "6883039641889e9547ca2c0971a9f66d95c3df61f927a237471dd1a4044ccc14"
+  },
+  {
+    "path": "core/contracts/shamela-query.schema.json",
+    "sha256": "108c7b6ec0777255259efd1436c54d33ab7c0334e6a13cb1556bbf925b56075d"
+  },
+  {
+    "path": "core/evidence/evidence-ledger-v10.mjs",
+    "sha256": "f37ba2c2e72440ffdfed827508f5fa0485caaecd0a13ca9d4e374a6797386461"
+  },
+  {
+    "path": "core/knowledge-router/lookup.mjs",
+    "sha256": "7f82f93bc19d0074e778ec03c4bed85868f36a6ca4ef7e8adc77696ac9cd55e2"
+  },
+  {
+    "path": "DATA_LICENSES.md",
+    "sha256": "7733adb6d3c583e785886ff6f4b5d480ff911f74c4b618a6adaa66b6a3ceb42b"
+  },
+  {
+    "path": "docs/INDEX.md",
+    "sha256": "29a8c1952adca387c4f8f8bd07c8021211e89448bcb3ef9f56f27c477c9b9b57"
+  },
+  {
+    "path": "docs/P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md",
+    "sha256": "7590012341abaa9780d5ca3a33a89a5c5545eaaebba4b681d7ef71b9b2e70408"
+  },
+  {
+    "path": "docs/V10_CAPABILITY_REGISTRY.md",
+    "sha256": "26bc928aa413a0dc05d496125d19f1bd177d5e214cce4ed0445a3b0bbc8dfd51"
+  },
+  {
+    "path": "execution/EXECUTION_TRACKER.md",
+    "sha256": "a41bc43d345e60e8496d5980a5a317d90df10f8f5060abed245cd60832a562e5"
+  },
+  {
+    "path": "execution/P14/P14_FINAL_REPORT_AR.md",
+    "sha256": "e2a302b7ef52da7a745b8d711c70d919a5ef20ffa865bcaac622e467a0d34d73"
+  },
+  {
+    "path": "execution/P15/acceptance_plan.json",
+    "sha256": "6444fe305f5b4517f29fd7d19cfc13b833bbbbe6da3d08113a026b0851b778de"
+  },
+  {
+    "path": "execution/P15/baseline.json",
+    "sha256": "60509f406b7a3dd69fc7435281d2e6ea1c6b7273bd241190d41eaccee1a96d4f"
+  },
+  {
+    "path": "execution/P15/capability_source_matrix.json",
+    "sha256": "3d3acc2b343116717208a8658f48547b7096c8d872772101469c399b858b54b3"
+  },
+  {
+    "path": "execution/P15/eval_splits_manifest.json",
+    "sha256": "7103a2ae483c15b412e3f2cf385476094a7af987a17322f47404e4dd58740e78"
+  },
+  {
+    "path": "execution/P15/metrics_ledger.json",
+    "sha256": "e27b343680bc31440b29104edcc8155f3857feb7e44da2d1282cb6539f9e1b6b"
+  },
+  {
+    "path": "execution/P15/p15_appendix_review.json",
+    "sha256": "a5ab8ce1481e4d8be881706bafab01a9500aa3af911ad64574c69635b24e9925"
+  },
+  {
+    "path": "execution/P15/P15_DEFERRED_INTEGRATION_AND_VERIFICATION_AR.md",
+    "sha256": "89c396e962f45b4bf41b7473601d6c702330d7fcce1cf7981286f3e7138cc8c0"
+  },
+  {
+    "path": "execution/P15/P15_FINAL_REPORT_AR.md",
+    "sha256": "792906702443a445d9e99928286a5d0de6af88906fe3b1d22b6ed75534c2d5ba"
+  },
+  {
+    "path": "execution/P15/P15_REQUIREMENTS_AND_VALIDATION_AR.md",
+    "sha256": "a64573ef16e8371aa82be43c17c353a18f6bd7b3a945b1da265993f0b97a7aa9"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_appendix_round.json",
+    "sha256": "6c6ce57a241cd5df1e9d69a05147a5fb15ad0ed05daba026e6b8e3b52d644327"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_catt_eo_int8.json",
+    "sha256": "1556616864541535a94a21a59afc3a63fc35b98c338b7c23d7f0f0d65c69fd6d"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_followup.json",
+    "sha256": "058ec4304e39f9f46d32d1216c582cd2105531d611c2dc3b29e5519ea14b8463"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_input_readiness.json",
+    "sha256": "951eaba7a332d1eb51db1f4f0f61d161b541872bc434b056d5a3481522da014f"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_libtashkeel_v2.json",
+    "sha256": "59edafc72db042ffe2a881ec3077b7d6a34ccb16d67adb25da02824ec0483ef4"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_live_protection.json",
+    "sha256": "3a53cd81b35039cca18df2f9b5d35b3b7a166c6f9d0802eefd13e2d85b904880"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_qac_alignment.json",
+    "sha256": "47cd769df7f0d8f9e67f537ae2058c34e9f0cabcbe848f855d43205723f3760f"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_rawi_v2_guard_v2.json",
+    "sha256": "8ba19a622eda88d33f1a114bc987b44137db5ef0d88643fa55747b36dcc060d0"
+  },
+  {
+    "path": "execution/P15/receipt_aud03_thesis_and_reference_prep.json",
+    "sha256": "e5accaf32e79e7df5a6f6f20c698bfd050b239ecf1a750dcf30fef0ae78ce00b"
+  },
+  {
+    "path": "execution/P15/receipt_europe_pmc.json",
+    "sha256": "5c89dbfa260451a5c8380c8ee2bd9337f3d5dc1771a4dfc0068126578b91ea1e"
+  },
+  {
+    "path": "execution/P15/receipt_msa_regression.json",
+    "sha256": "beae619937f38a19ccbf3883e93efb2955b07d88ccb96048701c6225c0aae815"
+  },
+  {
+    "path": "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+    "sha256": "36bf0ff69883bae45a591b8530cb0ef654b1701d6539cb45856de0cb86c4fff9"
+  },
+  {
+    "path": "execution/P15/receipt_p15_batched_term_search_citation.json",
+    "sha256": "fee65e91e4c70a16183547d4fbeee9729bbad61b06bf89827f21f13f06bf3a06"
+  },
+  {
+    "path": "execution/P15/receipt_p15_endings_120_audit.json",
+    "sha256": "0b97c40b79376df3ccecc360b609af4b0656efb035e31a3e7b4a64f2585a8649"
+  },
+  {
+    "path": "execution/P15/receipt_p15_endings_99_audit.json",
+    "sha256": "303324635faab1ee7b253727610c2ccb016070fea620fe8a490e46ce9b95adef"
+  },
+  {
+    "path": "execution/P15/receipt_p15_geography_bilingual_diagnostic.json",
+    "sha256": "19f3e030ff8c3e4937c25d8f40475540fa5fdf4ded1924f9f1bc4f54cf6093e3"
+  },
+  {
+    "path": "execution/P15/receipt_p15_guard_final_endings.json",
+    "sha256": "fd8a996d94d100c63a2d8ae26796bb49a018986d41d3f8955f14cbf5f17da37d"
+  },
+  {
+    "path": "execution/P15/receipt_p15_guard_shared_marks.json",
+    "sha256": "40aa5f63c9adae9c95c9a461126c549aed994b025f65c8b90dde5776eb3cb911"
+  },
+  {
+    "path": "execution/P15/receipt_p15_integration_round.json",
+    "sha256": "29b309993e11c850f50920321480945299ebefb05bdfb074a41298a9ae2bb567"
+  },
+  {
+    "path": "execution/P15/receipt_p15_live_metadata_etd.json",
+    "sha256": "8f6a7a1f24b1ef76afe6b19676d0edd4d0ccebccfe98678ebd0a716bb436e2a8"
+  },
+  {
+    "path": "execution/P15/receipt_p15_nominal_context_audit.json",
+    "sha256": "d83ea5470fa1715f738c9abd07e6c8f11c53ca1da1d4d9018d7b3806fdfd8e34"
+  },
+  {
+    "path": "execution/P15/receipt_p15_official_item_followup.json",
+    "sha256": "d8c9b9aea86ee396e661175ac035acc765700c8bab03f1e1bb5dc651a716b5d0"
+  },
+  {
+    "path": "execution/P15/receipt_p15_open_material_rights.json",
+    "sha256": "8f0b66e60f5cec601191431e75d46bbefddb56477ea3bb7554d2d53f3accf51e"
+  },
+  {
+    "path": "execution/P15/receipt_p15_padt_b3.json",
+    "sha256": "10ee5fb529bb0eff8d6b296b3a6600242efc2cf891c000816d631b897204db01"
+  },
+  {
+    "path": "execution/P15/receipt_p15_source_rights_lifecycle.json",
+    "sha256": "0cb94f436889b1dff2e1d7b086cbefc96a3e9f67d77142b9a5f14de5e0057f78"
+  },
+  {
+    "path": "execution/P15/receipt_p15_study_and_publication.json",
+    "sha256": "d976c69356e785278aa8819169aa2569dd06b3cabc0c770271de0f4e01fa74b9"
+  },
+  {
+    "path": "execution/P15/receipt_p15_whole_local_round.json",
+    "sha256": "9a71086dc2636eaefc57aa07ee01a6f6d18c149b63ce339be3e8b2be41db0a9b"
+  },
+  {
+    "path": "execution/P15/receipt_p15_word_diacritization_review.json",
+    "sha256": "d7cc02763e8d4e03cc751e08bf122d09ca8256c6272b2bedf0640f6d1cf661d9"
+  },
+  {
+    "path": "execution/P15/receipt_quran_named_ranges.json",
+    "sha256": "ca1a7261c1ce1637c976400c9a472ac9a035e46e04528007b0da2f28577d5d91"
+  },
+  {
+    "path": "execution/P15/receipt_quran_verification.json",
+    "sha256": "259c331f79329ba9c90dab9af950bc4fede4d61eb426e18768d7d3e85e04281c"
+  },
+  {
+    "path": "execution/P15/receipt_validation.json",
+    "sha256": "f73ba3cc0d99750d7c3d845e13e1dc649ee014f55ce1f1f5549919c94d75f0f8"
+  },
+  {
+    "path": "execution/P15/receipt_word_sample.json",
+    "sha256": "637681f1ddd627b391916aac2e45b35b1dddf1bd3918d035f70d62ed81545863"
+  },
+  {
+    "path": "execution/P15/runtime_probe.json",
+    "sha256": "d9ae272405a0ae503dcdab883de44b8e25b89141cc0abeeac55c7117ad415357"
+  },
+  {
+    "path": "execution/P15/shamela_capability_probe.json",
+    "sha256": "2fd2761bc06a2aceafa0807bb9d35238f69e3701d63f1f14a4d0714f9e20d556"
+  },
+  {
+    "path": "execution/P15/traceability_matrix.json",
+    "sha256": "fa9d27890985b0433a57dbbb5704efd899bc42e430e8d122c6dd66501c9a7c69"
+  },
+  {
+    "path": "index.html",
+    "sha256": "4c90d70d92b9c6c3079ddf30536b819925d5893ebb3b3f9fbd1250d09dfe38dd"
+  },
+  {
+    "path": "knowledge/academic-sources/mos_source_crosswalk.json",
+    "sha256": "9923deaa1973a982321fdb45d24c70d710a4309fcd225d71f8e4c63608fbb86a"
+  },
+  {
+    "path": "knowledge/arabic/diacritization/grammar/rules.json",
+    "sha256": "2441d127c977e6646fc0a0c428e716c0f6bbb71bb65d9faa5730b3d5a19e228c"
+  },
+  {
+    "path": "plugins/full-bundle-files.json",
+    "sha256": "a44257a0846563b9af9b5a3199cf407816301d5a27b2865ce102117c8be0829d"
+  },
+  {
+    "path": "plugins/packages/SHA256SUMS",
+    "sha256": "360a0fb4e3b1d06afdabd8f3f880adc5c52ee4f429d5044963c45651e551b7f2"
+  },
+  {
+    "path": "plugins/packages/sirag-antigravity-dev.zip",
+    "sha256": "7939479736e37837034cd2d305889a076ecd284fd6c9beada43d683e58b98dea"
+  },
+  {
+    "path": "plugins/packages/sirag-chatgpt-dev.zip",
+    "sha256": "80810fa95c5f2cc571c833e2f8d43152693a780e11c94b42cd7b3bf15ca3881d"
+  },
+  {
+    "path": "plugins/packages/sirag-claude-ai-dev.zip",
+    "sha256": "80810fa95c5f2cc571c833e2f8d43152693a780e11c94b42cd7b3bf15ca3881d"
+  },
+  {
+    "path": "plugins/packages/sirag-claude-code-dev.zip",
+    "sha256": "0dea80c0c357fc479db2be7b9376c04f1b6e3c1019a75c1219fc5f6660c8cc59"
+  },
+  {
+    "path": "plugins/packages/sirag-codex-dev.zip",
+    "sha256": "6d9c2026417077e2f72549a379beab38f0f0fe009c5047a27f164d1fd700295c"
+  },
+  {
+    "path": "plugins/packages/sirag-cursor-dev.zip",
+    "sha256": "6b0327a44187afbf78e70b1108d93767e323034202f2292ef9104a4eb545b0c8"
+  },
+  {
+    "path": "plugins/packages/sirag-gemini-cli-dev.zip",
+    "sha256": "ebad3bf07c718279221f600022d25b9bd552a3d099a613e1ea3b28d083d91ae1"
+  },
+  {
+    "path": "plugins/packages/sirag-github-copilot-dev.zip",
+    "sha256": "c9d1dbf37d9bef565439d986dda0bef19d7537da6e14146aa24fcc368ce98d95"
+  },
+  {
+    "path": "plugins/packages/sirag-opencode-dev.zip",
+    "sha256": "14207dd9eb92b99ec203fed467246598a038115fc2fb9ed2f1bc7e5adbf6a798"
+  },
+  {
+    "path": "plugins/packages/sirag-portable-dev.zip",
+    "sha256": "80810fa95c5f2cc571c833e2f8d43152693a780e11c94b42cd7b3bf15ca3881d"
+  },
+  {
+    "path": "README.ar.md",
+    "sha256": "7c74efb4bbb2e7c08ba9ea6290043f0346f111d117199ab24af2485f4f5d4d52"
+  },
+  {
+    "path": "README.md",
+    "sha256": "f7324aef6aaf72f85254cb18e32ad07ce79824a244d74d62e75fffd110f7d411"
+  },
+  {
+    "path": "scripts/academic_evidence.mjs",
+    "sha256": "9fcf8664f76b78cca39e381bcab4dedb98920f9123fbea3e6a4394874ffe9486"
+  },
+  {
+    "path": "scripts/academic_fulltext.py",
+    "sha256": "9f9dcbaa9619dff962c178b348e9f619c7d8636840a8984b488387b75a421098"
+  },
+  {
+    "path": "scripts/academic_source_index.py",
+    "sha256": "338e68de1a3eb1262c291e589b8b6358507da0b2a3be11deeada2fa74ef0b974"
+  },
+  {
+    "path": "scripts/build_p15_source_inventory.py",
+    "sha256": "a0e6de45f735c8af6b7b5b156d02c0dc832333b3757d777304f2896f35e0270a"
+  },
+  {
+    "path": "scripts/citation_integrity.mjs",
+    "sha256": "ceb29b7d3c1a129e1c52fbfbd96410fb70a2a96964fc53fdf0cc19e6d02a7bc3"
+  },
+  {
+    "path": "scripts/crossref.mjs",
+    "sha256": "92a11f4c37f76286b3d0a4d133cc61f2d395c58cf40d22cc6393a33829b4dc85"
+  },
+  {
+    "path": "scripts/csl_processor.mjs",
+    "sha256": "771e01b6eac2599419523a7d68660ac35072f800f879f18e748cb1f0825c65b8"
+  },
+  {
+    "path": "scripts/diacritization/arabic_morphology_patterns.py",
+    "sha256": "cf89643de840aa0ffc16d100fbd2a9a638b8bdc8c7aa3e3c7a1fcee1865c10b6"
+  },
+  {
+    "path": "scripts/diacritization/build_morph_lexicon_from_dev.py",
+    "sha256": "e49f753273e4b29c36645f6453d8693679373acb3a7a206faf539d094c1c22e1"
+  },
+  {
+    "path": "scripts/diacritization/cli.py",
+    "sha256": "41229f2d15bbdbb26537d68c03e1568f54e55d89d00c4c936a87a0d411b43197"
+  },
+  {
+    "path": "scripts/diacritization/doc_adapter.py",
+    "sha256": "8cbf42a419742fcbab95c760aed4c91dc238ec35a5c25b723b98976561fc8e1b"
+  },
+  {
+    "path": "scripts/diacritization/morph_syntax_analyzer.py",
+    "sha256": "b9655226ffb3ad65db91eac0829160ca04539c46bdc2072e40599b87612fd8b0"
+  },
+  {
+    "path": "scripts/diacritization/neural_backend.py",
+    "sha256": "8215035f43e11c651a7aebde1803daf4e6aa62fb736bd7dffb814223e169c7c9"
+  },
+  {
+    "path": "scripts/diacritization/operations.py",
+    "sha256": "6f96f6a7bbf8bbc23a57a757a683305dc2c159f6769b5c95ceeddea3428a83e7"
+  },
+  {
+    "path": "scripts/diacritization/protected_spans.py",
+    "sha256": "6941f32f1221f6ea08e2d40c15c9c5d3ffbba3fd856ad732d1189ed7bc9b35e7"
+  },
+  {
+    "path": "scripts/diacritization/quran_verifier.py",
+    "sha256": "ddeb9e2354d1fdb57867ec07de10eebf3fee5da90213e87f683075084cf31a91"
+  },
+  {
+    "path": "scripts/diacritization/selective_engine.py",
+    "sha256": "b3eae78d0b3b5b371360b585c05a439efbc95cfd90c80dbf726469d385e22955"
+  },
+  {
+    "path": "scripts/evaluate_p15_aud03.py",
+    "sha256": "7446d5733607e775b3ff1c4a25d2cf7aba3a5ff74c6724fb323b0da450e9a251"
+  },
+  {
+    "path": "scripts/evaluate_p15_padt.py",
+    "sha256": "a1f805a7387b1323bef15506f23417dde0acfcd3a51e5f9c5fd51f7e674153bb"
+  },
+  {
+    "path": "scripts/evaluate_p15_quran.py",
+    "sha256": "1c6cb4905c838789329da08a30c3227e940bf35495b3ec15f3004c49764d959e"
+  },
+  {
+    "path": "scripts/literature_discovery.mjs",
+    "sha256": "22e2e6d956f4a20d1195033a078c65738c38566b1c22d1c9df40317cf1263441"
+  },
+  {
+    "path": "scripts/manuscript_citations.py",
+    "sha256": "ac199cb464b0f15f74bf1eccb6dc2c35e3642377cbd87640b0207439a51ae404"
+  },
+  {
+    "path": "scripts/p15_acceptance.py",
+    "sha256": "c21d14e69562af978681a2bcda7e6ffcbdb560c2f3697618fd4dc442066d97e0"
+  },
+  {
+    "path": "scripts/probe_p15_appendix_sources.py",
+    "sha256": "96154fb66719b930bbe6e3c6e4005126fc20215bb201e7037ba55098a46c781e"
+  },
+  {
+    "path": "scripts/quran_reference/quran_reference.py",
+    "sha256": "e98ae85207f342cd069d93a8369dadbc10f16b5e9271cca32047915e38f56209"
+  },
+  {
+    "path": "scripts/references.mjs",
+    "sha256": "3fe5bf4791ba22711a2468f98f33c3efc8431c480fd82ebc0d128e7cc773ea47"
+  },
+  {
+    "path": "scripts/scientific_jats.py",
+    "sha256": "6cc5aa8fdff14655c64e5ce37b4bae4160bc4ad170e9b9bcd5e76acc7b31d02a"
+  },
+  {
+    "path": "scripts/shamela_bridge.py",
+    "sha256": "bb5def850f84225104cbce920997e47179f08ea43239f7494ff0cdc4faea7565"
+  },
+  {
+    "path": "scripts/sirag_mcp.mjs",
+    "sha256": "df63e9117d0be9a131a7fac9055753addfaf3ad51729324a468c587f0cef0a8d"
+  },
+  {
+    "path": "scripts/tr_dia_mcp_bridge.py",
+    "sha256": "ebd045de4b32113d3731ccc634bd378b671210567aa63c5923b4c3073d6c7598"
+  },
+  {
+    "path": "scripts/translation/glossary.py",
+    "sha256": "9d013ea4a3f192fb31a0d88cd406568c70191bf266bba87eb473f7a405de9b40"
+  },
+  {
+    "path": "scripts/translation/pipeline.py",
+    "sha256": "9a7096cdfb0d16235a6b7e828836cf86f37a8e9bbeb734c229231f9c7c92186b"
+  },
+  {
+    "path": "scripts/unified_docx_review.py",
+    "sha256": "9eae35e4c7c60e408bff60f9e1bc64cca16bfd4a65debdcd1e961d865bf803bf"
+  },
+  {
+    "path": "scripts/v10_canonical_registry.mjs",
+    "sha256": "cc85ca298dccadd6a4809cbda7eefc706c973d819772d229a7f982f0cc537ac1"
+  },
+  {
+    "path": "SKILL.md",
+    "sha256": "ae21aa9cc33af61e03a51b954565d80be31e3b1106a20f806306e9f9efe0e6cc"
+  },
+  {
+    "path": "standalone/SKILL.md",
+    "sha256": "d77d6a63aab727f963c5f624ac539ee7da71deb387e53609e99918b3115319f5"
+  },
+  {
+    "path": "tests/crossref.test.mjs",
+    "sha256": "9b01ae763c6f99a8a58558e2fab8cf3cd517201db4d61a13e2b82ab6d281e85f"
+  },
+  {
+    "path": "tests/p15_shamela_and_mcp_e2e.test.mjs",
+    "sha256": "d23b3426e021d82a3412608154c6d84bcaccaa2f79a90764333beccab8f738fd"
+  },
+  {
+    "path": "tests/test_p15_arabic_diacritization_hybrid.py",
+    "sha256": "93bd1ea8c7c340cf67c25341a7aec650457213b92ff75945d683fc6c48663688"
+  },
+  {
+    "path": "tests/test_translation_engine.py",
+    "sha256": "52900cae463827838b519c0a4d1ad593f4e1a2818f45180f5f243409bf77a472"
+  }
+]

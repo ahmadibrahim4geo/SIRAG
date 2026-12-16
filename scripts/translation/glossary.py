@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GLOSSARY_PATH = ROOT / "knowledge" / "translation" / "shared_glossary.json"
+GEOLEX_PATH = ROOT / "knowledge" / "geolex" / "concepts.jsonl"
 _AR_PREFIXES = ("ال", "وال", "بال", "كال", "لل", "فال", "و", "ف", "ب", "ل", "ك")
 _HARAKAT_RE = re.compile(r"[\u064b-\u0652]")
 
@@ -13,6 +14,42 @@ _HARAKAT_RE = re.compile(r"[\u064b-\u0652]")
 @lru_cache(maxsize=1)
 def load_shared_glossary() -> dict:
     return json.loads(GLOSSARY_PATH.read_text(encoding="utf-8"))
+
+
+def select_reviewed_geolex_terms(concept_ids, direction):
+    if (not isinstance(concept_ids, list) or not 1 <= len(concept_ids) <= 50 or
+            any(not isinstance(value, str) or not value.startswith("sirag:geolex:") for value in concept_ids)):
+        raise ValueError("One to fifty explicit GeoLex identifiers required")
+    source, target = direction.split("-", 1)
+    remaining = set(concept_ids)
+    entries, unresolved = [], []
+    accepted_statuses = {"human_reviewed_single", "human_reviewed_dual", "adjudicated"}
+    with GEOLEX_PATH.open(encoding="utf8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            concept = json.loads(line)
+            key = concept["concept_id"]
+            if key not in remaining:
+                continue
+            remaining.remove(key)
+            pair = [concept["terms"].get(language, {}) for language in (source, target)]
+            origins = [{"source_id":item["source_id"], "locator":item["locator"]} for item in concept.get("sources", [])
+                       if item.get("source_id") and item.get("locator") and item.get("verification_status") == "verified"]
+            reviewed = all(value.get("preferred") and not value.get("needs_arabic_translation") and
+                           (value.get("term_status") in accepted_statuses or
+                            language == "en" and value.get("term_status") is None and concept.get("evidence_status") == "OFFICIAL_DIRECT")
+                           for language, value in zip((source, target), pair))
+            if reviewed and origins and concept.get("license_status") == "redistributable":
+                entries.append({"term_id":key, "lemma":pair[0]["preferred"], "approved_forms":[pair[1]["preferred"]],
+                                "source_language":source, "target_language":target, "require_approved_form":True,
+                                "source_locators":origins})
+            else:
+                unresolved.append({"concept_id":key,"reason":"REVIEWED_AND_RIGHTS_CLEARED_PAIR_NOT_AVAILABLE"})
+            if not remaining:
+                break
+    unresolved.extend({"concept_id":key,"reason":"CONCEPT_NOT_FOUND"} for key in sorted(remaining))
+    return entries, unresolved
 
 
 def _normalize_ar(s: str) -> str:
@@ -39,17 +76,17 @@ def _ar_stem_tokens(text: str) -> set[str]:
     return stems
 
 
-def _words(text: str) -> list[str]:
-    return re.findall(r"\w+", _normalize_ar(text).casefold())
+def glossary_term_key(text: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"\w+", _normalize_ar(text).casefold()))
 
 
-def _approved_form_matches(form: str, target_words: list[str]) -> bool:
-    form_words = _words(form)
+def _approved_form_matches(form: str, target_words: tuple[str, ...]) -> bool:
+    form_words = glossary_term_key(form)
     if not form_words:
         return False
     size = len(form_words)
     return any(all(
-        expected == actual or any(expected.rstrip("ه") == stem.rstrip("ه") for stem in _ar_stem_tokens(actual))
+        expected == actual or expected in _ar_stem_tokens(actual)
         for expected, actual in zip(form_words, target_words[start:start + size])
     ) for start in range(len(target_words) - size + 1))
 
@@ -68,8 +105,8 @@ def check_glossary_compliance(
         entries = [e for e in load_shared_glossary().get("entries", []) if e.get("status") == "LOCKED"]
 
     source_language, target_language = direction.split("-", 1) if direction else (None, None)
-    source_words = _words(source_text)
-    target_words = _words(target_text)
+    source_words = glossary_term_key(source_text)
+    target_words = glossary_term_key(target_text)
     for e in entries:
         if direction and (e.get("source_language", source_language) != source_language or
                           e.get("target_language", target_language) != target_language):
@@ -79,7 +116,7 @@ def check_glossary_compliance(
             continue
         forbidden = e.get("forbidden_forms", [])
         approved = e.get("approved_forms", [])
-        hit_forb = [f for f in forbidden if _normalize_ar(f) in _normalize_ar(target_text) or f.lower() in target_text.lower()]
+        hit_forb = [f for f in forbidden if _approved_form_matches(f, target_words)]
         hit_app = [a for a in approved if _approved_form_matches(a, target_words)]
         if hit_forb and not hit_app:
             issues.append({

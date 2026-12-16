@@ -2,6 +2,12 @@
 
 **Current release version:** `4.1.0`.
 
+## P15 development checkpoint
+
+- Added lexically attested Arabic morphology rules, scoped quotation protection across Word runs, and verification against registered Tanzil Simple text.
+- Added candidate-source lookup, read-only searches of authorized Shamela exports, dissertation metadata discovery, rights-aware JATS inspection, and a read-only numbered citation graph for DOCX.
+- The independent benchmark and release gates remain open. See [P15 evidence](execution/P15/P15_FINAL_REPORT_AR.md).
+
 ## 4.1.0 — Unified Quality Max V2 Expansion (Phases 00–20)
 
 - **Core TaskContract, Compute Tiers & Lazy Discovery (`Phase 01`):** Extended `task-contract.schema.json` with `compute_tier` (`T0/T1/T2`), `compute_budget` (`auto_install: false`), `country_code`, `loaded_modules`, and `excluded_modules`; added `core/capability-discovery/extras.json` (`22` lazy extras), `selectModulesForIntent`, and read-only `scripts/capability_probe.py`.

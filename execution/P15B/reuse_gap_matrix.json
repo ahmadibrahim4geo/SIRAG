@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "phase": "PHASE_15B",
+  "items": [
+    {
+      "wp": "P15B-00",
+      "area": "Baseline inventory & P15 verification",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "execution/P15/traceability_matrix.json",
+        "execution/P15/eval_splits_manifest.json",
+        "execution/EXECUTION_TRACKER.md"
+      ],
+      "gap": "Needed explicit P15B baseline inventory, SHA pin, and reuse/gap matrix.",
+      "action": "Create execution/P15B/baseline_inventory.json and reuse_gap_matrix.json."
+    },
+    {
+      "wp": "P15B-01",
+      "area": "Unified linguistic source & license registry",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "knowledge/arabic-academic/sources/source-registry.json",
+        "knowledge/arabic-academic/sources/license-manifest.json",
+        "knowledge/academic-sources/mos_source_crosswalk.json",
+        "DATA_LICENSES.md"
+      ],
+      "gap": "Missing ALKP-specific source manifest importing all 196 existing IDs plus Q01..Q05, classical grammar/morphology/rhetoric/lexicon/academy/computational entries with explicit verification state.",
+      "action": "Build knowledge/arabic/linguistic-pack/sources/source_manifest.json and crosswalk_from_sirag.json."
+    },
+    {
+      "wp": "P15B-02",
+      "area": "AL01-AL50 Taxonomy, dependency map, schemas & coverage matrix",
+      "classification": "ABSENT",
+      "existing_assets": [
+        "knowledge/arabic-academic/README.md",
+        "core/contracts/"
+      ],
+      "gap": "No AL01-AL50 encyclopedic taxonomy, dependency graph, synonym index, or ALKP schemas.",
+      "action": "Create schemas/ (7 schemas) and taxonomy/ (al01_al50.json, dependency_graph.json, terminology_synonyms.json, coverage_matrix.json)."
+    },
+    {
+      "wp": "P15B-03",
+      "area": "Quranic dev-split evidence index (split-isolated)",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "knowledge/arabic-academic/quranic_shawahid_q4.json",
+        "knowledge/arabic-academic/rhetoric_bank_q5.json",
+        "execution/P15/eval_splits_manifest.json",
+        "scripts/quran_reference/quran_reference.py"
+      ],
+      "gap": "Need split-verified ALKP Quranic evidence index strictly referencing TANZIL_DEV (4,989 verses) and blocking all 1,247 TANZIL_HELD_OUT_CLASSICAL verses.",
+      "action": "Build quranic-evidence/tanzil_dev_evidence.jsonl cross-checked against local Tanzil+QAC caches with split isolation proof."
+    },
+    {
+      "wp": "P15B-04..10, P15B-18",
+      "area": "AL01-AL50 encyclopedic lessons, atomic rule cards, variants/disputes & examples",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "knowledge/arabic-academic/grammar/",
+        "knowledge/arabic-academic/rhetoric/",
+        "knowledge/arabic-academic/phrasebank/",
+        "knowledge/arabic/diacritization/"
+      ],
+      "gap": "Existing files hold ~25-40 compact rules and 10 disputed variants without standalone 10-part Markdown lessons across AL01-AL50 or full atomic rule metadata.",
+      "action": "Author standalone 10-part lessons across all 50 banks AL01-AL50, atomic rules/*.jsonl, exceptions/*.jsonl, and classified examples/*.jsonl (>=30% geographic/scientific). Report honest counts vs M1-M4 without padding."
+    },
+    {
+      "wp": "P15B-11",
+      "area": "Deterministic SQLite FTS5 index & budgeted selective retrieval",
+      "classification": "ABSENT",
+      "existing_assets": [
+        "scripts/v12_acr_knowledge_builder.py",
+        "scripts/check_derived_indexes.py"
+      ],
+      "gap": "No ALKP FTS5 builder or retrieve_rules(query, scope, budget, mode) with OFF/AUTO/LITE/STANDARD/EXPERT/FULL_REFERENCE budgets.",
+      "action": "Implement scripts/alkp/build_index.py, scripts/alkp/retriever.py, and wire into scripts/check_derived_indexes.py."
+    },
+    {
+      "wp": "P15B-12..13, P15B-21",
+      "area": "Integration with P15 DIA, QuranVerifier, Shamela, GeoLex, ACR, Translation, MCP & DOCX",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "core/knowledge-router/lookup.mjs",
+        "scripts/sirag_mcp.mjs",
+        "scripts/diacritization/selective_engine.py",
+        "scripts/unified_docx_review.py"
+      ],
+      "gap": "Existing MCP/router/DIA/DOCX tools do not query ALKP rule cards, WritingContract, or multi-level contextual audit with semantic risk matrix.",
+      "action": "Implement scripts/alkp/contextual_auditor.py and contract.py; wire into lookup.mjs, sirag_mcp.mjs (keeping 41 tools), diacritization, and unified_docx_review.py."
+    },
+    {
+      "wp": "P15B-14..15, P15B-22",
+      "area": "Held-out benchmarks, OFF vs ON evaluation & performance latency",
+      "classification": "ABSENT",
+      "existing_assets": [
+        "execution/P15/eval_splits_manifest.json",
+        "scripts/p15_acceptance.py"
+      ],
+      "gap": "No ALKP held-out benchmarks, retrieval Recall@10/Precision@10, p50/p95 SQLite latency, or OFF/ON comparison.",
+      "action": "Build disjoint heldout benchmarks in knowledge/arabic/linguistic-pack/benchmarks/ and run scripts/alkp/evaluator.py."
+    },
+    {
+      "wp": "P15B-16",
+      "area": "Optional ALKP packaging, offline install/upgrade/remove & license audit",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "scripts/build_skill_bundle.py",
+        "scripts/check_skill_archives.py"
+      ],
+      "gap": "No optional sirag-alkp-dev.zip packager or offline install/upgrade/remove lifecycle verification.",
+      "action": "Implement scripts/alkp/packager.py and verify offline install/upgrade/remove/corruption-fallback in isolated temp dirs."
+    },
+    {
+      "wp": "P15B-17, P15B-20",
+      "area": "Web UI writing panel, docs, standalone sync & plugin manifests",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "index.html",
+        "guide.html",
+        "README.md",
+        "README.ar.md",
+        "SKILL.md",
+        "standalone/SKILL.md",
+        "docs/INDEX.md",
+        "plugins/full-bundle-files.json"
+      ],
+      "gap": "Workbench lacks §8.3 Arabic Language & Scientific Writing panel; docs/standalone/manifests need ALKP entries.",
+      "action": "Add §8.3 panel to index.html, update guide.html, README/README.ar, standalone/SKILL.md+SKILL.md, docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md, docs/INDEX.md, and plugins/full-bundle-files.json."
+    },
+    {
+      "wp": "P15B-19",
+      "area": "Geographic research style profiles, functional banks & semantic risk matrix",
+      "classification": "EXTEND",
+      "existing_assets": [
+        "knowledge/arabic-academic/model-bank/",
+        "knowledge/arabic-academic/phrasebank/",
+        "knowledge/branches/"
+      ],
+      "gap": "Need §8.1 section profiles (14 parts), §8.1.1 functional sentence/paragraph bank, §8.1.2 geographic semantic risk matrix, and branch-specific domain profiles.",
+      "action": "Create knowledge/arabic/linguistic-pack/profiles/ with full section, domain, institution, semantic-risk, and functional-sentence banks."
+    },
+    {
+      "wp": "P15B-23",
+      "area": "Final closure, gate matrix G15B-01..36 & completion report (no push)",
+      "classification": "ABSENT",
+      "existing_assets": [
+        "execution/EXECUTION_TRACKER.md"
+      ],
+      "gap": "No Phase 15B closure report or gate receipts.",
+      "action": "Produce execution/P15B/gate_matrix.json, receipts, PHASE_15B_COMPLETION_REPORT_AR.md, and update execution/EXECUTION_TRACKER.md."
+    }
+  ]
+}

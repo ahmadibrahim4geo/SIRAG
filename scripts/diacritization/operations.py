@@ -1,6 +1,7 @@
 """Independent DIA operations dispatcher implementing all 9 §4.3 operations."""
 from .morph_syntax_analyzer import analyze_tokens
 from .protected_spans import find_protected_ranges, verify_protected_ranges
+from .quran_verifier import find_quotations, verify_quotations
 from .reviewer import review_diacritization
 from .selective_engine import apply_mode_diacritization
 from .unicode_contract import (
@@ -185,17 +186,28 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
                 existing_preserved = False
                 break
 
-    return {
+    result = {
         "operation": op,
         "mode": res["mode"],
+        "preset_resolved": res.get("preset_resolved", res["mode"]),
         "output_text": out_text,
         "base_text_unchanged": base_ok,
         "protected_spans_preserved": protected_ok,
-            "policy_guard": "PASS_TEXT_INVARIANTS" if base_ok and protected_ok else "BLOCKED_ORIGINAL_RETURNED",
+        "policy_guard": "PASS_TEXT_INVARIANTS" if base_ok and protected_ok else "BLOCKED_ORIGINAL_RETURNED",
         "existing_marks_preserved": existing_preserved,
         "invariant_errors": errs,
         "abstained_tokens": res["abstained_tokens"],
         "partial_completion": res["partial_completion"],
+        "changed_token_count": res.get("changed_token_count", 0),
+        "diacritic_diffs": res.get("diacritic_diffs", []),
         "issues": all_issues,
         "review_status": rev["status"],
     }
+    quotations = find_quotations(text)
+    if quotations:
+        result["quran_verification"] = verify_quotations(quotations)
+    if "backend_receipt" in res:
+        result["backend_receipt"] = res["backend_receipt"]
+    if "alkp_rule_refs" in res:
+        result["alkp_rule_refs"] = res["alkp_rule_refs"]
+    return result

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:24:33.380410+00:00",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "status_v14": "PARTIAL",
+  "live_languages_tested": 10,
+  "live_languages_passing": 9,
+  "coverage_by_language": {
+    "fr": {
+      "providers_probed": [
+        "hal",
+        "hal",
+        "openalex",
+        "wikisource_fr"
+      ],
+      "pass_count": 4,
+      "disciplines": [
+        "hydrology",
+        "ETD/hydrology",
+        "ETD/multilingual",
+        "french-texts"
+      ]
+    },
+    "en": {
+      "providers_probed": [
+        "arxiv",
+        "zenodo",
+        "datacite",
+        "openaire",
+        "eric",
+        "europe_pmc",
+        "gutendex",
+        "worldbank",
+        "nasa_ntrs",
+        "plos",
+        "copernicus_oai",
+        "oapen_oai",
+        "doab_oai",
+        "loc"
+      ],
+      "pass_count": 12,
+      "disciplines": [
+        "geoscience",
+        "geodata/open-science",
+        "datasets/DOIs",
+        "open-science",
+        "education/ETD",
+        "health/water",
+        "public-domain-books",
+        "international-reports",
+        "earth-observation",
+        "open-access-journals",
+        "geoscience-oai-pmh",
+        "oa-books-oai-pmh",
+        "historic-maps"
+      ]
+    },
+    "ar": {
+      "providers_probed": [
+        "doaj",
+        "openlibrary",
+        "wikisource_ar",
+        "wikipedia_ar",
+        "wikidata"
+      ],
+      "pass_count": 4,
+      "disciplines": [
+        "arabic-hydrology",
+        "books",
+        "arabic-heritage",
+        "arabic-encyclopedia",
+        "multilingual-concepts"
+      ]
+    },
+    "es": {
+      "providers_probed": [
+        "wikisource_es"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "spanish-texts"
+      ]
+    },
+    "de": {
+      "providers_probed": [
+        "wikisource_de"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "german-texts"
+      ]
+    },
+    "ru": {
+      "providers_probed": [
+        "wikisource_ru"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "russian-texts"
+      ]
+    },
+    "it": {
+      "providers_probed": [
+        "wikisource_it"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "italian-texts"
+      ]
+    },
+    "hi": {
+      "providers_probed": [
+        "wikisource_hi"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "hindi-texts"
+      ]
+    },
+    "tr": {
+      "providers_probed": [
+        "dergipark_oai"
+      ],
+      "pass_count": 1,
+      "disciplines": [
+        "turkish-journals-oai-pmh"
+      ]
+    },
+    "sv": {
+      "providers_probed": [
+        "diva_oai"
+      ],
+      "pass_count": 0,
+      "disciplines": [
+        "nordic-etd-oai-pmh"
+      ]
+    }
+  },
+  "note": "Probed real open endpoints without paid credentials or CAPTCHA bypass; commercial portals require researcher-provided exports."
+}

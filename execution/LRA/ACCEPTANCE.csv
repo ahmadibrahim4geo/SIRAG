@@ -1,0 +1,31 @@
+scenario,status,test_locator,evidence,limit
+E01,PASS,E01 Quick educational task,lra-rc2-windows.txt,structural fixture
+E02,PASS,E02 broad Arabic question,lra-rc2-windows.txt,two reviewed alternatives are inputs
+E03,PASS,E03 provided-only sends zero network calls and DOCX + PDF local extraction,lra-rc2-windows.txt,fixture corpus original hashes compared
+E04,PASS,E04 unavailable folder,lra-rc2-windows.txt,simulated host without path visibility
+E05,PASS,Live Crossref and Europe PMC pagination,public-provider-live.json; public-provider-followup.json,100 and 40 candidates inside the declared windows
+E06,PASS,E06 Consensus absent,lra-rc2-windows.txt,provided export against disconnected case
+E07,DEFERRED_ROADMAP,Optional licensed connector and provided-export fallback,lra-1.0.0-windows.txt,Owner deferred the live licensed session to P15; lawful export fallback verified locally
+E08,PASS,E08 host prohibition,lra-rc2-windows.txt,policy denial tested
+E09,PASS,E09 HTTP 401/403/429/502 and timeouts,lra-rc2-windows.txt,injected transport failure
+E10,PASS,E10 supplied thesis without DOI,lra-rc2-windows.txt,local synthetic identity and Arabic text
+E11,PASS,E11 duplicate DOI and preprint candidates,lra-rc2-windows.txt,distinct sources and multiple report/study units
+E12,PASS,E12 abstract limits and OCR,lra-rc2-windows.txt,local file and synthetic evidence cases
+E13,PASS,Live retraction notice plus synthetic scope guards,public-provider-followup.json; lra-rc2-windows.txt,Observed publication notice and independent evidence gate
+E14,PASS,E14 reports and studies,lra-rc2-windows.txt,unknown retrieval preserved
+E15,PASS,E15 contrary and null outcomes,lra-rc2-windows.txt,known locator and contradictory fixture
+E16,PASS,E16 pooling refuses incompatible inputs,lra-rc2-windows.txt,deterministic known-answer fixed effect and sensitivity
+E17,PASS,E17 ambiguous author name,lra-rc2-windows.txt,observed-only synthetic links
+E18,PASS,E18 spatial extraction profile and two bounded geography pipelines,lra-rc2-windows.txt,CRS and scale are extracted independently; hypothetical fixtures do not establish geographic findings
+E19,PASS,E19 historical appraisal and two history pipelines,lra-rc2-windows.txt,synthetic contextual appraisal
+E20,PASS,Actual scoped DOCX and native Word render,closure-word-render.json,One heading and matching citation/bibliography; printed label 7 in two native refreshes
+E21,PASS,E21 no source modifications or output,lra-rc2-windows.txt,report scope and original preservation
+E22,PASS,E22 correction flags dependent claim,lra-rc2-windows.txt,versioned synthetic reviews
+E23,PASS,E23 multilingual exports preserve original title,lra-rc2-windows.txt,working RIS/BibTeX/CSL forms and SIRAG existing round-trip tests
+E24,PASS,E24 isolated DOCX and macro archive,lra-rc2-windows.txt,untrusted content treated as data
+E25,PASS,E25 traversal member and linked directory,lra-rc2-windows.txt,NTFS junction verified on Windows and unstable metadata covered by stable-read checks
+E26,PASS,E26 metadata share filters private paths,lra-rc2-windows.txt,public metadata-only sharing
+E27,PASS,E27 native MCP tools/list and stale session,lra-rc2-windows.txt,real MCP schema pins and supplied snapshot binding
+E28,PASS,E28 resumes after second-page failure,lra-rc2-windows.txt,synthetic cursor transport
+E29,DEFERRED_ROADMAP,Clean ZIP installations verified on Windows,lra-1.0.0-package-clean-install.json,Windows accepted for version 1.0.0; owner deferred Linux verification to P15
+E30,PASS,E30 unused references and unsupported claim,lra-rc2-windows.txt,gate refuses chapter delivery

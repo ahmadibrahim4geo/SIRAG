@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status_v14": "PARTIAL",
+  "evidence_tier": "E-T1",
+  "environment": "Windows, Word COM 16.0, PyMuPDF 1.26.7",
+  "sample_kind": "synthetic",
+  "com_opened_and_exported": true,
+  "docx_sha256": "3c2ecdf039b1c29d0c95e55fb86080d4ca67cf9b228bc1c91567f03e6d458309",
+  "pdf_sha256": "d965edeefa80dcefda7ecdac087f3e4d75870edf9be534755172a794a1c83a7a",
+  "pages": 1,
+  "pages_visually_inspected": 1,
+  "extracted_arabic_codepoints": 135,
+  "extracted_ordinary_diacritics": 37,
+  "limitations": "Arabic joining and marks visually inspected on one synthetic Word page. Full multi-page layout, footnote and commentary acceptance requires additional cases."
+}

@@ -1,0 +1,4702 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "policy": "Scope is per evidence sample. A planned route or catalogue access does not verify content, rights or claim support.",
+  "shamela_sections": [
+    {
+      "plan_line": 282,
+      "label": "العقيدة",
+      "catalogue_count_in_plan": 808,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 282,
+      "label": "الفرق والردود",
+      "catalogue_count_in_plan": 151,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 283,
+      "label": "التفسير",
+      "catalogue_count_in_plan": 274,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 283,
+      "label": "علوم القرآن وأصول التفسير",
+      "catalogue_count_in_plan": 312,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 284,
+      "label": "التجويد والقراءات",
+      "catalogue_count_in_plan": 152,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 284,
+      "label": "كتب السنة",
+      "catalogue_count_in_plan": 1245,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 285,
+      "label": "شروح الحديث",
+      "catalogue_count_in_plan": 265,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 285,
+      "label": "التخريج والأطراف",
+      "catalogue_count_in_plan": 129,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 286,
+      "label": "العلل والسؤالات الحديثية",
+      "catalogue_count_in_plan": 78,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 286,
+      "label": "علوم الحديث",
+      "catalogue_count_in_plan": 320,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 287,
+      "label": "أصول الفقه",
+      "catalogue_count_in_plan": 253,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 287,
+      "label": "علوم الفقه والقواعد الفقهية",
+      "catalogue_count_in_plan": 58,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 288,
+      "label": "المنطق",
+      "catalogue_count_in_plan": 11,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 288,
+      "label": "الفقه الحنفي",
+      "catalogue_count_in_plan": 87,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 289,
+      "label": "الفقه المالكي",
+      "catalogue_count_in_plan": 89,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 289,
+      "label": "الفقه الشافعي",
+      "catalogue_count_in_plan": 90,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 290,
+      "label": "الفقه الحنبلي",
+      "catalogue_count_in_plan": 153,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 290,
+      "label": "الفقه العام",
+      "catalogue_count_in_plan": 208,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 291,
+      "label": "مسائل فقهية",
+      "catalogue_count_in_plan": 429,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 291,
+      "label": "السياسة الشرعية والقضاء",
+      "catalogue_count_in_plan": 100,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 292,
+      "label": "الفرائض والوصايا",
+      "catalogue_count_in_plan": 28,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 292,
+      "label": "الفتاوى",
+      "catalogue_count_in_plan": 65,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 293,
+      "label": "الرقائق والآداب والأذكار",
+      "catalogue_count_in_plan": 625,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 293,
+      "label": "السيرة النبوية",
+      "catalogue_count_in_plan": 187,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 294,
+      "label": "التاريخ",
+      "catalogue_count_in_plan": 206,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 294,
+      "label": "التراجم والطبقات",
+      "catalogue_count_in_plan": 579,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 295,
+      "label": "الأنساب",
+      "catalogue_count_in_plan": 52,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 295,
+      "label": "البلدان والرحلات",
+      "catalogue_count_in_plan": 97,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 296,
+      "label": "كتب اللغة",
+      "catalogue_count_in_plan": 79,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 296,
+      "label": "الغريب والمعاجم",
+      "catalogue_count_in_plan": 135,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 297,
+      "label": "النحو والصرف",
+      "catalogue_count_in_plan": 213,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 297,
+      "label": "الأدب",
+      "catalogue_count_in_plan": 406,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 298,
+      "label": "العروض والقوافي",
+      "catalogue_count_in_plan": 9,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 298,
+      "label": "الشعر ودواوينه",
+      "catalogue_count_in_plan": 25,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 299,
+      "label": "البلاغة",
+      "catalogue_count_in_plan": 44,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 299,
+      "label": "الجوامع",
+      "catalogue_count_in_plan": 137,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 300,
+      "label": "فهارس الكتب والأدلة",
+      "catalogue_count_in_plan": 102,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 300,
+      "label": "الطب",
+      "catalogue_count_in_plan": 14,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 301,
+      "label": "كتب عامة",
+      "catalogue_count_in_plan": 357,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    },
+    {
+      "plan_line": 301,
+      "label": "علوم أخرى",
+      "catalogue_count_in_plan": 26,
+      "edition_validation": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "rows": [
+    {
+      "id": "AR01",
+      "appendix": "أ",
+      "plan_line": 960,
+      "status_v14": "BLOCKED_EXTERNAL",
+      "evidence_ids": [
+        "SHAMELA-HIST",
+        "SHAMELA-LEX",
+        "SHAMELA-GRAMMAR",
+        "SHAMELA-RHETORIC",
+        "SHAMELA-RHETORIC-AYOUBI"
+      ],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR01",
+      "configured_routes": [
+        "SHAMELA_AUTHORIZED_LOCAL_EXPORT"
+      ],
+      "blocker": "Public index sampled. Requires authorized edition-level export or official service plus item rights."
+    },
+    {
+      "id": "AR02",
+      "appendix": "أ",
+      "plan_line": 961,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR02",
+      "configured_routes": []
+    },
+    {
+      "id": "AR03",
+      "appendix": "أ",
+      "plan_line": 962,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR03",
+      "configured_routes": []
+    },
+    {
+      "id": "AR04",
+      "appendix": "أ",
+      "plan_line": 963,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR04",
+      "configured_routes": []
+    },
+    {
+      "id": "AR05",
+      "appendix": "أ",
+      "plan_line": 964,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR05",
+      "configured_routes": []
+    },
+    {
+      "id": "AR06",
+      "appendix": "أ",
+      "plan_line": 965,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "HINDAWI-EDITION"
+      ],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR06",
+      "configured_routes": []
+    },
+    {
+      "id": "AR07",
+      "appendix": "أ",
+      "plan_line": 966,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ACO-1899-ARABIYYAH"
+      ],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR07",
+      "configured_routes": []
+    },
+    {
+      "id": "AR08",
+      "appendix": "أ",
+      "plan_line": 967,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR08",
+      "configured_routes": []
+    },
+    {
+      "id": "AR09",
+      "appendix": "أ",
+      "plan_line": 968,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR09",
+      "configured_routes": []
+    },
+    {
+      "id": "AR10",
+      "appendix": "أ",
+      "plan_line": 969,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ALSHAIKH-CURRENT-CATALOGUE"
+      ],
+      "planned_use_cases": [
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "AR10",
+      "configured_routes": []
+    },
+    {
+      "id": "TX01",
+      "appendix": "أ",
+      "plan_line": 975,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "OPENITI-2025-1-9"
+      ],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "TX01",
+      "configured_routes": []
+    },
+    {
+      "id": "TX02",
+      "appendix": "أ",
+      "plan_line": 976,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_discovery_and_citation",
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "TX02",
+      "configured_routes": []
+    },
+    {
+      "id": "TX03",
+      "appendix": "أ",
+      "plan_line": 977,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "TX03",
+      "configured_routes": []
+    },
+    {
+      "id": "TX04",
+      "appendix": "أ",
+      "plan_line": 978,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PG-MONTEITH-USA"
+      ],
+      "planned_use_cases": [
+        "arabic_language"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "TX04",
+      "configured_routes": []
+    },
+    {
+      "id": "TX05",
+      "appendix": "أ",
+      "plan_line": 979,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ARABIC-EBOOK-CORPUS-V1"
+      ],
+      "planned_use_cases": [
+        "arabic_language",
+        "academic_arabic"
+      ],
+      "required_for_acceptance": "Title, author, editor or edition, work/source identifiers, printed volume/page or section, item rights.",
+      "source_id": "TX05",
+      "configured_routes": []
+    },
+    {
+      "id": "AC01",
+      "appendix": "أ",
+      "plan_line": 987,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC01",
+      "configured_routes": []
+    },
+    {
+      "id": "AC02",
+      "appendix": "أ",
+      "plan_line": 988,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC02",
+      "configured_routes": []
+    },
+    {
+      "id": "AC03",
+      "appendix": "أ",
+      "plan_line": 989,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC03",
+      "configured_routes": []
+    },
+    {
+      "id": "AC04",
+      "appendix": "أ",
+      "plan_line": 990,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC04",
+      "configured_routes": []
+    },
+    {
+      "id": "AC05",
+      "appendix": "أ",
+      "plan_line": 991,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC05",
+      "configured_routes": []
+    },
+    {
+      "id": "AC06",
+      "appendix": "أ",
+      "plan_line": 992,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC06",
+      "configured_routes": []
+    },
+    {
+      "id": "AC07",
+      "appendix": "أ",
+      "plan_line": 993,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "DOAJ-ARABIC-SCIENTIFIC-JOURNAL"
+      ],
+      "planned_use_cases": [
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC07",
+      "configured_routes": [
+        "DOAJ_METADATA"
+      ]
+    },
+    {
+      "id": "AC08",
+      "appendix": "أ",
+      "plan_line": 994,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC08",
+      "configured_routes": []
+    },
+    {
+      "id": "AC09",
+      "appendix": "أ",
+      "plan_line": 995,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "OPENALEX-ETD"
+      ],
+      "planned_use_cases": [
+        "academic_discovery_and_citation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC09",
+      "configured_routes": [
+        "OPENALEX_METADATA"
+      ]
+    },
+    {
+      "id": "AC10",
+      "appendix": "أ",
+      "plan_line": 996,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC10",
+      "configured_routes": []
+    },
+    {
+      "id": "AC11",
+      "appendix": "أ",
+      "plan_line": 997,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CROSSREF-IDENTITY"
+      ],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC11",
+      "configured_routes": [
+        "CROSSREF_METADATA"
+      ]
+    },
+    {
+      "id": "AC12",
+      "appendix": "أ",
+      "plan_line": 998,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC12",
+      "configured_routes": []
+    },
+    {
+      "id": "AC13",
+      "appendix": "أ",
+      "plan_line": 999,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ZENODO-LAMAH-CE-RDF"
+      ],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC13",
+      "configured_routes": []
+    },
+    {
+      "id": "AC14",
+      "appendix": "أ",
+      "plan_line": 1000,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "UNPAYWALL-LOCATION-LICENCE"
+      ],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC14",
+      "configured_routes": []
+    },
+    {
+      "id": "AC15",
+      "appendix": "أ",
+      "plan_line": 1001,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC15",
+      "configured_routes": []
+    },
+    {
+      "id": "AC16",
+      "appendix": "أ",
+      "plan_line": 1002,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PMC-ET-PERMISSIONS"
+      ],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC16",
+      "configured_routes": []
+    },
+    {
+      "id": "AC17",
+      "appendix": "أ",
+      "plan_line": 1003,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_discovery_and_citation"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC17",
+      "configured_routes": []
+    },
+    {
+      "id": "EN01",
+      "appendix": "أ",
+      "plan_line": 1009,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN01",
+      "configured_routes": []
+    },
+    {
+      "id": "EN02",
+      "appendix": "أ",
+      "plan_line": 1010,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "encyclopaedia_and_language_discovery"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN02",
+      "configured_routes": []
+    },
+    {
+      "id": "EN03",
+      "appendix": "أ",
+      "plan_line": 1011,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "encyclopaedia_and_language_discovery"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN03",
+      "configured_routes": []
+    },
+    {
+      "id": "EN04",
+      "appendix": "أ",
+      "plan_line": 1012,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "encyclopaedia_and_language_discovery"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN04",
+      "configured_routes": []
+    },
+    {
+      "id": "EN05",
+      "appendix": "أ",
+      "plan_line": 1013,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "encyclopaedia_and_language_discovery"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN05",
+      "configured_routes": []
+    },
+    {
+      "id": "EN06",
+      "appendix": "أ",
+      "plan_line": 1014,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "arabic_language",
+        "terminology_and_translation"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN06",
+      "configured_routes": []
+    },
+    {
+      "id": "EN07",
+      "appendix": "أ",
+      "plan_line": 1015,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN07",
+      "configured_routes": []
+    },
+    {
+      "id": "EN08",
+      "appendix": "أ",
+      "plan_line": 1016,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN08",
+      "configured_routes": []
+    },
+    {
+      "id": "EN09",
+      "appendix": "أ",
+      "plan_line": 1017,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN09",
+      "configured_routes": []
+    },
+    {
+      "id": "EN10",
+      "appendix": "أ",
+      "plan_line": 1018,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN10",
+      "configured_routes": []
+    },
+    {
+      "id": "EN11",
+      "appendix": "أ",
+      "plan_line": 1019,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "terminology_and_translation",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Concept or entry ID, language, edition or revision, definition locator and item rights.",
+      "source_id": "EN11",
+      "configured_routes": []
+    },
+    {
+      "id": "GE01",
+      "appendix": "أ",
+      "plan_line": 1025,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "QDL-LORIMER-RECORD"
+      ],
+      "planned_use_cases": [
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE01",
+      "configured_routes": []
+    },
+    {
+      "id": "GE02",
+      "appendix": "أ",
+      "plan_line": 1026,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE02",
+      "configured_routes": []
+    },
+    {
+      "id": "GE03",
+      "appendix": "أ",
+      "plan_line": 1027,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE03",
+      "configured_routes": []
+    },
+    {
+      "id": "GE04",
+      "appendix": "أ",
+      "plan_line": 1028,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE04",
+      "configured_routes": []
+    },
+    {
+      "id": "GE05",
+      "appendix": "أ",
+      "plan_line": 1029,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "LOC-SANBORN-06116-024"
+      ],
+      "planned_use_cases": [
+        "historical_geography_and_travel",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE05",
+      "configured_routes": []
+    },
+    {
+      "id": "GE06",
+      "appendix": "أ",
+      "plan_line": 1030,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE06",
+      "configured_routes": []
+    },
+    {
+      "id": "GE07",
+      "appendix": "أ",
+      "plan_line": 1031,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE07",
+      "configured_routes": []
+    },
+    {
+      "id": "GE08",
+      "appendix": "أ",
+      "plan_line": 1032,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "historical_geography_and_travel",
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Holding institution, edition or archival shelf mark, date, image or folio locator, rights and any unknown CRS.",
+      "source_id": "GE08",
+      "configured_routes": []
+    },
+    {
+      "id": "GE09",
+      "appendix": "أ",
+      "plan_line": 1033,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "WORLD-BANK-QUALITY-UNKNOWN"
+      ],
+      "planned_use_cases": [
+        "academic_arabic",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE09",
+      "configured_routes": []
+    },
+    {
+      "id": "GE10",
+      "appendix": "أ",
+      "plan_line": 1034,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "FAO-WATER-2020-AR",
+        "FAO-SOLAW-2025-AR"
+      ],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE10",
+      "configured_routes": []
+    },
+    {
+      "id": "GE11",
+      "appendix": "أ",
+      "plan_line": 1035,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE11",
+      "configured_routes": []
+    },
+    {
+      "id": "GE12",
+      "appendix": "أ",
+      "plan_line": 1036,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "USGS-SIR2010-5068-RIGHTS"
+      ],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE12",
+      "configured_routes": []
+    },
+    {
+      "id": "GE13",
+      "appendix": "أ",
+      "plan_line": 1037,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE13",
+      "configured_routes": []
+    },
+    {
+      "id": "GE14",
+      "appendix": "أ",
+      "plan_line": 1038,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE14",
+      "configured_routes": []
+    },
+    {
+      "id": "GE15",
+      "appendix": "أ",
+      "plan_line": 1039,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE15",
+      "configured_routes": []
+    },
+    {
+      "id": "GE16",
+      "appendix": "أ",
+      "plan_line": 1040,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "terminology_and_translation",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil",
+        "human_and_economic_geography"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE16",
+      "configured_routes": []
+    },
+    {
+      "id": "GE17",
+      "appendix": "أ",
+      "plan_line": 1041,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "academic_arabic",
+        "modern_geography_and_geomatics",
+        "climate_water_and_soil"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE17",
+      "configured_routes": []
+    },
+    {
+      "id": "GE18",
+      "appendix": "أ",
+      "plan_line": 1042,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "planned_use_cases": [
+        "modern_geography_and_geomatics"
+      ],
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE18",
+      "configured_routes": []
+    },
+    {
+      "id": "B001",
+      "appendix": "ب",
+      "plan_line": 1213,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://pmc.ncbi.nlm.nih.gov/](https://pmc.ncbi.nlm.nih.gov/)",
+      "plan_access_hint": "أبحاث الطب والعلوم الحيوية والبيئة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC16",
+      "configured_routes": []
+    },
+    {
+      "id": "B002",
+      "appendix": "ب",
+      "plan_line": 1214,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://europepmc.org/](https://europepmc.org/)",
+      "plan_access_hint": "الأبحاث الطبية والحيوية والبيئية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS001",
+      "configured_routes": [
+        "EUROPE_PMC_JATS"
+      ]
+    },
+    {
+      "id": "B003",
+      "appendix": "ب",
+      "plan_line": 1215,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PLOS-XML"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://plos.org/](https://plos.org/)",
+      "plan_access_hint": "أبحاث متعددة التخصصات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS002",
+      "configured_routes": [
+        "PLOS_JATS"
+      ]
+    },
+    {
+      "id": "B004",
+      "appendix": "ب",
+      "plan_line": 1216,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://core.ac.uk/](https://core.ac.uk/)",
+      "plan_access_hint": "أبحاث ورسائل من المستودعات الجامعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC08",
+      "configured_routes": []
+    },
+    {
+      "id": "B005",
+      "appendix": "ب",
+      "plan_line": 1217,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://arxiv.org/](https://arxiv.org/)",
+      "plan_access_hint": "الرياضيات والفيزياء والحوسبة والذكاء الاصطناعي",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC17",
+      "configured_routes": []
+    },
+    {
+      "id": "B006",
+      "appendix": "ب",
+      "plan_line": 1218,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ZENODO-LAMAH-CE-RDF"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://zenodo.org/](https://zenodo.org/)",
+      "plan_access_hint": "أبحاث وتقارير وبيانات وبرمجيات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC13",
+      "configured_routes": []
+    },
+    {
+      "id": "B007",
+      "appendix": "ب",
+      "plan_line": 1219,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://library.oapen.org/](https://library.oapen.org/)",
+      "plan_access_hint": "كتب أكاديمية محكمة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "AC06",
+      "configured_routes": []
+    },
+    {
+      "id": "B008",
+      "appendix": "ب",
+      "plan_line": 1220,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://openresearchlibrary.org/](https://openresearchlibrary.org/)",
+      "plan_access_hint": "كتب أكاديمية مفتوحة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS003",
+      "configured_routes": []
+    },
+    {
+      "id": "B009",
+      "appendix": "ب",
+      "plan_line": 1221,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://scielo.org/](https://scielo.org/)",
+      "plan_access_hint": "مجلات علمية متعددة التخصصات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS004",
+      "configured_routes": []
+    },
+    {
+      "id": "B010",
+      "appendix": "ب",
+      "plan_line": 1222,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.redalyc.org/](https://www.redalyc.org/)",
+      "plan_access_hint": "أبحاث ومجلات علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS005",
+      "configured_routes": []
+    },
+    {
+      "id": "B011",
+      "appendix": "ب",
+      "plan_line": 1223,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.openedition.org/](https://www.openedition.org/)",
+      "plan_access_hint": "العلوم الإنسانية والاجتماعية والجغرافيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS006",
+      "configured_routes": []
+    },
+    {
+      "id": "B012",
+      "appendix": "ب",
+      "plan_line": 1224,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "COPERNICUS-OAI",
+        "HESS-JOURNAL"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.copernicus.org/](https://www.copernicus.org/)",
+      "plan_access_hint": "علوم الأرض والمناخ والبيئة والاستشعار عن بعد",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS007",
+      "configured_routes": [
+        "COPERNICUS_OAI_JATS"
+      ]
+    },
+    {
+      "id": "B013",
+      "appendix": "ب",
+      "plan_line": 1225,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://eartharxiv.org/](https://eartharxiv.org/)",
+      "plan_access_hint": "نسخ بحثية أولية لعلوم الأرض والبيئة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS008",
+      "configured_routes": []
+    },
+    {
+      "id": "B014",
+      "appendix": "ب",
+      "plan_line": 1226,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://hal.science/](https://hal.science/)",
+      "plan_access_hint": "أبحاث ورسائل وتقارير",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS009",
+      "configured_routes": []
+    },
+    {
+      "id": "B015",
+      "appendix": "ب",
+      "plan_line": 1227,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://figshare.com/](https://figshare.com/)",
+      "plan_access_hint": "أبحاث وتقارير وبيانات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS010",
+      "configured_routes": []
+    },
+    {
+      "id": "B016",
+      "appendix": "ب",
+      "plan_line": 1228,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://osf.io/](https://osf.io/)",
+      "plan_access_hint": "مشروعات بحثية ونسخ أولية ووثائق",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS011",
+      "configured_routes": []
+    },
+    {
+      "id": "B017",
+      "appendix": "ب",
+      "plan_line": 1234,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "OPENSTAX-STATISTICS2E-RIGHTS-CONFLICT"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://openstax.org/](https://openstax.org/)",
+      "plan_access_hint": "الكتب الجامعية العلمية والتعليمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS012",
+      "configured_routes": []
+    },
+    {
+      "id": "B018",
+      "appendix": "ب",
+      "plan_line": 1235,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://open.umn.edu/opentextbooks](https://open.umn.edu/opentextbooks)",
+      "plan_access_hint": "كتب جامعية مفتوحة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS013",
+      "configured_routes": []
+    },
+    {
+      "id": "B019",
+      "appendix": "ب",
+      "plan_line": 1236,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://libretexts.org/](https://libretexts.org/)",
+      "plan_access_hint": "علوم ورياضيات وهندسة وجغرافيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS014",
+      "configured_routes": []
+    },
+    {
+      "id": "B020",
+      "appendix": "ب",
+      "plan_line": 1237,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.ncbi.nlm.nih.gov/books/](https://www.ncbi.nlm.nih.gov/books/)",
+      "plan_access_hint": "العلوم الحيوية والطبية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS015",
+      "configured_routes": []
+    },
+    {
+      "id": "B021",
+      "appendix": "ب",
+      "plan_line": 1238,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://nap.nationalacademies.org/](https://nap.nationalacademies.org/)",
+      "plan_access_hint": "كتب وتقارير علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS016",
+      "configured_routes": []
+    },
+    {
+      "id": "B022",
+      "appendix": "ب",
+      "plan_line": 1239,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.openbookpublishers.com/](https://www.openbookpublishers.com/)",
+      "plan_access_hint": "كتب أكاديمية مفتوحة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS017",
+      "configured_routes": []
+    },
+    {
+      "id": "B023",
+      "appendix": "ب",
+      "plan_line": 1240,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://ocw.mit.edu/](https://ocw.mit.edu/)",
+      "plan_access_hint": "مواد جامعية ومحاضرات ومذكرات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS018",
+      "configured_routes": []
+    },
+    {
+      "id": "B024",
+      "appendix": "ب",
+      "plan_line": 1241,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://mitpress.mit.edu/open-access/](https://mitpress.mit.edu/open-access/)",
+      "plan_access_hint": "كتب وأبحاث علمية وتقنية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS019",
+      "configured_routes": []
+    },
+    {
+      "id": "B025",
+      "appendix": "ب",
+      "plan_line": 1242,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.intechopen.com/](https://www.intechopen.com/)",
+      "plan_access_hint": "كتب وفصول علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS020",
+      "configured_routes": []
+    },
+    {
+      "id": "B026",
+      "appendix": "ب",
+      "plan_line": 1243,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PG-MONTEITH-USA"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.gutenberg.org/](https://www.gutenberg.org/)",
+      "plan_access_hint": "كتب كلاسيكية وعلمية وتاريخية متعددة اللغات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "TX04",
+      "configured_routes": []
+    },
+    {
+      "id": "B027",
+      "appendix": "ب",
+      "plan_line": 1244,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.hathitrust.org/](https://www.hathitrust.org/)",
+      "plan_access_hint": "كتب ودوريات ووثائق",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE07",
+      "configured_routes": []
+    },
+    {
+      "id": "B028",
+      "appendix": "ب",
+      "plan_line": 1245,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://archive.org/](https://archive.org/)",
+      "plan_access_hint": "كتب وأطالس ووثائق وتقارير",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE04",
+      "configured_routes": []
+    },
+    {
+      "id": "B029",
+      "appendix": "ب",
+      "plan_line": 1251,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "USGS-SIR2010-5068-RIGHTS"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://pubs.usgs.gov/](https://pubs.usgs.gov/)",
+      "plan_access_hint": "الجيولوجيا والجغرافيا والمياه الجوفية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE12",
+      "configured_routes": []
+    },
+    {
+      "id": "B030",
+      "appendix": "ب",
+      "plan_line": 1252,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NASA-NTRS-WATERSHED"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://ntrs.nasa.gov/](https://ntrs.nasa.gov/)",
+      "plan_access_hint": "الفضاء والمناخ والاستشعار عن بعد",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS021",
+      "configured_routes": []
+    },
+    {
+      "id": "B031",
+      "appendix": "ب",
+      "plan_line": 1253,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NOAA-WATER-39083"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://repository.library.noaa.gov/](https://repository.library.noaa.gov/)",
+      "plan_access_hint": "الأرصاد والمناخ والمحيطات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS022",
+      "configured_routes": []
+    },
+    {
+      "id": "B032",
+      "appendix": "ب",
+      "plan_line": 1254,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.osti.gov/](https://www.osti.gov/)",
+      "plan_access_hint": "الطاقة والعلوم والتكنولوجيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS023",
+      "configured_routes": []
+    },
+    {
+      "id": "B033",
+      "appendix": "ب",
+      "plan_line": 1255,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://eric.ed.gov/](https://eric.ed.gov/)",
+      "plan_access_hint": "الأبحاث التربوية والتعليمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS024",
+      "configured_routes": []
+    },
+    {
+      "id": "B034",
+      "appendix": "ب",
+      "plan_line": 1256,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.nist.gov/publications](https://www.nist.gov/publications)",
+      "plan_access_hint": "المعايير والهندسة والتكنولوجيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS025",
+      "configured_routes": []
+    },
+    {
+      "id": "B035",
+      "appendix": "ب",
+      "plan_line": 1257,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "WORLD-BANK-QUALITY-UNKNOWN"
+      ],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://openknowledge.worldbank.org/](https://openknowledge.worldbank.org/)",
+      "plan_access_hint": "الاقتصاد والتنمية والسكان والبيئة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE09",
+      "configured_routes": []
+    },
+    {
+      "id": "B036",
+      "appendix": "ب",
+      "plan_line": 1258,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.rand.org/pubs.html](https://www.rand.org/pubs.html)",
+      "plan_access_hint": "الدراسات الاجتماعية والاستراتيجية والاقتصادية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS026",
+      "configured_routes": []
+    },
+    {
+      "id": "B037",
+      "appendix": "ب",
+      "plan_line": 1259,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "en"
+      ],
+      "plan_discipline": "[https://www.nal.usda.gov/](https://www.nal.usda.gov/)",
+      "plan_access_hint": "الزراعة والتربة والأغذية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS027",
+      "configured_routes": []
+    },
+    {
+      "id": "B038",
+      "appendix": "ب",
+      "plan_line": 1265,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://hal.science/](https://hal.science/)",
+      "plan_access_hint": "الأبحاث والرسائل والتقارير",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS009",
+      "configured_routes": []
+    },
+    {
+      "id": "B039",
+      "appendix": "ب",
+      "plan_line": 1266,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://www.persee.fr/](https://www.persee.fr/)",
+      "plan_access_hint": "الدوريات العلمية والجغرافية والتاريخية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS028",
+      "configured_routes": []
+    },
+    {
+      "id": "B040",
+      "appendix": "ب",
+      "plan_line": 1267,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CYBERGEO-HAZARDS"
+      ],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://journals.openedition.org/](https://journals.openedition.org/)",
+      "plan_access_hint": "الأبحاث الإنسانية والاجتماعية والجغرافيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS029",
+      "configured_routes": []
+    },
+    {
+      "id": "B041",
+      "appendix": "ب",
+      "plan_line": 1268,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://books.openedition.org/](https://books.openedition.org/)",
+      "plan_access_hint": "الكتب الأكاديمية والعلمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS030",
+      "configured_routes": []
+    },
+    {
+      "id": "B042",
+      "appendix": "ب",
+      "plan_line": 1269,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "GALLICA-PROVIDER-TERMS"
+      ],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://gallica.bnf.fr/](https://gallica.bnf.fr/)",
+      "plan_access_hint": "كتب وخرائط ومخطوطات ومعاجم",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS031",
+      "configured_routes": []
+    },
+    {
+      "id": "B043",
+      "appendix": "ب",
+      "plan_line": 1270,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://www.erudit.org/](https://www.erudit.org/)",
+      "plan_access_hint": "أبحاث ومجلات ورسائل أكاديمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS032",
+      "configured_routes": []
+    },
+    {
+      "id": "B044",
+      "appendix": "ب",
+      "plan_line": 1271,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://theses.hal.science/](https://theses.hal.science/)",
+      "plan_access_hint": "رسائل الدكتوراه",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS033",
+      "configured_routes": []
+    },
+    {
+      "id": "B045",
+      "appendix": "ب",
+      "plan_line": 1272,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://horizon.documentation.ird.fr/](https://horizon.documentation.ird.fr/)",
+      "plan_access_hint": "الجغرافيا والبيئة والتنمية وعلوم الأرض",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS034",
+      "configured_routes": []
+    },
+    {
+      "id": "B046",
+      "appendix": "ب",
+      "plan_line": 1273,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fr"
+      ],
+      "plan_discipline": "[https://classiques.uqam.ca/](https://classiques.uqam.ca/)",
+      "plan_access_hint": "الكتب الكلاسيكية في العلوم الاجتماعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS035",
+      "configured_routes": []
+    },
+    {
+      "id": "B047",
+      "appendix": "ب",
+      "plan_line": 1279,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://scielo.org/](https://scielo.org/)",
+      "plan_access_hint": "أبحاث علمية كاملة النص",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS004",
+      "configured_routes": []
+    },
+    {
+      "id": "B048",
+      "appendix": "ب",
+      "plan_line": 1280,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://www.redalyc.org/](https://www.redalyc.org/)",
+      "plan_access_hint": "مجلات وأبحاث علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS005",
+      "configured_routes": []
+    },
+    {
+      "id": "B049",
+      "appendix": "ب",
+      "plan_line": 1281,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://www.clacso.org/](https://www.clacso.org/)",
+      "plan_access_hint": "علوم اجتماعية وجغرافيا بشرية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS036",
+      "configured_routes": []
+    },
+    {
+      "id": "B050",
+      "appendix": "ب",
+      "plan_line": 1282,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://dialnet.unirioja.es/](https://dialnet.unirioja.es/)",
+      "plan_access_hint": "أبحاث وكتب ورسائل",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS037",
+      "configured_routes": []
+    },
+    {
+      "id": "B051",
+      "appendix": "ب",
+      "plan_line": 1283,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://www.lareferencia.info/](https://www.lareferencia.info/)",
+      "plan_access_hint": "شبكة مستودعات أمريكا اللاتينية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS038",
+      "configured_routes": []
+    },
+    {
+      "id": "B052",
+      "appendix": "ب",
+      "plan_line": 1284,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://books.scielo.org/](https://books.scielo.org/)",
+      "plan_access_hint": "كتب علمية وأكاديمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS039",
+      "configured_routes": []
+    },
+    {
+      "id": "B053",
+      "appendix": "ب",
+      "plan_line": 1285,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://www.rcaap.pt/](https://www.rcaap.pt/)",
+      "plan_access_hint": "المستودعات العلمية البرتغالية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS040",
+      "configured_routes": []
+    },
+    {
+      "id": "B054",
+      "appendix": "ب",
+      "plan_line": 1286,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://digital.csic.es/](https://digital.csic.es/)",
+      "plan_access_hint": "الأبحاث العلمية الإسبانية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS041",
+      "configured_routes": []
+    },
+    {
+      "id": "B055",
+      "appendix": "ب",
+      "plan_line": 1287,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://www.cervantesvirtual.com/](https://www.cervantesvirtual.com/)",
+      "plan_access_hint": "نصوص أدبية وتاريخية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS042",
+      "configured_routes": []
+    },
+    {
+      "id": "B056",
+      "appendix": "ب",
+      "plan_line": 1288,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "es",
+        "pt"
+      ],
+      "plan_discipline": "[https://bdtd.ibict.br/](https://bdtd.ibict.br/)",
+      "plan_access_hint": "الرسائل الجامعية البرازيلية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS043",
+      "configured_routes": []
+    },
+    {
+      "id": "B057",
+      "appendix": "ب",
+      "plan_line": 1294,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://chinaxiv.org/](https://chinaxiv.org/)",
+      "plan_access_hint": "أبحاث علمية أولية صينية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS044",
+      "configured_routes": []
+    },
+    {
+      "id": "B058",
+      "appendix": "ب",
+      "plan_line": 1295,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://www.paper.edu.cn/](https://www.paper.edu.cn/)",
+      "plan_access_hint": "أبحاث متعددة التخصصات بالصينية والإنجليزية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS045",
+      "configured_routes": []
+    },
+    {
+      "id": "B059",
+      "appendix": "ب",
+      "plan_line": 1296,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://www.nstl.gov.cn/](https://www.nstl.gov.cn/)",
+      "plan_access_hint": "مراجع علمية وتقنية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS046",
+      "configured_routes": []
+    },
+    {
+      "id": "B060",
+      "appendix": "ب",
+      "plan_line": 1297,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://ctext.org/](https://ctext.org/)",
+      "plan_access_hint": "نصوص تاريخية وفلسفية صينية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS047",
+      "configured_routes": []
+    },
+    {
+      "id": "B061",
+      "appendix": "ب",
+      "plan_line": 1298,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://zh.wikisource.org/](https://zh.wikisource.org/)",
+      "plan_access_hint": "كتب ونصوص صينية حرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS048",
+      "configured_routes": []
+    },
+    {
+      "id": "B062",
+      "appendix": "ب",
+      "plan_line": 1299,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://www.ncpssd.cn/](https://www.ncpssd.cn/)",
+      "plan_access_hint": "الدراسات الإنسانية والاجتماعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS049",
+      "configured_routes": []
+    },
+    {
+      "id": "B063",
+      "appendix": "ب",
+      "plan_line": 1300,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "zh"
+      ],
+      "plan_discipline": "[https://chgis.fas.harvard.edu/](https://chgis.fas.harvard.edu/)",
+      "plan_access_hint": "الجغرافيا التاريخية الصينية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS050",
+      "configured_routes": []
+    },
+    {
+      "id": "B064",
+      "appendix": "ب",
+      "plan_line": 1306,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://cyberleninka.ru/](https://cyberleninka.ru/)",
+      "plan_access_hint": "أبحاث علمية روسية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS051",
+      "configured_routes": []
+    },
+    {
+      "id": "B065",
+      "appendix": "ب",
+      "plan_line": 1307,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://www.mathnet.ru/](https://www.mathnet.ru/)",
+      "plan_access_hint": "رياضيات وفيزياء وعلوم",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS052",
+      "configured_routes": []
+    },
+    {
+      "id": "B066",
+      "appendix": "ب",
+      "plan_line": 1308,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://www.prlib.ru/](https://www.prlib.ru/)",
+      "plan_access_hint": "كتب ووثائق وتاريخ وجغرافيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS053",
+      "configured_routes": []
+    },
+    {
+      "id": "B067",
+      "appendix": "ب",
+      "plan_line": 1309,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://rusneb.ru/](https://rusneb.ru/)",
+      "plan_access_hint": "كتب ووثائق روسية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS054",
+      "configured_routes": []
+    },
+    {
+      "id": "B068",
+      "appendix": "ب",
+      "plan_line": 1310,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://feb-web.ru/](https://feb-web.ru/)",
+      "plan_access_hint": "اللغة الروسية والأدب والنصوص المرجعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS055",
+      "configured_routes": []
+    },
+    {
+      "id": "B069",
+      "appendix": "ب",
+      "plan_line": 1311,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "ru"
+      ],
+      "plan_discipline": "[https://ru.wikisource.org/](https://ru.wikisource.org/)",
+      "plan_access_hint": "كتب ونصوص حرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS056",
+      "configured_routes": []
+    },
+    {
+      "id": "B070",
+      "appendix": "ب",
+      "plan_line": 1317,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://sid.ir/](https://sid.ir/)",
+      "plan_access_hint": "الأبحاث والمجلات العلمية الإيرانية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS057",
+      "configured_routes": []
+    },
+    {
+      "id": "B071",
+      "appendix": "ب",
+      "plan_line": 1318,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://ensani.ir/](https://ensani.ir/)",
+      "plan_access_hint": "العلوم الإنسانية والاجتماعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS058",
+      "configured_routes": []
+    },
+    {
+      "id": "B072",
+      "appendix": "ب",
+      "plan_line": 1319,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://irandoc.ac.ir/](https://irandoc.ac.ir/)",
+      "plan_access_hint": "رسائل جامعية وبحوث",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS059",
+      "configured_routes": []
+    },
+    {
+      "id": "B073",
+      "appendix": "ب",
+      "plan_line": 1320,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://www.noormags.ir/](https://www.noormags.ir/)",
+      "plan_access_hint": "مجلات علمية وإنسانية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS060",
+      "configured_routes": []
+    },
+    {
+      "id": "B074",
+      "appendix": "ب",
+      "plan_line": 1321,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://www.noorlib.ir/](https://www.noorlib.ir/)",
+      "plan_access_hint": "كتب ومراجع ونصوص",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS061",
+      "configured_routes": []
+    },
+    {
+      "id": "B075",
+      "appendix": "ب",
+      "plan_line": 1322,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://ganjoor.net/](https://ganjoor.net/)",
+      "plan_access_hint": "نصوص أدبية ولغوية فارسية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS062",
+      "configured_routes": []
+    },
+    {
+      "id": "B076",
+      "appendix": "ب",
+      "plan_line": 1323,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "fa"
+      ],
+      "plan_discipline": "[https://fa.wikisource.org/](https://fa.wikisource.org/)",
+      "plan_access_hint": "نصوص فارسية حرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS063",
+      "configured_routes": []
+    },
+    {
+      "id": "B077",
+      "appendix": "ب",
+      "plan_line": 1329,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.gesis.org/en/ssoar](https://www.gesis.org/en/ssoar)",
+      "plan_access_hint": "الأبحاث الاجتماعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS064",
+      "configured_routes": []
+    },
+    {
+      "id": "B078",
+      "appendix": "ب",
+      "plan_line": 1330,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.econstor.eu/](https://www.econstor.eu/)",
+      "plan_access_hint": "الاقتصاد والتنمية والدراسات الإقليمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS065",
+      "configured_routes": []
+    },
+    {
+      "id": "B079",
+      "appendix": "ب",
+      "plan_line": 1331,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.pedocs.de/](https://www.pedocs.de/)",
+      "plan_access_hint": "البحوث التربوية والعلمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS066",
+      "configured_routes": []
+    },
+    {
+      "id": "B080",
+      "appendix": "ب",
+      "plan_line": 1332,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.deutschestextarchiv.de/](https://www.deutschestextarchiv.de/)",
+      "plan_access_hint": "مدونات نصية ألمانية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS067",
+      "configured_routes": []
+    },
+    {
+      "id": "B081",
+      "appendix": "ب",
+      "plan_line": 1333,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.digizeitschriften.de/](https://www.digizeitschriften.de/)",
+      "plan_access_hint": "الدوريات العلمية والتاريخية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS068",
+      "configured_routes": []
+    },
+    {
+      "id": "B082",
+      "appendix": "ب",
+      "plan_line": 1334,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://www.deutsche-digitale-bibliothek.de/](https://www.deutsche-digitale-bibliothek.de/)",
+      "plan_access_hint": "كتب وخرائط ووثائق",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS069",
+      "configured_routes": []
+    },
+    {
+      "id": "B083",
+      "appendix": "ب",
+      "plan_line": 1335,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [
+        "de"
+      ],
+      "plan_discipline": "[https://de.wikisource.org/](https://de.wikisource.org/)",
+      "plan_access_hint": "كتب ونصوص حرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS070",
+      "configured_routes": []
+    },
+    {
+      "id": "B084",
+      "appendix": "ب",
+      "plan_line": 1341,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://books.fupress.it/open-access-book-list](https://books.fupress.it/open-access-book-list)",
+      "plan_access_hint": "الكتب الأكاديمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS071",
+      "configured_routes": []
+    },
+    {
+      "id": "B085",
+      "appendix": "ب",
+      "plan_line": 1342,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.liberliber.it/](https://www.liberliber.it/)",
+      "plan_access_hint": "الكتب والنصوص",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS072",
+      "configured_routes": []
+    },
+    {
+      "id": "B086",
+      "appendix": "ب",
+      "plan_line": 1343,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://it.wikisource.org/](https://it.wikisource.org/)",
+      "plan_access_hint": "النصوص الحرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS073",
+      "configured_routes": []
+    },
+    {
+      "id": "B087",
+      "appendix": "ب",
+      "plan_line": 1344,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "JSTAGE-HYDROLOGY"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.jstage.jst.go.jp/](https://www.jstage.jst.go.jp/)",
+      "plan_access_hint": "مجلات وأبحاث علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS074",
+      "configured_routes": []
+    },
+    {
+      "id": "B088",
+      "appendix": "ب",
+      "plan_line": 1345,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://jxiv.jst.go.jp/](https://jxiv.jst.go.jp/)",
+      "plan_access_hint": "أبحاث أولية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS075",
+      "configured_routes": []
+    },
+    {
+      "id": "B089",
+      "appendix": "ب",
+      "plan_line": 1346,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.aozora.gr.jp/](https://www.aozora.gr.jp/)",
+      "plan_access_hint": "نصوص أدبية ولغوية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS076",
+      "configured_routes": []
+    },
+    {
+      "id": "B090",
+      "appendix": "ب",
+      "plan_line": 1347,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://koreascience.kr/](https://koreascience.kr/)",
+      "plan_access_hint": "مجلات وأبحاث علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS077",
+      "configured_routes": []
+    },
+    {
+      "id": "B091",
+      "appendix": "ب",
+      "plan_line": 1348,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://scienceon.kisti.re.kr/](https://scienceon.kisti.re.kr/)",
+      "plan_access_hint": "المعلومات العلمية والتقنية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS078",
+      "configured_routes": []
+    },
+    {
+      "id": "B092",
+      "appendix": "ب",
+      "plan_line": 1349,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://dergipark.org.tr/](https://dergipark.org.tr/)",
+      "plan_access_hint": "مجلات علمية تركية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS079",
+      "configured_routes": []
+    },
+    {
+      "id": "B093",
+      "appendix": "ب",
+      "plan_line": 1350,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://trdizin.gov.tr/](https://trdizin.gov.tr/)",
+      "plan_access_hint": "فهرسة الدوريات التركية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS080",
+      "configured_routes": []
+    },
+    {
+      "id": "B094",
+      "appendix": "ب",
+      "plan_line": 1351,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://shodhganga.inflibnet.ac.in/](https://shodhganga.inflibnet.ac.in/)",
+      "plan_access_hint": "رسائل جامعية هندية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS081",
+      "configured_routes": []
+    },
+    {
+      "id": "B095",
+      "appendix": "ب",
+      "plan_line": 1352,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://hi.wikisource.org/](https://hi.wikisource.org/)",
+      "plan_access_hint": "النصوص الحرة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS082",
+      "configured_routes": []
+    },
+    {
+      "id": "B096",
+      "appendix": "ب",
+      "plan_line": 1353,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://bibliotekanauki.pl/](https://bibliotekanauki.pl/)",
+      "plan_access_hint": "كتب ومجلات علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS083",
+      "configured_routes": []
+    },
+    {
+      "id": "B097",
+      "appendix": "ب",
+      "plan_line": 1354,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://polona.pl/](https://polona.pl/)",
+      "plan_access_hint": "كتب ووثائق وخرائط",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS084",
+      "configured_routes": []
+    },
+    {
+      "id": "B098",
+      "appendix": "ب",
+      "plan_line": 1355,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.dbnl.org/](https://www.dbnl.org/)",
+      "plan_access_hint": "النصوص الأدبية واللغوية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS085",
+      "configured_routes": []
+    },
+    {
+      "id": "B099",
+      "appendix": "ب",
+      "plan_line": 1356,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.delpher.nl/](https://www.delpher.nl/)",
+      "plan_access_hint": "كتب وصحف ودوريات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS086",
+      "configured_routes": []
+    },
+    {
+      "id": "B100",
+      "appendix": "ب",
+      "plan_line": 1357,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.diva-portal.org/](https://www.diva-portal.org/)",
+      "plan_access_hint": "أبحاث ورسائل جامعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS087",
+      "configured_routes": []
+    },
+    {
+      "id": "B101",
+      "appendix": "ب",
+      "plan_line": 1358,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://runeberg.org/](https://runeberg.org/)",
+      "plan_access_hint": "كتب ونصوص إسكندنافية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS088",
+      "configured_routes": []
+    },
+    {
+      "id": "B102",
+      "appendix": "ب",
+      "plan_line": 1359,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://garuda.kemdikbud.go.id/](https://garuda.kemdikbud.go.id/)",
+      "plan_access_hint": "أبحاث علمية إندونيسية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS089",
+      "configured_routes": []
+    },
+    {
+      "id": "B103",
+      "appendix": "ب",
+      "plan_line": 1360,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.neliti.com/](https://www.neliti.com/)",
+      "plan_access_hint": "أبحاث وتقارير علمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS090",
+      "configured_routes": []
+    },
+    {
+      "id": "B104",
+      "appendix": "ب",
+      "plan_line": 1361,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.nbuv.gov.ua/](https://www.nbuv.gov.ua/)",
+      "plan_access_hint": "كتب وأبحاث ووثائق",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS091",
+      "configured_routes": []
+    },
+    {
+      "id": "B105",
+      "appendix": "ب",
+      "plan_line": 1367,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://digitallibrary.un.org/](https://digitallibrary.un.org/)",
+      "plan_access_hint": "وثائق الأمم المتحدة وتقاريرها وخرائطها",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE11",
+      "configured_routes": []
+    },
+    {
+      "id": "B106",
+      "appendix": "ب",
+      "plan_line": 1368,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://unesdoc.unesco.org/](https://unesdoc.unesco.org/)",
+      "plan_access_hint": "العلوم والتعليم والثقافة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE16",
+      "configured_routes": []
+    },
+    {
+      "id": "B107",
+      "appendix": "ب",
+      "plan_line": 1369,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "FAO-WATER-2020-AR",
+        "FAO-SOLAW-2025-AR"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://openknowledge.fao.org/](https://openknowledge.fao.org/)",
+      "plan_access_hint": "الزراعة والتربة والمياه والأمن الغذائي",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE10",
+      "configured_routes": []
+    },
+    {
+      "id": "B108",
+      "appendix": "ب",
+      "plan_line": 1370,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://iris.who.int/](https://iris.who.int/)",
+      "plan_access_hint": "الصحة والبيئة والتقارير",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS092",
+      "configured_routes": []
+    },
+    {
+      "id": "B109",
+      "appendix": "ب",
+      "plan_line": 1371,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://library.wmo.int/](https://library.wmo.int/)",
+      "plan_access_hint": "المناخ والأرصاد والهيدرولوجيا",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE13",
+      "configured_routes": []
+    },
+    {
+      "id": "B110",
+      "appendix": "ب",
+      "plan_line": 1372,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.ipcc.ch/reports/](https://www.ipcc.ch/reports/)",
+      "plan_access_hint": "تغير المناخ والتقييمات العلمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "GE14",
+      "configured_routes": []
+    },
+    {
+      "id": "B111",
+      "appendix": "ب",
+      "plan_line": 1373,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.unep.org/resources](https://www.unep.org/resources)",
+      "plan_access_hint": "البيئة والتنوع البيولوجي",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS093",
+      "configured_routes": []
+    },
+    {
+      "id": "B112",
+      "appendix": "ب",
+      "plan_line": 1374,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://unhabitat.org/](https://unhabitat.org/)",
+      "plan_access_hint": "المدن والعمران والتخطيط",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS094",
+      "configured_routes": []
+    },
+    {
+      "id": "B113",
+      "appendix": "ب",
+      "plan_line": 1375,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.undp.org/publications](https://www.undp.org/publications)",
+      "plan_access_hint": "التنمية البشرية والمستدامة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS095",
+      "configured_routes": []
+    },
+    {
+      "id": "B114",
+      "appendix": "ب",
+      "plan_line": 1376,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://unctad.org/publications](https://unctad.org/publications)",
+      "plan_access_hint": "الاقتصاد والتجارة والتنمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS096",
+      "configured_routes": []
+    },
+    {
+      "id": "B115",
+      "appendix": "ب",
+      "plan_line": 1377,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.imf.org/en/Publications](https://www.imf.org/en/Publications)",
+      "plan_access_hint": "الاقتصاد والمالية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS097",
+      "configured_routes": []
+    },
+    {
+      "id": "B116",
+      "appendix": "ب",
+      "plan_line": 1378,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.oecd.org/en/publications.html](https://www.oecd.org/en/publications.html)",
+      "plan_access_hint": "الاقتصاد والتعليم والتنمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS098",
+      "configured_routes": []
+    },
+    {
+      "id": "B117",
+      "appendix": "ب",
+      "plan_line": 1379,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://op.europa.eu/](https://op.europa.eu/)",
+      "plan_access_hint": "تقارير ووثائق متعددة اللغات الأوروبية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS099",
+      "configured_routes": []
+    },
+    {
+      "id": "B118",
+      "appendix": "ب",
+      "plan_line": 1380,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.iaea.org/publications](https://www.iaea.org/publications)",
+      "plan_access_hint": "الطاقة والمياه والعلوم النووية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS100",
+      "configured_routes": []
+    },
+    {
+      "id": "B119",
+      "appendix": "ب",
+      "plan_line": 1381,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://portals.iucn.org/library/](https://portals.iucn.org/library/)",
+      "plan_access_hint": "البيئة والمحميات والتنوع البيولوجي",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS101",
+      "configured_routes": []
+    },
+    {
+      "id": "B120",
+      "appendix": "ب",
+      "plan_line": 1387,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://opus.nlpl.eu/](https://opus.nlpl.eu/)",
+      "plan_access_hint": "مدونات متوازية وترجمة متعددة اللغات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS102",
+      "configured_routes": []
+    },
+    {
+      "id": "B121",
+      "appendix": "ب",
+      "plan_line": 1388,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://conferences.unite.un.org/UNCorpus/](https://conferences.unite.un.org/UNCorpus/)",
+      "plan_access_hint": "النصوص الرسمية الموازية للغات الأمم المتحدة الست",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS103",
+      "configured_routes": []
+    },
+    {
+      "id": "B122",
+      "appendix": "ب",
+      "plan_line": 1389,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://joint-research-centre.ec.europa.eu/language-technology-resources/jrc-acquis_en](https://joint-research-centre.ec.europa.eu/language-technology-resources/jrc-acquis_en)",
+      "plan_access_hint": "النصوص الرسمية الأوروبية المتوازية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS104",
+      "configured_routes": []
+    },
+    {
+      "id": "B123",
+      "appendix": "ب",
+      "plan_line": 1390,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en](https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en)",
+      "plan_access_hint": "ذاكرة ترجمة متعددة اللغات الأوروبية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS105",
+      "configured_routes": []
+    },
+    {
+      "id": "B124",
+      "appendix": "ب",
+      "plan_line": 1391,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://github.com/allenai/s2orc](https://github.com/allenai/s2orc)",
+      "plan_access_hint": "مدونة الأبحاث العلمية المهيكلة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS106",
+      "configured_routes": []
+    },
+    {
+      "id": "B125",
+      "appendix": "ب",
+      "plan_line": 1392,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://github.com/allenai/cord19](https://github.com/allenai/cord19)",
+      "plan_access_hint": "مدونة الأبحاث الطبية والوبائية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS107",
+      "configured_routes": []
+    },
+    {
+      "id": "B126",
+      "appendix": "ب",
+      "plan_line": 1393,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://aclanthology.org/](https://aclanthology.org/)",
+      "plan_access_hint": "أبحاث اللغويات الحاسوبية والذكاء الاصطناعي",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS108",
+      "configured_routes": []
+    },
+    {
+      "id": "B127",
+      "appendix": "ب",
+      "plan_line": 1394,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://dumps.wikimedia.org/](https://dumps.wikimedia.org/)",
+      "plan_access_hint": "النصوص والموسوعات متعددة اللغات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS109",
+      "configured_routes": []
+    },
+    {
+      "id": "B128",
+      "appendix": "ب",
+      "plan_line": 1395,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://tatoeba.org/](https://tatoeba.org/)",
+      "plan_access_hint": "جمل وترجمات متعددة اللغات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS110",
+      "configured_routes": []
+    },
+    {
+      "id": "B129",
+      "appendix": "ب",
+      "plan_line": 1396,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://wortschatz.uni-leipzig.de/en/download/](https://wortschatz.uni-leipzig.de/en/download/)",
+      "plan_access_hint": "مدونات لغوية متعددة اللغات",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS111",
+      "configured_routes": []
+    },
+    {
+      "id": "B130",
+      "appendix": "ب",
+      "plan_line": 1402,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://plato.stanford.edu/](https://plato.stanford.edu/)",
+      "plan_access_hint": "الفلسفة والمنطق ومناهج المعرفة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS112",
+      "configured_routes": []
+    },
+    {
+      "id": "B131",
+      "appendix": "ب",
+      "plan_line": 1403,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://encyclopediaofmath.org/](https://encyclopediaofmath.org/)",
+      "plan_access_hint": "الرياضيات والإحصاء",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS113",
+      "configured_routes": []
+    },
+    {
+      "id": "B132",
+      "appendix": "ب",
+      "plan_line": 1404,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[http://www.scholarpedia.org/](http://www.scholarpedia.org/)",
+      "plan_access_hint": "موسوعة علمية محكمة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS114",
+      "configured_routes": []
+    },
+    {
+      "id": "B133",
+      "appendix": "ب",
+      "plan_line": 1405,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://iep.utm.edu/](https://iep.utm.edu/)",
+      "plan_access_hint": "الفلسفة والمنهجية العلمية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS115",
+      "configured_routes": []
+    },
+    {
+      "id": "B134",
+      "appendix": "ب",
+      "plan_line": 1406,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NASA-EO-RELOCATED"
+      ],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://earthobservatory.nasa.gov/](https://earthobservatory.nasa.gov/)",
+      "plan_access_hint": "علوم الأرض والمناخ والاستشعار عن بعد",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS116",
+      "configured_routes": []
+    },
+    {
+      "id": "B135",
+      "appendix": "ب",
+      "plan_line": 1407,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://www.physicalgeography.net/](https://www.physicalgeography.net/)",
+      "plan_access_hint": "الجغرافيا الطبيعية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS117",
+      "configured_routes": []
+    },
+    {
+      "id": "B136",
+      "appendix": "ب",
+      "plan_line": 1408,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://geo.libretexts.org/](https://geo.libretexts.org/)",
+      "plan_access_hint": "الجغرافيا والجيولوجيا وعلوم الأرض",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS118",
+      "configured_routes": []
+    },
+    {
+      "id": "B137",
+      "appendix": "ب",
+      "plan_line": 1409,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://isprs-archives.copernicus.org/](https://isprs-archives.copernicus.org/)",
+      "plan_access_hint": "الاستشعار عن بعد وGIS والمساحة",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS119",
+      "configured_routes": []
+    },
+    {
+      "id": "B138",
+      "appendix": "ب",
+      "plan_line": 1410,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "plan_language_hints": [],
+      "plan_discipline": "[https://isprs-annals.copernicus.org/](https://isprs-annals.copernicus.org/)",
+      "plan_access_hint": "الأبحاث الجيومكانية",
+      "required_for_acceptance": "Original language, discipline, item type, work and edition identity, full-text locator, access and reuse rights.",
+      "source_id": "MOS120",
+      "configured_routes": []
+    },
+    {
+      "id": "P15C-02edb5a3da0d4468",
+      "appendix": "ج",
+      "plan_line": 1598,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NATURE-COMMS-PURIFICATION"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-6e7d2c1c6d8c240a",
+      "appendix": "ج",
+      "plan_line": 1599,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-c8e509537378fd6a",
+      "appendix": "ج",
+      "plan_line": 1600,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NATURE-SCIENTIFIC-DATA-RIGHTS-SCOPE"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-8de99c189489422e",
+      "appendix": "ج",
+      "plan_line": 1601,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NATURE-CEE-RAMSAR"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-7478e28811793e8a",
+      "appendix": "ج",
+      "plan_line": 1602,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PLOS-XML"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-b0294957181874d8",
+      "appendix": "ج",
+      "plan_line": 1603,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PLOS-CLIMATE-BUFFALO"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-73eb4d78158e2191",
+      "appendix": "ج",
+      "plan_line": 1604,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PLOS-WATER-WATA-CC0"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-3cb36b7ee1679601",
+      "appendix": "ج",
+      "plan_line": 1605,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-735b3e9289d47f42",
+      "appendix": "ج",
+      "plan_line": 1606,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-32e97fbf75b5c3af",
+      "appendix": "ج",
+      "plan_line": 1607,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS120"
+      ],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-110ee7b0913e33d8",
+      "appendix": "ج",
+      "plan_line": 1608,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS119"
+      ],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-097ada523d59cc4f",
+      "appendix": "ج",
+      "plan_line": 1609,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-ec58bc51e1e142dd",
+      "appendix": "ج",
+      "plan_line": 1610,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-da84a580c5169df5",
+      "appendix": "ج",
+      "plan_line": 1611,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-5519b7d54a7b2e26",
+      "appendix": "ج",
+      "plan_line": 1612,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "HESS-JOURNAL"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-5d4796c8380d45f6",
+      "appendix": "ج",
+      "plan_line": 1613,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-56e8fdc26ebc95b9",
+      "appendix": "ج",
+      "plan_line": 1614,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-7152061d7b755952",
+      "appendix": "ج",
+      "plan_line": 1615,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-e2bcec7fb89bf248",
+      "appendix": "ج",
+      "plan_line": 1616,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-78a353f12b5237ae",
+      "appendix": "ج",
+      "plan_line": 1617,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-1308a65671b6e41e",
+      "appendix": "ج",
+      "plan_line": 1618,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-718b21e9d1a1697c",
+      "appendix": "ج",
+      "plan_line": 1619,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-be27a05b065727ed",
+      "appendix": "ج",
+      "plan_line": 1620,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-bf4f4c3e1afd0356",
+      "appendix": "ج",
+      "plan_line": 1621,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-176f15bc66ebd6d1",
+      "appendix": "ج",
+      "plan_line": 1622,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-68a58d7b3273f5c1",
+      "appendix": "ج",
+      "plan_line": 1623,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CYBERGEO-HAZARDS"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-e957a2e3c4cc700c",
+      "appendix": "ج",
+      "plan_line": 1624,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-b4ef2a3d360a1cff",
+      "appendix": "ج",
+      "plan_line": 1625,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-74a3d93586d4f164",
+      "appendix": "ج",
+      "plan_line": 1626,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "RBGF-SAOF-CCBY"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-9c93a2e1f6f7208f",
+      "appendix": "ج",
+      "plan_line": 1627,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "AC02"
+      ],
+      "required_for_acceptance": "Journal identity and ISSN, publisher, article DOI and version, item rights and text locator."
+    },
+    {
+      "id": "P15C-4f36d4e31990d7cf",
+      "appendix": "ج",
+      "plan_line": 1633,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "NDLTD-CATALOGUE"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-cb553e11759a0324",
+      "appendix": "ج",
+      "plan_line": 1634,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "OATD-ACCESS"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-55f52564b1774c41",
+      "appendix": "ج",
+      "plan_line": 1635,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS033"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-2a16f9acd83703f0",
+      "appendix": "ج",
+      "plan_line": 1636,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS081"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-5f61b4b9c0f40a3a",
+      "appendix": "ج",
+      "plan_line": 1637,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS043"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-08dbceb32632b54e",
+      "appendix": "ج",
+      "plan_line": 1638,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "MOS087"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-e95d80c41d2e9906",
+      "appendix": "ج",
+      "plan_line": 1639,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "MIT-ETD"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-123d17cedf1b1480",
+      "appendix": "ج",
+      "plan_line": 1640,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "AC08"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-37d5b63f7398507d",
+      "appendix": "ج",
+      "plan_line": 1641,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "AC15"
+      ],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-7badc31b3833d055",
+      "appendix": "ج",
+      "plan_line": 1642,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Institutional item identifier, degree and awarding body, author, version, rights and page or section."
+    },
+    {
+      "id": "P15C-b6f9c1a546e736cd",
+      "appendix": "ج",
+      "plan_line": 1648,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "DOAJ-ARABIC-SCIENTIFIC-JOURNAL"
+      ],
+      "related_source_ids": [
+        "AC07"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-735b28033c525ebb",
+      "appendix": "ج",
+      "plan_line": 1649,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "COPERNICUS-OAI"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-4dae736a9cbf0535",
+      "appendix": "ج",
+      "plan_line": 1650,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PLOS-XML"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-934591c308b2bfba",
+      "appendix": "ج",
+      "plan_line": 1651,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "PMC-ET-PERMISSIONS"
+      ],
+      "related_source_ids": [
+        "AC16"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-8420a4ca4c8f49f6",
+      "appendix": "ج",
+      "plan_line": 1652,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-ed97732e19ba1b4a",
+      "appendix": "ج",
+      "plan_line": 1653,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "OPENALEX-ETD"
+      ],
+      "related_source_ids": [
+        "AC09"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-a088f24e6eba9e07",
+      "appendix": "ج",
+      "plan_line": 1654,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "UNPAYWALL-LOCATION-LICENCE"
+      ],
+      "related_source_ids": [
+        "AC14"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-2f697054d5bbb7c6",
+      "appendix": "ج",
+      "plan_line": 1655,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CROSSREF-IDENTITY"
+      ],
+      "related_source_ids": [
+        "AC11"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-a7229bbd087b54b0",
+      "appendix": "ج",
+      "plan_line": 1656,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-4388324158ac41f6",
+      "appendix": "ج",
+      "plan_line": 1657,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CROSSREF-IDENTITY"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-42826d41469d00ad",
+      "appendix": "ج",
+      "plan_line": 1658,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "AC12"
+      ],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-b8e3726c39814021",
+      "appendix": "ج",
+      "plan_line": 1659,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "ORCID-2026-PUBLIC"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-8d2360423e531362",
+      "appendix": "ج",
+      "plan_line": 1660,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-c5f38703a6c4e969",
+      "appendix": "ج",
+      "plan_line": 1661,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-efee0ab52e2ff08c",
+      "appendix": "ج",
+      "plan_line": 1662,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CSL-LOCAL"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-c2c59608e60f8d35",
+      "appendix": "ج",
+      "plan_line": 1663,
+      "status_v14": "PARTIAL",
+      "evidence_ids": [
+        "CSL-LOCAL"
+      ],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    },
+    {
+      "id": "P15C-84a2fdfda92d2e8d",
+      "appendix": "ج",
+      "plan_line": 1664,
+      "status_v14": "NOT_RUN",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "required_for_acceptance": "Official endpoint or executable version and license, relevant capability and an observed result."
+    }
+  ],
+  "observations": [
+    {
+      "id": "SHAMELA-HIST",
+      "plan_rows": [
+        "AR01"
+      ],
+      "source_url": "https://shamela.ws/book/23735/1",
+      "access_level": "CATALOGUE",
+      "locator": "Book 23735, volume 1 section المجلد الأول; no printed number on this section landing",
+      "title": "معجم البلدان",
+      "creator": "ياقوت الحموي",
+      "edition": "دار صادر، بيروت، الطبعة الثانية، 1995، 7 أجزاء",
+      "language": "ar",
+      "track": "historical_geography_toponyms",
+      "rights": "UNVERIFIED_FOR_INGESTION",
+      "limits": "Edition metadata only. Printed-page correspondence is the catalogue statement.",
+      "catalogue_url": "https://shamela.ws/book/23735"
+    },
+    {
+      "id": "SHAMELA-LEX",
+      "plan_rows": [
+        "AR01"
+      ],
+      "source_url": "https://shamela.ws/book/1687/1",
+      "access_level": "CATALOGUE",
+      "locator": "Book 1687, volume 1, مقدمة الناشر; no printed number on the sample heading",
+      "title": "لسان العرب",
+      "creator": "ابن منظور",
+      "edition": "دار صادر، بيروت، الطبعة الثالثة، 1414هـ، 15 جزءًا",
+      "language": "ar",
+      "track": "lexicon",
+      "rights": "UNVERIFIED_FOR_INGESTION",
+      "catalogue_url": "https://shamela.ws/book/1687"
+    },
+    {
+      "id": "SHAMELA-GRAMMAR",
+      "plan_rows": [
+        "AR01"
+      ],
+      "source_url": "https://shamela.ws/book/23018/1",
+      "access_level": "CATALOGUE",
+      "locator": "Book 23018, volume 1, p. 3 (on-site displayed locator)",
+      "title": "الكتاب",
+      "creator": "سيبويه، تحقيق عبد السلام محمد هارون",
+      "edition": "مكتبة الخانجي، القاهرة، الطبعة الثالثة، 1988، 4 أجزاء",
+      "language": "ar",
+      "track": "grammar_morphology",
+      "rights": "UNVERIFIED_FOR_INGESTION",
+      "catalogue_url": "https://shamela.ws/book/23018"
+    },
+    {
+      "id": "SHAMELA-RHETORIC",
+      "plan_rows": [
+        "AR01"
+      ],
+      "source_url": "https://shamela.ws/book/12055/1",
+      "access_level": "CATALOGUE",
+      "locator": "Book 12055, مقدمة; displayed section locator",
+      "track": "rhetoric",
+      "stored_excerpt_count": 0,
+      "rights": "UNVERIFIED_FOR_INGESTION",
+      "limits": "This edition states print alignment. Al-Ayyubi edition 22664 is machine-numbered and separately identified.",
+      "catalogue_url": "https://shamela.ws/book/12055",
+      "title": "دلائل الإعجاز في علم المعاني",
+      "creator": "عبد القاهر الجرجاني، تحقيق محمود محمد شاكر",
+      "language": "ar",
+      "edition": "مطبعة المدني بالقاهرة ودار المدني بجدة، الثالثة، 1992"
+    },
+    {
+      "id": "HINDAWI-EDITION",
+      "plan_rows": [
+        "AR06"
+      ],
+      "source_url": "https://downloads.hindawi.org/books/62746272.pdf#page=4",
+      "access_level": "METADATA",
+      "locator": "PDF copyright page (physical page 4)",
+      "title": "جغرافية النقل",
+      "creator": "محمد رياض",
+      "edition": "Hindawi 2018, ISBN 9781445723730",
+      "language": "ar",
+      "actual_discipline": "transport geography",
+      "rights": "ORIGINAL_TEXT_RIGHTS_RESERVED",
+      "limits": "Public reading and item metadata; no ingest authorized."
+    },
+    {
+      "id": "QDL-LORIMER-RECORD",
+      "plan_rows": [
+        "GE01"
+      ],
+      "source_url": "https://www.qdl.qa/en/archive/81055/vdc_100000000517.0x00037e",
+      "access_level": "CATALOGUE",
+      "locator": "Copyright section and folio list front to back; IOR/L/PS/12/1404",
+      "edition": "IOR/L/PS/12/1404",
+      "language": "en",
+      "actual_discipline": "historical geography",
+      "rights": "Open Government Licence (publisher item statement)",
+      "rights_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "limits": "Archive record about access to Lorimer volumes. No inferred modern coordinates or equivalence of stages."
+    },
+    {
+      "id": "DOAJ-ARABIC-SCIENTIFIC-JOURNAL",
+      "plan_rows": [
+        "AC07",
+        "P15C-b6f9c1a546e736cd"
+      ],
+      "source_url": "https://doaj.org/toc/2708-0463",
+      "access_level": "METADATA",
+      "locator": "Journal record ISSN 2708-0463",
+      "language": "ar",
+      "actual_discipline": "natural sciences",
+      "rights": "CC BY listed by directory; each article still needs original licence and reference diacritics.",
+      "limits": "Candidate publishing venue for future gold annotation. Zero paragraphs admitted."
+    },
+    {
+      "id": "JSTAGE-HYDROLOGY",
+      "plan_rows": [
+        "B087"
+      ],
+      "source_url": "https://www.jstage.jst.go.jp/article/jjshwr/34/2/34_100/_article/-char/ja",
+      "access_level": "ABSTRACT",
+      "locator": "DOI 10.3178/jjshwr.34.100; 34(2), 100–114; Japanese and English publisher title records",
+      "language": "ja",
+      "alternate_title_languages": [
+        "en"
+      ],
+      "actual_discipline": "hydrology",
+      "rights": "FREE_TO_READ; REUSE_UNVERIFIED"
+    },
+    {
+      "id": "CYBERGEO-HAZARDS",
+      "plan_rows": [
+        "B040",
+        "P15C-68a58d7b3273f5c1"
+      ],
+      "source_url": "https://journals.openedition.org/cybergeo/2614?file=1#page=1",
+      "access_level": "FULL_TEXT",
+      "locator": "Cybergeo article 286; PDF page 1 titles and abstracts; body viewed at physical page 8",
+      "language": "fr",
+      "alternate_title_languages": [
+        "en"
+      ],
+      "actual_discipline": "geography",
+      "rights": "REUSE_UNVERIFIED",
+      "limits": "Title metadata indexed; no document text ingested."
+    },
+    {
+      "id": "PLOS-XML",
+      "plan_rows": [
+        "B003",
+        "P15C-7478e28811793e8a",
+        "P15C-4dae736a9cbf0535"
+      ],
+      "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0170929",
+      "access_level": "FULL_TEXT",
+      "locator": "/article/body/sec[4]/sec[1]/p",
+      "edition": "https://plos-corpus-prod.storage.googleapis.com/10.1371/journal.pone.0170929/1/pone.0170929.xml",
+      "language": "en",
+      "actual_discipline": "palaeontology",
+      "rights": "http://creativecommons.org/licenses/by/4.0/",
+      "claim_support": "NOT_CHECKED",
+      "source_sha256": "ca86baee690b37a4c872b95ed3f1314437f51dbebc7efdee89f69f3d0f7c923b",
+      "limits": "Single article through the approved publisher download route."
+    },
+    {
+      "id": "COPERNICUS-OAI",
+      "plan_rows": [
+        "B012",
+        "P15C-735b28033c525ebb"
+      ],
+      "source_url": "https://aab.copernicus.org/articles/58/99/2015/",
+      "access_level": "FULL_TEXT",
+      "locator": "/oai:OAI-PMH/oai:GetRecord/oai:record/oai:metadata/jats:article/jats:body/jats:sec[1]/jats:p[1]",
+      "edition": "oai:publications.copernicus.org:aab28576",
+      "language": "en",
+      "actual_discipline": "animal science",
+      "rights": "http://creativecommons.org/licenses/by/3.0/",
+      "source_sha256": "669d3c522f6c91eebd9ca5e6386cf6b1bfcf632341eedfb7ca444d8eb95be92a",
+      "claim_support": "NOT_CHECKED",
+      "receipt": "execution/P15/receipt_p15_whole_local_round.json"
+    },
+    {
+      "id": "HESS-JOURNAL",
+      "plan_rows": [
+        "B012",
+        "P15C-5519b7d54a7b2e26"
+      ],
+      "source_url": "https://hess.copernicus.org/articles/25/2931/2021/hess-25-2931-2021.html",
+      "access_level": "FULL_TEXT",
+      "locator": "DOI 10.5194/hess-25-2931-2021; HTML paragraph d1e250",
+      "language": "en",
+      "actual_discipline": "hydrology",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "claim_support": "CHECKED_IN_PRIOR_RECEIPT_WITH_UNIT_CONFLICT",
+      "receipt": "execution/P15/receipt_p15_study_and_publication.json"
+    },
+    {
+      "id": "MIT-ETD",
+      "plan_rows": [
+        "P15C-e95d80c41d2e9906"
+      ],
+      "source_url": "https://dspace.mit.edu/entities/publication/8df3825f-9494-4f8f-b8a7-900b5bf55b82",
+      "access_level": "ABSTRACT",
+      "locator": "MIT institutional record; persistent handle 1721.1/31118; deposited PDF listed as 61161983-MIT.pdf",
+      "actual_discipline": "hydrology",
+      "language": "en",
+      "rights": "AUTHOR COPYRIGHT; FULL-TEXT REUSE NOT VERIFIED"
+    },
+    {
+      "id": "NDLTD-CATALOGUE",
+      "plan_rows": [
+        "P15C-4f36d4e31990d7cf"
+      ],
+      "source_url": "https://union.ndltd.org/",
+      "access_level": "CATALOGUE",
+      "locator": "Union Catalog documentation: Search API and Item metadata",
+      "rights": "ITEM_RIGHTS_AT_INSTITUTION",
+      "limits": "Current public directory documentation was read. API probe was unreachable."
+    },
+    {
+      "id": "OATD-ACCESS",
+      "plan_rows": [
+        "P15C-cb553e11759a0324"
+      ],
+      "source_url": "https://www.oatd.org/faq.html",
+      "access_level": "CATALOGUE",
+      "locator": "About OATD FAQ, full text indexing and reuse permissions",
+      "rights": "ITEM_RIGHTS_AT_INSTITUTION",
+      "limits": "Directory scope verified. No thesis retrieved from this provider."
+    },
+    {
+      "id": "OPENALEX-ETD",
+      "plan_rows": [
+        "AC09",
+        "P15C-ed97732e19ba1b4a"
+      ],
+      "source_url": "https://openalex.org/W150676918",
+      "access_level": "ABSTRACT",
+      "locator": "OpenAlex W150676918 and two UCL institutional deposit records",
+      "rights": "REUSE_UNVERIFIED",
+      "receipt": "execution/P15/receipt_p15_live_metadata_etd.json"
+    },
+    {
+      "id": "CROSSREF-IDENTITY",
+      "plan_rows": [
+        "AC11",
+        "P15C-2f697054d5bbb7c6",
+        "P15C-4388324158ac41f6"
+      ],
+      "source_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "access_level": "METADATA",
+      "locator": "Crossref documented REST interface and prior observed DOI/retraction sample",
+      "rights": "METADATA_SCOPE_ONLY",
+      "receipt": "execution/P15/receipt_p15_study_and_publication.json"
+    },
+    {
+      "id": "CSL-LOCAL",
+      "plan_rows": [
+        "P15C-efee0ab52e2ff08c",
+        "P15C-c2c59608e60f8d35"
+      ],
+      "source_url": "https://citationstyles.org/",
+      "access_level": "TOOL_RUNTIME",
+      "locator": "citeproc-js 2.4.63, APA 7 and Chicago 18 sample receipts",
+      "limits": "Styles in external local cache. No institution-specific acceptance.",
+      "receipt": "execution/P15/receipt_p15_whole_local_round.json"
+    },
+    {
+      "id": "SHAMELA-RHETORIC-AYOUBI",
+      "plan_rows": [
+        "AR01"
+      ],
+      "source_url": "https://shamela.ws/book/22664/1",
+      "access_level": "CATALOGUE",
+      "locator": "Book 22664, القسم الأول، مقدمة المحقق",
+      "title": "دلائل الإعجاز في علم المعاني",
+      "creator": "عبد القاهر الجرجاني، تحقيق ياسين الأيوبي",
+      "edition": "المكتبة العصرية والدار النموذجية، الطبعة الأولى",
+      "language": "ar",
+      "track": "rhetoric",
+      "rights": "UNVERIFIED_FOR_INGESTION",
+      "limits": "Machine-numbered. Catalogue explicitly says it does not align to print."
+    },
+    {
+      "id": "NASA-NTRS-WATERSHED",
+      "plan_rows": [
+        "B030"
+      ],
+      "source_url": "https://ntrs.nasa.gov/citations/19750016000",
+      "access_level": "FULL_TEXT",
+      "locator": "NASA-TM-X-70896; actual PDF page indices 1 and 2, four known matching line-block coordinates",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/19750016000/downloads/19750016000.pdf",
+      "edition": "NASA NTRS record 19750016000, 1975 preprint",
+      "language": "en",
+      "actual_discipline": "remote-sensing",
+      "rights": "NTRS item explicitly states US Government work with public use permitted",
+      "limits": "Native extraction used the PDF embedded text. Printed page labels and layout or scientific claim review are pending.",
+      "claim_support": "NOT_CHECKED",
+      "source_sha256": "e0b3fe2755faf11e2906941504814b799c7eace4c6ba6f54dd4db3e94a35614e",
+      "extraction": {
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19750016000/downloads/19750016000.pdf?attachment=true",
+        "metadata_url": "https://ntrs.nasa.gov/citations/19750016000",
+        "publisher_archive_host": "sti-public.s3.us-gov-west-1.amazonaws.com",
+        "publisher_archive_path": "/19750016000/19750016000.pdf",
+        "pdf_sha256": "e0b3fe2755faf11e2906941504814b799c7eace4c6ba6f54dd4db3e94a35614e",
+        "native_text_blocks": 207,
+        "physical_pages": 20,
+        "matching_locations": [
+          {
+            "pdf_page_index": 1,
+            "pdf_label": null,
+            "printed_page": null,
+            "kind": "text-block",
+            "block_index": 1,
+            "bbox": [
+              132.9499969482422,
+              128.29002380371094,
+              510.00738525390625,
+              186.56100463867188
+            ]
+          },
+          {
+            "pdf_page_index": 1,
+            "pdf_label": null,
+            "printed_page": null,
+            "kind": "text-block",
+            "block_index": 2,
+            "bbox": [
+              123.10000610351562,
+              211.1739959716797,
+              553.3701782226562,
+              278.63800048828125
+            ]
+          },
+          {
+            "pdf_page_index": 2,
+            "pdf_label": null,
+            "printed_page": null,
+            "kind": "text-block",
+            "block_index": 3,
+            "bbox": [
+              235.44900512695312,
+              196.26800537109375,
+              403.9322204589844,
+              210.9420166015625
+            ]
+          },
+          {
+            "pdf_page_index": 2,
+            "pdf_label": null,
+            "printed_page": null,
+            "kind": "text-block",
+            "block_index": 5,
+            "bbox": [
+              217.6999969482422,
+              335.2179870605469,
+              423.33197021484375,
+              404.1730041503906
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "OPENITI-2025-1-9",
+      "plan_rows": [
+        "TX01"
+      ],
+      "source_url": "https://zenodo.org/records/17767721",
+      "access_level": "METADATA",
+      "locator": "Zenodo record 17767721, version 2025.1.9; Release files and PRI/SEC version notes",
+      "edition": "2025.1.9",
+      "rights": "CC BY-NC-SA 4.0 declared by the OpenITI project for releases",
+      "rights_evidence_url": "https://openiti.org/documentation/",
+      "rights_scope": "CORPUS_RELEASE_POLICY_AND_PINNED_RECORD",
+      "limits": "No bulk archive read. Pin the specific URI, edition and rights before evaluating any proposed passage."
+    },
+    {
+      "id": "ARABIC-EBOOK-CORPUS-V1",
+      "plan_rows": [
+        "TX05"
+      ],
+      "source_url": "https://researchdata.se/en/catalogue/dataset/2024-145",
+      "access_level": "METADATA",
+      "locator": "SND version 1; Citation and access > License",
+      "edition": "DOI 10.5878/7rbh-gy93, version 1",
+      "language": "ar",
+      "rights": "CC BY 4.0 declared by the registry for the corpus release",
+      "rights_evidence_url": "https://researchdata.se/en/catalogue/dataset/2024-145",
+      "companion_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11981761/",
+      "rights_scope": "PINNED_REPOSITORY_ITEM",
+      "limits": "1,745 mixed-genre books. Repository flags names of authors and other public figures. No corpus files fetched. No aligned gold academic paragraph benchmark established."
+    },
+    {
+      "id": "ACO-1899-ARABIYYAH",
+      "plan_rows": [
+        "AR07"
+      ],
+      "source_url": "https://sites.dlib.nyu.edu/viewer/books/nyu_aco000225/1",
+      "access_level": "CATALOGUE",
+      "locator": "NYU viewer page 1; PJ6101 .F33 1899; permanent handle 2333.1/4mw6mbpw",
+      "edition": "PJ6101 .F33 1899",
+      "language": "ar",
+      "rights": "NYU item page states its public-domain assessment",
+      "rights_evidence_url": "https://web2.dlib.nyu.edu/about",
+      "rights_scope": "PINNED_REPOSITORY_ITEM",
+      "limits": "Read the item record. Format is digitized page images; source image or printed content not republished."
+    },
+    {
+      "id": "ALSHAIKH-CURRENT-CATALOGUE",
+      "plan_rows": [
+        "AR10"
+      ],
+      "source_url": "https://sakhr.ai/ar/archive/",
+      "access_level": "CATALOGUE",
+      "locator": "Official Sakhr archive page identifying Arabic magazine scans and title search",
+      "rights": "INDIVIDUAL_ISSUE_PERMISSION_UNVERIFIED",
+      "rights_scope": "PROVIDER_POLICY_ONLY",
+      "prior_catalogue": "https://archive.alsharekh.org/About",
+      "limits": "Official alternate address confirmed. Rights remain item-specific; old host redirect kept in the probe receipt."
+    },
+    {
+      "id": "LOC-SANBORN-06116-024",
+      "plan_rows": [
+        "GE05"
+      ],
+      "source_url": "https://www.loc.gov/item/sanborn06116_024",
+      "access_level": "CATALOGUE",
+      "locator": "Rights & Access for Sanborn item sanborn06116_024",
+      "edition": "Sanborn, New York, publication 1911 as cited by LOC",
+      "rights": "Public domain for online Sanborn item under LOC Rights & Access",
+      "rights_evidence_url": "https://www.loc.gov/collections/sanborn-maps/about-this-collection/rights-and-access/",
+      "rights_scope": "PINNED_REPOSITORY_ITEM",
+      "limits": "Preserve institutional credit. Map coordinates or a contemporary CRS were not inferred."
+    },
+    {
+      "id": "USGS-SIR2010-5068-RIGHTS",
+      "plan_rows": [
+        "GE12",
+        "B029"
+      ],
+      "source_url": "https://pubs.usgs.gov/sir/2010/5068/pdf/sir2010-5068.pdf#page=4",
+      "access_level": "FULL_TEXT",
+      "locator": "USGS SIR 2010-5068, physical PDF page 4, copyright notice",
+      "edition": "USGS Scientific Investigations Report 2010-5068, 2010",
+      "language": "en",
+      "actual_discipline": "hydrology",
+      "rights": "Public domain statement for the report, with separate permission for copyrighted third-party material",
+      "rights_evidence_url": "https://pubs.usgs.gov/documentation/faq",
+      "rights_scope": "PINNED_ITEM_VERSION",
+      "claim_support": "NOT_CHECKED",
+      "primary_record_readback": {
+        "source_url": "https://pubs.usgs.gov/sir/2010/5068/pdf/sir2010-5068.pdf",
+        "sha256": "3785a0f6ab142251b5df0b65adbd6685357d46341c18c69ca6b2a76bc6537b9c",
+        "body_bytes": 4795580,
+        "physical_pdf_page": 4,
+        "physical_pages": 133,
+        "rights_declaration_found": true,
+        "third_party_exception_found": true
+      }
+    },
+    {
+      "id": "OPENSTAX-STATISTICS2E-RIGHTS-CONFLICT",
+      "plan_rows": [
+        "B017"
+      ],
+      "source_url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introductory_Statistics_2e_-_WEB.pdf#page=4",
+      "access_level": "FULL_TEXT",
+      "locator": "2023 PDF rights page, digital ISBN 978-1-961584-32-7; publisher web preface and index",
+      "edition": "Introductory Statistics 2e, PDF and web surfaces; web revision differs or is unidentified",
+      "language": "en",
+      "rights": "PDF states CC BY 4.0; current web preface states CC BY-NC-SA 4.0",
+      "competing_declarations": [
+        {
+          "edition_scope": "2023 PDF",
+          "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introductory_Statistics_2e_-_WEB.pdf#page=4",
+          "statement": "CC BY 4.0"
+        },
+        {
+          "edition_scope": "current web view",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/preface",
+          "statement": "CC BY-NC-SA 4.0"
+        },
+        {
+          "edition_scope": "current web reuse notice",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/index",
+          "statement": "Publisher asks prior written permission for LLM use"
+        }
+      ],
+      "rights_scope": "VERSION_CONFLICT_UNRESOLVED",
+      "limits": "Reuse remains held pending the exact version and use decision. No text ingested."
+    },
+    {
+      "id": "ZENODO-LAMAH-CE-RDF",
+      "plan_rows": [
+        "AC13",
+        "B006"
+      ],
+      "source_url": "https://zenodo.org/records/16739167",
+      "access_level": "METADATA",
+      "locator": "Zenodo record 16739167 > Rights > License",
+      "edition": "DOI 10.5281/zenodo.16739167",
+      "language": "en",
+      "actual_discipline": "hydrology",
+      "rights": "CC BY 4.0 for the deposited RDF dataset",
+      "rights_scope": "PINNED_REPOSITORY_ITEM",
+      "limits": "Underlying source rights remain separate. Dataset files were not fetched.",
+      "primary_record_readback": {
+        "source_url": "https://zenodo.org/api/records/16739167",
+        "sha256": "d178cf9be1d53c8887556caea4142d4074b80554e06b8afc921f692ef63a33a2",
+        "body_bytes": 7135,
+        "record_id": 16739167,
+        "doi": "10.5281/zenodo.16739167",
+        "license_id": "cc-by-4.0",
+        "file_downloads": 0
+      }
+    },
+    {
+      "id": "WORLD-BANK-QUALITY-UNKNOWN",
+      "plan_rows": [
+        "GE09",
+        "B035"
+      ],
+      "source_url": "https://openknowledge.worldbank.org/bitstream/handle/10986/32245/9781464814594.pdf#page=5",
+      "access_level": "FULL_TEXT",
+      "locator": "Rights page of Quality Unknown: The Invisible Water Crisis, physical PDF page 5",
+      "edition": "World Bank 2019, repository handle 10986/32245",
+      "language": "en",
+      "actual_discipline": "water quality",
+      "rights": "PDF states CC BY 3.0 IGO; check third-party notices for separately credited material",
+      "rights_scope": "PINNED_ITEM_VERSION",
+      "claim_support": "NOT_CHECKED"
+    },
+    {
+      "id": "NATURE-COMMS-PURIFICATION",
+      "plan_rows": [
+        "P15C-02edb5a3da0d4468"
+      ],
+      "source_url": "https://www.nature.com/articles/s41467-025-56656-6",
+      "access_level": "FULL_TEXT",
+      "locator": "Rights and permissions; DOI and version-of-record sections",
+      "edition": "10.1038/s41467-025-56656-6, version of record 2025-02-02",
+      "language": "en",
+      "actual_discipline": "water quality",
+      "rights": "CC BY 4.0 for the article, subject to separately credited third-party exclusions",
+      "rights_scope": "PINNED_ITEM_VERSION",
+      "claim_support": "NOT_CHECKED"
+    },
+    {
+      "id": "NATURE-CEE-RAMSAR",
+      "plan_rows": [
+        "P15C-8de99c189489422e"
+      ],
+      "source_url": "https://www.nature.com/articles/s43247-026-03812-5",
+      "access_level": "FULL_TEXT",
+      "locator": "Publisher rights-and-permissions statement and DOI 10.1038/s43247-026-03812-5",
+      "edition": "Communications Earth and Environment 7, 658 (2026)",
+      "language": "en",
+      "actual_discipline": "hydrology",
+      "rights": "CC BY 4.0 declared for the article",
+      "rights_scope": "PINNED_ITEM_VERSION",
+      "claim_support": "NOT_CHECKED"
+    },
+    {
+      "id": "NATURE-SCIENTIFIC-DATA-RIGHTS-SCOPE",
+      "plan_rows": [
+        "P15C-c8e509537378fd6a"
+      ],
+      "source_url": "https://www.nature.com/articles/s41597-026-08993-4",
+      "access_level": "FULL_TEXT",
+      "locator": "Data availability, derived data scope at DOI 10.17632/fzh3t3z5k6.1",
+      "edition": "Scientific Data article s41597-026-08993-4 and dataset version 1",
+      "language": "en",
+      "actual_discipline": "water governance",
+      "rights": "The publisher names CC BY 4.0 only for the authors’ released structured dataset and derived variables in that availability note",
+      "rights_scope": "DERIVED_DATASET_ONLY",
+      "limits": "Third-party policy texts and scans are outside that deposit scope. No file reuse inferred."
+    },
+    {
+      "id": "GALLICA-PROVIDER-TERMS",
+      "plan_rows": [
+        "B042"
+      ],
+      "source_url": "https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica",
+      "access_level": "CATALOGUE",
+      "locator": "Préambule §1–2, metadata, original material and partner institutions",
+      "rights": "Provider terms give differentiated rules for BnF reproductions, metadata and third-party or partner materials.",
+      "rights_scope": "PROVIDER_POLICY_ONLY",
+      "limits": "Primary-page evidence obtained for terms. Item or partner licence must be recorded before reuse."
+    },
+    {
+      "id": "NASA-EO-RELOCATED",
+      "plan_rows": [
+        "B134"
+      ],
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/",
+      "access_level": "CATALOGUE",
+      "locator": "Current NASA Earth Observatory directory and Earth Science FAQ image reuse question",
+      "rights": "NASA FAQ distinguishes agency content from individually credited third-party material",
+      "rights_evidence_url": "https://science.nasa.gov/earth/faq/",
+      "rights_scope": "PROVIDER_POLICY_ONLY",
+      "limits": "Official alternate directory confirmed. Each image or dataset still needs its own credit and rights."
+    },
+    {
+      "id": "UNPAYWALL-LOCATION-LICENCE",
+      "plan_rows": [
+        "AC14",
+        "P15C-a088f24e6eba9e07"
+      ],
+      "source_url": "https://unpaywall.org/data-format",
+      "access_level": "CATALOGUE",
+      "locator": "OA Location definitions for version and license",
+      "rights": "Licence metadata applies to a particular location and version",
+      "rights_scope": "PROVIDER_POLICY_ONLY",
+      "limits": "Resolve the item to its actual source and verify that edition before reuse."
+    },
+    {
+      "id": "PG-MONTEITH-USA",
+      "plan_rows": [
+        "TX04",
+        "B026"
+      ],
+      "source_url": "https://www.gutenberg.org/ebooks/11722",
+      "access_level": "CATALOGUE",
+      "locator": "About this eBook: eBook-No., Last Update, and Copyright",
+      "title": "First Lessons in Geography",
+      "creator": "James Monteith",
+      "edition": "Project Gutenberg 11722, update 2024-10-28",
+      "language": "en",
+      "track": "educational_geography",
+      "rights": "STATED_PUBLIC_DOMAIN_IN_USA",
+      "limits": "Rights statement is expressly U.S.-scoped. No Egyptian or worldwide reuse certification. English evidence for the multilingual repository.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "NOAA-WATER-39083",
+      "plan_rows": [
+        "B031"
+      ],
+      "source_url": "https://repository.library.noaa.gov/view/noaa/39083",
+      "access_level": "CATALOGUE",
+      "locator": "Details: Rights Information and Main Document Checksum",
+      "title": "Water: Basic Environment Series",
+      "creator": "Robert W. George",
+      "edition": "NOAA record 39083, 1979, main PDF",
+      "language": "en",
+      "track": "water_geography",
+      "rights": "ITEM_PUBLIC_DOMAIN_REPOSITORY_STATEMENT",
+      "document_sha256": "1963e056eadc81da88ab0d1caf82cf04819a9ee40de4fbeadd8bc6e0e0db5ba9",
+      "limits": "Applies to the cited main-document record. Supporting guide was not reviewed.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "PLOS-WATER-WATA-CC0",
+      "plan_rows": [
+        "P15C-73eb4d78158e2191"
+      ],
+      "source_url": "https://journals.plos.org/water/article?id=10.1371%2Fjournal.pwat.0000246",
+      "access_level": "FULL_TEXT",
+      "locator": "Publisher Copyright statement below the citation and publication dates; PDF physical page 1",
+      "title": "The water adaptation techniques atlas: A new geospatial library of solutions to water scarcity in the U.S. Southwest",
+      "creator": "Noah Silber-Coats et al.",
+      "edition": "Version of record, PLOS Water 3(6), 2024",
+      "language": "en",
+      "track": "water_geography",
+      "doi": "10.1371/journal.pwat.0000246",
+      "rights": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "limits": "Article dedication only. External case-study data and the Atlas website were not reviewed for rights.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "PLOS-CLIMATE-BUFFALO",
+      "plan_rows": [
+        "P15C-b0294957181874d8"
+      ],
+      "source_url": "https://journals.plos.org/climate/article?id=10.1371%2Fjournal.pclm.0000464",
+      "access_level": "FULL_TEXT",
+      "locator": "Publisher Copyright statement below the citation and publication dates",
+      "title": "Modelling the water supply-demand relationship under climate change in the Buffalo River catchment, South Africa",
+      "edition": "Version of record, PLOS Climate 3(8), 2024",
+      "language": "en",
+      "track": "water_geography",
+      "doi": "10.1371/journal.pclm.0000464",
+      "rights": "ITEM_CREATIVE_COMMONS_ATTRIBUTION",
+      "limits": "Article scope with attribution. Underlying files and third-party rights were not separately checked.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "PMC-ET-PERMISSIONS",
+      "plan_rows": [
+        "AC16",
+        "P15C-934591c308b2bfba"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509313/",
+      "access_level": "FULL_TEXT",
+      "locator": "Open Access statement and Permissions metadata for PMCID PMC9509313",
+      "title": "Improving the spatiotemporal resolution of remotely sensed ET information for water management through Landsat, Sentinel-2, ECOSTRESS and VIIRS data fusion",
+      "creator": "Jie Xue et al.",
+      "edition": "Irrigation Science 40, pp. 609–634, 2022",
+      "language": "en",
+      "track": "remote_sensing_and_water",
+      "doi": "10.1007/s00271-022-00799-7",
+      "rights": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "limits": "Article permissions have exceptions for separately credited third-party material. API retrieval and other PMC works are outside this sample.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "RBGF-SAOF-CCBY",
+      "plan_rows": [
+        "P15C-74a3d93586d4f164"
+      ],
+      "source_url": "https://periodicos.ufpe.br/revistas/rbgfe/article/view/250602",
+      "access_level": "METADATA",
+      "locator": "License statement on the official article record",
+      "title": "Variabilidade hidroclimática e alterações do uso e cobertura da terra, Sub-Bacia Hidrográfica do Médio São Francisco",
+      "edition": "Revista Brasileira de Geografia Física 15(1), 50–67, 2022",
+      "language": "pt-BR",
+      "track": "hydrology_and_land_use",
+      "doi": "10.26848/rbgf.v15.1.p050-067",
+      "rights": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "limits": "Article-specific statement observed. PDF and independent peer-review evidence were not inspected.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "ORCID-2026-PUBLIC",
+      "plan_rows": [
+        "P15C-b8e3726c39814021"
+      ],
+      "source_url": "https://info.orcid.org/orcid-public-data-file/",
+      "access_level": "METADATA",
+      "locator": "Official 2026 Public Data File release notice and linked use policy",
+      "title": "2026 ORCID Public Data File",
+      "edition": "2026 annual snapshot",
+      "language": "en",
+      "track": "researcher_identifiers",
+      "rights": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "limits": "Public snapshot only. Privacy/publicity rights and linked resources are not waived. No personal data was downloaded.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json"
+    },
+    {
+      "id": "FAO-WATER-2020-AR",
+      "plan_rows": [
+        "GE10",
+        "B107"
+      ],
+      "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/d5cbee13-4859-4d79-822f-8f8678724ecf/content",
+      "catalogue_url": "https://doi.org/10.4060/cb1447ar",
+      "access_level": "FULL_TEXT",
+      "locator": "Physical PDF page 2: licensing notice",
+      "title": "حالة الأغذية والزراعة 2020 — التغلب على تحديات المياه في الزراعة",
+      "creator": "Food and Agriculture Organization of the United Nations",
+      "edition": "Publisher Arabic PDF",
+      "language": "ar",
+      "track": "modern_geography_water_and_land",
+      "rights": "CC-BY-NC-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "document_sha256": "c9074297ed10445cbb92b000bdb33f483ab35cf47eae862eb0899699c0694d6e",
+      "limits": "Rights evidence for this exact Arabic PDF and its own prose. Diagnostic used locally. Third-party credits and redistribution outside the licence were not approved.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json",
+      "diagnostic_receipt": "execution/P15/receipt_p15_geography_bilingual_diagnostic.json"
+    },
+    {
+      "id": "FAO-SOLAW-2025-AR",
+      "plan_rows": [
+        "GE10",
+        "B107"
+      ],
+      "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/407bf993-a1f8-4eb9-9b1e-2a9cf280e931/content",
+      "catalogue_url": "https://doi.org/10.4060/cd7488ar",
+      "access_level": "FULL_TEXT",
+      "locator": "Physical PDF page 2: licensing notice",
+      "title": "حالة الموارد من الأراضي والمياه في العالم للأغذية والزراعة 2025",
+      "creator": "Food and Agriculture Organization of the United Nations",
+      "edition": "Publisher Arabic PDF",
+      "language": "ar",
+      "track": "modern_geography_water_and_land",
+      "rights": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "document_sha256": "e1b254e2adfc641a2a0a8b2e5615ccb41e356687ccb5760be750ad84412f831d",
+      "limits": "Rights evidence for this exact Arabic PDF and its own prose. Diagnostic used locally. Third-party credits and redistribution outside the licence were not approved.",
+      "receipt": "execution/P15/receipt_p15_open_material_rights.json",
+      "diagnostic_receipt": "execution/P15/receipt_p15_geography_bilingual_diagnostic.json"
+    }
+  ],
+  "observed_at": "2026-12-12T20:28:23+00:00",
+  "observed_followup_at": "2026-12-13T03:48:39+00:00",
+  "retrieval_sample": {
+    "scope": "Two previously unused publisher title records; deliberately selected known-answer observations, metadata only",
+    "works": [
+      {
+        "work_id": "JST-34-100",
+        "source_id": "MOS074",
+        "doi": "10.3178/jjshwr.34.100",
+        "original_url": "https://www.jstage.jst.go.jp/article/jjshwr/34/2/34_100/_article/-char/ja",
+        "alternative_url": "https://www.jstage.jst.go.jp/article/jjshwr/34/2/34_100/_article/-char/en"
+      },
+      {
+        "work_id": "CYB-2614",
+        "source_id": "MOS029",
+        "original_url": "https://journals.openedition.org/cybergeo/2614?file=1#page=1",
+        "alternative_url": "https://journals.openedition.org/cybergeo/2614?file=1#page=1"
+      }
+    ],
+    "expectations_sha256": "29b3e4d8413274b3572a550b4b0dfccdcdeff975770ceadace482aac3a7b7bdd",
+    "rows": [
+      {
+        "configuration": "ORIGINAL_TITLES_ONLY",
+        "index_input_sha256": "ee8c7643c94f183ac245ec6a041500a6c2de4a7ea5ddebdd6d019bf715813a2e",
+        "tests": [
+          {
+            "kind": "original",
+            "language": "ja",
+            "expected_work_id": "JST-34-100",
+            "retrieved": true
+          },
+          {
+            "kind": "cross",
+            "language": "en",
+            "expected_work_id": "JST-34-100",
+            "retrieved": false
+          },
+          {
+            "kind": "original",
+            "language": "fr",
+            "expected_work_id": "CYB-2614",
+            "retrieved": true
+          },
+          {
+            "kind": "cross",
+            "language": "en",
+            "expected_work_id": "CYB-2614",
+            "retrieved": false
+          }
+        ],
+        "negative_empty_scope_checks": 2,
+        "coverage": [
+          {
+            "source_id": "MOS029",
+            "lang": "fr",
+            "discipline": "geography",
+            "work_kind": "journal-article",
+            "works": 1,
+            "editions": 0,
+            "located_passages": 0,
+            "licensed_indexed_passages": 0
+          },
+          {
+            "source_id": "MOS074",
+            "lang": "ja",
+            "discipline": "hydrology",
+            "work_kind": "journal-article",
+            "works": 1,
+            "editions": 0,
+            "located_passages": 0,
+            "licensed_indexed_passages": 0
+          }
+        ]
+      },
+      {
+        "configuration": "PUBLISHER_TITLES_AND_ALIASES",
+        "index_input_sha256": "7c1049b515012b670db7b5ddff1f909a5c9bba211ec907a3fe2eae5d4f5969fe",
+        "tests": [
+          {
+            "kind": "original",
+            "language": "ja",
+            "expected_work_id": "JST-34-100",
+            "retrieved": true
+          },
+          {
+            "kind": "cross",
+            "language": "en",
+            "expected_work_id": "JST-34-100",
+            "retrieved": true
+          },
+          {
+            "kind": "original",
+            "language": "fr",
+            "expected_work_id": "CYB-2614",
+            "retrieved": true
+          },
+          {
+            "kind": "cross",
+            "language": "en",
+            "expected_work_id": "CYB-2614",
+            "retrieved": true
+          }
+        ],
+        "negative_empty_scope_checks": 2,
+        "coverage": [
+          {
+            "source_id": "MOS029",
+            "lang": "fr",
+            "discipline": "geography",
+            "work_kind": "journal-article",
+            "works": 1,
+            "editions": 0,
+            "located_passages": 0,
+            "licensed_indexed_passages": 0
+          },
+          {
+            "source_id": "MOS074",
+            "lang": "ja",
+            "discipline": "hydrology",
+            "work_kind": "journal-article",
+            "works": 1,
+            "editions": 0,
+            "located_passages": 0,
+            "licensed_indexed_passages": 0
+          }
+        ]
+      }
+    ]
+  },
+  "rights_reviewed_at": "2026-12-13T04:03:45+00:00",
+  "endpoint_probe_receipt": "execution/P15/receipt_p15_appendix_endpoint_checks.json",
+  "rights_round_observations": [
+    "OPENITI-2025-1-9",
+    "ARABIC-EBOOK-CORPUS-V1",
+    "ACO-1899-ARABIYYAH",
+    "ALSHAIKH-CURRENT-CATALOGUE",
+    "LOC-SANBORN-06116-024",
+    "USGS-SIR2010-5068-RIGHTS",
+    "OPENSTAX-STATISTICS2E-RIGHTS-CONFLICT",
+    "ZENODO-LAMAH-CE-RDF",
+    "WORLD-BANK-QUALITY-UNKNOWN",
+    "NATURE-COMMS-PURIFICATION",
+    "NATURE-CEE-RAMSAR",
+    "NATURE-SCIENTIFIC-DATA-RIGHTS-SCOPE",
+    "GALLICA-PROVIDER-TERMS",
+    "NASA-EO-RELOCATED",
+    "UNPAYWALL-LOCATION-LICENCE"
+  ],
+  "status_by_appendix": {
+    "أ": {
+      "BLOCKED_EXTERNAL": 1,
+      "NOT_RUN": 46,
+      "PARTIAL": 14
+    },
+    "ب": {
+      "NOT_RUN": 127,
+      "PARTIAL": 11
+    },
+    "ج": {
+      "PARTIAL": 18,
+      "NOT_RUN": 39
+    }
+  }
+}

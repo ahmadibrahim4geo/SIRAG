@@ -1,0 +1,4071 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "scope": "Public endpoint and HTML-page declarations only. Every item licence needs its own evidence.",
+  "planned_rows": 256,
+  "unique_requested_endpoints": 227,
+  "endpoint_results": {
+    "PAGE_METADATA_OBSERVED": 160,
+    "TIMEOUT": 7,
+    "DNS_UNRESOLVED": 2,
+    "REDIRECT_REQUIRES_REVIEW": 14,
+    "TRANSPORT_ERROR": 10,
+    "ACCESS_RESTRICTED": 24,
+    "HTTP_ERROR": 3,
+    "HTTP_BODY_NO_PAGE_METADATA": 7
+  },
+  "observations": [
+    {
+      "requested_url": "https://shamela.ws/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://shamela.ws/",
+      "media_type": "text/html",
+      "prefix_bytes": 66694,
+      "prefix_sha256": "a7d357794d653baf57b88efa460d6f30c42441bcd07573b93046bca163b2e179",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "المكتبة الشاملة",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR01"
+      ]
+    },
+    {
+      "requested_url": "https://ketabonline.com/ar/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ketabonline.com/ar/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "ac3c2f4016076818a0d240be831de1e56b202c370cf7f76de2ab5a78d91548e5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "الرئيسية | جامع الكتب الإسلامية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR02"
+      ]
+    },
+    {
+      "requested_url": "https://waqfeya.com/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "AR03"
+      ],
+      "retry": {
+        "requested_url": "https://waqfeya.com/",
+        "checked_at": "2026-12-13T03:59:21+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TIMEOUT",
+        "error_type": "TimeoutError"
+      }
+    },
+    {
+      "requested_url": "https://www.khizanat.com/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.khizanat.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 31390,
+      "prefix_sha256": "288afa7d3a5103d8bbdadafd629b78081a1a20c76e7d474bde6c616737557634",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "خِزانة — خزانة الكتب الإسلامية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR04"
+      ]
+    },
+    {
+      "requested_url": "https://www.alumm.org/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "DNS_UNRESOLVED",
+      "error_type": "gaierror",
+      "plan_rows": [
+        "AR05"
+      ]
+    },
+    {
+      "requested_url": "https://www.hindawi.org/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.hindawi.org/en",
+      "media_type": "text/html",
+      "prefix_bytes": 30748,
+      "prefix_sha256": "df35acf08ec83ce801bfe76c6e54be8368f6afa42efe5e27a1910516fe022ee4",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home | Hindawi Foundation",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR06"
+      ]
+    },
+    {
+      "requested_url": "https://aco.dlib.nyu.edu/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://aco.dlib.nyu.edu/",
+      "media_type": "text/html",
+      "prefix_bytes": 77767,
+      "prefix_sha256": "14363bf0ace30a1b790083a4299315823a3e94ef643d99437f5ef6d0542b6351",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Arabic Collections Online",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR07"
+      ]
+    },
+    {
+      "requested_url": "https://www.warraq.org/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.warraq.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 40009,
+      "prefix_sha256": "807371a6566bd62e032b9cff2e4775f0ca212786e7f2d8e2b89fd1254c3922fb",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "محبرة — محرك بحث في كتب التراث العربي ومجلاته لوكلاء الذكاء الاصطناعي",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR08"
+      ]
+    },
+    {
+      "requested_url": "https://turath.io/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://turath.io/",
+      "media_type": "text/html",
+      "prefix_bytes": 46025,
+      "prefix_sha256": "b1237397c21750e0488e04e3c2ba64d2e4ac3c03109b717399ef1a44e127d412",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "تراث — مكتبة الكتب الإسلامية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AR09"
+      ]
+    },
+    {
+      "requested_url": "https://archive.alsharekh.org/",
+      "checked_at": "2026-12-13T03:57:25+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "sakhr.ai",
+      "plan_rows": [
+        "AR10"
+      ]
+    },
+    {
+      "requested_url": "https://openiti.org/",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openiti.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 43708,
+      "prefix_sha256": "7e7a96b1293843bcdd8a1052bf06e587332b5969da9faee1810c1baf46ff3f6d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Open Islamicate Texts Initiative",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "TX01"
+      ]
+    },
+    {
+      "requested_url": "https://kitab-project.org/",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://kitab-project.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 18654,
+      "prefix_sha256": "b201c2211717033ba2ae701f2b637d805a3b4869a08d65b571fabbd5c05863a4",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "KITAB - KITAB",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "TX02"
+      ]
+    },
+    {
+      "requested_url": "https://ar.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "6ecec15bc3b002be66edd84d31904facd6886f41b13d4d5eea6423436af8b114",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ويكي مصدر، مكتبة النصوص الحرة",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "TX03"
+      ]
+    },
+    {
+      "requested_url": "https://www.gutenberg.org/",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.gutenberg.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 30258,
+      "prefix_sha256": "d9ae1de40b5e1e46ca0f4b16f3b48e5274876c7699c916874ae05868aff60426",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Free eBooks | Project Gutenberg",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "TX04",
+        "B026"
+      ]
+    },
+    {
+      "requested_url": "https://doi.org/10.1016/j.dib.2025.111456",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "linkinghub.elsevier.com",
+      "plan_rows": [
+        "TX05"
+      ]
+    },
+    {
+      "requested_url": "https://www.ekb.eg/",
+      "checked_at": "2026-12-13T03:57:26+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "ConnectionResetError",
+      "plan_rows": [
+        "AC01"
+      ],
+      "retry": {
+        "requested_url": "https://www.ekb.eg/",
+        "checked_at": "2026-12-13T03:59:21+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TRANSPORT_ERROR",
+        "error_type": "ConnectionResetError"
+      }
+    },
+    {
+      "requested_url": "https://journals.ekb.eg/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "ConnectionResetError",
+      "plan_rows": [
+        "AC02",
+        "P15C-9c93a2e1f6f7208f"
+      ],
+      "retry": {
+        "requested_url": "https://journals.ekb.eg/",
+        "checked_at": "2026-12-13T03:59:21+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TRANSPORT_ERROR",
+        "error_type": "ConnectionResetError"
+      }
+    },
+    {
+      "requested_url": "https://www.mandumah.com/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.mandumah.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "ea315300992b082b0ea87a7bc6e8031bef7e642e1d65d12d207e68947aceeb80",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "دار المنظومة | المحتوى المعرفي والحلول المعلوماتية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC03"
+      ]
+    },
+    {
+      "requested_url": "https://www.almanhal.com/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://almanhal.com:443/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "e808168d21ec4653b17e6eb230886fcdc6c19692b6bc847dcb625483674ec44b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Al Manhal",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC04"
+      ]
+    },
+    {
+      "requested_url": "https://www.doabooks.org/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://doabooks.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 55129,
+      "prefix_sha256": "5ab33b8faf5094c7ce74f325fb0d8156419975e12f2422a57350b5b79bd90f78",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Directory of Open Access Books | Directory of Open Access Books",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC05"
+      ]
+    },
+    {
+      "requested_url": "https://www.oapen.org/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://oapen.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 79304,
+      "prefix_sha256": "de190ebe0c30cd8eb3e31ba36b0bfe81b47cf251c6148fa4af19a3aaa752ccd7",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OAPEN Home | OAPEN",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC06"
+      ]
+    },
+    {
+      "requested_url": "https://doaj.org/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "AC07"
+      ]
+    },
+    {
+      "requested_url": "https://doaj.org/api/guide",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "HTTP_ERROR",
+      "http_status": 404,
+      "plan_rows": [
+        "P15C-b6f9c1a546e736cd"
+      ]
+    },
+    {
+      "requested_url": "https://core.ac.uk/",
+      "checked_at": "2026-12-13T03:57:27+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://core.ac.uk/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "56986c992dd9e60b3621d3d32290392a41e5e53cb036e93db495f95243fd2917",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "The world’s largest collection of open access research papers",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC08",
+        "B004",
+        "P15C-123d17cedf1b1480"
+      ]
+    },
+    {
+      "requested_url": "https://openalex.org/",
+      "checked_at": "2026-12-13T03:57:28+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openalex.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 6837,
+      "prefix_sha256": "728a8ab93d159e57652a98afafdb39fee11707bf6b97bf3e84e3c7b8c24a251d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OpenAlex: The open catalog to the global research system",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC09"
+      ]
+    },
+    {
+      "requested_url": "https://scholar.google.com/",
+      "checked_at": "2026-12-13T03:57:28+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://scholar.google.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "291584e02c0d452e57d336b6ca8e04966b22a93155c1eb3e131a3040a42b274e",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "الباحث العلمي من Google",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC10"
+      ]
+    },
+    {
+      "requested_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "checked_at": "2026-12-13T03:57:28+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "media_type": "text/html",
+      "prefix_bytes": 67994,
+      "prefix_sha256": "ddc25e3a6a7fa5edb2f6e7360179ecc9e3a324f4b68f0a2c3206ff3fff280481",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "REST API - Crossref",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC11",
+        "P15C-2f697054d5bbb7c6"
+      ]
+    },
+    {
+      "requested_url": "https://www.crossref.org/services/crossmark/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.crossref.org/services/crossmark/",
+      "media_type": "text/html",
+      "prefix_bytes": 38687,
+      "prefix_sha256": "1b3931d0ba8212d18ea29f42ac511a9f92bb817acc8cf693ec71b5991aae83bc",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Crossmark - Crossref",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-a7229bbd087b54b0"
+      ]
+    },
+    {
+      "requested_url": "https://www.crossref.org/",
+      "checked_at": "2026-12-13T03:57:31+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.crossref.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 35075,
+      "prefix_sha256": "1a773ca7eb311cd3c860ca811e0202047ac15ca7a4f41cd3c8f055eedf75a95b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Crossref",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-4388324158ac41f6"
+      ]
+    },
+    {
+      "requested_url": "https://support.datacite.org/docs/api",
+      "checked_at": "2026-12-13T03:57:29+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://support.datacite.org/docs/api",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "5da10dc927695f4c4f9646bf83339be93c628aed22f264929569c5c2d5908da5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "DataCite REST API",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC12",
+        "P15C-42826d41469d00ad"
+      ]
+    },
+    {
+      "requested_url": "https://zenodo.org/",
+      "checked_at": "2026-12-13T03:57:29+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://zenodo.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 72311,
+      "prefix_sha256": "8c5095b008ed50e4819004dc787def79b75f63be6c85bcfcdc1a8c14cf6b1faf",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Zenodo",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC13",
+        "B006"
+      ]
+    },
+    {
+      "requested_url": "https://unpaywall.org/products/api",
+      "checked_at": "2026-12-13T03:57:29+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://unpaywall.org/products/api",
+      "media_type": "text/html",
+      "prefix_bytes": 1421,
+      "prefix_sha256": "17dc23831573742950e95745953f2098bafe25ab8dda8b1ec39b3cc2e7dd2172",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Unpaywall",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC14",
+        "P15C-a088f24e6eba9e07"
+      ]
+    },
+    {
+      "requested_url": "https://www.openaire.eu/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "AC15",
+        "P15C-37d5b63f7398507d"
+      ],
+      "retry": {
+        "requested_url": "https://www.openaire.eu/",
+        "checked_at": "2026-12-13T03:59:21+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TIMEOUT",
+        "error_type": "TimeoutError"
+      }
+    },
+    {
+      "requested_url": "https://pmc.ncbi.nlm.nih.gov/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 67222,
+      "prefix_sha256": "beea4b503737a00078f81d38e53efba82d153ec5994cb0f95e77a5473a25e7b1",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PMC Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC16",
+        "B001"
+      ]
+    },
+    {
+      "requested_url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "checked_at": "2026-12-13T03:57:31+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "media_type": "text/html",
+      "prefix_bytes": 82989,
+      "prefix_sha256": "2c1329c97843f5529b6c18161a1605b0c862ff08a4bcfdfe6f950495f02f84d0",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PMC Open Access Subset - PMC",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-934591c308b2bfba"
+      ]
+    },
+    {
+      "requested_url": "https://arxiv.org/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://arxiv.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 37290,
+      "prefix_sha256": "4d846ef3a843d9c8ea6a3fe4540f43b058de193e080425ae29b5f9b4a4d5baea",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "arXiv.org e-Print archive",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "AC17",
+        "B005"
+      ]
+    },
+    {
+      "requested_url": "https://arab-ency.com.sy/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://arab-ency.com.sy/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "1845c00609738665e02c1eac68324dd3d415c8524b6f659d381069fc9c2c996e",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "الموسوعة العربية",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN01"
+      ]
+    },
+    {
+      "requested_url": "https://www.marefa.org/",
+      "checked_at": "2026-12-13T03:57:30+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.marefa.org/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "b293af1fa802c87e0c4e9dd01992ad9c0d1d74f1111645dcdb7d247de7a94fe3",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "المعرفة",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN02"
+      ]
+    },
+    {
+      "requested_url": "https://www.britannica.com/",
+      "checked_at": "2026-12-13T03:57:31+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "EN03"
+      ]
+    },
+    {
+      "requested_url": "https://ar.wikipedia.org/",
+      "checked_at": "2026-12-13T03:57:31+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D8%A9",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "07a9d4d8e81003b434752bcf2cbc348d47b686c12b5625b99d8086d4d346acb5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ويكيبيديا، الموسوعة الحرة",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN04"
+      ]
+    },
+    {
+      "requested_url": "https://dorar.net/",
+      "checked_at": "2026-12-13T03:57:32+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://dorar.net/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "f7c1fcc9a06167a86aab4d5c1981ee89c0020ef1adf3fd860019008170c4a451",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "الدرر السنية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN05"
+      ]
+    },
+    {
+      "requested_url": "https://www.dohadictionary.org/",
+      "checked_at": "2026-12-13T03:57:32+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.dohadictionary.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "7fd48b64531d0fdf0337233115d7b81b7b289d0a9edfcadda324d56cd6b53050",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "معجم الدوحة التاريخي للغة العربية | معاني الكلمات وجذورها",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN06"
+      ]
+    },
+    {
+      "requested_url": "https://umd.emro.who.int/",
+      "checked_at": "2026-12-13T03:57:33+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://umd.emro.who.int/WHODictionary/",
+      "media_type": "text/html",
+      "prefix_bytes": 77449,
+      "prefix_sha256": "ab46c5c6d9844d2f9d6a677374d86321da9dce3b0be180f8138c0e180c9da161",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN07"
+      ]
+    },
+    {
+      "requested_url": "https://unterm.un.org/",
+      "checked_at": "2026-12-13T03:57:33+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://unterm.un.org/unterm2/",
+      "media_type": "text/html",
+      "prefix_bytes": 3415,
+      "prefix_sha256": "2a5dc576e75407a281f859995000e1f84af8c38fab113dd90a48b5349199c0c0",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "UNTERM",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN08"
+      ]
+    },
+    {
+      "requested_url": "https://www.fao.org/agrovoc/",
+      "checked_at": "2026-12-13T03:57:33+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.fao.org/agrovoc/",
+      "media_type": "text/html",
+      "prefix_bytes": 46493,
+      "prefix_sha256": "c685a9f9e368665048243c17f864d6fe32f9781fd5093c01a62a2c468e5116cc",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Homepage | AGROVOC",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN09"
+      ]
+    },
+    {
+      "requested_url": "https://www.getty.edu/research/tools/vocabularies/tgn/",
+      "checked_at": "2026-12-13T03:57:33+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.getty.edu",
+      "plan_rows": [
+        "EN10"
+      ]
+    },
+    {
+      "requested_url": "https://www.wikidata.org/",
+      "checked_at": "2026-12-13T03:57:33+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "0a7439d3822250e4a133d5beffe8111917994d6a773c5544e9cab4f561ae294c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Wikidata",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "EN11"
+      ]
+    },
+    {
+      "requested_url": "https://www.qdl.qa/",
+      "checked_at": "2026-12-13T03:57:34+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE01"
+      ]
+    },
+    {
+      "requested_url": "https://www.bibalex.org/",
+      "checked_at": "2026-12-13T03:57:34+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.bibalex.org",
+      "plan_rows": [
+        "GE02"
+      ]
+    },
+    {
+      "requested_url": "https://modernegypt.bibalex.org/",
+      "checked_at": "2026-12-13T03:57:34+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://modernegypt.bibalex.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 303,
+      "prefix_sha256": "9e91a70839b224a878273f43dc65433de4e320c16d2a8251e9afa3ee9c2ebed7",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Redirect Page",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE03"
+      ]
+    },
+    {
+      "requested_url": "https://archive.org/",
+      "checked_at": "2026-12-13T03:57:34+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://archive.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 2224,
+      "prefix_sha256": "45173b6319a28111eed2e21f624bcae5bfdfc1f5d108cdb01ce512b44822c762",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE04",
+        "B028"
+      ]
+    },
+    {
+      "requested_url": "https://www.loc.gov/",
+      "checked_at": "2026-12-13T03:57:34+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.loc.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 77098,
+      "prefix_sha256": "66dee769f892ef51b3d32f6726ba048f93d119cb2b87269a6d33ead6b35083d1",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home | Library of Congress",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [
+        "dc.rights"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE05"
+      ]
+    },
+    {
+      "requested_url": "https://www.davidrumsey.com/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.davidrumsey.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "ca5b95a20f4b233e696edd5507069376287e57899288b399d090d3f43da3af99",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "David Rumsey Historical Map Collection | The Collection",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE06"
+      ]
+    },
+    {
+      "requested_url": "https://www.hathitrust.org/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE07",
+        "B027"
+      ]
+    },
+    {
+      "requested_url": "https://www.europeana.eu/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE08"
+      ]
+    },
+    {
+      "requested_url": "https://openknowledge.worldbank.org/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openknowledge.worldbank.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "6b74fc97b68d52f5f8ead4aeecf9e2577f6a6bb9aba763034eda6b4e4cc1a01b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Open Knowledge Repository",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE09",
+        "B035"
+      ]
+    },
+    {
+      "requested_url": "https://openknowledge.fao.org/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openknowledge.fao.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "bb6257200fbaf9dd11a6c790b393d12c4b11e093febfb12cdb74b238b6dc981b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Knowledge Repository ::Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE10",
+        "B107"
+      ]
+    },
+    {
+      "requested_url": "https://digitallibrary.un.org/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 202,
+      "resolved_url": "https://digitallibrary.un.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 2019,
+      "prefix_sha256": "d788a9005c0b7654b23706ffc9b647230eaa70ffe5598bc9310cf081f8a75b0f",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE11",
+        "B105"
+      ]
+    },
+    {
+      "requested_url": "https://pubs.usgs.gov/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://pubs.usgs.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 29364,
+      "prefix_sha256": "0d0e0bc19f92e628a5ec88090ea053d61477dc886dfa8309f68c53fb3cc7facf",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "U.S. Geological Survey Publications Warehouse",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE12",
+        "B029"
+      ]
+    },
+    {
+      "requested_url": "https://library.wmo.int/",
+      "checked_at": "2026-12-13T03:57:35+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://library.wmo.int/",
+      "media_type": "text/html",
+      "prefix_bytes": 23024,
+      "prefix_sha256": "baa5a8f767377a7328e19ac030ad4fbed8f6bac8bcfe75ef12da0271789bcd69",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "WMO e-Library",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE13",
+        "B109"
+      ]
+    },
+    {
+      "requested_url": "https://www.ipcc.ch/reports/",
+      "checked_at": "2026-12-13T03:57:36+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE14",
+        "B110"
+      ]
+    },
+    {
+      "requested_url": "https://www.earthdata.nasa.gov/",
+      "checked_at": "2026-12-13T03:57:36+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE15"
+      ]
+    },
+    {
+      "requested_url": "https://unesdoc.unesco.org/",
+      "checked_at": "2026-12-13T03:57:36+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://unesdoc.unesco.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 2475,
+      "prefix_sha256": "f1f6a8ac9e29b19fe5333a11e3f3b16a3fc421d77af893107a98dbc99e471837",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE16",
+        "B106"
+      ]
+    },
+    {
+      "requested_url": "https://inis.iaea.org/",
+      "checked_at": "2026-12-13T03:57:36+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "GE17"
+      ]
+    },
+    {
+      "requested_url": "https://www.geonames.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.geonames.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 49285,
+      "prefix_sha256": "fe2d26eb0138457c953e870e90c834a7efafaa42027e042d07e8de4993d2ba57",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GeoNames — the world, as it is right now",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "GE18"
+      ]
+    },
+    {
+      "requested_url": "https://europepmc.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B002"
+      ]
+    },
+    {
+      "requested_url": "https://europepmc.org/RestfulWebService",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "P15C-8420a4ca4c8f49f6"
+      ]
+    },
+    {
+      "requested_url": "https://plos.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B003"
+      ]
+    },
+    {
+      "requested_url": "https://library.oapen.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://library.oapen.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 34347,
+      "prefix_sha256": "b2bf236899a3262575aabe6bf7193b091de75c7330b4a8c8ee477149531b247b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OAPEN Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B007"
+      ]
+    },
+    {
+      "requested_url": "https://openresearchlibrary.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openresearchlibrary.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 5285,
+      "prefix_sha256": "e140ab8f6b5debddddcf660216e5a3c44684f3f342c32c523b05ae3a40f23f83",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "BiblioBoard",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B008"
+      ]
+    },
+    {
+      "requested_url": "https://scielo.org/",
+      "checked_at": "2026-12-13T03:57:37+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.scielo.org/pt-br/",
+      "media_type": "text/html",
+      "prefix_bytes": 45540,
+      "prefix_sha256": "839b8eb1a96eb701b46e2779845537d8dd84f2633fbc46884c6b6492456dbed1",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Página inicial",
+      "declared_interface_language": "pt-br",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "plan_rows": [
+        "B009",
+        "B047"
+      ]
+    },
+    {
+      "requested_url": "https://www.redalyc.org/",
+      "checked_at": "2026-12-13T03:57:38+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "HTTP_ERROR",
+      "http_status": 503,
+      "plan_rows": [
+        "B010",
+        "B048"
+      ]
+    },
+    {
+      "requested_url": "https://www.openedition.org/",
+      "checked_at": "2026-12-13T03:57:38+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.openedition.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "61b6108ef739183d17b70f209b45c6ab7382427391c78bca2585a89dd9acbcbd",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OpenEdition: four platforms for electronic resources in the humanities and social sciences: OpenEdition Books, OpenEdition Journals, Hypotheses, Calenda",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B011"
+      ]
+    },
+    {
+      "requested_url": "https://www.copernicus.org/",
+      "checked_at": "2026-12-13T03:57:38+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 40437,
+      "prefix_sha256": "2209e0d57b988353e6ec8785ac2cfbf675c696244dc2991ac7a98947a82b4773",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Copernicus.org - About us",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B012"
+      ]
+    },
+    {
+      "requested_url": "https://eartharxiv.org/",
+      "checked_at": "2026-12-13T03:57:38+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://eartharxiv.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 11074,
+      "prefix_sha256": "7818b0f112964b7b4ed9b85689ce5aee37019a0a15011c6a4ab92151a4455db8",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "EarthArXiv",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B013"
+      ]
+    },
+    {
+      "requested_url": "https://hal.science/",
+      "checked_at": "2026-12-13T03:57:38+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://hal.science/",
+      "media_type": "text/html",
+      "prefix_bytes": 32043,
+      "prefix_sha256": "a0eb2aee705a0d22b2bda32fc53ab236f43dc96cee3cb030da7d289b640aa43d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Accueil - Archive ouverte HAL",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B014",
+        "B038"
+      ]
+    },
+    {
+      "requested_url": "https://figshare.com/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 202,
+      "resolved_url": "https://figshare.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 1995,
+      "prefix_sha256": "8c4412f578dac847d29e3a4524c01f52965ec7a84967a8f3b7906feb01317859",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B015"
+      ]
+    },
+    {
+      "requested_url": "https://osf.io/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://osf.io/",
+      "media_type": "text/html",
+      "prefix_bytes": 4207,
+      "prefix_sha256": "5fcf285917eda7948cb82dc420ef28c763d208868c94dd95e47ba67b9907a799",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OSF",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B016"
+      ]
+    },
+    {
+      "requested_url": "https://openstax.org/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://openstax.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 12071,
+      "prefix_sha256": "795bf23703807085d5abad5783d7d023fab1674c46d6f76622946a9c039428ea",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OpenStax",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B017"
+      ]
+    },
+    {
+      "requested_url": "https://open.umn.edu/opentextbooks",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B018"
+      ]
+    },
+    {
+      "requested_url": "https://libretexts.org/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.libretexts.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 46345,
+      "prefix_sha256": "93d723338a0ba02c7fdef06523c3aec10cce7caa16cde51b972c0185b6a97fa4",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home | LibreTexts",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B019"
+      ]
+    },
+    {
+      "requested_url": "https://www.ncbi.nlm.nih.gov/books/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/books/",
+      "media_type": "text/html",
+      "prefix_bytes": 21413,
+      "prefix_sha256": "3399a6b357f6c3a340b840827a4474858887e19e029478bfe0406541d3fa9b94",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Checking your browser - reCAPTCHA",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B020"
+      ]
+    },
+    {
+      "requested_url": "https://nap.nationalacademies.org/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.nationalacademies.org",
+      "plan_rows": [
+        "B021"
+      ]
+    },
+    {
+      "requested_url": "https://www.openbookpublishers.com/",
+      "checked_at": "2026-12-13T03:57:39+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 429,
+      "plan_rows": [
+        "B022"
+      ]
+    },
+    {
+      "requested_url": "https://ocw.mit.edu/",
+      "checked_at": "2026-12-13T03:57:40+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ocw.mit.edu/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "6f51880cd1cb9259ac7ceff9c4915c9c51bfba427b003e1461f2d57ef9c2ee82",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "MIT OpenCourseWare | Free Online Course Materials",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B023"
+      ]
+    },
+    {
+      "requested_url": "https://mitpress.mit.edu/open-access/",
+      "checked_at": "2026-12-13T03:57:40+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://mitpress.mit.edu/open-access-at-mit-press/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "76ba9d2ee8a73fbb7571502e7acca32fbed664f6af9611ee564725d80d79dcd5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Open Access at the MIT Press - MIT Press",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B024"
+      ]
+    },
+    {
+      "requested_url": "https://www.intechopen.com/",
+      "checked_at": "2026-12-13T03:57:40+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.intechopen.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "3fb35a8c97c9d0989c1267406cb726656052f8aa3c76de87b6aa7b90fe6845b1",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "IntechOpen - Open Science Open Minds | IntechOpen",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B025"
+      ]
+    },
+    {
+      "requested_url": "https://ntrs.nasa.gov/",
+      "checked_at": "2026-12-13T03:57:40+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ntrs.nasa.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 54728,
+      "prefix_sha256": "65d7765b24d551454451b7c439ecb70b2f548e5f865d8ab032370b92b4881e1b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "NASA Technical Reports Server (NTRS)",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B030"
+      ]
+    },
+    {
+      "requested_url": "https://repository.library.noaa.gov/",
+      "checked_at": "2026-12-13T03:57:40+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://repository.library.noaa.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 35288,
+      "prefix_sha256": "0ce2d37b282af4f4293d1f89fe0151fee4c05ae622c7516dc4d06b29901ee395",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Welcome to the NOAA Institutional Repository",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B031"
+      ]
+    },
+    {
+      "requested_url": "https://www.osti.gov/",
+      "checked_at": "2026-12-13T03:57:41+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "B032"
+      ],
+      "retry": {
+        "requested_url": "https://www.osti.gov/",
+        "checked_at": "2026-12-13T03:59:21+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TIMEOUT",
+        "error_type": "TimeoutError"
+      }
+    },
+    {
+      "requested_url": "https://eric.ed.gov/",
+      "checked_at": "2026-12-13T03:57:41+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://eric.ed.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 6197,
+      "prefix_sha256": "1a1db75d28c31c7180da1d744fa0f2cad675f955d1d811f5b9cf64771a77d086",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ERIC - Education Resources Information Center",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B033"
+      ]
+    },
+    {
+      "requested_url": "https://www.nist.gov/publications",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.nist.gov/publications",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "589a1adfd15016bc8785a779eb5b00bf56ce64e0df705d81e0cb94ca78f6d6b6",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Publications | NIST",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B034"
+      ]
+    },
+    {
+      "requested_url": "https://www.rand.org/pubs.html",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B036"
+      ]
+    },
+    {
+      "requested_url": "https://www.nal.usda.gov/",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.nal.usda.gov/",
+      "media_type": "text/html",
+      "prefix_bytes": 46981,
+      "prefix_sha256": "7d53172fc33628dc61761920fe16ee3472e40df33127fccb55042c51e3876a29",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "National Agricultural Library",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B037"
+      ]
+    },
+    {
+      "requested_url": "https://www.persee.fr/",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.persee.fr/",
+      "media_type": "text/html",
+      "prefix_bytes": 42741,
+      "prefix_sha256": "12b43ef508a6cbd710bda32d8095a8e8b13012a9fc5c5589e329ec8fe54a2018",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Persée : Accéder à des milliers de publications scientifiques - Persée",
+      "declared_interface_language": "fr-FR",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B039"
+      ]
+    },
+    {
+      "requested_url": "https://journals.openedition.org/",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.openedition.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "73a4afd4ab83a6dd110626edc6977cfb6fd7de1ff872aedc64697c1c46b9a2ff",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OpenEdition Journals",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B040"
+      ]
+    },
+    {
+      "requested_url": "https://journals.openedition.org/cybergeo/",
+      "checked_at": "2026-12-13T03:57:45+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.openedition.org/cybergeo/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "1bd229314cd67f9d27818f3baedb1e8a4d51aad4edd05c31356d9ef30ff31d22",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Cybergeo: European Journal of Geography",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-68a58d7b3273f5c1"
+      ]
+    },
+    {
+      "requested_url": "https://journals.openedition.org/belgeo/",
+      "checked_at": "2026-12-13T03:57:46+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.openedition.org/belgeo/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "76d1bfffd2995ec83ffbfdda08239ac1f318fcccab1d6a3df0e21cc069b9a99d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Belgeo - Revue belge de géographie",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-e957a2e3c4cc700c"
+      ]
+    },
+    {
+      "requested_url": "https://journals.openedition.org/echogeo/",
+      "checked_at": "2026-12-13T03:57:47+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.openedition.org/echogeo/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "ae623dcd4669d062a9c8f7d5e9406fb74c45d399f31f6b6ee81d9cb927b2c59c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "EchoGéo",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-b4ef2a3d360a1cff"
+      ]
+    },
+    {
+      "requested_url": "https://books.openedition.org/",
+      "checked_at": "2026-12-13T03:57:42+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://books.openedition.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "99b8410b9b6d835d745fafc249951bbc5506553de32535978132a7d701bc7e52",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OpenEdition Books",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B041"
+      ]
+    },
+    {
+      "requested_url": "https://gallica.bnf.fr/",
+      "checked_at": "2026-12-13T03:57:43+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B042"
+      ]
+    },
+    {
+      "requested_url": "https://www.erudit.org/",
+      "checked_at": "2026-12-13T03:57:43+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.erudit.org/fr/",
+      "media_type": "text/html",
+      "prefix_bytes": 76485,
+      "prefix_sha256": "3d79e28a8e1b67541fff2a1634476c8433a18d7f5489704a9cd6397f438203fa",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Cultivez votre savoir – Érudit",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B043"
+      ]
+    },
+    {
+      "requested_url": "https://theses.hal.science/",
+      "checked_at": "2026-12-13T03:57:43+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://theses.hal.science/",
+      "media_type": "text/html",
+      "prefix_bytes": 59906,
+      "prefix_sha256": "7c23bd11bc23787e58696baf58f7121a5cfb0227581e06ce99c0efc31db688b2",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Accueil - TEL - Thèses en ligne",
+      "declared_interface_language": "fr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B044",
+        "P15C-55f52564b1774c41"
+      ]
+    },
+    {
+      "requested_url": "https://horizon.documentation.ird.fr/",
+      "checked_at": "2026-12-13T03:57:43+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "maintenance.ird.fr",
+      "plan_rows": [
+        "B045"
+      ]
+    },
+    {
+      "requested_url": "https://classiques.uqam.ca/",
+      "checked_at": "2026-12-13T03:57:43+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://classiques.uqam.ca/",
+      "media_type": "text/html",
+      "prefix_bytes": 25865,
+      "prefix_sha256": "7d0f39bd33ed6302264dd9c52505f61ef79583e318e487635816cf24e68a60ef",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Les Classiques des sciences sociales",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B046"
+      ]
+    },
+    {
+      "requested_url": "https://www.clacso.org/",
+      "checked_at": "2026-12-13T03:57:44+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.clacso.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "beaa7f13774a995ad7620c209c79fc745e4d93c50139b89d026fa4708f9abbe3",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Inicio - CLACSO",
+      "declared_interface_language": "es",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B049"
+      ]
+    },
+    {
+      "requested_url": "https://dialnet.unirioja.es/",
+      "checked_at": "2026-12-13T03:57:44+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "B050"
+      ],
+      "retry": {
+        "requested_url": "https://dialnet.unirioja.es/",
+        "checked_at": "2026-12-13T03:59:24+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TIMEOUT",
+        "error_type": "TimeoutError"
+      }
+    },
+    {
+      "requested_url": "https://www.lareferencia.info/",
+      "checked_at": "2026-12-13T03:57:44+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.lareferencia.info/",
+      "media_type": "text/html",
+      "prefix_bytes": 1522,
+      "prefix_sha256": "154fcf9f0e5ddb024b192829b2690265980bc96e2e3c12d93c20e2e2d9254a73",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "LA Referencia",
+      "declared_interface_language": "es",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B051"
+      ]
+    },
+    {
+      "requested_url": "https://books.scielo.org/",
+      "checked_at": "2026-12-13T03:57:44+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://books.scielo.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "51306edee9e574cbe7d5c91c4dc8ba1f22d4f4b722534883eec99766d0925a07",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "SciELO Livros",
+      "declared_interface_language": "pt-BR",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B052"
+      ]
+    },
+    {
+      "requested_url": "https://www.rcaap.pt/",
+      "checked_at": "2026-12-13T03:57:45+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.rcaap.pt/",
+      "media_type": "text/html",
+      "prefix_bytes": 7461,
+      "prefix_sha256": "218da124ca7da1306fefaab178d44450c3a1abc52a291698dc60691b0e94e30a",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Making sure you're not a bot!",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B053"
+      ]
+    },
+    {
+      "requested_url": "https://digital.csic.es/",
+      "checked_at": "2026-12-13T03:57:45+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://digital.csic.es/",
+      "media_type": "text/html",
+      "prefix_bytes": 30790,
+      "prefix_sha256": "900f941c27ab894e0b887ca9cf1d08f015aaa90744428a1c6ae91f1c4988c284",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home | DIGITAL.CSIC",
+      "declared_interface_language": "es",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B054"
+      ]
+    },
+    {
+      "requested_url": "https://www.cervantesvirtual.com/",
+      "checked_at": "2026-12-13T03:57:45+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.cervantesvirtual.com/",
+      "media_type": "text/html",
+      "prefix_bytes": 50171,
+      "prefix_sha256": "365a806a0c7e0dee451a069e1b374444ccd8f109d2cc23f4782e7e9c3e51f5fe",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Biblioteca Virtual Miguel de Cervantes | Inicio",
+      "declared_interface_language": "es",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B055"
+      ]
+    },
+    {
+      "requested_url": "https://bdtd.ibict.br/",
+      "checked_at": "2026-12-13T03:57:45+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://bdtd.ibict.br/",
+      "media_type": "text/html",
+      "prefix_bytes": 301,
+      "prefix_sha256": "7ab77b67248349ff5f7669084e542a5a1c6e2f8438397df07487080bc50a1a30",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "BDTD",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B056",
+        "P15C-5f61b4b9c0f40a3a"
+      ]
+    },
+    {
+      "requested_url": "https://chinaxiv.org/",
+      "checked_at": "2026-12-13T03:57:46+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B057"
+      ]
+    },
+    {
+      "requested_url": "https://www.paper.edu.cn/",
+      "checked_at": "2026-12-13T03:57:46+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.paper.edu.cn/",
+      "media_type": "text/html",
+      "prefix_bytes": 41063,
+      "prefix_sha256": "d58c81fa607ecfff766bef61b4c5131246de8c53ea59fa2ac977bdb9f45b3572",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "中国科技论文在线-科技论文，开放存取",
+      "declared_interface_language": "zh-CN",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [
+        "http://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "plan_rows": [
+        "B058"
+      ]
+    },
+    {
+      "requested_url": "https://www.nstl.gov.cn/",
+      "checked_at": "2026-12-13T03:57:46+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B059"
+      ]
+    },
+    {
+      "requested_url": "https://ctext.org/",
+      "checked_at": "2026-12-13T03:57:46+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ctext.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 2781,
+      "prefix_sha256": "4f323319db2cfd81d5d8106ab0f3cdbf21aaf8a17f2d187347961c569bbc1d73",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Chinese Text Project",
+      "declared_interface_language": "zh-CN",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B060"
+      ]
+    },
+    {
+      "requested_url": "https://zh.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:47+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://zh.wikisource.org/wiki/Wikisource:%E9%A6%96%E9%A1%B5",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "e210ceca7245afe9b613ee9313193ac3242775ac7b23171ce1eb89fdf54a0223",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "维基文库，自由的图书馆",
+      "declared_interface_language": "zh",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B061"
+      ]
+    },
+    {
+      "requested_url": "https://www.ncpssd.cn/",
+      "checked_at": "2026-12-13T03:57:47+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ncpssd.cn/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "63b5cd92741c49432d95559a93de6f8911e1407f92227c202f7b8b05b786c227",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "国家哲学社会科学文献中心",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B062"
+      ]
+    },
+    {
+      "requested_url": "https://chgis.fas.harvard.edu/",
+      "checked_at": "2026-12-13T03:57:47+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://chgis.fas.harvard.edu/",
+      "media_type": "text/html",
+      "prefix_bytes": 5827,
+      "prefix_sha256": "6345c8539abdbe4ea2d7e0af6e3bfc0d1c40580ddf1e77940af114e8d8055adc",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "CHGIS",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B063"
+      ]
+    },
+    {
+      "requested_url": "https://cyberleninka.ru/",
+      "checked_at": "2026-12-13T03:57:48+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://cyberleninka.ru/",
+      "media_type": "text/html",
+      "prefix_bytes": 16294,
+      "prefix_sha256": "74b713f76d494a1c1182801e0620f1843268b98ae9a697bdf98e84374dd42859",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "КиберЛенинка предоставляет возможность читать тексты научных статей бесплатно. Приглашаем к сотрудничеству научные журналы и издательства для публикации научно-исследовательских работ в открытом доступе (Open Access) и популяризации открытой науки (Open Science) в России.",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B064"
+      ]
+    },
+    {
+      "requested_url": "https://www.mathnet.ru/",
+      "checked_at": "2026-12-13T03:57:48+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.mathnet.ru/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "60e418cf25e86487aa32c21b6b602da9446675d0d5d89c9332da6f09cd2fe79b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Math-Net.Ru",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B065"
+      ]
+    },
+    {
+      "requested_url": "https://www.prlib.ru/",
+      "checked_at": "2026-12-13T03:57:48+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.prlib.ru/",
+      "media_type": "text/html",
+      "prefix_bytes": 64918,
+      "prefix_sha256": "f9485783bf577296a9eef329521c5c9a441246ebb901c9752c60454a9acc4e69",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Президентская библиотека имени Б.Н. Ельцина",
+      "declared_interface_language": "ru",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B066"
+      ]
+    },
+    {
+      "requested_url": "https://rusneb.ru/",
+      "checked_at": "2026-12-13T03:57:49+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B067"
+      ]
+    },
+    {
+      "requested_url": "https://feb-web.ru/",
+      "checked_at": "2026-12-13T03:57:49+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://feb-web.ru/",
+      "media_type": "text/html",
+      "prefix_bytes": 51273,
+      "prefix_sha256": "ad5923d4aeb56bde65f487643b4173f752799065b0dbde0b54e4cd3db187a3ca",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "���: ��������������� ����������� ���������� \"������� ���������� � ��������\"",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B068"
+      ]
+    },
+    {
+      "requested_url": "https://ru.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:49+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "160a5fa72b1380cc08032d799b3fefb758363b38521a958ca7e3f35ea0ffff8b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Викитека — свободная библиотека",
+      "declared_interface_language": "ru",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B069"
+      ]
+    },
+    {
+      "requested_url": "https://sid.ir/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://sid.ir/",
+      "media_type": "text/html",
+      "prefix_bytes": 6066,
+      "prefix_sha256": "efe834d91554dd561c8f616685dd772f7fac7a8301b4d283ca992c84f5f2533d",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B070"
+      ]
+    },
+    {
+      "requested_url": "https://ensani.ir/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ensani.ir/fa",
+      "media_type": "text/html",
+      "prefix_bytes": 60283,
+      "prefix_sha256": "3cde9156c3be17a19482fd798c5c59a9b4e716ce7a729f0d3e645efec3bdbb20",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "پرتال جامع علوم انسانی",
+      "declared_interface_language": "fa",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B071"
+      ]
+    },
+    {
+      "requested_url": "https://irandoc.ac.ir/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B072"
+      ]
+    },
+    {
+      "requested_url": "https://www.noormags.ir/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.noormags.ir/view/ar/default",
+      "media_type": "text/html",
+      "prefix_bytes": 74724,
+      "prefix_sha256": "3accd0d0d9c02c1d5fdde1af885bc2c4f1854aa57f94161979039594656ded98",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "موقع مجلات نور التخصصية",
+      "declared_interface_language": "ar",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B073"
+      ]
+    },
+    {
+      "requested_url": "https://www.noorlib.ir/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://noorlib.ir/",
+      "media_type": "text/html",
+      "prefix_bytes": 75934,
+      "prefix_sha256": "dde90360c79c6cc9db83a96dd961299de0a4e17a4ab6f7aab589696f7e6a34a2",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "کتابخانه دیجیتال نور - صفحه اصلی",
+      "declared_interface_language": "fa",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B074"
+      ]
+    },
+    {
+      "requested_url": "https://ganjoor.net/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://ganjoor.net/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "650b6b9ff5ab35f17626fb8671788d3fd6fd2c371ab3e3235fca7aa3f3931dcb",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "گنجور",
+      "declared_interface_language": "fa-IR",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B075"
+      ]
+    },
+    {
+      "requested_url": "https://fa.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:50+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://fa.wikisource.org/wiki/%D8%B5%D9%81%D8%AD%D9%87%D9%94_%D8%A7%D8%B5%D9%84%DB%8C",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "7542a1bcb8abd60bba20ac7a88c81bfdb1760ff1aea08f005d68ee1f9059a117",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ویکی‌نبشته",
+      "declared_interface_language": "fa",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B076"
+      ]
+    },
+    {
+      "requested_url": "https://www.gesis.org/en/ssoar",
+      "checked_at": "2026-12-13T03:57:51+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B077"
+      ]
+    },
+    {
+      "requested_url": "https://www.econstor.eu/",
+      "checked_at": "2026-12-13T03:57:51+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.econstor.eu/",
+      "media_type": "text/html",
+      "prefix_bytes": 18423,
+      "prefix_sha256": "663befb93efd6ea7f38b9d0dd2e63b128196fe83ead24483c402669095209fac",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "EconStor: Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B078"
+      ]
+    },
+    {
+      "requested_url": "https://www.pedocs.de/",
+      "checked_at": "2026-12-13T03:57:51+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "B079"
+      ],
+      "retry": {
+        "requested_url": "https://www.pedocs.de/",
+        "checked_at": "2026-12-13T03:59:28+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TIMEOUT",
+        "error_type": "TimeoutError"
+      }
+    },
+    {
+      "requested_url": "https://www.deutschestextarchiv.de/",
+      "checked_at": "2026-12-13T03:57:52+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.deutschestextarchiv.de/",
+      "media_type": "text/html",
+      "prefix_bytes": 33109,
+      "prefix_sha256": "1e4655ad74e2b2638d6c1b57867e2ed6052249d6afd40753fb3e7a749671bbeb",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Deutsches Textarchiv",
+      "declared_interface_language": "de",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B080"
+      ]
+    },
+    {
+      "requested_url": "https://www.digizeitschriften.de/",
+      "checked_at": "2026-12-13T03:57:52+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.digizeitschriften.de/",
+      "media_type": "text/html",
+      "prefix_bytes": 7368,
+      "prefix_sha256": "d6587305f5241c318edaeebb71486fe21e6dfe86bd74ffcc02bbe3e7762910f7",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Digizeitschriften",
+      "declared_interface_language": "de",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B081"
+      ]
+    },
+    {
+      "requested_url": "https://www.deutsche-digitale-bibliothek.de/",
+      "checked_at": "2026-12-13T03:57:52+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.deutsche-digitale-bibliothek.de/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "f61b859e6105056a344c142c377243d7db8f03346f0fb8b8a59a073f4b1858a8",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Deutsche Digitale Bibliothek - Kultur und Wissen online",
+      "declared_interface_language": "de",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B082"
+      ]
+    },
+    {
+      "requested_url": "https://de.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:52+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://de.wikisource.org/wiki/Hauptseite",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "29bcfa1546a2ccb37e066580e5a719459fdea3777eaa2fbb439d67e9c2d6ef95",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Wikisource",
+      "declared_interface_language": "de",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B083"
+      ]
+    },
+    {
+      "requested_url": "https://books.fupress.it/open-access-book-list",
+      "checked_at": "2026-12-13T03:57:52+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://books.fupress.it/open-access-book-list",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "f0280ed53a75c5e153e8a24acbd9e02c93810e065ff7e628df5ffcbbc07da134",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Open Access Books - Firenze University Press",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B084"
+      ]
+    },
+    {
+      "requested_url": "https://www.liberliber.it/",
+      "checked_at": "2026-12-13T03:57:53+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://liberliber.it/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "700351161428a5205a5ae3087ff6a8fc2278dfa75e09a96d186f162496a05cbd",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Liber Liber – Libri, audiolibri e musica con licenze libere",
+      "declared_interface_language": "it-IT",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B085"
+      ]
+    },
+    {
+      "requested_url": "https://it.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:53+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://it.wikisource.org/wiki/Pagina_principale",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "13320c695450e84d0fb6bf432c4f3f3aa26ccadc8ba0244df32551bc52c241ff",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Wikisource",
+      "declared_interface_language": "it",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B086"
+      ]
+    },
+    {
+      "requested_url": "https://www.jstage.jst.go.jp/",
+      "checked_at": "2026-12-13T03:57:53+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "RemoteDisconnected",
+      "plan_rows": [
+        "B087"
+      ],
+      "retry": {
+        "requested_url": "https://www.jstage.jst.go.jp/",
+        "checked_at": "2026-12-13T03:59:28+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "http_status": 200,
+        "resolved_url": "https://www.jstage.jst.go.jp/",
+        "media_type": "text/html",
+        "prefix_bytes": 85099,
+        "prefix_sha256": "829203e61af982c6436b3dc658c71ede3df9a38f910cd3eb19e88ffd20e68764",
+        "result": "PAGE_METADATA_OBSERVED",
+        "title": "J-STAGE Home",
+        "declared_interface_language": "en",
+        "page_rights_indicators": [],
+        "page_license_links": []
+      }
+    },
+    {
+      "requested_url": "https://jxiv.jst.go.jp/",
+      "checked_at": "2026-12-13T03:57:54+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://jxiv.jst.go.jp/index.php/jxiv",
+      "media_type": "text/html",
+      "prefix_bytes": 42286,
+      "prefix_sha256": "65b99b931b9433275054175c0f7d5e99c41b7ecce343d89c4807f5d290ab3837",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Jxiv, JSTプレプリントサーバ",
+      "declared_interface_language": "ja-JP",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B088"
+      ]
+    },
+    {
+      "requested_url": "https://www.aozora.gr.jp/",
+      "checked_at": "2026-12-13T03:57:54+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.aozora.gr.jp/",
+      "media_type": "text/html",
+      "prefix_bytes": 22388,
+      "prefix_sha256": "ef59be50d94b5a387ff9f570c854f69caac3de8b8c99f533d75bcabef430362b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "青空文庫 Aozora Bunko",
+      "declared_interface_language": "ja",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B089"
+      ]
+    },
+    {
+      "requested_url": "https://koreascience.kr/",
+      "checked_at": "2026-12-13T03:57:54+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://koreascience.kr/main.page",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "9ccd43e04429f2df5303daede8bfc48504e06993291a731f60572b64d6717f10",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Welcome! | Korea Science",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B090"
+      ]
+    },
+    {
+      "requested_url": "https://scienceon.kisti.re.kr/",
+      "checked_at": "2026-12-13T03:57:54+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://scienceon.kisti.re.kr/",
+      "media_type": "text/html",
+      "prefix_bytes": 217,
+      "prefix_sha256": "f6dbcf03425937d1a79db3eb986f4cc9ad5bd54cf78c121ea82a3a66f259802b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "지식인프라서비스 홈",
+      "declared_interface_language": "ko",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B091"
+      ]
+    },
+    {
+      "requested_url": "https://dergipark.org.tr/",
+      "checked_at": "2026-12-13T03:57:55+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://dergipark.org.tr/en/",
+      "media_type": "text/html",
+      "prefix_bytes": 65234,
+      "prefix_sha256": "72ad0c01b661f32728579bab055155fe7ff8b3c3822147fb8720111439839bfd",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home » DergiPark",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B092"
+      ]
+    },
+    {
+      "requested_url": "https://trdizin.gov.tr/",
+      "checked_at": "2026-12-13T03:57:55+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://trdizin.gov.tr/",
+      "media_type": "text/html",
+      "prefix_bytes": 24496,
+      "prefix_sha256": "3773907da53999a6d97214c10eb3ab5f3f0788dd65170ab21f7358fa0ebf2216",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "TR Dizin",
+      "declared_interface_language": "tr",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B093"
+      ]
+    },
+    {
+      "requested_url": "https://shodhganga.inflibnet.ac.in/",
+      "checked_at": "2026-12-13T03:57:56+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://shodhganga.inflibnet.ac.in/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "7d22919af068b8597f0ba2e3d7e14d237537f2629a1a75d9036eb39d2f80daf6",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Shodhganga : a reservoir of Indian theses @ INFLIBNET",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B094",
+        "P15C-2a16f9acd83703f0"
+      ]
+    },
+    {
+      "requested_url": "https://hi.wikisource.org/",
+      "checked_at": "2026-12-13T03:57:56+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%A4:%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "123dbe63e51e6f8076f04b675c68b39c0ef133c89da76b7c604402f2347a52b7",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "विकिस्रोत",
+      "declared_interface_language": "hi",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B095"
+      ]
+    },
+    {
+      "requested_url": "https://bibliotekanauki.pl/",
+      "checked_at": "2026-12-13T03:57:56+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://bibliotekanauki.pl/",
+      "media_type": "text/html",
+      "prefix_bytes": 2893,
+      "prefix_sha256": "9bd3bedb49990aea1e787e841562199f5d8e9bdf504613cf2f8b3b1cc4f5cedd",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": "pl",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B096"
+      ]
+    },
+    {
+      "requested_url": "https://polona.pl/",
+      "checked_at": "2026-12-13T03:57:56+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B097"
+      ]
+    },
+    {
+      "requested_url": "https://www.dbnl.org/",
+      "checked_at": "2026-12-13T03:57:57+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.dbnl.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 21119,
+      "prefix_sha256": "b04c7b69a1772155b652b686c129f0bf4dcc7650ca06a048f22d88104e8e8644",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "DBNL - Digitale Bibliotheek voor de Nederlandse Letteren",
+      "declared_interface_language": "nl",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B098"
+      ]
+    },
+    {
+      "requested_url": "https://www.delpher.nl/",
+      "checked_at": "2026-12-13T03:57:57+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.delpher.nl/",
+      "media_type": "text/html",
+      "prefix_bytes": 37505,
+      "prefix_sha256": "009bcf89b07218d208c499e7b617f4d23a8d7a802d4ce47ec6d5848e367aa67b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Delpher » Kranten, Boeken & Tijdschriften",
+      "declared_interface_language": "nl",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B099"
+      ]
+    },
+    {
+      "requested_url": "https://www.diva-portal.org/",
+      "checked_at": "2026-12-13T03:57:57+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.diva-portal.org/smash/search.jsf",
+      "media_type": "text/html",
+      "prefix_bytes": 18628,
+      "prefix_sha256": "e9d5756841cfb9a8a72c972be32f729f268560c52d676548f87be7d56210fa3c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Simple search",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B100",
+        "P15C-08dbceb32632b54e"
+      ]
+    },
+    {
+      "requested_url": "https://runeberg.org/",
+      "checked_at": "2026-12-13T03:57:57+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://runeberg.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 53075,
+      "prefix_sha256": "d9ff1dfdf7815b1ae042e0c9273bc79153e7e0bdf3484d852fb18816bae7bd8f",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Project Runeberg",
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B101"
+      ]
+    },
+    {
+      "requested_url": "https://garuda.kemdikbud.go.id/",
+      "checked_at": "2026-12-13T03:57:57+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "DNS_UNRESOLVED",
+      "error_type": "gaierror",
+      "plan_rows": [
+        "B102"
+      ]
+    },
+    {
+      "requested_url": "https://www.neliti.com/",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B103"
+      ]
+    },
+    {
+      "requested_url": "https://www.nbuv.gov.ua/",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.nbuv.gov.ua/",
+      "media_type": "text/html",
+      "prefix_bytes": 79927,
+      "prefix_sha256": "efe69a3e34b360a4494fc3fb32861433c6a10d8df287b84cd6eec8ef3822a2ca",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Національна бібліотека України імені В. І. Вернадського",
+      "declared_interface_language": "uk",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B104"
+      ]
+    },
+    {
+      "requested_url": "https://iris.who.int/",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://iris.who.int/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "fb888c44486239e7be44a0b616ae61468971d3f2bc0affd077564098ea6e4347",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "IRIS Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B108"
+      ]
+    },
+    {
+      "requested_url": "https://www.unep.org/resources",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unep.org/resources/filter",
+      "media_type": "text/html",
+      "prefix_bytes": 46652,
+      "prefix_sha256": "065075bd26ad9e7196b304ff212ad7b1ea1322efb75e9593209c8e7fd0030ceb",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Resources | UNEP",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B111"
+      ]
+    },
+    {
+      "requested_url": "https://unhabitat.org/",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://unhabitat.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 78274,
+      "prefix_sha256": "9062bd3a2bd26654b21eb6a29531bff9a95db1da8ea9032ea4efd9845ecd60ed",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "UN-Habitat - A Better Urban Future",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B112"
+      ]
+    },
+    {
+      "requested_url": "https://www.undp.org/publications",
+      "checked_at": "2026-12-13T03:57:58+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.undp.org/publications",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "a77443068c67c6293703b2eacf22d97c08a1f4dba020df6bf50d81ceee9a90f0",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Publications | United Nations Development Programme",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B113"
+      ]
+    },
+    {
+      "requested_url": "https://unctad.org/publications",
+      "checked_at": "2026-12-13T03:57:59+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://unctad.org/publications",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "69e7d38a17d08c082b75e3fcbf4b22bf358577c2762885913c238af01e09d79b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Publications | UN Trade and Development (UNCTAD)",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B114"
+      ]
+    },
+    {
+      "requested_url": "https://www.imf.org/en/Publications",
+      "checked_at": "2026-12-13T03:57:59+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B115"
+      ]
+    },
+    {
+      "requested_url": "https://www.oecd.org/en/publications.html",
+      "checked_at": "2026-12-13T03:57:59+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B116"
+      ]
+    },
+    {
+      "requested_url": "https://op.europa.eu/",
+      "checked_at": "2026-12-13T03:57:59+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://op.europa.eu/en/home",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "6bef58c7456faa6afd3c4bb2b52a55e554336700c5192851ee21e4e4d85bd583",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home - Publications Office of the EU",
+      "declared_interface_language": "en-GB",
+      "page_rights_indicators": [
+        "copyright"
+      ],
+      "page_license_links": [],
+      "plan_rows": [
+        "B117"
+      ]
+    },
+    {
+      "requested_url": "https://www.iaea.org/publications",
+      "checked_at": "2026-12-13T03:58:00+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "B118"
+      ]
+    },
+    {
+      "requested_url": "https://portals.iucn.org/library/",
+      "checked_at": "2026-12-13T03:58:00+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://portals.iucn.org/library/",
+      "media_type": "text/html",
+      "prefix_bytes": 13580,
+      "prefix_sha256": "7bb0cdea5bef2e5ce936a7e17da2e6b46bdefc2e6e42377fef0bd4ca7f096c08",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Welcome to the IUCN Library System! | IUCN Library System",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B119"
+      ]
+    },
+    {
+      "requested_url": "https://opus.nlpl.eu/",
+      "checked_at": "2026-12-13T03:58:00+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://opus.nlpl.eu/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "fd79850e4ce78fe0ea8fbe5dac978b061ef2fd8b6041fcefc8710499f88b5d9f",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OPUS - Corpora",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B120"
+      ]
+    },
+    {
+      "requested_url": "https://conferences.unite.un.org/UNCorpus/",
+      "checked_at": "2026-12-13T03:58:00+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 301,
+      "redirect_host": "www.un.org",
+      "plan_rows": [
+        "B121"
+      ]
+    },
+    {
+      "requested_url": "https://joint-research-centre.ec.europa.eu/language-technology-resources/jrc-acquis_en",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://joint-research-centre.ec.europa.eu/language-technology-resources/jrc-acquis_en",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "9280a54ba67961b4da307ff72f639ff7a05d1a8c069ad798514ef06e0d1cc532",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "JRC-Acquis - Joint Research Centre - European Commission",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B122"
+      ]
+    },
+    {
+      "requested_url": "https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "16dc26721439edebc5228febba58c74cb4ffc90579b3a61718ed47cfded1ea6a",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "DGT-Translation Memory - Joint Research Centre - European Commission",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B123"
+      ]
+    },
+    {
+      "requested_url": "https://github.com/allenai/s2orc",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://github.com/allenai/s2orc",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "d4301d23664e279a2dda0ac61f7b7d98bce105fc2be0449696a88c7439eb76e3",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GitHub - allenai/s2orc: S2ORC: The Semantic Scholar Open Research Corpus: https://www.aclweb.org/anthology/2020.acl-main.447/ · GitHub",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B124"
+      ]
+    },
+    {
+      "requested_url": "https://github.com/allenai/cord19",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://github.com/allenai/cord19",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "47edd6d6404c5268b54b86065d2d2bb896f3abaf0343e092871a3fdd1a2f58d7",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GitHub - allenai/cord19: Get started with CORD-19 · GitHub",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B125"
+      ]
+    },
+    {
+      "requested_url": "https://github.com/Juris-M/citeproc-js",
+      "checked_at": "2026-12-13T03:58:05+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://github.com/zotero/citeproc-js",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "278bfc83b1e381290b56cd9e95c45de2b905879db7572bf8068a105af1fcb9e2",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GitHub - zotero/citeproc-js: A JavaScript implementation of the Citation Style Language (CSL) https://citeproc-js.readthedocs.io · GitHub",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-c2c59608e60f8d35"
+      ]
+    },
+    {
+      "requested_url": "https://aclanthology.org/",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://aclanthology.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "008fa22267e5de4ac659c905bf95fb7a04a1aacb505f5b3eb09ac7dbd210308b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ACL Anthology",
+      "declared_interface_language": "en-us",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B126"
+      ]
+    },
+    {
+      "requested_url": "https://dumps.wikimedia.org/",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://dumps.wikimedia.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 4954,
+      "prefix_sha256": "9067022b0d590108a48901603859a0c1b01aa90e419874e4748b6b9daff9c9ab",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Wikimedia Downloads",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B127"
+      ]
+    },
+    {
+      "requested_url": "https://tatoeba.org/",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://tatoeba.org/en/",
+      "media_type": "text/html",
+      "prefix_bytes": 74223,
+      "prefix_sha256": "0ccda5e3261bb2838493556e0980ddb43f81e17ea800256858d91e045199d91f",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Tatoeba: Collection of sentences and translations",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B128"
+      ]
+    },
+    {
+      "requested_url": "https://wortschatz.uni-leipzig.de/en/download/",
+      "checked_at": "2026-12-13T03:58:01+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://wortschatz.uni-leipzig.de/en/download/",
+      "media_type": "text/html",
+      "prefix_bytes": 4396,
+      "prefix_sha256": "d819929ceebf802130ab466f7015e6926dae557c0ca5747dc29d5ab75a35f714",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Making sure you're not a bot!",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B129"
+      ]
+    },
+    {
+      "requested_url": "https://plato.stanford.edu/",
+      "checked_at": "2026-12-13T03:58:02+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://plato.stanford.edu/",
+      "media_type": "text/html",
+      "prefix_bytes": 11636,
+      "prefix_sha256": "678f8b11ad07a42144a6aabb80773725a7a83822d7ff93bfc123780c48f3447c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Stanford Encyclopedia of Philosophy",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B130"
+      ]
+    },
+    {
+      "requested_url": "https://encyclopediaofmath.org/",
+      "checked_at": "2026-12-13T03:58:02+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "HTTP_ERROR",
+      "http_status": 502,
+      "plan_rows": [
+        "B131"
+      ]
+    },
+    {
+      "requested_url": "https://www.scholarpedia.org/",
+      "checked_at": "2026-12-13T03:58:02+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "SSLCertVerificationError",
+      "plan_rows": [
+        "B132"
+      ]
+    },
+    {
+      "requested_url": "https://iep.utm.edu/",
+      "checked_at": "2026-12-13T03:58:02+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://iep.utm.edu/",
+      "media_type": "text/html",
+      "prefix_bytes": 24945,
+      "prefix_sha256": "399cd706fa9dfd0eb22f4f4438fd3e8d3db261e964ede0e04c1d76f64c6150a3",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Internet Encyclopedia of Philosophy | An encyclopedia of philosophy articles written by professional philosophers.",
+      "declared_interface_language": "en-US",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B133"
+      ]
+    },
+    {
+      "requested_url": "https://earthobservatory.nasa.gov/",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 301,
+      "redirect_host": "science.nasa.gov",
+      "plan_rows": [
+        "B134"
+      ]
+    },
+    {
+      "requested_url": "https://www.physicalgeography.net/",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TRANSPORT_ERROR",
+      "error_type": "ConnectionResetError",
+      "plan_rows": [
+        "B135"
+      ],
+      "retry": {
+        "requested_url": "https://www.physicalgeography.net/",
+        "checked_at": "2026-12-13T03:59:31+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "result": "TRANSPORT_ERROR",
+        "error_type": "ConnectionResetError"
+      }
+    },
+    {
+      "requested_url": "https://geo.libretexts.org/",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://geo.libretexts.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "33bc540bf1461643f46fe0d134c990f29515b3191566a71a3191afead7c9faed",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Home - Geosciences LibreTexts",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B136"
+      ]
+    },
+    {
+      "requested_url": "https://isprs-archives.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://isprs-archives.copernicus.org/articles/",
+      "media_type": "text/html",
+      "prefix_bytes": 325,
+      "prefix_sha256": "627b55a8d8cbfc3e90bf1915301d6b635043501c64930498d0e649ef8e15b4b7",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B137",
+        "P15C-110ee7b0913e33d8"
+      ]
+    },
+    {
+      "requested_url": "https://isprs-annals.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:03+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://isprs-annals.copernicus.org/articles/",
+      "media_type": "text/html",
+      "prefix_bytes": 321,
+      "prefix_sha256": "3a55a669035a34df1b08e94fa4c08c3cd78a7193f4fc8b90aab586da295025d7",
+      "result": "HTTP_BODY_NO_PAGE_METADATA",
+      "title": null,
+      "declared_interface_language": null,
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "B138",
+        "P15C-32e97fbf75b5c3af"
+      ]
+    },
+    {
+      "requested_url": "https://www.nature.com/ncomms/",
+      "checked_at": "2026-12-13T03:58:04+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.nature.com",
+      "plan_rows": [
+        "P15C-02edb5a3da0d4468"
+      ]
+    },
+    {
+      "requested_url": "https://www.nature.com/srep/",
+      "checked_at": "2026-12-13T03:58:05+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.nature.com",
+      "plan_rows": [
+        "P15C-6e7d2c1c6d8c240a"
+      ]
+    },
+    {
+      "requested_url": "https://www.nature.com/sdata/",
+      "checked_at": "2026-12-13T03:58:06+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.nature.com",
+      "plan_rows": [
+        "P15C-c8e509537378fd6a"
+      ]
+    },
+    {
+      "requested_url": "https://www.nature.com/commsenv/",
+      "checked_at": "2026-12-13T03:58:07+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 302,
+      "redirect_host": "www.nature.com",
+      "plan_rows": [
+        "P15C-8de99c189489422e"
+      ]
+    },
+    {
+      "requested_url": "https://journals.plos.org/plosone/",
+      "checked_at": "2026-12-13T03:58:04+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.plos.org/plosone/",
+      "media_type": "text/html",
+      "prefix_bytes": 72691,
+      "prefix_sha256": "ec7bbfc7848fd6246afbd1db4773dc495acd14739ba6f1f65f2518e90a510d8e",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PLOS One",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-7478e28811793e8a"
+      ]
+    },
+    {
+      "requested_url": "https://journals.plos.org/climate/",
+      "checked_at": "2026-12-13T03:58:05+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.plos.org/climate/",
+      "media_type": "text/html",
+      "prefix_bytes": 70775,
+      "prefix_sha256": "c449cd0bef9882ada915fd543875110cc50bfef0e2e9fd24c0361ef7e27cdef2",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PLOS Climate",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-b0294957181874d8"
+      ]
+    },
+    {
+      "requested_url": "https://journals.plos.org/water/",
+      "checked_at": "2026-12-13T03:58:07+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://journals.plos.org/water/",
+      "media_type": "text/html",
+      "prefix_bytes": 71750,
+      "prefix_sha256": "8f92b9356bd5eb6d43dab79021b2ef978f0196a5d7cc74195acd2e6c33fc9a66",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PLOS Water",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-73eb4d78158e2191"
+      ]
+    },
+    {
+      "requested_url": "https://www.mdpi.com/journal/remotesensing",
+      "checked_at": "2026-12-13T03:58:04+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.mdpi.com/journal/remotesensing",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "abca5d59d168db46dfe489154cbf9e9f74e1104185a61c5355dc1920bf256e2d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Remote Sensing | Open Access Journal | MDPI",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-3cb36b7ee1679601"
+      ]
+    },
+    {
+      "requested_url": "https://www.mdpi.com/journal/ijgi",
+      "checked_at": "2026-12-13T03:58:06+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.mdpi.com/journal/ijgi",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "c90d523d1a2ba428d6029b45c1649d2cc99aa5544c20c082ab7ca8c0180d0474",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ISPRS International Journal of Geo-Information | Open Access Journal | MDPI",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-735b3e9289d47f42"
+      ]
+    },
+    {
+      "requested_url": "https://www.mdpi.com/journal/water",
+      "checked_at": "2026-12-13T03:58:09+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "P15C-56e8fdc26ebc95b9"
+      ],
+      "retry": {
+        "requested_url": "https://www.mdpi.com/journal/water",
+        "checked_at": "2026-12-13T03:59:31+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "http_status": 200,
+        "resolved_url": "https://www.mdpi.com/journal/water",
+        "media_type": "text/html",
+        "prefix_bytes": 98304,
+        "prefix_sha256": "429c1545e9e57e0a89995515ce5100ff351db681a0305632a5ec0c84ad3ad748",
+        "result": "PAGE_METADATA_OBSERVED",
+        "title": "Water | Open Access Journal | MDPI",
+        "declared_interface_language": "en",
+        "page_rights_indicators": [],
+        "page_license_links": []
+      }
+    },
+    {
+      "requested_url": "https://amt.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:04+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://amt.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "2cfd23d0aab2814462b92f4326d454fd8aed970767a8353e95824aa68eaf43f8",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "AMT - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-097ada523d59cc4f"
+      ]
+    },
+    {
+      "requested_url": "https://gmd.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:06+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://gmd.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "1036d9c07d5b22f3690ea6a6142b51fb626e68a86bb1b2fed24ec9b22b98c454",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GMD - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-ec58bc51e1e142dd"
+      ]
+    },
+    {
+      "requested_url": "https://essd.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:06+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://essd.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "56ea5cc4969df7922bea01f455ff738ff7a2980f6737de10fc25e11765304c8c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ESSD - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-da84a580c5169df5"
+      ]
+    },
+    {
+      "requested_url": "https://hess.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:07+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://hess.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "e55e9ed524dae0da2dba625bdfd1a3bf33d8aef129299a5ca4632a32e6bcdc8f",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "HESS - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-5519b7d54a7b2e26"
+      ]
+    },
+    {
+      "requested_url": "https://link.springer.com/journal/10040",
+      "checked_at": "2026-12-13T03:58:07+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 303,
+      "redirect_host": "idp.springer.com",
+      "plan_rows": [
+        "P15C-5d4796c8380d45f6"
+      ]
+    },
+    {
+      "requested_url": "https://cp.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:08+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://cp.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "747b034e02aa3de9b1f6f5842e24e549b1a3c1187ed0c35f1836ed36e783215b",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "CP - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-7152061d7b755952"
+      ]
+    },
+    {
+      "requested_url": "https://acp.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:08+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://acp.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "6951418bcc478d19b591ce059d29f172db07019438b7bb4825b152c3eea3e818",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ACP - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-e2bcec7fb89bf248"
+      ]
+    },
+    {
+      "requested_url": "https://nhess.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:08+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://nhess.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "2c66526a64100a7c50940598e78c134c1b9597da8164ad8451907c1a0b808ab3",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "NHESS - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-78a353f12b5237ae"
+      ]
+    },
+    {
+      "requested_url": "https://os.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:08+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://os.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "055b021dda72ab465e03166652c0708e53c4825892c3aad71741b77f3fabe80d",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "OS - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-1308a65671b6e41e"
+      ]
+    },
+    {
+      "requested_url": "https://egqsj.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:09+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://egqsj.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 96627,
+      "prefix_sha256": "c44f1520d1b62f29cf2a839f6ade8cd01e3e042e3a477701ce0b4cbdac64a5e8",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "EGQSJ - Recent",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [
+        "rel=license"
+      ],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "plan_rows": [
+        "P15C-718b21e9d1a1697c"
+      ]
+    },
+    {
+      "requested_url": "https://www.degruyter.com/journal/key/geo/html",
+      "checked_at": "2026-12-13T03:58:09+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "REDIRECT_REQUIRES_REVIEW",
+      "http_status": 301,
+      "redirect_host": "www.degruyterbrill.com",
+      "plan_rows": [
+        "P15C-be27a05b065727ed"
+      ]
+    },
+    {
+      "requested_url": "https://www.tandfonline.com/journals/tjom20",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "P15C-bf4f4c3e1afd0356"
+      ]
+    },
+    {
+      "requested_url": "https://www.tandfonline.com/journals/tjde20",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "P15C-176f15bc66ebd6d1"
+      ]
+    },
+    {
+      "requested_url": "https://periodicos.ufpe.br/revistas/rbgfe",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "TIMEOUT",
+      "error_type": "TimeoutError",
+      "plan_rows": [
+        "P15C-74a3d93586d4f164"
+      ],
+      "retry": {
+        "requested_url": "https://periodicos.ufpe.br/revistas/rbgfe",
+        "checked_at": "2026-12-13T03:59:33+00:00",
+        "license_scope": "ENDPOINT_ONLY",
+        "item_reuse_verified": false,
+        "http_status": 200,
+        "resolved_url": "https://periodicos.ufpe.br/revistas/rbgfe",
+        "media_type": "text/html",
+        "prefix_bytes": 98304,
+        "prefix_sha256": "ea3a63a6da138198bd67f6b39ee1fe7518b46a21d8e3779a0447eb7f73799bc6",
+        "result": "PAGE_METADATA_OBSERVED",
+        "title": "Revista Brasileira de Geografia Física",
+        "declared_interface_language": "pt-BR",
+        "page_rights_indicators": [],
+        "page_license_links": []
+      }
+    },
+    {
+      "requested_url": "https://search.ndltd.org/",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://search.ndltd.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 33582,
+      "prefix_sha256": "a14f6461665c6932cd762531e5e7a438ce9bec3f5f903eb4810c06766fd17d40",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Global ETD Search",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-4f36d4e31990d7cf"
+      ]
+    },
+    {
+      "requested_url": "https://oatd.org/",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 403,
+      "plan_rows": [
+        "P15C-cb553e11759a0324"
+      ]
+    },
+    {
+      "requested_url": "https://dspace.mit.edu/",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://dspace.mit.edu/home",
+      "media_type": "text/html",
+      "prefix_bytes": 98304,
+      "prefix_sha256": "5e5a046bf09aef9b99fd2542951fc30e32f07787604656ca82cea25a036c2585",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "MIT Open Scholarship - Home",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-e95d80c41d2e9906"
+      ]
+    },
+    {
+      "requested_url": "https://www.openarchives.org/pmh/",
+      "checked_at": "2026-12-13T03:58:10+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.openarchives.org/pmh/",
+      "media_type": "text/html",
+      "prefix_bytes": 5032,
+      "prefix_sha256": "29ba8cc63d55ca06cac4f345859ecfae4f5ef8223f2b6a985d334c57edf592b8",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Open Archives Initiative Protocol for Metadata Harvesting",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-7badc31b3833d055"
+      ]
+    },
+    {
+      "requested_url": "https://publications.copernicus.org/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://publications.copernicus.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 55324,
+      "prefix_sha256": "983e474c4772166c4b799561c92de3fcc7dec2481312c0c39c9f58cd235351d9",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Copernicus Publications - Publications",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-735b28033c525ebb"
+      ]
+    },
+    {
+      "requested_url": "https://api.plos.org/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://api.plos.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 3940,
+      "prefix_sha256": "cb80b52d17cf7a2bf6cc915a49c37720211c6b492bbb53ccdd82c29c4ae381ad",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "PLOS API | Information about available PLOS APIs.",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-4dae736a9cbf0535"
+      ]
+    },
+    {
+      "requested_url": "https://help.openalex.org/api/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://help.openalex.org/api/",
+      "media_type": "text/html",
+      "prefix_bytes": 34980,
+      "prefix_sha256": "431bc48726cbdcc910129040a5c0bcafaa9373532a5dd35929c6ca4a5c990707",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "API reference | OpenAlex Help Center",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-ed97732e19ba1b4a"
+      ]
+    },
+    {
+      "requested_url": "https://orcid.org/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://orcid.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 67349,
+      "prefix_sha256": "629d5a2e8e0a441ff573f23c8014c8f35f569f8e0f0feddfc064e4f11c3d90c5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "ORCID",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-b8e3726c39814021"
+      ]
+    },
+    {
+      "requested_url": "https://ror.org/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "result": "ACCESS_RESTRICTED",
+      "http_status": 429,
+      "plan_rows": [
+        "P15C-8d2360423e531362"
+      ]
+    },
+    {
+      "requested_url": "https://grobid.readthedocs.io/en/latest/",
+      "checked_at": "2026-12-13T03:58:11+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://grobid.readthedocs.io/en/latest/",
+      "media_type": "text/html",
+      "prefix_bytes": 40660,
+      "prefix_sha256": "649512dddf046a77c7a338e90f52833316b42e9e7701fc86724eb91de5e0cb66",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "GROBID Documentation",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-c5f38703a6c4e969"
+      ]
+    },
+    {
+      "requested_url": "https://citationstyles.org/",
+      "checked_at": "2026-12-13T03:58:12+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://citationstyles.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 19080,
+      "prefix_sha256": "dc28386d5535a458b31a816ad7c95d096b78c62d149f3a05054628aa015f30c5",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Citation Style Language - Citation Style Language",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-efee0ab52e2ff08c"
+      ]
+    },
+    {
+      "requested_url": "https://www.zotero.org/",
+      "checked_at": "2026-12-13T03:58:12+00:00",
+      "license_scope": "ENDPOINT_ONLY",
+      "item_reuse_verified": false,
+      "http_status": 200,
+      "resolved_url": "https://www.zotero.org/",
+      "media_type": "text/html",
+      "prefix_bytes": 45025,
+      "prefix_sha256": "b0b9d1bb159a3a3aa2135f874ebbce216b8aec864935de0519c80e463b5e335c",
+      "result": "PAGE_METADATA_OBSERVED",
+      "title": "Zotero | Your personal research assistant",
+      "declared_interface_language": "en",
+      "page_rights_indicators": [],
+      "page_license_links": [],
+      "plan_rows": [
+        "P15C-84a2fdfda92d2e8d"
+      ]
+    }
+  ],
+  "retry_outcomes": {
+    "TIMEOUT": 5,
+    "TRANSPORT_ERROR": 3,
+    "PAGE_METADATA_OBSERVED": 3
+  },
+  "retried_endpoints": 11,
+  "effective_endpoint_results": {
+    "PAGE_METADATA_OBSERVED": 163,
+    "TIMEOUT": 5,
+    "DNS_UNRESOLVED": 2,
+    "REDIRECT_REQUIRES_REVIEW": 14,
+    "TRANSPORT_ERROR": 9,
+    "ACCESS_RESTRICTED": 24,
+    "HTTP_ERROR": 3,
+    "HTTP_BODY_NO_PAGE_METADATA": 7
+  },
+  "effective_metadata_observations": 163,
+  "effective_rights_markup": 19,
+  "effective_cc_page_links": 3
+}

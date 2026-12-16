@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:24:33.380635+00:00",
+  "policy": "Dissertations/theses discovered via OpenAlex/HAL/ERIC/OAI-PMH remain METADATA_ONLY/LINK_ONLY until institutional record & rights are verified per thesis.",
+  "repositories": [
+    {
+      "id": "hal_tel",
+      "name": "HAL / TEL Thèses",
+      "source_ids": [
+        "MOS009",
+        "MOS037",
+        "MOS042"
+      ],
+      "protocol": "REST_JSON",
+      "filter": "fq=docType_s:THESE",
+      "live_status": "PASS"
+    },
+    {
+      "id": "openalex_dissertations",
+      "name": "OpenAlex Dissertations",
+      "source_ids": [
+        "AC09"
+      ],
+      "protocol": "REST_JSON",
+      "filter": "filter=type:dissertation",
+      "live_status": "PASS"
+    },
+    {
+      "id": "eric_etd",
+      "name": "ERIC Dissertations/Theses",
+      "source_ids": [
+        "MOS033"
+      ],
+      "protocol": "REST_JSON",
+      "filter": "publicationtype:\"Dissertations/Theses\"",
+      "live_status": "PASS"
+    },
+    {
+      "id": "diva_portal",
+      "name": "DiVA Portal Nordic ETD",
+      "source_ids": [
+        "MOS087"
+      ],
+      "protocol": "OAI_PMH",
+      "live_status": "HTTP_ERROR"
+    },
+    {
+      "id": "ndltd_oatd_mit",
+      "name": "NDLTD / OATD / MIT DSpace (Prior Observation)",
+      "source_ids": [
+        "MOS036"
+      ],
+      "live_status": "PARTIAL",
+      "prior_receipt": "execution/P15/receipt_p15_live_metadata_etd.json",
+      "observed_works": 1
+    }
+  ]
+}

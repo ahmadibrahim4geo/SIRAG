@@ -38,6 +38,8 @@
 
 ## الرؤية والهوية العلمية
 
+يعمل [مساعد مراجعة الأدبيات العلمية](integrations/literature-review-assistant/README.ar.md) مستقلًا أو مع جلسة سِرَاج الحالية وأدوات الأدلة. تتضمن حزمه التطويرية الأوامر التنفيذية وأدلة الاستخدام المحلية.
+
 **سِرَاج (SIRAG)** هو **إطار بحثي مفتوح المصدر، ومهارة وكلاء ذكاء اصطناعي محمولة، ومجموعة أدوات MCP محلية** ثنائية اللغة (العربية / الإنجليزية مع دعم متعدد اللغات)، صُمِّم خصيصًا لخدمة **البحث الجغرافي، وعلوم الأرض والجيولوجيا، والهيدرولوجيا والمياه الجوفية، والاستشعار عن بُعد، والخرائط العلمية، وإنتاج وتحكيم المخطوطات والرسائل الأكاديمية**.
 
 بدلًا من التعامل مع النماذج اللغوية كمولِّد نصي حرّ غير منضبط، يُخضِع «سِراج» كل مهمة علمية إلى **بروتوكول بحثي حتمي قابل للتدقيق، ومقيَّد بالأدلة، وغير إتلافي**:
@@ -62,6 +64,7 @@
 | **معجم GeoLex العلمي** | **20,263** مفهومًا · **2,484** عربيًا · **134** اختصارًا | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
 | **الكيانات الجغرافية والجيولوجية** | **15,873** موضعًا · **4,741** وحدة جيولوجية | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
 | **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
+| **الحزمة اللغوية العربية (`sirag-alkp` 2.0-M0)** | **50** بنكًا · **111** درسًا · **558** قاعدة · **368** مثالًا | [`knowledge/arabic/linguistic-pack/`](knowledge/arabic/linguistic-pack/) · [`docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md) |
 | **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
 | **المنصات وحزم التوزيع** | **10** منصات وكلاء · **18** حزمة موثَّقة | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
 | **الاختبارات الآلية وبوابات CI** | **464** Node · **353** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
@@ -124,7 +127,7 @@ flowchart TB
 - **الأدلة والتحقق (`EVIDENCE`):** `source-verification`, `claim-evidence-verification`, `scientific-document-intelligence`
 - **فحص وجودة البيانات (`DATA`):** `geospatial-data-inspection`, `scientific-data-quality`, `data-preparation`, `field-research`
 - **التحليل الكمي والمكاني (`ANALYSIS`):** `statistical-analysis`, `equation-validation`, `geographic-analysis`, `spatial-analysis`, `spatial-statistics`, `network-analysis`, `terrain-analysis`, `hydrological-analysis`, `multicriteria-analysis`, `remote-sensing-analysis`, `geospatial-engine-selection`
-- **اللغة والتشكيل والترجمة (`LANGUAGE`):** `arabic-proofreading`, `english-proofreading`, `academic-translation`, `arabic-diacritization`
+- **اللغة والتشكيل والترجمة (`LANGUAGE`):** `arabic-proofreading`, `english-proofreading`, `academic-translation`, `arabic-diacritization`. راجع [مسارات عمل المرحلة 15](docs/P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md) و[أدلة القبول والفجوات](execution/P15/P15_FINAL_REPORT_AR.md).
 - **الكتابة الأكاديمية (`WRITING`):** `scientific-writing`, `arabic-geographic-academic-writing`, `writing-style-learning`, `academic-writing-authenticity`
 - **التحكيم والمراجعة النقدية (`REVIEW`):** `scientific-review`, `contradiction-detection`, `thesis-consistency`, `peer-review`, `research-defense`, `reviewer-response`, `geospatial-analysis-review`
 - **الأخلاقيات والنزاهة (`INTEGRITY`):** `publication-ethics`

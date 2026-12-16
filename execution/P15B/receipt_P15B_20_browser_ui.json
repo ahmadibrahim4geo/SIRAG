@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "status_v14": "PASS",
+  "browser": "msedge-headless-playwright",
+  "dir_transitions": {
+    "initial": "rtl",
+    "en": "ltr",
+    "ar": "rtl"
+  },
+  "en_panel_title": "Arabic Linguistics & Academic Writing Settings (ALKP §8.3)",
+  "persistence_verified": true,
+  "reset_verified": true,
+  "bidi_rtl_preservation": true,
+  "console_or_page_errors": []
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "canonical": "الفاعل",
+      "classical_synonyms": [
+        "المسند إليه الفعلي"
+      ],
+      "modern_terms": [
+        "المسند إليه",
+        "subject (syntactic)"
+      ],
+      "banks": [
+        "AL01",
+        "AL21"
+      ]
+    },
+    {
+      "canonical": "نائب الفاعل",
+      "classical_synonyms": [
+        "المفعول الذي لم يُسمَّ فاعله"
+      ],
+      "modern_terms": [
+        "مسند إليه مبني للمجهول",
+        "passive subject"
+      ],
+      "banks": [
+        "AL01",
+        "AL21"
+      ]
+    },
+    {
+      "canonical": "التمييز",
+      "classical_synonyms": [
+        "التفسير",
+        "التبيين"
+      ],
+      "modern_terms": [
+        "مميّز العدد والمقدار",
+        "specification"
+      ],
+      "banks": [
+        "AL01",
+        "AL24"
+      ]
+    },
+    {
+      "canonical": "الممنوع من الصرف",
+      "classical_synonyms": [
+        "الاسم الذي لا ينصرف",
+        "غير المنصرف"
+      ],
+      "modern_terms": [
+        "الممنوع من التنوين",
+        "diptote"
+      ],
+      "banks": [
+        "AL01",
+        "AL23"
+      ]
+    },
+    {
+      "canonical": "الإعلال والإبدال",
+      "classical_synonyms": [
+        "التغيير الصرفي في حروف العلة"
+      ],
+      "modern_terms": [
+        "التناوب الصوتي الصرفي",
+        "morphophonemic alternation"
+      ],
+      "banks": [
+        "AL02",
+        "AL22"
+      ]
+    },
+    {
+      "canonical": "همزة الوصل",
+      "classical_synonyms": [
+        "ألف الوصل"
+      ],
+      "modern_terms": [
+        "همزة ابتداء غير مقطوعة",
+        "elidable hamza"
+      ],
+      "banks": [
+        "AL06"
+      ]
+    },
+    {
+      "canonical": "الإطناب والحشو",
+      "classical_synonyms": [
+        "التطويل والفضول"
+      ],
+      "modern_terms": [
+        "التكرار غير الوظيفي",
+        "redundancy / pleonasm"
+      ],
+      "banks": [
+        "AL03",
+        "AL17",
+        "AL20"
+      ]
+    },
+    {
+      "canonical": "القصر",
+      "classical_synonyms": [
+        "الحصر"
+      ],
+      "modern_terms": [
+        "تقييد النطاق الدلالي",
+        "restrictive focus"
+      ],
+      "banks": [
+        "AL03",
+        "AL42"
+      ]
+    },
+    {
+      "canonical": "التحفظ العلمي",
+      "classical_synonyms": [
+        "الاحتراز والتقييد"
+      ],
+      "modern_terms": [
+        "التحوط",
+        "hedging / epistemic modality"
+      ],
+      "banks": [
+        "AL03",
+        "AL17",
+        "AL42"
+      ]
+    },
+    {
+      "canonical": "السبك والحبك",
+      "classical_synonyms": [
+        "النظم والائتلاف"
+      ],
+      "modern_terms": [
+        "الاتساق والانسجام النصي",
+        "cohesion and coherence"
+      ],
+      "banks": [
+        "AL20",
+        "AL43"
+      ]
+    },
+    {
+      "canonical": "المنسوب والعمق",
+      "classical_synonyms": [
+        "سطح الماء وقعر البئر"
+      ],
+      "modern_terms": [
+        "hydraulic head / depth to water",
+        "water table elevation"
+      ],
+      "banks": [
+        "AL37",
+        "AL08"
+      ]
+    },
+    {
+      "canonical": "القابلية والخطر",
+      "classical_synonyms": [
+        "الاستعداد المكاني والضرر الواقع"
+      ],
+      "modern_terms": [
+        "susceptibility vs hazard vs risk"
+      ],
+      "banks": [
+        "AL34",
+        "AL36",
+        "AL38"
+      ]
+    }
+  ]
+}

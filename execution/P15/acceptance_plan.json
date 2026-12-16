@@ -1,0 +1,1400 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "execution": "LOCAL_ROUND_PARTIAL",
+  "packages": [
+    {
+      "id": "P15.00",
+      "plan_line": 139,
+      "gates": [
+        "G15-13",
+        "G15-21"
+      ]
+    },
+    {
+      "id": "P15.01",
+      "plan_line": 148,
+      "gates": [
+        "G15-01",
+        "G15-19"
+      ]
+    },
+    {
+      "id": "P15.02",
+      "plan_line": 166,
+      "gates": [
+        "G15-01",
+        "G15-19",
+        "G15-20"
+      ]
+    },
+    {
+      "id": "P15.03",
+      "plan_line": 179,
+      "gates": [
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-21"
+      ]
+    },
+    {
+      "id": "P15.04",
+      "plan_line": 195,
+      "gates": [
+        "G15-04",
+        "G15-05"
+      ]
+    },
+    {
+      "id": "P15.05",
+      "plan_line": 204,
+      "gates": [
+        "G15-06",
+        "G15-07",
+        "G15-08"
+      ]
+    },
+    {
+      "id": "P15.06",
+      "plan_line": 223,
+      "gates": [
+        "G15-04",
+        "G15-09",
+        "G15-20"
+      ]
+    },
+    {
+      "id": "P15.07",
+      "plan_line": 231,
+      "gates": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-05",
+        "G15-09",
+        "G15-10"
+      ]
+    },
+    {
+      "id": "P15.08",
+      "plan_line": 691,
+      "depends_on": [
+        "P15.17"
+      ],
+      "gates": [
+        "G15-11",
+        "G15-25"
+      ]
+    },
+    {
+      "id": "P15.09",
+      "plan_line": 692,
+      "depends_on": [
+        "P15.08"
+      ],
+      "gates": [
+        "G15-12",
+        "G15-26",
+        "G15-27"
+      ]
+    },
+    {
+      "id": "P15.10",
+      "plan_line": 669,
+      "depends_on": [
+        "P15.00"
+      ],
+      "gates": [
+        "G15-13",
+        "G15-14"
+      ]
+    },
+    {
+      "id": "P15.11",
+      "plan_line": 670,
+      "depends_on": [
+        "P15.10"
+      ],
+      "gates": [
+        "G15-14",
+        "G15-15",
+        "G15-16"
+      ]
+    },
+    {
+      "id": "P15.12",
+      "plan_line": 671,
+      "depends_on": [
+        "P15.11"
+      ],
+      "gates": [
+        "G15-15",
+        "G15-17",
+        "G15-18"
+      ]
+    },
+    {
+      "id": "P15.13",
+      "plan_line": 672,
+      "depends_on": [
+        "P15.01",
+        "P15.02",
+        "P15.05",
+        "P15.11"
+      ],
+      "gates": [
+        "G15-19",
+        "G15-20"
+      ]
+    },
+    {
+      "id": "P15.14",
+      "plan_line": 673,
+      "depends_on": [
+        "P15.03",
+        "P15.04",
+        "P15.13"
+      ],
+      "gates": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-21"
+      ]
+    },
+    {
+      "id": "P15.15",
+      "plan_line": 674,
+      "depends_on": [
+        "P15.06",
+        "P15.12",
+        "P15.13",
+        "P15.14"
+      ],
+      "gates": [
+        "G15-09",
+        "G15-20",
+        "G15-22"
+      ]
+    },
+    {
+      "id": "P15.16",
+      "plan_line": 675,
+      "depends_on": [
+        "P15.10",
+        "P15.11",
+        "P15.12",
+        "P15.13",
+        "P15.14",
+        "P15.15",
+        "P15.29",
+        "P15.30"
+      ],
+      "gates": [
+        "G15-14",
+        "G15-16",
+        "G15-23"
+      ]
+    },
+    {
+      "id": "P15.17",
+      "plan_line": 690,
+      "depends_on": [
+        "P15.07",
+        "P15.15",
+        "P15.16",
+        "P15.23",
+        "P15.31"
+      ],
+      "gates": [
+        "G15-01",
+        "G15-02",
+        "G15-03",
+        "G15-04",
+        "G15-05",
+        "G15-06",
+        "G15-07",
+        "G15-08",
+        "G15-09",
+        "G15-10",
+        "G15-11",
+        "G15-12",
+        "G15-13",
+        "G15-14",
+        "G15-15",
+        "G15-16",
+        "G15-17",
+        "G15-18",
+        "G15-19",
+        "G15-20",
+        "G15-21",
+        "G15-22",
+        "G15-23",
+        "G15-24",
+        "G15-28",
+        "G15-29",
+        "G15-30",
+        "G15-31",
+        "G15-32",
+        "G15-33",
+        "G15-34",
+        "G15-35",
+        "G15-36",
+        "G15-37",
+        "G15-38",
+        "G15-39",
+        "G15-40",
+        "G15-41",
+        "G15-42",
+        "G15-43",
+        "G15-44",
+        "G15-45",
+        "G15-46",
+        "G15-47",
+        "G15-48",
+        "G15-49",
+        "G15-50",
+        "G15-51"
+      ]
+    },
+    {
+      "id": "P15.18",
+      "plan_line": 676,
+      "depends_on": [
+        "P15.10"
+      ],
+      "gates": [
+        "G15-28",
+        "G15-29"
+      ]
+    },
+    {
+      "id": "P15.19",
+      "plan_line": 677,
+      "depends_on": [
+        "P15.11",
+        "P15.18"
+      ],
+      "gates": [
+        "G15-29",
+        "G15-30",
+        "G15-31"
+      ]
+    },
+    {
+      "id": "P15.20",
+      "plan_line": 678,
+      "depends_on": [
+        "P15.12",
+        "P15.19"
+      ],
+      "gates": [
+        "G15-32",
+        "G15-33"
+      ]
+    },
+    {
+      "id": "P15.21",
+      "plan_line": 679,
+      "depends_on": [
+        "P15.13",
+        "P15.19",
+        "P15.20"
+      ],
+      "gates": [
+        "G15-34",
+        "G15-35"
+      ]
+    },
+    {
+      "id": "P15.22",
+      "plan_line": 680,
+      "depends_on": [
+        "P15.15",
+        "P15.20",
+        "P15.21"
+      ],
+      "gates": [
+        "G15-36",
+        "G15-37"
+      ]
+    },
+    {
+      "id": "P15.23",
+      "plan_line": 681,
+      "depends_on": [
+        "P15.16",
+        "P15.22",
+        "P15.31"
+      ],
+      "gates": [
+        "G15-38",
+        "G15-39"
+      ]
+    },
+    {
+      "id": "P15.24",
+      "plan_line": 682,
+      "depends_on": [
+        "P15.10",
+        "P15.18"
+      ],
+      "gates": [
+        "G15-40",
+        "G15-41"
+      ]
+    },
+    {
+      "id": "P15.25",
+      "plan_line": 683,
+      "depends_on": [
+        "P15.11",
+        "P15.18"
+      ],
+      "gates": [
+        "G15-42"
+      ]
+    },
+    {
+      "id": "P15.26",
+      "plan_line": 684,
+      "depends_on": [
+        "P15.19",
+        "P15.24",
+        "P15.25"
+      ],
+      "gates": [
+        "G15-43",
+        "G15-44"
+      ]
+    },
+    {
+      "id": "P15.27",
+      "plan_line": 685,
+      "depends_on": [
+        "P15.24",
+        "P15.25",
+        "P15.26"
+      ],
+      "gates": [
+        "G15-45"
+      ]
+    },
+    {
+      "id": "P15.28",
+      "plan_line": 686,
+      "depends_on": [
+        "P15.20",
+        "P15.26",
+        "P15.27"
+      ],
+      "gates": [
+        "G15-46"
+      ]
+    },
+    {
+      "id": "P15.29",
+      "plan_line": 687,
+      "depends_on": [
+        "P15.28"
+      ],
+      "gates": [
+        "G15-47",
+        "G15-48"
+      ]
+    },
+    {
+      "id": "P15.30",
+      "plan_line": 688,
+      "depends_on": [
+        "P15.27",
+        "P15.28"
+      ],
+      "gates": [
+        "G15-49",
+        "G15-50"
+      ]
+    },
+    {
+      "id": "P15.31",
+      "plan_line": 689,
+      "depends_on": [
+        "P15.15",
+        "P15.22",
+        "P15.29",
+        "P15.30"
+      ],
+      "gates": [
+        "G15-51"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "G15-01",
+      "plan_line": 257,
+      "stage": "pre-push",
+      "packages": [
+        "P15.01",
+        "P15.02",
+        "P15.07",
+        "P15.14",
+        "P15.17"
+      ],
+      "requirement": "المحرك القواعدي-الصرفي الموسّع وحده (`Pure Python / CI`) — MSA Academic Heldout",
+      "target_or_metrics": "`Internal Precision ≥ 97%` · `Internal Coverage ≥ 65%` · `Final Precision ≥ 90%` · `Final Coverage ≥ 55%`",
+      "evidence_kinds": [
+        "independent-dataset",
+        "local-rules"
+      ],
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "criteria": {
+        "academic_paragraphs": {
+          "min": 1000
+        },
+        "internal_precision": {
+          "min": 0.97
+        },
+        "internal_coverage": {
+          "min": 0.65
+        },
+        "final_precision": {
+          "min": 0.9
+        },
+        "final_coverage": {
+          "min": 0.55
+        }
+      }
+    },
+    {
+      "id": "G15-02",
+      "plan_line": 258,
+      "stage": "pre-push",
+      "packages": [
+        "P15.03",
+        "P15.07",
+        "P15.14",
+        "P15.17"
+      ],
+      "requirement": "المحرك الهجين المحلي (`ONNX/Neural + SIRAG Post-Guard`) — MSA Academic Heldout",
+      "target_or_metrics": "`Internal Precision ≥ 97%` · `Internal Coverage ≥ 95%` · `Final Precision ≥ 92%` · `Final Coverage ≥ 95%` · `DER (no case) ≤ 3.5%`",
+      "evidence_kinds": [
+        "independent-dataset",
+        "local-onnx",
+        "training-overlap-audit"
+      ],
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "criteria": {
+        "academic_paragraphs": {
+          "min": 1000
+        },
+        "internal_precision": {
+          "min": 0.97
+        },
+        "internal_coverage": {
+          "min": 0.95
+        },
+        "final_precision": {
+          "min": 0.92
+        },
+        "final_coverage": {
+          "min": 0.95
+        },
+        "der_no_case": {
+          "max": 0.035
+        }
+      }
+    },
+    {
+      "id": "G15-03",
+      "plan_line": 259,
+      "stage": "pre-push",
+      "packages": [
+        "P15.03",
+        "P15.07",
+        "P15.14",
+        "P15.17"
+      ],
+      "requirement": "المحرك الهجين المحلي — Classical Held-Out الاستدلالي (`Split B` بعد تدقيق التسرب، دون استرجاع المرجع)",
+      "target_or_metrics": "`Internal Precision ≥ 97%` · `Final Precision ≥ 93%` · `Internal Coverage ≥ 95%` · `Final Coverage ≥ 95%`",
+      "evidence_kinds": [
+        "independent-dataset",
+        "local-onnx",
+        "qac-alignment",
+        "training-overlap-audit"
+      ],
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py",
+      "criteria": {
+        "internal_precision": {
+          "min": 0.97
+        },
+        "internal_coverage": {
+          "min": 0.95
+        },
+        "final_precision": {
+          "min": 0.93
+        },
+        "final_coverage": {
+          "min": 0.95
+        }
+      }
+    },
+    {
+      "id": "G15-04",
+      "plan_line": 260,
+      "stage": "pre-push",
+      "packages": [
+        "P15.03",
+        "P15.04",
+        "P15.06",
+        "P15.07",
+        "P15.17"
+      ],
+      "requirement": "سلامة الحروف والنطاقات المحمية (`Quran / EPSG / DOI / URL / Math`)",
+      "target_or_metrics": "`0` تحريف حروف أصلية (`100%` حفظ) · `0` اجتهاد تشكيلي داخل آية قرآنية",
+      "evidence_kinds": [
+        "local-onnx",
+        "protection"
+      ],
+      "implementation_entry_point": "scripts/diacritization/selective_engine.py",
+      "criteria": {
+        "base_character_changes": {
+          "min": 0,
+          "max": 0
+        },
+        "protected_verse_changes": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "G15-05",
+      "plan_line": 261,
+      "stage": "pre-push",
+      "packages": [
+        "P15.04",
+        "P15.07",
+        "P15.17"
+      ],
+      "requirement": "مدقّق الاقتباسات القرآنية (`Quranic Quotation Verifier`)",
+      "target_or_metrics": "اكتشاف 100% من الأخطاء المزروعة في آيات الاختبار مقابل `Tanzil` مع `0` إنذار كاذب على الآيات الصحيحة",
+      "evidence_kinds": [
+        "reference-text",
+        "negative-cases"
+      ],
+      "implementation_entry_point": "scripts/evaluate_p15_quran.py",
+      "criteria": {
+        "planted_error_recall": {
+          "min": 1,
+          "max": 1
+        },
+        "false_alerts": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "G15-06",
+      "plan_line": 262,
+      "stage": "pre-push",
+      "packages": [
+        "P15.05",
+        "P15.17"
+      ],
+      "requirement": "جسر المكتبة الشاملة (`Shamela Bridge + Quality Tiering S0–S3`)",
+      "target_or_metrics": "استعلام موثّق (`book_id/author/part/page`) في المسارات اللغوية الأربعة (نحو/صرف، بلاغة، معجم، بلدان) ومسارات البحث في §6 + رفض S0 من استخراج الضبط، لا من الفهرسة الوصفية المسموح بها",
+      "evidence_kinds": [
+        "licensed-local-corpus",
+        "mcp"
+      ],
+      "implementation_entry_point": "scripts/shamela_bridge.py"
+    },
+    {
+      "id": "G15-07",
+      "plan_line": 263,
+      "stage": "pre-push",
+      "packages": [
+        "P15.05",
+        "P15.17"
+      ],
+      "requirement": "فصل الجغرافيا التاريخية عن المعاصرة (`Historical Toponyms vs. GeoLex`)",
+      "target_or_metrics": "`0` خلط بين أسماء وحدود تاريخية وإحداثيات/وحدات إدارية حديثة",
+      "evidence_kinds": [
+        "historical-toponyms",
+        "geolex"
+      ],
+      "implementation_entry_point": "scripts/shamela_bridge.py"
+    },
+    {
+      "id": "G15-08",
+      "plan_line": 264,
+      "stage": "pre-push",
+      "packages": [
+        "P15.05",
+        "P15.17"
+      ],
+      "requirement": "نقاء ترخيص `MIT` (`License & Excerpt Guard`)",
+      "target_or_metrics": "`0` نصوص/مشتقات/أوزان غير مصرح بتوزيعها داخل الريبو أو ZIP",
+      "evidence_kinds": [
+        "license-audit",
+        "archive-audit"
+      ],
+      "implementation_entry_point": "scripts/check_skill_archives.py",
+      "criteria": {
+        "unlicensed_assets": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "G15-09",
+      "plan_line": 265,
+      "stage": "pre-push",
+      "packages": [
+        "P15.06",
+        "P15.07",
+        "P15.15",
+        "P15.17"
+      ],
+      "requirement": "التحقق الحي على Word 16.0 COM (`DOCX → PDF`)",
+      "target_or_metrics": "عرض صحيح للتشكيل الكامل والتعليقات النحوية/البلاغية بدون تشوه Unicode أو فقدان حواشٍ",
+      "evidence_kinds": [
+        "word-com",
+        "pdf-readback"
+      ],
+      "implementation_entry_point": "scripts/unified_docx_review.py"
+    },
+    {
+      "id": "G15-10",
+      "plan_line": 266,
+      "stage": "pre-push",
+      "packages": [
+        "P15.07",
+        "P15.17"
+      ],
+      "requirement": "بوابات الحوكمة (`overclaim_lint --strict --strict-critical`, `status_v14`, `owner_burden`)",
+      "target_or_metrics": "`0` تحذيرات وأخطاء حرجة غير معالجة؛ لا تحميل للمالك أعباء آلية، وحالات التعذر الحقيقية تسجل دون تزوير",
+      "evidence_kinds": [
+        "governance-log"
+      ],
+      "implementation_entry_point": "scripts/overclaim_lint.py",
+      "criteria": {
+        "unresolved_warnings": {
+          "min": 0,
+          "max": 0
+        },
+        "critical_issues": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "G15-11",
+      "plan_line": 267,
+      "stage": "pre-push",
+      "packages": [
+        "P15.08",
+        "P15.17"
+      ],
+      "requirement": "الحزم والتزامن القانوني (`Canonical Registry + 18/10 Archives`)",
+      "target_or_metrics": "`IN_SYNC` · `0` انحراف · كل اختبارات Node وPython خضراء",
+      "evidence_kinds": [
+        "node-suite",
+        "python-suite",
+        "archive-audit",
+        "registry-sync"
+      ],
+      "implementation_entry_point": "scripts/run_validation.py",
+      "criteria": {
+        "bundle_drift": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "G15-12",
+      "plan_line": 268,
+      "stage": "post-push",
+      "packages": [
+        "P15.09",
+        "P15.17"
+      ],
+      "requirement": "GitHub Actions CI (جميع الوظائف المطلوبة، العدد الفعلي لا 5 ثابتة) + GitHub Pages",
+      "target_or_metrics": "`conclusion: success` على الالتزام النهائي على `main`",
+      "evidence_kinds": [
+        "main-ci",
+        "pages"
+      ],
+      "implementation_entry_point": ".github/workflows/validate.yml"
+    },
+    {
+      "id": "G15-13",
+      "plan_line": 730,
+      "stage": "pre-push",
+      "packages": [
+        "P15.00",
+        "P15.10",
+        "P15.17"
+      ],
+      "requirement": "199/199 إدراجًا من الملحقين مربوطة بمعرفات موحدة (181 سجلًا مبدئيًا قبل تدقيق العائلات) + 40/40 أقسام الصورة مسجلة، التحقق من الفهرس الفعلي وكل مصدر مع سبب التعذر",
+      "target_or_metrics": "K01–K03/K25/K26, Q20, Q35",
+      "evidence_kinds": [
+        "source-samples",
+        "inventory-coverage"
+      ],
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py"
+    },
+    {
+      "id": "G15-14",
+      "plan_line": 731,
+      "stage": "pre-push",
+      "packages": [
+        "P15.10",
+        "P15.11",
+        "P15.16",
+        "P15.17"
+      ],
+      "requirement": "حقوق موثقة قبل الاستيعاب وتصنيف كل فروع السجل ومصفوفة الفجوات وإحصاء مقامات الأهلية",
+      "target_or_metrics": "K03–K08, K18, Q20, Q31",
+      "evidence_kinds": [
+        "rights-review",
+        "scope-coverage"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-15",
+      "plan_line": 732,
+      "stage": "pre-push",
+      "packages": [
+        "P15.11",
+        "P15.12",
+        "P15.17"
+      ],
+      "requirement": "فهرس موحد، استعلام قابل للاستئناف، اختبار الاسترجاع المحلي/الحي منفصلًا، قياس مستقل لكل فرع",
+      "target_or_metrics": "K04–K09, T10, Q25/Q35/Q36",
+      "evidence_kinds": [
+        "local-retrieval",
+        "live-retrieval",
+        "independent-dataset"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-16",
+      "plan_line": 733,
+      "stage": "pre-push",
+      "packages": [
+        "P15.11",
+        "P15.16",
+        "P15.17"
+      ],
+      "requirement": "إزالة التكرار مع الحفاظ على الطبعات، حماية الحقوق والخصوصية وتفريق النص المشتق",
+      "target_or_metrics": "Q31/Q32/Q38/Q43",
+      "evidence_kinds": [
+        "deduplication",
+        "rights-review",
+        "security"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-17",
+      "plan_line": 734,
+      "stage": "pre-push",
+      "packages": [
+        "P15.12",
+        "P15.17"
+      ],
+      "requirement": "Citation Card صحيحة مع اختبار هوية المرجع والموضع والدليل وعدم الاختلاق",
+      "target_or_metrics": "K09–K12, T11/T12, Q26–Q30",
+      "evidence_kinds": [
+        "identity-review",
+        "passage-readback",
+        "independent-dataset"
+      ],
+      "implementation_entry_point": "scripts/citation_integrity.mjs"
+    },
+    {
+      "id": "G15-18",
+      "plan_line": 735,
+      "stage": "pre-push",
+      "packages": [
+        "P15.12",
+        "P15.17"
+      ],
+      "requirement": "دمج اكتشاف الأدبيات والمناهج والبيانات والخرائط والبحث متعدد التخصصات",
+      "target_or_metrics": "K13–K24, T13/T14, Q20/Q42/Q44",
+      "evidence_kinds": [
+        "integrated-workflows",
+        "independent-dataset"
+      ],
+      "implementation_entry_point": "scripts/sirag_mcp.mjs"
+    },
+    {
+      "id": "G15-19",
+      "plan_line": 736,
+      "stage": "pre-push",
+      "packages": [
+        "P15.01",
+        "P15.02",
+        "P15.13",
+        "P15.17"
+      ],
+      "requirement": "بنوك الصرف والنحو والإملاء والمعجم والمصطلحات والأعلام والكتابة الرصينة، مع جرد المؤشرات L01–L47",
+      "target_or_metrics": "Q11–Q20/Q41–Q43",
+      "evidence_kinds": [
+        "language-bank-coverage"
+      ],
+      "implementation_entry_point": "knowledge/arabic-academic"
+    },
+    {
+      "id": "G15-20",
+      "plan_line": 737,
+      "stage": "pre-push",
+      "packages": [
+        "P15.02",
+        "P15.06",
+        "P15.13",
+        "P15.15",
+        "P15.17"
+      ],
+      "requirement": "تحسين التصحيح اللغوي والأسلوبي والرصانة؛ فهم السياق الكامل والحفاظ على المعنى وأسلوب الباحث",
+      "target_or_metrics": "T04–T07/T15/T16, Q15–Q24",
+      "evidence_kinds": [
+        "language-review",
+        "context-preservation"
+      ],
+      "implementation_entry_point": "scripts/unified_docx_review.py"
+    },
+    {
+      "id": "G15-21",
+      "plan_line": 738,
+      "stage": "pre-push",
+      "packages": [
+        "P15.00",
+        "P15.03",
+        "P15.14",
+        "P15.17"
+      ],
+      "requirement": "مقارنة المحركات وablation وضبط الثقة وفصل التدريب/التقييم والاسترجاع عن الاستدلال",
+      "target_or_metrics": "Q01–Q14، تقرير التسرب",
+      "evidence_kinds": [
+        "independent-dataset",
+        "local-onnx",
+        "ablation",
+        "calibration",
+        "training-overlap-audit"
+      ],
+      "implementation_entry_point": "scripts/evaluate_p15_aud03.py"
+    },
+    {
+      "id": "G15-22",
+      "plan_line": 739,
+      "stage": "pre-push",
+      "packages": [
+        "P15.15",
+        "P15.17"
+      ],
+      "requirement": "ربط جميع القدرات الموجودة بمصفوفة استهلاك المعرفة واختبارات MCP والمراجعة والتحكيم",
+      "target_or_metrics": "K24, T14/T18, Q44",
+      "evidence_kinds": [
+        "capability-matrix",
+        "mcp",
+        "review-workflows"
+      ],
+      "implementation_entry_point": "scripts/sirag_mcp.mjs"
+    },
+    {
+      "id": "G15-23",
+      "plan_line": 740,
+      "stage": "pre-push",
+      "packages": [
+        "P15.16",
+        "P15.17"
+      ],
+      "requirement": "تقرير جميع المؤشرات M1/M2/M3 بالأعداد الفعلية والفجوات؛ استيعاب كل المؤهل وفق الميزانية والحقوق؛ لا تضخيم",
+      "target_or_metrics": "K01–K46/L01–L47/T01–T40",
+      "evidence_kinds": [
+        "actual-metric-denominators",
+        "rights-review"
+      ],
+      "implementation_entry_point": "execution/P15/metrics_ledger.json"
+    },
+    {
+      "id": "G15-24",
+      "plan_line": 741,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17"
+      ],
+      "requirement": "نجاح اختبارات الانحدار P14 (كل 25 بوابة و21 E2E وكل الاختبارات القائمة)، الأمن والأداء، ≥20 ألف حالة فريدة هدف M1 مع بيان العجز",
+      "target_or_metrics": "T01–T22, Q21–Q24/Q37–Q40",
+      "evidence_kinds": [
+        "p14-regression",
+        "node-suite",
+        "python-suite",
+        "security",
+        "performance",
+        "unique-cases"
+      ],
+      "implementation_entry_point": "scripts/run_validation.py"
+    },
+    {
+      "id": "G15-25",
+      "plan_line": 742,
+      "stage": "pre-push",
+      "packages": [
+        "P15.08"
+      ],
+      "requirement": "حزم فعلية متزامنة مع سجل القدرات وREADME والموقع، اختبار clean install، hashes، لا مواد محظورة",
+      "target_or_metrics": "Q31/Q39",
+      "evidence_kinds": [
+        "archive-audit",
+        "clean-install",
+        "registry-sync"
+      ],
+      "implementation_entry_point": "scripts/check_skill_archives.py"
+    },
+    {
+      "id": "G15-26",
+      "plan_line": 743,
+      "stage": "post-push",
+      "packages": [
+        "P15.09"
+      ],
+      "requirement": "نجاح CI المطلوب على SHA النهائي على main وGitHub Pages وروابط التحميل والتحقق من Release إذا كان مطلوبًا",
+      "target_or_metrics": "Q39/Q40",
+      "evidence_kinds": [
+        "main-ci",
+        "pages",
+        "published-artifacts"
+      ],
+      "implementation_entry_point": ".github/workflows/validate.yml"
+    },
+    {
+      "id": "G15-27",
+      "plan_line": 744,
+      "stage": "post-push",
+      "packages": [
+        "P15.09"
+      ],
+      "requirement": "التقرير الموحد والمصفوفات والقيود وحالة كل فجوة دون إخفاء، إثبات عدم التراجع",
+      "target_or_metrics": "كل المؤشرات",
+      "evidence_kinds": [
+        "final-report",
+        "regression-receipts"
+      ],
+      "implementation_entry_point": "execution/P15/P15_FINAL_REPORT_AR.md"
+    },
+    {
+      "id": "G15-28",
+      "plan_line": 745,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.18"
+      ],
+      "requirement": "توحيد 199 إدراجًا؛ حفظ aliases والعائلات والخدمات، جرد كل اللغات الفعلية وعدم فقد مصدر",
+      "target_or_metrics": "K01/K25/K26/K29, Q45",
+      "evidence_kinds": [
+        "inventory-coverage",
+        "language-coverage"
+      ],
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py"
+    },
+    {
+      "id": "G15-29",
+      "plan_line": 746,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.18",
+        "P15.19"
+      ],
+      "requirement": "تحقق حي أو محلي من عينة لكل مصدر مؤهل، فصل free/read-only/metadata/account/key/restricted وحفظ دليل الحقوق",
+      "target_or_metrics": "K26–K28/K34, Q31/Q35/Q46/Q55",
+      "evidence_kinds": [
+        "source-samples",
+        "rights-review"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-30",
+      "plan_line": 747,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.19"
+      ],
+      "requirement": "خط جلب واستخراج نص علمي كامل قابل للتكرار، لا نجاح بملخص أو صفحة دخول",
+      "target_or_metrics": "K27/K31/K33, T24/T25, Q46/Q47",
+      "evidence_kinds": [
+        "live-fulltext",
+        "repeatable-extraction"
+      ],
+      "implementation_entry_point": "scripts/scientific_jats.py"
+    },
+    {
+      "id": "G15-31",
+      "plan_line": 748,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.19"
+      ],
+      "requirement": "حفظ البنية والمواقع واللغة والنص الأصلي، RTL/CJK/OCR والجداول والرموز",
+      "target_or_metrics": "T25, Q21/Q22/Q34/Q47/Q50",
+      "evidence_kinds": [
+        "format-coverage",
+        "layout-readback"
+      ],
+      "implementation_entry_point": "scripts/academic_fulltext.py"
+    },
+    {
+      "id": "G15-32",
+      "plan_line": 749,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.20"
+      ],
+      "requirement": "بحث أصلي وعابر للغات مع تقييم مستقل ومصفوفة لغة × تخصص × نوع وثيقة",
+      "target_or_metrics": "K29, T23, Q25/Q49/Q50",
+      "evidence_kinds": [
+        "independent-dataset",
+        "multilingual-retrieval"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-33",
+      "plan_line": 750,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.20"
+      ],
+      "requirement": "تحقق الأصل والطبعة والموضع والادعاء والسحب والتصحيحات واستقلال الأدلة",
+      "target_or_metrics": "K30–K32, T26, Q26–Q30/Q48/Q52",
+      "evidence_kinds": [
+        "identity-review",
+        "passage-readback",
+        "publication-updates",
+        "claim-review"
+      ],
+      "implementation_entry_point": "scripts/citation_integrity.mjs"
+    },
+    {
+      "id": "G15-34",
+      "plan_line": 751,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.21"
+      ],
+      "requirement": "إثراء البنوك العلمية متعددة اللغات والعربية الرصينة دون نسب أمثلة مولدة إلى مصدر",
+      "target_or_metrics": "L38–L43, T27/T28, Q19/Q43/Q51",
+      "evidence_kinds": [
+        "language-bank-coverage",
+        "source-provenance"
+      ],
+      "implementation_entry_point": "knowledge/arabic-academic"
+    },
+    {
+      "id": "G15-35",
+      "plan_line": 752,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.21"
+      ],
+      "requirement": "محاذاة الترجمة ومصطلحات GeoLex وحفظ المعنى والأرقام والنفي في كل لغة مؤهلة",
+      "target_or_metrics": "T27, Q17/Q41/Q51",
+      "evidence_kinds": [
+        "translation-preservation",
+        "geolex",
+        "independent-dataset"
+      ],
+      "implementation_entry_point": "scripts/tr_dia_mcp_bridge.py"
+    },
+    {
+      "id": "G15-36",
+      "plan_line": 753,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.22"
+      ],
+      "requirement": "تكامل MOS مع كل القدرات الفعلية، البحث المنهجي والتحكيم وGIS والمستندات والحزم",
+      "target_or_metrics": "K24, T30, Q44/Q39",
+      "evidence_kinds": [
+        "capability-matrix",
+        "integrated-workflows",
+        "archive-audit"
+      ],
+      "implementation_entry_point": "scripts/sirag_mcp.mjs"
+    },
+    {
+      "id": "G15-37",
+      "plan_line": 754,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.22"
+      ],
+      "requirement": "عدم تجاوز الحقوق أو خصوصية المخطوطات، الأمان والتدهور الصادق دون اشتراك إلزامي",
+      "target_or_metrics": "T24/T29, Q38/Q53/Q55",
+      "evidence_kinds": [
+        "rights-review",
+        "security",
+        "offline-degradation"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-38",
+      "plan_line": 755,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.23"
+      ],
+      "requirement": "تقرير الاستقلال والتغطية والمؤشرات الجديدة وتوزيعها بحسب اللغة والمصدر والتخصص، لا متوسط يخفي فجوة",
+      "target_or_metrics": "K25–K34/L38–L43/T23–T30, Q45–Q55",
+      "evidence_kinds": [
+        "independent-dataset",
+        "actual-metric-denominators",
+        "language-coverage"
+      ],
+      "implementation_entry_point": "execution/P15/metrics_ledger.json"
+    },
+    {
+      "id": "G15-39",
+      "plan_line": 756,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.23"
+      ],
+      "requirement": "صيانة المصدر والإصدار والحقوق وإبطال الأدلة المتأثرة مع اختبار تعطل الخدمة وإعادة التشغيل",
+      "target_or_metrics": "T29/T30, Q54/Q53",
+      "evidence_kinds": [
+        "rights-review",
+        "version-invalidation",
+        "offline-degradation"
+      ],
+      "implementation_entry_point": "scripts/academic_source_index.py"
+    },
+    {
+      "id": "G15-40",
+      "plan_line": 757,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.24"
+      ],
+      "requirement": "سجل الدوريات الفريدة والناشر وISSN واللغات والتخصصات والوصول؛ عدم عدّ المصادر المكررة",
+      "target_or_metrics": "K35/K46,T33,Q56/Q70",
+      "evidence_kinds": [
+        "journal-identities",
+        "inventory-coverage"
+      ],
+      "implementation_entry_point": "scripts/build_p15_source_inventory.py"
+    },
+    {
+      "id": "G15-41",
+      "plan_line": 758,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.24"
+      ],
+      "requirement": "تحقق الوصول المجاني لكل عينة مؤهلة ورفض الانتحال والمزاعم غير المثبتة، فهرسة مقابل النص الفعلي",
+      "target_or_metrics": "K40,T33/T40,Q56/Q59/Q69",
+      "evidence_kinds": [
+        "journal-identities",
+        "source-samples",
+        "live-fulltext"
+      ],
+      "implementation_entry_point": "scripts/literature_discovery.mjs"
+    },
+    {
+      "id": "G15-42",
+      "plan_line": 759,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.25"
+      ],
+      "requirement": "مسار ETD من الفهرس إلى المستودع الأصلي والدرجة والهوية والنسخة والحقوق؛ تعذر معلن",
+      "target_or_metrics": "K36/K37/K39,T34,Q56/Q57/Q69",
+      "evidence_kinds": [
+        "original-etd-record",
+        "source-samples",
+        "rights-review"
+      ],
+      "implementation_entry_point": "scripts/literature_discovery.mjs"
+    },
+    {
+      "id": "G15-43",
+      "plan_line": 760,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.26"
+      ],
+      "requirement": "استرجاع النصوص الكاملة وإثبات نوع النسخة وحقوقها وعينات حية منفصلة عن fixtures",
+      "target_or_metrics": "K39/K40,T35,Q59/Q69",
+      "evidence_kinds": [
+        "live-fulltext",
+        "edition-identity",
+        "rights-review"
+      ],
+      "implementation_entry_point": "scripts/academic_fulltext.py"
+    },
+    {
+      "id": "G15-44",
+      "plan_line": 761,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.26"
+      ],
+      "requirement": "استخراج نص موضعي صحيح ومقاطع وجداول ومواضع PDF/HTML دون تخمين وحماية الأمن",
+      "target_or_metrics": "T35/T40,Q58/Q60/Q63",
+      "evidence_kinds": [
+        "passage-readback",
+        "format-coverage",
+        "security"
+      ],
+      "implementation_entry_point": "scripts/academic_fulltext.py"
+    },
+    {
+      "id": "G15-45",
+      "plan_line": 762,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.27"
+      ],
+      "requirement": "تقييم جودة الدراسة بحسب تصميمها وموثوقية الدليل وحالة التصحيح والسحب",
+      "target_or_metrics": "K44,T36,Q67؛ لا مساواة سمعة المجلة بصحة الادعاء",
+      "evidence_kinds": [
+        "study-design-review",
+        "publication-updates"
+      ],
+      "implementation_entry_point": "scripts/citation_integrity.mjs"
+    },
+    {
+      "id": "G15-46",
+      "plan_line": 763,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.28"
+      ],
+      "requirement": "توحيد Citation Card، تطابق الهوية/metadata والنسخة والحقول، منع مرجع ملفق أو موضع مختلق",
+      "target_or_metrics": "K38/K42,T31,Q26/Q57/Q58/Q66",
+      "evidence_kinds": [
+        "identity-review",
+        "passage-readback",
+        "field-provenance"
+      ],
+      "implementation_entry_point": "scripts/references.mjs"
+    },
+    {
+      "id": "G15-47",
+      "plan_line": 764,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.29"
+      ],
+      "requirement": "محرك CSL فعلي وأنماط معتمدة وإصدار وlocale وتخصيص الجامعة واختبار المتن/القائمة/الحواشي",
+      "target_or_metrics": "K41,L44/L45/L47,T37,Q64",
+      "evidence_kinds": [
+        "csl-engine",
+        "independent-style-examples",
+        "language-coverage"
+      ],
+      "implementation_entry_point": "scripts/csl_processor.mjs"
+    },
+    {
+      "id": "G15-48",
+      "plan_line": 765,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.29"
+      ],
+      "requirement": "RIS/BibTeX/CSL JSON roundtrip وتوافق واجهة التصدير السابقة دون إسقاط صامت للحقول",
+      "target_or_metrics": "T31/T37,Q66/Q64",
+      "evidence_kinds": [
+        "reference-roundtrip",
+        "legacy-interop"
+      ],
+      "implementation_entry_point": "scripts/references.mjs"
+    },
+    {
+      "id": "G15-49",
+      "plan_line": 766,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.30"
+      ],
+      "requirement": "ledger لكل ادعاء ودليل مستقل، دعم/جزئي/تعارض/عدم تحقق، منع الاستشهاد بما لا يسند الادعاء",
+      "target_or_metrics": "K43,L46,T32,Q61/Q62",
+      "evidence_kinds": [
+        "claim-review",
+        "independent-dataset",
+        "passage-readback"
+      ],
+      "implementation_entry_point": "scripts/citation_integrity.mjs"
+    },
+    {
+      "id": "G15-50",
+      "plan_line": 767,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.30"
+      ],
+      "requirement": "منع تحريف معنى أو رقم أو وحدة أو مكان أو زمن أو نفي، حماية النص والاقتباس والتصحيح",
+      "target_or_metrics": "T32/T36,Q58/Q63/Q67",
+      "evidence_kinds": [
+        "claim-review",
+        "meaning-preservation",
+        "negative-cases"
+      ],
+      "implementation_entry_point": "scripts/academic_evidence.mjs"
+    },
+    {
+      "id": "G15-51",
+      "plan_line": 768,
+      "stage": "pre-push",
+      "packages": [
+        "P15.17",
+        "P15.31"
+      ],
+      "requirement": "مراجعة P14 كاملة بلا تراجع، citation graph ومتطلبات Word والتعليقات الحقيقية وحفظ المستند والقائمة",
+      "target_or_metrics": "K45,T38/T39,Q65/Q68، G15-09/20/22/24",
+      "evidence_kinds": [
+        "p14-regression",
+        "word-com",
+        "pdf-readback",
+        "citation-graph"
+      ],
+      "implementation_entry_point": "scripts/manuscript_citations.py"
+    }
+  ]
+}

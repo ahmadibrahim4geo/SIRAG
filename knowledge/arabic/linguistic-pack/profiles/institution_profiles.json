@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "policy": "Institutional guidelines apply ONLY when selected by the researcher; they never override factual truth or core Arabic grammar.",
+  "profiles": [
+    {
+      "profile_id": "sirag-geo-academic-default",
+      "title_ar": "الملف القياسي للبحث الجغرافي العربي الرصين (SIRAG Default)",
+      "writing_style": "auto_by_section",
+      "register": "specialized_academic_msa",
+      "numeral_style": "arabic_digits_consistent",
+      "citation_style": "APA 7",
+      "verification_status": "TEXT_INSPECTED",
+      "notes": "Default geographic academic profile: clear rigorous MSA, section-adaptive style, GeoLex terms, conservative edits."
+    },
+    {
+      "profile_id": "arab-journal-geographic-abstract-250",
+      "title_ar": "نموذج دورية جغرافية محكمة (ملخص <= 250 كلمة، غائب مبني للمجهول/المعلوم)",
+      "writing_style": "formal_academic",
+      "register": "high_rigor_msa",
+      "abstract_max_words": 250,
+      "citation_style": "APA 7",
+      "verification_status": "REFERENCE_CHECKED",
+      "notes": "Template placeholder for journal guides; exact university/journal guide PDF/URL must be supplied and verified per project (`G15B-33`)."
+    }
+  ]
+}

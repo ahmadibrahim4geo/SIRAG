@@ -36,6 +36,8 @@
 
 ## Vision & Scientific Identity
 
+For literature-only work, the [Literature Review Assistant](integrations/literature-review-assistant/README.md) runs independently or uses the current SIRAG advisory session and evidence tools. Its development packages contain the executable workflow and local documentation.
+
 **SIRAG** is a bilingual (Arabic / English, multilingual-aware) **open-source research framework, portable AI agent skill, and local MCP toolkit** engineered for **geography, geosciences, hydrology/groundwater, remote sensing, cartography, and rigorous academic manuscript production**.
 
 Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every scientific task inside an **auditable, evidence-bound, non-destructive research protocol**:
@@ -60,6 +62,7 @@ Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every
 | **GeoLex Scientific Lexicon** | **20,263** concepts · **2,484** Arabic · **134** acronyms | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
 | **Place & Geoscience Entities** | **15,873** places · **4,741** geological units | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
 | **Academic Content Rationalization (ACR)** | **12** banks · **600** seed records · **25** rules | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
+| **Arabic Linguistic Pack (`sirag-alkp` 2.0-M0)** | **50** banks · **111** lessons · **558** rules · **368** examples | [`knowledge/arabic/linguistic-pack/`](knowledge/arabic/linguistic-pack/) · [`docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md) |
 | **Domain Equations & Workflows** | **45** equations · **34** workflows | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
 | **Distribution Packages & Platforms** | **10** agent hosts · **18** verified archives | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
 | **Automated CI Test Suites** | **464** Node · **353** Python · **5/5** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows) |
@@ -107,6 +110,8 @@ SIRAG routes complex research work through only the roles needed for the approve
 | **Security, Privacy & Governance** | Network-deny-by-default guard, prompt-injection & secret redaction, NTFS junction / symlink / UNC / archive-slip blocking, Windows 8.3 short-path safety, medical patient-coordinate & archaeological heritage masking, workflow YAML gate (`check_workflows.py`), and overclaim lint (`--strict-critical`). | [`SECURITY.md`](SECURITY.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`DATA_LICENSES.md`](DATA_LICENSES.md) |
 
 ---
+
+Phase 15 adds local Arabic vocalization and Quranic quotation protection, scholarly source indexing, version-bound passage extraction and Word citation review. See the [workflows](docs/P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md) and [gate plan](execution/P15/acceptance_plan.json). Acceptance of the new paths is pending.
 
 ## Skills, MCP Tools & Knowledge Banks
 

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status_v14": "PARTIAL",
+  "observed_at": "2026-12-12T21:13:42+02:00",
+  "baseline_sha": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "plan_sha256": "59fc57fd87669c47f36790a709030a79e84705d899c044dd8393036bb88d3b12",
+  "academic_index": {
+    "source_scope": "Publisher-hosted bilingual title metadata",
+    "input_sha256": "a261c9cd99a40cb9389657d8a43cd1d394b81edeaa1a0efb81889e9de1acf019",
+    "works": [
+      {
+        "doi": "10.1590/2318-0331.282320220113",
+        "source_url": "https://www.scielo.br/j/rbrh/a/RKJs3Y7vGygQf4tvTMMNwXr/abstract/?lang=pt"
+      },
+      {
+        "doi": "10.1590/2318-0331.262120200117",
+        "source_url": "https://www.scielo.br/j/rbrh/a/Y6GXRT9b6ZykkycpBbrY9Mz/?format=html&lang=en"
+      }
+    ],
+    "title_languages": [
+      "en",
+      "pt"
+    ],
+    "positive_query_variants": 4,
+    "duplicate_work_results": 0,
+    "negative_checks": 4
+  },
+  "geolex": {
+    "registry": "knowledge/geolex/concepts.jsonl",
+    "registry_sha256": "01ebeb2df31f0e20424f0aeeb373f88914582b2682783b6c93c55966e79923c1",
+    "records_screened": 20263,
+    "concepts_eligible_for_reviewed_translation_pair": 0,
+    "scope": "Current local GeoLex registry with this adapter's item-level review and license requirements.",
+    "regression_scope": "Normalized glossary precedence, language-pair isolation, inflection and number/negation preservation tested via local tests."
+  },
+  "csl": {
+    "doi": "10.1590/2318-0331.262120200117",
+    "style_id": "apa-7",
+    "engine_version": "2.4.63",
+    "styles_examined": 1,
+    "citation_strings_checked": 3,
+    "style_sha256": "3917def5fc951b104d64216c3373096042368b9704ba269ca83c14ebaba889fc",
+    "formats_round_tripped": [
+      "ris",
+      "bibtex",
+      "csl"
+    ]
+  },
+  "word": {
+    "scope": "Word COM saved a synthetic fixture with 2 document-local sources",
+    "source_sha256": "4ddaaab040e081fe0b01e807f10d46d1414f1246cdc054ce792f0c42831fd603",
+    "word_citation_fields": 1,
+    "field_links": [
+      {
+        "source_tag": "Phase15Alpha",
+        "link_status": "CANDIDATE_LINK",
+        "candidate_locators": [
+          {
+            "part": "customXml/item1.xml",
+            "xml_path": "/b:Sources/b:Source[1]"
+          }
+        ]
+      },
+      {
+        "source_tag": "Phase15Beta",
+        "link_status": "CANDIDATE_LINK",
+        "candidate_locators": [
+          {
+            "part": "customXml/item1.xml",
+            "xml_path": "/b:Sources/b:Source[2]"
+          }
+        ]
+      },
+      {
+        "source_tag": "Phase15Missing",
+        "link_status": "NOT_FOUND_IN_DOCUMENT",
+        "candidate_locators": []
+      }
+    ],
+    "source_preserved": true
+  },
+  "coverage_limits": [
+    "Bilingual article metadata from two published works",
+    "No eligible local reviewed and licensed GeoLex term pairs",
+    "One CSL style and one real article identity",
+    "One synthetic document produced with Word 16.0 and audited read-only"
+  ]
+}

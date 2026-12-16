@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "section_id": "title",
+      "title_ar": "العنوان",
+      "rigor_standard": "يبين الظاهرة والمجال المكاني والزمني والمنهج عند الحاجة دون وعد يتجاوز العمل",
+      "rhetorical_mode": "توصيف محدد مقتضب",
+      "default_writing_style": "concise",
+      "forbidden": [
+        "العبارات الإنشائية",
+        "وعود تعميم غير محققة"
+      ]
+    },
+    {
+      "section_id": "abstract",
+      "title_ar": "الملخص",
+      "rigor_standard": "الغرض والطريقة والنتائج المعتمدة والحدود وفق متطلبات المجلة؛ لا يذكر نتيجة ليست في المتن",
+      "rhetorical_mode": "تلخيص علمي مكثف",
+      "default_writing_style": "concise",
+      "forbidden": [
+        "إدخال نتائج أو مراجع جديدة غير موجودة بالمتن"
+      ]
+    },
+    {
+      "section_id": "introduction",
+      "title_ar": "المقدمة",
+      "rigor_standard": "الانتقال من الإطار إلى المشكلة والفجوة، وإسناد الادعاءات المرجعية",
+      "rhetorical_mode": "سياقي استدلالي",
+      "default_writing_style": "explanatory",
+      "forbidden": [
+        "سرد إنشائي مطول عن تاريخ التخصص بلا صلة"
+      ]
+    },
+    {
+      "section_id": "problem_questions",
+      "title_ar": "مشكلة البحث والأسئلة",
+      "rigor_standard": "صياغة قابلة للبحث ومتسقة مع البيانات والتصميم",
+      "rhetorical_mode": "استفهامي تحليلي",
+      "default_writing_style": "analytical",
+      "forbidden": [
+        "أسئلة مغلقة لا تقبل القياس أو تقرر النتيجة مسبقًا"
+      ]
+    },
+    {
+      "section_id": "objectives_hypotheses",
+      "title_ar": "الأهداف والفروض",
+      "rigor_standard": "تمييز الهدف من التوقع والنتيجة؛ لا تحويل الهدف إلى حكم مثبت",
+      "rhetorical_mode": "وظيفي إجرائي",
+      "default_writing_style": "procedural_technical",
+      "forbidden": [
+        "صياغة الفرضية كحقيقة ثابتة قبل الاختبار"
+      ]
+    },
+    {
+      "section_id": "literature_review",
+      "title_ar": "الدراسات السابقة",
+      "rigor_standard": "تركيب الأدلة لا سردها؛ فصل قول كل مرجع من استنتاج المؤلف",
+      "rhetorical_mode": "مقارن نقدي تركيبي",
+      "default_writing_style": "comparative",
+      "forbidden": [
+        "عرض قائمة دراسات متتالية دون مقارنة أو محور"
+      ]
+    },
+    {
+      "section_id": "study_area",
+      "title_ar": "منطقة الدراسة",
+      "rigor_standard": "تحديد النطاق والحدود والوصف المكاني والزمني والمراجع؛ منع تبديل أسماء المواضع",
+      "rhetorical_mode": "وصفي جغرافي",
+      "default_writing_style": "descriptive_geographic",
+      "forbidden": [
+        "تبديل أسماء الأعلام الرسمية",
+        "إسقاط الإحداثيات والمرجع"
+      ]
+    },
+    {
+      "section_id": "data_methods",
+      "title_ar": "البيانات والمنهج",
+      "rigor_standard": "الإجراء والمدخلات والمعلمات والإصدارات والتحقق والقيود، وصياغة قابلة لإعادة الإنتاج",
+      "rhetorical_mode": "تقني إجرائي",
+      "default_writing_style": "procedural_technical",
+      "forbidden": [
+        "حذف CRS أو DEM أو NoData أو خطوات المعالجة"
+      ]
+    },
+    {
+      "section_id": "results",
+      "title_ar": "النتائج",
+      "rigor_standard": "عرض المؤشرات والأنماط والقيم من دون تفسير غير مسنود",
+      "rhetorical_mode": "وصفي تحليلي مضبوط",
+      "default_writing_style": "analytical",
+      "forbidden": [
+        "إقحام السببية أو التأويل الشخصي داخل عرض الأرقام"
+      ]
+    },
+    {
+      "section_id": "discussion",
+      "title_ar": "المناقشة",
+      "rigor_standard": "تفسير في حدود الأدلة ومقارنة بالدراسات وبدائل التفسير",
+      "rhetorical_mode": "تفسيري نقدي",
+      "default_writing_style": "critical",
+      "forbidden": [
+        "تعميم يتجاوز العينة أو إخفاء النتائج المخالفة"
+      ]
+    },
+    {
+      "section_id": "conclusion",
+      "title_ar": "الخاتمة",
+      "rigor_standard": "استخلاص مدعوم بما سبق، دون تقديم نتيجة جديدة",
+      "rhetorical_mode": "تركيبي موجز",
+      "default_writing_style": "concise",
+      "forbidden": [
+        "بيانات أو أرقام جديدة لم تُعرض في النتائج"
+      ]
+    },
+    {
+      "section_id": "recommendations",
+      "title_ar": "التوصيات",
+      "rigor_standard": "توصيات مشروطة بنتائج مثبتة ونطاق قابل للتنفيذ",
+      "rhetorical_mode": "تطبيقي احترازي",
+      "default_writing_style": "explanatory",
+      "forbidden": [
+        "توصيات قطعية مطلقة بلا دليل"
+      ]
+    },
+    {
+      "section_id": "maps_tables_figures",
+      "title_ar": "الخرائط والجداول والأشكال",
+      "rigor_standard": "مصطلح موحد وعنوان واضح ووحدة ومقياس ونطاق عند الحاجة، مع إحالة مطابقة للمتن",
+      "rhetorical_mode": "كارتوغرافي وتوثيقي",
+      "default_writing_style": "descriptive_geographic",
+      "forbidden": [
+        "خريطة بلا وحدة أو مصدر",
+        "تعارض الأرقام مع المتن"
+      ]
+    },
+    {
+      "section_id": "footnotes_appendices_refs",
+      "title_ar": "الحواشي والملاحق والمراجع",
+      "rigor_standard": "حفظ النصوص المحمية والتطابق والإسناد وترقيم الجداول والملاحق",
+      "rhetorical_mode": "توثيقي",
+      "default_writing_style": "formal_academic",
+      "forbidden": [
+        "تعديل الاقتباسات الحرفية أو تغيير DOI/URL"
+      ]
+    }
+  ]
+}

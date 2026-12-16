@@ -1017,9 +1017,9 @@
           <span class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <h3 data-ar="التشكيل العربي (D0–D5) وQAC 0.4 وOCR" data-en="Arabic Diacritization (D0–D5), QAC 0.4 &amp; OCR">التشكيل العربي (D0–D5) وQAC 0.4 وOCR</h3>
         </div>
-        <p data-ar="تشكيل انتقائي وكامل بدقة Q3 99.01% وMSA-20 98.48% مع حماية مطلقة للنص القرآني (Tanzil/QAC 0.4) وTesseract 5.4.0 ثلاثي اللغة." data-en="Selective/full Arabic vocalization (Q3 99.01%, MSA-20 98.48%) with Tanzil/QAC 0.4 protection and user-space Tesseract 5.4.0 (ara/eng/fra).">تشكيل انتقائي وكامل بدقة Q3 99.01% وMSA-20 98.48% مع حماية مطلقة للنص القرآني (Tanzil/QAC 0.4) وTesseract 5.4.0 ثلاثي اللغة.</p>
+        <p data-ar="تشكيل عربي ومطابقة الاقتباسات مع نسخة Tanzil محلية مسجّلة. يعرض المدقق الاختلافات للمراجعة، ويدعم المسار القواعدي أوزانًا صرفية محددة." data-en="Arabic vocalization and quotation comparison with a registered local Tanzil copy. The verifier reports discrepancies for review, and the rule-based engine covers selected morphological patterns.">تشكيل عربي ومطابقة الاقتباسات مع نسخة Tanzil محلية مسجّلة. يعرض المدقق الاختلافات للمراجعة، ويدعم المسار القواعدي أوزانًا صرفية محددة.</p>
         <div class="pillar-footer">
-          <span class="pillar-proof">Q3 99.01% · OCR CER 0.0</span>
+          <a class="pillar-proof" href="docs/P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md" data-ar="مسار عمل التشكيل" data-en="Arabic vocalization guide">مسار عمل التشكيل</a>
           <button type="button" class="pillar-action" onclick="launchPillar('diacritize','Quick')" data-ar="جرّب في الموجّه ←" data-en="Launch →">جرّب في الموجّه ←</button>
         </div>
       </article>
@@ -1255,6 +1255,140 @@
 
         <label for="wbMaxPages" data-i18n="lblMaxPages">الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)</label>
         <input type="text" id="wbMaxPages" placeholder="مثال: 8 (أو اتركه فارغًا لخانة اختيارية)" oninput="queuePrompt()">
+
+        <details id="alkpWritingPanel" style="margin-top:0.85rem; padding:0.75rem 0.9rem; border:1px solid var(--border); border-radius:10px; background:rgba(11,77,44,0.03);">
+          <summary style="cursor:pointer; font-weight:700; color:var(--green-deep);" data-i18n="alkpPanelTitle">إعدادات اللغة العربية والكتابة العلمية (ALKP §8.3)</summary>
+          <p class="small-note" style="margin:0.45rem 0 0.7rem;" data-i18n="alkpPanelDesc">تتحكم هذه الخيارات في عقد الكتابة العلمية، وحزمة المعرفة اللغوية الاختيارية (OFF/AUTO/EXPERT)، وقفل النطاق دون حفظ أي نصوص خاصة.</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.65rem;">
+            <div>
+              <label for="wbAlkpMode" data-i18n="lblAlkpMode">وضع حزمة المعرفة اللغوية (ALKP Mode)</label>
+              <select id="wbAlkpMode" onchange="buildPrompt()">
+                <option value="AUTO">AUTO — تلقائي بالميزانية (افتراضي)</option>
+                <option value="OFF">OFF — نواة SIRAG Core فقط</option>
+                <option value="LITE">LITE — تدقيق لغوي سريع (1000)</option>
+                <option value="STANDARD">STANDARD — أكاديمي وجغرافي (3500)</option>
+                <option value="EXPERT">EXPERT — تعليل معمّق وشواهد (8000)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbIntervention" data-i18n="lblIntervention">مستوى التدخل التحريري (Scope Lock)</label>
+              <select id="wbIntervention" onchange="buildPrompt()">
+                <option value="conservative_improvements">تحسينات محافظة تحفظ صوت الباحث</option>
+                <option value="correct_only">تصحيح القطعي فقط (قفل النطاق)</option>
+                <option value="editorial_rephrasing">إعادة صياغة تحريرية شاملة (بإذن)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbWritingStyle" data-i18n="lblWritingStyle">أسلوب الكتابة الأكاديمية</label>
+              <select id="wbWritingStyle" onchange="buildPrompt()">
+                <option value="auto_by_section">تلقائي حسب وظيفة القسم</option>
+                <option value="scientific_methodical">علمي منهجي صارم</option>
+                <option value="descriptive_analytical">وصفي تحليلي</option>
+                <option value="condensed_synthesis">مكثف تركيبي</option>
+                <option value="academic_formal">أكاديمي رسمي</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbSectionRole" data-i18n="lblSectionRole">وظيفة القسم أو الوحدة</label>
+              <select id="wbSectionRole" onchange="buildPrompt()">
+                <option value="whole_document">الوثيقة كاملة (Whole Document)</option>
+                <option value="abstract">الملخص (Abstract)</option>
+                <option value="introduction">المقدمة والمشكلة (Introduction)</option>
+                <option value="literature_review">الأدبيات والدراسات السابقة</option>
+                <option value="methods">المناهج والبيانات (Methods)</option>
+                <option value="results">النتائج (Results)</option>
+                <option value="discussion">المناقشة (Discussion)</option>
+                <option value="conclusion">الخاتمة والتوصيات (Conclusion)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbRegister" data-i18n="lblRegister">السجل اللغوي (Register)</label>
+              <select id="wbRegister" onchange="buildPrompt()">
+                <option value="specialized_academic_msa">الفصحى الأكاديمية المتخصصة</option>
+                <option value="formal_academic">الفصحى العلمية المحايدة</option>
+                <option value="classical_evidence">المستوى التراثي والشواهد</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbDiaMode" data-i18n="lblDiaMode">درجة التشكيل العربي (DIA)</label>
+              <select id="wbDiaMode" onchange="buildPrompt()">
+                <option value="D1">D1 — انتقائي لإزالة اللبس (افتراضي)</option>
+                <option value="CRITICAL">CRITICAL — الكلمات الحرجة والمبني للمجهول فقط</option>
+                <option value="MEDIUM">MEDIUM — تشكيل متوسط متوازن للقراءة (غير كامل)</option>
+                <option value="D2">D2 — المصطلحات والأعلام والكلمات الصعبة</option>
+                <option value="D3">D3 — ضبط البنية الداخلية والمبنيات</option>
+                <option value="EVERY_WORD">EVERY_WORD (D4) — تشكيل كل كلمة (بنية + إعراب)</option>
+                <option value="CASE_ENDINGS">CASE_ENDINGS (D5) — أواخر الإعراب فقط</option>
+                <option value="SHADDA_ONLY">SHADDA_ONLY — الشدّة والتضعيف فقط</option>
+                <option value="D0">D0 — دون تشكيل مضاف</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbExplDepth" data-i18n="lblExplDepth">عمق التعليل اللغوي</label>
+              <select id="wbExplDepth" onchange="buildPrompt()">
+                <option value="detailed">مفصّل بالقاعدة والموضع</option>
+                <option value="brief">موجز</option>
+                <option value="scholarly_with_citations">توثيقي بالشواهد والمراجع</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbTermPolicy" data-i18n="lblTermPolicy">سياسة المصطلحات</label>
+              <select id="wbTermPolicy" onchange="buildPrompt()">
+                <option value="geolex">معجم GeoLex المعياري</option>
+                <option value="arab_academy">قرارات المجامع اللغوية</option>
+                <option value="preserve_author">الاحتفاظ بمصطلح الباحث المتسق</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbReviewOutput" data-i18n="lblReviewOutput">صيغة مخرج المراجعة اللغوية</label>
+              <select id="wbReviewOutput" onchange="buildPrompt()">
+                <option value="report_only">تقرير ملاحظات فقط (دون تعديل)</option>
+                <option value="alternatives">بدائل مفسّرة للمراجعة</option>
+                <option value="revised_copy">نسخة معدلة محروسة (بإذن)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbConnectivity" data-i18n="lblConnectivity">وضع الاتصال والشبكة</label>
+              <select id="wbConnectivity" onchange="buildPrompt()">
+                <option value="LOCAL_ONLY">LOCAL_ONLY — محلي بالكامل</option>
+                <option value="ONLINE_DISCOVERY">ONLINE_DISCOVERY — اكتشاف مرجعي مأذون</option>
+                <option value="STRICT_OFFLINE">STRICT_OFFLINE — معزول تمامًا</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbDeliveryBundle" data-i18n="lblDeliveryBundle">حزمة وتنظيم المخرجات</label>
+              <select id="wbDeliveryBundle" onchange="buildPrompt()">
+                <option value="categorized_pack">حزمة مفروزة (تقرير 5 أقسام + ملونة + صافية)</option>
+                <option value="visual_only">نسخة مراجعة ملونة بالتعليقات فقط</option>
+                <option value="clean_only">نسخة منقحة صافية فقط (بعد الموافقة)</option>
+                <option value="report_only">تقرير 5 أقسام مفروز فقط</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbDiaDiffMode" data-i18n="lblDiaDiffMode">عرض فروق التشكيل (DIA Diff)</label>
+              <select id="wbDiaDiffMode" onchange="buildPrompt()">
+                <option value="atomic_breakdown">تلوين أخضر + تفصيل الحركات على مستوى الحرف</option>
+                <option value="word_only">تلوين الكلمة المشكولة فقط</option>
+                <option value="silent">تطبيق دون تلوين تمييزي</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:0.5rem; margin-top:0.55rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="wbColorByCategory" checked onchange="buildPrompt()" style="width:auto; margin:0;">
+            <span data-i18n="lblColorByCategory">تمييز الألوان حسب الفئة ومفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ركاكة #B45309 · حشو #7C3AED مشطوب · تشكيل #0B4D2C)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.5rem; margin-top:0.55rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="wbPreserveVoice" checked onchange="buildPrompt()" style="width:auto; margin:0;">
+            <span data-i18n="lblPreserveVoice">الحفاظ على صوت الباحث وأسلوبه العلمي قدر الإمكان</span>
+          </label>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;">
+            <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="saveAlkpPrefs()" data-i18n="btnAlkpSave">حفظ التفضيلات محليًا</button>
+            <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="resetAlkpPrefs()" data-i18n="btnAlkpReset">استعادة الافتراضي</button>
+            <button type="button" class="btn outline" style="padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="exportAlkpContract()" data-i18n="btnAlkpExport">تصدير WritingContract JSON</button>
+            <span id="alkpPrefStatus" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--green-deep); align-self:center;"></span>
+          </div>
+          <pre id="alkpContractPreview" dir="ltr" style="margin-top:0.6rem; max-height:150px; overflow:auto; font-size:0.78rem;"></pre>
+        </details>
       </div>
 
       <div class="card">
@@ -1624,6 +1758,25 @@ const I18N = {
     lblOutputMode: "صيغة مخرجات التدقيق / الإخراج (DOCX Mode)",
     lblPath: "مسار الملفات أو المصادر المرفقة (اختياري)",
     lblMaxPages: "الحد الأقصى للصفحات (اختياري — مثال: 8 أو 10)",
+    alkpPanelTitle: "إعدادات اللغة العربية والكتابة العلمية (ALKP §8.3)",
+    alkpPanelDesc: "تتحكم هذه الخيارات في عقد الكتابة العلمية، وحزمة المعرفة اللغوية الاختيارية (OFF/AUTO/EXPERT)، وقفل النطاق دون حفظ أي نصوص خاصة.",
+    lblAlkpMode: "وضع حزمة المعرفة اللغوية (ALKP Mode)",
+    lblIntervention: "مستوى التدخل التحريري (Scope Lock)",
+    lblWritingStyle: "أسلوب الكتابة الأكاديمية",
+    lblSectionRole: "وظيفة القسم أو الوحدة",
+    lblRegister: "السجل اللغوي (Register)",
+    lblDiaMode: "درجة التشكيل العربي (DIA)",
+    lblExplDepth: "عمق التعليل اللغوي",
+    lblTermPolicy: "سياسة المصطلحات",
+    lblReviewOutput: "صيغة مخرج المراجعة اللغوية",
+    lblConnectivity: "وضع الاتصال والشبكة",
+    lblDeliveryBundle: "حزمة وتنظيم المخرجات",
+    lblDiaDiffMode: "عرض فروق التشكيل (DIA Diff)",
+    lblColorByCategory: "تمييز الألوان حسب الفئة ومفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ركاكة #B45309 · حشو #7C3AED مشطوب · تشكيل #0B4D2C)",
+    lblPreserveVoice: "الحفاظ على صوت الباحث وأسلوبه العلمي قدر الإمكان",
+    btnAlkpSave: "حفظ التفضيلات محليًا",
+    btnAlkpReset: "استعادة الافتراضي",
+    btnAlkpExport: "تصدير WritingContract JSON",
     wbOutTitle: "هيكل الأمر الاحترافي الجاهز للاستخدام",
     btnCopy: "نسخ الأمر المعروض",
     btnCopyBlank: "نسخ هيكل فارغ [____]",
@@ -1691,6 +1844,25 @@ const I18N = {
     lblOutputMode: "DOCX Review / Output Format Mode",
     lblPath: "Authorized Local Files or References (Optional)",
     lblMaxPages: "Maximum Page Cap (Optional — e.g., 8 or 10)",
+    alkpPanelTitle: "Arabic Linguistics & Academic Writing Settings (ALKP §8.3)",
+    alkpPanelDesc: "Configures the §8.3 WritingContract, optional ALKP retrieval mode (OFF/AUTO/EXPERT), and Scope Lock without storing private manuscript text.",
+    lblAlkpMode: "ALKP Knowledge Pack Mode",
+    lblIntervention: "Editorial Intervention Level (Scope Lock)",
+    lblWritingStyle: "Academic Writing Style",
+    lblSectionRole: "Target Section Role",
+    lblRegister: "Linguistic Register",
+    lblDiaMode: "Arabic Diacritization Level (DIA)",
+    lblExplDepth: "Explanation & Provenance Depth",
+    lblTermPolicy: "Terminology Policy",
+    lblReviewOutput: "Linguistic Review Output Mode",
+    lblConnectivity: "Connectivity & Privacy Mode",
+    lblDeliveryBundle: "Output Delivery Bundle",
+    lblDiaDiffMode: "Diacritization Diff Display (DIA)",
+    lblColorByCategory: "Color-code categories & top legend (Spelling #C00000 · Grammar #1D4ED8 · Style #B45309 · Padding #7C3AED strikethrough · DIA #0B4D2C)",
+    lblPreserveVoice: "Preserve author voice and valid stylistic variants",
+    btnAlkpSave: "Save Preferences Locally",
+    btnAlkpReset: "Reset Defaults",
+    btnAlkpExport: "Export WritingContract JSON",
     wbOutTitle: "Structured Research Institute Blueprint",
     btnCopy: "Copy Prompt",
     btnCopyBlank: "Copy Blank [____] Skeleton",
@@ -2186,6 +2358,7 @@ function composePromptText(forceBlank = false) {
       ...(sectionScope ? [`- الجزء المطلوب وفئات المراجعة: ${sectionScope}${creating ? ". اربط الأجزاء المختارة بمعرّفات الخطة المعتمدة واحتفظ بترتيبها وعناوينها." : ""}`] : []),
       ...(sourceFolder ? [`- مجلد المصادر المأذون به: ${sourceFolder}. اجرده محليًا واربط الاستشهاد بموضعه في الملف.`] : []),
       `- بروفايل الخطوط الأكاديمي: ${fontProfile} | صيغة المخرج/DOCX: ${outMode}`,
+      `- عقد الكتابة ALKP (§8.3): mode=${getAlkpSettings().alkp_mode} | الأسلوب=${getAlkpSettings().writing_style} | القسم=${getAlkpSettings().section_role} | التدخل=${getAlkpSettings().intervention_level} | التشكيل=${getAlkpSettings().diacritization_mode} | المصطلح=${getAlkpSettings().term_policy} | المخرج اللغوي=${getAlkpSettings().review_output} | حزمة_التسليم=${getAlkpSettings().delivery_bundle} | ألوان_مفروزة=${getAlkpSettings().color_by_category} | فروق_التشكيل=${getAlkpSettings().dia_diff_mode}`,
       `- سياسة البيانات/الشبكة: ${policy} | لغة الصياغة: ${outLang === "bilingual" ? "العربية الفصحى مع تثبيت المصطلح الإنجليزي عند أول ورود" : "العربية الفصحى الأكاديمية الرصينة"} | التوثيق: ${cite}`,
       ``,
       `### ثانيًا: المنهجية الإلزامية وقفل النطاق:`,
@@ -2224,6 +2397,7 @@ function composePromptText(forceBlank = false) {
     ...(sectionScope ? [`- Requested sections and review categories: ${sectionScope}${creating ? ". Bind the selected sections to stable IDs in the approved outline and preserve their order and headings." : ""}`] : []),
     ...(sourceFolder ? [`- Authorized reference folder: ${sourceFolder}. Inventory it locally and bind citations to locators in the files.`] : []),
     `- Typography Profile: ${fontProfile} | Output / DOCX Mode: ${outMode}`,
+    `- ALKP WritingContract (§8.3): mode=${getAlkpSettings().alkp_mode} | style=${getAlkpSettings().writing_style} | section=${getAlkpSettings().section_role} | intervention=${getAlkpSettings().intervention_level} | dia=${getAlkpSettings().diacritization_mode} | term_policy=${getAlkpSettings().term_policy} | review_output=${getAlkpSettings().review_output} | bundle=${getAlkpSettings().delivery_bundle} | color_by_category=${getAlkpSettings().color_by_category} | dia_diff=${getAlkpSettings().dia_diff_mode}`,
     `- Policy: ${policy} | Output Language: ${outLang} | Citation Style: ${cite}`,
     ``,
     `### 2. Required Domain & Scope Execution:`,
@@ -2244,6 +2418,50 @@ function queuePrompt() {
   if (!promptFrame) promptFrame = requestAnimationFrame(buildPrompt);
 }
 
+const ALKP_STORAGE_KEY = "sirag_alkp_writing_contract_v1";
+const ALKP_DEFAULTS = {
+  writing_style: "auto_by_section",
+  section_role: "whole_document",
+  register: "specialized_academic_msa",
+  intervention_level: "conservative_improvements",
+  explanation_depth: "detailed",
+  term_policy: "geolex",
+  alkp_mode: "AUTO",
+  review_output: "report_only",
+  diacritization_mode: "D1",
+  preserve_author_voice: true,
+  connectivity_mode: "LOCAL_ONLY",
+  color_by_category: true,
+  delivery_bundle: "categorized_pack",
+  dia_diff_mode: "atomic_breakdown"
+};
+
+function getAlkpSettings() {
+  const val = (id, fb) => document.getElementById(id)?.value || fb;
+  const interv = val("wbIntervention", ALKP_DEFAULTS.intervention_level);
+  const ops = interv === "correct_only" ? ["spelling_only"] : ["comprehensive_linguistic_review"];
+  return {
+    writing_style: val("wbWritingStyle", ALKP_DEFAULTS.writing_style),
+    document_genre: val("wbGenre", "journal_article") === "research-paper" ? "journal_article" : val("wbGenre", "journal_article"),
+    section_role: val("wbSectionRole", ALKP_DEFAULTS.section_role),
+    register: val("wbRegister", ALKP_DEFAULTS.register),
+    intervention_level: interv,
+    explanation_depth: val("wbExplDepth", ALKP_DEFAULTS.explanation_depth),
+    institution_profile_id: "sirag-geo-academic-default",
+    term_policy: val("wbTermPolicy", ALKP_DEFAULTS.term_policy),
+    alkp_mode: val("wbAlkpMode", ALKP_DEFAULTS.alkp_mode),
+    review_output: val("wbReviewOutput", ALKP_DEFAULTS.review_output),
+    diacritization_mode: val("wbDiaMode", ALKP_DEFAULTS.diacritization_mode),
+    preserve_author_voice: document.getElementById("wbPreserveVoice")?.checked ?? true,
+    protected_claims: [],
+    allowed_operations: ops,
+    connectivity_mode: val("wbConnectivity", ALKP_DEFAULTS.connectivity_mode),
+    color_by_category: document.getElementById("wbColorByCategory")?.checked ?? true,
+    delivery_bundle: val("wbDeliveryBundle", ALKP_DEFAULTS.delivery_bundle),
+    dia_diff_mode: val("wbDiaDiffMode", ALKP_DEFAULTS.dia_diff_mode)
+  };
+}
+
 function buildPrompt() {
   if (promptFrame) cancelAnimationFrame(promptFrame);
   promptFrame = 0;
@@ -2260,9 +2478,20 @@ function buildPrompt() {
   outBox.dir = wb.wbLang.value === "en" ? "ltr" : "rtl";
   const prompt = composePromptText();
   if (outBox.textContent !== prompt) outBox.textContent = prompt;
-  const commands = isSource
+  const baseCommands = isSource
     ? "MCP: sirag_discover_data_sources, sirag_data_source_product\nCLI: node scripts/sirag.mjs discoverDataSourceProduct query.json\nCLI: node scripts/sirag.mjs dataSourceProduct sources.json"
     : preset.cli;
+  const alkpCfg = getAlkpSettings();
+  const previewEl = document.getElementById("alkpContractPreview");
+  if (previewEl) previewEl.textContent = JSON.stringify(alkpCfg, null, 2);
+  const alkpLine = alkpCfg.alkp_mode === "OFF"
+    ? ""
+    : `\nALKP CLI: python -m scripts.alkp.cli retrieve --query "<query>" --mode ${alkpCfg.alkp_mode}\nALKP Audit: python -m scripts.alkp.cli audit --text "<text>" --mode ${alkpCfg.alkp_mode} --contract-json ${JSON.stringify(JSON.stringify({ allowed_operations: alkpCfg.allowed_operations, alkp_mode: alkpCfg.alkp_mode }))}`;
+  const docxFlagLine = `\nDOCX Review CLI: python scripts/unified_docx_review.py input.docx --mode annotated-full-copy --target review.docx${alkpCfg.alkp_mode !== "OFF" ? ` --alkp-mode ${alkpCfg.alkp_mode}` : ""}${alkpCfg.color_by_category ? " --color-by-category" : ""}${alkpCfg.delivery_bundle === "categorized_pack" || alkpCfg.delivery_bundle === "report_only" ? " --categorized-report report.md" : ""}`;
+  const diaCliLine = (alkpCfg.diacritization_mode && !["D0", "NONE"].includes(alkpCfg.diacritization_mode))
+    ? `\nDIA CLI: python -m scripts.diacritization.cli --mode ${alkpCfg.diacritization_mode} --input-file input.docx --output-file dia.docx${alkpCfg.dia_diff_mode !== "silent" ? " --highlight --legend" : ""}${alkpCfg.dia_diff_mode === "atomic_breakdown" ? " --comments" : ""}`
+    : "";
+  const commands = baseCommands + alkpLine + docxFlagLine + diaCliLine;
   if (wb.wbCliOutput.textContent !== commands) wb.wbCliOutput.textContent = commands;
 }
 
@@ -2733,6 +2962,72 @@ document.addEventListener("keydown", ev => {
     closeUsageDrawer();
   }
 });
+
+function saveAlkpPrefs() {
+  try {
+    const cfg = getAlkpSettings();
+    localStorage.setItem(ALKP_STORAGE_KEY, JSON.stringify(cfg));
+    const st = document.getElementById("alkpPrefStatus");
+    if (st) st.textContent = LANG === "en" ? "✓ Saved locally (settings only)" : "✓ حُفظ محليًا (الإعدادات فقط)";
+  } catch {}
+}
+
+function resetAlkpPrefs() {
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal("wbWritingStyle", ALKP_DEFAULTS.writing_style);
+  setVal("wbSectionRole", ALKP_DEFAULTS.section_role);
+  setVal("wbRegister", ALKP_DEFAULTS.register);
+  setVal("wbIntervention", ALKP_DEFAULTS.intervention_level);
+  setVal("wbExplDepth", ALKP_DEFAULTS.explanation_depth);
+  setVal("wbTermPolicy", ALKP_DEFAULTS.term_policy);
+  setVal("wbAlkpMode", ALKP_DEFAULTS.alkp_mode);
+  setVal("wbReviewOutput", ALKP_DEFAULTS.review_output);
+  setVal("wbDiaMode", ALKP_DEFAULTS.diacritization_mode);
+  setVal("wbConnectivity", ALKP_DEFAULTS.connectivity_mode);
+  setVal("wbDeliveryBundle", ALKP_DEFAULTS.delivery_bundle);
+  setVal("wbDiaDiffMode", ALKP_DEFAULTS.dia_diff_mode);
+  const pv = document.getElementById("wbPreserveVoice");
+  if (pv) pv.checked = ALKP_DEFAULTS.preserve_author_voice;
+  const cb = document.getElementById("wbColorByCategory");
+  if (cb) cb.checked = ALKP_DEFAULTS.color_by_category;
+  try { localStorage.removeItem(ALKP_STORAGE_KEY); } catch {}
+  const st = document.getElementById("alkpPrefStatus");
+  if (st) st.textContent = LANG === "en" ? "↺ Reset to defaults" : "↺ تمت الاستعادة للافتراضي";
+  buildPrompt();
+}
+
+function exportAlkpContract() {
+  const txt = JSON.stringify(getAlkpSettings(), null, 2);
+  copyText(txt).then(() => {
+    const st = document.getElementById("alkpPrefStatus");
+    if (st) st.textContent = LANG === "en" ? "✓ Contract JSON copied" : "✓ نُسخ عقد WritingContract JSON";
+  }).catch(() => {});
+}
+
+(function loadAlkpPrefs() {
+  try {
+    const raw = localStorage.getItem(ALKP_STORAGE_KEY);
+    if (!raw) { buildPrompt(); return; }
+    const saved = JSON.parse(raw);
+    const map = [
+      ["wbWritingStyle", "writing_style"], ["wbSectionRole", "section_role"],
+      ["wbRegister", "register"], ["wbIntervention", "intervention_level"],
+      ["wbExplDepth", "explanation_depth"], ["wbTermPolicy", "term_policy"],
+      ["wbAlkpMode", "alkp_mode"], ["wbReviewOutput", "review_output"],
+      ["wbDiaMode", "diacritization_mode"], ["wbConnectivity", "connectivity_mode"],
+      ["wbDeliveryBundle", "delivery_bundle"], ["wbDiaDiffMode", "dia_diff_mode"]
+    ];
+    map.forEach(([id, k]) => {
+      const el = document.getElementById(id);
+      if (el && saved[k] && [...el.options].some(o => o.value === saved[k])) el.value = saved[k];
+    });
+    const pv = document.getElementById("wbPreserveVoice");
+    if (pv && typeof saved.preserve_author_voice === "boolean") pv.checked = saved.preserve_author_voice;
+    const cb = document.getElementById("wbColorByCategory");
+    if (cb && typeof saved.color_by_category === "boolean") cb.checked = saved.color_by_category;
+  } catch {}
+  buildPrompt();
+})();
 </script>
 </body>
 </html>

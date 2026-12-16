@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_sha256": "545a57de2368f85188353d3df21f2d9d87cb0be5fbf76ec6c6f93f64ff5e4d26",
+  "claim": "In the frozen public sample, 23 of 100 Crossref reference records had no matching result in the second index.",
+  "extraction": {
+    "status": "PASS",
+    "issues": [],
+    "checked": 1
+  },
+  "assessment": {
+    "status": "PASS",
+    "gaps": [
+      {
+        "gap_type": "coverage",
+        "scope_kind": "OBSERVED_SEARCH_WINDOW",
+        "statement": "A second index did not return every DOI in the fixed Crossref result window.",
+        "search_scope": "Frozen sample of 100 distinct DOI records from the exact approved Crossref query.",
+        "stop_boundary": "Four cursor pages, 100 candidates; second-index lookup restricted to these exact DOI identifiers.",
+        "limitations": "Search window and query specific. Missing second-index records may reflect index coverage or editions.",
+        "suggested_question": "Which missing second-index records can be reconciled against their primary publication records?",
+        "search_ids": [
+          "search:d9b1808cf7d2716ecd1f53dde00407da9ee11317e21cda57f137931f841ba5ca"
+        ],
+        "supporting_claim_ids": [
+          "observed-coverage"
+        ],
+        "gap_id": "gap:21e23a0fa741d7b7d12a15144f7aa5c4aa0ee02d855167b6c41e1898d1d0b730",
+        "status": "PASS",
+        "coverage": "BOUND_TO_SEARCHED_CORPUS"
+      }
+    ]
+  }
+}

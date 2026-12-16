@@ -1,0 +1,20 @@
+{
+  "literature-review-assistant-0.9.0-rc.2.zip": {
+    "sha256": "cc9faf02cbdedd88d66c3990fe27a16006a9194e61abb56c2a09f2b0dd498ec1",
+    "members": 33,
+    "protocol": "PASS",
+    "local_custody_and_arabic_fts": "PASS"
+  },
+  "sirag-framework-with-lra-0.9.0-rc.2.zip": {
+    "sha256": "b31e184fcaf0ea800298b62e5d3a230a436cb0427945400c2dccbb20a2743aa7",
+    "members": 1205,
+    "protocol": "PASS",
+    "local_custody_and_arabic_fts": "PASS",
+    "mcp": "PASS",
+    "server": {
+      "name": "sirag-mcp",
+      "version": "4.1.0"
+    },
+    "tools": 41
+  }
+}

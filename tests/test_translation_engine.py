@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from benchmarks.generators.b0_diagnostics import build_tr_b0_cases
 from scripts.translation.evaluator import compute_chrf_plus_plus, compute_mqm_score, evaluate_tr_benchmark_case
@@ -14,6 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestTranslationEngine(unittest.TestCase):
+    def test_geolex_precedence_uses_language_and_normalized_lemma(self):
+        concept = {"term_id": "aquifer", "lemma": "المِيَاه الجوفيّة", "approved_forms": ["groundwater"],
+                   "source_language": "ar", "target_language": "en", "require_approved_form": True}
+        request = {"source_text": "المياه الجوفية مورد", "target_text": "Subsurface water is a resource",
+                   "direction": "ar-en", "geolex_concept_ids": ["sirag:geolex:aquifer"]}
+        project_term = {**concept, "term_id": "local", "lemma": "المياه الجوفية", "approved_forms": ["subsurface water"]}
+        with patch("scripts.translation.pipeline.select_reviewed_geolex_terms", return_value=([concept], [])):
+            same = audit_translation_pair(**request, project_glossary=[project_term])
+            self.assertEqual(same["geolex_alignment"]["left_to_project_terms"], ["aquifer"])
+            cross = audit_translation_pair(**request, project_glossary=[{**project_term,"target_language":"fr"}])
+            self.assertEqual([row["term_id"] for row in cross["geolex_alignment"]["applied"]], ["aquifer"])
+
     def test_statistical_polarity_review_both_directions(self):
         negative = "No significant association was observed between rainfall and runoff."
         positive = "لوحظ ارتباط دال إحصائيا بين الهطول والجريان."

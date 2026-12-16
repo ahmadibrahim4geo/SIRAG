@@ -1,0 +1,14 @@
+{
+  "head": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "fetched_main": "cc70d9042f3de5c98549ac55a53398c9b6407084",
+  "local_overlay": "active P15 working tree",
+  "node": "v26.7.0",
+  "git": "git version 2.56.1.windows.2",
+  "python": "3.14.7",
+  "sqlite": "3.50.4",
+  "tesseract": "tesseract v5.4.0.20240606",
+  "word": "16.0.20625.20206",
+  "platform": "Windows",
+  "mcp": "4.1.0",
+  "plan_sha256": "fe514e76cc18b46d100926760a1ca8f5bc8750230300915a0fe76d793517a5b6"
+}

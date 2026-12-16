@@ -1,0 +1,1105 @@
+{
+  "schema_version": "1.0",
+  "links": [
+    {
+      "alkp_source_id": "AR01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR01"
+    },
+    {
+      "alkp_source_id": "AR02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR02"
+    },
+    {
+      "alkp_source_id": "AR03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR03"
+    },
+    {
+      "alkp_source_id": "AR04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR04"
+    },
+    {
+      "alkp_source_id": "AR05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR05"
+    },
+    {
+      "alkp_source_id": "AR06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR06"
+    },
+    {
+      "alkp_source_id": "AR07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR07"
+    },
+    {
+      "alkp_source_id": "AR08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR08"
+    },
+    {
+      "alkp_source_id": "AR09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR09"
+    },
+    {
+      "alkp_source_id": "AR10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR10"
+    },
+    {
+      "alkp_source_id": "AR11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR11"
+    },
+    {
+      "alkp_source_id": "AR12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR12"
+    },
+    {
+      "alkp_source_id": "AR13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR13"
+    },
+    {
+      "alkp_source_id": "AR14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR14"
+    },
+    {
+      "alkp_source_id": "AR15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR15"
+    },
+    {
+      "alkp_source_id": "AR16",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR16"
+    },
+    {
+      "alkp_source_id": "AR17",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR17"
+    },
+    {
+      "alkp_source_id": "AR18",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR18"
+    },
+    {
+      "alkp_source_id": "AR19",
+      "sirag_registry": "arabic-academic",
+      "original_id": "AR19"
+    },
+    {
+      "alkp_source_id": "B01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B01"
+    },
+    {
+      "alkp_source_id": "B02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B02"
+    },
+    {
+      "alkp_source_id": "B03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B03"
+    },
+    {
+      "alkp_source_id": "B04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B04"
+    },
+    {
+      "alkp_source_id": "B05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B05"
+    },
+    {
+      "alkp_source_id": "B06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B06"
+    },
+    {
+      "alkp_source_id": "B07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B07"
+    },
+    {
+      "alkp_source_id": "B08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B08"
+    },
+    {
+      "alkp_source_id": "B09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B09"
+    },
+    {
+      "alkp_source_id": "B10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B10"
+    },
+    {
+      "alkp_source_id": "B11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B11"
+    },
+    {
+      "alkp_source_id": "B12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "B12"
+    },
+    {
+      "alkp_source_id": "WR01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR01"
+    },
+    {
+      "alkp_source_id": "WR02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR02"
+    },
+    {
+      "alkp_source_id": "WR03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR03"
+    },
+    {
+      "alkp_source_id": "WR04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR04"
+    },
+    {
+      "alkp_source_id": "WR05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR05"
+    },
+    {
+      "alkp_source_id": "WR06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR06"
+    },
+    {
+      "alkp_source_id": "WR07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR07"
+    },
+    {
+      "alkp_source_id": "WR08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR08"
+    },
+    {
+      "alkp_source_id": "WR09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR09"
+    },
+    {
+      "alkp_source_id": "WR10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR10"
+    },
+    {
+      "alkp_source_id": "WR11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR11"
+    },
+    {
+      "alkp_source_id": "WR12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR12"
+    },
+    {
+      "alkp_source_id": "WR13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR13"
+    },
+    {
+      "alkp_source_id": "WR14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR14"
+    },
+    {
+      "alkp_source_id": "WR15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "WR15"
+    },
+    {
+      "alkp_source_id": "NLP01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP01"
+    },
+    {
+      "alkp_source_id": "NLP02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP02"
+    },
+    {
+      "alkp_source_id": "NLP03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP03"
+    },
+    {
+      "alkp_source_id": "NLP04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP04"
+    },
+    {
+      "alkp_source_id": "NLP05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP05"
+    },
+    {
+      "alkp_source_id": "NLP06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP06"
+    },
+    {
+      "alkp_source_id": "NLP07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP07"
+    },
+    {
+      "alkp_source_id": "NLP08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP08"
+    },
+    {
+      "alkp_source_id": "NLP09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP09"
+    },
+    {
+      "alkp_source_id": "NLP10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP10"
+    },
+    {
+      "alkp_source_id": "NLP11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP11"
+    },
+    {
+      "alkp_source_id": "NLP12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP12"
+    },
+    {
+      "alkp_source_id": "NLP13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP13"
+    },
+    {
+      "alkp_source_id": "NLP14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP14"
+    },
+    {
+      "alkp_source_id": "NLP15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP15"
+    },
+    {
+      "alkp_source_id": "NLP16",
+      "sirag_registry": "arabic-academic",
+      "original_id": "NLP16"
+    },
+    {
+      "alkp_source_id": "SPEC-UNDRR",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-UNDRR"
+    },
+    {
+      "alkp_source_id": "SPEC-IPCC-AR6",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-IPCC-AR6"
+    },
+    {
+      "alkp_source_id": "SPEC-WMO",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-WMO"
+    },
+    {
+      "alkp_source_id": "SPEC-OGC",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-OGC"
+    },
+    {
+      "alkp_source_id": "SPEC-EPSG",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-EPSG"
+    },
+    {
+      "alkp_source_id": "SPEC-USGS",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-USGS"
+    },
+    {
+      "alkp_source_id": "SPEC-Copernicus",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-Copernicus"
+    },
+    {
+      "alkp_source_id": "SPEC-Esri",
+      "sirag_registry": "arabic-academic",
+      "original_id": "SPEC-Esri"
+    },
+    {
+      "alkp_source_id": "XAR01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR01"
+    },
+    {
+      "alkp_source_id": "XAR02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR02"
+    },
+    {
+      "alkp_source_id": "XAR03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR03"
+    },
+    {
+      "alkp_source_id": "XAR04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR04"
+    },
+    {
+      "alkp_source_id": "XAR05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR05"
+    },
+    {
+      "alkp_source_id": "XAR06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR06"
+    },
+    {
+      "alkp_source_id": "XAR07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR07"
+    },
+    {
+      "alkp_source_id": "XAR08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR08"
+    },
+    {
+      "alkp_source_id": "XAR09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR09"
+    },
+    {
+      "alkp_source_id": "XAR10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR10"
+    },
+    {
+      "alkp_source_id": "XAR11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR11"
+    },
+    {
+      "alkp_source_id": "XAR12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR12"
+    },
+    {
+      "alkp_source_id": "XAR13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR13"
+    },
+    {
+      "alkp_source_id": "XAR14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR14"
+    },
+    {
+      "alkp_source_id": "XAR15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR15"
+    },
+    {
+      "alkp_source_id": "XAR16",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR16"
+    },
+    {
+      "alkp_source_id": "XAR17",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XAR17"
+    },
+    {
+      "alkp_source_id": "XWR01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR01"
+    },
+    {
+      "alkp_source_id": "XWR02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR02"
+    },
+    {
+      "alkp_source_id": "XWR03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR03"
+    },
+    {
+      "alkp_source_id": "XWR04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR04"
+    },
+    {
+      "alkp_source_id": "XWR05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR05"
+    },
+    {
+      "alkp_source_id": "XWR06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR06"
+    },
+    {
+      "alkp_source_id": "XWR07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR07"
+    },
+    {
+      "alkp_source_id": "XWR08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR08"
+    },
+    {
+      "alkp_source_id": "XWR09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR09"
+    },
+    {
+      "alkp_source_id": "XWR10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR10"
+    },
+    {
+      "alkp_source_id": "XWR11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR11"
+    },
+    {
+      "alkp_source_id": "XWR12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR12"
+    },
+    {
+      "alkp_source_id": "XWR13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR13"
+    },
+    {
+      "alkp_source_id": "XWR14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR14"
+    },
+    {
+      "alkp_source_id": "XWR15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR15"
+    },
+    {
+      "alkp_source_id": "XWR16",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR16"
+    },
+    {
+      "alkp_source_id": "XWR17",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR17"
+    },
+    {
+      "alkp_source_id": "XWR18",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XWR18"
+    },
+    {
+      "alkp_source_id": "XEX01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX01"
+    },
+    {
+      "alkp_source_id": "XEX02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX02"
+    },
+    {
+      "alkp_source_id": "XEX03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX03"
+    },
+    {
+      "alkp_source_id": "XEX04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX04"
+    },
+    {
+      "alkp_source_id": "XEX05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX05"
+    },
+    {
+      "alkp_source_id": "XEX06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XEX06"
+    },
+    {
+      "alkp_source_id": "XGIS01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS01"
+    },
+    {
+      "alkp_source_id": "XGIS02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS02"
+    },
+    {
+      "alkp_source_id": "XGIS03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS03"
+    },
+    {
+      "alkp_source_id": "XGIS04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS04"
+    },
+    {
+      "alkp_source_id": "XGIS05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS05"
+    },
+    {
+      "alkp_source_id": "XGIS06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS06"
+    },
+    {
+      "alkp_source_id": "XGIS07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS07"
+    },
+    {
+      "alkp_source_id": "XGIS08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XGIS08"
+    },
+    {
+      "alkp_source_id": "XNLP01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XNLP01"
+    },
+    {
+      "alkp_source_id": "XNLP02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XNLP02"
+    },
+    {
+      "alkp_source_id": "XNLP03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XNLP03"
+    },
+    {
+      "alkp_source_id": "XNLP04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XNLP04"
+    },
+    {
+      "alkp_source_id": "XB01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB01"
+    },
+    {
+      "alkp_source_id": "XB02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB02"
+    },
+    {
+      "alkp_source_id": "XB03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB03"
+    },
+    {
+      "alkp_source_id": "XB04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB04"
+    },
+    {
+      "alkp_source_id": "XB05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB05"
+    },
+    {
+      "alkp_source_id": "XB06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB06"
+    },
+    {
+      "alkp_source_id": "XB07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB07"
+    },
+    {
+      "alkp_source_id": "XB08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB08"
+    },
+    {
+      "alkp_source_id": "XB09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB09"
+    },
+    {
+      "alkp_source_id": "XB10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB10"
+    },
+    {
+      "alkp_source_id": "XB11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB11"
+    },
+    {
+      "alkp_source_id": "XB12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB12"
+    },
+    {
+      "alkp_source_id": "XB13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB13"
+    },
+    {
+      "alkp_source_id": "XB14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "XB14"
+    },
+    {
+      "alkp_source_id": "GRS-01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-01"
+    },
+    {
+      "alkp_source_id": "GRS-02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-02"
+    },
+    {
+      "alkp_source_id": "GRS-03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-03"
+    },
+    {
+      "alkp_source_id": "GRS-04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-04"
+    },
+    {
+      "alkp_source_id": "GRS-05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-05"
+    },
+    {
+      "alkp_source_id": "GRS-06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-06"
+    },
+    {
+      "alkp_source_id": "GRS-07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-07"
+    },
+    {
+      "alkp_source_id": "GRS-08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-08"
+    },
+    {
+      "alkp_source_id": "GRS-09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-09"
+    },
+    {
+      "alkp_source_id": "GRS-10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-10"
+    },
+    {
+      "alkp_source_id": "GRS-11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-11"
+    },
+    {
+      "alkp_source_id": "GRS-12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-12"
+    },
+    {
+      "alkp_source_id": "GRS-13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-13"
+    },
+    {
+      "alkp_source_id": "GRS-14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-14"
+    },
+    {
+      "alkp_source_id": "GRS-15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-15"
+    },
+    {
+      "alkp_source_id": "GRS-16",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-16"
+    },
+    {
+      "alkp_source_id": "GRS-17",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-17"
+    },
+    {
+      "alkp_source_id": "GRS-18",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-18"
+    },
+    {
+      "alkp_source_id": "GRS-19",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-19"
+    },
+    {
+      "alkp_source_id": "GRS-20",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-20"
+    },
+    {
+      "alkp_source_id": "GRS-21",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-21"
+    },
+    {
+      "alkp_source_id": "GRS-22",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-22"
+    },
+    {
+      "alkp_source_id": "GRS-23",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-23"
+    },
+    {
+      "alkp_source_id": "GRS-24",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-24"
+    },
+    {
+      "alkp_source_id": "GRS-25",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-25"
+    },
+    {
+      "alkp_source_id": "GRS-26",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-26"
+    },
+    {
+      "alkp_source_id": "GRS-27",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-27"
+    },
+    {
+      "alkp_source_id": "GRS-28",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-28"
+    },
+    {
+      "alkp_source_id": "GRS-29",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-29"
+    },
+    {
+      "alkp_source_id": "GRS-30",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-30"
+    },
+    {
+      "alkp_source_id": "GRS-31",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-31"
+    },
+    {
+      "alkp_source_id": "GRS-32",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-32"
+    },
+    {
+      "alkp_source_id": "GRS-33",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-33"
+    },
+    {
+      "alkp_source_id": "GRS-34",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-34"
+    },
+    {
+      "alkp_source_id": "GRS-35",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-35"
+    },
+    {
+      "alkp_source_id": "GRS-36",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-36"
+    },
+    {
+      "alkp_source_id": "GRS-37",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-37"
+    },
+    {
+      "alkp_source_id": "GRS-38",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-38"
+    },
+    {
+      "alkp_source_id": "GRS-39",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-39"
+    },
+    {
+      "alkp_source_id": "GRS-40",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-40"
+    },
+    {
+      "alkp_source_id": "GRS-41",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-41"
+    },
+    {
+      "alkp_source_id": "GRS-42",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-42"
+    },
+    {
+      "alkp_source_id": "GRS-43",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-43"
+    },
+    {
+      "alkp_source_id": "GRS-44",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRS-44"
+    },
+    {
+      "alkp_source_id": "GRB-01",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-01"
+    },
+    {
+      "alkp_source_id": "GRB-02",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-02"
+    },
+    {
+      "alkp_source_id": "GRB-03",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-03"
+    },
+    {
+      "alkp_source_id": "GRB-04",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-04"
+    },
+    {
+      "alkp_source_id": "GRB-05",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-05"
+    },
+    {
+      "alkp_source_id": "GRB-06",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-06"
+    },
+    {
+      "alkp_source_id": "GRB-07",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-07"
+    },
+    {
+      "alkp_source_id": "GRB-08",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-08"
+    },
+    {
+      "alkp_source_id": "GRB-09",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-09"
+    },
+    {
+      "alkp_source_id": "GRB-10",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-10"
+    },
+    {
+      "alkp_source_id": "GRB-11",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-11"
+    },
+    {
+      "alkp_source_id": "GRB-12",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-12"
+    },
+    {
+      "alkp_source_id": "GRB-13",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-13"
+    },
+    {
+      "alkp_source_id": "GRB-14",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-14"
+    },
+    {
+      "alkp_source_id": "GRB-15",
+      "sirag_registry": "arabic-academic",
+      "original_id": "GRB-15"
+    },
+    {
+      "alkp_source_id": "MOS-AR01",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR01",
+      "title": "المكتبة الشاملة"
+    },
+    {
+      "alkp_source_id": "MOS-AR02",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR02",
+      "title": "جامع الكتب الإسلامية"
+    },
+    {
+      "alkp_source_id": "MOS-AR03",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR03",
+      "title": "المكتبة الوقفية"
+    },
+    {
+      "alkp_source_id": "MOS-AR04",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR04",
+      "title": "خِزانة"
+    },
+    {
+      "alkp_source_id": "MOS-AR05",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR05",
+      "title": "المكتبة الأم"
+    },
+    {
+      "alkp_source_id": "MOS-AR06",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR06",
+      "title": "مؤسسة هنداوي"
+    },
+    {
+      "alkp_source_id": "MOS-AR07",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR07",
+      "title": "Arabic Collections Online"
+    },
+    {
+      "alkp_source_id": "MOS-AR08",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR08",
+      "title": "الورّاق"
+    },
+    {
+      "alkp_source_id": "MOS-AR09",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR09",
+      "title": "تراث"
+    },
+    {
+      "alkp_source_id": "MOS-AR10",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AR10",
+      "title": "أرشيف الشارخ"
+    },
+    {
+      "alkp_source_id": "MOS-TX01",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "TX01",
+      "title": "OpenITI"
+    },
+    {
+      "alkp_source_id": "MOS-TX02",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "TX02",
+      "title": "KITAB"
+    },
+    {
+      "alkp_source_id": "MOS-TX03",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "TX03",
+      "title": "ويكي مصدر العربية"
+    },
+    {
+      "alkp_source_id": "MOS-TX04",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "TX04",
+      "title": "Project Gutenberg"
+    },
+    {
+      "alkp_source_id": "MOS-TX05",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "TX05",
+      "title": "Arabic E-Book Corpus"
+    },
+    {
+      "alkp_source_id": "MOS-AC01",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AC01",
+      "title": "بنك المعرفة المصري"
+    },
+    {
+      "alkp_source_id": "MOS-AC02",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AC02",
+      "title": "المجلات العلمية المصرية"
+    },
+    {
+      "alkp_source_id": "MOS-AC03",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AC03",
+      "title": "دار المنظومة"
+    },
+    {
+      "alkp_source_id": "MOS-AC04",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AC04",
+      "title": "المنهل"
+    },
+    {
+      "alkp_source_id": "MOS-AC05",
+      "sirag_registry": "mos_source_crosswalk",
+      "original_id": "AC05",
+      "title": "DOAB"
+    }
+  ]
+}

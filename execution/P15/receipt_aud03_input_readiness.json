@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status_v14": "BLOCKED_EXTERNAL",
+  "observed_at": "2026-12-12T18:30:58Z",
+  "scope": "P15.07 frozen benchmark input review and pre-inference validation",
+  "academic_paragraphs_required": 1000,
+  "qualified_paragraphs_admitted_in_this_review": 0,
+  "reviewed_candidates": [
+    {
+      "name": "OptDiac",
+      "source_url": "https://aclanthology.org/L16-1577/",
+      "reviewed_scope": "Corpus description and conclusion",
+      "finding": "Manual diacritization is documented for multiple genres. No released, rights-cleared academic split meeting the paragraph and discipline requirements was located in this review."
+    },
+    {
+      "name": "Alkhalil Corpus",
+      "source_url": "https://aclanthology.org/2026.abjadnlp-1.27/",
+      "reviewed_scope": "Annotation and future work",
+      "finding": "The published annotation covers themes and lemmas. The authors list adding diacritized forms as future work."
+    },
+    {
+      "name": "KSAA-2026 Shared Task",
+      "source_url": "https://arai.ksaa.gov.sa/sharedTask2026/",
+      "reviewed_scope": "Task and data description",
+      "finding": "Fully diacritized spoken transcripts covering MSA and dialects. No academic prose benchmark identified."
+    },
+    {
+      "name": "CATT evaluation benchmark",
+      "source_url": "https://arxiv.org/html/2407.03236#S3.SS2",
+      "reviewed_scope": "Published benchmark description",
+      "finding": "742 expert-diacritized sentences from a news source. The paper evaluates CATT on this benchmark."
+    }
+  ],
+  "training_inventory": {
+    "model": "CATT EO INT8",
+    "source_urls": [
+      "https://arxiv.org/html/2407.03236#S3.SS1",
+      "https://github.com/abjadai/catt"
+    ],
+    "observed": "The paper names filtered Tashkeela and describes pretraining samples collected from X and news. The repository links a supervised training asset.",
+    "missing": "A complete version-bound inventory or reviewed overlap audit for the selected model and the frozen academic and classical samples was not located. The supervised asset does not certify the pretraining coverage.",
+    "overlap_checked_cases": 0
+  },
+  "validation": {
+    "status": "PASS_LOCAL_REGRESSION_TESTS",
+    "tests_passed": 16,
+    "frozen_guard": "Requires the seven planned disciplines, aligned references and training evidence bound to the model, split, and case denominator before held-out inference.",
+    "gate_approval": "NOT_RUN"
+  },
+  "live_diagnostic": {
+    "acceptance_use": "DIAGNOSTIC_ONLY",
+    "environment": {
+      "python": "3.13.7",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.2.0",
+      "provider": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "model_sha256": "59ba20d02a4b507a6b816a9b46b1230ba73d341c6731aa48da5de99388a39fca",
+    "observed_result_sha256": "1556616864541535a94a21a59afc3a63fc35b98c338b7c23d7f0f0d65c69fd6d",
+    "matches_historical_scores": true,
+    "strata": {
+      "sadeeddiac25_original": {
+        "supplied_cases": 454,
+        "scored_cases": 446,
+        "internal_precision": 0.9634628686969015,
+        "internal_coverage": 0.9369693337328938,
+        "final_precision": 0.8737605643175618,
+        "final_coverage": 0.9137720156555773,
+        "der_no_case": 0.07560004138216429
+      },
+      "wikinews2024": {
+        "supplied_cases": 356,
+        "scored_cases": 356,
+        "internal_precision": 0.957280701754386,
+        "internal_coverage": 0.757865617917611,
+        "final_precision": 0.8832067510548524,
+        "final_coverage": 0.8027460576400217,
+        "der_no_case": 0.22701972886586574
+      },
+      "tanzil_heldout_diagnostic": {
+        "supplied_cases": 1247,
+        "scored_cases": 1218,
+        "internal_precision": 0.9525098615515508,
+        "internal_coverage": 0.9796194611160771,
+        "final_precision": 0.8704052780395853,
+        "final_coverage": 0.9773801146074194,
+        "der_no_case": 0.053170063642954964
+      }
+    }
+  }
+}

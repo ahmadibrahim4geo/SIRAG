@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "status_v14": "PASS",
+  "build": {
+    "status": "PASS",
+    "archive_name": "sirag-alkp-dev.zip",
+    "sha256": "e36607e64ab507ddfbe1496fce27dd8c22046182868e2c285bae4520bbc72c45",
+    "entries_count": 198,
+    "size_bytes": 1265265
+  },
+  "install_verified": {
+    "status": "PASS",
+    "installed_entries": 198,
+    "user_prefs_preserved": false
+  },
+  "remove_verified": {
+    "status": "PASS",
+    "removed": true,
+    "user_prefs_preserved": true
+  },
+  "sqlite_included_in_alkp_archive": true,
+  "sqlite_excluded_from_sirag_full_bundle": true
+}
