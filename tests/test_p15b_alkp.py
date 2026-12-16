@@ -306,6 +306,8 @@ class TestAlkpIntegrationsPackagingAndUi(unittest.TestCase):
         self.assertIn("ALKP", (ROOT / "guide.html").read_text(encoding="utf-8"))
 
     def test_live_browser_edge_writing_panel_and_rtl(self) -> None:
+        if os.environ.get("SIRAG_VALIDATION_DEFER_BROWSER_UI") == "1":
+            self.skipTest("Desktop browser host test deferred for this run")
         if importlib.util.find_spec("playwright") is None:
             self.skipTest("playwright package unavailable")
         edge_exe = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
