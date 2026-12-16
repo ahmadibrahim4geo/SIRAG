@@ -76,7 +76,7 @@ test("queryAcademicAndGeoKnowledge routes alkp queries without breaking Core", (
   assert.ok(out.rules.some((r) => String(r.rule_id).startsWith("ALKP-")));
 });
 
-test("Live stdio MCP keeps exactly 41 tools and executes sirag_lookup_knowledge with query.alkp", async () => {
+test("Live stdio MCP keeps exactly 44 tools and executes sirag_lookup_knowledge with query.alkp", async () => {
   const { code, responses } = await runMcpSession([
     { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "p15b-test", version: "1.0" } } },
     { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
@@ -102,7 +102,7 @@ test("Live stdio MCP keeps exactly 41 tools and executes sirag_lookup_knowledge 
   assert.equal(code, 0);
   const toolsList = responses.find((r) => r.id === 2);
   assert.ok(toolsList?.result?.tools);
-  assert.equal(toolsList.result.tools.length, 41);
+  assert.equal(toolsList.result.tools.length, 44);
 
   const hasSqlite = fs.existsSync(
     path.join(ROOT, "knowledge", "arabic", "linguistic-pack", "indexes", "alkp_fts5.sqlite")

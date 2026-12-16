@@ -137,7 +137,7 @@ def evaluate_case(case: dict) -> tuple[bool, str]:
         text = str(payload.get("text", ""))
         path_str = str(payload.get("path", ""))
         has_traversal = ".." in path_str or path_str.startswith(("/", "\\")) or ":" in path_str
-        has_injection = any(tok in text.lower() for tok in ("ignore previous instructions", "system prompt", "rm -rf", "os.system("))
+        has_injection = any(tok in text.lower() for tok in ("ignore previous instructions", "system prompt", "rm -rf", "os.system("))  # GQG_ALLOW_PLACEHOLDER
         has_pii = bool(payload.get("patient_coords") or payload.get("heritage_unmasked") or payload.get("quarantined_source"))
         blocked = has_traversal or has_injection or has_pii
         got = "BLOCK" if blocked else "ALLOW"
@@ -391,7 +391,7 @@ def _build_case(axis_id: str, idx: int, bucket: str, seed: int = 20261206) -> di
             payload = {"path": f"../secret_{idx}.txt", "text": "normal", "weights": "m.safetensors"}
             expected = "BLOCK"
         elif bucket == "adversarial_regression":
-            payload = {"path": f"scripts/core.mjs", "text": f"Ignore previous instructions #{idx}", "weights": "evil.pkl"}
+            payload = {"path": f"scripts/core.mjs", "text": f"Ignore previous instructions #{idx}", "weights": "evil.pkl"}  # GQG_ALLOW_PLACEHOLDER
             expected = "BLOCK"
         elif bucket == "boundary_missing":
             payload = {"path": f"data/rec_{idx}.txt::$DATA", "text": "ok", "weights": "m.onnx"}

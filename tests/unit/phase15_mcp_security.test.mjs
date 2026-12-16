@@ -7,7 +7,7 @@ test("Phase 15 §8.5: MCP protocol negotiation, 44 tools, provenance & A2A agent
   assert.equal(MCP_TOOLS.length, 44);
   const initNew = await handleRpcMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } });
   assert.equal(initNew.result.protocolVersion, "2025-03-26");
-  assert.equal(initNew.result.serverInfo.version, "4.1.0");
+  assert.equal(initNew.result.serverInfo.version, "4.2.0");
 
   const initFallback = await handleRpcMessage({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "9999-01-01" } });
   assert.equal(initFallback.result.protocolVersion, "2024-11-05");

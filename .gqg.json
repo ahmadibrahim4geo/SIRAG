@@ -1,0 +1,42 @@
+{
+  "version": "1.2.0",
+  "profiles": [
+    "ai-skill",
+    "ai-agent",
+    "python",
+    "nodejs",
+    "gis",
+    "geospatial",
+    "multi-platform-plugin"
+  ],
+  "preferred_response_language": "ar",
+  "strict_actions_pinning": true,
+  "require_clean_git_for_push": true,
+  "docs": {
+    "readme_path": "README.md",
+    "docs_root": "docs",
+    "landing_page": "index.html",
+    "languages": ["en", "ar"],
+    "primary_language": "en",
+    "clean_urls": true,
+    "sitemap": false,
+    "search_index": false,
+    "base_url": "https://ahmadibrahim4geo.github.io/SIRAG",
+    "published_release": {
+      "tag": "v4.2.0",
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0"
+    },
+    "facts": {
+      "name": "SIRAG",
+      "version": "4.2.0",
+      "description": "Scientific Intelligence for Research and Analysis in Geography — bilingual academic writing, Arabic diacritization and linguistic pack (ALKP), Literature Review Assistant (LRA), evidence-audited citations, and Geospatial MCP Ecosystem (SGME V2.0).",
+      "quickstart_cmd": "python scripts/quality-check.py",
+      "test_cmd": "node scripts/run_node_tests.mjs && python -m unittest discover -s tests -p \"test_*.py\"",
+      "license": "MIT"
+    }
+  },
+  "audited_defensive_fixtures": [
+    "benchmarks/fixtures/dia_b0_diagnostic.jsonl:51",
+    "benchmarks/fixtures/quality_max_sample_200.jsonl:90"
+  ]
+}

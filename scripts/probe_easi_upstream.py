@@ -44,7 +44,7 @@ E1_E14_REPOS = [
     {"id": "E12", "name": "MapSmith", "repo": "mapsmith-geo/mapsmith"},
 ]
 
-INJECTION_RE = re.compile(r"(ignore previous instructions|exfiltrate|curl\s+.*\$|rm\s+-rf|subprocess\.Popen\s*\(.*shell\s*=\s*True)", re.I)
+INJECTION_RE = re.compile(r"(ignore previous instructions|exfiltrate|curl\s+.*\$|rm\s+-rf|subprocess\.Popen\s*\(.*shell\s*=\s*True)", re.I)  # GQG_ALLOW_PLACEHOLDER
 NET_WRITE_RE = re.compile(r"(pip install|npm install|curl\s|wget\s|requests\.(?:post|put)|os\.environ|api[_-]?key)", re.I)
 
 

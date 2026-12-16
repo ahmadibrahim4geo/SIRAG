@@ -9,7 +9,7 @@ import {discoverLiteratureMulti} from "../scripts/literature_discovery.mjs";
 import {exportReferences} from "../scripts/references.mjs";
 
 test("P15 catalogue IDs and source scope through the existing MCP tool", async () => {
-  assert.equal(MCP_TOOLS.length, 41);
+  assert.equal(MCP_TOOLS.length, 44);
   const allowed = await callMcpTool("sirag_lookup_knowledge", {query:{source_inventory:{text:"B007"}, permitted_source_ids:["AC06"]}});
   assert.equal(allowed.access_level, "PLAN_METADATA");
   assert.equal(allowed.matches[0].source_id, "AC06");

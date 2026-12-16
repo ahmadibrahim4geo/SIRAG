@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol": "A2A-AgentCard-v0.3",
   "name": "SIRAG Geographic & Academic Intelligence Agent",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "default_input_modes": ["application/json", "text/plain"],
   "default_output_modes": ["application/json", "text/markdown"],
   "security_posture": {

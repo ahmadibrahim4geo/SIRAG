@@ -2,7 +2,7 @@
 name: sirag
 description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
 ---
 
 # SIRAG | سِرَاج

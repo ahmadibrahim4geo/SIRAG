@@ -349,7 +349,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="hero-badge">v4.2.0-rc.1 · 61 Skills · 16 Board Roles · 39 MCP Tools</span>
+    <span class="hero-badge">v4.2.0 · 61 Skills · 16 Board Roles · 44 MCP Tools</span>
     <div class="lang-ar">
       <h1>الدليل العملي الكامل لاستخدام مهارة سِرَاج (SIRAG)</h1>
       <p>كيف تثبّت سِراج على جهازك أو تستخدمها على منصات الدردشة (ChatGPT / Claude / Antigravity / Codex / Cursor / Copilot)، ما الاختصار الصحيح لاستدعائها، وكيف تخاطبها عندما يكون معك بحث أو رسالة أو بيانات جغرافية — لتعمل الهيئة البحثية تلقائيًا لصالحك.</p>
@@ -574,7 +574,7 @@
           <li>فك ملف ZIP الخاص بمنصتك مباشرة داخل جذر مجلد مشروعك؛ سينشئ تلقائيًا مجلد المهارة الصحيح (مثل <code>.agents/skills/sirag/</code>).</li>
           <li>أو إذا كان لديك نسخة محلية من مستودع <code>SIRAG</code>، نفّذ أمر التثبيت السريع:</li>
         </ol>
-        <pre><code>python scripts/install_local_skill.py --target workspace --force
+        <pre dir="ltr"><code>python scripts/install_local_skill.py --target workspace --force
 # أو لمنصات أخرى: claude-code | cursor | gemini-cli | github-copilot | opencode</code></pre>
         <p>بعدها افتح مجلد مشروعك في العميل، واكتب <code>/sirag</code> أو <code>$sirag</code> أو <code>@sirag</code>.</p>
 
@@ -584,7 +584,7 @@
           <li>تأكد من توفر <strong>Node.js 22+</strong> و<strong>Python 3.13+</strong>.</li>
           <li>نزّل حزم <code>sirag-development-packages</code> من قسم <strong>Artifacts</strong> في آخر تشغيل ناجح على <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" target="_blank" rel="noopener">GitHub Actions</a>، أو ابنِها محليًا من جذر المستودع:</li>
         </ol>
-        <pre><code>python scripts/build_skill_bundle.py --native --out dist/native
+        <pre dir="ltr"><code>python scripts/build_skill_bundle.py --native --out dist/native
 python scripts/check_skill_archives.py dist/native --native --built-only</code></pre>
         <ol start="3">
           <li>فك الحزمة الخاصة بعميلك (مثل <code>sirag-antigravity-plugin-dev.zip</code> أو <code>sirag-claude-code-plugin-dev.zip</code> أو <code>sirag-codex-plugin-dev.zip</code>) وثبّتها بأمر عميلك الموضح في <a href="plugins/INSTALL_AR.md#native-plugins">دليل التثبيت الكامل</a>، مع ضبط <code>SIRAG_WORKSPACE_ROOT</code> على مسار مجلد مشروعك المصرّح به.</li>
@@ -603,12 +603,12 @@ python scripts/check_skill_archives.py dist/native --native --built-only</code><
 
         <h3>Path 2: Local Project Folder (Portable Skill)</h3>
         <p>Extract your host's ZIP into your project root so it creates the expected folder (e.g. <code>.agents/skills/sirag/</code>), or run from a SIRAG checkout:</p>
-        <pre><code>python scripts/install_local_skill.py --target workspace --force
+        <pre dir="ltr"><code>python scripts/install_local_skill.py --target workspace --force
 # Other targets: claude-code | cursor | gemini-cli | github-copilot | opencode</code></pre>
 
         <h3>Path 3: Native Plugin with Local MCP Server (All 39 Local Tools)</h3>
         <p>Requires <strong>Node.js 22+</strong> and <strong>Python 3.13+</strong>. Download <code>sirag-development-packages</code> from Artifacts on a green <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" target="_blank" rel="noopener">GitHub Actions run</a> or build locally:</p>
-        <pre><code>python scripts/build_skill_bundle.py --native --out dist/native
+        <pre dir="ltr"><code>python scripts/build_skill_bundle.py --native --out dist/native
 python scripts/check_skill_archives.py dist/native --native --built-only</code></pre>
         <p>Extract your host's <code>sirag-&lt;host&gt;-plugin-dev.zip</code>, set <code>SIRAG_WORKSPACE_ROOT</code> to your authorized project folder, and follow the per-client install command in <a href="plugins/INSTALL_EN.md#native-plugins-with-local-mcp">INSTALL_EN.md</a>.</p>
       </div>
@@ -682,14 +682,14 @@ python scripts/check_skill_archives.py dist/native --native --built-only</code><
       <div class="lang-ar">
         <h2>6. حزمة المعرفة اللغوية العربية الموسّعة (ALKP V2.0) وإعدادات §8.3</h2>
         <p>تعمل حزمة <code>sirag-alkp</code> (الإصدار المرجعي <code>2.0-M0</code>: 50 بنكًا لغويًا <code>AL01..AL50</code>، و111 درسًا، و558 بطاقة قاعدة ذرية، و368 مثالًا مصنفًا، و26 وجهًا وخلافًا) كإضافة اختيارية بالكامل عبر الأوضاع <code>OFF / AUTO / LITE / STANDARD / EXPERT</code>:</p>
-        <pre><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
+        <pre dir="ltr"><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
 python -m scripts.alkp.cli audit --text "شهدت المنطقه إنخفاضاً فى منسوب المياه" --contract-json "{\"allowed_operations\":[\"spelling_only\"]}"</code></pre>
         <p>وعند ضبط <code>alkp_mode = OFF</code> يتابع <code>SIRAG Core</code> عمله المعتاد دون أي اعتماد على الحزمة أو المدونات الخارجية. راجع <a href="docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md">توثيق الحزمة اللغوية العربية</a>.</p>
       </div>
       <div class="lang-en">
         <h2>6. Extended Arabic Linguistic Knowledge Pack (ALKP V2.0 &amp; §8.3 Settings)</h2>
         <p>The optional <code>sirag-alkp</code> pack (baseline <code>2.0-M0</code>: 50 banks <code>AL01..AL50</code>, 111 lessons, 558 atomic rules, 368 curated examples, and 26 permissible variants/disputes) runs under explicit budget modes <code>OFF / AUTO / LITE / STANDARD / EXPERT</code>:</p>
-        <pre><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
+        <pre dir="ltr"><code>python -m scripts.alkp.cli retrieve --query "الشرط الجازم" --mode STANDARD --budget 1200
 python -m scripts.alkp.cli audit --text "شهدت المنطقه إنخفاضاً فى منسوب المياه" --contract-json "{\"allowed_operations\":[\"spelling_only\"]}"</code></pre>
         <p>With <code>alkp_mode = OFF</code>, <code>SIRAG Core</code> executes identically with zero pack dependency. See <a href="docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md">ALKP documentation</a>.</p>
       </div>
@@ -723,7 +723,7 @@ python -m scripts.alkp.cli audit --text "شهدت المنطقه إنخفاضا�
 
 <footer>
   <div class="footer-inner">
-    <div><strong>سِرَاج | SIRAG</strong> — v4.2.0-rc.1 (4.1.0 bundles) · MIT License</div>
+    <div><strong>سِرَاج | SIRAG</strong> — v4.2.0 (LRA + P15 + ALKP + SGME V2.0 + GQG) · MIT License</div>
     <div>
       <a href="index.html">الواجهة الرئيسية / Workbench</a> ·
       <a href="README.ar.md">README (AR)</a> ·

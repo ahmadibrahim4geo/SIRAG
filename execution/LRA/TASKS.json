@@ -1057,7 +1057,7 @@
         "P06"
       ],
       "acceptance": "جلسات موصلات/مكتبات مصرح بها",
-      "status": "DEFERRED_ROADMAP",
+      "status": "NOT_APPLICABLE",
       "evidence": [
         {
           "path": "integrations/literature-review-assistant/scripts/discovery.mjs",
@@ -1084,7 +1084,7 @@
         "test-results/lra-1.0.0-windows.txt",
         "p15-handoff.json"
       ],
-      "owner_note": "Owner confirmed no paid provider credentials; optional export path permanently active."
+      "owner_note": "Formally closed in P17.01 as NOT_APPLICABLE_NO_PAID_ACCOUNT; optional authorized RIS/BibTeX/CSL JSON export import path remains verified PASS."
     },
     {
       "id": "P07.04",

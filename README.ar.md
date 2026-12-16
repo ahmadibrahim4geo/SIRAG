@@ -15,7 +15,7 @@
 <p align="center" dir="ltr">
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml"><img src="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
-  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0-rc.1"><img src="https://img.shields.io/badge/Release-v4.2.0--rc.1%20(4.1.0%20manifests)-1e3a5f.svg" alt="Release v4.2.0-rc.1"></a>
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0"><img src="https://img.shields.io/badge/Release-v4.2.0-1e3a5f.svg" alt="Release v4.2.0"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
   <img src="https://img.shields.io/badge/MCP%20Tools-44%20Local%20Stdio-0d9488.svg" alt="44 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
@@ -66,8 +66,8 @@
 | **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **الحزمة اللغوية العربية (`sirag-alkp` 2.0-M0)** | **50** بنكًا · **111** درسًا · **558** قاعدة · **368** مثالًا | [`knowledge/arabic/linguistic-pack/`](knowledge/arabic/linguistic-pack/) · [`docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md) |
 | **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
-| **المنصات وحزم التوزيع** | **10** منصات وكلاء · **18** حزمة موثَّقة | [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
-| **الاختبارات الآلية وبوابات CI** | **475** Node · **374** Python · **5/5** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows`) |
+| **المنصات وحزم التوزيع** | **10** منصات وكلاء · حزم إصدار **`v4.2.0`** منفصلة لكل منصة | [`إصدار v4.2.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0) · [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
+| **الاختبارات الآلية وبوابات CI** | **495** Node · **430** Python · **193** LRA · **6/6** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows` + `GQG`) |
 
 ---
 
@@ -170,11 +170,10 @@ flowchart TB
 
 | بوابة التحقق | البيئة | النتيجة المُشاهَدة | الدليل |
 | --- | --- | --- | --- |
-| **GitHub Actions CI (`5/5` وظائف)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render` — **PASS** | [التشغيل `#330` (`48645086352`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) · [ملف CI](.github/workflows/validate.yml) |
-| **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `464/464` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
-| **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `475/475` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
-| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `374` اختبار Python + اختبارات GIS المكتبية الحية و`SGME` (`0` فشل) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
-| **فحص YAML وسلامة الحزم الـ18** | Linux وWindows | `18/18` حزمة مبنية (`1,103` ملفًا) + `10/10` حزم متعقَّبة مطابقة لـ `SHA256SUMS` بايتًا ببايت (`0` انحراف) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
+| **GitHub Actions CI (`6/6` وظائف)** | `ubuntu-latest` + `windows-latest` | `offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, `academic-render`, `lra-linux-offline` — **PASS** | [ملف CI](.github/workflows/validate.yml) · [`scripts/quality-check.py`](scripts/quality-check.py) |
+| **حزمة اختبارات Node والسلوك** | Linux وWindows (مع مسار 8.3) | `495/495` **PASS** (`0` فشل، `0` تخطٍ) | `node scripts/run_node_tests.mjs` |
+| **حزمة اختبارات Python وRegression** | Linux CI وبيئة Windows كاملة | `430` اختبار Python + اختبارات GIS المكتبية الحية و`P15/ALKP` و`LRA` و`SGME` (`0` فشل) | [`tests/test_ci_cd_regressions.py`](tests/test_ci_cd_regressions.py) |
+| **فحص YAML وسلامة الحزم الـ18** | Linux وWindows (حوكمة `GQG`) | `18/18` حزمة مبنية (`1,455` ملفًا) + `10/10` حزم متعقَّبة + أصول إصدار `v4.2.0` مطابقة لـ `SHA256SUMS` (`0` انحراف) | [`scripts/check_workflows.py`](scripts/check_workflows.py) · [`scripts/check_skill_archives.py`](scripts/check_skill_archives.py) |
 | **الفهارس المشتقة ومنع التهويل** | Linux وWindows (متوافق مع `cp1252`) | `0` انحراف FTS5 · `0` مخالفات حرجة · `0` تسريب مسارات محلية | [`scripts/check_derived_indexes.py`](scripts/check_derived_indexes.py) · [`scripts/overclaim_lint.py`](scripts/overclaim_lint.py) |
 | **محركات GIS وWord وOCR الحية** | محطة عمل Windows المحلية | **ArcGIS Pro 3.6.0** (`Py 3.13.7`، `ArcInfo`، `arcpy.mp`، تنفيذ حي لـ `arcpy.analysis.Buffer`)، **ArcMap 10.9.1** (`Py 2.7.18`، `ArcInfo`)، **QGIS 4.2.3** (`.qgz` + طباعة `300-DPI`)، **Word 16.0 COM** (`2/2` حي + `22` صفحة فهرس `5/5`)، **Tesseract 5.4.0** (`ara`/`eng`/`fra`، `CER = 0.0`) — **PASS** | [`tests/test_phase18_22_gri_engines.py`](tests/test_phase18_22_gri_engines.py) · [`SIRAG_CI_CD_REMEDIATION_REPORT.md`](SIRAG_CI_CD_REMEDIATION_REPORT.md) |
 | **الهيدرولوجيا والاستشعار المفتوح** | بيئات محلية معزولة | `MODFLOW 6.8.2 + FloPy 3.12.0` (`0.0 m` خطأ و`0.0%` توازن كتلة)، `USGS PHREEQC 1.6.2` (`SI_calcite -> 0.0`)، `EPA SWMM 1.0.1` (`0.0%` استمرارية)، استشعار محلي `NDVI`/`NDWI`/`NBR` + `20/20` مثالًا علميًا منشورًا (`EX-01`..`EX-20`) — **REFERENCE_VERIFIED** | [`execution/P13/aud01_12_closure_matrix.json`](execution/P13/aud01_12_closure_matrix.json) |
@@ -190,20 +189,21 @@ flowchart TB
 
 ## المنصات المدعومة وطرق التثبيت والاستخدام
 
-يوفر «سِراج» **10 حزم محمولة** مهيأة لكل مضيف في [`plugins/packages/`](plugins/packages/) (مع [`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS))، إضافةً إلى **6 إضافات MCP أصلية** قابلة للبناء محليًا أو للتنزيل من `Artifacts` في GitHub Actions.
+يوفر إصدار «سِراج» **`v4.2.0`** جميع إضافات المنصات وحزمة التثبيت العام الكاملة **كملفات `.zip` منفصلة ومستقلة** داخل **[إصدار GitHub الرسمي `v4.2.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0)** مع بصمات `SHA256SUMS.txt`، إلى جانب **10 حزم محمولة متعقّبة** في [`plugins/packages/`](plugins/packages/) ([`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)).
 
-| المنصة | الحزمة المحمولة | الإضافة الأصلية / MCP | حالة التحقق المحلي | الاستدعاء |
+| المنصة | ملف الإصدار `v4.2.0` المنفصل | الحزمة المحمولة المتعقّبة | حالة التحقق المحلي | الاستدعاء |
 | --- | --- | --- | --- | --- |
-| **Antigravity** | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | `sirag-antigravity-plugin-dev.zip` | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP) | `/sirag` |
-| **OpenCode v2** | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | `plugins/opencode/opencode.json` | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
-| **Claude Code** | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `sirag-claude-code-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `sirag-codex-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
-| **Cursor** | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `sirag-cursor-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `sirag-gemini-cli-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `sirag-github-copilot-plugin-dev.zip` | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Claude.ai / Desktop** | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `claude_desktop_config.json` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
-| **ChatGPT / Custom GPT** | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `custom-gpt-instructions.md` | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
-| **Portable Agent Skills** | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `scripts/sirag_mcp.mjs` | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP حي | `@sirag/SKILL.md` |
+| **تثبيت عام / أي بيئة (كامل)** | `sirag-framework-v4.2.0.zip` · `sirag-portable-v4.2.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP حي (`44` أداة) | `@sirag/SKILL.md` |
+| **Antigravity** | `sirag-antigravity-plugin-v4.2.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP) | `/sirag` |
+| **OpenCode v2** | `sirag-opencode-v4.2.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
+| **Claude Code** | `sirag-claude-code-plugin-v4.2.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | `sirag-codex-plugin-v4.2.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
+| **Cursor** | `sirag-cursor-plugin-v4.2.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.2.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.2.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Claude.ai / Desktop** | `sirag-claude-ai-v4.2.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
+| **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.2.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
+| **الحزم التكميلية الاختيارية** | `sirag-alkp-v4.2.0.zip` · `sirag-lra-standalone-v4.2.0.zip` | — | `PASS` فحص التغليف المعزول والتثبيت النظيف | حزمة ALKP / مساعد LRA المستقل |
 
 ### البدء السريع
 
@@ -253,7 +253,7 @@ SIRAG/
 ├── adapters/                        # محولات GIS المعزولة (Python Geo، QGIS، ArcMap، ArcGIS Pro)
 ├── knowledge/                       # 24 مجلد معرفة (GeoLex، بنوك ACR الـ12، المواضع، العربية الأكاديمية)
 ├── plugins/                         # 10 محولات منصات، الحزم الـ10 المتعقّبة + SHA256SUMS، أدلة التثبيت
-├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 475 اختبار Node، 374 اختبار Python
+├── benchmarks/ & tests/             # مجموعات Holdout المجمدة، 495 اختبار Node، 430 اختبار Python، 193 اختبار LRA
 ├── docs/ & reports/ & execution/    # الأدلة الفنية، الحدود، تقارير القياس، وإيصالات المراحل
 ├── index.html & guide.html          # منصة الويب التفاعلية ودليل الاستخدام الكامل
 └── SIRAG_Brand_Kit/                 # الشعارات والأيقونات والبنرات المعتمدة

@@ -1,6 +1,12 @@
 # Platform compatibility
 
-## Verified Cross-Platform CI & Live Host Update (`v4.2.0-rc.1`, `4.1.0` manifests)
+## Unified Release `v4.2.0` (`P14 + LRA + P15 + P15B ALKP + P16 SGME V2.0 + P17 GQG`)
+
+- **Separate Per-Platform Release ZIPs:** Published under [GitHub Release `v4.2.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0) with `SHA256SUMS.txt` and `RELEASE_MANIFEST.json` — shipping separate `.zip` assets for all `6` native MCP plugins (`antigravity`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, each verified over isolated stdio listing `44/44` unique tools and executing `11` tool calls), `3` config-enriched platform bundles (`opencode`, `claude-ai`, `chatgpt`), `3` general/portable installation bundles (`framework`, `portable`, `standalone`), and `2` optional companions (`sirag-alkp`, `sirag-lra-standalone`).
+- **Unified Suites & CI (`6/6` jobs):** `495/495` Node tests, `430` Python offline tests, `193` LRA tests (Windows + Ubuntu Linux `lra-linux-offline`), `0` SQLite FTS5 drift (`geolex`, `acr_fts5`, `alkp_fts5`), `0` critical overclaim violations, `gqg docs verify PASS` (`0` errors, `0` semantic drifts, `0` a11y warnings), and `gqg audit` GitHub Actions `PASS`.
+- **Honest Host Boundaries:** `Antigravity` (`HOST_VERIFIED` Windows) and `OpenCode v2.4.5` (`CLI_LIVE_MCP_CONNECTED`) are live-verified locally; external cloud or uninstalled host UIs remain explicitly `NOT_RUN` (packages and isolated `44`-tool MCP stdio runtimes verified).
+
+## Earlier Cross-Platform CI & Live Host Update (`v4.2.0-rc.1`, `4.1.0` manifests)
 
 [Run 48645086352 (`#330`)](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645086352) completed with all **5/5** jobs green across Linux and Windows (`offline`, `windows-offline`, `tracked-package-sync`, `native-fixtures`, and `academic-render`) alongside [GitHub Pages Run 48645083906](https://github.com/ahmadibrahim4geo/SIRAG/actions/runs/48645083906):
 - **Node & Python suites:** `464/464` Node tests (`0` fail, `0` skip, verified under Windows 8.3 `TEMP`), `353` Python tests (including CI/CD regression suite `tests/test_ci_cd_regressions.py` and workflow YAML gate `scripts/check_workflows.py`), `0` SQLite FTS5 index drift, `0` critical overclaim violations.

@@ -1,6 +1,6 @@
-# Install SIRAG `v4.2.0-rc.1` (4.1.0 bundles)
+# Install SIRAG `v4.2.0`
 
-The [portable downloads](packages/) contain the canonical workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native archives include the local MCP runtime (`44` tools), all `61` specialist skills, `12` ACR knowledge banks, and GeoLex (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`Run 48645086352`, `5/5` jobs) and live host checks.
+All platform plugins, host bundles, and the full portable framework are published as separate downloadable `.zip` assets in **[GitHub Release `v4.2.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0)** with verified `SHA256SUMS.txt`. The tracked [portable downloads](packages/) contain the canonical `4.2.0` workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native plugin archives include the local MCP runtime (`44` tools), all `61` specialist skills, `12` ACR knowledge banks, `ALKP 2.0-M0`, `LRA`, `SGME V2.0`, and `GeoLex` (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`6/6` jobs) and live host checks.
 
 ---
 
@@ -42,7 +42,7 @@ python scripts/install_local_skill.py --target antigravity-global --force
 
 ### Native plugins with local MCP
 
-Sign in to GitHub and open a successful [GitHub Actions run on main](https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain). Download `sirag-development-packages` from **Artifacts** within 14 days of the run, or build from the repository with the commands below. Each `sirag-<host>-plugin-dev.zip` contains the host manifest, one SIRAG skill and the framework runtime.
+Download the separate `.zip` package for your host directly from **[GitHub Release `v4.2.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.2.0)** (or build locally from the repository with the commands below). Each `sirag-<host>-plugin-v4.2.0.zip` contains the host manifest, the SIRAG skill, and the full local MCP runtime (`44` tools).
 
 ```bash
 python scripts/build_skill_bundle.py --native --out dist/native
