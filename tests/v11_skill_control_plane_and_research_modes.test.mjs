@@ -138,27 +138,132 @@ test("Full-Activation Completeness Gate blocks silent partial activation and acc
   assert.ok(partialAudit.missing_mandatory.includes("self_critique_re"));
 
   // SKIPPED_BY_USER without decision_id/reason must fail
-  const badSkip = auditActivationCompleteness(ledger, ledger.required_stages.map(s => ({
-    stage_id: s.stage_id,
-    status: s.stage_id === "visuals_coproduction_gate" ? "SKIPPED_BY_USER" : "EXECUTED_PASS",
-  })));
+  const badSkip = auditActivationCompleteness(ledger, ledger.required_stages.map(s => (
+    s.stage_id === "visuals_coproduction_gate"
+      ? { stage_id: s.stage_id, status: "SKIPPED_BY_USER" }
+      : { stage_id: s.stage_id, status: "EXECUTED_PASS", evidence_ref: `ev-${s.stage_id}` }
+  )));
   assert.equal(badSkip.complete, false);
   assert.equal(badSkip.invalid_receipts.length, 1);
 
-  // All stages closed honestly (executed, justified skip, or disclosed blocker with remedy) -> PASS
+  // Missing evidence_ref on EXECUTED_PASS must fail (ف03 hardening)
+  const unverifiedPass = auditActivationCompleteness(ledger, ledger.required_stages.map(s => ({
+    stage_id: s.stage_id,
+    status: "EXECUTED_PASS",
+  })));
+  assert.equal(unverifiedPass.complete, false);
+  assert.equal(unverifiedPass.can_declare_complete, false);
+  assert.equal(unverifiedPass.status, "PARTIAL_ACTIVATION_DETECTED");
+  assert.equal(unverifiedPass.invalid_receipts.length, ledger.required_stages.length);
+
+  // All stages closed honestly with verifiable evidence or justified skip -> PASS
   const fullAudit = auditActivationCompleteness(ledger, [
-    { stage_id: "plan_approval", status: "EXECUTED_PASS", evidence_ref: "bp-sha" },
-    { stage_id: "data_and_evidence_gate", status: "EXECUTED_PASS" },
+    { stage_id: "plan_approval", status: "EXECUTED_PASS", evidence_ref: "bp-sha", ledger_sha256: ledger.ledger_sha256, mode_id: "research" },
+    { stage_id: "data_and_evidence_gate", status: "EXECUTED_PASS", evidence_ref: "inv-receipt-1" },
     { stage_id: "visuals_coproduction_gate", status: "SKIPPED_BY_USER", decision_id: "DEC-TEXT-ONLY", reason: "Researcher chose text-only output" },
-    { stage_id: "evidence_bound_drafting", status: "EXECUTED_PASS" },
-    { stage_id: "mix_language_and_rigor_core", status: "EXECUTED_PASS" },
-    { stage_id: "self_critique_re", status: "EXECUTED_PASS" },
-    { stage_id: "assembly_and_delivery_qa", status: "EXECUTED_PASS" },
+    { stage_id: "evidence_bound_drafting", status: "EXECUTED_PASS", evidence_ref: "draft-sha-1" },
+    { stage_id: "mix_language_and_rigor_core", status: "EXECUTED_PASS", evidence_ref: "mix-receipt-1" },
+    { stage_id: "self_critique_re", status: "EXECUTED_PASS", evidence_ref: "re-receipt-1" },
+    { stage_id: "assembly_and_delivery_qa", status: "EXECUTED_PASS", evidence_ref: "delivery-manifest-v2" },
   ]);
   assert.equal(fullAudit.complete, true);
   assert.equal(fullAudit.can_declare_complete, true);
+  assert.equal(fullAudit.execution_outcome, "PASS");
   assert.equal(fullAudit.status, "FULL_ACTIVATION_VERIFIED");
   assert.equal(fullAudit.skipped_by_user_count, 1);
+
+  // Duplicate stage receipt and mismatched ledger_sha256 / mode_id must fail
+  const dupAudit = auditActivationCompleteness(compileActivationLedger("quick"), [
+    { stage_id: "scope_lock", status: "EXECUTED_PASS", evidence_ref: "ref-1" },
+    { stage_id: "scope_lock", status: "EXECUTED_PASS", evidence_ref: "ref-2" },
+    { stage_id: "direct_execution", status: "EXECUTED_PASS", evidence_ref: "ref-3" },
+  ]);
+  assert.equal(dupAudit.complete, false);
+  assert.deepEqual(dupAudit.duplicate_stages, ["scope_lock"]);
+
+  const staleAudit = auditActivationCompleteness(
+    compileActivationLedger("quick", { task_id: "T-1", input_scope_hash: "h-new" }),
+    [
+      { stage_id: "scope_lock", status: "EXECUTED_PASS", evidence_ref: "ref-1", input_scope_hash: "h-old" },
+      { stage_id: "direct_execution", status: "EXECUTED_PASS", evidence_ref: "ref-2", mode_id: "expert" },
+    ],
+  );
+  assert.equal(staleAudit.complete, false);
+  assert.equal(staleAudit.invalid_receipts.length, 2);
+
+  // BLOCKED_EXTERNAL closes accounting honestly while refusing can_declare_complete=true
+  const blockedAudit = auditActivationCompleteness(compileActivationLedger("quick"), [
+    { stage_id: "scope_lock", status: "EXECUTED_PASS", evidence_ref: "ref-1" },
+    { stage_id: "direct_execution", status: "BLOCKED_EXTERNAL", reason: "Word COM unavailable", remedy: "Run native refresh on Windows host" },
+  ]);
+  assert.equal(blockedAudit.all_stages_accounted, true);
+  assert.equal(blockedAudit.can_declare_complete, false);
+  assert.equal(blockedAudit.execution_outcome, "BLOCKED_EXTERNAL");
+  assert.equal(blockedAudit.status, "COMPLETE_WITH_DISCLOSED_BLOCKERS");
+});
+
+test("ح01 routing fixes (ف01/ف02): all 7 Arabic modes, raw case/DOI/EPSG preservation, negation/comparison/quote guards, and strict intake protocol", () => {
+  const arabicModes = [
+    ["سراج بحث: الجزر الحرارية", "research", "الجزر الحرارية"],
+    ["سراج خطة: مقترح رسالة", "plan", "مقترح رسالة"],
+    ["سراج ميكس: راجع الإملاء في EPSG:32636", "mix", "راجع الإملاء في EPSG:32636"],
+    ["سراج سريع: صحح هذه الفقرة", "quick", "صحح هذه الفقرة"],
+    ["سراج موجّه: أريد تحليل بيانات المطر", "guided", "أريد تحليل بيانات المطر"],
+    ["سراج خبير: راجع المنهجية والمراجع", "expert", "راجع المنهجية والمراجع"],
+    ["سراج مفوّض: جهز مصفوفة المصادر المحلية", "delegated", "جهز مصفوفة المصادر المحلية"],
+  ];
+  for (const [prompt, expectedMode, expectedRemainder] of arabicModes) {
+    const det = detectInvocationCommand(prompt);
+    assert.equal(det.kind, "EXPLICIT_MODE", `Failed for ${prompt}`);
+    assert.equal(det.mode, expectedMode, `Wrong mode for ${prompt}`);
+    assert.equal(det.remainder, expectedRemainder, `Remainder corrupted for ${prompt}`);
+  }
+
+  // Exact case, DOI, and EPSG preservation
+  const tech = detectInvocationCommand("SIRAG Quick: EPSG:4326 / DOI 10.1/SoMe");
+  assert.equal(tech.kind, "EXPLICIT_MODE");
+  assert.equal(tech.mode, "quick");
+  assert.equal(tech.remainder, "EPSG:4326 / DOI 10.1/SoMe");
+
+  // Negation, comparison, and quotation guards must NOT trigger EXPLICIT_MODE
+  const neg = detectInvocationCommand("مش عايز سراج بحث، عايز مراجعة فقط");
+  assert.equal(neg.kind, "NATURAL_LANGUAGE");
+  assert.equal(neg.guard_triggered, "NEGATION");
+
+  const cmp = detectInvocationCommand("أريد مقارنة بين سراج بحث وسراج خطة");
+  assert.equal(cmp.kind, "NATURAL_LANGUAGE");
+  assert.equal(cmp.guard_triggered, "COMPARISON");
+
+  const quoted = detectInvocationCommand('اشرح لي ماذا يفعل "سراج بحث" في المشروع');
+  assert.equal(quoted.kind, "NATURAL_LANGUAGE");
+  assert.equal(quoted.guard_triggered, "QUOTED_MENTION");
+
+  // Contextual menu number works ONLY with active launcher_context
+  const noCtx = detectInvocationCommand("2");
+  assert.equal(noCtx.kind, "NATURAL_LANGUAGE");
+  assert.equal(noCtx.guard_triggered, "NO_MENU_CONTEXT");
+
+  const enLauncher = renderModeLauncher({
+    hasAttachment: true,
+    locale: "en",
+    understandingSummary: "Attached Arabic/English manuscript draft for review.",
+    declaredCapabilities: ["spelling/grammar check", "Mix checklist", "citation audit"],
+  });
+  assert.equal(enLauncher.locale, "en");
+  assert.match(enLauncher.text_menu, /Understanding Summary:/);
+  assert.match(enLauncher.text_menu, /What I can actually execute here:/);
+  const picked = detectInvocationCommand("1", { launcher_context: enLauncher });
+  assert.equal(picked.kind, "EXPLICIT_MODE");
+  assert.equal(picked.mode, "mix");
+
+  // Strict intake protocol enforces inspect -> understand+capabilities -> modes in user language -> Plan-before-Research
+  const openEn = classifyNaturalIntent("I have a GIS dataset and want help with my thesis", { hasAttachment: true, require_mode_choice: true });
+  assert.equal(openEn.intake_protocol.enforced, true);
+  assert.equal(openEn.intake_protocol.no_freelancing, true);
+  assert.equal(openEn.intake_protocol.response_language, "en");
+  assert.equal(openEn.intake_protocol.mode_selection_required, true);
+  assert.equal(openEn.intake_protocol.research_requires_plan_first, true);
+  assert.equal(openEn.launcher_menu.locale, "en");
 });
 
 test("MCP preserves canonical 44 tools while exposing launcher, blueprint lifecycle, and activation audit", async () => {

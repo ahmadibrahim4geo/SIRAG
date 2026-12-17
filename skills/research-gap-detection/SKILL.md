@@ -2,7 +2,7 @@
 name: research-gap-detection
 description: "Compare question, region, time, scale, data and methods; qualify novelty by search coverage. DO NOT use to assert absolute global novelty when search coverage was limited or excluded Arabic theses."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # research-gap-detection
 
@@ -10,9 +10,9 @@ metadata:
 Verified study matrix. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Compare locations, dates, variables, units, scales, methods, applications and uncertainty
-2. test whether absence is due to query coverage
-3. classify evidence gap versus implementation opportunity.
+1. Compare locations (AOI), dates, variables, units, scales, CRS, datasets, methods, and uncertainty across a verified `WHY / HOW / WHAT` comparative matrix.
+2. Test whether absence is due to query/language/database coverage (including Arabic theses and regional repositories) before stating any gap.
+3. Classify evidence gap versus methodological/spatial-scale opportunity and optionally run Socratic refinement (`INSIGHT` cards) to turn the verified gap into a defensible research question.
 
 ## Output contract
 Gap statements with citations, limits and candidate question. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

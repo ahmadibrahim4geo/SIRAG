@@ -2,7 +2,7 @@
 name: document-production
 description: "Honor requested templates, RTL/LTR, formats and review mode; preserve original and validate actual outputs. DO NOT use when no formatted document or report artifact was requested (avoid bloat on map-only or simple questions)."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # document-production
 

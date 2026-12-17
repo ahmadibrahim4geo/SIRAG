@@ -2,7 +2,7 @@
 name: remote-sensing-analysis
 description: "Check sensor bands, dates, cloud mask, scaling, indices and validation; avoid mixing incompatible products. DO NOT use without verifying sensor level, QA/cloud mask, and distinguishing skin LST from air temperature."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # remote-sensing-analysis
 

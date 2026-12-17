@@ -1,11 +1,11 @@
-# Install SIRAG `v4.5.0` — 100% 44-Tool Parity Across Every Mode
+# Install SIRAG `v4.6.0` — 100% 44-Tool Parity Across Every Mode
 
-**SIRAG `v4.5.0`** runs at **identical 100% capability (`44` local tools, `61` specialist skills, `128` tracked methods, `7` interaction modes, `Skill Control Plane`, `ALKP`, `ACR++`, `GeoLex`, and Hybrid 3-Tier Local OCR `Waraqa/Tesseract`)** whether installed as a **Native MCP Plugin**, a **Global Skill**, or a **Project-Level Skill**:
+**SIRAG `v4.6.0`** runs at **identical 100% capability (`44` local tools, `61` specialist skills, `128` tracked methods, `7` interaction modes, `Skill Control Plane`, `ALKP`, `ACR++`, `GeoLex`, and Hybrid 3-Tier Local OCR `Waraqa/Tesseract`)** whether installed as a **Native MCP Plugin**, a **Global Skill**, or a **Project-Level Skill**:
 - **Tier 1 — Native Plugin or Global `mcp_config.json`:** Connects all `44` tools directly over stdio MCP (`scripts/sirag_mcp.mjs`).
 - **Tier 2 — Global Skill or Project Skill (Zero-Gap CLI Parity):** `install_local_skill.py` installs `SKILL.md`, all `7` bundled `references/01..07-*.md`, and `sirag_runtime.json` (`LINKED_ENGINE` or `--self-contained`) so the agent invokes the exact same `44` tools via `scripts/sirag_cli.mjs` locked safely to `--workspace <project_dir>`.
 - **Tier 3 — Closed Web Chat Hosts Without Shell (`ChatGPT Web` / `Claude.ai Web`):** Uses the tracked portable ZIPs in [`plugins/packages/`](packages/) with honest `NOT_RUN` reporting for local tool gates.
 
-All platform plugins and framework bundles are published in **[GitHub Release `v4.5.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0)** with `SHA256SUMS.txt`. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`6/6` jobs).
+All platform plugins and framework bundles are published in **[GitHub Release `v4.6.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.6.0)** with `SHA256SUMS.txt`. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`6/6` jobs).
 
 ---
 
@@ -60,7 +60,7 @@ python scripts/install_local_skill.py --target opencode-global --force
 
 ### Native plugins with local MCP
 
-Download the separate `.zip` package for your host directly from **[GitHub Release `v4.5.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0)** (or build locally from the repository with the commands below). Each `sirag-<host>-plugin-v4.5.0.zip` contains the host manifest, the SIRAG skill, the unified CLI (`scripts/sirag_cli.mjs`), and the full local MCP runtime (`44` tools).
+Download the separate `.zip` package for your host directly from **[GitHub Release `v4.6.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.6.0)** (or build locally from the repository with the commands below). Each `sirag-<host>-plugin-v4.6.0.zip` contains the host manifest, the SIRAG skill, the unified CLI (`scripts/sirag_cli.mjs`), and the full local MCP runtime (`44` tools).
 
 ```bash
 python scripts/build_skill_bundle.py --native --out dist/native

@@ -2,7 +2,7 @@
 name: thesis-dissertation-structure
 description: "Plan and review the structure of theses and dissertations using institutional requirements and an approved chapter outline. DO NOT use to override explicit institutional manual rules with generic preferences."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # thesis-dissertation-structure
 

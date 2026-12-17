@@ -120,3 +120,228 @@ export function buildOptionalAiDisclosure({ requested = false, tools_used = [], 
     statement_en: `Optional AI Assistance Statement: Automated assistance (${tools_used.join(", ") || "SIRAG"}) supported ${role_scope}; the author retains full verification responsibility for all data, statistics, citations, and scientific conclusions.`
   };
 }
+
+/**
+ * ح06: Decompose compound reviewer comments into atomic sub-items with independent acceptance
+ * criteria, separating scientific requirements from editorial preferences and quarantining
+ * reviewer-suggested references as unverified candidates until ح03 verifies them.
+ */
+export function decomposeReviewerComments(comments = [], { round_id = "R-1", study_type = null, criteria_version = "1.0" } = {}) {
+  if (!Array.isArray(comments) || !comments.length) throw new Error("Non-empty reviewer comments array required");
+  const atomicItems = [];
+  const suggestedReferenceCandidates = [];
+
+  comments.forEach((c, idx) => {
+    const parentId = String(c?.id || `REV-${idx + 1}`).trim();
+    const rawParts = Array.isArray(c?.sub_requirements) && c.sub_requirements.length
+      ? c.sub_requirements
+      : [{ text: c?.text, kind: c?.kind, acceptance_criterion: c?.acceptance_criterion, locator: c?.locator }];
+
+    rawParts.forEach((part, pIdx) => {
+      const text = String(part?.text || "").trim();
+      if (!text) throw new Error(`Reviewer item ${parentId} part ${pIdx + 1} requires text`);
+      const subId = rawParts.length > 1 ? `${parentId}.${pIdx + 1}` : parentId;
+      const kind = part?.kind === "EDITORIAL_PREFERENCE" ? "EDITORIAL_PREFERENCE" : "SCIENTIFIC_REQUIRED";
+      atomicItems.push({
+        item_id: subId,
+        parent_comment_id: parentId,
+        round_id,
+        criteria_version,
+        study_type,
+        locator: part?.locator || c?.locator || "global",
+        requirement_kind: kind,
+        text,
+        acceptance_criterion: String(part?.acceptance_criterion || text).trim(),
+        requires_substantive_change: kind === "SCIENTIFIC_REQUIRED",
+        status: "PENDING",
+      });
+    });
+
+    if (Array.isArray(c?.suggested_references)) {
+      for (const ref of c.suggested_references) {
+        suggestedReferenceCandidates.push({
+          suggested_by_comment: parentId,
+          raw_reference: String(ref || "").trim(),
+          verification_status: "UNVERIFIED_CANDIDATE",
+          requires_source_verification_h03: true,
+        });
+      }
+    }
+  });
+
+  return {
+    schema_version: "1.0",
+    round_id,
+    criteria_version,
+    study_type,
+    total_parent_comments: comments.length,
+    total_atomic_items: atomicItems.length,
+    items: atomicItems,
+    suggested_reference_candidates: suggestedReferenceCandidates,
+  };
+}
+
+function isSurfaceOnlyEdit(oldText, newText) {
+  const norm = s => String(s || "").normalize("NFKC")
+    .replace(/[\u064b-\u065f\u0670\u0640]/gu, "")
+    .replace(/[أإآٱ]/gu, "ا")
+    .replace(/ة/gu, "ه")
+    .replace(/ى/gu, "ي")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .toLowerCase();
+  const a = norm(oldText);
+  const b = norm(newText);
+  if (a === b) return true;
+  const tokA = a.split(" ").filter(Boolean);
+  const tokB = b.split(" ").filter(Boolean);
+  const setA = new Set(tokA);
+  const setB = new Set(tokB);
+  let overlap = 0;
+  for (const w of setA) if (setB.has(w)) overlap += 1;
+  const jaccard = overlap / Math.max(1, new Set([...setA, ...setB]).size);
+  // Nearly identical wording with tiny token delta indicates surface/typo edit rather than substantive methodological change
+  return jaccard >= 0.92 && Math.abs(tokA.length - tokB.length) <= 2;
+}
+
+/**
+ * ح06: Evidence-first blind re-review gate.
+ * Inspects actual before/after manuscript diff BEFORE reading author response letter,
+ * preventing unverified "Fixed" claims or typo-only edits from closing scientific requirements.
+ */
+export function auditRevisionBeforeAuthorLetter({
+  items = [],
+  before_text = null,
+  after_text = null,
+  author_responses = [],
+  newly_observed_issues = [],
+} = {}) {
+  if (!Array.isArray(items) || !items.length) throw new Error("Atomic reviewer items array required");
+  const hasPriorDraft = typeof before_text === "string" && before_text.trim().length > 0;
+  const hasRevisedDraft = typeof after_text === "string" && after_text.trim().length > 0;
+  const beforeMap = hasPriorDraft ? buildDocumentMap(before_text) : null;
+  const afterMap = hasRevisedDraft ? buildDocumentMap(after_text) : null;
+  const identicalManuscript = hasPriorDraft && hasRevisedDraft && beforeMap.document_sha256 === afterMap.document_sha256;
+
+  // Phase 1: Blind evidence-first evaluation strictly on manuscript diff (author responses NOT read yet)
+  const blindAssessments = items.map(item => {
+    if (!hasPriorDraft || !hasRevisedDraft) {
+      return {
+        item_id: item.item_id,
+        locator: item.locator,
+        requirement_kind: item.requirement_kind || "SCIENTIFIC_REQUIRED",
+        blind_diff_status: "UNVERIFIABLE_NO_PRIOR_DRAFT",
+        changed: false,
+        surface_only: false,
+      };
+    }
+    if (identicalManuscript) {
+      return {
+        item_id: item.item_id,
+        locator: item.locator,
+        requirement_kind: item.requirement_kind || "SCIENTIFIC_REQUIRED",
+        blind_diff_status: "NO_MANUSCRIPT_CHANGE",
+        changed: false,
+        surface_only: false,
+      };
+    }
+    const findPara = (map, loc) => {
+      const exact = map.paragraphs.find(p => p.locator === loc || p.locator.endsWith(`:${loc}`));
+      if (exact) return exact;
+      const m = /^P(\d+)$/i.exec(String(loc || "").trim());
+      if (m) return map.paragraphs[Number(m[1]) - 1] || null;
+      return null;
+    };
+    const oldP = findPara(beforeMap, item.locator);
+    const newP = findPara(afterMap, item.after_locator || item.locator);
+    if (!oldP && !newP) {
+      return {
+        item_id: item.item_id,
+        locator: item.locator,
+        requirement_kind: item.requirement_kind || "SCIENTIFIC_REQUIRED",
+        blind_diff_status: "LOCATOR_NOT_FOUND",
+        changed: false,
+        surface_only: false,
+      };
+    }
+    if (oldP && newP && oldP.text === newP.text) {
+      return {
+        item_id: item.item_id,
+        locator: item.locator,
+        requirement_kind: item.requirement_kind || "SCIENTIFIC_REQUIRED",
+        blind_diff_status: "LOCATOR_UNCHANGED",
+        changed: false,
+        surface_only: false,
+      };
+    }
+    const surfaceOnly = Boolean(oldP && newP && isSurfaceOnlyEdit(oldP.text, newP.text));
+    return {
+      item_id: item.item_id,
+      locator: item.locator,
+      requirement_kind: item.requirement_kind || "SCIENTIFIC_REQUIRED",
+      blind_diff_status: surfaceOnly && item.requires_substantive_change !== false
+        ? "SURFACE_EDIT_ONLY_INSUFFICIENT_FOR_SCIENTIFIC_ITEM"
+        : "SUBSTANTIVE_DIFF_OBSERVED",
+      changed: true,
+      surface_only: surfaceOnly,
+      before_sha256: beforeMap.document_sha256,
+      after_sha256: afterMap.document_sha256,
+    };
+  });
+
+  // Phase 2: Reconcile author responses against Phase 1 blind evidence (order-independent map)
+  const responseById = new Map();
+  for (const r of (Array.isArray(author_responses) ? author_responses : [])) {
+    if (r && typeof r.item_id === "string") responseById.set(r.item_id.trim(), r);
+  }
+
+  const reconciled = blindAssessments.map(b => {
+    const resp = responseById.get(b.item_id) || null;
+    let finalStatus = "PENDING";
+    let discrepancy = null;
+
+    if (b.blind_diff_status === "UNVERIFIABLE_NO_PRIOR_DRAFT") {
+      finalStatus = "UNVERIFIABLE_NO_PRIOR_DRAFT";
+    } else if (resp?.disposition === "DISPUTED" && typeof resp.justification === "string" && resp.justification.trim()) {
+      finalStatus = "DISPUTED_WITH_JUSTIFICATION";
+    } else if (resp?.disposition === "NOT_APPLICABLE" && typeof resp.proof_locator === "string" && resp.proof_locator.trim()) {
+      finalStatus = "NOT_APPLICABLE_WITH_PROOF";
+    } else if (b.blind_diff_status === "SUBSTANTIVE_DIFF_OBSERVED") {
+      finalStatus = resp?.partial === true ? "PARTIALLY_ADDRESSED" : "ADDRESSED";
+    } else if (b.blind_diff_status === "SURFACE_EDIT_ONLY_INSUFFICIENT_FOR_SCIENTIFIC_ITEM") {
+      finalStatus = "PARTIALLY_ADDRESSED";
+      discrepancy = "SURFACE_EDIT_CANNOT_CLOSE_SCIENTIFIC_REQUIREMENT";
+    } else if (resp?.claimed_fixed === true) {
+      finalStatus = "NEEDS_RESEARCHER_DECISION";
+      discrepancy = "AUTHOR_CLAIMED_FIXED_WITHOUT_MANUSCRIPT_DIFF";
+    }
+
+    return {
+      ...b,
+      author_claimed_fixed: resp?.claimed_fixed === true,
+      final_status: finalStatus,
+      discrepancy,
+    };
+  });
+
+  const summary = {};
+  for (const row of reconciled) summary[row.final_status] = (summary[row.final_status] || 0) + 1;
+  const taggedNewIssues = (Array.isArray(newly_observed_issues) ? newly_observed_issues : []).map((iss, idx) => ({
+    issue_id: iss?.id || `NEW-${idx + 1}`,
+    origin: iss?.introduced_in_revision === true ? "NEW_IN_REVISION" : "PRE_EXISTING_UNCAUGHT",
+    locator: iss?.locator || "global",
+    detail: String(iss?.detail || "").trim(),
+  }));
+
+  return {
+    schema_version: "1.0",
+    evaluation_order: "BLIND_MANUSCRIPT_DIFF_BEFORE_AUTHOR_LETTER",
+    before_sha256: beforeMap?.document_sha256 ?? null,
+    after_sha256: afterMap?.document_sha256 ?? null,
+    total_items: reconciled.length,
+    summary,
+    items: reconciled,
+    newly_observed_issues: taggedNewIssues,
+    limitations: "Automated diff-before-letter reconciliation checks textual/substantive change presence; domain peer validity requires expert review.",
+  };
+}

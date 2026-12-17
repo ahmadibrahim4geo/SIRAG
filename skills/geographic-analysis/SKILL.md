@@ -2,7 +2,7 @@
 name: geographic-analysis
 description: "Select descriptive, spatial, temporal, comparative or explanatory analysis according to question and evidence. DO NOT use when an exact spatial tool/method must execute locally (route to spatial-analysis or statistical-analysis)."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # geographic-analysis
 

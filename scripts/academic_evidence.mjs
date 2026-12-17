@@ -147,3 +147,197 @@ export function academicEvidenceAudit(spec,approvedProjectOutline=null){
  return {status:issues.length?"BLOCKED_REVIEW":"DECLARATIONS_CONSISTENT",coverage,issues,
   ...(objectiveHandoffs.length?{external_objective_links:objectiveHandoffs}:{}),scientific_acceptance:"NOT_RUN",publication_allowed:false,limitations:"Audits structured author/reviewer declarations and exact claim locators; cannot discover every uncatalogued claim or independently verify source content, actual scientific truth or publication readiness. Approved project links outside this delivery are outline references only. Review full prose and source originals."};
 }
+
+const EPISTEMIC_TAGS = new Set(["observation", "estimate", "hypothesis", "causal_inference"]);
+const IMPACT_LEVELS = new Set(["HIGH", "STANDARD"]);
+const ACCESS_LEVELS = new Set(["FULL_TEXT", "ABSTRACT_ONLY", "METADATA_ONLY", "UNAVAILABLE", "USER_PROVIDED", "LOCAL_RUN"]);
+const SUPPORT_JUDGMENTS = new Set(["SUPPORTED", "PARTIALLY_SUPPORTED", "CONTRADICTED", "UNSUPPORTED", "NOT_CHECKED"]);
+
+/**
+ * ح05: Register material claims during drafting with separated reference-presence, access,
+ * locator, support-judgment, contradiction, and version-freshness states.
+ */
+export function buildInWritingClaimRegistry({ manuscript_sha256, claims = [] } = {}) {
+ if (typeof manuscript_sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(manuscript_sha256)) {
+  throw Error("Exact 64-hex manuscript_sha256 required for version-bound claim registry");
+ }
+ if (!Array.isArray(claims)) throw Error("claims array required");
+ const seen = new Set();
+ const entries = claims.map(c => {
+  if (!c || !nonempty(c.claim_id) || seen.has(c.claim_id) || !nonempty(c.paragraph_id) || !nonempty(c.exact_text)) {
+   throw Error("Each claim requires unique claim_id, paragraph_id, and exact_text");
+  }
+  seen.add(c.claim_id);
+  const tag = EPISTEMIC_TAGS.has(c.epistemic_tag) ? c.epistemic_tag : "observation";
+  const impact = IMPACT_LEVELS.has(c.impact) ? c.impact : "STANDARD";
+  const access = ACCESS_LEVELS.has(c.access_level) ? c.access_level : "UNAVAILABLE";
+  const support = SUPPORT_JUDGMENTS.has(c.support_judgment) ? c.support_judgment : "NOT_CHECKED";
+  const refPresent = Boolean(c.source_id || c.run_id);
+  const hasLocator = nonempty(c.evidence_locator);
+  const reviewNeeded = support === "NOT_CHECKED" || support === "CONTRADICTED" || support === "UNSUPPORTED" ||
+   (impact === "HIGH" && (access === "METADATA_ONLY" || access === "UNAVAILABLE" || !hasLocator)) ||
+   c.contradiction_detected === true;
+  return {
+   claim_id: c.claim_id,
+   paragraph_id: c.paragraph_id,
+   exact_text: c.exact_text,
+   epistemic_tag: tag,
+   impact,
+   source_id: c.source_id ?? null,
+   run_id: c.run_id ?? null,
+   reference_presence: refPresent ? "PRESENT" : "MISSING",
+   access_level: access,
+   evidence_locator: hasLocator ? c.evidence_locator : null,
+   support_judgment: support,
+   contradiction_status: c.contradiction_detected === true ? "CONFLICT_FLAGGED" : "NO_KNOWN_CONFLICT",
+   freshness_status: "BOUND_TO_CURRENT_VERSION",
+   review_needed: reviewNeeded,
+  };
+ });
+ return {
+  schema_version: "1.0",
+  manuscript_sha256,
+  registered_count: entries.length,
+  high_impact_count: entries.filter(e => e.impact === "HIGH").length,
+  entries,
+ };
+}
+
+/**
+ * ح05: Pre-review & delivery claim-integrity gate.
+ * Rejects stale registries bound to older manuscript versions and explicitly reports coverage denominator.
+ */
+export function auditClaimRegistryGate(registry, { manuscript_sha256, gate = "delivery" } = {}) {
+ if (!registry || !Array.isArray(registry.entries)) throw Error("Valid claim registry required");
+ if (!["pre_review", "delivery"].includes(gate)) throw Error("gate must be 'pre_review' or 'delivery'");
+ if (typeof manuscript_sha256 !== "string" || registry.manuscript_sha256 !== manuscript_sha256) {
+  return {
+   status: "BLOCKED_STALE_VERSION",
+   gate,
+   can_pass: false,
+   reason: "Claim registry manuscript_sha256 does not match current manuscript version.",
+   registered_count: registry.entries.length,
+   verified_count: 0,
+   unregistered_claims_risk: "Audit covers registered claims only; full-text check required for uncatalogued claims.",
+  };
+ }
+ const targetEntries = gate === "pre_review"
+  ? registry.entries.filter(e => e.impact === "HIGH")
+  : registry.entries;
+ const blockers = [];
+ let verifiedCount = 0;
+ for (const e of targetEntries) {
+  if (e.support_judgment === "SUPPORTED" && e.contradiction_status === "NO_KNOWN_CONFLICT" &&
+      e.evidence_locator && ["FULL_TEXT", "USER_PROVIDED", "LOCAL_RUN"].includes(e.access_level)) {
+   verifiedCount++;
+  } else {
+   blockers.push({
+    claim_id: e.claim_id,
+    impact: e.impact,
+    support_judgment: e.support_judgment,
+    access_level: e.access_level,
+    contradiction_status: e.contradiction_status,
+    missing_locator: !e.evidence_locator,
+   });
+  }
+ }
+ return {
+  schema_version: "1.0",
+  gate,
+  manuscript_sha256,
+  status: blockers.length ? "REVIEW_REQUIRED" : "GATE_VERIFIED_FOR_REGISTERED_CLAIMS",
+  can_pass: blockers.length === 0,
+  coverage_denominator: {
+   verified_in_scope: verifiedCount,
+   required_in_scope: targetEntries.length,
+   total_registered: registry.entries.length,
+  },
+  blockers,
+  unregistered_claims_risk: "Audit covers registered claims only; full-text inspection is still required to detect uncatalogued claims.",
+ };
+}
+
+const CAUSAL_RX = /(?:يسبب|تسبب|يؤدي\s+(?:[\p{L}\p{N}\s]{0,40}\s+)?إلى|تؤدي\s+(?:[\p{L}\p{N}\s]{0,40}\s+)?إلى|أثبت\s+أن|يثبت\s+أن|نتيجة\s+مباشرة|\bcauses?\b|\bproves?\b|\bleads?\s+to\b|\bdemonstrates?\s+caus)/iu;
+const CORRELATIONAL_RX = /(?:يرتبط|ترتبط|ارتباط|علاقة|يصاحب|مقترن|\bassociat\w*\b|\bcorrelat\w*\b|\blinked\s+with\b|\brelated\s+to\b)/iu;
+const CAVEAT_RX = /(?:قد\s|يحتمل|ربما|في\s+حدود|ضمن\s+عينة|غير\s+دال|عدم\s+يقين|قيد|محدود|\bmay\b|\bmight\b|\bcould\b|\bwithin\s+the\s+sample\b|\blimited\s+to\b|\bnot\s+significant\b|\buncertain)/iu;
+const UNIVERSAL_RX = /(?:جميع|كافة|دائمًا|دائما|بشكل\s+مطلق|بالضرورة|حتمًا|\ball\b|\balways\b|\buniversally\b|\bproves\s+beyond\b|\bdefinitively\b)/iu;
+const NEGATION_RX = /(?:^|[\s،.])(?:لا\s|لم\s|لن\s|ليس|ليست|غير\s|دون\s|\bno\b|\bnot\b|\bnever\b|\bnone\b)/iu;
+const UNIT_RX = /(?:%|‰|km²|km2|m²|m2|\bkm\b|\bm\b|\bmm\b|°c|°f|\bkelvin\b|per\s+100,?000|لكل\s+100|كم²|كم|متر|ملم)/giu;
+
+/**
+ * ح07: Detect cross-draft claim-strength drift (correlation->causation escalation, dropped caveats,
+ * sample->generalization, negation flips, unit/denominator shifts) while ignoring pure reordering.
+ */
+export function detectClaimStrengthDrift({ before_claims = null, after_claims = [], authorized_upgrades = [] } = {}) {
+ if (!Array.isArray(before_claims) || before_claims.length === 0) {
+  return {
+   schema_version: "1.0",
+   status: "NOT_RUN",
+   reason: "NO_PRIOR_DRAFT_AVAILABLE",
+   drifts: [],
+   auto_apply: false,
+  };
+ }
+ if (!Array.isArray(after_claims)) throw Error("after_claims array required");
+ const authMap = new Map();
+ for (const a of (Array.isArray(authorized_upgrades) ? authorized_upgrades : [])) {
+  if (a && nonempty(a.claim_id) && nonempty(a.evidence_ref) && nonempty(a.decision_id)) {
+   authMap.set(a.claim_id, a);
+  }
+ }
+ const beforeMap = new Map(before_claims.filter(c => c && nonempty(c.id)).map(c => [c.id, c]));
+ const drifts = [];
+ let comparedCount = 0;
+
+ for (const after of after_claims) {
+  if (!after || !nonempty(after.id) || !nonempty(after.text)) continue;
+  const before = beforeMap.get(after.id);
+  if (!before || !nonempty(before.text)) continue;
+  comparedCount++;
+  // Pure reordering with identical text produces zero drift
+  if (before.text.trim() === after.text.trim()) continue;
+
+  const flags = [];
+  if (CORRELATIONAL_RX.test(before.text) && !CAUSAL_RX.test(before.text) && CAUSAL_RX.test(after.text)) {
+   flags.push("CORRELATION_TO_CAUSATION");
+  }
+  if (CAVEAT_RX.test(before.text) && !CAVEAT_RX.test(after.text)) {
+   flags.push("DROPPED_CAVEAT_OR_LIMITATION");
+  }
+  if (!UNIVERSAL_RX.test(before.text) && UNIVERSAL_RX.test(after.text)) {
+   flags.push("SAMPLE_TO_GENERALIZATION");
+  }
+  if (NEGATION_RX.test(before.text) !== NEGATION_RX.test(after.text)) {
+   flags.push("NEGATION_FLIP");
+  }
+  const beforeUnits = [...before.text.matchAll(UNIT_RX)].map(m => m[0].toLowerCase()).sort().join("|");
+  const afterUnits = [...after.text.matchAll(UNIT_RX)].map(m => m[0].toLowerCase()).sort().join("|");
+  if (beforeUnits !== afterUnits) {
+   flags.push("UNIT_OR_DENOMINATOR_SHIFT");
+  }
+  if (flags.length > 0) {
+   const auth = authMap.get(after.id) || null;
+   drifts.push({
+    claim_id: after.id,
+    before_locator: before.locator ?? null,
+    after_locator: after.locator ?? null,
+    flags,
+    authorized: Boolean(auth),
+    authorization: auth ? { decision_id: auth.decision_id, evidence_ref: auth.evidence_ref } : null,
+    status: auth ? "AUTHORIZED_WITH_EVIDENCE" : "REVIEW_REQUIRED",
+   });
+  }
+ }
+
+ const unauthorizedDrifts = drifts.filter(d => !d.authorized);
+ return {
+  schema_version: "1.0",
+  status: unauthorizedDrifts.length ? "DRIFT_REVIEW_REQUIRED" : "NO_UNAUTHORIZED_DRIFT",
+  compared_claims: comparedCount,
+  total_drifts: drifts.length,
+  unauthorized_drift_count: unauthorizedDrifts.length,
+  drifts,
+  auto_apply: false,
+  limitations: "Lexical/epistemic marker comparison across aligned claim IDs; semantic review is required before approving any wording change.",
+ };
+}

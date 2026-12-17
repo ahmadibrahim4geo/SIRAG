@@ -2,7 +2,7 @@
 name: research-defense
 description: "Generate questions about method, assumptions, data and limits; ground answers in the actual manuscript. DO NOT use to invent defenses absent from the manuscript or claim official viva committee approval (role E is simulated only)."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # research-defense
 

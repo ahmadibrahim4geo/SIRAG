@@ -534,3 +534,157 @@ export function checkReportingChecklist(type, loadedChecklistText = null, studyM
     missing_fields: missing
   };
 }
+
+const READING_CARD_VERSIONS = new Set(["preprint", "published_article", "thesis", "book", "report", "local_copy"]);
+const READING_CARD_ACCESS = new Set(["FULL_TEXT", "ABSTRACT_ONLY", "METADATA_ONLY", "UNAVAILABLE"]);
+const NOTICE_STATUSES = new Set(["CHECKED_NO_NOTICE_FOUND", "RETRACTED", "CORRECTED", "EXPRESSION_OF_CONCERN", "NOT_CHECKED"]);
+
+/**
+ * ح03: Build a compact, provenance-bound literature reading card separating edition identity,
+ * access level, inspected vs uninspected sections, and author-stated vs analyst-inferred limitations.
+ * Supports valid Arabic/regional works without DOI via institutional/ISBN/local_source_id identifiers.
+ */
+export function buildLiteratureReadingCard(spec = {}) {
+  const workId = String(spec.work_id || "").trim();
+  const editionId = String(spec.edition_id || "").trim();
+  const title = String(spec.original_title || spec.title || "").trim();
+  if (!workId || !editionId || !title) {
+    throw new Error("work_id, edition_id, and original_title are required for a reading card");
+  }
+  const versionKind = READING_CARD_VERSIONS.has(spec.version_kind) ? spec.version_kind : "published_article";
+  const accessLevel = READING_CARD_ACCESS.has(spec.access_level) ? spec.access_level : "METADATA_ONLY";
+  const noticeStatus = NOTICE_STATUSES.has(spec.publication_notice_status) ? spec.publication_notice_status : "NOT_CHECKED";
+  const identifiers = {
+    doi: spec.doi || null,
+    isbn: spec.isbn || null,
+    issn: spec.issn || null,
+    university_repo: spec.university_repo || null,
+    local_source_id: spec.local_source_id || null,
+  };
+  const hasAnyIdentifier = Object.values(identifiers).some(v => typeof v === "string" && v.trim().length > 0);
+  if (!hasAnyIdentifier) {
+    throw new Error("At least one source identifier (doi, isbn, issn, university_repo, or local_source_id) is required");
+  }
+  const inspectedSections = Array.isArray(spec.inspected_sections) ? spec.inspected_sections.filter(Boolean) : [];
+  const uninspectedSections = Array.isArray(spec.uninspected_sections) ? spec.uninspected_sections.filter(Boolean) : [];
+  const methodDetailStatus = accessLevel === "FULL_TEXT" && inspectedSections.length > 0
+    ? "INSPECTED_IN_LOCATED_SECTIONS"
+    : "NOT_INSPECTED_FROM_FULL_TEXT";
+
+  return {
+    schema_version: "1.0",
+    work_id: workId,
+    edition_id: editionId,
+    version_kind: versionKind,
+    language: spec.language || "ar",
+    original_title: title,
+    identifiers,
+    doi_absent_valid_regional_source: !identifiers.doi && Boolean(identifiers.university_repo || identifiers.isbn || identifiers.local_source_id),
+    access_level: accessLevel,
+    publication_notice_status: noticeStatus,
+    retraction_warning: noticeStatus === "RETRACTED" || noticeStatus === "EXPRESSION_OF_CONCERN",
+    research_question: spec.research_question || null,
+    study_design: accessLevel === "FULL_TEXT" ? (spec.study_design || null) : (spec.study_design ? `${spec.study_design} (abstract/metadata only)` : "NOT_INSPECTED"),
+    scoped_finding: spec.scoped_finding || null,
+    author_stated_limitations: Array.isArray(spec.author_stated_limitations) ? spec.author_stated_limitations : [],
+    analyst_inferred_limitations: Array.isArray(spec.analyst_inferred_limitations) ? spec.analyst_inferred_limitations : [],
+    inspected_sections: inspectedSections,
+    uninspected_sections: uninspectedSections,
+    method_detail_status: methodDetailStatus,
+  };
+}
+
+/**
+ * ح03: Comparative synthesis over reading cards (agreements, divergences, version/access warnings)
+ * rather than serial one-by-one summaries.
+ */
+export function synthesizeLiteratureComparison(cards = [], { agreements = [], divergences = [] } = {}) {
+  if (!Array.isArray(cards) || !cards.length) throw new Error("Non-empty reading cards array required");
+  const accessBreakdown = {};
+  const retractedIds = [];
+  const preprintOnlyIds = [];
+  for (const c of cards) {
+    accessBreakdown[c.access_level] = (accessBreakdown[c.access_level] || 0) + 1;
+    if (c.retraction_warning) retractedIds.push(c.work_id);
+    if (c.version_kind === "preprint") preprintOnlyIds.push(c.work_id);
+  }
+  return {
+    schema_version: "1.0",
+    total_cards: cards.length,
+    access_breakdown: accessBreakdown,
+    retracted_or_flagged_works: retractedIds,
+    preprint_works: preprintOnlyIds,
+    agreements,
+    divergences,
+    synthesis_warnings: [
+      ...(retractedIds.length ? [`RETRACTED_OR_FLAGGED_PRESENT:${retractedIds.join(",")}`] : []),
+      ...(preprintOnlyIds.length ? [`PREPRINT_VERSION_DISTINCTION_REQUIRED:${preprintOnlyIds.join(",")}`] : []),
+      ...((accessBreakdown.ABSTRACT_ONLY || 0) + (accessBreakdown.METADATA_ONLY || 0) > 0
+        ? ["PARTIAL_ACCESS_LIMITS_METHOD_CLAIMS"]
+        : []),
+    ],
+  };
+}
+
+const DISCLOSURE_POLICY_STATES = new Set([
+  "REQUIRED",
+  "ACTION_REQUIRED_NO_STATEMENT",
+  "NOT_REQUIRED_BY_POLICY",
+  "POLICY_UNRESOLVED",
+]);
+
+/**
+ * ح11: Evidence-bound AI-use disclosure builder tied strictly to verified journal/institution
+ * policy and actual logged tool operations on the current manuscript version.
+ */
+export function buildAiDisclosureRecord({
+  requested = false,
+  policy_state = "POLICY_UNRESOLVED",
+  policy_source = null,
+  policy_checked_at = null,
+  manuscript_sha256 = null,
+  logged_operations = [],
+  locale = "ar",
+} = {}) {
+  if (!DISCLOSURE_POLICY_STATES.has(policy_state)) {
+    throw new Error(`Unsupported disclosure policy_state: ${policy_state}`);
+  }
+  if (requested !== true && policy_state !== "REQUIRED") {
+    return {
+      schema_version: "1.0",
+      emitted: false,
+      policy_state,
+      reason: "AI disclosure is emitted only when explicitly requested or required by a verified venue policy.",
+      logged_operations_count: Array.isArray(logged_operations) ? logged_operations.length : 0,
+    };
+  }
+  if ((policy_state === "REQUIRED" || policy_state === "NOT_REQUIRED_BY_POLICY") && (!policy_source || !policy_checked_at)) {
+    return {
+      schema_version: "1.0",
+      emitted: false,
+      policy_state: "POLICY_UNRESOLVED",
+      reason: "Policy classification requires an explicit policy_source locator and policy_checked_at date; never fabricate venue rules.",
+    };
+  }
+  const ops = Array.isArray(logged_operations)
+    ? logged_operations.filter(o => o && typeof o.operation === "string" && o.operation.trim())
+    : [];
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const opNames = ops.map(o => o.operation.trim()).join(isAr ? "، " : ", ");
+  const emitStatement = policy_state === "REQUIRED" || (requested === true && policy_state !== "ACTION_REQUIRED_NO_STATEMENT" && policy_state !== "NOT_REQUIRED_BY_POLICY");
+  return {
+    schema_version: "1.0",
+    emitted: emitStatement,
+    policy_state,
+    policy_source,
+    policy_checked_at,
+    manuscript_sha256,
+    logged_operations: ops,
+    statement: emitStatement
+      ? (isAr
+        ? `بيان إفصاح استخدام أدوات الذكاء الاصطناعي (وفق الوقائع المسجّلة على النسخة ${manuscript_sha256 ? manuscript_sha256.slice(0, 12) : "الحالية"}): اقتصرت المساعدة المسجّلة على (${opNames || "مراجعة منظمة محددة"})، مع مسؤولية المؤلف الكاملة عن التحقق العلمي والمراجع والنتائج.`
+        : `AI Assistance Disclosure (bound to logged operations on version ${manuscript_sha256 ? manuscript_sha256.slice(0, 12) : "current"}): Logged assistance was limited to (${opNames || "specified structured checks"}); the author takes full responsibility for all scientific verification, citations, and conclusions.`)
+      : null,
+    limitations: "Reflects only supplied policy evidence and recorded session operations; confirm latest publisher requirements before submission.",
+  };
+}

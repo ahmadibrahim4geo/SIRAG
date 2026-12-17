@@ -2,7 +2,7 @@
 name: arabic-diacritization
 description: "Arabic diacritization and selective vocalization (SIRAG DIA / سِرَاج ضَبْط) across D0–D5 and ADD, COMPLETE, REVIEW, CORRECT, REMOVE, COMPARE, EXPLAIN, PRONUNCIATION_GUIDE, and CUSTOM_SCOPE. Preserves base letters, hamza, Quranic spans, literals, URLs, DOIs, EPSG codes, and math; abstains on unverified names/ambiguities. DO NOT use to fix non-diacritic spelling/grammar silently or reshape GIS map geometry."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # arabic-diacritization (Mode DIA)
 

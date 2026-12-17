@@ -1,6 +1,6 @@
 // Validate declared records only; does not open files, verify geometry, evidence, or render documents.
 export function reviewVisualPlan({required=false,assessment,visuals=[],documentVersion,scopeRevision,requireRendered=true}={}) {
- const errors=[], blockers=[], pending=[], seen=new Set(); let delivered=0, verified=0;
+ const errors=[], blockers=[], pending=[], seen=new Set(); let delivered=0, verified=0, reserved_placeholders=0;
  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
  const issue=(arr,id,reason)=>arr.push({id,reason});
  if(required&&(!assessment||!nonempty(assessment.reason)||!["needed","not-needed"].includes(assessment.decision)))issue(errors,"assessment","Full-document visual relevance must be assessed");
@@ -15,6 +15,13 @@ export function reviewVisualPlan({required=false,assessment,visuals=[],documentV
   if(d.proposalVersion!==v.proposalVersion||d.documentVersion!==documentVersion||d.scopeRevision!==scopeRevision){issue(pending,id,"Decision missing or stale");continue;}
   if(d.status==="pending"){issue(pending,id,"Awaiting decision");continue;}
   if(["declined","deferred"].includes(d.status)){if(!nonempty(v.reason))issue(errors,id,"Omission requires reason");if(v.status==="delivered")issue(errors,id,"Unapproved visual delivered");continue;}
+  if(v.placeholder_reserved===true||v.owner==="researcher_owned"){
+   if(v.status==="delivered"){issue(errors,id,"Researcher-owned reserved placeholder must not be counted as a delivered measured visual");continue;}
+   const l=v.linkage??{};
+   if(l.captionTitle!==v.title||!nonempty(l.number)||!nonempty(l.bodyReference)||l.sectionId!==v.sectionId){issue(errors,id,"Reserved placeholder requires matching caption, number, body reference, and section linkage");continue;}
+   reserved_placeholders++;
+   continue;
+  }
   if(v.status==="blocked"||v.status==="not-run"){if(!nonempty(v.reason)||!nonempty(v.remedy))issue(errors,id,"Missing blocker reason or remedy");issue(blockers,id,v.reason??"No reason");continue;}
   if(v.status!=="delivered"){issue(pending,id,"Approved visual not yet delivered");continue;}
   delivered++;
@@ -29,5 +36,5 @@ export function reviewVisualPlan({required=false,assessment,visuals=[],documentV
   if(q.documentVersion!==documentVersion)issue(errors,id,"QA refers to a different document version");
   if(errors.length===before)verified++;
  }
- return {status:errors.length?"FAIL":blockers.length?"BLOCKED":pending.length?"PARTIAL":"PASS",delivered,verified,errors,blockers,pending};
+ return {status:errors.length?"FAIL":blockers.length?"BLOCKED":pending.length?"PARTIAL":"PASS",delivered,verified,reserved_placeholders,errors,blockers,pending};
 }

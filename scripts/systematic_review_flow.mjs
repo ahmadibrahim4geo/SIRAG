@@ -96,3 +96,127 @@ export function auditRiskOfBias(spec){
  }
  return {tool:spec.tool,studies_audited:audited.length,summary,studies:audited,publication_allowed:false,limitations:"Domain-bound audit of supplied Risk of Bias judgments only; no automatic paper appraisal."};
 }
+
+function mulberry32(seed){
+ let a=seed>>>0;
+ return ()=>{
+  a|=0;a=(a+0x6D2B79F5)|0;
+  let t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t;
+  return ((t^(t>>>14))>>>0)/4294967296;
+ };
+}
+
+/**
+ * ح04: Deterministic seeded audit sample of agreed dual exclusions + borderline queue
+ * for blinded QC re-check prior to locking PRISMA flow counts.
+ */
+export function sampleDualExclusionsForAudit({
+ protocol_id,
+ criteria_version,
+ records=[],
+ seed=42,
+ sample_rate=0.1,
+ min_sample=5,
+ borderline_ids=[],
+}={}){
+ if(!nonempty(protocol_id)||!nonempty(criteria_version))throw Error("protocol_id and criteria_version required");
+ if(!Array.isArray(records))throw Error("records array required");
+ if(!Number.isSafeInteger(seed))throw Error("Integer seed required for reproducible sampling");
+ const rate=Number(sample_rate);
+ if(!Number.isFinite(rate)||rate<=0||rate>1)throw Error("sample_rate must be in (0, 1]");
+ const dualExcluded=records.filter(r=>r&&nonempty(r.id)&&r.decision==="exclude"&&r.reviewed===true&&(r.dual_excluded===true||r.rater_a===r.rater_b||r.rater_b===undefined));
+ const borderlineSet=new Set(Array.isArray(borderline_ids)?borderline_ids.filter(nonempty):[]);
+ const borderlineQueue=records.filter(r=>r&&nonempty(r.id)&&(borderlineSet.has(r.id)||r.borderline===true)).map(r=>({
+  id:r.id,
+  reason_hidden_during_blind_audit:true,
+  queue_kind:"BORDERLINE_NEAR_MISS",
+ }));
+ const pool=dualExcluded.map(r=>r.id).sort();
+ const rng=mulberry32(seed);
+ const shuffled=[...pool];
+ for(let i=shuffled.length-1;i>0;i--){
+  const j=Math.floor(rng()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+ }
+ const targetSize=pool.length===0?0:Math.min(pool.length,Math.max(Math.min(min_sample,pool.length),Math.ceil(pool.length*rate)));
+ const sampledIds=shuffled.slice(0,targetSize);
+ return {
+  schema_version:"1.0",
+  protocol_id,
+  criteria_version,
+  seed,
+  population_size:pool.length,
+  sample_size:sampledIds.length,
+  blinded_for_audit:true,
+  sampled_exclusion_ids:sampledIds,
+  borderline_queue:borderlineQueue,
+  audit_status:sampledIds.length||borderlineQueue.length?"PENDING_BLIND_QC_REVIEW":"NO_EXCLUSIONS_TO_SAMPLE",
+  limitations:"Seed-reproducible QC sampling of agreed exclusions and borderline records; human/domain adjudication required before finalizing flow counts.",
+ };
+}
+
+/**
+ * ح04: Separate screening calibration sensitivity (capture of known-eligible studies)
+ * from inter-rater agreement (kappa).
+ */
+export function evaluateScreeningCalibration({
+ protocol_id,
+ criteria_version,
+ reference_set=[],
+ decisions=[],
+}={}){
+ if(!nonempty(protocol_id)||!nonempty(criteria_version))throw Error("protocol_id and criteria_version required");
+ if(!Array.isArray(reference_set)||!reference_set.length)throw Error("Non-empty reference_set required");
+ const decMap=new Map();
+ for(const d of (Array.isArray(decisions)?decisions:[])){
+  if(!d||!nonempty(d.id))continue;
+  if(d.criteria_version&&d.criteria_version!==criteria_version){
+   throw Error(`Decision ${d.id} bound to stale criteria_version '${d.criteria_version}' (expected '${criteria_version}')`);
+  }
+  decMap.set(d.id,d);
+ }
+ let knownEligible=0,capturedEligible=0,knownIneligible=0,correctlyExcluded=0;
+ const missedEligible=[],falseInclusions=[],unretrievedKnownEligible=[];
+ for(const ref of reference_set){
+  if(!ref||!nonempty(ref.id)||!["eligible","ineligible","borderline"].includes(ref.expected))throw Error("Each reference_set item needs id and expected (eligible|ineligible|borderline)");
+  const dec=decMap.get(ref.id);
+  if(ref.expected==="eligible"){
+   knownEligible++;
+   if(!dec||dec.status==="not_retrieved"){unretrievedKnownEligible.push(ref.id);continue;}
+   if(dec.decision==="seek_report"||dec.decision==="include")capturedEligible++;
+   else missedEligible.push({id:ref.id,decision:dec.decision,reason:dec.reason??null});
+  }else if(ref.expected==="ineligible"){
+   knownIneligible++;
+   if(dec&&dec.decision==="exclude")correctlyExcluded++;
+   else if(dec&&(dec.decision==="seek_report"||dec.decision==="include"))falseInclusions.push({id:ref.id,decision:dec.decision});
+  }
+ }
+ const retrievedEligible=knownEligible-unretrievedKnownEligible.length;
+ const screeningSensitivity=retrievedEligible>0?Number((capturedEligible/retrievedEligible).toFixed(4)):null;
+ const overallCapture=knownEligible>0?Number((capturedEligible/knownEligible).toFixed(4)):null;
+ const specificity=knownIneligible>0?Number((correctlyExcluded/knownIneligible).toFixed(4)):null;
+ const needsRecalibration=missedEligible.length>0||unretrievedKnownEligible.length>0;
+ return {
+  schema_version:"1.0",
+  protocol_id,
+  criteria_version,
+  status:needsRecalibration?"RECALIBRATION_REQUIRED":"CALIBRATION_PASSED",
+  counts:{
+   known_eligible_total:knownEligible,
+   unretrieved_known_eligible:unretrievedKnownEligible.length,
+   captured_eligible:capturedEligible,
+   missed_eligible_in_screening:missedEligible.length,
+   known_ineligible_total:knownIneligible,
+   correctly_excluded:correctlyExcluded,
+   false_inclusions:falseInclusions.length,
+  },
+  screening_sensitivity:screeningSensitivity,
+  end_to_end_capture:overallCapture,
+  specificity,
+  unretrieved_known_eligible_ids:unretrievedKnownEligible,
+  missed_eligible:missedEligible,
+  false_inclusions:falseInclusions,
+  limitations:"Calibration metrics apply strictly to the supplied reference_set denominator and do not guarantee generalizability without independent gold validation.",
+ };
+}

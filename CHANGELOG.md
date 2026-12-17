@@ -1,6 +1,21 @@
 # Changelog
 
-**Current release version:** `4.5.0`.
+**Current release version:** `4.6.0`.
+
+## 4.6.0 — Strict Anti-Freelance Intake Gate, Launcher Summaries + Option 8 Auto-Select, Deep Research (WHY/HOW/WHAT) & Strengthening Packages (ح01–ح12) — 2026-12-18
+
+- **Mandatory Anti-Freelance Intake Protocol & Upgraded Mode Launcher (`core/role-router/skill-control-plane.mjs`, `core/role-router/router.mjs`, `standalone/SKILL.md`, `SKILL.md`, `references/02-mix-mode-and-intake.md`):**
+  - Enforced the 4-step intake protocol strictly in the researcher's language: (1) inspect attached files/folders/GIS layers & understand the request first, (2) confirm understanding & declare actual runtime capabilities, (3) present all **7 canonical modes** ordered for context with a **dedicated 1-line summary beneath each mode** PLUS **Option 8 (`غير متأكد؟ دع سِراج يفهم طلبك ويختار لك الوضع الأنسب تلقائيًا` / `Not sure? Let SIRAG pick the right mode`)**, and (4) enforce mode entry gates (`Research` ALWAYS enters `Plan` first until blueprint approval; `Mix` ALWAYS opens the Scope-Locked checklist).
+  - Added `autoSelectModeForResearcher()` and Unicode-aware alias routing across all 7 Arabic/English modes while preserving raw text casing, DOIs, and `EPSG` codes and guarding against negation, comparison, and quoted mentions.
+  - Hardened `auditActivationCompleteness()` (v1.1) to require verifiable evidence on `EXECUTED_PASS`, reject duplicate stage receipts and stale `ledger_sha256`/`mode_id`/`input_scope_hash`, and keep `can_declare_complete: false` when mandatory stages are `BLOCKED_EXTERNAL`.
+- **Deep Research Enhancements Within SIRAG's Scope (`scripts/literature_discovery.mjs`, `core/role-router/research-blueprint.mjs`, `references/04-research-methods-and-citations.md`, `skills/literature-review/`, `skills/research-gap-detection/`):**
+  - Added **Corpus-First bilingual deep-search planning** (`planDeepSearchStrategy` supporting `quick_brief` 500–1,500 words, `three_way_scan`, `socratic`, and `full_synthesis`), **Three-Way Comparative Literature Scans (`buildThreeWayLiteratureScan` — `WHY / HOW [AOI/Scale/CRS/Data] / WHAT`)**, SHA-256-bound **`buildCorpusHandoff`** blocking retracted works, and **Socratic question refinement (`buildSocraticRefinementState` + `INSIGHT` cards)**.
+  - Recorded `Imbad0202/academic-research-skills` (`a7a917e6922b31dc0570717a5c61f75c4a4f6388`, `CC-BY-NC-4.0`) strictly as `REFERENCE_ONLY` in `integrations/registry.json` (100% original SIRAG code, specs, and tests).
+- **Scientific Integrity, Screening QC, Drift, Blind Re-Review & 128-Method Search (`scripts/systematic_review_flow.mjs`, `scripts/academic_evidence.mjs`, `scripts/citation_integrity.mjs`, `core/role-router/supervision.mjs`, `scripts/academic_rigor.mjs`, `core/role-router/visual-delivery-gate.mjs`, `scripts/geoqa.mjs`, `scripts/sirag_mcp.mjs`):**
+  - Added seeded dual-exclusion screening QC (`sampleDualExclusionsForAudit`) and sensitivity calibration (`evaluateScreeningCalibration`); version-bound in-writing claim registries (`buildInWritingClaimRegistry` / `auditClaimRegistryGate`); cross-draft claim-strength drift detection (`detectClaimStrengthDrift`); reviewer comment decomposition and blind diff-before-author-letter re-review (`decomposeReviewerComments` / `auditRevisionBeforeAuthorLetter`); acronym/paragraph register audit and `D0` vs `REMOVE` separation; dataset readiness tiers (`CANDIDATE` / `INSPECTED_NOT_FIT` / `FIT_FOR_QUESTION`); OCR/render receipt matrix; and policy-bound AI disclosure (`buildAiDisclosureRecord`).
+  - Reconciled `sirag_search_methods` to search all **`128`** tracked methods (`101` baseline catalog + `27` V2 tracked extensions) with transparent `index_accounting` across all `44` MCP/CLI tools.
+- **Upgraded Landing Page, READMEs, Plugins & Release Bundles (`index.html`, `README.md`, `README.ar.md`, `plugins/`, `dist/release-v4.6.0/`):**
+  - Added the interactive **How SIRAG Works (v4.6.0)** 6-card bilingual walkthrough and updated Quick Usage Drawer in `index.html`, synced all 61 specialist skills, 10 tracked platform packages (`plugins/packages/*-dev.zip` + `SHA256SUMS`), and v4.6.0 GitHub Release archives (`523` Node · `458` Python tests passing).
 
 ## 4.5.0 — Unified 44-Tool Full-Parity Runtime (Plugin · Global Skill · Project Skill) & Upgraded Interactive Usage Guide — 2026-12-17
 

@@ -8,22 +8,22 @@ import { fileURLToPath } from "node:url";
 
 import { catalogCandidates } from "./geodata_discovery.mjs";
 import { dataSourceProduct, discoverDataSourceProduct } from "./source_products.mjs";
-import { discoverLiteratureMulti } from "./literature_discovery.mjs";
+import { buildCorpusHandoff, buildThreeWayLiteratureScan, discoverLiteratureMulti, planDeepSearchStrategy } from "./literature_discovery.mjs";
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
-import { auditActivationCompleteness, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
-import { approveResearchBlueprint, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
+import { auditActivationCompleteness, autoSelectModeForResearcher, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
+import { approveResearchBlueprint, buildSocraticRefinementState, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
-import { academicEvidenceAudit, auditStudyEvidence } from "./academic_evidence.mjs";
+import { academicEvidenceAudit, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift } from "./academic_evidence.mjs";
 import { citationCardFromBibliography } from "../core/evidence/evidence-ledger-v10.mjs";
-import { reviewFlow } from "./systematic_review_flow.mjs";
+import { evaluateScreeningCalibration, reviewFlow, sampleDualExclusionsForAudit } from "./systematic_review_flow.mjs";
 import { exportReferences, restoreReferenceExport } from "./references.mjs";
-import { verifyBibliographyBatch, verifyBoundClaimSupport, verifyClaimSupport, checkReportingChecklist } from "./citation_integrity.mjs";
+import { buildAiDisclosureRecord, buildLiteratureReadingCard, checkReportingChecklist, synthesizeLiteratureComparison, verifyBibliographyBatch, verifyBoundClaimSupport, verifyClaimSupport } from "./citation_integrity.mjs";
 import { compareFormulations } from "./advisor_engine.mjs";
 import { runMultiLayerReview } from "../core/role-router/document-map.mjs";
 import { runExaminerCritique, evaluateVivaAnswer, runVivaSession, reconcileReviewAndExaminer } from "../core/role-router/examiner.mjs";
-import { initSupervisionProject, addSupervisionRound, verifyActionItemClosure } from "../core/role-router/supervision.mjs";
+import { addSupervisionRound, auditRevisionBeforeAuthorLetter, decomposeReviewerComments, initSupervisionProject, verifyActionItemClosure } from "../core/role-router/supervision.mjs";
 import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
 import { safeEquation } from "./equations.mjs";
@@ -66,13 +66,31 @@ import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
-const SERVER_INFO = { name: "sirag-mcp", version: "4.5.0" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.6.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
 function getMethodCards() {
   if (!cachedMethods) {
-    cachedMethods = JSON.parse(readFileSync(new URL("../knowledge/methodologies/plan-method-index.json", import.meta.url), "utf8"));
+    const baseline = JSON.parse(readFileSync(new URL("../knowledge/methodologies/plan-method-index.json", import.meta.url), "utf8"))
+      .map(c => ({ ...c, catalog_tier: "baseline_catalog" }));
+    const seen = new Set(baseline.map(c => c.method_id));
+    const v2Matrix = JSON.parse(readFileSync(new URL("../reports/V2_METHOD_ACCEPTANCE_MATRIX.json", import.meta.url), "utf8"));
+    const v2Cards = v2Matrix
+      .filter(m => m && m.method_id && !seen.has(m.method_id))
+      .map(m => ({
+        method_id: m.method_id,
+        family: m.family || "geospatial-extension",
+        context: m.fixture?.module || m.family || "tracked v2 method",
+        name_en: String(m.method_id).replace(/-/g, " "),
+        name_ar: String(m.method_id),
+        definition: `Tracked V2 method (${m.family || "geospatial"}) — ${m.fixture?.module || "module verified"}`,
+        data_requirements: [],
+        implementation_status: m.component_status || "TRACKED_V2",
+        source_review_status: m.primary_scientific_support || "REVIEW_REQUIRED",
+        catalog_tier: "v2_tracked_extension",
+      }));
+    cachedMethods = [...baseline, ...v2Cards];
   }
   return cachedMethods;
 }
@@ -498,7 +516,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_search_methods",
-    description: "Search SIRAG's 101 bilingual geographic and statistical methodology cards.",
+    description: "Search SIRAG's 128 tracked geographic and statistical methodology cards (101 baseline catalog + 27 V2 tracked extensions).",
     inputSchema: {
       type: "object",
       properties: {
@@ -905,9 +923,11 @@ function handleAdvisorySession(args) {
   }
 
   if (action === "mode_launcher") {
+    if (payload?.auto_select === true) return autoSelectModeForResearcher(payload);
     return renderModeLauncher(payload);
   }
   if (action === "create_blueprint") {
+    if (payload?.socratic_refine === true) return buildSocraticRefinementState(payload);
     const blueprint = createResearchBlueprint(payload);
     return { blueprint, activation_ledger: compileActivationLedger("plan") };
   }
@@ -1331,8 +1351,20 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_source_learning_plan":
       return buildSourceLearningMatrix(args.sources);
     case "sirag_audit_academic_evidence":
+      if (args.spec?.action === "claim_drift") return detectClaimStrengthDrift(args.spec);
+      if (args.spec?.action === "build_claim_registry") return buildInWritingClaimRegistry(args.spec);
+      if (args.spec?.action === "claim_registry_gate") return auditClaimRegistryGate(args.spec.registry, args.spec);
+      if (args.spec?.action === "reading_card") return buildLiteratureReadingCard(args.spec.card ?? args.spec);
+      if (args.spec?.action === "synthesize_cards") return synthesizeLiteratureComparison(args.spec.cards, args.spec);
+      if (args.spec?.action === "three_way_scan") return buildThreeWayLiteratureScan(args.spec.papers, args.spec);
+      if (args.spec?.action === "deep_search_plan") return planDeepSearchStrategy(args.spec);
+      if (args.spec?.action === "corpus_handoff") return buildCorpusHandoff(args.spec);
+      if (args.spec?.action === "socratic_refine") return buildSocraticRefinementState(args.spec);
+      if (args.spec?.action === "auto_select_mode") return autoSelectModeForResearcher(args.spec);
       return args.spec.study_evidence === undefined ? academicEvidenceAudit(args.spec) : auditStudyEvidence(args.spec.study_evidence);
     case "sirag_review_flow":
+      if (args.spec?.action === "sample_exclusions") return sampleDualExclusionsForAudit(args.spec);
+      if (args.spec?.action === "calibration") return evaluateScreeningCalibration(args.spec);
       return reviewFlow(args.spec);
     case "sirag_export_references":
       return args.spec.restore ? restoreReferenceExport(args.spec.restore) : exportReferences(args.spec.records, args.spec.options);
@@ -1388,12 +1420,15 @@ export async function callMcpTool(name, args = {}) {
       return verifyBoundClaimSupport(claim, source, extraction);
     }
     case "sirag_review_reporting":
+      if (args.spec?.action === "ai_disclosure") return buildAiDisclosureRecord(args.spec);
       return checkReportingChecklist(args.spec.type, args.spec.checklist_text, args.spec.metadata);
     case "sirag_supervision": {
       const {action, project, item_id, payload} = args.spec;
       if (action === "start") return {project:initSupervisionProject(payload)};
       if (action === "add_round") return {project:addSupervisionRound(project, payload)};
       if (action === "verify_action") return verifyActionItemClosure(project, item_id, payload);
+      if (action === "decompose_comments") return decomposeReviewerComments(payload?.comments ?? args.spec.comments, payload ?? args.spec);
+      if (action === "blind_rereview") return auditRevisionBeforeAuthorLetter(payload ?? args.spec);
       throw Error("Unknown supervision action");
     }
     case "sirag_audit_long_pdf": {

@@ -23,6 +23,8 @@ export const BLUEPRINT_KINDS = Object.freeze([
   "literature-review",
 ]);
 
+export const ENTRY_STATES = Object.freeze(["idea", "proposal", "manuscript", "notes"]);
+
 export const BLUEPRINT_DEPTHS = Object.freeze(["quick-plan", "full-blueprint"]);
 
 export const DATA_STRATEGIES = Object.freeze([
@@ -106,8 +108,18 @@ function normalizeObjectiveMatrix(objectives = [], dataStrategy = "local_only") 
     return {
       objective_id: id,
       text,
+      question: obj?.question || null,
+      indicator: obj?.indicator || null,
+      unit: obj?.unit || null,
+      denominator: obj?.denominator || null,
+      period: obj?.period || null,
+      aoi: obj?.aoi || null,
+      crs: obj?.crs || null,
+      resolution_or_scale: obj?.resolution_or_scale || null,
       data_source: dataNeed,
       method,
+      method_alternatives: Array.isArray(obj?.method_alternatives) ? obj.method_alternatives : [],
+      missing_data_fallback: obj?.missing_data_fallback || null,
       expected_output: output,
       validation,
       readiness: missing.length === 0 ? "FEASIBLE_SPECIFIED" : "NEEDS_PREREQUISITE",
@@ -194,11 +206,31 @@ export function createResearchBlueprint(spec = {}) {
   const { matrix, risks } = normalizeObjectiveMatrix(spec.objectives || [], dataStrategy);
   const visualPlan = normalizeVisualPlan(spec.visual_plan || []);
 
+  const entryState = spec.entry_state || "idea";
+  if (!ENTRY_STATES.includes(entryState)) throw Error(`Unsupported entry_state: ${entryState}`);
+  const argumentMap = Array.isArray(spec.argument_map)
+    ? spec.argument_map.map((row, idx) => ({
+        section_id: row?.section_id || `sec-${idx + 1}`,
+        claim_goal: String(row?.claim_goal || "").trim(),
+        available_evidence: Array.isArray(row?.available_evidence) ? row.available_evidence : [],
+        missing_evidence: Array.isArray(row?.missing_evidence) ? row.missing_evidence : [],
+      }))
+    : [];
+  const competingHypotheses = Array.isArray(spec.competing_hypotheses)
+    ? spec.competing_hypotheses.map((h, idx) => ({
+        id: String(h?.id || `HYP-${idx + 1}`).trim(),
+        statement: String(h?.statement || "").trim(),
+        distinguishing_requirement: h?.distinguishing_requirement || null,
+        status: h?.status || "OPEN",
+      }))
+    : [];
+
   const bp = {
     schema_version: "1.0",
     mode: "plan",
     kind,
     depth,
+    entry_state: entryState,
     locale,
     revision: 1,
     status: "DRAFT_PENDING_APPROVAL",
@@ -209,6 +241,7 @@ export function createResearchBlueprint(spec = {}) {
       questions: Array.isArray(spec.questions) ? spec.questions : [],
       aoi: spec.aoi || null,
       period: spec.period || null,
+      crs: spec.crs || null,
       methodology_summary: spec.methodology_summary || null,
     },
     outline: sections,
@@ -217,6 +250,8 @@ export function createResearchBlueprint(spec = {}) {
       distribution_status: spec.target_pages ? "TARGET_DECLARED" : "UNSPECIFIED",
     },
     objective_matrix: matrix,
+    argument_map: argumentMap,
+    competing_hypotheses: competingHypotheses,
     data_strategy: {
       policy: dataStrategy,
       source_folder: spec.source_folder || null,
@@ -250,7 +285,12 @@ export function reviseBlueprintOutline(blueprint, updates = {}) {
   next.approved_blueprint_sha256 = null;
 
   if (updates.title) next.identity.title = String(updates.title).trim();
+  if (updates.aoi !== undefined) next.identity.aoi = updates.aoi;
+  if (updates.period !== undefined) next.identity.period = updates.period;
+  if (updates.crs !== undefined) next.identity.crs = updates.crs;
   if (updates.sections) next.outline = outlineSections(updates.sections);
+  if (updates.argument_map) next.argument_map = updates.argument_map;
+  if (updates.competing_hypotheses) next.competing_hypotheses = updates.competing_hypotheses;
   if (updates.data_strategy) {
     if (!DATA_STRATEGIES.includes(updates.data_strategy)) throw Error(`Unsupported data_strategy: ${updates.data_strategy}`);
     next.data_strategy.policy = updates.data_strategy;
@@ -385,6 +425,12 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
     data_strategy: structuredClone(blueprint.data_strategy),
     researcher_placeholders: researcherPlaceholders,
     sirag_visuals: siragVisuals,
+    visual_counts: {
+      produced_visuals_count: 0,
+      planned_sirag_visuals_count: siragVisuals.length,
+      researcher_reserved_placeholders_count: researcherPlaceholders.length,
+      placeholders_excluded_from_produced: true,
+    },
     mix_plan: mixPlan,
     activation_ledger: activationLedger,
     initial_receipts: initialReceipts,
@@ -397,5 +443,130 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
       "Final_Deliverables",
       "QA_Reports",
     ],
+  };
+}
+
+/**
+ * Targeted gate invalidation (ح02): computes which downstream checks must be re-run
+ * when a blueprint's period, unit, AOI, CRS, outline, objectives, data strategy, or visuals change.
+ */
+export function invalidateAffectedBlueprintGates(previousBlueprint, revisedBlueprint) {
+  if (!previousBlueprint || !revisedBlueprint) throw Error("Both previous and revised blueprints required");
+  const changedFields = [];
+  const invalidatedGates = new Set();
+  const preservedGates = new Set(["plan_approval", "data_and_evidence_gate", "visuals_coproduction_gate", "evidence_bound_drafting", "assembly_and_delivery_qa"]);
+
+  const mark = (field, gates) => {
+    changedFields.push(field);
+    for (const g of gates) {
+      invalidatedGates.add(g);
+      preservedGates.delete(g);
+    }
+  };
+
+  if (previousBlueprint.identity?.period !== revisedBlueprint.identity?.period) {
+    mark("identity.period", ["plan_approval", "data_and_evidence_gate", "evidence_bound_drafting"]);
+  }
+  if (previousBlueprint.identity?.aoi !== revisedBlueprint.identity?.aoi || previousBlueprint.identity?.crs !== revisedBlueprint.identity?.crs) {
+    mark("identity.aoi_or_crs", ["plan_approval", "data_and_evidence_gate", "visuals_coproduction_gate"]);
+  }
+  if (JSON.stringify(previousBlueprint.outline) !== JSON.stringify(revisedBlueprint.outline)) {
+    mark("outline", ["plan_approval", "evidence_bound_drafting", "assembly_and_delivery_qa"]);
+  }
+  if (JSON.stringify(previousBlueprint.objective_matrix) !== JSON.stringify(revisedBlueprint.objective_matrix)) {
+    mark("objective_matrix", ["plan_approval", "data_and_evidence_gate", "evidence_bound_drafting"]);
+  }
+  if (JSON.stringify(previousBlueprint.data_strategy) !== JSON.stringify(revisedBlueprint.data_strategy)) {
+    mark("data_strategy", ["plan_approval", "data_and_evidence_gate"]);
+  }
+  if (JSON.stringify(previousBlueprint.visual_plan) !== JSON.stringify(revisedBlueprint.visual_plan)) {
+    mark("visual_plan", ["plan_approval", "visuals_coproduction_gate", "assembly_and_delivery_qa"]);
+  }
+
+  return {
+    previous_sha256: previousBlueprint.blueprint_sha256 ?? null,
+    revised_sha256: revisedBlueprint.blueprint_sha256 ?? null,
+    reapproval_required: changedFields.length > 0,
+    changed_fields: changedFields,
+    invalidated_gates: [...invalidatedGates],
+    preserved_gates: [...preservedGates],
+  };
+}
+
+/**
+ * Deep Research — Socratic Question Refinement & INSIGHT collection for `Guided` / `Plan` / `Research`.
+ * Asks 1–3 high-impact clarifying questions ONLY for missing scientific/geographic dimensions;
+ * returns QUESTION_READY_FOR_PLAN immediately when the researcher's question is already mature.
+ */
+export function buildSocraticRefinementState({
+  raw_idea,
+  locale = "ar",
+  existing_insights = [],
+  aoi = null,
+  period = null,
+  variable = null,
+  method_hint = null,
+  data_hint = null,
+} = {}) {
+  const idea = String(raw_idea || "").trim();
+  if (!idea) throw Error("raw_idea required for Socratic refinement");
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const checks = [
+    {
+      dim: "variable_and_outcome",
+      present: Boolean(variable && String(variable).trim()),
+      q_ar: "ما المتغير الأساسي أو الظاهرة المراد قياسها بدقة (مع الوحدة أو المقام إن وجد)؟",
+      q_en: "What exact primary variable or phenomenon are you measuring (including units/denominator if applicable)?",
+    },
+    {
+      dim: "aoi_and_scale",
+      present: Boolean(aoi && String(aoi).trim()),
+      q_ar: "ما الحدود المكانية الدقيقة لمنطقة الدراسة (AOI) والمقياس المكاني المستهدف؟",
+      q_en: "What is the exact Area of Interest (AOI) and spatial scale?",
+    },
+    {
+      dim: "temporal_period",
+      present: Boolean(period && String(period).trim()),
+      q_ar: "ما الفترة الزمنية المستهدفة للتحليل أو المقارنة؟",
+      q_en: "What temporal period or comparison window does the study cover?",
+    },
+    {
+      dim: "data_and_corpus",
+      present: Boolean(data_hint && String(data_hint).trim()),
+      q_ar: "هل تتوفر لديك بيانات محلية أو مراجع في مجلد المشروع أم نعتمد خطة اكتشاف مصادر مفتوحة مأذونة؟",
+      q_en: "Do you already have local data/references in your project folder, or should we plan authorized open-source discovery?",
+    },
+    {
+      dim: "method_and_validation",
+      present: Boolean(method_hint && String(method_hint).trim()),
+      q_ar: "هل تفضّل منهجية تحليل محددة أم نعرض بديلين منهجيين مع معيار التحقق لكل منهما؟",
+      q_en: "Do you have a preferred analytical method, or should we compare two candidate methods with validation criteria?",
+    },
+  ];
+
+  const missing = checks.filter(c => !c.present);
+  const insights = (Array.isArray(existing_insights) ? existing_insights : [])
+    .filter(x => x && String(x.statement || x).trim())
+    .map((x, idx) => ({
+      id: x.id || `INSIGHT-${String(idx + 1).padStart(2, "0")}`,
+      statement: String(x.statement || x).trim(),
+      source: x.source || "researcher_dialogue",
+    }));
+
+  const nextQuestions = missing.slice(0, 3).map((m, idx) => ({
+    order: idx + 1,
+    dimension: m.dim,
+    question: isAr ? m.q_ar : m.q_en,
+  }));
+
+  return {
+    schema_version: "1.0",
+    raw_idea: idea,
+    locale: isAr ? "ar" : "en",
+    status: missing.length === 0 ? "QUESTION_READY_FOR_PLAN" : "REFINEMENT_IN_PROGRESS",
+    missing_dimensions: missing.map(m => m.dim),
+    next_questions: nextQuestions,
+    insights,
+    ready_for_plan_blueprint: missing.length === 0,
   };
 }

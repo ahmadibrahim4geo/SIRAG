@@ -2,7 +2,7 @@
 name: literature-review
 description: "Log bilingual queries and inclusion criteria; compare methods, contexts, findings and limitations instead of serial summaries. مراجعة الأدبيات والدراسات السابقة وتحليلها نقديًا وببليومتريًا. DO NOT use as a substitute for strict systematic PRISMA protocols when a full review protocol was absent (use systematic-review)."
 metadata:
-  version: "4.5.0"
+  version: "4.6.0"
 ---
 # literature-review
 
@@ -10,10 +10,10 @@ metadata:
 Topic, languages, dates, databases. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Log queries, inclusion/exclusion, source coverage
-2. verify original studies
-3. extract study area, methods and findings
-4. synthesize differences by context and quality.
+1. Plan a corpus-first, bilingual search strategy (`planDeepSearchStrategy`), logging exact queries, inclusion/exclusion criteria, and source coverage.
+2. Verify original studies, edition identity, and retraction/correction notices (preserving valid Arabic/regional works without DOI).
+3. Extract a comparative **Three-Way Literature Scan (`WHY / HOW / WHAT`)** covering problem/motivation, method/data/AOI/scale/CRS/period, scoped findings, limitations, and text access tier (`FULL_TEXT` / `ABSTRACT_ONLY` / `METADATA_ONLY`).
+4. Synthesize cross-paper agreements, methodological/geographic divergences, and coverage-qualified gaps, emitting a `SHA-256`-bound `corpus_handoff` for downstream `Plan` and `Research`.
 
 ## Output contract
 Search protocol and comparison matrix. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

@@ -7,3 +7,79 @@ export function renderPointMap(features,spec){if(spec.crs!=="EPSG:4326"||!spec.t
 export function guardArchiveNames(names){for(const name of names){if(typeof name!=="string"||!name||name.includes("\\")||name.startsWith("/")||/^[A-Za-z]:/.test(name)||name.split("/").includes("..")||name.includes("\0"))throw Error("Unsafe archive entry")}return true}
 
 export function checkDelivery(records){return records.map(r=>({artifact_id:r.artifact_id,status:r.status==="PASS"&&(!r.checksum||!r.path)?"UNVERIFIED":r.status,limitation:r.status==="PASS"&&(!r.checksum||!r.path)?"Missing checksum/path":null}))}
+
+/**
+ * ح09: Strictly separate dataset readiness tiers (CANDIDATE vs INSPECTED vs FIT_FOR_QUESTION).
+ * Never promotes unknown CRS or NoData-coerced-to-zero datasets to FIT_FOR_QUESTION.
+ */
+export function classifyDatasetReadiness(datasets=[]){
+ if(!Array.isArray(datasets))throw Error("datasets array required");
+ return datasets.map(d=>{
+  const id=String(d?.id||"").trim();
+  if(!id)throw Error("Each dataset requires an id");
+  const blockers=[];
+  const physicallyInspected=d.physically_inspected===true;
+  const hasCrs=typeof d.crs==="string"&&d.crs.trim().length>0&&d.crs.trim().toUpperCase()!=="UNKNOWN";
+  const nodataPreserved=d.nodata_coerced_to_zero!==true;
+  const licenseCleared=d.license_verified===true;
+  const questionMatched=d.units_and_period_matched===true;
+  if(!physicallyInspected)blockers.push("NOT_PHYSICALLY_INSPECTED");
+  if(!hasCrs)blockers.push("UNKNOWN_CRS_MUST_REMAIN_UNKNOWN");
+  if(!nodataPreserved)blockers.push("NODATA_COERCED_TO_ZERO");
+  if(!licenseCleared)blockers.push("LICENSE_NOT_VERIFIED");
+  if(!questionMatched)blockers.push("UNITS_OR_PERIOD_UNMATCHED");
+  const readiness=!physicallyInspected
+   ?"CANDIDATE"
+   :(blockers.length===0?"FIT_FOR_QUESTION":"INSPECTED_NOT_FIT");
+  return {
+   id,
+   readiness,
+   crs:hasCrs?d.crs.trim():"UNKNOWN",
+   nodata_preserved:nodataPreserved,
+   blockers,
+  };
+ });
+}
+
+const KNOWN_OCR_ENGINES=new Set(["Waraqa","PaddleOCR-VL-1.8","Tesseract","TEXT_LAYER_DIRECT","NONE"]);
+
+/**
+ * ح10: Build host/engine/version/file/language OCR & native-render receipt matrix,
+ * enforcing OCR evidence review before citation and invalidating page-index evidence after layout changes.
+ */
+export function buildOcrAndRenderReceiptMatrix({
+ host_id="local-host",
+ ocr_runs=[],
+ native_word_available=false,
+ native_refresh_executed=false,
+ layout_changed_after_index_check=false,
+}={}){
+ const rows=(Array.isArray(ocr_runs)?ocr_runs:[]).map(r=>{
+  const engine=KNOWN_OCR_ENGINES.has(r?.engine)?r.engine:"NONE";
+  const usedOcr=["Waraqa","PaddleOCR-VL-1.8","Tesseract"].includes(engine);
+  return {
+   file:r?.file||null,
+   language:r?.language||"unknown",
+   engine,
+   engine_version:r?.engine_version||"UNSPECIFIED",
+   pages_total:Number.isSafeInteger(r?.pages_total)?r.pages_total:0,
+   pages_read:Number.isSafeInteger(r?.pages_read)?r.pages_read:0,
+   unreadable_regions:Array.isArray(r?.unreadable_regions)?r.unreadable_regions:[],
+   status:r?.status||(engine==="NONE"?"BLOCKED_EXTERNAL":"EXECUTED"),
+   numeric_and_table_review_required:usedOcr,
+  };
+ });
+ const wordStatus=!native_word_available
+  ?"NATIVE_NOT_RUN"
+  :(native_refresh_executed
+    ?(layout_changed_after_index_check?"INDEX_EVIDENCE_STALE_LAYOUT_CHANGED":"NATIVE_REFRESH_EXECUTED_VERIFY_RENDERED_PDF")
+    :"NATIVE_AVAILABLE_NOT_RUN");
+ return {
+  schema_version:"1.0",
+  host_id,
+  ocr_matrix:rows,
+  native_word_status:wordStatus,
+  index_evidence_valid:wordStatus==="NATIVE_REFRESH_EXECUTED_VERIFY_RENDERED_PDF"&&!layout_changed_after_index_check,
+  limitations:"Host- and file-specific OCR/render matrix; OCR-extracted numbers and tables require human/source verification before serving as scientific evidence.",
+ };
+}

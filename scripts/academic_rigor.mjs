@@ -455,3 +455,66 @@ export function buildSourceLearningMatrix(sources){
   limitations:"Extracts abstract terminology, methods, and scholarly framing patterns without copying text; metadata-only items never support detailed empirical claims."
  };
 }
+
+const STANDARD_EXEMPT_ACRONYMS=new Set(["EPSG","DOI","ISBN","ISSN","PDF","DOCX","CSV","JSON","XML","URL","HTTP","HTTPS","WGS","UTM","RTL","LTR","UTF","ASCII","OCR","API","SQL","HTML","SVG","PNG","TIFF"]);
+
+/**
+ * ح08: Audit paragraph scientific function/evidence register and check that technical acronyms
+ * are defined on first appearance without enforcing rigid uniform sentence length.
+ */
+export function auditParagraphRegisterAndAcronyms({paragraphs=[],ignore_acronyms=[]}={}){
+ if(!Array.isArray(paragraphs)||!paragraphs.length)throw Error("Non-empty paragraphs array required");
+ const exempt=new Set([...STANDARD_EXEMPT_ACRONYMS,...(Array.isArray(ignore_acronyms)?ignore_acronyms.map(x=>String(x).toUpperCase()):[])]);
+ const firstSeen=new Map();
+ const undefinedAcronyms=[];
+ const registerGaps=[];
+
+ for(const p of paragraphs){
+  if(!p||!nonempty(p.id)||!nonempty(p.text))throw Error("Each paragraph requires id and text");
+  if(p.core_scientific===true){
+   const missing=[];
+   if(!nonempty(p.paragraph_function))missing.push("paragraph_function");
+   if(!nonempty(p.conclusion))missing.push("conclusion");
+   if(!Array.isArray(p.evidence_refs)||!p.evidence_refs.length)missing.push("evidence_refs");
+   if(missing.length)registerGaps.push({paragraph_id:p.id,missing});
+  }
+  const matches=[...p.text.matchAll(/\b([A-Z]{3,8})\b/g)];
+  for(const m of matches){
+   const acr=m[1];
+   if(exempt.has(acr)||firstSeen.has(acr))continue;
+   const idx=m.index??0;
+   const before=p.text.slice(Math.max(0,idx-120),idx);
+   const after=p.text.slice(idx+acr.length,Math.min(p.text.length,idx+acr.length+120));
+   const definedBefore=/[\p{L}]{3,}\s+[\p{L}]{2,}[^()]{0,60}\(\s*$/u.test(before);
+   const definedAfter=/^\s*(?:\)|[:：\-–—]\s*[\p{L}]{3,}|\(\s*[\p{L}]{3,})/u.test(after)&&/\(/.test(p.text.slice(Math.max(0,idx-2),idx+acr.length+4));
+   const defined=definedBefore||definedAfter;
+   firstSeen.set(acr,{paragraph_id:p.id,defined});
+   if(!defined)undefinedAcronyms.push({acronym:acr,first_paragraph_id:p.id});
+  }
+ }
+
+ return {
+  schema_version:"1.0",
+  status:(registerGaps.length||undefinedAcronyms.length)?"REVIEW_REQUIRED":"REGISTER_AND_ACRONYMS_OK",
+  paragraphs_checked:paragraphs.length,
+  acronyms_tracked:firstSeen.size,
+  undefined_first_use_acronyms:undefinedAcronyms,
+  register_gaps:registerGaps,
+  limitations:"Heuristic acronym first-definition and paragraph-register audit; domain editor review remains authoritative.",
+ };
+}
+
+/**
+ * ح08: Strictly distinguish D0 (skip diacritization, preserve existing marks) from REMOVE (explicitly strip diacritics).
+ */
+export function classifyDiacritizationAction({display_mode="D0",operation=null}={}){
+ const mode=String(display_mode||"D0").toUpperCase();
+ const op=operation?String(operation).toUpperCase():null;
+ if(op==="REMOVE"){
+  return {action:"STRIP_ALL_DIACRITICS",display_mode:"D0",operation:"REMOVE",modifies_existing_marks:true,requires_explicit_authorization:true};
+ }
+ if(mode==="D0"&&(!op||op==="NONE"||op==="SKIP")){
+  return {action:"SKIP_DIACRITIZATION",display_mode:"D0",operation:"NONE",modifies_existing_marks:false,requires_explicit_authorization:false};
+ }
+ return {action:"APPLY_OR_REVIEW_DIACRITIZATION",display_mode:mode,operation:op||"ADD",modifies_existing_marks:op==="CORRECT",requires_explicit_authorization:true};
+}

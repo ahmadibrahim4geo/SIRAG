@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateComputeTier, selectModulesForIntent, prepareContextPayload } from "../capability-discovery/select.mjs";
-import { compileActivationLedger, detectInvocationCommand, renderModeLauncher } from "./skill-control-plane.mjs";
+import { autoSelectModeForResearcher, buildStrictIntakeProtocol, compileActivationLedger, detectInvocationCommand, renderModeLauncher } from "./skill-control-plane.mjs";
 
 const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 let cachedDomainReg = null;
@@ -292,35 +292,38 @@ function detectOperationType(raw, p, readOnly, selectedEdits) {
  * Natural-language multilingual intent & GRI classifier (Phase 12 / §5.2 & §18.1 + Phase 14 P14.01 / F-01).
  * Handles MSA Arabic (ar), Egyptian Colloquial (ar-EG), English (en), and mixed (ar-en).
  */
-export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,desktopBackend=null}={}){
+export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,desktopBackend=null,launcher_context=null,require_mode_choice=false}={}){
  if(typeof prompt!=="string"||!prompt.trim())throw Error("Non-empty prompt required");
  if(desktopBackend!==null&&!["arcmap","arcgis-pro","qgis"].includes(desktopBackend))throw Error("Unknown requested desktop backend");
  const raw=prompt.trim();
  const p=normPrompt(raw);
  const has=rx=>rx.test(p)||rx.test(raw);
- const invocation=detectInvocationCommand(raw);
+ const invocation=detectInvocationCommand(raw,{launcher_context});
+ const detectedLang=locale&&locale!=="auto"?String(locale).toLowerCase().split("-")[0]:(/[\u0600-\u06FF]/u.test(raw)?"ar":"en");
 
  // Determine autonomy hint (7 canonical modes: Research, Plan, Mix, Quick, Guided, Expert, Delegated)
  let autonomy="Guided";
  if(invocation.kind==="EXPLICIT_MODE"){
   const map={research:"Research",plan:"Plan",mix:"Mix",quick:"Quick",guided:"Guided",expert:"Expert",delegated:"Delegated"};
   autonomy=map[invocation.mode]||"Guided";
- } else if(has(/(?:وضع\s+الميكس|الميكس|mix\s*mode|custom\s*mix|قائم[ةه]\s+اختيارات)/iu))autonomy="Mix";
- else if(has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
- else if(has(/(?:فقط|بس$|only\b|paragraph \d|الفقره|الهمزات)/iu))autonomy="Quick";
- else if(has(/(?:expert\s*mode|وضع\s+الخبير)/iu))autonomy="Expert";
+ } else if(!invocation.guard_triggered&&has(/(?:وضع\s+الميكس|الميكس|mix\s*mode|custom\s*mix|قائم[ةه]\s+اختيارات)/iu))autonomy="Mix";
+ else if(!invocation.guard_triggered&&has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
+ else if(!invocation.guard_triggered&&has(/(?:فقط|بس$|only\b|paragraph \d|الفقره|الهمزات)/iu))autonomy="Quick";
+ else if(!invocation.guard_triggered&&has(/(?:expert\s*mode|وضع\s+الخبير)/iu))autonomy="Expert";
 
- // Bare "سراج" / "SIRAG" launcher invocation returns the contextual 7-mode menu immediately
+ // Bare "سراج" / "SIRAG" launcher invocation returns the contextual 7-mode menu + Option 8 auto-select
  if(invocation.kind==="LAUNCHER_MENU"){
-  const isAr=/[\u0600-\u06FF]/u.test(raw)||String(locale).startsWith("ar");
-  const launcher=renderModeLauncher({hasAttachment,locale:isAr?"ar":"en"});
+  const launcher=renderModeLauncher({hasAttachment,locale:detectedLang});
   const ledger=compileActivationLedger("guided");
+  const intakeProtocol=buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,invocationKind:"LAUNCHER_MENU",selectedMode:null});
   return {
    primary_role:"A",
    roles:["A"],
    mode:"research-planning",
    mode_launcher_required:true,
    launcher_menu:launcher,
+   invocation,
+   intake_protocol:intakeProtocol,
    deliverable_profile:"audit-report",
    deliverable_spec:{profile:"audit-report",mode_kind:"suggest",compound_profiles:["audit-report"]},
    scope_granularity:"paper",
@@ -331,6 +334,65 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
    skills:resolveRoute("research-planning",locale==="auto"?undefined:locale),
    activation_ledger:ledger,
    max_clarifying_questions:1,
+   confidence:"rule_based_nl"
+  };
+ }
+
+ // Option 8 / Undecided researcher: let SIRAG understand their goal and auto-activate the best-fit mode
+ if(invocation.kind==="AUTO_SELECT_REQUEST"){
+  const hasGisHint=GRI_LOGICAL_ROLE_RULES.some(([,rx])=>rx.test(raw)||rx.test(p));
+  const autoSelection=autoSelectModeForResearcher({prompt:invocation.remainder,hasAttachment,hasGisData:hasGisHint,locale:detectedLang});
+  if(autoSelection.awaiting_user_description){
+   const intakeProtocol=buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,hasGisData:hasGisHint,invocationKind:"AUTO_SELECT_REQUEST",selectedMode:null});
+   return {
+    primary_role:"A",
+    roles:["A"],
+    mode:"research-planning",
+    awaiting_goal_for_auto_select:true,
+    auto_selection:autoSelection,
+    invocation,
+    intake_protocol:intakeProtocol,
+    deliverable_profile:"audit-report",
+    deliverable_spec:{profile:"audit-report",mode_kind:"suggest",compound_profiles:["audit-report"]},
+    scope_granularity:"paper",
+    operation_type:"understand",
+    gri_intent:null,
+    gri_logical_roles:[],
+    autonomy:"Guided",
+    skills:resolveRoute("research-planning",locale==="auto"?undefined:locale),
+    activation_ledger:compileActivationLedger("guided"),
+    max_clarifying_questions:1,
+    confidence:"rule_based_nl"
+   };
+  }
+  const chosen=autoSelection.selected_mode;
+  const modeMap={research:"research-creation",plan:"research-planning",mix:"scientific-review",quick:"scientific-review",guided:"research-planning",expert:"scientific-review",delegated:"research-planning"};
+  const roleMap={research:["P","D","R","E"],plan:["P","A"],mix:["R","P"],quick:["R"],guided:["A"],expert:["R","E"],delegated:["P","R"]};
+  const chosenMode=modeMap[chosen]||"research-planning";
+  const chosenRoles=roleMap[chosen]||["A"];
+  const sub=chosen==="research"
+   ? {intent:"full_research_creation",mandatory_first_stage:"plan_approval",auto_chains:["plan","mix_production","self_critique_re","assembly_qa"],auto_selected:true}
+   : chosen==="mix"
+    ? {intent:"mix_checklist_intake",checklist_required:true,auto_selected:true}
+    : {intent:`auto_selected_${chosen}`,auto_selected:true};
+  return {
+   primary_role:chosenRoles[0],
+   roles:chosenRoles,
+   mode:chosenMode,
+   subroute:sub,
+   invocation,
+   auto_selection:autoSelection,
+   intake_protocol:buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,hasGisData:hasGisHint,invocationKind:"EXPLICIT_MODE",selectedMode:chosen}),
+   deliverable_profile:"audit-report",
+   deliverable_spec:{profile:"audit-report",mode_kind:"suggest",compound_profiles:["audit-report"]},
+   scope_granularity:detectScopeGranularity(raw,p),
+   operation_type:detectOperationType(raw,p,false,false),
+   gri_intent:chosen==="plan"?"RESEARCH_PLAN":null,
+   gri_logical_roles:GRI_LOGICAL_ROLE_RULES.filter(([,rx])=>rx.test(raw)||rx.test(p)).map(([id])=>id),
+   autonomy:autoSelection.canonical_name,
+   skills:resolveRoute(chosenMode,locale==="auto"?undefined:locale),
+   activation_ledger:autoSelection.activation_ledger,
+   max_clarifying_questions:2,
    confidence:"rule_based_nl"
   };
  }
@@ -392,11 +454,14 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
 
  if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="research"){
   roles=["P","D","R","E"];mode="research-creation";
-  subroute={intent:"full_research_creation",auto_chains:["plan","mix_production","self_critique_re","assembly_qa"],invocation_alias:invocation.matched_alias};
+  subroute={intent:"full_research_creation",mandatory_first_stage:"plan_approval",auto_chains:["plan","mix_production","self_critique_re","assembly_qa"],invocation_alias:invocation.matched_alias};
   extraSkills=["arabic-proofreading","academic-translation","arabic-diacritization","peer-review"];
  } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="plan"){
   roles=["P","A"];mode="research-planning";gri_intent="RESEARCH_PLAN";
   subroute={intent:"standalone_research_blueprint",components:6,invocation_alias:invocation.matched_alias};
+ } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="mix"&&!invocation.remainder){
+  roles=["R","P"];mode="scientific-review";
+  subroute={intent:"mix_checklist_intake",checklist_required:true,invocation_alias:invocation.matched_alias};
  } else if(readOnly){
   subroute={intent:"document_understanding",write_policy:"read_only"};
   autoExcludedPipelines.push("similarity","auto_edit");
@@ -530,11 +595,25 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   : null;
  const proposalOnly=explicitNoModify||has(/(?:اقتراحات?\s+فقط|اقترح\s+فقط|من غير (?:تعديل|تنفيذ)|دون تعديل|لا تعدل|report only|suggestions only)/iu);
  const lazyMatch = matchLazyPacksAndTracks(raw);
+ const hasGisData = gri_logical_roles.length > 0 || Boolean(gri_intent);
+ const intakeProtocol = buildStrictIntakeProtocol({
+  locale: detectedLang,
+  hasAttachment,
+  hasGisData,
+  invocationKind: invocation.kind,
+  selectedMode: invocation.kind === "EXPLICIT_MODE" ? invocation.mode : null,
+ });
+ const launcherMenu = (require_mode_choice === true && invocation.kind !== "EXPLICIT_MODE")
+  ? renderModeLauncher({ hasAttachment, hasGisData, locale: detectedLang })
+  : null;
  return {
   primary_role:roles[0],
   roles,
   mode,
   ...(subroute?{subroute}:{}),
+  invocation,
+  intake_protocol:intakeProtocol,
+  ...(launcherMenu?{mode_launcher_required:true,launcher_menu:launcherMenu}:{}),
   deliverable_profile:deliverableProfile.profile,
   deliverable_spec:deliverableProfile,
   scope_granularity:scopeGranularity,
@@ -738,6 +817,7 @@ export function extractTaskContract(prompt, options = {}) {
     roles: cls.roles,
     skills: cls.skills,
     ...(cls.mode_launcher_required ? { mode_launcher_required: true, launcher_menu: cls.launcher_menu } : {}),
+    ...(cls.intake_protocol ? { intake_protocol: cls.intake_protocol } : {}),
     ...(cls.activation_ledger ? { activation_ledger: cls.activation_ledger } : {}),
     ...(options.include_skill_architecture===true?{skill_architecture:describeSelectedSkillArchitecture(cls.skills)}:{}),
     auto_install: false

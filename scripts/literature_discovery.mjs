@@ -352,3 +352,213 @@ export async function discoverLiteratureMulti(query,contract,{providers,rows=10,
   limitations:"Multi-provider open metadata synthesis only; failed providers do not establish absence; abstracts do not prove full-text claim support."
  };
 }
+
+const DEEP_SEARCH_MODES=new Set(["quick_brief","three_way_scan","socratic","full_synthesis"]);
+const ALLOWED_SCAN_ACCESS=new Set(["FULL_TEXT","ABSTRACT_ONLY","ABSTRACT_AVAILABLE","METADATA_ONLY","UNAVAILABLE"]);
+
+/**
+ * Deep Research — Plan a corpus-first, bilingual (Arabic/English + spatial/method) search strategy
+ * strictly within SIRAG's authorized geographic/academic scope.
+ */
+export function planDeepSearchStrategy({
+ topic,
+ aoi=null,
+ period=null,
+ deep_search_mode="three_way_scan",
+ local_corpus=[],
+ languages=["ar","en"],
+ method_terms=[],
+ network_approved=false,
+ providers=null,
+}={}){
+ if(typeof topic!=="string"||topic.trim().length<3)throw Error("Explicit topic (>= 3 chars) required for deep search strategy");
+ if(!DEEP_SEARCH_MODES.has(deep_search_mode))throw Error(`Unsupported deep_search_mode: ${deep_search_mode}`);
+ const cleanTopic=topic.trim();
+ const cleanAoi=clean(aoi,200);
+ const cleanPeriod=clean(period,80);
+ const langs=[...new Set((Array.isArray(languages)&&languages.length?languages:["ar","en"]).map(l=>String(l).toLowerCase().split("-")[0]))];
+ const selectedProviders=Array.isArray(providers)&&providers.length
+  ? providers.filter(p=>MOS_DISCOVERY_PROVIDERS.includes(p))
+  : ["openalex","crossref","doaj","hal","openaire"];
+ const corpusList=Array.isArray(local_corpus)?local_corpus.filter(Boolean):[];
+ const mTerms=(Array.isArray(method_terms)?method_terms:[]).map(t=>clean(t,80)).filter(Boolean);
+
+ const queryFacets=[cleanTopic,...(cleanAoi?[cleanAoi]:[]),...(cleanPeriod?[cleanPeriod]:[]),...mTerms];
+ const plannedQueries=langs.map(lang=>({
+  language:lang,
+  query_template:queryFacets.join(" AND "),
+  scope_notes:lang==="ar"
+   ? "Include Arabic institutional theses/repositories and non-DOI regional records alongside international indexes."
+   : "Query open metadata indexes; treat abstracts as ABSTRACT_ONLY and check retraction notices.",
+ }));
+
+ const strategyCore={
+  topic:cleanTopic,
+  aoi:cleanAoi,
+  period:cleanPeriod,
+  deep_search_mode,
+  languages:langs,
+  providers:selectedProviders,
+  local_corpus_count:corpusList.length,
+ };
+ const strategyId="DS-"+createHash("sha256").update(JSON.stringify(strategyCore)).digest("hex").slice(0,12);
+
+ return {
+  schema_version:"1.0",
+  strategy_id:strategyId,
+  deep_search_mode,
+  corpus_first_enforced:true,
+  local_corpus_count:corpusList.length,
+  phase_order:[
+   "1_inventory_authorized_local_corpus",
+   "2_execute_authorized_multilingual_queries",
+   "3_verify_identity_and_retraction_notices",
+   deep_search_mode==="quick_brief"?"4_compile_bounded_quick_brief_500_1500_words"
+    :deep_search_mode==="three_way_scan"?"4_build_why_how_what_three_way_scan"
+    :deep_search_mode==="socratic"?"4_socratic_question_refinement_and_insights"
+    :"4_comparative_synthesis_and_corpus_handoff",
+  ],
+  network_expansion_status:network_approved===true?"AUTHORIZED_READY":"BLOCKED_REQUIRES_EXPLICIT_APPROVAL",
+  providers:selectedProviders,
+  planned_queries:plannedQueries,
+  ...(deep_search_mode==="quick_brief"?{brief_word_budget:{min:500,max:1500,strict_evidence_disclosure:true}}:{}),
+  limitations:"Strategy plan only; network searches never run without explicit per-query authorization, and absence of hits never proves global novelty.",
+ };
+}
+
+/**
+ * Deep Research — Comparative Three-Way Literature Scan (WHY / HOW / WHAT) tailored to SIRAG's
+ * geographic, spatial, and academic research workflows, paired with cross-paper synthesis and coverage-qualified gaps.
+ */
+export function buildThreeWayLiteratureScan(papers=[],{
+ topic=null,
+ search_coverage=null,
+ locale="ar",
+}={}){
+ if(!Array.isArray(papers)||papers.length===0)throw Error("Non-empty reviewed papers array required for three-way scan");
+ const seen=new Set();
+ const accessBreakdown={};
+ const retractedIds=[];
+ const rows=[];
+ const methodsSet=new Set();
+ const regionsSet=new Set();
+ const scalesSet=new Set();
+ const gaps=[];
+
+ for(const p of papers){
+  const id=clean(p?.id||p?.work_id||p?.doi,160);
+  const title=clean(p?.title,400);
+  if(!id||!title||seen.has(id))throw Error("Each paper in three-way scan requires unique id and title");
+  seen.add(id);
+  const access=ALLOWED_SCAN_ACCESS.has(p?.access_level)?p.access_level:"METADATA_ONLY";
+  accessBreakdown[access]=(accessBreakdown[access]||0)+1;
+  const retracted=p?.publication_status==="RETRACTED"||p?.publication_status==="RETRACTED_NOTICE"||p?.is_retracted===true;
+  if(retracted)retractedIds.push(id);
+
+  const method=clean(p?.how?.method||p?.method,200);
+  const aoi=clean(p?.how?.aoi||p?.aoi,160);
+  const scale=clean(p?.how?.scale||p?.scale,120);
+  const crs=clean(p?.how?.crs||p?.crs,80);
+  const period=clean(p?.how?.period||p?.period,80);
+  const dataSource=clean(p?.how?.data_source||p?.data_source,200);
+  if(method)methodsSet.add(method);
+  if(aoi)regionsSet.add(aoi);
+  if(scale)scalesSet.add(scale);
+
+  const paperGaps=Array.isArray(p?.unresolved_gaps)?p.unresolved_gaps.map(g=>clean(g,300)).filter(Boolean):[];
+  for(const g of paperGaps)gaps.push({source_id:id,gap:g});
+
+  rows.push({
+   id,
+   title,
+   year:Number.isInteger(p?.year)?p.year:null,
+   language:clean(p?.language,20)||"unknown",
+   access_level:access,
+   retracted_excluded_from_strongest:retracted,
+   why:{
+    problem_or_motivation:clean(p?.why?.problem||p?.why||p?.problem,500)||"NOT_EXTRACTED",
+   },
+   how:{
+    method:method||"NOT_INSPECTED",
+    data_source:dataSource||"NOT_INSPECTED",
+    aoi:aoi||"UNSPECIFIED",
+    period:period||"UNSPECIFIED",
+    scale:scale||"UNSPECIFIED",
+    crs:crs||"UNKNOWN",
+   },
+   what:{
+    scoped_finding:clean(p?.what?.finding||p?.what||p?.finding,600)||"NOT_EXTRACTED",
+    limitations:Array.isArray(p?.what?.limitations)?p.what.limitations:(Array.isArray(p?.limitations)?p.limitations:[]),
+    locator:clean(p?.locator,200)||null,
+   },
+  });
+ }
+
+ const strongestCandidates=rows.filter(r=>!r.retracted_excluded_from_strongest&&r.access_level==="FULL_TEXT"&&r.what.scoped_finding!=="NOT_EXTRACTED");
+ const coverageNote=clean(search_coverage,400)||"UNSPECIFIED_COVERAGE_NO_GLOBAL_NOVELTY_CLAIM";
+ const isAr=String(locale||"ar").toLowerCase().startsWith("ar");
+
+ return {
+  schema_version:"1.0",
+  scan_type:"THREE_WAY_WHY_HOW_WHAT",
+  topic:clean(topic,300),
+  total_papers:rows.length,
+  access_breakdown:accessBreakdown,
+  retracted_flagged_ids:retractedIds,
+  papers:rows,
+  cross_paper_synthesis:{
+   common_why_count:rows.filter(r=>r.why.problem_or_motivation!=="NOT_EXTRACTED").length,
+   distinct_methods:[...methodsSet],
+   distinct_regions:[...regionsSet],
+   distinct_scales:[...scalesSet],
+   strongest_full_text_findings:strongestCandidates.map(r=>({id:r.id,title:r.title,finding:r.what.scoped_finding,locator:r.what.locator})),
+   unresolved_gaps:gaps,
+   search_coverage_qualifier:coverageNote,
+   novelty_claim_allowed:false,
+   summary_note:isAr
+    ? "مقارنة منظمة وفق WHY/HOW/WHAT مع ربط كل فجوة بحدود تغطية البحث ومستوى الوصول الفعلي للنص."
+    : "Structured WHY/HOW/WHAT comparison binding every gap strictly to actual search coverage and text access level.",
+  },
+ };
+}
+
+/**
+ * Deep Research — Build a SHA-256-bound Corpus Handoff package to feed directly into `Plan` & `Research`
+ * without losing source provenance, access tier, or retraction exclusions.
+ */
+export function buildCorpusHandoff({
+ strategy_id,
+ criteria_version="1.0",
+ local_corpus=[],
+ verified_records=[],
+ excluded_records=[],
+}={}){
+ if(typeof strategy_id!=="string"||!strategy_id.trim())throw Error("strategy_id required for corpus handoff");
+ const included=[];
+ const retractedBlocked=[];
+ for(const rec of [...(Array.isArray(local_corpus)?local_corpus:[]),...(Array.isArray(verified_records)?verified_records:[])]){
+  if(!rec||typeof rec.id!=="string"||!rec.id.trim())continue;
+  if(rec.publication_status==="RETRACTED"||rec.publication_status==="RETRACTED_NOTICE"||rec.is_retracted===true){
+   retractedBlocked.push(rec.id);
+   continue;
+  }
+  included.push({
+   id:rec.id.trim(),
+   title:clean(rec.title,400),
+   origin:rec.origin||"local_or_verified",
+   access_level:ALLOWED_SCAN_ACCESS.has(rec.access_level)?rec.access_level:"METADATA_ONLY",
+   locator:clean(rec.locator||rec.source_url,300),
+   sha256:typeof rec.sha256==="string"?rec.sha256:null,
+  });
+ }
+ const payload={strategy_id:strategy_id.trim(),criteria_version,included,excluded_count:Array.isArray(excluded_records)?excluded_records.length:0,retracted_blocked:retractedBlocked};
+ const corpusSha=createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+ return {
+  schema_version:"1.0",
+  corpus_sha256:corpusSha,
+  ...payload,
+  included_count:included.length,
+  ready_for_plan_and_research:included.length>0,
+  limitations:"Only records with FULL_TEXT or USER_PROVIDED access may support empirical claims during drafting; retracted items are excluded from synthesis.",
+ };
+}
