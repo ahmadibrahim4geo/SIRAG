@@ -852,18 +852,41 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 0.7rem 0.8rem;
-      margin: 0.55rem 0;
+      padding: 0.78rem 0.85rem;
+      margin: 0.65rem 0;
     }
-    .drawer-prompt-title { font-weight: 800; color: var(--green-deep); font-size: 0.88rem; margin-bottom: 0.25rem; }
-    .drawer-prompt-roles { font-size: 0.77rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .drawer-mode-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .drawer-mode-badge {
+      display: inline-block;
+      background: #EDF5F0;
+      color: var(--green-deep);
+      border: 1px solid #C6DEC9;
+      padding: 0.1rem 0.48rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .drawer-prompt-title { font-weight: 800; color: var(--green-deep); font-size: 0.9rem; }
+    .drawer-prompt-desc { font-size: 0.82rem; color: var(--text-main); line-height: 1.55; margin: 0 0 0.42rem; }
+    .drawer-prompt-roles { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.42rem; }
+    .drawer-prompt-label { font-size: 0.75rem; font-weight: 700; color: var(--green-deep); margin-bottom: 0.22rem; }
     .drawer-prompt-text {
       background: #F6F1E3;
       border-radius: 6px;
-      padding: 0.48rem 0.6rem;
-      font-size: 0.84rem;
-      margin-bottom: 0.45rem;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.83rem;
+      margin-bottom: 0.48rem;
       font-weight: 600;
+      line-height: 1.5;
     }
     .drawer-copy-btn {
       background: var(--green-deep);
@@ -2955,96 +2978,102 @@ if (v2FileInput) {
     reader.readAsText(file);
   });
 }
-const DRAWER_PROMPTS = [
+const DRAWER_MODE_CARDS = [
   {
-    id: "dp0a",
-    tAr: "★ إنشاء بحث أو تقرير متكامل من فكرة (وضع الباحث — Research)",
-    tEn: "★ Create Full Paper/Report from an Idea (Research Mode)",
-    rAr: "Plan -> بيانات/خرائط -> Mix (ALKP/ACR++/نحو) -> نقد ذاتي Role R+E",
-    rEn: "Plan -> Data/Visuals -> Mix Core -> Role R+E Self-Critique",
-    pAr: "سراج بحث: أريد إعداد بحث علمي متكامل عن [موضوعك]، وبياناتي الأولية في مجلد data/. ابدأ ببناء الفهرس ومصفوفة البيانات والخرائط (واترك لي اختيار الخرائط التي سأرسمها بنفسي كإطار محجوز في Word)، ثم نفّذ عبر Mix بعد موافقتي.",
-    pEn: "SIRAG Research: Build a complete scientific paper on [your topic] using local files in data/. Start with Plan (outline + data/visuals matrix with optional researcher-owned DOCX map placeholders), then execute via Mix + Role R+E after my approval."
+    id: "dm-research",
+    badge: "1 · Research",
+    tAr: "وضع الباحث (سراج بحث) — إنشاء بحث أو دراسة متكاملة",
+    tEn: "Research Mode (SIRAG Research) — Full Scientific Creation",
+    dAr: "لإنشاء بحث علمي أو فصل رسالة أو تقرير مصادر بيانات أو دراسة مكانية من الصفر أو من ملفات خام. يدخل إلزاميًا في وضع التخطيط (Plan) أولًا حتى تعتمد الفهرس ومصفوفة البيانات والخرائط (أو إطارات الخرائط المحجوزة لك في Word)، ثم ينفّذ البحث العميق (WHY/HOW/WHAT) بدءًا من ملفاتك المحلية، فالتحليل والإنتاج عبر نواة Mix (لغة، ALKP، ACR++، تحوّط علمي، سجل ادعاءات)، ثم نقد ذاتي عبر Role R+E وفحص تسليم نهائي.",
+    dEn: "Builds a complete paper, thesis chapter, data-source report, or GIS study end-to-end. ALWAYS enters Plan first until you approve the outline, data matrix, and visuals/Word map placeholders (SHA-256), then runs corpus-first Deep Search (WHY/HOW/WHAT), Mix production core (ALKP, ACR++, scientific hedging, claim registry), Role R+E self-critique, and delivery QA.",
+    rAr: "Plan الإلزامي ← البحث العميق WHY/HOW/WHAT ← البيانات والخرائط ← Mix ← نقد Role R+E",
+    rEn: "Mandatory Plan → Deep Search (WHY/HOW/WHAT) → Data/Visuals → Mix → Role R+E",
+    pAr: "/sirag سراج بحث: أريد إعداد دراسة علمية متكاملة عن أثر التمدد العمراني على الأراضي الزراعية في دلتا النيل (2015–2025)، وملفاتي في مجلد data/. ابدأ بالخطة والفهرس ومصفوفة البيانات والخرائط لاعتمادها أولًا ثم نفّذ.",
+    pEn: "/sirag SIRAG Research: Build a complete study on urban sprawl over agricultural land in the Nile Delta (2015–2025) using my files in data/. Start in Plan for outline, data, and map-placeholder approval before drafting."
   },
   {
-    id: "dp0b",
-    tAr: "★ تصميم خطة بحثية وفهرس ومصفوفة خرائط فقط (وضع التخطيط — Plan)",
-    tEn: "★ Standalone 6-Component Research Blueprint (Plan Mode)",
-    rAr: "المدير البحثي + خبير المناهج + الكارتوجرافي",
-    rEn: "Director + Methods Specialist + Cartographer",
-    pAr: "سراج خطة: أعدّ لي خطة بحثية كاملة وفهرسًا مقترحًا ومصفوفة (الأهداف ← البيانات ← المنهج ← الخرائط) لدراسة حول [الموضوع] خلال فترة [الفترة] في [المنطقة]، قبل البدء في أي كتابة.",
-    pEn: "SIRAG Plan: Build a 6-component research blueprint, proposed outline, and Objective-Data-Method-Visuals matrix for [topic] covering [period] in [region] before any drafting."
+    id: "dm-plan",
+    badge: "2 · Plan",
+    tAr: "وضع التخطيط المستقل (سراج خطة) — خطة بحثية قبل أي كتابة",
+    tEn: "Plan Mode (SIRAG Plan) — Standalone 6-Component Blueprint",
+    dAr: "يُعدّ لك خطة بحثية محكمة من 6 مكونات قبل البدء بأي كتابة أو تحليل: تحديد حدود المشكلة والأسئلة (مع خيار الصقل السقراطي وبطاقات INSIGHT)، الفهرس وميزانية الصفحات، مصفوفة الجدوى والفرضيات المتنافسة، استراتيجية البيانات والأدبيات بدءًا بالملفات المحلية، خطة الخرائط والأشكال (مع خيار حجز إطارات خرائطك)، واعتماد ببصمة SHA-256 جاهز للتسليم إلى وضع الباحث وقتما تشاء.",
+    dEn: "Builds a standalone 6-component research blueprint BEFORE any drafting: scope & questions (with optional Socratic INSIGHT refinement), outline & page budget, feasibility matrix & competing hypotheses, corpus-first data & literature strategy, visuals/placeholders plan, and SHA-256 approval ready for handoff to Research.",
+    rAr: "المدير البحثي + خبير المناهج + مكتشف المصادر + الكارتوجرافي",
+    rEn: "Director + Methods Specialist + Source Discovery + Cartographer",
+    pAr: "/sirag سراج خطة: صمّم لي خطة بحثية كاملة وفهرسًا مقترحًا ومصفوفة (الأهداف ← البيانات ← المنهج ← الخرائط) لدراسة مخاطر السيول في حوض وادي عربة بدون كتابة متن البحث الآن.",
+    pEn: "/sirag SIRAG Plan: Design a standalone 6-component research blueprint, outline, and Objective-Data-Method-Visuals matrix for a flash-flood study in Wadi Araba without drafting the paper yet."
   },
   {
-    id: "dp0c",
-    tAr: "★ مراجعة شاملة مخصَّصة لملف جاهز (الوضع المُركَّب — Mix)",
-    tEn: "★ Multi-Stage Review & Polish of an Existing Draft (Mix Mode)",
-    rAr: "قفل النطاق + ALKP + ACR++ + التشكيل (اختياري) + DOCX QA",
-    rEn: "Scope Lock + ALKP + ACR++ + Optional DIA + DOCX QA",
-    pAr: "سراج ميكس: راجع الملف (paper.docx) واعرض لي قائمة الخيارات الممكنة (تدقيق إملائي ونحوي، ترشيد ACR++، تشكيل D1 انتقائي، وتنسيق DOCX) مع الحفاظ على الأصل دون تعديل.",
-    pEn: "SIRAG Mix: Inspect paper.docx and present the adaptive checklist (proofreading, ACR++, optional D1 diacritization, and DOCX layout) preserving the original file untouched."
+    id: "dm-mix",
+    badge: "3 · Mix",
+    tAr: "الوضع المُركَّب (سراج ميكس) — مراجعة وتنقيح وتنسيق شامل لملف جاهز",
+    tEn: "Mix Mode (SIRAG Mix) — Scope-Locked Multi-Stage Checklist",
+    dAr: "مخصَّص عندما يكون لديك مسودة أو فصل جاهز وتريد جمع أكثر من عملية في دورة منضبطة واحدة. يفتح لك أولًا قائمة خيارات واضحة لتختار ما تريده فقط، ثم ينفّذ المختار بترتيب 6 مراحل حتمي: حماية السياق والنصوص المحمية ← التحوّط العلمي ونقد Role R+E ← ترشيد الحشو بلا فقد حقائق (ACR++) ← التدقيق اللغوي (ALKP) والترجمة ومصطلحات GeoLex ← التشكيل الانتقائي (D0–D5 اختياريًا) ← إصلاح الترقيم والفهارس الحية وتنسيق Word في نسخة جديدة.",
+    dEn: "Designed for an existing manuscript when combining multiple editorial and formatting tasks. Always opens a Scope-Locked checklist first, then runs only selected items in 6 deterministic stages: Context/Protected Spans → Hedging & Role R+E → ACR++ concision → ALKP proofreading/GeoLex/translation → optional DIA D0–D5 → DOCX numbering, live TOC & delivery QA in a new copy.",
+    rAr: "قائمة Mix التفاعلية ← قفل النطاق ← ACR++ ← ALKP/ترجمة ← DIA (اختياري) ← DOCX QA",
+    rEn: "Interactive Mix Checklist → Scope Lock → ACR++ → ALKP/Translation → Optional DIA → DOCX QA",
+    pAr: "/sirag سراج ميكس: افحص الملف (paper.docx) واعرض لي قائمة الخيارات (تدقيق لغوي ALKP، ترشيد حشو ACR++، تشكيل انتقائي D1، وإصلاح الفهارس وتنسيق Word) لأختار منها قبل التنفيذ في نسخة جديدة.",
+    pEn: "/sirag SIRAG Mix: Inspect paper.docx and present the Mix checklist (proofreading, ACR++ tightening, optional D1 diacritization, and DOCX numbering/TOC repair) so I can pick exact stages for a new copy."
   },
   {
-    id: "dp1",
-    tAr: "1) قراءة وفهم ومناقشة قبل أي تعديل (Guided)",
-    tEn: "1) Read, Assess & Discuss First (Guided)",
-    rAr: "المدير البحثي + المتخصص الموضوعي + المحرر",
-    rEn: "Director + Subject Specialist + Editor",
-    pAr: "/sirag [Mode: Guided] اقرأ البحث ده (paper.docx) وافهمه كويس، قولي تقييمك المبدئي ونقاط القوة والضعف، وبعدين ناقشني واسألني قبل ما تعدّل أي حاجة.",
-    pEn: "/sirag [Mode: Guided] Read paper.docx carefully, summarize strengths/weaknesses, and discuss with me before editing anything."
+    id: "dm-quick",
+    badge: "4 · Quick",
+    tAr: "الوضع السريع المقيد (سراج سريع) — مهمة واحدة واضحة ومحددة فورًا",
+    tEn: "Quick Mode (SIRAG Quick) — Fast Scoped Single-Task Execution",
+    dAr: "للتنفيذ المباشر السريع عندما يكون طلبك محددًا وضيّقًا دون إطالة أو إعادة صياغة غير مطلوبة. يناسب: التدقيق الإملائي/النحوي فقط وتمييز الأخطاء بالأحمر، أو إصلاح الترقيم والفهارس في Word، أو التشكيل الانتقائي (D1)، أو مراجعة ترجمة ملخص بمصطلحات GeoLex، أو إعداد ملخص بحثي سريع (Quick Brief: 500–1,500 كلمة). يحفظ ملفك الأصلي والأرقام والمراجع والاقتباسات دون مساس.",
+    dEn: "Direct, fast execution for one explicit narrow request under strict Scope Lock—zero extra chatter or unrequested rewrites. Ideal for spelling-only redline copy, live TOC/numbering repair, selective D1 diacritization, abstract translation audit with GeoLex, or a bounded Quick Brief (500–1,500 words). Preserves original files, numbers, citations, and protected quotes.",
+    rAr: "الأداة المحددة فقط + حارس قفل النطاق + بصمة حفظ الأصل",
+    rEn: "Targeted Tool Only + Scope-Lock Guard + Copy-on-Write Preservation",
+    pAr: "/sirag سراج سريع: دقّق الملف (paper.docx) إملائيًا ونحويًا فقط وميّز الأخطاء بالأحمر في نسخة جديدة، دون أي إعادة صياغة علمية أو مساس بالأرقام والمراجع.",
+    pEn: "/sirag SIRAG Quick: Audit paper.docx for spelling and grammar only and highlight errors in red in a new copy, with zero scientific rewriting and full preservation of numbers and citations."
   },
   {
-    id: "dp2",
-    tAr: "2) تدقيق لغوي فقط (تمييز أحمر في نسخة جديدة)",
-    tEn: "2) Scoped Proofreading Only (Redline Copy)",
-    rAr: "المدقق العربي + حارس قفل النطاق",
-    rEn: "Arabic Proofreader + Scope-Lock Guard",
-    pAr: "/sirag [Mode: Quick] دقّق البحث (paper.docx) إملائيًا ونحويًا فقط، وميّز الأخطاء بالأحمر في نسخة جديدة، دون تغيير الأرقام أو المراجع أو الصياغة العلمية.",
-    pEn: "/sirag [Mode: Quick] Audit paper.docx for spelling & grammar only, highlight errors in red in a new copy, preserving all numbers, citations, and scientific wording."
+    id: "dm-guided",
+    badge: "5 · Guided",
+    tAr: "الوضع الموجَّه (سراج موجّه — الافتراضي) — فحص وفهم وحوار قبل التعديل",
+    tEn: "Guided Mode (SIRAG Guided — Default) — Inspect & Discuss First",
+    dAr: "الوضع الافتراضي عندما تبدأ بفكرة أولية أو ترفع مسودة وتريد أن يقرأها الوكيل ويفهمها ويناقشك قبل أي تعديل. يفحص الملفات والبيانات الفعلية أولًا، يقدّم تقييمه المبدئي وما يمكنه تنفيذه بصدق، ويطرح من سؤال إلى 3 أسئلة محورية في كل جولة لتحديد الأولويات معك خطوة بخطوة مع توثيق قراراتك دون أي تعديل صامت.",
+    dEn: "The default two-way dialogue mode when exploring an early idea or reviewing a draft before editing. Inspects actual files first, confirms understanding and real capabilities honestly, and asks 1–3 high-impact questions per round to agree on priorities step-by-step with zero silent edits.",
+    rAr: "المدير البحثي + المتخصص الموضوعي + المحرر الأكاديمي",
+    rEn: "Research Director + Subject Specialist + Academic Editor",
+    pAr: "/sirag سراج موجّه: اقرأ مسودة بحثي (draft.docx) وافهمها جيدًا، لخّص لي نقاط القوة والضعف، ثم ناقشني خطوة بخطوة قبل أي تعديل.",
+    pEn: "/sirag SIRAG Guided: Read my draft (draft.docx), summarize strengths and weaknesses honestly, and discuss next steps with me before making any edits."
   },
   {
-    id: "dp3",
-    tAr: "3) تحكيم علمي ومناقشة رسالة (Role E)",
-    tEn: "3) Deep Peer Review / Viva Examiner (Role E)",
-    rAr: "المناقش العلمي Role E + محقق المصادر + خبير المنهج",
-    rEn: "Examiner Role E + Source Verifier + Methods",
-    pAr: "/sirag [Mode: Expert] راجع البحث (paper.docx) كمحكّم مجلة ومناقش رسالة: افحص الأهداف والمنهج والنتائج والأدلة، وطلّع الفجوات والأسئلة الصعبة.",
-    pEn: "/sirag [Mode: Expert] Review paper.docx as a strict journal reviewer & viva examiner: check objectives, methods, evidence, gaps, and tough defense questions."
+    id: "dm-expert",
+    badge: "6 · Expert",
+    tAr: "وضع الخبير (سراج خبير) — تحكيم علمي صارم ومناقشة رسالة (Role E)",
+    tEn: "Expert Mode (SIRAG Expert) — Journal Referee & Viva Rigor (Role E)",
+    dAr: "لمراجعة البحث بمستوى محكّمي المجلات العلمية ولجان مناقشة الرسائل. يفحص تماسك الأهداف والمنهج والنتائج، يبني سجل ادعاءات أثناء التحقق، يرصد «تراجع أو تصعيد الدلالة» عبر المسودات (مثل تحويل الارتباط إلى سببية أو حذف القيود)، يدقّق المراجع (Crossref وحالات السحب وPRISMA)، ويجري فحصًا أعمى لفرق المخطوطة قبل قراءة خطاب الرد على المحكّمين مع إعداد أسئلة المناقشة الصعبة.",
+    dEn: "Applies journal peer-review and thesis-defense scrutiny via Academic Examiner (Role E). Audits objective-method-result coherence, maintains a Claim Registry, detects cross-draft Claim-Strength Drift (e.g., turning correlation into causality or dropping limits), audits citations/PRISMA, performs blind diff-before-letter re-review, and lists hard viva questions.",
+    rAr: "المناقش العلمي Role E + محقق المصادر + كاشف تراجع الدلالة + خبير المنهج",
+    rEn: "Examiner Role E + Source Verifier + Claim-Drift Auditor + Methods",
+    pAr: "/sirag سراج خبير: حكّم الملف (paper.docx) كمحكّم مجلة ولجنة مناقشة (Role E): افحص تماسك المنهج والأدلة، وارصد أي تصعيد في الادعاءات أو مراجع غير موثقة، واكتب لي تقرير تحكيم وأسئلة المناقشة المتوقعة.",
+    pEn: "/sirag SIRAG Expert: Peer-review paper.docx as a strict journal referee and thesis examiner (Role E): audit claim-to-evidence alignment, claim-strength drift, citations, and list major/minor revisions plus hard viva questions."
   },
   {
-    id: "dp4",
-    tAr: "4) تقليل الحشو بدون حذف حقائق (ACR)",
-    tEn: "4) Non-Destructive Content Rationalization (ACR)",
-    rAr: "محرك الترشيد ACR + المحرر الأكاديمي",
-    rEn: "ACR Engine + Academic Editor",
-    pAr: "/sirag [Mode: Guided] اعمل ترشيد وتكثيف أكاديمي للفقرات المكررة في (paper.docx) مع الحفاظ على كل الحقائق والأرقام والمراجع، واقترح التعديلات قبل أي حذف.",
-    pEn: "/sirag [Mode: Guided] Tighten redundancy in paper.docx using ACR while preserving every fact, number, and citation; propose changes before any deletion."
+    id: "dm-delegated",
+    badge: "7 · Delegated",
+    tAr: "الوضع المفوَّض المنضبط (سراج مفوّض) — تنفيذ متعدد الخطوات ببوابات أمان",
+    tEn: "Delegated Mode (SIRAG Delegated) — Bounded Autonomous Execution",
+    dAr: "عندما تريد تفويض سِراج لتنفيذ سلسلة خطوات مترابطة تلقائيًا (مثل فحص مجلد بيانات GIS والهيدرولوجيا، والتحقق من نظام الإحداثيات CRS والوحدات والقيم المفقودة NoData ودقة التمثيل الكارتوجرافي وبناء تقرير جودة شامل) مع تسجيل كل افتراض مؤقت بوضوح. يتوقف تلقائيًا عند أي بوابة أمان: تضارب بيانات، CRS مجهول، ترخيص غير واضح، أو حاجة لاتصال شبكي أو توسيع النطاق.",
+    dEn: "Delegates a verified multi-step workflow autonomously (such as inspecting local GIS/hydrology folders, auditing CRS, units, NoData, and cartographic design, and compiling a full QA report) with every provisional assumption logged. Automatically stops at hard safety gates: conflicts, unknown CRS, unclear licenses, network access, or scope expansion.",
+    rAr: "محلل GIS والإحصاء المكاني + الكارتوجرافي + خبير الهيدرولوجيا + بوابات الأمان",
+    rEn: "GIS/Spatial Analyst + Cartographer + Hydrology + Safety Stop Gates",
+    pAr: "/sirag سراج مفوّض: افحص طبقات GIS والبيانات في مجلد data/ والخرائط المرفقة؛ تحقّق من CRS والوحدات وصحة التمثيل الكارتوجرافي، وسجّل أي افتراضات أو ثغرات وتوقف قبل أي خطوة تحتاج قراري.",
+    pEn: "/sirag SIRAG Delegated: Audit all GIS layers in data/ and draft maps for CRS, units, NoData, and cartographic fidelity; log any assumptions or gaps and stop at any decision or safety gate."
   },
   {
-    id: "dp5",
-    tAr: "5) إصلاح الترقيم والفهارس وتنسيق DOCX",
-    tEn: "5) Academic Numbering & Live TOC Repair",
-    rAr: "مهندس المستندات الأكاديمية + مدقق الفهارس",
-    rEn: "Academic Document Engineer + Index Validator",
-    pAr: "/sirag [Mode: Quick] افحص العناوين والترقيم الأبجدي والعشري والفهارس في (thesis.docx) وصلّحها في نسخة جديدة مع مطابقة الصفحات الفعلية.",
-    pEn: "/sirag [Mode: Quick] Audit headings, pagination, and live TOC fields in thesis.docx and write a repaired copy with verified printed page numbers."
-  },
-  {
-    id: "dp6",
-    tAr: "6) فحص بيانات GIS والخرائط والهيدرولوجيا",
-    tEn: "6) GIS, Cartography & Hydrology Audit",
-    rAr: "محلل GIS + الكارتوجرافي + خبير الهيدرولوجيا",
-    rEn: "GIS Analyst + Cartographer + Hydrology",
-    pAr: "/sirag [Mode: Delegated] افحص بيانات مجلد data/ والخرائط في البحث: تأكد من CRS والوحدات والتمثيل الكارتوجرافي واقترح التحليلات المناسبة.",
-    pEn: "/sirag [Mode: Delegated] Inspect data/ and draft maps: check CRS, units, cartographic accuracy, and suggest validated spatial analyses."
-  },
-  {
-    id: "dp7",
-    tAr: "7) ترجمة علمية أو تشكيل عربي انتقائي (TR + DIA)",
-    tEn: "7) Scientific Translation & Selective Diacritization",
-    rAr: "مدقق الترجمة + محرك DIA + معجم GeoLex",
-    rEn: "Translation Auditor + DIA + GeoLex",
-    pAr: "/sirag [Mode: Quick] راجع ترجمة الملخص العلمي مع ضبط مصطلحات GeoLex والأرقام والنفي، وشكّل النص العربي تشكيلًا انتقائيًا (D1) مع حماية الآيات والاقتباسات.",
-    pEn: "/sirag [Mode: Quick] Audit my abstract translation using GeoLex terminology and numeric/negation parity, and apply selective Arabic diacritization (D1)."
+    id: "dm-auto",
+    badge: "8 · Auto-Select",
+    tAr: "غير متأكد؟ دع سِراج يختار لك الوضع الأنسب تلقائيًا (الخيار 8)",
+    tEn: "Not Sure? Let SIRAG Choose Automatically (Option 8)",
+    dAr: "إذا لم تكن متأكدًا أي وضع من الأوضاع السبعة يناسب حالتك، فلا تقلق ولا تحفظ أسماء الأوضاع: اختر الخيار (8) أو اكتب هدفك وما معك من ملفات بلغتك العادية. سيفحص سِراج ملفاتك ويفهم مقصودك، ثم يفعّل لك الوضع الأنسب تلقائيًا ويشرح لك سبب اختياره، مع إمكانية تغييره في أي لحظة.",
+    dEn: "Unsure which of the 7 modes fits your request? Choose Option 8 or simply describe your files and goal in plain Arabic or English. SIRAG inspects your context, understands your intent, automatically activates the best-fit mode, and explains why it chose it—and you can switch anytime.",
+    rAr: "بوابة الفحص والفهم الإلزامية ← موجّه النوايا ← تفعيل تلقائي للوضع الأنسب",
+    rEn: "Mandatory Inspect & Understand Gate → Intent Router → Auto-Activated Best Mode",
+    pAr: "/sirag معايا ملف رسالة (thesis.docx) ومجلد بيانات جغرافية، ومش عارف أبدأ بأي وضع؛ افحصهم وافهم اللي ناقص واختار لي الوضع الأنسب تلقائيًا مع توضيح السبب.",
+    pEn: "/sirag I have thesis.docx and a local GIS data folder, and I am not sure which mode fits best—inspect them, tell me what is needed, and automatically activate the right mode with a brief explanation."
   }
 ];
 
@@ -3055,12 +3084,12 @@ function renderUsageDrawer() {
   if (isEn) {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. Invoke <code>SIRAG</code> — Inspect First, Understand, Then Pick a Mode (1–8)</h3>' +
-      '<p>You do <strong>not</strong> need to memorize the 61 skills or 16 board roles. When you invoke <code>SIRAG</code> (with or without files), the agent inspects your files/context first, confirms understanding &amp; actual capabilities in your language, and presents the <strong>7 contextual modes with a clear 1-line summary under each</strong> plus <strong>Option 8 ("Not sure? Let SIRAG pick")</strong>. Every mode enforces a verifiable <strong>Activation Ledger</strong> and never overwrites original files.</p>' +
+      '<h3>1. How SIRAG Starts: Inspect First, Understand, Then Pick a Mode (1–8)</h3>' +
+      '<p>You do <strong>not</strong> need to memorize the 61 skills, 16 board roles, or verbose prompts. Invoke <code>SIRAG</code> and state what you have: the agent inspects your files/context first, confirms understanding &amp; actual tool capabilities in your language, and presents the <strong>7 modes below (each explained once with one copyable example)</strong> plus <strong>Option 8 ("Let SIRAG choose")</strong>. Original files are never overwritten.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
-      '<h3>2. 100% Identical Power (Plugin, Global Skill, or Project Skill)</h3>' +
-      '<p>Whether mounted as a <strong>Native Plugin</strong> (MCP), a <strong>Global Skill</strong> (<code>~/.gemini/config/skills/sirag</code>), or a <strong>Project Skill</strong> (<code>.agents/skills/sirag</code>), SIRAG runs all <strong>44 local tools</strong> and searches all <strong>128 tracked methods</strong> via MCP or automatically via the unified CLI bridge (<code>sirag_runtime.json</code> → <code>scripts/sirag_cli.mjs</code>).</p>' +
+      '<h3>2. 100% Unified Power (Plugin, Global Skill, or Project Skill)</h3>' +
+      '<p>Whether installed as a <strong>Native Plugin</strong> (MCP), <strong>Global Skill</strong> (<code>~/.gemini/config/skills/sirag</code>), or <strong>Project Skill</strong> (<code>.agents/skills/sirag</code>), SIRAG runs all <strong>44 local tools</strong> and searches all <strong>128 tracked methods</strong> via MCP or automatically via <code>sirag_runtime.json</code> → <code>scripts/sirag_cli.mjs</code>.</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>Host</th><th>Chat Shortcut</th></tr></thead><tbody>' +
       '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code> or <code>SIRAG</code></td></tr>' +
       '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
@@ -3069,37 +3098,31 @@ function renderUsageDrawer() {
       '<tr><td>ChatGPT / Claude.ai Web</td><td>Upload ZIP + mention <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. Seven Interaction Modes + Option 8 Auto-Select (v4.6.0)</h3>' +
-      '<div class="drawer-modes-grid">' +
-      '<div class="drawer-mode-item"><code>Research</code><div><strong>SIRAG Research:</strong> ALWAYS starts in <code>Plan</code> first until outline approval, then runs corpus-first Deep Search (<code>WHY/HOW/WHAT</code>) → Data/Visuals/Placeholders → Mix → Role R+E critique.</div></div>' +
-      '<div class="drawer-mode-item"><code>Plan</code><div><strong>SIRAG Plan:</strong> Standalone 6-component blueprint + optional Socratic refinement (<code>INSIGHT</code> cards) with SHA-256 handoff to Research.</div></div>' +
-      '<div class="drawer-mode-item"><code>Mix</code><div><strong>SIRAG Mix:</strong> Scope-locked checklist (proofreading, ALKP, ACR++, optional DIA D0–D5, DOCX) in 6 deterministic stages.</div></div>' +
-      '<div class="drawer-mode-item"><code>Guided</code><div>Inspect first, confirm understanding, show modes, and ask 1–3 focused questions before any edit.</div></div>' +
-      '<div class="drawer-mode-item"><code>Quick</code><div>Direct execution (or bounded 500–1,500-word Quick Brief) inside strict Scope Lock.</div></div>' +
-      '<div class="drawer-mode-item"><code>Expert</code><div>Thesis/journal rigor: claim registry, drift detection, blind diff-before-letter re-review, and <code>Role E</code>.</div></div>' +
-      '<div class="drawer-mode-item"><code>Delegated</code><div>Autonomous multi-step execution with logged assumptions &amp; safety stop gates.</div></div>' +
-      '<div class="drawer-mode-item"><code>8 · Auto</code><div><strong>Not sure? Let SIRAG choose:</strong> Explain your goal freely and SIRAG automatically activates the best-fit mode and tells you why.</div></div>' +
-      '</div></div>' +
-      '<div class="drawer-block">' +
-      '<h3>4. Ready-to-Copy Prompts for Your Research</h3>' +
-      DRAWER_PROMPTS.map(p => (
+      '<h3>3. The 7 Modes + Option 8 Auto-Select (What Each Does + One Example)</h3>' +
+      '<p>Every mode appears <strong>once</strong> with everything it handles and one concrete example—no repeated modes:</p>' +
+      DRAWER_MODE_CARDS.map(m => (
         '<div class="drawer-prompt">' +
-        '<div class="drawer-prompt-title">' + escapeHtml(p.tEn) + '</div>' +
-        '<div class="drawer-prompt-roles">Active pipeline: ' + escapeHtml(p.rEn) + '</div>' +
-        '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pEn) + '</div>' +
-        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">Copy</button>' +
+        '<div class="drawer-mode-head">' +
+        '<span class="drawer-mode-badge">' + escapeHtml(m.badge) + '</span>' +
+        '<span class="drawer-prompt-title">' + escapeHtml(m.tEn) + '</span>' +
+        '</div>' +
+        '<p class="drawer-prompt-desc">' + escapeHtml(m.dEn) + '</p>' +
+        '<div class="drawer-prompt-roles">Active path: ' + escapeHtml(m.rEn) + '</div>' +
+        '<div class="drawer-prompt-label">Example prompt:</div>' +
+        '<div class="drawer-prompt-text" id="dpt-' + m.id + '">' + escapeHtml(m.pEn) + '</div>' +
+        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + m.id + '\', this)">Copy Example</button>' +
         '</div>'
       )).join("") +
       '</div>';
   } else {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. استدعِ <code>سراج</code> — افحص وافهم أولًا ثم اختر الوضع (1–8)</h3>' +
-      '<p>لا تحتاج لحفظ المهارات الـ 61 ولا الأدوار الـ 16؛ عند استدعاء <code>سراج</code> مع طلبك أو ملفاتك، يفحص الوكيل الملفات أولًا، ويؤكد فهمه وما يمكنه تنفيذه فعليًا بنفس لغتك، ثم يعرض لك <strong>الأوضاع الـ 7 مع سطر نبذة مختصرة تحت كل وضع + الخيار (8) للاختيار التلقائي</strong>. وتضمن بوابة <strong>Skill Control Plane</strong> إيصالات تفعيل موثَّقة وعدم تعديل ملفك الأصلي أبدًا.</p>' +
+      '<h3>1. كيف تبدأ مع <code>سراج</code>؟ افحص وافهم أولًا ثم اختر الوضع (1–8)</h3>' +
+      '<p>لا تحتاج لحفظ المهارات الـ 61 ولا الأدوار الـ 16 ولا كتابة صيغ طويلة؛ يكفي أن تستدعي <code>سراج</code> وتذكر ما لديك. يفحص الوكيل ملفاتك أولًا، ويؤكد فهمه وقدراته الفعلية بنفس لغتك، ثم يعرض لك <strong>الأوضاع الـ 7 أدناه (كل وضع مشروح مرة واحدة بكل ما يفعله ومعه مثال عملي واحد)</strong> + <strong>الخيار (8) للاختيار التلقائي</strong>، دون أي تعديل صامت على أصولك.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
       '<h3>2. كفاءة 100% موحّدة (Plugin أو Skill عام أو داخل مشروع)</h3>' +
-      '<p>سواء ثبّتَّ سِراج كـ <strong>Plugin أصلي</strong> (MCP)، أو <strong>Skill عام على الجهاز</strong> (<code>~/.gemini/config/skills/sirag</code>)، أو <strong>Skill داخل مجلد بحثك</strong> (<code>.agents/skills/sirag</code>)، تعمل جميع <strong>الأدوات الـ 44</strong> وتبحث في جميع <strong>المنهجيات الـ 128</strong> عبر MCP أو تلقائيًا عبر الجسر الموحّد (<code>sirag_runtime.json</code> ← <code>scripts/sirag_cli.mjs</code>).</p>' +
+      '<p>سواء ثبّتَّ سِراج كـ <strong>Plugin أصلي</strong> (MCP)، أو <strong>Skill عام</strong> (<code>~/.gemini/config/skills/sirag</code>)، أو <strong>Skill داخل مجلد بحثك</strong> (<code>.agents/skills/sirag</code>)، تعمل جميع <strong>الأدوات الـ 44</strong> وتبحث في جميع <strong>المنهجيات الـ 128</strong> عبر MCP أو تلقائيًا عبر الجسر الموحّد (<code>sirag_runtime.json</code> ← <code>scripts/sirag_cli.mjs</code>).</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>المنصة / العميل</th><th>الاختصار في الشات</th></tr></thead><tbody>' +
       '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code> أو <code>سراج</code></td></tr>' +
       '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
@@ -3108,25 +3131,19 @@ function renderUsageDrawer() {
       '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>سراج</code> / <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. الأوضاع السبعة + خيار (8) الاختيار التلقائي (v4.6.0)</h3>' +
-      '<div class="drawer-modes-grid">' +
-      '<div class="drawer-mode-item"><code>Research</code><div><strong>وضع الباحث (<code>سراج بحث</code>):</strong> يبدأ إلزاميًا بالتخطيط (<code>Plan</code>) أولًا حتى اعتماد الخطة، ثم بحث عميق (<code>WHY/HOW/WHAT</code>) + البيانات والخرائط + <code>Mix</code> + نقد <code>Role R+E</code>.</div></div>' +
-      '<div class="drawer-mode-item"><code>Plan</code><div><strong>وضع التخطيط (<code>سراج خطة</code>):</strong> خطة بحثية مستقلة من 6 مكونات + صقل سقراطي اختياري (<code>INSIGHT</code>) مع تسليم ببصمة SHA-256 لوضع الباحث.</div></div>' +
-      '<div class="drawer-mode-item"><code>Mix</code><div><strong>الوضع المُركَّب (<code>سراج ميكس</code>):</strong> قائمة مهام مخصصة مقفولة النطاق (تدقيق/ALKP/ACR++/تشكيل D0–D5/تنسيق DOCX) بـ 6 مراحل حتمية.</div></div>' +
-      '<div class="drawer-mode-item"><code>Guided</code><div>فحص السياق أولًا وتأكيد الفهم وعرض الأوضاع مع 1–3 أسئلة مركّزة عند اللزوم.</div></div>' +
-      '<div class="drawer-mode-item"><code>Quick</code><div>تنفيذ مباشر وسريع (أو ملخص بحثي <code>Quick Brief</code> 500–1500 كلمة) داخل قفل النطاق.</div></div>' +
-      '<div class="drawer-mode-item"><code>Expert</code><div>تحكيم علمي صارم: سجل ادعاءات، كشف تراجع الدلالة، مراجعة عمياء قبل خطاب الرد، و<code>Role E</code>.</div></div>' +
-      '<div class="drawer-mode-item"><code>Delegated</code><div>تنفيذ مفوَّض متعدد الخطوات بافتراضات مسجّلة وبوابات أمان.</div></div>' +
-      '<div class="drawer-mode-item"><code>8 · تلقائي</code><div><strong>غير متأكد؟ دع سِراج يختار:</strong> اشرح هدفك بحرية وسيختار سِراج الوضع الأنسب تلقائيًا ويفعّله مع بيان السبب.</div></div>' +
-      '</div></div>' +
-      '<div class="drawer-block">' +
-      '<h3>4. صيغ جاهزة للنسخ الفوري في الشات</h3>' +
-      DRAWER_PROMPTS.map(p => (
+      '<h3>3. الأوضاع السبعة + خيار (8) الاختيار التلقائي (شرح كل وضع + مثال واحد بلا تكرار)</h3>' +
+      '<p>كل وضع مشروح هنا <strong>مرة واحدة فقط</strong> بكل ما ينفّذه مع مثال عملي جاهز للنسخ لتفهم متى تختاره:</p>' +
+      DRAWER_MODE_CARDS.map(m => (
         '<div class="drawer-prompt">' +
-        '<div class="drawer-prompt-title">' + escapeHtml(p.tAr) + '</div>' +
-        '<div class="drawer-prompt-roles">المسار المفعَّل تلقائيًا: ' + escapeHtml(p.rAr) + '</div>' +
-        '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pAr) + '</div>' +
-        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">نسخ الصيغة</button>' +
+        '<div class="drawer-mode-head">' +
+        '<span class="drawer-mode-badge">' + escapeHtml(m.badge) + '</span>' +
+        '<span class="drawer-prompt-title">' + escapeHtml(m.tAr) + '</span>' +
+        '</div>' +
+        '<p class="drawer-prompt-desc">' + escapeHtml(m.dAr) + '</p>' +
+        '<div class="drawer-prompt-roles">المسار المفعَّل تلقائيًا: ' + escapeHtml(m.rAr) + '</div>' +
+        '<div class="drawer-prompt-label">مثال للاستخدام:</div>' +
+        '<div class="drawer-prompt-text" id="dpt-' + m.id + '">' + escapeHtml(m.pAr) + '</div>' +
+        '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + m.id + '\', this)">نسخ المثال</button>' +
         '</div>'
       )).join("") +
       '</div>';
