@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-SIRAG v4.4.0 — Unified Python Delivery Finalizer (schema_version 2.0, status_v14, E-T0..E-T5).
+SIRAG v4.5.0 — Unified Python Delivery Finalizer (schema_version 2.0, status_v14, E-T0..E-T5).
 Supports existing-project folder respect, raw-data reuse, path redaction, Windows safety
 checks, atomic staging/locks via DurableGeoRunStore, and README_AR.md generation.
 """
@@ -114,7 +114,7 @@ def build_delivery_manifest_v2(
             "media_type": item.get("media_type"),
             "purpose": item.get("purpose") or item.get("kind"),
             "role_producer": item.get("role_producer"),
-            "tool_version": item.get("tool_version") or "4.4.0",
+            "tool_version": item.get("tool_version") or "4.5.0",
             "source_ids": list(item.get("source_ids") or []),
             "run_id": item.get("run_id") or run_id,
             "idempotency_key": item.get("idempotency_key"),

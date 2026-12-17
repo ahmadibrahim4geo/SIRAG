@@ -1,7 +1,7 @@
 {
   "name": "sirag",
-  "version": "4.4.0",
-  "description": "SIRAG v4.4.0 bilingual scientific research, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/Hydraulics, GeoAI/EO, Read-Only IoT, TR, DIA, DOCX redlining, GRI GIS QA, and 39-tool local MCP plugin for GitHub Copilot.",
+  "version": "4.5.0",
+  "description": "SIRAG v4.5.0 bilingual scientific research, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/Hydraulics, GeoAI/EO, Read-Only IoT, TR, DIA, DOCX redlining, GRI GIS QA, and 39-tool local MCP plugin for GitHub Copilot.",
   "skills": "../../standalone",
   "mcp": "./mcp.json"
 }

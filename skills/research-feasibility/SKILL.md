@@ -2,7 +2,7 @@
 name: research-feasibility
 description: "Assess essential data, access, license, time, ethics and alternatives; mark missing prerequisites and effects. DO NOT use to replace the full study outline or method execution steps."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # research-feasibility
 

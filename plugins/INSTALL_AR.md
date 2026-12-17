@@ -1,6 +1,11 @@
-# تثبيت سِراج `v4.3.0`
+# تثبيت سِراج `v4.5.0` — التكافؤ الكامل للـ 44 أداة في كل أوضاع التثبيت
 
-تتوفر جميع حزم المنصات والإضافات كملفات ZIP منفصلة ومستقلة في **[إصدار GitHub الرسمي `v4.3.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0)** مع بصمات `SHA256SUMS.txt` (لكل منصة حزمتها المستقلة، إضافةً إلى الحزمة العامة الكاملة `sirag-framework-v4.3.0.zip` و`sirag-portable-v4.3.0.zip` لتثبيت المهارة كاملةً في أي أداة ذكاء اصطناعي). كما تحتوي [الحزم المحمولة المتعقّبة](packages/) على سير العمل وإشعار الحقوق (`10` ملفات ZIP متزامنة مع `main` ومطابقة لـ`SHA256SUMS`). وتتضمن الإضافات الأصلية الست خادم MCP المحلي (`44` أداة) و`61` مهارة و`12` بنك `ACR` و`ALKP 2.0-M0` و`LRA` و`SGME V2.0` ومعجم `GeoLex` (`20,263` مفهومًا منها `2,484` عربيًا). تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج CI على Linux وWindows (`6/6` وظائف) واختبارات المضيفين الحية.
+يعمل **سِراج `v4.5.0`** بكفاءة **100% متطابقة (`44` أداة محلية، `61` مهارة، `128` منهجية، `7` أوضاع تشغيل، `ALKP`، `ACR++`، `GeoLex`، وطبقة OCR الهجينة `Waraqa/Tesseract`)** سواء ثُبِّت كـ **Plugin أصلي (MCP)**، أو كـ **Skill عام على مستوى الجهاز (`Global Skill`)**، أو كـ **Skill داخل أي مجلد مشروع بحثي (`Project Skill`)**:
+- **المسار 1 — Plugin أصلي أو MCP عام:** يربط الـ `44` أداة مباشرة عبر `scripts/sirag_mcp.mjs`.
+- **المسار 2 — Skill عام أو داخل المشروع (بدون Plugin):** يُنشئ المثبّت الموحّد تلقائيًا ملف `sirag_runtime.json` (بجانب `SKILL.md` وجميع المراجع الـ `7`) ليستخدم الوكيل **نفس الـ 44 أداة** عبر الجسر الموحّد `scripts/sirag_cli.mjs` (أو نسخة مكتفية ذاتيًا عبر `--self-contained`).
+- **المسار 3 — منصات الويب المغلقة بدون طرفية (`ChatGPT Web` / `Claude.ai Web`):** تعمل الحزم المحمولة المتعقّبة ([`plugins/packages/`](packages/)) بسير العمل والمراجع السبعة مع إفصاح صادق (`NOT_RUN`) للأدوات المحلية.
+
+تتوفر جميع حزم المنصات والإضافات كملفات ZIP منفصلة في **[إصدار GitHub الرسمي `v4.5.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0)** مع `SHA256SUMS.txt`. تبيّن [مصفوفة التوافق](../docs/PLATFORM_COMPATIBILITY.md) نتائج CI على Linux وWindows (`6/6` وظائف).
 
 ---
 
@@ -21,25 +26,36 @@
 
 ---
 
-## 2. أوامر التثبيت السريع من سطر الأوامر
+## 2. أوامر التثبيت الموحّد بكفاءة 100% (Plugin · Global Skill · Project Skill)
 
 نفّذ من جذر المستودع `SIRAG`:
 
 ```powershell
-# التثبيت في مساحة العمل (.agents/skills/sirag)
+# أ) التثبيت العام على الجهاز (Global Skill + 7 مراجع + sirag_runtime.json + تسجيل MCP العام = كفاءة 100% في كل مشروع):
+python scripts/install_local_skill.py --target antigravity-global --register-mcp --force
+
+# ب) التثبيت كـ Plugin أصلي كامل على الجهاز (~/.gemini/config/plugins/sirag):
+python scripts/install_local_skill.py --target antigravity-plugin --force
+
+# ج) التثبيت داخل أي مجلد بحث خارجي (مرتبط بمحرك الجهاز بكفاءة 44 أداة كاملة):
+python scripts/install_local_skill.py --target antigravity --project-dir "D:\MyResearch\Study1" --force
+
+# د) التثبيت المكتفي ذاتيًا لنقل مجلد المشروع لجهاز آخر بدون تثبيت Plugin (--self-contained):
+python scripts/install_local_skill.py --target codex --project-dir "D:\MyResearch\Study1" --self-contained --force
+
+# هـ) فحص جاهزية الـ 44 أداة الموحّدة فورًا عبر CLI:
+node scripts/sirag_cli.mjs --doctor
+node scripts/sirag_cli.mjs --list
+
+# و) تثبيت مساحة العمل ومنصات أخرى (محليًا أو عالميًا):
 python scripts/install_local_skill.py --target workspace --force
-
-# التحقق من تطابق التثبيت
 python scripts/install_local_skill.py --target workspace --check
-
-# تثبيت مباشر لمنصات أخرى:
-python scripts/install_local_skill.py --target claude-code --force
-python scripts/install_local_skill.py --target cursor --force
-python scripts/install_local_skill.py --target gemini-cli --force
-python scripts/install_local_skill.py --target github-copilot --force
-python scripts/install_local_skill.py --target opencode --force
+python scripts/install_local_skill.py --target claude-global --force
+python scripts/install_local_skill.py --target codex-global --force
+python scripts/install_local_skill.py --target cursor-global --force
+python scripts/install_local_skill.py --target gemini-global --force
+python scripts/install_local_skill.py --target copilot-global --force
 python scripts/install_local_skill.py --target opencode-global --force
-python scripts/install_local_skill.py --target antigravity-global --force
 ```
 
 <a id="native-plugins"></a>

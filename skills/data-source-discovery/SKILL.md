@@ -2,7 +2,7 @@
 name: data-source-discovery
 description: "Find original producers and metadata, coverage, access, license and resolution; build structured source/portal/website evaluation reports; no download without policy permission. اكتشاف مصادر البيانات الجغرافية والمواقع والبوابات وتوثيقها وتقييمها. DO NOT use for inventorying already downloaded local project folders (use local-geospatial-data-discovery)."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # data-source-discovery
 

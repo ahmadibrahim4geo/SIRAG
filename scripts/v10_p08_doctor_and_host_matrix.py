@@ -162,7 +162,7 @@ def audit_web_workbench_index_html() -> dict:
     has_rtl_or_dir = ('dir="rtl"' in html) or ('dir="ltr"' in html) or ("documentElement.dir" in html)
     has_aria = "aria-" in html
     has_trackers = bool(re.search(r"google-analytics\.com|googletagmanager\.com|facebook\.net/en_US/fbevents|hotjar\.com", html, re.I))
-    has_canonical_counts = ("61" in html) and ("44" in html) and ("4.4.0" in html)
+    has_canonical_counts = ("61" in html) and ("44" in html) and ("4.5.0" in html)
     claims_browser_local_file_exec = bool(re.search(r"executes?\s+local\s+ArcGIS\s+directly\s+in\s+browser", html, re.I))
     return {
         "file": "index.html",

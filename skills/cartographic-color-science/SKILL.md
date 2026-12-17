@@ -2,7 +2,7 @@
 name: cartographic-color-science
 description: "Choose ordered, divergent, categorical or cyclic palette; test contrast, grayscale and color accessibility. DO NOT use for plain boundary location insets with zero thematic variable mapping."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # cartographic-color-science
 

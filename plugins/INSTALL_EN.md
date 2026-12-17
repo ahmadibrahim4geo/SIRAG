@@ -1,6 +1,11 @@
-# Install SIRAG `v4.3.0`
+# Install SIRAG `v4.5.0` — 100% 44-Tool Parity Across Every Mode
 
-All platform plugins, host bundles, and the full portable framework are published as separate downloadable `.zip` assets in **[GitHub Release `v4.3.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0)** with verified `SHA256SUMS.txt`. The tracked [portable downloads](packages/) contain the canonical `4.3.0` workflow and notices (`10` platform-staged ZIPs synced to `main` and verified against `SHA256SUMS`). The six native plugin archives include the local MCP runtime (`44` tools), all `61` specialist skills, `12` ACR knowledge banks, `ALKP 2.0-M0`, `LRA`, `SGME V2.0`, and `GeoLex` (`20,263` concepts, `2,484` Arabic). See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`6/6` jobs) and live host checks.
+**SIRAG `v4.5.0`** runs at **identical 100% capability (`44` local tools, `61` specialist skills, `128` tracked methods, `7` interaction modes, `Skill Control Plane`, `ALKP`, `ACR++`, `GeoLex`, and Hybrid 3-Tier Local OCR `Waraqa/Tesseract`)** whether installed as a **Native MCP Plugin**, a **Global Skill**, or a **Project-Level Skill**:
+- **Tier 1 — Native Plugin or Global `mcp_config.json`:** Connects all `44` tools directly over stdio MCP (`scripts/sirag_mcp.mjs`).
+- **Tier 2 — Global Skill or Project Skill (Zero-Gap CLI Parity):** `install_local_skill.py` installs `SKILL.md`, all `7` bundled `references/01..07-*.md`, and `sirag_runtime.json` (`LINKED_ENGINE` or `--self-contained`) so the agent invokes the exact same `44` tools via `scripts/sirag_cli.mjs` locked safely to `--workspace <project_dir>`.
+- **Tier 3 — Closed Web Chat Hosts Without Shell (`ChatGPT Web` / `Claude.ai Web`):** Uses the tracked portable ZIPs in [`plugins/packages/`](packages/) with honest `NOT_RUN` reporting for local tool gates.
+
+All platform plugins and framework bundles are published in **[GitHub Release `v4.5.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0)** with `SHA256SUMS.txt`. See [compatibility and verification](../docs/PLATFORM_COMPATIBILITY.md) for Linux + Windows CI (`6/6` jobs).
 
 ---
 
@@ -21,28 +26,41 @@ All platform plugins, host bundles, and the full portable framework are publishe
 
 ---
 
-## 2. Quick CLI Installation
+## 2. Unified Full-Parity CLI Installation (Plugin · Global Skill · Project Skill)
 
 Run from the `SIRAG` repository root:
 
 ```bash
-# Project-local workspace & Codex staging
+# A) Global Skill + all 7 references + sirag_runtime.json + Global MCP registration (100% parity in every project):
+python scripts/install_local_skill.py --target antigravity-global --register-mcp --force
+
+# B) Full Native Antigravity Plugin (~/.gemini/config/plugins/sirag):
+python scripts/install_local_skill.py --target antigravity-plugin --force
+
+# C) Project-level Skill in ANY external research directory (linked 44-tool CLI parity):
+python scripts/install_local_skill.py --target antigravity --project-dir "/path/to/MyResearch" --force
+
+# D) Self-contained portable Project Skill (embeds full runtime inside the skill for any machine):
+python scripts/install_local_skill.py --target codex --project-dir "/path/to/MyResearch" --self-contained --force
+
+# E) Verify 44-tool unified CLI health immediately:
+node scripts/sirag_cli.mjs --doctor
+node scripts/sirag_cli.mjs --list
+
+# F) Repo workspace staging & global targets for other hosts:
 python scripts/install_local_skill.py --target workspace --force
 python scripts/install_local_skill.py --target workspace --check
-
-# Host-specific staging targets
-python scripts/install_local_skill.py --target claude-code --force
-python scripts/install_local_skill.py --target cursor --force
-python scripts/install_local_skill.py --target gemini-cli --force
-python scripts/install_local_skill.py --target github-copilot --force
-python scripts/install_local_skill.py --target opencode --force
+python scripts/install_local_skill.py --target claude-global --force
+python scripts/install_local_skill.py --target codex-global --force
+python scripts/install_local_skill.py --target cursor-global --force
+python scripts/install_local_skill.py --target gemini-global --force
+python scripts/install_local_skill.py --target copilot-global --force
 python scripts/install_local_skill.py --target opencode-global --force
-python scripts/install_local_skill.py --target antigravity-global --force
 ```
 
 ### Native plugins with local MCP
 
-Download the separate `.zip` package for your host directly from **[GitHub Release `v4.3.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0)** (or build locally from the repository with the commands below). Each `sirag-<host>-plugin-v4.3.0.zip` contains the host manifest, the SIRAG skill, and the full local MCP runtime (`44` tools).
+Download the separate `.zip` package for your host directly from **[GitHub Release `v4.5.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0)** (or build locally from the repository with the commands below). Each `sirag-<host>-plugin-v4.5.0.zip` contains the host manifest, the SIRAG skill, the unified CLI (`scripts/sirag_cli.mjs`), and the full local MCP runtime (`44` tools).
 
 ```bash
 python scripts/build_skill_bundle.py --native --out dist/native

@@ -10,6 +10,6 @@ claude plugin list --json
 claude mcp list
 ```
 
-Use `/sirag:sirag` for the plugin skill or `/sirag:sirag-review` for the review command. Both commands, `44` MCP tools (`sirag_extract_task_contract`, `sirag_export_provenance`, Kappa/RoB review flow, CSL bibliography rendering), and `20,263` GeoLex concepts ship inside the `4.4.0` native bundle (`dist/native/sirag-claude-code-plugin`). To use the portable workspace skill, run `python scripts/install_local_skill.py --target claude-code --force` and use `/sirag`.
+Use `/sirag:sirag` for the plugin skill or `/sirag:sirag-review` for the review command. Both commands, `44` MCP tools (`sirag_extract_task_contract`, `sirag_export_provenance`, Kappa/RoB review flow, CSL bibliography rendering), and `20,263` GeoLex concepts ship inside the `4.5.0` native bundle (`dist/native/sirag-claude-code-plugin`). To use the portable workspace skill, run `python scripts/install_local_skill.py --target claude-code --force` and use `/sirag`.
 
-Claude Code 2.1.335 on Windows installed the prior baseline plugin from an isolated local marketplace and connected to the bundled MCP command. Native `4.4.0` package validation verified both slash commands and isolated `44`-tool MCP stdio execution; live interactive chat on `4.4.0` remains `NOT_RUN`. [Compatibility evidence](../../docs/PLATFORM_COMPATIBILITY.md)
+Claude Code 2.1.335 on Windows installed the prior baseline plugin from an isolated local marketplace and connected to the bundled MCP command. Native `4.5.0` package validation verified both slash commands and isolated `44`-tool MCP stdio execution; live interactive chat on `4.5.0` remains `NOT_RUN`. [Compatibility evidence](../../docs/PLATFORM_COMPATIBILITY.md)

@@ -2,7 +2,7 @@
 name: map-analysis
 description: "Separate visible patterns from measured values; inspect title, legend, source, scale, CRS and classification. DO NOT use to produce a brand-new GIS map from vector/raster inputs (use scientific-map-production)."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # map-analysis
 

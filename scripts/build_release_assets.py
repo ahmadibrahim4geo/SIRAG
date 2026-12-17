@@ -192,8 +192,8 @@ def build_release_assets(version: str, out_dir: Path, sync_tracked: bool = False
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="4.4.0")
-    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "release-v4.4.0")
+    parser.add_argument("--version", default="4.5.0")
+    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "release-v4.5.0")
     parser.add_argument("--sync-tracked", action="store_true")
     args = parser.parse_args()
     manifest = build_release_assets(args.version, args.out, sync_tracked=args.sync_tracked)

@@ -2,7 +2,7 @@
 name: field-research
 description: "Design sample, instruments and pilot from objectives; require consent, protect identities and record sampling bias. DO NOT use when analyzing purely secondary archival or remote sensing tables."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # field-research
 

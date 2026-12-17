@@ -2,12 +2,12 @@
 name: sirag
 description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 
 # SIRAG | سِرَاج
 
-**SIRAG — Scientific Intelligence for Research and Analysis in Geography (`4.4.0`).**  
+**SIRAG — Scientific Intelligence for Research and Analysis in Geography (`4.5.0`).**  
 **سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**  
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 
@@ -106,8 +106,14 @@ When invoked with **`سراج`** / **`SIRAG`** alone (or an open request), inspe
 - **academic-document-indexing** — Create and review actual heading hierarchy, table of contents, lists of tables/figures/maps and internal references.
 - **academic-document-quality-assurance** — Review academic document completeness, Arabic layout and preservation before delivery.
 
+## Unified 44-Tool Runtime Auto-Bridge (Plugin, Global Skill & Project Skill)
+SIRAG enforces **100% identical capability (`44` tools, `61` specialist skills, `7` modes, `Skill Control Plane`, `ALKP`, `ACR++`, `GeoLex`, `Waraqa/Tesseract` local OCR, and `visual_placeholder` DOCX)** across every local installation mode via a 3-tier resolution order:
+1. **Tier 1 — Native MCP (Plugin or Global `mcp_config.json`):** When `sirag_*` MCP tools are mounted, call them directly.
+2. **Tier 2 — Unified Full-Parity CLI (`sirag_runtime.json` — Global Skill or Project Skill):** When MCP tools are not registered, inspect `sirag_runtime.json` beside this `SKILL.md` (field `cli_entry`, supporting both `LINKED_ENGINE` and `SELF_CONTAINED` local runtimes) or `$SIRAG_HOME`. Run any of the exact same `44` tools via `node "<cli_entry>" <tool_name> --workspace "<authorized_project_dir>" --input args.json` (or piped stdin JSON / `--json-base64`), and verify health with `--doctor` or `--list`. See [Capability Limits & Runtime Disclosure](references/07-capability-limits-and-tools.md) for full details.
+3. **Tier 3 — Closed Web Hosts Without Shell:** Only where neither MCP nor local shell exists (e.g., ChatGPT Web or Claude.ai Web), apply the bundled workflow and `references/` and report tool-dependent gates honestly as `NOT_RUN`.
+
 ## Framework resources
 Read only the relevant `skills/<mode>/SKILL.md`; detailed source specification is `docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md`. Optional executable validators: `scripts/core.mjs`; run `node --test tests/core.test.mjs`. Platform-specific runtime support remains unverified.
 
 ## Capability limits
-The portable rules supply operating guidance and bundled `references/`, not installed GIS engines, external reference databases, or native Word editing. Use only actual available tools and report execution status honestly. See [Capability Limits & Runtime Disclosure](references/07-capability-limits-and-tools.md).
+The portable rules supply operating guidance, bundled `references/`, and the 3-tier runtime auto-bridge above, not installed GIS engines, external reference databases, or native Word editing. Use only actual available tools and report execution status honestly. See [Capability Limits & Runtime Disclosure](references/07-capability-limits-and-tools.md).

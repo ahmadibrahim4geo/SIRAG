@@ -916,7 +916,7 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-title">
-      <span class="hero-version" data-i18n="heroVersion">الإصدار المستقر v4.4.0 · 7 أوضاع (Research/Plan/Mix) · OCR هجين محلي · 44 أداة MCP</span>
+      <span class="hero-version" data-i18n="heroVersion">الإصدار المستقر v4.5.0 · كفاءة 100% (Plugin/Skill/CLI) · 7 أوضاع · OCR هجين · 44 أداة</span>
       <h1 data-i18n="heroTitle">سِرَاج للبحث والتحليل الجغرافي</h1>
       <div class="hero-motto" data-ar="إنارة المعرفة الجغرافية — هيئة بحثية متخصصة وأدوات محلية موثَّقة" data-en="Illuminating Geographic Knowledge — 16-Role Research Board &amp; Verified Local Tools">إنارة المعرفة الجغرافية — هيئة بحثية متخصصة وأدوات محلية موثَّقة</div>
       <p class="hero-desc" data-i18n="heroSub">مهارة بحثية ثنائية اللغة ومنظومة أدوات محلية للمراجعة العلمية وترشيد المحتوى الأكاديمي (ACR) والتشكيل العربي والترجمة العلمية وتحليلات GIS والهيدرولوجيا والمياه الجوفية.</p>
@@ -964,7 +964,7 @@
       </div>
     </div>
     <div class="evidence-banner" data-i18n="releaseEvidence">
-      <span><strong>إفصاح التحقق (<code>v4.4.0</code>):</strong> اختبارات آلية حتمية (`508` Node · `455` Python) وطبقة OCR هجينة محلية (`Waraqa v1` + `Tesseract` موثّقان) ومراجع منشورة و6 محركات علمية حيّة؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span>
+      <span><strong>إفصاح التحقق (<code>v4.5.0</code>):</strong> اختبارات آلية حتمية وطبقة تشغيل موحّدة للـ 44 أداة عبر MCP وCLI (`sirag_cli.mjs`) وطبقة OCR هجينة محلية (`Waraqa v1` + `Tesseract` موثّقان)؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span>
       <a href="docs/LIMITATIONS.md">حدود التحقق الكاملة ←</a>
     </div>
   </div>
@@ -1083,10 +1083,13 @@
 
         <label for="wbDialogueMode" data-i18n="lblDialogueMode">نمط التفاعل والحوار البحثي (Dialogue Mode)</label>
         <select id="wbDialogueMode" onchange="buildPrompt()">
-          <option value="Guided" data-ar="Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)" data-en="Guided — Two-way structured dialogue (Goal-First card + 1-2 focused questions)">Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)</option>
+          <option value="Research" data-ar="Research — وضع الباحث (سراج بحث: تخطيط Plan -> بيانات/خرائط -> إنتاج Mix -> نقد ذاتي Role R+E)" data-en="Research — Full Scientific Creation (Plan -> Data/Visuals -> Mix Core -> Role R+E Critique)">Research — وضع الباحث (سراج بحث: تخطيط Plan -> بيانات/خرائط -> إنتاج Mix -> نقد ذاتي Role R+E)</option>
+          <option value="Plan" data-ar="Plan — وضع التخطيط المستقل (سراج خطة: فهرس ومصفوفة جدوى وخرائط فقط مع خيار التسليم للتنفيذ)" data-en="Plan — Standalone 6-Component Research Blueprint with optional handoff to Research">Plan — وضع التخطيط المستقل (سراج خطة: فهرس ومصفوفة جدوى وخرائط فقط مع خيار التسليم للتنفيذ)</option>
+          <option value="Mix" data-ar="Mix — الوضع المُركَّب (سراج ميكس: تدقيق وتنقيح وتشكيل وترجمة وتنسيق بترتيب 6 مراحل حتمي)" data-en="Mix — Adaptive Multi-Stage Checklist (deterministic 6-stage order + Scope Lock)">Mix — الوضع المُركَّب (سراج ميكس: تدقيق وتنقيح وتشكيل وترجمة وتنسيق بترتيب 6 مراحل حتمي)</option>
+          <option value="Guided" selected data-ar="Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)" data-en="Guided — Two-way structured dialogue (Goal-First card + 1-2 focused questions)">Guided — حوار موجّه (بطاقة فهم الهدف + سؤالان كحد أقصى لكل جولة)</option>
           <option value="Quick" data-ar="Quick — تنفيذ مباشر للطلبات الواضحة مع احترام قفل النطاق" data-en="Quick — Direct scoped execution for explicit narrow requests">Quick — تنفيذ مباشر للطلبات الواضحة مع احترام قفل النطاق</option>
-          <option value="Expert" data-ar="Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة" data-en="Expert — Deep architectural, methodological & peer-review governance">Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة</option>
-          <option value="Delegated" data-ar="Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية" data-en="Delegated — Autonomous execution with explicit assumptions log & mandatory safety stop gates">Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية</option>
+          <option value="Expert" data-ar="Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة" data-en="Expert — Deep architectural, methodological &amp; peer-review governance">Expert — مراجعة معمارية ومنهجية عميقة وقرارات محكمة</option>
+          <option value="Delegated" data-ar="Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية" data-en="Delegated — Autonomous execution with explicit assumptions log &amp; mandatory safety stop gates">Delegated — تنفيذ مفوض مع تسجيل الافتراضات وبوابات التوقف الأمنية</option>
         </select>
 
         <label for="wbHost" data-i18n="lblHost">المنصة وطريقة الاستدعاء في الشات</label>
@@ -1120,7 +1123,7 @@
           <option value="domain-pack" data-ar="الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)" data-en="Human & applied geography domain packs (DP-01..DP-10 + HG-W01..16)">الجغرافيا البشرية والتطبيقية وحزم التخصصات الـ10 (DP-01..DP-10 + HG-W01..16)</option>
         </select>
 
-        <label for="wbDomainPack" data-i18n="lblDomainPack">حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex / v4.3.0)</label>
+        <label for="wbDomainPack" data-i18n="lblDomainPack">حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex / v4.5.0)</label>
         <select id="wbDomainPack" onchange="buildPrompt()">
           <option value="" data-ar="تلقائي / عام (GeoLex + جميع التخصصات)" data-en="Auto / General (GeoLex + All Domains)">تلقائي / عام (GeoLex + جميع التخصصات)</option>
           <option value="DP-01" data-ar="DP-01 — الجغرافيا الطبية والصحية والوبائية" data-en="DP-01 — Medical, Health &amp; Spatial Epidemiology Geography">DP-01 — الجغرافيا الطبية والصحية والوبائية</option>
@@ -1504,37 +1507,123 @@
   <!-- TAB 4: INSTALL & PACKAGES -->
   <section id="panel-install" role="tabpanel" aria-labelledby="tab-install" tabindex="-1" hidden>
     <header class="setup-header">
-      <h2 data-ar="ابدأ تشغيل سِراج" data-en="Get started with SIRAG">ابدأ تشغيل سِراج</h2>
-      <p data-ar="اختر التشغيل على جهازك، أو التثبيت داخل برنامجك، أو تنزيل المهارة فقط." data-en="Run the tools on your computer, install a plugin in your host, or download the skill.">اختر التشغيل على جهازك، أو التثبيت داخل برنامجك، أو تنزيل المهارة فقط.</p>
+      <h2 data-ar="دليل الاستخدام الشامل والتثبيت الموحّد (كفاءة 100% في كل وضع)" data-en="Complete Usage Guide &amp; Unified 100%-Parity Installation">دليل الاستخدام الشامل والتثبيت الموحّد (كفاءة 100% في كل وضع)</h2>
+      <p data-ar="سواء ثبّتَّ سِراج كـ Plugin أصلي أو كـ Skill عام على الجهاز أو داخل مجلد مشروعك البحثي، يعمل بنفس الكفاءة الكاملة (44 أداة محلية + 61 مهارة + 7 أوضاع تشغيل + OCR هجين)." data-en="Whether installed as a Native Plugin, a Global Skill, or inside a Research Project folder, SIRAG delivers the exact same 100% capability (44 local tools + 61 skills + 7 modes + Hybrid OCR).">سواء ثبّتَّ سِراج كـ Plugin أصلي أو كـ Skill عام على الجهاز أو داخل مجلد مشروعك البحثي، يعمل بنفس الكفاءة الكاملة (44 أداة محلية + 61 مهارة + 7 أوضاع تشغيل + OCR هجين).</p>
     </header>
 
+    <div class="card" id="usage-parity-card">
+      <h2 data-ar="1. كيف تستدعي سِراج في الشات؟ (بدون حفظ أوامر معقدة)" data-en="1. How to Call SIRAG in Chat (Zero Memorization)">1. كيف تستدعي سِراج في الشات؟ (بدون حفظ أوامر معقدة)</h2>
+      <p data-ar="تحدّث مع الوكيل بالعربية أو الإنجليزية بشكل طبيعي؛ أنت لا تكتب أوامر CLI بنفسك أبدًا — الوكيل يشغّل أدوات MCP أو scripts/sirag_cli.mjs تلقائيًا في الخلفية:" data-en="Talk to your agent normally in Arabic or English; you never type CLI commands manually — the agent automatically bridges MCP or scripts/sirag_cli.mjs behind the scenes:">تحدّث مع الوكيل بالعربية أو الإنجليزية بشكل طبيعي؛ أنت لا تكتب أوامر CLI بنفسك أبدًا — الوكيل يشغّل أدوات MCP أو scripts/sirag_cli.mjs تلقائيًا في الخلفية:</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-ar="ما تكتبه في الشات" data-en="What You Type in Chat">ما تكتبه في الشات</th>
+              <th data-ar="الوضع الذي يتفعّل" data-en="Activated Mode">الوضع الذي يتفعّل</th>
+              <th data-ar="ماذا يفعل سِراج تلقائيًا؟" data-en="What SIRAG Does Automatically">ماذا يفعل سِراج تلقائيًا؟</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>سراج</code> / <code>SIRAG</code></td>
+              <td data-ar="القائمة الذكية التفاعلية (7 أوضاع)" data-en="Contextual 7-Mode Launcher">القائمة الذكية التفاعلية (7 أوضاع)</td>
+              <td data-ar="يفحص سياقك (فكرة جديدة أم ملف مرفق) ويعرض الأوضاع الـ 7 مرتبة حسب الأنسب لك لتختار منها." data-en="Inspects context (new idea vs attached draft) and shows the 7 modes ranked for your situation.">يفحص سياقك (فكرة جديدة أم ملف مرفق) ويعرض الأوضاع الـ 7 مرتبة حسب الأنسب لك لتختار منها.</td>
+            </tr>
+            <tr>
+              <td><code>سراج بحث: ...</code> / <code>وضع الباحث</code> / <code>SIRAG Author</code></td>
+              <td data-ar="Research (إنشاء بحث/تقرير متكامل)" data-en="Research (Full Scientific Creation)">Research (إنشاء بحث/تقرير متكامل)</td>
+              <td data-ar="يبدأ بالتخطيط (Plan) وبناء الفهرس ومصفوفة البيانات والخرائط (مع خيار حجز إطار خريطة للباحث في DOCX)، وبعد موافقتك يُنتج البحث عبر Mix مع التدقيق اللغوي والعلمي والنقد الذاتي (Role R+E) والتشكيل الاختياري (D0–D5)." data-en="Chains Plan (outline + data/visuals matrix + optional researcher-owned DOCX map placeholders) -> Mix Production Core (Always-ON language/ALKP/ACR++/hedging + Opt-In DIA/translation) -> Dual Role R+E self-critique.">يبدأ بالتخطيط (Plan) وبناء الفهرس ومصفوفة البيانات والخرائط (مع خيار حجز إطار خريطة للباحث في DOCX)، وبعد موافقتك يُنتج البحث عبر Mix مع التدقيق اللغوي والعلمي والنقد الذاتي (Role R+E) والتشكيل الاختياري (D0–D5).</td>
+            </tr>
+            <tr>
+              <td><code>سراج خطة: ...</code> / <code>سراج بلان</code> / <code>SIRAG Plan</code></td>
+              <td data-ar="Plan (وضع التخطيط المستقل)" data-en="Plan (Standalone Blueprint)">Plan (وضع التخطيط المستقل)</td>
+              <td data-ar="يبني خطة من 6 مكونات (الهوية، الفهرس وميزانية الصفحات، مصفوفة الجدوى، البيانات، البصريات) ويمكنك تصديرها وحدها أو تسليمها مباشرةً لوضع الباحث." data-en="Builds a 6-component blueprint (identity, outline &amp; page budget, feasibility matrix, data, visuals) to export standalone or hand off straight into Research.">يبني خطة من 6 مكونات (الهوية، الفهرس وميزانية الصفحات، مصفوفة الجدوى، البيانات، البصريات) ويمكنك تصديرها وحدها أو تسليمها مباشرةً لوضع الباحث.</td>
+            </tr>
+            <tr>
+              <td><code>سراج ميكس: ...</code> / <code>SIRAG Mix</code></td>
+              <td data-ar="Mix (تدقيق وتنقيح وتنسيق شامل)" data-en="Mix (Adaptive Multi-Stage)">Mix (تدقيق وتنقيح وتنسيق شامل)</td>
+              <td data-ar="يعرض قائمة تحكم دقيقة (إملاء/نحو/ACR++/تشكيل D0–D5/ترجمة/تنسيق DOCX) بقفل نطاق صارم وترتيب 6 مراحل حتمي دون المساس بالأصل." data-en="Adaptive checklist (spelling/grammar/ACR++/DIA/translation/DOCX) with strict Scope Lock and deterministic 6-stage execution.">يعرض قائمة تحكم دقيقة (إملاء/نحو/ACR++/تشكيل D0–D5/ترجمة/تنسيق DOCX) بقفل نطاق صارم وترتيب 6 مراحل حتمي دون المساس بالأصل.</td>
+            </tr>
+            <tr>
+              <td><code>سراج سريع</code> · <code>سراج موجّه</code> · <code>سراج خبير</code> · <code>سراج مفوّض</code></td>
+              <td data-ar="Quick · Guided · Expert · Delegated" data-en="Quick · Guided · Expert · Delegated">Quick · Guided · Expert · Delegated</td>
+              <td data-ar="للمهام المباشرة السريعة، أو الحوار المتدرج، أو التحكيم الصارم (Role E)، أو التنفيذ المفوَّض ببوابات أمان." data-en="Direct scoped edits, two-way guidance, strict Role E peer review, or autonomous delegated workflows with safety stop gates.">للمهام المباشرة السريعة، أو الحوار المتدرج، أو التحكيم الصارم (Role E)، أو التنفيذ المفوَّض ببوابات أمان.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice" style="margin-top:0.9rem; margin-bottom:0;" data-ar="<strong>ما الفرق بين Plugin وSkill وMCP وCLI؟</strong><br>• <strong>Plugin</strong>: حزمة تثبّت المهارة وخادم <strong>MCP</strong> تلقائيًا.<br>• <strong>Skill (عام أو داخل مشروع)</strong>: مجلد خفيف يقرؤه الوكيل تلقائيًا، ومع <code>sirag_runtime.json</code> المدمج يشغّل الوكيل <strong>نفس الـ 44 أداة بالضبط</strong> عبر <strong>CLI</strong> (<code>scripts/sirag_cli.mjs</code>) — أي <strong>كفاءة 100% متطابقة بلا أي نقص</strong>!<br>• <strong>منع التفعيل الجزئي الصامت</strong>: بوابة <code>Skill Control Plane</code> تتحقق من إغلاق كل مرحلة إلزامية بإيصال موثّق قبل التسليم." data-en="<strong>Plugin vs Skill vs MCP vs CLI in Plain Terms:</strong><br>• <strong>Plugin</strong>: Installs the skill and auto-starts the <strong>MCP</strong> server.<br>• <strong>Global / Project Skill</strong>: Lightweight folder auto-discovered by your agent; with <code>sirag_runtime.json</code>, the agent automatically executes the <strong>exact same 44 tools</strong> via the unified <strong>CLI</strong> (<code>scripts/sirag_cli.mjs</code>) — <strong>100% identical power</strong>!<br>• <strong>No Silent Partial Activation</strong>: <code>Skill Control Plane</code> verifies every mandatory stage closes with an audited receipt before delivery."><strong>ما الفرق بين Plugin وSkill وMCP وCLI؟</strong><br>• <strong>Plugin</strong>: حزمة تثبّت المهارة وخادم <strong>MCP</strong> تلقائيًا.<br>• <strong>Skill (عام أو داخل مشروع)</strong>: مجلد خفيف يقرؤه الوكيل تلقائيًا، ومع <code>sirag_runtime.json</code> المدمج يشغّل الوكيل <strong>نفس الـ 44 أداة بالضبط</strong> عبر <strong>CLI</strong> (<code>scripts/sirag_cli.mjs</code>) — أي <strong>كفاءة 100% متطابقة بلا أي نقص</strong>!<br>• <strong>منع التفعيل الجزئي الصامت</strong>: بوابة <code>Skill Control Plane</code> تتحقق من إغلاق كل مرحلة إلزامية بإيصال موثّق قبل التسليم.</div>
+    </div>
+
+    <div class="card" id="parity-matrix-card">
+      <h2 data-ar="2. جدول التكافؤ الكامل بين طرق التثبيت الثلاث (100% Parity)" data-en="2. Three-Way 100% Parity Installation Matrix">2. جدول التكافؤ الكامل بين طرق التثبيت الثلاث (100% Parity)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-ar="طريقة التثبيت" data-en="Install Mode">طريقة التثبيت</th>
+              <th data-ar="مسار التثبيت" data-en="Install Location">مسار التثبيت</th>
+              <th data-ar="قناة تشغيل الـ 44 أداة" data-en="44-Tool Runtime Channel">قناة تشغيل الـ 44 أداة</th>
+              <th data-ar="الأمر السريع" data-en="One-Line Command">الأمر السريع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-ar="<strong>1) Plugin أصلي كامل</strong>" data-en="<strong>1) Full Native Plugin</strong>"><strong>1) Plugin أصلي كامل</strong></td>
+              <td><code>~/.gemini/config/plugins/sirag</code></td>
+              <td data-ar="MCP أصلي + CLI مدمج (<strong>100%</strong>)" data-en="Native MCP + bundled CLI (<strong>100%</strong>)">MCP أصلي + CLI مدمج (<strong>100%</strong>)</td>
+              <td><code>python scripts/install_local_skill.py --target antigravity-plugin --force</code></td>
+            </tr>
+            <tr>
+              <td data-ar="<strong>2) Skill عام على الجهاز (Global)</strong>" data-en="<strong>2) Global Skill (All Projects)</strong>"><strong>2) Skill عام على الجهاز (Global)</strong></td>
+              <td><code>~/.gemini/config/skills/sirag</code></td>
+              <td data-ar="MCP العام + <code>sirag_cli.mjs</code> (<strong>100%</strong>)" data-en="Global MCP + <code>sirag_cli.mjs</code> (<strong>100%</strong>)">MCP العام + <code>sirag_cli.mjs</code> (<strong>100%</strong>)</td>
+              <td><code>python scripts/install_local_skill.py --target antigravity-global --register-mcp --force</code></td>
+            </tr>
+            <tr>
+              <td data-ar="<strong>3) Skill داخل أي مشروع بحثي</strong>" data-en="<strong>3) Project-Level Skill</strong>"><strong>3) Skill داخل أي مشروع بحثي</strong></td>
+              <td><code>&lt;project&gt;/.agents/skills/sirag</code></td>
+              <td data-ar="<code>sirag_runtime.json</code> -> <code>sirag_cli.mjs</code> (أو <code>--self-contained</code> لنقله لأي جهاز — <strong>100%</strong>)" data-en="<code>sirag_runtime.json</code> -> <code>sirag_cli.mjs</code> (or <code>--self-contained</code> for any machine — <strong>100%</strong>)"><code>sirag_runtime.json</code> -> <code>sirag_cli.mjs</code> (أو <code>--self-contained</code> لنقله لأي جهاز — <strong>100%</strong>)</td>
+              <td><code>python scripts/install_local_skill.py --target antigravity --project-dir "D:\MyResearch\Study1" --force</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="setup-paths">
-      <details class="setup-path" id="setup-local">
+      <details class="setup-path" id="setup-local" open>
         <summary>
           <span>
-            <span class="setup-title" data-ar="شغّل الأدوات محليًا" data-en="Run the tools locally">شغّل الأدوات محليًا</span>
-            <span class="setup-description" data-ar="متطلبات Python وNode.js وأوامر للتجربة من المستودع" data-en="Python and Node.js requirements and commands to try from the repository">متطلبات Python وNode.js وأوامر للتجربة من المستودع</span>
+            <span class="setup-title" data-ar="شغّل التثبيت الموحّد والأدوات محليًا (44 أداة CLI + MCP)" data-en="Run Unified Installer &amp; Local 44-Tool CLI + MCP">شغّل التثبيت الموحّد والأدوات محليًا (44 أداة CLI + MCP)</span>
+            <span class="setup-description" data-ar="متطلبات Python وNode.js وأوامر التثبيت الموحّد وفحص الجاهزية الفوري" data-en="Python/Node.js requirements, unified installer commands, and instant 44-tool doctor check">متطلبات Python وNode.js وأوامر التثبيت الموحّد وفحص الجاهزية الفوري</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
         <div class="setup-content setup-columns">
           <div>
             <h3 data-ar="قبل التشغيل" data-en="Before you run">قبل التشغيل</h3>
-            <p data-ar="افتح الطرفية من جذر مستودع سِراج." data-en="Open a terminal at the root of the SIRAG repository.">افتح الطرفية من جذر مستودع سِراج.</p>
+            <p data-ar="افتح الطرفية من جذر مستودع سِراج، ثم اختر التثبيت العام (لكل مشاريعك) أو داخل مشروع محدد." data-en="Open a terminal at the SIRAG repo root, then install globally (all projects) or into a specific project.">افتح الطرفية من جذر مستودع سِراج، ثم اختر التثبيت العام (لكل مشاريعك) أو داخل مشروع محدد.</p>
             <details class="setup-requirements">
               <summary data-ar="المتطلبات" data-en="Requirements">المتطلبات</summary>
               <ul>
-                <li><bdi>Python 3.13</bdi></li>
+                <li><bdi>Python 3.12 / 3.13+</bdi></li>
                 <li><bdi>Node.js</bdi> <span data-ar="الإصدار 22 أو أحدث" data-en="22 or newer">الإصدار 22 أو أحدث</span></li>
               </ul>
             </details>
             <a href="docs/DEPENDENCIES.md" data-ar="تبعيات المستندات والتحليل" data-en="Document and analysis dependencies">تبعيات المستندات والتحليل</a>
           </div>
           <div>
-            <h3 data-ar="جرّب الأوامر" data-en="Try the commands">جرّب الأوامر</h3>
-            <pre class="prompt-box setup-code" dir="ltr"><code id="setup-command">python -m scripts.geolex.lookup --query "Miocene" --track G-04
-python -m scripts.geolex.entity_resolver "إسنا" --context-type place --country EG
-node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code></pre>
+            <h3 data-ar="أوامر التثبيت والتحقق الفوري" data-en="Install &amp; Instant Verification Commands">أوامر التثبيت والتحقق الفوري</h3>
+            <pre class="prompt-box setup-code" dir="ltr"><code id="setup-command"># 1. Install globally with 100% 44-tool parity (Global Skill + MCP + 7 guides)
+python scripts/install_local_skill.py --target antigravity-global --register-mcp --force
+
+# 2. Or install inside any external research folder (add --self-contained for portable transfer)
+python scripts/install_local_skill.py --target antigravity --project-dir "D:\MyResearch\Study1" --force
+
+# 3. Verify all 44 tools &amp; local OCR runtime health immediately
+node scripts/sirag_cli.mjs --doctor
+node scripts/sirag_cli.mjs --list</code></pre>
             <div class="install-actions">
               <button class="btn outline" type="button" id="copy-setup-command" data-ar="نسخ الأوامر" data-en="Copy commands">نسخ الأوامر</button>
               <span class="setup-copy-status" id="copy-setup-status" role="status"></span>
@@ -1547,19 +1636,19 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
         <summary>
           <span>
             <span class="setup-title" data-ar="ثبّت إضافة مع MCP" data-en="Install a plugin with MCP">ثبّت إضافة مع MCP</span>
-            <span class="setup-description" data-ar="لتشغيل أدوات سِراج من داخل أحد البرامج المدعومة" data-en="Run SIRAG tools from a supported host application">لتشغيل أدوات سِراج من داخل أحد البرامج المدعومة</span>
+            <span class="setup-description" data-ar="لتشغيل أدوات سِراج الـ 44 من داخل أحد البرامج المدعومة" data-en="Run all 44 SIRAG tools inside a supported host application">لتشغيل أدوات سِراج الـ 44 من داخل أحد البرامج المدعومة</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
         <div class="setup-content">
-          <p><bdi>Codex · Claude Code · Copilot CLI · Cursor · Antigravity · Gemini CLI</bdi></p>
+          <p><bdi>Codex · Claude Code · Copilot CLI · Cursor · Antigravity · Gemini CLI · OpenCode</bdi></p>
           <details class="setup-requirements">
             <summary data-ar="المتطلبات" data-en="Requirements">المتطلبات</summary>
-            <p data-ar="يتطلب الخادم Node.js 22 أو أحدث وPython 3.13. يوضح دليل التثبيت إعداد مسار المشروع والتبعيات الإضافية." data-en="The server requires Node.js 22 or newer and Python 3.13. The installation guide covers the project path and extra dependencies.">يتطلب الخادم Node.js 22 أو أحدث وPython 3.13. يوضح دليل التثبيت إعداد مسار المشروع والتبعيات الإضافية.</p>
+            <p data-ar="يتطلب الخادم Node.js 22 أو أحدث وPython 3.12+. كل إضافة أصلية تضم خادم MCP وواجهة sirag_cli.mjs معًا." data-en="Requires Node.js 22+ and Python 3.12+. Every native plugin bundles both the stdio MCP server and sirag_cli.mjs.">يتطلب الخادم Node.js 22 أو أحدث وPython 3.12+. كل إضافة أصلية تضم خادم MCP وواجهة sirag_cli.mjs معًا.</p>
           </details>
-          <p data-ar="نزّل الإضافة المنفصلة لمنصتك أو الحزمة العامة الكاملة مباشرة من إصدار GitHub الرسمي v4.4.0 (بملف .zip مستقل لكل منصة مع SHA256SUMS.txt)، أو ابنِ الحزم محليًا من دليل التثبيت." data-en="Download your host plugin ZIP or the full portable framework directly from GitHub Release v4.4.0 (separate .zip asset per platform with SHA256SUMS.txt), or build locally using the install guide.">نزّل الإضافة المنفصلة لمنصتك أو الحزمة العامة الكاملة مباشرة من إصدار GitHub الرسمي v4.4.0 (بملف .zip مستقل لكل منصة مع SHA256SUMS.txt)، أو ابنِ الحزم محليًا من دليل التثبيت.</p>
+          <p data-ar="نزّل الإضافة المنفصلة لمنصتك أو الحزمة العامة الكاملة مباشرة من إصدار GitHub الرسمي v4.5.0 (بملف .zip مستقل لكل منصة مع SHA256SUMS.txt)، أو ثبّتها محليًا عبر install_local_skill.py." data-en="Download your host plugin ZIP or the full portable framework directly from GitHub Release v4.5.0 (separate .zip asset per platform with SHA256SUMS.txt), or install locally via install_local_skill.py.">نزّل الإضافة المنفصلة لمنصتك أو الحزمة العامة الكاملة مباشرة من إصدار GitHub الرسمي v4.5.0 (بملف .zip مستقل لكل منصة مع SHA256SUMS.txt)، أو ثبّتها محليًا عبر install_local_skill.py.</p>
           <div class="install-actions">
-            <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.4.0" data-ar="تنزيل حزم الإصدار v4.4.0 (GitHub Release)" data-en="Download v4.4.0 Plugin ZIPs (GitHub Release)">تنزيل حزم الإصدار v4.4.0 (GitHub Release)</a>
+            <a class="btn" href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.5.0" data-ar="تنزيل حزم الإصدار v4.5.0 (GitHub Release)" data-en="Download v4.5.0 Plugin ZIPs (GitHub Release)">تنزيل حزم الإصدار v4.5.0 (GitHub Release)</a>
             <a class="btn outline" href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml?query=branch%3Amain" data-ar="سجل فحوصات CI (6/6)" data-en="CI Validation Runs (6/6)">سجل فحوصات CI (6/6)</a>
             <a class="btn outline" href="docs/PLATFORM_COMPATIBILITY.md" data-ar="توافق البرامج ونتائج الفحص" data-en="Host compatibility and checks">توافق البرامج ونتائج الفحص</a>
           </div>
@@ -1570,7 +1659,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
         <summary>
           <span>
             <span class="setup-title" data-ar="نزّل المهارة المحمولة" data-en="Download the portable skill">نزّل المهارة المحمولة</span>
-            <span class="setup-description" data-ar="ملفات ZIP للإصدار v4.4.0 حسب البرنامج الذي تستخدمه" data-en="v4.4.0 ZIP files for your host application">ملفات ZIP للإصدار v4.4.0 حسب البرنامج الذي تستخدمه</span>
+            <span class="setup-description" data-ar="ملفات ZIP للإصدار v4.5.0 حسب البرنامج الذي تستخدمه" data-en="v4.5.0 ZIP files for your host application">ملفات ZIP للإصدار v4.5.0 حسب البرنامج الذي تستخدمه</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
@@ -1595,6 +1684,7 @@ node scripts/sirag.mjs equation examples/standardized-mortality-ratio.json</code
     <div class="install-guide-links">
       <a href="plugins/INSTALL_AR.md" lang="ar">دليل التثبيت بالعربية</a>
       <a href="plugins/INSTALL_EN.md" lang="en">English installation guide</a>
+      <a href="guide.html" data-ar="دليل الاستخدام التفصيلي الكامل ↗" data-en="Full Detailed Usage Guide ↗">دليل الاستخدام التفصيلي الكامل ↗</a>
     </div>
   </section>
 
@@ -1717,15 +1807,15 @@ const I18N = {
     navGuide: "دليل الاستخدام",
     heroTitle: "سِرَاج للبحث والتحليل الجغرافي",
     heroSub: "مهارة بحثية ثنائية اللغة ومنظومة أدوات محلية للمراجعة العلمية وترشيد المحتوى الأكاديمي (ACR) والتشكيل العربي والترجمة العلمية وتحليلات GIS والهيدرولوجيا والمياه الجوفية.",
-    heroVersion: "الإصدار المستقر v4.4.0 · 7 أوضاع (Research/Plan/Mix) · OCR هجين محلي · 44 أداة MCP",
+    heroVersion: "الإصدار المستقر v4.5.0 · كفاءة 100% (Plugin/Skill/CLI) · 7 أوضاع · OCR هجين · 44 أداة",
     openWorkbench: "افتح موجّه الطلبات",
     localStart: "التشغيل والتثبيت",
     skipToContent: "انتقل إلى المحتوى",
     statSkills: "مهارة متخصصة",
     statMethods: "منهجية متتبَّعة",
-    statTools: "أداة MCP محلية",
+    statTools: "أداة محلية (MCP + CLI)",
     statGeolex: "مفهومًا في GeoLex",
-    releaseEvidence: "<span><strong>إفصاح التحقق (<code>v4.4.0</code>):</strong> اختبارات آلية حتمية (508 Node · 455 Python) وطبقة OCR هجينة محلية ومراجع منشورة موثَّقة و6 محركات علمية حيّة؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span><a href=\"docs/LIMITATIONS.md\">حدود التحقق الكاملة ←</a>",
+    releaseEvidence: "<span><strong>إفصاح التحقق (<code>v4.5.0</code>):</strong> اختبارات آلية حتمية وجسر تشغيل موحّد للـ 44 أداة (MCP + CLI) وطبقة OCR هجينة محلية ومراجع منشورة موثَّقة؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span><a href=\"docs/LIMITATIONS.md\">حدود التحقق الكاملة ←</a>",
     workbenchNotice: "جهّز الأمر في المتصفح ثم انسخه إلى مضيف سِراج. شغّل أدوات Python أو MCP محليًا لمعالجة الملفات والبيانات.",
     tabWorkbench: "مولّد طلبات سِرَاج",
     tabSources: "مصادر البيانات",
@@ -1748,7 +1838,7 @@ const I18N = {
     lblDialogueMode: "نمط التفاعل والحوار البحثي (Dialogue Mode)",
     lblHost: "المنصة وطريقة الاستدعاء في الشات",
     lblIntent: "نوع المهمة البحثية",
-    lblDomainPack: "حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex / v4.4.0)",
+    lblDomainPack: "حزمة التخصص الجغرافي أو مسار علوم الأرض (اختياري — GeoLex / v4.5.0)",
     lblTopic: "المجال أو التخصص البحثي (اتركه فارغًا للحصول على خانة تعبئة)",
     lblRegionTime: "النطاق الجغرافي والفترة الزمنية (اختياري)",
     lblGenre: "الشكل الأكاديمي المطلوب (Academic Genre)",
@@ -1803,15 +1893,15 @@ const I18N = {
     navGuide: "Usage Guide",
     heroTitle: "SIRAG for Geographic Research & Analysis",
     heroSub: "A bilingual research skill and verified local toolkit for scholarly peer review, non-destructive content rationalization (ACR), Arabic diacritization, scientific translation, GIS, hydrology, and groundwater.",
-    heroVersion: "Stable Release v4.4.0 · 7 Modes (Research/Plan/Mix) · Hybrid Local OCR · 44 MCP Tools",
+    heroVersion: "Stable Release v4.5.0 · 100% Parity (Plugin/Skill/CLI) · 7 Modes · Hybrid OCR · 44 Tools",
     openWorkbench: "Open Prompt Workbench",
     localStart: "Install & Run Locally",
     skipToContent: "Skip to content",
     statSkills: "Specialist Skills",
     statMethods: "Tracked Methods",
-    statTools: "Local MCP Tools",
+    statTools: "Local Tools (MCP + CLI)",
     statGeolex: "GeoLex Concepts",
-    releaseEvidence: "<span><strong>Verification (<code>v4.4.0</code>):</strong> Deterministic suites (508 Node · 455 Python), hybrid local OCR (Waraqa v1 + Tesseract verified), published references &amp; 6 live engines; human expert review deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Verification limits →</a>",
+    releaseEvidence: "<span><strong>Verification (<code>v4.5.0</code>):</strong> Deterministic suites, unified 44-tool MCP+CLI runtime parity, hybrid local OCR (Waraqa v1 + Tesseract verified), &amp; published references; human expert review deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Verification limits →</a>",
     workbenchNotice: "Build a prompt in your browser and copy it into your SIRAG host. Run Python or MCP locally to process files and data.",
     tabWorkbench: "Prompt builder",
     tabSources: "Data sources",
@@ -1834,7 +1924,7 @@ const I18N = {
     lblDialogueMode: "Interaction & Dialogue Mode",
     lblHost: "AI Host & Chat Invocation Syntax",
     lblIntent: "Research Task Type",
-    lblDomainPack: "Geography Domain Pack / Geoscience Track (Optional — GeoLex / v4.4.0)",
+    lblDomainPack: "Geography Domain Pack / Geoscience Track (Optional — GeoLex / v4.5.0)",
     lblTopic: "Research Topic / Discipline (leave blank for [fill-in] slot)",
     lblRegionTime: "Study Area & Time Period (Optional)",
     lblGenre: "Target Academic Genre",
@@ -2786,9 +2876,36 @@ if (v2FileInput) {
 }
 const DRAWER_PROMPTS = [
   {
+    id: "dp0a",
+    tAr: "★ إنشاء بحث أو تقرير متكامل من فكرة (وضع الباحث — Research)",
+    tEn: "★ Create Full Paper/Report from an Idea (Research Mode)",
+    rAr: "Plan -> بيانات/خرائط -> Mix (ALKP/ACR++/نحو) -> نقد ذاتي Role R+E",
+    rEn: "Plan -> Data/Visuals -> Mix Core -> Role R+E Self-Critique",
+    pAr: "سراج بحث: أريد إعداد بحث علمي متكامل عن [موضوعك]، وبياناتي الأولية في مجلد data/. ابدأ ببناء الفهرس ومصفوفة البيانات والخرائط (واترك لي اختيار الخرائط التي سأرسمها بنفسي كإطار محجوز في Word)، ثم نفّذ عبر Mix بعد موافقتي.",
+    pEn: "SIRAG Research: Build a complete scientific paper on [your topic] using local files in data/. Start with Plan (outline + data/visuals matrix with optional researcher-owned DOCX map placeholders), then execute via Mix + Role R+E after my approval."
+  },
+  {
+    id: "dp0b",
+    tAr: "★ تصميم خطة بحثية وفهرس ومصفوفة خرائط فقط (وضع التخطيط — Plan)",
+    tEn: "★ Standalone 6-Component Research Blueprint (Plan Mode)",
+    rAr: "المدير البحثي + خبير المناهج + الكارتوجرافي",
+    rEn: "Director + Methods Specialist + Cartographer",
+    pAr: "سراج خطة: أعدّ لي خطة بحثية كاملة وفهرسًا مقترحًا ومصفوفة (الأهداف ← البيانات ← المنهج ← الخرائط) لدراسة حول [الموضوع] خلال فترة [الفترة] في [المنطقة]، قبل البدء في أي كتابة.",
+    pEn: "SIRAG Plan: Build a 6-component research blueprint, proposed outline, and Objective-Data-Method-Visuals matrix for [topic] covering [period] in [region] before any drafting."
+  },
+  {
+    id: "dp0c",
+    tAr: "★ مراجعة شاملة مخصَّصة لملف جاهز (الوضع المُركَّب — Mix)",
+    tEn: "★ Multi-Stage Review & Polish of an Existing Draft (Mix Mode)",
+    rAr: "قفل النطاق + ALKP + ACR++ + التشكيل (اختياري) + DOCX QA",
+    rEn: "Scope Lock + ALKP + ACR++ + Optional DIA + DOCX QA",
+    pAr: "سراج ميكس: راجع الملف (paper.docx) واعرض لي قائمة الخيارات الممكنة (تدقيق إملائي ونحوي، ترشيد ACR++، تشكيل D1 انتقائي، وتنسيق DOCX) مع الحفاظ على الأصل دون تعديل.",
+    pEn: "SIRAG Mix: Inspect paper.docx and present the adaptive checklist (proofreading, ACR++, optional D1 diacritization, and DOCX layout) preserving the original file untouched."
+  },
+  {
     id: "dp1",
-    tAr: "1) قراءة وفهم ومناقشة قبل أي تعديل",
-    tEn: "1) Read, Assess & Discuss First",
+    tAr: "1) قراءة وفهم ومناقشة قبل أي تعديل (Guided)",
+    tEn: "1) Read, Assess & Discuss First (Guided)",
     rAr: "المدير البحثي + المتخصص الموضوعي + المحرر",
     rEn: "Director + Subject Specialist + Editor",
     pAr: "/sirag [Mode: Guided] اقرأ البحث ده (paper.docx) وافهمه كويس، قولي تقييمك المبدئي ونقاط القوة والضعف، وبعدين ناقشني واسألني قبل ما تعدّل أي حاجة.",
@@ -2857,33 +2974,36 @@ function renderUsageDrawer() {
   if (isEn) {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. The 16-Role Research Board Activates Automatically</h3>' +
-      '<p>You do <strong>not</strong> need to memorize role or skill names. State <strong>(1) your file/text</strong> and <strong>(2) what level of help you want</strong> (read-only assessment, spelling redline, peer review, ACR concision, DOCX numbering, GIS audit, or translation). SIRAG routes automatically and never overwrites your original file.</p>' +
+      '<h3>1. Just Type <code>SIRAG</code> (or Pick Any of the 7 Modes)</h3>' +
+      '<p>You do <strong>not</strong> need to memorize the 61 skills or 16 board roles. Type <code>SIRAG</code> alone to see the context-aware 7-mode menu, or start directly with <code>SIRAG Research</code>, <code>SIRAG Plan</code>, or <code>SIRAG Mix</code>. SIRAG enforces a mandatory <strong>Activation Ledger</strong> so no stage is silently skipped, and never overwrites your original files.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
-      '<h3>2. Folder Path &amp; Chat Invocation Shortcuts</h3>' +
-      '<p>Locally, stage SIRAG in your host skills folder (e.g. <code>.agents/skills/sirag/</code>), then invoke it in chat:</p>' +
+      '<h3>2. 100% Identical Power (Plugin, Global Skill, or Project Skill)</h3>' +
+      '<p>Whether mounted as a <strong>Native Plugin</strong> (MCP), a <strong>Global Skill</strong> (<code>~/.gemini/config/skills/sirag</code>), or a <strong>Project Skill</strong> (<code>.agents/skills/sirag</code>), SIRAG runs all <strong>44 local tools</strong> via MCP or automatically via the unified CLI bridge (<code>sirag_runtime.json</code> → <code>scripts/sirag_cli.mjs</code>). You only chat normally — the agent handles MCP/CLI automatically.</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>Host</th><th>Chat Shortcut</th></tr></thead><tbody>' +
-      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
+      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code> or <code>SIRAG</code></td></tr>' +
       '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
       '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
       '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
       '<tr><td>ChatGPT / Claude.ai Web</td><td>Upload ZIP + mention <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. Four Dialogue Modes</h3>' +
+      '<h3>3. Seven Interaction Modes (v4.5.0)</h3>' +
       '<div class="drawer-modes-grid">' +
-      '<div class="drawer-mode-item"><code>[Mode: Guided]</code><div>Discuss first &amp; ask 1–2 focused questions.</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Quick]</code><div>Direct execution inside strict scope lock.</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Expert]</code><div>Deep peer review &amp; Academic Examiner (<code>Role E</code>).</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Delegated]</code><div>Multi-step workflow with explicit safety gates.</div></div>' +
+      '<div class="drawer-mode-item"><code>Research</code><div><strong>SIRAG Author/Research:</strong> Auto-chains Plan → Data/Visuals (or researcher map placeholders) → Mix → Role R+E critique.</div></div>' +
+      '<div class="drawer-mode-item"><code>Plan</code><div><strong>SIRAG Plan:</strong> Standalone 6-component blueprint &amp; outline with one-step handoff to Research.</div></div>' +
+      '<div class="drawer-mode-item"><code>Mix</code><div><strong>SIRAG Mix:</strong> Adaptive checklist (proofreading, ALKP, ACR++, optional DIA D0–D5, DOCX) in 6 deterministic stages.</div></div>' +
+      '<div class="drawer-mode-item"><code>Guided</code><div>Discuss first &amp; ask 1–3 focused questions before any edit.</div></div>' +
+      '<div class="drawer-mode-item"><code>Quick</code><div>Direct execution inside strict Scope Lock.</div></div>' +
+      '<div class="drawer-mode-item"><code>Expert</code><div>Deep thesis rigor &amp; Academic Examiner (<code>Role E</code>).</div></div>' +
+      '<div class="drawer-mode-item"><code>Delegated</code><div>Autonomous multi-step execution with logged assumptions &amp; safety stop gates.</div></div>' +
       '</div></div>' +
       '<div class="drawer-block">' +
-      '<h3>4. Have a Paper in Hand? Copy a Ready Prompt</h3>' +
+      '<h3>4. Ready-to-Copy Prompts for Your Research</h3>' +
       DRAWER_PROMPTS.map(p => (
         '<div class="drawer-prompt">' +
         '<div class="drawer-prompt-title">' + escapeHtml(p.tEn) + '</div>' +
-        '<div class="drawer-prompt-roles">Board roles: ' + escapeHtml(p.rEn) + '</div>' +
+        '<div class="drawer-prompt-roles">Active pipeline: ' + escapeHtml(p.rEn) + '</div>' +
         '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pEn) + '</div>' +
         '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">Copy</button>' +
         '</div>'
@@ -2892,33 +3012,36 @@ function renderUsageDrawer() {
   } else {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. الهيئة البحثية (16 دورًا) تشتغل تلقائيًا دون حفظ</h3>' +
-      '<p>لا تحتاج لحفظ أسماء الأدوار ولا المهارات الـ 61؛ اكتب طلبك بالعربي العادي وحدد فقط: <strong>(1) الملف أو النص</strong> و<strong>(2) مستوى التدخل</strong> (قراءة ومناقشة، تدقيق إملائي فقط، تحكيم علمي، ترشيد ACR، تنسيق DOCX، فحص GIS، أو ترجمة/تشكيل). سِراج يختار الأدوار المناسبة تلقائيًا ولا يعدّل ملفك الأصلي أبدًا.</p>' +
+      '<h3>1. اكتب <code>سراج</code> فقط أو اختر وضعك مباشرة (دون حفظ)</h3>' +
+      '<p>لا تحتاج لحفظ أسماء المهارات الـ 61 ولا الأدوار الـ 16؛ اكتب <code>سراج</code> وحدها لتظهر لك قائمة الأوضاع الـ 7 مرتبة حسب حالتك (فكرة جديدة أم ملف مرفق)، أو ابدأ مباشرة بـ <code>سراج بحث</code> أو <code>سراج خطة</code> أو <code>سراج ميكس</code>. تضمن بوابة <strong>Skill Control Plane</strong> عدم حدوث تفعيل جزئي صامت ولا تعدّل ملفك الأصلي أبدًا.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
-      '<h3>2. مسار المجلد واختصار الاستدعاء في الدردشة</h3>' +
-      '<p>محليًا يوضع المجلد داخل مجلد المهارات (الأشهر <code>.agents/skills/sirag/</code>)، ثم يُستدعى في الشات بالاختصار المناسب:</p>' +
+      '<h3>2. كفاءة 100% موحّدة (Plugin أو Skill عام أو داخل مشروع)</h3>' +
+      '<p>سواء ثبّتَّ سِراج كـ <strong>Plugin أصلي</strong> (MCP)، أو <strong>Skill عام على الجهاز</strong> (<code>~/.gemini/config/skills/sirag</code>)، أو <strong>Skill داخل مجلد بحثك</strong> (<code>.agents/skills/sirag</code>)، تعمل جميع <strong>الأدوات الـ 44</strong> بالكامل عبر MCP أو تلقائيًا عبر الجسر الموحّد (<code>sirag_runtime.json</code> ← <code>scripts/sirag_cli.mjs</code>). أنت تتحدث في الشات فقط والوكيل يتولى التشغيل تلقائيًا.</p>' +
       '<table class="drawer-shortcuts"><thead><tr><th>المنصة / العميل</th><th>الاختصار في الشات</th></tr></thead><tbody>' +
-      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code></td></tr>' +
+      '<tr><td>Antigravity / Cursor / Copilot</td><td><code>/sirag</code> أو <code>سراج</code></td></tr>' +
       '<tr><td>Claude Code</td><td><code>/sirag</code> <code>/sirag:sirag-review</code></td></tr>' +
       '<tr><td>OpenAI Codex</td><td><code>$sirag</code></td></tr>' +
       '<tr><td>Gemini CLI / OpenCode</td><td><code>@sirag</code></td></tr>' +
-      '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>SIRAG</code></td></tr>' +
+      '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>سراج</code> / <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. الأوضاع الأربعة للحوار</h3>' +
+      '<h3>3. الأوضاع السبعة للتفاعل والتشغيل (v4.5.0)</h3>' +
       '<div class="drawer-modes-grid">' +
-      '<div class="drawer-mode-item"><code>[Mode: Guided]</code><div>حوار ومناقشة و1–2 سؤال قبل أي تعديل.</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Quick]</code><div>تنفيذ مباشر مقيد داخل النطاق المطلوب.</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Expert]</code><div>تحكيم علمي صارم ومناقش رسالة (<code>Role E</code>).</div></div>' +
-      '<div class="drawer-mode-item"><code>[Mode: Delegated]</code><div>تنفيذ متعدد الخطوات ببوابات الأمان.</div></div>' +
+      '<div class="drawer-mode-item"><code>Research</code><div><strong>وضع الباحث (<code>سراج بحث</code>):</strong> يخطّط أولًا (Plan) ثم يبني البيانات/الخرائط (أو يحجز إطار خريطة للباحث) ثم ينفذ بـ Mix مع نقد ذاتي <code>Role R+E</code>.</div></div>' +
+      '<div class="drawer-mode-item"><code>Plan</code><div><strong>وضع التخطيط (<code>سراج خطة</code>):</strong> خطة بحثية مستقلة من 6 مكونات وفهرس ومصفوفة جدوى مع تسليم فوري للتنفيذ عند الرغبة.</div></div>' +
+      '<div class="drawer-mode-item"><code>Mix</code><div><strong>الوضع المُركَّب (<code>سراج ميكس</code>):</strong> قائمة مهام مخصصة (تدقيق/ALKP/ACR++/تشكيل D0–D5/تنسيق DOCX) بـ 6 مراحل حتمية.</div></div>' +
+      '<div class="drawer-mode-item"><code>Guided</code><div>حوار موجّه و1–3 أسئلة مركّزة قبل أي تعديل.</div></div>' +
+      '<div class="drawer-mode-item"><code>Quick</code><div>تنفيذ مباشر وسريع داخل قفل النطاق.</div></div>' +
+      '<div class="drawer-mode-item"><code>Expert</code><div>تحكيم علمي صارم ومناقش رسالة (<code>Role E</code>).</div></div>' +
+      '<div class="drawer-mode-item"><code>Delegated</code><div>تنفيذ مفوَّض متعدد الخطوات ببوابات أمان.</div></div>' +
       '</div></div>' +
       '<div class="drawer-block">' +
-      '<h3>4. لو معاك بحث الآن — صيغ جاهزة للنسخ الفوري</h3>' +
+      '<h3>4. صيغ جاهزة للنسخ الفوري في الشات</h3>' +
       DRAWER_PROMPTS.map(p => (
         '<div class="drawer-prompt">' +
         '<div class="drawer-prompt-title">' + escapeHtml(p.tAr) + '</div>' +
-        '<div class="drawer-prompt-roles">الأدوار المفعَّلة تلقائيًا: ' + escapeHtml(p.rAr) + '</div>' +
+        '<div class="drawer-prompt-roles">المسار المفعَّل تلقائيًا: ' + escapeHtml(p.rAr) + '</div>' +
         '<div class="drawer-prompt-text" id="dpt-' + p.id + '">' + escapeHtml(p.pAr) + '</div>' +
         '<button type="button" class="drawer-copy-btn" onclick="copyDrawerPrompt(\'' + p.id + '\', this)">نسخ الصيغة</button>' +
         '</div>'

@@ -2,7 +2,7 @@
 name: scientific-document-architecture
 description: "Design and audit a scientific outline for a complete research document, matching an approved table of contents and scope. DO NOT use for localized sentence proofreading or isolated map tasks."
 metadata:
-  version: "4.4.0"
+  version: "4.5.0"
 ---
 # scientific-document-architecture
 

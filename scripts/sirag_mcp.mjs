@@ -66,7 +66,7 @@ import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
-const SERVER_INFO = { name: "sirag-mcp", version: "4.4.0" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.5.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;

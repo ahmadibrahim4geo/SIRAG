@@ -1,6 +1,17 @@
 # Changelog
 
-**Current release version:** `4.4.0`.
+**Current release version:** `4.5.0`.
+
+## 4.5.0 — Unified 44-Tool Full-Parity Runtime (Plugin · Global Skill · Project Skill) & Upgraded Interactive Usage Guide — 2026-12-17
+
+- **Unified 44-Tool Full-Parity CLI (`scripts/sirag_cli.mjs`):**
+  - Exposed all `44` canonical local tools from `scripts/sirag_mcp.mjs` (`callMcpTool`) through a single zero-duplication CLI (`--list`, `--describe <tool>`, `--doctor`, `<tool_name> --workspace <dir> [--json | --json-base64 | --input | stdin] [--raw]`) with strict workspace path containment and immediate `pythonBridgeWorker.shutdown()` teardown.
+- **Unified Full-Parity Installer (`scripts/install_local_skill.py`):**
+  - Bundled all `7` canonical reference guides (`references/01..07-*.md`) into every skill installation target (`workspace`, `antigravity`, `codex`, `claude-code`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, plus all `*-global` targets).
+  - Added `--project-dir <dir>` to stage SIRAG into any external research project folder, automatic `sirag_runtime.json` generation (`LINKED_ENGINE` pointing to `SIRAG_HOME/scripts/sirag_cli.mjs` + `ocr_venv_python` detection), `--self-contained` full runtime embedding (`runtime/scripts/sirag_cli.mjs`), `--target antigravity-plugin` native plugin installation, and opt-in `--register-mcp` (`~/.gemini/config/mcp_config.json`).
+- **3-Tier Runtime Auto-Bridge & Upgraded Bilingual Usage Guide (`index.html`, `guide.html`, `SKILL.md`, `INSTALL_*.md`, `README*.md`):**
+  - Added the 3-tier runtime auto-bridge protocol (Tier 1: Native MCP → Tier 2: `sirag_runtime.json` / `scripts/sirag_cli.mjs` at 100% 44-tool parity → Tier 3: honest `NOT_RUN` on closed web hosts without shell) to `standalone/SKILL.md`, `SKILL.md`, `plugins/antigravity/SKILL.md`, and `references/07-capability-limits-and-tools.md`.
+  - Upgraded `index.html` (`#panel-install`, `#usageDrawer`, and `#wbDialogueMode`) with a 7-mode workbench selector, 3-way 100%-parity installation matrix, plain-language Plugin/Skill/MCP/CLI guide, and 10 ready-to-copy chat invocation prompts (`سراج`, `سراج بحث`, `سراج خطة`, `سراج ميكس`, etc.).
 
 ## 4.4.0 — Hybrid 3-Tier Local OCR, Skill Control Plane, Research/Plan Modes & Co-Produced Visuals — 2026-12-17
 
