@@ -139,7 +139,7 @@ def epub_passages(raw):
                 yield from markup_passages(book_member(member), member)
 
 
-def pdf_passages(raw, report, *, table_pages=(), ocr_pages=(), ocr_languages="ara+eng"):
+def pdf_passages(raw, report, *, table_pages=(), ocr_pages=(), ocr_languages="ara+eng", ocr_engine="auto", ocr_profile="auto"):
     import pymupdf as fitz
 
     with fitz.open(stream=raw, filetype="pdf") as doc:
@@ -181,31 +181,51 @@ def pdf_passages(raw, report, *, table_pages=(), ocr_pages=(), ocr_languages="ar
                 if native_count:
                     report["ocr"].append({"page":page.number,"status":"NATIVE_TEXT_PRESENT"})
                     continue
-                result = _ocr_pdf_page(page, ocr_languages)
-                report["ocr"].append({"page":page.number,"status":result["status"],"confidence":result.get("confidence")})
+                result = _ocr_pdf_page(page, ocr_languages, ocr_engine=ocr_engine, ocr_profile=ocr_profile)
+                report["ocr"].append({"page":page.number,"status":result["status"],"engine":result.get("engine"),"confidence":result.get("confidence")})
                 if result.get("text"):
-                    yield {**page_info,"kind":"ocr-page","extraction_method":"OCR","bbox":list(page.rect),
-                           "ocr_confidence":result["confidence"],"layout_review":"NOT_RUN"}, result["text"], None
+                    parts = result.get("parts") if isinstance(result.get("parts"), dict) else {}
+                    body_text = (parts.get("body") or result["text"]).strip()
+                    yield {**page_info,"kind":"ocr-page","extraction_method":"OCR","ocr_engine":result.get("engine"),
+                           "bbox":list(page.rect),"ocr_confidence":result.get("confidence"),
+                           "confidence_semantics":result.get("confidence_semantics"),"layout_review":"NOT_RUN"}, body_text, None
+                    footnote_text = str(parts.get("footnotes") or "").strip()
+                    if footnote_text:
+                        yield {**page_info,"kind":"ocr-footnote","extraction_method":"OCR","ocr_engine":result.get("engine"),
+                               "bbox":list(page.rect),"ocr_confidence":result.get("confidence"),
+                               "layout_review":"NOT_RUN"}, footnote_text, None
+                    for t_idx, tbl in enumerate(parts.get("tables") or []):
+                        t_content = str(tbl.get("content") or "").strip() if isinstance(tbl, dict) else ""
+                        if t_content:
+                            yield {**page_info,"kind":"ocr-table-candidate","table_index":t_idx,"extraction_method":"OCR",
+                                   "ocr_engine":result.get("engine"),"bbox":list(page.rect),
+                                   "layout_review":"NOT_RUN"}, t_content, None
+                    for f_idx, formula in enumerate(parts.get("formulas_latex") or []):
+                        if isinstance(formula, str) and formula.strip():
+                            yield {**page_info,"kind":"ocr-formula-latex","formula_index":f_idx,"extraction_method":"OCR",
+                                   "ocr_engine":result.get("engine"),"bbox":list(page.rect),
+                                   "layout_review":"NOT_RUN"}, formula.strip(), None
 
 
-def _ocr_pdf_page(page, languages):
-    if __package__:
-        from .source_index_and_ocr import find_tesseract_binary, ocr_image_with_tesseract
-    else:
-        from source_index_and_ocr import find_tesseract_binary, ocr_image_with_tesseract
-    engine = find_tesseract_binary()
-    if not engine:
-        return {"status":"OCR_UNAVAILABLE"}
+def _ocr_pdf_page(page, languages, *, ocr_engine="auto", ocr_profile="auto"):
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from adapters.ocr.ocr_router import ocr_image as router_ocr_image, select_ocr_engine
+
+    decision = select_ocr_engine(ocr_engine, langs=languages, profile=ocr_profile)
+    if not decision.get("selected"):
+        return {"status": "OCR_UNAVAILABLE", "engine": ocr_engine, "reason": decision.get("reason")}
     if page.rect.width * page.rect.height * 6.25 > 20_000_000:
-        return {"status":"OCR_RASTER_LIMIT"}
+        return {"status": "OCR_RASTER_LIMIT", "engine": decision.get("selected")}
     with TemporaryDirectory(prefix="sirag-p15-ocr-") as directory:
         from subprocess import TimeoutExpired
         image = Path(directory) / "page.png"
         page.get_pixmap(dpi=180, alpha=False).save(str(image))
         try:
-            return ocr_image_with_tesseract(image, langs=languages, tesseract_bin=engine)
-        except (OSError, TimeoutExpired):
-            return {"status":"OCR_FAILED"}
+            return router_ocr_image(image, langs=languages, engine=ocr_engine, profile=ocr_profile)
+        except (OSError, TimeoutExpired, ValueError):
+            return {"status": "OCR_FAILED", "engine": decision.get("selected")}
 
 
 def _page_selection(value, limit):
@@ -252,10 +272,17 @@ def extract_local(request):
         table_pages = _page_selection(request.get("pdf_table_pages", []), 24)
         ocr_pages = _page_selection(request.get("pdf_ocr_pages", []), 8)
         ocr_languages = request.get("ocr_languages", "ara+eng")
+        ocr_engine = request.get("ocr_engine", "auto")
+        ocr_profile = request.get("ocr_profile", "auto")
+        if ocr_engine not in {"auto", "waraqa", "waraqa-py", "waraqa-rs", "paddleocr-vl", "tesseract"}:
+            raise ValueError("Unsupported OCR engine")
+        if ocr_profile not in {"auto", "arabic_turath", "scientific_complex", "multilingual_light"}:
+            raise ValueError("Unsupported OCR profile")
         if ocr_pages and (rights.get("local_ocr") is not True or not isinstance(ocr_languages, str) or
                           not re.fullmatch(r"[a-z]{3}(?:\+[a-z]{3}){0,3}", ocr_languages)):
             raise ValueError("OCR pages require explicit local OCR rights and configured language codes")
-        passages = pdf_passages(raw, report, table_pages=table_pages, ocr_pages=ocr_pages, ocr_languages=ocr_languages)
+        passages = pdf_passages(raw, report, table_pages=table_pages, ocr_pages=ocr_pages,
+                                ocr_languages=ocr_languages, ocr_engine=ocr_engine, ocr_profile=ocr_profile)
     else:
         return {"status": "NOT_RUN", "reason": "FORMAT_UNSUPPORTED", "sha256": digest}
 

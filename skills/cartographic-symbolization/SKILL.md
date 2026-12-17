@@ -2,7 +2,7 @@
 name: cartographic-symbolization
 description: "Match theme, code, geometry, scale and original standard; check license and engine compatibility; flag unmatched symbols. DO NOT use for chart-only tabular visualizations (use scientific-visualization)."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # cartographic-symbolization
 

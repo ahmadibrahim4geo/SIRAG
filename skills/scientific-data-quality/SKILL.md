@@ -2,7 +2,7 @@
 name: scientific-data-quality
 description: "Classify essential/recommended/optional inputs and readiness; report impact of missing or unsuitable data. DO NOT use for bibliographic reference verification (use source-verification)."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # scientific-data-quality
 

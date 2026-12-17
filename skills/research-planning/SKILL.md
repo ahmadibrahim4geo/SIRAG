@@ -2,7 +2,7 @@
 name: research-planning
 description: "Define question, goals, geography, time, feasibility and question–data–method–output–validation matrix; distinguish expected from measured results. تخطيط البحث العلمي وإعداد خطة البحث والمقترح. DO NOT use to write fabricated results before data collection or bypass review of existing drafts first."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # research-planning
 
@@ -31,6 +31,9 @@ See [Quality](../../docs/QUALITY_EXTENSIONS.md), [Governance](../../docs/GOVERNA
 
 ## Full academic document route
 For a full research paper, thesis, report, proposal or chapter, or authorized structural/formatting review, use [Arabic academic document workflow](../../docs/ARABIC_ACADEMIC_DOCUMENTS.md) and the six document specialists. Honor the supplied outline and institution rules. Do not deliver a few sample paragraphs when a complete document was requested; disclose missing evidence and native rendering limits. Preserve narrow proofreading/report-only scope.
+
+## Standalone Plan Mode (`سراج خطة` / `SIRAG Plan`) & Handoff to `Research`
+Use `core/role-router/research-blueprint.mjs` (and `sirag_advisory_session` actions `create_blueprint`, `revise_blueprint`, `approve_blueprint`, `handoff_to_research`) for standalone planning of a paper, thesis proposal, report, chapter, or literature review across **6 structured components**: (1) identity & bounds, (2) interactive outline & page budget with unlimited revision rounds before approval, (3) objective–data–method–validation feasibility matrix, (4) data strategy (`local_only` | `online_free_authorized` | `hybrid` | `literature_only`), (5) co-produced visuals matrix distinguishing `researcher_owned` reserved placeholders from SIRAG-produced visuals, and (6) explicit end-of-plan choice: export plan-only (`Research_Plan.docx` + SHA-256 blueprint JSON) OR hand off seamlessly into **`Research` (`وضع الباحث`)** without re-asking answered questions.
 
 ## Interactive inception
 Use [docs/INTERACTIVE_ADVISORY.md](../../docs/INTERACTIVE_ADVISORY.md), [interactive dialogue engine](../../knowledge/disciplinary-guides/interactive-research-dialogue-engine.md), and `advisory-session.mjs` (`Quick / Guided / Expert` + Goal-First Understanding Card + `user_turn` mid-session Q&A). Ask 1–3 high-impact unanswered questions per round; accept delegated unknowns (`delegate_unknowns`) without silently expanding network or file-write authority, offer evidence-grounded feasible alternatives and open-science routes (Crossref, OpenAlex, DOAJ without paid Consensus dependency), and work gracefully in plain text when Node/Python/MCP are absent.

@@ -2,7 +2,7 @@
 name: multicriteria-analysis
 description: "Document criteria direction, weights, normalization, alignment, masks and sensitivity; reject invalid weight totals. DO NOT use when physical empirical regression weights or calibrated hydrological equations are required."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # multicriteria-analysis
 

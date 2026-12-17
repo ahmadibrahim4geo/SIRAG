@@ -173,6 +173,22 @@
       "heavy_dependencies": [],
       "modules": ["core/geospatial/registry.mjs", "core/geospatial/broker.mjs"],
       "manual_fallback": "Continue with SIRAG built-in scientific libraries and adapters; GIS Development Skills is an optional engineering consultant."
+    },
+    "ocr-ar": {
+      "tier": "T1",
+      "optional": true,
+      "required_for_core": false,
+      "heavy_dependencies": ["onnxruntime", "waraqa"],
+      "modules": ["adapters/ocr/waraqa_adapter.py", "adapters/ocr/ocr_router.py", "adapters/ocr/waraqa_to_source_jsonl.py"],
+      "manual_fallback": "Use local Tesseract OCR or mark scanned pages with blue manual-verification shading (#DDEBFF)."
+    },
+    "ocr-vlm": {
+      "tier": "T1",
+      "optional": true,
+      "required_for_core": false,
+      "heavy_dependencies": ["paddleocr", "transformers", "torch"],
+      "modules": ["adapters/ocr/paddleocr_vl_adapter.py", "adapters/ocr/ocr_router.py"],
+      "manual_fallback": "Route printed Arabic to Waraqa (CPU) or multilingual pages to local Tesseract; mark complex tables/formulas layout_review: NOT_RUN."
     }
   }
 }

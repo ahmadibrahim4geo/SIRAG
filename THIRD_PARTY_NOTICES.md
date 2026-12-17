@@ -22,4 +22,7 @@ See [`NOTICE.md`](./NOTICE.md) and [`DATA_LICENSES.md`](./DATA_LICENSES.md) for 
   - **FLORES+** (`openlanguagedata/flores_plus`, `CC BY-SA 4.0`, gated evaluation-integrity terms).
   - **ISO/TC 211 Multi-Lingual Glossary of Terms (MLGT)** (`https://isotc211.geolexica.org/`, `https://github.com/ISO-TC211/TMG`, pair/locator cross-matching only).
   - **Crossref / Retraction Watch Database** (`https://gitlab.com/crossref/retraction-watch-data`, `CC0-1.0`, attribution requested).
+- **Optional Out-of-Repo Local OCR Engines & Models (Never Bundled in MIT Archives; Opt-In Local Cache Only):**
+  - **Waraqa OCR** (`https://github.com/ieasybooks/waraqa`, `https://github.com/ieasybooks/waraqa-rs`, `https://huggingface.co/ieasybooks-org/waraqa`, `Apache-2.0`, by `ieasybooks` / الكتب المُيسّرة): Optional offline CPU ONNX Arabic/Turath OCR integrated via adapter only. Note: the hosted web preview (`https://arabi.tools/ocr`) is strictly for manual non-sensitive testing and is never called programmatically by SIRAG.
+  - **PaddleOCR-VL-1.8** (`https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8`, `PaddlePaddle` / `PP-DocLayoutV4`): Optional offline local GPU VLM document parser integrated via isolated adapter only; verify the upstream Hugging Face model card license terms before installing locally.
 

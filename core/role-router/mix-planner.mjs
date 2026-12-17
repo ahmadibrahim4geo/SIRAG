@@ -5,7 +5,7 @@
  */
 import { createHash } from "node:crypto";
 
-export const INTERACTION_MODES = Object.freeze(["quick", "guided", "expert", "delegated", "mix"]);
+export const INTERACTION_MODES = Object.freeze(["research", "plan", "mix", "quick", "guided", "expert", "delegated"]);
 
 export const MIX_CATEGORIES = Object.freeze({
   spelling: { group: "language", stage: 3, label_ar: "التصحيح الإملائي (الهمزات، التاء/الهاء، الألف اللينة)", label_en: "Spelling correction", safe_auto_apply: true, routes: ["proofreading"] },
@@ -16,6 +16,7 @@ export const MIX_CATEGORIES = Object.freeze({
   scientific_hedging: { group: "science", stage: 1, label_ar: "التحوّط العلمي ومعايرة قوة الادعاء (منع الأحكام القاطعة غير المسنودة)", label_en: "Scientific hedging & claim-strength calibration", safe_auto_apply: false, routes: ["reference-verification", "scientific-review"] },
   contradiction: { group: "science", stage: 1, label_ar: "كشف التناقضات واتساق الأرقام والجداول مع المتن", label_en: "Contradiction & numeric consistency check", safe_auto_apply: false, routes: ["contradiction-detection"] },
   science: { group: "science", stage: 1, label_ar: "مراجعة المنهجية والفرضيات والقيود العلمية", label_en: "Methodology, hypotheses & scientific review", safe_auto_apply: false, routes: ["scientific-review"] },
+  self_critique_re: { group: "science", stage: 1, label_ar: "حلقة النقد والتحكيم الذاتي المزدوج (Role R + Role E بـ 12 عدسة)", label_en: "Dual self-critique & examiner loop (Role R + Role E)", safe_auto_apply: false, routes: ["scientific-review", "peer-review-simulation"] },
   sources: { group: "science", stage: 1, label_ar: "تدقيق التوثيق والمراجع والاستشهادات", label_en: "Citation & bibliography audit", safe_auto_apply: false, routes: ["reference-verification"] },
   similarity: { group: "science", stage: 1, label_ar: "فحص التشابه والاقتباس (بطلب صريح)", label_en: "Pre-similarity & quotation audit", safe_auto_apply: false, routes: ["similarity"] },
   diacritization: { group: "diacritization", stage: 4, label_ar: "التشكيل العربي (مستوى محدد D1–D5 / الشدة / إزالة)", label_en: "Arabic diacritization (D1–D5 / Shadda / Remove)", safe_auto_apply: true, routes: ["arabic-diacritization"] },
@@ -65,6 +66,14 @@ export const MIX_PRESETS = Object.freeze({
     selected_categories: ["scientific_hedging", "maps", "statistics", "contradiction", "spelling", "grammar", "numbering"],
     single_select: { diacritization_mode: "D0", alkp_mode: "LITE", hedging_policy: "propose_only", write_mode: "suggest", deliverable_profile: "audit" },
   },
+  "research-creation-full": {
+    label_ar: "إنتاج بحث/تقرير علمي متكامل (وضع الباحث Research — يُشغّل أوتوماتيك بعد اعتماد Plan)",
+    label_en: "Full scientific research/report creation (Research Mode auto-Mix core)",
+    always_on_categories: ["spelling", "grammar", "punctuation", "style", "redundancy", "scientific_hedging", "contradiction", "sources", "science", "self_critique_re", "structure", "numbering", "formatting"],
+    opt_in_controls: ["diacritization_mode", "translation", "maps", "statistics"],
+    selected_categories: ["spelling", "grammar", "punctuation", "style", "redundancy", "scientific_hedging", "contradiction", "sources", "science", "self_critique_re", "structure", "numbering", "formatting"],
+    single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "clean-revised-copy" },
+  },
   custom: {
     label_ar: "مخصّص بالكامل (Custom Mix)",
     label_en: "Fully custom selection",
@@ -86,7 +95,7 @@ export function renderAdaptiveMixMenu({ hasDocx = true, hasGis = false, locale =
   const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
   const groups = [
     { id: "language", title: isAr ? "1. اللغة والأسلوب والمحتوى (اختيار متعدد)" : "1. Language, Style & Content (multi-select)", kind: "multi", items: ["spelling", "grammar", "punctuation", "style", "redundancy"] },
-    { id: "science", title: isAr ? "2. الرصانة العلمية والتحوّط والأدلة (اختيار متعدد)" : "2. Scientific Rigor, Hedging & Evidence (multi-select)", kind: "multi", items: ["scientific_hedging", "contradiction", "science", "sources", "similarity"] },
+    { id: "science", title: isAr ? "2. الرصانة العلمية والتحوّط والأدلة والتحكيم الذاتي (اختيار متعدد)" : "2. Scientific Rigor, Hedging, Evidence & Self-Critique (multi-select)", kind: "multi", items: ["scientific_hedging", "contradiction", "science", "self_critique_re", "sources", "similarity"] },
     { id: "diacritization", title: isAr ? "3. التشكيل العربي (اختياري — مستوى واحد فقط)" : "3. Arabic Diacritization (optional — single level)", kind: "single_optional", options: DIACRITIZATION_LEVELS },
     ...(hasGis ? [{ id: "specialized", title: isAr ? "4. التدقيق المكاني والإحصائي (اختيار متعدد)" : "4. Geospatial & Statistical Audit (multi-select)", kind: "multi", items: ["maps", "statistics", "translation"] }] : []),
     ...(hasDocx ? [{ id: "formatting", title: isAr ? "5. البنية والتنسيق والفهارس (اختيار متعدد)" : "5. Structure, Formatting & Indexing (multi-select)", kind: "multi", items: ["structure", "numbering", "formatting"] }] : []),

@@ -1,0 +1,401 @@
+/**
+ * SIRAG v4.3.0 — Standalone Plan Mode Engine (Research Blueprint) & Research Mode Handoff.
+ *
+ * Powers both standalone `Plan` (`سراج خطة` / `SIRAG Plan`) and the mandatory first phase
+ * of `Research` (`وضع الباحث` / `سراج بحث` / `SIRAG Research`):
+ *   1. Identity & bounds (title, alternatives, problem, objectives, AOI, period)
+ *   2. Interactive outline & page budget (versioned revisions until researcher approves)
+ *   3. Objective -> Data -> Method -> Output -> Validation feasibility matrix
+ *   4. Data & source strategy (local_only | online_free_authorized | hybrid | literature_only)
+ *   5. Co-produced visuals matrix (researcher_owned placeholders vs SIRAG measured/licensed/conceptual vs excluded)
+ *   6. Clean handoff either to standalone plan export OR directly into `Research + Mix Production`
+ */
+import { createHash } from "node:crypto";
+import { outlineSections } from "./academic-product.mjs";
+import { compileMixPlan } from "./mix-planner.mjs";
+import { compileActivationLedger } from "./skill-control-plane.mjs";
+
+export const BLUEPRINT_KINDS = Object.freeze([
+  "paper",
+  "thesis-proposal",
+  "scientific-report",
+  "chapter",
+  "literature-review",
+]);
+
+export const BLUEPRINT_DEPTHS = Object.freeze(["quick-plan", "full-blueprint"]);
+
+export const DATA_STRATEGIES = Object.freeze([
+  "local_only",
+  "online_free_authorized",
+  "hybrid",
+  "literature_only",
+]);
+
+export const VISUAL_OWNERS = Object.freeze([
+  "researcher_owned",
+  "sirag_measured",
+  "sirag_licensed_photo",
+  "sirag_conceptual_diagram",
+  "excluded",
+]);
+
+function digestObject(obj) {
+  return createHash("sha256").update(JSON.stringify(obj)).digest("hex");
+}
+
+function normalizeVisualPlan(items = []) {
+  if (!Array.isArray(items)) throw Error("visual_plan must be an array");
+  const seen = new Set();
+  return items.map((item, idx) => {
+    const id = String(item?.id || `VIS-${String(idx + 1).padStart(2, "0")}`).trim();
+    if (!id || seen.has(id)) throw Error(`Duplicate or invalid visual ID: ${id}`);
+    seen.add(id);
+    const owner = String(item?.owner || "researcher_owned");
+    if (!VISUAL_OWNERS.includes(owner)) throw Error(`Unsupported visual owner: ${owner}`);
+    const kind = String(item?.kind || "map").toLowerCase();
+    const title = String(item?.title || "").trim();
+    if (!title) throw Error(`Visual ${id} requires a title`);
+    const tierMap = {
+      researcher_owned: "RESEARCHER_PLACEHOLDER",
+      sirag_measured: "MEASURED",
+      sirag_licensed_photo: "LICENSED_PHOTO",
+      sirag_conceptual_diagram: "AI_CONCEPTUAL_ILLUSTRATION",
+      excluded: "EXCLUDED",
+    };
+    return {
+      id,
+      kind,
+      title,
+      section_id: item.section_id || null,
+      objective_id: item.objective_id || null,
+      owner,
+      visual_tier: item.visual_tier || tierMap[owner],
+      placeholder_reserved: owner === "researcher_owned",
+      suggested_specs: item.suggested_specs || null,
+      source_note: item.source_note || null,
+      status: owner === "excluded" ? "EXCLUDED" : (owner === "researcher_owned" ? "PLACEHOLDER_RESERVED" : "PLANNED"),
+    };
+  });
+}
+
+function normalizeObjectiveMatrix(objectives = [], dataStrategy = "local_only") {
+  if (!Array.isArray(objectives)) throw Error("objectives must be an array");
+  const risks = [];
+  const matrix = objectives.map((obj, idx) => {
+    const id = String(obj?.id || `OBJ-${String(idx + 1).padStart(2, "0")}`).trim();
+    const text = String(obj?.text || "").trim();
+    if (!text) throw Error(`Objective ${id} requires text`);
+    const dataNeed = obj?.data_source || null;
+    const method = obj?.method || null;
+    const output = obj?.expected_output || null;
+    const validation = obj?.validation || null;
+    const missing = [];
+    if (!dataNeed && dataStrategy !== "literature_only") missing.push("data_source");
+    if (!method) missing.push("method");
+    if (!output) missing.push("expected_output");
+    if (missing.length) {
+      risks.push({
+        objective_id: id,
+        severity: "WARNING",
+        code: "INCOMPLETE_OBJECTIVE_CHAIN",
+        missing,
+        remedy: "Specify missing data source, method, or validation before empirical drafting.",
+      });
+    }
+    return {
+      objective_id: id,
+      text,
+      data_source: dataNeed,
+      method,
+      expected_output: output,
+      validation,
+      readiness: missing.length === 0 ? "FEASIBLE_SPECIFIED" : "NEEDS_PREREQUISITE",
+    };
+  });
+  return { matrix, risks };
+}
+
+function defaultOutlineForKind(kind, locale) {
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  if (kind === "literature-review") {
+    return isAr
+      ? [
+          { id: "sec-1", title: "المقدمة وإشكالية المراجعة", level: 1 },
+          { id: "sec-2", title: "استراتيجية البحث ومعايير الإدراج والاستبعاد", level: 1 },
+          { id: "sec-3", title: "التركيب المقارن للدراسات السابقة", level: 1 },
+          { id: "sec-4", title: "الفجوات البحثية والاتجاهات المستقبلية", level: 1 },
+          { id: "sec-5", title: "المراجع", level: 1 },
+        ]
+      : [
+          { id: "sec-1", title: "Introduction & Review Scope", level: 1 },
+          { id: "sec-2", title: "Search Strategy & Eligibility Criteria", level: 1 },
+          { id: "sec-3", title: "Comparative Thematic Synthesis", level: 1 },
+          { id: "sec-4", title: "Research Gaps & Future Directions", level: 1 },
+          { id: "sec-5", title: "References", level: 1 },
+        ];
+  }
+  if (kind === "chapter") {
+    return isAr
+      ? [
+          { id: "sec-1", title: "تمهيد الفصل وصلته بهيكل الرسالة", level: 1 },
+          { id: "sec-2", title: "الإطار المنهجي والبيانات", level: 1 },
+          { id: "sec-3", title: "التحليل والنتائج", level: 1 },
+          { id: "sec-4", title: "خلاصة الفصل", level: 1 },
+        ]
+      : [
+          { id: "sec-1", title: "Chapter Introduction & Thesis Alignment", level: 1 },
+          { id: "sec-2", title: "Methods & Data", level: 1 },
+          { id: "sec-3", title: "Analysis & Findings", level: 1 },
+          { id: "sec-4", title: "Chapter Summary", level: 1 },
+        ];
+  }
+  return isAr
+    ? [
+        { id: "sec-1", title: "المقدمة والإشكالية والأهداف", level: 1 },
+        { id: "sec-2", title: "الدراسات السابقة والفجوة البحثية", level: 1 },
+        { id: "sec-3", title: "منطقة الدراسة والبيانات والمنهجية", level: 1 },
+        { id: "sec-4", title: "النتائج والتحليل", level: 1 },
+        { id: "sec-5", title: "المناقشة والقيود العلمية", level: 1 },
+        { id: "sec-6", title: "الخاتمة والتوصيات", level: 1 },
+        { id: "sec-7", title: "المراجع", level: 1 },
+      ]
+    : [
+        { id: "sec-1", title: "Introduction, Problem & Objectives", level: 1 },
+        { id: "sec-2", title: "Literature Review & Research Gap", level: 1 },
+        { id: "sec-3", title: "Study Area, Data & Methodology", level: 1 },
+        { id: "sec-4", title: "Results & Analysis", level: 1 },
+        { id: "sec-5", title: "Discussion & Limitations", level: 1 },
+        { id: "sec-6", title: "Conclusion & Recommendations", level: 1 },
+        { id: "sec-7", title: "References", level: 1 },
+      ];
+}
+
+function finalizeBlueprintHash(bp) {
+  const { blueprint_sha256: _ignored, approved_blueprint_sha256: _app, ...hashable } = bp;
+  return digestObject(hashable);
+}
+
+/**
+ * Create a structured 6-component Research Blueprint for standalone `Plan` mode or `Research` phase 1.
+ */
+export function createResearchBlueprint(spec = {}) {
+  const title = String(spec.title || "").trim();
+  if (!title) throw Error("Research blueprint title is required");
+  const kind = String(spec.kind || "paper");
+  if (!BLUEPRINT_KINDS.includes(kind)) throw Error(`Unsupported blueprint kind: ${kind}`);
+  const depth = String(spec.depth || "full-blueprint");
+  if (!BLUEPRINT_DEPTHS.includes(depth)) throw Error(`Unsupported blueprint depth: ${depth}`);
+  const locale = String(spec.locale || "ar");
+  const dataStrategy = String(spec.data_strategy || "local_only");
+  if (!DATA_STRATEGIES.includes(dataStrategy)) throw Error(`Unsupported data_strategy: ${dataStrategy}`);
+
+  const sections = outlineSections(spec.sections?.length ? spec.sections : defaultOutlineForKind(kind, locale));
+  const { matrix, risks } = normalizeObjectiveMatrix(spec.objectives || [], dataStrategy);
+  const visualPlan = normalizeVisualPlan(spec.visual_plan || []);
+
+  const bp = {
+    schema_version: "1.0",
+    mode: "plan",
+    kind,
+    depth,
+    locale,
+    revision: 1,
+    status: "DRAFT_PENDING_APPROVAL",
+    identity: {
+      title,
+      title_alternatives: Array.isArray(spec.title_alternatives) ? spec.title_alternatives.slice(0, 3) : [],
+      problem: String(spec.problem || "").trim() || null,
+      questions: Array.isArray(spec.questions) ? spec.questions : [],
+      aoi: spec.aoi || null,
+      period: spec.period || null,
+      methodology_summary: spec.methodology_summary || null,
+    },
+    outline: sections,
+    page_budget: spec.page_budget || {
+      target_pages: spec.target_pages || null,
+      distribution_status: spec.target_pages ? "TARGET_DECLARED" : "UNSPECIFIED",
+    },
+    objective_matrix: matrix,
+    data_strategy: {
+      policy: dataStrategy,
+      source_folder: spec.source_folder || null,
+      network_required: dataStrategy === "online_free_authorized" || dataStrategy === "hybrid",
+      network_approved: spec.network_approved === true,
+    },
+    visual_plan: visualPlan,
+    risks_and_feasibility: risks,
+    revision_history: [{ revision: 1, action: "created", note: spec.note || "Initial blueprint draft" }],
+    approved_at: null,
+    approved_blueprint_sha256: null,
+    next_actions: [
+      "revise_outline_or_visuals",
+      "approve_and_export_plan_only",
+      "approve_and_handoff_to_research_mode",
+    ],
+  };
+  bp.blueprint_sha256 = finalizeBlueprintHash(bp);
+  return bp;
+}
+
+/**
+ * Revise an existing blueprint; automatically increments revision and invalidates any prior approval.
+ */
+export function reviseBlueprintOutline(blueprint, updates = {}) {
+  if (!blueprint || blueprint.schema_version !== "1.0") throw Error("Valid research blueprint required");
+  const next = structuredClone(blueprint);
+  next.revision = (next.revision || 1) + 1;
+  next.status = "DRAFT_PENDING_APPROVAL";
+  next.approved_at = null;
+  next.approved_blueprint_sha256 = null;
+
+  if (updates.title) next.identity.title = String(updates.title).trim();
+  if (updates.sections) next.outline = outlineSections(updates.sections);
+  if (updates.data_strategy) {
+    if (!DATA_STRATEGIES.includes(updates.data_strategy)) throw Error(`Unsupported data_strategy: ${updates.data_strategy}`);
+    next.data_strategy.policy = updates.data_strategy;
+    next.data_strategy.network_required = updates.data_strategy === "online_free_authorized" || updates.data_strategy === "hybrid";
+  }
+  if (updates.source_folder !== undefined) next.data_strategy.source_folder = updates.source_folder;
+  if (updates.network_approved !== undefined) next.data_strategy.network_approved = Boolean(updates.network_approved);
+  if (updates.visual_plan) next.visual_plan = normalizeVisualPlan(updates.visual_plan);
+  if (updates.objectives) {
+    const { matrix, risks } = normalizeObjectiveMatrix(updates.objectives, next.data_strategy.policy);
+    next.objective_matrix = matrix;
+    next.risks_and_feasibility = risks;
+  }
+  next.revision_history.push({
+    revision: next.revision,
+    action: "revised",
+    note: String(updates.note || "Researcher requested blueprint revision"),
+  });
+  next.blueprint_sha256 = finalizeBlueprintHash(next);
+  return next;
+}
+
+/**
+ * Explicitly approve a research blueprint version, binding approval to its exact SHA-256 digest.
+ */
+export function approveResearchBlueprint(blueprint, { approver = "researcher", decision_note = "" } = {}) {
+  if (!blueprint || blueprint.schema_version !== "1.0") throw Error("Valid research blueprint required");
+  const expected = finalizeBlueprintHash(blueprint);
+  if (blueprint.blueprint_sha256 !== expected) {
+    throw Error("Blueprint digest mismatch; re-validate before approving");
+  }
+  const next = structuredClone(blueprint);
+  next.status = "APPROVED";
+  next.approved_at = new Date().toISOString();
+  next.revision_history.push({
+    revision: next.revision,
+    action: "approved",
+    approver,
+    note: decision_note || "Blueprint approved by researcher",
+  });
+  next.blueprint_sha256 = finalizeBlueprintHash(next);
+  next.approved_blueprint_sha256 = next.blueprint_sha256;
+  return next;
+}
+
+/**
+ * Hand off an approved `Plan` blueprint directly into `Research` mode + auto-compiled `Mix` production plan.
+ * Fails closed if the blueprint has not been approved or was modified after approval.
+ */
+export function handOffBlueprintToResearch(blueprint, options = {}) {
+  if (!blueprint || blueprint.status !== "APPROVED" || !blueprint.approved_blueprint_sha256) {
+    throw Error("Blueprint must be explicitly APPROVED before handing off to Research execution");
+  }
+  const currentHash = finalizeBlueprintHash(blueprint);
+  if (currentHash !== blueprint.approved_blueprint_sha256) {
+    throw Error("Blueprint changed after approval; re-approval required before execution");
+  }
+
+  const diaMode = options.diacritization_mode || "D0";
+  const includeTranslation = options.translation_mode && options.translation_mode !== "none";
+  const alwaysOnMixCats = [
+    "spelling",
+    "grammar",
+    "punctuation",
+    "style",
+    "redundancy",
+    "scientific_hedging",
+    "contradiction",
+    "sources",
+    "science",
+    "self_critique_re",
+    "structure",
+    "numbering",
+    "formatting",
+  ];
+  const selectedCats = [
+    ...alwaysOnMixCats,
+    ...(diaMode !== "D0" ? ["diacritization"] : []),
+    ...(includeTranslation ? ["translation"] : []),
+    ...(blueprint.visual_plan.some(v => v.kind === "map" && v.owner !== "excluded") ? ["maps"] : []),
+    ...(blueprint.visual_plan.some(v => ["table", "chart"].includes(v.kind) && v.owner !== "excluded") ? ["statistics"] : []),
+  ];
+
+  const networkPolicy = blueprint.data_strategy.network_approved ? "ALLOW" : "DENY";
+  const mixPlan = compileMixPlan(
+    {
+      preset: "research-creation-full",
+      selected_categories: selectedCats,
+      single_select: {
+        diacritization_mode: diaMode,
+        alkp_mode: options.alkp_mode || "STANDARD",
+        write_mode: "apply",
+        deliverable_profile: options.deliverable_profile || "clean-revised-copy",
+      },
+      source_sha256: blueprint.approved_blueprint_sha256,
+    },
+    { network_policy: networkPolicy }
+  );
+
+  if (!mixPlan.valid) {
+    throw Error(`Compiled Research Mix plan failed conflict guard: ${JSON.stringify(mixPlan.conflicts)}`);
+  }
+
+  const activationLedger = compileActivationLedger("research", {
+    opt_in_selections: {
+      diacritization_mode: diaMode,
+      translation_mode: options.translation_mode || "none",
+      data_strategy: blueprint.data_strategy.policy,
+      deliverable_profile: options.deliverable_profile || "clean-revised-copy",
+    },
+  });
+
+  // Record the completed Plan phase receipt directly into the Research handoff
+  const initialReceipts = [
+    {
+      stage_id: "plan_approval",
+      status: "EXECUTED_PASS",
+      evidence_ref: `blueprint:${blueprint.approved_blueprint_sha256}`,
+    },
+  ];
+
+  const researcherPlaceholders = blueprint.visual_plan.filter(v => v.owner === "researcher_owned");
+  const siragVisuals = blueprint.visual_plan.filter(v => v.owner.startsWith("sirag_"));
+
+  return {
+    schema_version: "1.0",
+    status: "HANDOFF_READY",
+    target_mode: "research",
+    approved_blueprint_sha256: blueprint.approved_blueprint_sha256,
+    blueprint_revision: blueprint.revision,
+    outline: structuredClone(blueprint.outline),
+    data_strategy: structuredClone(blueprint.data_strategy),
+    researcher_placeholders: researcherPlaceholders,
+    sirag_visuals: siragVisuals,
+    mix_plan: mixPlan,
+    activation_ledger: activationLedger,
+    initial_receipts: initialReceipts,
+    project_folder_layout: [
+      "Raw_Data",
+      "Sources",
+      "Analysis",
+      "Visuals",
+      "Drafts",
+      "Final_Deliverables",
+      "QA_Reports",
+    ],
+  };
+}

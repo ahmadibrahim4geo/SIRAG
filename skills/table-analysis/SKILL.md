@@ -2,7 +2,7 @@
 name: table-analysis
 description: "Check units, denominator, totals, missingness and period; calculate summary statistics without invented causal explanations. DO NOT use to extrapolate spatial map boundaries or perform geostatistical modeling."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # table-analysis
 

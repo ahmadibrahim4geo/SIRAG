@@ -23,13 +23,13 @@
     "search_index": false,
     "base_url": "https://ahmadibrahim4geo.github.io/SIRAG",
     "published_release": {
-      "tag": "v4.3.0",
-      "url": "https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0"
+      "tag": "v4.4.0",
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.4.0"
     },
     "facts": {
       "name": "SIRAG",
-      "version": "4.3.0",
-      "description": "Scientific Intelligence for Research and Analysis in Geography — bilingual academic writing, Mix execution mode, self-contained standalone references, unified Delivery Finalizer v2, serialized local MCP bridge, Arabic diacritization and linguistic pack (ALKP), Literature Review Assistant (LRA), evidence-audited citations, and Geospatial MCP Ecosystem (SGME V2.0).",
+      "version": "4.4.0",
+      "description": "Scientific Intelligence for Research and Analysis in Geography — bilingual academic writing, 7 execution modes (Research, Plan, Mix, Quick, Guided, Expert, Delegated) with unified Skill Control Plane, Hybrid 3-Tier Local Offline OCR (Waraqa + PaddleOCR-VL-1.8 + Tesseract), co-produced DOCX visual placeholders & open-licensed media discovery, self-contained standalone references, unified Delivery Finalizer v2, serialized local MCP bridge, ALKP, LRA, and SGME V2.0.",
       "quickstart_cmd": "python scripts/quality-check.py",
       "test_cmd": "node scripts/run_node_tests.mjs && python -m unittest discover -s tests -p \"test_*.py\"",
       "license": "MIT"

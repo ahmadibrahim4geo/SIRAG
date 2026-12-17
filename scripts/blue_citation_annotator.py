@@ -48,11 +48,21 @@ def format_blue_comment(reason: str, available_source: str) -> str:
 
 def inspect_pdf_text_layer(pdf_path: str | Path) -> dict:
     """Detect digital text layer vs scanned/image-only pages and optional local OCR availability."""
+    import sys
     import pymupdf as fitz  # PyMuPDF
 
     p = Path(pdf_path).resolve(strict=True)
     digest = sha256_file(p)
-    tesseract_bin = shutil.which("tesseract")
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from adapters.ocr.ocr_router import list_available_ocr_engines
+
+    ocr_inv = list_available_ocr_engines()
+    engines_available = list(ocr_inv.get("engines_ready") or [])
+    if not engines_available and shutil.which("tesseract"):
+        engines_available = ["tesseract"]
+    any_ocr = bool(engines_available)
     pages = []
     scanned_pages = []
     with fitz.open(p) as doc:
@@ -74,8 +84,9 @@ def inspect_pdf_text_layer(pdf_path: str | Path) -> dict:
         "physical_pages": page_count,
         "text_layer_pages": page_count - len(scanned_pages),
         "scanned_or_empty_pages": scanned_pages,
-        "ocr_engine_available": bool(tesseract_bin),
-        "ocr_status": "AVAILABLE_OPT_IN_NOT_RUN" if tesseract_bin else "OCR_UNAVAILABLE_LOCAL",
+        "ocr_engine_available": any_ocr,
+        "ocr_engines_available": engines_available,
+        "ocr_status": "AVAILABLE_OPT_IN_NOT_RUN" if any_ocr else "OCR_UNAVAILABLE_LOCAL",
         "requires_manual_blue_marking": len(scanned_pages) > 0,
         "pages": pages,
         "limitations": "Text-layer inspection only; extraction failure does not prove absence of text in source; OCR confidence never equals ground-truth accuracy.",

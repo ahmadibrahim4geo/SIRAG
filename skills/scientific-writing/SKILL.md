@@ -2,7 +2,7 @@
 name: scientific-writing
 description: "Write only requested section from verified evidence, separate observation from interpretation, retain scientific terms and limitations. DO NOT use to invent missing statistics, citations, or empirical observations."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # scientific-writing
 

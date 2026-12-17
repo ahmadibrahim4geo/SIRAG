@@ -2,7 +2,7 @@
 name: academic-translation
 description: "Translate meaning, units, equations and citations faithfully; maintain bilingual term glossary; flag ambiguity. DO NOT use for monolingual proofreading when no translation between languages was requested."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # academic-translation
 

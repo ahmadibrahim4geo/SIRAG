@@ -2,7 +2,7 @@
 name: peer-review
 description: "Produce simulated major/minor review and justified recommendation; critical defects block positive recommendations. DO NOT use when scoped strictly to typo-only/spelling-only checks (use arabic-proofreading or english-proofreading)."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # peer-review
 

@@ -35,6 +35,8 @@ EXTRA_MODULES = {
     "hydrology": ("numpy", "scipy", "rasterio"),
     "hydraulics": ("numpy", "scipy"),
     "groundwater": ("numpy", "scipy", "flopy"),
+    "ocr-ar": ("onnxruntime", "waraqa"),
+    "ocr-vlm": ("paddleocr", "transformers", "torch"),
     "dev-test": ("jsonschema", "pytest"),
 }
 
@@ -50,6 +52,7 @@ HOST_BINARIES = {
     "phreeqc": ("phreeqc", "phreeqc.exe"),
     "soffice": ("soffice", "libreoffice"),
     "tesseract": ("tesseract",),
+    "waraqa": ("waraqa",),
     "Rscript": ("Rscript",),
     "grass": ("grass",),
     "whitebox_tools": ("whitebox_tools",),
@@ -128,6 +131,14 @@ def probe_capabilities(extras: list[str] | None = None) -> dict:
 
     binaries = {k: _find_binary_safe(v) for k, v in HOST_BINARIES.items()}
     sys_caps = _check_fonts_and_sqlite()
+    ocr_tiers = None
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from adapters.ocr.ocr_router import list_available_ocr_engines
+        ocr_tiers = list_available_ocr_engines()
+    except Exception:
+        ocr_tiers = None
     return {
         "schema_version": "1.0.0",
         "python": sys.version.split()[0],
@@ -136,6 +147,7 @@ def probe_capabilities(extras: list[str] | None = None) -> dict:
         "lazy_probe_only": True,
         "system": sys_caps,
         "binaries": binaries,
+        "ocr_tiers": ocr_tiers,
         "extras": extra_status,
         "limitations": "Read-only lazy capability probe; native initialization and domain acceptance require separate checks.",
     }

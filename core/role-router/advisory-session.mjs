@@ -524,7 +524,7 @@ export function recordUserTurn(s,turn){
 
 const VALID_NET_MODES=new Set(["OFF","METADATA_ONLY","DOWNLOAD_APPROVED"]);
 const VALID_WRITE_MODES=new Set(["NEW_COPY_ONLY","TRACK_CHANGES","READ_ONLY_DENY_EDIT"]);
-const VALID_AUTONOMY=new Set(["Quick","Guided","Expert","Delegated"]);
+const VALID_AUTONOMY=new Set(["Quick","Guided","Expert","Delegated","Mix","Plan","Research"]);
 const STOP_GATE_REASONS=new Set(["conflicting_sources","unclear_license","scope_or_size_exceeded","unexpected_diagnostic_shock","outside_charter_dir","network_disallowed"]);
 
 /**

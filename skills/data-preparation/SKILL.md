@@ -2,7 +2,7 @@
 name: data-preparation
 description: "Use copies, document joins, unmatched records, projections, alignment and resampling; categorical rasters need category-preserving resampling. DO NOT use to invent missing values or fabricate records to complete broken GIS inputs."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # data-preparation
 

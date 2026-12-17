@@ -288,9 +288,10 @@ def audit_final_delivery(spec: dict, payload: dict) -> dict:
         ))
     blocks = [block for section in payload["sections"] for block in section["blocks"]]
     visuals = [block for block in blocks if block.get("kind") in ("figure", "map", "chart", "photo", "plate")]
+    placeholders = [block for block in blocks if block.get("kind") == "visual_placeholder"]
     references = {block.get("target") for block in blocks if block.get("kind") == "cross_reference"}
-    if any(not visual.get("id") or visual["id"] not in references for visual in visuals):
-        raise ValueError("Final visuals require a stable ID and a body cross-reference")
+    if any(not visual.get("id") or visual["id"] not in references for visual in (*visuals, *placeholders)):
+        raise ValueError("Final visuals and placeholders require a stable ID and a body cross-reference")
     if {visual.get("asset_id") for visual in visuals} != {asset.get("id") for asset in payload.get("approved_assets", [])}:
         raise ValueError("Final delivery must use every approved visual asset")
     node = shutil.which("node")

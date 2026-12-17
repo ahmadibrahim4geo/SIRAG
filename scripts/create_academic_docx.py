@@ -70,7 +70,7 @@ def create_document(target,c):
     targets={i:"heading" for i in ids}
     for row in sections:
         for b in row["blocks"]:
-            if isinstance(b,dict) and b.get("kind") in keys and "id" in b:
+            if isinstance(b,dict) and (b.get("kind") in keys or b.get("kind")=="visual_placeholder") and "id" in b:
                 ident=b["id"]
                 if not isinstance(ident,str) or not ident or ident in targets:raise ValueError("Unique caption target ID required")
                 targets[ident]="caption"
@@ -100,6 +100,11 @@ def create_document(target,c):
                 require_text(b.get("caption"),"caption",500);require_text(b.get("source"),"asset source",1000)
                 if b.get("asset_id") not in assets:raise ValueError("Image not approved")
                 if not isinstance(b.get("width_cm"),(int,float)) or isinstance(b["width_cm"],bool) or not math.isfinite(b["width_cm"]) or not 1<=b["width_cm"]<=p["page_size_cm"][0]-p["page_margins_cm"]["left"]-p["page_margins_cm"]["right"]:raise ValueError("Image width outside page")
+                if b.get("visual_tier") is not None and b.get("visual_tier") not in ("MEASURED","LICENSED_PHOTO","SCHEMATIC_DIAGRAM","AI_CONCEPTUAL_ILLUSTRATION"):raise ValueError("Unsupported visual_tier")
+            elif kind=="visual_placeholder":
+                require_text(b.get("caption"),"placeholder caption",500);require_text(b.get("source"),"placeholder source",1000)
+                if b.get("visual_kind","map") not in ("figure","map","photo","chart","plate"):raise ValueError("Unsupported visual_placeholder visual_kind")
+                if b.get("suggested_specs") is not None:require_text(b.get("suggested_specs"),"suggested_specs",2000)
             elif kind in ("equation","appendix"):
                 require_text(b.get("caption"),"caption",500);require_text(b.get("source"),"source",1000);require_text(b.get("text"),"approved block text")
                 if b.get("direction") not in ("rtl","ltr"):raise ValueError("Explicit block direction required")
@@ -200,7 +205,16 @@ def create_document(target,c):
         if bid is not None:end_bookmark(q,bid)
         r=q.add_run((" — " if rtl_chapter else "): ")+b["caption"]);run_style(r,p["caption_pt"])
         q.paragraph_format.keep_with_next=True
-        if kind!="table":paragraph(("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"],dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
+        tier_notes={
+            "AI_CONCEPTUAL_ILLUSTRATION":("Note: AI-generated conceptual illustration for explanation only — not measured data." if doc_dir=="ltr" else "ملاحظة: رسم توضيحي مفاهيمي مولَّد للشرح فقط — غير قياسي ولا يُعد دليلًا ميدانيًا."),
+            "SCHEMATIC_DIAGRAM":("Note: Conceptual/schematic diagram — not measured geographic data." if doc_dir=="ltr" else "ملاحظة: مخطط منهجي/مفاهيمي توضيحي — ليس بيانات جغرافية مقيسة."),
+            "LICENSED_PHOTO":("Visual classification: Licensed documentary photo (see source & license)." if doc_dir=="ltr" else "التصنيف البصري: صورة توثيقية مرخّصة (انظر المصدر والرخصة)."),
+        }
+        if kind!="table":
+            src_line=("Source: " if doc_dir=="ltr" else "المصدر: ")+b["source"]
+            if b.get("visual_tier") in tier_notes:
+                src_line=src_line+" | "+tier_notes[b["visual_tier"]]
+            paragraph(src_line,dir=doc_dir,size=p["caption_pt"],align=WD_ALIGN_PARAGRAPH.CENTER)
     def apply_page_number(section,fmt,start,hide_first=False):
         section.footer.is_linked_to_previous=False
         section.different_first_page_header_footer=hide_first
@@ -280,6 +294,28 @@ def create_document(target,c):
                 caption(b,kind)
             elif kind=="appendix":
                 paragraph(b["text"],b["direction"]);caption(b,kind)
+            elif kind=="visual_placeholder":
+                vkind=b.get("visual_kind","map")
+                box=d.add_table(rows=1,cols=1);box.style="Table Grid"
+                if doc_dir=="rtl":elem(box._tbl.tblPr,"bidiVisual",{"val":1})
+                cell=box.cell(0,0)
+                tcPr=cell._tc.get_or_add_tcPr()
+                shd=OxmlElement("w:shd");shd.set(qn("w:val"),"clear");shd.set(qn("w:color"),"auto");shd.set(qn("w:fill"),"F2F6FA");tcPr.append(shd)
+                tcB=OxmlElement("w:tcBorders")
+                for side in ("top","left","bottom","right"):
+                    bd=OxmlElement("w:"+side);bd.set(qn("w:val"),"dashed");bd.set(qn("w:sz"),"12");bd.set(qn("w:space"),"0");bd.set(qn("w:color"),"5B7FA6");tcB.append(bd)
+                tcPr.append(tcB)
+                p0=cell.paragraphs[0]
+                hdr="[Reserved Visual Placeholder — Insert by Researcher]" if doc_dir=="ltr" else "[موضع محجوز — يُدرج الباحث الخريطة/الشكل هنا لاحقًا]"
+                p0.text=hdr;para_style(p0,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER,True)
+                p1=cell.add_paragraph((("Title: " if doc_dir=="ltr" else "العنوان المعتمد: ")+b["caption"]))
+                para_style(p1,doc_dir,p["table_pt"],WD_ALIGN_PARAGRAPH.CENTER)
+                if b.get("suggested_specs"):
+                    p2=cell.add_paragraph((("Suggested specifications: " if doc_dir=="ltr" else "المواصفات المقترحة: ")+b["suggested_specs"]))
+                    para_style(p2,doc_dir,p["table_pt"],WD_ALIGN_PARAGRAPH.CENTER)
+                p3=cell.add_paragraph((("Planned source/citation: " if doc_dir=="ltr" else "التوثيق والمصدر المخطَّط: ")+b["source"]))
+                para_style(p3,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER)
+                caption(b,vkind)
             else:
                 q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER)
                 q.paragraph_format.keep_with_next=True

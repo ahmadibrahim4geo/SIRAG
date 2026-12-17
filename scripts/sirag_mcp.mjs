@@ -12,6 +12,8 @@ import { discoverLiteratureMulti } from "./literature_discovery.mjs";
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
+import { auditActivationCompleteness, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
+import { approveResearchBlueprint, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit, auditStudyEvidence } from "./academic_evidence.mjs";
 import { citationCardFromBibliography } from "../core/evidence/evidence-ledger-v10.mjs";
@@ -64,7 +66,7 @@ import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
-const SERVER_INFO = { name: "sirag-mcp", version: "4.3.0" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.4.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -407,8 +409,21 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_read_source_folder",
-    description: "Inventory an authorized workspace folder and optionally return bounded excerpts with exact local locators. Use only for a folder the researcher explicitly provided for inspection.",
-    inputSchema: { type: "object", properties: { folder: { type: "string" }, read_authorized: { type: "boolean" }, include_text: { type: "boolean" }, session_state: { type: "object" } }, required: ["folder", "read_authorized"] }
+    description: "Inventory an authorized workspace folder and optionally return bounded excerpts with exact local locators or opt-in local hybrid OCR (Waraqa / PaddleOCR-VL-1.8 / Tesseract) for scanned PDFs. Use only for a folder the researcher explicitly provided for inspection.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        folder: { type: "string" },
+        read_authorized: { type: "boolean" },
+        include_text: { type: "boolean" },
+        ocr_authorized: { type: "boolean" },
+        ocr_language: { type: "string", enum: ["ara", "eng", "ara+eng", "eng+ara"] },
+        ocr_engine: { type: "string", enum: ["auto", "waraqa", "waraqa-py", "waraqa-rs", "paddleocr-vl", "tesseract"] },
+        ocr_profile: { type: "string", enum: ["auto", "arabic_turath", "scientific_complex", "multilingual_light"] },
+        session_state: { type: "object" }
+      },
+      required: ["folder", "read_authorized"]
+    }
   },
   {
     name: "sirag_discover_geodata",
@@ -569,11 +584,11 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_advisory_session",
-    description: "Manage bidirectional SIRAG advisory dialogue state (Quick/Guided/Expert, Goal Card, font choices, mid-session Q&A, delegations). Uses stateless state pass-through unless consent=true + session_dir outside Git are supplied.",
+    description: "Manage bidirectional SIRAG advisory dialogue state (Research/Plan/Mix/Quick/Guided/Expert/Delegated, contextual mode launcher, 6-component research blueprints, activation completeness audit, Goal Card, font choices, mid-session Q&A, delegations). Uses stateless state pass-through unless consent=true + session_dir outside Git are supplied.",
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
+        action: { type: "string", enum: ["start", "summary", "mode_launcher", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "audit_activation", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -887,6 +902,27 @@ function handleAdvisorySession(args) {
   };
   if (saveWanted && args.consent !== true) {
     throw Error("Explicit consent=true required before writing private advisory session snapshots");
+  }
+
+  if (action === "mode_launcher") {
+    return renderModeLauncher(payload);
+  }
+  if (action === "create_blueprint") {
+    const blueprint = createResearchBlueprint(payload);
+    return { blueprint, activation_ledger: compileActivationLedger("plan") };
+  }
+  if (action === "revise_blueprint") {
+    return { blueprint: reviseBlueprintOutline(payload.blueprint, payload.updates ?? payload) };
+  }
+  if (action === "approve_blueprint") {
+    return { blueprint: approveResearchBlueprint(payload.blueprint, payload) };
+  }
+  if (action === "handoff_to_research") {
+    return handOffBlueprintToResearch(payload.blueprint, payload.options ?? {});
+  }
+  if (action === "audit_activation") {
+    const ledger = payload.ledger || compileActivationLedger(payload.mode_id || "research", payload.options ?? {});
+    return auditActivationCompleteness(ledger, payload.receipts ?? []);
   }
 
   let state = null;
@@ -1247,6 +1283,13 @@ export async function callMcpTool(name, args = {}) {
         }
       }
       const folder = resolveContainedPath(args.folder, { mustExist: true, directory: true });
+      if (args.ocr_authorized === true) {
+        const ocrArgs = [folder, "--ocr-authorized", "--ocr-language", args.ocr_language ?? "ara+eng"];
+        if (args.include_text === true) ocrArgs.push("--include-text");
+        if (args.ocr_engine) ocrArgs.push("--ocr-engine", args.ocr_engine);
+        if (args.ocr_profile) ocrArgs.push("--ocr-profile", args.ocr_profile);
+        return runPythonScript("pdf_corpus.py", ocrArgs);
+      }
       return runPythonScript("research_source_folder.py", args.include_text === true ? [folder, "--include-text"] : [folder]);
     }
     case "sirag_discover_geodata":

@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml"><img src="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
-  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0"><img src="https://img.shields.io/badge/Release-v4.3.0-1e3a5f.svg" alt="Release v4.3.0"></a>
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.4.0"><img src="https://img.shields.io/badge/Release-v4.4.0-1e3a5f.svg" alt="Release v4.4.0"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
   <img src="https://img.shields.io/badge/MCP%20Tools-44%20Local%20Stdio-0d9488.svg" alt="44 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
@@ -35,8 +35,8 @@
 > **Evaluation & Researcher Authority Disclosure:** SIRAG evaluations are automated and grounded in published references (`E-T0..E-T3`), not independent human peer review (`E-T5` remains `DEFERRED_ROADMAP`). The researcher holds the final decision on every suggestion.
 >
 > **Start Here — Two Distribution Modes vs Developer Records:**
-> - **Standalone / Portable Skill (`sirag-standalone-v4.3.0.zip`, `sirag-claude-ai-v4.3.0.zip`, `sirag-chatgpt-v4.3.0.zip`, `plugins/packages/*-dev.zip`):** Self-contained `SKILL.md` + `7` bundled domain guides (`references/01..07-*.md`) with **zero external repo dependencies** — ready to upload into chat hosts without Node/Python.
-> - **Full Local MCP Plugin (`sirag-*-plugin-v4.3.0.zip` & `sirag-framework-v4.3.0.zip`):** Complete local runtime (`44` MCP tools, `61` specialist skills, `128` methods, `Mix` planner, `Delivery Finalizer v2`, serialized Python bridge worker, and local SQLite indexes) for Claude Code, Antigravity, Cursor, Codex, Gemini CLI, GitHub Copilot, and OpenCode.
+> - **Standalone / Portable Skill (`sirag-standalone-v4.4.0.zip`, `sirag-claude-ai-v4.4.0.zip`, `sirag-chatgpt-v4.4.0.zip`, `plugins/packages/*-dev.zip`):** Self-contained `SKILL.md` + `7` bundled domain guides (`references/01..07-*.md`) covering the **7 Interaction Modes (`Research`, `Plan`, `Mix`, `Quick`, `Guided`, `Expert`, `Delegated`)**, contextual `سراج`/`SIRAG` mode launcher, and Full-Activation Control Gate — **zero external repo dependencies**, ready to upload into chat hosts without Node/Python.
+> - **Full Local MCP Plugin (`sirag-*-plugin-v4.4.0.zip` & `sirag-framework-v4.4.0.zip`):** Complete local runtime (`44` MCP tools, `61` specialist skills, `128` methods, unified **Skill Control Plane**, standalone **Plan Mode**, full **Research Mode**, **Hybrid 3-Tier Local Offline OCR (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`)**, DOCX researcher visual placeholders, open-licensed media discovery, `Delivery Finalizer v2`, serialized Python bridge worker, and local SQLite indexes) for Claude Code, Antigravity, Cursor, Codex, Gemini CLI, GitHub Copilot, and OpenCode.
 > - **Developer Audit Logs (`execution/`, `reports/`):** Historical phase receipts and CI governance records — not required to use the skill.
 
 ## Vision & Scientific Identity
@@ -69,8 +69,8 @@ Instead of treating an LLM as an unconstrained text generator, SIRAG wraps every
 | **Academic Content Rationalization (ACR)** | **12** banks · **600** seed records · **25** rules | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **Arabic Linguistic Pack (`sirag-alkp` 2.0-M0)** | **50** banks · **111** lessons · **558** rules · **368** examples | [`knowledge/arabic/linguistic-pack/`](knowledge/arabic/linguistic-pack/) · [`docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md) |
 | **Domain Equations & Workflows** | **45** equations · **34** workflows | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
-| **Distribution Packages & Platforms** | **10** agent hosts · **v4.3.0** per-platform Release ZIPs | [`Release v4.3.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0) · [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
-| **Automated CI Test Suites** | **503** Node · **437** Python · **193** LRA · **6/6** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows + GQG) |
+| **Distribution Packages & Platforms** | **10** agent hosts · **v4.4.0** per-platform Release ZIPs | [`Release v4.4.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.4.0) · [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
+| **Automated CI Test Suites** | **508** Node · **455** Python · **193** LRA · **6/6** CI jobs | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (Linux + Windows + GQG) |
 
 ---
 
@@ -111,7 +111,7 @@ SIRAG routes complex research work through only the roles needed for the approve
 | **Academic Documents, Word COM & ACR** | Scoped manuscript review (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs`), live `Microsoft Word 16.0 COM` + `PyMuPDF` printed-page TOC verification (`22`-page bilingual test: `5/5` TOC pages matched), existing thesis numbering repair, and **Academic Content Rationalization (`ACR`)** (`12` banks, `600` seed records, `Silver-300`: `95.67%` exact, `0` fact loss, `0` auto-deletes). | [`RESEARCH_PRODUCTION_ROUTES.md`](docs/RESEARCH_PRODUCTION_ROUTES.md) · [`SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md`](docs/SIRAG_DIALOGUE_STYLE_AND_PAGINATION_ADDENDUM.md) |
 | **Arabic Diacritization & Scientific Translation** | Bounded Arabic diacritization (`D0–D5` selective & full modes) preserving base letters, hamza, numbers, `EPSG`/`DOI` tokens, and Quranic verses (`﴿...﴾` cross-module `G9` protection; `Q3 99.01%` vs `QAC 0.4` + `Tanzil`; `MSA-20 98.48%` @ `50.38%`, `MSA-100 96.50%` @ `47.19%`). Scientific translation audit (`S0–S8`) detecting entity–value swaps, negation flips, and unit drift (`FLORES-200` `CC BY-SA 4.0` primary open standard; blind paired `N=80`: `Arm B +2.19 chrF++`). | [`DIACRITIZATION_LIMITS.md`](docs/DIACRITIZATION_LIMITS.md) · [`TRANSLATION_LIMITS.md`](docs/TRANSLATION_LIMITS.md) |
 | **Geospatial, Hydrology, Groundwater & EO** | Library-first vector/raster/network/terrain/MGWR pipelines (`GeoPandas`, `Shapely`, `Rasterio`, `PyProj`, `SciPy`, `Scikit-Learn`, `XGBoost`), open local remote sensing (`NDVI`/`NDWI`/`NBR` + `NoData`), analytical & numerical hydrology/groundwater (`MODFLOW 6.8.2` + `FloPy 3.12.0`, `USGS PHREEQC 1.6.2`, `EPA SWMM 1.0.1`), and isolated desktop adapters verified live on **ArcGIS Pro 3.6.0** (`ArcInfo`, `arcpy.mp`, `arcpy.analysis.Buffer`), **ArcMap 10.9.1** (`Py 2.7`, `arcpy.mapping`), and **QGIS 4.2.3** (`.qgz` + 300-DPI PrintLayout). | [`GEOSPATIAL_RESEARCH_INTELLIGENCE.md`](docs/GEOSPATIAL_RESEARCH_INTELLIGENCE.md) · [`BENCHMARKS_AND_QUALITY.md`](docs/BENCHMARKS_AND_QUALITY.md) |
-| **Cartography, OCR & Reproducibility** | Perceptual color palettes, rate-vs-count enforcement, bilingual Arabic/English 300-DPI map rendering, user-space `Tesseract 5.4.0` (`ara`/`eng`/`fra`, `CER = 0.0`, no admin rights), W3C PROV / RO-Crate / Croissant provenance export, and `20` published textbook/USGS/USDA/FAO-56 worked examples (`EX-01`..`EX-20`). | [`SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md`](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) |
+| **Cartography, OCR & Reproducibility** | Perceptual color palettes, rate-vs-count enforcement, bilingual Arabic/English 300-DPI map rendering, hybrid 3-tier local offline OCR (`Waraqa` optional CPU ONNX for printed Arabic/Turath & diacritics, `PaddleOCR-VL-1.8` optional local GPU VLM for complex tables/LaTeX formulas/multilingual scans, and user-space `Tesseract 5.4.0` `ara`/`eng`/`fra` fallback), W3C PROV / RO-Crate / Croissant provenance export, and `20` published textbook/USGS/USDA/FAO-56 worked examples (`EX-01`..`EX-20`). | [`SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md`](docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md) |
 | **Security, Privacy & Governance** | Network-deny-by-default guard, prompt-injection & secret redaction, NTFS junction / symlink / UNC / archive-slip blocking, Windows 8.3 short-path safety, medical patient-coordinate & archaeological heritage masking, workflow YAML gate (`check_workflows.py`), and overclaim lint (`--strict-critical`). | [`SECURITY.md`](SECURITY.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`DATA_LICENSES.md`](DATA_LICENSES.md) |
 
 ---
@@ -190,21 +190,21 @@ Full parameter reference: [`plugins/INSTALL_EN.md#3-local-stdio-mcp-server-scrip
 
 ## Supported Platforms & Installation
 
-SIRAG **`v4.3.0`** ships every platform plugin and the general full-framework installation bundle as **separate downloadable `.zip` assets** in **[GitHub Release `v4.3.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.3.0)** (with `SHA256SUMS.txt`), alongside the **10 tracked portable ZIPs** in [`plugins/packages/`](plugins/packages/) ([`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)).
+SIRAG **`v4.4.0`** ships every platform plugin and the general full-framework installation bundle as **separate downloadable `.zip` assets** in **[GitHub Release `v4.4.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.4.0)** (with `SHA256SUMS.txt`), alongside the **10 tracked portable ZIPs** in [`plugins/packages/`](plugins/packages/) ([`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)).
 
-| Platform | Release `v4.3.0` ZIP Asset | Portable / Tracked ZIP | Local Verification Status | Invocation |
+| Platform | Release `v4.4.0` ZIP Asset | Portable / Tracked ZIP | Local Verification Status | Invocation |
 | --- | --- | --- | --- | --- |
-| **General / Any IDE (Full)** | `sirag-framework-v4.3.0.zip` · `sirag-portable-v4.3.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + live stdio MCP (`44` tools) | `@sirag/SKILL.md` |
-| **Antigravity** | `sirag-antigravity-plugin-v4.3.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (Active Windows host + `.agents/skills/sirag` `IN_SYNC` + 44-tool MCP) | `/sirag` |
-| **OpenCode v2** | `sirag-opencode-v4.3.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (`opencode v2.4.5` -> `✓ sirag connected`, skill extracted; LLM chat `NOT_RUN`) | `@sirag` |
-| **Claude Code** | `sirag-claude-code-plugin-v4.3.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | `sirag-codex-plugin-v4.3.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `$sirag` |
-| **Cursor** | `sirag-cursor-plugin-v4.3.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.3.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.3.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag` |
-| **Claude.ai / Desktop** | `sirag-claude-ai-v4.3.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP in Capabilities -> Skills |
-| **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.3.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP or Custom GPT |
-| **Optional Companions** | `sirag-alkp-v4.3.0.zip` · `sirag-lra-standalone-v4.3.0.zip` | — | `PASS` isolated packager & clean-install verification | Optional ALKP / Standalone LRA |
+| **General / Any IDE (Full)** | `sirag-framework-v4.4.0.zip` · `sirag-portable-v4.4.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + live stdio MCP (`44` tools) | `@sirag/SKILL.md` |
+| **Antigravity** | `sirag-antigravity-plugin-v4.4.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (Active Windows host + `.agents/skills/sirag` `IN_SYNC` + 44-tool MCP) | `/sirag` |
+| **OpenCode v2** | `sirag-opencode-v4.4.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (`opencode v2.4.5` -> `✓ sirag connected`, skill extracted; LLM chat `NOT_RUN`) | `@sirag` |
+| **Claude Code** | `sirag-claude-code-plugin-v4.4.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | `sirag-codex-plugin-v4.4.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `$sirag` |
+| **Cursor** | `sirag-cursor-plugin-v4.4.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.4.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.4.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 tools; local host UI `NOT_RUN`) | `/sirag` |
+| **Claude.ai / Desktop** | `sirag-claude-ai-v4.4.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP in Capabilities -> Skills |
+| **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.4.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (Cloud UI upload `NOT_RUN`) | Upload ZIP or Custom GPT |
+| **Optional Companions** | `sirag-alkp-v4.4.0.zip` · `sirag-lra-standalone-v4.4.0.zip` | — | `PASS` isolated packager & clean-install verification | Optional ALKP / Standalone LRA |
 
 ### Quick Start
 

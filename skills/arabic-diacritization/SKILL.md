@@ -2,7 +2,7 @@
 name: arabic-diacritization
 description: "Arabic diacritization and selective vocalization (SIRAG DIA / سِرَاج ضَبْط) across D0–D5 and ADD, COMPLETE, REVIEW, CORRECT, REMOVE, COMPARE, EXPLAIN, PRONUNCIATION_GUIDE, and CUSTOM_SCOPE. Preserves base letters, hamza, Quranic spans, literals, URLs, DOIs, EPSG codes, and math; abstains on unverified names/ambiguities. DO NOT use to fix non-diacritic spelling/grammar silently or reshape GIS map geometry."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # arabic-diacritization (Mode DIA)
 
@@ -20,7 +20,7 @@ Explicit Arabic text or document copy plus `diacritization-brief.schema.json` po
 3. Execute requested operation without modifying base Arabic letters (`أ/إ/آ/ا`, `ي/ى`, `ة/ه`, hamza, tatweel, punctuation, BiDi). Report source spelling errors only in a separate `SOURCE_ERROR` log. When an unvocalized draft requests full vocalization (`EVERY_WORD`/`D4`) beyond local ONNX/morphological rules, supply guarded `proposed_text` (or `--proposed-json` per paragraph for DOCX) so base letters remain verified verbatim while all non-abstained tokens receive full diacritics.
 4. Abstain and flag `NAME_UNVERIFIED` for unverified local place/person names and `AMBIGUOUS_READING` when context is undecidable.
 5. Run separate reviewer pass (`scripts/diacritization/reviewer.py` across all 11 issue types without flagging valid variants).
-6. For DOCX/CSV/XLSX/MD/HTML files (`scripts/diacritization/doc_adapter.py`), write to a new copy using full-paragraph context while preserving runs, links, formulas, and coordinates; with `--highlight` color only changed words `#0B4D2C`, and use optional `--comments` / `--legend` for letter-level mark breakdowns (`explain_diacritic_diff`). Warn clearly on scanned PDFs lacking OCR.
+6. For DOCX/CSV/XLSX/MD/HTML files (`scripts/diacritization/doc_adapter.py`), write to a new copy using full-paragraph context while preserving runs, links, formulas, and coordinates; with `--highlight` color only changed words `#0B4D2C`, and use optional `--comments` / `--legend` for letter-level mark breakdowns (`explain_diacritic_diff`). For scanned Arabic PDFs, prefer optional offline **Waraqa** (`adapters/ocr/waraqa_adapter.py`) to preserve printed diacritics instead of re-diacritizing noisy Tesseract output; keep converted OCR heritage drafts tagged Tier `S3` (`adapters/ocr/waraqa_to_source_jsonl.py`) until human sample verification before using them as vocalization authority.
 
 ## Output contract
 Non-destructive text or file copy, `diacritization-issue.schema.json` log, `base_text_unchanged` / `protected_spans_preserved` verification flags, and disclosure of any abstentions or limits. Detailed guides: `docs/ARABIC_DIACRITIZATION.md`, `docs/DIACRITIZATION_LIMITS.md`, and `workflows/recipes/diacritization/README.md`.

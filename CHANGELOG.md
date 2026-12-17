@@ -1,6 +1,20 @@
 # Changelog
 
-**Current release version:** `4.3.0`.
+**Current release version:** `4.4.0`.
+
+## 4.4.0 — Hybrid 3-Tier Local OCR, Skill Control Plane, Research/Plan Modes & Co-Produced Visuals — 2026-12-17
+
+- **Hybrid 3-Tier Local Offline OCR (`adapters/ocr/`):**
+  - Added lazy, zero-network-default local OCR adapters and deterministic router (`adapters/ocr/{waraqa_adapter,paddleocr_vl_adapter,ocr_router,waraqa_to_source_jsonl}.py`) combining **Waraqa** (`Apache-2.0` CPU ONNX for printed Arabic/Turath & diacritics, live offline `REFERENCE_VERIFIED` in isolated `venv312`: `base_cer = 0.027`, `diacritic_cer = 0.0492`), optional local GPU **PaddleOCR-VL-1.8** (`0.9B` VLM + `PP-DocLayoutV4` for complex tables, LaTeX formulas, skewed scans & multilingual RTL/LTR), and user-space **Tesseract 5.4.0** fallback (`CER = 0.0`).
+  - Integrated the router into `scripts/source_index_and_ocr.py`, `scripts/academic_fulltext.py`, `scripts/pdf_corpus.py`, `scripts/blue_citation_annotator.py`, `scripts/capability_probe.py`, `scripts/local_tool_manager.py`, `scripts/external_resource_registry.py`, and `sirag_read_source_folder` in `scripts/sirag_mcp.mjs`, plus `S3`-tagged Shamela-compatible JSONL draft conversion (`14/14` offline unit tests in `tests/test_hybrid_ocr_adapters.py`).
+- **Skill Control Plane, Contextual 7-Mode Launcher & Full-Activation Completeness Gate:**
+  - Added `core/role-router/skill-control-plane.mjs` (`INTERACTION_MODES_REGISTRY` across `Research`, `Plan`, `Mix`, `Quick`, `Guided`, `Expert`, `Delegated`), contextual bare-`سراج`/`SIRAG` mode launcher (`renderModeLauncher`), Arabic/English aliases (`سراج بحث`, `سراج باحث`, `وضع الباحث`, `سراج أنشئ`, `سراج خطة`, `سراج بلان`, `SIRAG Research`, `SIRAG Author`, `SIRAG Create`, `SIRAG Plan`), and `compileActivationLedger()` / `auditActivationCompleteness()` preventing silent partial activation (`PARTIAL_ACTIVATION_DETECTED`).
+  - Added standalone 6-component **Plan Mode** (`core/role-router/research-blueprint.mjs`) with versioned outline revisions, feasibility matrix, data strategy, visuals ownership matrix, and approval-bound handoff (`handOffBlueprintToResearch`) straight into **`Research` Mode + `research-creation-full` Mix preset** (Always-ON language/`ALKP`/`ACR++`/hedging/numeric checks + **Dual `Role R + Role E` Self-Critique** + Opt-In diacritization `D0–D5` & translation), wired into `router.mjs`, `mix-planner.mjs`, `advisory-session.mjs`, `academic-product.mjs`, and `sirag_mcp.mjs` while preserving canonical `44` MCP tools (`5/5` tests in `tests/v11_skill_control_plane_and_research_modes.test.mjs`).
+- **Co-Produced Visuals, Researcher Map Placeholders & Open-Licensed Media Discovery:**
+  - Added shaded/dashed **`visual_placeholder`** blocks (with real Word `SEQ` captions, cross-references, and planned specs/citations) and 4-tier visual disclosure (`MEASURED`, `LICENSED_PHOTO`, `SCHEMATIC_DIAGRAM`, `AI_CONCEPTUAL_ILLUSTRATION`) in `scripts/create_academic_docx.py` and `scripts/rigor_to_docx.py`.
+  - Added `scripts/licensed_media_discovery.py` (network-denied by default; open-license-only Wikimedia Commons & NASA Image Library search + `SHA-256` provenance; `4/4` tests in `tests/test_visual_placeholder_and_media.py`).
+- **Synced Standalone/Framework Skills, Plugins & Verification (`508` Node · `455` Python):**
+  - Updated `standalone/SKILL.md`, `SKILL.md`, `plugins/antigravity/SKILL.md`, `references/02-mix-mode-and-intake.md`, `references/07-capability-limits-and-tools.md`, `README.md`, `README.ar.md`, `index.html`, `guide.html`, `THIRD_PARTY_NOTICES.md`, all `61/61` specialist skills, all `10` tracked platform packages, and all `14` `v4.4.0` GitHub Release ZIPs with `SHA256SUMS.txt`.
 
 ## 4.3.0 — Performance, Mix Execution Mode, Delivery v2 & Self-Contained Platform Packages — 2026-12-17
 

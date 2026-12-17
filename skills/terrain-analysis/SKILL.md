@@ -2,7 +2,7 @@
 name: terrain-analysis
 description: "Check DEM product, vertical datum, cell size, CRS and slope units; validate against known surfaces. DO NOT use to confuse bare-ground DTM with DSM roofs/canopy or neglect vertical datum."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # terrain-analysis
 

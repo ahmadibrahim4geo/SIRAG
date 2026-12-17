@@ -80,37 +80,79 @@ def ocr_image_with_tesseract(image_path: Path, langs: str = "ara+eng+fra", tesse
     }
 
 
-def extract_source_pages(path: Path, *, enable_ocr: bool = False, ocr_langs: str = "ara+eng+fra") -> dict[str, Any]:
-    """Extract per-page text from DOCX, PDF (with optional Tesseract OCR for scanned pages), TXT, or MD."""
+def _import_ocr_router():
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from adapters.ocr.ocr_router import list_available_ocr_engines, ocr_image
+    return list_available_ocr_engines, ocr_image
+
+
+def extract_source_pages(
+    path: Path,
+    *,
+    enable_ocr: bool = False,
+    ocr_langs: str = "ara+eng+fra",
+    ocr_engine: str = "auto",
+    ocr_profile: str = "auto",
+    waraqa_model: str = "v1",
+) -> dict[str, Any]:
+    """Extract per-page text from DOCX, PDF (with optional hybrid local OCR for scanned pages), TXT, or MD."""
     ext = path.suffix.lower()
     pages: list[dict[str, Any]] = []
     method = "NATIVE_TEXT"
     ocr_confs: list[float] = []
     unreadable_pages: list[int] = []
+    ocr_engines_used: set[str] = set()
 
     if ext == ".pdf":
         import pymupdf as fitz
         tbin = find_tesseract_binary() if enable_ocr else None
+        if enable_ocr:
+            list_engines_fn, router_ocr_fn = _import_ocr_router()
+            avail = list_engines_fn(waraqa_model)
+            has_any_ocr = bool(avail.get("any_ready")) or bool(tbin)
+        else:
+            router_ocr_fn = None
+            has_any_ocr = False
         with fitz.open(str(path)) as doc:
             for idx, page in enumerate(doc, start=1):
                 txt = (page.get_text("text") or "").strip()
                 if len(txt) >= 15:
                     pages.append({"page_no": idx, "text": txt, "method": "NATIVE_TEXT", "confidence": 1.0, "low_confidence": False})
-                elif enable_ocr and tbin:
+                elif enable_ocr and has_any_ocr and router_ocr_fn is not None:
                     with tempfile.TemporaryDirectory(prefix="sirag-ocr-") as td:
                         img_path = Path(td) / f"page_{idx}.png"
                         pix = page.get_pixmap(dpi=220)
                         pix.save(str(img_path))
-                        res = ocr_image_with_tesseract(img_path, langs=ocr_langs, tesseract_bin=tbin)
+                        if ocr_engine == "tesseract":
+                            res = ocr_image_with_tesseract(img_path, langs=ocr_langs, tesseract_bin=tbin)
+                            res.setdefault("engine", "tesseract")
+                        else:
+                            res = router_ocr_fn(
+                                img_path,
+                                langs=ocr_langs,
+                                engine=ocr_engine,
+                                profile=ocr_profile,
+                                waraqa_model=waraqa_model,
+                                tesseract_bin=tbin,
+                            )
                     method = "OCR" if not any(p["method"] == "NATIVE_TEXT" for p in pages) else "MIXED_NATIVE_OCR"
-                    if res["status"] == "OCR_OK" and res["text"].strip():
-                        ocr_confs.append(res["confidence"])
+                    if res["status"] == "OCR_OK" and (res.get("text") or "").strip():
+                        used_eng = str(res.get("engine") or "tesseract")
+                        ocr_engines_used.add(used_eng)
+                        conf_val = res.get("confidence")
+                        if isinstance(conf_val, (int, float)):
+                            ocr_confs.append(float(conf_val))
                         pages.append({
                             "page_no": idx,
                             "text": res["text"],
                             "method": "OCR",
-                            "confidence": res["confidence"],
-                            "low_confidence": res["low_confidence"],
+                            "ocr_engine": used_eng,
+                            "parts": res.get("parts") or {},
+                            "confidence": float(conf_val) if isinstance(conf_val, (int, float)) else 0.0,
+                            "confidence_semantics": res.get("confidence_semantics"),
+                            "low_confidence": bool(res.get("low_confidence", False)),
                         })
                     else:
                         unreadable_pages.append(idx)
@@ -138,6 +180,7 @@ def extract_source_pages(path: Path, *, enable_ocr: bool = False, ocr_langs: str
         "sha256": file_sha256(path),
         "access_level": access_level,
         "extraction_method": method if readable_pages > 0 else "NONE",
+        "ocr_engines_used": sorted(ocr_engines_used),
         "ocr_confidence": mean_ocr_conf,
         "total_pages": len(pages),
         "readable_pages": readable_pages,
@@ -191,7 +234,16 @@ def init_source_db(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
-def index_source_folder(folder: Path, db_path: Path, *, enable_ocr: bool = False, ocr_langs: str = "ara+eng+fra") -> dict[str, Any]:
+def index_source_folder(
+    folder: Path,
+    db_path: Path,
+    *,
+    enable_ocr: bool = False,
+    ocr_langs: str = "ara+eng+fra",
+    ocr_engine: str = "auto",
+    ocr_profile: str = "auto",
+    waraqa_model: str = "v1",
+) -> dict[str, Any]:
     conn = init_source_db(db_path)
     indexed = []
     dedup_skipped = []
@@ -205,7 +257,14 @@ def index_source_folder(folder: Path, db_path: Path, *, enable_ocr: bool = False
             if existing:
                 dedup_skipped.append({"file": fp.name, "duplicate_of": existing[0], "sha256": sha})
                 continue
-            rec = extract_source_pages(fp, enable_ocr=enable_ocr, ocr_langs=ocr_langs)
+            rec = extract_source_pages(
+                fp,
+                enable_ocr=enable_ocr,
+                ocr_langs=ocr_langs,
+                ocr_engine=ocr_engine,
+                ocr_profile=ocr_profile,
+                waraqa_model=waraqa_model,
+            )
             conn.execute(
                 """INSERT OR REPLACE INTO sources
                    (source_id, sha256, path, accessed_at, access_level, extraction_method,
@@ -297,6 +356,9 @@ def main(argv: list[str] | None = None) -> int:
     p_idx.add_argument("--db", type=Path, required=True)
     p_idx.add_argument("--ocr", action="store_true")
     p_idx.add_argument("--langs", default="ara+eng+fra")
+    p_idx.add_argument("--ocr-engine", default="auto", choices=["auto", "waraqa", "waraqa-py", "waraqa-rs", "paddleocr-vl", "tesseract"])
+    p_idx.add_argument("--ocr-profile", default="auto", choices=["auto", "arabic_turath", "scientific_complex", "multilingual_light"])
+    p_idx.add_argument("--waraqa-model", default="v1", choices=["v1", "v1-int8"])
     p_q = sub.add_parser("query")
     p_q.add_argument("--db", type=Path, required=True)
     p_q.add_argument("text")
@@ -304,7 +366,15 @@ def main(argv: list[str] | None = None) -> int:
     p_purge.add_argument("--db", type=Path, required=True)
     args = ap.parse_args(argv)
     if args.cmd == "index":
-        print(json.dumps(index_source_folder(args.folder, args.db, enable_ocr=args.ocr, ocr_langs=args.langs), ensure_ascii=False, indent=2))
+        print(json.dumps(index_source_folder(
+            args.folder,
+            args.db,
+            enable_ocr=args.ocr,
+            ocr_langs=args.langs,
+            ocr_engine=args.ocr_engine,
+            ocr_profile=args.ocr_profile,
+            waraqa_model=args.waraqa_model,
+        ), ensure_ascii=False, indent=2))
     elif args.cmd == "query":
         print(json.dumps(query_source_index(args.db, args.text), ensure_ascii=False, indent=2))
     elif args.cmd == "purge":

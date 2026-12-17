@@ -2,7 +2,7 @@
 name: scientific-cartography
 description: "Select representation by measurement scale and purpose; document normalization, classification and comparative scale. DO NOT use to skip data readiness and normalization (choropleths never shade raw unnormalized counts on uneven polygons)."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # scientific-cartography
 

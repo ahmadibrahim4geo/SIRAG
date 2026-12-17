@@ -48,7 +48,7 @@ export function renderRegistrySummary(r){
 
 /* Read-only deterministic docs drift checker (V9-R06 / V9-B05).
    Checks canonical counts, product version separation, and exact summary sync. */
-export function checkCanonicalDocs(root=".",{productVersion="4.3.0",runtimeMcpCount=null}={}){
+export function checkCanonicalDocs(root=".",{productVersion="4.4.0",runtimeMcpCount=null}={}){
  const read=p=>readFileSync(resolve(root,p),"utf8").replace(/\r\n/g,"\n");
  const reg=deriveRegistry(root);
  const drift=[];

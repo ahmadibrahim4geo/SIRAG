@@ -2,7 +2,7 @@
 name: source-verification
 description: "Match title, authors, year, venue, identifiers and publisher; verify websites, academic sources, DOI metadata, correction/retraction, access and source type. التحقق من المصادر والمراجع والمواقع والـDOI ومستوى الوصول. DO NOT use NOT_FOUND/NOT_INDEXED status from Crossref alone as proof that an Arabic/regional source is fabricated."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # source-verification
 
@@ -34,3 +34,9 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 
 ## Source audit at delivery
 Record identity, publisher/source type, access, correction/retraction, date accessed, locator, exact supported claims, period/units/scope, conflicts and support status separately. Summarize actual unique sources and claim counts by verified/partial/unverified definitions with unresolved reasons; no DOI-only verification. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
+
+## Optional Local Hybrid OCR for Scanned Sources
+When an authorized local PDF lacks a native digital text layer, route opt-in offline OCR through `adapters/ocr/ocr_router.py` (never upload private manuscripts to web demos such as `arabi.tools/ocr` and never download model weights silently):
+- **Printed Arabic & Turath (CPU):** prefer **Waraqa** (`v1` ONNX via Python or `waraqa-rs`) to preserve diacritics (*tashkeel*), `ي/ى`, `ة/ه`, Quranic glyphs, and footnote/body separation; keep converted heritage drafts strictly tagged Tier **`S3`** (`verified_sample: false`) until human spot-checking.
+- **Complex Tables, LaTeX Formulas & Multilingual Scans (Local GPU):** prefer **PaddleOCR-VL-1.8** (`0.9B` VLM + `PP-DocLayoutV4` in isolated `venv312`) when locally cached and VRAM-ready; keep extracted tables/formulas tagged `layout_review: "NOT_RUN"`.
+- **Fallback & Unreadable Pages:** fall back to local **Tesseract** for Latin/multilingual pages, and retain `#DDEBFF` light-blue manual-verification annotation (`scripts/blue_citation_annotator.py`) for manuscripts, watermarks, or low-confidence pages. All OCR output remains draft (`OCR_DRAFT_REVIEW_REQUIRED`) until visually verified against the source.

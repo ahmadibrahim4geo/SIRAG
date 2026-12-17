@@ -192,9 +192,9 @@ export function academicBoard(session, product) {
   const useSourceFolder = Boolean(product?.source_folder) && !narrowLanguage;
   if (discovery || useSourceFolder || has("data","discovery")) selection.add("data-collector");
   if (writing || discovery || useSourceFolder || has("sources","claims","discovery")) selection.add("source-verifier");
-  if (has("statistics")) selection.add("statistician");
-  if (has("maps")) { selection.add("gis-analyst"); selection.add("cartographer"); }
-  if (has("charts","tables")) selection.add("visualization-specialist");
+  if (has("statistics") || writing && product?.visual_plan?.some(v => ["table", "chart"].includes(v.kind) && v.owner !== "excluded")) selection.add("statistician");
+  if (has("maps") || writing && product?.visual_plan?.some(v => v.kind === "map" && v.owner !== "excluded")) { selection.add("gis-analyst"); selection.add("cartographer"); }
+  if (has("charts","tables") || writing && product?.visual_plan?.some(v => v.owner !== "excluded")) selection.add("visualization-specialist");
   if (writing || sourceReport) selection.add("academic-writer");
   if (writing || sourceReport || narrowLanguage || has("spelling","grammar","punctuation","style","paragraph")) selection.add("language-editor");
   if (writing || sourceReport || has("science","methodology","statistics","contradiction","claims")) selection.add("scientific-reviewer");

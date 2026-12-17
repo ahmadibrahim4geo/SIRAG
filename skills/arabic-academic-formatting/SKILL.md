@@ -2,7 +2,7 @@
 name: arabic-academic-formatting
 description: "Format Arabic scientific Word documents with configurable RTL, hierarchy, typography, paragraph spacing and page layout; preserve mixed-language content. DO NOT use for English-only layouts or unauthorized content rewriting when only formatting is requested."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 # arabic-academic-formatting
 
