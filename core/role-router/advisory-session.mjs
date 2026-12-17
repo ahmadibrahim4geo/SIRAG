@@ -6,6 +6,7 @@ import {createWorkflow,resumeWorkflow,recordWorkflowOutcome} from "./workflow-st
 import {allowAction} from "../../scripts/core.mjs";
 import {createHash} from "node:crypto";
 import {resolveRoute} from "./router.mjs";
+import {compileMixPlan,exportMixProfile} from "./mix-planner.mjs";
 import {academicBoard,academicProductRoute,captureProduct,outlineSections,writingOutlineScope,planResearchBoard} from "./academic-product.mjs";
 
 const fields=["idea","purpose","discipline","geography","period","data","academic_level","guidelines","constraints","language"];
@@ -28,16 +29,17 @@ const routes={
  similarity:["similarity"],
  structure:["document-formatting"],formatting:["document-formatting"],numbering:["document-formatting"],
  sources:["reference-verification"],claims:["reference-verification"],
+ scientific_hedging:["reference-verification","scientific-review"],
  contradiction:["contradiction-detection"],science:["scientific-review"],
  methodology:["scientific-review","research-planning"],statistics:["statistical-review"],data:["local-data-inspection"],
  maps:["map-analysis"],charts:["chart-analysis"],tables:["table-analysis"],
  diacritization:["arabic-diacritization"],translation:["academic-translation"],
  idea:["research-planning","literature-review"],discovery:["source-discovery","data-discovery","research-planning","literature-review"]
 };
-const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","redundancy","padding","digression","similarity","structure","formatting","numbering","diacritization","translation","sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
-const factual=new Set(["sources","claims","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","redundancy","padding","digression","similarity","structure","formatting","numbering","diacritization","translation","sources","claims","scientific_hedging","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const factual=new Set(["sources","claims","scientific_hedging","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const modes=new Set(["advise","review-only","propose","edit","create"]);
-const dialogueModes=new Set(["quick","guided","expert"]);
+const dialogueModes=new Set(["quick","guided","expert","delegated","mix"]);
 const sha=/^[a-f0-9]{64}$/i;
 const copy=x=>structuredClone(x);
 function str(x,label){if(typeof x!=="string"||!x.trim())throw Error("Required "+label);return x;}
@@ -48,7 +50,7 @@ function need(s,action){if(!allowAction(s.contract,action))throw Error("TaskCont
 function validCategories(a){if(!Array.isArray(a)||!a.length||a.some(c=>!Object.hasOwn(routes,c)))throw Error("Explicit supported review categories required");return unique(a)}
 export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[],dialogue_mode="guided",product=null}){
  contractCheck(contract);if(!modes.has(mode)||!["no-topic","idea","proposal","manuscript","revision"].includes(entry))throw Error("Explicit entry and mode required");
- if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert) required");
+ if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert|delegated|mix) required");
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
@@ -631,6 +633,20 @@ function workflowSummary(s,read){
  return {...state,...(mode?{execution_mode:mode}:{}),...(s.workflow_v10.responsibility_ids===undefined?{}:{responsibilities:workflowPlan(s).responsibilities})};
 }
 
+
+export function setMixSelection(s, selection, { saveProfile = false } = {}) {
+  const compiled = compileMixPlan({ ...selection, source_sha256: selection?.source_sha256 ?? s.active }, s.contract);
+  if (!compiled.valid) {
+    return { session: s, mix_plan: compiled, status: "CONFLICT_BLOCKED" };
+  }
+  const n = next(s, "mix_selection_locked", { preset: compiled.preset, categories: compiled.selected_categories });
+  n.dialogue_mode = "mix";
+  n.mix_plan = compiled;
+  if (saveProfile === true) {
+    n.saved_mix_profile = exportMixProfile(compiled, { consent: s.consent === true || selection?.consent === true });
+  }
+  return { session: n, mix_plan: compiled, status: "READY" };
+}
 
 /* Lexical directory scope check; actual filesystem callers must also resolve symlinks. */
 export function withinCharterDirectory(root,target){

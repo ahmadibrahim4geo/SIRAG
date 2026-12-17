@@ -70,6 +70,35 @@ def check_all(repo: Path = ROOT) -> dict:
             "ok": True,
         })
 
+    # 1b. Gazetteer & Geoscience Entities SQLite index (ignored in Git on fresh CI checkouts; verified when present)
+    ent_db = repo / "knowledge/geolex/entities_index.sqlite"
+    gaz_json = repo / "knowledge/arabic/diacritization/geographical_names/gazetteer.json"
+    geo_jsonl = repo / "knowledge/geoscience/geoscience_entities.jsonl"
+    if ent_db.exists():
+        con = sqlite3.connect(ent_db)
+        try:
+            db_gaz = con.execute("SELECT count(*) FROM gazetteer_entries").fetchone()[0]
+            db_geo = con.execute("SELECT count(*) FROM geoscience_entries").fetchone()[0]
+        finally:
+            con.close()
+        src_gaz = len(json.loads(gaz_json.read_text(encoding="utf-8")).get("entries", []))
+        src_geo = _jsonl_count([geo_jsonl])
+        checks.append({
+            "index": "knowledge/geolex/entities_index.sqlite",
+            "sha256": _sha256(ent_db),
+            "tables": {
+                "gazetteer_entries": {"source": src_gaz, "indexed": db_gaz, "drift": src_gaz - db_gaz},
+                "geoscience_entries": {"source": src_geo, "indexed": db_geo, "drift": src_geo - db_geo},
+            },
+            "ok": db_gaz == src_gaz and db_geo == src_geo,
+        })
+    else:
+        checks.append({
+            "index": "knowledge/geolex/entities_index.sqlite",
+            "status": "SKIPPED_NOT_BUILT_IN_CHECKOUT",
+            "ok": True,
+        })
+
     # 2. ACR FTS5 index
     acr_db = repo / "knowledge/academic-content-reduction/indexes/acr_fts5.sqlite"
     acr_rules = repo / "knowledge/academic-content-reduction/rules/rules.jsonl"

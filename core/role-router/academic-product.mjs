@@ -220,9 +220,15 @@ function makePlan(selected){
 export function planResearchBoard(session,product,options={}){const plan=makePlan(academicBoard(session,product));if(Object.hasOwn(options,"responsibility_ids"))plan.responsibilities=describeResearchResponsibilities(plan,options.responsibility_ids);return plan;}
 
 /* Responsibility aliases are scoped labels over existing roles, not independent runs. */
-const responsibilityRegistry=JSON.parse(readFileSync(new URL("./role-capabilities.json",import.meta.url),"utf8")).responsibilities;
+let cachedResponsibilities = null;
+function getResponsibilityRegistry() {
+  if (!cachedResponsibilities) {
+    cachedResponsibilities = JSON.parse(readFileSync(new URL("./role-capabilities.json", import.meta.url), "utf8")).responsibilities;
+  }
+  return cachedResponsibilities;
+}
 export function resolveResearchResponsibility(id){
- const exact=responsibilityRegistry.find(x=>x.id===id);
+ const exact=getResponsibilityRegistry().find(x=>x.id===id);
  if(!exact)throw Error("Unknown responsibility "+id);
  return structuredClone(exact);
 }

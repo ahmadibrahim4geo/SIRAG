@@ -2,7 +2,7 @@
 name: research-planning
 description: "Define question, goals, geography, time, feasibility and question–data–method–output–validation matrix; distinguish expected from measured results. تخطيط البحث العلمي وإعداد خطة البحث والمقترح. DO NOT use to write fabricated results before data collection or bypass review of existing drafts first."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # research-planning
 

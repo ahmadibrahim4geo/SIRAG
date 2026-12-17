@@ -2,9 +2,9 @@
 import argparse, hashlib, json, os, re, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 if __package__:
-    from .native_plugin_profiles import PROFILES, native_files, skill_sources
+    from .native_plugin_profiles import PROFILES, bundled_reference_paths, native_files, skill_sources
 else:
-    from native_plugin_profiles import PROFILES, native_files, skill_sources
+    from native_plugin_profiles import PROFILES, bundled_reference_paths, native_files, skill_sources
 ROOT=Path(__file__).resolve().parents[1]
 EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.geojson','.svg','.html'}
 TEXT_EXT=EXT | {'.yaml'}
@@ -72,7 +72,7 @@ def build(out,root=ROOT,*,native=False):
         if total>MAX_TOTAL:raise ValueError('Package size limit exceeded')
         if SECRET.search(data):raise ValueError('Potential secret in '+n)
         cache[n]=data
-    portable=[('standalone/SKILL.md','SKILL.md'),('NOTICE.md','NOTICE.md')]
+    portable=[('standalone/SKILL.md','SKILL.md'),('NOTICE.md','NOTICE.md'),*((r,r) for r in bundled_reference_paths(cache))]
     full=[(n,n) for n in explicit]
     targets=[('sirag-standalone-dev.zip','sirag',portable),('sirag-framework-dev.zip','sirag',full)]
     profiles=json.loads(cache['plugins/platforms.json'])

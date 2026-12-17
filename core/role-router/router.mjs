@@ -300,8 +300,10 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
 
  // Determine autonomy hint
  let autonomy="Guided";
- if(has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
+ if(has(/(?:وضع\s+الميكس|الميكس|mix\s*mode|custom\s*mix|قائم[ةه]\s+اختيارات)/iu))autonomy="Mix";
+ else if(has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
  else if(has(/(?:فقط|بس$|only\b|paragraph \d|الفقره|الهمزات)/iu))autonomy="Quick";
+ else if(has(/(?:expert\s*mode|وضع\s+الخبير)/iu))autonomy="Expert";
 
  // Determine GRI logical specialists if geospatial tokens exist
  const gri_logical_roles=GRI_LOGICAL_ROLE_RULES.filter(([,rx])=>rx.test(raw)||rx.test(p)).map(([id])=>id);
@@ -316,7 +318,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  const auditTranslation=has(/(?:راجع|دقق|قيم|افحص)\s+(?:ال)?ترجم[ةه]|(?:audit|review|proofread)\s+(?:the\s+)?translation/iu);
  const spellingOnly=has(/(?:الاملاء\s+فقط|املائيا\s+فقط|صحح\s+الاملاء\s+فقط|spelling\s+only)/iu);
  const readOnly=has(/^(?:اقرا|افهم|اطلع على)(?:\s|$).*(?:فقط|بس|دون تعديل|من غير تعديل)/iu);
- const explicitNoModify=has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير\s+الملف|دون\s+تعديل|من\s+غير\s+تعديل|راجع\s+فقط\s+ولا\s+تغير|without\s+modifying|do\s+not\s+edit)/iu);
+ const explicitNoModify=has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير\s+الملف|دون\s+تعديل|من\s+غير\s+تعديل|راجع\s+فقط\s+ولا\s+تغير|قراء[ةه]\s+فقط|\bread[-\s]?only\b|without\s+modifying|do\s+not\s+edit)/iu);
  const indexRepair=has(/(?:اصلح|صحح|اعد|حدث|اضبط|fix|update|repair)\s+(?:ترقيم\s+|تحديث\s+|the\s+)?(?:(?:ال)?فهارس|الفهرس|فهرس|ترقيم\s+الصفحات|قوائم\s+الجداول|table of contents|page numbering)/iu);
  const selectedEdits=has(/(?:طبق|نفذ)\s+(?:فقط\s+)?(?:التعديلات|التصحيحات|الاقتراحات|المقترحات)\s+(?:المختارة|المقبولة|المعتمدة|\d)|(?:اعمل\s+لي\s+)?نسخ[ةه]\s+نظيف[ةه]\s+بعد\s+قبول|apply\s+(?:only\s+)?(?:the\s+)?(?:selected|accepted)\s+edits/iu);
  const wantsContentReduction=has(/(?:شيل|احذف|ازل|قلص|اختصر|رشد|ترشيد|تقليص)\s+(?:ال)?(?:حشو|تكرار|استطراد|اطناب)|(?:ال)?حشو\s+و(?:ال)?تكرار|حشو\s+بس|(?:راجع|افحص)\s+(?:ال)?تكرار\s+بين\s+الفصول|(?:remove|reduce|cut|trim|eliminate)\s+(?:the\s+)?(?:redundanc\w*|padding|fluff|wordiness|repetition|digression)|content\s+reduction|\bacr\b/iu);
@@ -416,9 +418,9 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["D"];mode="spatial-analysis-execution";gri_intent="ANALYSIS_ONLY";
  } else if(has(/(?:جرد|فولدر|مجلد|shapefile|\.prj|personal gdb|geospatial folder).*(?:بيانات|شيب فايل|طبقات|إسقاط|schemas|mdb|فحص|قراءة فقط|vector)/iu)&&!has(/خريطة|\bmaps?\b/iu)){
   roles=["D"];mode="local-data-inspection";
- } else if(has(/(?:اعمل|ارسم|انتج|صمم|جهز|طلع|\b(?:make|create|draw|render|export)\b)[^.؟\n]*(?:خريط[ةه]|خرائط|\bmaps?\b)/iu)){
+ } else if(has(/(?:اعمل|ارسم|انتج|صمم|جهز|طلع|اخرج|حسن\s+شكل|شكل\s+الخريط[ةه]|\b(?:make|create|draw|render|export|fix)\b)[^.؟\n]*(?:خريط[ةه]|خرائط|\bmaps?\b|map\s+layout)/iu)){
   roles=["D"];mode="map-production";gri_intent="MAP_ONLY";
- } else if(has(/(?:تحليل مكاني|حلل.*(?:مكاني|جغرافي)|spatial analysis|(?:analyze|analyse).*spatial data)/iu)){
+ } else if(has(/(?:تحليل مكاني|تحليل\s+ملاءم[ةه]|حلل.*(?:مكاني|جغرافي)|احسب.*(?:انحدار|حوض\s+التصريف|الارتباط\s+الذاتي|moran)|spatial analysis|(?:analyze|analyse).*spatial data|\bcompute\s+(?:buffer|clip|slope|watershed))/iu)){
   roles=["D"];mode="spatial-analysis-execution";gri_intent="ANALYSIS_ONLY";
  } else if(has(/(?:تقرير.*عن مصادر بيانات|مواقع تنزيل بيانات|data-source and portal report|stac api metadata)/iu)){
   roles=has(/stac api/iu)?["D"]:["P","D"];mode="data-discovery";
@@ -443,7 +445,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["R","D"];mode="statistical-review";
  } else if(has(/(?:table values and chart axes)/iu)){
   roles=["R","D"];mode="table-analysis";
- } else if(has(/(?:تناقضات في الارقام|الارقام في الملخص|الارقام اللي في الملخص|cross-chapter argument|التعديلات المفتوحة)/iu)){
+ } else if(has(/(?:تناقضات في الارقام|كشف\s+التناقضات|افحص\s+التناقض|الارقام في الملخص|الارقام اللي في الملخص|cross-chapter argument|التعديلات المفتوحة)/iu)){
   roles=["R"];mode="contradiction-detection";
  } else if(has(/(?:هيكل gri-10|appendix_methods)/iu)){
   roles=has(/ملحق/iu)?["P","D"]:["D","P"];mode="reproducibility";
@@ -454,7 +456,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   roles=["P","D"];mode="field-research";
  } else if(has(/(?:فجوات البحث|الدراسات السابقة|literature review|synthesize literature|prisma systematic)/iu)){
   roles=["P"];mode="literature-review";
- } else if(auditTranslation||has(/(?:^ترجم(?:\s|$|[:：،])|ترجم هذه الفقرة|ترجم\s+(?:هذا|هذه|النص|الفصل|المقال|الملخص)|translate\s+(?:this|the)\s+(?:text|paragraph|abstract|section|paper)|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه])/iu)){
+ } else if(auditTranslation||has(/(?:^ترجم(?:\s|$|[:：،])|ترجم هذه الفقرة|ترجم[ةه]\s+تقرير|ترجم\s+(?:هذا|هذه|النص|الفصل|المقال|الملخص)|translate\s+(?:this|the)\s+(?:text|paragraph|abstract|section|paper)|مقارن[ةه]\s+ترجمتين|ذاكر[ةه]\s+الترجم[ةه])/iu)){
   roles=["P"];mode="academic-translation";
   subroute={intent:"translation",translation_action:auditTranslation?"audit_pair":
    has(/مقارن[ةه]\s+ترجمتين/iu)?"compare":has(/ذاكر[ةه]\s+الترجم[ةه]/iu)?"memory":"draft"};
@@ -632,7 +634,11 @@ export function extractTaskContract(prompt, options = {}) {
     ? "HIGH"
     : (executionRequested ? "MEDIUM" : "LOW");
 
-  const dialogueDepth = options.dialogue_depth || (cls.autonomy === "Quick" || taskProfile === "arabic_text_proofreading" || taskProfile === "foreign_paper_review" || taskProfile === "flood_report_translation" ? "Quick" : cls.autonomy);
+  const dialogueDepth = options.dialogue_depth || (
+    ["Mix", "Expert", "Delegated"].includes(cls.autonomy)
+      ? cls.autonomy
+      : (cls.autonomy === "Quick" || taskProfile === "arabic_text_proofreading" || taskProfile === "foreign_paper_review" || taskProfile === "flood_report_translation" ? "Quick" : cls.autonomy)
+  );
   const needsDialogue = dialogueDepth !== "Quick" && !options.input_paths?.length && !raw.includes("تقرير") && cls.mode === "research-planning";
 
   const contract = {

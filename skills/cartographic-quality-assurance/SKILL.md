@@ -2,7 +2,7 @@
 name: cartographic-quality-assurance
 description: "Compare legend and data classes, CRS, extent, source, labels and export readability; inspect final file visually. DO NOT use to compute raw GIS spatial regressions or alter statistical results."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # cartographic-quality-assurance
 

@@ -1,6 +1,14 @@
 /* Multi-axis skill classification. Classification is metadata; it never grants permissions or executes tools. */
 import {readFileSync} from "node:fs";
-const architecture=JSON.parse(readFileSync(new URL("./skill-architecture.json",import.meta.url),"utf8"));
+let cachedArchitecture=null;
+let cachedIndex=null;
+function loadArchitecture(){
+ if(!cachedArchitecture){
+  cachedArchitecture=JSON.parse(readFileSync(new URL("./skill-architecture.json",import.meta.url),"utf8"));
+  cachedIndex=new Map(cachedArchitecture.skills.map(x=>[x.id,x]));
+ }
+ return cachedArchitecture;
+}
 export function validateArchitecture(records,domains,functions,capabilities,expectedIds,expectedBranchIds){
  const ids=records.map(x=>x.id);
  if(new Set(ids).size!==ids.length||ids.length!==expectedIds.length||expectedIds.some(x=>!ids.includes(x)))throw Error("Skill coverage mismatch");
@@ -17,10 +25,10 @@ export function validateArchitecture(records,domains,functions,capabilities,expe
  return {skills:ids.length,domains:Object.keys(domains).length,branches:branchIds.length,functions:Object.keys(functions).length,capabilities:Object.keys(capabilities).length};
 }
 export function getSkillArchitecture(){
- return structuredClone(architecture);
+ return structuredClone(loadArchitecture());
 }
 export function describeSelectedSkillArchitecture(skillIds){
  if(!Array.isArray(skillIds)||new Set(skillIds).size!==skillIds.length)throw Error("Unique selected skill IDs required");
- const index=new Map(architecture.skills.map(x=>[x.id,x]));
- return skillIds.map(id=>{if(!index.has(id))throw Error("Unknown skill ID "+id);return structuredClone(index.get(id));});
+ loadArchitecture();
+ return skillIds.map(id=>{if(!cachedIndex.has(id))throw Error("Unknown skill ID "+id);return structuredClone(cachedIndex.get(id));});
 }

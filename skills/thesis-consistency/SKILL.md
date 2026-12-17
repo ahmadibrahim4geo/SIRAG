@@ -2,7 +2,7 @@
 name: thesis-consistency
 description: "Compare abstract, chapters, tables, figures, conclusions and reference list; retain both conflicting locations. DO NOT use to silently harmonize conflicting thesis numbers without citing both locations to the author."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # thesis-consistency
 

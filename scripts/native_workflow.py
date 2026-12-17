@@ -109,6 +109,34 @@ def _adapter(op,paths,out,p):
 OPS={'slope':(['.tif'],'.tif'),'flow':(['.tif'],'.tif'),'overlay':(None,'.tif'),'proximity':(['.tif'],'.tif'),'fill':(['.tif'],'.tif'),'align':(['.tif','.tif'],'.tif'),'buffer':(['.gpkg'],'.gpkg'),'clip':(['.gpkg','.gpkg'],'.gpkg'),'reproject':(['.gpkg'],'.gpkg'),'intersect':(['.gpkg','.gpkg'],'.gpkg'),'union':(['.gpkg','.gpkg'],'.gpkg'),'erase':(['.gpkg','.gpkg'],'.gpkg'),'dissolve':(['.gpkg'],'.gpkg'),'spatial-join':(['.gpkg','.gpkg'],'.gpkg'),'ndvi':(['.tif','.tif'],'.tif'),'landsat-temperature':(['.tif'],'.tif'),'choropleth':(['.gpkg','font'],'.png'),'raster-change':(['.tif','.tif'],'.tif'),'repair-polygons':(['.gpkg'],'.gpkg'),'terrain-product':(['.tif'],'.tif'),'spectral-product':(None,'.tif'),'cost-distance':(['.tif','.tif'],'.tif'),'drainage-product':(['.tif'],'.tif')}
 OPS['viewshed'] = (['.tif'], '.tif')
 
+# Map each operation to the exact adapter module(s) it executes so code_checksums stay scoped.
+OP_MODULES={
+    'slope':'terrain_native.py','flow':'terrain_native.py','overlay':'terrain_native.py',
+    'proximity':'raster_operations.py','fill':'raster_operations.py',
+    'align':'scientific_native.py',
+    'buffer':'native_gis.py','clip':'native_gis.py','reproject':'native_gis.py','ndvi':'native_gis.py',
+    'intersect':'vector_native.py','union':'vector_native.py','erase':'vector_native.py','dissolve':'vector_native.py','spatial-join':'vector_native.py',
+    'landsat-temperature':'geographic_native.py',
+    'choropleth':'map_native.py',
+    'repair-polygons':'geometry_repair.py',
+    'terrain-product':'raster_science.py','viewshed':'raster_science.py','spectral-product':'raster_science.py','cost-distance':'raster_science.py','drainage-product':'raster_science.py',
+    'raster-change':'raster_products.py',
+}
+
+def _executed_code_checksums(steps):
+    scripts_dir=Path(__file__).resolve().parent
+    names={'native_workflow.py','research_io.py','v10_local_policy.py'}
+    for step in steps:
+        mod=OP_MODULES.get(step['operation'])
+        if mod:
+            names.add(mod)
+    out={}
+    for name in sorted(names):
+        p=scripts_dir/name
+        if p.is_file() and not p.is_symlink():
+            out[name]=digest(p)
+    return out
+
 def execute(spec,target):
     _keys(spec,['id','question','contract','inputs','steps'],['id','question','contract','inputs','steps'])
     if not _name(spec['id']) or not isinstance(spec['question'],str) or not spec['question'].strip() or len(spec['question'])>4000:raise ValueError('Explicit workflow ID and question required')
@@ -149,7 +177,7 @@ def execute(spec,target):
     for name in ('numpy','scipy','geopandas','pyogrio','rasterio','pyproj','shapely','Pillow','fonttools'):
         try:versions[name]=version(name)
         except PackageNotFoundError:versions[name]=None
-    code={p.name:digest(p) for p in Path(__file__).resolve().parent.glob('*.py') if p.is_file() and not p.is_symlink()}
+    code=_executed_code_checksums(spec['steps'])
     run_id=str(uuid.uuid4());start=_timestamp();t.mkdir(exist_ok=False);records=[];artifacts=[];provenance={k:[v['source_id']] for k,v in source_records.items()}
     try:
         for s in spec['steps']:

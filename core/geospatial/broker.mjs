@@ -78,6 +78,36 @@ export function inspectToolDescriptionSafety(description) {
   };
 }
 
+const REGISTRY_CACHE = new WeakMap();
+
+function getIndexedRegistry(registry) {
+  let cached = REGISTRY_CACHE.get(registry);
+  if (!cached) {
+    const allCaps = registry.capabilities || [];
+    const fullCatalogBytes = Buffer.byteLength(JSON.stringify(allCaps), "utf8");
+    const entries = allCaps.map(cap => {
+      const hay = normalizeText([
+        cap.capability_id,
+        cap.domain,
+        cap.title_en,
+        cap.title_ar,
+        ...(cap.method_ids || []),
+        ...(cap.keywords || []),
+      ].join(" "));
+      return {
+        cap,
+        capIdLower: cap.capability_id.toLowerCase(),
+        reqNet: Array.isArray(cap.permissions?.network) && cap.permissions.network.length > 0,
+        hay,
+        haySet: new Set(hay.split(" ").filter(Boolean)),
+      };
+    });
+    cached = { allCaps, fullCatalogBytes, entries };
+    REGISTRY_CACHE.set(registry, cached);
+  }
+  return cached;
+}
+
 /**
  * Dynamic top-k capability discovery with measured context reduction (P16.30).
  * Never injects all capabilities/tools into model context at once.
@@ -103,27 +133,16 @@ export function discoverCapabilities(query, {
     }
   }
 
-  const allCaps = registry.capabilities || [];
-  const fullCatalogBytes = Buffer.byteLength(JSON.stringify(allCaps), "utf8");
+  const { allCaps, fullCatalogBytes, entries } = getIndexedRegistry(registry);
 
   const scored = [];
-  for (const cap of allCaps) {
+  for (const item of entries) {
+    const { cap, capIdLower, reqNet, hay, haySet } = item;
     if (domain && cap.domain !== domain) continue;
-    const reqNet = Array.isArray(cap.permissions?.network) && cap.permissions.network.length > 0;
     if ((offline_only || !allow_network) && reqNet) continue;
 
-    const hay = normalizeText([
-      cap.capability_id,
-      cap.domain,
-      cap.title_en,
-      cap.title_ar,
-      ...(cap.method_ids || []),
-      ...(cap.keywords || []),
-    ].join(" "));
-    const haySet = new Set(hay.split(" ").filter(Boolean));
-
     let score = 0;
-    if (cap.capability_id.toLowerCase() === normQuery || (cap.method_ids || []).includes(normQuery)) {
+    if (capIdLower === normQuery || (cap.method_ids || []).includes(normQuery)) {
       score += 100;
     }
     for (const tok of expandedTokens) {

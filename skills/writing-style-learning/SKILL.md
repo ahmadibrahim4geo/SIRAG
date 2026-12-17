@@ -2,7 +2,7 @@
 name: writing-style-learning
 description: "With consent infer general style patterns, not copied passages; offer a reviewable, revocable local profile. DO NOT use to copy identifiable phrases from external scholars or persist profiles without explicit user consent."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # writing-style-learning
 

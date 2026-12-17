@@ -108,12 +108,17 @@ def build_release_assets(version: str, out_dir: Path, sync_tracked: bool = False
         # 3. Build config-enriched release ZIPs for OpenCode, Claude.ai/Desktop, and ChatGPT
         standalone_skill = canonical_text(ROOT / "standalone" / "SKILL.md")
         notice_bytes = canonical_text(ROOT / "NOTICE.md")
+        bundled_refs = sorted(
+            p for p in (ROOT / "references").glob("*.md")
+            if p.is_file() and p.name != "README.md"
+        )
 
         write_deterministic_zip(
             out_dir / f"sirag-opencode-v{version}.zip",
             [
                 (".opencode/skills/sirag/SKILL.md", standalone_skill),
                 (".opencode/skills/sirag/NOTICE.md", notice_bytes),
+                *((f".opencode/skills/sirag/references/{r.name}", canonical_text(r)) for r in bundled_refs),
                 ("opencode.json", canonical_text(ROOT / "plugins" / "opencode" / "opencode.json")),
                 ("README.md", canonical_text(ROOT / "plugins" / "opencode" / "README.md")),
             ],
@@ -123,6 +128,7 @@ def build_release_assets(version: str, out_dir: Path, sync_tracked: bool = False
             [
                 ("sirag/SKILL.md", standalone_skill),
                 ("sirag/NOTICE.md", notice_bytes),
+                *((f"sirag/references/{r.name}", canonical_text(r)) for r in bundled_refs),
                 ("claude_desktop_config.json", canonical_text(ROOT / "plugins" / "claude-ai" / "claude_desktop_config.json")),
                 ("README.md", canonical_text(ROOT / "plugins" / "claude-ai" / "README.md")),
             ],
@@ -132,6 +138,7 @@ def build_release_assets(version: str, out_dir: Path, sync_tracked: bool = False
             [
                 ("sirag/SKILL.md", standalone_skill),
                 ("sirag/NOTICE.md", notice_bytes),
+                *((f"sirag/references/{r.name}", canonical_text(r)) for r in bundled_refs),
                 ("custom-gpt-instructions.md", canonical_text(ROOT / "plugins" / "chatgpt" / "custom-gpt-instructions.md")),
                 ("openapi-actions.json", canonical_text(ROOT / "plugins" / "chatgpt" / "openapi-actions.json")),
                 ("README.md", canonical_text(ROOT / "plugins" / "chatgpt" / "README.md")),
@@ -185,8 +192,8 @@ def build_release_assets(version: str, out_dir: Path, sync_tracked: bool = False
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="4.2.0")
-    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "release-v4.2.0")
+    parser.add_argument("--version", default="4.3.0")
+    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "release-v4.3.0")
     parser.add_argument("--sync-tracked", action="store_true")
     args = parser.parse_args()
     manifest = build_release_assets(args.version, args.out, sync_tracked=args.sync_tracked)

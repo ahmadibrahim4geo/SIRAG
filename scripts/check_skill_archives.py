@@ -1,16 +1,54 @@
 """Verify generated framework and standalone in isolated directories (not host install)."""
-import argparse,hashlib,json,math,os,subprocess,sys,tempfile,zipfile
+import argparse,hashlib,json,math,os,re,subprocess,sys,tempfile,zipfile
 from pathlib import Path
 from build_skill_bundle import canonical_bytes, safe
-from native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, PROFILES, SERVER_PATH, native_files, skill_sources
+from native_plugin_profiles import ANTIGRAVITY_SKILL_PATH, PROFILES, SERVER_PATH, bundled_reference_paths, native_files, skill_sources
+
+_MD_LINK_RE = re.compile(r'\[[^\]]+\]\(([^)#\s]+)\)')
+_REPO_REF_RE = re.compile(r'`((?:references|docs|skills|knowledge|scripts)/[A-Za-z0-9_./-]+)`')
+
+
+def _standalone_ref_cache(checkout: Path) -> dict[str, bytes]:
+    manifest = json.loads(safe(checkout, 'plugins/full-bundle-files.json').read_text(encoding='utf-8'))
+    needed = ['standalone/SKILL.md', 'NOTICE.md']
+    if ANTIGRAVITY_SKILL_PATH in manifest:
+        needed.append(ANTIGRAVITY_SKILL_PATH)
+    for item in manifest:
+        if item.startswith('references/') and item.endswith('.md') and item != 'references/README.md':
+            needed.append(item)
+    return {name: canonical_bytes(safe(checkout, name), name) for name in needed}
+
+
+def verify_no_broken_standalone_links(archive_name: str, prefix: str, members: dict[str, bytes]) -> None:
+    member_set = set(members)
+    for entry_rel in ('SKILL.md', 'WORKFLOW.md'):
+        full_key = f'{prefix}/{entry_rel}'
+        if full_key not in members:
+            continue
+        text = members[full_key].decode('utf-8')
+        for rel in _MD_LINK_RE.findall(text):
+            if rel.startswith(('http://', 'https://', 'mailto:')):
+                continue
+            target = f'{prefix}/{rel.lstrip("./")}'
+            if target not in member_set:
+                raise ValueError(f'Broken relative link in {archive_name}:{full_key} -> {rel}')
+        for rel in _REPO_REF_RE.findall(text):
+            if rel.startswith('references/'):
+                target = f'{prefix}/{rel}'
+                if target not in member_set:
+                    raise ValueError(f'Missing bundled reference in {archive_name}:{full_key} -> {rel}')
+            elif entry_rel == 'SKILL.md' and not archive_name.startswith('sirag-antigravity'):
+                raise ValueError(f'Standalone {archive_name}:{full_key} references unbundled repo path: {rel}')
+
 
 def verify(directory, repo):
     root = Path(directory).resolve(strict=True)
     checkout = Path(repo).resolve(strict=True)
     manifest_path = safe(checkout, 'plugins/full-bundle-files.json')
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    ref_files = {r: r for r in manifest if r.startswith('references/') and r.endswith('.md') and r != 'references/README.md'}
     packages = {
-        'sirag-standalone-dev.zip': {'SKILL.md': 'standalone/SKILL.md', 'NOTICE.md': 'NOTICE.md'},
+        'sirag-standalone-dev.zip': {'SKILL.md': 'standalone/SKILL.md', 'NOTICE.md': 'NOTICE.md', **ref_files},
         'sirag-framework-dev.zip': {path: path for path in manifest},
     }
     results = []
@@ -25,6 +63,8 @@ def verify(directory, repo):
                     raise ValueError(f'Archive bytes differ from the verified source: {name}: {path}')
             if b'Scientific Intelligence for Research and Analysis in Geography' not in expected['sirag/SKILL.md']:
                 raise ValueError(f'SIRAG identity missing: {name}')
+            if name == 'sirag-standalone-dev.zip':
+                verify_no_broken_standalone_links(name, 'sirag', expected)
             if name == 'sirag-framework-dev.zip':
                 with tempfile.TemporaryDirectory() as temp:
                     archive.extractall(temp)
@@ -53,7 +93,7 @@ def verify_platform_built(directory, repo):
     """Verify all freshly built platform skill archives in the output directory."""
     root = Path(directory).resolve(strict=True)
     checkout = Path(repo).resolve(strict=True)
-    cache = {name: canonical_bytes(safe(checkout, name), name) for name in ('standalone/SKILL.md', 'NOTICE.md', ANTIGRAVITY_SKILL_PATH)}
+    cache = _standalone_ref_cache(checkout)
     profiles = json.loads((checkout / 'plugins/platforms.json').read_text(encoding='utf-8'))
     results = []
     for profile in profiles:
@@ -71,6 +111,7 @@ def verify_platform_built(directory, repo):
             for entry, data in expected.items():
                 if z.getinfo(entry).file_size != len(data) or z.read(entry) != data:
                     raise ValueError(f'Built platform archive bytes differ from verified source: {name}: {entry}')
+        verify_no_broken_standalone_links(name, prefix, expected)
         results.append({
             'archive': name,
             'entries': len(expected),
@@ -84,7 +125,7 @@ def inspect_tracked(repo):
     """Inspect ALL tracked platform archives in plugins/packages without stopping on the first mismatch."""
     root = Path(repo).resolve(strict=True)
     packages = root / 'plugins/packages'
-    cache = {name: canonical_bytes(safe(root, name), name) for name in ('standalone/SKILL.md', 'NOTICE.md', ANTIGRAVITY_SKILL_PATH)}
+    cache = _standalone_ref_cache(root)
     frontmatter = cache['standalone/SKILL.md'].decode('utf-8').split('---', 2)[1].splitlines()
     descriptions = [line.removeprefix('description: ').strip('"') for line in frontmatter if line.startswith('description: ')]
     if 'name: sirag' not in frontmatter or len(descriptions) != 1 or not 1 <= len(descriptions[0]) <= 200:

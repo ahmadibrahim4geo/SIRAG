@@ -2,7 +2,7 @@
 name: network-analysis
 description: "Check topology, direction, weights, snapping and unreachable cases; no travel time without speeds. DO NOT use plain Euclidean circular buffers as network travel time."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # network-analysis
 

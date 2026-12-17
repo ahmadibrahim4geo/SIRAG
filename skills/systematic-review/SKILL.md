@@ -2,7 +2,7 @@
 name: systematic-review
 description: "Create screening protocol, deduplication log, exclusion reasons and flow counts; apply PRISMA only when appropriate. DO NOT use for casual narrative background summaries lacking screening queries and inclusion logs."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # systematic-review
 

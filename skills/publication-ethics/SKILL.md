@@ -2,7 +2,7 @@
 name: publication-ethics
 description: "Check consent, attribution, reuse rights, disclosure and institutional guidance; no fake plagiarism score or authorship. DO NOT use as legal counsel or official university ethics board approval."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # publication-ethics
 

@@ -1456,5 +1456,20 @@
   "workflows/recipes/translation/TR18.md",
   "workflows/recipes/translation/TR19.md",
   "workflows/recipes/translation/TR20.md",
-  "workflows/research-lifecycle.md"
+  "workflows/research-lifecycle.md",
+  "core/role-router/mix-planner.mjs",
+  "core/role-router/role-unification-dag.mjs",
+  "references/01-honesty-and-evidence.md",
+  "references/02-mix-mode-and-intake.md",
+  "references/03-arabic-review-and-diacritization.md",
+  "references/04-research-methods-and-citations.md",
+  "references/05-gis-cartography-and-geoscience.md",
+  "references/06-project-delivery-and-folders.md",
+  "references/07-capability-limits-and-tools.md",
+  "scripts/delivery_finalizer.py",
+  "scripts/geolex/entity_index_builder.py",
+  "tests/test_wave1_perf_and_geolex_resilience.py",
+  "tests/test_wave2_existing_project_and_delivery.py",
+  "tests/wave2_mix_delivery_security.test.mjs",
+  "tests/wave3_heldout_routing_and_worker.test.mjs"
 ]

@@ -2,7 +2,7 @@
 name: spatial-statistics
 description: "Define spatial weights, scale, edge effects, dependence and significance assumptions; avoid unsupported inference. DO NOT use to infer causality from spatial correlation or claim Gi* hotspots purely from choropleth shading."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # spatial-statistics
 

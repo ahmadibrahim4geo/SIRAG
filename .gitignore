@@ -9,6 +9,7 @@ Research_Project/
 research-private/
 dist/
 knowledge/geolex/index.sqlite
+knowledge/geolex/entities_index.sqlite
 *.key
 *.pem
 .sirag-cache/

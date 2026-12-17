@@ -9,6 +9,18 @@ import hashlib
 import json
 import re
 from pathlib import Path
+try:
+    from scripts.delivery_finalizer import (
+        build_delivery_manifest_v2,
+        detect_existing_raw_dir,
+        write_delivery_manifest_v2,
+    )
+except ImportError:
+    from delivery_finalizer import (
+        build_delivery_manifest_v2,
+        detect_existing_raw_dir,
+        write_delivery_manifest_v2,
+    )
 
 GRI_10_DIRS = [
     "00_Project_Control",
@@ -130,14 +142,18 @@ def render_execution_guide_ar(run_id: str, project_title: str, request_summary: 
 
 def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, request_summary: str,
                           aoi: str, period: str, engines_used: list, step_records: list,
-                          rerun_cmd: str, limitations: list, expected_deliverables: list) -> dict:
+                          rerun_cmd: str, limitations: list, expected_deliverables: list,
+                          *, existing_project: bool = False) -> dict:
     root_dir = Path(root_dir).resolve()
-    guide_path = _project_path(root_dir, "14_Execution_Guide/EXECUTION_GUIDE.ar.md")
-    appendix_path = _project_path(root_dir, "14_Execution_Guide/APPENDIX_METHODS.md")
-    qa_report = _project_path(root_dir, "11_Quality_Control/qa_report.md")
-    repro_report = _project_path(root_dir, "11_Quality_Control/reproducibility_report.md")
-    readme_path = _project_path(root_dir, "README_AR.md")
-    manifest_path = _project_path(root_dir, "manifest.json")
+    reused_raw = detect_existing_raw_dir(root_dir) if existing_project else None
+    suffix = f"_{run_id[:8]}" if existing_project else ""
+    guide_path = _project_path(root_dir, f"14_Execution_Guide/EXECUTION_GUIDE{suffix}.ar.md")
+    appendix_path = _project_path(root_dir, f"14_Execution_Guide/APPENDIX_METHODS{suffix}.md")
+    qa_report = _project_path(root_dir, f"11_Quality_Control/qa_report{suffix}.md")
+    repro_report = _project_path(root_dir, f"11_Quality_Control/reproducibility_report{suffix}.md")
+    readme_path = _project_path(root_dir, f"README{suffix}_AR.md" if existing_project else "README_AR.md")
+    manifest_path = _project_path(root_dir, f"manifest{suffix}.json" if existing_project else "manifest.json")
+    manifest_v2_path = _project_path(root_dir, f"DELIVERY_MANIFEST{suffix}.json") if existing_project else None
     log_paths = {}
     log_mismatches = []
     logged_outputs = set()
@@ -288,6 +304,20 @@ def finalize_gri_delivery(root_dir: Path, run_id: str, project_title: str, reque
         "deliverables": manifest_entries
     }
     write_new(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    if existing_project and manifest_v2_path is not None:
+        manifest_v2 = build_delivery_manifest_v2(
+            run_id=run_id,
+            artifacts=manifest_entries,
+            checks=[
+                {"gate": "integrity", "status_v14": "FAIL" if (log_mismatches or broken_links or orphan_outputs) else "PASS", "evidence": manifest_path.relative_to(root_dir).as_posix()},
+            ],
+            limitations=limitations,
+            existing_project_mode=True,
+            reused_raw_dir=reused_raw.name if reused_raw else None,
+        )
+        write_delivery_manifest_v2(manifest_v2_path, manifest_v2)
+        manifest["delivery_manifest_v2"] = manifest_v2_path.relative_to(root_dir).as_posix()
+        manifest["reused_raw_dir"] = reused_raw.name if reused_raw else None
     return manifest
 
 

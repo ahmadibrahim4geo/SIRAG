@@ -3,6 +3,7 @@
 Generates local knowledge/geolex/index.sqlite from knowledge/geolex/concepts.jsonl
 and knowledge/geolex/acronyms.json. Rebuilt automatically on demand if absent.
 """
+import hashlib
 import json
 import re
 import sqlite3
@@ -14,6 +15,15 @@ ROOT = Path(__file__).resolve().parents[2]
 CONCEPTS_PATH = ROOT / "knowledge/geolex/concepts.jsonl"
 ACRONYMS_PATH = ROOT / "knowledge/geolex/acronyms.json"
 INDEX_PATH = ROOT / "knowledge/geolex/index.sqlite"
+INDEX_SCHEMA_VERSION = "2"
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 HARAKAT_RE = re.compile(r"[\u064b-\u065f\u0670]")
 
@@ -56,6 +66,11 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
         conn.execute("PRAGMA synchronous=OFF")
         conn.executescript(
             """
+            CREATE TABLE index_meta (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            );
+
             CREATE TABLE concepts (
                 concept_id TEXT PRIMARY KEY,
                 primary_domain TEXT NOT NULL,
@@ -70,6 +85,7 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
                 license_status TEXT NOT NULL,
                 release_status TEXT NOT NULL,
                 acronyms_text TEXT,
+                acronyms_lower TEXT NOT NULL DEFAULT '',
                 payload_json TEXT NOT NULL
             );
             CREATE INDEX idx_concepts_domain ON concepts(primary_domain);
@@ -77,6 +93,7 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
             CREATE INDEX idx_concepts_pack ON concepts(domain_pack);
             CREATE INDEX idx_concepts_en_norm ON concepts(en_norm);
             CREATE INDEX idx_concepts_ar_norm ON concepts(ar_norm);
+            CREATE INDEX idx_concepts_acronyms_lower ON concepts(acronyms_lower);
 
             CREATE VIRTUAL TABLE concepts_fts USING fts5(
                 concept_id UNINDEXED,
@@ -154,6 +171,7 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
                     rec.get("license_status", "redistributable"),
                     rec.get("release_status", "draft"),
                     acr_str,
+                    acr_str.lower(),
                     line,
                 ))
                 fts_rows.append((
@@ -168,7 +186,7 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
                 ))
 
         conn.executemany(
-            "INSERT INTO concepts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO concepts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             concept_rows,
         )
         conn.executemany(
@@ -194,6 +212,28 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
                 ))
             conn.executemany("INSERT INTO acronyms VALUES (?,?,?,?,?,?,?,?,?)", acro_rows)
             acro_count = len(acro_rows)
+
+        c_stat = concepts_path.stat()
+        meta_rows = [
+            ("schema_version", INDEX_SCHEMA_VERSION),
+            ("concepts_size", str(c_stat.st_size)),
+            ("concepts_mtime_ns", str(c_stat.st_mtime_ns)),
+            ("concepts_sha256", _file_sha256(concepts_path)),
+        ]
+        if acronyms_path.exists():
+            a_stat = acronyms_path.stat()
+            meta_rows.extend([
+                ("acronyms_size", str(a_stat.st_size)),
+                ("acronyms_mtime_ns", str(a_stat.st_mtime_ns)),
+                ("acronyms_sha256", _file_sha256(acronyms_path)),
+            ])
+        else:
+            meta_rows.extend([
+                ("acronyms_size", "0"),
+                ("acronyms_mtime_ns", "0"),
+                ("acronyms_sha256", ""),
+            ])
+        conn.executemany("INSERT OR REPLACE INTO index_meta(key, value) VALUES (?, ?)", meta_rows)
 
         conn.commit()
     finally:

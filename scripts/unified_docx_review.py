@@ -63,6 +63,7 @@ CATEGORY_PALETTE = {
     "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "strike": True},
     "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "strike": True},
     "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "strike": False},
+    "scientific_hedging": {"color": "0F4C81", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
     "scientific": {"color": "8B0000", "label_ar": "تنبيه علمي/دلالي", "strike": False},
 }
 
@@ -87,11 +88,14 @@ def build_categorized_report_markdown(audit_result: dict) -> str:
         "grammar": [],
         "style": [],
         "redundancy": [],
+        "scientific_hedging": [],
         "scientific": [],
     }
     for f in findings:
         cat = f.get("category", "style")
-        if f.get("classification") == "SCIENTIFIC_REVIEW":
+        if cat == "scientific_hedging":
+            buckets["scientific_hedging"].append(f)
+        elif f.get("classification") == "SCIENTIFIC_REVIEW":
             buckets["scientific"].append(f)
         elif cat == "diacritization":
             buckets["diacritization"].append(f)
@@ -114,7 +118,8 @@ def build_categorized_report_markdown(audit_result: dict) -> str:
         ("grammar", "3. الأخطاء النحوية والصرفية والترقيم (#1D4ED8 — أزرق)"),
         ("style", "4. العبارات الركيكة وتصحيحها الأسلوبي (#B45309 — عنبري)"),
         ("redundancy", f"5. الحشو والتكرار القابل للاستغناء عنه (#7C3AED — بنفسجي مشطوب | وفر تقديري: {saved_words} كلمة)"),
-        ("scientific", "6. التنبيهات العلمية والدلالية (#8B0000)"),
+        ("scientific_hedging", "6. التحوّط العلمي ومعايرة قوة الادعاء (#0F4C81 — كحلي)"),
+        ("scientific", "7. التنبيهات العلمية والدلالية (#8B0000)"),
     ]
     lines = [
         "# التقرير اللغوي المفروز — سِرَاج (SIRAG Categorized Review Report)",

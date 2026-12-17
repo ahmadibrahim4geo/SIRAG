@@ -2,7 +2,7 @@
 name: arabic-proofreading
 description: "Distinguish spelling, grammar, punctuation and style; correct only authorized categories; preserve intentional Arabic diacritics and names. DO NOT use for English manuscripts (use english-proofreading) or unauthorized scientific rewriting beyond spelling/grammar/punctuation."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # arabic-proofreading
 

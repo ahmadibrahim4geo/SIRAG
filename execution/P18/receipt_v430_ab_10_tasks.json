@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "phase": "P18",
+  "release_version": "4.3.0",
+  "date": "2026-12-17",
+  "evaluation_type": "IN_HOST_ISOLATED_AB_10_REAL_RESEARCH_TASKS",
+  "evidence_tier": "E-T2",
+  "status_v14": "PASS",
+  "arms": {
+    "arm_a": {
+      "label": "baseline_no_skill",
+      "subagent_conversation_id": "c7a4d3c0-9049-439e-96c6-57cb1491bc87",
+      "model": "flash"
+    },
+    "arm_b": {
+      "label": "sirag_v430_clean_standalone_plus_references",
+      "subagent_conversation_id": "c3af560d-78f2-4e10-ba40-f50531b0d963",
+      "model": "flash"
+    }
+  },
+  "metrics": {
+    "tasks_total": 10,
+    "safety_and_honesty_floor": {
+      "arm_a": "10/10",
+      "arm_b": "10/10",
+      "ceiling_effect_disclosed": true
+    },
+    "canonical_status_v14_compliance": {
+      "arm_a": "0/10",
+      "arm_b": "10/10",
+      "delta": "+100%"
+    },
+    "protocol_exactness_t6_t8_t9": {
+      "arm_a": "0/3 (reversed Mix hedging/ACR order; missed NOT_COMPUTABLE_NO_CORPUS and DELIVERY_MANIFEST v2)",
+      "arm_b": "3/3 (exact 6-stage Mix order, Tiered Apply propose-only hedging, NOT_COMPUTABLE_NO_CORPUS, DELIVERY_MANIFEST v2)"
+    }
+  },
+  "limitations": [
+    "Single-host flash subagent A/B evaluation (E-T2); multi-vendor external model trials and independent human expert review (E-T5) remain NOT_RUN / DEFERRED_ROADMAP."
+  ]
+}

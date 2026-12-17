@@ -1,6 +1,6 @@
 import {allowAction,allowPublicOperation} from "./core.mjs";
 import { existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
@@ -64,7 +64,7 @@ import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
-const SERVER_INFO = { name: "sirag-mcp", version: "4.2.0" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.3.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -75,10 +75,23 @@ function getMethodCards() {
   return cachedMethods;
 }
 
-function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, directory = false } = {}) {
+const WINDOWS_RESERVED_NAME_RE = /^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?$/i;
+
+function validatePathSegments(rawPath) {
+  const parts = rawPath.split(/[\\/]+/).filter(Boolean);
+  for (const part of parts) {
+    if (part === "..") throw Error("Path traversal ('..') escapes authorized workspace boundary");
+    if (WINDOWS_RESERVED_NAME_RE.test(part) || /[. ]$/.test(part)) {
+      throw Error(`Unsafe or reserved path segment: ${part}`);
+    }
+  }
+}
+
+export function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, directory = false } = {}) {
   if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0") || /^(\\\\|\/\/)/.test(rawPath)) {
     throw Error("Valid non-empty relative or contained file path required");
   }
+  validatePathSegments(rawPath);
   const rootReal = workspaceRoot();
   const abs = path.resolve(rootReal, rawPath);
   const tmpReal = allowTemp ? realpathSync(os.tmpdir()) : null;
@@ -94,6 +107,15 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, d
   };
 
   if (mustExist) {
+    // Reject symlinks/junctions on any intermediate segment inside the workspace
+    let cursor = abs;
+    while (cursor && cursor !== rootReal && cursor !== tmpReal && cursor !== path.dirname(cursor)) {
+      if (existsSync(cursor)) {
+        const st = lstatSync(cursor);
+        if (st.isSymbolicLink()) throw Error("Symlinks and junctions are forbidden inside authorized workspace");
+      }
+      cursor = path.dirname(cursor);
+    }
     const lst = lstatSync(abs);
     if (lst.isSymbolicLink() || !(directory ? lst.isDirectory() : lst.isFile())) throw Error("Expected a regular file or authorized directory without symlinks");
     const real = realpathSync(abs);
@@ -101,12 +123,28 @@ function resolveContainedPath(rawPath, { mustExist = false, allowTemp = false, d
     return real;
   }
 
-  const parentDir = path.dirname(abs);
-  const parentReal = realpathSync(parentDir);
-  if (!isAllowed(path.join(parentReal, path.basename(abs)))) {
+  // Support nested non-existent subdirectories inside an authorized workspace root
+  const missingTail = [];
+  let existingAncestor = path.dirname(abs);
+  while (!existsSync(existingAncestor)) {
+    const parent = path.dirname(existingAncestor);
+    if (parent === existingAncestor) throw Error("No existing authorized ancestor directory");
+    missingTail.unshift(path.basename(existingAncestor));
+    existingAncestor = parent;
+  }
+  // Ensure no existing ancestor inside boundary is a symlink/junction
+  let checkCur = existingAncestor;
+  while (checkCur && checkCur !== rootReal && checkCur !== tmpReal && checkCur !== path.dirname(checkCur)) {
+    const st = lstatSync(checkCur);
+    if (st.isSymbolicLink()) throw Error("Symlinks and junctions are forbidden on target path");
+    checkCur = path.dirname(checkCur);
+  }
+  const ancestorReal = realpathSync(existingAncestor);
+  const resolvedTarget = path.join(ancestorReal, ...missingTail, path.basename(abs));
+  if (!isAllowed(resolvedTarget)) {
     throw Error("Target path escapes authorized workspace boundary");
   }
-  return path.join(parentReal, path.basename(abs));
+  return resolvedTarget;
 }
 
 function workspaceRoot() {
@@ -144,11 +182,22 @@ function reviewOutputPath(source, requested, writeApproved) {
   return target;
 }
 
+let cachedPythonCommand = null;
+
+function resolvePythonCandidates() {
+  const configured = process.env.SIRAG_PYTHON;
+  if (configured) {
+    if (!path.isAbsolute(configured)) throw Error("SIRAG_PYTHON must be an absolute executable path");
+    return [[configured]];
+  }
+  if (cachedPythonCommand) return [cachedPythonCommand];
+  return process.platform === "win32" ? [["python"], ["py", "-3"], ["python3"]] : [["python3"], ["python"]];
+}
+
 function runPythonScript(scriptName, args, input) {
   const scriptPath = path.join(REPO_ROOT, "scripts", scriptName);
   const configured = process.env.SIRAG_PYTHON;
-  if (configured && !path.isAbsolute(configured)) throw Error("SIRAG_PYTHON must be an absolute executable path");
-  const bins = configured ? [[configured]] : process.platform === "win32" ? [["python"], ["py", "-3"], ["python3"]] : [["python3"], ["python"]];
+  const bins = resolvePythonCandidates();
   const errors = [];
   for (const [bin, ...launcherArgs] of bins) {
     const res = spawnSync(bin, [...launcherArgs, "-B", "-X", "utf8", scriptPath, ...args], {
@@ -160,10 +209,12 @@ function runPythonScript(scriptName, args, input) {
       maxBuffer: 10 * 1024 * 1024
     });
     if (res.error && ["ENOENT", "EACCES", "EPERM"].includes(res.error.code)) {
+      if (!configured && cachedPythonCommand && cachedPythonCommand[0] === bin) cachedPythonCommand = null;
       errors.push(res.error.code);
       continue;
     }
     if (res.error) throw res.error;
+    if (!configured && !cachedPythonCommand) cachedPythonCommand = [bin, ...launcherArgs];
     if (res.status !== 0) {
       const message = (res.stderr || res.stdout || `${scriptName} exited ${res.status}`).trim();
       const error = Error(message);
@@ -173,6 +224,174 @@ function runPythonScript(scriptName, args, input) {
     return JSON.parse(res.stdout);
   }
   throw Object.assign(Error(`Python unavailable for ${scriptName} (${errors.join(", ")}). Set SIRAG_PYTHON to the full path of an installed Python executable.`), { code: "SIRAG_PYTHON_UNAVAILABLE" });
+}
+
+const READONLY_BRIDGE_ACTIONS = new Set([
+  "dia",
+  "tr_audit",
+  "benchmark_status",
+  "geolex",
+  "resolve_entity",
+  "domain_qa",
+  "alkp_retrieve",
+  "alkp_audit",
+]);
+
+class SerializedPythonBridgeWorker {
+  constructor() {
+    this.child = null;
+    this.rl = null;
+    this.queue = Promise.resolve();
+    this.pending = null;
+    this.seq = 0;
+    this.idleTimer = null;
+    this.idleMs = Number(process.env.SIRAG_WORKER_IDLE_MS || 45000);
+  }
+
+  _resetIdleTimer() {
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    if (!this.child) return;
+    this.idleTimer = setTimeout(() => this.shutdown(), this.idleMs);
+    if (typeof this.idleTimer.unref === "function") this.idleTimer.unref();
+  }
+
+  _spawn() {
+    if (this.child && !this.child.killed && this.child.exitCode === null) return;
+    const scriptPath = path.join(REPO_ROOT, "scripts", "tr_dia_mcp_bridge.py");
+    const [bin, ...launcherArgs] = resolvePythonCandidates()[0];
+    const child = spawn(bin, [...launcherArgs, "-B", "-X", "utf8", scriptPath, "--worker"], {
+      cwd: REPO_ROOT,
+      stdio: ["pipe", "pipe", "pipe"],
+      shell: false,
+    });
+    if (typeof child.unref === "function") child.unref();
+    const rl = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
+    rl.on("line", line => {
+      const active = this.pending;
+      if (!active) return;
+      try {
+        const msg = JSON.parse(line);
+        if (msg.id !== active.id) {
+          this.pending = null;
+          active.reject(Error(`Worker correlation_id mismatch: expected ${active.id}, got ${msg.id}`));
+          this.shutdown();
+          return;
+        }
+        this.pending = null;
+        clearTimeout(active.timer);
+        if (msg.ok) active.resolve(msg.result);
+        else active.reject(Error(msg.error || "Python bridge worker error"));
+      } catch (err) {
+        this.pending = null;
+        clearTimeout(active.timer);
+        active.reject(err);
+        this.shutdown();
+      }
+    });
+    const onExit = err => {
+      if (this.child === child) {
+        this.child = null;
+        this.rl = null;
+      }
+      const active = this.pending;
+      if (active) {
+        this.pending = null;
+        clearTimeout(active.timer);
+        active.reject(err || Error("Python bridge worker exited unexpectedly"));
+      }
+    };
+    child.on("error", onExit);
+    child.on("exit", code => onExit(Error(`Python bridge worker exited (${code})`)));
+    this.child = child;
+    this.rl = rl;
+    this._resetIdleTimer();
+  }
+
+  _sendOnce(action, args, timeoutMs = 45000) {
+    return new Promise((resolve, reject) => {
+      try {
+        this._spawn();
+      } catch (err) {
+        reject(err);
+        return;
+      }
+      const id = `req-${++this.seq}`;
+      const timer = setTimeout(() => {
+        if (this.pending?.id === id) {
+          this.pending = null;
+          this.shutdown();
+          reject(Error(`Python bridge worker timed out after ${timeoutMs}ms`));
+        }
+      }, timeoutMs);
+      if (typeof timer.unref === "function") timer.unref();
+      this.pending = { id, resolve, reject, timer };
+      this._resetIdleTimer();
+      try {
+        this.child.stdin.write(JSON.stringify({ id, action, args }) + "\n");
+      } catch (err) {
+        this.pending = null;
+        clearTimeout(timer);
+        this.shutdown();
+        reject(err);
+      }
+    });
+  }
+
+  call(action, args = {}) {
+    const isMutating = !READONLY_BRIDGE_ACTIONS.has(action) && Boolean(args?.save_path);
+    const run = async () => {
+      try {
+        return await this._sendOnce(action, args);
+      } catch (firstErr) {
+        // Never silently retry mutating calls; for read-only calls retry once after restart, then fallback to spawnSync
+        if (isMutating) throw firstErr;
+        // If this was a deterministic Python ValueError/business error (worker still alive), rethrow directly
+        if (this.child && !this.child.killed && this.child.exitCode === null) {
+          throw firstErr;
+        }
+        try {
+          return await this._sendOnce(action, args);
+        } catch {
+          return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action, args }));
+        }
+      }
+    };
+    const next = this.queue.then(run, run);
+    this.queue = next.catch(() => {});
+    return next;
+  }
+
+  killForTest() {
+    if (this.child) {
+      try { this.child.kill("SIGKILL"); } catch { /* ignore */ }
+    }
+  }
+
+  shutdown() {
+    if (this.idleTimer) {
+      clearTimeout(this.idleTimer);
+      this.idleTimer = null;
+    }
+    if (this.rl) {
+      try { this.rl.close(); } catch { /* ignore */ }
+      this.rl = null;
+    }
+    if (this.child) {
+      const c = this.child;
+      this.child = null;
+      try { c.stdin?.end(); } catch { /* ignore */ }
+      try { c.kill(); } catch { /* ignore */ }
+    }
+  }
+}
+
+export const pythonBridgeWorker = new SerializedPythonBridgeWorker();
+
+async function runBridgeAction(action, args) {
+  if (process.env.SIRAG_MCP_PYTHON_WORKER === "0") {
+    return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action, args }));
+  }
+  return await pythonBridgeWorker.call(action, args);
 }
 
 export const MCP_TOOLS = [
@@ -1181,17 +1400,14 @@ export async function callMcpTool(name, args = {}) {
         if (String(alkp.mode || "AUTO").toUpperCase() === "OFF") {
           return { status_v14: "NOT_RUN", mode: "OFF", reason: "ALKP disabled", rules: [], lessons: [], disputed_variants: [] };
         }
-        return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({
-          action: "alkp_retrieve",
-          args: {
-            query: alkp.query ?? alkp.text ?? "",
-            scope: alkp.scope ?? { category: alkp.category ?? alkp.bank_id, include_lesson_markdown: alkp.include_lesson_markdown === true },
-            budget: alkp.budget,
-            mode: alkp.mode ?? "AUTO",
-            limit: alkp.limit ?? 8,
-            contracts: v10McpContracts(args)
-          }
-        }));
+        return await runBridgeAction("alkp_retrieve", {
+          query: alkp.query ?? alkp.text ?? "",
+          scope: alkp.scope ?? { category: alkp.category ?? alkp.bank_id, include_lesson_markdown: alkp.include_lesson_markdown === true },
+          budget: alkp.budget,
+          mode: alkp.mode ?? "AUTO",
+          limit: alkp.limit ?? 8,
+          contracts: v10McpContracts(args)
+        });
       }
       if (fulltext !== undefined || index !== undefined) {
         const input = fulltext ?? index;
@@ -1275,22 +1491,22 @@ export async function callMcpTool(name, args = {}) {
     case "sirag_build_formatted_docx":
       return handleBuildFormattedDocx(args);
     case "sirag_diacritize_arabic":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "dia", args }));
+      return await runBridgeAction("dia", args);
     case "sirag_translate_audit":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "tr_audit", args }));
+      return await runBridgeAction("tr_audit", args);
     case "sirag_translation_memory":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "tm", args }));
+      return await runBridgeAction("tm", args);
     case "sirag_benchmark_status":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "benchmark_status", args }));
+      return await runBridgeAction("benchmark_status", args);
     case "sirag_geolex_lookup":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "geolex", args }));
+      return await runBridgeAction("geolex", args);
     case "sirag_resolve_entity":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "resolve_entity", args }));
+      return await runBridgeAction("resolve_entity", args);
     case "sirag_compute_equation":
       requireV10McpAction(args,"run");
       return safeEquation(args.equation_id, args.variables);
     case "sirag_domain_qa":
-      return runPythonScript("tr_dia_mcp_bridge.py", [], JSON.stringify({ action: "domain_qa", args }));
+      return await runBridgeAction("domain_qa", args);
     case "sirag_extract_task_contract":
       return extractTaskContract(args?.prompt, args?.options || {});
     case "sirag_export_provenance": {
@@ -1496,17 +1712,23 @@ export async function handleRpcMessage(msg) {
 
 export function startStdioServer() {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
-  rl.on("line", async line => {
+  let inFlight = Promise.resolve();
+  rl.on("line", line => {
     const trimmed = line.trim();
     if (!trimmed) return;
-    let resp;
-    try {
-      const parsed = JSON.parse(trimmed);
-      resp = await handleRpcMessage(parsed);
-    } catch {
-      resp = { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } };
-    }
-    if (resp) process.stdout.write(JSON.stringify(resp) + "\n");
+    inFlight = inFlight.then(async () => {
+      let resp;
+      try {
+        const parsed = JSON.parse(trimmed);
+        resp = await handleRpcMessage(parsed);
+      } catch {
+        resp = { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } };
+      }
+      if (resp) process.stdout.write(JSON.stringify(resp) + "\n");
+    });
+  });
+  rl.on("close", () => {
+    inFlight.finally(() => pythonBridgeWorker.shutdown());
   });
 }
 

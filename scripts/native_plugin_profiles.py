@@ -23,13 +23,22 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
+def bundled_reference_paths(cache):
+    """Return sorted self-contained standalone reference guides present in the bundle cache."""
+    return sorted(
+        key for key in cache
+        if key.startswith("references/") and key.endswith(".md") and key != "references/README.md"
+    )
+
+
 def skill_sources(host, cache):
+    refs = {ref: ref for ref in bundled_reference_paths(cache)}
     if host != "antigravity":
-        return {"SKILL.md": "standalone/SKILL.md", "NOTICE.md": "NOTICE.md"}
+        return {"SKILL.md": "standalone/SKILL.md", "NOTICE.md": "NOTICE.md", **refs}
     entry = cache[ANTIGRAVITY_SKILL_PATH]
     if len(entry) > ANTIGRAVITY_SKILL_BODY_LIMIT or b"(WORKFLOW.md)" not in entry:
         raise ValueError("Antigravity skill entry exceeds the load limit or lacks the bundled workflow link")
-    return {"WORKFLOW.md": "standalone/SKILL.md", "SKILL.md": ANTIGRAVITY_SKILL_PATH, "NOTICE.md": "NOTICE.md"}
+    return {"WORKFLOW.md": "standalone/SKILL.md", "SKILL.md": ANTIGRAVITY_SKILL_PATH, "NOTICE.md": "NOTICE.md", **refs}
 
 
 def native_files(host, cache):

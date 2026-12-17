@@ -2,7 +2,7 @@
 name: hydrological-analysis
 description: "Check sinks, flow algorithm, accumulation threshold and drainage boundaries; distinguish modeled flow from flood depth. DO NOT use to report terrain flow-accumulation pixel counts as calibrated hydraulic flood depth (m) or discharge (m3/s)."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # hydrological-analysis
 

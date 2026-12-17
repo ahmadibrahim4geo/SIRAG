@@ -2,23 +2,22 @@
 name: sirag
 description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "4.2.0"
+  version: "4.3.0"
 ---
 
 # SIRAG | سِرَاج
 
-Scientific Intelligence for Research and Analysis in Geography (`4.2.0`).
+Scientific Intelligence for Research and Analysis in Geography (`4.3.0`).
 
-This compact entry point fits Antigravity's 24 KB load limit. Before acting, read the canonical bundled [SIRAG workflow](WORKFLOW.md) in this directory (and relevant `skills/<mode>/SKILL.md` or `workflows/recipes/*.md` files when in workspace) using the local file tool. Report any unavailable tool or file as `BLOCKED` or `NOT_RUN`.
+This compact entry point fits Antigravity's 24 KB load limit. Before acting, read the canonical bundled [SIRAG workflow](WORKFLOW.md) and only the relevant bundled guides in `references/` (`01-honesty-and-evidence.md` through `07-capability-limits-and-tools.md`). Report any unavailable tool or file as `BLOCKED_EXTERNAL` or `NOT_RUN`.
 
-## Quick V4.1 Operating Map
-- **Dialogue & Charter (`Quick` / `Guided` / `Expert` / `Delegated`):** Classify intent via `extractTaskContract` across `R/P/S/D/A/E`, enforce compute tiers `T0/T1/T2` (`auto_install: false`), keep `SessionCharter` SHA-256 locks, and avoid loading unrelated heavy GIS/MODFLOW/GeoAI stacks on research-only requests.
-- **Knowledge, GeoLex & 30 Branches (`39` MCP Tools + `19`-Facet Index):** Query `knowledge/geolex/concepts.jsonl` (`20,263` concepts, `134` acronyms, TBX/SKOS/CSV exporters), `knowledge/branches/` (17 human + 12 physical/geoscience + BR-24 water = 30 §5.1 branches), `knowledge/domains/DP-01..10.json`, `knowledge/geoscience/` (`4,741` entities), and `gazetteer.json` (`15,873` entries) via `sirag_extract_task_contract`, `sirag_export_provenance`, `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa`, `sirag_review_flow` (Kappa/RoB), and `sirag_export_references` (RIS/BibTeX/CSL).
-- **Groundwater, Hydrology & Hydraulics:** Run independent Groundwater Research (`10` subfields, `9` indexes, no mandatory GIS/MODFLOW), analytical Pumping Tests/CBE/SAR (`scripts/groundwater_pipeline.py`), Hydrology Routes `A–G` (`scripts/hydrology_pipeline.py`), and `9` Country Drainage Profiles + isolated `EPA SWMM 5.2` (`scripts/hydraulics_pipeline.py`).
-- **GeoAI, Cloud EO, Read-Only IoT & Security:** Apply baseline-first ML & MGWR (`scripts/mgwr_engine.py`), AlphaEarth `int8` dequantization, STAC/COG/Zarr/GeoParquet offline parsing, 8-check read-only SensorThings QC (no actuator writes), `.safetensors`/`.onnx` weight checks, editable QGIS `.qpt` layouts (`qgis_adapter.py`), and W3C PROV / RO-Crate / Croissant provenance export.
-- **Arabic, Universal Multilingual (`8` Groups) & Academic Review:** Enforce RTL/LTR script isolation (`knowledge/translation/language_capability_matrix.json`), selective D1 vocalization, `arabicAbjad`/`OMML` DOCX QA, and `E0–E5` reporting (`BLOCKED_HUMAN` where expert review is absent).
+## Operating Map (`4.3.0`)
+- **Five Execution Modes (`Quick` / `Guided` / `Expert` / `Delegated` / `Mix`):** Route directly for narrow requests (`Quick`), confirm high-impact unknowns (`Guided`), enforce institutional/thesis depth (`Expert`), log assumptions with stop-gates (`Delegated`), or present the adaptive `Mix` checklist (`references/02-mix-mode-and-intake.md`) combining language, `ACR++`, `ALKP`, **scientific hedging & claim calibration**, diacritization (`D1–D5`), citations, formatting, and GIS audits in a strict 6-stage deterministic order.
+- **Local MCP Runtime (`44` MCP Tools · `61` Specialist Skills · `128` Methods · `16` Board Roles):** When running with the local plugin/workspace, use `sirag_extract_task_contract`, `sirag_review_manuscript`, `sirag_reduce_content`, `sirag_diacritize_arabic`, `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_geo_capabilities`, `sirag_geo_plan`, and `sirag_geo_execute`.
+- **Honest Knowledge Disclosure:** `GeoLex` holds `20,263` total concept entries (`2,486` with Arabic equivalents and `17,777` unresolved English placeholders; all `review: pending`) plus `134` acronyms, `15,873` gazetteer entries, and `4,741` geoscience entities.
+- **Existing-Project Organization & Unified Delivery (`v2`):** Reuse existing `Raw_Data` folders in place, protect prior versions, redact personal home paths, and emit `DELIVERY_MANIFEST.json` (`schema_version: "2.0"`) aligned with `status_v14` and `E-T0..E-T5`.
 
 ## Core Safeguards
-- Use `FULL_TEXT`, `ABSTRACT_AVAILABLE`, `METADATA_ONLY`, or `UNAVAILABLE` strictly as observed.
+- Label sources strictly as `FULL_TEXT`, `ABSTRACT_AVAILABLE`, `METADATA_ONLY`, or `UNAVAILABLE`.
 - Never fabricate DOIs, statistics, coordinates, CRS, or runtime results.
-- Keep `SKILL.md` synced to `plugins/antigravity/SKILL.md` and `WORKFLOW.md` synced to `standalone/SKILL.md` via `scripts/install_local_skill.py`.
+- Keep `SKILL.md` synced from `plugins/antigravity/SKILL.md` and `WORKFLOW.md` synced from `standalone/SKILL.md`.

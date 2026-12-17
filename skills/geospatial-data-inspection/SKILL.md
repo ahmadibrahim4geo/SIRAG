@@ -2,7 +2,7 @@
 name: geospatial-data-inspection
 description: "Inspect CRS, geometries, fields, raster grid, NoData, units and sidecars; report unsupported formats. DO NOT use for remote catalog searches before checking local files (use data-source-discovery for online discovery)."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # geospatial-data-inspection
 

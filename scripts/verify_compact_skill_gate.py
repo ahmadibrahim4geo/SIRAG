@@ -52,7 +52,7 @@ def verify_compact_skill_gate() -> dict:
         errors.append("MISSING_UNIFIED_E_T0_E_T5_LADDER")
     if "BLOCKED_HUMAN" in st_txt or "BLOCKED_HUMAN" in rt_txt:
         errors.append("ACTIVE_BLOCKED_HUMAN_FORBIDDEN_IN_SKILL_MD")
-    if "docs/SKILL_FULL_REFERENCE.md" not in st_txt:
+    if "references/01-honesty-and-evidence.md" not in st_txt and "docs/SKILL_FULL_REFERENCE.md" not in st_txt:
         errors.append("MISSING_FULL_REFERENCE_POINTER")
 
     # 5. Byte reduction measurement (exact UTF-8 bytes, never guessed tokens)

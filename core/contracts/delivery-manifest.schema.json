@@ -6,6 +6,36 @@
     "artifacts"
   ],
   "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "2.0"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status_v14": {
+      "enum": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "NOT_RUN",
+        "BLOCKED_EXTERNAL",
+        "DEFERRED_ROADMAP",
+        "NOT_APPLICABLE",
+        "SUPERSEDED"
+      ]
+    },
+    "redacted_paths": {
+      "type": "boolean"
+    },
+    "publication_allowed": {
+      "type": "boolean"
+    },
     "artifacts": {
       "type": "array",
       "items": {
@@ -36,6 +66,18 @@
               "null"
             ]
           },
+          "role_producer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "source_ids": {
             "type": "array",
             "items": {
@@ -48,11 +90,49 @@
               "null"
             ]
           },
+          "idempotency_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "checksum": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "companion_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version_link": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "parent_artifact_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "supersedes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
           },
           "status": {
             "enum": [
@@ -61,8 +141,39 @@
               "PARTIAL",
               "BLOCKED",
               "NOT_RUN",
-              "NOT_APPLICABLE"
+              "NOT_APPLICABLE",
+              "BLOCKED_EXTERNAL",
+              "DEFERRED_ROADMAP",
+              "SUPERSEDED"
             ]
+          },
+          "status_v14": {
+            "enum": [
+              "PASS",
+              "PARTIAL",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED_EXTERNAL",
+              "DEFERRED_ROADMAP",
+              "NOT_APPLICABLE",
+              "SUPERSEDED"
+            ]
+          },
+          "evidence_tier": {
+            "enum": [
+              "E-T0",
+              "E-T1",
+              "E-T2",
+              "E-T3",
+              "E-T4",
+              "E-T5"
+            ]
+          },
+          "evidence_locators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "limitations": {
             "type": "array",

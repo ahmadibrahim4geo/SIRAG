@@ -2,7 +2,7 @@
 name: research-gap-detection
 description: "Compare question, region, time, scale, data and methods; qualify novelty by search coverage. DO NOT use to assert absolute global novelty when search coverage was limited or excluded Arabic theses."
 metadata:
-  version: "0.2.0-dev"
+  version: "4.3.0"
 ---
 # research-gap-detection
 
