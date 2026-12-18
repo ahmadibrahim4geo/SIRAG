@@ -2,7 +2,7 @@
 name: scientific-visualization
 description: "Distinguish diagrams from measured maps; preserve underlying data, scales, code and documented exaggeration. DO NOT use for georeferenced measured cartographic maps requiring CRS/scalebars (use scientific-map-production)."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 # scientific-visualization
 

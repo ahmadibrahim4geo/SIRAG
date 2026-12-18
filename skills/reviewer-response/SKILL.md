@@ -2,7 +2,7 @@
 name: reviewer-response
 description: "Map each comment to reply, actual change, location, evidence and status; do not claim unmade edits. DO NOT use to mark reviewer comments as addressed prior to verifying an actual diff on the revised copy."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 # reviewer-response
 

@@ -1,7 +1,7 @@
 {
   "name": "sirag",
   "displayName": "SIRAG — Scientific Research & GIS",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "description": "Integrated bilingual (Arabic/English) research institute skill: 61 specialist skills, GeoLex (20,263 concepts), 30 geographic branches, Groundwater Research, Hydrology/SWMM, GeoAI/EO, Read-Only IoT, DIA, TR, Role E, GRI GIS, W3C PROV, and 44 MCP tools.",
   "author": {
     "name": "Ahmad Ibrahim",

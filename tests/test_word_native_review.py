@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Unit tests for SIRAG Native Word Hybrid Review (Track Changes + RTL Comments + Modern Comments + Decision Audit)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from lxml import etree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+HAS_DOCX = all(importlib.util.find_spec(m) for m in ("docx", "lxml"))
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+W14_NS = "http://schemas.microsoft.com/office/word/2010/wordml"
+W15_NS = "http://schemas.microsoft.com/office/word/2012/wordml"
+W16CID_NS = "http://schemas.microsoft.com/office/word/2016/wordml/cid"
+NS = {"w": W_NS, "w14": W14_NS, "w15": W15_NS, "w16cid": W16CID_NS}
+
+
+@unittest.skipUnless(HAS_DOCX, "python-docx and lxml required")
+class TestWordNativeReview(unittest.TestCase):
+    def test_hybrid_track_and_comments_separation_rtl_and_tables(self):
+        from docx import Document
+        import unified_docx_review as udr
+        from docx_review import digest
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "manuscript.docx"
+            out = root / "manuscript_hybrid.docx"
+            manifest = root / "review_manifest.json"
+
+            d = Document()
+            d.sections[0].header.paragraphs[0].text = "رأس الصفحة المحفوظ"
+            # P0: Two spelling errors inside the same run + protected numbers
+            d.add_paragraph("يهدف البحث إلى إستخدام النماذج وتحديد مسؤلية الجهات في عام 2025 بنسبة 12.5%.")
+            # P1: Cross-run uniform spelling error
+            p1 = d.add_paragraph()
+            p1.add_run("تشير النتائج إلى بإر")
+            p1.add_run("تفاع المنسوب بمقدار 3.2 متر.")
+            # P2: Methodological / evidence claim (MUST stay comment-only!)
+            p2_text = "تثبت هذه النتائج أن الدراسات السابقة نادرة في هذا الموضوع."
+            d.add_paragraph(p2_text)
+            # P3: Mixed-formatting cross-run spelling (MUST safely degrade to comment-only in hybrid mode)
+            p3 = d.add_paragraph()
+            r_b = p3.add_run("إستخ")
+            r_b.bold = True
+            p3.add_run("دام النماذج.")
+            # Table cell with spelling error + protected number
+            tbl = d.add_table(rows=1, cols=1)
+            tbl.cell(0, 0).text = "تم رصد إرتفاع في 45 بئرًا."
+            d.save(src)
+            src_sha = digest(src)
+
+            extra = [
+                {
+                    "finding_id": "METH-EVID-01",
+                    "location": {"paragraph_index": 2, "start": 0, "end": len(p2_text)},
+                    "original": p2_text,
+                    "suggestion": "تشير هذه النتائج الأولية إلى محدودية الدراسات المنشورة ضمن نطاق البحث المفحوص.",
+                    "category": "scientific_hedging",
+                    "classification": "SCIENTIFIC_REVIEW",
+                    "confidence": "context_required",
+                    "rationale": "الدليل المقدم لا يكفي لإثبات ندرة الدراسات مطلقًا دون حصر منهجي لقاعدة البحث.",
+                    "detector": "ai-contextual",
+                }
+            ]
+
+            res = udr.run_unified_review(
+                src,
+                mode="track-and-comments",
+                target=out,
+                categories=["spelling", "scientific_hedging"],
+                extra_findings=extra,
+                author_by_category=True,
+                review_manifest=manifest,
+            )
+
+            self.assertEqual(digest(src), src_sha)
+            self.assertTrue(out.is_file())
+            self.assertTrue(manifest.is_file())
+            self.assertGreaterEqual(res["tracked_count"], 4)  # P0(2) + P1(1) + table(1)
+            self.assertGreaterEqual(res["comment_only_count"], 2)  # P2(method) + P3(mixed-format fallback)
+            self.assertTrue(res["table_paragraphs_reviewed"])
+
+            with zipfile.ZipFile(out) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                c_xml = etree.fromstring(z.read("word/comments.xml"))
+                c_raw = z.read("word/comments.xml").decode("utf-8")
+                settings_raw = z.read("word/settings.xml").decode("utf-8")
+
+                # Track revisions enabled in settings
+                self.assertIn("trackRevisions", settings_raw)
+
+                # Multiple span-level revisions in P0 (not whole paragraph!)
+                body_ps = doc_xml.xpath(".//w:body//w:p", namespaces=NS)
+                p0_dels = body_ps[0].xpath(".//w:del//w:delText/text()", namespaces=NS)
+                p0_ins = body_ps[0].xpath(".//w:ins//w:t/text()", namespaces=NS)
+                self.assertEqual(p0_dels, ["إستخدام", "مسؤلية"])
+                self.assertEqual(p0_ins, ["استخدام", "مسؤولية"])
+
+                # Cross-run uniform spelling in P1 tracked cleanly
+                p1_dels = body_ps[1].xpath(".//w:del//w:delText/text()", namespaces=NS)
+                p1_ins = body_ps[1].xpath(".//w:ins//w:t/text()", namespaces=NS)
+                self.assertEqual(p1_dels, ["بإرتفاع"])
+                self.assertEqual(p1_ins, ["بارتفاع"])
+
+                # P2 methodological note MUST NOT have w:del or w:ins (comment-only!)
+                self.assertEqual(body_ps[2].xpath(".//w:del|.//w:ins", namespaces=NS), [])
+                self.assertTrue(body_ps[2].xpath(".//w:commentRangeStart", namespaces=NS))
+                p2_plain = "".join(body_ps[2].xpath("./w:r/w:t/text()", namespaces=NS))
+                self.assertEqual(p2_plain, p2_text)
+
+                # Table cell tracked cleanly
+                tbl_ps = doc_xml.xpath(".//w:tbl//w:p", namespaces=NS)
+                self.assertEqual(tbl_ps[0].xpath(".//w:del//w:delText/text()", namespaces=NS), ["إرتفاع"])
+                self.assertEqual(tbl_ps[0].xpath(".//w:ins//w:t/text()", namespaces=NS), ["ارتفاع"])
+
+                # Clean Arabic comments: NO raw internal enum tokens, YES RTL bidi & ar-SA, YES category authors
+                for forbidden in ("STYLE_SUGGESTION", "CONFIRMED_ERROR", "SCIENTIFIC_REVIEW", "ARTICLE_OR_NOMINAL_SUFFIX", "NOMINAL"):
+                    self.assertNotIn(forbidden, c_raw)
+                self.assertIn("SIRAG - إملاء وترقيم", c_raw)
+                self.assertIn("SIRAG - منهج وأدلة", c_raw)
+                self.assertTrue(c_xml.xpath(".//w:pPr/w:bidi[@w:val='1']", namespaces=NS))
+                self.assertTrue(c_xml.xpath(".//w:rPr/w:lang[@w:bidi='ar-SA']", namespaces=NS))
+
+    def test_diacritization_track_and_clean_arabic_morph_rationale(self):
+        from docx import Document
+        import unified_docx_review as udr
+        from docx_review import digest
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "dia.docx"
+            out = root / "dia_hybrid.docx"
+            d = Document()
+            d.add_paragraph("تتأثر الموارد المائية بالتغير المناخي.")
+            d.save(src)
+
+            res = udr.run_unified_review(
+                src,
+                mode="track-and-comments",
+                target=out,
+                categories=["diacritization"],
+                diacritization_mode="D2",
+                expected_sha256=digest(src),
+                author_by_category=True,
+            )
+            self.assertGreaterEqual(res["tracked_count"], 1)
+            with zipfile.ZipFile(out) as z:
+                c_raw = z.read("word/comments.xml").decode("utf-8")
+                self.assertNotIn("NOMINAL", c_raw)
+                self.assertNotIn("ARTICLE_OR_NOMINAL_SUFFIX", c_raw)
+                self.assertNotIn("STYLE_SUGGESTION", c_raw)
+                self.assertIn("SIRAG - تشكيل وضبط", c_raw)
+
+    def test_preserves_existing_supervisor_modern_comments(self):
+        from docx import Document
+        import unified_docx_review as udr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "with_modern_comments.docx"
+            out = root / "with_modern_comments_reviewed.docx"
+
+            d = Document()
+            p0 = d.add_paragraph("فقرة عليها تعليق المشرف السابق.")
+            d.add_comment(p0.runs[0], text="ملاحظة المشرف الأصلية", author="Supervisor")
+            d.add_paragraph("ينبغي إستخدام المعيار المعتمد.")
+            d.save(src)
+
+            # Inject Modern Comments extension parts (commentsExtended.xml + commentsIds.xml) + paraId on supervisor comment
+            src_mod = root / "modern_src.docx"
+            with zipfile.ZipFile(src) as zin:
+                c_el = etree.fromstring(zin.read("word/comments.xml"))
+                sup_p = c_el.xpath(".//w:comment/w:p", namespaces=NS)[0]
+                sup_p.set(f"{{{W14_NS}}}paraId", "11223344")
+                c_ext = etree.Element(f"{{{W15_NS}}}commentsEx", nsmap={"w15": W15_NS})
+                etree.SubElement(c_ext, f"{{{W15_NS}}}commentEx", {f"{{{W15_NS}}}paraId": "11223344", f"{{{W15_NS}}}done": "0"})
+                c_ids = etree.Element(f"{{{W16CID_NS}}}commentsIds", nsmap={"w16cid": W16CID_NS})
+                etree.SubElement(c_ids, f"{{{W16CID_NS}}}commentId", {f"{{{W16CID_NS}}}paraId": "11223344", f"{{{W16CID_NS}}}durableId": "55667788"})
+                with zipfile.ZipFile(src_mod, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+                    for item in zin.infolist():
+                        if item.filename == "word/comments.xml":
+                            zout.writestr(item, etree.tostring(c_el, encoding="UTF-8", xml_declaration=True, standalone=True))
+                        else:
+                            zout.writestr(item, zin.read(item.filename))
+                    zout.writestr("word/commentsExtended.xml", etree.tostring(c_ext, encoding="UTF-8", xml_declaration=True, standalone=True))
+                    zout.writestr("word/commentsIds.xml", etree.tostring(c_ids, encoding="UTF-8", xml_declaration=True, standalone=True))
+
+            res = udr.run_unified_review(src_mod, mode="track-and-comments", target=out, categories=["spelling"])
+            self.assertTrue(res["modern_comments_preserved"])
+            self.assertEqual(res["tracked_count"], 1)
+
+            with zipfile.ZipFile(out) as z:
+                c_xml = etree.fromstring(z.read("word/comments.xml"))
+                ext_xml = etree.fromstring(z.read("word/commentsExtended.xml"))
+                ids_xml = etree.fromstring(z.read("word/commentsIds.xml"))
+                authors = c_xml.xpath(".//w:comment/@w:author", namespaces=NS)
+                self.assertIn("Supervisor", authors)
+                self.assertIn("SIRAG", authors)
+                self.assertGreaterEqual(len(ext_xml.xpath(".//*[local-name()='commentEx']")), 2)
+                self.assertGreaterEqual(len(ids_xml.xpath(".//*[local-name()='commentId']")), 2)
+
+    def test_round_trip_decision_audit_and_pre_submission_gate(self):
+        from docx import Document
+        import unified_docx_review as udr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "rt_src.docx"
+            out = root / "rt_hybrid.docx"
+            manifest = root / "rt_manifest.json"
+            after_review = root / "rt_after_researcher.docx"
+
+            d = Document()
+            d.add_paragraph("يجب إستخدام المنهجية وتحديد مسؤلية الفريق.")
+            d.save(src)
+
+            udr.run_unified_review(
+                src,
+                mode="track-and-comments",
+                target=out,
+                categories=["spelling"],
+                attach_rationale_comments=False,
+                review_manifest=manifest,
+            )
+
+            # Before researcher decides: submission_ready MUST be False
+            pre = udr.run_unified_review(out, mode="decision-audit", review_manifest=manifest)
+            self.assertFalse(pre["submission_ready"])
+            self.assertEqual(pre["pending_revisions_count"], 4)  # 2 del + 2 ins
+            self.assertEqual(len(pre["pending_finding_ids"]), 2)
+
+            # Simulate researcher accepting finding 1 (إستخدام -> استخدام) and rejecting finding 2 (مسؤلية stays مسؤلية)
+            with zipfile.ZipFile(out) as zin:
+                doc_xml = etree.fromstring(zin.read("word/document.xml"))
+                p0 = doc_xml.xpath(".//w:body//w:p", namespaces=NS)[0]
+                dels = p0.findall(f"{{{W_NS}}}del")
+                inss = p0.findall(f"{{{W_NS}}}ins")
+                # Accept first: remove del[0], unwrap ins[0]
+                p0.remove(dels[0])
+                ins0_idx = p0.index(inss[0])
+                ins0_run = inss[0].find(f"{{{W_NS}}}r")
+                p0.remove(inss[0])
+                p0.insert(ins0_idx, ins0_run)
+                # Reject second: unwrap del[1] back to w:t, remove ins[1]
+                del1_idx = p0.index(dels[1])
+                del1_run = dels[1].find(f"{{{W_NS}}}r")
+                dt = del1_run.find(f"{{{W_NS}}}delText")
+                dt.tag = f"{{{W_NS}}}t"
+                p0.remove(dels[1])
+                p0.insert(del1_idx, del1_run)
+                p0.remove(inss[1])
+                with zipfile.ZipFile(after_review, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+                    for item in zin.infolist():
+                        if item.filename == "word/document.xml":
+                            zout.writestr(item, etree.tostring(doc_xml, encoding="UTF-8", xml_declaration=True, standalone=True))
+                        else:
+                            zout.writestr(item, zin.read(item.filename))
+
+            post = udr.run_unified_review(after_review, mode="decision-audit", review_manifest=manifest)
+            self.assertTrue(post["submission_ready"])
+            self.assertEqual(post["pending_revisions_count"], 0)
+            self.assertEqual(len(post["accepted_finding_ids"]), 1)
+            self.assertEqual(len(post["rejected_finding_ids"]), 1)
+
+    def test_cli_mcp_parity_for_track_and_comments_and_decision_audit(self):
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "cli_src.docx"
+            out = root / "cli_hybrid.docx"
+            manifest = root / "cli_manifest.json"
+            d = Document()
+            d.add_paragraph("تم إستخدام البيانات الموثقة في عام 2024.")
+            d.save(src)
+
+            payload = {
+                "source_path": str(src),
+                "mode": "track-and-comments",
+                "target_path": str(out),
+                "categories": ["spelling"],
+                "author_by_category": True,
+                "review_manifest_path": str(manifest),
+                "write_approved": True,
+                "allow_temp": True,
+            }
+            proc = subprocess.run(
+                ["node", str(ROOT / "scripts" / "sirag_cli.mjs"), "sirag_review_manuscript", "--raw", "--json", json.dumps(payload)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
+            res = json.loads(proc.stdout)
+            self.assertEqual(res["mode"], "track-and-comments")
+            self.assertEqual(res["tracked_count"], 1)
+            self.assertTrue(out.is_file())
+            self.assertTrue(manifest.is_file())
+
+            # Run decision-audit through sirag_cli.mjs
+            audit_payload = {
+                "source_path": str(out),
+                "mode": "decision-audit",
+                "review_manifest_path": str(manifest),
+                "allow_temp": True,
+            }
+            proc2 = subprocess.run(
+                ["node", str(ROOT / "scripts" / "sirag_cli.mjs"), "sirag_review_manuscript", "--raw", "--json", json.dumps(audit_payload)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertEqual(proc2.returncode, 0, msg=proc2.stderr or proc2.stdout)
+            res2 = json.loads(proc2.stdout)
+            self.assertEqual(res2["mode"], "decision-audit")
+            self.assertFalse(res2["submission_ready"])
+            self.assertGreaterEqual(res2["pending_revisions_count"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

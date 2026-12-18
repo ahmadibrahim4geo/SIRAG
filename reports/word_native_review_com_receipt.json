@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "NATIVE_WORD_HYBRID_REVIEW_COM",
+  "executed_at": "2026-12-18T14:49:11.376682+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "word_version": "16.0",
+  "status": "PASS",
+  "original_sha256": "be0f503b9c42b697481c61403cf1f31566ab4a17e3a6584f1cbf0b0b7d54a11d",
+  "hybrid_output_sha256": "5ea5730aa22c5eca0fa12fa6e0c37e8b250c5dfe9d18f0081454e5b63892be9b",
+  "tracked_count": 4,
+  "comment_only_count": 1,
+  "checks": {
+    "original_unchanged_sha256": true,
+    "pdf_exported_nonempty": true,
+    "accept_one_reduces_only_targeted_pair": true,
+    "accept_one_roundtrip_detected_accepted": true,
+    "reject_one_reduces_only_targeted_pair": true,
+    "reject_one_roundtrip_detected_rejected": true,
+    "resolve_comment_keeps_text_and_other_items": true,
+    "resolve_comment_roundtrip_detected_resolved": true,
+    "accept_all_clears_revisions_keeps_method_claim_and_numbers": true,
+    "accept_all_still_blocks_submission_until_comments_resolved": true
+  },
+  "word_com_observed": {
+    "initial_revisions": 8,
+    "initial_comments": 5,
+    "accept_one": {
+      "before_rev": 8,
+      "after_rev": 6,
+      "after_com": 5
+    },
+    "reject_one": {
+      "before_rev": 8,
+      "after_rev": 6,
+      "after_com": 5
+    },
+    "resolve_comment": {
+      "done_flag": true,
+      "p2_unchanged": true,
+      "after_rev": 8,
+      "after_com": 5
+    },
+    "accept_all": {
+      "remaining_revisions": 0,
+      "remaining_comments": 5
+    }
+  },
+  "roundtrip_summary": {
+    "after_accept_one": {
+      "accepted": [
+        "P000-F001"
+      ],
+      "pending": [
+        "P003-F001",
+        "P001-F001",
+        "P000-F002"
+      ]
+    },
+    "after_reject_one": {
+      "rejected": [
+        "P000-F001"
+      ],
+      "pending": [
+        "P003-F001",
+        "P001-F001",
+        "P000-F002"
+      ]
+    },
+    "after_resolve_comment": {
+      "resolved_comments": 1,
+      "resolved_findings": [
+        "P002-F001"
+      ]
+    },
+    "after_accept_all": {
+      "pending_revisions": 0,
+      "unresolved_comments": 5,
+      "submission_ready": false
+    }
+  }
+}

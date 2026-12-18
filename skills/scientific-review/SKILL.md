@@ -2,7 +2,7 @@
 name: scientific-review
 description: "Review question, methods, evidence and inference; report location, severity, impact and proposed correction without silently editing. DO NOT use as an automated spellchecker or silent rewriter (use arabic-proofreading for typos only)."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 # scientific-review
 

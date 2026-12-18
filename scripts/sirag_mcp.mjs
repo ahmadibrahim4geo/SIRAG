@@ -66,7 +66,7 @@ import { saveSession, loadSession, readRoleResult } from "./advisory_session.mjs
 
 const PROTOCOL_VERSION = "2024-11-05";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26"]);
-const SERVER_INFO = { name: "sirag-mcp", version: "4.6.0" };
+const SERVER_INFO = { name: "sirag-mcp", version: "4.7.0" };
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let cachedMethods = null;
@@ -626,12 +626,17 @@ export const MCP_TOOLS = [
         source_path: { type: "string" },
         session_state: { type: "object" },
         text: { type: "string" },
-        mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "comments-only", "red-corrected-copy", "annotated-full-copy", "track", "corrected-copy", "clean-revised-copy", "corrected-paragraphs"] },
+        mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "comments-only", "red-corrected-copy", "annotated-full-copy", "track", "track-and-comments", "decision-audit", "corrected-copy", "clean-revised-copy", "corrected-paragraphs"] },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
+        track_categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
         diacritization_mode: { type: "string", enum: DOCUMENT_DIA_MODES },
         diacritization_backend: { type: "string", enum: DOCUMENT_DIA_BACKENDS },
         include_style: { type: "boolean" },
+        author: { type: "string" },
+        author_by_category: { type: "boolean" },
+        attach_rationale_comments: { type: "boolean" },
+        review_manifest_path: { type: "string" },
         paragraph_indices: { type: "array", minItems: 1, maxItems: 500, uniqueItems: true, items: { type: "integer", minimum: 0 } },
         finding_ids: { type: "array", minItems: 1, maxItems: 500, uniqueItems: true, items: { type: "string" } },
         expected_sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
@@ -1071,6 +1076,17 @@ function handleReviewManuscript(args) {
   const srcPath = resolveContainedPath(args.source_path, { mustExist: true, allowTemp });
   const cliArgs = [srcPath, "--mode", mode];
 
+  if (mode === "decision-audit") {
+    if (args.target_path !== undefined) {
+      throw Error("decision-audit is read-only and does not accept target_path");
+    }
+    if (args.review_manifest_path !== undefined) {
+      const mPath = resolveContainedPath(args.review_manifest_path, { mustExist: true, allowTemp });
+      cliArgs.push("--review-manifest", mPath);
+    }
+    return runPythonScript("unified_docx_review.py", cliArgs);
+  }
+
   cliArgs.push("--categories", ...categories);
   if (diaReview) {
     cliArgs.push("--diacritization-mode", args.diacritization_mode);
@@ -1091,6 +1107,28 @@ function handleReviewManuscript(args) {
   }
   if (args.color_by_category === true) {
     cliArgs.push("--color-by-category");
+  }
+  if (typeof args.author === "string" && args.author.trim()) {
+    cliArgs.push("--author", args.author.trim());
+  }
+  if (args.author_by_category === true) {
+    cliArgs.push("--author-by-category");
+  }
+  if (args.attach_rationale_comments === false) {
+    cliArgs.push("--no-rationale-comments");
+  }
+  if (args.track_categories !== undefined) {
+    if (!Array.isArray(args.track_categories) || !args.track_categories.length || args.track_categories.some(c => !REVIEW_SUPPORTED_CATEGORIES.includes(c))) {
+      throw Error("Supply valid supported track_categories");
+    }
+    cliArgs.push("--track-categories", ...args.track_categories);
+  }
+  if (args.review_manifest_path !== undefined) {
+    if (args.write_approved !== true) {
+      throw Error("Explicit write_approved=true required before writing review_manifest_path");
+    }
+    const mPath = resolveContainedPath(args.review_manifest_path, { mustExist: false, allowTemp });
+    cliArgs.push("--review-manifest", mPath);
   }
   if (args.extra_findings_path !== undefined) {
     const extPath = resolveContainedPath(args.extra_findings_path, { mustExist: true, allowTemp });
@@ -1245,7 +1283,8 @@ export async function callMcpTool(name, args = {}) {
       if(args.extra_findings_path!==undefined)requireV10McpPath(args,args.extra_findings_path,"read");
       if(args.dia_proposed_paragraphs_path!==undefined)requireV10McpPath(args,args.dia_proposed_paragraphs_path,"read");
       if(args.target_path!==undefined)requireV10McpPath(args,args.target_path,"write");
-      if(args.categorized_report_path!==undefined)requireV10McpPath(args,args.categorized_report_path,"write");break;
+      if(args.categorized_report_path!==undefined)requireV10McpPath(args,args.categorized_report_path,"write");
+      if(args.review_manifest_path!==undefined)requireV10McpPath(args,args.review_manifest_path,args.mode==="decision-audit"?"read":"write");break;
     case "sirag_reduce_content":
       requireV10McpAction(args,"run");
       requireV10McpPath(args,args.source_path,"read");

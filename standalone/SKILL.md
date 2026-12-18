@@ -2,12 +2,12 @@
 name: sirag
 description: "Academic writing and review, theses, data-source reports, literature, Arabic grammar, and GIS evidence. كتابة أكاديمية ورسائل، تدقيق عربي، مصادر بيانات وأدبيات، وتحليل مكاني."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 
 # SIRAG | سِرَاج
 
-**SIRAG — Scientific Intelligence for Research and Analysis in Geography (`4.6.0`).**  
+**SIRAG — Scientific Intelligence for Research and Analysis in Geography (`4.7.0`).**  
 **سِرَاج — الذكاء العلمي للبحث والتحليل الجغرافي.**  
 *Illuminating Geographic Knowledge — إنارة المعرفة الجغرافية.*
 

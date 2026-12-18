@@ -15,7 +15,7 @@
 <p align="center" dir="ltr">
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml"><img src="https://github.com/ahmadibrahim4geo/SIRAG/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
-  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.6.0"><img src="https://img.shields.io/badge/Release-v4.6.0-1e3a5f.svg" alt="Release v4.6.0"></a>
+  <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.7.0"><img src="https://img.shields.io/badge/Release-v4.7.0-1e3a5f.svg" alt="Release v4.7.0"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
   <img src="https://img.shields.io/badge/MCP%20Tools-44%20Local%20Stdio-0d9488.svg" alt="44 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
@@ -36,12 +36,13 @@
 
 > **إفصاح التقييم وسلطة الباحث:** تقييمات سراج آلية ومستندة لمراجع منشورة (`E-T0..E-T3`)، وليست تحكيمًا بشريًا مستقلًا (`E-T5` مؤجّل ضمن خارطة الطريق). الباحث هو صاحب القرار النهائي في كل اقتراح.
 >
-> **ابدأ من هنا — بوابة الفهم الإلزامية، البحث العميق، وكفاءة 100% موحّدة (`v4.6.0`):**
+> **ابدأ من هنا — مراجعة Word الأصلية الهجينة (`track-and-comments`)، بوابة الفهم الإلزامية، وكفاءة 100% موحّدة (`v4.7.0`):**
+> - **مراجعة Word الأصلية الهجينة ومدقّق قرارات الباحث (`v4.7.0`):** وضع **`track-and-comments`** يسجّل التصحيحات النصية المباشرة (الإملاء، الترقيم، النحو الصريح، التشكيل المطلوب، والحشو الاختياري) كـ **تعقّب تغييرات OOXML فعلي دقيق على مستوى الكلمة (`w:del`/`w:ins`)** عبر الفقرات والجداول ليقبلها الباحث أو يرفضها منفردة بضغطة في Word (**Accept / Reject**)، بينما يُبقي ملاحظات المنهج والأدلة وقوة الادعاء والمراجع والأسلوب كـ **تعليقات Word عربية نظيفة مضبوطة RTL (`w:bidi`/`ar-SA`)** بلا رموز برمجية داخلية (محمية حتى عند *Accept All*)، مع خيار **`author_by_category`** للفلترة في Word، وحفظ تعليقات المشرفين وModern Comments، ووضع **`decision-audit`** لقراءة قرارات الباحث وفحص جاهزية التسليم النهائي (`submission_ready`)—بالتحقق الفعلي على Microsoft Word 16.0 COM (`10/10` PASS).
 > - **بروتوكول الاستقبال المشدَّد (4 خطوات — لا ارتجال من الوكيل):** عند استدعاء سِراج دون تسمية وضع، يفحص الوكيل ملفاتك وطبقات GIS أولًا، ويؤكد فهمه وما يمكنه تنفيذه فعليًا **بنفس لغتك**، ثم يعرض لك **الأوضاع السبعة السياقية مع سطر نبذة مختصرة تحت كل وضع + الخيار (8) «غير متأكد؟ دع سِراج يختار لك الوضع الأنسب»**. اختيار **`Research`** يبدأ إلزاميًا بوضع **`Plan`** أولًا حتى اعتماد الخطة، و**`Mix`** يفتح القائمة المقفولة النطاق.
-> - **البحث العميق وتقوية النزاهة العلمية (`v4.6.0`):** تخطيط بحث عميق ثنائي اللغة يبدأ بالـ **Corpus المحلي أولًا**، و**المسح المقارن ثلاثي الأبعاد (`WHY / HOW / WHAT` مع المكان والمقياس وCRS)**، و**الصقل السقراطي للسؤال البحثي (`INSIGHT`)**، والملخص المركز (`Quick Brief` 500–1500 كلمة)، وعينة تدقيق عمياء بالبذرة للفرز المنهجي، وسجل الادعاءات أثناء الكتابة وكشف **تراجع الدلالة عبر المسودات**، وفحص فرق المخطوطة قبل قراءة خطاب الرد على المحكّمين، وإفصاح AI مقيد بالسياسة الموثقة، وإيصالات تفعيل موثَّقة، وبحث موحّد في جميع **المنهجيات الـ 128 (`101` أساسية + `27` v2)** عبر الـ **44** أداة.
-> - **الإضافة الأصلية مع MCP (`sirag-*-plugin-v4.6.0.zip` أو `--target antigravity-plugin`):** تضم الـ `44` أداة MCP (`scripts/sirag_mcp.mjs`) + الـ `61` مهارة + `scripts/sirag_cli.mjs` + **Skill Control Plane**، **الأوضاع الـ 7 + خيار (8) الاختيار التلقائي**، **طبقة OCR المحلية الهجينة (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`)**، إطار الخرائط المحجوز للباحث في DOCX، ومُنهي التسليم `v2`.
+> - **البحث العميق وتقوية النزاهة العلمية (`v4.7.0`):** تخطيط بحث عميق ثنائي اللغة يبدأ بالـ **Corpus المحلي أولًا**، و**المسح المقارن ثلاثي الأبعاد (`WHY / HOW / WHAT` مع المكان والمقياس وCRS)**، و**الصقل السقراطي للسؤال البحثي (`INSIGHT`)**، والملخص المركز (`Quick Brief` 500–1500 كلمة)، وعينة تدقيق عمياء بالبذرة للفرز المنهجي، وسجل الادعاءات أثناء الكتابة وكشف **تراجع الدلالة عبر المسودات**، وفحص فرق المخطوطة قبل قراءة خطاب الرد على المحكّمين، وإفصاح AI مقيد بالسياسة الموثقة، وإيصالات تفعيل موثَّقة، وبحث موحّد في جميع **المنهجيات الـ 128 (`101` أساسية + `27` v2)** عبر الـ **44** أداة.
+> - **الإضافة الأصلية مع MCP (`sirag-*-plugin-v4.7.0.zip` أو `--target antigravity-plugin`):** تضم الـ `44` أداة MCP (`scripts/sirag_mcp.mjs`) + الـ `61` مهارة + `scripts/sirag_cli.mjs` + **Skill Control Plane**، **الأوضاع الـ 7 + خيار (8) الاختيار التلقائي**، **طبقة OCR المحلية الهجينة (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`)**، إطار الخرائط المحجوز للباحث في DOCX، ومُنهي التسليم `v2`.
 > - **التثبيت كـ Skill عام على الجهاز أو داخل أي مشروع بحثي (`install_local_skill.py` + `scripts/sirag_cli.mjs`):** يعمل بـ **نفس الكفاءة 100% وبنفس الـ 44 أداة كاملة بدون أي نقص**! يثبّت `SKILL.md` + المراجع الـ `7` + `sirag_runtime.json` (`LINKED_ENGINE` أو `--self-contained` مكتفيًا ذاتيًا) ليُشغّل الوكيل نفس الـ `44` أداة عبر `scripts/sirag_cli.mjs` (مع خيار `--register-mcp`).
-> - **منصات الويب المغلقة بدون طرفية (`sirag-claude-ai-v4.6.0.zip`، `sirag-chatgpt-v4.6.0.zip`، `plugins/packages/*-dev.zip`):** حزمة مستقلة مكتفية بذاتها (`SKILL.md` + `7` مراجع) وتُفصح بصدق (`NOT_RUN`) عن الأدوات المحلية.
+> - **منصات الويب المغلقة بدون طرفية (`sirag-claude-ai-v4.7.0.zip`، `sirag-chatgpt-v4.7.0.zip`، `plugins/packages/*-dev.zip`):** حزمة مستقلة مكتفية بذاتها (`SKILL.md` + `7` مراجع) وتُفصح بصدق (`NOT_RUN`) عن الأدوات المحلية.
 > - **سجلات التطوير والتدقيق (`execution/` و`reports/`):** إيصالات المراحل وتقارير حوكمة CI — ليست مطلوبة لاستخدام المهارة.
 
 ## الرؤية والهوية العلمية
@@ -74,7 +75,7 @@
 | **ترشيد المحتوى الأكاديمي (`ACR`)** | **12** بنكًا · **600** سجل · **25** قاعدة | [`knowledge/academic-content-reduction/`](knowledge/academic-content-reduction/) |
 | **الحزمة اللغوية العربية (`sirag-alkp` 2.0-M0)** | **50** بنكًا · **111** درسًا · **558** قاعدة · **368** مثالًا | [`knowledge/arabic/linguistic-pack/`](knowledge/arabic/linguistic-pack/) · [`docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md`](docs/ALKP_ARABIC_LINGUISTIC_PACK_AR.md) |
 | **المعادلات ومسارات التخصص** | **45** معادلة · **34** مسار عمل | [`knowledge/equations/`](knowledge/equations/) · [`knowledge/domains/`](knowledge/domains/) |
-| **المنصات وحزم التوزيع** | **10** منصات وكلاء · حزم إصدار **`v4.6.0`** منفصلة لكل منصة | [`إصدار v4.6.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.6.0) · [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
+| **المنصات وحزم التوزيع** | **10** منصات وكلاء · حزم إصدار **`v4.7.0`** منفصلة لكل منصة | [`إصدار v4.7.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.7.0) · [`plugins/platforms.json`](plugins/platforms.json) · [`plugins/packages/SHA256SUMS`](plugins/packages/SHA256SUMS) |
 | **الاختبارات الآلية وبوابات CI** | **523** Node · **458** Python · **193** LRA · **6/6** وظائف CI | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) (`Linux` + `Windows` + `GQG`) |
 
 ---
@@ -197,21 +198,21 @@ flowchart TB
 
 ## المنصات المدعومة وطرق التثبيت والاستخدام
 
-يوفر إصدار «سِراج» **`v4.6.0`** جميع إضافات المنصات وحزمة التثبيت العام الكاملة **كملفات `.zip` منفصلة ومستقلة** داخل **[إصدار GitHub الرسمي `v4.6.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.6.0)** مع بصمات `SHA256SUMS.txt`، إلى جانب **10 حزم محمولة متعقّبة** في [`plugins/packages/`](plugins/packages/) ([`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)).
+يوفر إصدار «سِراج» **`v4.7.0`** جميع إضافات المنصات وحزمة التثبيت العام الكاملة **كملفات `.zip` منفصلة ومستقلة** داخل **[إصدار GitHub الرسمي `v4.7.0`](https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.7.0)** مع بصمات `SHA256SUMS.txt`، إلى جانب **10 حزم محمولة متعقّبة** في [`plugins/packages/`](plugins/packages/) ([`SHA256SUMS`](https://ahmadibrahim4geo.github.io/SIRAG/plugins/packages/SHA256SUMS)).
 
-| المنصة | ملف الإصدار `v4.6.0` المنفصل | الحزمة المحمولة المتعقّبة | حالة التحقق المحلي | الاستدعاء |
+| المنصة | ملف الإصدار `v4.7.0` المنفصل | الحزمة المحمولة المتعقّبة | حالة التحقق المحلي | الاستدعاء |
 | --- | --- | --- | --- | --- |
-| **تثبيت عام / أي بيئة (كامل)** | `sirag-framework-v4.6.0.zip` · `sirag-portable-v4.6.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP وCLI (`44` أداة) | `@sirag/SKILL.md` |
-| **Antigravity** | `sirag-antigravity-plugin-v4.6.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP/CLI) | `/sirag` أو `سراج` |
-| **OpenCode v2** | `sirag-opencode-v4.6.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
-| **Claude Code** | `sirag-claude-code-plugin-v4.6.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | `sirag-codex-plugin-v4.6.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
-| **Cursor** | `sirag-cursor-plugin-v4.6.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.6.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.6.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Claude.ai / Desktop** | `sirag-claude-ai-v4.6.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
-| **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.6.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
-| **الحزم التكميلية الاختيارية** | `sirag-alkp-v4.6.0.zip` · `sirag-lra-standalone-v4.6.0.zip` | — | `PASS` فحص التغليف المعزول والتثبيت النظيف | حزمة ALKP / مساعد LRA المستقل |
+| **تثبيت عام / أي بيئة (كامل)** | `sirag-framework-v4.7.0.zip` · `sirag-portable-v4.7.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP وCLI (`44` أداة) | `@sirag/SKILL.md` |
+| **Antigravity** | `sirag-antigravity-plugin-v4.7.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP/CLI) | `/sirag` أو `سراج` |
+| **OpenCode v2** | `sirag-opencode-v4.7.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
+| **Claude Code** | `sirag-claude-code-plugin-v4.7.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | `sirag-codex-plugin-v4.7.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
+| **Cursor** | `sirag-cursor-plugin-v4.7.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.7.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.7.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Claude.ai / Desktop** | `sirag-claude-ai-v4.7.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
+| **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.7.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
+| **الحزم التكميلية الاختيارية** | `sirag-alkp-v4.7.0.zip` · `sirag-lra-standalone-v4.7.0.zip` | — | `PASS` فحص التغليف المعزول والتثبيت النظيف | حزمة ALKP / مساعد LRA المستقل |
 
 ### البدء السريع (كفاءة 100% في كل طرق التثبيت)
 

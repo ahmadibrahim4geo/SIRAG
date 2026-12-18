@@ -2,7 +2,7 @@
 name: academic-document-indexing
 description: "Create and review actual heading hierarchy, table of contents, lists of tables/figures/maps and internal references. DO NOT use for proofreading prose or formatting plain paragraphs without headings/TOC/index tasks."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 # academic-document-indexing
 

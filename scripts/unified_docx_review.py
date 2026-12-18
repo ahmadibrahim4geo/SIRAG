@@ -18,6 +18,11 @@ from academic_docx import R_ORDER, setprop, props
 from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_ranges
 from cross_run_review import apply_spans, run_fragment
 from word_revisions import track as track_revisions, eligible as track_eligible
+from word_native_review import (
+    apply_native_word_review,
+    audit_reviewed_docx_decisions,
+    translate_morph_diagnosis_ar,
+)
 import advisory_paragraphs as ap
 from diacritization.quran_verifier import find_quotations, verify_quotations
 from diacritization.morph_syntax_analyzer import AR_WORD_RE
@@ -277,6 +282,8 @@ SUPPORTED_REVIEW_MODES = (
     "red-corrected-copy",
     "annotated-full-copy",
     "track",
+    "track-and-comments",
+    "decision-audit",
     "corrected-copy",
     "clean-revised-copy",
     "corrected-paragraphs",
@@ -659,7 +666,7 @@ def _diacritization_findings(text, paragraph, index, config, backend):
             diagnosis = "اقترح النموذج حركات إضافية واحتفظ الحارس بحروف الأصل."
         pos = analysis["contextual_pos"]
         if pos["tag"] != "UNKNOWN":
-            diagnosis += f" الوسم الصرفي السياقي {pos['tag']} وأساسه {pos['basis']}."
+            diagnosis += " " + translate_morph_diagnosis_ar(pos["tag"], pos["basis"])
         findings.append({"location":{"paragraph_index":index, "start":start, "end":end},
                          "category":"diacritization", "original":previous, "suggestion":suggested,
                          "classification":"STYLE_SUGGESTION", "confidence":"context_required",
@@ -835,6 +842,24 @@ def _prepare_comments_part(z, namelist):
     return comments, cid, extra_parts
 
 
+def _populate_comment_paragraph(cp: etree._Element, text: str) -> None:
+    """Populate a Word comment paragraph with proper RTL/bidi and ar-SA language hints when Arabic is present."""
+    has_ar = bool(re.search(r"[\u0600-\u06FF]", text or ""))
+    if has_ar:
+        p_pr = etree.SubElement(cp, tag("pPr"))
+        etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
+    cr = etree.SubElement(cp, tag("r"))
+    r_pr = etree.SubElement(cr, tag("rPr"))
+    if has_ar:
+        etree.SubElement(r_pr, tag("rtl"))
+        etree.SubElement(r_pr, tag("lang"), {tag("val"): "en-US", tag("bidi"): "ar-SA"})
+    else:
+        etree.SubElement(r_pr, tag("lang"), {tag("val"): "en-US"})
+    ct = etree.SubElement(cr, tag("t"))
+    ct.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    ct.text = text
+
+
 def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_red=True, comment_author="Reviewer", color_by_category=False):
     orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
     limit = len(orig_text)
@@ -894,14 +919,12 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_re
                     nodes_to_insert.append(ref_r)
             c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): comment_author})
             cp = etree.SubElement(c_el, tag("p"))
-            cr = etree.SubElement(cp, tag("r"))
-            ct = etree.SubElement(cr, tag("t"))
             sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
             diff_str = ""
             dd = f.get("diacritic_diff")
             if isinstance(dd, dict) and dd.get("summary_ar"):
                 diff_str = f" | تفصيل الحركات: {dd['summary_ar']}"
-            ct.text = f"[{f['classification']} | {lbl_ar} | {f['category']}] {f['rationale']}{sug}{diff_str}"
+            _populate_comment_paragraph(cp, f"[{f['classification']} | {lbl_ar} | {f['category']}] {f['rationale']}{sug}{diff_str}")
         else:
             nodes_to_insert = fragments
 
@@ -990,9 +1013,7 @@ def _attach_paragraph_comment(p_el: etree._Element, comments_el: etree._Element,
         p_el.append(ref_r)
     c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): author})
     cp = etree.SubElement(c_el, tag("p"))
-    cr = etree.SubElement(cp, tag("r"))
-    ct = etree.SubElement(cr, tag("t"))
-    ct.text = comment_text
+    _populate_comment_paragraph(cp, comment_text)
 
 
 def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: list[dict], *, red_mode: bool = False, with_comments: bool = False, review_run_id: str = "P14-RUN", color_by_category: bool = False) -> dict:
@@ -1066,14 +1087,12 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                     nodes.append(ref_r)
                     c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): f"SIRAG ({review_run_id})"})
                     cp = etree.SubElement(c_el, tag("p"))
-                    cr = etree.SubElement(cp, tag("r"))
-                    ct = etree.SubElement(cr, tag("t"))
                     diff_note = ""
                     dd = f.get("diacritic_diff")
                     if isinstance(dd, dict) and dd.get("summary_ar"):
                         diff_note = f" | تفصيل الحركات: {dd['summary_ar']}"
                     sugg_disp = "حذف الحشو" if rep == "" else rep
-                    ct.text = f"[{f['finding_id']} | {lbl_ar} | {f['category']} | {f['rule_id']}] الأصل: «{f['original']}» ← التصحيح: «{sugg_disp}» | السبب: {f['rationale']}{diff_note}"
+                    _populate_comment_paragraph(cp, f"[{f['finding_id']} | {lbl_ar} | {f['category']} | {f['rule_id']}] الأصل: «{f['original']}» ← التصحيح: «{sugg_disp}» | السبب: {f['rationale']}{diff_note}")
                 else:
                     if disp_text:
                         nodes.append(run_fragment(first_run, disp_text, mode=frag_mode, color_hex=frag_color, strike=frag_strike))
@@ -1138,9 +1157,21 @@ def run_unified_review(
     categorized_report=None,
     alkp_mode="OFF",
     diacritization_proposed_paragraphs=None,
+    author="SIRAG",
+    author_by_category=False,
+    attach_rationale_comments=True,
+    review_manifest=None,
+    track_categories=None,
 ):
     if mode not in SUPPORTED_REVIEW_MODES:
         raise ValueError(f"Unsupported review mode: {mode}")
+    if mode == "decision-audit":
+        if target is not None:
+            raise ValueError("decision-audit is read-only and does not accept a target path")
+        return {
+            "mode": "decision-audit",
+            **audit_reviewed_docx_decisions(source, manifest_path=review_manifest),
+        }
     if Path(source).suffix.lower() in {".pdf", ".md", ".markdown"}:
         if mode != "audit" or set(categories or ()) != {"citation"} or target is not None or paragraph_indices is not None or skip_paragraph_indices:
             raise ValueError("PDF and Markdown support read-only, whole-document citation audit")
@@ -1202,7 +1233,8 @@ def run_unified_review(
         else:
             if (
                 f["classification"] in ("CONFIRMED_ERROR", "LIKELY_ERROR", "SCIENTIFIC_REVIEW")
-                or f["category"] in ("redundancy", "padding", "digression")
+                or f["category"] in ("redundancy", "padding", "digression", "scientific_hedging")
+                or (diacritization_mode is not None and f["category"] == "diacritization")
                 or (include_style and f["classification"] == "STYLE_SUGGESTION")
             ):
                 eligible_findings.append(f)
@@ -1489,51 +1521,58 @@ def run_unified_review(
             **res,
         }
 
+    if mode == "track-and-comments":
+        if t.suffix.lower() != ".docx":
+            raise ValueError("DOCX target required for track-and-comments mode")
+        res = apply_native_word_review(
+            s,
+            t,
+            eligible_findings,
+            hybrid=True,
+            attach_rationale_comments=attach_rationale_comments,
+            author=author,
+            author_by_category=author_by_category,
+            track_categories=set(track_categories) if track_categories is not None else None,
+            review_run_id=review_run_id,
+            manifest_path=review_manifest,
+            citation_graph=citation_graph,
+            selected_citation_ids=selected_set,
+        )
+        if categorized_report_written:
+            res["categorized_report_path"] = categorized_report_written
+        if "diacritization_review" in audit:
+            res["diacritization_review"] = audit["diacritization_review"]
+        return {**citation_report, **res}
+
     if mode == "track":
         if approved is not True or t.suffix.lower() != ".docx":
             raise ValueError("Explicit approved=True and new DOCX target required for track mode")
         replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
         if not replaceable:
-            raise ValueError("No single-category replacement findings for Track Changes")
-        first_cat = replaceable[0]["category"]
-        same_cat = [f for f in replaceable if f["category"] == first_cat]
-        with zipfile.ZipFile(s) as z:
-            safe_members(z)
-            root = load_main(z)
-            runs = track_eligible(root)
-            body_ps = root.xpath(".//w:body//w:p", namespaces=NS)
-            run_id_lookup = {id(r): idx for idx, r in enumerate(runs)}
-        edits = []
-        skipped_cross_run = []
-        used_run_indices = set()
-        for f in same_cat:
-            p = body_ps[f["location"]["paragraph_index"]]
-            p_runs = p.findall(tag("r"))
-            s_off, e_off = f["location"]["start"], f["location"]["end"]
-            pos = 0
-            hit = None
-            for rr in p_runs:
-                v = rr.find(tag("t")).text or ""
-                end = pos + len(v)
-                if pos <= s_off and e_off <= end:
-                    hit = (rr, v, pos)
-                    break
-                pos = end
-            if hit is None or id(hit[0]) not in run_id_lookup:
-                skipped_cross_run.append(f["finding_id"])
-                continue
-            r_idx = run_id_lookup[id(hit[0])]
-            if r_idx in used_run_indices:
-                skipped_cross_run.append(f["finding_id"])
-                continue
-            used_run_indices.add(r_idx)
-            rr, full_v, lo = hit
-            new_full = full_v[:s_off - lo] + f["suggestion"] + full_v[e_off - lo:]
-            edits.append({"index": r_idx, "original": full_v, "replacement": new_full, "category": first_cat})
-        if not edits:
-            raise ValueError("No eligible single-run edits available for Track Changes")
-        res = track_revisions(str(s), str(t), edits, first_cat)
-        return {"mode": "track", "skipped_cross_run_or_multi": skipped_cross_run, **citation_report, **res}
+            raise ValueError("No eligible replacement findings for Track Changes")
+        res = apply_native_word_review(
+            s,
+            t,
+            replaceable,
+            hybrid=False,
+            attach_rationale_comments=attach_rationale_comments,
+            author=author,
+            author_by_category=author_by_category,
+            track_categories=set(track_categories) if track_categories is not None else None,
+            review_run_id=review_run_id,
+            manifest_path=review_manifest,
+        )
+        if res["tracked_count"] == 0:
+            raise ValueError("No eligible edits available for Track Changes")
+        if categorized_report_written:
+            res["categorized_report_path"] = categorized_report_written
+        if "diacritization_review" in audit:
+            res["diacritization_review"] = audit["diacritization_review"]
+        return {
+            "skipped_cross_run_or_multi": [x.get("finding_id") for x in res.get("skipped_items", [])],
+            **citation_report,
+            **res,
+        }
 
     # corrected-paragraphs mode
     if approved is not True or t.suffix.lower() not in (".docx", ".html", ".json"):
@@ -1746,6 +1785,11 @@ def main():
     p.add_argument("--alkp-mode", choices=("OFF", "AUTO", "LITE", "STANDARD", "EXPERT"), default="OFF",
                    help="Optional ALKP contextual Arabic rule auditing mode")
     p.add_argument("--dia-proposed-json", help="Optional JSON file mapping paragraph indices to guarded candidate vocalized text")
+    p.add_argument("--author", default="SIRAG", help="Author name for native Word Track Changes and Comments")
+    p.add_argument("--author-by-category", action="store_true", help="Tag Word revisions/comments by Arabic category author for Show Markup filtering")
+    p.add_argument("--no-rationale-comments", action="store_true", help="Do not attach linked rationale comments to tracked revisions")
+    p.add_argument("--review-manifest", help="Path to write (track/track-and-comments) or read (decision-audit) review_manifest.json")
+    p.add_argument("--track-categories", nargs="+", help="Optional subset of direct categories allowed for Track Changes (others stay comments)")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
     p.add_argument("--v10-contract", help="Optional V10 task contract JSON enforcing local permissions and paths")
@@ -1804,6 +1848,11 @@ def main():
         categorized_report=a.categorized_report,
         alkp_mode=a.alkp_mode,
         diacritization_proposed_paragraphs=dia_prop,
+        author=a.author,
+        author_by_category=a.author_by_category,
+        attach_rationale_comments=not a.no_rationale_comments,
+        review_manifest=a.review_manifest,
+        track_categories=a.track_categories,
     )
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

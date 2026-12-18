@@ -1,6 +1,19 @@
 # Changelog
 
-**Current release version:** `4.6.0`.
+**Current release version:** `4.7.0`.
+
+## [4.7.0] — Native Word Hybrid Review (`track-and-comments`), Span-Level Track Changes, Clean Arabic RTL Comments, Modern Comments Preservation & Round-Trip Decision Audit — 2026-12-18
+
+- **Native Word Hybrid Review Engine (`scripts/word_native_review.py`, `scripts/unified_docx_review.py`):**
+  - Added **`track-and-comments`** mode and upgraded **`track`** mode to exact **span-level cross-run OOXML Track Changes (`w:del`/`w:ins`)** supporting multiple edits per paragraph and per run, pure deletions, pure insertions, replacements, and table cells (individually actionable via Microsoft Word **Accept / Reject**), with automatic fallback to anchored comments on mixed-formatting spans and dual reject-all/accept-all + protected-token verification invariants.
+  - Enforced strict disposition separation: direct textual fixes (`spelling`, `punctuation`, `grammar`, requested `diacritization`, optional `redundancy`/`padding`) emit genuine Track Changes + optional linked rationale comments, while substantive notes (`scientific`, `scientific_hedging`, `methodology`, `evidence`, `claim`, `citation`, `style`) stay **anchored Word Comments only** (never auto-mutating scientific wording even under Word's *Accept All*).
+  - Eliminated raw internal developer tokens (`STYLE_SUGGESTION`, `CONFIRMED_ERROR`, `NOMINAL`, `ARTICLE_OR_NOMINAL_SUFFIX`) from researcher-facing Arabic comments via natural Arabic morphological descriptions (`translate_morph_diagnosis_ar`), multi-paragraph RTL layout (`w:pPr/w:bidi`, `w:rPr/w:rtl`, `w:lang w:bidi="ar-SA"`), and optional **`author_by_category`** tagging (`SIRAG - إملاء وترقيم`, `SIRAG - تشكيل وضبط`, `SIRAG - منهج وأدلة`, etc.) for native Word *Show Markup → Specific People* filtering.
+  - Added safe preservation of pre-existing supervisor comments and **Modern Comments** parts (`word/commentsExtended.xml`, `word/commentsIds.xml`) plus Word 2013+ `compatibilityMode=15` and `<w:trackRevisions/>` in `word/settings.xml` so native **Resolve** (`Comment.Done`) works out of the box.
+- **Round-Trip Researcher Decision Audit & Pre-Submission Cleanliness Gate (`decision-audit`):**
+  - Added read-only `decision-audit` mode (and optional `review_manifest.json`) to inspect any Word-saved `.docx` (immune to Word re-numbering `@w:id` on save) and report accepted, rejected, and pending tracked revisions, resolved vs. open comments, and a strict `submission_ready` pre-submission gate.
+- **Full MCP/CLI Parity, Live Microsoft Word 16.0 COM Verification & Synced Release Bundles (`scripts/sirag_mcp.mjs`, `scripts/verify_word_native_review_com.py`, `tests/test_word_native_review.py`, `plugins/`):**
+  - Exposed `track-and-comments`, `decision-audit`, `author`, `author_by_category`, `attach_rationale_comments`, `track_categories`, and `review_manifest_path` across all `44` MCP/CLI tools (`sirag_review_manuscript`).
+  - Verified live in **Microsoft Word 16.0 COM** (`10/10` checks PASS in `reports/word_native_review_com_receipt.json`): individual `Accept`, individual `Reject`, comment `Resolve` (`Done = True` without modifying text), `Accept All` safety preserving methodological claims/numbers, PDF export, and round-trip `decision-audit` on Word-saved files.
 
 ## 4.6.0 — Strict Anti-Freelance Intake Gate, Launcher Summaries + Option 8 Auto-Select, Deep Research (WHY/HOW/WHAT) & Strengthening Packages (ح01–ح12) — 2026-12-18
 

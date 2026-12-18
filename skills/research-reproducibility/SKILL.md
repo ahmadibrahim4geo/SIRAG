@@ -2,7 +2,7 @@
 name: research-reproducibility
 description: "Record run IDs, hashes, versions, parameters, random seeds and validation; rerun where possible. DO NOT use to declare runs reproducible without clean-environment execution evidence and SHA-256 verification."
 metadata:
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 # research-reproducibility
 
