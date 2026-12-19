@@ -1,15 +1,33 @@
 {
-  "schema_version": "1.0",
-  "date": "2026-12-19",
+  "schema_version": "2.0",
+  "date": "2026-12-20",
   "plan_source": "../SIRAG_RESEARCH_DEVELOPMENT_PLAN_AR.md",
   "base_commit": "6651b50b3419288bc80c2a4ae71dd7d4dec45a68",
   "stages_implemented": ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7"],
+  "mode_wiring_summary": {
+    "internal_instruction_skills": 61,
+    "integration_directories_total": 16,
+    "executable_integrations": 3,
+    "reference_only_integrations": 13,
+    "local_executable_modules_wired_across_7_modes": 8,
+    "reference_auto_execution_forbidden": true
+  },
+  "windows_local_observations": {
+    "skill_md_sizes": {
+      "SKILL.md": { "bytes": 19255, "chars": 18840, "lines": 123, "approx_tokens_div4": 4710 },
+      "standalone/SKILL.md": { "bytes": 18963, "chars": 18548, "lines": 120, "approx_tokens_div4": 4637 }
+    },
+    "lra_capability_matrix_refreshed": "execution/LRA/CAPABILITY_MATRIX.json (v4.7.0, 44 tools, live SHA-256 schema hashes)",
+    "geolex_queue_exporter": "scripts/geolex/export_translation_queue.py (verified 20,263 / 2,486 / 17,777 / 0 human adjudicated)",
+    "e_t5_adjudication_kit": "benchmarks/manifests/e_t5_human_gold_protocol.json + scripts/e_t5_adjudication_kit.py (verified 0 human Gold records claimed)"
+  },
   "partial_items_status": [
     {
       "id": "R1",
       "area": "GeoLex Arabic coverage & review",
       "status_v14": "PARTIAL",
-      "honest_note": "20,263 total concepts (2,486 Arabic, 17,777 unresolved English placeholders, all review: pending). Bilingual research/geography query glossary added in S1 without fabricating GeoLex human adjudication."
+      "engineering_closure": "PASS",
+      "honest_note": "20,263 total concepts (2,486 Arabic, 17,777 unresolved English placeholders, all review: pending). Added domain-stratified human-review batch exporter & strict human adjudication validator (`scripts/geolex/export_translation_queue.py`) + S1 bilingual query glossary without fabricating machine translations or human approvals."
     },
     {
       "id": "R2",
@@ -21,49 +39,50 @@
       "id": "R3",
       "area": "ALKP M1-M4 quantitative expansion",
       "status_v14": "PARTIAL",
-      "honest_note": "50/50 banks verified at M0 baseline (558 rules, 132 held-out cases); M1-M4 volume expansion and independent blind stylistic panel (E-T5) remain optional roadmap."
+      "honest_note": "50/50 banks verified at M0 baseline (558 rules, 132 held-out cases); wired into all relevant modes via `alkp-arabic-linguistic-suite`. M1-M4 volume expansion and independent blind stylistic panel (E-T5) remain optional roadmap."
     },
     {
       "id": "R4",
       "area": "128 geospatial methods regional & primary validation",
       "status_v14": "PARTIAL",
-      "honest_note": "Added executable EO calibration, GSD detection QA, CRS/UTM guard, and ECMWF/Copernicus verification suites; E-T5 regional/field human validation remains DEFERRED_ROADMAP."
+      "honest_note": "Added executable EO calibration, GSD detection QA, CRS/UTM guard, ECMWF/Copernicus verification suites, `E-T5` human adjudication kit (`scripts/e_t5_adjudication_kit.py`), and 7-mode wiring; actual regional/field human validation remains DEFERRED_ROADMAP."
     },
     {
       "id": "R5",
       "area": "Desktop GIS probes, optional libs & hybrid OCR tables",
       "status_v14": "PARTIAL",
-      "honest_note": "Connected local_paper_corpus.py quality grading (`scan-poor`) to adapters/ocr/ocr_router.py and isolated optional dependencies in requirements-optional-research-geo.txt; ArcGIS Pro live timeout remains environment-dependent."
+      "honest_note": "Wired `local-ocr-router` (`adapters/ocr/ocr_router.py`) and `geospatial-engine-adapters` directly into the 7-mode control plane & Activation Ledger, connected `local_paper_corpus.py` quality grading to OCR routing, and isolated optional dependencies in `requirements-optional-research-geo.txt`; ArcGIS Pro live execution remains environment-dependent."
     },
     {
       "id": "R6",
       "area": "Multi-host E2E & Linux CI parity",
       "status_v14": "PARTIAL",
-      "honest_note": "All 10 platform skill archives and workspace sync rebuilt and isolated-verified on Windows; closed web UI hosts (ChatGPT/Claude.ai) and remote Linux Actions runner remain NOT_RUN locally."
+      "honest_note": "Measured real SKILL.md byte/token budgets, refreshed `execution/LRA/CAPABILITY_MATRIX.json` to v4.7.0 (44 tools), rebuilt and isolated-verified all 10 tracked platform archives + 14 release ZIPs on Windows; closed web UI hosts (ChatGPT/Claude.ai) and remote Linux Actions runner remain NOT_RUN locally."
     },
     {
       "id": "R7",
       "area": "Independent human Gold evaluation (E-T5)",
       "status_v14": "DEFERRED_ROADMAP",
-      "honest_note": "0 independent human Gold records claimed; automated deterministic suites never substitute for human expert review."
+      "engineering_closure": "PASS",
+      "honest_note": "Added zero-fabrication E-T5 human Gold protocol (`benchmarks/manifests/e_t5_human_gold_protocol.json`) and dual-rater Cohen's kappa / PABAK adjudication kit (`scripts/e_t5_adjudication_kit.py`); verified_human_gold_records remains honestly 0 until real domain experts adjudicate batches."
     },
     {
       "id": "R8",
       "area": "Multi-source citation verification, DataCite & dual retraction",
       "status_v14": "PASS",
-      "honest_note": "Implemented scripts/citation_verifier_batch.py (Crossref/DataCite/OpenAlex/arXiv + dual retraction + 9 statuses + idempotent --annotate), scripts/bib_hygiene.py, and scripts/citation_expansion.mjs with offline/mocked unit+integration verification."
+      "honest_note": "Implemented `scripts/citation_verifier_batch.py`, `scripts/bib_hygiene.py`, `scripts/citation_expansion.mjs`, refreshed `execution/LRA/CAPABILITY_MATRIX.json` (v4.7.0, 44 tools), and wired LRA + citation suite into the 7-mode control plane with full offline/mocked verification."
     },
     {
       "id": "R9",
       "area": "Structured geospatial, EO & climate product registry",
       "status_v14": "PASS",
-      "honest_note": "Added libraries/data-source-registry/weather_climate_products.json (ERA5/ERA5-Land/CARRA/CERRA/CAMS/ECMWF Open Data/MARS SYNOP-METAR/Sentinel-2/Landsat C2) and scripts/ecmwf_climate_adapter.py with keyless dry-run validation."
+      "honest_note": "Added `libraries/data-source-registry/weather_climate_products.json`, cross-linked all 15 categories in `libraries/data-source-registry/starter.json` while keeping honest UNVERIFIED access/rights flags, and verified `study_request`/`run_receipt`/`crs_measurement_guard` in `tests/integration/geodata-discovery.test.mjs`."
     },
     {
       "id": "R10",
       "area": "Canonical registry sync, strict action guard & archive integrity",
       "status_v14": "PASS",
-      "honest_note": "Preserved canonical 61 skills / 128 methods / 44 MCP=CLI tools / 16 roles / 7 bundled standalone references, enforced explicit UNSUPPORTED_ACTION rejection, synced plugins/full-bundle-files.json and all platform packages."
+      "honest_note": "Preserved canonical 61 skills / 128 methods / 44 MCP=CLI tools / 16 roles / 7 bundled standalone references, enforced explicit UNSUPPORTED_ACTION rejection, synced `plugins/full-bundle-files.json`, all 10 tracked platform packages, and `dist/release-v4.7.0/`."
     }
   ]
 }

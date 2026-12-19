@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "SIRAG-E-T5-HUMAN-GOLD-V1",
+  "status": "PROTOCOL_READY_AWAITING_HUMAN_RATERS",
+  "verified_human_gold_records": 0,
+  "fabrication_policy": "STRICT_ZERO_FABRICATION: Synthetic, LLM-generated, or self-rated records are never counted as E-T5 human Gold evidence.",
+  "covered_tracks": [
+    {
+      "track_id": "E-T5-ALKP",
+      "scope": "Arabic academic writing quality, ALKP stylistic naturalness, and ACR++ meaning preservation",
+      "minimum_independent_raters": 2,
+      "adjudicator_required_on_disagreement": true,
+      "blind_evaluation": true,
+      "target_agreement_metric": "cohens_kappa >= 0.70"
+    },
+    {
+      "track_id": "E-T5-GEOLEX",
+      "scope": "Arabic geographic terminology adjudication from the 17,777 unresolved GeoLex queue",
+      "minimum_independent_raters": 2,
+      "adjudicator_required_on_disagreement": true,
+      "blind_evaluation": false,
+      "target_agreement_metric": "cohens_kappa >= 0.75"
+    },
+    {
+      "track_id": "E-T5-GEO128",
+      "scope": "Regional & field primary validation of geospatial methods across non-synthetic study areas",
+      "minimum_independent_raters": 2,
+      "adjudicator_required_on_disagreement": true,
+      "blind_evaluation": false,
+      "target_agreement_metric": "method_validity_agreement >= 0.80"
+    }
+  ],
+  "required_rater_attestation_fields": [
+    "item_id",
+    "track_id",
+    "rater_a_id",
+    "rater_a_label",
+    "rater_b_id",
+    "rater_b_label",
+    "adjudicated_label",
+    "adjudicator_id",
+    "attestation_date_iso"
+  ]
+}

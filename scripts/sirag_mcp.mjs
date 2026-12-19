@@ -18,9 +18,11 @@ import { approveResearchBlueprint, buildSocraticRefinementState, createResearchB
 import {
   buildExecutionAccountabilityReport,
   executeCompatibilityPreflight,
+  executeLocalAdapterStage,
   executeRepositoryCatalogDiscovery,
   executeResearchLiteratureWithLra,
   inspectSkillAndIntegrationInventory,
+  resolveModeStageExecutables,
 } from "../core/role-router/integration-bridge.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit, auditAiResearchFailureModes, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift, evaluateReReviewGoalpostGuard } from "./academic_evidence.mjs";
@@ -1452,6 +1454,8 @@ export async function callMcpTool(name, args = {}) {
         if (act === "re_review_goalpost_guard") return evaluateReReviewGoalpostGuard(args.spec);
         if (act === "ai_failure_modes_audit") return auditAiResearchFailureModes(args.spec);
         if (act === "skill_integration_inventory") return inspectSkillAndIntegrationInventory();
+        if (act === "resolve_mode_executables") return resolveModeStageExecutables(args.spec.mode_id, args.spec.options ?? {});
+        if (act === "execute_local_adapter") return executeLocalAdapterStage(args.spec.ledger, args.spec.request ?? {});
         if (act === "research_lra_stage") {
           const req = { ...(args.spec.request ?? {}) };
           if (req.folder) req.folder = resolveContainedPath(req.folder, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });

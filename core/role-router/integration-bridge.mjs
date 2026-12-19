@@ -20,7 +20,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { auditActivationCompleteness } from "./skill-control-plane.mjs";
+import { INTERACTION_MODES_REGISTRY, auditActivationCompleteness } from "./skill-control-plane.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, "..", "..");
@@ -55,13 +55,224 @@ export function inspectSkillAndIntegrationInventory({ repo_root = REPO_ROOT } = 
     };
   });
 
+  const localModules = (map.local_executable_modules || []).map(entry => {
+    const absEntry = path.resolve(repo_root, entry.entrypoint);
+    const available = existsSync(absEntry);
+    return {
+      ...entry,
+      runtime_status: available ? "AVAILABLE" : "UNAVAILABLE_ON_HOST",
+    };
+  });
+
   return {
     schema_version: map.schema_version,
     counts: map.counts,
     artifact_kind_definitions: map.artifact_kind_definitions,
     internal_skills: map.internal_skills,
     integrations,
+    local_executable_modules: localModules,
   };
+}
+
+/**
+ * Resolve all executable integrations and local executable modules bound to any of the
+ * 7 canonical SIRAG interaction modes (`research`, `plan`, `mix`, `quick`, `guided`,
+ * `expert`, `delegated`), directly keyed to `INTERACTION_MODES_REGISTRY[modeId].required_stages`.
+ * Strictly excludes all 13 `reference_only` integrations from auto-execution.
+ */
+export function resolveModeStageExecutables(modeId, options = {}) {
+  const key = String(modeId || "").toLowerCase();
+  const modeSpec = INTERACTION_MODES_REGISTRY[key];
+  if (!modeSpec) {
+    throw Error(`UNKNOWN_INTERACTION_MODE: ${modeId}`);
+  }
+  const repoRoot = options.repo_root || REPO_ROOT;
+  const inv = inspectSkillAndIntegrationInventory({ repo_root: repoRoot });
+  const networkApproved = options.network_approved === true;
+  const ownerOptIn = options.owner_opt_in === true;
+
+  const execIntegrations = inv.integrations.filter(x => x.artifact_kind === "executable_tool" && Array.isArray(x.modes) && x.modes.includes(key));
+  const localMods = inv.local_executable_modules.filter(x => Array.isArray(x.modes) && x.modes.includes(key));
+
+  const stageBindings = modeSpec.required_stages.map(st => {
+    const boundIntegrations = execIntegrations
+      .filter(x => !x.stage_id || x.stage_id === st.stage_id || key !== "research")
+      .map(x => ({
+        id: x.id,
+        artifact_kind: x.artifact_kind,
+        entrypoint: x.entrypoint,
+        runtime_status: x.runtime_status,
+        network_policy: x.id === "literature-review-assistant" ? (networkApproved ? "ALLOW" : "DENY") : "DENY",
+        auto_execute: false,
+      }));
+    const boundLocalModules = localMods
+      .filter(m => Array.isArray(m.stages) && m.stages.includes(st.stage_id))
+      .map(m => ({
+        id: m.id,
+        artifact_kind: m.artifact_kind,
+        entrypoint: m.entrypoint,
+        runtime_status: m.runtime_status,
+        network_policy: m.network_policy === "OPT_IN" ? (networkApproved ? "ALLOW" : "DENY") : "DENY",
+        requires_explicit_owner_opt_in: m.requires_explicit_owner_opt_in === true,
+        owner_opt_in_granted: m.requires_explicit_owner_opt_in === true ? ownerOptIn : null,
+        auto_execute: false,
+      }));
+    return {
+      stage_id: st.stage_id,
+      title: st.title,
+      executable_integrations: boundIntegrations,
+      local_executable_modules: boundLocalModules,
+    };
+  });
+
+  return {
+    schema_version: "1.0",
+    mode_id: key,
+    canonical_name: modeSpec.canonical_name,
+    stage_bindings: stageBindings,
+    excluded_reference_only_ids: inv.integrations.filter(x => x.artifact_kind === "reference_only").map(x => x.id),
+    reference_auto_execution_forbidden: true,
+  };
+}
+
+/**
+ * Execute a registered local executable module/adapter (e.g. `local-ocr-router`,
+ * `ecmwf-climate-eo-suite`, `citation-verification-and-prisma-suite`, or opt-in
+ * `owner-project-file-validators`) bound to an existing Activation Ledger stage,
+ * emitting a standard Activation Ledger receipt (`EXECUTED_PASS` | `BLOCKED_EXTERNAL` | `SKIPPED_BY_USER`).
+ */
+export function executeLocalAdapterStage(ledger, request = {}, runtimeOptions = {}) {
+  if (!ledger || !ledger.ledger_sha256 || !ledger.mode_id) {
+    throw Error("Valid Activation Ledger required before executing local adapter stage");
+  }
+  const moduleId = String(request.module_id || "");
+  const stageId = String(request.stage_id || "");
+  const action = String(request.action || "probe");
+  const repoRoot = runtimeOptions.repo_root ? path.resolve(runtimeOptions.repo_root) : REPO_ROOT;
+  const map = loadSkillIntegrationMap();
+
+  // Never allow reference_only integration IDs through this executor
+  const refMatch = map.integrations.find(x => x.id === moduleId && x.artifact_kind === "reference_only");
+  if (refMatch) {
+    throw Error(`REFERENCE_ONLY_EXECUTION_FORBIDDEN: '${moduleId}' is reference_only and cannot be executed.`);
+  }
+
+  const modMeta = (map.local_executable_modules || []).find(m => m.id === moduleId);
+  if (!modMeta) {
+    throw Error(`UNKNOWN_LOCAL_MODULE: ${moduleId}`);
+  }
+
+  const baseReceipt = {
+    stage_id: stageId || modMeta.stages[0],
+    ledger_sha256: ledger.ledger_sha256,
+    mode_id: ledger.mode_id,
+    integration_id: moduleId,
+    artifact_kind: "executable_tool",
+  };
+
+  if (request.skip_by_user === true) {
+    return {
+      status: "SKIPPED_BY_USER",
+      receipt: { ...baseReceipt, status: "SKIPPED_BY_USER", decision_id: request.decision_id || "USER_SKIPPED_ADAPTER", reason: request.reason || "Skipped by user" },
+      output: null,
+    };
+  }
+
+  const absEntry = path.resolve(repoRoot, modMeta.entrypoint);
+  if (!existsSync(absEntry)) {
+    return {
+      status: "BLOCKED_EXTERNAL",
+      receipt: {
+        ...baseReceipt,
+        status: "BLOCKED_EXTERNAL",
+        reason: `Local module entrypoint unavailable at ${absEntry}`,
+        remedy: `Restore ${modMeta.entrypoint} before executing ${moduleId}.`,
+        impact: "SUBSTANTIVE",
+      },
+      output: null,
+    };
+  }
+
+  if (modMeta.requires_explicit_owner_opt_in === true && request.owner_opt_in !== true) {
+    return {
+      status: "BLOCKED_EXTERNAL",
+      receipt: {
+        ...baseReceipt,
+        status: "BLOCKED_EXTERNAL",
+        reason: `Explicit owner_opt_in=true required before running ${moduleId}.`,
+        remedy: "Obtain explicit researcher/owner opt-in before invoking non-invasive file-exchange validators.",
+        impact: "SUBSTANTIVE",
+      },
+      output: null,
+    };
+  }
+
+  const pyExe = runtimeOptions.python_exe || (process.platform === "win32" ? "python" : "python3");
+
+  if (moduleId === "local-ocr-router" && action === "probe") {
+    const code = "import json; from adapters.ocr.ocr_router import list_available_ocr_engines; print(json.dumps(list_available_ocr_engines()))";
+    const proc = spawnSync(pyExe, ["-c", code], { cwd: repoRoot, encoding: "utf8", timeout: 30_000, windowsHide: true });
+    if (proc.error || proc.status !== 0 || !proc.stdout?.trim()) {
+      return {
+        status: "BLOCKED_EXTERNAL",
+        receipt: { ...baseReceipt, status: "BLOCKED_EXTERNAL", reason: `OCR router probe failed: ${(proc.stderr || proc.error?.message || "no output").trim().slice(0, 240)}`, remedy: "Verify Python and adapters/ocr/ocr_router.py.", impact: "SUBSTANTIVE" },
+        output: null,
+      };
+    }
+    const out = JSON.parse(proc.stdout);
+    const digest = sha256Json(out);
+    return {
+      status: "EXECUTED_PASS",
+      receipt: { ...baseReceipt, status: "EXECUTED_PASS", tool_receipt_id: `ocr_probe:${digest.slice(0, 12)}`, artifact_sha256: digest, evidence_ref: `local-ocr-router:probe:ready=${out.engines_ready?.length ?? 0}` },
+      output: out,
+    };
+  }
+
+  if (moduleId === "ecmwf-climate-eo-suite" && (action === "list_products" || action === "search")) {
+    const proc = spawnSync(pyExe, [absEntry, "--stdin-json"], {
+      cwd: repoRoot,
+      input: JSON.stringify({ action: "search", query: String(request.payload?.query || "") }),
+      encoding: "utf8",
+      timeout: 30_000,
+      windowsHide: true,
+    });
+    if (proc.error || proc.status !== 0 || !proc.stdout?.trim()) {
+      return {
+        status: "BLOCKED_EXTERNAL",
+        receipt: { ...baseReceipt, status: "BLOCKED_EXTERNAL", reason: `ECMWF adapter failed: ${(proc.stderr || proc.error?.message || "no output").trim().slice(0, 240)}`, remedy: "Verify Python and scripts/ecmwf_climate_adapter.py.", impact: "SUBSTANTIVE" },
+        output: null,
+      };
+    }
+    const out = JSON.parse(proc.stdout);
+    const digest = sha256Json(out);
+    return {
+      status: "EXECUTED_PASS",
+      receipt: { ...baseReceipt, status: "EXECUTED_PASS", tool_receipt_id: `ecmwf:${digest.slice(0, 12)}`, artifact_sha256: digest, evidence_ref: `ecmwf-climate-eo-suite:list_products` },
+      output: out,
+    };
+  }
+
+  if (moduleId === "owner-project-file-validators" && action === "climate_qc") {
+    const records = Array.isArray(request.payload?.records) ? request.payload.records : [];
+    const code = "import json, sys; from adapters.owner_projects.owner_adapters import run_mirsad_climate_qc_adapter; print(json.dumps(run_mirsad_climate_qc_adapter(json.loads(sys.stdin.read()))))";
+    const proc = spawnSync(pyExe, ["-c", code], { cwd: repoRoot, input: JSON.stringify(records), encoding: "utf8", timeout: 30_000, windowsHide: true });
+    if (proc.error || proc.status !== 0 || !proc.stdout?.trim()) {
+      return {
+        status: "BLOCKED_EXTERNAL",
+        receipt: { ...baseReceipt, status: "BLOCKED_EXTERNAL", reason: `Owner climate QC validator failed: ${(proc.stderr || proc.error?.message || "no output").trim().slice(0, 240)}`, remedy: "Verify payload records and adapters/owner_projects/owner_adapters.py.", impact: "SUBSTANTIVE" },
+        output: null,
+      };
+    }
+    const out = JSON.parse(proc.stdout);
+    const digest = sha256Json(out);
+    return {
+      status: "EXECUTED_PASS",
+      receipt: { ...baseReceipt, status: "EXECUTED_PASS", tool_receipt_id: `owner_qc:${digest.slice(0, 12)}`, artifact_sha256: digest, evidence_ref: `owner-project-file-validators:climate_qc` },
+      output: out,
+    };
+  }
+
+  throw Error(`UNSUPPORTED_ACTION: ${moduleId}:${action}`);
 }
 
 /**

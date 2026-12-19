@@ -6,7 +6,8 @@
     "integration_directories_total": 16,
     "executable_integrations": 3,
     "reference_only_integrations": 13,
-    "external_registry_candidates": 186
+    "external_registry_candidates": 186,
+    "local_executable_modules": 8
   },
   "artifact_kind_definitions": {
     "instruction_file": "Markdown skill specification (`skills/*/SKILL.md`) guiding behavior; never constitutes executed runtime evidence by itself.",
@@ -1392,7 +1393,10 @@
       "entrypoint": "integrations/compatibility-checks/preflight.mjs",
       "modes": [
         "plan",
-        "research"
+        "research",
+        "mix",
+        "expert",
+        "delegated"
       ],
       "stage_id": "feasibility_and_data_matrix",
       "requires_prior_stage": "scope_and_identity",
@@ -1522,7 +1526,9 @@
       "modes": [
         "research",
         "expert",
-        "guided"
+        "guided",
+        "mix",
+        "delegated"
       ],
       "stage_id": "data_and_evidence_gate",
       "requires_prior_stage": "plan_approval",
@@ -1588,7 +1594,9 @@
       "entrypoint": "integrations/repository-discovery/resolve.mjs",
       "modes": [
         "plan",
-        "research"
+        "research",
+        "guided",
+        "delegated"
       ],
       "stage_id": "data_and_evidence_gate",
       "requires_prior_stage": "plan_approval",
@@ -1614,6 +1622,268 @@
         "read_metadata_only"
       ],
       "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    }
+  ],
+  "local_executable_modules": [
+    {
+      "id": "local-ocr-router",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "adapters/ocr/ocr_router.py",
+      "supporting_files": [
+        "adapters/ocr/waraqa_adapter.py",
+        "adapters/ocr/paddleocr_vl_adapter.py",
+        "adapters/ocr/waraqa_to_source_jsonl.py"
+      ],
+      "modes": [
+        "research",
+        "mix",
+        "quick",
+        "guided",
+        "delegated"
+      ],
+      "stages": [
+        "data_and_evidence_gate",
+        "ordered_selected_stages",
+        "direct_execution",
+        "scoped_execution",
+        "autonomous_execution_with_stop_gates"
+      ],
+      "permissions": [
+        "read",
+        "run(local_offline)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "invocation": "adapters/ocr/ocr_router.py (list_available_ocr_engines / ocr_image_auto) / sirag_audit_long_pdf",
+      "output": "3-tier local offline OCR readiness & extracted draft text with confidence bounds",
+      "execution_evidence": "ocr_probe_receipt / ocr_confidence_receipt"
+    },
+    {
+      "id": "geospatial-engine-adapters",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/geospatial_capabilities.py",
+      "supporting_files": [
+        "adapters/geospatial/python_geo_adapter.py",
+        "adapters/geospatial/qgis_adapter.py",
+        "adapters/geospatial/arcgis_pro_adapter.py",
+        "adapters/geospatial/arcmap_adapter.py",
+        "adapters/geospatial/spatial_db_adapter.py"
+      ],
+      "modes": [
+        "plan",
+        "research",
+        "expert",
+        "guided",
+        "delegated"
+      ],
+      "stages": [
+        "feasibility_and_data_matrix",
+        "data_and_evidence_gate",
+        "evidence_bound_drafting",
+        "full_evidence_and_method_audit",
+        "scoped_execution",
+        "autonomous_execution_with_stop_gates"
+      ],
+      "permissions": [
+        "read",
+        "run(opt-in_desktop_or_python)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "invocation": "sirag_geo_capabilities / sirag_geo_execute",
+      "output": "Detected Python GIS, QGIS, ArcGIS Pro, ArcMap, and SpatialDB capability probe",
+      "execution_evidence": "engine_probe_receipt"
+    },
+    {
+      "id": "ecmwf-climate-eo-suite",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/ecmwf_climate_adapter.py",
+      "supporting_files": [
+        "scripts/eo_calibration_and_detection.py",
+        "scripts/crs_measurement_guard.py",
+        "libraries/data-source-registry/weather_climate_products.json"
+      ],
+      "modes": [
+        "plan",
+        "research",
+        "expert",
+        "quick"
+      ],
+      "stages": [
+        "feasibility_and_data_matrix",
+        "data_and_evidence_gate",
+        "evidence_bound_drafting",
+        "full_evidence_and_method_audit",
+        "direct_execution"
+      ],
+      "permissions": [
+        "read",
+        "network(opt-in_for_live_download)"
+      ],
+      "network_policy": "OPT_IN",
+      "auto_execute": false,
+      "invocation": "sirag_geo_execute(action=ecmwf_climate|eo_calibration_detection|crs_measurement_guard)",
+      "output": "Dry-run climate/EO product specs, UTM/CRS measurement guards, and radiometric QA",
+      "execution_evidence": "eo_climate_qa_receipt"
+    },
+    {
+      "id": "citation-verification-and-prisma-suite",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/citation_verifier_batch.py",
+      "supporting_files": [
+        "scripts/bib_hygiene.py",
+        "scripts/citation_expansion.mjs",
+        "scripts/prisma_dedupe_and_flow.py",
+        "scripts/research_knowledge_graph.py"
+      ],
+      "modes": [
+        "research",
+        "expert",
+        "mix",
+        "quick",
+        "guided"
+      ],
+      "stages": [
+        "data_and_evidence_gate",
+        "self_critique_re",
+        "full_evidence_and_method_audit",
+        "ordered_selected_stages",
+        "direct_execution",
+        "scoped_execution"
+      ],
+      "permissions": [
+        "read",
+        "network(opt-in_for_doi_lookup)"
+      ],
+      "network_policy": "OPT_IN",
+      "auto_execute": false,
+      "invocation": "sirag_verify_reference / sirag_review_flow / sirag_audit_academic_evidence:citation_expansion",
+      "output": "9-status DOI/retraction audit, BibTeX hygiene, citation snowballing, and PRISMA flow counts",
+      "execution_evidence": "citation_audit_receipt / prisma_flow_receipt"
+    },
+    {
+      "id": "statistical-and-reproducibility-suite",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/stat_assumption_audit.py",
+      "supporting_files": [
+        "scripts/units_uncertainty_audit.py",
+        "scripts/reproducibility_packager.py",
+        "scripts/paper_card_verifier.py",
+        "scripts/local_paper_corpus.py"
+      ],
+      "modes": [
+        "research",
+        "expert",
+        "mix",
+        "delegated"
+      ],
+      "stages": [
+        "evidence_bound_drafting",
+        "self_critique_re",
+        "assembly_and_delivery_qa",
+        "full_evidence_and_method_audit",
+        "strict_delivery_qa",
+        "ordered_selected_stages",
+        "delivery_and_activation_qa"
+      ],
+      "permissions": [
+        "read",
+        "write(opt-in_for_repro_bundle)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "invocation": "sirag_numeric_consistency / sirag_audit_academic_evidence / sirag_export_provenance",
+      "output": "Statistical assumption checks, unit/uncertainty propagation, and RO-Crate reproducibility manifest",
+      "execution_evidence": "stat_repro_receipt"
+    },
+    {
+      "id": "alkp-arabic-linguistic-suite",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/tr_dia_mcp_bridge.py",
+      "supporting_files": [
+        "scripts/acr_document_engine.py",
+        "core/acr/acr-engine-v12.mjs"
+      ],
+      "modes": [
+        "research",
+        "mix",
+        "quick",
+        "guided",
+        "expert"
+      ],
+      "stages": [
+        "mix_language_and_rigor_core",
+        "ordered_selected_stages",
+        "direct_execution",
+        "scoped_execution",
+        "self_critique_re"
+      ],
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "invocation": "sirag_diacritize_arabic / sirag_reduce_content / sirag_translate_audit / sirag_audit_academic_text",
+      "output": "Diacritized Arabic text, ACR++ rationalization report, and ALKP linguistic checks",
+      "execution_evidence": "arabic_language_receipt"
+    },
+    {
+      "id": "delivery-and-project-scaffolding",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "scripts/delivery_finalizer.py",
+      "supporting_files": [
+        "scripts/research_project.py",
+        "scripts/geospatial_delivery.py",
+        "scripts/licensed_media_discovery.py"
+      ],
+      "modes": [
+        "plan",
+        "research",
+        "mix",
+        "expert",
+        "delegated"
+      ],
+      "stages": [
+        "approval_and_handoff_choice",
+        "visuals_coproduction_gate",
+        "assembly_and_delivery_qa",
+        "delivery_and_activation_qa",
+        "strict_delivery_qa"
+      ],
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "invocation": "sirag_build_formatted_docx / sirag_export_provenance / scripts/delivery_finalizer.py",
+      "output": "Organized project folder, verified delivery manifest (schema_version 2.0), and redacted paths",
+      "execution_evidence": "delivery_finalizer_receipt"
+    },
+    {
+      "id": "owner-project-file-validators",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "adapters/owner_projects/owner_adapters.py",
+      "supporting_files": [],
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stages": [
+        "evidence_bound_drafting",
+        "full_evidence_and_method_audit"
+      ],
+      "permissions": [
+        "read",
+        "owner_opt_in(explicit)"
+      ],
+      "network_policy": "DENY",
+      "auto_execute": false,
+      "requires_explicit_owner_opt_in": true,
+      "invocation": "adapters/owner_projects/owner_adapters.py (opt-in read-only file-exchange validation only)",
+      "output": "Non-invasive file-exchange QA checks (climate QC, spectral NDVI, gravity pipe slope)",
+      "execution_evidence": "owner_adapter_qa_receipt"
     }
   ]
 }

@@ -16,9 +16,11 @@ import {
   assertExecutableIntegration,
   buildExecutionAccountabilityReport,
   executeCompatibilityPreflight,
+  executeLocalAdapterStage,
   executeRepositoryCatalogDiscovery,
   executeResearchLiteratureWithLra,
   inspectSkillAndIntegrationInventory,
+  resolveModeStageExecutables,
 } from "../../core/role-router/integration-bridge.mjs";
 import { callMcpTool } from "../../scripts/sirag_mcp.mjs";
 
@@ -221,4 +223,78 @@ test("Scenario 5 & 6: Standalone LRA CLI stays working, and compatibility-checks
   assert.equal(mcpInv.counts.internal_instruction_skills, 61);
   assert.equal(mcpInv.counts.executable_integrations, 3);
   assert.equal(mcpInv.counts.reference_only_integrations, 13);
+  assert.equal(mcpInv.counts.local_executable_modules, 8);
+  assert.equal(mcpInv.local_executable_modules.every(m => m.runtime_status === "AVAILABLE"), true);
+});
+
+test("Scenario 7: All 7 SIRAG modes resolve wired local adapters cleanly with zero reference_only auto-execution", async () => {
+  const modes = ["research", "plan", "mix", "quick", "guided", "expert", "delegated"];
+  for (const modeId of modes) {
+    const resolved = resolveModeStageExecutables(modeId);
+    assert.equal(resolved.mode_id, modeId);
+    assert.equal(resolved.reference_auto_execution_forbidden, true);
+    assert.equal(resolved.excluded_reference_only_ids.length, 13);
+    const totalMods = resolved.stage_bindings.reduce((acc, s) => acc + s.local_executable_modules.length, 0);
+    assert.ok(totalMods > 0, `Mode ${modeId} should bind at least one local executable module`);
+  }
+
+  // Verify via MCP surface as well
+  const mcpRes = await callMcpTool("sirag_audit_academic_evidence", {
+    spec: { action: "resolve_mode_executables", mode_id: "mix" },
+  });
+  assert.equal(mcpRes.mode_id, "mix");
+  assert.equal(mcpRes.excluded_reference_only_ids.length, 13);
+
+  // Execute live offline local-ocr-router probe & ecmwf-climate-eo-suite list_products
+  const handoff = makeApprovedHandoff({ policy: "local_only", network_approved: false });
+  const ocrRes = executeLocalAdapterStage(handoff.activation_ledger, {
+    stage_id: "data_and_evidence_gate",
+    module_id: "local-ocr-router",
+    action: "probe",
+  });
+  assert.equal(ocrRes.status, "EXECUTED_PASS");
+  assert.equal(ocrRes.receipt.status, "EXECUTED_PASS");
+  assert.ok(Array.isArray(ocrRes.output.engines_ready));
+
+  const ecmwfRes = executeLocalAdapterStage(handoff.activation_ledger, {
+    stage_id: "data_and_evidence_gate",
+    module_id: "ecmwf-climate-eo-suite",
+    action: "list_products",
+  });
+  assert.equal(ecmwfRes.status, "EXECUTED_PASS");
+  assert.ok(ecmwfRes.output.count >= 6);
+
+  // Opt-in owner validator must block without explicit owner_opt_in=true
+  const ownerBlocked = executeLocalAdapterStage(handoff.activation_ledger, {
+    stage_id: "evidence_bound_drafting",
+    module_id: "owner-project-file-validators",
+    action: "climate_qc",
+    payload: { records: [{ tmin_c: 10, tmax_c: 25, precip_mm: 2 }] },
+  });
+  assert.equal(ownerBlocked.status, "BLOCKED_EXTERNAL");
+  assert.match(ownerBlocked.receipt.reason, /owner_opt_in/i);
+
+  const ownerAllowed = executeLocalAdapterStage(handoff.activation_ledger, {
+    stage_id: "evidence_bound_drafting",
+    module_id: "owner-project-file-validators",
+    action: "climate_qc",
+    owner_opt_in: true,
+    payload: { records: [{ tmin_c: 10, tmax_c: 25, precip_mm: 2 }] },
+  });
+  assert.equal(ownerAllowed.status, "EXECUTED_PASS");
+  assert.equal(ownerAllowed.output.valid_count, 1);
+
+  // Missing entrypoint emits honest BLOCKED_EXTERNAL (no phantom success)
+  const missingEntry = executeLocalAdapterStage(
+    handoff.activation_ledger,
+    { stage_id: "data_and_evidence_gate", module_id: "local-ocr-router", action: "probe" },
+    { repo_root: path.join(os.tmpdir(), "nonexistent-sirag-root-xyz") }
+  );
+  assert.equal(missingEntry.status, "BLOCKED_EXTERNAL");
+
+  // Reference-only ID throws REFERENCE_ONLY_EXECUTION_FORBIDDEN
+  assert.throws(
+    () => executeLocalAdapterStage(handoff.activation_ledger, { stage_id: "data_and_evidence_gate", module_id: "mirsad", action: "probe" }),
+    /REFERENCE_ONLY_EXECUTION_FORBIDDEN/
+  );
 });

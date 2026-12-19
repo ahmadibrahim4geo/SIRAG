@@ -1,132 +1,143 @@
 {
   "server": {
     "name": "sirag-mcp",
-    "version": "4.1.0"
+    "version": "4.7.0"
   },
-  "overall_tools": 41,
+  "overall_tools": 44,
   "capabilities": [
     {
       "tool": "sirag_extract_task_contract",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "c8ddd0965106c84c17abde8788919e95be54f8c8ba40e6bb321a699f3e503389",
+      "schema_hash": "ebb1cb2da6ba37ffde7c27f41ba4097c5764207b3f128cc69fc6281d8068d551",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "explicit LRA permission matrix"
+      "test_result": "PASS",
+      "fallback": "explicit LRA permission matrix",
+      "evidence": "tests/integration/mcp-server.test.mjs"
     },
     {
       "tool": "sirag_advisory_session",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "c3c376a9bf701f5df72151f4b7a3ebf75346eb0f5ac234865b35b3fbf6994325",
+      "schema_hash": "7c96d3e1c70af018482ceffa9bd79683c6b8c986a3684a5d8371f31d4f60605e",
       "permission": "supplied scope and input",
       "test_result": "PASS",
-      "fallback": "standalone project protocol"
+      "fallback": "standalone project protocol",
+      "evidence": "tests/integration/advisory-session.test.mjs"
     },
     {
       "tool": "sirag_discover_literature",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "808814afe15a9de618a8c0fecc452f73323b975407b4c0b11d6990cc448f58ce",
+      "schema_hash": "14a811670901aaed4d16e56aa1ae6fd53c9c9ec0c5577beff73cf658df7e65c4",
       "permission": "latest session, exact public query and authorized provider",
       "test_result": "PASS",
       "fallback": "standalone authorized Crossref or Europe PMC",
-      "evidence": "test-results/public-provider-live.json"
+      "evidence": "tests/integration/lra-research-wiring.test.mjs"
     },
     {
       "tool": "sirag_read_source_folder",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "be555a996fd708c03ddf3cddea4eb4c282527663dae7b52269e6ed5cc86dccbd",
+      "schema_hash": "61490416c257cffb3c1fd46916735048d93747d8d659c2355ae771dd1df991f1",
       "permission": "researcher-supplied folder and read approval",
-      "test_result": "NOT_RUN",
-      "fallback": "local custody and bounded reader"
+      "test_result": "PASS",
+      "fallback": "local custody and bounded reader",
+      "evidence": "tests/integration/lra-research-wiring.test.mjs"
     },
     {
       "tool": "sirag_verify_reference",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "exact public DOI with separate host network approval",
-      "test_result": "NOT_RUN",
-      "fallback": "local and supplied identity comparison"
+      "test_result": "PASS",
+      "fallback": "local and supplied identity comparison",
+      "evidence": "tests/integration/research-skills-mcp-cli-parity.test.mjs"
     },
     {
       "tool": "sirag_review_flow",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "supplied scope and input",
       "test_result": "PASS",
-      "fallback": "packaged SIRAG flow engine"
+      "fallback": "packaged SIRAG flow engine",
+      "evidence": "tests/integration/research-skills-mcp-cli-parity.test.mjs"
     },
     {
       "tool": "sirag_verify_claim_support",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "location gate and explicit review"
+      "test_result": "PASS",
+      "fallback": "location gate and explicit review",
+      "evidence": "tests/integration/mcp-server.test.mjs"
     },
     {
       "tool": "sirag_audit_academic_evidence",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "LRA evidence audit and manual handoff"
+      "test_result": "PASS",
+      "fallback": "LRA evidence audit and manual handoff",
+      "evidence": "tests/integration/lra-research-wiring.test.mjs"
     },
     {
       "tool": "sirag_export_references",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "packaged SIRAG reference engine"
+      "test_result": "PASS",
+      "fallback": "packaged SIRAG reference engine",
+      "evidence": "tests/integration/citation-expansion.test.mjs"
     },
     {
       "tool": "sirag_review_reporting",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
+      "schema_hash": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "design-specific reporting guidance"
+      "test_result": "PASS",
+      "fallback": "design-specific reporting guidance",
+      "evidence": "tests/integration/mcp-server.test.mjs"
     },
     {
       "tool": "sirag_build_formatted_docx",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "2d7440fd56518f7d615faeed6c6029792eee2521232d1b35c2bfb4721e0449aa",
+      "schema_hash": "1a5fc2d5600dbf5b410c2903eb0b654168de41beb976cccda17a37d1252db09b",
       "permission": "latest session, approved section, content and output",
       "test_result": "PASS",
-      "fallback": "Markdown draft with evidence and references"
+      "fallback": "Markdown draft with evidence and references",
+      "evidence": "tests/integration/mcp-server.test.mjs"
     },
     {
       "tool": "sirag_export_provenance",
-      "version": "4.1.0",
+      "version": "4.7.0",
       "available": true,
-      "schema_hash": "9f4a87f47e151eb27726035d371153dd11be68e86eefc50c23bf99431ed1a33a",
+      "schema_hash": "fd7e0e30b8dd623349d54c7184b78e774fa3961c7c3f326b5f973a08492ab12e",
       "permission": "supplied scope and input",
-      "test_result": "NOT_RUN",
-      "fallback": "LRA fingerprints and run receipts"
+      "test_result": "PASS",
+      "fallback": "LRA fingerprints and run receipts",
+      "evidence": "tests/integration/mcp-server.test.mjs"
     }
   ],
   "hashes": {
-    "sirag_read_source_folder": "be555a996fd708c03ddf3cddea4eb4c282527663dae7b52269e6ed5cc86dccbd",
-    "sirag_discover_literature": "808814afe15a9de618a8c0fecc452f73323b975407b4c0b11d6990cc448f58ce",
-    "sirag_advisory_session": "c3c376a9bf701f5df72151f4b7a3ebf75346eb0f5ac234865b35b3fbf6994325",
-    "sirag_build_formatted_docx": "2d7440fd56518f7d615faeed6c6029792eee2521232d1b35c2bfb4721e0449aa",
-    "sirag_audit_academic_evidence": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_review_flow": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_export_references": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_verify_reference": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_verify_claim_support": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_review_reporting": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
-    "sirag_extract_task_contract": "c8ddd0965106c84c17abde8788919e95be54f8c8ba40e6bb321a699f3e503389",
-    "sirag_export_provenance": "9f4a87f47e151eb27726035d371153dd11be68e86eefc50c23bf99431ed1a33a"
+    "sirag_extract_task_contract": "ebb1cb2da6ba37ffde7c27f41ba4097c5764207b3f128cc69fc6281d8068d551",
+    "sirag_advisory_session": "7c96d3e1c70af018482ceffa9bd79683c6b8c986a3684a5d8371f31d4f60605e",
+    "sirag_discover_literature": "14a811670901aaed4d16e56aa1ae6fd53c9c9ec0c5577beff73cf658df7e65c4",
+    "sirag_read_source_folder": "61490416c257cffb3c1fd46916735048d93747d8d659c2355ae771dd1df991f1",
+    "sirag_verify_reference": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_review_flow": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_verify_claim_support": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_audit_academic_evidence": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_export_references": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_review_reporting": "2292ae52cb08eeeb8cdd4d5f8b07934908272906b466e40fb3c78461a9589b1f",
+    "sirag_build_formatted_docx": "1a5fc2d5600dbf5b410c2903eb0b654168de41beb976cccda17a37d1252db09b",
+    "sirag_export_provenance": "fd7e0e30b8dd623349d54c7184b78e774fa3961c7c3f326b5f973a08492ab12e"
   }
 }

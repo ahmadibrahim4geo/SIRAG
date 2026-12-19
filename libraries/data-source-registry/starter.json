@@ -9,7 +9,11 @@
       "https://www.ecmwf.int/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/weather_climate_products.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_CDS_TOKEN"
   },
   {
     "category": "المرئيات الفضائية",
@@ -20,7 +24,12 @@
       "https://dataspace.copernicus.eu/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/weather_climate_products.json",
+      "libraries/data-source-registry/discovery-candidates.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_ACCOUNT"
   },
   {
     "category": "الارتفاعات والتضاريس",
@@ -29,7 +38,11 @@
       "https://search.asf.alaska.edu/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/discovery-candidates.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_EARTHDATA"
   },
   {
     "category": "السكان والعمران",
@@ -40,7 +53,11 @@
       "https://population.un.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/discovery-candidates.json"
+    ],
+    "access_tier_hint": "FREE_OPEN"
   },
   {
     "category": "الاقتصاد والتنمية",
@@ -51,7 +68,11 @@
       "https://data.un.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN"
   },
   {
     "category": "الزراعة",
@@ -60,7 +81,11 @@
       "https://www.fao.org/faostat/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN"
   },
   {
     "category": "التربة والبيئة",
@@ -71,7 +96,11 @@
       "https://openlandmap.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN"
   },
   {
     "category": "الجيولوجيا",
@@ -80,7 +109,11 @@
       "https://www.usgs.gov/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_NATIONAL"
   },
   {
     "category": "البحار والأعماق",
@@ -90,7 +123,12 @@
       "https://marine.copernicus.eu/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/weather_climate_products.json",
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_ACCOUNT"
   },
   {
     "category": "الطرق والمعالم والخدمات",
@@ -100,7 +138,11 @@
       "https://overturemaps.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/discovery-candidates.json"
+    ],
+    "access_tier_hint": "FREE_OPEN"
   },
   {
     "category": "الحدود",
@@ -109,7 +151,11 @@
       "https://www.geoboundaries.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/discovery-candidates.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_OFFICIAL"
   },
   {
     "category": "مصر",
@@ -118,7 +164,11 @@
       "https://www.capmas.gov.eg/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "OFFICIAL_NATIONAL_CHECK_RIGHTS"
   },
   {
     "category": "المخاطر والحرائق والزلازل",
@@ -128,7 +178,11 @@
       "https://earthquake.usgs.gov/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_OR_API_KEY"
   },
   {
     "category": "التنوع الحيوي",
@@ -138,7 +192,11 @@
       "https://www.inaturalist.org/"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/sources_manifest.json"
+    ],
+    "access_tier_hint": "FREE_OPEN_WITH_SENSITIVITY_GUARD"
   },
   {
     "category": "فهارس بيانات وموارد",
@@ -148,6 +206,11 @@
       "https://developers.google.com/earth-engine/datasets"
     ],
     "access": "UNVERIFIED",
-    "rights": "UNVERIFIED"
+    "rights": "UNVERIFIED",
+    "structured_registry_refs": [
+      "libraries/data-source-registry/discovery-candidates.json",
+      "libraries/data-source-registry/weather_climate_products.json"
+    ],
+    "access_tier_hint": "DIRECTORY_INDEX_VERIFY_SOURCE"
   }
 ]
