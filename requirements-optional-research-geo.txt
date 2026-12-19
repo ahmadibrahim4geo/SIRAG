@@ -1,0 +1,33 @@
+# SIRAG Optional Research, Statistics, Geospatial, EO, and Climate Dependencies
+# ---------------------------------------------------------------------------
+# Core SIRAG (44 MCP/CLI tools, paper-card verifier, citation verifier,
+# knowledge graph builder, PRISMA 2020 flow/deduper, Sentinel-2 offset check,
+# ECMWF plan/dry-run/catalog adapter, and CRS UTM guard) runs on Node.js +
+# Python 3.9+ standard library with ZERO third-party dependencies.
+#
+# Install any subset below in an isolated environment (e.g. .venv or uv) only
+# when executing optional advanced statistical, GIS, PDF-to-Markdown, or
+# authorized ECMWF/Copernicus data retrieval workflows.
+
+# Optional statistical assumptions, effect sizes & power analysis (S6)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+statsmodels>=0.14.6
+pingouin>=0.6.0
+uncertainties>=3.1
+
+# Optional geospatial vector/raster & object-detection QA (S5)
+shapely>=2.0
+pyproj>=3.6
+geopandas>=1.0
+rasterio>=1.3
+
+# Optional PDF-to-page-marked Markdown & graph analytics (S2/S3)
+pypdf>=4.0
+pymupdf4llm>=0.0.17
+networkx>=3.2
+
+# Optional authorized ECMWF/Copernicus climate retrieval & thermal comfort (S5)
+# earthkit-data[cds]>=0.10
+# thermofeel>=2.0

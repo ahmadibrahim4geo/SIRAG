@@ -341,3 +341,136 @@ export function detectClaimStrengthDrift({ before_claims = null, after_claims = 
   limitations: "Lexical/epistemic marker comparison across aligned claim IDs; semantic review is required before approving any wording change.",
  };
 }
+
+/**
+ * S6 Clean-Room: Re-Review Goalpost Guard & Commitment Ledger Verifier.
+ * Freezes rubric criteria across revision rounds (Yardstick Continuity),
+ * enforces hash-bound manifest freshness, tracks must_fix/should_fix/consider
+ * items with edit & recheck evidence, and blocks arbitrary moving of goalposts
+ * unless an explicit documented escalation exception is provided.
+ */
+export function evaluateReReviewGoalpostGuard({
+ frozen_rubric_ids = [],
+ expected_manifest_sha256 = null,
+ observed_manifest_sha256 = null,
+ commitments = [],
+ new_issues = [],
+ escalation_exceptions = [],
+} = {}) {
+ if (!Array.isArray(frozen_rubric_ids) || !frozen_rubric_ids.length) {
+  throw Error("frozen_rubric_ids required for yardstick continuity");
+ }
+ const rubricSet = new Set(frozen_rubric_ids.map(String));
+ const issues = [];
+
+ if (expected_manifest_sha256 && observed_manifest_sha256 && expected_manifest_sha256 !== observed_manifest_sha256) {
+  issues.push({
+   code: "MANIFEST_HASH_MISMATCH",
+   severity: "blocking",
+   detail: "Manuscript/input manifest hash changed from bound review round; re-verification required.",
+  });
+ }
+
+ const commitmentSummary = { must_fix_open: 0, must_fix_resolved: 0, should_fix_open: 0, consider_open: 0 };
+ const auditedCommitments = [];
+ for (const c of (Array.isArray(commitments) ? commitments : [])) {
+  if (!c || !nonempty(c.id) || !["must_fix", "should_fix", "consider"].includes(c.priority)) {
+   throw Error("Each commitment requires id and priority (must_fix|should_fix|consider)");
+  }
+  const resolved = c.status === "resolved" && nonempty(c.edit_locator) && nonempty(c.recheck_evidence);
+  if (c.priority === "must_fix") {
+   if (resolved) commitmentSummary.must_fix_resolved++;
+   else {
+    commitmentSummary.must_fix_open++;
+    issues.push({ code: "UNRESOLVED_MUST_FIX", severity: "blocking", commitment_id: c.id, detail: "must_fix commitment lacks edit_locator or recheck_evidence." });
+   }
+  } else if (!resolved) {
+   if (c.priority === "should_fix") commitmentSummary.should_fix_open++;
+   else commitmentSummary.consider_open++;
+  }
+  auditedCommitments.push({ id: c.id, priority: c.priority, verified_resolved: resolved, edit_locator: c.edit_locator ?? null, recheck_evidence: c.recheck_evidence ?? null });
+ }
+
+ const excMap = new Map();
+ for (const ex of (Array.isArray(escalation_exceptions) ? escalation_exceptions : [])) {
+  if (ex && nonempty(ex.issue_id) && nonempty(ex.justification)) excMap.set(ex.issue_id, ex);
+ }
+
+ const blockedGoalpostMoves = [];
+ for (const ni of (Array.isArray(new_issues) ? new_issues : [])) {
+  if (!ni || !nonempty(ni.id)) continue;
+  const outsideRubric = !ni.rubric_id || !rubricSet.has(String(ni.rubric_id));
+  if (outsideRubric && ni.severity === "blocking" && !excMap.has(ni.id)) {
+   blockedGoalpostMoves.push({
+    issue_id: ni.id,
+    rubric_id: ni.rubric_id ?? null,
+    status: "BLOCKED_GOALPOST_DRIFT",
+    reason: "New blocking criterion outside frozen rubric requires an explicit documented escalation_exception.",
+   });
+   issues.push({ code: "GOALPOST_DRIFT_BLOCKED", severity: "blocking", issue_id: ni.id });
+  }
+ }
+
+ const hasBlocking = issues.some(i => i.severity === "blocking");
+ return {
+  schema_version: "1.0",
+  status: hasBlocking ? "RE_REVIEW_BLOCKED" : "RE_REVIEW_VERIFIED",
+  yardstick_frozen_count: rubricSet.size,
+  manifest_fresh: !expected_manifest_sha256 || expected_manifest_sha256 === observed_manifest_sha256,
+  commitment_summary: commitmentSummary,
+  commitments: auditedCommitments,
+  blocked_goalpost_moves: blockedGoalpostMoves,
+  issues,
+  auto_edit_allowed: false,
+ };
+}
+
+const AI_FAILURE_MODES = [
+ "M1_impl_bug_passing_self_review",
+ "M2_hallucinated_citation",
+ "M3_hallucinated_result",
+ "M4_shortcut_reliance",
+ "M5_bug_reframed_as_insight",
+ "M6_methodology_fabrication",
+ "M7_early_frame_lock",
+];
+
+/**
+ * S6 Clean-Room: Audit the 7 AI-Assisted Research Failure Modes at intermediate/final integrity gates.
+ */
+export function auditAiResearchFailureModes({ stage = "final_integrity", checks = {} } = {}) {
+ const findings = [];
+ let checked = 0;
+ let failed = 0;
+ for (const mode of AI_FAILURE_MODES) {
+  const entry = checks?.[mode];
+  if (!entry || typeof entry !== "object") {
+   findings.push({ mode, status: "NOT_CHECKED", evidence: null });
+   continue;
+  }
+  checked++;
+  const st = String(entry.status || "NOT_CHECKED").toUpperCase();
+  const hasEv = nonempty(entry.evidence);
+  if (st === "FAIL" || (st === "PASS" && !hasEv)) {
+   failed++;
+   findings.push({
+    mode,
+    status: st === "FAIL" ? "FAIL" : "FAIL_MISSING_EVIDENCE",
+    evidence: entry.evidence ?? null,
+    note: st === "PASS" && !hasEv ? "PASS claim rejected without explicit check evidence." : (entry.note ?? null),
+   });
+  } else {
+   findings.push({ mode, status: st, evidence: entry.evidence ?? null, note: entry.note ?? null });
+  }
+ }
+ const overall = failed > 0 ? "FAIL_BLOCKING" : (checked === AI_FAILURE_MODES.length ? "PASS" : "PARTIAL_PENDING");
+ return {
+  schema_version: "1.0",
+  stage,
+  status: overall,
+  modes_total: AI_FAILURE_MODES.length,
+  modes_checked: checked,
+  modes_failed: failed,
+  findings,
+ };
+}

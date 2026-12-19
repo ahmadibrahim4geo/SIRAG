@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {discoverLiterature,discoverOpenAlex,discoverDoaj,discoverLiteratureMulti,decodeAbstractInvertedIndex,normalizeScholarTitle} from "../../scripts/literature_discovery.mjs";
+import test from "node:test";import assert from "node:assert/strict";import {discoverLiterature,discoverOpenAlex,discoverDoaj,discoverLiteratureMulti,decodeAbstractInvertedIndex,normalizeScholarTitle,planDeepSearchStrategy} from "../../scripts/literature_discovery.mjs";
 const q="geographical accessibility method comparison";
 const contract={allowed_actions:["network"],forbidden_actions:[],action_approvals:["network"],network_policy:"ALLOW",approved_public_search_query:q,query_contains_private_data:false};
 test("literature network and exact public query gates",async()=>{let calls=0;const fetcher=async()=>{calls++;throw Error("unexpected")};for(const c of [{...contract,network_policy:"DENY"},{...contract,approved_public_search_query:"another"},{...contract,query_contains_private_data:true}])assert.equal((await discoverLiterature(q,c,{fetcher})).status,"BLOCKED");assert.equal(calls,0)});
@@ -67,4 +67,68 @@ test("retraction takes precedence and DOI-less matches go to review", async () =
   assert.equal(result.possible_duplicates[0].status,"REVIEW_REQUIRED");
   assert.equal(result.possible_duplicates[0].candidates.length,2);
  }
+});
+
+test("S1 planDeepSearchStrategy separates Arabic/English queries, tracks full query_plan_sha256, and defers untranslatable languages", () => {
+ const baseEra5 = planDeepSearchStrategy({
+  topic: "Urban heat",
+  aoi: "Cairo",
+  method_terms: ["ERA5"],
+  languages: ["ar", "en"],
+  local_corpus: [{ id: "p1", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }],
+  finer: { feasible: 4, interesting: 5, novel: 4, ethical: 5, relevant: 5 },
+  sub_questions: [{ question: "How does UHI vary across Cairo?", data_need: "ERA5 + stations", method: "trend", boundary: "Greater Cairo" }],
+ });
+ const baseEra5Repeat = planDeepSearchStrategy({
+  topic: "Urban heat",
+  aoi: "Cairo",
+  method_terms: ["ERA5"],
+  languages: ["ar", "en"],
+  local_corpus: [{ id: "p1", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }],
+  finer: { feasible: 4, interesting: 5, novel: 4, ethical: 5, relevant: 5 },
+  sub_questions: [{ question: "How does UHI vary across Cairo?", data_need: "ERA5 + stations", method: "trend", boundary: "Greater Cairo" }],
+ });
+ const landsatPlan = planDeepSearchStrategy({
+  topic: "Urban heat",
+  aoi: "Cairo",
+  method_terms: ["Landsat"],
+  languages: ["ar", "en"],
+  local_corpus: [{ id: "p1", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }],
+ });
+ const changedCorpusContent = planDeepSearchStrategy({
+  topic: "Urban heat",
+  aoi: "Cairo",
+  method_terms: ["ERA5"],
+  languages: ["ar", "en"],
+  local_corpus: [{ id: "p1", sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }],
+  finer: { feasible: 4, interesting: 5, novel: 4, ethical: 5, relevant: 5 },
+  sub_questions: [{ question: "How does UHI vary across Cairo?", data_need: "ERA5 + stations", method: "trend", boundary: "Greater Cairo" }],
+ });
+
+ // Legacy strategy_id stays backward-compatible while query_plan_sha256 catches term and file-content changes
+ assert.equal(baseEra5.strategy_id, landsatPlan.strategy_id);
+ assert.equal(baseEra5.query_plan_sha256, baseEra5Repeat.query_plan_sha256);
+ assert.notEqual(baseEra5.query_plan_sha256, landsatPlan.query_plan_sha256);
+ assert.notEqual(baseEra5.query_plan_sha256, changedCorpusContent.query_plan_sha256);
+
+ // Arabic and English queries are genuinely localized while preserving invariant tokens like ERA5
+ const arQ = baseEra5.planned_queries.find(x => x.language === "ar");
+ const enQ = baseEra5.planned_queries.find(x => x.language === "en");
+ assert.equal(arQ.query_status, "PLANNED_READY");
+ assert.match(arQ.query_template, /الحرارة الحضرية/);
+ assert.match(arQ.query_template, /القاهرة/);
+ assert.match(arQ.query_template, /ERA5/);
+ assert.match(enQ.query_template, /Urban heat/);
+ assert.notEqual(arQ.query_template, enQ.query_template);
+ assert.equal(arQ.executed, false);
+ assert.equal(baseEra5.query_execution_ledger.network_steps_disabled, true);
+ assert.equal(baseEra5.query_execution_ledger.executed.length, 0);
+ assert.equal(baseEra5.finer_assessment.status, "EVALUATED");
+
+ // Untranslatable language is deferred rather than falsely emitted as English
+ const deferred = planDeepSearchStrategy({ topic: "Hypothetical unmapped topic", languages: ["fr", "en"] });
+ const frQ = deferred.planned_queries.find(x => x.language === "fr");
+ assert.equal(frQ.query_status, "DEFERRED_TRANSLATION_REQUIRED");
+ assert.equal(frQ.query_template, null);
+ assert.equal(deferred.deferred_language_coverage.some(x => x.language === "fr"), true);
 });

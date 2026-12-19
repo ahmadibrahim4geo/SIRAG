@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "plan_source": "../SIRAG_RESEARCH_DEVELOPMENT_PLAN_AR.md",
+  "base_commit": "6651b50b3419288bc80c2a4ae71dd7d4dec45a68",
+  "stages_implemented": ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7"],
+  "partial_items_status": [
+    {
+      "id": "R1",
+      "area": "GeoLex Arabic coverage & review",
+      "status_v14": "PARTIAL",
+      "honest_note": "20,263 total concepts (2,486 Arabic, 17,777 unresolved English placeholders, all review: pending). Bilingual research/geography query glossary added in S1 without fabricating GeoLex human adjudication."
+    },
+    {
+      "id": "R2",
+      "area": "Arabic diacritization AUD-03 / P15",
+      "status_v14": "PARTIAL",
+      "honest_note": "External 1,000-paragraph 7-discipline licensed full-diacritized MSA corpus remains absent outside Quran/Amazon/PADT/Sadeed closing suite."
+    },
+    {
+      "id": "R3",
+      "area": "ALKP M1-M4 quantitative expansion",
+      "status_v14": "PARTIAL",
+      "honest_note": "50/50 banks verified at M0 baseline (558 rules, 132 held-out cases); M1-M4 volume expansion and independent blind stylistic panel (E-T5) remain optional roadmap."
+    },
+    {
+      "id": "R4",
+      "area": "128 geospatial methods regional & primary validation",
+      "status_v14": "PARTIAL",
+      "honest_note": "Added executable EO calibration, GSD detection QA, CRS/UTM guard, and ECMWF/Copernicus verification suites; E-T5 regional/field human validation remains DEFERRED_ROADMAP."
+    },
+    {
+      "id": "R5",
+      "area": "Desktop GIS probes, optional libs & hybrid OCR tables",
+      "status_v14": "PARTIAL",
+      "honest_note": "Connected local_paper_corpus.py quality grading (`scan-poor`) to adapters/ocr/ocr_router.py and isolated optional dependencies in requirements-optional-research-geo.txt; ArcGIS Pro live timeout remains environment-dependent."
+    },
+    {
+      "id": "R6",
+      "area": "Multi-host E2E & Linux CI parity",
+      "status_v14": "PARTIAL",
+      "honest_note": "All 10 platform skill archives and workspace sync rebuilt and isolated-verified on Windows; closed web UI hosts (ChatGPT/Claude.ai) and remote Linux Actions runner remain NOT_RUN locally."
+    },
+    {
+      "id": "R7",
+      "area": "Independent human Gold evaluation (E-T5)",
+      "status_v14": "DEFERRED_ROADMAP",
+      "honest_note": "0 independent human Gold records claimed; automated deterministic suites never substitute for human expert review."
+    },
+    {
+      "id": "R8",
+      "area": "Multi-source citation verification, DataCite & dual retraction",
+      "status_v14": "PASS",
+      "honest_note": "Implemented scripts/citation_verifier_batch.py (Crossref/DataCite/OpenAlex/arXiv + dual retraction + 9 statuses + idempotent --annotate), scripts/bib_hygiene.py, and scripts/citation_expansion.mjs with offline/mocked unit+integration verification."
+    },
+    {
+      "id": "R9",
+      "area": "Structured geospatial, EO & climate product registry",
+      "status_v14": "PASS",
+      "honest_note": "Added libraries/data-source-registry/weather_climate_products.json (ERA5/ERA5-Land/CARRA/CERRA/CAMS/ECMWF Open Data/MARS SYNOP-METAR/Sentinel-2/Landsat C2) and scripts/ecmwf_climate_adapter.py with keyless dry-run validation."
+    },
+    {
+      "id": "R10",
+      "area": "Canonical registry sync, strict action guard & archive integrity",
+      "status_v14": "PASS",
+      "honest_note": "Preserved canonical 61 skills / 128 methods / 44 MCP=CLI tools / 16 roles / 7 bundled standalone references, enforced explicit UNSUPPORTED_ACTION rejection, synced plugins/full-bundle-files.json and all platform packages."
+    }
+  ]
+}

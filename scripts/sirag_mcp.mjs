@@ -9,15 +9,16 @@ import { fileURLToPath } from "node:url";
 import { catalogCandidates } from "./geodata_discovery.mjs";
 import { dataSourceProduct, discoverDataSourceProduct } from "./source_products.mjs";
 import { buildCorpusHandoff, buildThreeWayLiteratureScan, discoverLiteratureMulti, planDeepSearchStrategy } from "./literature_discovery.mjs";
+import { buildLocalReadingMap, expandCitationNetworkBounded } from "./citation_expansion.mjs";
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
 import { auditActivationCompleteness, autoSelectModeForResearcher, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
 import { approveResearchBlueprint, buildSocraticRefinementState, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
-import { academicEvidenceAudit, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift } from "./academic_evidence.mjs";
+import { academicEvidenceAudit, auditAiResearchFailureModes, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift, evaluateReReviewGoalpostGuard } from "./academic_evidence.mjs";
 import { citationCardFromBibliography } from "../core/evidence/evidence-ledger-v10.mjs";
-import { evaluateScreeningCalibration, reviewFlow, sampleDualExclusionsForAudit } from "./systematic_review_flow.mjs";
+import { applyHumanOverrides, detectNearMissExclusions, evaluateScreeningCalibration, flagPromptInjectionInRecords, reviewFlow, sampleDualExclusionsForAudit, validateLabelCodeConsistency } from "./systematic_review_flow.mjs";
 import { exportReferences, restoreReferenceExport } from "./references.mjs";
 import { buildAiDisclosureRecord, buildLiteratureReadingCard, checkReportingChecklist, synthesizeLiteratureComparison, verifyBibliographyBatch, verifyBoundClaimSupport, verifyClaimSupport } from "./citation_integrity.mjs";
 import { compareFormulations } from "./advisor_engine.mjs";
@@ -1341,7 +1342,15 @@ export async function callMcpTool(name, args = {}) {
           throw Error("Source folder differs from current session folder");
         }
       }
-      const folder = resolveContainedPath(args.folder, { mustExist: true, directory: true });
+      const folder = resolveContainedPath(args.folder, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+      if (args.corpus_index_action !== undefined) {
+        const cact = String(args.corpus_index_action);
+        if (!["convert", "index", "query"].includes(cact)) throw Error(`UNSUPPORTED_ACTION: ${cact}`);
+        const payload = { ...(args.corpus_payload ?? {}), action: cact };
+        if (payload.source_path) payload.source_path = resolveContainedPath(payload.source_path, { mustExist: true, allowTemp: args.allow_temp === true });
+        if (payload.db_path) payload.db_path = resolveContainedPath(payload.db_path, { mustExist: false, allowTemp: args.allow_temp === true });
+        return runPythonScript("local_paper_corpus.py", ["--stdin-json"], JSON.stringify(payload));
+      }
       if (args.ocr_authorized === true) {
         const ocrArgs = [folder, "--ocr-authorized", "--ocr-language", args.ocr_language ?? "ara+eng"];
         if (args.include_text === true) ocrArgs.push("--include-text");
@@ -1351,8 +1360,18 @@ export async function callMcpTool(name, args = {}) {
       }
       return runPythonScript("research_source_folder.py", args.include_text === true ? [folder, "--include-text"] : [folder]);
     }
-    case "sirag_discover_geodata":
+    case "sirag_discover_geodata": {
+      if (args.action !== undefined) {
+        if (args.action === "weather_product") {
+          return runPythonScript("ecmwf_climate_adapter.py", ["--stdin-json"], JSON.stringify(args.payload ?? { action: "search", query: args.query ?? "" }));
+        }
+        if (args.action === "study_request") {
+          return runPythonScript("ecmwf_climate_adapter.py", ["--stdin-json"], JSON.stringify({ action: "study_request", request: args.request, incoming_receipt: args.incoming_receipt }));
+        }
+        throw Error(`UNSUPPORTED_ACTION: ${args.action}`);
+      }
       return catalogCandidates(args.query, args.limit ?? 20, { access_tier: args.access_tier });
+    }
     case "sirag_discover_literature": {
       if (args.local_index !== undefined) {
         if (args.approve_network === true || args.providers !== undefined) throw Error("Select either local or public-provider discovery");
@@ -1389,25 +1408,76 @@ export async function callMcpTool(name, args = {}) {
       return planPageBudget(args);
     case "sirag_source_learning_plan":
       return buildSourceLearningMatrix(args.sources);
-    case "sirag_audit_academic_evidence":
-      if (args.spec?.action === "claim_drift") return detectClaimStrengthDrift(args.spec);
-      if (args.spec?.action === "build_claim_registry") return buildInWritingClaimRegistry(args.spec);
-      if (args.spec?.action === "claim_registry_gate") return auditClaimRegistryGate(args.spec.registry, args.spec);
-      if (args.spec?.action === "reading_card") return buildLiteratureReadingCard(args.spec.card ?? args.spec);
-      if (args.spec?.action === "synthesize_cards") return synthesizeLiteratureComparison(args.spec.cards, args.spec);
-      if (args.spec?.action === "three_way_scan") return buildThreeWayLiteratureScan(args.spec.papers, args.spec);
-      if (args.spec?.action === "deep_search_plan") return planDeepSearchStrategy(args.spec);
-      if (args.spec?.action === "corpus_handoff") return buildCorpusHandoff(args.spec);
-      if (args.spec?.action === "socratic_refine") return buildSocraticRefinementState(args.spec);
-      if (args.spec?.action === "auto_select_mode") return autoSelectModeForResearcher(args.spec);
+    case "sirag_audit_academic_evidence": {
+      const act = args.spec?.action;
+      if (act !== undefined) {
+        if (act === "claim_drift") return detectClaimStrengthDrift(args.spec);
+        if (act === "build_claim_registry") return buildInWritingClaimRegistry(args.spec);
+        if (act === "claim_registry_gate") return auditClaimRegistryGate(args.spec.registry, args.spec);
+        if (act === "reading_card") return buildLiteratureReadingCard(args.spec.card ?? args.spec);
+        if (act === "synthesize_cards") return synthesizeLiteratureComparison(args.spec.cards, args.spec);
+        if (act === "three_way_scan") return buildThreeWayLiteratureScan(args.spec.papers, args.spec);
+        if (act === "deep_search_plan") return planDeepSearchStrategy(args.spec);
+        if (act === "corpus_handoff") return buildCorpusHandoff(args.spec);
+        if (act === "socratic_refine") return buildSocraticRefinementState(args.spec);
+        if (act === "auto_select_mode") return autoSelectModeForResearcher(args.spec);
+        if (act === "citation_expansion") return buildLocalReadingMap(args.spec);
+        if (act === "citation_expansion_network") {
+          return await expandCitationNetworkBounded({ ...args.spec, contract: narrowMcpPublicContract(args, args.spec.contract ?? args.contract) });
+        }
+        if (act === "paper_card_verify") {
+          const payload = { ...args.spec };
+          if (payload.source_path) {
+            payload.source_path = resolveContainedPath(payload.source_path, { mustExist: true, allowTemp: args.allow_temp === true });
+          }
+          return runPythonScript("paper_card_verifier.py", ["--stdin-json"], JSON.stringify(payload));
+        }
+        if (act === "knowledge_graph") {
+          const payload = { ...args.spec };
+          if (payload.out_dir) {
+            payload.out_dir = resolveContainedPath(payload.out_dir, { mustExist: false, allowTemp: args.allow_temp === true });
+          }
+          return runPythonScript("research_knowledge_graph.py", ["--stdin-json"], JSON.stringify(payload));
+        }
+        if (act === "reproducibility_statement") {
+          return runPythonScript("reproducibility_packager.py", ["--stdin-json"], JSON.stringify(args.spec));
+        }
+        if (act === "re_review_goalpost_guard") return evaluateReReviewGoalpostGuard(args.spec);
+        if (act === "ai_failure_modes_audit") return auditAiResearchFailureModes(args.spec);
+        throw Error(`UNSUPPORTED_ACTION: ${act}`);
+      }
       return args.spec.study_evidence === undefined ? academicEvidenceAudit(args.spec) : auditStudyEvidence(args.spec.study_evidence);
-    case "sirag_review_flow":
-      if (args.spec?.action === "sample_exclusions") return sampleDualExclusionsForAudit(args.spec);
-      if (args.spec?.action === "calibration") return evaluateScreeningCalibration(args.spec);
+    }
+    case "sirag_review_flow": {
+      const act = args.spec?.action;
+      if (act !== undefined) {
+        if (act === "sample_exclusions") return sampleDualExclusionsForAudit(args.spec);
+        if (act === "calibration") return evaluateScreeningCalibration(args.spec);
+        if (act === "dedupe_records") return runPythonScript("prisma_dedupe_and_flow.py", ["--stdin-json"], JSON.stringify({ action: "dedupe", sources: args.spec.sources ?? [] }));
+        if (act === "prisma_flow_render") return runPythonScript("prisma_dedupe_and_flow.py", ["--stdin-json"], JSON.stringify({ action: "prisma_flow", spec: args.spec.prisma_spec ?? args.spec, format: args.spec.format ?? "mermaid", allow_unlogged: args.spec.allow_unlogged === true }));
+        if (act === "near_miss_recheck") return detectNearMissExclusions(args.spec.records, args.spec.keyword_groups);
+        if (act === "human_overrides") return applyHumanOverrides(args.spec.records, args.spec.overrides);
+        if (act === "label_code_check") return validateLabelCodeConsistency(args.spec.decisions, args.spec.allowed_exclusion_codes);
+        if (act === "prompt_injection_scan") return flagPromptInjectionInRecords(args.spec.records);
+        throw Error(`UNSUPPORTED_ACTION: ${act}`);
+      }
       return reviewFlow(args.spec);
+    }
     case "sirag_export_references":
       return args.spec.restore ? restoreReferenceExport(args.spec.restore) : exportReferences(args.spec.records, args.spec.options);
     case "sirag_verify_reference": {
+      if (args.spec?.action !== undefined) {
+        const vact = args.spec.action;
+        if (vact === "bib_lint") return runPythonScript("bib_hygiene.py", ["--stdin-json"], JSON.stringify({ action: "lint", bib_text: args.spec.bib_text ?? "" }));
+        if (vact === "convert_refs") return runPythonScript("bib_hygiene.py", ["--stdin-json"], JSON.stringify({ action: "convert", content: args.spec.content ?? "", source_format: args.spec.source_format ?? "bibtex", target_format: args.spec.target_format ?? "csl-json" }));
+        if (vact === "fulltext_status") return runPythonScript("bib_hygiene.py", ["--stdin-json"], JSON.stringify({ action: "fulltext_status", records: args.spec.records ?? [], local_files: args.spec.local_files ?? [] }));
+        if (vact === "multi_source_bib_verify") {
+          const eff = narrowMcpPublicContract(args, args.spec.contract ?? args.contract);
+          const netOk = args.spec.network_approved === true && eff?.network_policy === "ALLOW";
+          return runPythonScript("citation_verifier_batch.py", ["--stdin-json"], JSON.stringify({ ...args.spec, network_approved: netOk }));
+        }
+        throw Error(`UNSUPPORTED_ACTION: ${vact}`);
+      }
       const { annotation_target_path, write_approved, references, options, contract } = args.spec;
       const wantsFile = annotation_target_path !== undefined;
       let target = null;
@@ -1591,8 +1661,14 @@ export async function callMcpTool(name, args = {}) {
       }
       return checkDelegatedStopGate(sess, args.payload ?? {});
     }
-    case "sirag_numeric_consistency":
+    case "sirag_numeric_consistency": {
+      const nact = args.action ?? args.payload?.action;
+      if (nact === "stat_assumptions") return runPythonScript("stat_assumption_audit.py", ["--stdin-json"], JSON.stringify({ action: "assumptions", ...(args.payload ?? args) }));
+      if (nact === "stat_power") return runPythonScript("stat_assumption_audit.py", ["--stdin-json"], JSON.stringify({ action: "power", ...(args.payload ?? args) }));
+      if (nact === "audit_units") return runPythonScript("units_uncertainty_audit.py", ["--stdin-json"], JSON.stringify({ action: "audit_units", ...(args.payload ?? args) }));
+      if (nact === "propagate_uncertainty") return runPythonScript("units_uncertainty_audit.py", ["--stdin-json"], JSON.stringify({ action: "propagate", ...(args.payload ?? args) }));
       return runPythonScript("numeric_consistency.py", [], JSON.stringify(args.payload ?? {}));
+    }
     case "sirag_multi_layer_review":
       return runMultiLayerReview(args.doc, args.options ?? {});
     case "sirag_examiner_review":
@@ -1761,6 +1837,15 @@ export async function callMcpTool(name, args = {}) {
         });
         if (!auth.authorized) return auth;
         return { status: "PLAN_AUTHORIZED_FOR_EXECUTION", execution_allowed: true, compiled, authorization: auth };
+      }
+      if (act === "crs_measurement_guard") {
+        return runPythonScript("crs_measurement_guard.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
+      }
+      if (act === "eo_calibration_detection") {
+        return runPythonScript("eo_calibration_and_detection.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
+      }
+      if (act === "ecmwf_climate") {
+        return runPythonScript("ecmwf_climate_adapter.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
       }
       throw Error(`Unsupported sirag_geo_execute action: ${act}`);
     }

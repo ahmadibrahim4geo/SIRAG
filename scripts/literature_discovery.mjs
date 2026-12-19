@@ -356,6 +356,169 @@ export async function discoverLiteratureMulti(query,contract,{providers,rows=10,
 const DEEP_SEARCH_MODES=new Set(["quick_brief","three_way_scan","socratic","full_synthesis"]);
 const ALLOWED_SCAN_ACCESS=new Set(["FULL_TEXT","ABSTRACT_ONLY","ABSTRACT_AVAILABLE","METADATA_ONLY","UNAVAILABLE"]);
 
+const INVARIANT_TECHNICAL_TERMS=new Set([
+ "ERA5","ERA5-LAND","NDVI","NDWI","NDMI","NDBI","NBR","EVI","DNBR",
+ "LANDSAT","SENTINEL-2","SENTINEL-1","MODIS","CAMS","CDS","ADS","DEM",
+ "SRTM","ALOS","GIS","GEOAI","PRISMA","STAC","SAR","IPCC","WMO","ECMWF",
+ "CARRA","CERRA","IFS","AIFS","SYNOP","METAR","DOI","ORCID","EPSG","WGS84",
+ "UTM","GPKG","GEOTIFF","NETCDF","GRIB","GRIB2","ZARR","SWMM","PHREEQC","MODFLOW"
+]);
+
+const BILINGUAL_GEO_RESEARCH_GLOSSARY=[
+ ["urban heat island","الجزر الحرارية الحضرية"],
+ ["urban heat","الحرارة الحضرية"],
+ ["heat island","الجزيرة الحرارية"],
+ ["nile delta","دلتا النيل"],
+ ["cairo","القاهرة"],
+ ["egypt","مصر"],
+ ["alexandria","الإسكندرية"],
+ ["red sea","البحر الأحمر"],
+ ["sinai","سيناء"],
+ ["air temperature","حرارة الهواء"],
+ ["surface temperature","حرارة السطح"],
+ ["land surface temperature","درجة حرارة سطح الأرض"],
+ ["vegetation greenness","اخضرار الغطاء النباتي"],
+ ["vegetation cover","الغطاء النباتي"],
+ ["vegetation","الغطاء النباتي"],
+ ["land cover","الغطاء الأرضي"],
+ ["land use","استخدامات الأراضي"],
+ ["climate change","التغير المناخي"],
+ ["climate","المناخ"],
+ ["precipitation","الهطول المطري"],
+ ["rainfall","الأمطار"],
+ ["drought","الجفاف"],
+ ["flood","الفيضانات"],
+ ["groundwater","المياه الجوفية"],
+ ["water resources","الموارد المائية"],
+ ["hydrology","الهيدرولوجيا"],
+ ["soil erosion","تعرية التربة"],
+ ["soil","التربة"],
+ ["remote sensing","الاستشعار عن بعد"],
+ ["object detection","كشف الأجسام"],
+ ["tree crown","تيجان الأشجار"],
+ ["urban growth","النمو العمراني"],
+ ["accessibility","إمكانية الوصول"],
+ ["spatial analysis","التحليل المكاني"],
+ ["systematic review","المراجعة المنهجية"],
+ ["air quality","جودة الهواء"],
+ ["coastal erosion","تآكل السواحل"],
+ ["sea level rise","ارتفاع مستوى سطح البحر"],
+];
+
+function hasArabicScript(s){return /[\u0600-\u06FF]/.test(String(s??""));}
+function hasLatinScript(s){return /[A-Za-z]/.test(String(s??""));}
+function isInvariantToken(term){
+ const up=String(term??"").trim().toUpperCase();
+ return INVARIANT_TECHNICAL_TERMS.has(up) || /^[A-Z]{2,}[0-9-]*$/.test(String(term??"").trim()) || /^\d{4}(?:[-–]\d{4})?$/.test(String(term??"").trim());
+}
+
+function canonicalizeForHash(value){
+ if(Array.isArray(value))return value.map(canonicalizeForHash);
+ if(value&&typeof value==="object"){
+  return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonicalizeForHash(value[k])]));
+ }
+ return value;
+}
+
+function localizeTermForLanguage(term,targetLang){
+ const trimmed=String(term??"").trim();
+ if(!trimmed)return {term:null,status:"EMPTY"};
+ if(isInvariantToken(trimmed))return {term:trimmed,status:"INVARIANT"};
+ const lower=trimmed.toLowerCase();
+ if(targetLang==="ar"){
+  if(hasArabicScript(trimmed))return {term:trimmed,status:"NATIVE"};
+  for(const [en,ar] of BILINGUAL_GEO_RESEARCH_GLOSSARY){
+   if(lower===en)return {term:ar,status:"GLOSSARY_MAPPED"};
+  }
+  let replaced=trimmed, matched=false;
+  for(const [en,ar] of BILINGUAL_GEO_RESEARCH_GLOSSARY){
+   const re=new RegExp(`\\b${en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}\\b`,"ig");
+   if(re.test(replaced)){replaced=replaced.replace(re,ar);matched=true;}
+  }
+  if(matched&&hasArabicScript(replaced)&&!/[A-Za-z]{4,}/.test(replaced.replace(/\b(?:ERA5|NDVI|NDWI|Landsat|Sentinel-2|MODIS|CAMS|GIS|GeoAI|DEM|SAR|STAC|PRISMA)\b/gi,""))){
+   return {term:replaced.trim(),status:"GLOSSARY_MAPPED"};
+  }
+  return {term:null,status:"DEFERRED_TRANSLATION_REQUIRED"};
+ }
+ if(targetLang==="en"){
+  if(hasLatinScript(trimmed)&&!hasArabicScript(trimmed))return {term:trimmed,status:"NATIVE"};
+  const normAr=normalizeScholarTitle(trimmed);
+  for(const [en,ar] of BILINGUAL_GEO_RESEARCH_GLOSSARY){
+   if(normAr===normalizeScholarTitle(ar))return {term:en,status:"GLOSSARY_MAPPED"};
+  }
+  return {term:null,status:"DEFERRED_TRANSLATION_REQUIRED"};
+ }
+ return {term:null,status:"DEFERRED_TRANSLATION_REQUIRED"};
+}
+
+function adaptProviderQuery(provider,terms){
+ const cleanTerms=terms.filter(Boolean);
+ const joined=cleanTerms.join(" AND ");
+ if(provider==="openalex")return cleanTerms.map(t=>/\s/.test(t)?`"${t}"`:t).join(" ");
+ if(provider==="crossref")return cleanTerms.join(" ");
+ if(provider==="doaj")return joined;
+ if(provider==="hal"||provider==="openaire")return cleanTerms.map(t=>/\s/.test(t)?`"${t}"`:t).join(" AND ");
+ return joined;
+}
+
+function fingerprintLocalCorpus(corpusList){
+ return corpusList.map((entry,idx)=>{
+  if(typeof entry==="string"){
+   return {index:idx,ref:entry,sha256:createHash("sha256").update(`path:${entry}`).digest("hex")};
+  }
+  if(entry&&typeof entry==="object"){
+   const ref=clean(entry.id??entry.path??entry.title??`item_${idx}`,300);
+   const sha=typeof entry.sha256==="string"&&/^[a-f0-9]{16,64}$/i.test(entry.sha256.trim())
+    ? entry.sha256.trim().toLowerCase()
+    : createHash("sha256").update(JSON.stringify(canonicalizeForHash({
+       ref,
+       content:entry.content??null,
+       version:entry.version??null,
+       size:entry.size??null,
+      }))).digest("hex");
+   return {index:idx,ref,sha256:sha};
+  }
+  return {index:idx,ref:`item_${idx}`,sha256:createHash("sha256").update(String(entry)).digest("hex")};
+ });
+}
+
+function buildFinerAssessment(finer,subQuestions){
+ const keys=["feasible","interesting","novel","ethical","relevant"];
+ const subList=(Array.isArray(subQuestions)?subQuestions:[]).map((sq,i)=>
+  typeof sq==="string"
+   ? {id:`SQ-${i+1}`,question:clean(sq,400),data_need:null,method:null,boundary:null}
+   : {
+      id:clean(sq?.id,40)||`SQ-${i+1}`,
+      question:clean(sq?.question,400),
+      data_need:clean(sq?.data_need,300),
+      method:clean(sq?.method,300),
+      boundary:clean(sq?.boundary,300),
+     }
+ ).filter(x=>x.question);
+ if(!finer||typeof finer!=="object"){
+  return {
+   status:"UNSCORED_TEMPLATE",
+   criteria:Object.fromEntries(keys.map(k=>[k,{score:null,rationale:null,status:"PENDING_RESEARCHER_REVIEW"}])),
+   sub_questions:subList,
+  };
+ }
+ const criteria={};
+ for(const k of keys){
+  const v=finer[k];
+  if(v&&typeof v==="object"){
+   criteria[k]={score:typeof v.score==="number"?v.score:null,rationale:clean(v.rationale,400),status:v.status??"EVALUATED"};
+  }else if(typeof v==="string"){
+   criteria[k]={score:null,rationale:clean(v,400),status:"EVALUATED"};
+  }else if(typeof v==="number"){
+   criteria[k]={score:v,rationale:null,status:"EVALUATED"};
+  }else{
+   criteria[k]={score:null,rationale:null,status:"PENDING_RESEARCHER_REVIEW"};
+  }
+ }
+ const allScored=keys.every(k=>criteria[k].status==="EVALUATED");
+ return {status:allScored?"EVALUATED":"PARTIAL",criteria,sub_questions:subList};
+}
+
 /**
  * Deep Research — Plan a corpus-first, bilingual (Arabic/English + spatial/method) search strategy
  * strictly within SIRAG's authorized geographic/academic scope.
@@ -367,8 +530,15 @@ export function planDeepSearchStrategy({
  deep_search_mode="three_way_scan",
  local_corpus=[],
  languages=["ar","en"],
+ response_language=null,
+ language_term_groups=null,
  method_terms=[],
+ criteria_version=null,
+ measurement_method=null,
+ finer=null,
+ sub_questions=[],
  network_approved=false,
+ execution_mode=null,
  providers=null,
 }={}){
  if(typeof topic!=="string"||topic.trim().length<3)throw Error("Explicit topic (>= 3 chars) required for deep search strategy");
@@ -376,22 +546,64 @@ export function planDeepSearchStrategy({
  const cleanTopic=topic.trim();
  const cleanAoi=clean(aoi,200);
  const cleanPeriod=clean(period,80);
+ const cleanCriteriaVersion=clean(criteria_version,80);
+ const cleanMeasurement=clean(measurement_method,200);
  const langs=[...new Set((Array.isArray(languages)&&languages.length?languages:["ar","en"]).map(l=>String(l).toLowerCase().split("-")[0]))];
+ const respLang=clean(response_language,20)?.toLowerCase().split("-")[0]??(hasArabicScript(cleanTopic)?"ar":"en");
  const selectedProviders=Array.isArray(providers)&&providers.length
   ? providers.filter(p=>MOS_DISCOVERY_PROVIDERS.includes(p))
   : ["openalex","crossref","doaj","hal","openaire"];
  const corpusList=Array.isArray(local_corpus)?local_corpus.filter(Boolean):[];
+ const corpusFingerprints=fingerprintLocalCorpus(corpusList);
  const mTerms=(Array.isArray(method_terms)?method_terms:[]).map(t=>clean(t,80)).filter(Boolean);
+ const explicitGroups=language_term_groups&&typeof language_term_groups==="object"&&!Array.isArray(language_term_groups)
+  ? language_term_groups : {};
+ const localOnly=execution_mode==="LOCAL_ONLY"||network_approved!==true;
 
- const queryFacets=[cleanTopic,...(cleanAoi?[cleanAoi]:[]),...(cleanPeriod?[cleanPeriod]:[]),...mTerms];
- const plannedQueries=langs.map(lang=>({
-  language:lang,
-  query_template:queryFacets.join(" AND "),
-  scope_notes:lang==="ar"
-   ? "Include Arabic institutional theses/repositories and non-DOI regional records alongside international indexes."
-   : "Query open metadata indexes; treat abstracts as ABSTRACT_ONLY and check retraction notices.",
- }));
+ const rawFacets=[cleanTopic,...(cleanAoi?[cleanAoi]:[]),...(cleanPeriod?[cleanPeriod]:[]),...mTerms];
+ const deferredLanguageCoverage=[];
+ const plannedQueries=langs.map(lang=>{
+  const customTerms=Array.isArray(explicitGroups[lang])
+   ? explicitGroups[lang].map(t=>clean(t,120)).filter(Boolean)
+   : null;
+  let terms=[], unresolved=[], origin="AUTO_LOCALIZED";
+  if(customTerms&&customTerms.length){
+   origin="USER_SUPPLIED_TERM_GROUP";
+   const invariantTerms=mTerms.filter(isInvariantToken);
+   terms=[...new Set([...customTerms,...(cleanPeriod?[cleanPeriod]:[]),...invariantTerms])];
+  }else{
+   for(const facet of rawFacets){
+    const loc=localizeTermForLanguage(facet,lang);
+    if(loc.term)terms.push(loc.term);
+    else unresolved.push(facet);
+   }
+  }
+  const hasLocalizedCore=terms.some(t=>!isInvariantToken(t));
+  const queryStatus=(unresolved.length>0&&!hasLocalizedCore)||terms.length===0
+   ? "DEFERRED_TRANSLATION_REQUIRED"
+   : unresolved.length>0 ? "PARTIAL_LOCALIZATION" : "PLANNED_READY";
+  if(queryStatus!=="PLANNED_READY"){
+   deferredLanguageCoverage.push({language:lang,status:queryStatus,unresolved_facets:unresolved});
+  }
+  const providerQueries=queryStatus==="DEFERRED_TRANSLATION_REQUIRED"
+   ? {}
+   : Object.fromEntries(selectedProviders.map(p=>[p,adaptProviderQuery(p,terms)]));
+  return {
+   language:lang,
+   query_status:queryStatus,
+   term_origin:origin,
+   terms,
+   unresolved_facets:unresolved,
+   query_template:queryStatus==="DEFERRED_TRANSLATION_REQUIRED"?null:terms.join(" AND "),
+   provider_queries:providerQueries,
+   executed:false,
+   scope_notes:lang==="ar"
+    ? "Include Arabic institutional theses/repositories and non-DOI regional records alongside international indexes."
+    : "Query open metadata indexes; treat abstracts as ABSTRACT_ONLY and check retraction notices.",
+  };
+ });
 
+ // Preserve legacy strategy_id for strict backward compatibility with existing callers
  const strategyCore={
   topic:cleanTopic,
   aoi:cleanAoi,
@@ -403,12 +615,57 @@ export function planDeepSearchStrategy({
  };
  const strategyId="DS-"+createHash("sha256").update(JSON.stringify(strategyCore)).digest("hex").slice(0,12);
 
- return {
-  schema_version:"1.0",
-  strategy_id:strategyId,
+ // Full deterministic request fingerprint (S1): changes on any term, language, provider, criteria, or corpus-content change
+ const fullPlanCore=canonicalizeForHash({
+  topic:cleanTopic,
+  aoi:cleanAoi,
+  period:cleanPeriod,
+  measurement_method:cleanMeasurement,
   deep_search_mode,
+  response_language:respLang,
+  languages:langs,
+  providers:selectedProviders,
+  method_terms:mTerms,
+  criteria_version:cleanCriteriaVersion,
+  local_corpus_fingerprints:corpusFingerprints.map(x=>x.sha256),
+  planned_queries:plannedQueries.map(q=>({
+   language:q.language,
+   query_status:q.query_status,
+   terms:q.terms,
+   provider_queries:q.provider_queries,
+  })),
+  finer:finer??null,
+  sub_questions:sub_questions??[],
+ });
+ const queryPlanSha256=createHash("sha256").update(JSON.stringify(fullPlanCore)).digest("hex");
+ const finerAssessment=buildFinerAssessment(finer,sub_questions);
+
+ const queryExecutionLedger={
+  execution_mode:localOnly?"LOCAL_ONLY":"AUTHORIZED_NETWORK_READY",
+  network_steps_disabled:localOnly,
+  planned:plannedQueries.filter(q=>q.query_status!=="DEFERRED_TRANSLATION_REQUIRED").map(q=>({
+   language:q.language,
+   query_template:q.query_template,
+   providers:selectedProviders,
+   status:localOnly?"PLANNED_NETWORK_DISABLED":"PLANNED_AWAITING_EXECUTION",
+  })),
+  executed:[],
+  failed:[],
+  deferred:deferredLanguageCoverage,
+ };
+
+ return {
+  schema_version:"1.1",
+  strategy_id:strategyId,
+  query_plan_sha256:queryPlanSha256,
+  deep_search_mode,
+  response_language:respLang,
+  search_languages:langs,
+  criteria_version:cleanCriteriaVersion,
+  measurement_method:cleanMeasurement,
   corpus_first_enforced:true,
   local_corpus_count:corpusList.length,
+  local_corpus_fingerprints:corpusFingerprints,
   phase_order:[
    "1_inventory_authorized_local_corpus",
    "2_execute_authorized_multilingual_queries",
@@ -418,11 +675,14 @@ export function planDeepSearchStrategy({
     :deep_search_mode==="socratic"?"4_socratic_question_refinement_and_insights"
     :"4_comparative_synthesis_and_corpus_handoff",
   ],
-  network_expansion_status:network_approved===true?"AUTHORIZED_READY":"BLOCKED_REQUIRES_EXPLICIT_APPROVAL",
+  network_expansion_status:localOnly?"BLOCKED_REQUIRES_EXPLICIT_APPROVAL":"AUTHORIZED_READY",
   providers:selectedProviders,
   planned_queries:plannedQueries,
+  deferred_language_coverage:deferredLanguageCoverage,
+  query_execution_ledger:queryExecutionLedger,
+  finer_assessment:finerAssessment,
   ...(deep_search_mode==="quick_brief"?{brief_word_budget:{min:500,max:1500,strict_evidence_disclosure:true}}:{}),
-  limitations:"Strategy plan only; network searches never run without explicit per-query authorization, and absence of hits never proves global novelty.",
+  limitations:"Strategy plan only; network searches never run without explicit per-query authorization, planned queries are not executed coverage, and absence of hits never proves global novelty.",
  };
 }
 

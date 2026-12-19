@@ -20,3 +20,8 @@
   2. **PaddleOCR-VL-1.8 (Local GPU VLM — optional out-of-repo):** Compact 0.9B VLM + PP-DocLayoutV4 for complex tables, LaTeX formulas, skewed scans, and multilingual RTL/LTR documents when local VRAM and cached weights are present.
   3. **Tesseract OCR (CPU fallback):** Local fallback for Latin/multilingual pages when the above engines are absent.
 - **Honesty & Safety Limits:** All OCR outputs remain `OCR_DRAFT_REVIEW_REQUIRED` and `layout_review: NOT_RUN` until visually checked against the source page; converted heritage JSONL drafts stay Tier `S3` until human sample verification; online demos (e.g., `arabi.tools/ocr`) are manual non-sensitive previews only and are never invoked programmatically. Standalone chat packages without local runtimes report OCR as `NOT_RUN`.
+
+## Optional Research, Statistics, Geospatial & Climate Libraries
+- Core SIRAG (`44` MCP/CLI tools, citation snowballing, paper-card verification, local FTS5 retrieval, multi-source citation verification, BibTeX hygiene, knowledge graph builder, PRISMA 2020 dedupe/flow, Sentinel-2 offset & GSD detection QA, CRS UTM guard, keyless ECMWF request validation/deaccumulation, statistical assumption fallback, units AST & GUM/MC uncertainty, and reproducibility packager) runs on Node.js + Python standard library with zero required third-party packages.
+- Optional heavy libraries (`scipy`, `statsmodels`, `pingouin`, `geopandas`, `rasterio`, `pymupdf4llm`, `networkx`, `earthkit-data`) remain opt-in and isolated; when absent, SIRAG discloses `BLOCKED` or `NOT_RUN` honestly instead of silently fabricating results.
+
