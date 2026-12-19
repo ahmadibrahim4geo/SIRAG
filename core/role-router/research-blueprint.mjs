@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { outlineSections } from "./academic-product.mjs";
 import { compileMixPlan } from "./mix-planner.mjs";
 import { compileActivationLedger } from "./skill-control-plane.mjs";
+import { resolveResearchStageIntegrations } from "./integration-bridge.mjs";
 
 export const BLUEPRINT_KINDS = Object.freeze([
   "paper",
@@ -403,10 +404,15 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
     },
   });
 
+  const stageIntegrations = resolveResearchStageIntegrations(blueprint, options);
+  activationLedger.stage_integrations = stageIntegrations;
+
   // Record the completed Plan phase receipt directly into the Research handoff
   const initialReceipts = [
     {
       stage_id: "plan_approval",
+      ledger_sha256: activationLedger.ledger_sha256,
+      mode_id: "research",
       status: "EXECUTED_PASS",
       evidence_ref: `blueprint:${blueprint.approved_blueprint_sha256}`,
     },
@@ -433,6 +439,7 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
     },
     mix_plan: mixPlan,
     activation_ledger: activationLedger,
+    stage_integrations: stageIntegrations,
     initial_receipts: initialReceipts,
     project_folder_layout: [
       "Raw_Data",

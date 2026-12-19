@@ -1,0 +1,1619 @@
+{
+  "schema_version": "1.0",
+  "generated_for_sirag_version": "4.7.0",
+  "counts": {
+    "internal_instruction_skills": 61,
+    "integration_directories_total": 16,
+    "executable_integrations": 3,
+    "reference_only_integrations": 13,
+    "external_registry_candidates": 186
+  },
+  "artifact_kind_definitions": {
+    "instruction_file": "Markdown skill specification (`skills/*/SKILL.md`) guiding behavior; never constitutes executed runtime evidence by itself.",
+    "executable_tool": "Runnable local Node/Python code with explicit TaskContract permissions, deterministic outputs, and verifiable receipts.",
+    "reference_only": "External catalog, README, or descriptor JSON (`integrations/registry.json`, `adapter.json`, `README.md`); strictly read-only metadata, never auto-executed."
+  },
+  "internal_skills": [
+    {
+      "id": "academic-document-indexing",
+      "artifact_kind": "instruction_file",
+      "path": "skills/academic-document-indexing/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_repair_academic_numbering"
+      ],
+      "inputs": "DOCX with headings/captions/TOC",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_repair_academic_numbering",
+      "output": "repaired fields & rendered index audit",
+      "execution_evidence": "index_repair_receipt"
+    },
+    {
+      "id": "academic-document-quality-assurance",
+      "artifact_kind": "instruction_file",
+      "path": "skills/academic-document-quality-assurance/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_review_manuscript",
+        "sirag_multi_layer_review"
+      ],
+      "inputs": "final DOCX/PDF, review_manifest",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_review_manuscript",
+      "output": "decision-audit & submission_ready gate",
+      "execution_evidence": "qa_receipt"
+    },
+    {
+      "id": "academic-translation",
+      "artifact_kind": "instruction_file",
+      "path": "skills/academic-translation/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "quick"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_translate_audit",
+        "sirag_translation_memory",
+        "sirag_term_consistency"
+      ],
+      "inputs": "source text, target locale, glossary",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_translate_audit",
+      "output": "audited academic translation",
+      "execution_evidence": "translation_audit_receipt"
+    },
+    {
+      "id": "academic-writing-authenticity",
+      "artifact_kind": "instruction_file",
+      "path": "skills/academic-writing-authenticity/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_similarity_audit",
+        "sirag_reduce_content"
+      ],
+      "inputs": "manuscript, optional authorized corpus",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_similarity_audit",
+      "output": "4-metric pre-similarity & ACR rationalization report",
+      "execution_evidence": "authenticity_receipt"
+    },
+    {
+      "id": "arabic-academic-formatting",
+      "artifact_kind": "instruction_file",
+      "path": "skills/arabic-academic-formatting/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_build_formatted_docx",
+        "sirag_repair_academic_numbering"
+      ],
+      "inputs": "manuscript, RTL/font profile",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_build_formatted_docx",
+      "output": "formatted RTL DOCX with real fields",
+      "execution_evidence": "docx_sha256"
+    },
+    {
+      "id": "arabic-diacritization",
+      "artifact_kind": "instruction_file",
+      "path": "skills/arabic-diacritization/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "quick"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_diacritize_arabic"
+      ],
+      "inputs": "Arabic text, explicit D0-D5 level",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_diacritize_arabic",
+      "output": "level-bounded diacritized Arabic",
+      "execution_evidence": "dia_receipt"
+    },
+    {
+      "id": "arabic-geographic-academic-writing",
+      "artifact_kind": "instruction_file",
+      "path": "skills/arabic-geographic-academic-writing/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geolex_lookup",
+        "sirag_lookup_knowledge",
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "Arabic geographic manuscript/outline",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_geolex_lookup",
+      "output": "rigorous Arabic geographic academic text",
+      "execution_evidence": "draft_sha256"
+    },
+    {
+      "id": "arabic-proofreading",
+      "artifact_kind": "instruction_file",
+      "path": "skills/arabic-proofreading/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "quick"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_review_manuscript",
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "Arabic text/DOCX, scope lock",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_review_manuscript",
+      "output": "spelling/grammar/punctuation findings or track-and-comments",
+      "execution_evidence": "review_manifest_sha256"
+    },
+    {
+      "id": "bibliometrics",
+      "artifact_kind": "instruction_file",
+      "path": "skills/bibliometrics/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_audit_academic_evidence:citation_expansion",
+        "sirag_audit_academic_evidence:knowledge_graph"
+      ],
+      "inputs": "seed works, bibliographic records",
+      "permissions": [
+        "read",
+        "network(opt-in)"
+      ],
+      "invocation": "sirag_audit_academic_evidence:citation_expansion",
+      "output": "co-citation map, GraphML/JSON/CSV knowledge graph",
+      "execution_evidence": "graph_sha256"
+    },
+    {
+      "id": "cartographic-color-science",
+      "artifact_kind": "instruction_file",
+      "path": "skills/cartographic-color-science/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "visuals_coproduction_gate",
+      "backing_executable_tools": [
+        "sirag_lookup_knowledge"
+      ],
+      "inputs": "variable type (sequential/diverging/categorical)",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_lookup_knowledge",
+      "output": "accessible palette specification",
+      "execution_evidence": "palette_receipt"
+    },
+    {
+      "id": "cartographic-quality-assurance",
+      "artifact_kind": "instruction_file",
+      "path": "skills/cartographic-quality-assurance/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_geo_execute:crs_measurement_guard"
+      ],
+      "inputs": "exported map, legend, north/scale/source/NoData",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_geo_execute:crs_measurement_guard",
+      "output": "cartographic QA report",
+      "execution_evidence": "map_qa_receipt"
+    },
+    {
+      "id": "cartographic-symbolization",
+      "artifact_kind": "instruction_file",
+      "path": "skills/cartographic-symbolization/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "visuals_coproduction_gate",
+      "backing_executable_tools": [
+        "sirag_lookup_knowledge"
+      ],
+      "inputs": "geometry type, scale, normalization",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_lookup_knowledge",
+      "output": "symbology specification",
+      "execution_evidence": "symbology_receipt"
+    },
+    {
+      "id": "chart-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/chart-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "quick",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_numeric_consistency"
+      ],
+      "inputs": "chart axes, units, values",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_numeric_consistency",
+      "output": "verified chart reading",
+      "execution_evidence": "chart_analysis_receipt"
+    },
+    {
+      "id": "claim-evidence-verification",
+      "artifact_kind": "instruction_file",
+      "path": "skills/claim-evidence-verification/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_verify_claim_support",
+        "sirag_audit_academic_evidence:paper_card_verify"
+      ],
+      "inputs": "claims, page-marked sources, quotes, numbers",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_verify_claim_support",
+      "output": "claim-support verdicts & AST-checked derivations",
+      "execution_evidence": "claim_audit_receipt"
+    },
+    {
+      "id": "contradiction-detection",
+      "artifact_kind": "instruction_file",
+      "path": "skills/contradiction-detection/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_numeric_consistency",
+        "sirag_multi_layer_review"
+      ],
+      "inputs": "manuscript sections, tables, figures",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_numeric_consistency",
+      "output": "aligned contradiction ledger",
+      "execution_evidence": "contradiction_receipt"
+    },
+    {
+      "id": "data-preparation",
+      "artifact_kind": "instruction_file",
+      "path": "skills/data-preparation/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute"
+      ],
+      "inputs": "raw dataset, target CRS/units",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "cleaned copy + checksums",
+      "execution_evidence": "artifact_sha256"
+    },
+    {
+      "id": "data-source-discovery",
+      "artifact_kind": "instruction_file",
+      "path": "skills/data-source-discovery/SKILL.md",
+      "modes": [
+        "plan",
+        "research",
+        "guided"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_discover_data_sources",
+        "sirag_discover_geodata",
+        "sirag_data_source_product"
+      ],
+      "inputs": "AOI, period, variable, license criteria",
+      "permissions": [
+        "read",
+        "network(opt-in)"
+      ],
+      "invocation": "sirag_discover_data_sources",
+      "output": "dataset suitability cards & ECMWF dry-run plans",
+      "execution_evidence": "suitability_receipt"
+    },
+    {
+      "id": "document-production",
+      "artifact_kind": "instruction_file",
+      "path": "skills/document-production/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_build_formatted_docx"
+      ],
+      "inputs": "verified sections, visuals, references",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_build_formatted_docx",
+      "output": "assembled deliverable + DELIVERY_MANIFEST v2",
+      "execution_evidence": "delivery_manifest_sha256"
+    },
+    {
+      "id": "english-proofreading",
+      "artifact_kind": "instruction_file",
+      "path": "skills/english-proofreading/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "quick"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_review_manuscript",
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "English text/DOCX, scope lock",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_review_manuscript",
+      "output": "English academic language edits/comments",
+      "execution_evidence": "review_manifest_sha256"
+    },
+    {
+      "id": "equation-validation",
+      "artifact_kind": "instruction_file",
+      "path": "skills/equation-validation/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_compute_equation",
+        "sirag_numeric_consistency:audit_units",
+        "sirag_numeric_consistency:propagate_uncertainty"
+      ],
+      "inputs": "equation_id, variables, python_source",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_compute_equation",
+      "output": "verified computation, AST unit audit, GUM/MC uncertainty",
+      "execution_evidence": "equation_receipt"
+    },
+    {
+      "id": "field-research",
+      "artifact_kind": "instruction_file",
+      "path": "skills/field-research/SKILL.md",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "feasibility_and_data_matrix",
+      "backing_executable_tools": [
+        "sirag_search_methods",
+        "sirag_numeric_consistency:stat_power"
+      ],
+      "inputs": "sampling frame, ethics, codebook",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_search_methods",
+      "output": "sampling & instrument design",
+      "execution_evidence": "field_design_receipt"
+    },
+    {
+      "id": "geographic-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/geographic-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute"
+      ],
+      "inputs": "GeoResearchPlan, authorized data",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "analysis outputs + provenance",
+      "execution_evidence": "run_receipt_sha256"
+    },
+    {
+      "id": "geospatial-analysis-review",
+      "artifact_kind": "instruction_file",
+      "path": "skills/geospatial-analysis-review/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_examiner_review"
+      ],
+      "inputs": "spatial workflow, outputs, CRS",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "methodological & spatial validity critique",
+      "execution_evidence": "geo_review_receipt"
+    },
+    {
+      "id": "geospatial-data-inspection",
+      "artifact_kind": "instruction_file",
+      "path": "skills/geospatial-data-inspection/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_geo_execute:crs_measurement_guard",
+        "sirag_geo_capabilities"
+      ],
+      "inputs": "vector/raster file metadata, CRS",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_geo_execute:crs_measurement_guard",
+      "output": "CRS/extent/NoData/vertical-datum inspection report",
+      "execution_evidence": "inspection_receipt"
+    },
+    {
+      "id": "geospatial-engine-selection",
+      "artifact_kind": "instruction_file",
+      "path": "skills/geospatial-engine-selection/SKILL.md",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "feasibility_and_data_matrix",
+      "backing_executable_tools": [
+        "sirag_geo_capabilities",
+        "sirag_geo_execute:execute_probe"
+      ],
+      "inputs": "required capabilities, host runtime",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_geo_capabilities",
+      "output": "engine capability probe receipt",
+      "execution_evidence": "engine_probe_receipt"
+    },
+    {
+      "id": "hydrological-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/hydrological-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute:execute_recipe"
+      ],
+      "inputs": "DEM/basin, rainfall, engine",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "watershed/flow outputs with limits",
+      "execution_evidence": "hydro_receipt"
+    },
+    {
+      "id": "literature-review",
+      "artifact_kind": "instruction_file",
+      "path": "skills/literature-review/SKILL.md",
+      "modes": [
+        "research",
+        "guided",
+        "expert",
+        "mix"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "integrations/literature-review-assistant/scripts/lra.mjs",
+        "sirag_discover_literature",
+        "sirag_audit_academic_evidence:citation_expansion"
+      ],
+      "inputs": "approved_blueprint, local_corpus, optional public query",
+      "permissions": [
+        "read",
+        "network(opt-in)"
+      ],
+      "invocation": "integrations/literature-review-assistant/scripts/lra.mjs",
+      "output": "literature inventory, reading map, synthesis",
+      "execution_evidence": "lra_receipt_sha256 / query_plan_sha256"
+    },
+    {
+      "id": "local-geospatial-data-discovery",
+      "artifact_kind": "instruction_file",
+      "path": "skills/local-geospatial-data-discovery/SKILL.md",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_discover_geodata",
+        "integrations/repository-discovery/resolve.mjs"
+      ],
+      "inputs": "local folder or catalog query",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_discover_geodata",
+      "output": "local catalog candidates & licenses",
+      "execution_evidence": "catalog_receipt"
+    },
+    {
+      "id": "map-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/map-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "quick",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "map image/metadata, legend, source",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_audit_academic_text",
+      "output": "evidence-bound map reading",
+      "execution_evidence": "map_analysis_receipt"
+    },
+    {
+      "id": "multicriteria-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/multicriteria-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_compute_equation"
+      ],
+      "inputs": "criteria weights (=1.0), normalized rasters",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "MCDA suitability & sensitivity",
+      "execution_evidence": "mcda_receipt"
+    },
+    {
+      "id": "network-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/network-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute"
+      ],
+      "inputs": "road/service network graph",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "network cost/coverage outputs",
+      "execution_evidence": "network_receipt"
+    },
+    {
+      "id": "peer-review",
+      "artifact_kind": "instruction_file",
+      "path": "skills/peer-review/SKILL.md",
+      "modes": [
+        "expert",
+        "mix",
+        "research"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_examiner_review",
+        "sirag_audit_academic_evidence:re_review_goalpost_guard"
+      ],
+      "inputs": "manuscript, frozen rubric",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_examiner_review",
+      "output": "structured peer review & Goalpost Guard",
+      "execution_evidence": "role_e_receipt"
+    },
+    {
+      "id": "publication-ethics",
+      "artifact_kind": "instruction_file",
+      "path": "skills/publication-ethics/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_review_reporting:ai_disclosure",
+        "sirag_audit_academic_evidence:reproducibility_statement"
+      ],
+      "inputs": "authorship, CRediT, disclosures, retractions",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_review_reporting:ai_disclosure",
+      "output": "ethics & AI-use compliance record",
+      "execution_evidence": "ethics_receipt"
+    },
+    {
+      "id": "remote-sensing-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/remote-sensing-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_execute:eo_calibration_detection",
+        "sirag_geo_plan"
+      ],
+      "inputs": "STAC/raster bands, baseline, SCL/QA mask",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_execute:eo_calibration_detection",
+      "output": "calibrated index/accuracy/detection QA",
+      "execution_evidence": "eo_receipt_sha256"
+    },
+    {
+      "id": "research-defense",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-defense/SKILL.md",
+      "modes": [
+        "expert",
+        "guided"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_examiner_review:viva_session"
+      ],
+      "inputs": "thesis/paper, viva questions",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_examiner_review:viva_session",
+      "output": "viva readiness & evidence defense evaluation",
+      "execution_evidence": "viva_receipt"
+    },
+    {
+      "id": "research-feasibility",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-feasibility/SKILL.md",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "feasibility_and_data_matrix",
+      "backing_executable_tools": [
+        "sirag_discover_geodata",
+        "sirag_search_methods"
+      ],
+      "inputs": "objectives, candidate data, constraints",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_discover_geodata",
+      "output": "feasibility matrix & risk register",
+      "execution_evidence": "matrix_receipt"
+    },
+    {
+      "id": "research-gap-detection",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-gap-detection/SKILL.md",
+      "modes": [
+        "research",
+        "plan",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_audit_academic_evidence:three_way_scan",
+        "integrations/literature-review-assistant/scripts/lra.mjs"
+      ],
+      "inputs": "reading cards, search coverage ledger",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_audit_academic_evidence:three_way_scan",
+      "output": "coverage-qualified gap matrix",
+      "execution_evidence": "gap_matrix_receipt"
+    },
+    {
+      "id": "research-planning",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-planning/SKILL.md",
+      "modes": [
+        "plan",
+        "research",
+        "guided",
+        "delegated"
+      ],
+      "stage_id": "plan_approval",
+      "backing_executable_tools": [
+        "sirag_audit_academic_evidence:deep_search_plan",
+        "sirag_advisory_session"
+      ],
+      "inputs": "topic, objectives, AOI, period, local_corpus",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_audit_academic_evidence:deep_search_plan",
+      "output": "approved blueprint & query_plan_sha256",
+      "execution_evidence": "blueprint_sha256 / query_plan_sha256"
+    },
+    {
+      "id": "research-reproducibility",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-reproducibility/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_audit_academic_evidence:reproducibility_statement",
+        "sirag_export_provenance"
+      ],
+      "inputs": "data/code availability, CRediT, compute, seeds",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_audit_academic_evidence:reproducibility_statement",
+      "output": "reproducibility statement & W3C PROV / RO-Crate",
+      "execution_evidence": "repro_receipt"
+    },
+    {
+      "id": "research-tool-generation",
+      "artifact_kind": "instruction_file",
+      "path": "skills/research-tool-generation/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_geo_execute:eo_calibration_detection"
+      ],
+      "inputs": "parameterized script metadata, target engine (.pyt/QGIS)",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_geo_execute:eo_calibration_detection",
+      "output": "parameterized script/tool wrapper (NOT_RUN until tested)",
+      "execution_evidence": "tool_wrapper_sha256"
+    },
+    {
+      "id": "reviewer-response",
+      "artifact_kind": "instruction_file",
+      "path": "skills/reviewer-response/SKILL.md",
+      "modes": [
+        "mix",
+        "expert",
+        "guided"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_supervision",
+        "sirag_audit_academic_evidence:re_review_goalpost_guard",
+        "sirag_audit_academic_evidence:claim_drift"
+      ],
+      "inputs": "reviewer comments, before/after diffs",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_supervision",
+      "output": "point-by-point response matrix & drift audit",
+      "execution_evidence": "rebuttal_receipt"
+    },
+    {
+      "id": "scientific-cartography",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-cartography/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "visuals_coproduction_gate",
+      "backing_executable_tools": [
+        "sirag_geo_execute:crs_measurement_guard",
+        "sirag_build_formatted_docx"
+      ],
+      "inputs": "map data, projection, legend, attribution",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_geo_execute:crs_measurement_guard",
+      "output": "cartographic spec or map artifact",
+      "execution_evidence": "visual_receipt"
+    },
+    {
+      "id": "scientific-data-quality",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-data-quality/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_numeric_consistency",
+        "sirag_geo_execute:ecmwf_climate"
+      ],
+      "inputs": "dataset metadata, missingness, units",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_numeric_consistency",
+      "output": "data quality & uncertainty report",
+      "execution_evidence": "quality_receipt"
+    },
+    {
+      "id": "scientific-document-architecture",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-document-architecture/SKILL.md",
+      "modes": [
+        "plan",
+        "research",
+        "mix"
+      ],
+      "stage_id": "interactive_outline",
+      "backing_executable_tools": [
+        "sirag_plan_page_budget",
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "document_type, headings, genre",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_plan_page_budget",
+      "output": "document architecture audit",
+      "execution_evidence": "architecture_audit_receipt"
+    },
+    {
+      "id": "scientific-document-intelligence",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-document-intelligence/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "quick"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_read_source_folder",
+        "sirag_audit_long_pdf"
+      ],
+      "inputs": "authorized source folder / PDF",
+      "permissions": [
+        "read",
+        "extract(opt-in)",
+        "ocr(opt-in)"
+      ],
+      "invocation": "sirag_read_source_folder",
+      "output": "page-marked Markdown, quality grades, FTS5 index",
+      "execution_evidence": "source_sha256_manifest"
+    },
+    {
+      "id": "scientific-map-production",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-map-production/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "visuals_coproduction_gate",
+      "backing_executable_tools": [
+        "sirag_geo_execute",
+        "sirag_build_formatted_docx"
+      ],
+      "inputs": "approved visual plan, data layers",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_geo_execute",
+      "output": "measured map or reserved placeholder",
+      "execution_evidence": "map_artifact_sha256"
+    },
+    {
+      "id": "scientific-report-production",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-report-production/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "assembly_and_delivery_qa",
+      "backing_executable_tools": [
+        "sirag_build_formatted_docx",
+        "sirag_review_reporting"
+      ],
+      "inputs": "report outline, verified findings",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_build_formatted_docx",
+      "output": "scientific report DOCX & checklist",
+      "execution_evidence": "report_sha256"
+    },
+    {
+      "id": "scientific-review",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-review/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_multi_layer_review",
+        "sirag_audit_academic_evidence:ai_failure_modes_audit"
+      ],
+      "inputs": "manuscript, evidence ledger",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_multi_layer_review",
+      "output": "Role R multi-layer review & 7 AI failure modes audit",
+      "execution_evidence": "role_r_receipt"
+    },
+    {
+      "id": "scientific-visualization",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-visualization/SKILL.md",
+      "modes": [
+        "research",
+        "mix"
+      ],
+      "stage_id": "visuals_coproduction_gate",
+      "backing_executable_tools": [
+        "sirag_build_formatted_docx"
+      ],
+      "inputs": "tables/charts spec, ownership tier",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_build_formatted_docx",
+      "output": "chart/figure or placeholder",
+      "execution_evidence": "visual_receipt"
+    },
+    {
+      "id": "scientific-writing",
+      "artifact_kind": "instruction_file",
+      "path": "skills/scientific-writing/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "guided"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_audit_academic_evidence:build_claim_registry",
+        "sirag_audit_academic_text"
+      ],
+      "inputs": "approved outline, verified evidence cards",
+      "permissions": [
+        "read",
+        "write(opt-in)"
+      ],
+      "invocation": "sirag_audit_academic_evidence:build_claim_registry",
+      "output": "evidence-bound prose & claim registry",
+      "execution_evidence": "draft_sha256"
+    },
+    {
+      "id": "source-verification",
+      "artifact_kind": "instruction_file",
+      "path": "skills/source-verification/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert",
+        "quick"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_verify_reference",
+        "sirag_audit_source_report"
+      ],
+      "inputs": "references/.bib, DOIs, expected metadata",
+      "permissions": [
+        "read",
+        "network(opt-in)"
+      ],
+      "invocation": "sirag_verify_reference",
+      "output": "9-status verification report & retraction flags",
+      "execution_evidence": "verification_batch_receipt"
+    },
+    {
+      "id": "spatial-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/spatial-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute"
+      ],
+      "inputs": "metric projected layers, spatial method",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "spatial output layer & metrics",
+      "execution_evidence": "run_receipt_sha256"
+    },
+    {
+      "id": "spatial-methodology-discovery",
+      "artifact_kind": "instruction_file",
+      "path": "skills/spatial-methodology-discovery/SKILL.md",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "feasibility_and_data_matrix",
+      "backing_executable_tools": [
+        "sirag_search_methods",
+        "sirag_geo_capabilities"
+      ],
+      "inputs": "research question, spatial scale",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_search_methods",
+      "output": "ranked MethodCards & validation criteria",
+      "execution_evidence": "method_card_receipt"
+    },
+    {
+      "id": "spatial-statistics",
+      "artifact_kind": "instruction_file",
+      "path": "skills/spatial-statistics/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_numeric_consistency"
+      ],
+      "inputs": "spatial weights, values, CRS",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "Moran/Gi*/spatial CV results",
+      "execution_evidence": "spatial_stats_receipt"
+    },
+    {
+      "id": "statistical-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/statistical-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_numeric_consistency:stat_assumptions",
+        "sirag_numeric_consistency:stat_power"
+      ],
+      "inputs": "grouped/paired data, alpha, power",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_numeric_consistency:stat_assumptions",
+      "output": "assumption audit, remedial test, effect size, n",
+      "execution_evidence": "stat_audit_receipt"
+    },
+    {
+      "id": "systematic-review",
+      "artifact_kind": "instruction_file",
+      "path": "skills/systematic-review/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_review_flow",
+        "integrations/literature-review-assistant/scripts/lra.mjs"
+      ],
+      "inputs": "protocol_id, criteria_version, search_log, records",
+      "permissions": [
+        "read",
+        "network(opt-in)"
+      ],
+      "invocation": "sirag_review_flow",
+      "output": "PRISMA 2020 counts, Mermaid/DOT diagram, Kappa+PABAK",
+      "execution_evidence": "prisma_flow_receipt"
+    },
+    {
+      "id": "table-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/table-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "quick",
+        "expert"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "backing_executable_tools": [
+        "sirag_numeric_consistency"
+      ],
+      "inputs": "table cells, units, totals",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_numeric_consistency",
+      "output": "table consistency audit",
+      "execution_evidence": "table_analysis_receipt"
+    },
+    {
+      "id": "terrain-analysis",
+      "artifact_kind": "instruction_file",
+      "path": "skills/terrain-analysis/SKILL.md",
+      "modes": [
+        "research",
+        "expert"
+      ],
+      "stage_id": "evidence_bound_drafting",
+      "backing_executable_tools": [
+        "sirag_geo_plan",
+        "sirag_geo_execute"
+      ],
+      "inputs": "DEM, vertical datum, metric CRS",
+      "permissions": [
+        "read",
+        "run(opt-in)"
+      ],
+      "invocation": "sirag_geo_plan",
+      "output": "terrain derivatives & datum check",
+      "execution_evidence": "terrain_receipt"
+    },
+    {
+      "id": "thesis-consistency",
+      "artifact_kind": "instruction_file",
+      "path": "skills/thesis-consistency/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "expert"
+      ],
+      "stage_id": "self_critique_re",
+      "backing_executable_tools": [
+        "sirag_multi_layer_review",
+        "sirag_term_consistency",
+        "sirag_numeric_consistency"
+      ],
+      "inputs": "full thesis chapters, tables, objectives",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_multi_layer_review",
+      "output": "cross-chapter consistency report",
+      "execution_evidence": "consistency_receipt"
+    },
+    {
+      "id": "thesis-dissertation-structure",
+      "artifact_kind": "instruction_file",
+      "path": "skills/thesis-dissertation-structure/SKILL.md",
+      "modes": [
+        "plan",
+        "research",
+        "mix"
+      ],
+      "stage_id": "interactive_outline",
+      "backing_executable_tools": [
+        "sirag_plan_page_budget",
+        "sirag_advisory_session"
+      ],
+      "inputs": "degree level, outline, page budget",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_plan_page_budget",
+      "output": "hierarchical outline & page budget",
+      "execution_evidence": "outline_revision_sha256"
+    },
+    {
+      "id": "writing-style-learning",
+      "artifact_kind": "instruction_file",
+      "path": "skills/writing-style-learning/SKILL.md",
+      "modes": [
+        "research",
+        "mix",
+        "guided"
+      ],
+      "stage_id": "mix_language_and_rigor_core",
+      "backing_executable_tools": [
+        "sirag_source_learning_plan"
+      ],
+      "inputs": "consented permitted reference samples",
+      "permissions": [
+        "read"
+      ],
+      "invocation": "sirag_source_learning_plan",
+      "output": "abstract rhetorical profile (no copied passages)",
+      "execution_evidence": "style_profile_receipt"
+    }
+  ],
+  "integrations": [
+    {
+      "id": "a2a",
+      "path": "integrations/a2a",
+      "artifact_kind": "reference_only",
+      "files": [
+        "agent-card.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "atiaf",
+      "path": "integrations/atiaf",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "compatibility-checks",
+      "path": "integrations/compatibility-checks",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "integrations/compatibility-checks/preflight.mjs",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "feasibility_and_data_matrix",
+      "requires_prior_stage": "scope_and_identity",
+      "standalone_supported": true,
+      "auto_execute": false,
+      "permissions": [
+        "read"
+      ],
+      "invocation": "core/role-router/integration-bridge.mjs:executeCompatibilityPreflight",
+      "output": "integration preflight decision (ALLOW | REFERENCE_ONLY | BLOCKED)",
+      "execution_evidence": "artifact_sha256 + preflight status"
+    },
+    {
+      "id": "dalil",
+      "path": "integrations/dalil",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "external-skills",
+      "path": "integrations/external-skills",
+      "artifact_kind": "reference_only",
+      "files": [
+        "README.md",
+        "easi-evaluation-ledger.json",
+        "easi-v41-staging.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "flow-arrow",
+      "path": "integrations/flow-arrow",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "geological-cross-section",
+      "path": "integrations/geological-cross-section",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "gis-data-repositories",
+      "path": "integrations/gis-data-repositories",
+      "artifact_kind": "reference_only",
+      "files": [
+        "README.md"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "gis-development-skills",
+      "path": "integrations/gis-development-skills",
+      "artifact_kind": "reference_only",
+      "files": [
+        "README.md"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "gis-style-collection",
+      "path": "integrations/gis-style-collection",
+      "artifact_kind": "reference_only",
+      "files": [
+        "README.md",
+        "fgdc-candidates.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "literature-review-assistant",
+      "path": "integrations/literature-review-assistant",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "integrations/literature-review-assistant/scripts/lra.mjs",
+      "secondary_modules": [
+        "integrations/literature-review-assistant/scripts/contracts.mjs",
+        "integrations/literature-review-assistant/scripts/discovery.mjs",
+        "integrations/literature-review-assistant/scripts/records.mjs",
+        "integrations/literature-review-assistant/scripts/evidence.mjs",
+        "integrations/literature-review-assistant/scripts/library.py",
+        "integrations/literature-review-assistant/scripts/sirag-adapter.mjs"
+      ],
+      "modes": [
+        "research",
+        "expert",
+        "guided"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "requires_prior_stage": "plan_approval",
+      "standalone_supported": true,
+      "auto_execute": false,
+      "permissions": [
+        "read",
+        "extract(opt-in)",
+        "public_discovery(opt-in)",
+        "send_query(opt-in)"
+      ],
+      "invocation": "core/role-router/integration-bridge.mjs:executeResearchLiteratureWithLra (or standalone `node integrations/literature-review-assistant/scripts/lra.mjs <cmd>`)",
+      "output": "inventory/search/screening/evidence ledger + ActivationLedger receipt",
+      "execution_evidence": "artifact_sha256 + ledger_sha256 + tool_receipt_id",
+      "role_vs_citation_tools": "LRA orchestrates end-to-end literature review workflow (local library inventory/SQLite indexing, Crossref/Europe PMC cursor discovery, PRISMA screening, extraction, appraisal, thematic synthesis & chapter assembly), whereas SIRAG's citation_expansion & citation_verifier_batch handle backward/forward co-citation snowballing (A1/A2/B/C), DataCite/OpenAlex/arXiv batch DOI verification, BibTeX hygiene, and knowledge graphs."
+    },
+    {
+      "id": "mdar",
+      "path": "integrations/mdar",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "mirsad",
+      "path": "integrations/mirsad",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "ofoq",
+      "path": "integrations/ofoq",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    },
+    {
+      "id": "repository-discovery",
+      "path": "integrations/repository-discovery",
+      "artifact_kind": "executable_tool",
+      "entrypoint": "integrations/repository-discovery/resolve.mjs",
+      "modes": [
+        "plan",
+        "research"
+      ],
+      "stage_id": "data_and_evidence_gate",
+      "requires_prior_stage": "plan_approval",
+      "standalone_supported": true,
+      "auto_execute": false,
+      "permissions": [
+        "read"
+      ],
+      "invocation": "core/role-router/integration-bridge.mjs:executeRepositoryCatalogDiscovery",
+      "output": "read-only candidate repository matches (never auto-executed)",
+      "execution_evidence": "artifact_sha256 + candidate_count"
+    },
+    {
+      "id": "sgi",
+      "path": "integrations/sgi",
+      "artifact_kind": "reference_only",
+      "files": [
+        "adapter.json"
+      ],
+      "auto_execute": false,
+      "execution_policy": "NEVER_AUTO_EXECUTE_REFERENCE_ONLY",
+      "permissions": [
+        "read_metadata_only"
+      ],
+      "note": "Reference/descriptor metadata only; not an auto-executed runtime tool."
+    }
+  ]
+}

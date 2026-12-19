@@ -15,6 +15,13 @@ import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mj
 import { extractTaskContract } from "../core/role-router/router.mjs";
 import { auditActivationCompleteness, autoSelectModeForResearcher, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
 import { approveResearchBlueprint, buildSocraticRefinementState, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
+import {
+  buildExecutionAccountabilityReport,
+  executeCompatibilityPreflight,
+  executeRepositoryCatalogDiscovery,
+  executeResearchLiteratureWithLra,
+  inspectSkillAndIntegrationInventory,
+} from "../core/role-router/integration-bridge.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit, auditAiResearchFailureModes, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift, evaluateReReviewGoalpostGuard } from "./academic_evidence.mjs";
 import { citationCardFromBibliography } from "../core/evidence/evidence-ledger-v10.mjs";
@@ -1444,6 +1451,15 @@ export async function callMcpTool(name, args = {}) {
         }
         if (act === "re_review_goalpost_guard") return evaluateReReviewGoalpostGuard(args.spec);
         if (act === "ai_failure_modes_audit") return auditAiResearchFailureModes(args.spec);
+        if (act === "skill_integration_inventory") return inspectSkillAndIntegrationInventory();
+        if (act === "research_lra_stage") {
+          const req = { ...(args.spec.request ?? {}) };
+          if (req.folder) req.folder = resolveContainedPath(req.folder, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+          return await executeResearchLiteratureWithLra(args.spec.handoff, req);
+        }
+        if (act === "integration_preflight") return await executeCompatibilityPreflight(args.spec.record, args.spec.review ?? {});
+        if (act === "repository_discovery") return await executeRepositoryCatalogDiscovery(args.spec.query ?? "");
+        if (act === "accountability_report") return buildExecutionAccountabilityReport(args.spec.ledger, args.spec.receipts ?? []);
         throw Error(`UNSUPPORTED_ACTION: ${act}`);
       }
       return args.spec.study_evidence === undefined ? academicEvidenceAudit(args.spec) : auditStudyEvidence(args.spec.study_evidence);
