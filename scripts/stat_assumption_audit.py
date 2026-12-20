@@ -55,12 +55,12 @@ def check_normality(values: list[float], *, alpha: float = 0.05) -> dict[str, An
         return {"n": n, "status": "INSUFFICIENT_N", "normal_assumed": False, "test": None, "p_value": None}
 
     mean = statistics.mean(nums)
-    sd = statistics.stdev(nums)
-    if sd == 0:
+    psd = statistics.pstdev(nums)
+    if psd == 0:
         return {"n": n, "status": "ZERO_VARIANCE", "normal_assumed": False, "test": "constant", "p_value": 0.0}
 
-    m3 = sum(((x - mean) / sd) ** 3 for x in nums) / n
-    m4 = sum(((x - mean) / sd) ** 4 for x in nums) / n
+    m3 = sum(((x - mean) / psd) ** 3 for x in nums) / n
+    m4 = sum(((x - mean) / psd) ** 4 for x in nums) / n
     excess_kurt = m4 - 3.0
     jb = (n / 6.0) * (m3 ** 2 + 0.25 * (excess_kurt ** 2))
     jb_p = math.exp(-0.5 * jb)
@@ -68,6 +68,7 @@ def check_normality(values: list[float], *, alpha: float = 0.05) -> dict[str, An
     test_name = "jarque_bera_stdlib"
     stat_val = jb
     p_val = jb_p
+    used_shapiro = False
     try:
         from scipy import stats as sp_stats  # type: ignore
 
@@ -76,10 +77,11 @@ def check_normality(values: list[float], *, alpha: float = 0.05) -> dict[str, An
             test_name = "shapiro_wilk"
             stat_val = float(w_stat)
             p_val = float(sw_p)
+            used_shapiro = True
     except Exception:
         pass
 
-    normal_ok = p_val >= alpha
+    normal_ok = (p_val >= alpha) if used_shapiro else ((p_val >= alpha) and (abs(m3) <= 1.5) and (abs(excess_kurt) <= 3.0))
     large_n_note = (
         "n >= 100: formal normality tests become oversensitive; inspect Q-Q plot and skewness/kurtosis alongside p-value."
         if n >= 100
