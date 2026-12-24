@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1.0",
+  "dataset_id": "sirag-awt-eval-all30-v2",
+  "created_on": "2026-12-24",
+  "origin": "synthetic_fixture_original",
+  "license": "project-internal-original",
+  "human_reviewed": false,
+  "e5_status": "DEFERRED_ROADMAP",
+  "total_cases": 44,
+  "rules_covered": 30,
+  "split": "deterministic_regression_all_30_rules",
+  "limitations": "44 original deterministic regression fixtures covering T01-T20 plus positive/counterexample checks for all 30 AWT rules (AWT-01..30). Not a substitute for the 600-paragraph licensed human-annotated evaluation corpus or E-T5 independent human study (DEFERRED_ROADMAP)."
+}

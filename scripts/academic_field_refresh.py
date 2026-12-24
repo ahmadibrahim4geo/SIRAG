@@ -94,7 +94,7 @@ def format_rtl_rows(field):
         fmt.TabStops.Add(max(1, width - 1), 2, 1)  # right-aligned tab, dot leader
 
 
-def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=False, preserve_zotero=False):
+def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=False, preserve_zotero=False, pdfa=True):
     if approved is not True or os.name != "nt":
         raise RuntimeError("Explicit approval and Windows Word host required")
     if type(max_iterations) is not int or not 2 <= max_iterations <= 12:
@@ -183,16 +183,28 @@ def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=Fa
         if not stable:
             raise RuntimeError("Field/layout snapshots did not converge")
         doc.Save()
-        doc.ExportAsFixedFormat(str(pdf), 17)
+        use_pdfa = bool(pdfa)
+        if use_pdfa:
+            # ExportFormat=17 (wdExportFormatPDF), UseISO19005_1=True (PDF/A-1a with embedded fonts)
+            doc.ExportAsFixedFormat(str(pdf), 17, False, 0, 0, 1, 1, 0, True, True, 0, True, True, True)
+        else:
+            doc.ExportAsFixedFormat(str(pdf), 17)
         doc.Close(False)
         doc = None
         if preflight(out, preserve_zotero) != protected:
             raise RuntimeError("Protected citation field content changed")
         if not pdf.is_file() or not pdf.stat().st_size or digest(s) != original:
             raise RuntimeError("Missing output or changed original")
+        font_audit = None
+        try:
+            from academic_docx_styles import check_pdf_embedded_fonts
+            font_audit = check_pdf_embedded_fonts(pdf)
+        except Exception:
+            font_audit = None
         result = {"status":"PARTIAL","refresh":"STABLE_SNAPSHOT","word_version":str(word.Version),
                   "iterations":history,"source_sha256":original,"docx_sha256":digest(out),
-                  "pdf_sha256":digest(pdf),"index_accuracy":"NOT_VERIFIED","visual_acceptance":"NOT_RUN",
+                  "pdf_sha256":digest(pdf),"pdfa_requested":use_pdfa,"font_embedding_audit":font_audit,
+                  "index_accuracy":"NOT_VERIFIED","visual_acceptance":"NOT_RUN",
                   "rtl_indexes":rtl_indexes,"preserved_zotero_fields":len(protected)}
         (t/"refresh-evidence.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         return result
@@ -219,6 +231,7 @@ if __name__ == "__main__":
     p.add_argument("--approved", action="store_true")
     p.add_argument("--rtl-indexes", action="store_true")
     p.add_argument("--preserve-zotero", action="store_true")
+    p.add_argument("--no-pdfa", action="store_true", help="Disable ISO 19005-1 PDF/A export")
     a = p.parse_args()
     print(json.dumps(refresh(a.source, a.target_dir, a.approved, rtl_indexes=a.rtl_indexes,
-                             preserve_zotero=a.preserve_zotero), indent=2))
+                             preserve_zotero=a.preserve_zotero, pdfa=not a.no_pdfa), indent=2))

@@ -866,15 +866,15 @@
     </div>
 
     <div class="helper-strip">
-      <span data-ar-html="<strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع السبعة ويختار معك الأنسب." data-en-html="<strong>New to SIRAG?</strong> No commands to memorize — type <code>SIRAG</code> in chat and it will inspect your files and guide you through the 7 modes."><strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع السبعة ويختار معك الأنسب.</span>
+      <span data-ar-html="<strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع التسعة ويختار معك الأنسب." data-en-html="<strong>New to SIRAG?</strong> No commands to memorize — type <code>SIRAG</code> in chat and it will inspect your files and guide you through the 9 modes."><strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع التسعة ويختار معك الأنسب.</span>
       <div class="helper-links">
-        <button type="button" class="helper-link-btn" onclick="openUsageDrawer()" data-ar="عرض الأوضاع السبعة بالأمثلة ←" data-en="View 7 modes with examples →">عرض الأوضاع السبعة بالأمثلة ←</button>
+        <button type="button" class="helper-link-btn" onclick="openUsageDrawer()" data-ar="عرض الأوضاع التسعة بالأمثلة ←" data-en="View 9 modes with examples →">عرض الأوضاع التسعة بالأمثلة ←</button>
         <a href="guide.html" data-ar="افتح الدليل الكامل ←" data-en="Open full guide →">افتح الدليل الكامل ←</a>
       </div>
     </div>
 
     <details class="capabilities-disclosure">
-      <summary data-ar="أرقام المنظومة وإفصاح التحقق الصادق (v4.7.0 · 61 مهارة · 44 أداة · GeoLex)" data-en="Framework numbers &amp; honest verification disclosure (v4.7.0 · 61 skills · 44 tools · GeoLex)">أرقام المنظومة وإفصاح التحقق الصادق (v4.7.0 · 61 مهارة · 44 أداة · GeoLex)</summary>
+      <summary data-ar="أرقام المنظومة وإفصاح التحقق الصادق (v4.7.0 · 61 مهارة · 44 أداة · قاموس سراج الجغرافي SGD)" data-en="Framework numbers &amp; honest verification disclosure (v4.7.0 · 61 skills · 44 tools · SGD)">أرقام المنظومة وإفصاح التحقق الصادق (v4.7.0 · 61 مهارة · 44 أداة · قاموس سراج الجغرافي SGD)</summary>
       <div class="capabilities-body">
         <div class="stats-grid">
           <div class="stat-card">
@@ -893,9 +893,9 @@
             <small data-ar="تكافؤ 100% بين Plugin وSkill العام والمشروع" data-en="100% parity across Plugin, Global &amp; Project Skill">تكافؤ 100% بين Plugin وSkill العام والمشروع</small>
           </div>
           <div class="stat-card">
-            <strong>20,263</strong>
-            <span data-i18n="statGeolex">مفهومًا في GeoLex</span>
-            <small data-ar="2,486 عربيًا · 17,777 غير محلول (review: pending)" data-en="2,486 Arabic · 17,777 unresolved (review: pending)">2,486 عربيًا · 17,777 غير محلول (review: pending)</small>
+            <strong>23,261</strong>
+            <span data-i18n="statGeolex">مفهومًا في قاموس سراج الجغرافي (SGD)</span>
+            <small data-ar="23,261 عربيًا (6,227 مرجعي · 17,034 مقترح · 0 غير محلول · 30 draft)" data-en="23,261 Arabic (6,227 attested · 17,034 proposed · 0 unresolved · 30 draft)">23,261 عربيًا (6,227 مرجعي · 17,034 مقترح · 0 غير محلول · 30 draft)</small>
           </div>
         </div>
         <div class="evidence-banner" data-i18n="releaseEvidence">
@@ -1236,7 +1236,7 @@
               <div>
                 <label for="wbTermPolicy" data-i18n="lblTermPolicy">سياسة المصطلحات</label>
                 <select id="wbTermPolicy" onchange="buildPrompt()">
-                  <option value="geolex">معجم GeoLex المعياري</option>
+                  <option value="geolex">قاموس سراج الجغرافي المعياري (SGD)</option>
                   <option value="arab_academy">قرارات المجامع اللغوية</option>
                   <option value="preserve_author">الاحتفاظ بمصطلح الباحث المتسق</option>
                 </select>
@@ -1352,7 +1352,7 @@
                   <tr><td><code>B1 Synthetic</code></td><td>200,000</td><td><strong>200,000 / 200,000 PASS</strong></td><td>Parquet &lt;23MB RAM</td></tr>
                   <tr><td><code>B4 / B5 Target</code></td><td>2.24M / 10.24M+</td><td><code>NOT_RUN</code> (architecture ready)</td><td><strong>BLOCKED</strong> (40k human)</td></tr>
                   <tr><td><code>Word 16 COM</code></td><td>DOCX→PDF</td><td><strong>PASS</strong> (WINWORD.EXE)</td><td>LibreOffice/OCR <code>NOT_RUN</code></td></tr>
-                  <tr><td><code>V4.1 GeoLex + Entities</code></td><td>GeoLex / Gaz / GeoEntities</td><td><strong>20,263 / 15,873 / 4,741</strong></td><td data-ar="جرد السجلات · الاعتماد البشري معلّق" data-en="Inventory counts · human review pending">جرد السجلات · الاعتماد البشري معلّق</td></tr>
+                  <tr><td><code>V4.1 SGD + Entities</code></td><td>SGD / Gaz / GeoEntities</td><td><strong>23,261 / 15,873 / 4,741</strong></td><td data-ar="جرد السجلات · الاعتماد البشري معلّق" data-en="Inventory counts · human review pending">جرد السجلات · الاعتماد البشري معلّق</td></tr>
                   <tr><td><code>V4.1 Quality Max V2</code></td><td>Q01–Q20 + SIRAG-Bench Q08</td><td><strong>42,000 / 42,000 PASS</strong></td><td data-ar="حتمي دون Gold · الخبراء E5 معلّق" data-en="Deterministic · 20k Gold &amp; E5 DEFERRED_ROADMAP">حتمي دون Gold · الخبراء E5 معلّق</td></tr>
                   <tr><td><code>V4.0 G-T &amp; H-T Suite</code></td><td>18 suites (G-T01..10, H-T01..08)</td><td><strong>18 / 18 PASS</strong></td><td data-ar="تشخيص تقني؛ سجلات العينة جزء من المعجم" data-en="Diagnostic fixtures; the sample belongs to the live index">تشخيص تقني؛ سجلات العينة جزء من المعجم</td></tr>
                 </tbody>
@@ -1576,7 +1576,7 @@ node scripts/sirag_cli.mjs --list</code></pre>
         <summary>
           <span>
             <span class="setup-title" data-ar="مرجع الاستدعاء في الشات ومصفوفة التكافؤ الثلاثي (100% Parity)" data-en="Chat Invocation Reference &amp; 3-Way 100% Parity Matrix">مرجع الاستدعاء في الشات ومصفوفة التكافؤ الثلاثي (100% Parity)</span>
-            <span class="setup-description" data-ar="الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع السبعة" data-en="Plugin vs Global Skill vs Project Skill and all 7 mode shortcuts">الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع السبعة</span>
+            <span class="setup-description" data-ar="الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع التسعة" data-en="Plugin vs Global Skill vs Project Skill and all 9 mode shortcuts">الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع التسعة</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
@@ -1593,13 +1593,13 @@ node scripts/sirag_cli.mjs --list</code></pre>
               <tbody>
                 <tr>
                   <td><code>سراج</code> / <code>SIRAG</code></td>
-                  <td data-ar="القائمة الذكية (7 أوضاع + خيار 8)" data-en="Contextual 7-Mode Launcher + Option 8">القائمة الذكية (7 أوضاع + خيار 8)</td>
-                  <td data-ar="يفحص سياقك ويعرض الأوضاع الـ 7 بنبذة مختصرة تحت كل وضع، أو يختار لك الأنسب عبر الخيار (8)." data-en="Inspects context and shows the 7 modes with 1-line summaries, or auto-picks via Option 8.">يفحص سياقك ويعرض الأوضاع الـ 7 بنبذة مختصرة تحت كل وضع، أو يختار لك الأنسب عبر الخيار (8).</td>
+                  <td data-ar="القائمة الذكية (9 أوضاع + خيار 10)" data-en="Contextual 9-Mode Launcher + Option 10">القائمة الذكية (9 أوضاع + خيار 10)</td>
+                  <td data-ar="يفحص سياقك ويعرض الأوضاع الـ 9 (منها سِراج المُعلِّم 8 وسِراج الكاتب 9) بنبذة مختصرة، أو يختار لك الأنسب عبر الخيار (10)." data-en="Inspects context and shows the 9 modes (including Tutor #8 and Writing Coach #9) with 1-line summaries, or auto-picks via Option 10.">يفحص سياقك ويعرض الأوضاع الـ 9 (منها سِراج المُعلِّم 8 وسِراج الكاتب 9) بنبذة مختصرة، أو يختار لك الأنسب عبر الخيار (10).</td>
                 </tr>
                 <tr>
                   <td><code>سراج بحث: ...</code> / <code>SIRAG Author</code></td>
                   <td data-ar="Research (بحث متكامل)" data-en="Research (Full Creation)">Research (بحث متكامل)</td>
-                  <td data-ar="يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ عبر Mix ونقد Role R+E." data-en="Always starts in Plan for approval, then executes via Mix core and Role R+E critique.">يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ عبر Mix ونقد Role R+E.</td>
+                  <td data-ar="يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ البحث مع مراجعة تحكيمية منفصلة." data-en="Always starts in Plan for approval, then executes full production with separate critical examiner review.">يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ البحث مع مراجعة تحكيمية منفصلة.</td>
                 </tr>
                 <tr>
                   <td><code>سراج خطة: ...</code> / <code>SIRAG Plan</code></td>
@@ -1749,7 +1749,7 @@ node scripts/sirag_cli.mjs --list</code></pre>
               <tr><td>Desktop GIS &amp; Open EO (<code>QGIS/GDAL</code>, <code>ArcMap 10.9.1</code>, <code>ArcGIS Pro 3.6.0</code>, Local RS)</td><td><strong>REFERENCE_VERIFIED (Live + ArcPy + NDVI/NDWI/NBR)</strong></td><td><code>Google Earth Engine</code> remains optional external integration (non-blocking)</td></tr>
               <tr><td>Hybrid 3-Tier Local OCR &amp; Academic DOCX (<code>Waraqa v1</code> + <code>PaddleOCR-VL-1.8</code> + <code>Tesseract</code>, <code>Word 16 COM</code>)</td><td><strong>REFERENCE_VERIFIED (Waraqa CER=0.027 · Tesseract CER=0.0 · 5/5 TOC)</strong></td><td><code>Waraqa</code> &amp; <code>Tesseract</code> offline CPU verified; <code>PaddleOCR-VL-1.8</code> optional GPU VLM (<code>NOT_RUN</code> until opted in)</td></tr>
               <tr><td>Arabic <code>D5</code> / <code>QAC 0.4</code>, Translation (<code>FLORES-200</code>), <code>ACR</code> &amp; <code>PRISMA-27</code></td><td><strong>Q3 99.01% · Blind N=80 +2.19 chrF++ · ACR 95.67%</strong></td><td><code>FLORES+</code> optional (HTTP 401); <code>PRISMA-27</code> JATS kappa=0.5107 (honestly <code>BELOW_TARGET</code>)</td></tr>
-              <tr><td>GeoLex (20,263 concepts: 2,486 Arabic, 17,777 unresolved, review: pending; <code>ISO/TC 211</code> + <code>UNESCO</code> + <code>GEMET</code>)</td><td><strong>79 Multi-Source Corroborated · Drift = 0</strong></td><td>17,777 unresolved Arabic drafts remain <code>DEFERRED_ROADMAP</code>; Human Gold/Expert review deferred post-release</td></tr>
+              <tr><td>SIRAG Geographic Dictionary (<code>SGD</code>, 23,261 concepts: 6,227 attested, 17,034 proposed, 0 unresolved, 30 draft, 1,093 French, review: pending)</td><td><strong>ALECSO 1994 + Torab + Pierre George (reference_only)</strong></td><td>All records remain <code>review: pending</code>; AGROVOC pointers stay strictly in <code>attestation_refs</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -1808,7 +1808,7 @@ const I18N = {
     statSkills: "مهارة متخصصة",
     statMethods: "منهجية متتبَّعة",
     statTools: "أداة محلية (MCP + CLI)",
-    statGeolex: "مفهومًا في GeoLex",
+    statGeolex: "مفهومًا في قاموس سراج الجغرافي (SGD)",
     releaseEvidence: "<span><strong>إفصاح التحقق (<code>v4.7.0</code>):</strong> اختبارات آلية حتمية وجسر تشغيل موحّد للـ 44 أداة (MCP + <code>sirag_cli.mjs</code>) وطبقة OCR هجينة محلية (<code>Waraqa v1</code> + <code>Tesseract</code> موثّقان)؛ التحكيم البشري المتخصص مؤجَّل صراحةً لما بعد الإتاحة.</span><a href=\"docs/LIMITATIONS.md\">حدود التحقق الكاملة ←</a>",
     workbenchNotice: "جهّز الأمر هنا ثم انسخه إلى منصّتك. المتصفح لا يقرأ ملفات جهازك ولا ينفّذ التحليل بدلًا عنك.",
     tabWorkbench: "موجّه الطلبات",
@@ -1896,7 +1896,7 @@ const I18N = {
     statSkills: "Specialist Skills",
     statMethods: "Tracked Methods",
     statTools: "Local Tools (MCP + CLI)",
-    statGeolex: "GeoLex Concepts",
+    statGeolex: "SGD Dictionary Concepts",
     releaseEvidence: "<span><strong>Verification (<code>v4.7.0</code>):</strong> Deterministic suites, unified 44-tool MCP+<code>sirag_cli.mjs</code> runtime parity, and hybrid local OCR (<code>Waraqa v1</code> + <code>Tesseract</code> verified); human expert review deferred post-release.</span><a href=\"docs/LIMITATIONS.md\">Verification limits →</a>",
     workbenchNotice: "Prepare your prompt here and copy it to your AI host. The browser never reads your local files or runs analysis on your behalf.",
     tabWorkbench: "Prompt Workbench",
@@ -2563,7 +2563,7 @@ function composePromptText(forceBlank = false) {
       `- المهمة المطلوبة: ${preset.arTask}`,
       `- وضع العمل: ${work} | نوع المنتج: ${genre}.`,
       `- الموضوع / التخصص البحثي: ${topicSlot}`,
-      ...(domainPack ? [`- حزمة التخصص / مسار علوم الأرض (GeoLex 4.1): ${domainPack}`] : []),
+      ...(domainPack ? [`- حزمة التخصص / مسار علوم الأرض (قاموس سراج الجغرافي SGD): ${domainPack}`] : []),
       `- النطاق الجغرافي والفترة الزمنية: ${geoSlot}`,
       `- الحد الأقصى للصفحات: ${pagesSlot}`,
       `- الملفات أو المصادر المرفقة: ${pathSlot}`,
@@ -2602,7 +2602,7 @@ function composePromptText(forceBlank = false) {
     `- Task Objective: ${preset.enTask}`,
     `- Work mode: ${work} | Product: ${genre}.`,
     `- Topic / Discipline: ${topicSlot}`,
-    ...(domainPack ? [`- Domain Pack / Geoscience Track (GeoLex 4.1): ${domainPack}`] : []),
+    ...(domainPack ? [`- Domain Pack / Geoscience Track (SGD): ${domainPack}`] : []),
     `- Study Area & Time Period: ${geoSlot}`,
     `- Maximum Page Cap: ${pagesSlot}`,
     `- Provided Files / Sources: ${pathSlot}`,
@@ -3078,10 +3078,34 @@ const DRAWER_MODE_CARDS = [
     pEn: "/sirag SIRAG Delegated: Audit all GIS layers in data/ for CRS, units, NoData, and cartographic fidelity; log any gaps and stop at any decision or safety gate."
   },
   {
+    id: "dm-tutor",
+    badge: "8 · Tutor",
+    tAr: "سِراج المُعلِّم (Tutor) — تدريب وتعلّم مهارات البحث",
+    tEn: "SIRAG Tutor (Mode 8) — Skill Coaching & Independent Transfer",
+    dAr: "يشرح المفهوم، ويعرض نموذجًا موثقًا، ويدرّبك على محاولة عملية بتغذية راجعة ومهمة نقل مستقل (لا يكتب الرسالة نيابةً عنك ولا يدّعي الإتقان دون تطبيق مستقل).",
+    dEn: "Diagnoses gaps, models the skill with a licensed card, coaches your own attempt with evidence-first feedback, and tests independent transfer without writing for you.",
+    rAr: "دورة التشخيص ← النمذجة ← التدريب ← التغذية الراجعة ← النقل المستقل (AWT)",
+    rEn: "Diagnose → Model → Practice → Feedback → Independent Transfer (AWT)",
+    pAr: "/sirag سراج معلم: علّمني إزاي أفرّق بين الارتباط والسببية في فصل نتائج الجزر الحرارية، وادّيني تمرين عملي.",
+    pEn: "/sirag SIRAG Tutor: Teach me how to distinguish correlation from causation in my urban heat island results chapter, and give me a practice exercise."
+  },
+  {
+    id: "dm-writer",
+    badge: "9 · Writing Coach",
+    tAr: "سِراج الكاتب (Writing Coach) — كتابة تشاركية من فهرسك المعتمد",
+    tEn: "SIRAG Writing Coach (Mode 9) — Co-Drafting From Your Approved Outline",
+    dAr: "يعطيك بطاقة قسم وبداية عملية بخانات نقص صريحة [مصدر مطلوب] دون إعادة Plan، مع مراجعة AWT وحارس H07 وفصل Resolve عن Apply.",
+    dEn: "Builds a section card and real first step with explicit placeholders without re-running Plan, paired with AWT review, H07 verification, and Resolve vs Apply separation.",
+    rAr: "بطاقة القسم ← بنك النماذج (RM) ← بداية عملية ← مراجعة AWT/H07",
+    rEn: "Section Card → Model Bank (RM) → First Step → AWT/H07 Review",
+    pAr: "/sirag سراج كاتب: عندي فهرس جاهز لبحث تغير الغطاء الأرضي في كوم أمبو (2015–2025) ومعايا المرئيات بس لسه ما نفذتش التصنيف؛ ساعدني أبدأ المقدمة.",
+    pEn: "/sirag SIRAG Writing Coach: I already have an approved outline for land-cover change in Kom Ombo (2015–2025) and imagery ready—help me start writing the introduction."
+  },
+  {
     id: "dm-auto",
-    badge: "8 · Auto-Select",
-    tAr: "غير متأكد؟ دع سِراج يختار لك الوضع الأنسب تلقائيًا (الخيار 8)",
-    tEn: "Not Sure? Let SIRAG Choose Automatically (Option 8)",
+    badge: "10 · Auto-Select",
+    tAr: "غير متأكد؟ دع سِراج يختار لك الوضع الأنسب تلقائيًا (الخيار 10)",
+    tEn: "Not Sure? Let SIRAG Choose Automatically (Option 10)",
     dAr: "إن لم تكن متأكدًا أي وضع يناسبك، اكتب هدفك وما معك من ملفات بلغتك العادية؛ سيفحص سِراج ملفاتك ويفعّل لك الوضع الأنسب تلقائيًا ويشرح السبب.",
     dEn: "Unsure which mode fits? Simply describe your files and goal in plain language; SIRAG inspects context, activates the best-fit mode, and explains why.",
     rAr: "بوابة الفحص والفهم ← موجّه النوايا ← تفعيل تلقائي للوضع الأنسب",
@@ -3098,8 +3122,8 @@ function renderUsageDrawer() {
   if (isEn) {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. Start Simply: Inspect First, Then Pick a Mode (1–8)</h3>' +
-      '<p>You do <strong>not</strong> need to memorize 61 skills or complex syntax. Invoke <code>SIRAG</code> and describe your goal: it inspects your files first, declares actual tool capabilities, and shows the <strong>7 modes</strong> plus <strong>Option 8 ("Let SIRAG choose")</strong>.</p>' +
+      '<h3>1. Start Simply: Inspect First, Then Pick a Mode (1–10)</h3>' +
+      '<p>You do <strong>not</strong> need to memorize 61 skills or complex syntax. Invoke <code>SIRAG</code> and describe your goal: it inspects your files first, declares actual tool capabilities, and shows the <strong>9 modes</strong> (including Tutor #8 and Writing Coach #9) plus <strong>Option 10 ("Let SIRAG choose")</strong>.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
       '<h3>2. Chat Shortcuts by Host</h3>' +
@@ -3111,7 +3135,7 @@ function renderUsageDrawer() {
       '<tr><td>ChatGPT / Claude.ai Web</td><td>Upload ZIP + mention <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. The 7 Modes + Option 8 (With Copyable Examples)</h3>' +
+      '<h3>3. The 9 Modes + Option 10 (With Copyable Examples)</h3>' +
       DRAWER_MODE_CARDS.map(m => (
         '<div class="drawer-prompt">' +
         '<div class="drawer-mode-head">' +
@@ -3129,8 +3153,8 @@ function renderUsageDrawer() {
   } else {
     body.innerHTML =
       '<div class="drawer-block">' +
-      '<h3>1. كيف تبدأ ببساطة؟ افحص أولًا ثم اختر الوضع (1–8)</h3>' +
-      '<p>لا تحتاج لحفظ المهارات الـ 61 ولا كتابة صيغ طويلة؛ يكفي أن تستدعي <code>سراج</code> وتذكر ما لديك. يفحص الوكيل ملفاتك أولًا، ويؤكد فهمه وقدراته الفعلية، ثم يعرض لك <strong>الأوضاع الـ 7</strong> + <strong>الخيار (8) للاختيار التلقائي</strong>، دون أي تعديل صامت على أصولك.</p>' +
+      '<h3>1. كيف تبدأ ببساطة؟ افحص أولًا ثم اختر الوضع (1–10)</h3>' +
+      '<p>لا تحتاج لحفظ المهارات الـ 61 ولا كتابة صيغ طويلة؛ يكفي أن تستدعي <code>سراج</code> وتذكر ما لديك. يفحص الوكيل ملفاتك أولًا، ويؤكد فهمه وقدراته الفعلية، ثم يعرض لك <strong>الأوضاع الـ 9</strong> (منها سِراج المُعلِّم 8 وسِراج الكاتب 9) + <strong>الخيار (10) للاختيار التلقائي</strong>، دون أي تعديل صامت على أصولك.</p>' +
       '</div>' +
       '<div class="drawer-block">' +
       '<h3>2. اختصارات الاستدعاء حسب المنصة</h3>' +
@@ -3142,7 +3166,7 @@ function renderUsageDrawer() {
       '<tr><td>ChatGPT / Claude.ai (الويب)</td><td>رفع ZIP + ذكر <code>سراج</code> / <code>SIRAG</code></td></tr>' +
       '</tbody></table></div>' +
       '<div class="drawer-block">' +
-      '<h3>3. الأوضاع السبعة + خيار (8) الاختيار التلقائي</h3>' +
+      '<h3>3. الأوضاع التسعة + خيار (10) الاختيار التلقائي</h3>' +
       DRAWER_MODE_CARDS.map(m => (
         '<div class="drawer-prompt">' +
         '<div class="drawer-mode-head">' +

@@ -5,7 +5,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from .arabic_morphology_patterns import attested_internal_form, morphology_candidates
+from .arabic_morphology_patterns import attested_internal_form, morphology_candidates, qac_abstract_pattern_summary
 from .unicode_contract import ORDINARY_DIACRITICS, canonicalize_cluster_order, split_grapheme_clusters, strip_word_marks
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -205,7 +205,19 @@ _IFTAALA_AL_PREFIXES = ("التق", "التف", "التم", "التح", "الت�
 AGENT_CUES = {"الباحث", "الفريق", "المهندس", "المحلل", "المؤلف", "الطالب", "المقياس", "النموذج", "البرنامج", "المستشعر"}
 PASSIVE_PATIENT_CUES = {"التقرير", "المتوسط", "المؤشر", "تغير", "ارتفاع", "انخفاض", "البعد", "النظام", "الانحدار", "البيانات", "الإقليم", "الحوض", "التحليل", "الحجم", "خط", "معدل"}
 UNVERIFIED_NAME_PRECEDERS = {"قرية", "عزبة", "نجع", "كفر", "وادي", "جبل", "شخص", "الدكتور", "الأستاذ"}
-NON_NAME_FOLLOWERS = {"المجتمعات", "الدراسة", "التحليل", "البحث", "الحوض", "المتوسط", "شمال", "جنوب", "شرق", "غرب", "البيانات", "المتغير"}
+NON_NAME_FOLLOWERS = {
+    "المجتمعات", "الدراسة", "التحليل", "البحث", "الحوض", "المتوسط", "شمال", "جنوب", "شرق", "غرب", "البيانات", "المتغير",
+    # Closed-class function words, prepositions, particles, adverbs, pronouns, and common verbs
+    "في", "من", "إلى", "على", "عن", "مع", "عند", "بين", "حول", "فوق", "تحت", "أمام", "خلف", "قرب", "داخل", "خارج",
+    "نحو", "دون", "بدون", "بعد", "قبل", "منذ", "خلال", "عبر", "ضد", "حتى", "ثم", "أو", "أم", "بل", "لكن",
+    "لا", "لم", "لن", "قد", "ما", "إن", "أن", "إذا", "إذ", "حيث", "كل", "بعض", "غير", "سوى", "مثل", "كما",
+    "هذا", "هذه", "ذلك", "تلك", "هؤلاء", "أولئك", "الذي", "التي", "الذين", "اللاتي", "اللواتي", "اللذان", "اللتان",
+    "هو", "هي", "هم", "هن", "هما", "أنت", "أنا", "نحن", "أحد", "إحدى", "واحد", "واحدة", "أخرى", "آخر",
+    "تقع", "يقع", "توجد", "يوجد", "يكون", "تكون", "كان", "كانت", "ليس", "ليست", "يمتد", "تمتد",
+    "بها", "فيها", "منها", "إليها", "عليها", "لها", "له", "منه", "عليه", "إليه", "فيهم", "منهم", "بهم", "عليهم", "إليهم",
+    "بينها", "حولها", "فوقها", "تحتها", "قربها", "خلالها", "عبرها",
+}
+TANWIN_MARKS = frozenset("\u064b\u064c\u064d")
 
 
 @lru_cache(maxsize=1)
@@ -242,6 +254,7 @@ def load_dia_knowledge() -> dict:
         "moon_letters": set(phon.get("moon_letters", [])),
         "errors": errors,
         "numeric_complements": grammar.get("numeric_complements", {}),
+        "qac_abstract_summary": qac_abstract_pattern_summary(),
     }
 
 
@@ -804,8 +817,26 @@ def analyze_tokens(text: str, protected_ranges: list[tuple[int, int]] | None = N
             prev_decided_case = None
 
         prefix, stem = _strip_clitic_prefix(bare)
+        prev_tok = raw_matches[i - 1].group(0) if i and prev_toks else ""
+        prev_is_indefinite_tanwin = bool(TANWIN_MARKS & set(prev_tok))
+        is_closed_class_follower = (
+            bare in NON_NAME_FOLLOWERS
+            or bare in UNAMBIGUOUS_MABNI
+            or bare in UNAMBIGUOUS_NOMINAL_PREPS
+            or bare in kb["mabni"]
+            or (prefix in ("و", "ف") and (
+                stem in NON_NAME_FOLLOWERS
+                or stem in UNAMBIGUOUS_MABNI
+                or stem in UNAMBIGUOUS_NOMINAL_PREPS
+                or stem in kb["mabni"]
+            ))
+        )
         is_name_unverified = False
-        if prev_b in UNVERIFIED_NAME_PRECEDERS and bare not in kb["gaz_map"] and bare not in kb["term_map"] and bare not in NON_NAME_FOLLOWERS:
+        if (prev_b in UNVERIFIED_NAME_PRECEDERS
+                and not prev_is_indefinite_tanwin
+                and not is_closed_class_follower
+                and bare not in kb["gaz_map"]
+                and bare not in kb["term_map"]):
             is_name_unverified = True
 
         term_hit = kb["term_map"].get(bare) or (kb["term_map"].get(stem) if prefix else None)

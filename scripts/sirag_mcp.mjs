@@ -14,7 +14,24 @@ import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAn
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
 import { auditActivationCompleteness, autoSelectModeForResearcher, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
-import { approveResearchBlueprint, buildSocraticRefinementState, createResearchBlueprint, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
+import {
+  buildWriterSectionCard,
+  createTutorSession,
+  createWriterSession,
+  invokeExpertChildCritique,
+  probeCapabilityOrSource,
+  recordWriterDecision,
+  resumeTutorSession,
+  resumeWriterSession,
+  reviewWriterParagraph,
+  runScopedLraInTutorOrWriter,
+  stepTutorSession,
+  stepWriterSession,
+  transitionTutorWriterMode,
+} from "../core/role-router/tutor-writer-engine.mjs";
+import { preparePreDraftAuthenticityContext, reviewAcademicWritingAuthenticity, toUnifiedDocxFindings, verifyAuthenticityEdit } from "./academic_writing_authenticity.mjs";
+import { approveResearchBlueprint, buildSocraticRefinementState, createResearchBlueprint, draftPlannedMethodologySection, handOffBlueprintToResearch, reviseBlueprintOutline } from "../core/role-router/research-blueprint.mjs";
+import { resolveCanonicalGeolexConcept, STUDY_METHOD_LEVELS } from "../core/role-router/method-ledger.mjs";
 import {
   buildExecutionAccountabilityReport,
   executeCompatibilityPreflight,
@@ -187,7 +204,7 @@ function workspaceRoot() {
 }
 
 const REVIEW_CATEGORIES = ["spelling", "grammar", "punctuation", "style", "redundancy", "padding", "digression"];
-const REVIEW_SUPPORTED_CATEGORIES = [...REVIEW_CATEGORIES, "citation", "diacritization"];
+const REVIEW_SUPPORTED_CATEGORIES = [...REVIEW_CATEGORIES, "citation", "diacritization", "terminology", "scientific_hedging", "methodology", "science"];
 const DOCUMENT_DIA_MODES = ["D1", "D2", "D3", "D4", "D5", "D5_FULL", "CRITICAL", "MEDIUM", "EVERY_WORD", "CASE_ENDINGS", "SHADDA_ONLY"];
 const DOCUMENT_DIA_BACKENDS = ["auto", "selective_safe", "morph_rule_enhanced", "hybrid_neural_guarded"];
 
@@ -612,11 +629,11 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_advisory_session",
-    description: "Manage bidirectional SIRAG advisory dialogue state (Research/Plan/Mix/Quick/Guided/Expert/Delegated, contextual mode launcher, 6-component research blueprints, activation completeness audit, Goal Card, font choices, mid-session Q&A, delegations). Uses stateless state pass-through unless consent=true + session_dir outside Git are supplied.",
+    description: "Manage bidirectional SIRAG advisory dialogue state (Research/Plan/Mix/Quick/Guided/Expert/Delegated/Tutor/Writing Coach, contextual 10-option mode launcher, 6-component research blueprints, AWT review, Tutor/Writer sessions, activation completeness audit, Goal Card, font choices, mid-session Q&A, delegations). Uses stateless state pass-through unless consent=true + session_dir outside Git are supplied.",
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "mode_launcher", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "audit_activation", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
+        action: { type: "string", enum: ["start", "summary", "mode_launcher", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "draft_methodology", "audit_activation", "awt_pre_draft", "awt_review", "awt_verify_edit", "tutor_start", "tutor_step", "tutor_resume", "writer_section_card", "writer_session_start", "writer_session_step", "writer_session_resume", "writer_review_paragraph", "writer_decision", "writer_expert_critique", "scoped_lra_lookup", "probe_capability", "transition_mode", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -667,7 +684,11 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        spec: { type: "object" },
+        spec: {
+          type: "object",
+          description: "Formatted DOCX assembly spec. Supports preset (research_paper|geography_thesis), title_en, caption_scheme (modern_unified|thesis_separated|legacy), caption_placement (modern_default|apa7_top_caption|traditional_source_above), caption_labels, index_layout (classic_toc|table|per-list map), abstract_en_in_toc, merge_photos_into_figures, reference_list_layout (arabic_then_foreign|single_apa), reference_grouping (none|by_type), reference_title_emphasis (none|bold|italic), embed_fonts_on_save, workflow_mode (create_new|guide_format|surgical_repair), proofread_headings_and_sources, override_template_approved.",
+          additionalProperties: true,
+        },
         session_state: { type: "object" },
         profile_id: { type: "string" },
         target_path: { type: "string" },
@@ -750,7 +771,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_geolex_lookup",
-    description: "Search unified 20k+ GeoLex terminology & 120+ acronyms by primary_domain, geology_track (G-01..G-14), or lazy-load one DP-01..DP-10 domain pack.",
+    description: "Search unified 23k+ SIRAG Geographic Dictionary (SGD) terminology & 134 acronyms by primary_domain, geology_track (G-01..G-14), or lazy-load one DP-01..DP-10 domain pack. When include_context is true (default), also attaches related concepts, PDF-indexed bibliography refs, geomorphology field applications, multi-book terminology conflict authority records, and local paraphrase-only reference explanations when built.",
     inputSchema: {
       type: "object",
       properties: {
@@ -759,6 +780,7 @@ export const MCP_TOOLS = [
         geology_track: { type: "string" },
         domain_pack: { type: "string" },
         sub_action: { type: "string", enum: ["lookup", "domain_pack"] },
+        include_context: { type: "boolean", default: true },
         limit: { type: "integer" }
       }
     }
@@ -836,8 +858,45 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_export_provenance",
-    description: "Export deterministic W3C PROV-JSON, RO-Crate 1.1, and Croissant provenance metadata for a completed workflow run.",
-    inputSchema: { type: "object", properties: { run_spec: { type: "object" } }, required: ["run_spec"] }
+    description: "Export deterministic W3C PROV-JSON, RO-Crate 1.1, and optional method_ledger provenance metadata for a completed workflow run.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        run_spec: {
+          type: "object",
+          properties: {
+            run_id: { type: "string" },
+            method: { type: "string" },
+            license: { type: "string" },
+            inputs: { type: "array", items: { type: "string" } },
+            outputs: { type: "array", items: { type: "string" } },
+            method_ledger: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  level: { type: "string", enum: ["design", "methodology", "technique", "data_instrument", "software_tool"] },
+                  canonical_label: { type: "string" },
+                  user_term: { type: "string" },
+                  geolex_concept_id: { type: ["string", "null"] },
+                  method_id: { type: ["string", "null"] },
+                  implementation_status: { type: "string" },
+                  procedure_summary: { type: "string" },
+                  data_and_period: { type: "string" },
+                  evidence_ref: { type: "string" },
+                  inference_limits: { type: "string" },
+                  status: { type: "string" },
+                  edit_action: { type: "string" }
+                },
+                additionalProperties: true
+              }
+            }
+          },
+          additionalProperties: true
+        }
+      },
+      required: ["run_spec"]
+    }
   },
   {
     name: "sirag_reduce_content",
@@ -955,9 +1014,79 @@ function handleAdvisorySession(args) {
   if (action === "handoff_to_research") {
     return handOffBlueprintToResearch(payload.blueprint, payload.options ?? {});
   }
+  if (action === "draft_methodology") {
+    return draftPlannedMethodologySection(payload.blueprint ?? payload, payload.options ?? {});
+  }
   if (action === "audit_activation") {
     const ledger = payload.ledger || compileActivationLedger(payload.mode_id || "research", payload.options ?? {});
     return auditActivationCompleteness(ledger, payload.receipts ?? []);
+  }
+  if (action === "awt_pre_draft") {
+    return preparePreDraftAuthenticityContext(payload);
+  }
+  if (action === "awt_review") {
+    const report = reviewAcademicWritingAuthenticity(payload.text ?? "", payload.options ?? payload);
+    return payload.include_docx_findings === true
+      ? { ...report, docx_findings: toUnifiedDocxFindings(report, payload.options ?? {}) }
+      : report;
+  }
+  if (action === "awt_verify_edit") {
+    return verifyAuthenticityEdit(payload.original ?? "", payload.proposed ?? "", payload.options ?? {});
+  }
+  if (action === "tutor_start") {
+    const tutorSession = createTutorSession(payload);
+    if (saveWanted) {
+      writeFileSync(path.join(args.session_dir, `${tutorSession.session_id}.json`), JSON.stringify(tutorSession, null, 2), "utf8");
+    }
+    return { tutor_session: tutorSession, persisted: saveWanted, activation_ledger: compileActivationLedger("tutor") };
+  }
+  if (action === "tutor_step") {
+    const out = stepTutorSession(payload.session, payload.step ?? payload);
+    if (saveWanted && out?.session?.session_id) {
+      writeFileSync(path.join(args.session_dir, `${out.session.session_id}.json`), JSON.stringify(out.session, null, 2), "utf8");
+    }
+    return out;
+  }
+  if (action === "tutor_resume") {
+    return resumeTutorSession(payload.session, payload.options ?? payload);
+  }
+  if (action === "writer_section_card") {
+    return { section_card: buildWriterSectionCard(payload), activation_ledger: compileActivationLedger("writing_coach") };
+  }
+  if (action === "writer_session_start") {
+    const writerSession = createWriterSession(payload);
+    if (saveWanted) {
+      writeFileSync(path.join(args.session_dir, `${writerSession.session_id}.json`), JSON.stringify(writerSession, null, 2), "utf8");
+    }
+    return { writer_session: writerSession, persisted: saveWanted, activation_ledger: compileActivationLedger("writing_coach") };
+  }
+  if (action === "writer_session_step") {
+    const out = stepWriterSession(payload.session, payload.step ?? payload);
+    if (saveWanted && out?.session?.session_id) {
+      writeFileSync(path.join(args.session_dir, `${out.session.session_id}.json`), JSON.stringify(out.session, null, 2), "utf8");
+    }
+    return out;
+  }
+  if (action === "writer_session_resume") {
+    return resumeWriterSession(payload.session, payload.options ?? payload);
+  }
+  if (action === "writer_review_paragraph") {
+    return reviewWriterParagraph(payload);
+  }
+  if (action === "writer_decision") {
+    return recordWriterDecision(payload);
+  }
+  if (action === "writer_expert_critique") {
+    return invokeExpertChildCritique(payload.session ?? null, payload.text ?? "", payload.options ?? {});
+  }
+  if (action === "scoped_lra_lookup") {
+    return runScopedLraInTutorOrWriter(payload.mode || "writing_coach", payload);
+  }
+  if (action === "probe_capability") {
+    return probeCapabilityOrSource(payload);
+  }
+  if (action === "transition_mode") {
+    return transitionTutorWriterMode(payload.current_state, payload.target_mode, { reason: payload.reason || "" });
   }
 
   let state = null;
@@ -1727,14 +1856,39 @@ export async function callMcpTool(name, args = {}) {
       const runId = String(spec.run_id || "run-001");
       const inputs = Array.isArray(spec.inputs) ? spec.inputs : [];
       const outputs = Array.isArray(spec.outputs) ? spec.outputs : [];
+      const methodLedger = Array.isArray(spec.method_ledger)
+        ? spec.method_ledger
+            .filter(item => item && typeof item === "object")
+            .map(item => {
+              if (item.level && !STUDY_METHOD_LEVELS.includes(item.level)) {
+                throw Error(`Unsupported method_ledger level: ${item.level}`);
+              }
+              if (typeof item.geolex_concept_id === "string" && item.geolex_concept_id.startsWith("sirag:geolex:al-")) {
+                const resolved = resolveCanonicalGeolexConcept(item.geolex_concept_id);
+                return { ...item, geolex_concept_id: resolved.geolex_concept_id || item.geolex_concept_id };
+              }
+              return item;
+            })
+        : [];
+      const activityProps = {
+        "sirag:method": spec.method || "unknown",
+        "sirag:tool_version": SERVER_INFO.version,
+        ...(methodLedger.length ? { "sirag:method_ledger": methodLedger } : {})
+      };
       return {
         w3c_prov: {
           prefix: { sirag: "https://ahmadibrahim4geo.github.io/SIRAG/prov/", prov: "http://www.w3.org/ns/prov#" },
-          activity: { [`sirag:activity/${runId}`]: { "sirag:method": spec.method || "unknown", "sirag:tool_version": SERVER_INFO.version } },
+          activity: { [`sirag:activity/${runId}`]: activityProps },
           inputs: inputs.map(String),
-          outputs: outputs.map(String)
+          outputs: outputs.map(String),
+          ...(methodLedger.length ? { method_ledger: methodLedger } : {})
         },
-        ro_crate: { "@context": "https://w3id.org/ro/crate/1.1/context", license: spec.license || "MIT", parts: outputs.map(String) }
+        ro_crate: {
+          "@context": "https://w3id.org/ro/crate/1.1/context",
+          license: spec.license || "MIT",
+          parts: outputs.map(String),
+          ...(methodLedger.length ? { method_ledger: methodLedger } : {})
+        }
       };
     }
     case "sirag_reduce_content": {

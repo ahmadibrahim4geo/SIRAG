@@ -4,29 +4,29 @@
   "facets": {
     "by_domain": {
       "primary_domains": {
-        "agricultural_rural_geography": 373,
-        "biogeography_conservation": 269,
-        "cartography_visualization": 100,
-        "climate_arid_cryosphere": 406,
+        "agricultural_rural_geography": 469,
+        "biogeography_conservation": 303,
+        "cartography_visualization": 149,
+        "climate_arid_cryosphere": 636,
         "crs_standards": 88,
-        "economic_industrial_energy": 1099,
+        "economic_industrial_energy": 1215,
         "geocomputing_geoai": 40,
-        "geology_earth_sciences": 8203,
-        "geomorphology_terrain": 523,
-        "gis_spatial_analysis": 707,
-        "historical_cultural_regional": 690,
-        "hydrology_water_resources": 555,
-        "marine_coastal_geography": 337,
+        "geology_earth_sciences": 8333,
+        "geomorphology_terrain": 1374,
+        "gis_spatial_analysis": 717,
+        "historical_cultural_regional": 1632,
+        "hydrology_water_resources": 666,
+        "marine_coastal_geography": 443,
         "medical_health_geography": 498,
-        "political_electoral_geography": 2090,
-        "remote_sensing": 973,
-        "soils_environment_hazards": 352,
+        "political_electoral_geography": 2112,
+        "remote_sensing": 974,
+        "soils_environment_hazards": 408,
         "spatial_db_webgis": 160,
-        "statistics_research_methods": 429,
-        "surveying_geodesy": 834,
-        "tourism_heritage_geography": 281,
-        "transport_aviation_mobility": 469,
-        "urban_population_services": 787
+        "statistics_research_methods": 491,
+        "surveying_geodesy": 868,
+        "tourism_heritage_geography": 284,
+        "transport_aviation_mobility": 501,
+        "urban_population_services": 900
       },
       "domain_packs": [
         "DP-01",
@@ -58,7 +58,7 @@
       ]
     },
     "by_concept": {
-      "total_unique_concepts": 20263,
+      "total_unique_concepts": 23261,
       "source_file": "knowledge/geolex/concepts.jsonl"
     },
     "by_language": {
@@ -76,13 +76,13 @@
         "zh"
       ],
       "geolex_language_coverage": {
-        "en": 20165,
-        "ar": 20165,
-        "fr": 478,
-        "es": 492,
-        "de": 446,
+        "ar": 23261,
+        "de": 450,
+        "en": 23261,
+        "es": 496,
+        "fr": 1093,
         "ru": 424,
-        "zh": 542
+        "zh": 541
       }
     },
     "by_research_method": {
@@ -214,6 +214,7 @@
         "core",
         "dev-test",
         "documents",
+        "engineering-dev",
         "eo",
         "geo",
         "geoai",
@@ -232,7 +233,9 @@
         "mcp",
         "native-arcgis-pro",
         "native-arcmap",
-        "native-qgis"
+        "native-qgis",
+        "ocr-ar",
+        "ocr-vlm"
       ],
       "platforms": [
         "portable",
@@ -304,12 +307,12 @@
       "conference-paper"
     ],
     "by_evidence_level": [
-      "E0",
-      "E1",
-      "E2",
-      "E3",
-      "E4",
-      "E5"
+      "E-T0",
+      "E-T1",
+      "E-T2",
+      "E-T3",
+      "E-T4",
+      "E-T5"
     ],
     "by_open_license_status": {
       "IMPORT": 8,

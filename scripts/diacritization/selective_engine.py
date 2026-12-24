@@ -33,6 +33,23 @@ MODE_ALIASES = {
     "EVERY_WORD": "D4",
     "CASE_ENDINGS": "D5",
 }
+REGISTER_PROFILES = ("msa_academic", "classical_heritage", "balanced_mixed")
+REGISTER_PROFILE_ALIASES = {
+    "msa_academic": "msa_academic",
+    "academic": "msa_academic",
+    "classical_heritage": "classical_heritage",
+    "classical_quoted": "classical_heritage",
+    "classical": "classical_heritage",
+    "balanced_mixed": "balanced_mixed",
+    "mixed": "balanced_mixed",
+    "balanced": "balanced_mixed",
+}
+
+
+def _resolve_register_profile(cfg: dict) -> str:
+    raw = cfg.get("register_profile") or cfg.get("variety") or "msa_academic"
+    key = str(raw).strip().lower()
+    return REGISTER_PROFILE_ALIASES.get(key, "msa_academic")
 
 
 def _sentence_offsets(text: str) -> list[tuple[int, int]]:
@@ -190,6 +207,8 @@ def apply_mode_diacritization(text: str, brief: dict | None = None, *, neural_ba
     ambiguity_policy = str(cfg.get("ambiguity_policy", "abstain_or_query"))
     explicit_prot = cfg.get("protected_spans", []) or []
     custom_scope = cfg.get("custom_scope")
+    register_profile = _resolve_register_profile(cfg)
+    qac_summary = load_dia_knowledge().get("qac_abstract_summary", {"loaded": False, "pattern_count": 0})
 
     prot_ranges = find_protected_ranges(text, explicit_spans=explicit_prot, protect_quotes=protect_quotes)
     analyses = analyze_tokens(text, protected_ranges=prot_ranges)
@@ -199,18 +218,29 @@ def apply_mode_diacritization(text: str, brief: dict | None = None, *, neural_ba
             "output_text": text,
             "mode": mode,
             "preset_resolved": form_mode,
+            "register_profile": register_profile,
             "analyses": analyses,
             "protected_ranges": prot_ranges,
             "abstained_tokens": [],
             "partial_completion": False,
             "issues": [],
+            "backend_receipt": {
+                "requested_backend": requested_backend,
+                "effective_backend": "none",
+                "register_profile": register_profile,
+                "qac_patterns_loaded": bool(qac_summary.get("loaded")),
+                "qac_pattern_count": int(qac_summary.get("pattern_count", 0)),
+            },
         }
 
     replacements: list[tuple[int, int, str]] = []
     abstained: list[dict] = []
     issues: list[dict] = []
     runtime = {"requested_backend": requested_backend,
-               "effective_backend": "selective_safe" if form_mode in ("D1", "D2", "CRITICAL", "MEDIUM", "SHADDA_ONLY") else "morph_rule_enhanced"}
+               "effective_backend": "selective_safe" if form_mode in ("D1", "D2", "CRITICAL", "MEDIUM", "SHADDA_ONLY") else "morph_rule_enhanced",
+               "register_profile": register_profile,
+               "qac_patterns_loaded": bool(qac_summary.get("loaded")),
+               "qac_pattern_count": int(qac_summary.get("pattern_count", 0))}
     proposed_text = cfg.get("proposed_text")
     proposed_word_map: dict[int, str] = {}
     if isinstance(proposed_text, str) and proposed_text.strip() and form_mode == "D4":
@@ -352,6 +382,7 @@ def apply_mode_diacritization(text: str, brief: dict | None = None, *, neural_ba
         "output_text": out_text,
         "mode": mode,
         "preset_resolved": form_mode,
+        "register_profile": register_profile,
         "analyses": analyses,
         "protected_ranges": prot_ranges,
         "abstained_tokens": abstained,

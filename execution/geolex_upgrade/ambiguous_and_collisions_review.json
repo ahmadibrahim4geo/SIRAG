@@ -1,0 +1,290 @@
+{
+  "ambiguous_entries": [
+    {
+      "concept_id": "sirag:geolex:interaction-splitting",
+      "en": "interaction splitting",
+      "ar": "تجزئة التفاعل",
+      "note": "يلزم تحديد المقصود بالتفاعل في الدراسة الزراعية."
+    },
+    {
+      "concept_id": "sirag:geolex:colorado-water",
+      "en": "Colorado water",
+      "ar": "مياه كولورادو",
+      "note": "قد تكون الإشارة إلى الولاية أو إلى النهر."
+    },
+    {
+      "concept_id": "sirag:geolex:ecoadvance",
+      "en": "EcoAdvance",
+      "ar": "إيكوأدفانس (EcoAdvance)",
+      "note": "تسمية مشروع أو منتج محتملة."
+    },
+    {
+      "concept_id": "sirag:geolex:talstation",
+      "en": "Talstation",
+      "ar": "المحطة السفلى (Talstation)",
+      "note": "لفظ ألماني قد يدل على محطة في الوادي."
+    },
+    {
+      "concept_id": "sirag:geolex:water-pump-samples",
+      "en": "water pump samples",
+      "ar": "عينات مأخوذة بمضخة مياه",
+      "note": "قد تكون العينات مأخوذة بالمضخة أو منها."
+    },
+    {
+      "concept_id": "sirag:geolex:anadridae",
+      "en": "Anadridae",
+      "ar": "فصيلة الأنادريدات (Anadridae)",
+      "note": "يلزم التحقق من هجاء الاسم التصنيفي ومرتبته."
+    },
+    {
+      "concept_id": "sirag:geolex:terrestrial-section",
+      "en": "terrestrial section",
+      "ar": "مقطع أرضي على اليابسة",
+      "note": "يتوقف تحديد نوع المقطع على الدراسة."
+    },
+    {
+      "concept_id": "sirag:geolex:nature-reserve-fund",
+      "en": "nature reserve fund",
+      "ar": "رصيد المحميات الطبيعية",
+      "note": "قد يدل على مجموع المحميات أو صندوق تمويلها."
+    },
+    {
+      "concept_id": "sirag:geolex:dunitz-street-gallery",
+      "en": "Dunitz Street gallery",
+      "ar": "«معرض الشارع» لروبن دونيتز",
+      "note": "[فهرس سميثسونيان](https://www.si.edu/object/street-gallery-robin-j-dunitz%3Asiris_sil_505892) · يُحتمل أن يكون عنوان كتاب."
+    },
+    {
+      "concept_id": "sirag:geolex:international-relations-and-autism",
+      "en": "International Relations and Autism",
+      "ar": "العلاقات الدولية والتوحّد",
+      "note": "لا يطابق العنوان وصف الموضوع الحضري في المصدر."
+    },
+    {
+      "concept_id": "sirag:geolex:vila-a",
+      "en": "Vila A",
+      "ar": "فيلا أ (Vila A)",
+      "note": "اسم موضع أو حيّ يحتاج إلى تحديد المدينة."
+    },
+    {
+      "concept_id": "sirag:geolex:part-121",
+      "en": "Part 121",
+      "ar": "الجزء 121 من لوائح الطيران",
+      "note": "[هيئة الطيران الفيدرالية](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-49B.pdf#page=5) · إذا كان السياق أمريكيًا."
+    },
+    {
+      "concept_id": "sirag:geolex:part-135",
+      "en": "Part 135",
+      "ar": "الجزء 135 من لوائح الطيران",
+      "note": "[هيئة الطيران الفيدرالية](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-49B.pdf#page=5) · إذا كان السياق أمريكيًا."
+    },
+    {
+      "concept_id": "sirag:geolex:trypomastigotes",
+      "en": "trypomastigotes",
+      "ar": "الأطوار التريبانوسومية (تريبوماستيغوت)",
+      "note": "[جامعة ديالى، ص 18](https://basicedu.uodiyala.edu.iq/uploads/DHAMYA5/%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%B3%D9%8A%20%D8%A7%D9%84%D9%83%D9%84%D9%8A%D8%A9/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA/%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/%D8%B9%D9%84%D9%88%D9%85/%D8%B7%D9%81%D9%8A%D9%84%D9%8A%D8%A7%D8%AA%20%D8%B9%D9%85%D9%84%D9%8A.pdf#page=18) · راجع تسمية الطور"
+    },
+    {
+      "concept_id": "sirag:geolex:a-son-of-the-middle-border",
+      "en": "A Son of the Middle Border",
+      "ar": "«ابن التخوم الوسطى»",
+      "note": "عنوان مترجم مقترح لعمل أدبي."
+    },
+    {
+      "concept_id": "sirag:geolex:digest",
+      "en": "Digest",
+      "ar": "الديجست (موسوعة الفقه الروماني)",
+      "note": "يُحتمل أن يكون المقصود مؤلّفًا في القانون الروماني."
+    },
+    {
+      "concept_id": "sirag:geolex:execution",
+      "en": "execution",
+      "ar": "تنفيذ الحكم أو الإعدام",
+      "note": "قد يعني تنفيذ الحكم أو الإعدام."
+    },
+    {
+      "concept_id": "sirag:geolex:hancock",
+      "en": "Hancock",
+      "ar": "هانكوك",
+      "note": "اسم علم غير مكتمل في سياق التصوير."
+    },
+    {
+      "concept_id": "sirag:geolex:la-folie",
+      "en": "La Folie",
+      "ar": "لا فولي",
+      "note": "اسم علم محتمل أو عبارة فرنسية بمعنى الجنون."
+    },
+    {
+      "concept_id": "sirag:geolex:mancha",
+      "en": "Mancha",
+      "ar": "مانتشا",
+      "note": "لم يتحدد الموضع أو الاسم المقصود."
+    },
+    {
+      "concept_id": "sirag:geolex:cheong-chung-pook-do",
+      "en": "Cheong Chung Pook Do",
+      "ar": "مقاطعة تشونغتشونغ الشمالية",
+      "note": "تهجئة لاتينية قديمة تستدعي مراجعة الاسم الكوري."
+    },
+    {
+      "concept_id": "sirag:geolex:hunn",
+      "en": "Hunn",
+      "ar": "هَنّ",
+      "note": "اسم علم يحتاج إلى سياق أوسع."
+    },
+    {
+      "concept_id": "sirag:geolex:rok-the-rockies",
+      "en": "Rok the Rockies",
+      "ar": "روك ذا روكيز",
+      "note": "راجع هجاء الاسم الأصلي."
+    },
+    {
+      "concept_id": "sirag:geolex:constitutional-conventions",
+      "en": "constitutional conventions",
+      "ar": "مؤتمرات دستورية أو أعراف دستورية",
+      "note": "قد تعني الأعراف الدستورية أو المؤتمرات الدستورية."
+    },
+    {
+      "concept_id": "sirag:geolex:fertility-based-monetary-system",
+      "en": "fertility-based monetary system",
+      "ar": "نظام نقدي قائم على الخصوبة",
+      "note": "يلزم تحديد معنى الخصوبة في السياق الاقتصادي."
+    },
+    {
+      "concept_id": "sirag:geolex:land-officials",
+      "en": "land officials",
+      "ar": "المسؤولون عن شؤون الأراضي",
+      "note": "يتوقف المعنى على الاختصاص الإداري."
+    },
+    {
+      "concept_id": "sirag:geolex:partido-acci-n-nacional-2",
+      "en": "Partido Acción Nacional (PRI)",
+      "ar": "حزب العمل الوطني المكسيكي (PAN)",
+      "note": "[هيئة الانتخابات المكسيكية، ص 33](https://ine.mx/wp-content/uploads/2026/12/Acuerdo20INE-ACRT-46-2026.pdf_8084358.pdf#page=33) · يطابق الاسم اختصار PAN، أما PRI فلحزب آخر."
+    },
+    {
+      "concept_id": "sirag:geolex:political-health",
+      "en": "political health",
+      "ar": "الصحة السياسية",
+      "note": "قد يشير السياق إلى صحة القادة أو حال النظام السياسي."
+    },
+    {
+      "concept_id": "sirag:geolex:state-policy-adoption",
+      "en": "state policy adoption",
+      "ar": "اعتماد السياسات على مستوى الولاية",
+      "note": "قد تكون الدولة أو الولاية هي الوحدة المقصودة."
+    },
+    {
+      "concept_id": "sirag:geolex:states-general",
+      "en": "States General",
+      "ar": "مجلس الطبقات العام",
+      "note": "يتوقف المقابل على البلد والفترة التاريخية."
+    }
+  ],
+  "mineral_collision_pairs": [
+    {
+      "concept_id": "sirag:geolex:min-afanasievaite",
+      "en": "Afanasievaite",
+      "pair_with": "afanasyevaite",
+      "ar": "أفاناسييفايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-afanasyevaite",
+      "en": "Afanasyevaite",
+      "pair_with": "afanasievaite",
+      "ar": "أفاناسيفايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-bayerite",
+      "en": "Bayerite",
+      "pair_with": "beyerite",
+      "ar": "بايرايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-beyerite",
+      "en": "Beyerite",
+      "pair_with": "bayerite",
+      "ar": "بييريت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-brockite",
+      "en": "Brockite",
+      "pair_with": "brookite",
+      "ar": "بروكيت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-brookite",
+      "en": "Brookite",
+      "pair_with": "brockite",
+      "ar": "بروكايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-filipstadite",
+      "en": "Filipstadite",
+      "pair_with": "philipstadite",
+      "ar": "فيليبستاديت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-foggite",
+      "en": "Foggite",
+      "pair_with": "voggite",
+      "ar": "فوغيت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-kolarite",
+      "en": "Kolarite",
+      "pair_with": "kularite",
+      "ar": "كولاريت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-kularite",
+      "en": "Kularite",
+      "pair_with": "kolarite",
+      "ar": "كولارايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-philipstadite",
+      "en": "Philipstadite",
+      "pair_with": "filipstadite",
+      "ar": "فيليبستادايت",
+      "resolved_distinct_spelling": true
+    },
+    {
+      "concept_id": "sirag:geolex:min-voggite",
+      "en": "Voggite",
+      "pair_with": "foggite",
+      "ar": "فوغايت",
+      "resolved_distinct_spelling": true
+    }
+  ],
+  "alecso_skipped_damaged": [
+    {
+      "entry_no": 648,
+      "en": "divagation",
+      "ar": "تعرج المجرى [أصل OCR مقطوع: تر — بحاجة لمراجعة أصل المعجم]",
+      "reason": "flagged_ocr_damaged"
+    },
+    {
+      "entry_no": 1376,
+      "en": "[أصل OCR تالف: yay]",
+      "ar": "مسقط [بحاجة لمراجعة أصل المعجم]",
+      "reason": "flagged_ocr_damaged"
+    },
+    {
+      "entry_no": 2055,
+      "en": "[أصل OCR تالف: gall the earth]",
+      "ar": "[تداخل سطر من 2052 و2054 — بحاجة لمراجعة أصل المعجم]",
+      "reason": "flagged_ocr_damaged"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import re
 import sqlite3
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +27,12 @@ def _file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 HARAKAT_RE = re.compile(r"[\u064b-\u065f\u0670]")
+
+
+def _fold_latin(text: str) -> str:
+    """Fold Latin diacritics (e.g., French é/è/ê/ô/ç) for accent-insensitive FTS5 matching."""
+    nfkd = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
 
 def norm_text(text: str | None) -> str:
@@ -139,7 +146,12 @@ def _populate_index(concepts_path: Path, acronyms_path: Path, tmp_path: Path) ->
                     if isinstance(obj, dict):
                         pref = obj.get("preferred")
                         if pref:
-                            alts.append(str(pref))
+                            pref_s = str(pref)
+                            alts.append(pref_s)
+                            if lang_key == "fr":
+                                folded = _fold_latin(pref_s)
+                                if folded != pref_s:
+                                    alts.append(folded)
                         for a in obj.get("alternatives") or []:
                             if isinstance(a, dict) and a.get("term"):
                                 alts.append(str(a["term"]))

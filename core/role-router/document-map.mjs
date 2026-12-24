@@ -10,6 +10,21 @@ import { checkTermConsistency } from "../../scripts/multilingual.mjs";
 import { detectRepetitionAndCliches } from "../knowledge-router/adaptive-profile.mjs";
 import { detectWeakParagraphs, weakParagraphLayer } from "./weak-paragraph-detector.mjs";
 
+function classifySectionHeading(rawHeading) {
+  const low = String(rawHeading || "")
+    .replace(/[\u064b-\u065f\u0670]/gu, "")
+    .replace(/[أإآ]/gu, "ا")
+    .toLowerCase();
+  if (/مقدمة|intro/u.test(low)) return "introduction";
+  if (/ادبيات|دراسات\s*سابقة|دراسات|literature/u.test(low)) return "literature";
+  if (/منهج|مناهج|المواد\s+والطرق|اساليب\s+(?:الدراسة|البحث)|الاساليب\s+الاحصائية|اجراءات\s+(?:الدراسة|البحث|العمل\s+الميداني)|الطريقة\s+والاجراءات|ادوات\s+(?:الدراسة|البحث|جمع\s+البيانات)|طرق\s+البحث|البيانات\s+و(?:المنهج|طرق\s+التحليل)|study\s+design|research\s+design|materials?\s+and\s+methods?|methods?\s+and\s+materials?|methodology|method/u.test(low)) return "methodology";
+  if (/نتائج|result/u.test(low)) return "results";
+  if (/مناقشة|discuss/u.test(low)) return "discussion";
+  if (/خاتمة|توصيات|conclu/u.test(low)) return "conclusion";
+  if (/مراجع|reference/u.test(low)) return "references";
+  return null;
+}
+
 /**
  * Build an immutable document map with SHA-256 and stable `paragraph:N` locators.
  */
@@ -29,14 +44,8 @@ export function buildDocumentMap(rawOrDoc) {
       if (/^#{1,4}\s+/u.test(trimmed)) {
         const h = trimmed.replace(/^#{1,4}\s+/u, "");
         if (!title) title = h;
-        const low = h.toLowerCase();
-        if (/مقدمة|intro/u.test(low)) currentSection = "introduction";
-        else if (/أدبيات|دراسات|literature/u.test(low)) currentSection = "literature";
-        else if (/منهج|method/u.test(low)) currentSection = "methodology";
-        else if (/نتائج|result/u.test(low)) currentSection = "results";
-        else if (/مناقشة|discuss/u.test(low)) currentSection = "discussion";
-        else if (/خاتمة|توصيات|conclu/u.test(low)) currentSection = "conclusion";
-        else if (/مراجع|reference/u.test(low)) currentSection = "references";
+        const classified = classifySectionHeading(h);
+        if (classified) currentSection = classified;
       }
       paragraphs.push({
         locator: `paragraph:${paragraphs.length}`,
@@ -52,7 +61,7 @@ export function buildDocumentMap(rawOrDoc) {
     objectives = Array.isArray(rawOrDoc.objectives) ? rawOrDoc.objectives : [];
     const secs = Array.isArray(rawOrDoc.sections) ? rawOrDoc.sections : [];
     for (const sec of secs) {
-      const sName = sec.role || sec.title || "section";
+      const sName = classifySectionHeading(sec.role) || sec.role || classifySectionHeading(sec.title) || sec.title || "section";
       const sParas = Array.isArray(sec.paragraphs) ? sec.paragraphs : [sec.text || ""];
       for (const p of sParas) {
         if (typeof p === "string" && p.trim()) {

@@ -83,6 +83,48 @@ class TestCitationVerifierAndKG(unittest.TestCase):
         self.assertIn("% UNVERIFIED (mismatch):", ann1)
         self.assertNotIn("% UNVERIFIED (verified):", ann1)
 
+        # New DeepMind-inspired metadata guards & fallback routing
+        self.assertEqual(res["needs_web_fallback"], ["mismatch2023"])
+        mm = by_key["mismatch2023"]
+        self.assertIsNone(mm["retrieved_bibtex"])
+        bad_fields = {c["field"] for c in mm["field_comparisons"] if not c["match"]}
+        self.assertEqual(bad_fields, {"title", "author", "year"})
+
+    def test_entailment_gate_and_arabic_not_found_note(self):
+        ar_entry = [{"key": "ar1", "title": "الجزر الحرارية في القاهرة الكبرى", "author": "أحمد حسن", "year": 2022}]
+        res_skip = verify_batch(
+            ar_entry,
+            network_approved=True,
+            http_get=lambda url, h=None: (404, ""),
+            claims=[{"reference_ids": ["ar1"], "directly_verifiable": False, "unambiguously_attributed": True}],
+        )
+        self.assertEqual(res_skip["needs_web_fallback"], ["ar1"])
+        self.assertEqual(res_skip["checkable_ref_keys"], [])
+        self.assertTrue(res_skip["skip_fulltext_check"])
+        self.assertIsNone(res_skip["results"][0]["retrieved_bibtex"])
+        self.assertIn("Arabic/regional", res_skip["results"][0].get("note", ""))
+
+        res_check = verify_batch(
+            ar_entry,
+            network_approved=True,
+            http_get=lambda url, h=None: (404, ""),
+            claims=[{"reference_ids": ["ar1"], "directly_verifiable": True, "unambiguously_attributed": True}],
+        )
+        self.assertEqual(res_check["checkable_ref_keys"], ["ar1"])
+        self.assertFalse(res_check["skip_fulltext_check"])
+
+        # Title-based OpenAlex match also populates field_comparisons & retrieved_bibtex=None
+        oa_entry = [{"key": "oa1", "title": "Urban Heat Island in Cairo", "author": "Hassan, Ali", "year": 2024}]
+        def fake_oa(url, h=None):
+            if "api.openalex.org/works?search=" in url:
+                return 200, json.dumps({"results": [{"title": "Urban Heat Island in Cairo", "doi": "https://doi.org/10.1000/oa1", "publication_year": 2024, "is_retracted": False, "authorships": [{"author": {"display_name": "Ali Hassan"}}]}]})
+            return 404, ""
+        res_oa = verify_batch(oa_entry, network_approved=True, http_get=fake_oa)
+        r0 = res_oa["results"][0]
+        self.assertEqual(r0["status"], "found-add-doi")
+        self.assertIsNone(r0["retrieved_bibtex"])
+        self.assertTrue(all(c["match"] for c in r0["field_comparisons"]))
+
     def test_bib_hygiene_interop_and_fulltext_status(self):
         lint = lint_bib(SAMPLE_BIB)
         self.assertEqual(lint["entries_count"], 4)

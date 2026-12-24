@@ -9,11 +9,25 @@
       },
       {
         "role": "abstract",
+        "alias_role": "abstract_ar",
         "label_ar": "الملخص"
       },
       {
         "role": "keywords",
+        "alias_role": "keywords_ar",
         "label_ar": "الكلمات المفتاحية"
+      },
+      {
+        "role": "abstract_en",
+        "label_ar": "Abstract",
+        "direction": "ltr",
+        "optional": true
+      },
+      {
+        "role": "keywords_en",
+        "label_ar": "Keywords",
+        "direction": "ltr",
+        "optional": true
       },
       {
         "role": "introduction",
@@ -40,7 +54,7 @@
         "label_ar": "المراجع"
       }
     ],
-    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+    "precedence": "Institution/journal guidelines override defaults; if an explicit researcher request conflicts with a supplied template, flag the conflict once before applying the approved choice. Do not add unsupported content."
   },
   {
     "id": "thesis",
@@ -53,6 +67,24 @@
       {
         "role": "abstract",
         "label_ar": "الملخص"
+      },
+      {
+        "role": "abstract_en",
+        "label_ar": "Abstract",
+        "direction": "ltr",
+        "optional": true
+      },
+      {
+        "role": "keywords_ar",
+        "label_ar": "الكلمات المفتاحية",
+        "direction": "rtl",
+        "optional": true
+      },
+      {
+        "role": "keywords_en",
+        "label_ar": "Keywords",
+        "direction": "ltr",
+        "optional": true
       },
       {
         "role": "contents",
@@ -87,7 +119,7 @@
         "label_ar": "الملاحق"
       }
     ],
-    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+    "precedence": "Institution/journal guidelines override defaults; if an explicit researcher request conflicts with a supplied template, flag the conflict once before applying the approved choice. Do not add unsupported content."
   },
   {
     "id": "scientific-report",
@@ -134,7 +166,7 @@
         "label_ar": "المراجع"
       }
     ],
-    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+    "precedence": "Institution/journal guidelines override defaults; if an explicit researcher request conflicts with a supplied template, flag the conflict once before applying the approved choice. Do not add unsupported content."
   },
   {
     "id": "research-proposal",
@@ -181,7 +213,7 @@
         "label_ar": "المراجع"
       }
     ],
-    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+    "precedence": "Institution/journal guidelines override defaults; if an explicit researcher request conflicts with a supplied template, flag the conflict once before applying the approved choice. Do not add unsupported content."
   },
   {
     "id": "standalone-chapter",
@@ -208,6 +240,6 @@
         "label_ar": "المراجع"
       }
     ],
-    "precedence": "User approved outline and institution rules override; do not add unsupported content."
+    "precedence": "Institution/journal guidelines override defaults; if an explicit researcher request conflicts with a supplied template, flag the conflict once before applying the approved choice. Do not add unsupported content."
   }
 ]

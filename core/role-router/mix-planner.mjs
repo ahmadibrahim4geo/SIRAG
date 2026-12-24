@@ -5,13 +5,22 @@
  */
 import { createHash } from "node:crypto";
 
-export const INTERACTION_MODES = Object.freeze(["research", "plan", "mix", "quick", "guided", "expert", "delegated"]);
+export const INTERACTION_MODES = Object.freeze(["research", "plan", "mix", "quick", "guided", "expert", "delegated", "tutor", "writing_coach"]);
 
 export const MIX_CATEGORIES = Object.freeze({
   spelling: { group: "language", stage: 3, label_ar: "التصحيح الإملائي (الهمزات، التاء/الهاء، الألف اللينة)", label_en: "Spelling correction", safe_auto_apply: true, routes: ["proofreading"] },
   grammar: { group: "language", stage: 3, label_ar: "النحو وعلامات الترقيم", label_en: "Grammar and punctuation", safe_auto_apply: true, routes: ["proofreading"] },
   punctuation: { group: "language", stage: 3, label_ar: "علامات الترقيم والوصل", label_en: "Punctuation", safe_auto_apply: true, routes: ["proofreading"] },
   style: { group: "language", stage: 3, label_ar: "الأسلوب العربي الأكاديمي الرصين (ALKP)", label_en: "Formal academic Arabic style (ALKP)", safe_auto_apply: false, routes: ["academic-editing"] },
+  authenticity: {
+    group: "language",
+    stage: 3,
+    label_ar: "مراجعة أصالة الصياغة وجودة التعبير الأكاديمي (AWT v2.0 / 30 قاعدة)",
+    label_en: "Academic writing authenticity & contextual prose quality (AWT v2.0)",
+    safe_auto_apply: false,
+    routes: ["academic-editing", "scientific-review"],
+    sub_options: ["style_patterns", "coherence_argument", "translation_clarity", "specific_details", "citation_claim_calibration"],
+  },
   redundancy: { group: "language", stage: 2, label_ar: "إزالة الحشو والتكرار والاستطراد (ACR++)", label_en: "Content reduction & anti-padding (ACR++)", safe_auto_apply: false, routes: ["content-reduction"] },
   scientific_hedging: { group: "science", stage: 1, label_ar: "التحوّط العلمي ومعايرة قوة الادعاء (منع الأحكام القاطعة غير المسنودة)", label_en: "Scientific hedging & claim-strength calibration", safe_auto_apply: false, routes: ["reference-verification", "scientific-review"] },
   contradiction: { group: "science", stage: 1, label_ar: "كشف التناقضات واتساق الأرقام والجداول مع المتن", label_en: "Contradiction & numeric consistency check", safe_auto_apply: false, routes: ["contradiction-detection"] },

@@ -17,17 +17,23 @@ import export_translation_queue as geolex_q  # type: ignore
 class GeoLexQueueAndET5KitTests(unittest.TestCase):
     def test_geolex_queue_preserves_honest_canonical_counts(self) -> None:
         audit = geolex_q.audit_geolex_queue()
-        self.assertEqual(audit["total_concepts"], 20263)
-        self.assertEqual(audit["arabic_equivalents_present"], 2486)
-        self.assertEqual(audit["unresolved_english_placeholders"], 17777)
+        self.assertEqual(audit["total_concepts"], 23261)
+        self.assertEqual(audit["arabic_equivalents_present"], 23261)
+        self.assertEqual(audit["unresolved_english_placeholders"], 0)
         self.assertEqual(audit["human_adjudicated_count"], 0)
-        self.assertGreater(len(audit["unresolved_by_domain"]), 5)
+        self.assertGreater(len(audit["total_by_domain"]), 20)
 
     def test_geolex_priority_batch_export_and_human_validation(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             jpath = Path(td) / "batch.jsonl"
             cpath = Path(td) / "batch.csv"
-            res = geolex_q.export_priority_batch(limit=15, out_jsonl=jpath, out_csv=cpath)
+            fixture = Path(td) / "unresolved_fixture.jsonl"
+            sample_rows = [
+                f'{{"concept_id":"sirag:geolex:fx-{i}","primary_domain":"gis_spatial_analysis","terms":{{"en":{{"preferred":"term {i}"}},"ar":{{"preferred":"term {i}","term_status":"unresolved","needs_arabic_translation":true}}}}}}'
+                for i in range(20)
+            ]
+            fixture.write_text("\n".join(sample_rows) + "\n", encoding="utf-8")
+            res = geolex_q.export_priority_batch(concepts_path=fixture, limit=15, out_jsonl=jpath, out_csv=cpath)
             self.assertEqual(res["exported_count"], 15)
             self.assertTrue(jpath.is_file() and cpath.is_file())
             self.assertEqual(len(jpath.read_text(encoding="utf-8").splitlines()), 15)

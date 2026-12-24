@@ -1,7 +1,12 @@
 """Read-only quotation verification against the locally registered Tanzil Simple text."""
+from __future__ import annotations
+
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 from typing import Iterable
 
 if __package__ == "diacritization":
@@ -18,7 +23,7 @@ def _cue(phrase: str) -> str:
 
 
 _CUE = re.compile(
-    r"(?<!\w)(?:" + "|".join(map(_cue, ("قال الله تعالى", "قال تعالى", "قوله تعالى", "الآية")))
+    r"(?<!\w)(?:[وف][\u064b-\u0652]*)?(?:" + "|".join(map(_cue, ("قال الله تعالى", "قال تعالى", "قوله تعالى", "الآية")))
     + r''')[ \t]*(?:[:：][ \t]*|(?=[﴿«“"]))'''
 )
 _VERSE = re.compile(r"﴿(?P<content>[^﴿﴾]*)﴾")
@@ -39,6 +44,90 @@ _SURAH_NAMES = (
     "النصر|المسد|الإخلاص|الفلق|الناس"
 ).split("|")
 _NAME_FOLD = str.maketrans("أإآٱ", "اااا")
+_QURAN_ANNOT_RE = re.compile(r"[\u0653-\u0655\u06d6-\u06ed\u0640]")
+_WORD_SPAN_RE = re.compile(r"[\u0621-\u0655\u0670\u0671\u06d6-\u06ed]+")
+
+
+def _verse_word_key(word: str) -> str:
+    cleaned = _QURAN_ANNOT_RE.sub("", unicodedata.normalize("NFC", word))
+    return strip_word_marks(cleaned).translate(_NAME_FOLD)
+
+
+@lru_cache(maxsize=4)
+def _load_bigram_index(cache_dir_key: str) -> dict[tuple[str, str], list[tuple[tuple[str, ...], list[tuple[int, int]]]]] | None:
+    """Lazily build read-only bigram index over all registered Tanzil verses (>=3 words). Never writes to disk."""
+    try:
+        verses, _ = read_registered_tanzil()
+    except (FileNotFoundError, OSError, ValueError, KeyError, TypeError, RuntimeError):
+        return None
+    return _build_bigram_index(verses)
+
+
+def _build_bigram_index(
+    verses: Iterable[tuple[int, int, str]], *, min_words: int = 3
+) -> dict[tuple[str, str], list[tuple[tuple[str, ...], list[tuple[int, int]]]]]:
+    grouped: dict[tuple[str, ...], list[tuple[int, int]]] = {}
+    for sura, aya, verse_text in verses:
+        keys = tuple(_verse_word_key(w) for w in verse_text.split() if _verse_word_key(w))
+        if len(keys) >= min_words:
+            grouped.setdefault(keys, []).append((sura, aya))
+    index: dict[tuple[str, str], list[tuple[tuple[str, ...], list[tuple[int, int]]]]] = {}
+    for keys, refs in grouped.items():
+        index.setdefault((keys[0], keys[1]), []).append((keys, refs))
+    for entries in index.values():
+        entries.sort(key=lambda item: len(item[0]), reverse=True)
+    return index
+
+
+def find_unmarked_quran_spans(
+    text: str,
+    *,
+    min_words: int = 3,
+    verifier: "QuranVerifier | None" = None,
+) -> list[Quotation]:
+    """Automatically detect unbracketed/uncued full Quranic verses (>=3 words) using the local Tanzil cache.
+
+    Verses with 1-2 words (e.g., الرحمن، مدهامتان) remain protected via explicit ﴿...﴾ or attribution cues
+    to avoid false positives on ordinary prose words.
+    """
+    if not text:
+        return []
+    if verifier is not None:
+        index = _build_bigram_index(
+            ((s, a, t) for (s, a), t in verifier.verses.items()), min_words=min_words
+        )
+    else:
+        cache_key = os.environ.get("SIRAG_CACHE_DIR") or str(Path.home() / "AppData/Local/SIRAG/cache")
+        index = _load_bigram_index(cache_key)
+    if not index:
+        return []
+    tokens = [
+        (m.start(), m.end(), k)
+        for m in _WORD_SPAN_RE.finditer(text)
+        if (k := _verse_word_key(m.group(0)))
+    ]
+    if len(tokens) < min_words:
+        return []
+    keys = [tok[2] for tok in tokens]
+    hits: list[Quotation] = []
+    i = 0
+    total = len(tokens)
+    while i <= total - min_words:
+        candidates = index.get((keys[i], keys[i + 1]))
+        matched = False
+        if candidates:
+            for verse_keys, refs in candidates:
+                length = len(verse_keys)
+                if i + length <= total and tuple(keys[i:i + length]) == verse_keys:
+                    start, end = tokens[i][0], tokens[i + length - 1][1]
+                    ref = refs[0] if len(refs) == 1 else None
+                    hits.append(Quotation(start, end, text[start:end], ref))
+                    i += length
+                    matched = True
+                    break
+        if not matched:
+            i += 1
+    return hits
 
 
 def _surah_key(text):
@@ -206,3 +295,113 @@ def verify_quotations(quotations: list[Quotation], verifier: QuranVerifier | Non
     status = "PARTIAL" if unresolved else "FAIL" if differences else "PASS"
     return {"status": status, "source": verifier.provenance, "quotation_count": len(quotations),
             "unresolved_count": unresolved, "difference_count": differences, "findings": findings}
+
+
+def _cache_signature() -> tuple[str, int, int] | None:
+    base = Path(os.environ.get("SIRAG_CACHE_DIR") or (Path.home() / "AppData/Local/SIRAG/cache"))
+    manifest = base / "quran" / "cache_manifest.json"
+    if not manifest.is_file():
+        return None
+    st = manifest.stat()
+    return (str(base.resolve()), st.st_mtime_ns, st.st_size)
+
+
+@lru_cache(maxsize=4)
+def _load_cached_verifier(sig: tuple[str, int, int]) -> QuranVerifier | None:
+    try:
+        return QuranVerifier.from_cache()
+    except (FileNotFoundError, OSError, ValueError, KeyError, TypeError, RuntimeError):
+        return None
+
+
+def canonicalize_quran_quotations(
+    text: str,
+    verifier: QuranVerifier | None = None,
+) -> tuple[str, list[dict]]:
+    """Automatically vocalize unambiguous full Quranic verses verbatim and wrap them in ﴿...﴾.
+
+    Never alters partial excerpts, ambiguous differing verses, or bare-letter mismatches.
+    Reads strictly from the external SHA-256-verified Tanzil Simple cache when available.
+    """
+    if not text:
+        return text, []
+    if verifier is None:
+        sig = _cache_signature()
+        if sig is None:
+            return text, []
+        verifier = _load_cached_verifier(sig)
+        if verifier is None:
+            return text, []
+
+    quotations = find_quotations(text)
+    explicit_ranges = [(q.start, q.end) for q in quotations]
+    for uq in find_unmarked_quran_spans(text, verifier=verifier):
+        if not any(s <= uq.start < e or s < uq.end <= e for s, e in explicit_ranges):
+            quotations.append(uq)
+    if not quotations:
+        return text, []
+    quotations.sort(key=lambda q: q.start)
+
+    replacements: list[tuple[int, int, str, dict]] = []
+    for q in quotations:
+        if q.malformed or q.unknown_surah is not None or q.last_verse is not None:
+            continue
+        observed = _comparison(q.text)
+        if not observed:
+            continue
+        bare = strip_word_marks(observed)
+        matches = verifier.bare_index.get(bare, [])
+        if not matches:
+            continue
+        if q.reference in matches:
+            chosen = q.reference
+        elif len(matches) == 1:
+            chosen = matches[0]
+        else:
+            unique_texts = {verifier.verses[r] for r in matches}
+            if len(unique_texts) == 1:
+                chosen = matches[0]
+            else:
+                continue
+        expected = verifier.verses[chosen]
+        wrapped = f"﴿{expected}﴾"
+        rep_start, rep_end = q.start, q.end
+        # Upgrade immediately surrounding ordinary quote marks («...», “...”, "...") to Quranic ﴿...﴾
+        if rep_start > 0 and rep_end < len(text) and (text[rep_start - 1], text[rep_end]) in {("«", "»"), ("“", "”"), ('"', '"')}:
+            rep_start -= 1
+            rep_end += 1
+        orig_slice = text[rep_start:rep_end]
+        if orig_slice == wrapped:
+            continue
+        had_quran_brackets = orig_slice.startswith("﴿") and orig_slice.endswith("﴾")
+        replacements.append((
+            rep_start,
+            rep_end,
+            wrapped,
+            {
+                "start": rep_start,
+                "end": rep_end,
+                "reference": [chosen[0], chosen[1]],
+                "original": orig_slice,
+                "replacement": wrapped,
+                "brackets_added": not had_quran_brackets,
+                "marks_updated": _comparison(q.text) != _comparison(expected),
+                "source": verifier.provenance.get("dataset", "tanzil_simple"),
+            },
+        ))
+
+    if not replacements:
+        return text, []
+
+    pieces: list[str] = []
+    cursor = 0
+    changes: list[dict] = []
+    for start, end, repl, meta in replacements:
+        if start < cursor:
+            continue
+        pieces.append(text[cursor:start])
+        pieces.append(repl)
+        cursor = end
+        changes.append(meta)
+    pieces.append(text[cursor:])
+    return "".join(pieces), changes

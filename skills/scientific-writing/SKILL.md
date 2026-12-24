@@ -10,12 +10,13 @@ metadata:
 Requested section, evidence and target audience. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Use accurate geographic terminology
-2. draft observation and interpretation separately
-3. link figures and tables
-4. preserve units, uncertainty and citations
-5. label missing data
-6. revise with author.
+1. Prepare pre-draft context (`AWT-PRE`) and enforce natural human academic prose (concrete evidence-first opening, varied sentence cadence, zero AI-style cosmic openings, stacked mechanical transitions, hype filler, or template closings — without ever claiming detector evasion)
+2. Use accurate geographic terminology
+3. draft observation and interpretation separately
+4. link figures and tables
+5. preserve units, uncertainty and citations
+6. label missing data
+7. self-audit drafted prose via `AWT-REV` (`reviewAcademicWritingAuthenticity`) and revise with author.
 
 ## Output contract
 Draft and evidence mapping if requested. Return only requested artifacts; record source and method evidence and PASS/PARTIAL/BLOCKED/NOT_RUN. Preserve original inputs and report coverage.

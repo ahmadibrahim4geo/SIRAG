@@ -131,7 +131,8 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
       });
     }
 
-    // WP-10: Methodological omission (classification, interpolation, regression without validation/CRS/assumptions)
+    // WP-10: Independent checks (NOT mutually exclusive else-if!) so simultaneous defects in one paragraph are all caught:
+    // (a) classification/interpolation/regression without validation/CRS/assumptions
     if ((/(?:تصنيف|random forest|svm|supervised|استيفاء|kriging|idw|انحدار|regression|gwr)/iu.test(norm)) &&
         (/(?:نتيجة|دقة|accuracy|9[0-9]%|تم تطبيق)/iu.test(norm)) &&
         !/(?:تحقق|cross-validation|مصفوفة الالتباس|confusion matrix|عينة اختبار|holdout|residuals|vif|crs|epsg|moran|اوزان|فحص)/iu.test(norm) &&
@@ -141,6 +142,26 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
         why: "ذُكر المنهج أو نسبة دقة دون بيان إجراءات التحقق المستقل أو نظام الإسناد أو فحص الافتراضات.",
         missing: "حجم عينة التحقق المستقلة، مقاييس الالتباس، نظام CRS، أو اختبار بواقي النموذج.",
         proposalText: "أدرج مواصفات التحقق المستقل (عينة الاختبار أو CV RMSE) ومعرف CRS المستخدم في المعالجة. [REQUIRES_AUTHOR_INPUT]"
+      });
+    }
+    // (b) software-as-method conflation (Arabic + English forms)
+    if (/(?:(?:منهج|اسلوب|طريقه|طريقة)\s+(?:arcgis|arcmap|qgis|erdas|envi|spss|excel|python|google\s*earth)|(?:arcgis|arcmap|qgis|erdas|envi|spss|excel)\s*(?:كمنهج|كمناهج|methodology|method))/iu.test(norm)) {
+      pushFlag({
+        subtype: "WP-10",
+        why: "خلط بين الأدوات البرمجية (Software) والمناهج أو الأساليب البحثية.",
+        missing: "تصنيف البرنامج ضمن «الأدوات البرمجية والتقنية» وتسمية المنهج أو الأسلوب الفعلي الذي نُفذ به.",
+        proposalText: "افصل البرنامج ضمن الأدوات البرمجية، واذكر المنهج/الأسلوب العلمي الذي استُخدم البرنامج لتنفيذه. [REQUIRES_AUTHOR_INPUT]"
+      });
+    }
+    // (c) questionnaire/interview without sample size
+    if (/(?:استبيان|استبانه|مقابلات|مقابله|مقابلة|questionnaire|interview)/iu.test(norm) &&
+        (sec === "methodology" || /(?:السلوكي|سلوك|ادراك|behavioral)/iu.test(norm)) &&
+        !/(?:عين[ةه]\s*(?:حجمها|مكون[ةه]|من|قوامها|=)?\s*\d+|حجم\s*العين[ةه]|ن\s*=\s*\d+|\bn\s*=\s*\d+|\d+\s*(?:استبيان|مبحوث|مقابل[ةه]|اسر[ةه]|فرد|respondent|participant|interview))/iu.test(norm)) {
+      pushFlag({
+        subtype: "WP-10",
+        why: "ذُكر الاستبيان أو المقابلات في سياق المنهجية دون توثيق حجم العينة أو أسلوب اختيارها.",
+        missing: "حجم العينة الفعلي، طريقة الاختيار، ومرجع الأداة أو الملحق.",
+        proposalText: "أضف حجم العينة وأسلوب اختيارها وموعد تطبيق الاستبيان/المقابلات، أو قيّد الوصف بما هو موثق فعليًا. [REQUIRES_AUTHOR_INPUT]"
       });
     }
 
@@ -182,19 +203,26 @@ export function detectWeakParagraphs(paragraphs, { objectives = [], section = "u
       });
     }
 
-    // WP-07: Boilerplate fluff inside academic body prose
+    // WP-07: Boilerplate fluff inside academic body prose or generic textbook methodology definitions
     // P14.02 Context-first guard: suppress WP-07 if paragraph introduces a condition/exception/antecedent needed by next paragraph!
-    if (/(?:من خلال ما سبق ذكره اعلاه|في حقيقة الامر فان|مما لا شك فيه ان|في عالمنا المتسارع|delve into|game-changer|needless to say)/iu.test(norm) &&
-        !pCtx.provides_condition_for_next) {
+    const hasGenericFluff = /(?:من خلال ما سبق ذكره اعلاه|في حقيقة الامر فان|مما لا شك فيه ان|في عالمنا المتسارع|delve into|game-changer|needless to say)/iu.test(norm);
+    const hasMethodBoilerplate = sec === "methodology" && /(?:تحويل البيانات الرقمي[ةه] ال[ىي] معلومات مبوب[ةه]|استخدم المنهج التحليلي لتحليل البيانات|استخدم المنهج الوصفي لوصف الظاهر[ةه]|لدراس[ةه] الظاهر[ةه] كما هي في الواقع|يهدف المنهج التحليلي ال[ىي] تحليل|استخدم الاسلوب الاحصائي لتحليل البيانات|descriptive method was used to describe the phenomenon)/iu.test(norm);
+    if ((hasGenericFluff || hasMethodBoilerplate) && !pCtx.provides_condition_for_next) {
       pushFlag({
         subtype: "WP-07",
         category: "STYLE_SUGGESTION",
         basis: "STYLE_PREFERENCE",
         severity: "MINOR",
         requiresAuthorInput: false,
-        why: "عبارة حشو أو تمهيد تقليدي مكرر لا يضيف معلومة علمية.",
-        missing: "الانتقال المباشر إلى الفكرة الرئيسة للفقرة.",
-        proposalText: "يمكن اختصار التمهيد الإنشائي والبدء مباشرة بالحجة أو النتيجة."
+        why: hasMethodBoilerplate
+          ? "صياغة مدرسية عامة للمنهج أو الأسلوب لا تبيّن كيف طُبِّق فعليًا على بيانات البحث وحدود استدلاله."
+          : "عبارة حشو أو تمهيد تقليدي مكرر لا يضيف معلومة علمية.",
+        missing: hasMethodBoilerplate
+          ? "تحديد الإجراء الفعلي والبيانات والفترة الزمنية والمخرجات وحدود الاستدلال بدل التعريف المحفوظ."
+          : "الانتقال المباشر إلى الفكرة الرئيسة للفقرة.",
+        proposalText: hasMethodBoilerplate
+          ? "استبدل التعريف العام بوصف إجرائي محدّد لما نُفّذ فعلًا في هذه الدراسة وبياناتها."
+          : "يمكن اختصار التمهيد الإنشائي والبدء مباشرة بالحجة أو النتيجة."
       });
     }
 

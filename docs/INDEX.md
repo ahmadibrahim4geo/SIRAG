@@ -4,8 +4,8 @@
 
 > **Purpose:** Prevents agents and contributors from applying superseded historical rules. Every file in `docs/` is explicitly classified as `CURRENT`, `SUPERSEDED_BY`, or `HISTORICAL`.
 
-- **Total indexed files in `docs/`:** `85`
-- **CURRENT:** `71` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
+- **Total indexed files in `docs/`:** `86`
+- **CURRENT:** `72` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
 - **Canonical Rule Priority:** `AGENTS.md` -> `SKILL.md` -> `docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md` (with P14 §10.4 eliminating active `BLOCKED_HUMAN`) -> `CURRENT` domain guides below.
 
 | File | Lifecycle Status | Scope & Notes |
@@ -13,6 +13,7 @@
 | [`ACADEMIC_CONTENT_RATIONALIZATION.md`](./ACADEMIC_CONTENT_RATIONALIZATION.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ACADEMIC_CONTENT_REDUCTION_LIMITS.md`](./ACADEMIC_CONTENT_REDUCTION_LIMITS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ACADEMIC_USE.md`](./ACADEMIC_USE.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
+| [`ACADEMIC_WRITING_AUTHENTICITY_AR.md`](./ACADEMIC_WRITING_AUTHENTICITY_AR.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ACADEMIC_WRITING_EVIDENCE.md`](./ACADEMIC_WRITING_EVIDENCE.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ADAPTIVE_PLANNING.md`](./ADAPTIVE_PLANNING.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`ADVANCED_SPATIAL.md`](./ADVANCED_SPATIAL.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |

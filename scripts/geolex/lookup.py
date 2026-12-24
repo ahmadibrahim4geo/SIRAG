@@ -25,6 +25,190 @@ from scripts.geolex.index_builder import (
 
 ROOT = Path(__file__).resolve().parents[2]
 DOMAINS_DIR = ROOT / "knowledge/domains"
+RELATIONS_PATH = ROOT / "knowledge/geolex/relations.json"
+BIBLIO_REFS_PATH = ROOT / "knowledge/geolex/bibliography_geomorph_refs.jsonl"
+FIELD_APPS_PATH = ROOT / "knowledge/geolex/field_applications_geomorph.jsonl"
+CONFLICTS_PATH = ROOT / "knowledge/geolex/terminology_conflicts.json"
+
+_BOOK_TITLES_AR = {
+    "torab-geomorph-2009": "الموسوعة الجيومورفولوجية (أ.د. محمد مجدي تراب 2009)",
+    "pierre-george-ar-2002": "معجم المصطلحات الجغرافية (بيار جورج / ترجمة د. حمد الطفيلي 2002)",
+    "alecso-geog-1994": "المعجم الموحد لمصطلحات الجغرافيا (الألكسو 1994)",
+}
+
+
+def _default_private_refs_db() -> Path:
+    if os.name == "nt":
+        base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
+    return base / "SIRAG" / "private_refs" / "arabic_references.sqlite"
+
+
+@lru_cache(maxsize=1)
+def _load_relations_map() -> dict[str, list[dict[str, str]]]:
+    mapping: dict[str, list[dict[str, str]]] = {}
+    if not RELATIONS_PATH.is_file():
+        return mapping
+    try:
+        data = json.loads(RELATIONS_PATH.read_text(encoding="utf-8"))
+        for edge in data.get("edges") or []:
+            src, rel_type, dst = edge.get("from"), edge.get("type", "related"), edge.get("to")
+            if src and dst:
+                item = {"concept_id": dst, "type": rel_type}
+                if edge.get("note"):
+                    item["note"] = edge["note"]
+                mapping.setdefault(src, []).append(item)
+    except (OSError, json.JSONDecodeError):
+        pass
+    return mapping
+
+
+@lru_cache(maxsize=1)
+def _load_biblio_map() -> dict[str, list[dict[str, Any]]]:
+    mapping: dict[str, list[dict[str, Any]]] = {}
+    if not BIBLIO_REFS_PATH.is_file():
+        return mapping
+    try:
+        with BIBLIO_REFS_PATH.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                cid = rec.get("concept_id")
+                if cid:
+                    mapping.setdefault(cid, []).append(
+                        {
+                            "citation_text": rec.get("citation_text"),
+                            "year": rec.get("year"),
+                            "pdf_page": rec.get("pdf_page"),
+                            "source_origin": rec.get("source_origin"),
+                            "verification_status": rec.get("verification_status", "METADATA_ONLY"),
+                        }
+                    )
+    except (OSError, json.JSONDecodeError):
+        pass
+    return mapping
+
+
+@lru_cache(maxsize=1)
+def _load_field_apps_map() -> dict[str, list[dict[str, Any]]]:
+    mapping: dict[str, list[dict[str, Any]]] = {}
+    if not FIELD_APPS_PATH.is_file():
+        return mapping
+    try:
+        with FIELD_APPS_PATH.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                cid = rec.get("concept_id")
+                if cid:
+                    mapping.setdefault(cid, []).append(
+                        {
+                            "app_no": rec.get("app_no"),
+                            "case_summary": rec.get("case_summary"),
+                            "source_id": rec.get("source_id"),
+                        }
+                    )
+    except (OSError, json.JSONDecodeError):
+        pass
+    return mapping
+
+
+@lru_cache(maxsize=1)
+def _load_conflicts_map() -> dict[str, dict[str, Any]]:
+    mapping: dict[str, dict[str, Any]] = {}
+    if not CONFLICTS_PATH.is_file():
+        return mapping
+    try:
+        data = json.loads(CONFLICTS_PATH.read_text(encoding="utf-8"))
+        for rec in data.get("conflicts") or []:
+            cid = rec.get("concept_id")
+            if cid:
+                mapping[cid] = {
+                    "conflict_type": rec.get("conflict_type"),
+                    "governing_authority": rec.get("governing_authority"),
+                    "governing_authority_title_ar": rec.get("governing_authority_title_ar"),
+                    "authority_rule": rec.get("authority_rule"),
+                    "source_readings": rec.get("source_readings") or [],
+                }
+    except (OSError, json.JSONDecodeError):
+        pass
+    return mapping
+
+
+def _fetch_private_explanations(concept_ids: list[str], private_db: Path | None = None) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    if not concept_ids:
+        return out
+    db_path = private_db if private_db is not None else _default_private_refs_db()
+    if not db_path.is_file():
+        return out
+    conn = None
+    try:
+        conn = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+        placeholders = ",".join("?" for _ in concept_ids)
+        rows = conn.execute(
+            f"SELECT concept_id, source_id, term_ar, term_foreign, domain_tag, pdf_page, ocr_quality, quality_score, substr(body_text, 1, 360) "
+            f"FROM ref_entries WHERE concept_id IN ({placeholders}) ORDER BY quality_score DESC",
+            concept_ids,
+        ).fetchall()
+        for r in rows:
+            cid = r[0]
+            if not cid:
+                continue
+            out.setdefault(cid, []).append(
+                {
+                    "source_id": r[1],
+                    "book_title_ar": _BOOK_TITLES_AR.get(r[1], r[1]),
+                    "term_ar": r[2],
+                    "term_foreign": r[3],
+                    "domain_tag": r[4],
+                    "pdf_page": r[5],
+                    "ocr_quality": r[6],
+                    "quality_score": r[7],
+                    "excerpt_for_paraphrase_only": r[8],
+                    "usage_policy": "PARAPHRASE_ONLY_DO_NOT_COPY_VERBATIM",
+                }
+            )
+    except sqlite3.DatabaseError:
+        pass
+    finally:
+        if conn is not None:
+            conn.close()
+    return out
+
+
+def _enrich_results_with_context(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    if not results:
+        return results
+    rel_map = _load_relations_map()
+    bib_map = _load_biblio_map()
+    app_map = _load_field_apps_map()
+    conf_map = _load_conflicts_map()
+    cids = [r.get("concept_id", "") for r in results if r.get("concept_id")]
+    priv_map = _fetch_private_explanations(cids)
+    for rec in results:
+        cid = rec.get("concept_id")
+        if not cid:
+            continue
+        if cid in rel_map:
+            rels = rel_map[cid][:8]
+            rec["related_concepts"] = rels
+            alias_edge = next((e for e in rels if e.get("note") == "canonical_study_method_alias"), None)
+            if alias_edge:
+                rec["canonical_preferred_id"] = alias_edge["concept_id"]
+                rec["is_legacy_alias"] = True
+        if cid in bib_map:
+            rec["bibliography_refs"] = bib_map[cid][:5]
+        if cid in app_map:
+            rec["field_applications"] = app_map[cid]
+        if cid in conf_map:
+            rec["terminology_authority"] = conf_map[cid]
+        if cid in priv_map:
+            rec["reference_explanations"] = priv_map[cid][:3]
+    return results
 
 
 def _expected_stat_meta(concepts_path: Path, acronyms_path: Path) -> dict[str, str]:
@@ -195,6 +379,7 @@ def lookup_geolex(
     limit: int = 10,
     include_acronyms: bool = True,
     evidence_status: str | None = None,
+    include_context: bool = True,
     *,
     concepts_path: Path = CONCEPTS_PATH,
     acronyms_path: Path = ACRONYMS_PATH,
@@ -204,7 +389,15 @@ def lookup_geolex(
     started = time.perf_counter()
     q_norm = norm_text(query)
     if not q_norm and not primary_domain and not geology_track and not domain_pack:
-        return {"query": query, "results": [], "acronyms": [], "latency_ms": 0.0}
+        return {
+            "dictionary_name_ar": "قاموس سراج الجغرافي",
+            "dictionary_name_en": "SIRAG Geographic Dictionary",
+            "dictionary_abbr": "SGD",
+            "query": query,
+            "results": [],
+            "acronyms": [],
+            "latency_ms": 0.0,
+        }
 
     idx = _ensure_index(
         concepts_path=concepts_path,
@@ -235,8 +428,13 @@ def lookup_geolex(
 
     if evidence_status:
         results = [r for r in results if r.get("evidence_status") == evidence_status]
+    if include_context and concepts_path == CONCEPTS_PATH:
+        results = _enrich_results_with_context(results)
     elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
     return {
+        "dictionary_name_ar": "قاموس سراج الجغرافي",
+        "dictionary_name_en": "SIRAG Geographic Dictionary",
+        "dictionary_abbr": "SGD",
         "query": query,
         "count": len(results),
         "results": results,

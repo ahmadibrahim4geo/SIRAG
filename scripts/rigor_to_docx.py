@@ -12,6 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import create_academic_docx as cad  # noqa: E402
+from academic_docx_styles import (  # noqa: E402
+    DOCUMENT_PRESETS,
+    audit_in_text_vs_references,
+    detect_heading_direction,
+    sort_and_group_references,
+    suggest_transliteration,
+)
 from extract_style_profile import extract_from_docx_sample  # noqa: E402
 
 GENRE_TO_DOCTYPE = {
@@ -78,7 +85,7 @@ def resolve_profile(profile_id: str | None = None, inline_profile: dict | None =
     return base
 
 
-def apply_format_template(profile: dict, template: dict, explicit_overrides: dict) -> dict:
+def apply_format_template(profile: dict, template: dict, explicit_overrides: dict, *, override_template_approved: bool = False) -> dict:
     expected = template.get("sha256") if isinstance(template, dict) else None
     if (not isinstance(template, dict) or not isinstance(template.get("path"), str)
             or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected)):
@@ -88,13 +95,20 @@ def apply_format_template(profile: dict, template: dict, explicit_overrides: dic
     if not applied:
         raise ValueError("No supported formatting settings could be verified in the supplied DOCX template")
     fallback = [key for key in profile if key not in applied and key != "profile_id"]
+    conflicts: list[str] = []
     for key, value in applied.items():
         if key == "page_margins_cm":
             overrides = explicit_overrides.get(key, {})
             if any(side in overrides and overrides[side] != cm for side, cm in value.items()):
-                raise ValueError("A page margin override conflicts with the approved formatting template")
+                if not override_template_approved:
+                    raise ValueError("A page margin override conflicts with the approved formatting template")
+                conflicts.append("page_margins_cm")
+                for side, cm in value.items():
+                    if side not in overrides:
+                        profile[key][side] = cm
+            else:
+                profile[key].update(value)
             fallback.extend(f"page_margins_cm.{side}" for side in profile[key] if side not in value)
-            profile[key].update(value)
             continue
         if key == "heading_pts":
             for index in range(9):
@@ -103,16 +117,23 @@ def apply_format_template(profile: dict, template: dict, explicit_overrides: dic
                     fallback.append(f"heading_pts.{level}")
                     continue
                 if key in explicit_overrides and explicit_overrides[key][index] != value[level]:
-                    raise ValueError("A heading size override conflicts with the approved formatting template")
+                    if not override_template_approved:
+                        raise ValueError("A heading size override conflicts with the approved formatting template")
+                    conflicts.append(f"heading_pts.{level}")
+                    continue
                 profile[key][index] = value[level]
             continue
         if key in explicit_overrides and explicit_overrides[key] != value:
-            raise ValueError("A formatting override conflicts with the approved template: " + key)
+            if not override_template_approved:
+                raise ValueError("A formatting override conflicts with the approved template: " + key)
+            conflicts.append(key)
+            continue
         profile[key] = value
     cad.validate_profile(profile)
     return {
         "source_type": observed["source_type"], "source_sha256": observed["source_sha256"],
         "applied_settings": applied, "evidence": observed["evidence"], "fallback_fields": fallback,
+        "researcher_overrides_applied": conflicts,
         "limitations": (
             "Applied explicit normal-style formatting, heading sizes and single-section page settings where observed. "
             "The sample's content, section layout, pagination, fields, reference style and other formatting were not transferred. "
@@ -133,6 +154,15 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         raise ValueError("Non-empty sections list required")
 
     chosen_pid = profile_id or spec.get("profile_id")
+    workflow_mode = spec.get("workflow_mode", "create_new")
+    if workflow_mode not in ("create_new", "guide_format", "surgical_repair"):
+        raise ValueError(f"Unsupported workflow_mode: {workflow_mode}")
+    preset_name = spec.get("preset")
+    preset_cfg = {}
+    if preset_name is not None:
+        if preset_name not in DOCUMENT_PRESETS:
+            raise ValueError(f"Unknown document preset: {preset_name}")
+        preset_cfg = DOCUMENT_PRESETS[preset_name]
     profile = resolve_profile(
         profile_id=chosen_pid,
         inline_profile=spec.get("profile"),
@@ -140,7 +170,12 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
     )
     template_evidence = None
     if "format_template" in spec:
-        template_evidence = apply_format_template(profile, spec["format_template"], spec.get("font_overrides") or {})
+        template_evidence = apply_format_template(
+            profile,
+            spec["format_template"],
+            spec.get("font_overrides") or {},
+            override_template_approved=spec.get("override_template_approved") is True,
+        )
     direction = "ltr" if spec.get("language") == "en" or str(profile.get("locale", "")).startswith("en") else "rtl"
 
     source_ids = spec.get("source_ids", [])
@@ -152,7 +187,16 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         sid = sec.get("id") or f"sec-{idx + 1}"
         heading = cad.require_text(sec.get("heading"), "heading", 500)
         level = sec.get("level", 1)
-        expected_outline.append({"id": sid, "title": heading, "level": level})
+        sec_role = sec.get("role")
+        sec_dir = detect_heading_direction(heading, direction, sec.get("direction"))
+        outline_entry = {"id": sid, "title": heading, "level": level}
+        if sec.get("direction") in ("rtl", "ltr") or sec_dir != direction:
+            outline_entry["direction"] = sec_dir
+        if isinstance(sec_role, str) and sec_role.strip():
+            outline_entry["role"] = sec_role.strip()
+        if sec.get("section_break") is True:
+            outline_entry["section_break"] = True
+        expected_outline.append(outline_entry)
 
         blocks = []
         paragraphs = sec.get("paragraphs")
@@ -160,13 +204,13 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
             paragraphs = [p.strip() for p in sec["body"].split("\n\n") if p.strip()]
         for p_text in (paragraphs or []):
             total_words += len(p_text.split())
-            blocks.append({"kind": "paragraph", "direction": direction, "text": p_text})
+            blocks.append({"kind": "paragraph", "direction": sec_dir, "text": p_text})
 
         for tbl in (sec.get("tables") or []):
             blocks.append({
                 **tbl,
                 "kind": "table",
-                "rtl": direction == "rtl",
+                "rtl": tbl.get("rtl", sec_dir == "rtl"),
                 "caption": tbl["caption"],
                 "source": tbl["source"],
                 "rows": tbl["rows"],
@@ -174,7 +218,7 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
 
         for visual in sec.get("figures", []):
             kind = visual.get("kind", "figure")
-            if kind not in ("figure", "map", "photo", "chart", "plate") or not visual.get("id"):
+            if kind not in ("figure", "map", "photo", "chart", "plate", "satellite") or not visual.get("id"):
                 raise ValueError("Each figure needs a supported visual kind and stable ID")
             blocks.append({**visual, "kind": kind})
         if "blocks" in sec:
@@ -194,19 +238,89 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         })
 
     refs = spec.get("references") or []
-    if refs and any(s["id"] == "references" for s in expected_outline):
+    refs_ar = spec.get("references_ar") or []
+    refs_en = spec.get("references_en") or []
+    combined_refs = list(refs)
+    if refs_ar or refs_en:
+        if refs:
+            raise ValueError("Use references OR references_ar/references_en, not both")
+        for r in refs_ar:
+            combined_refs.append({**r, "lang": "ar"} if isinstance(r, dict) else {"text": str(r), "lang": "ar"})
+        for r in refs_en:
+            combined_refs.append({**r, "lang": "en"} if isinstance(r, dict) else {"text": str(r), "lang": "en"})
+    if combined_refs and any(s["id"] == "references" for s in expected_outline):
         raise ValueError("Supply bibliography once, as a section or a references list")
-    if refs:
+    ref_audit = None
+    if combined_refs:
+        is_apa = profile.get("profile_id") == "english-academic-apa" or spec.get("citation_style") == "apa-7"
+        ref_layout = spec.get("reference_list_layout") or preset_cfg.get("reference_list_layout") or ("single_apa" if is_apa else "arabic_then_foreign")
+        ref_grouping = spec.get("reference_grouping") or preset_cfg.get("reference_grouping") or "none"
+        ignore_al = spec.get("ignore_al", preset_cfg.get("ignore_al", True))
+        citation_style = spec.get("citation_style", "author_date")
+        ref_numbering = spec.get("reference_numbering", ref_grouping == "by_type")
+        ref_title_emphasis = spec.get("reference_title_emphasis", "none")
+        # In surgical_repair mode, preserve researcher's free-text reference order unless sort_free_text=True is explicitly requested
+        sort_free_text = spec.get("sort_free_text", workflow_mode != "surgical_repair")
+        sorted_refs = sort_and_group_references(
+            combined_refs,
+            layout=ref_layout,
+            grouping=ref_grouping,
+            ignore_al=ignore_al,
+            citation_style=citation_style,
+            sort_free_text=sort_free_text,
+            doc_dir=direction,
+        )
+        body_texts = []
+        for sec in sections_out:
+            for b in sec.get("blocks", []):
+                if b.get("kind") == "paragraph":
+                    body_texts.append(b["text"])
+                    for fn in (b.get("footnotes") or []):
+                        if isinstance(fn, dict) and fn.get("text"):
+                            body_texts.append(fn["text"])
+                elif b.get("kind") == "table":
+                    body_texts.extend([b.get("caption", ""), b.get("source", "")])
+                    for row in (b.get("rows") or []):
+                        body_texts.extend(row)
+                elif b.get("caption") or b.get("source"):
+                    body_texts.extend([b.get("caption", ""), b.get("source", "")])
+        xref_audit = audit_in_text_vs_references(body_texts, sorted_refs["sections"])
+        ref_audit = {**sorted_refs["audit"], **xref_audit}
+        if spec.get("include_transliteration_suggestions") is True:
+            ref_audit["transliteration_suggestions"] = [
+                suggest_transliteration(e["text"])
+                for grp in sorted_refs["sections"]
+                for e in grp["entries"]
+                if e.get("lang") == "ar"
+            ]
+        ref_blocks = []
+        for grp_idx, grp in enumerate(sorted_refs["sections"]):
+            g_dir = "ltr" if grp["lang"] == "en" else "rtl"
+            g_key = f"refgrp_{grp_idx}_{grp['lang']}_{grp.get('group') or 'all'}"
+            if grp.get("section_heading"):
+                ref_blocks.append({"kind": "ref_heading", "direction": direction, "text": grp["section_heading"]})
+            if grp.get("heading"):
+                ref_blocks.append({"kind": "ref_heading", "direction": g_dir, "text": grp["heading"]})
+            for entry in grp["entries"]:
+                e_dir = "ltr" if entry["lang"] == "en" else "rtl"
+                blk = {"kind": "reference", "direction": e_dir, "text": entry["text"]}
+                if entry.get("title_text"):
+                    blk["title_text"] = entry["title_text"]
+                if ref_title_emphasis != "none":
+                    blk["title_emphasis"] = ref_title_emphasis
+                if ref_numbering:
+                    blk["list_group"] = g_key
+                ref_blocks.append(blk)
+                total_words += len(entry["text"].split())
         ref_heading = "References" if direction == "ltr" else "قائمة المراجع والمصادر"
-        expected_outline.append({"id": "references", "title": ref_heading, "level": 1})
+        expected_outline.append({"id": "references", "title": ref_heading, "level": 1, "role": "references"})
         sections_out.append({
             "id": "references",
             "status": "PARTIAL",
             "content_reviewed": False,
             "source_ids": [],
-            "blocks": [{"kind": "paragraph", "direction": direction, "text": r} for r in refs],
+            "blocks": ref_blocks,
         })
-        total_words += sum(len(r.split()) for r in refs)
 
     payload = {
         "creation_approved": True,
@@ -223,20 +337,48 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         "source_ids": source_ids,
         "sections": sections_out,
     }
+    def _outline_core(rows):
+        return [{"id": r["id"], "title": r["title"], "level": r["level"]} for r in rows]
+
     if "author" in spec:
         payload["author"] = spec["author"]
+    if "title_en" in spec:
+        payload["title_en"] = spec["title_en"]
     if "approved_outline" in spec:
         ordered = payload["expected_outline"]
         actual_ids = {row["id"] for row in expected_outline}
-        if (not isinstance(ordered, list) or any(not isinstance(section, dict) or "id" not in section for section in ordered)
-                or expected_outline != [section for section in ordered if section["id"] in actual_ids]):
+        if (not isinstance(ordered, list) or any(not isinstance(section, dict) or not {"id", "title", "level"} <= set(section) for section in ordered)
+                or _outline_core(expected_outline) != _outline_core([section for section in ordered if section["id"] in actual_ids])):
             raise ValueError("Supplied section headings or order differ from the approved outline")
+        # Preserve auto-detected direction/role/section_break metadata on matching outline items
+        meta_by_id = {row["id"]: row for row in expected_outline}
+        payload["expected_outline"] = [{**meta_by_id.get(s["id"], {}), **s} for s in ordered]
     if "numbering" in spec:
         payload["numbering"] = spec["numbering"]
     if "approved_assets" in spec:
         payload["approved_assets"] = spec["approved_assets"]
     if "lists" in spec or spec.get("toc") is True:
         payload["lists"] = spec.get("lists", ["contents"])
+    for opt_key in (
+        "caption_scheme",
+        "caption_labels",
+        "caption_placement",
+        "abstract_en_in_toc",
+        "merge_photos_into_figures",
+        "embed_fonts_on_save",
+        "omit_empty_lists",
+        "index_layout",
+        "reference_title_emphasis",
+    ):
+        if opt_key in spec:
+            payload[opt_key] = spec[opt_key]
+        elif opt_key in preset_cfg:
+            payload[opt_key] = preset_cfg[opt_key]
+    if "caption_placement" not in payload and (
+        profile.get("profile_id") == "english-academic-apa"
+        or spec.get("citation_style") == "apa-7"
+    ):
+        payload["caption_placement"] = "apa7_top_caption"
 
     words_per_page = 450 if direction == "ltr" else 320
     est_pages = round(total_words / words_per_page, 2)
@@ -262,6 +404,14 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
     }
     if template_evidence is not None:
         font_notice["format_template"] = template_evidence
+    if ref_audit is not None:
+        font_notice["reference_audit"] = ref_audit
+    font_notice["workflow_mode"] = workflow_mode
+    if spec.get("conflicts_with_template") or (template_evidence and template_evidence.get("researcher_overrides_applied")):
+        font_notice["precedence_warning"] = {
+            "conflict": str(spec.get("conflicts_with_template") or ", ".join(template_evidence["researcher_overrides_applied"])),
+            "notice": "Explicit researcher instruction conflicts with the supplied template; flagged once and applied per explicit approval.",
+        }
     return payload, budget_info, font_notice
 
 
@@ -269,7 +419,9 @@ def audit_final_delivery(spec: dict, payload: dict) -> dict:
     evidence = spec.get("evidence")
     if not isinstance(evidence, dict) or not isinstance(evidence.get("outline"), list) or not isinstance(evidence.get("sections"), list):
         raise ValueError("Final delivery requires an approved outline and linked evidence")
-    if evidence.get("document_type") != payload["document_type"] or evidence["outline"] != payload["expected_outline"]:
+    core_ev = [{"id": r["id"], "title": r["title"], "level": r["level"]} for r in evidence["outline"] if isinstance(r, dict) and {"id", "title", "level"} <= set(r)]
+    core_pl = [{"id": r["id"], "title": r["title"], "level": r["level"]} for r in payload["expected_outline"]]
+    if evidence.get("document_type") != payload["document_type"] or len(core_ev) != len(evidence["outline"]) or core_ev != core_pl:
         raise ValueError("Evidence document type and approved outline must match the content")
     actual = [
         (section["id"], [block["text"] for block in section["blocks"] if block.get("kind") == "paragraph"])
@@ -287,7 +439,7 @@ def audit_final_delivery(spec: dict, payload: dict) -> dict:
             source for paragraph in review["paragraphs"] for source in paragraph.get("citation_ids", [])
         ))
     blocks = [block for section in payload["sections"] for block in section["blocks"]]
-    visuals = [block for block in blocks if block.get("kind") in ("figure", "map", "chart", "photo", "plate")]
+    visuals = [block for block in blocks if block.get("kind") in ("figure", "map", "chart", "photo", "plate", "satellite")]
     placeholders = [block for block in blocks if block.get("kind") == "visual_placeholder"]
     references = {block.get("target") for block in blocks if block.get("kind") == "cross_reference"}
     if any(not visual.get("id") or visual["id"] not in references for visual in (*visuals, *placeholders)):
@@ -384,7 +536,40 @@ def convert_to_docx(spec: dict, target_docx: Path, profile_id: str | None = None
     res["budget_check"] = budget_info
     res["font_availability_notice"] = font_notice
     res["delivery_mode"] = delivery_mode
+    res["workflow_mode"] = font_notice.get("workflow_mode", "create_new")
     res["evidence_gate"] = evidence if evidence is not None else {"status": "NOT_RUN"}
+    if spec.get("proofread_headings_and_sources") is True:
+        import arabic_proofread as ap
+        cats = ["spelling", "grammar", "punctuation"]
+        targets_to_check = []
+        for s in spec.get("sections") or []:
+            if isinstance(s.get("heading"), str):
+                targets_to_check.append(("heading", s.get("id"), s["heading"]))
+            for t in s.get("tables") or []:
+                for fk in ("caption", "source"):
+                    if isinstance(t.get(fk), str):
+                        targets_to_check.append((f"table_{fk}", s.get("id"), t[fk]))
+            for f in s.get("figures") or []:
+                for fk in ("caption", "source"):
+                    if isinstance(f.get(fk), str):
+                        targets_to_check.append((f"visual_{fk}", f.get("id"), f[fk]))
+            for blk in s.get("blocks") or []:
+                if isinstance(blk, dict):
+                    bkind = blk.get("kind", "block")
+                    for fk in ("caption", "source"):
+                        if isinstance(blk.get(fk), str):
+                            targets_to_check.append((f"{bkind}_{fk}", blk.get("id") or s.get("id"), blk[fk]))
+        findings = []
+        for kind_lbl, item_id, txt in targets_to_check:
+            hits = ap.detect(txt, cats)
+            if hits:
+                findings.append({"kind": kind_lbl, "id": item_id, "text": txt, "issues": hits})
+        res["linguistic_audit"] = {
+            "mode": "report_only_no_auto_edit",
+            "checked_items": len(targets_to_check),
+            "flagged_items": len(findings),
+            "findings": findings,
+        }
     return res
 
 

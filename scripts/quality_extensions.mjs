@@ -208,3 +208,12 @@ export function adaptArabicAcademicStyle(samples, { consent, projectId, language
     status: "AUTHORIZED_PROJECT_STYLE_PROFILE"
   };
 }
+
+export {
+  reviewAcademicWritingAuthenticity,
+  verifyAuthenticityEdit,
+  preparePreDraftAuthenticityContext,
+  proposeContextualEdit,
+  toUnifiedDocxFindings,
+  loadAwtRules,
+} from "./academic_writing_authenticity.mjs";

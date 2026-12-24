@@ -432,23 +432,27 @@ test("ح12 (ف11): sirag_search_methods reconciles all 128 tracked methods (101 
   assert.equal(supViaMcp.total_atomic_items, 1);
 });
 
-test("Launcher 1-line summaries + Option 8 auto-select (keeping 7 canonical modes intact)", async () => {
+test("Launcher 1-line summaries + Option 10 auto-select (keeping 9 canonical modes + legacy Option 8 compat)", async () => {
   const arMenu = renderModeLauncher({ hasAttachment: false, locale: "ar" });
-  assert.equal(arMenu.modes.length, 7);
-  assert.equal(arMenu.auto_select_option.number, 8);
+  assert.equal(arMenu.modes.length, 9);
+  assert.equal(arMenu.auto_select_option.number, 10);
   assert.match(arMenu.text_menu, /\n   - /);
-  assert.match(arMenu.text_menu, /8\. \*\*غير متأكد؟ دع سِراج يفهم طلبك ويختار لك الوضع الأنسب تلقائيًا\*\*/);
+  assert.match(arMenu.text_menu, /10\. \*\*غير متأكد؟ دع سِراج يفهم طلبك ويختار لك الوضع الأنسب تلقائيًا\*\*/);
 
   const enMenu = renderModeLauncher({ hasAttachment: true, locale: "en" });
-  assert.equal(enMenu.modes.length, 7);
-  assert.match(enMenu.text_menu, /8\. \*\*Not sure\? Let SIRAG understand your goal/);
+  assert.equal(enMenu.modes.length, 9);
+  assert.match(enMenu.text_menu, /10\. \*\*Not sure\? Let SIRAG understand your goal/);
 
-  // Option 8 alone prompts user to explain their goal
-  const det8 = detectInvocationCommand("8", { launcher_context: arMenu });
-  assert.equal(det8.kind, "AUTO_SELECT_REQUEST");
-  const askGoal = classifyNaturalIntent("8", { launcher_context: arMenu });
+  // Option 10 alone prompts user to explain their goal
+  const det10 = detectInvocationCommand("10", { launcher_context: arMenu });
+  assert.equal(det10.kind, "AUTO_SELECT_REQUEST");
+  const askGoal = classifyNaturalIntent("10", { launcher_context: arMenu });
   assert.equal(askGoal.awaiting_goal_for_auto_select, true);
   assert.equal(askGoal.auto_selection.awaiting_user_description, true);
+
+  // Legacy v1.1 snapshot where Option 8 was Auto-Select stays backward compatible
+  const legacyMenu = { schema_version: "1.1", auto_select_option: { number: 8 }, modes: arMenu.modes.slice(0, 7) };
+  assert.equal(detectInvocationCommand("8", { launcher_context: legacyMenu }).kind, "AUTO_SELECT_REQUEST");
 
   // Undecided researcher with a new paper goal -> auto-activates Research with Plan-first gate
   const autoRes = classifyNaturalIntent("مش عارف أختار، عايز أعمل بحث جديد عن الجزر الحرارية في القاهرة");

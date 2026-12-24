@@ -69,6 +69,7 @@ COMMENT_ONLY_CATEGORIES = frozenset({
     "evidence",
     "claim",
     "style",
+    "terminology",
 })
 
 CATEGORY_LABELS_AR = {
@@ -80,6 +81,7 @@ CATEGORY_LABELS_AR = {
     "padding": "حشو إنشائي",
     "digression": "استطراد غير وظيفي",
     "style": "صياغة وأسلوب",
+    "terminology": "مصطلحات وتوحيد معجمي",
     "scientific_hedging": "تحوّط علمي ومعايرة ادعاء",
     "scientific": "ملاحظة علمية ومنهجية",
     "methodology": "ملاحظة منهجية",
@@ -103,6 +105,7 @@ AUTHOR_BY_CATEGORY_AR = {
     "claim": ("SIRAG - منهج وأدلة", "Sع"),
     "citation": ("SIRAG - مراجع وتوثيق", "Sم"),
     "style": ("SIRAG - صياغة وأسلوب", "Sأ"),
+    "terminology": ("SIRAG - مصطلحات", "Sص"),
 }
 
 MORPH_TAG_AR = {

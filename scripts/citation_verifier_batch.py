@@ -123,20 +123,52 @@ def _extract_crossref_notice(msg: dict[str, Any]) -> tuple[str | None, str | Non
     return None, None
 
 
-def _compare_metadata(entry: dict[str, Any], rec: dict[str, Any]) -> tuple[bool, list[str]]:
-    problems: list[str] = []
+def _has_arabic(text: str) -> bool:
+    return bool(re.search(r"[\u0600-\u06FF]", str(text or "")))
+
+
+def _build_field_comparisons(entry: dict[str, Any], rec: dict[str, Any]) -> list[dict[str, Any]]:
+    comparisons: list[dict[str, Any]] = []
     if entry.get("title") and rec.get("title"):
         sim = title_similarity(entry["title"], rec["title"])
-        if sim < 0.72:
-            problems.append(f"title_mismatch(sim={sim:.2f})")
+        comparisons.append({
+            "field": "title",
+            "expected": entry["title"],
+            "found": rec["title"],
+            "match": sim >= 0.72,
+            "similarity": round(sim, 3),
+        })
     ey = entry.get("year")
     ry = rec.get("year")
-    if ey and ry and abs(int(ey) - int(ry)) > 1:
-        problems.append(f"year_mismatch({ey}!={ry})")
+    if ey and ry:
+        comparisons.append({
+            "field": "year",
+            "expected": int(ey),
+            "found": int(ry),
+            "match": abs(int(ey) - int(ry)) <= 1,
+        })
     ea = first_surname(entry.get("author"))
     ra = first_surname(rec.get("first_author"))
-    if ea and ra and ea != ra and ea not in ra and ra not in ea:
-        problems.append(f"author_mismatch({ea}!={ra})")
+    if ea and ra:
+        match = (ea == ra or ea in ra or ra in ea)
+        comparisons.append({
+            "field": "author",
+            "expected": ea,
+            "found": ra,
+            "match": match,
+        })
+    return comparisons
+
+
+def _compare_metadata(entry: dict[str, Any], rec: dict[str, Any]) -> tuple[bool, list[str]]:
+    problems: list[str] = []
+    for cmp_row in _build_field_comparisons(entry, rec):
+        if not cmp_row["match"]:
+            f = cmp_row["field"]
+            if f == "title":
+                problems.append(f"title_mismatch(sim={cmp_row['similarity']:.2f})")
+            else:
+                problems.append(f"{f}_mismatch({cmp_row['expected']}!={cmp_row['found']})")
     return len(problems) == 0, problems
 
 
@@ -152,7 +184,7 @@ def verify_entry(
     title = str(entry.get("title") or "").strip()
 
     if not doi and not title:
-        return {"key": key, "status": "unverifiable", "reason": "Neither DOI nor title supplied", "source": None}
+        return {"key": key, "status": "unverifiable", "reason": "Neither DOI nor title supplied", "source": None, "field_comparisons": [], "retrieved_bibtex": None}
     if not network_approved:
         return {
             "key": key,
@@ -160,6 +192,8 @@ def verify_entry(
             "status": "error",
             "reason": "BLOCKED_LOCAL_ONLY: explicit network_approved=true required for external citation lookup",
             "source": None,
+            "field_comparisons": [],
+            "retrieved_bibtex": None,
         }
 
     getter = http_get or (lambda u, h=None: _default_http_get(u, h))
@@ -226,17 +260,21 @@ def verify_entry(
     if doi:
         rec, src, err = _lookup_doi(doi)
         if rec:
+            comparisons = _build_field_comparisons(entry, rec)
             if rec.get("notice") == "retracted":
-                return {"key": key, "doi": doi, "status": "retracted", "reason": "Retraction/withdrawal notice reported", "notice_doi": rec.get("notice_doi"), "source": src, "resolved": rec}
+                return {"key": key, "doi": doi, "status": "retracted", "reason": "Retraction/withdrawal notice reported", "notice_doi": rec.get("notice_doi"), "source": src, "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
             if rec.get("notice") == "expression_of_concern":
-                return {"key": key, "doi": doi, "status": "uncertain", "reason": "Expression of concern notice reported", "notice_doi": rec.get("notice_doi"), "source": src, "resolved": rec}
+                return {"key": key, "doi": doi, "status": "uncertain", "reason": "Expression of concern notice reported", "notice_doi": rec.get("notice_doi"), "source": src, "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
             ok, probs = _compare_metadata(entry, rec)
             if ok:
-                return {"key": key, "doi": doi, "status": "verified", "reason": "DOI resolved and title/author/year agree", "source": src, "resolved": rec}
-            return {"key": key, "doi": doi, "status": "mismatch", "reason": "; ".join(probs), "source": src, "resolved": rec}
+                return {"key": key, "doi": doi, "status": "verified", "reason": "DOI resolved and title/author/year agree", "source": src, "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
+            return {"key": key, "doi": doi, "status": "mismatch", "reason": "; ".join(probs), "source": src, "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
         if had_lookup_error:
-            return {"key": key, "doi": doi, "status": "error", "reason": "One or more upstream lookup services failed/rate-limited", "source": None}
-        return {"key": key, "doi": doi, "status": "doi-not-found", "reason": "DOI did not resolve in Crossref, DataCite, or OpenAlex", "source": None}
+            return {"key": key, "doi": doi, "status": "error", "reason": "One or more upstream lookup services failed/rate-limited", "source": None, "retrieved_bibtex": None}
+        out = {"key": key, "doi": doi, "status": "doi-not-found", "reason": "DOI did not resolve in Crossref, DataCite, or OpenAlex", "source": None, "retrieved_bibtex": None}
+        if _has_arabic(title):
+            out["note"] = "Missing from international index does not prove fabrication for Arabic/regional works."
+        return out
 
     # Title-based lookup: OpenAlex -> arXiv fallback
     oa_url = f"https://api.openalex.org/works?search={urllib.parse.quote(title)}&per-page=3"
@@ -246,15 +284,16 @@ def verify_entry(
             sim = title_similarity(title, cand.get("title", ""))
             if sim >= 0.85:
                 cand_doi = norm_doi(cand.get("doi"))
-                if cand.get("is_retracted") is True:
-                    return {"key": key, "suggested_doi": cand_doi, "status": "retracted", "reason": "Matched work is flagged retracted in OpenAlex", "source": "openalex"}
                 auths = cand.get("authorships") or []
                 fa = ((auths[0].get("author") or {}).get("display_name", "")) if auths else ""
                 rec = {"doi": cand_doi, "title": cand.get("title", ""), "first_author": fa, "year": cand.get("publication_year")}
+                comparisons = _build_field_comparisons(entry, rec)
+                if cand.get("is_retracted") is True:
+                    return {"key": key, "suggested_doi": cand_doi, "status": "retracted", "reason": "Matched work is flagged retracted in OpenAlex", "source": "openalex", "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
                 ok, probs = _compare_metadata(entry, rec)
                 if ok and cand_doi:
-                    return {"key": key, "suggested_doi": cand_doi, "status": "found-add-doi", "reason": "Unambiguous OpenAlex match found; add suggested DOI", "source": "openalex", "resolved": rec}
-                return {"key": key, "suggested_doi": cand_doi, "status": "uncertain", "reason": "; ".join(probs) or "Title matched without DOI", "source": "openalex", "resolved": rec}
+                    return {"key": key, "suggested_doi": cand_doi, "status": "found-add-doi", "reason": "Unambiguous OpenAlex match found; add suggested DOI", "source": "openalex", "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
+                return {"key": key, "suggested_doi": cand_doi, "status": "uncertain", "reason": "; ".join(probs) or "Title matched without DOI", "source": "openalex", "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
     elif st in (0, 429, 500, 502, 503):
         had_lookup_error = True
 
@@ -269,15 +308,22 @@ def verify_entry(
                 atitle = (node.findtext("a:title", "", ns) or "").strip()
                 if title_similarity(title, atitle) >= 0.85:
                     aid = (node.findtext("a:id", "", ns) or "").strip()
-                    return {"key": key, "status": "verified", "reason": f"Matched arXiv record ({aid})", "source": "arxiv", "arxiv_url": aid}
+                    fa = (node.findtext("a:author/a:name", "", ns) or "").strip()
+                    pub = (node.findtext("a:published", "", ns) or "")[:4]
+                    rec = {"title": atitle, "first_author": fa, "year": int(pub) if pub.isdigit() else None}
+                    comparisons = _build_field_comparisons(entry, rec)
+                    return {"key": key, "status": "verified", "reason": f"Matched arXiv record ({aid})", "source": "arxiv", "arxiv_url": aid, "field_comparisons": comparisons, "retrieved_bibtex": None, "resolved": rec}
         except ET.ParseError:
             had_lookup_error = True
     elif st in (0, 429, 500, 502, 503):
         had_lookup_error = True
 
     if had_lookup_error:
-        return {"key": key, "status": "error", "reason": "Upstream service unavailable or rate-limited", "source": None}
-    return {"key": key, "status": "not-found", "reason": "No plausible match in OpenAlex or arXiv", "source": None}
+        return {"key": key, "status": "error", "reason": "Upstream service unavailable or rate-limited", "source": None, "retrieved_bibtex": None}
+    out = {"key": key, "status": "not-found", "reason": "No plausible match in OpenAlex or arXiv", "source": None, "retrieved_bibtex": None}
+    if _has_arabic(title):
+        out["note"] = "Missing from international index does not prove fabrication for Arabic/regional works."
+    return out
 
 
 def annotate_bib_text(bib_text: str, results: list[dict[str, Any]]) -> str:
@@ -298,25 +344,56 @@ def annotate_bib_text(bib_text: str, results: list[dict[str, Any]]) -> str:
     return "".join(out_parts)
 
 
+_WEB_FALLBACK_STATUSES = {"mismatch", "doi-not-found", "not-found", "unverifiable"}
+
+
+def compute_entailment_gate(claims: list[dict[str, Any]] | None) -> tuple[list[str] | None, bool | None]:
+    """Return reference keys requiring full-text claim checks, or (None, None) if claims were not supplied."""
+    if claims is None:
+        return None, None
+    keys: list[str] = []
+    seen: set[str] = set()
+    for c in claims:
+        if not isinstance(c, dict):
+            continue
+        if c.get("directly_verifiable") is not True or c.get("unambiguously_attributed") is not True:
+            continue
+        ref_ids = c.get("reference_ids") or ([c["reference_id"]] if c.get("reference_id") else [])
+        for rid in ref_ids:
+            rs = str(rid).strip()
+            if rs and rs not in seen:
+                seen.add(rs)
+                keys.append(rs)
+    return keys, len(keys) == 0
+
+
 def verify_batch(
     entries: list[dict[str, Any]],
     *,
     network_approved: bool = False,
     http_get: Callable[[str, dict[str, str] | None], tuple[int, str]] | None = None,
     mailto: str | None = None,
+    claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     results = [verify_entry(e, network_approved=network_approved, http_get=http_get, mailto=mailto) for e in entries]
     counts: dict[str, int] = {}
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
     needs_human = sum(1 for r in results if r["status"] not in ("verified", "found-add-doi"))
-    return {
+    needs_web_fallback = [r["key"] for r in results if r["status"] in _WEB_FALLBACK_STATUSES]
+    checkable_ref_keys, skip_fulltext_check = compute_entailment_gate(claims)
+    out: dict[str, Any] = {
         "schema_version": "1.0",
         "total": len(results),
         "needs_human_review": needs_human,
+        "needs_web_fallback": needs_web_fallback,
         "status_counts": counts,
         "results": results,
     }
+    if checkable_ref_keys is not None:
+        out["checkable_ref_keys"] = checkable_ref_keys
+        out["skip_fulltext_check"] = skip_fulltext_check
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -331,7 +408,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.stdin_json:
         payload = json.loads(sys.stdin.read() or "{}")
         entries = parse_bib(payload["bib_text"]) if payload.get("bib_text") else (payload.get("entries") or [])
-        res = verify_batch(entries, network_approved=bool(payload.get("network_approved")), mailto=payload.get("mailto") or mailto)
+        res = verify_batch(
+            entries,
+            network_approved=bool(payload.get("network_approved")),
+            mailto=payload.get("mailto") or mailto,
+            claims=payload.get("claims"),
+        )
         if payload.get("annotate") and payload.get("bib_text"):
             res["annotated_bib"] = annotate_bib_text(payload["bib_text"], res["results"])
         print(json.dumps(res, ensure_ascii=False))

@@ -66,7 +66,7 @@ test("AW-T026, V5-R08, ML-R04 & AW-R09: multilingual GeoLex concept collapse & A
   assert.deepEqual(linked.links[0].awib_card_ids, ["AWIB-AR-LEX-001"]);
 });
 
-test("P05-R04, A01 & V10-T054: all 30 branches, 10 DP, 14 G tracks, 128 methods, 20263 GeoLex & independent Groundwater preserved", () => {
+test("P05-R04, A01 & V10-T054: all 30 branches, 10 DP, 14 G tracks, 128 methods, 23261 SGD/GeoLex & independent Groundwater preserved", () => {
   const m = buildP05KnowledgeManifest(ROOT, { writeReport: false });
   assert.equal(m.knowledge_is_not_scientific_evidence, true);
   assert.equal(m.zero_double_counting_enforced, true);
@@ -77,7 +77,7 @@ test("P05-R04, A01 & V10-T054: all 30 branches, 10 DP, 14 G tracks, 128 methods,
   assert.equal(m.preserved_inventories_a01.methods_baseline, 101);
   assert.equal(m.preserved_inventories_a01.methods_extension, 27);
   assert.equal(m.preserved_inventories_a01.equations_total, 45);
-  assert.equal(m.preserved_inventories_a01.geolex_concepts_separate_ledger, 20263);
+  assert.equal(m.preserved_inventories_a01.geolex_concepts_separate_ledger, 23261);
   assert.equal(m.preserved_inventories_a01.geoscience_entities, 4741);
   assert.equal(m.preserved_inventories_a01.middle_east_silent_default_prohibited, true);
   assert.equal(m.preserved_inventories_a01.iot_read_only_policy_present, true);

@@ -301,10 +301,10 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  const invocation=detectInvocationCommand(raw,{launcher_context});
  const detectedLang=locale&&locale!=="auto"?String(locale).toLowerCase().split("-")[0]:(/[\u0600-\u06FF]/u.test(raw)?"ar":"en");
 
- // Determine autonomy hint (7 canonical modes: Research, Plan, Mix, Quick, Guided, Expert, Delegated)
+ // Determine autonomy hint (9 canonical modes: Research, Plan, Mix, Quick, Guided, Expert, Delegated, Tutor, Writing Coach)
  let autonomy="Guided";
  if(invocation.kind==="EXPLICIT_MODE"){
-  const map={research:"Research",plan:"Plan",mix:"Mix",quick:"Quick",guided:"Guided",expert:"Expert",delegated:"Delegated"};
+  const map={research:"Research",plan:"Plan",mix:"Mix",quick:"Quick",guided:"Guided",expert:"Expert",delegated:"Delegated",tutor:"Tutor",writing_coach:"Writing Coach"};
   autonomy=map[invocation.mode]||"Guided";
  } else if(!invocation.guard_triggered&&has(/(?:وضع\s+الميكس|الميكس|mix\s*mode|custom\s*mix|قائم[ةه]\s+اختيارات)/iu))autonomy="Mix";
  else if(!invocation.guard_triggered&&has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
@@ -366,8 +366,8 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
    };
   }
   const chosen=autoSelection.selected_mode;
-  const modeMap={research:"research-creation",plan:"research-planning",mix:"scientific-review",quick:"scientific-review",guided:"research-planning",expert:"scientific-review",delegated:"research-planning"};
-  const roleMap={research:["P","D","R","E"],plan:["P","A"],mix:["R","P"],quick:["R"],guided:["A"],expert:["R","E"],delegated:["P","R"]};
+  const modeMap={research:"research-creation",plan:"research-planning",mix:"scientific-review",quick:"scientific-review",guided:"research-planning",expert:"scientific-review",delegated:"research-planning",tutor:"academic-editing",writing_coach:"academic-editing"};
+  const roleMap={research:["P","D","R","E"],plan:["P","A"],mix:["R","P"],quick:["R"],guided:["A"],expert:["R","E"],delegated:["P","R"],tutor:["A","R"],writing_coach:["A","R"]};
   const chosenMode=modeMap[chosen]||"research-planning";
   const chosenRoles=roleMap[chosen]||["A"];
   const sub=chosen==="research"
@@ -462,6 +462,24 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="mix"&&!invocation.remainder){
   roles=["R","P"];mode="scientific-review";
   subroute={intent:"mix_checklist_intake",checklist_required:true,invocation_alias:invocation.matched_alias};
+ } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="tutor"){
+  roles=["A","R"];mode="academic-editing";
+  subroute={intent:"tutor_training_session",mastery_requires_transfer:true,invocation_alias:invocation.matched_alias};
+  extraSkills=["academic-writing-authenticity","writing-style-learning"];
+ } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="writing_coach"){
+  roles=["A","R"];mode="academic-editing";
+  subroute={intent:"writing_coach_co_drafting",preserve_approved_outline:true,invocation_alias:invocation.matched_alias};
+  extraSkills=["academic-writing-authenticity","writing-style-learning"];
+ } else if(!invocation.guard_triggered&&has(/(?:علمني|درّبني|دربني|اتعلم|أتعلم|ازاي\s+استخرج|كيف\s+اتعلم|teach\s+me|train\s+me|coach\s+me\s+to\s+learn)/iu)&&!has(/(?:مش\s+عارف\s+ابدا|عندي\s+فهرس|لدي\s+فهرس)/iu)){
+  autonomy="Tutor";
+  roles=["A","R"];mode="academic-editing";
+  subroute={intent:"tutor_training_session",mastery_requires_transfer:true,invocation_alias:"natural_tutor"};
+  extraSkills=["academic-writing-authenticity","writing-style-learning"];
+ } else if(!invocation.guard_triggered&&has(/(?:(?:عندي|معايا|لدي)\s+(?:فهرس|خطه).*(?:ابدا|اكتب|كتابه|مصادر|مقدمه|منهجيه|نتائج)|مش\s+عارف\s+ابدا\s+(?:الكتابه|اكتب|المقدمه|المنهجيه)|ساعدني\s+اكتب\s+تحت|help\s+me\s+start\s+writing)/iu)){
+  autonomy="Writing Coach";
+  roles=["A","R"];mode="academic-editing";
+  subroute={intent:"writing_coach_co_drafting",preserve_approved_outline:true,invocation_alias:"natural_writing_coach"};
+  extraSkills=["academic-writing-authenticity","writing-style-learning"];
  } else if(readOnly){
   subroute={intent:"document_understanding",write_policy:"read_only"};
   autoExcludedPipelines.push("similarity","auto_edit");
@@ -628,7 +646,7 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   ...((readOnly||proposalOnly)&&{write_policy:"read_only"}),
   autonomy,
   skills,
-  activation_ledger:compileActivationLedger(String(autonomy||"Guided").toLowerCase()),
+  activation_ledger:compileActivationLedger(String(autonomy||"Guided").toLowerCase().replace(/\s+/g,"_")),
   max_clarifying_questions:2,
   confidence:"rule_based_nl"
  };

@@ -24,7 +24,7 @@ const questions={
 };
 const routes={
  spelling:["proofreading"],grammar:["proofreading"],punctuation:["proofreading"],
- style:["academic-editing"],paragraph:["academic-editing"],
+ style:["academic-editing"],paragraph:["academic-editing"],authenticity:["academic-editing","scientific-review"],
  redundancy:["content-reduction"],padding:["content-reduction"],digression:["content-reduction"],
  similarity:["similarity"],
  structure:["document-formatting"],formatting:["document-formatting"],numbering:["document-formatting"],
@@ -36,10 +36,10 @@ const routes={
  diacritization:["arabic-diacritization"],translation:["academic-translation"],
  idea:["research-planning","literature-review"],discovery:["source-discovery","data-discovery","research-planning","literature-review"]
 };
-const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","redundancy","padding","digression","similarity","structure","formatting","numbering","diacritization","translation","sources","claims","scientific_hedging","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
+const editCategories=new Set(["spelling","grammar","punctuation","style","paragraph","authenticity","redundancy","padding","digression","similarity","structure","formatting","numbering","diacritization","translation","sources","claims","scientific_hedging","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const factual=new Set(["sources","claims","scientific_hedging","contradiction","science","methodology","statistics","data","maps","charts","tables"]);
 const modes=new Set(["advise","review-only","propose","edit","create"]);
-const dialogueModes=new Set(["quick","guided","expert","delegated","mix"]);
+const dialogueModes=new Set(["quick","guided","expert","delegated","mix","tutor","writing_coach"]);
 const sha=/^[a-f0-9]{64}$/i;
 const copy=x=>structuredClone(x);
 function str(x,label){if(typeof x!=="string"||!x.trim())throw Error("Required "+label);return x;}
@@ -50,7 +50,7 @@ function need(s,action){if(!allowAction(s.contract,action))throw Error("TaskCont
 function validCategories(a){if(!Array.isArray(a)||!a.length||a.some(c=>!Object.hasOwn(routes,c)))throw Error("Explicit supported review categories required");return unique(a)}
 export function startSession({id,contract,mode,categories,locale="ar",entry,consent=false,document=null,locations=[],dialogue_mode="guided",product=null}){
  contractCheck(contract);if(!modes.has(mode)||!["no-topic","idea","proposal","manuscript","revision"].includes(entry))throw Error("Explicit entry and mode required");
- if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert|delegated|mix) required");
+ if(!dialogueModes.has(dialogue_mode))throw Error("Explicit dialogue mode (quick|guided|expert|delegated|mix|tutor|writing_coach) required");
  if(document!==null&&(!sha.test(document.sha256)||typeof document.id!=="string"))throw Error("Document version needs ID and SHA-256");
  if(["manuscript","revision"].includes(entry)&&!document)throw Error("Manuscript requires exact version");
  if(!Array.isArray(locations)||locations.some(x=>typeof x!=="string"||!x))throw Error("Explicit locator scope");
@@ -483,7 +483,7 @@ export function recordStyleGuidance(s,g){
  const n=next(s,"style_guidance",{feature:g.feature});(n.style_guidance??=[]).push({feature:g.feature,guidance:g.guidance,source_id:g.source_id,locator:g.locator,kind:g.kind,access:g.access,version:s.active});return n;
 }
 export function setDialogueMode(s,dialogueMode){
- if(!dialogueModes.has(dialogueMode))throw Error("Valid dialogue mode (quick|guided|expert) required");
+ if(!dialogueModes.has(dialogueMode))throw Error("Valid dialogue mode (quick|guided|expert|delegated|mix|tutor|writing_coach) required");
  const n=next(s,"dialogue_mode",{dialogue_mode:dialogueMode});n.dialogue_mode=dialogueMode;return n;
 }
 export function recordGoalCard(s,card){
@@ -524,7 +524,7 @@ export function recordUserTurn(s,turn){
 
 const VALID_NET_MODES=new Set(["OFF","METADATA_ONLY","DOWNLOAD_APPROVED"]);
 const VALID_WRITE_MODES=new Set(["NEW_COPY_ONLY","TRACK_CHANGES","READ_ONLY_DENY_EDIT"]);
-const VALID_AUTONOMY=new Set(["Quick","Guided","Expert","Delegated","Mix","Plan","Research"]);
+const VALID_AUTONOMY=new Set(["Quick","Guided","Expert","Delegated","Mix","Plan","Research","Tutor","Writing Coach"]);
 const STOP_GATE_REASONS=new Set(["conflicting_sources","unclear_license","scope_or_size_exceeded","unexpected_diagnostic_shock","outside_charter_dir","network_disallowed"]);
 
 /**

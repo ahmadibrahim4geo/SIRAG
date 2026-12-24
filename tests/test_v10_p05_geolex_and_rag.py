@@ -16,17 +16,18 @@ class P05GeoLexAuditAndRagTests(unittest.TestCase):
 
     def test_p05_r01_lexical_audit_and_missing_arabic_recalculated_from_source(self):
         audit = self.bench["audit"]
-        self.assertEqual(audit["unique_concepts"], 20263)
+        self.assertEqual(audit["unique_concepts"], 23261)
         self.assertEqual(audit["duplicate_concept_ids"], 0)
         ar = audit["arabic_coverage_recalculated"]
-        self.assertEqual(ar["real_arabic_equivalents"] + ar["missing_arabic_unresolved"], 20263)
-        self.assertGreater(ar["missing_arabic_pct"], 80.0)
+        self.assertEqual(ar["real_arabic_equivalents"] + ar["missing_arabic_unresolved"], 23261)
+        self.assertEqual(ar["missing_arabic_unresolved"], 0)
+        self.assertEqual(ar["missing_arabic_pct"], 0.0)
         self.assertEqual(ar["human_expert_reviewed_count"], 0)
         self.assertGreater(audit["unicode_preservation_in_source"]["records_preserving_original_hamzas"], 100)
 
     def test_p05_r06_v10_t052_fts5_rebuild_fallback_and_fresh_latency(self):
         fts = self.bench["fts5_rebuild_verification"]
-        self.assertEqual(fts["concepts_indexed"], 20263)
+        self.assertEqual(fts["concepts_indexed"], 23261)
         self.assertTrue(fts["matches_concepts_jsonl_total"])
 
         u = self.bench["unicode_and_fallback_verification"]

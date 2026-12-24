@@ -15,6 +15,7 @@ import { outlineSections } from "./academic-product.mjs";
 import { compileMixPlan } from "./mix-planner.mjs";
 import { compileActivationLedger } from "./skill-control-plane.mjs";
 import { resolveResearchStageIntegrations } from "./integration-bridge.mjs";
+import { buildMethodLedgerFromAnalysisRuns, lookupLiveMethodStatus, resolveCanonicalGeolexConcept } from "./method-ledger.mjs";
 
 export const BLUEPRINT_KINDS = Object.freeze([
   "paper",
@@ -106,6 +107,7 @@ function normalizeObjectiveMatrix(objectives = [], dataStrategy = "local_only") 
         remedy: "Specify missing data source, method, or validation before empirical drafting.",
       });
     }
+    const asList = (v) => (Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : (v ? [String(v).trim()].filter(Boolean) : []));
     return {
       objective_id: id,
       text,
@@ -119,6 +121,11 @@ function normalizeObjectiveMatrix(objectives = [], dataStrategy = "local_only") 
       resolution_or_scale: obj?.resolution_or_scale || null,
       data_source: dataNeed,
       method,
+      study_design: obj?.study_design ? String(obj.study_design).trim() : null,
+      methodology: obj?.methodology ? String(obj.methodology).trim() : null,
+      techniques: asList(obj?.techniques),
+      data_instruments: asList(obj?.data_instruments),
+      software_tools: asList(obj?.software_tools),
       method_alternatives: Array.isArray(obj?.method_alternatives) ? obj.method_alternatives : [],
       missing_data_fallback: obj?.missing_data_fallback || null,
       expected_output: output,
@@ -421,6 +428,10 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
   const researcherPlaceholders = blueprint.visual_plan.filter(v => v.owner === "researcher_owned");
   const siragVisuals = blueprint.visual_plan.filter(v => v.owner.startsWith("sirag_"));
 
+  const plannedMethodology = draftPlannedMethodologySection(
+    { locale: blueprint.locale, identity: blueprint.identity, objective_matrix: blueprint.objective_matrix, data_strategy: blueprint.data_strategy },
+    { locale: blueprint.locale },
+  );
   return {
     schema_version: "1.0",
     status: "HANDOFF_READY",
@@ -428,6 +439,8 @@ export function handOffBlueprintToResearch(blueprint, options = {}) {
     approved_blueprint_sha256: blueprint.approved_blueprint_sha256,
     blueprint_revision: blueprint.revision,
     outline: structuredClone(blueprint.outline),
+    objective_matrix: structuredClone(blueprint.objective_matrix),
+    planned_method_ledger: plannedMethodology.method_ledger,
     data_strategy: structuredClone(blueprint.data_strategy),
     researcher_placeholders: researcherPlaceholders,
     sirag_visuals: siragVisuals,
@@ -575,5 +588,165 @@ export function buildSocraticRefinementState({
     next_questions: nextQuestions,
     insights,
     ready_for_plan_blueprint: missing.length === 0,
+  };
+}
+
+/**
+ * Draft a planned-only (future-tense) Study Methods section from a Research Blueprint.
+ * Separates the five tiers (study_design, methodology, techniques, data_instruments, software_tools),
+ * never claims past execution, and emits a compatible `method_ledger` with status "مخطط".
+ */
+export function draftPlannedMethodologySection(blueprint, { locale = null, institutional_heading = null, discipline = "geography" } = {}) {
+  if (!blueprint || !Array.isArray(blueprint.objective_matrix)) {
+    throw Error("Valid research blueprint with objective_matrix required");
+  }
+  const isAr = String(locale || blueprint.locale || blueprint.identity?.locale || "ar").toLowerCase().startsWith("ar");
+  const uniq = (arr) => [...new Set(arr.map(x => String(x || "").trim()).filter(Boolean))];
+
+  const designs = uniq(blueprint.objective_matrix.map(o => o.study_design));
+  const methodologies = uniq(blueprint.objective_matrix.map(o => o.methodology || (!o.study_design && !(o.techniques?.length) ? o.method : null)));
+  const techniques = uniq(blueprint.objective_matrix.flatMap(o => o.techniques || []));
+  const instruments = uniq(blueprint.objective_matrix.flatMap(o => o.data_instruments || []));
+  const software = uniq(blueprint.objective_matrix.flatMap(o => o.software_tools || []));
+  const missingData = blueprint.objective_matrix
+    .filter(o => !o.data_source && blueprint.data_strategy?.policy !== "literature_only")
+    .map(o => ({ objective_id: o.objective_id, fallback: o.missing_data_fallback || null }));
+  const alternatives = uniq(blueprint.objective_matrix.flatMap(o => Array.isArray(o.method_alternatives) ? o.method_alternatives : []));
+
+  const hasInstruments = instruments.length > 0;
+  const heading = institutional_heading
+    ? String(institutional_heading).trim()
+    : (isAr
+        ? (hasInstruments ? "مناهج وأساليب وأدوات الدراسة" : "مناهج وأساليب الدراسة")
+        : (hasInstruments ? "Research Methodology, Techniques, and Instruments" : "Research Methodology and Techniques"));
+
+  const sentences = [];
+  if (isAr) {
+    if (designs.length) sentences.push(`ستعتمد الدراسة في تصميمها على ${designs.join("، و")}.`);
+    if (methodologies.length) sentences.push(`ومن المتوقع أن تُوظّف الدراسة ${methodologies.join("، و")} لتحقيق الأهداف المحددة.`);
+    if (techniques.length) sentences.push(`وستُطبَّق الأساليب التحليلية والتمثيلية الآتية: ${techniques.join("، و")}.`);
+    if (instruments.length) sentences.push(`وستعتمد الدراسة على أدوات ومصادر جمع البيانات الآتية: ${instruments.join("، و")}.`);
+    if (software.length) sentences.push(`ومن المقرر تنفيذ عمليات المعالجة والتحليل باستخدام الأدوات البرمجية: ${software.join("، و")} (بوصفها أدوات تنفيذ لا مناهج).`);
+    if (missingData.length) {
+      const fb = missingData.filter(m => m.fallback).map(m => `${m.objective_id}: ${m.fallback}`);
+      sentences.push(`وتبقى البيانات اللازمة للأهداف (${missingData.map(m => m.objective_id).join("، ")}) غير متاحة حاليًا ولن تُنسب أي نتائج للتنفيذ قبل توفيرها والتحقق منها${fb.length ? ` (البدائل المقترحة: ${fb.join("؛ ")})` : ""}.`);
+    }
+    if (alternatives.length) {
+      sentences.push(`وتُدرَج البدائل المنهجية المرشّحة للمقارنة عند التحقق: ${alternatives.join("، و")}.`);
+    }
+    if (!sentences.length) {
+      sentences.push("سيُستكمل تحديد مناهج وأساليب وأدوات الدراسة بعد حسم البيانات المتاحة وسؤال البحث لكل هدف.");
+    }
+  } else {
+    if (designs.length) sentences.push(`The study will adopt a ${designs.join(" and ")} research design.`);
+    if (methodologies.length) sentences.push(`It is planned to employ ${methodologies.join(" and ")} to address the stated objectives.`);
+    if (techniques.length) sentences.push(`The following analytical and representational techniques will be applied: ${techniques.join(", ")}.`);
+    if (instruments.length) sentences.push(`Data collection will rely on the following instruments and sources: ${instruments.join(", ")}.`);
+    if (software.length) sentences.push(`Processing will be carried out using the software tools: ${software.join(", ")} (as execution tools, not methodologies).`);
+    if (missingData.length) {
+      sentences.push(`Data required for objectives (${missingData.map(m => m.objective_id).join(", ")}) remain unavailable; no results will be claimed as executed prior to acquisition and verification.`);
+    }
+    if (!sentences.length) {
+      sentences.push("Study methodologies, techniques, and instruments will be finalized once available data and validation criteria are specified for each objective.");
+    }
+  }
+
+  const ledger = [];
+  const pushLedger = (level, label, obj) => {
+    const geo = resolveCanonicalGeolexConcept(label, { discipline });
+    const reg = lookupLiveMethodStatus(label);
+    ledger.push({
+      level,
+      canonical_label: geo.canonical_label || label,
+      user_term: label,
+      geolex_concept_id: geo.geolex_concept_id,
+      method_id: reg.method_id,
+      implementation_status: reg.implementation_status,
+      ...(reg.evidence_tier ? { evidence_tier: reg.evidence_tier } : {}),
+      ...(geo.requires_definition ? { requires_definition: true } : {}),
+      procedure_summary: obj.text,
+      data_and_period: [obj.data_source || "غير متاحة/مطلوبة", obj.period || null, obj.aoi || null].filter(Boolean).join(" | "),
+      evidence_ref: obj.objective_id,
+      inference_limits: geo.domain_note || obj.validation || "مخطط مسبقًا — يتطلب التحقق بعد توافر البيانات والتنفيذ.",
+      status: "مخطط",
+    });
+  };
+  for (const obj of blueprint.objective_matrix) {
+    if (obj.study_design) pushLedger("design", obj.study_design, obj);
+    if (obj.methodology) pushLedger("methodology", obj.methodology, obj);
+    else if (!obj.study_design && obj.method && !(obj.techniques?.length)) pushLedger("methodology", obj.method, obj);
+    for (const t of obj.techniques || []) pushLedger("technique", t, obj);
+    for (const inst of obj.data_instruments || []) pushLedger("data_instrument", inst, obj);
+    for (const sw of obj.software_tools || []) pushLedger("software_tool", sw, obj);
+  }
+
+  return {
+    heading,
+    tense: "FUTURE_PLANNED",
+    executed_claimed: false,
+    text: sentences.join(" "),
+    missing_data_sources: missingData,
+    method_alternatives: alternatives,
+    method_ledger: ledger,
+  };
+}
+
+/**
+ * Research-mode executed methodology drafter (Plan A2/A3/A4):
+ * Updates `method_ledger` strictly from actual `analysis-run` records, writes past-tense
+ * executed prose ONLY for verified executed steps (`مثبت من المواد`), and discloses any
+ * blocked/not-run steps separately as limitations without claiming execution.
+ */
+export function draftExecutedMethodologySection(blueprint, analysisRuns = [], { locale = null, institutional_heading = null, discipline = "geography" } = {}) {
+  const isAr = String(locale || blueprint?.locale || blueprint?.identity?.locale || "ar").toLowerCase().startsWith("ar");
+  const ledger = buildMethodLedgerFromAnalysisRuns(analysisRuns, { discipline });
+  const verified = ledger.filter(x => x.status === "مثبت من المواد");
+  const userReported = ledger.filter(x => x.status === "أفاد الباحث بتنفيذه");
+  const unexecuted = ledger.filter(x => x.status !== "مثبت من المواد" && x.status !== "أفاد الباحث بتنفيذه");
+
+  const hasInst = verified.some(x => x.level === "data_instrument");
+  const heading = institutional_heading
+    ? String(institutional_heading).trim()
+    : (isAr
+        ? (hasInst ? "مناهج وأساليب وأدوات الدراسة" : "مناهج وأساليب الدراسة")
+        : (hasInst ? "Executed Study Methodology, Techniques, and Instruments" : "Executed Study Methodology and Techniques"));
+
+  const sentences = [];
+  if (isAr) {
+    if (verified.length) {
+      sentences.push(`اعتمدت الدراسة فعليًا (وفق سجلات التنفيذ المثبتة) على: ${verified.map(x => `${x.canonical_label} [${x.evidence_ref}]`).join("، و")}.`);
+    }
+    if (userReported.length) {
+      sentences.push(`كما أفاد الباحث بتنفيذ الإجراءات الآتية (دون تحقق برمجي مستقل): ${userReported.map(x => `${x.canonical_label} [${x.evidence_ref}]`).join("، و")}.`);
+    }
+    if (unexecuted.length) {
+      sentences.push(`ولم يثبت تنفيذ الخطوات الآتية لذا تبقى خارج المنهج المنفَّذ وتُعدّ من حدود الدراسة الحالية: ${unexecuted.map(x => `${x.canonical_label} (${x.status})`).join("، و")}.`);
+    }
+    if (!sentences.length) {
+      sentences.push("لم تُسجَّل أي إجراءات منفَّذة وموثقة بعد؛ تبقى فقرة المنهجية بصيغة المخطط فقط.");
+    }
+  } else {
+    if (verified.length) {
+      sentences.push(`Based on verified execution records, the study applied: ${verified.map(x => `${x.canonical_label} [${x.evidence_ref}]`).join(", ")}.`);
+    }
+    if (userReported.length) {
+      sentences.push(`The researcher additionally reported executing (without independent verification): ${userReported.map(x => `${x.canonical_label} [${x.evidence_ref}]`).join(", ")}.`);
+    }
+    if (unexecuted.length) {
+      sentences.push(`The following steps were not executed and remain outside executed claims as study limitations: ${unexecuted.map(x => `${x.canonical_label} (${x.status})`).join(", ")}.`);
+    }
+    if (!sentences.length) {
+      sentences.push("No verified execution records are available yet; methodology remains planned only.");
+    }
+  }
+
+  return {
+    heading,
+    tense: verified.length ? "PAST_EXECUTED_VERIFIED" : "NO_EXECUTED_EVIDENCE",
+    executed_claimed: verified.length > 0,
+    verified_count: verified.length,
+    unexecuted_count: unexecuted.length,
+    text: sentences.join(" "),
+    method_ledger: ledger,
   };
 }

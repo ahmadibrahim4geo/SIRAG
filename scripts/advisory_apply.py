@@ -19,8 +19,8 @@ def apply(source,target,records,mode,approved=False):
         raise ValueError("Explicit supported review mode required")
     before=sha(source)
     categories={r.get("category") for r in records}
-    if len(categories)!=1 or not categories<={"spelling","grammar","punctuation","style"}:
-        raise ValueError("One supported language category per execution; re-review other edits against new version")
+    if len(categories)!=1 or not categories<={"spelling","grammar","punctuation","style","methodology","science"}:
+        raise ValueError("One supported category per execution; re-review other edits against new version")
     category=next(iter(categories));ids=set();indices=set();edits=[]
     if any(str(r.get("locator","")).startswith("paragraph:") for r in records):
         if mode not in ("clean","red","red-underline","highlight"):raise ValueError("Paragraph span mode requires supported copy editor")

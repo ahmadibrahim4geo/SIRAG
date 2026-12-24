@@ -36,3 +36,9 @@ See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../
 Use [method comparison](../../core/scientific-reasoning/compare.mjs), [capability gate](../../core/capability-discovery/select.mjs) and [general workflow](../../docs/GENERAL_RESEARCH_WORKFLOW.md). The 101 entries and executable adapters do not restrict the scientific question; an unlisted method triggers discovery, not substitution.
 
 For approved public search terms only, use the optional [literature discovery adapter](../../docs/LITERATURE_DISCOVERY.md); never treat metadata as scientific acceptance. The local execution engine remains separate from network operations.
+
+## Five-Tier Study Methods & Live Discovery Gate (`v1.5`)
+Use `core/role-router/method-ledger.mjs` (`resolveCanonicalGeolexConcept`, `lookupLiveMethodStatus`, `buildMethodLedgerFromAnalysisRuns`) before proposing or drafting methods:
+- Separate **`study_design`**, **`methodology`**, **`technique`**, **`data_instrument`**, and **`software_tool`** (never classify software as a method).
+- Query live implementation status across `knowledge/methodologies/plan-method-index.json` (`101` base) and `reports/V2_METHOD_ACCEPTANCE_MATRIX.json` (`27` V2; `E5: DEFERRED_ROADMAP`) — never confuse `PARTIAL_COMPOSITION` or `E1–E2` with verified execution.
+- Use the **`32` canonical `SGD/GeoLex` study-method/instrument concepts** (`behavioral-approach` over `al-behavioural-geography`, `inductive-deductive-reasoning` over `al-inductive-method`, `quantitative-method` over `al-quantitative-methods`). Handle **`الأصولي`** contextually (`systematic-approach` in geography vs. requesting institutional definition outside geography).

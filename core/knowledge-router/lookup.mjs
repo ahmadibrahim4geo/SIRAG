@@ -39,7 +39,7 @@ function getBanks() {
 }
 
 let researchModelBank;
-function lookupReviewedResearchModels(query, allowed) {
+export function lookupReviewedResearchModels(query, allowed = null) {
   if (!researchModelBank) {
     const directory = "knowledge/arabic-academic/model-bank";
     researchModelBank = {
@@ -49,14 +49,16 @@ function lookupReviewedResearchModels(query, allowed) {
     };
   }
   const sourceLanguage = query.model_source_language ? new Intl.Locale(query.model_source_language).language : null;
+  const allowSet = allowed instanceof Set ? allowed : (Array.isArray(allowed) ? new Set(allowed) : null);
   return researchModelBank.readings.flatMap(reading => {
-    if (!allowed.has(reading.bibliographic_id) || reading.access !== "SECTION_REVIEWED" ||
+    if ((allowSet && !allowSet.has(reading.bibliographic_id)) || reading.access !== "SECTION_REVIEWED" ||
         reading.allowed_storage !== "REFERENCE_AND_ORIGINAL_NOTES_ONLY" || reading.auto_apply !== false ||
+        (query.model_id && reading.model_id !== query.model_id) ||
         (query.section && !reading.section.split("/").includes(query.section)) ||
         (query.discipline && reading.discipline !== query.discipline)) return [];
     const source = researchModelBank.records.get(reading.bibliographic_id);
     if (source?.access !== "SECTION_REVIEWED" || (sourceLanguage && source.language !== sourceLanguage)) return [];
-    return [{ ...structuredClone(reading), source_title:source.title, source_language:source.language, notes_language:"ar" }];
+    return [{ ...structuredClone(reading), source_title: source.title, source_language: source.language, notes_language: "ar" }];
   });
 }
 

@@ -244,7 +244,40 @@ def process_docx_copy(
                 res = run_dia_operation(paragraph_text, para_cfg)
                 preset_resolved = res.get("preset_resolved", preset_resolved)
                 out_para = res["output_text"]
-                if out_para == paragraph_text or strip_word_marks(out_para) != strip_word_marks(paragraph_text):
+                q_changes = res.get("quran_canonicalizations") or []
+                if out_para == paragraph_text:
+                    continue
+                if q_changes and strip_word_marks(out_para) != strip_word_marks(paragraph_text):
+                    # Apply exact Quranic canonicalization spans (verbatim Tanzil + ﴿...﴾ brackets) directly to runs
+                    applied_q = False
+                    for qc in reversed(q_changes):
+                        qa, qb = qc["start"], qc["end"]
+                        qrepl = qc["replacement"]
+                        overlapping = [cm for cm in chunk_meta if cm[5] and cm[3] < qb and cm[4] > qa]
+                        if not overlapping:
+                            continue
+                        first_t, first_run, first_txt, first_lo, _, _ = overlapping[0]
+                        _, _, last_txt, last_lo, _, _ = overlapping[-1]
+                        head = first_txt[: qa - first_lo]
+                        tail = last_txt[qb - last_lo :]
+                        new_txt = head + qrepl + tail
+                        first_t.text = new_txt
+                        if new_txt != new_txt.strip():
+                            first_t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                        else:
+                            first_t.attrib.pop("{http://www.w3.org/XML/1998/namespace}space", None)
+                        overlapping[0][2] = new_txt
+                        if len(overlapping) > 1:
+                            for extra_cm in overlapping[1:]:
+                                p.remove(extra_cm[1])
+                                extra_cm[5] = False
+                        runs_updated += 1
+                        words_updated += len(qrepl.split())
+                        part_changed = True
+                        applied_q = True
+                    if applied_q:
+                        continue
+                if strip_word_marks(out_para) != strip_word_marks(paragraph_text):
                     continue
 
                 orig_tokens = list(AR_WORD_RE.finditer(paragraph_text))

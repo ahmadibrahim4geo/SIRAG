@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "generated_on": "2026-12-24",
+  "disciplines": {
+    "climate": {
+      "label_ar": "المناخ والأرصاد",
+      "required_context_fields": ["variable", "period", "unit", "station_or_product", "aggregation_scale", "missing_data_handling"],
+      "key_guardrails": ["لا تخلط حرارة السطح (LST) بحرارة الهواء.", "لا تقارن محطات ذات فترات أساس مختلفة دون توحيد."]
+    },
+    "geomorphology": {
+      "label_ar": "الجيومورفولوجيا والتضاريس",
+      "required_context_fields": ["spatial_resolution", "vertical_datum", "dem_or_dsm", "derivation_method", "interpretation_limits"],
+      "key_guardrails": ["ميّز بين DEM وDSM، وحدد المرجع الرأسي والدقة المكانية."]
+    },
+    "hydrology": {
+      "label_ar": "الهيدرولوجيا والمياه الجوفية",
+      "required_context_fields": ["observation_vs_simulation", "scenario", "assumptions", "boundary_conditions", "unit"],
+      "key_guardrails": ["لا تخلط تجمع الجريان بعمق الفيضان أو الإنتاجية بالمخزون الجوفي."]
+    },
+    "remote_sensing": {
+      "label_ar": "الاستشعار عن بُعد",
+      "required_context_fields": ["product", "sensor", "bands", "acquisition_date", "cloud_mask", "scaling_and_validation"],
+      "key_guardrails": ["لا تذكر مؤشرات طيفية أو دقة تصنيف غير محسوبة."]
+    },
+    "human_geography": {
+      "label_ar": "الجغرافيا البشرية والاقتصادية والسكانية والعمران",
+      "required_context_fields": ["denominator", "administrative_boundary", "coverage_period", "scale_of_inference"],
+      "key_guardrails": ["لا تعمم على إقليم أوسع من حدود العينة أو التعداد."]
+    },
+    "cartography_gis": {
+      "label_ar": "الخرائط ونظم المعلومات المكانية",
+      "required_context_fields": ["crs", "scale", "units", "classification_method", "figure_or_table_ref"],
+      "key_guardrails": ["لا تخلط المسافة الإقليدية بالمسافة الشبكية؛ لا تحسب مساحة على إحداثيات غير مسقطة."]
+    }
+  },
+  "sections": {
+    "introduction": { "primary_rules": ["AWT-01", "AWT-03", "AWT-06", "AWT-09", "AWT-22"], "allows_background": true },
+    "literature_review": { "primary_rules": ["AWT-02", "AWT-03", "AWT-11", "AWT-12", "AWT-23"], "allows_neutral_balance": true },
+    "methods": { "primary_rules": ["AWT-02", "AWT-05", "AWT-06", "AWT-19", "AWT-24", "AWT-25", "AWT-26"], "allows_structured_steps": true },
+    "results": { "primary_rules": ["AWT-06", "AWT-09", "AWT-13", "AWT-16", "AWT-24", "AWT-25", "AWT-26", "AWT-28"], "allows_descriptive_reporting": true },
+    "discussion": { "primary_rules": ["AWT-02", "AWT-03", "AWT-09", "AWT-13", "AWT-16", "AWT-27", "AWT-28"], "allows_cautious_interpretation": true },
+    "conclusion": { "primary_rules": ["AWT-07", "AWT-09", "AWT-27", "AWT-29", "AWT-30"], "allows_institutional_summary": true }
+  }
+}

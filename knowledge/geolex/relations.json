@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "edge_count": 223,
+  "edge_count": 1576,
   "edges": [
     {
       "from": "sirag:geolex:age",
@@ -1116,6 +1116,6774 @@
       "from": "sirag:geolex:drainage-basin-v2",
       "type": "not_equivalent",
       "to": "sirag:geolex:catchment-area-services"
+    },
+    {
+      "from": "sirag:geolex:tr-adhesion",
+      "type": "related",
+      "to": "sirag:geolex:adsorption"
+    },
+    {
+      "from": "sirag:geolex:tr-rocky-hill-its-slopes-covered-by-sands-abraq",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-rocky-hill-its-slopes-covered-by-sands-abraq",
+      "type": "related",
+      "to": "sirag:geolex:tr-shadow-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-wide-dry-gully",
+      "type": "related",
+      "to": "sirag:geolex:al-dry-valley"
+    },
+    {
+      "from": "sirag:geolex:al-etang",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:al-etang",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-aguada",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-hazard"
+    },
+    {
+      "from": "sirag:geolex:al-graben",
+      "type": "related",
+      "to": "sirag:geolex:al-rift-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphological-hazards",
+      "type": "related",
+      "to": "sirag:geolex:applied-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-solution",
+      "type": "related",
+      "to": "sirag:geolex:al-oxidation"
+    },
+    {
+      "from": "sirag:geolex:tr-solution",
+      "type": "related",
+      "to": "sirag:geolex:al-hydration"
+    },
+    {
+      "from": "sirag:geolex:tr-solution",
+      "type": "related",
+      "to": "sirag:geolex:tr-carbonation-carbonization"
+    },
+    {
+      "from": "sirag:geolex:al-interfluve",
+      "type": "related",
+      "to": "sirag:geolex:drainage-basin-v2"
+    },
+    {
+      "from": "sirag:geolex:tr-badlands",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-badlands",
+      "type": "related",
+      "to": "sirag:geolex:al-gorge"
+    },
+    {
+      "from": "sirag:geolex:lith-arkose",
+      "type": "related",
+      "to": "sirag:geolex:tr-granite-weathering"
+    },
+    {
+      "from": "sirag:geolex:lith-arkose",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:lith-arkose",
+      "type": "related",
+      "to": "sirag:geolex:al-exfoliation"
+    },
+    {
+      "from": "sirag:geolex:al-arroyo",
+      "type": "related",
+      "to": "sirag:geolex:al-gorge"
+    },
+    {
+      "from": "sirag:geolex:al-arroyo",
+      "type": "related",
+      "to": "sirag:geolex:tr-khour"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-seltzer",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-stalactite",
+      "type": "related",
+      "to": "sirag:geolex:al-stalactites"
+    },
+    {
+      "from": "sirag:geolex:tr-astrobleme",
+      "type": "related",
+      "to": "sirag:geolex:al-caldera-por"
+    },
+    {
+      "from": "sirag:geolex:tr-stalagmite",
+      "type": "related",
+      "to": "sirag:geolex:al-stalagmites"
+    },
+    {
+      "from": "sirag:geolex:al-river-capture-river-piracy",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:env-esker",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:env-esker",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-delta"
+    },
+    {
+      "from": "sirag:geolex:tr-monkey-s-fingers",
+      "type": "related",
+      "to": "sirag:geolex:tr-weathering-processes"
+    },
+    {
+      "from": "sirag:geolex:tr-oxidation-oxidization-2",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-oxidation-oxidization-2",
+      "type": "related",
+      "to": "sirag:geolex:tr-carbonation-carbonization"
+    },
+    {
+      "from": "sirag:geolex:tr-oxidation-oxidization-2",
+      "type": "related",
+      "to": "sirag:geolex:al-hydration"
+    },
+    {
+      "from": "sirag:geolex:tr-alas",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-alas",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-alas",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-alas",
+      "type": "related",
+      "to": "sirag:geolex:al-aven"
+    },
+    {
+      "from": "sirag:geolex:adsorption",
+      "type": "related",
+      "to": "sirag:geolex:tr-adhesion"
+    },
+    {
+      "from": "sirag:geolex:tr-anthropogeomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:al-glacial-drift",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:landslide",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-rockslide"
+    },
+    {
+      "from": "sirag:geolex:landslide",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-slide-block-glide"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-slide-block-glide",
+      "type": "related",
+      "to": "sirag:geolex:tr-landslides"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-slide-block-glide",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-rockslide"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-rockslide",
+      "type": "related",
+      "to": "sirag:geolex:tr-landslides"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-rockslide",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-slide-block-glide"
+    },
+    {
+      "from": "sirag:geolex:tr-earth-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:debris-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-earth-flow"
+    },
+    {
+      "from": "sirag:geolex:debris-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-mud-flow"
+    },
+    {
+      "from": "sirag:geolex:tr-mud-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:tr-rejuvenation"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphic-evolution"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:al-cycle-of-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:cycle"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:al-endoreic-drainage"
+    },
+    {
+      "from": "sirag:geolex:tr-inversion-relief",
+      "type": "related",
+      "to": "sirag:geolex:tr-dendritic-drainage"
+    },
+    {
+      "from": "sirag:geolex:tr-types-of-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-types-of-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-types-of-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-types-of-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-ogive",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:batholith",
+      "type": "related",
+      "to": "sirag:geolex:al-stock"
+    },
+    {
+      "from": "sirag:geolex:tr-bajada",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:tr-bajada",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-palsa",
+      "type": "related",
+      "to": "sirag:geolex:env-esker"
+    },
+    {
+      "from": "sirag:geolex:tr-palsa",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:tr-palsa",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-sinkhole-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-sinkhole-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-sinkhole-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-sinkhole-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-sinkhole-doline",
+      "type": "related",
+      "to": "sirag:geolex:al-polje-serbo-croat"
+    },
+    {
+      "from": "sirag:geolex:al-polje-serbo-croat",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:al-polje-serbo-croat",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:al-polje-serbo-croat",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-polje-serbo-croat",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-doline",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-sinkhole",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-sinkhole",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-sinkhole",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-sinkhole",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-sinkhole",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-pan",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-banket",
+      "type": "related",
+      "to": "sirag:geolex:tr-fossiliferous-lacustrine-deposits"
+    },
+    {
+      "from": "sirag:geolex:tr-bahada",
+      "type": "related",
+      "to": "sirag:geolex:tr-bajada"
+    },
+    {
+      "from": "sirag:geolex:al-pahoehoe",
+      "type": "related",
+      "to": "sirag:geolex:tr-aa"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-sea",
+      "type": "related",
+      "to": "sirag:geolex:tr-zibar"
+    },
+    {
+      "from": "sirag:geolex:tr-landslide-dammed-lake",
+      "type": "related",
+      "to": "sirag:geolex:tr-landslides"
+    },
+    {
+      "from": "sirag:geolex:tr-landslide-dammed-lake",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-rockslide"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-lake",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:al-glacial-lake",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:al-tarn",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:al-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:al-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-lagoon-islands",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-lagoon-islands",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-continental-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-continental-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-lagoons",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-compound-lagoons",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-closed-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-closed-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-open-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-open-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-seasonal-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-seasonal-lagoon",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-pool"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-lake",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-lake",
+      "type": "related",
+      "to": "sirag:geolex:tr-types-of-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-lake",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-lake",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-lake",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-lake",
+      "type": "related",
+      "to": "sirag:geolex:al-fosse"
+    },
+    {
+      "from": "sirag:geolex:al-ox-bow-lake",
+      "type": "related",
+      "to": "sirag:geolex:al-meander"
+    },
+    {
+      "from": "sirag:geolex:al-barranca",
+      "type": "related",
+      "to": "sirag:geolex:al-gorge"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-tower",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:al-barchan-barkhan",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:al-barchan-barkhan",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:al-barchan-barkhan",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:al-barchan-barkhan",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-barqaa",
+      "type": "related",
+      "to": "sirag:geolex:tr-abraq"
+    },
+    {
+      "from": "sirag:geolex:al-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-embryonic-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-embryonic-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-embryonic-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-embryonic-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-shield-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-mud-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-mud-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:al-mud-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-shield-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-shield-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-shield-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-shield-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-composed-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-composed-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-composed-volcano",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:al-dock"
+    },
+    {
+      "from": "sirag:geolex:tr-deep-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-deep-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-deep-solution-pool",
+      "type": "related",
+      "to": "sirag:geolex:al-dock"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-pool",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-shaft-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-avalanche"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-remnants",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-remnants",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:env-playa",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:al-bolson",
+      "type": "related",
+      "to": "sirag:geolex:tr-bajada"
+    },
+    {
+      "from": "sirag:geolex:al-bolson",
+      "type": "related",
+      "to": "sirag:geolex:pediment"
+    },
+    {
+      "from": "sirag:geolex:al-bolson",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-balla",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-panneveld",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-bogaz",
+      "type": "related",
+      "to": "sirag:geolex:tr-notched-limestone-surface"
+    },
+    {
+      "from": "sirag:geolex:tr-bogaz",
+      "type": "related",
+      "to": "sirag:geolex:tr-lapie"
+    },
+    {
+      "from": "sirag:geolex:tr-bogaz",
+      "type": "related",
+      "to": "sirag:geolex:al-karren"
+    },
+    {
+      "from": "sirag:geolex:tr-bolsa",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-bolsa",
+      "type": "related",
+      "to": "sirag:geolex:al-estuary"
+    },
+    {
+      "from": "sirag:geolex:tr-bolsa",
+      "type": "related",
+      "to": "sirag:geolex:al-lagoon"
+    },
+    {
+      "from": "sirag:geolex:tr-polynya",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-polynya",
+      "type": "related",
+      "to": "sirag:geolex:al-estuary"
+    },
+    {
+      "from": "sirag:geolex:tr-polje-bolje",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-polje-bolje",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-polje-bolje",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-polje-bolje",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-ponor",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:al-ponor",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:al-ponor",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-ponor",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:pediment",
+      "type": "related",
+      "to": "sirag:geolex:tr-bajada"
+    },
+    {
+      "from": "sirag:geolex:pediment",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:pediment",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-pediment",
+      "type": "related",
+      "to": "sirag:geolex:pediment"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-pediment",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:tr-pediment-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-mountain-top"
+    },
+    {
+      "from": "sirag:geolex:tr-pediment-plain",
+      "type": "related",
+      "to": "sirag:geolex:pediment"
+    },
+    {
+      "from": "sirag:geolex:tr-bergschrund",
+      "type": "related",
+      "to": "sirag:geolex:al-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-bergschrund",
+      "type": "related",
+      "to": "sirag:geolex:al-crevasse"
+    },
+    {
+      "from": "sirag:geolex:al-pingo",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:al-pingo",
+      "type": "related",
+      "to": "sirag:geolex:env-esker"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelberg",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelberg",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelberg",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelkop",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelkop",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-tafelkop",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-tafoni",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:al-thalweg",
+      "type": "related",
+      "to": "sirag:geolex:tr-cross-profile"
+    },
+    {
+      "from": "sirag:geolex:tr-hydrolytic-weathering",
+      "type": "related",
+      "to": "sirag:geolex:tr-wetting-and-drying-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-hydrolytic-weathering",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-hydrolytic-weathering",
+      "type": "related",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-granite-weathering",
+      "type": "related",
+      "to": "sirag:geolex:tr-columnar-structure"
+    },
+    {
+      "from": "sirag:geolex:tr-granite-weathering",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafoni"
+    },
+    {
+      "from": "sirag:geolex:tr-granite-weathering",
+      "type": "related",
+      "to": "sirag:geolex:al-exfoliation"
+    },
+    {
+      "from": "sirag:geolex:tr-granite-weathering",
+      "type": "related",
+      "to": "sirag:geolex:lith-arkose"
+    },
+    {
+      "from": "sirag:geolex:tr-wetting-and-drying-weathering",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:al-frost-weathering",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-sheet-weathering",
+      "type": "related",
+      "to": "sirag:geolex:al-exfoliation"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:tr-sheet-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:tr-spheroidal-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:al-frost-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-weathering-salt-fretting",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-plucking-gouge",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-chatter-marks"
+    },
+    {
+      "from": "sirag:geolex:tr-earth-flow-and-mud-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:al-solifluction",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-avalanche"
+    },
+    {
+      "from": "sirag:geolex:tr-sedimento-changes",
+      "type": "related",
+      "to": "sirag:geolex:tr-holocene-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-sedimento-changes",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-sedimento-changes",
+      "type": "related",
+      "to": "sirag:geolex:al-transgression"
+    },
+    {
+      "from": "sirag:geolex:tr-rates-of-deflation",
+      "type": "related",
+      "to": "sirag:geolex:al-abrasion"
+    },
+    {
+      "from": "sirag:geolex:tr-ablation-of-ice",
+      "type": "related",
+      "to": "sirag:geolex:al-deflation"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-retreat",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-advancing"
+    },
+    {
+      "from": "sirag:geolex:lith-travertine",
+      "type": "related",
+      "to": "sirag:geolex:lith-tufa"
+    },
+    {
+      "from": "sirag:geolex:tr-accretion-accumulation",
+      "type": "related",
+      "to": "sirag:geolex:al-deflation"
+    },
+    {
+      "from": "sirag:geolex:al-terra-rossa",
+      "type": "related",
+      "to": "sirag:geolex:lith-tufa"
+    },
+    {
+      "from": "sirag:geolex:al-palaeosol",
+      "type": "related",
+      "to": "sirag:geolex:al-terra-rossa"
+    },
+    {
+      "from": "sirag:geolex:oa-aggradation",
+      "type": "related",
+      "to": "sirag:geolex:al-accumulation"
+    },
+    {
+      "from": "sirag:geolex:oa-aggradation",
+      "type": "related",
+      "to": "sirag:geolex:tr-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-turlough",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-fall",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-creep"
+    },
+    {
+      "from": "sirag:geolex:tr-beach-cusp",
+      "type": "related",
+      "to": "sirag:geolex:tr-beach-cusps"
+    },
+    {
+      "from": "sirag:geolex:tr-notched-limestone-surface",
+      "type": "related",
+      "to": "sirag:geolex:tr-bogaz"
+    },
+    {
+      "from": "sirag:geolex:tr-notched-limestone-surface",
+      "type": "related",
+      "to": "sirag:geolex:tr-lapie"
+    },
+    {
+      "from": "sirag:geolex:tr-notched-limestone-surface",
+      "type": "related",
+      "to": "sirag:geolex:al-karren"
+    },
+    {
+      "from": "sirag:geolex:tr-mud-cracks",
+      "type": "related",
+      "to": "sirag:geolex:al-crevasse"
+    },
+    {
+      "from": "sirag:geolex:tr-mud-cracks",
+      "type": "related",
+      "to": "sirag:geolex:tr-ripples-marks"
+    },
+    {
+      "from": "sirag:geolex:tr-rejuvenation",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-cycle"
+    },
+    {
+      "from": "sirag:geolex:al-annular-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-aretic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-pinnate-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-angular-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-dendritic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-trellis-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-centripetal-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-aligned-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-deranged-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-patterns"
+    },
+    {
+      "from": "sirag:geolex:tr-false-bedding",
+      "type": "related",
+      "to": "sirag:geolex:tr-polishing-abrasion-face"
+    },
+    {
+      "from": "sirag:geolex:tr-slopes-evolution",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphic-evolution",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-cycle"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphic-evolution",
+      "type": "related",
+      "to": "sirag:geolex:al-cycle-of-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-sinuosity",
+      "type": "related",
+      "to": "sirag:geolex:tr-old-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:tr-tunnel-erosion",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-tunnel"
+    },
+    {
+      "from": "sirag:geolex:soil-erosion",
+      "type": "related",
+      "to": "sirag:geolex:tr-rill-erosion-rill-wash"
+    },
+    {
+      "from": "sirag:geolex:tr-rill-erosion-rill-wash",
+      "type": "related",
+      "to": "sirag:geolex:tr-splash-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-rill-erosion-rill-wash",
+      "type": "related",
+      "to": "sirag:geolex:soil-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-splash-erosion",
+      "type": "related",
+      "to": "sirag:geolex:soil-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-splash-erosion",
+      "type": "related",
+      "to": "sirag:geolex:tr-rill-erosion-rill-wash"
+    },
+    {
+      "from": "sirag:geolex:tr-suspension",
+      "type": "related",
+      "to": "sirag:geolex:tr-slumping"
+    },
+    {
+      "from": "sirag:geolex:tr-suspension",
+      "type": "related",
+      "to": "sirag:geolex:saltation"
+    },
+    {
+      "from": "sirag:geolex:tr-vertical-erosion",
+      "type": "related",
+      "to": "sirag:geolex:al-pot-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-granular-disintegration",
+      "type": "related",
+      "to": "sirag:geolex:tr-block-separation"
+    },
+    {
+      "from": "sirag:geolex:tr-block-separation",
+      "type": "related",
+      "to": "sirag:geolex:tr-granular-disintegration"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-disarticulation",
+      "type": "related",
+      "to": "sirag:geolex:tr-block-separation"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-disarticulation",
+      "type": "related",
+      "to": "sirag:geolex:tr-granular-disintegration"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-shattering",
+      "type": "related",
+      "to": "sirag:geolex:tr-granular-disintegration"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-shattering",
+      "type": "related",
+      "to": "sirag:geolex:tr-block-separation"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-advancing",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-retreat"
+    },
+    {
+      "from": "sirag:geolex:al-exfoliation",
+      "type": "related",
+      "to": "sirag:geolex:tr-sheet-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-undercutting",
+      "type": "related",
+      "to": "sirag:geolex:denudation"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-calving",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-drift"
+    },
+    {
+      "from": "sirag:geolex:al-cavitation",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafoni"
+    },
+    {
+      "from": "sirag:geolex:al-cavitation",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-tower"
+    },
+    {
+      "from": "sirag:geolex:lith-till",
+      "type": "related",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-hill",
+      "type": "related",
+      "to": "sirag:geolex:env-esker"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-terrace"
+    },
+    {
+      "from": "sirag:geolex:al-inselberg",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:al-inselberg",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:al-inselberg",
+      "type": "related",
+      "to": "sirag:geolex:tr-multi-summit-hill"
+    },
+    {
+      "from": "sirag:geolex:al-butte",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:al-butte",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:al-butte",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:al-butte",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-residual-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-residual-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-residual-hill",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-multi-summit-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-multi-summit-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-multi-summit-hill",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-conical-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-sugarloaf"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-hill",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-hill",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-hill",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-hill",
+      "type": "related",
+      "to": "sirag:geolex:al-fosse"
+    },
+    {
+      "from": "sirag:geolex:tr-double-peak-hills",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-double-peak-hills",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-double-peak-hills",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-double-peak-hills",
+      "type": "related",
+      "to": "sirag:geolex:tr-multi-summit-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-tumulus",
+      "type": "related",
+      "to": "sirag:geolex:tr-kipuka"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-ripple",
+      "type": "related",
+      "to": "sirag:geolex:tr-ripples"
+    },
+    {
+      "from": "sirag:geolex:al-hydration",
+      "type": "related",
+      "to": "sirag:geolex:al-oxidation"
+    },
+    {
+      "from": "sirag:geolex:al-hydration",
+      "type": "related",
+      "to": "sirag:geolex:tr-carbonation-carbonization"
+    },
+    {
+      "from": "sirag:geolex:al-tor",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:al-tor",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:al-tor",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-foliation",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:lith-tufa",
+      "type": "related",
+      "to": "sirag:geolex:lith-travertine"
+    },
+    {
+      "from": "sirag:geolex:al-tombolo",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bar"
+    },
+    {
+      "from": "sirag:geolex:al-tombolo",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-hook"
+    },
+    {
+      "from": "sirag:geolex:tr-blow-hole",
+      "type": "related",
+      "to": "sirag:geolex:al-naze"
+    },
+    {
+      "from": "sirag:geolex:tr-blow-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-blow-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-blow-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-blow-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-blow-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-tunnel-and-tube"
+    },
+    {
+      "from": "sirag:geolex:al-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cirque",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-active-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-wall-sided-glacier",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-wall-sided-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-wall-sided-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-wall-sided-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-active-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-calving-glacier",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-calving-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-calving-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-calving-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-active-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-active-glacier",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-active-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-active-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-active-glacier",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-dead-ice",
+      "type": "related",
+      "to": "sirag:geolex:tr-accumulation-of-ice"
+    },
+    {
+      "from": "sirag:geolex:tr-dead-ice",
+      "type": "related",
+      "to": "sirag:geolex:ground-ice"
+    },
+    {
+      "from": "sirag:geolex:tr-dead-ice",
+      "type": "related",
+      "to": "sirag:geolex:al-iceberg"
+    },
+    {
+      "from": "sirag:geolex:tr-dead-ice",
+      "type": "related",
+      "to": "sirag:geolex:al-snowdrift"
+    },
+    {
+      "from": "sirag:geolex:ground-ice",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:al-cuesta",
+      "type": "related",
+      "to": "sirag:geolex:al-iceberg"
+    },
+    {
+      "from": "sirag:geolex:al-cuesta",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-remnants"
+    },
+    {
+      "from": "sirag:geolex:al-cuesta",
+      "type": "related",
+      "to": "sirag:geolex:al-pancake-ice"
+    },
+    {
+      "from": "sirag:geolex:tr-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-mud-gulley"
+    },
+    {
+      "from": "sirag:geolex:tr-spring-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-faulted-spring"
+    },
+    {
+      "from": "sirag:geolex:al-cliff",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:al-cliff",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-prominent-clifff",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:tr-prominent-clifff",
+      "type": "related",
+      "to": "sirag:geolex:al-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-prominent-clifff",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-stable-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:al-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-stable-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:tr-active-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-stable-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:al-edge"
+    },
+    {
+      "from": "sirag:geolex:tr-stable-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-active-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-active-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-yardang"
+    },
+    {
+      "from": "sirag:geolex:tr-active-marine-cliff",
+      "type": "related",
+      "to": "sirag:geolex:env-cave"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier-reef"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:al-fosse"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:tr-kipuka"
+    },
+    {
+      "from": "sirag:geolex:al-coral-island",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-yardang"
+    },
+    {
+      "from": "sirag:geolex:tr-sandlevee",
+      "type": "related",
+      "to": "sirag:geolex:delta"
+    },
+    {
+      "from": "sirag:geolex:tr-sandlevee",
+      "type": "related",
+      "to": "sirag:geolex:al-estuary"
+    },
+    {
+      "from": "sirag:geolex:al-cataract",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-goba",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-goba",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-goba",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-goba",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-cove",
+      "type": "related",
+      "to": "sirag:geolex:tr-doha-circled-bay"
+    },
+    {
+      "from": "sirag:geolex:geoarchaeology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphology-hydrological"
+    },
+    {
+      "from": "sirag:geolex:tr-hydrological-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-hydrological-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-environmental-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-environmental-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-environmental-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphology-hydrological"
+    },
+    {
+      "from": "sirag:geolex:tr-experimental-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-experimental-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:applied-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:applied-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-hazard"
+    },
+    {
+      "from": "sirag:geolex:tr-tectonic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-tectonic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-dynamic-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-biogeomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-zoo-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-dynamic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-dynamic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandstone-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-military-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-military-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandstone-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-holocene-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-holocene-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandstone-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-tropical-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-tropical-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandstone-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-climatic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-climatic-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-soil-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-sandstone-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-granite-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-granite-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandstone-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-soil-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-zoo-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-zoo-geomorphology",
+      "type": "related",
+      "to": "sirag:geolex:tr-soil-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphometry",
+      "type": "related",
+      "to": "sirag:geolex:geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphometry",
+      "type": "related",
+      "to": "sirag:geolex:tr-experimental-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-ridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-pali-ridge",
+      "type": "related",
+      "to": "sirag:geolex:al-divide"
+    },
+    {
+      "from": "sirag:geolex:al-barrier",
+      "type": "related",
+      "to": "sirag:geolex:al-spit"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bar",
+      "type": "related",
+      "to": "sirag:geolex:tr-reticulated-bar"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bar",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-hook"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-ridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-ridge",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-ridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-ridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-reticulated-bar",
+      "type": "related",
+      "to": "sirag:geolex:al-spit"
+    },
+    {
+      "from": "sirag:geolex:tr-reticulated-bar",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bar"
+    },
+    {
+      "from": "sirag:geolex:tr-reticulated-bar",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-hook"
+    },
+    {
+      "from": "sirag:geolex:al-escarpment",
+      "type": "related",
+      "to": "sirag:geolex:al-cliff"
+    },
+    {
+      "from": "sirag:geolex:al-escarpment",
+      "type": "related",
+      "to": "sirag:geolex:al-cuesta"
+    },
+    {
+      "from": "sirag:geolex:al-escarpment",
+      "type": "related",
+      "to": "sirag:geolex:tr-hogback-razorback"
+    },
+    {
+      "from": "sirag:geolex:al-escarpment",
+      "type": "related",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:struct-fault-scarp",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-rims",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-rims",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-erosional-scarp",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:denudation",
+      "type": "related",
+      "to": "sirag:geolex:tr-undercutting"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-edge",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pit",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-microsolutional-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-microsolutional-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-microsolutional-rill",
+      "type": "related",
+      "to": "sirag:geolex:tr-wetting-and-drying-platform"
+    },
+    {
+      "from": "sirag:geolex:al-vadose-water",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:al-vadose-water",
+      "type": "related",
+      "to": "sirag:geolex:al-salt-marsh"
+    },
+    {
+      "from": "sirag:geolex:al-vadose-water",
+      "type": "related",
+      "to": "sirag:geolex:tr-nashasha"
+    },
+    {
+      "from": "sirag:geolex:tr-pebble-bow-shaped-facet",
+      "type": "related",
+      "to": "sirag:geolex:tr-ventifacts-windkanters"
+    },
+    {
+      "from": "sirag:geolex:tr-pebble-bow-shaped-facet",
+      "type": "related",
+      "to": "sirag:geolex:tr-sharp-facet-edge"
+    },
+    {
+      "from": "sirag:geolex:tr-piping",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-weathering-pit",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-weathering-pit",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-micro-pit",
+      "type": "related",
+      "to": "sirag:geolex:tr-weathering-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-micro-pit",
+      "type": "related",
+      "to": "sirag:geolex:tr-microsolutional-rill"
+    },
+    {
+      "from": "sirag:geolex:tr-waterfall-hollow",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-blue-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-blue-hole",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-blue-hole",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-blue-hole",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:tr-pothole",
+      "type": "related",
+      "to": "sirag:geolex:tr-vertical-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-pothole",
+      "type": "related",
+      "to": "sirag:geolex:al-pot-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-pothole",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-pothole",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-haqf",
+      "type": "related",
+      "to": "sirag:geolex:tr-sigmoidal-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-glaciers-field",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-glaciers-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-glaciers-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-glaciers-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-dunefield",
+      "type": "related",
+      "to": "sirag:geolex:tr-zibar"
+    },
+    {
+      "from": "sirag:geolex:tr-dunefield",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-field",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-field",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:al-cirque",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:al-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:al-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-matherhorn-horn"
+    },
+    {
+      "from": "sirag:geolex:tr-salted-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salted-cirque",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-tuff-ring",
+      "type": "related",
+      "to": "sirag:geolex:al-caldera-por"
+    },
+    {
+      "from": "sirag:geolex:tr-tuff-ring",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-tuff-ring",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:al-atoll",
+      "type": "related",
+      "to": "sirag:geolex:al-erg"
+    },
+    {
+      "from": "sirag:geolex:oa-soil-conservation",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:oa-soil-conservation",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:al-attrition",
+      "type": "related",
+      "to": "sirag:geolex:tr-bed-load"
+    },
+    {
+      "from": "sirag:geolex:al-attrition",
+      "type": "related",
+      "to": "sirag:geolex:tr-load-suspension"
+    },
+    {
+      "from": "sirag:geolex:al-attrition",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-bed-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-load-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-bed-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-bed-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-load"
+    },
+    {
+      "from": "sirag:geolex:tr-load-suspension",
+      "type": "related",
+      "to": "sirag:geolex:tr-bed-load"
+    },
+    {
+      "from": "sirag:geolex:tr-load-suspension",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-bed-load"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-load-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-load"
+    },
+    {
+      "from": "sirag:geolex:tr-river-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-bed-load"
+    },
+    {
+      "from": "sirag:geolex:tr-river-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-load-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-river-load",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:drainage-basin-v2",
+      "type": "related",
+      "to": "sirag:geolex:tr-exorheic-drainage"
+    },
+    {
+      "from": "sirag:geolex:drainage-basin-v2",
+      "type": "related",
+      "to": "sirag:geolex:tr-endorheic-drainage"
+    },
+    {
+      "from": "sirag:geolex:drainage-basin-v2",
+      "type": "related",
+      "to": "sirag:geolex:al-basin"
+    },
+    {
+      "from": "sirag:geolex:tr-exorheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:drainage-basin-v2"
+    },
+    {
+      "from": "sirag:geolex:tr-exorheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-endorheic-drainage"
+    },
+    {
+      "from": "sirag:geolex:tr-endorheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:drainage-basin-v2"
+    },
+    {
+      "from": "sirag:geolex:tr-endorheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-exorheic-drainage"
+    },
+    {
+      "from": "sirag:geolex:tr-endorheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:al-basin"
+    },
+    {
+      "from": "sirag:geolex:tr-arheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:drainage-basin-v2"
+    },
+    {
+      "from": "sirag:geolex:tr-arheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:tr-exorheic-drainage"
+    },
+    {
+      "from": "sirag:geolex:tr-arheic-drainage",
+      "type": "related",
+      "to": "sirag:geolex:al-basin"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-canyon",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-canyon",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-river-george-or-gorge-river-canyon-2",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:tr-river-george-or-gorge-river-canyon-2",
+      "type": "related",
+      "to": "sirag:geolex:tr-jointed-gorge"
+    },
+    {
+      "from": "sirag:geolex:tr-river-george-or-gorge-river-canyon-2",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-river-george-or-gorge-river-canyon-2",
+      "type": "related",
+      "to": "sirag:geolex:tr-buried-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-khebra",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-khebra",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-khebra",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-khebra",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-yardang",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-trim-line",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-trim-line",
+      "type": "related",
+      "to": "sirag:geolex:tr-lateral-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-fall-line",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-hook",
+      "type": "related",
+      "to": "sirag:geolex:al-spit"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-hook",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bar"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-weathering-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-micro-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-alveolar-surface"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-bay",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-rings"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-bay",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-bay",
+      "type": "related",
+      "to": "sirag:geolex:al-bight"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-bay",
+      "type": "related",
+      "to": "sirag:geolex:al-caldera-por"
+    },
+    {
+      "from": "sirag:geolex:al-bight",
+      "type": "related",
+      "to": "sirag:geolex:al-cliff"
+    },
+    {
+      "from": "sirag:geolex:al-bight",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:al-bight",
+      "type": "related",
+      "to": "sirag:geolex:tr-active-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-khour",
+      "type": "related",
+      "to": "sirag:geolex:al-dry-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-tent",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-yardang"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-tent",
+      "type": "related",
+      "to": "sirag:geolex:tr-wigwams"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-tent",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-piedmont-round-sand-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:tr-deraa",
+      "type": "related",
+      "to": "sirag:geolex:tr-longitudinal-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-deraa",
+      "type": "related",
+      "to": "sirag:geolex:tr-ghard"
+    },
+    {
+      "from": "sirag:geolex:env-drumlin",
+      "type": "related",
+      "to": "sirag:geolex:env-esker"
+    },
+    {
+      "from": "sirag:geolex:env-drumlin",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:env-drumlin",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-dell",
+      "type": "related",
+      "to": "sirag:geolex:al-pan"
+    },
+    {
+      "from": "sirag:geolex:tr-dell",
+      "type": "related",
+      "to": "sirag:geolex:tr-blabong"
+    },
+    {
+      "from": "sirag:geolex:tr-dell",
+      "type": "related",
+      "to": "sirag:geolex:al-dry-valley"
+    },
+    {
+      "from": "sirag:geolex:delta",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-delta",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:tr-tidal-delta",
+      "type": "related",
+      "to": "sirag:geolex:delta"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-delta",
+      "type": "related",
+      "to": "sirag:geolex:delta"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-delta",
+      "type": "related",
+      "to": "sirag:geolex:tr-tidal-delta"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-delta",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-talus"
+    },
+    {
+      "from": "sirag:geolex:tr-dahanah",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-sea"
+    },
+    {
+      "from": "sirag:geolex:tr-dahanah",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandplain"
+    },
+    {
+      "from": "sirag:geolex:tr-dahanah",
+      "type": "related",
+      "to": "sirag:geolex:tr-zibar"
+    },
+    {
+      "from": "sirag:geolex:tr-dahanah",
+      "type": "related",
+      "to": "sirag:geolex:tr-koum"
+    },
+    {
+      "from": "sirag:geolex:tr-water-fall",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-doha-circled-bay",
+      "type": "related",
+      "to": "sirag:geolex:tr-khour"
+    },
+    {
+      "from": "sirag:geolex:al-cycle-of-erosion",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-cycle"
+    },
+    {
+      "from": "sirag:geolex:tr-geomorphological-cycle",
+      "type": "related",
+      "to": "sirag:geolex:al-cycle-of-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-the-karst-geomorphic-cycle",
+      "type": "related",
+      "to": "sirag:geolex:tr-fluvial-youth-stage"
+    },
+    {
+      "from": "sirag:geolex:tr-the-karst-geomorphic-cycle",
+      "type": "related",
+      "to": "sirag:geolex:tr-fluvial-old-stage"
+    },
+    {
+      "from": "sirag:geolex:al-doline-dolina",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:al-doline-dolina",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:al-doline-dolina",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:al-doline-dolina",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-donga",
+      "type": "related",
+      "to": "sirag:geolex:tr-badlands"
+    },
+    {
+      "from": "sirag:geolex:tr-diatreme",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-tunnel-and-tube"
+    },
+    {
+      "from": "sirag:geolex:tr-diatreme",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-fumaroles-mound-and-ridge",
+      "type": "related",
+      "to": "sirag:geolex:al-fumarole"
+    },
+    {
+      "from": "sirag:geolex:tr-negrohead",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-headland"
+    },
+    {
+      "from": "sirag:geolex:tr-negrohead",
+      "type": "related",
+      "to": "sirag:geolex:tr-platform-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-headland",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-headland",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-headland",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-tunnel"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-headland",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-headland",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-headland",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-headland",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:tr-rand",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-rand",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-rand",
+      "type": "related",
+      "to": "sirag:geolex:tr-residual-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-rand",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-limestone-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-tower"
+    },
+    {
+      "from": "sirag:geolex:tr-limestone-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-notched-limestone-surface"
+    },
+    {
+      "from": "sirag:geolex:tr-limestone-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-abrasion-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-abrasion-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-limestone-pavement"
+    },
+    {
+      "from": "sirag:geolex:tr-wetting-and-drying-platforms",
+      "type": "related",
+      "to": "sirag:geolex:tr-wetting-and-drying-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-wetting-and-drying-platforms",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-ridge"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-platforms",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-platforms",
+      "type": "related",
+      "to": "sirag:geolex:marine-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-erosion-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-boulder-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-pediplain"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-platform"
+    },
+    {
+      "from": "sirag:geolex:al-desert-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:al-desert-pavement",
+      "type": "related",
+      "to": "sirag:geolex:tr-boulder-pavement"
+    },
+    {
+      "from": "sirag:geolex:tr-tidal-platform",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-tidal-platform",
+      "type": "related",
+      "to": "sirag:geolex:marine-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-tidal-platform",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-platform-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-platform-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-platform-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-platform-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:al-reg",
+      "type": "related",
+      "to": "sirag:geolex:al-hammada-hamada"
+    },
+    {
+      "from": "sirag:geolex:al-reg",
+      "type": "related",
+      "to": "sirag:geolex:al-erg"
+    },
+    {
+      "from": "sirag:geolex:al-reg",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandplain"
+    },
+    {
+      "from": "sirag:geolex:env-ground-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-push-moraine"
+    },
+    {
+      "from": "sirag:geolex:env-ground-moraine",
+      "type": "related",
+      "to": "sirag:geolex:al-medial-moraine"
+    },
+    {
+      "from": "sirag:geolex:env-ground-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-lateral-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-push-moraine",
+      "type": "related",
+      "to": "sirag:geolex:al-medial-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-push-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-lateral-moraine"
+    },
+    {
+      "from": "sirag:geolex:al-medial-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-push-moraine"
+    },
+    {
+      "from": "sirag:geolex:al-medial-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-lateral-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-lateral-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-push-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-lateral-moraine",
+      "type": "related",
+      "to": "sirag:geolex:al-medial-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-push-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-moraine",
+      "type": "related",
+      "to": "sirag:geolex:al-medial-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-end-terminal-moraine",
+      "type": "related",
+      "to": "sirag:geolex:tr-push-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-end-terminal-moraine",
+      "type": "related",
+      "to": "sirag:geolex:al-medial-moraine"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-ash",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-sand"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-ash",
+      "type": "related",
+      "to": "sirag:geolex:lith-scoria"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-ash",
+      "type": "related",
+      "to": "sirag:geolex:tr-ash-flow"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-sand",
+      "type": "related",
+      "to": "sirag:geolex:lith-scoria"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-sand",
+      "type": "related",
+      "to": "sirag:geolex:tr-ash-flow"
+    },
+    {
+      "from": "sirag:geolex:tr-musical-sands",
+      "type": "related",
+      "to": "sirag:geolex:tr-deposits-fluvial"
+    },
+    {
+      "from": "sirag:geolex:tr-deposits-fluvial",
+      "type": "related",
+      "to": "sirag:geolex:tr-fossiliferous-lacustrine-deposits"
+    },
+    {
+      "from": "sirag:geolex:tr-rawda-alluvial-hollow-plain",
+      "type": "related",
+      "to": "sirag:geolex:al-bottom"
+    },
+    {
+      "from": "sirag:geolex:tr-ria-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-ria-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-fiord-fjord"
+    },
+    {
+      "from": "sirag:geolex:tr-rio",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-piedmont-angle",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:al-soil-creep",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-creep"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-creep",
+      "type": "related",
+      "to": "sirag:geolex:al-creep-creeping"
+    },
+    {
+      "from": "sirag:geolex:tr-material-creep",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-creep-by-winds",
+      "type": "related",
+      "to": "sirag:geolex:tr-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-creep-by-winds",
+      "type": "related",
+      "to": "sirag:geolex:saltation"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reefs-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-ridge"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reefs-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-oyster-reef-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-oyster-reef-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-reefs-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-river-mouth-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-delta-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-marshgrass-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-reefs-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-delta-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-mouth-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-dalmatian-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-lido-coasts"
+    },
+    {
+      "from": "sirag:geolex:tr-dalmatian-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-liman-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-dalmatian-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-folded-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-dalmatian-coast",
+      "type": "related",
+      "to": "sirag:geolex:al-horst"
+    },
+    {
+      "from": "sirag:geolex:tr-dalmatian-coast",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-coast",
+      "type": "related",
+      "to": "sirag:geolex:al-discordant-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-lido-coasts",
+      "type": "related",
+      "to": "sirag:geolex:tr-liman-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-liman-coast",
+      "type": "related",
+      "to": "sirag:geolex:al-embouchure"
+    },
+    {
+      "from": "sirag:geolex:tr-transversal-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-longitudinal-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-coast",
+      "type": "related",
+      "to": "sirag:geolex:tr-dalmatian-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-sastrugi",
+      "type": "related",
+      "to": "sirag:geolex:tr-outwash-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-sabkha-sebkha",
+      "type": "related",
+      "to": "sirag:geolex:al-salt-marsh"
+    },
+    {
+      "from": "sirag:geolex:tr-sabkha-sebkha",
+      "type": "related",
+      "to": "sirag:geolex:tr-nashasha"
+    },
+    {
+      "from": "sirag:geolex:al-salt-marsh",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:al-salt-marsh",
+      "type": "related",
+      "to": "sirag:geolex:tr-nashasha"
+    },
+    {
+      "from": "sirag:geolex:tr-strath",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-struga",
+      "type": "related",
+      "to": "sirag:geolex:al-polje-serbo-croat"
+    },
+    {
+      "from": "sirag:geolex:tr-struga",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-landslide-dam",
+      "type": "related",
+      "to": "sirag:geolex:tr-landslides"
+    },
+    {
+      "from": "sirag:geolex:tr-landslide-dam",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-rockslide"
+    },
+    {
+      "from": "sirag:geolex:al-serir",
+      "type": "related",
+      "to": "sirag:geolex:al-tombolo"
+    },
+    {
+      "from": "sirag:geolex:al-serir",
+      "type": "related",
+      "to": "sirag:geolex:tr-kipuka"
+    },
+    {
+      "from": "sirag:geolex:al-serir",
+      "type": "related",
+      "to": "sirag:geolex:al-island"
+    },
+    {
+      "from": "sirag:geolex:al-peneplain",
+      "type": "related",
+      "to": "sirag:geolex:al-cycle-of-erosion"
+    },
+    {
+      "from": "sirag:geolex:tr-alveolar-surface",
+      "type": "related",
+      "to": "sirag:geolex:tr-weathering-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-alveolar-surface",
+      "type": "related",
+      "to": "sirag:geolex:tr-micro-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-panplane",
+      "type": "related",
+      "to": "sirag:geolex:al-flood-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-stairway",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-hump",
+      "type": "related",
+      "to": "sirag:geolex:al-gorge"
+    },
+    {
+      "from": "sirag:geolex:tr-wash-plain",
+      "type": "related",
+      "to": "sirag:geolex:al-flood-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-wash-plain",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-structural-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-structural-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-cut-off"
+    },
+    {
+      "from": "sirag:geolex:tr-primary-peneplain",
+      "type": "related",
+      "to": "sirag:geolex:al-peneplain"
+    },
+    {
+      "from": "sirag:geolex:tr-panplain",
+      "type": "related",
+      "to": "sirag:geolex:al-flood-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-hollow-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-rawda-alluvial-hollow-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-sandplain",
+      "type": "related",
+      "to": "sirag:geolex:tr-pediplain"
+    },
+    {
+      "from": "sirag:geolex:al-coastal-plain",
+      "type": "related",
+      "to": "sirag:geolex:al-sandbank"
+    },
+    {
+      "from": "sirag:geolex:tr-pediplain",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandplain"
+    },
+    {
+      "from": "sirag:geolex:al-flood-plain",
+      "type": "related",
+      "to": "sirag:geolex:tr-panplain"
+    },
+    {
+      "from": "sirag:geolex:tr-sotch",
+      "type": "related",
+      "to": "sirag:geolex:al-blind-valley"
+    },
+    {
+      "from": "sirag:geolex:al-solifluction",
+      "type": "related",
+      "to": "sirag:geolex:tr-landslides"
+    },
+    {
+      "from": "sirag:geolex:al-solifluction",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-rockslide"
+    },
+    {
+      "from": "sirag:geolex:al-solifluction",
+      "type": "related",
+      "to": "sirag:geolex:tr-roche-moutonnee"
+    },
+    {
+      "from": "sirag:geolex:al-seif-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:al-seif-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:al-seif-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:al-seif-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:lith-scoria",
+      "type": "related",
+      "to": "sirag:geolex:tr-matherhorn-horn"
+    },
+    {
+      "from": "sirag:geolex:lith-scoria",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-sand"
+    },
+    {
+      "from": "sirag:geolex:lith-scoria",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-ash"
+    },
+    {
+      "from": "sirag:geolex:lith-scoria",
+      "type": "related",
+      "to": "sirag:geolex:tr-ash-flow"
+    },
+    {
+      "from": "sirag:geolex:tr-ash-flow",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-ash"
+    },
+    {
+      "from": "sirag:geolex:tr-ash-flow",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-sand"
+    },
+    {
+      "from": "sirag:geolex:tr-ash-flow",
+      "type": "related",
+      "to": "sirag:geolex:lith-scoria"
+    },
+    {
+      "from": "sirag:geolex:tr-cenote",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-cenote",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-cenote",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-cenote",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:env-foreshore",
+      "type": "related",
+      "to": "sirag:geolex:tr-backshore"
+    },
+    {
+      "from": "sirag:geolex:tr-shingle-beach",
+      "type": "related",
+      "to": "sirag:geolex:al-sandbank"
+    },
+    {
+      "from": "sirag:geolex:tr-backshore",
+      "type": "related",
+      "to": "sirag:geolex:env-foreshore"
+    },
+    {
+      "from": "sirag:geolex:al-raised-beach",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-shghor",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-shghor",
+      "type": "related",
+      "to": "sirag:geolex:al-knick-point"
+    },
+    {
+      "from": "sirag:geolex:tr-shghor",
+      "type": "related",
+      "to": "sirag:geolex:tr-lithological-cut-off"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-butte",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-neck"
+    },
+    {
+      "from": "sirag:geolex:tr-zeugen",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-zeugen",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-zeugen",
+      "type": "related",
+      "to": "sirag:geolex:tr-residual-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-zeugen",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-drainage-network",
+      "type": "related",
+      "to": "sirag:geolex:tr-water-divide"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-tree",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:tr-sharm",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-sharm",
+      "type": "related",
+      "to": "sirag:geolex:tr-calanque"
+    },
+    {
+      "from": "sirag:geolex:tr-sharm",
+      "type": "related",
+      "to": "sirag:geolex:al-firth"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-drift",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-drift",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-drift",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-drift",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-drift",
+      "type": "related",
+      "to": "sirag:geolex:tr-antidune"
+    },
+    {
+      "from": "sirag:geolex:tr-shatt",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandy-shoal"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reefs",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reefs",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reefs",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reefs",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:tr-pele-s-hair",
+      "type": "related",
+      "to": "sirag:geolex:tr-lava-tree"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-crevasse",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-water-fall",
+      "type": "related",
+      "to": "sirag:geolex:al-knick-point"
+    },
+    {
+      "from": "sirag:geolex:tr-water-fall",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-water-fall",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-waterfalls",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-waterfalls",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-saucers",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-saucers",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-saucers",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-saucers",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-balance-rocks",
+      "type": "related",
+      "to": "sirag:geolex:tr-granite-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-balance-rocks",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:al-stock",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-dome"
+    },
+    {
+      "from": "sirag:geolex:al-river-bank",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:al-river-bank",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-stream"
+    },
+    {
+      "from": "sirag:geolex:al-horst",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:al-horst",
+      "type": "related",
+      "to": "sirag:geolex:al-abime"
+    },
+    {
+      "from": "sirag:geolex:tr-sedimento-changes",
+      "type": "related",
+      "to": "sirag:geolex:al-level-of-the"
+    },
+    {
+      "from": "sirag:geolex:lith-till",
+      "type": "related",
+      "to": "sirag:geolex:al-terra-rossa"
+    },
+    {
+      "from": "sirag:geolex:lith-till",
+      "type": "related",
+      "to": "sirag:geolex:lith-tufa"
+    },
+    {
+      "from": "sirag:geolex:lith-till",
+      "type": "related",
+      "to": "sirag:geolex:oa-loess"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-features",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-poals"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-features",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution-pit"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-features",
+      "type": "related",
+      "to": "sirag:geolex:al-dock"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-features",
+      "type": "related",
+      "to": "sirag:geolex:tr-weathering-basal-surface"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-shadow",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-shadow",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-shadow",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-shadow",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-turtle-back",
+      "type": "related",
+      "to": "sirag:geolex:al-erratic-block"
+    },
+    {
+      "from": "sirag:geolex:tr-turtle-back",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-step"
+    },
+    {
+      "from": "sirag:geolex:tr-whaleback",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-whaleback",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-whaleback",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-whaleback",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-hogback-razorback",
+      "type": "related",
+      "to": "sirag:geolex:tr-roche-moutonnee"
+    },
+    {
+      "from": "sirag:geolex:tr-hogback-razorback",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-avalanche"
+    },
+    {
+      "from": "sirag:geolex:tr-thin-sand-sheet",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-sea"
+    },
+    {
+      "from": "sirag:geolex:tr-thin-sand-sheet",
+      "type": "related",
+      "to": "sirag:geolex:tr-dahanah"
+    },
+    {
+      "from": "sirag:geolex:tr-thin-sand-sheet",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandplain"
+    },
+    {
+      "from": "sirag:geolex:tr-thin-sand-sheet",
+      "type": "related",
+      "to": "sirag:geolex:tr-zibar"
+    },
+    {
+      "from": "sirag:geolex:al-erg",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:al-erg",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:al-erg",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:al-erg",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:al-erg",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-ring-complex",
+      "type": "related",
+      "to": "sirag:geolex:tr-maar"
+    },
+    {
+      "from": "sirag:geolex:tr-ring-complex",
+      "type": "related",
+      "to": "sirag:geolex:env-crater-lake"
+    },
+    {
+      "from": "sirag:geolex:tr-antidune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-antidune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-antidune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-antidune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-antidune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-chatter-marks",
+      "type": "related",
+      "to": "sirag:geolex:al-crevasse"
+    },
+    {
+      "from": "sirag:geolex:tr-ripples-marks",
+      "type": "related",
+      "to": "sirag:geolex:tr-ripples"
+    },
+    {
+      "from": "sirag:geolex:tr-weathering-processes",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-weathering-processes",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-transport-processes",
+      "type": "related",
+      "to": "sirag:geolex:tr-suspension"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-transport-processes",
+      "type": "related",
+      "to": "sirag:geolex:saltation"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-transport-processes",
+      "type": "related",
+      "to": "sirag:geolex:tr-surface-creep-by-winds"
+    },
+    {
+      "from": "sirag:geolex:al-attrition",
+      "type": "related",
+      "to": "sirag:geolex:al-abrasion"
+    },
+    {
+      "from": "sirag:geolex:al-earth-pillar",
+      "type": "related",
+      "to": "sirag:geolex:tr-desert-pillar"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-pillar",
+      "type": "related",
+      "to": "sirag:geolex:al-demoiselle"
+    },
+    {
+      "from": "sirag:geolex:tr-ice-pillar",
+      "type": "related",
+      "to": "sirag:geolex:tr-desert-pillar"
+    },
+    {
+      "from": "sirag:geolex:tr-columnar-sill",
+      "type": "related",
+      "to": "sirag:geolex:tr-desert-pillar"
+    },
+    {
+      "from": "sirag:geolex:tr-columnar-sill",
+      "type": "related",
+      "to": "sirag:geolex:al-demoiselle"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-pillar",
+      "type": "related",
+      "to": "sirag:geolex:al-tor"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-pillar",
+      "type": "related",
+      "to": "sirag:geolex:al-demoiselle"
+    },
+    {
+      "from": "sirag:geolex:al-stalagmites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:al-stalagmites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:al-stalagmites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:al-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:al-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:al-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-pinnacle-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-pinnacle-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-pinnacle-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-pinnacle-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:tr-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-calcareous-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-calcareous-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-coral-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-platform-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-mushroom",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-stone-forests",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:al-rill-wash",
+      "type": "related",
+      "to": "sirag:geolex:tr-earth-flow-and-mud-flow"
+    },
+    {
+      "from": "sirag:geolex:al-rill-wash",
+      "type": "related",
+      "to": "sirag:geolex:al-solifluction"
+    },
+    {
+      "from": "sirag:geolex:al-rill-wash",
+      "type": "related",
+      "to": "sirag:geolex:tr-wash-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-ghard",
+      "type": "related",
+      "to": "sirag:geolex:tr-longitudinal-dune"
+    },
+    {
+      "from": "sirag:geolex:al-ice-sheet",
+      "type": "related",
+      "to": "sirag:geolex:al-iceberg"
+    },
+    {
+      "from": "sirag:geolex:tr-zibar",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-sea"
+    },
+    {
+      "from": "sirag:geolex:tr-zibar",
+      "type": "related",
+      "to": "sirag:geolex:tr-dahanah"
+    },
+    {
+      "from": "sirag:geolex:tr-zibar",
+      "type": "related",
+      "to": "sirag:geolex:tr-sandplain"
+    },
+    {
+      "from": "sirag:geolex:tr-zibar",
+      "type": "related",
+      "to": "sirag:geolex:tr-koum"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-veneer",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-veneer",
+      "type": "related",
+      "to": "sirag:geolex:pediment"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-kettle",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:al-graben",
+      "type": "related",
+      "to": "sirag:geolex:al-horst"
+    },
+    {
+      "from": "sirag:geolex:tr-faro",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-faro",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-faro",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-headland"
+    },
+    {
+      "from": "sirag:geolex:tr-faro",
+      "type": "related",
+      "to": "sirag:geolex:al-island"
+    },
+    {
+      "from": "sirag:geolex:joint",
+      "type": "related",
+      "to": "sirag:geolex:tr-jointed-gorge"
+    },
+    {
+      "from": "sirag:geolex:al-phacolith-pacalithe",
+      "type": "related",
+      "to": "sirag:geolex:tr-batholiths"
+    },
+    {
+      "from": "sirag:geolex:tr-fech-fech",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:tr-fech-fech",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-vent",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-vent",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-vent",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-vent",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-coastal-notch"
+    },
+    {
+      "from": "sirag:geolex:tr-fangala",
+      "type": "related",
+      "to": "sirag:geolex:al-fumarole"
+    },
+    {
+      "from": "sirag:geolex:tr-fangala",
+      "type": "related",
+      "to": "sirag:geolex:al-geyser"
+    },
+    {
+      "from": "sirag:geolex:geysers",
+      "type": "related",
+      "to": "sirag:geolex:env-spring"
+    },
+    {
+      "from": "sirag:geolex:tr-forde",
+      "type": "related",
+      "to": "sirag:geolex:tr-fiord-fjord"
+    },
+    {
+      "from": "sirag:geolex:tr-fjard",
+      "type": "related",
+      "to": "sirag:geolex:tr-forde"
+    },
+    {
+      "from": "sirag:geolex:tr-fjard",
+      "type": "related",
+      "to": "sirag:geolex:tr-fiord-fjord"
+    },
+    {
+      "from": "sirag:geolex:al-firth",
+      "type": "related",
+      "to": "sirag:geolex:tr-sharm"
+    },
+    {
+      "from": "sirag:geolex:al-firth",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:al-firth",
+      "type": "related",
+      "to": "sirag:geolex:tr-calanque"
+    },
+    {
+      "from": "sirag:geolex:flood",
+      "type": "related",
+      "to": "sirag:geolex:tr-alluvial-veneer"
+    },
+    {
+      "from": "sirag:geolex:flood",
+      "type": "related",
+      "to": "sirag:geolex:tr-panplain"
+    },
+    {
+      "from": "sirag:geolex:tr-fiord-fjord",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:tr-fiord-fjord",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-fiord-fjord",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-solubility",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-dyke-dike",
+      "type": "related",
+      "to": "sirag:geolex:joint"
+    },
+    {
+      "from": "sirag:geolex:tr-qaa-flat-floored-bottom",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:tr-qaa-flat-floored-bottom",
+      "type": "related",
+      "to": "sirag:geolex:al-bolson"
+    },
+    {
+      "from": "sirag:geolex:tr-qaa-flat-floored-bottom",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-pedestal",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-pedestal",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-pedestal",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-pedestal",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-dome",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-dome",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-dome",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:al-salt-dome",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:al-salt-dome",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:al-salt-dome",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:al-salt-dome",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:al-pancake-ice",
+      "type": "related",
+      "to": "sirag:geolex:al-iceberg"
+    },
+    {
+      "from": "sirag:geolex:al-pancake-ice",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-remnants"
+    },
+    {
+      "from": "sirag:geolex:tr-duricrust",
+      "type": "related",
+      "to": "sirag:geolex:tr-hydrolytic-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-duricrust",
+      "type": "related",
+      "to": "sirag:geolex:tr-wetting-and-drying-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-duricrust",
+      "type": "related",
+      "to": "sirag:geolex:weathering"
+    },
+    {
+      "from": "sirag:geolex:al-profile-of-equilibrium",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-cycle"
+    },
+    {
+      "from": "sirag:geolex:saltation",
+      "type": "related",
+      "to": "sirag:geolex:tr-suspension"
+    },
+    {
+      "from": "sirag:geolex:saltation",
+      "type": "related",
+      "to": "sirag:geolex:tr-slumping"
+    },
+    {
+      "from": "sirag:geolex:tr-castle-rocky",
+      "type": "related",
+      "to": "sirag:geolex:joint"
+    },
+    {
+      "from": "sirag:geolex:tr-castle-rocky",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:al-ice-cap",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-mountain-top",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:tr-matherhorn-horn",
+      "type": "related",
+      "to": "sirag:geolex:al-arete"
+    },
+    {
+      "from": "sirag:geolex:tr-sugarloaf",
+      "type": "related",
+      "to": "sirag:geolex:tr-conical-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-tidal-channel",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-paleo-channel",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-stream"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-bomb",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-ash"
+    },
+    {
+      "from": "sirag:geolex:al-volcanic-bomb",
+      "type": "related",
+      "to": "sirag:geolex:al-lapilli"
+    },
+    {
+      "from": "sirag:geolex:tr-river-arch",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-river-arch",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-arch",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-arch",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-arch",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-tunnel"
+    },
+    {
+      "from": "sirag:geolex:al-catena",
+      "type": "related",
+      "to": "sirag:geolex:al-terra-rossa"
+    },
+    {
+      "from": "sirag:geolex:al-catena",
+      "type": "related",
+      "to": "sirag:geolex:al-palaeosol"
+    },
+    {
+      "from": "sirag:geolex:al-catena",
+      "type": "related",
+      "to": "sirag:geolex:tr-soil-geomorphology"
+    },
+    {
+      "from": "sirag:geolex:karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-cave"
+    },
+    {
+      "from": "sirag:geolex:karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-alpine-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-alpine-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-alpine-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-volcano-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-rings"
+    },
+    {
+      "from": "sirag:geolex:tr-volcano-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-volcano-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-yardang"
+    },
+    {
+      "from": "sirag:geolex:tr-gypsum-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-gypsum-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-gypsum-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-gypsum-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-bio-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-gypsum-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-surface-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-paleo-karst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-paleo-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-paleo-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-paleo-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-pseudokarst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-pseudokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-pseudokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-gypsum-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-pseudokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-cryptokarst",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-cryptokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-cryptokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-cryptokarst",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:al-karren",
+      "type": "related",
+      "to": "sirag:geolex:tr-bogaz"
+    },
+    {
+      "from": "sirag:geolex:al-karren",
+      "type": "related",
+      "to": "sirag:geolex:tr-notched-limestone-surface"
+    },
+    {
+      "from": "sirag:geolex:al-karren",
+      "type": "related",
+      "to": "sirag:geolex:tr-lapie"
+    },
+    {
+      "from": "sirag:geolex:tr-kavir",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:tr-kavir",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:al-caldera-por",
+      "type": "related",
+      "to": "sirag:geolex:al-fumarole"
+    },
+    {
+      "from": "sirag:geolex:tr-kame",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-delta"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-cay",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-cay",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-sand-cay",
+      "type": "related",
+      "to": "sirag:geolex:tr-platform-reef"
+    },
+    {
+      "from": "sirag:geolex:al-erratic-block",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-step"
+    },
+    {
+      "from": "sirag:geolex:al-erratic-block",
+      "type": "related",
+      "to": "sirag:geolex:tr-roche-moutonnee"
+    },
+    {
+      "from": "sirag:geolex:tr-attached-dunes",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-attached-dunes",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-attached-dunes",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-attached-dunes",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-attached-dunes",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-shadow-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-shadow-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-shadow-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-shadow-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-shadow-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-snow-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-sigmoidal-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-sigmoidal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-sigmoidal-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-sigmoidal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-sigmoidal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-linear-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-longitudinal-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-linear-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-linear-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-ghard"
+    },
+    {
+      "from": "sirag:geolex:al-sand-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:al-sand-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:al-sand-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:al-sand-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:al-sand-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-coastal-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-longitudinal-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-transverse-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-transverse-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-bar"
+    },
+    {
+      "from": "sirag:geolex:tr-transverse-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-transverse-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-star-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-star-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-dunefield"
+    },
+    {
+      "from": "sirag:geolex:tr-star-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-seif-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-star-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-sand-drift"
+    },
+    {
+      "from": "sirag:geolex:tr-star-dune",
+      "type": "related",
+      "to": "sirag:geolex:tr-whaleback"
+    },
+    {
+      "from": "sirag:geolex:tr-crescentic-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-barchan-barkhan"
+    },
+    {
+      "from": "sirag:geolex:tr-hammock",
+      "type": "related",
+      "to": "sirag:geolex:env-playa"
+    },
+    {
+      "from": "sirag:geolex:tr-koraa",
+      "type": "related",
+      "to": "sirag:geolex:tr-lava-flow"
+    },
+    {
+      "from": "sirag:geolex:tr-carbonation-carbonization",
+      "type": "related",
+      "to": "sirag:geolex:tr-solution"
+    },
+    {
+      "from": "sirag:geolex:tr-carbonation-carbonization",
+      "type": "related",
+      "to": "sirag:geolex:al-oxidation"
+    },
+    {
+      "from": "sirag:geolex:tr-carbonation-carbonization",
+      "type": "related",
+      "to": "sirag:geolex:al-hydration"
+    },
+    {
+      "from": "sirag:geolex:tr-doughnut-rock",
+      "type": "related",
+      "to": "sirag:geolex:chemical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-doughnut-rock",
+      "type": "related",
+      "to": "sirag:geolex:al-frost-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-calanque",
+      "type": "related",
+      "to": "sirag:geolex:tr-sharm"
+    },
+    {
+      "from": "sirag:geolex:tr-calanque",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-calanque",
+      "type": "related",
+      "to": "sirag:geolex:al-firth"
+    },
+    {
+      "from": "sirag:geolex:tr-clint",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-clint",
+      "type": "related",
+      "to": "sirag:geolex:tr-stable-marine-cliff"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-cave",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cave"
+    },
+    {
+      "from": "sirag:geolex:al-marine-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-arch"
+    },
+    {
+      "from": "sirag:geolex:al-marine-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:al-marine-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-tunnel"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-cave",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cave",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-cave-types",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-cave-types",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-cave-types",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-sinkhole"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-spring"
+    },
+    {
+      "from": "sirag:geolex:tr-active-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-active-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-active-karst-cave",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-cup",
+      "type": "related",
+      "to": "sirag:geolex:al-glacial-lake"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bridge",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-tunnel"
+    },
+    {
+      "from": "sirag:geolex:tr-wind-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-karstic-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-karstic-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-karstic-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-natural-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-natural-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-natural-bridge",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-wigwams",
+      "type": "related",
+      "to": "sirag:geolex:lith-tufa"
+    },
+    {
+      "from": "sirag:geolex:tr-wigwams",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-tent"
+    },
+    {
+      "from": "sirag:geolex:tr-wigwams",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-koum",
+      "type": "related",
+      "to": "sirag:geolex:al-erg"
+    },
+    {
+      "from": "sirag:geolex:tr-koum",
+      "type": "related",
+      "to": "sirag:geolex:tr-zibar"
+    },
+    {
+      "from": "sirag:geolex:tr-lava-tumulus",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-hummock"
+    },
+    {
+      "from": "sirag:geolex:al-cuesta",
+      "type": "related",
+      "to": "sirag:geolex:tr-hogback-razorback"
+    },
+    {
+      "from": "sirag:geolex:al-lopolith",
+      "type": "related",
+      "to": "sirag:geolex:tr-batholiths"
+    },
+    {
+      "from": "sirag:geolex:tr-lapie",
+      "type": "related",
+      "to": "sirag:geolex:al-karren"
+    },
+    {
+      "from": "sirag:geolex:tr-lapie",
+      "type": "related",
+      "to": "sirag:geolex:tr-bogaz"
+    },
+    {
+      "from": "sirag:geolex:tr-lapie",
+      "type": "related",
+      "to": "sirag:geolex:tr-notched-limestone-surface"
+    },
+    {
+      "from": "sirag:geolex:al-landscape",
+      "type": "related",
+      "to": "sirag:geolex:tr-landschaft"
+    },
+    {
+      "from": "sirag:geolex:tr-landschaft",
+      "type": "related",
+      "to": "sirag:geolex:al-landscape"
+    },
+    {
+      "from": "sirag:geolex:al-lahar",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:al-spit",
+      "type": "related",
+      "to": "sirag:geolex:al-tombolo"
+    },
+    {
+      "from": "sirag:geolex:al-spit",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bar"
+    },
+    {
+      "from": "sirag:geolex:al-spit",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-hook"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-spit",
+      "type": "related",
+      "to": "sirag:geolex:al-spit"
+    },
+    {
+      "from": "sirag:geolex:oa-loess",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:al-lapilli",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-ash"
+    },
+    {
+      "from": "sirag:geolex:al-lapilli",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcanic-sand"
+    },
+    {
+      "from": "sirag:geolex:tr-limu-limuo",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-table",
+      "type": "related",
+      "to": "sirag:geolex:tr-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-meza-mesa",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-meza-mesa",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-meza-mesa",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-maar",
+      "type": "related",
+      "to": "sirag:geolex:al-caldera-por"
+    },
+    {
+      "from": "sirag:geolex:tr-makatea",
+      "type": "related",
+      "to": "sirag:geolex:tr-fringing-reef"
+    },
+    {
+      "from": "sirag:geolex:tr-makatea",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-blind-stream",
+      "type": "related",
+      "to": "sirag:geolex:al-blind-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-lost-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-subsequent-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-meandering-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-meandering-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-meandering-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:al-braided-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:al-braided-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-obsequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-obsequent-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:al-insequent-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-strike-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-defeated-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-river-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-saw-cut-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-dip-type-stream",
+      "type": "related",
+      "to": "sirag:geolex:tr-resequent-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-complexes",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-complexes",
+      "type": "related",
+      "to": "sirag:geolex:tr-kame-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-tuff-cone",
+      "type": "related",
+      "to": "sirag:geolex:tr-tuff-rings"
+    },
+    {
+      "from": "sirag:geolex:tr-tuff-cone",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:al-ash-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-ash-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:al-ash-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-scoria-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-scoria-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-scoria-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-scree-talus-cone",
+      "type": "related",
+      "to": "sirag:geolex:al-escarpment"
+    },
+    {
+      "from": "sirag:geolex:tr-scree-talus-cone",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-cone-parasitic",
+      "type": "related",
+      "to": "sirag:geolex:al-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-cone-parasitic",
+      "type": "related",
+      "to": "sirag:geolex:al-mud-volcano"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-cone-parasitic",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-cone"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-talus",
+      "type": "related",
+      "to": "sirag:geolex:tr-cone-talus-scree"
+    },
+    {
+      "from": "sirag:geolex:tr-cone-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-tower"
+    },
+    {
+      "from": "sirag:geolex:tr-cone-karst",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-inlets-due-to-caves",
+      "type": "related",
+      "to": "sirag:geolex:tr-sharm"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-inlets-due-to-caves",
+      "type": "related",
+      "to": "sirag:geolex:tr-calanque"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-inlets-due-to-caves",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-inlet"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-inlets-due-to-caves",
+      "type": "related",
+      "to": "sirag:geolex:al-firth"
+    },
+    {
+      "from": "sirag:geolex:al-fumarole",
+      "type": "related",
+      "to": "sirag:geolex:al-geyser"
+    },
+    {
+      "from": "sirag:geolex:al-fumarole",
+      "type": "related",
+      "to": "sirag:geolex:tr-hot-spring-thermal-spring"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-chimney",
+      "type": "related",
+      "to": "sirag:geolex:tr-desert-pillar"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-chimney",
+      "type": "related",
+      "to": "sirag:geolex:al-demoiselle"
+    },
+    {
+      "from": "sirag:geolex:tr-travertine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-travertine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-alpine-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-travertine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-volcano-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-travertine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-bio-karst"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-terrace",
+      "type": "related",
+      "to": "sirag:geolex:env-esker"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-terrace",
+      "type": "related",
+      "to": "sirag:geolex:al-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-lateral-moraine"
+    },
+    {
+      "from": "sirag:geolex:tr-kame-terrace",
+      "type": "related",
+      "to": "sirag:geolex:econ-aggregate"
+    },
+    {
+      "from": "sirag:geolex:marine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:marine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bench"
+    },
+    {
+      "from": "sirag:geolex:tr-lacustrine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:marine-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-lacustrine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-fossiliferous-lacustrine-deposits"
+    },
+    {
+      "from": "sirag:geolex:tr-lacustrine-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-bench"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-terrace",
+      "type": "related",
+      "to": "sirag:geolex:al-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-alluvial-terrace",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan"
+    },
+    {
+      "from": "sirag:geolex:al-river-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:al-river-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-bench"
+    },
+    {
+      "from": "sirag:geolex:tr-structural-river-terrace",
+      "type": "related",
+      "to": "sirag:geolex:al-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-structural-river-terrace",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-bench"
+    },
+    {
+      "from": "sirag:geolex:tr-outwash-fans",
+      "type": "related",
+      "to": "sirag:geolex:tr-sander-sandurs"
+    },
+    {
+      "from": "sirag:geolex:tr-fluvial-youth-stage",
+      "type": "related",
+      "to": "sirag:geolex:tr-fluvial-old-stage"
+    },
+    {
+      "from": "sirag:geolex:tr-fluvial-old-stage",
+      "type": "related",
+      "to": "sirag:geolex:tr-the-fluvial-geomorphic-cycle"
+    },
+    {
+      "from": "sirag:geolex:alluvial-fan",
+      "type": "related",
+      "to": "sirag:geolex:delta"
+    },
+    {
+      "from": "sirag:geolex:alluvial-fan",
+      "type": "related",
+      "to": "sirag:geolex:tr-cone-talus-scree"
+    },
+    {
+      "from": "sirag:geolex:tr-fluvial-swamps",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-swamp"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-swamp",
+      "type": "related",
+      "to": "sirag:geolex:tr-residual-features-of-weathering"
+    },
+    {
+      "from": "sirag:geolex:al-base-level",
+      "type": "related",
+      "to": "sirag:geolex:tr-general-base-level"
+    },
+    {
+      "from": "sirag:geolex:tr-general-base-level",
+      "type": "related",
+      "to": "sirag:geolex:al-base-level"
+    },
+    {
+      "from": "sirag:geolex:tr-general-base-level",
+      "type": "related",
+      "to": "sirag:geolex:tr-local-base-level"
+    },
+    {
+      "from": "sirag:geolex:tr-sedimento-changes",
+      "type": "related",
+      "to": "sirag:geolex:tr-general-base-level"
+    },
+    {
+      "from": "sirag:geolex:tr-local-base-level",
+      "type": "related",
+      "to": "sirag:geolex:tr-general-base-level"
+    },
+    {
+      "from": "sirag:geolex:env-tidal-flat",
+      "type": "related",
+      "to": "sirag:geolex:tr-tidal-channel"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-flat",
+      "type": "related",
+      "to": "sirag:geolex:tr-sharp-facet-edge"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-fall",
+      "type": "related",
+      "to": "sirag:geolex:tr-blow-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-fall",
+      "type": "related",
+      "to": "sirag:geolex:al-naze"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-fall",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-beach-cusps",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bar"
+    },
+    {
+      "from": "sirag:geolex:tr-beach-cusps",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-hook"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-planeze",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-gully",
+      "type": "related",
+      "to": "sirag:geolex:al-brook"
+    },
+    {
+      "from": "sirag:geolex:tr-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-mud-gulley"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-cirque-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-cirque-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-cirque-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-cirque-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-mud-gulley"
+    },
+    {
+      "from": "sirag:geolex:tr-mud-gulley",
+      "type": "related",
+      "to": "sirag:geolex:tr-gully"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-wall-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-wall-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-underground-wall-gully",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:al-estuary",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-mouth-coast"
+    },
+    {
+      "from": "sirag:geolex:al-estuary",
+      "type": "related",
+      "to": "sirag:geolex:tr-dalmatian-coast"
+    },
+    {
+      "from": "sirag:geolex:al-estuary",
+      "type": "related",
+      "to": "sirag:geolex:coast"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bench",
+      "type": "related",
+      "to": "sirag:geolex:tr-wave-cut-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-bench",
+      "type": "related",
+      "to": "sirag:geolex:marine-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-river-bench",
+      "type": "related",
+      "to": "sirag:geolex:al-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-river-bench",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-river-terrace"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-polygon",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-polygon",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-polygon",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-polygon",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-columnar-structure",
+      "type": "related",
+      "to": "sirag:geolex:al-mechanical-weathering"
+    },
+    {
+      "from": "sirag:geolex:tr-breached-watershed",
+      "type": "related",
+      "to": "sirag:geolex:al-erratic-block"
+    },
+    {
+      "from": "sirag:geolex:tr-breached-watershed",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-step"
+    },
+    {
+      "from": "sirag:geolex:tr-breached-watershed",
+      "type": "related",
+      "to": "sirag:geolex:al-arete"
+    },
+    {
+      "from": "sirag:geolex:tr-breached-watershed",
+      "type": "related",
+      "to": "sirag:geolex:tr-matherhorn-horn"
+    },
+    {
+      "from": "sirag:geolex:al-confluence",
+      "type": "related",
+      "to": "sirag:geolex:tr-drainage-network"
+    },
+    {
+      "from": "sirag:geolex:tr-aisle",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-aisle",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-aisle",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-scalariform-slope"
+    },
+    {
+      "from": "sirag:geolex:slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-convex-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-slip-off-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-old-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:tr-scalariform-slope",
+      "type": "related",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:tr-scalariform-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-concave-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-equilibrium-slope",
+      "type": "related",
+      "to": "sirag:geolex:al-profile-of-equilibrium"
+    },
+    {
+      "from": "sirag:geolex:tr-convex-slope",
+      "type": "related",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:tr-convex-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-scalariform-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-convex-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-concave-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-complex-slope",
+      "type": "related",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:tr-complex-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-scalariform-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-complex-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-convex-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-complex-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-concave-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-slope-serration",
+      "type": "related",
+      "to": "sirag:geolex:tr-wash-plain"
+    },
+    {
+      "from": "sirag:geolex:tr-slope-serration",
+      "type": "related",
+      "to": "sirag:geolex:tr-rill-erosion-rill-wash"
+    },
+    {
+      "from": "sirag:geolex:tr-slope-serration",
+      "type": "related",
+      "to": "sirag:geolex:al-brook"
+    },
+    {
+      "from": "sirag:geolex:tr-concave-slope",
+      "type": "related",
+      "to": "sirag:geolex:slope"
+    },
+    {
+      "from": "sirag:geolex:tr-concave-slope",
+      "type": "related",
+      "to": "sirag:geolex:tr-scalariform-slope"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-depression",
+      "type": "related",
+      "to": "sirag:geolex:tr-abrasion-etching"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-depression",
+      "type": "related",
+      "to": "sirag:geolex:tr-deflation-hollow"
+    },
+    {
+      "from": "sirag:geolex:tr-annual-frost-zone",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-young-stage-meander",
+      "type": "related",
+      "to": "sirag:geolex:tr-old-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:tr-old-stage-meander",
+      "type": "related",
+      "to": "sirag:geolex:tr-young-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-meander",
+      "type": "related",
+      "to": "sirag:geolex:al-horst"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-meander",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-meander",
+      "type": "related",
+      "to": "sirag:geolex:al-abime"
+    },
+    {
+      "from": "sirag:geolex:al-incised-meander",
+      "type": "related",
+      "to": "sirag:geolex:tr-young-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:al-incised-meander",
+      "type": "related",
+      "to": "sirag:geolex:tr-old-stage-meander"
+    },
+    {
+      "from": "sirag:geolex:tr-mogote",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:al-moulin",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-gorge"
+    },
+    {
+      "from": "sirag:geolex:al-monadnock",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-carbonic-water",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:al-nappe",
+      "type": "related",
+      "to": "sirag:geolex:al-block-field"
+    },
+    {
+      "from": "sirag:geolex:tr-rock-fang",
+      "type": "related",
+      "to": "sirag:geolex:joint"
+    },
+    {
+      "from": "sirag:geolex:tr-window-rock",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-window-rock",
+      "type": "related",
+      "to": "sirag:geolex:tr-wind-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-window-rock",
+      "type": "related",
+      "to": "sirag:geolex:tr-karstic-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-hummock",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-reefs-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-algal-hummock",
+      "type": "related",
+      "to": "sirag:geolex:tr-algal-platform"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-hummock",
+      "type": "related",
+      "to": "sirag:geolex:tr-lava-mound"
+    },
+    {
+      "from": "sirag:geolex:tr-nebkha",
+      "type": "related",
+      "to": "sirag:geolex:al-sand-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-nebkha",
+      "type": "related",
+      "to": "sirag:geolex:tr-shadow-dune"
+    },
+    {
+      "from": "sirag:geolex:tr-alveolization",
+      "type": "related",
+      "to": "sirag:geolex:tr-alveolar-surface"
+    },
+    {
+      "from": "sirag:geolex:tr-nashasha",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:tr-nashasha",
+      "type": "related",
+      "to": "sirag:geolex:al-salt-marsh"
+    },
+    {
+      "from": "sirag:geolex:al-mature-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-geomorphological-cycle"
+    },
+    {
+      "from": "sirag:geolex:tr-barren-glacial-zone",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-tunnel-and-tube",
+      "type": "related",
+      "to": "sirag:geolex:tr-diatreme"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-arch"
+    },
+    {
+      "from": "sirag:geolex:tr-marine-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-pothole"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-canyon"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-tunnel",
+      "type": "related",
+      "to": "sirag:geolex:tr-underground-waterfalls"
+    },
+    {
+      "from": "sirag:geolex:tr-climatic-changes",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-climatic-changes",
+      "type": "related",
+      "to": "sirag:geolex:tr-lithological-cut-off"
+    },
+    {
+      "from": "sirag:geolex:tr-climatic-changes",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-cut-off"
+    },
+    {
+      "from": "sirag:geolex:tr-structural-cut-off",
+      "type": "related",
+      "to": "sirag:geolex:al-knick-point"
+    },
+    {
+      "from": "sirag:geolex:tr-lithological-cut-off",
+      "type": "related",
+      "to": "sirag:geolex:al-cascade"
+    },
+    {
+      "from": "sirag:geolex:tr-lithological-cut-off",
+      "type": "related",
+      "to": "sirag:geolex:al-knick-point"
+    },
+    {
+      "from": "sirag:geolex:tr-lithological-cut-off",
+      "type": "related",
+      "to": "sirag:geolex:tr-structural-cut-off"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-aggradation-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-anabranching-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-anastomosing-river"
+    },
+    {
+      "from": "sirag:geolex:tr-anastomosing-river",
+      "type": "related",
+      "to": "sirag:geolex:tr-anabranching-river"
+    },
+    {
+      "from": "sirag:geolex:al-antecedent-river",
+      "type": "related",
+      "to": "sirag:geolex:al-imposed-stream-impressed-stream"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-breasts",
+      "type": "related",
+      "to": "sirag:geolex:tr-double-peak-hills"
+    },
+    {
+      "from": "sirag:geolex:tr-coastal-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-notch"
+    },
+    {
+      "from": "sirag:geolex:tr-coastal-notch",
+      "type": "related",
+      "to": "sirag:geolex:al-marine-cave"
+    },
+    {
+      "from": "sirag:geolex:tr-coastal-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-marine-bridge"
+    },
+    {
+      "from": "sirag:geolex:tr-abrasion-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-notch"
+    },
+    {
+      "from": "sirag:geolex:tr-abrasion-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-coastal-notch"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-notch"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-notch",
+      "type": "related",
+      "to": "sirag:geolex:tr-coastal-notch"
+    },
+    {
+      "from": "sirag:geolex:al-nunatak",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:al-nunatak",
+      "type": "related",
+      "to": "sirag:geolex:al-calotte"
+    },
+    {
+      "from": "sirag:geolex:tr-ripples",
+      "type": "related",
+      "to": "sirag:geolex:tr-ripples-marks"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reef",
+      "type": "related",
+      "to": "sirag:geolex:tr-coral-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-atoll"
+    },
+    {
+      "from": "sirag:geolex:tr-fringing-reef",
+      "type": "related",
+      "to": "sirag:geolex:al-barrier"
+    },
+    {
+      "from": "sirag:geolex:subsidence",
+      "type": "related",
+      "to": "sirag:geolex:tr-mass-wasting-mass-movements"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-pyramid",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelberg"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-pyramid",
+      "type": "related",
+      "to": "sirag:geolex:tr-tafelkop"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-pyramid",
+      "type": "related",
+      "to": "sirag:geolex:al-inselberg"
+    },
+    {
+      "from": "sirag:geolex:tr-hums",
+      "type": "related",
+      "to": "sirag:geolex:tr-karst-hill"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-ripple"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-salted-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:tr-salt-mushroom"
+    },
+    {
+      "from": "sirag:geolex:tr-salt-stalactites",
+      "type": "related",
+      "to": "sirag:geolex:karst"
+    },
+    {
+      "from": "sirag:geolex:tr-hodoo",
+      "type": "related",
+      "to": "sirag:geolex:tr-desert-pillar"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-avalanche",
+      "type": "related",
+      "to": "sirag:geolex:tr-rock-step"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-avalanche",
+      "type": "related",
+      "to": "sirag:geolex:tr-roche-moutonnee"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-avalanche",
+      "type": "related",
+      "to": "sirag:geolex:tr-fiord-fjord"
+    },
+    {
+      "from": "sirag:geolex:tr-volcanic-skeleton",
+      "type": "related",
+      "to": "sirag:geolex:al-volcanic-neck"
+    },
+    {
+      "from": "sirag:geolex:tr-mountain-front",
+      "type": "related",
+      "to": "sirag:geolex:al-piedmont"
+    },
+    {
+      "from": "sirag:geolex:tr-mountain-front",
+      "type": "related",
+      "to": "sirag:geolex:tr-mountain-top"
+    },
+    {
+      "from": "sirag:geolex:al-rift-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:al-rift-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-faulted-valley"
+    },
+    {
+      "from": "sirag:geolex:al-blind-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-lost-river"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:tr-glacial-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-river",
+      "type": "related",
+      "to": "sirag:geolex:al-horst"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-river",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-river",
+      "type": "related",
+      "to": "sirag:geolex:al-abime"
+    },
+    {
+      "from": "sirag:geolex:tr-box-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-dry-valley"
+    },
+    {
+      "from": "sirag:geolex:al-drowned-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-estuary"
+    },
+    {
+      "from": "sirag:geolex:al-drowned-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-submerged-coast"
+    },
+    {
+      "from": "sirag:geolex:tr-asymmetric-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-symmetric-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-polje-serbo-croat"
+    },
+    {
+      "from": "sirag:geolex:tr-karst-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-struga"
+    },
+    {
+      "from": "sirag:geolex:tr-symmetric-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-asymmetric-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-buried-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-allogenic-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-anticlinal-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-faulted-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-anticlinal-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-rift-valley"
+    },
+    {
+      "from": "sirag:geolex:al-hanging-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-glacier"
+    },
+    {
+      "from": "sirag:geolex:al-hanging-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-cirque"
+    },
+    {
+      "from": "sirag:geolex:al-hanging-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-wall-sided-cirque"
+    },
+    {
+      "from": "sirag:geolex:al-hanging-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-calving-glacier"
+    },
+    {
+      "from": "sirag:geolex:tr-allogenic-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-buried-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-river-valley",
+      "type": "related",
+      "to": "sirag:geolex:al-dry-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-river-valley",
+      "type": "related",
+      "to": "sirag:geolex:tr-glacial-valley"
+    },
+    {
+      "from": "sirag:geolex:tr-desert-varnish",
+      "type": "related",
+      "to": "sirag:geolex:al-desert-pavement"
+    },
+    {
+      "from": "sirag:geolex:tr-pillows-lava",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pan",
+      "type": "related",
+      "to": "sirag:geolex:tr-alas"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pan",
+      "type": "related",
+      "to": "sirag:geolex:tr-ovala"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pan",
+      "type": "related",
+      "to": "sirag:geolex:tr-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-solution-pan",
+      "type": "related",
+      "to": "sirag:geolex:tr-collapse-doline-or-collapse-sink-hole"
+    },
+    {
+      "from": "sirag:geolex:tr-roughness",
+      "type": "related",
+      "to": "sirag:geolex:tr-river-valley"
+    },
+    {
+      "from": "sirag:geolex:env-spring",
+      "type": "related",
+      "to": "sirag:geolex:tr-hot-spring-thermal-spring"
+    },
+    {
+      "from": "sirag:geolex:tr-hot-spring-thermal-spring",
+      "type": "related",
+      "to": "sirag:geolex:env-spring"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-spring",
+      "type": "related",
+      "to": "sirag:geolex:al-horst"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-spring",
+      "type": "related",
+      "to": "sirag:geolex:al-graben"
+    },
+    {
+      "from": "sirag:geolex:tr-faulted-spring",
+      "type": "related",
+      "to": "sirag:geolex:al-abime"
+    },
+    {
+      "from": "sirag:geolex:tr-submerged-spring",
+      "type": "related",
+      "to": "sirag:geolex:env-spring"
+    },
+    {
+      "from": "sirag:geolex:lith-aplite",
+      "type": "related",
+      "to": "sirag:geolex:granite"
+    },
+    {
+      "from": "sirag:geolex:al-capture-river",
+      "type": "related",
+      "to": "sirag:geolex:al-forest"
+    },
+    {
+      "from": "sirag:geolex:al-sapping",
+      "type": "related",
+      "to": "sirag:geolex:al-solifluction"
+    },
+    {
+      "from": "sirag:geolex:al-backwash",
+      "type": "related",
+      "to": "sirag:geolex:al-transgression"
+    },
+    {
+      "from": "sirag:geolex:al-aven",
+      "type": "related",
+      "to": "sirag:geolex:al-abime"
+    },
+    {
+      "from": "sirag:geolex:basalt",
+      "type": "related",
+      "to": "sirag:geolex:lava"
+    },
+    {
+      "from": "sirag:geolex:basalt",
+      "type": "related",
+      "to": "sirag:geolex:al-tertiary-era"
+    },
+    {
+      "from": "sirag:geolex:al-pampero",
+      "type": "related",
+      "to": "sirag:geolex:al-cyclone"
+    },
+    {
+      "from": "sirag:geolex:lake",
+      "type": "related",
+      "to": "sirag:geolex:al-alkali-flat"
+    },
+    {
+      "from": "sirag:geolex:evapotranspiration",
+      "type": "related",
+      "to": "sirag:geolex:evaporation"
+    },
+    {
+      "from": "sirag:geolex:lith-pegmatite",
+      "type": "related",
+      "to": "sirag:geolex:granite"
+    },
+    {
+      "from": "sirag:geolex:oa-slab",
+      "type": "related",
+      "to": "sirag:geolex:al-hardpan"
+    },
+    {
+      "from": "sirag:geolex:overlap",
+      "type": "related",
+      "to": "sirag:geolex:al-cyclone"
+    },
+    {
+      "from": "sirag:geolex:al-culture",
+      "type": "related",
+      "to": "sirag:geolex:precipitation"
+    },
+    {
+      "from": "sirag:geolex:al-iceberg",
+      "type": "related",
+      "to": "sirag:geolex:flood"
+    },
+    {
+      "from": "sirag:geolex:al-lumachelle",
+      "type": "related",
+      "to": "sirag:geolex:cycle"
+    },
+    {
+      "from": "sirag:geolex:al-thicket",
+      "type": "related",
+      "to": "sirag:geolex:al-forest"
+    },
+    {
+      "from": "sirag:geolex:al-bill",
+      "type": "related",
+      "to": "sirag:geolex:al-solifluction"
+    },
+    {
+      "from": "sirag:geolex:al-ooze",
+      "type": "related",
+      "to": "sirag:geolex:climate"
+    },
+    {
+      "from": "sirag:geolex:al-wet",
+      "type": "related",
+      "to": "sirag:geolex:al-dryness"
+    },
+    {
+      "from": "sirag:geolex:al-deflation",
+      "type": "related",
+      "to": "sirag:geolex:al-aeolian"
+    },
+    {
+      "from": "sirag:geolex:al-westerlies",
+      "type": "related",
+      "to": "sirag:geolex:al-sirocco"
+    },
+    {
+      "from": "sirag:geolex:al-alkali-flat",
+      "type": "related",
+      "to": "sirag:geolex:al-bog"
+    },
+    {
+      "from": "sirag:geolex:al-barrage",
+      "type": "related",
+      "to": "sirag:geolex:al-ice-dam"
+    },
+    {
+      "from": "sirag:geolex:al-area",
+      "type": "related",
+      "to": "sirag:geolex:al-air-pressure"
+    },
+    {
+      "from": "sirag:geolex:al-elderliness",
+      "type": "related",
+      "to": "sirag:geolex:cycle"
+    },
+    {
+      "from": "sirag:geolex:al-elderliness",
+      "type": "related",
+      "to": "sirag:geolex:schist"
+    },
+    {
+      "from": "sirag:geolex:al-abime",
+      "type": "related",
+      "to": "sirag:geolex:al-bog"
+    },
+    {
+      "from": "sirag:geolex:al-caatinga",
+      "type": "related",
+      "to": "sirag:geolex:al-structuralism"
+    },
+    {
+      "from": "sirag:geolex:env-dune",
+      "type": "related",
+      "to": "sirag:geolex:al-aeolian"
+    },
+    {
+      "from": "sirag:geolex:al-pasture",
+      "type": "related",
+      "to": "sirag:geolex:al-meadow"
+    },
+    {
+      "from": "sirag:geolex:oa-pluvial",
+      "type": "related",
+      "to": "sirag:geolex:climate"
+    },
+    {
+      "from": "sirag:geolex:mean",
+      "type": "related",
+      "to": "sirag:geolex:temperature"
+    },
+    {
+      "from": "sirag:geolex:al-solstice",
+      "type": "related",
+      "to": "sirag:geolex:al-season"
+    },
+    {
+      "from": "sirag:geolex:min-muscovite",
+      "type": "related",
+      "to": "sirag:geolex:mica"
+    },
+    {
+      "from": "sirag:geolex:al-hemisphere",
+      "type": "related",
+      "to": "sirag:geolex:radiation"
+    },
+    {
+      "from": "sirag:geolex:al-hemisphere",
+      "type": "related",
+      "to": "sirag:geolex:cycle"
+    },
+    {
+      "from": "sirag:geolex:al-hemisphere",
+      "type": "related",
+      "to": "sirag:geolex:al-evolution"
+    },
+    {
+      "from": "sirag:geolex:al-air",
+      "type": "related",
+      "to": "sirag:geolex:al-air-mass"
+    },
+    {
+      "from": "sirag:geolex:al-yardang",
+      "type": "related",
+      "to": "sirag:geolex:al-aeolian"
+    },
+    {
+      "from": "sirag:geolex:alluvial-fan",
+      "type": "related",
+      "to": "sirag:geolex:alluvial-fan-geom"
+    },
+    {
+      "from": "sirag:geolex:aquitard",
+      "type": "related",
+      "to": "sirag:geolex:aquitard-v2"
+    },
+    {
+      "from": "sirag:geolex:baseflow",
+      "type": "related",
+      "to": "sirag:geolex:baseflow-gw-surf"
+    },
+    {
+      "from": "sirag:geolex:drawdown",
+      "type": "related",
+      "to": "sirag:geolex:drawdown-gw"
+    },
+    {
+      "from": "sirag:geolex:geoai",
+      "type": "related",
+      "to": "sirag:geolex:geoai-v2"
+    },
+    {
+      "from": "sirag:geolex:hydraulics",
+      "type": "related",
+      "to": "sirag:geolex:hydraulics-engineering"
+    },
+    {
+      "from": "sirag:geolex:oa-soil-salinity",
+      "type": "related",
+      "to": "sirag:geolex:soil-salinity-v2"
+    },
+    {
+      "from": "sirag:geolex:oa-soil-texture",
+      "type": "related",
+      "to": "sirag:geolex:soil-texture-v2"
+    },
+    {
+      "from": "sirag:geolex:oa-spatial-epidemiology",
+      "type": "related",
+      "to": "sirag:geolex:spatial-epidemiology"
+    },
+    {
+      "from": "sirag:geolex:oa-specific-storage",
+      "type": "related",
+      "to": "sirag:geolex:specific-storage"
+    },
+    {
+      "from": "sirag:geolex:remote-sensing",
+      "type": "related",
+      "to": "sirag:geolex:remote-sensing-v2"
+    },
+    {
+      "from": "sirag:geolex:storativity",
+      "type": "related",
+      "to": "sirag:geolex:storativity-gw"
+    },
+    {
+      "from": "sirag:geolex:transmissivity",
+      "type": "related",
+      "to": "sirag:geolex:transmissivity-gw"
+    },
+    {
+      "from": "sirag:geolex:uncertainty",
+      "type": "related",
+      "to": "sirag:geolex:uncertainty-scientific"
+    },
+    {
+      "from": "sirag:geolex:water-table",
+      "type": "related",
+      "to": "sirag:geolex:water-table-unconfined"
+    },
+    {
+      "from": "sirag:geolex:al-behavioural-geography",
+      "type": "related",
+      "to": "sirag:geolex:behavioral-approach",
+      "note": "canonical_study_method_alias"
+    },
+    {
+      "from": "sirag:geolex:al-inductive-method",
+      "type": "related",
+      "to": "sirag:geolex:inductive-deductive-reasoning",
+      "note": "canonical_study_method_alias"
+    },
+    {
+      "from": "sirag:geolex:al-quantitative-methods",
+      "type": "related",
+      "to": "sirag:geolex:quantitative-method",
+      "note": "canonical_study_method_alias"
     }
   ]
 }

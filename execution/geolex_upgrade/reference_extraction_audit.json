@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "pdf_pages_scanned": 384,
+  "relations": {
+    "before": 223,
+    "added_related": 1335,
+    "inherited_en_norm_crosslinks_added": 15,
+    "after": 1573
+  },
+  "bibliography_geomorph_refs": {
+    "clean_kept": 985,
+    "with_pdf_page": 948,
+    "ocr_skipped": 463,
+    "verification_status": "METADATA_ONLY"
+  },
+  "field_applications_geomorph": {
+    "total_extracted": 28,
+    "linked_to_concept_id": 27
+  },
+  "private_local_fts5": {
+    "location": "LOCALAPPDATA/SIRAG/private_refs/arabic_references.sqlite",
+    "in_git_repo": false,
+    "entries_indexed": 949,
+    "db_size_mb": 3.12
+  },
+  "ocr_quality_filter": {
+    "torab_bib_clean_kept": 985,
+    "torab_bib_ocr_skipped": 463,
+    "torab_body_high": 528,
+    "torab_body_medium": 188,
+    "torab_body_quarantined_noisy": 69,
+    "torab_see_also_resolved": 1334,
+    "torab_see_also_self": 55,
+    "torab_see_also_unresolved": 328,
+    "pg_body_high": 130,
+    "pg_body_medium": 103,
+    "pg_body_quarantined_noisy": 1236,
+    "pg_see_also_resolved": 40,
+    "pg_see_also_unresolved": 352
+  },
+  "elapsed_seconds": 2.85
+}

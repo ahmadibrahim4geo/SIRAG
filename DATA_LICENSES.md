@@ -31,7 +31,9 @@
 - **Esri GIS Dictionary & A to Z GIS (3rd ed., 2025)** — Copyrighted; reference/conceptual comparison only.
 - **AGI Glossary of Geology (6th ed.)** — Copyrighted; no bulk copying or systematic translation.
 - **ISO 19104:2016 / ISO/TC 211 MLGT** — Copyrighted standards; reference only unless explicit redistributable license is verified.
-- **Egyptian Supreme Council of Culture GIS Glossary (2024), Cairo Arabic Academy, Arabterm, ALECSO, UNTERM, UNDRR, WMO, IPCC, EMRA** — Consultation/verification references unless explicit redistributable release is documented.
+- **Egyptian Supreme Council of Culture GIS Glossary (2024), Cairo Arabic Academy, Arabterm, ALECSO (`alecso-geog-1994`), UNTERM, UNDRR, WMO, IPCC, EMRA** — Consultation/verification references unless explicit redistributable release is documented.
+- **Torab *Encyclopedia of Geomorphology* (`torab-geomorph-2009`, 2nd ed. 2009/2011) & Pierre George *Dictionnaire de la Géographie* (`pierre-george-ar-2002`, trans. Dr. Hamad El-Tofaili, 2nd ed. 2002)** — Copyrighted Arabic geographic reference works; **headword, French/English equivalent, and domain-tag cross-matching only (`reference_only`)**. Zero verbatim explanatory paragraphs are copied into **SIRAG Geographic Dictionary (SGD)** (`knowledge/geolex/`).
+- **UNESCO Thesaurus (`CC-BY-SA 3.0 IGO`) & `agentlans/wikidata-entity-translations` (`CC BY 4.0`)** — Attribution retained separately from Wikidata `CC0-1.0` structured labels; quarantined `agrovoc` citations remain strictly inside `attestation_refs` and are never emitted as `source_id: "agrovoc"` (preserving `governance.py` and `governance.json` quarantine).
 - **UNWTO Tourism Statistics** — Restricted publication terms; consultation only, never redistributed in MIT bundles.
 
 ---

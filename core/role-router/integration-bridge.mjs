@@ -666,3 +666,89 @@ export function buildExecutionAccountabilityReport(ledger, receipts = []) {
     rows,
   };
 }
+
+/**
+ * INT01: Scoped LRA lookup for Tutor (Mode 8) and Writing Coach (Mode 9) WITHOUT forcing
+ * full Research mode or Plan-approval rerun. Produces honest local receipts (`EXECUTED_PASS`
+ * or `BLOCKED_EXTERNAL`) and never enables network without explicit authorization.
+ */
+export async function executeScopedLiteratureLookupWithLra({ mode = "writing_coach", query = "", folder = null, read_authorized = false, network_approved = false, lra_root = null } = {}) {
+  if (!["tutor", "writing_coach"].includes(mode)) {
+    throw Error("executeScopedLiteratureLookupWithLra is scoped to 'tutor' or 'writing_coach'");
+  }
+  const lraRoot = lra_root ? path.resolve(lra_root) : path.join(REPO_ROOT, "integrations", "literature-review-assistant");
+  const lraCliPath = path.join(lraRoot, "scripts", "lra.mjs");
+  const baseReceipt = {
+    parent_mode: mode,
+    integration_id: "literature-review-assistant",
+    forced_research_mode: false,
+    network_performed: false,
+  };
+  if (!existsSync(lraCliPath)) {
+    return {
+      status: "BLOCKED_EXTERNAL",
+      receipt: {
+        ...baseReceipt,
+        status: "BLOCKED_EXTERNAL",
+        reason: `LRA runtime unavailable at ${lraRoot}`,
+        remedy: "Install/restore integrations/literature-review-assistant or supply authorized local source files directly.",
+      },
+      results: [],
+    };
+  }
+  if (folder) {
+    const resolved = path.resolve(folder);
+    if (!read_authorized || !existsSync(resolved)) {
+      return {
+        status: "BLOCKED_EXTERNAL",
+        receipt: {
+          ...baseReceipt,
+          status: "BLOCKED_EXTERNAL",
+          reason: "Local folder requires read_authorized=true and an existing local directory.",
+          remedy: "Confirm directory path and explicit read_authorized=true.",
+        },
+        results: [],
+      };
+    }
+    try {
+      const out = execFileSync(process.execPath, [lraCliPath, "inventory", resolved, "--json"], {
+        encoding: "utf8",
+        timeout: 15000,
+      });
+      const parsed = JSON.parse(out);
+      return {
+        status: "EXECUTED_PASS",
+        receipt: { ...baseReceipt, status: "EXECUTED_PASS", action: "local_inventory", folder: resolved },
+        results: parsed,
+      };
+    } catch (err) {
+      return {
+        status: "BLOCKED_EXTERNAL",
+        receipt: {
+          ...baseReceipt,
+          status: "BLOCKED_EXTERNAL",
+          reason: `LRA local inventory failed: ${err?.message || "unknown error"}`,
+          remedy: "Inspect local folder readability or run sirag_read_source_folder.",
+        },
+        results: [],
+      };
+    }
+  }
+  if (!network_approved) {
+    return {
+      status: "BLOCKED_EXTERNAL",
+      receipt: {
+        ...baseReceipt,
+        status: "BLOCKED_EXTERNAL",
+        reason: "No local folder provided and network_approved=false; refusing unauthorized external lookup.",
+        remedy: "Supply an authorized local folder path or set network_approved=true for open-access metadata discovery.",
+      },
+      results: [],
+    };
+  }
+  return {
+    status: "READY_FOR_AUTHORIZED_QUERY",
+    receipt: { ...baseReceipt, status: "READY_FOR_AUTHORIZED_QUERY", query, network_approved: true },
+    results: [],
+  };
+}

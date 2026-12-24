@@ -3,8 +3,16 @@ import unittest
 from pathlib import Path
 
 from benchmarks.generators.b0_diagnostics import build_dia_b0_cases
+from scripts.diacritization.arabic_morphology_patterns import qac_abstract_pattern_summary
 from scripts.diacritization.evaluator import compute_der_wer, compute_suite_metrics, evaluate_dia_case
 from scripts.diacritization.operations import run_dia_operation
+from scripts.diacritization.protected_spans import find_protected_ranges
+from scripts.diacritization.quran_verifier import (
+    QuranVerifier,
+    canonicalize_quran_quotations,
+    find_unmarked_quran_spans,
+)
+from scripts.diacritization.reviewer import review_diacritization
 from scripts.diacritization.unicode_contract import strip_ordinary_diacritics, validate_unicode_marks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +95,94 @@ class TestDiacritizationEngine(unittest.TestCase):
         m_mut = compute_der_wer(ref, "تَعُدُّ نُظُمُ الْمَعْلُومَاتِ أَدَاةً مُهِمَّةً")
         self.assertGreater(m_mut["der"], 0.0)
         self.assertEqual(m_mut["wer"], 0.2)  # 1 of 5 words mutated
+
+    def test_register_profiles_and_qac_summary_metadata(self):
+        text = "تعد نظم المعلومات أداة مهمة."
+        r_acad = run_dia_operation(text, {"operation": "ADD", "mode": "D1", "register_profile": "msa_academic"})
+        r_class = run_dia_operation(text, {"operation": "ADD", "mode": "D1", "variety": "classical_quoted"})
+        r_mix = run_dia_operation(text, {"operation": "ADD", "mode": "D1", "variety": "mixed"})
+        self.assertEqual(r_acad["register_profile"], "msa_academic")
+        self.assertEqual(r_class["register_profile"], "classical_heritage")
+        self.assertEqual(r_mix["register_profile"], "balanced_mixed")
+        self.assertIn("qac_patterns_loaded", r_acad["backend_receipt"])
+        self.assertIn("qac_pattern_count", r_acad["backend_receipt"])
+        # In-repo or missing cache path must fail closed without exposing corpus text
+        bad = qac_abstract_pattern_summary(str(ROOT))
+        self.assertFalse(bad["loaded"])
+
+    def test_reviewer_flags_definite_al_with_tanwin_but_allows_form_viii(self):
+        bad = review_diacritization("قرأت الْبَاحِثًا و التَّقْرِيرًا اليوم.")
+        flagged = {i["original_text"] for i in bad["issues"] if i["issue_type"] == "CASE_ENDING"}
+        self.assertIn("الْبَاحِثًا", flagged)
+        self.assertIn("التَّقْرِيرًا", flagged)
+        good = review_diacritization("أبدى الْتِزَامًا و الْتِقَاءً و الْتِهَابٌ واضح.")
+        good_case_flags = [i for i in good["issues"] if i["issue_type"] == "CASE_ENDING"]
+        self.assertEqual(good_case_flags, [])
+
+    def test_name_unverified_excludes_prepositions_tanwin_head_but_keeps_unknown_places(self):
+        # Closed-class prepositions/verbs/pronouns after location words must never false-alarm
+        for sent in (
+            "قُرْبَ قَرْيَةٍ عَلَى الْخَرِيطَةِ.",
+            "قرية في شمال الوادي وجبل من صخر.",
+            "قَرْيَةٌ صَغِيرَةٌ تَقَعُ قُرْبَ وَادٍ جَافٍّ.",
+            "شخص آخر أو شخص لكن دون دليل.",
+            "زار الباحث قرية قرقشندة شمال الحوض.",
+        ):
+            res = review_diacritization(sent, brief={"mode": "D4"})
+            unverified = [i["original_text"] for i in res["issues"] if i["issue_type"] == "NAME_UNVERIFIED"]
+            if "قرقشندة" in sent:
+                self.assertEqual(unverified, ["قرقشندة"])
+            else:
+                self.assertEqual(unverified, [], f"Unexpected NAME_UNVERIFIED on '{sent}': {unverified}")
+
+    def test_unmarked_quran_span_detection_and_short_prose_safety(self):
+        # Synthetic fixture (keeps MIT repo free of verbatim external corpus text)
+        verifier = QuranVerifier(
+            [
+                (1, 1, "عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ"),
+                (2, 1, "الناس"),
+            ],
+            {"dataset": "synthetic_unit_test"},
+        )
+        sent = "وفي السياق عبارة مرجعية كاملة مختبرة ثم الناس في المدينة."
+        hits = find_unmarked_quran_spans(sent, verifier=verifier)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0].reference, (1, 1))
+        self.assertEqual(hits[0].text, "عبارة مرجعية كاملة مختبرة")
+        # Short 1-word entry must NOT falsely match ordinary prose
+        self.assertNotIn("الناس", [h.text for h in hits])
+        # Cold cache must fail gracefully to [] without crashing
+        import os
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SIRAG_CACHE_DIR": tmp}):
+            self.assertEqual(find_unmarked_quran_spans(sent), [])
+            self.assertIsInstance(find_protected_ranges(sent, protect_quotes=True), list)
+
+    def test_canonicalize_quran_adds_brackets_and_marks_without_double_wrapping(self):
+        verifier = QuranVerifier(
+            [(1, 1, "عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ")],
+            {"dataset": "synthetic_unit_test"},
+        )
+        # Unbracketed & unvocalized -> vocalized + wrapped in ﴿...﴾
+        out1, changes1 = canonicalize_quran_quotations("نقول عبارة مرجعية كاملة مختبرة في البحث.", verifier=verifier)
+        self.assertEqual(out1, "نقول ﴿عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ﴾ في البحث.")
+        self.assertEqual(len(changes1), 1)
+        self.assertTrue(changes1[0]["brackets_added"])
+        self.assertTrue(changes1[0]["marks_updated"])
+        # Already wrapped & vocalized -> idempotent, NO double brackets
+        out2, changes2 = canonicalize_quran_quotations(out1, verifier=verifier)
+        self.assertEqual(out2, out1)
+        self.assertEqual(changes2, [])
+        # Already inside ﴿...﴾ without marks -> fills exact marks, single pair of brackets
+        out3, changes3 = canonicalize_quran_quotations("نقول ﴿عبارة مرجعية كاملة مختبرة﴾ في البحث.", verifier=verifier)
+        self.assertEqual(out3, out1)
+        self.assertFalse(changes3[0]["brackets_added"])
+        self.assertTrue(changes3[0]["marks_updated"])
+        # Standard «...» around cued verse -> replaced with ﴿...﴾ + exact marks
+        out4, changes4 = canonicalize_quran_quotations("قال تعالى: «عبارة مرجعية كاملة مختبرة»", verifier=verifier)
+        self.assertEqual(out4, "قال تعالى: ﴿عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ﴾")
+        self.assertTrue(changes4[0]["brackets_added"])
 
 
 if __name__ == "__main__":

@@ -68,6 +68,8 @@ CATEGORY_PALETTE = {
     "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "strike": True},
     "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "strike": True},
     "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "strike": False},
+    "terminology": {"color": "0369A1", "label_ar": "مصطلحات وتوحيد معجمي", "strike": False},
+    "methodology": {"color": "0F4C81", "label_ar": "ملاحظة منهجية", "strike": False},
     "scientific_hedging": {"color": "0F4C81", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
     "scientific": {"color": "8B0000", "label_ar": "تنبيه علمي/دلالي", "strike": False},
 }
@@ -515,13 +517,14 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
     for ext in (extra_findings or []):
         loc = ext.get("location") or {}
         category = ext.get("category", "style")
-        if loc.get("paragraph_index") != p_index or category not in cats:
+        ext_allowed = (category in cats) or (categories is None and category in CATEGORY_PALETTE)
+        if loc.get("paragraph_index") != p_index or not ext_allowed:
             continue
         s, e = loc.get("start"), loc.get("end")
         unit = loc.get("offset_unit", ext.get("offset_unit", "codepoint"))
         if type(s) is not int or type(e) is not int or not 0 <= s < e:
             raise ValueError(f"Invalid external finding offset for paragraph {p_index}")
-        if unit == "utf16":
+        if unit in ("utf16", "utf16_code_units"):
             encoded = text.encode("utf-16-le")
             if e * 2 > len(encoded):
                 raise ValueError(f"UTF-16 finding offset outside paragraph {p_index}")

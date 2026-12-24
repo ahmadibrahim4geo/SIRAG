@@ -56,7 +56,7 @@ test("Unified CLI executes core tools identically to MCP and enforces workspace 
     ]);
     assert.equal(launcher.ok, true);
     assert.equal(launcher.result.recommended_mode, "research");
-    assert.equal(launcher.result.modes.length, 7);
+    assert.equal(launcher.result.modes.length, 9);
 
     const contract = await runCli([
       "sirag_extract_task_contract",

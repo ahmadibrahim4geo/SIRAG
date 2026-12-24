@@ -10,6 +10,11 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDocumentMap } from "./document-map.mjs";
+import {
+  buildMethodAuditArtifacts,
+  draftRecoveredMethodologySection,
+  resolveCanonicalGeolexConcept,
+} from "./method-ledger.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -44,11 +49,20 @@ const DEFECT_FAMILY_ALIAS = {
   "EX-STAT-PCT": "PERCENT_VS_PP",
   "WP-10": "METHOD_VALIDATION",
   "EX-METH-SPATIAL-CV": "METHOD_VALIDATION",
+  "EX-METH-UNSUPPORTED-CLAIM": "METHOD_UNSUPPORTED_CLAIM",
+  "EX-METH-UNDOCUMENTED-TECHNIQUE": "METHOD_UNDOCUMENTED_TECHNIQUE",
   "MISSING_METHOD_SECTION": "MISSING_METHOD",
   "EX-STRUCT-NO-METHOD": "MISSING_METHOD",
   "NUMERIC_INCONSISTENCY": "STAT_CONTRADICTION",
   "EX-STAT-CONTRADICTION": "STAT_CONTRADICTION"
 };
+
+export function severityToReviewIssue(severity) {
+  const s = String(severity || "MAJOR").toUpperCase();
+  if (s === "BLOCKING") return "CRITICAL";
+  if (["CRITICAL", "MAJOR", "MINOR", "INFO"].includes(s)) return s;
+  return "MAJOR";
+}
 
 function canonicalFamily(code) {
   const s = String(code || "");
@@ -239,7 +253,7 @@ export function buildArgumentMap(input) {
  * Execute independent simulated Academic Examiner critique (E1..E6) anchored strictly to document locators.
  */
 export function runExaminerCritique(input, { mode = "E1_PRE_EXAM_REVIEW", attached_tables = [], attached_files = [], committee_remarks = [],
-  target_locator = null, expected_document_sha256 = null } = {}) {
+  target_locator = null, expected_document_sha256 = null, discipline = "geography", explicit_method_definitions = {} } = {}) {
   const bank = getExaminerBank();
   const docMap = buildDocumentMap(input);
   if (expected_document_sha256 !== null && expected_document_sha256 !== docMap.document_sha256) {
@@ -298,7 +312,9 @@ export function runExaminerCritique(input, { mode = "E1_PRE_EXAM_REVIEW", attach
 
   // 1. Structural & Argument Map checks (E-STRUCT, E-REPRO)
   const fullText = reviewMap.paragraphs.map(p => p.text).join("\n");
+  let suggestedMethodologyDraft = null;
   if (argMap && !argMap.sections_present.includes("methodology") && argMap.sections_present.includes("results")) {
+    suggestedMethodologyDraft = draftRecoveredMethodologySection(docMap, { discipline });
     pushObjection({
       key: "EX-STRUCT-NO-METHOD",
       lens: "E-STRUCT",
@@ -365,6 +381,279 @@ export function runExaminerCritique(input, { mode = "E1_PRE_EXAM_REVIEW", attach
     });
   }
 
+  // 3b. Cross-section Study Methods Reverse-Match Audit (document-level, zero silent deletion)
+  let methodReverseMatch = null;
+  if (!targeted) {
+    const methodParas = reviewMap.paragraphs.filter(p => p.section === "methodology" && !p.is_heading);
+    const bodyParas = reviewMap.paragraphs.filter(p => ["results", "discussion", "body", "conclusion"].includes(p.section) && !p.is_heading);
+    if (methodParas.length > 0 && bodyParas.length > 0) {
+      const mText = methodParas.map(p => p.text).join("\n");
+      const bText = bodyParas.map(p => p.text).join("\n");
+      const firstMethodLoc = methodParas[0].locator;
+      const findBodyLoc = (re) => (bodyParas.find(p => re.test(p.text)) || bodyParas[0]).locator;
+      const hasSampleSize = /(?:عين[ةه]\s*(?:حجمها|مكون[ةه]|من|قوامها|=)?\s*\d+|حجم\s*العين[ةه]|ن\s*=\s*\d+|\bn\s*=\s*\d+|\d+\s*(?:استبيان|مبحوث|مقابل[ةه]|أسرة|اسرة|فرد|respondent|participant))/iu.test(`${mText}\n${bText}`);
+
+      const suggestedRemovals = [];
+      const suggestedAdditions = [];
+
+      // (a) Claimed in methodology without sufficient body evidence -> suggest remove or qualify
+      const claimRules = [
+        {
+          label: "المنهج السببي/التأثيري",
+          claimed: /(?:السببي|التأثيري|التاثيري|causal\s+(?:method|approach|impact))/iu,
+          supported: /(?:فروق\s+في\s+الفروق|difference-in-differences|مجموعة\s+ضابطة|control\s+group|نموذج\s+سببي|انحدار|regression|instrumental\s+variable|\bsem\b)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج السببي/التأثيري دون نموذج سببي إحصائي أو تصميم تعريفي في المتن؛ يُقترح تقييد الصياغة إلى «رصد العوامل المرتبطة وآثارها» دون جزم سببي."
+        },
+        {
+          label: "المنهج السلوكي",
+          claimed: /(?:السلوكي|behavioral\s+(?:method|approach|geography))/iu,
+          supported: null,
+          customSupported: () => hasSampleSize && /(?:استبيان|استبانة|مقابلات|questionnaire|interview)/iu.test(`${mText}\n${bText}`),
+          severity: "MAJOR",
+          reason: "ادعاء المنهج السلوكي دون توثيق حجم العينة أو بنود الأداة الميدانية؛ يُقترح تعليقه وطلب التوثيق أو قصر الوصف على الملاحظة الميدانية."
+        },
+        {
+          label: "المنهج التاريخي",
+          claimed: /(?:المنهج\s+التاريخي|historical\s+method)/iu,
+          supported: /(?:وثائق\s+مؤرخة|أرشيف|ارشيف|سجلات\s+تاريخية|خرائط\s+تاريخية|archival|historical\s+document|historical\s+map)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج التاريخي مع اقتصار المتن على مقارنة زمنية/مرئيات دون وثائق أو سجلات تاريخية مؤرخة؛ يُقترح تعديله إلى «مقارنة زمنية / كشف تغير»."
+        },
+        {
+          label: "المنهج التجريبي",
+          claimed: /(?:المنهج\s+التجريبي|experimental\s+(?:method|design))/iu,
+          supported: /(?:مجموعة\s+ضابطة|control\s+group|عشوائية|randomized|معالجة\s+مضبوطة)/iu,
+          severity: "BLOCKING",
+          reason: "ادعاء المنهج التجريبي دون مجموعة ضابطة أو بروتوكول تدخل مضبوط؛ يُقترح حذفه أو تعديل التسمية وفق التصميم الفعلي."
+        },
+        {
+          label: "المنهج شبه التجريبي",
+          claimed: /(?:شبه\s+التجريبي|quasi[\s-]experimental)/iu,
+          supported: /(?:فروق\s+في\s+الفروق|difference-in-differences|مجموعة\s+ضابطة|control\s+group|عوامل\s+مربكة|confounder)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج شبه التجريبي دون تصميم مقارنة سببي صريح أو ضبط للعوامل المربكة؛ يُقترح تعديله إلى «مقارنة زمنية رصدية»."
+        },
+        {
+          label: "المنهج البنائي/التركيبي",
+          claimed: /(?:البنائي|التركيبي|structural\s+approach)/iu,
+          supported: /(?:تركيب|بنية|مكونات|توزيع\s+داخلي|أجزاء|اجزاء|فئات\s+التركيب|structure|composition)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج البنائي/التركيبي دون تفكيك فعلي للبنية الداخلية للظاهرة في المتن؛ يُقترح حذفه أو توثيق مؤشرات التركيب."
+        },
+        {
+          label: "المنهج النُظمي/النسقي",
+          claimed: /(?:النُ?ظمي|النسقي|systems?\s+approach)/iu,
+          supported: /(?:مدخلات|عمليات|مخرجات|تغذية\s+راجعة|inputs?|outputs?|feedback)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج النُظمي/النسقي دون تحليل العلاقات بين المدخلات والعمليات والمخرجات والتغذية الراجعة."
+        },
+        {
+          label: "المنهج الإيكولوجي/البيئي",
+          claimed: /(?:الإيكولوجي|الايكولوجي|ecological\s+approach)/iu,
+          supported: /(?:تفاعل\s+(?:الإنسان|الانسان)|الأثر\s+البيئي|الاثر\s+البيئي|إنسان\s+وبيئت|human[\s-]environment|ecological\s+impact)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الإيكولوجي دون تحليل التفاعل المتبادل بين الإنسان وبيئته الطبيعية."
+        },
+        {
+          label: "المنهج المختلط",
+          claimed: /(?:المنهج\s+المختلط|والمختلط|mixed\s+methods?)/iu,
+          customSupported: () => {
+            const hasQuant = /(?:\d+\s*%|معدل|متوسط|انحدار|regression|جدول\s*\d+|table\s*\d+|إحصائي|احصائي)/iu.test(bText);
+            const hasQual = /(?:مقابلات|ملاحظات\s+ميدانية|نصوص|تحليل\s+المضمون|interview|qualitative|theme|ترميز)/iu.test(bText);
+            return hasQuant && hasQual;
+          },
+          severity: "MAJOR",
+          reason: "ادعاء المنهج المختلط مع غياب أحد الشقين (الكمي أو الكيفي) عن التحليل والنتائج في المتن."
+        },
+        {
+          label: "المنهج الكمي",
+          claimed: /(?:المنهج\s+الكمي|والكمي|quantitative\s+method)/iu,
+          supported: /(?:\d+\s*%|متوسط|معدل|انحراف|انحدار|اختبار|regression|correlation|table\s*\d+|جدول\s*\d+)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الكمي دون معالجة رقمية أو مؤشرات كمية منظمة في المتن."
+        },
+        {
+          label: "المنهج الكيفي/النوعي",
+          claimed: /(?:المنهج\s+الكيفي|والكيفي|المنهج\s+النوعي|والنوعي|qualitative\s+method)/iu,
+          supported: /(?:مقابلات|ملاحظة|نصوص|تحليل\s+المضمون|آراء|اراء|interview|observation|qualitative|transcript)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الكيفي/النوعي دون مادة كيفية موثقة (مقابلات، ملاحظات، نصوص) في المتن."
+        },
+        {
+          label: "الأسلوب الإحصائي الاستدلالي",
+          claimed: /(?:الإحصاء\s+الاستدلالي|الاحصاء\s+الاستدلالي|الأسلوب\s+الإحصائي\s+الاستدلالي|inferential\s+statistics)/iu,
+          supported: /(?:p\s*[<>=]\s*0\.\d+|دلالة\s+إحصائية|اختبار\s+(?:ت|ف|t|f|كا2|مربع\s*كاي|anova)|انحدار|regression|moran|gwr|pearson|spearman|معامل\s+الارتباط)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء استخدام الإحصاء الاستدلالي بينما يقتصر المتن على جداول أو نسب وصفية دون اختبارات دلالة أو نماذج استدلالية (A4)."
+        },
+        {
+          label: "المنهج المقارن",
+          claimed: /(?:المنهج\s+المقارن|comparative\s+method)/iu,
+          supported: /(?:مقارنة\s+بين|بالمقارنة\s+مع|مقابل|تباين\s+بين|بين\s+الفترتين|جدول\s*\d+.*مقارن|compared\s+with|in\s+contrast\s+to)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج المقارن دون مقارنة منظمة بمؤشرات موحدة بين منطقتين أو فترتين أو فئتين في المتن."
+        },
+        {
+          label: "المنهج الإقليمي",
+          claimed: /(?:المنهج\s+الإقليمي|المنهج\s+الاقليمي|regional\s+approach)/iu,
+          supported: /(?:طبيعيًا\s+وبشريًا|الخصائص\s+الطبيعية.*والبشرية|شخصية\s+الإقليم|إقليمي\s+شامل|physical\s+and\s+human)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الإقليمي الشامل بينما يركز المتن على ظاهرة واحدة فقط (فالأدق المنهج الأصولي/الموضوعي)."
+        },
+        {
+          label: "المنهج الجيومورفولوجي العملي",
+          claimed: /(?:الجيومورفولوجي\s+العملي|process[\s-]based\s+geomorph)/iu,
+          supported: /(?:التجوية|التعرية|الإرساب|معدل\s+التعرية|عمليات\s+جيومورفولوجية|erosion|weathering|deposition|sediment)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الجيومورفولوجي العملي دون تحليل فعلي للعمليات المشكِّلة لسطح الأرض ومعدلاتها."
+        },
+        {
+          label: "المنهج الاستقرائي/الاستنباطي",
+          claimed: /(?:المنهج\s+الاستقرائي|المنهج\s+الاستنباطي|inductive\s+method|deductive\s+method)/iu,
+          supported: /(?:اختبار\s+الفرضية|الفرضيات|فرضية|تعميم\s+من\s+الرصد|hypothesis|hypotheses|tested\s+against)/iu,
+          severity: "MAJOR",
+          reason: "ادعاء المنهج الاستقرائي أو الاستنباطي للتنظير فقط دون فرضيات مختبرة أو رصد استقرائي موثق في المتن."
+        },
+        {
+          label: "المنهج الأصولي",
+          claimed: /(?:المنهج\s+الأصولي|المنهج\s+الاصولي|systematic\s+(?:approach|geography))/iu,
+          customSupported: () => {
+            const resolved = resolveCanonicalGeolexConcept("المنهج الأصولي", {
+              discipline,
+              explicit_definition: explicit_method_definitions?.["الأصولي"] || explicit_method_definitions?.systematic || null,
+            });
+            return !resolved.requires_definition;
+          },
+          requires_definition: true,
+          severity: "MAJOR",
+          reason: "ذُكر «المنهج الأصولي» في تخصص غير جغرافي دون تعريف معتمد من القسم؛ يُطلب تعريف المصطلح قبل الربط المنهجي."
+        }
+      ];
+
+      for (const r of claimRules) {
+        if (!r.claimed.test(mText)) continue;
+        const ok = r.customSupported ? r.customSupported() : r.supported.test(bText);
+        if (!ok) {
+          const loc = (methodParas.find(p => r.claimed.test(p.text)) || methodParas[0]).locator;
+          suggestedRemovals.push({
+            label: r.label,
+            locator: loc,
+            edit_action: "remove_or_qualify_suggested",
+            review_issue_severity: severityToReviewIssue(r.severity),
+            requires_author_approval: true,
+            ...(r.requires_definition ? { requires_definition: true } : {}),
+            reason: r.reason
+          });
+          pushObjection({
+            key: "EX-METH-UNSUPPORTED-CLAIM",
+            lens: "E-METH",
+            locator: loc,
+            quote: r.label,
+            summary: r.reason,
+            severity: r.severity,
+            hints: ["منهج", "تبرير", "دليل"]
+          });
+          majorObjections[majorObjections.length - 1].review_issue_severity = severityToReviewIssue(r.severity);
+          majorObjections[majorObjections.length - 1].edit_action = "remove_or_qualify_suggested";
+          majorObjections[majorObjections.length - 1].requires_author_approval = true;
+          majorObjections[majorObjections.length - 1].method_label = r.label;
+        }
+      }
+
+      // (b) Used in body results/discussion but missing from methodology -> suggest add
+      const techRules = [
+        {
+          label: "أسلوب المقارنة الزمنية وكشف التغير",
+          inBody: /(?:كشف\s+التغي?ر|مقارنة\s+زمنية|change\s+detection|temporal\s+comparison)/iu,
+          inMethod: /(?:كشف\s+التغي?ر|مقارنة\s+زمنية|تحليل\s+زماني|change\s+detection|temporal\s+comparison)/iu
+        },
+        {
+          label: "الأسلوب الإحصائي الوصفي",
+          inBody: /(?:النسب[ةه]\s+المئوية|معدل\s+التغي?ر\s+السنوي|معدل\s+التناقص|متوسط\s+نصيب\s+الفرد|الانحراف\s+المعياري|descriptive\s+statistics)/iu,
+          inMethod: /(?:الاحصاء\s+الوصفي|الإحصاء\s+الوصفي|الأسلوب\s+الإحصائي|الاسلوب\s+الاحصائي|احصائي|إحصائي|descriptive\s+statistics)/iu
+        },
+        {
+          label: "أسلوب الاستشعار عن بُعد (مرئيات فضائية)",
+          inBody: /(?:landsat|sentinel|\bndvi\b|\bndbi\b|مرئيات\s+فضائية|صور\s+فضائية)/iu,
+          inMethod: /(?:استشعار\s+عن\s+بعد|استشعار\s+عن\s+بُعد|landsat|sentinel|remote\s+sensing|مرئيات\s+فضائية)/iu
+        },
+        {
+          label: "الأسلوب الميداني (الزيارة والملاحظة)",
+          inBody: /(?:زيارة\s+ميدانية|دراسة\s+ميدانية|ملاحظة\s+مباشرة|التحقق\s+الأرضي|fieldwork)/iu,
+          inMethod: /(?:ميداني|ميدانية|زيارة|ملاحظة\s+مباشرة|fieldwork|field\s+survey)/iu
+        },
+        {
+          label: "الأسلوب الكارتوجرافي",
+          inBody: /(?:خريطة\s*\d+|خرائط\s+توزيعية|choropleth|\bmap\s*\d+)/iu,
+          inMethod: /(?:كارتوجراف|الأسلوب\s+الكارتوجرافي|cartograph)/iu
+        },
+        {
+          label: "أسلوب نظم المعلومات الجغرافية (GIS) والتحليل المكاني",
+          inBody: /(?:تحليل\s+طبقي|حرم\s+مكاني|الجار\s+الأقرب|تحليل\s+شبكي|\boverlay\b|\bbuffer\b|network\s+analysis|\bgis\b|arcgis|qgis)/iu,
+          inMethod: /(?:نظم\s+المعلومات\s+الجغرافية|التحليل\s+المكاني|\bgis\b|spatial\s+analysis)/iu
+        },
+        {
+          label: "الأسلوب الإحصائي الاستدلالي والنمذجة",
+          inBody: /(?:moran|\bgwr\b|\banova\b|chi[\s-]square|pearson|spearman|regression|انحدار|معامل\s+الارتباط|دلالة\s+إحصائية|p\s*[<>=]\s*0?\.\d)/iu,
+          inMethod: /(?:استدلالي|إحصائي\s+استدلالي|inferential|regression|انحدار|moran|\bgwr\b)/iu
+        },
+        {
+          label: "أسلوب تحليل المضمون / الوثائق",
+          inBody: /(?:تحليل\s+المضمون|تشريعات|قوانين|تقارير\s+رسمية|خطط\s+عمرانية|content\s+analysis)/iu,
+          inMethod: /(?:تحليل\s+المضمون|الوثائق|content\s+analysis|document\s+analysis)/iu
+        },
+        {
+          label: "أسلوب النمذجة والمحاكاة المكانية",
+          inBody: /(?:ca[\s-]markov|\bahp\b|\bmcda\b|ملاءمة\s+مكانية|تنبؤ\s+مكاني|spatial\s+model)/iu,
+          inMethod: /(?:نمذجة|محاكاة|ca[\s-]markov|\bahp\b|\bmcda\b|spatial\s+model)/iu
+        }
+      ];
+
+      for (const t of techRules) {
+        if (t.inBody.test(bText) && !t.inMethod.test(mText)) {
+          const bLoc = findBodyLoc(t.inBody);
+          const reason = `استُخدم «${t.label}» في المتن (${bLoc}) ولم يُذكر صراحةً في قسم المناهج (${firstMethodLoc})؛ يُقترح إضافته مع موضع السند.`;
+          suggestedAdditions.push({
+            label: t.label,
+            body_locator: bLoc,
+            target_locator: firstMethodLoc,
+            edit_action: "add_suggested",
+            review_issue_severity: "MAJOR",
+            reason
+          });
+          pushObjection({
+            key: "EX-METH-UNDOCUMENTED-TECHNIQUE",
+            lens: "E-METH",
+            locator: bLoc,
+            quote: t.label,
+            summary: reason,
+            severity: "MAJOR",
+            hints: ["منهج", "توثيق", "إجراء"]
+          });
+          majorObjections[majorObjections.length - 1].review_issue_severity = "MAJOR";
+          majorObjections[majorObjections.length - 1].edit_action = "add_suggested";
+          majorObjections[majorObjections.length - 1].requires_author_approval = true;
+          majorObjections[majorObjections.length - 1].method_label = t.label;
+        }
+      }
+
+      const auditArtifacts = buildMethodAuditArtifacts({
+        suggested_additions: suggestedAdditions,
+        suggested_removals_or_qualifications: suggestedRemovals,
+      });
+      methodReverseMatch = {
+        method_section_paragraphs: methodParas.length,
+        body_section_paragraphs: bodyParas.length,
+        suggested_additions: suggestedAdditions,
+        suggested_removals_or_qualifications: suggestedRemovals,
+        review_issues: auditArtifacts.review_issues,
+        audit_table_markdown: auditArtifacts.audit_table_markdown,
+        silent_deletion: false
+      };
+    }
+  }
+
   // 4. Unattached missing table/artifact objections (explicitly REQUIRES_AUTHOR_INPUT)
   for (const ma of missingArtifacts) {
     pushObjection({
@@ -397,6 +686,8 @@ export function runExaminerCritique(input, { mode = "E1_PRE_EXAM_REVIEW", attach
     argument_map: argMap,
     major_objections: majorObjections,
     missing_artifacts: missingArtifacts,
+    ...(suggestedMethodologyDraft ? { suggested_methodology_draft: suggestedMethodologyDraft } : {}),
+    ...(methodReverseMatch ? { method_reverse_match: methodReverseMatch } : {}),
     external_committee_remarks: externalCommitteeLog,
     total_objections: majorObjections.length
   };
@@ -512,9 +803,11 @@ export function reconcileReviewAndExaminer(rOutput, eOutput) {
 
   for (const ef of eOutput.major_objections || []) {
     const fam = ef.underlying_defect_key || canonicalFamily(ef.source_finding_id);
-    const key = `${ef.locator || "document:global"}::${fam}`;
+    const isMethodItemized = fam === "METHOD_UNSUPPORTED_CLAIM" || fam === "METHOD_UNDOCUMENTED_TECHNIQUE";
+    const discriminator = isMethodItemized ? `::${ef.method_label || ef.quote || ef.objection_id}` : "";
+    const key = `${ef.locator || "document:global"}::${fam}${discriminator}`;
     const match = byLocatorAndFamily.get(key) ||
-      merged.find(m => m.locator === ef.locator && m.r_layer === "L3" && fam === "UNSUPPORTED_CLAIM");
+      (!isMethodItemized ? merged.find(m => m.locator === ef.locator && m.r_layer === "L3" && fam === "UNSUPPORTED_CLAIM") : null);
     if (match) {
       match.e_lens = ef.lens;
       match.examiner_question = ef.examiner_question;
@@ -526,13 +819,15 @@ export function reconcileReviewAndExaminer(rOutput, eOutput) {
         locator: ef.locator || "document:global",
         subtype: ef.source_finding_id || ef.objection_id,
         defect_family: fam,
+        ...(ef.method_label ? { method_label: ef.method_label } : {}),
         r_layer: null,
         e_lens: ef.lens,
         examiner_question: ef.examiner_question,
         question_id: ef.question_id,
         sources_contributing: ["E"],
         summary: ef.objection_summary,
-        severity: ef.severity
+        severity: ef.severity,
+        review_issue_severity: ef.review_issue_severity || severityToReviewIssue(ef.severity)
       };
       byLocatorAndFamily.set(key, entry);
       merged.push(entry);

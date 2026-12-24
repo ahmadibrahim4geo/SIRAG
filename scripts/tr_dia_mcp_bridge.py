@@ -111,6 +111,7 @@ def dispatch_action(action: str, args: dict) -> dict:
             geology_track=args.get("geology_track"),
             domain_pack=args.get("domain_pack"),
             limit=int(args.get("limit", 10)),
+            include_context=bool(args.get("include_context", True)),
         )
     elif action == "resolve_entity":
         from scripts.geolex.entity_resolver import resolve_entity

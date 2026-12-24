@@ -1,7 +1,12 @@
 """Independent DIA operations dispatcher implementing all 9 §4.3 operations."""
 from .morph_syntax_analyzer import analyze_tokens
 from .protected_spans import find_protected_ranges, verify_protected_ranges
-from .quran_verifier import find_quotations, verify_quotations
+from .quran_verifier import (
+    canonicalize_quran_quotations,
+    find_quotations,
+    find_unmarked_quran_spans,
+    verify_quotations,
+)
 from .reviewer import review_diacritization
 from .selective_engine import apply_mode_diacritization
 from .unicode_contract import (
@@ -152,6 +157,14 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         }
 
     # ADD / COMPLETE / CORRECT / CUSTOM_SCOPE
+    # Always canonicalize unambiguous full Quranic verses verbatim with ﴿...﴾ across ALL modes (D0–D5)
+    working_text = text
+    quran_changes: list[dict] = []
+    if protect_quotes and bool(cfg.get("auto_canonicalize_quran", True)):
+        working_text, quran_changes = canonicalize_quran_quotations(text)
+        if quran_changes:
+            prot_ranges = find_protected_ranges(working_text, explicit_spans=prot_strings, protect_quotes=protect_quotes)
+
     if op == "COMPLETE":
         cfg["preserve_existing_marks"] = True
         cfg["allow_mark_correction"] = False
@@ -162,13 +175,13 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         cfg.setdefault("preserve_existing_marks", True)
         cfg.setdefault("allow_mark_correction", False)
 
-    res = apply_mode_diacritization(text, cfg)
+    res = apply_mode_diacritization(working_text, cfg)
     out_text = res["output_text"]
-    base_ok, errs = check_base_text_preservation(text, out_text, prot_strings)
-    protected_ok = verify_protected_ranges(text, out_text, prot_ranges)
+    base_ok, errs = check_base_text_preservation(working_text, out_text, prot_strings)
+    protected_ok = verify_protected_ranges(working_text, out_text, prot_ranges)
     if not base_ok or not protected_ok:
-        out_text = text
-    rev = review_diacritization(text, candidate_text=out_text, brief=cfg)
+        out_text = working_text
+    rev = review_diacritization(working_text, candidate_text=out_text, brief=cfg)
     all_issues = list(res["issues"])
     seen_locs = {(i["issue_type"], i["span_start"], i["span_end"]) for i in all_issues}
     for ri in rev["issues"]:
@@ -179,7 +192,7 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
     # Guard for COMPLETE: verify no existing vocalized token had marks stripped or altered
     existing_preserved = True
     if op in ("COMPLETE", "ADD") and cfg.get("preserve_existing_marks", True):
-        orig_toks = [t["original"] for t in analyze_tokens(text, prot_ranges) if t["has_existing_marks"]]
+        orig_toks = [t["original"] for t in analyze_tokens(working_text, prot_ranges) if t["has_existing_marks"]]
         out_toks = [t["original"] for t in analyze_tokens(out_text, find_protected_ranges(out_text, prot_strings, protect_quotes))]
         for ot in orig_toks:
             if ot not in out_toks:
@@ -190,6 +203,7 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         "operation": op,
         "mode": res["mode"],
         "preset_resolved": res.get("preset_resolved", res["mode"]),
+        "register_profile": res.get("register_profile", "msa_academic"),
         "output_text": out_text,
         "base_text_unchanged": base_ok,
         "protected_spans_preserved": protected_ok,
@@ -203,9 +217,17 @@ def run_dia_operation(text: str, brief: dict | None = None) -> dict:
         "issues": all_issues,
         "review_status": rev["status"],
     }
-    quotations = find_quotations(text)
+    quotations = find_quotations(out_text)
+    if protect_quotes:
+        explicit_ranges = [(q.start, q.end) for q in quotations]
+        for uq in find_unmarked_quran_spans(out_text):
+            if not any(s <= uq.start < e or s < uq.end <= e for s, e in explicit_ranges):
+                quotations.append(uq)
+        quotations.sort(key=lambda q: q.start)
     if quotations:
         result["quran_verification"] = verify_quotations(quotations)
+    if quran_changes:
+        result["quran_canonicalizations"] = quran_changes
     if "backend_receipt" in res:
         result["backend_receipt"] = res["backend_receipt"]
     if "alkp_rule_refs" in res:

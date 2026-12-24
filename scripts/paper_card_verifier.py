@@ -124,6 +124,80 @@ def _extract_numeric_tokens(text: str) -> list[str]:
     return [m.group(0) for m in _NUM_RE.finditer(str(text or ""))]
 
 
+def entailment_gate(claims: list[dict[str, Any]]) -> dict[str, Any]:
+    """Determine which claims require full-text entailment checking.
+
+    Defaults to checkable when flags are omitted to preserve backwards compatibility.
+    """
+    checkable_ids: list[str] = []
+    skipped_ids: list[str] = []
+    for c in claims or []:
+        cid = str(c.get("id", ""))
+        dv = c.get("directly_verifiable", True)
+        ua = c.get("unambiguously_attributed", True)
+        if dv is True and ua is True:
+            checkable_ids.append(cid)
+        else:
+            skipped_ids.append(cid)
+    return {
+        "total": len(claims or []),
+        "checkable_ids": checkable_ids,
+        "skipped_ids": skipped_ids,
+        "run_fulltext_check": bool(checkable_ids),
+    }
+
+
+def _check_provenance_fields(
+    prov_fields: dict[str, Any],
+    default_page: int | None,
+    pages: dict[int, str],
+) -> tuple[list[str], list[str]]:
+    """Validate optional per-field verbatim provenance entries (with row_anchor & boolean asymmetry)."""
+    issues: list[str] = []
+    ungrounded: list[str] = []
+    for fname, meta in prov_fields.items():
+        if not isinstance(meta, dict):
+            ungrounded.append(str(fname))
+            issues.append(f"Provenance field '{fname}' must be an object")
+            continue
+        bool_val = meta.get("boolean_value")
+        target = str(meta.get("target_text", "") or "").strip()
+        if bool_val is False and not target:
+            # Explicit absence/omission does not require citing an unrelated quote.
+            continue
+        if bool_val is True and not target:
+            ungrounded.append(str(fname))
+            issues.append(f"Boolean true field '{fname}' requires verbatim target_text")
+            continue
+        if not target:
+            continue
+        pno = meta.get("page", default_page)
+        if not isinstance(pno, int) or pno not in pages:
+            ungrounded.append(str(fname))
+            issues.append(f"Provenance field '{fname}' references missing page {pno}")
+            continue
+        page_text = pages[pno]
+        anchor = str(meta.get("row_anchor", "") or "").strip()
+        if anchor:
+            norm_anchor = norm_text(anchor)
+            norm_target = norm_text(target)
+            matched_line = any(
+                norm_anchor in norm_text(line) and norm_target in norm_text(line)
+                for line in page_text.splitlines()
+            )
+            if not matched_line:
+                if norm_anchor not in norm_text(page_text) or norm_target not in norm_text(page_text):
+                    ungrounded.append(str(fname))
+                    issues.append(f"Provenance field '{fname}' failed row_anchor/target_text check on page {pno}")
+                else:
+                    ungrounded.append(str(fname))
+                    issues.append(f"Provenance field '{fname}' target_text not co-located with row_anchor on page {pno}")
+        elif norm_text(target) not in norm_text(page_text):
+            ungrounded.append(str(fname))
+            issues.append(f"Provenance field '{fname}' target_text not found verbatim on page {pno}")
+    return issues, ungrounded
+
+
 def _derivation_ok(derived: dict[str, Any], evidence_numbers: set[str]) -> bool:
     val_raw = str(derived.get("value", "")).strip()
     expr = str(derived.get("from", "")).strip()
@@ -203,10 +277,21 @@ def check_claim(claim_obj: dict[str, Any], pages: dict[int, str], quality_grade:
                 status = "unsupported-number"
             issues.append(f"Claim mentions number '{tok}' without matching evidence or derived_numbers entry")
 
+    ungrounded_fields: list[str] = []
+    prov_fields = claim_obj.get("provenance_fields")
+    if isinstance(prov_fields, dict) and prov_fields:
+        default_page = evidence_list[0].get("page") if isinstance(evidence_list[0], dict) else None
+        p_issues, ungrounded_fields = _check_provenance_fields(prov_fields, default_page, pages)
+        if p_issues:
+            if status == "verified":
+                status = "ungrounded-field"
+            issues.extend(p_issues)
+
     return {
         "id": cid,
         "status": status,
         "issues": issues,
+        "ungrounded_fields": ungrounded_fields,
         "check_pdf_warning": quality_grade not in (None, "good"),
     }
 
@@ -217,17 +302,23 @@ def verify_paper_card(
     *,
     quality_grade: str | None = "good",
     reviewer_verdicts: dict[str, dict[str, Any]] | None = None,
+    doc_count: int = 1,
+    max_repair_rounds: int = 2,
 ) -> dict[str, Any]:
     pages = parse_pages(source_markdown)
     claims = card.get("claims") or []
+    gate = entailment_gate(claims)
     results = []
     accepted_count = 0
     verified_count = 0
+    ungrounded_field_counts: dict[str, int] = {}
 
     for c in claims:
         r = check_claim(c, pages, quality_grade=quality_grade)
         if r["status"] == "verified":
             verified_count += 1
+        for uf in r.get("ungrounded_fields") or []:
+            ungrounded_field_counts[uf] = ungrounded_field_counts.get(uf, 0) + 1
         verdict_obj = (reviewer_verdicts or {}).get(r["id"])
         verdict = verdict_obj.get("verdict") if isinstance(verdict_obj, dict) else None
         r["review_verdict"] = verdict or "PENDING_INDEPENDENT_REVIEW"
@@ -240,6 +331,8 @@ def verify_paper_card(
     all_verified = bool(claims) and verified_count == len(claims)
     all_accepted = bool(claims) and accepted_count == len(claims)
     overall = "ACCEPTED" if all_accepted else ("VERIFIED_AWAITING_REVIEW" if all_verified and not reviewer_verdicts else "NEEDS_REVISION")
+    rejected_records = len(claims) - verified_count
+    scaling_note = "LIGHTWEIGHT_PASS_RECOMMENDED" if (doc_count > 10 or len(pages) > 100) else "FULL_VERIFICATION"
     return {
         "schema_version": "1.0",
         "paper": card.get("paper"),
@@ -247,8 +340,14 @@ def verify_paper_card(
         "quality_grade": quality_grade,
         "pages_indexed": len(pages),
         "claims_total": len(claims),
+        "checkable_claims_count": len(gate["checkable_ids"]),
+        "run_fulltext_check": gate["run_fulltext_check"],
         "verified_count": verified_count,
+        "rejected_records": rejected_records,
+        "ungrounded_field_counts": ungrounded_field_counts,
         "accepted_count": accepted_count,
+        "max_repair_rounds": max_repair_rounds,
+        "scaling_note": scaling_note,
         "status": overall,
         "results": results,
     }
@@ -306,7 +405,16 @@ def main(argv: list[str] | None = None) -> int:
             src_md = Path(payload["source_path"]).read_text(encoding="utf-8")
         verdicts = payload.get("reviewer_verdicts")
         grade = payload.get("quality_grade", "good")
-        out = verify_paper_card(card, src_md, quality_grade=grade, reviewer_verdicts=verdicts)
+        doc_count = int(payload.get("doc_count", 1))
+        max_repair_rounds = int(payload.get("max_repair_rounds", 2))
+        out = verify_paper_card(
+            card,
+            src_md,
+            quality_grade=grade,
+            reviewer_verdicts=verdicts,
+            doc_count=doc_count,
+            max_repair_rounds=max_repair_rounds,
+        )
         if payload.get("include_review_packet"):
             out["review_packet_markdown"] = build_review_packet(card, src_md)
         print(json.dumps(out, ensure_ascii=False))

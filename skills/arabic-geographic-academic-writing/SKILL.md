@@ -10,7 +10,7 @@ metadata:
 Arabic section and source terminology. Activate only for the requested scope. Read the locked TaskContract and check actual capabilities.
 
 ## Procedure
-1. Set Arabic academic register and dialect-free narrative
+1. Set authentic natural human Arabic academic register and dialect-free narrative (`AWT-PRE` before drafting + `AWT-REV` self-audit; strictly avoid AI-cliché openings «في عالم يتسارع فيه…», stacked mechanical transitions «علاوة على ذلك/بالإضافة إلى ذلك/من الجدير بالذكر», hype filler, and robotic closings, without claiming AI-detector evasion)
 2. preserve technical distinction e.g. قابلية/خطر/مخاطر
 3. format numerals consistently
 4. protect proper names, references and terms

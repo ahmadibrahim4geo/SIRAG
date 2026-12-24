@@ -1,13 +1,38 @@
 """Separate DIA reviewer pass (§4.5 step 7 & §14.2 11 issue types)."""
-from .morph_syntax_analyzer import analyze_tokens
+from .morph_syntax_analyzer import analyze_tokens, load_dia_knowledge
 from .protected_spans import find_protected_ranges
 from .selective_engine import apply_mode_diacritization
 from .unicode_contract import (
     ORDINARY_DIACRITICS,
     check_base_text_preservation,
+    split_grapheme_clusters,
     strip_word_marks,
     validate_unicode_marks,
 )
+
+TANWIN_MARKS = frozenset("ًٌٍ")
+
+
+def _has_definite_al_with_tanwin(token: str, bare: str, sun_letters: set[str], moon_letters: set[str]) -> bool:
+    """Detect definite article الـ erroneously combined with final tanwin, excluding Form VIII (افتعال/افتعل) like الْتِزَامًا."""
+    if len(bare) < 4 or not bare.startswith("ال"):
+        return False
+    clusters = split_grapheme_clusters(token)
+    if len(clusters) < 4:
+        return False
+    last_marks = set(clusters[-1]) & TANWIN_MARKS
+    before_alif_marks = (set(clusters[-2]) & TANWIN_MARKS) if bare.endswith("ا") and len(clusters) >= 5 else set()
+    if not (last_marks or before_alif_marks):
+        return False
+    lam_marks = set(clusters[1]) & ORDINARY_DIACRITICS
+    third_base = bare[2]
+    third_marks = set(clusters[2]) & ORDINARY_DIACRITICS
+    if third_base in moon_letters and third_base != "ا":
+        return "ِ" not in lam_marks
+    if third_base in sun_letters:
+        # Definite article + sun letter carries shadda on the sun letter and no sukun on lam.
+        return "ّ" in third_marks and "ْ" not in lam_marks
+    return False
 
 
 def review_diacritization(source_text: str, candidate_text: str | None = None, brief: dict | None = None) -> dict:
@@ -62,10 +87,31 @@ def review_diacritization(source_text: str, candidate_text: str | None = None, b
                 "status": "OPEN",
             })
 
-    # 3. Context-sensitive WRONG_MARK / MISSING_MARK / EXCESSIVE_MARK checks
+    # 3. Context-sensitive WRONG_MARK / MISSING_MARK / EXCESSIVE_MARK / CASE_ENDING checks
+    kb = load_dia_knowledge()
     prot_ranges = find_protected_ranges(target, explicit_spans=prot_strings, protect_quotes=bool(cfg.get("protect_quotes", True)))
     toks = analyze_tokens(target, protected_ranges=prot_ranges)
     for idx, tok in enumerate(toks):
+        if (not tok.get("protected") and tok["has_existing_marks"]
+                and _has_definite_al_with_tanwin(tok["original"], tok["bare"], kb["sun_letters"], kb["moon_letters"])):
+            issues.append({
+                "issue_id": f"DIA-REV-CASE-{idx + 1:04d}",
+                "segment_id": f"tok-{idx + 1}",
+                "locator": f"char:{tok['start']}-{tok['end']}",
+                "span_start": tok["start"],
+                "span_end": tok["end"],
+                "original_text": tok["original"],
+                "proposed_forms": [],
+                "accepted_form": None,
+                "issue_type": "CASE_ENDING",
+                "linguistic_basis": "Definite article 'ال' cannot combine with tanwin on the same inflected noun.",
+                "evidence_ref": "knowledge/arabic/diacritization/grammar/rules.json",
+                "severity": "MAJOR",
+                "confidence": "HIGH",
+                "action": "REVIEW_CASE_ENDING",
+                "user_decision": "PENDING",
+                "status": "OPEN",
+            })
         if tok["name_unverified"]:
             issues.append({
                 "issue_id": f"DIA-REV-NAME-{idx + 1:04d}",

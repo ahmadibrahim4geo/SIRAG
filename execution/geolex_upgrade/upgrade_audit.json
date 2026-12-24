@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.2.0",
+  "dictionary_name_ar": "قاموس سراج الجغرافي",
+  "dictionary_name_en": "SIRAG Geographic Dictionary",
+  "dictionary_abbr": "SGD",
+  "mode": "WRITE",
+  "original_concepts_count": 20263,
+  "original_concepts_bytes": 16165210,
+  "original_concepts_sha256": "f6b0f0241bb60a89bc95c8b4820067a09001092a7ac7dd4d4e74d2f1cb1b729c",
+  "pass1_compact_bytes": 16709922,
+  "pass1_size_mb": 15.94,
+  "final_concepts_count": 23261,
+  "final_compact_bytes": 19057886,
+  "final_size_mb": 18.18,
+  "schema_and_license_errors": 0,
+  "sample_errors": [],
+  "source_counts": {
+    "sirag_17777_ar": 17777,
+    "alecso_geog_1994_usable": 2685,
+    "alecso_geog_1994_skipped_damaged": 3,
+    "torab_geomorph_2009_merged": 850,
+    "pierre_george_ar_2002_headwords": 1468,
+    "pierre_george_fr_only_unmatched": 1157
+  },
+  "verified_source_sha256_prefixes": {
+    "sirag_17777_ar": "66c975213559d999",
+    "alecso_geog_1994": "2f5bccf126d2b33b",
+    "torab_geomorph_2009": "c5168c2dba84051a",
+    "pierre_george_ar_2002": "2155f9d596e0b20a"
+  },
+  "stats": {
+    "added_alecso_1994": 2295,
+    "added_study_methods": 25,
+    "added_torab_geomorph": 678,
+    "agrovoc_kept_in_attestation_refs": 1907,
+    "alecso_polysemy_alt_added": 18,
+    "existing_alt_enriched_alecso": 192,
+    "existing_alt_enriched_torab": 15,
+    "mineral_collision_tagged": 12,
+    "out_of_core_tagged": 12,
+    "pass1_ambiguous_draft_held": 30,
+    "pass1_closed_from_17777": 17777,
+    "pass1_proposed": 15922,
+    "pass1_source_imported": 1825,
+    "pass1_upgraded_by_alecso": 127,
+    "pass1_upgraded_by_torab": 3,
+    "pg_fr_cognate_enriched": 169,
+    "pg_fr_corroborated": 55,
+    "pg_fr_enriched_on_new": 98,
+    "pg_fr_newly_enriched": 35,
+    "preserved_existing_2486": 2486,
+    "torab_overlap_alt_added": 97,
+    "torab_overlap_source_added": 128,
+    "torab_overlap_subdomain_added": 121
+  },
+  "by_ar_term_status": {
+    "proposed": 17034,
+    "source_imported": 6227
+  },
+  "by_release_status": {
+    "approved_for_suggestion": 23231,
+    "draft": 30
+  },
+  "language_coverage": {
+    "ar": 23261,
+    "de": 450,
+    "en": 23261,
+    "es": 496,
+    "fr": 1093,
+    "ru": 424,
+    "zh": 541
+  },
+  "ambiguous_30_count": 30,
+  "mineral_collisions_count": 12,
+  "elapsed_seconds": 2.81,
+  "written_concepts_sha256": "26c8a69e8928be3407e07b533aeeebfc379f21a26596e399959d30e68e049183",
+  "sqlite_index": {
+    "index_path": "knowledge/geolex/index.sqlite",
+    "concepts_indexed": 23261,
+    "acronyms_indexed": 134,
+    "build_ms": 721.8
+  },
+  "post_audit_remediation": {
+    "mineral_distinct_spellings_fixed": 7,
+    "preferred_ocr_fixed": 14,
+    "alternative_ocr_fixed": 16,
+    "alecso_fr_rescued_into_terms_fr": 2,
+    "terminology_conflicts_recorded": 444,
+    "inherited_en_norm_duplicates_linked": 15,
+    "p05_audit_regenerated": true
+  }
+}

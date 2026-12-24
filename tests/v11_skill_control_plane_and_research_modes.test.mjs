@@ -7,6 +7,9 @@ import assert from "node:assert/strict";
 import { classifyNaturalIntent, extractTaskContract } from "../core/role-router/router.mjs";
 import {
   auditActivationCompleteness,
+  autoSelectModeForResearcher,
+  buildStrictIntakeProtocol,
+  CLEAN_RESEARCHER_LANGUAGE_POLICY,
   compileActivationLedger,
   detectInvocationCommand,
   INTERACTION_MODES_REGISTRY,
@@ -29,15 +32,17 @@ test("Bare 'سراج' / 'SIRAG' triggers contextual 7-mode launcher ordered by a
 
   const newIdea = classifyNaturalIntent("سراج", { hasAttachment: false });
   assert.equal(newIdea.mode_launcher_required, true);
-  assert.equal(newIdea.launcher_menu.modes.length, 7);
+  assert.equal(newIdea.launcher_menu.modes.length, 9);
   assert.equal(newIdea.launcher_menu.recommended_mode, "research");
   assert.equal(newIdea.launcher_menu.modes[1].id, "plan");
 
   const withFile = classifyNaturalIntent("سراج", { hasAttachment: true });
   assert.equal(withFile.mode_launcher_required, true);
   assert.equal(withFile.launcher_menu.recommended_mode, "mix");
-  assert.equal(withFile.launcher_menu.modes.at(-1).id, "research");
-  assert.ok(withFile.launcher_menu.modes.at(-1).context_note);
+  assert.equal(withFile.launcher_menu.modes[6].id, "research");
+  assert.ok(withFile.launcher_menu.modes[6].context_note);
+  assert.equal(withFile.launcher_menu.modes[7].id, "tutor");
+  assert.equal(withFile.launcher_menu.modes[8].id, "writing_coach");
 });
 
 test("All Arabic & English aliases activate Research (وضع الباحث) and Plan (وضع التخطيط) cleanly", () => {
@@ -268,13 +273,13 @@ test("ح01 routing fixes (ف01/ف02): all 7 Arabic modes, raw case/DOI/EPSG pres
 
 test("MCP preserves canonical 44 tools while exposing launcher, blueprint lifecycle, and activation audit", async () => {
   assert.equal(MCP_TOOLS.length, 44);
-  assert.equal(INTERACTION_MODES.length, 7);
+  assert.equal(INTERACTION_MODES.length, 9);
   assert.ok(Object.hasOwn(MIX_PRESETS, "research-creation-full"));
-  assert.equal(Object.keys(INTERACTION_MODES_REGISTRY).length, 7);
+  assert.equal(Object.keys(INTERACTION_MODES_REGISTRY).length, 9);
 
   const contract = await callMcpTool("sirag_extract_task_contract", { prompt: "سراج" });
   assert.equal(contract.mode_launcher_required, true);
-  assert.equal(contract.launcher_menu.modes.length, 7);
+  assert.equal(contract.launcher_menu.modes.length, 9);
 
   const launcher = await callMcpTool("sirag_advisory_session", {
     action: "mode_launcher",
@@ -305,4 +310,29 @@ test("MCP preserves canonical 44 tools while exposing launcher, blueprint lifecy
     payload: { ledger: handoff.activation_ledger, receipts: handoff.initial_receipts },
   });
   assert.equal(audit.status, "PARTIAL_ACTIVATION_DETECTED");
+});
+
+test("Clean Researcher-Facing Language Layer is bound across control plane and kept clean in launcher menus", () => {
+  assert.equal(CLEAN_RESEARCHER_LANGUAGE_POLICY.enforced_across_all_modes, true);
+  assert.equal(CLEAN_RESEARCHER_LANGUAGE_POLICY.keep_internal_codes_in_audit_only, true);
+  assert.equal(CLEAN_RESEARCHER_LANGUAGE_POLICY.audit_artifacts_retain_codes, true);
+  assert.ok(CLEAN_RESEARCHER_LANGUAGE_POLICY.internal_codes_to_hide_in_chat.includes("E-T0..E-T5"));
+  assert.ok(CLEAN_RESEARCHER_LANGUAGE_POLICY.scientific_standards_always_preserved.includes("EPSG"));
+
+  const intake = buildStrictIntakeProtocol({ locale: "ar", hasAttachment: true });
+  assert.equal(intake.clean_researcher_language_policy.enforced_across_all_modes, true);
+
+  const autoExpert = autoSelectModeForResearcher({ prompt: "أحتاج تحكيم علمي صارم للرسالة", locale: "ar", hasAttachment: true });
+  assert.equal(autoExpert.clean_researcher_language_policy.keep_internal_codes_in_audit_only, true);
+  assert.doesNotMatch(autoExpert.reason, /Role R|R\+E|E-T[0-5]|ALKP|ACR\+\+|AWT-/);
+
+  const ledger = compileActivationLedger("expert");
+  assert.equal(ledger.clean_researcher_language_policy.keep_internal_codes_in_audit_only, true);
+
+  for (const locale of ["ar", "en"]) {
+    for (const hasAttachment of [false, true]) {
+      const menu = renderModeLauncher({ locale, hasAttachment });
+      assert.doesNotMatch(menu.text_menu, /Role R|R\+E|E-T[0-5]|ALKP|ACR\+\+|\bAWT\b|AWT-PRE|AWT-REV|DEFERRED_ROADMAP|EXECUTED_PASS|status_v14/);
+    }
+  }
 });

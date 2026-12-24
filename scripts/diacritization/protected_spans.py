@@ -1,7 +1,7 @@
 """Protected span detection (URLs, DOIs, EPSG/CRS, math, code, Quranic spans, literal quotes, numbers)."""
 import re
 
-from .quran_verifier import find_quotations
+from .quran_verifier import find_quotations, find_unmarked_quran_spans
 
 PROTECT_PATTERNS = [
     re.compile(r"```[\s\S]*?```"),
@@ -44,7 +44,12 @@ def find_protected_ranges(
     protect_latin_identifiers: bool = True,
 ) -> list[tuple[int, int]]:
     """Return sorted non-overlapping (start, end) offsets of immutable text spans."""
-    ranges = [(quote.start, quote.end) for quote in find_quotations(text)]
+    explicit_quotes = find_quotations(text)
+    ranges = [(quote.start, quote.end) for quote in explicit_quotes]
+    if protect_quotes:
+        for quote in find_unmarked_quran_spans(text):
+            if not any(s <= quote.start < e or s < quote.end <= e for s, e in ranges):
+                ranges.append((quote.start, quote.end))
     for pat in PROTECT_PATTERNS:
         for m in pat.finditer(text):
             ranges.append((m.start(), m.end()))

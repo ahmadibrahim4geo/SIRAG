@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.paper_card_verifier import (
     build_review_packet,
+    entailment_gate,
     safe_eval,
     verify_paper_card,
 )
@@ -120,6 +121,45 @@ class TestPaperCardAndLocalCorpus(unittest.TestCase):
 
         fused = reciprocal_rank_fusion([["d1", "d2"], ["d2", "d3"]])
         self.assertEqual(fused[0]["id"], "d2")
+
+    def test_entailment_gate_provenance_fields_and_scaling(self):
+        gate_skip = entailment_gate([
+            {"id": "c1", "directly_verifiable": False, "unambiguously_attributed": True},
+            {"id": "c2", "directly_verifiable": True, "unambiguously_attributed": False},
+        ])
+        self.assertFalse(gate_skip["run_fulltext_check"])
+        self.assertEqual(gate_skip["checkable_ids"], [])
+
+        card = {
+            "paper": "cairo_uhi.md",
+            "claims": [
+                {
+                    "id": "ok_bool_false",
+                    "claim": "Temperature rose from 26.1 to 27.4 degC.",
+                    "evidence": [{"page": 1, "quote": "increased from 26.1 to 27.4 degC", "numbers": ["26.1", "27.4"]}],
+                    "provenance_fields": {
+                        "mean_temp": {"target_text": "26.1 to 27.4", "row_anchor": "Mean summer air temperature"},
+                        "has_bias_adjustment": {"boolean_value": False},
+                    },
+                },
+                {
+                    "id": "bad_prov",
+                    "claim": "NDVI dropped from 0.48 to 0.41.",
+                    "evidence": [{"page": 2, "quote": "NDVI median dropped from 0.48 to 0.41", "numbers": ["0.48", "0.41"]}],
+                    "provenance_fields": {
+                        "has_control": {"boolean_value": True},
+                        "ndvi_cell": {"target_text": "0.48", "row_anchor": "Unrelated line"},
+                    },
+                },
+            ],
+        }
+        res = verify_paper_card(card, SAMPLE_MD, doc_count=12)
+        self.assertEqual(res["scaling_note"], "LIGHTWEIGHT_PASS_RECOMMENDED")
+        self.assertEqual(res["rejected_records"], 1)
+        self.assertEqual(res["ungrounded_field_counts"], {"has_control": 1, "ndvi_cell": 1})
+        by_id = {r["id"]: r for r in res["results"]}
+        self.assertEqual(by_id["ok_bool_false"]["status"], "verified")
+        self.assertEqual(by_id["bad_prov"]["status"], "ungrounded-field")
 
 
 if __name__ == "__main__":

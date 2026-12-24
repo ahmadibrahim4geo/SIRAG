@@ -102,28 +102,33 @@ def validate_profile(p):
     for v in p["page_margins_cm"].values():bounded(v,.5,5)
     for v in p["page_size_cm"]:bounded(v,10,50)
     if p["page_size_cm"][0]-p["page_margins_cm"]["left"]-p["page_margins_cm"]["right"]<5 or p["page_size_cm"][1]-p["page_margins_cm"]["top"]-p["page_margins_cm"]["bottom"]<5:raise ValueError("Insufficient page area")
-def format_p(p,profile,role,direction,level=None):
+def format_p(p,profile,role,direction,level=None,style_id=None):
     pp=props(p,"pPr");rtl=direction=="rtl";heading=role=="heading"
+    if style_id:
+        setprop(pp,"pStyle",{"val":style_id},P_ORDER)
     size=profile["heading_pts"][level-1] if heading else profile["caption_pt"] if role=="caption" else profile["table_pt"] if role=="table" else profile["body_pt"]
     if role=="title":size=profile["heading_pts"][0]
-    align="center" if role in ("title","caption") else ("right" if rtl else "left") if heading or role in ("table","reference") else profile["body_alignment"] if rtl else "left"
+    # Phase 0 (Microsoft Word 16, compatibilityMode=15) verified:
+    # in RTL paragraphs (w:bidi=1), logical right-alignment MUST use "start", never "right".
+    align="center" if role in ("title","caption") else ("start" if rtl else "left") if heading or role in ("table","reference") else ("start" if profile["body_alignment"]=="right" else profile["body_alignment"]) if rtl else "left"
     setprop(pp,"bidi",{"val":int(rtl)},P_ORDER);setprop(pp,"jc",{"val":align},P_ORDER);setprop(pp,"widowControl",{"val":1},P_ORDER)
     setprop(pp,"spacing",{"before":240 if heading else 0,"after":round(profile["space_after_pt"]*20),"line":round(profile["line_spacing"]*240),"lineRule":"auto"},P_ORDER)
     if heading:
         setprop(pp,"outlineLvl",{"val":level-1},P_ORDER);setprop(pp,"keepNext",{"val":1},P_ORDER);setprop(pp,"keepLines",{"val":1},P_ORDER)
-    # Do not replace paragraph styles, numbering, or emphasis. A direct outline
-    # level is usable by a native TOC using its outline-level switch.
+    # Do not replace paragraph styles, numbering, or emphasis by default;
+    # direct outline level is usable by a native TOC using its outline-level switch.
     for run in p.findall(tag("r")):
         if not run.findall(tag("t")):continue
         rp=props(run,"rPr");fonts=setprop(rp,"rFonts",{"ascii":profile["latin_font"],"hAnsi":profile["latin_font"],"cs":profile["arabic_font"]},R_ORDER)
-        for k in ("asciiTheme","hAnsiTheme","cstheme","csTheme"):
+        for k in ("asciiTheme","hAnsiTheme","cstheme","csTheme","eastAsiaTheme"):
             fonts.attrib.pop(tag(k),None)
         setprop(rp,"sz",{"val":round(size*2)},R_ORDER);setprop(rp,"szCs",{"val":round(size*2)},R_ORDER)
         t=text(run)
-        if AR.search(t) and not LAT.search(t):
+        if rtl and AR.search(t):
+            setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"] if profile["locale"].startswith("ar") else "ar-EG"},R_ORDER)
+        elif AR.search(t) and not LAT.search(t):
             setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"]},R_ORDER)
         elif LAT.search(t) and not AR.search(t):setprop(rp,"rtl",{"val":0},R_ORDER)
-        # Mixed runs remain intact; do not force RTL across Latin tokens.
         if heading or role=="title":setprop(rp,"b",{"val":1},R_ORDER);setprop(rp,"bCs",{"val":1},R_ORDER)
 
 def format_document(source,target,config):
@@ -134,19 +139,53 @@ def format_document(source,target,config):
     with zipfile.ZipFile(s) as z:
         safe_members(z);root=load_main(z);body=root.find(tag("body"));ps=body.findall(tag("p"));tables=body.findall(tag("tbl"))
         original=audit_root(z,root,config.get("expected_outline"));assignments=config.get("paragraphs",[]);used=set();skipped=[]
+        apply_semantic=config.get("apply_semantic_styles",False)
+        if type(apply_semantic) is not bool:raise ValueError("apply_semantic_styles must be boolean")
+        extra_parts={}
+        doc_dir="ltr" if p["locale"].startswith("en") else "rtl"
+        if apply_semantic:
+            from academic_docx_styles import apply_styles_to_xml_element as _merge_styles, detect_heading_direction as _detect_dir
+            if "word/styles.xml" in z.namelist():
+                raw_styles=z.read("word/styles.xml")
+                if b"<!DOCTYPE" in raw_styles.upper():raise ValueError("DTD not allowed in styles.xml")
+                styles_root=etree.fromstring(raw_styles,parser())
+                _merge_styles(styles_root,p,doc_dir)
+                extra_parts["word/styles.xml"]=etree.tostring(styles_root,encoding="UTF-8",xml_declaration=True,standalone=True)
+            else:
+                raise ValueError("Missing word/styles.xml; cannot merge semantic styles safely")
         if not isinstance(assignments,list) or len(assignments)>len(ps):raise ValueError("Explicit paragraph plan required")
         for a in assignments:
             i=a["index"];role=a["role"];d=a["direction"];level=a.get("level")
             if type(i) is not int or not 0<=i<len(ps) or i in used or a.get("original")!=text(ps[i]) or role not in ("body","heading","title","caption","reference") or d not in ("rtl","ltr") or role=="heading" and (type(level) is not int or not 1<=level<=9):raise ValueError("Stale or invalid paragraph plan")
             used.add(i)
             if not plain(ps[i]):skipped.append(i);continue
-            format_p(ps[i],p,role,d,level)
+            sid=None
+            if apply_semantic:
+                txt_val=text(ps[i]).strip()
+                if role=="title":sid="SIRAGTitleEN" if (doc_dir=="rtl" and d=="ltr") else "Title"
+                elif role=="caption":sid="Caption"
+                elif role=="reference":sid="SIRAGReferenceEN" if d=="ltr" else "SIRAGReferenceAR"
+                elif role=="heading":
+                    hdir=_detect_dir(txt_val,doc_dir,d)
+                    if doc_dir=="rtl" and txt_val in ("الملخص","ملخص الدراسة","ملخص البحث"):sid="SIRAGAbstractHeadingAR"
+                    elif doc_dir=="rtl" and hdir=="ltr" and txt_val.rstrip(":").lower()=="abstract":sid="SIRAGAbstractHeadingEN"
+                    elif doc_dir=="rtl" and hdir=="ltr" and level<=3:sid=f"SIRAGHeadingEN{level}"
+                    else:sid=f"Heading{level}"
+                else:sid="SIRAGBodyEN" if (doc_dir=="rtl" and d=="ltr") else "Normal"
+            format_p(ps[i],p,role,d,level,style_id=sid)
         table_ids=config.get("rtl_table_indices",[])
         if not isinstance(table_ids,list) or any(type(i) is not int or not 0<=i<len(tables) for i in table_ids) or len(set(table_ids))!=len(table_ids):raise ValueError("Explicit table indices required")
         for i in table_ids:
             table=tables[i]
             if table.xpath(".//w:tblPrChange|.//w:trPrChange|.//w:tcPrChange|.//w:ins|.//w:del|.//w:sdt",namespaces=NS):raise ValueError("Protected table; use native editor")
             tp=props(table,"tblPr");setprop(tp,"bidiVisual",{"val":1},T_ORDER)
+            rows=table.findall(tag("tr"))
+            if rows:
+                setprop(props(rows[0],"trPr"),"tblHeader",{"val":1},TR_ORDER)
+                for rnode in rows[1:]:
+                    cell_texts=[norm(text(p_el)) for p_el in rnode.xpath("./w:tc/w:p",namespaces=NS)]
+                    if max((len(ct) for ct in cell_texts),default=0)<=400 and len(cell_texts)<=24:
+                        setprop(props(rnode,"trPr"),"cantSplit",{"val":1},TR_ORDER)
             for q in table.xpath("./w:tr/w:tc/w:p",namespaces=NS):
                 if plain(q) and norm(text(q)):format_p(q,p,"table","rtl" if AR.search(text(q)) else "ltr")
         if config.get("apply_page_layout") is True:
@@ -155,6 +194,7 @@ def format_document(source,target,config):
                 twips=lambda cm:round(cm*1440/2.54)
                 w,h=p["page_size_cm"];setprop(sec,"pgSz",{"w":twips(w),"h":twips(h),"orient":"landscape" if w>h else "portrait"},SECT_ORDER)
                 setprop(sec,"pgMar",{k:twips(v) for k,v in p["page_margins_cm"].items()},SECT_ORDER)
+                if doc_dir=="rtl":setprop(sec,"bidi",{"val":1},SECT_ORDER)
         toc=config.get("insert_toc_before")
         if toc is not None:
             if original["toc_field_present"] or type(toc) is not int or not 0<=toc<len(ps):raise ValueError("Existing TOC or invalid insertion location")
@@ -173,7 +213,7 @@ def format_document(source,target,config):
         old=load_main(z)
         def content_signature(el):
             q=copy.deepcopy(el)
-            for node in q.xpath(".//w:pPr|.//w:rPr|.//w:tblPr|.//w:sectPr",namespaces=NS):
+            for node in q.xpath(".//w:pPr|.//w:rPr|.//w:tblPr|.//w:trPr|.//w:sectPr",namespaces=NS):
                 if node.getparent() is not None:node.getparent().remove(node)
             return etree.tostring(q,method="c14n")
         if toc is not None:
@@ -183,12 +223,27 @@ def format_document(source,target,config):
         elif content_signature(root)!=content_signature(old):raise RuntimeError("Unexpected content change")
         final=audit_root(z,root,config.get("expected_outline"))
         data=etree.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
+        changed_parts={"word/document.xml":data,**extra_parts}
         with zipfile.ZipFile(t,"x",compression=zipfile.ZIP_DEFLATED) as out:
-            for item in z.infolist():out.writestr(item,data if item.filename=="word/document.xml" else z.read(item.filename))
+            written=set()
+            for item in z.infolist():
+                out.writestr(item,changed_parts[item.filename] if item.filename in changed_parts else z.read(item.filename))
+                written.add(item.filename)
+            for name,payload in changed_parts.items():
+                if name not in written:out.writestr(name,payload)
+        diff_manifest={
+            "track_changes_type":"FORMAT_DIFF_REPORT_NOT_W_PPRCHANGE",
+            "styles_merged":bool(apply_semantic),
+            "formatted_paragraph_indices":sorted(i for i in used if i not in skipped),
+            "protected_paragraphs_skipped":skipped,
+            "rtl_tables_with_header_and_cantsplit":table_ids,
+            "page_layout_applied":config.get("apply_page_layout") is True,
+            "toc_inserted":toc is not None,
+        }
     with zipfile.ZipFile(s) as a,zipfile.ZipFile(t) as b:
-        if b.testzip() is not None or a.namelist()!=b.namelist() or any(a.read(n)!=b.read(n) for n in a.namelist() if n!="word/document.xml"):raise RuntimeError("Unexpected package part change")
+        if b.testzip() is not None or (not apply_semantic and a.namelist()!=b.namelist()) or any(a.read(n)!=b.read(n) for n in a.namelist() if n not in changed_parts):raise RuntimeError("Unexpected package part change")
     if digest(s)!=before:raise RuntimeError("Source changed")
-    return {"status":"PARTIAL","source_sha256":before,"output_sha256":digest(t),"formatted_body_paragraphs":len(used)-len(skipped),"protected_paragraphs_skipped":skipped,"rtl_tables":table_ids,"toc_refresh":"REQUIRED_IN_WORD" if toc is not None else "NOT_REQUESTED","profile_id":p["profile_id"],"before":original,"after":final,"native_rendering":"NOT_RUN","font_availability":"NOT_RUN","limitations":"Formatting only; no scientific prose added, no fake TOC page numbers, no headers/footnotes/citation-field changes. Actual layout, fonts and TOC refresh require native rendering."}
+    return {"status":"PARTIAL","source_sha256":before,"output_sha256":digest(t),"formatted_body_paragraphs":len(used)-len(skipped),"protected_paragraphs_skipped":skipped,"rtl_tables":table_ids,"toc_refresh":"REQUIRED_IN_WORD" if toc is not None else "NOT_REQUESTED","profile_id":p["profile_id"],"before":original,"after":final,"formatting_diff_manifest":diff_manifest,"native_rendering":"NOT_RUN","font_availability":"NOT_RUN","limitations":"Formatting only; no scientific prose added, no fake TOC page numbers, no headers/footnotes/citation-field changes. Actual layout, fonts and TOC refresh require native rendering."}
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("source");a.add_argument("--config");a.add_argument("--target");x=a.parse_args()
     c=json.loads(Path(x.config).read_text(encoding="utf-8")) if x.config else {}

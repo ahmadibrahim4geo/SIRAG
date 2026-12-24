@@ -20,11 +20,11 @@ from academic_docx import (text, outline_level, heading_levels, plain, props,
 from docx_review import tag, NS, safe_members, load_main, parser, digest
 
 KINDS = {"table":"Table","figure":"Figure","map":"Map","photo":"Photo",
-         "chart":"Chart","plate":"Plate","equation":"Equation","appendix":"Appendix"}
+         "chart":"Chart","plate":"Plate","equation":"Equation","appendix":"Appendix","satellite":"Satellite"}
 NUMBER = re.compile(r"^\s*[\d٠-٩۰-۹]+(?:[.\-–][\d٠-٩۰-۹]+)*[.)\-–:]?\s+")
-CAPTION = re.compile(r"^\s*(جدول|شكل|صورة|خريطة|رسم بياني|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix)\s*[\s(]*[\d٠-٩۰-۹]", re.I)
+CAPTION = re.compile(r"^\s*(جدول|شكل بياني|شكل|صورة فوتوغرافية|صورة|خريطة|رسم بياني|مرئية فضائية|مرئية|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix|satellite(?:\s+image)?)\s*[\s(]*[\d٠-٩۰-۹]", re.I)
 INDEX_ROW = re.compile(r"(?:\.{2,}|\t)\s*[\d٠-٩۰-۹ivxlcdmأبجدهوزحطيكلمنسعفصقرشتثخذضظغ]+\s*$",re.I)
-INDEX_TITLE = re.compile(r"^\s*(?:فهرس|قائمة)\s+(?:المحتويات|الجداول|الأشكال|الخرائط|الصور|الرسوم البيانية|اللوحات|المعادلات|الملاحق)|^\s*(?:table of contents|list of (?:tables|figures|maps|photos|charts|plates|equations|appendices))\s*$",re.I)
+INDEX_TITLE = re.compile(r"^\s*(?:فهرس|قائمة)\s+(?:المحتويات|الجداول|الأشكال|الخرائط|الصور|الرسوم البيانية|المرئيات(?:\s+الفضائية)?|اللوحات|المعادلات|الملاحق)|^\s*(?:table of contents|list of (?:tables|figures|maps|photos|charts|plates|equations|appendices|satellite images))\s*$",re.I)
 PAGE_FORMATS={"decimal","lowerRoman","upperRoman","lowerLetter","upperLetter","arabicAbjad","arabicAlpha"}
 
 def xml(z,name):
@@ -71,7 +71,7 @@ def inventory(source):
         numbered=defaultdict(list)
         for row in rows:
             if "manual_caption_candidate" in row["hints"]:
-                m=re.match(r"^\s*(جدول|شكل|صورة|خريطة|رسم بياني|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix)\s*[\s(]*([\d]+(?:[.\-–][\d]+)*)",row["text"],re.I)
+                m=re.match(r"^\s*(جدول|شكل بياني|شكل|صورة فوتوغرافية|صورة|خريطة|رسم بياني|مرئية فضائية|مرئية|لوحة|معادلة|ملحق|table|figure|map|photo|chart|plate|equation|appendix|satellite(?:\s+image)?)\s*[\s(]*([\d]+(?:[.\-–][\d]+)*)",row["text"],re.I)
                 if m:
                     number="".join(str(int(c)) if c.isdecimal() else c for c in m.group(2))
                     numbered[(m.group(1).casefold(),number)].append(row["index"])
@@ -134,14 +134,15 @@ def bookmark(p,name,bid,start,end=None):
     b=etree.Element(tag("bookmarkEnd"));b.set(tag("id"),str(bid))
     p.insert(start,a);p.insert(len(p) if end is None else end+1,b)
 
-def new_numbering(root):
+def new_numbering(root, direction="rtl"):
     aid=max([int(x.get(tag("abstractNumId"))) for x in root.findall(tag("abstractNum"))]+[-1])+1
     nid=max([int(x.get(tag("numId"))) for x in root.findall(tag("num"))]+[0])+1
     a=etree.Element(tag("abstractNum"));a.set(tag("abstractNumId"),str(aid))
     etree.SubElement(a,tag("multiLevelType")).set(tag("val"),"multilevel")
+    lvl_jc="start" if direction=="rtl" else "left"
     for i in range(9):
         l=etree.SubElement(a,tag("lvl"));l.set(tag("ilvl"),str(i))
-        for k,v in [("start","1"),("numFmt","decimal"),("lvlText",".".join("%"+str(j+1) for j in range(i+1))),("lvlJc","right")]:
+        for k,v in [("start","1"),("numFmt","decimal"),("lvlText",".".join("%"+str(j+1) for j in range(i+1))),("lvlJc",lvl_jc)]:
             etree.SubElement(l,tag(k)).set(tag("val"),v)
     first=root.find(tag("num"))
     root.insert(root.index(first) if first is not None else len(root),a)
@@ -153,8 +154,9 @@ def repair(source,target,plan):
     before=digest(s)
     if s.suffix.lower()!=".docx" or t.suffix.lower()!=".docx" or t.exists() or t.is_symlink() or s.resolve()==t.resolve():raise ValueError("New DOCX copy required")
     if plan.get("scope")!="numbering-repair" or plan.get("approved") is not True or plan.get("source_sha256")!=before:raise ValueError("Reviewed numbering scope and current SHA required")
-    allowed={"scope","approved","source_sha256","headings","captions","indexes","references","sections","chapter_captions"}
+    allowed={"scope","approved","source_sha256","headings","captions","indexes","references","sections","chapter_captions","direction"}
     if set(plan)-allowed:raise ValueError("Unknown repair operation")
+    if plan.get("direction","rtl") not in ("rtl","ltr"):raise ValueError("Invalid direction")
     if type(plan.get("chapter_captions",False)) is not bool:raise ValueError("Explicit chapter caption mode")
     groups=[plan.get(k,[]) for k in ("headings","captions","indexes","references","sections")]
     if not all(isinstance(g,list) for g in groups) or not any(groups):raise ValueError("Nonempty reviewed repair operations required")
@@ -176,7 +178,7 @@ def repair(source,target,plan):
             bid+=1;names.add(name);targets[ident]=(name,kind);return name,bid
         if headings:
             if "word/numbering.xml" not in z.namelist():raise ValueError("Missing numbering infrastructure; native repair required")
-            nr=xml(z,"word/numbering.xml");nid=new_numbering(nr);parts["word/numbering.xml"]=nr
+            nr=xml(z,"word/numbering.xml");nid=new_numbering(nr,direction=plan.get("direction","rtl"));parts["word/numbering.xml"]=nr
         prior=0;last=-1
         for row in headings:
             p=select(row);level=row["level"]
@@ -212,7 +214,8 @@ def repair(source,target,plan):
             at=p.index(r);p.remove(r);p.insert(at,run_with(label));at+=1
             name,i=new_anchor(row["id"],"caption");begin=at
             if plan.get("chapter_captions"):
-                at=field(p,"STYLEREF 1 \\s",at);p.insert(at,run_with("-"));at+=1
+                sep="\u200f-\u200f" if AR.search(label) else "-"
+                at=field(p,"STYLEREF 1 \\s",at);p.insert(at,run_with(sep));at+=1
             at=field(p,"SEQ "+KINDS[kind]+" \\* ARABIC"+(" \\s 1" if plan.get("chapter_captions") else ""),at)
             p.insert(at,run_with(tail));bookmark(p,name,i,begin,at);changed.append({"operation":"caption","index":row["index"]})
         native={index_kind(c) for c in codes(root)}-{None}

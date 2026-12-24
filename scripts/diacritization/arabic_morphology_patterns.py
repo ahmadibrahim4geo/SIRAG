@@ -140,3 +140,32 @@ def load_qac_abstract_patterns(cache_dir: Path | None = None) -> dict:
         "pattern_count": len(data.get("patterns", [])),
         "patterns": data.get("patterns", []),
     }
+
+
+@lru_cache(maxsize=4)
+def qac_abstract_pattern_summary(cache_dir: str | None = None) -> dict:
+    """Return cached read-only summary metadata for external QAC abstract patterns without exposing corpus text."""
+    loaded = load_qac_abstract_patterns(Path(cache_dir) if cache_dir else None)
+    if not loaded.get("loaded"):
+        return {
+            "loaded": False,
+            "reason": loaded.get("reason", "UNAVAILABLE"),
+            "pattern_count": 0,
+            "development_verses": 0,
+            "considered_stems": 0,
+            "pos_counts": {},
+        }
+    pos_counts: dict[str, int] = {}
+    for item in loaded.get("patterns", []):
+        pos = str(item.get("pos", "OTHER"))
+        pos_counts[pos] = pos_counts.get(pos, 0) + int(item.get("count", 0))
+    return {
+        "loaded": True,
+        "reason": "OK",
+        "pattern_count": int(loaded.get("pattern_count", 0)),
+        "development_verses": int(loaded.get("development_verses") or 0),
+        "considered_stems": int(loaded.get("considered_stems") or 0),
+        "source_sha256": loaded.get("source_sha256"),
+        "tanzil_sha256": loaded.get("tanzil_sha256"),
+        "pos_counts": pos_counts,
+    }
