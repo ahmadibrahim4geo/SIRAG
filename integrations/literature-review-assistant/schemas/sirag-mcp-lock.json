@@ -1,8 +1,8 @@
 {
   "sirag_read_source_folder": "105e6efca2706d1eb9d4a4d60dd436c6e03d0c39c36c352c88edbcc583e09b3b",
   "sirag_discover_literature": "9d301ccceeccec483ebf94db11a1ad5cfa97fa3d04133c0178a915eaf2ce8b36",
-  "sirag_advisory_session": "235435990ae7d49d67ae2d65ee72374aad36df568439168242778f902205a0a7",
-  "sirag_build_formatted_docx": "2d7440fd56518f7d615faeed6c6029792eee2521232d1b35c2bfb4721e0449aa",
+  "sirag_advisory_session": "e8f36291f150e62cf153fe53ea8893f0dd64c0afa603db051dc4b82a3b9e5ba0",
+  "sirag_build_formatted_docx": "fb94ff8da9f869d901b8e7dd35043ead37de8ae9bed70f7b1c041bcce22496a5",
   "sirag_audit_academic_evidence": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
   "sirag_review_flow": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
   "sirag_export_references": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
@@ -10,5 +10,5 @@
   "sirag_verify_claim_support": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
   "sirag_review_reporting": "fe51df3234d9af18e1c751b6cf2c079de07461742caeb6ed2c6127fceed93169",
   "sirag_extract_task_contract": "c8ddd0965106c84c17abde8788919e95be54f8c8ba40e6bb321a699f3e503389",
-  "sirag_export_provenance": "9f4a87f47e151eb27726035d371153dd11be68e86eefc50c23bf99431ed1a33a"
+  "sirag_export_provenance": "544d64a817c00a6663663c8636b31c00c42f307e947d0b0bcfd1f1f9e2183501"
 }

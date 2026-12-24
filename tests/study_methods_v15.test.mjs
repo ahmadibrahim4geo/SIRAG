@@ -355,7 +355,7 @@ test("Track D gap closures: live base status (buffer=NATIVE_FIXTURE_TESTED), R+E
   const pyOut = execFileSync(
     "python",
     ["-c", "import json; from scripts.geolex.lookup import lookup_geolex; print(json.dumps(lookup_geolex('behavioural geography', include_context=True), ensure_ascii=False))"],
-    { encoding: "utf8" }
+    { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" } }
   );
   const lookupRes = JSON.parse(pyOut);
   const aliasRec = lookupRes.results.find(r => r.concept_id === "sirag:geolex:al-behavioural-geography");
