@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "دليل استخدام سِراج / SIRAG Usage Guide"
+    url: https://ahmadibrahim4geo.github.io/SIRAG/guide.html
+    about: "تعرّف على الأوضاع التسعة، التثبيت، ومراجعة ملفات Word خطوة بخطوة — Interactive usage guide and installation docs."
+  - name: "تحميل أحدث إصدار / Latest Release Downloads"
+    url: https://github.com/ahmadibrahim4geo/SIRAG/releases/latest
+    about: "حزم الإضافات والمهارات الموثَّقة ببصمات SHA-256 — Verified plugin and standalone release bundles."
+  - name: "سياسة الأمان والخصوصية / Security & Privacy Policy"
+    url: https://github.com/ahmadibrahim4geo/SIRAG/blob/main/SECURITY.md
+    about: "للإبلاغ الآمن عن أي ثغرة أمنية دون كشف علني — Report security vulnerabilities responsibly."
