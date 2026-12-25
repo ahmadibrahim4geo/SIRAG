@@ -130,6 +130,11 @@ def format_p(p,profile,role,direction,level=None,style_id=None):
             setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"]},R_ORDER)
         elif LAT.search(t) and not AR.search(t):setprop(rp,"rtl",{"val":0},R_ORDER)
         if heading or role=="title":setprop(rp,"b",{"val":1},R_ORDER);setprop(rp,"bCs",{"val":1},R_ORDER)
+        # International academic standard (APA/Chicago/IEEE): in-text citations must use standard black (#000000), never red/decorative colors
+        if role in ("body","table","reference") and re.search(r"(?:\([^()]{2,120}(?:19|20)\d{2}[a-zأ-ي]?(?:[^()]{0,40})?\)|\[\s*\d+(?:\s*[-–—,،]\s*\d+)*\s*\])",t):
+            c_el=rp.find(tag("color"))
+            if c_el is not None and (c_el.get(tag("val")) or "").strip().lstrip("#").upper() not in ("","AUTO","000000","0D0D0D","111111","1A1A1A","1F2937","0F172A","222222"):
+                c_el.attrib.clear();c_el.set(tag("val"),"000000")
 
 def format_document(source,target,config):
     s=Path(source).resolve(strict=True);t=Path(target)

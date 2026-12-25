@@ -15,6 +15,7 @@ Before drafting any paper, thesis chapter, or technical report, map:
 - **Gap Qualification:** Qualify every claimed research gap by actual search coverage (absence of search hits is not proof of absolute novelty).
 
 ## Source, Claim Registry, Drift & Blind Re-Review Verification
+- **International Citation Typography Standard (APA 7th / Chicago / IEEE / Arab University Rules):** In-text citations (e.g., `(أحمد، 2023، ص 45)`, `(Smith et al., 2024)`, `[12]`) MUST ALWAYS be formatted in standard black body text (`#000000` / `auto`)—never red or decorative colors. When reviewing or formatting drafts with red/colored in-text citations, flag and normalize them to standard academic black (`#000000`).
 - Verify bibliographic identity (title, authors, year, venue, identifier — including valid Arabic/regional works without DOI via institutional/ISBN/local IDs) and check for corrections or retractions separately from claim support.
 - Maintain a version-bound **in-writing claim registry** (`pre_review` high-impact gate + `delivery` full gate with explicit coverage denominator) and run **cross-draft claim-strength drift detection** (correlation→causation escalation, dropped caveats, sample→generalization, negation flips, unit shifts) across revisions.
 - For reviewer responses, decompose multi-part comments into atomic sub-items, quarantine reviewer-suggested references as unverified candidates until verified, and audit actual before/after manuscript diffs **before** reading the author's response letter (rejecting "Fixed" claims without substantive diff).

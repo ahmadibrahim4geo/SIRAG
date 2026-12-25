@@ -138,6 +138,74 @@ MORPH_BASIS_AR = {
 _ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
 _FACT_TOKENS_RE = re.compile(r"https?://\S+|10\.\d{4,9}/\S+|[+\-−]?\d+(?:[.,٫٬]\d+)*(?:[%٪])?")
 _INTERNAL_MORPH_RE = re.compile(r"الوسم الصرفي السياقي\s+([A-Z_]+)\s+وأساسه\s+([A-Z_]+)\.?")
+_IN_TEXT_CITATION_RE = re.compile(
+    r"(?:\([^()]{2,120}(?:19|20)\d{2}[a-zأ-ي]?(?:[^()]{0,40})?\)|\[\s*\d+(?:\s*[-–—,،]\s*\d+)*\s*\])"
+)
+_DARK_BLACK_HEX = frozenset({"", "AUTO", "000000", "0D0D0D", "111111", "1A1A1A", "1F2937", "0F172A", "222222"})
+
+
+def is_nonstandard_citation_color(color_val: str | None) -> bool:
+    """Return True if a run color is a non-black chromatic color (e.g., red) violating academic citation standards."""
+    if not color_val:
+        return False
+    norm = str(color_val).strip().lstrip("#").upper()
+    if norm in _DARK_BLACK_HEX:
+        return False
+    return bool(re.fullmatch(r"[0-9A-F]{6}", norm))
+
+
+def normalize_colored_citations_to_black(
+    root: etree._Element,
+    *,
+    track_rpr_change: bool = False,
+    author: str = "SIRAG",
+    timestamp: str | None = None,
+    next_id: int = 1,
+) -> tuple[int, int]:
+    """Normalize non-black (e.g., red) in-text citation runs to academic black (#000000).
+
+    Per international academic publishing standards (APA 7th / Chicago / IEEE / Arab thesis rules),
+    in-text citations must match standard body text black (#000000), never red or decorative colors.
+    Returns (normalized_count, updated_next_id).
+    """
+    ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    normalized = 0
+    for r in root.xpath(".//w:body//w:p/w:r", namespaces=NS):
+        if r.xpath("ancestor::w:del|ancestor::w:ins|ancestor::w:fldSimple|ancestor::w:sdt", namespaces=NS):
+            continue
+        t_el = r.find(tag("t"))
+        if t_el is None or not t_el.text:
+            continue
+        txt = t_el.text.strip()
+        if not txt or not _IN_TEXT_CITATION_RE.search(txt):
+            continue
+        r_pr = r.find(tag("rPr"))
+        if r_pr is None:
+            continue
+        c_el = r_pr.find(tag("color"))
+        if c_el is None:
+            continue
+        cur_val = c_el.get(tag("val"))
+        if not is_nonstandard_citation_color(cur_val):
+            continue
+        if track_rpr_change:
+            old_rpr = copy.deepcopy(r_pr)
+            for existing_chg in old_rpr.findall(tag("rPrChange")):
+                old_rpr.remove(existing_chg)
+            c_el.attrib.clear()
+            c_el.set(tag("val"), "000000")
+            chg = etree.SubElement(
+                r_pr,
+                tag("rPrChange"),
+                {tag("id"): str(next_id), tag("author"): author, tag("date"): ts},
+            )
+            next_id += 1
+            chg.append(old_rpr)
+        else:
+            c_el.attrib.clear()
+            c_el.set(tag("val"), "000000")
+        normalized += 1
+    return normalized, next_id
 
 
 def fact_tokens(text: str) -> list[str]:
@@ -295,20 +363,12 @@ def format_researcher_comment_lines(
         lines.append(("السبب: ", rationale))
         if diff_summary:
             lines.append(("تفصيل الضبط: ", diff_summary))
-        lines.append((
-            "للتنفيذ في Word: ",
-            "انقر بزر الفأرة الأيمن على التعديل في المتن ← قبول/رفض (Accept/Reject)، أو من تبويب مراجعة (Review)؛ أزرار Reply/Resolve خاصة بالتعليق فقط.",
-        ))
     else:
         lines.append((f"ملاحظة للمراجعة — {lbl_ar}", ""))
         lines.append(("المشكلة والسبب: ", rationale))
         if isinstance(suggestion, str) and suggestion != original:
             sugg_text = "حذف العبارة" if suggestion == "" else f"«{suggestion}»"
             lines.append(("البديل المقترح (بقرار الباحث): ", sugg_text))
-            lines.append((
-                "تنبيه الاستخدام: ",
-                "أُدرجت هذه الملاحظة كتعليق دون تغيير تلقائي للمتن (تتطلب قرار الباحث يدويًا؛ أزرار Reply/Resolve للتعليق فقط).",
-            ))
         else:
             lines.append(("الإجراء المطلوب: ", "قرار الباحث دون تعديل تلقائي على متن النص."))
         if diff_summary:
@@ -518,11 +578,27 @@ def _update_settings_for_native_review(
     return {"word/settings.xml": etree.tostring(settings, encoding="UTF-8", xml_declaration=True, standalone=True)}
 
 
-def _clone_run_for_revision(template_run: etree._Element, text_value: str, *, deleted: bool = False) -> etree._Element:
+def _clone_run_for_revision(
+    template_run: etree._Element,
+    text_value: str,
+    *,
+    deleted: bool = False,
+    color_hex: str | None = None,
+    strike: bool = False,
+) -> etree._Element:
     r = etree.Element(tag("r"))
     r_pr = template_run.find(tag("rPr"))
     if r_pr is not None:
         r.append(copy.deepcopy(r_pr))
+    if color_hex or strike:
+        rp = props(r, "rPr")
+        if color_hex:
+            c_el = setprop(rp, "color", {"val": color_hex.upper()}, R_ORDER)
+            for k in list(c_el.attrib):
+                if k != tag("val"):
+                    del c_el.attrib[k]
+        if strike:
+            setprop(rp, "strike", {"val": "1"}, R_ORDER)
     t_tag = tag("delText") if deleted else tag("t")
     t_el = etree.SubElement(r, t_tag)
     t_el.text = text_value
@@ -572,6 +648,10 @@ def apply_native_word_review(
     manifest_path: str | Path | None = None,
     citation_graph: dict[str, Any] | None = None,
     selected_citation_ids: set[str] | None = None,
+    color_by_category: bool = False,
+    category_palette: dict[str, dict[str, Any]] | None = None,
+    legend_builder: Any = None,
+    normalize_citation_colors: bool = True,
 ) -> dict[str, Any]:
     """Generate a native Microsoft Word review copy with span-level Track Changes + RTL Comments."""
     s = Path(source_path).resolve(strict=True)
@@ -596,6 +676,23 @@ def apply_native_word_review(
     comment_only_ids: list[str] = []
     skipped_items: list[dict[str, Any]] = []
     table_paragraphs_touched: set[int] = set()
+    applied_findings_for_legend: list[dict[str, Any]] = []
+    citations_normalized_to_black = 0
+    legend_p_offset = 0
+
+    def _resolve_cat_color(cat_name: str, cls_name: str) -> tuple[str | None, bool]:
+        if not color_by_category or not category_palette:
+            return None, False
+        # International academic standard: never color in-text citations red/decorative
+        if cat_name == "citation":
+            return None, False
+        if cls_name == "SCIENTIFIC_REVIEW" and cat_name != "scientific_hedging":
+            info = category_palette.get("scientific")
+        else:
+            info = category_palette.get(cat_name)
+        if not info:
+            return None, False
+        return str(info["color"]), bool(info.get("strike", False))
 
     with zipfile.ZipFile(s) as z:
         safe_members(z)
@@ -704,6 +801,7 @@ def apply_native_word_review(
                         nodes.append(etree.Element(tag("commentRangeStart"), k_attr))
 
                     rev_ids: list[int] = []
+                    cat_hex, cat_strike = _resolve_cat_color(cat, classification)
                     if orig_span:
                         del_id = next_id
                         next_id += 1
@@ -712,7 +810,16 @@ def apply_native_word_review(
                             tag("del"),
                             {tag("id"): str(del_id), tag("author"): eff_author, tag("date"): timestamp},
                         )
-                        del_el.append(_clone_run_for_revision(first_run, orig_span, deleted=True))
+                        # Apply exact category color to the flagged deleted span while keeping accepted w:ins clean body color
+                        del_el.append(
+                            _clone_run_for_revision(
+                                first_run,
+                                orig_span,
+                                deleted=True,
+                                color_hex=cat_hex,
+                                strike=cat_strike,
+                            )
+                        )
                         nodes.append(del_el)
 
                     if sugg:
@@ -751,6 +858,7 @@ def apply_native_word_review(
                         p.insert(insert_at + offset, node)
 
                     tracked_ids.append(str(f.get("finding_id")))
+                    applied_findings_for_legend.append(f)
                     if in_table:
                         table_paragraphs_touched.add(p_idx)
                     manifest_items.append({
@@ -779,6 +887,7 @@ def apply_native_word_review(
                     fragments: list[etree._Element] = []
                     first_target_idx = None
                     last_target_idx = None
+                    cat_hex, cat_strike = _resolve_cat_color(cat, classification)
                     for rr, v, lo_r, hi_r in overlapping:
                         seg_start = max(lo_r, a) - lo_r
                         seg_end = min(hi_r, b) - lo_r
@@ -786,7 +895,15 @@ def apply_native_word_review(
                             fragments.append(_clone_run_for_revision(rr, v[:seg_start], deleted=False))
                         if first_target_idx is None:
                             first_target_idx = len(fragments)
-                        fragments.append(_clone_run_for_revision(rr, v[seg_start:seg_end], deleted=False))
+                        fragments.append(
+                            _clone_run_for_revision(
+                                rr,
+                                v[seg_start:seg_end],
+                                deleted=False,
+                                color_hex=cat_hex,
+                                strike=cat_strike,
+                            )
+                        )
                         last_target_idx = len(fragments) - 1
                         if seg_end < len(v):
                             fragments.append(_clone_run_for_revision(rr, v[seg_end:], deleted=False))
@@ -822,6 +939,7 @@ def apply_native_word_review(
                         p.insert(insert_at + offset, node)
 
                     comment_only_ids.append(str(f.get("finding_id")))
+                    applied_findings_for_legend.append(f)
                     if in_table:
                         table_paragraphs_touched.add(p_idx)
                     manifest_items.append({
@@ -912,6 +1030,27 @@ def apply_native_word_review(
                     "comment_para_id": para_id_used,
                 })
 
+        # International academic standard: normalize any non-black (e.g., red) in-text citations to standard black (#000000)
+        if normalize_citation_colors:
+            cit_norm_author, _ = resolve_review_author(
+                "citation", "", author=author, author_by_category=author_by_category
+            )
+            citations_normalized_to_black, next_id = normalize_colored_citations_to_black(
+                root,
+                track_rpr_change=True,
+                author=cit_norm_author,
+                timestamp=timestamp,
+                next_id=next_id,
+            )
+
+        # Optional top RTL color-legend mini-table + one-time Word usage guide (never repeated in comments)
+        if color_by_category and legend_builder is not None and applied_findings_for_legend:
+            legend_p_offset = int(legend_builder(root, applied_findings_for_legend, is_track_mode=True) or 0)
+            if legend_p_offset > 0:
+                for item in manifest_items:
+                    item["paragraph_index"] = int(item["paragraph_index"]) + legend_p_offset
+                table_paragraphs_touched = {idx + legend_p_offset for idx in table_paragraphs_touched}
+
         changed: dict[str, bytes] = {
             "word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True),
         }
@@ -963,6 +1102,9 @@ def apply_native_word_review(
         "output_sha256": out_sha,
         "author_by_category": author_by_category,
         "attach_rationale_comments": attach_rationale_comments,
+        "color_by_category": color_by_category,
+        "legend_paragraph_offset": legend_p_offset,
+        "citations_normalized_to_black_count": citations_normalized_to_black,
         "modern_comments_preserved": bundle["had_modern_comments"],
         "tracked_count": len(tracked_ids),
         "comment_only_count": len(comment_only_ids) + citation_notes_added,
@@ -1000,6 +1142,8 @@ def apply_native_word_review(
         "revision_markup": "w:del and w:ins (span-level cross-run)",
         "author_by_category": author_by_category,
         "attach_rationale_comments": attach_rationale_comments,
+        "color_by_category": color_by_category,
+        "citations_normalized_to_black_count": citations_normalized_to_black,
         **({"review_manifest_path": written_manifest} if written_manifest else {}),
         "review_manifest": manifest_payload,
         "native_rendering": "NOT_RUN",

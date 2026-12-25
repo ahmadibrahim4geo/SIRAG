@@ -380,24 +380,106 @@ class TestWordNativeReview(unittest.TestCase):
                 categories=["spelling"],
                 extra_findings=extra,
                 author_by_category=True,
+                color_by_category=True,
             )
             self.assertEqual(res["tracked_count"], 2)
             with zipfile.ZipFile(out_track) as z:
                 doc_xml = etree.fromstring(z.read("word/document.xml"))
                 c_raw = z.read("word/comments.xml").decode("utf-8")
                 settings_raw = z.read("word/settings.xml").decode("utf-8")
+                doc_text = "".join(doc_xml.xpath(".//w:body//w:t/text()", namespaces=NS))
                 # proofErr stripped cleanly on touched paragraph and tracked revisions emitted in both cells
                 self.assertEqual(doc_xml.xpath(".//w:proofErr", namespaces=NS), [])
                 self.assertEqual(doc_xml.xpath(".//w:tbl//w:del//w:delText/text()", namespaces=NS), ["إستخدام", "ثانيا:"])
                 self.assertEqual(doc_xml.xpath(".//w:tbl//w:ins//w:t/text()", namespaces=NS), ["استخدام", "ثانيًا:"])
+                # Category color applied on w:del (#C00000 spelling) while accepted w:ins stays clean body color
+                del_colors = doc_xml.xpath(".//w:del//w:rPr/w:color/@w:val", namespaces=NS)
+                ins_colors = doc_xml.xpath(".//w:ins//w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertIn("C00000", del_colors)
+                self.assertEqual(ins_colors, [])
+                # One-time Word usage note sits beneath the top RTL color-legend table, NOT repeated inside individual comments
+                self.assertIn("[مفتاح الألوان وملخص الفئات — SIRAG]", doc_text)
+                self.assertIn("طريقة التعامل مع التعديلات في Microsoft Word:", doc_text)
+                self.assertIn("Accept / Reject", doc_text)
+                self.assertNotIn("Reply/Resolve", c_raw)
+                self.assertNotIn("Accept/Reject", c_raw)
                 self.assertIn("revisionView", settings_raw)
-                self.assertIn("Accept/Reject", c_raw)
-                self.assertIn("Reply/Resolve", c_raw)
                 self.assertNotIn("CONFIRMED_ERROR", c_raw)
 
             # Passive red-comments discloses non-actionability in Microsoft Word
             res_rc = udr.run_unified_review(src, mode="red-comments", target=out_rc, categories=["spelling"])
             self.assertIn("track-and-comments", res_rc.get("word_actionability_note", ""))
+
+    def test_track_and_comments_colors_all_categories_normalizes_red_citations_and_keeps_decision_audit_aligned(self):
+        from docx import Document
+        from docx.shared import RGBColor
+        import unified_docx_review as udr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "citations_and_colors.docx"
+            out = root / "citations_and_colors_reviewed.docx"
+            manifest = root / "review_manifest.json"
+
+            d = Document()
+            # P0: spelling error + RED in-text citation violating international academic standard
+            p0 = d.add_paragraph()
+            p0.add_run("اعتمدت الدراسة على إستخدام البيانات الميدانية ")
+            r_cit = p0.add_run("(أحمد، 2023، ص 45)")
+            r_cit.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            p0.add_run(".")
+            # P1: scientific alert (Pink #DB2777)
+            p1_txt = "تثبت النتائج قطعًا أن جميع الآبار متماثلة."
+            d.add_paragraph(p1_txt)
+            d.save(src)
+
+            extra = [
+                {
+                    "finding_id": "SCI-PINK-01",
+                    "location": {"paragraph_index": 1, "start": 0, "end": len(p1_txt)},
+                    "original": p1_txt,
+                    "suggestion": "تشير النتائج الأولية إلى تقارب خصائص الآبار المفحوصة.",
+                    "category": "scientific",
+                    "classification": "SCIENTIFIC_REVIEW",
+                    "confidence": "context_required",
+                    "rationale": "تعميم قطعي يحتاج إلى تقييد بحدود العينة.",
+                    "detector": "ai-contextual",
+                }
+            ]
+
+            res = udr.run_unified_review(
+                src,
+                mode="track-and-comments",
+                target=out,
+                categories=["spelling", "scientific"],
+                extra_findings=extra,
+                author_by_category=True,
+                color_by_category=True,
+                review_manifest=manifest,
+            )
+            self.assertEqual(res["tracked_count"], 1)
+            self.assertEqual(res["comment_only_count"], 1)
+            self.assertEqual(res["citations_normalized_to_black_count"], 1)
+
+            with zipfile.ZipFile(out) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                # Red in-text citation normalized to academic black #000000 with w:rPrChange
+                cit_runs = [
+                    r for r in doc_xml.xpath(".//w:body//w:p/w:r", namespaces=NS)
+                    if "(أحمد، 2023، ص 45)" in "".join(r.xpath("./w:t/text()", namespaces=NS))
+                ]
+                self.assertEqual(len(cit_runs), 1)
+                self.assertEqual(cit_runs[0].xpath("./w:rPr/w:color/@w:val", namespaces=NS), ["000000"])
+                self.assertTrue(cit_runs[0].xpath("./w:rPr/w:rPrChange", namespaces=NS))
+                # Scientific alert colored Pink #DB2777
+                sci_colors = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'تثبت النتائج')]/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertIn("DB2777", sci_colors)
+
+            # Round-trip decision-audit MUST stay aligned even with the top RTL legend + usage guide prepended!
+            aud = udr.run_unified_review(out, mode="decision-audit", review_manifest=manifest)
+            self.assertFalse(aud["submission_ready"])
+            self.assertEqual(len(aud["pending_finding_ids"]), 1)
+            self.assertEqual(len(aud["open_comment_finding_ids"]), 1)
 
 
 if __name__ == "__main__":

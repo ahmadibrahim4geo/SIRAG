@@ -306,7 +306,7 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
     routes,
     unified_docx_review_spec: {
       mode: deliverableProfile === "color-by-category" ? "mark-red" : deliverableProfile,
-      color_by_category: deliverableProfile === "color-by-category",
+      color_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments",
       author_by_category: deliverableProfile === "track-and-comments" || deliverableProfile === "track",
       attach_rationale_comments: deliverableProfile === "track-and-comments",
       categories: reviewCats,

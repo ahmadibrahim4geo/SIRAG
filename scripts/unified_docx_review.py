@@ -21,6 +21,7 @@ from word_revisions import track as track_revisions, eligible as track_eligible
 from word_native_review import (
     apply_native_word_review,
     audit_reviewed_docx_decisions,
+    normalize_colored_citations_to_black,
     translate_morph_diagnosis_ar,
 )
 import advisory_paragraphs as ap
@@ -192,11 +193,14 @@ def _make_legend_run(
     return r_el
 
 
-def _prepend_legend_block(root, findings: list[dict]) -> None:
-    """Prepend a clean RTL shaded header + 2-column bordered mini-table legend (no BiDi scrambling or squiggles)."""
+def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = False) -> int:
+    """Prepend a clean RTL shaded header + 2-column bordered mini-table legend + one-time Word usage note.
+
+    Returns the exact number of w:p elements prepended to w:body (for manifest paragraph_index alignment).
+    """
     body = root.find(tag("body"))
     if body is None:
-        return
+        return 0
     counts: dict[str, int] = {}
     for f in findings:
         cat_raw = f.get("category", "style")
@@ -243,7 +247,7 @@ def _prepend_legend_block(root, findings: list[dict]) -> None:
 
     if not ordered_cats:
         body.insert(0, p_head)
-        return
+        return 1
 
     # 2-column RTL bordered mini-table isolating every category cleanly
     tbl = etree.Element(tag("tbl"))
@@ -257,6 +261,7 @@ def _prepend_legend_block(root, findings: list[dict]) -> None:
     for side, w_val in (("top", "70"), ("bottom", "70"), ("left", "120"), ("right", "120")):
         etree.SubElement(tbl_mar, tag(side), {tag("w"): w_val, tag("type"): "dxa"})
 
+    table_cell_p_count = 0
     for idx in range(0, len(ordered_cats), 2):
         tr = etree.SubElement(tbl, tag("tr"))
         pair = ordered_cats[idx : idx + 2]
@@ -268,6 +273,7 @@ def _prepend_legend_block(root, findings: list[dict]) -> None:
             etree.SubElement(tc_pr, tag("tcW"), {tag("w"): "2500", tag("type"): "pct"})
             etree.SubElement(tc_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "F8FAFC"})
             cp = etree.SubElement(tc, tag("p"))
+            table_cell_p_count += 1
             cp_pr = etree.SubElement(cp, tag("pPr"))
             etree.SubElement(cp_pr, tag("spacing"), {tag("before"): "20", tag("after"): "20"})
             etree.SubElement(cp_pr, tag("bidi"), {tag("val"): "1"})
@@ -279,15 +285,45 @@ def _prepend_legend_block(root, findings: list[dict]) -> None:
                 cp.append(_make_legend_run(info["label_ar"], color_hex=info["color"], bold=True, strike=bool(info["strike"])))
                 cp.append(_make_legend_run(f"  ({cnt})", color_hex="334155", bold=False, strike=False))
 
-    # Spacer paragraph after mini-table
+    # One-time usage guide note directly beneath the color-legend table (never repeated inside every comment)
+    p_guide = etree.Element(tag("p"))
+    gp_pr = etree.SubElement(p_guide, tag("pPr"))
+    gp_bdr = etree.SubElement(gp_pr, tag("pBdr"))
+    for side in ("left", "bottom", "right"):
+        etree.SubElement(gp_bdr, tag(side), {tag("val"): "single", tag("sz"): "6", tag("space"): "4", tag("color"): "CBD5E1"})
+    etree.SubElement(gp_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "FFFFFF"})
+    etree.SubElement(gp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "80"})
+    etree.SubElement(gp_pr, tag("bidi"), {tag("val"): "1"})
+    if is_track_mode:
+        p_guide.append(_make_legend_run("طريقة التعامل مع التعديلات في Microsoft Word: ", color_hex="0F172A", bold=True))
+        p_guide.append(
+            _make_legend_run(
+                "التصحيحات المباشرة مفعّلة بنظام تتبع التغييرات؛ انقر بزر الفأرة الأيمن على أي كلمة معدّلة في المتن واختر (قبول/رفض) أو استخدم تبويب مراجعة (Review ← Accept / Reject) مع تفعيل عرض (All Markup). أما التعليقات الجانبية فللشرح والملاحظات العلمية فقط (زرا Reply/Resolve يغلقان التعليق ولا يُعدّلان المتن). وتبقى إحالات التوثيق داخل المتن باللون الأسود القياسي وفق المعايير الأكاديمية الدولية.",
+                color_hex="334155",
+                bold=False,
+            )
+        )
+    else:
+        p_guide.append(_make_legend_run("طريقة التعامل مع هذا الملف: ", color_hex="0F172A", bold=True))
+        p_guide.append(
+            _make_legend_run(
+                "التلوين للمعاينة البصرية حسب فئة الملاحظة دون تعديل تلقائي للمتن (زرا Reply/Resolve في التعليقات يغلقان التعليق فقط). وللقبول والرفض المباشر بضغطة واحدة في Microsoft Word استخدم وضع track-and-comments.",
+                color_hex="334155",
+                bold=False,
+            )
+        )
+
+    # Spacer paragraph after legend block
     p_sp = etree.Element(tag("p"))
     sp_pr = etree.SubElement(p_sp, tag("pPr"))
-    etree.SubElement(sp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "100"})
+    etree.SubElement(sp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "80"})
     etree.SubElement(sp_pr, tag("bidi"), {tag("val"): "1"})
 
     body.insert(0, p_sp)
+    body.insert(0, p_guide)
     body.insert(0, tbl)
     body.insert(0, p_head)
+    return 1 + table_cell_p_count + 1 + 1
 
 P14_REDUNDANCY_PATTERNS = (
     (
@@ -1211,6 +1247,8 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
 
         if red_mode and color_by_category:
             _prepend_legend_block(root, findings)
+        if not red_mode:
+            normalize_colored_citations_to_black(root, track_rpr_change=False)
         changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
         if comments_el is not None:
             changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
@@ -1639,6 +1677,9 @@ def run_unified_review(
             manifest_path=review_manifest,
             citation_graph=citation_graph,
             selected_citation_ids=selected_set,
+            color_by_category=color_by_category,
+            category_palette=CATEGORY_PALETTE,
+            legend_builder=_prepend_legend_block,
         )
         if categorized_report_written:
             res["categorized_report_path"] = categorized_report_written
@@ -1663,6 +1704,9 @@ def run_unified_review(
             track_categories=set(track_categories) if track_categories is not None else None,
             review_run_id=review_run_id,
             manifest_path=review_manifest,
+            color_by_category=color_by_category,
+            category_palette=CATEGORY_PALETTE,
+            legend_builder=_prepend_legend_block,
         )
         if res["tracked_count"] == 0:
             raise ValueError("No eligible edits available for Track Changes")
