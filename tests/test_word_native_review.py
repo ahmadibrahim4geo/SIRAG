@@ -614,6 +614,61 @@ class TestWordNativeReview(unittest.TestCase):
                     cols = doc_xml.xpath(f".//w:body//w:p/w:r[contains(w:t, '{needle}')]/w:rPr/w:color/@w:val", namespaces=NS)
                     self.assertEqual(cols, ["000000"], f"Expected #000000 in formatted docx for {needle}, got {cols}")
 
+    def test_bracketed_numeric_and_english_colored_citations_normalized_to_black(self):
+        from docx import Document
+        from docx.shared import RGBColor
+        import unified_docx_review as udr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "intl_citations.docx"
+            out_stage1 = root / "intl_stage1.docx"
+            out_stage2 = root / "intl_stage2.docx"
+
+            d = Document()
+            p0 = d.add_paragraph()
+            p0.add_run("Solar irradiance increased significantly ")
+            r_en = p0.add_run("(Smith et al., 2024, p. 12)")
+            r_en.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            p0.add_run(" and confirmed by IEEE measurements ")
+            r_ieee = p0.add_run("[1]")
+            r_ieee.font.color.rgb = RGBColor(0x1D, 0x4E, 0xD8)
+            p0.add_run(" وكذلك إحصاءات الطاقة ")
+            r_ar_brk = p0.add_run("[١٢-١٥]")
+            r_ar_brk.font.color.rgb = RGBColor(0x00, 0x80, 0x00)
+            p0.add_run(" مع إستخدام نموذج محلي ")
+            r_keep = p0.add_run("(editorial highlight)")
+            r_keep.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            d.save(src)
+
+            # Stage 1 flags all 3 colored international/bracketed citations without mutating their color
+            r1 = udr.run_unified_review(
+                src,
+                mode="red-comments",
+                target=out_stage1,
+                categories=["spelling", "citation"],
+                color_by_category=True,
+                author_by_category=True,
+            )
+            self.assertGreaterEqual(r1["marked_count"], 4)  # 1 spelling + 3 colored citations
+
+            # Stage 2 clean-revised-copy normalizes all 3 colored citations to #000000 while keeping non-citation red text
+            r2 = udr.run_unified_review(
+                src,
+                mode="clean-revised-copy",
+                target=out_stage2,
+                categories=["spelling", "citation"],
+                approved=True,
+            )
+            self.assertEqual(r2["citations_normalized_to_black_count"], 3)
+            with zipfile.ZipFile(out_stage2) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                for needle in ("Smith et al., 2024", "[1]", "[١٢-١٥]"):
+                    cols = doc_xml.xpath(f".//w:body//w:p/w:r[contains(w:t, '{needle}')]/w:rPr/w:color/@w:val", namespaces=NS)
+                    self.assertEqual(cols, ["000000"], f"Expected #000000 for {needle}, got {cols}")
+                keep_cols = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'editorial highlight')]/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertEqual(keep_cols, ["C00000"])
+
 
 if __name__ == "__main__":
     unittest.main()
