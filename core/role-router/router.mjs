@@ -236,8 +236,8 @@ function detectDeliverableProfile(raw, p) {
   if (has(/(?:صحح|تصحيح).*(?:بالاحمر|احمر)|red[-_\s]corrected/iu) && !profiles.includes("annotated-full-copy")) {
     profiles.push("red-corrected-copy");
   }
-  if (has(/(?:تعقب\s+التغييرات|track\s*changes)/iu)) {
-    profiles.push("track-changes");
+  if (has(/(?:تعقب\s+التغييرات|تتبع\s+التغييرات|تعديلات\s+متعقب[ةه]|تعديلات\s+قابل[ةه]\s+للقبول|قبول\s+ورفض|قبول\s+أو\s+رفض|مراجع[ةه]\s+وورد\s+تفاعلي[ةه]|track[-_\s]?and[-_\s]?comments|track\s*changes)/iu)) {
+    profiles.push("track-and-comments");
   }
   if (has(/(?:نسخ[ةه]\s+نظيف[ةه]|clean[-_\s]revised|clean\s+copy)/iu)) {
     profiles.push("clean-revised-copy");
@@ -258,7 +258,7 @@ function detectDeliverableProfile(raw, p) {
     profiles.push("audit-report");
   }
   const primary = profiles[0] || "audit-report";
-  const isApply = ["clean-revised-copy", "red-corrected-copy", "track-changes", "production-final"].includes(primary) &&
+  const isApply = ["clean-revised-copy", "red-corrected-copy", "track-and-comments", "track-changes", "production-final"].includes(primary) &&
     !has(/(?:ماتعدلش|لا\s+تعدل|لا\s+تغير|دون\s+تعديل|من\s+غير\s+تعديل|اقتراحات\s+فقط|report\s+only)/iu);
   return {
     profile: primary,

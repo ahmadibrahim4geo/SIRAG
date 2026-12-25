@@ -26,7 +26,7 @@ If native rendering or document preservation cannot be verified, disclose limits
 Detailed governing requirements: [master plan §23](../../docs/SIRAG_MASTER_DEVELOPMENT_PLAN_v1.0.md). Optional local tools: [tool documentation](../../docs/EXECUTABLE_TOOLS.md). If the standalone package lacks the full resources, use manual guidance or report unavailable capability. No native engine or host certification is implied.
 
 ## Tested local implementation path
-For eligible single-run replacements, `scripts/word_revisions.py` creates real `w:ins`/`w:del` markup on a new DOCX. Structural tests passed; native Word accept/reject and complex document support remain untested.
+For interactive Microsoft Word `.docx` editorial review, default to `scripts/unified_docx_review.py --mode track-and-comments` (backed by `scripts/word_native_review.py`), which creates exact span-level OOXML Track Changes (`w:del`/`w:ins`) across runs and table cells (actionable via Microsoft Word's native **Accept / Reject** buttons, verified on Windows Word COM via `scripts/verify_word_native_review_com.py`) plus clean RTL rationale/scientific comments (`commentsExtended.xml` preserved) and round-trip `decision-audit`. Legacy `scripts/word_revisions.py` and `scripts/review_modes.py` remain bounded single-run helpers; passive `red-comments`/`comments-only` only show `Reply`/`Resolve` in Word and never apply text edits.
 See [Native extensions](../../docs/NATIVE_EXTENSIONS.md) for invocation and limitations.
 
 ## Additional validated component path

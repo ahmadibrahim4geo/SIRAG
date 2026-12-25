@@ -98,7 +98,7 @@ The Node JSON-RPC 2.0 server (`node scripts/sirag_mcp.mjs`) exposes **44 tools**
 6. `sirag_source_learning_plan` — builds analytical source-learning matrices separating `FULL_TEXT/ABSTRACT` from `METADATA_ONLY` and excluding `UNAVAILABLE`.
 7. `sirag_search_methods` — searches SIRAG's 101 baseline method cards (part of 128 tracked methods including 27 v2.0 methods).
 8. `sirag_advisory_session` — bidirectional research dialogue, product and outline decisions, and research-board role evidence. See the [dialogue actions](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board).
-9. `sirag_review_manuscript` — reviews raw text or `.docx` manuscripts (`audit`, `mark-red`, `red-comments`, `track`, `corrected-copy`, `corrected-paragraphs` with explicit approval flags for writing).
+9. `sirag_review_manuscript` — reviews raw text or `.docx` manuscripts (recommended default for Microsoft Word: `track-and-comments` for native Accept/Reject Track Changes + RTL comments; also supports `audit`, `track`, `decision-audit`, `clean-revised-copy`, `corrected-paragraphs`, and explicit visual-only `mark-red`/`red-comments` with explicit approval flags for writing).
 10. `sirag_build_formatted_docx` — builds formatted academic DOCX manuscripts with profile fallback transparency (`write_approved: true` required).
 11. `sirag_audit_academic_evidence` — validates claim, paragraph, source and objective links in a structured ledger.
 12. `sirag_review_flow` — reconciles systematic review counts, dual-rater Cohen's `kappa`, and domain-bound Risk of Bias (`RoB 2` / `ROBINS-I` / `NOS` / `QUADAS-2`).

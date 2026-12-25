@@ -62,23 +62,24 @@ SIRAG_REVIEW_BLOCK_MARKERS = (
 CATEGORY_PALETTE = {
     "spelling": {"color": "C00000", "label_ar": "خطأ إملائي قطعي", "strike": False},
     "grammar": {"color": "1D4ED8", "label_ar": "خطأ نحوي/صرفي", "strike": False},
-    "punctuation": {"color": "0F766E", "label_ar": "علامات الترقيم", "strike": False},
-    "style": {"color": "B45309", "label_ar": "ركاكة وتحسين أسلوب", "strike": False},
+    "punctuation": {"color": "4D7C0F", "label_ar": "علامات الترقيم", "strike": False},
+    "style": {"color": "0E7490", "label_ar": "ركاكة وتحسين أسلوب", "strike": False},
     "redundancy": {"color": "7C3AED", "label_ar": "حشو وتكرار يُستغنى عنه", "strike": True},
     "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "strike": True},
     "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "strike": True},
     "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "strike": False},
-    "terminology": {"color": "0369A1", "label_ar": "مصطلحات وتوحيد معجمي", "strike": False},
-    "methodology": {"color": "0F4C81", "label_ar": "ملاحظة منهجية", "strike": False},
-    "scientific_hedging": {"color": "0F4C81", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
-    "scientific": {"color": "8B0000", "label_ar": "تنبيه علمي/دلالي", "strike": False},
+    "terminology": {"color": "0F766E", "label_ar": "مصطلحات وتوحيد معجمي", "strike": False},
+    "methodology": {"color": "334155", "label_ar": "ملاحظة منهجية", "strike": False},
+    "scientific_hedging": {"color": "334155", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
+    "scientific": {"color": "DB2777", "label_ar": "تنبيه علمي/دلالي", "strike": False},
 }
 
 
 def _category_style(category: str, classification: str = "", *, color_by_category: bool = False) -> tuple[str, bool, str]:
-    info = CATEGORY_PALETTE.get(category)
-    if info is None and classification == "SCIENTIFIC_REVIEW":
+    if classification == "SCIENTIFIC_REVIEW" and category != "scientific_hedging":
         info = CATEGORY_PALETTE["scientific"]
+    else:
+        info = CATEGORY_PALETTE.get(category)
     if info is None:
         info = CATEGORY_PALETTE["spelling"]
     if not color_by_category:
@@ -120,13 +121,13 @@ def build_categorized_report_markdown(audit_result: dict) -> str:
         for f in buckets["redundancy"]
     )
     sections = [
-        ("diacritization", "1. تغييرات التشكيل والضبط (#0B4D2C — أخضر)"),
+        ("diacritization", "1. تغييرات التشكيل والضبط (#0B4D2C — أخضر زمردي)"),
         ("spelling", "2. الأخطاء الإملائية القطعية (#C00000 — أحمر)"),
         ("grammar", "3. الأخطاء النحوية والصرفية والترقيم (#1D4ED8 — أزرق)"),
-        ("style", "4. العبارات الركيكة وتصحيحها الأسلوبي (#B45309 — عنبري)"),
+        ("style", "4. العبارات الركيكة وتصحيحها الأسلوبي (#0E7490 — تركواز داكن)"),
         ("redundancy", f"5. الحشو والتكرار القابل للاستغناء عنه (#7C3AED — بنفسجي مشطوب | وفر تقديري: {saved_words} كلمة)"),
-        ("scientific_hedging", "6. التحوّط العلمي ومعايرة قوة الادعاء (#0F4C81 — كحلي)"),
-        ("scientific", "7. التنبيهات العلمية والدلالية (#8B0000)"),
+        ("scientific_hedging", "6. التحوّط العلمي ومعايرة قوة الادعاء (#334155 — رمادي أردوازي)"),
+        ("scientific", "7. التنبيهات العلمية والدلالية (#DB2777 — وردي/بينك)"),
     ]
     lines = [
         "# التقرير اللغوي المفروز — سِرَاج (SIRAG Categorized Review Report)",
@@ -161,40 +162,132 @@ def build_categorized_report_markdown(audit_result: dict) -> str:
     return "\n".join(lines)
 
 
+def _make_legend_run(
+    text: str,
+    *,
+    color_hex: str | None = None,
+    bold: bool = False,
+    strike: bool = False,
+    rtl: bool = True,
+) -> etree._Element:
+    """Create a schema-clean RTL/ar-SA legend run with w:noProof (no red spellcheck squiggles)."""
+    r_el = etree.Element(tag("r"))
+    r_pr = etree.SubElement(r_el, tag("rPr"))
+    if bold:
+        etree.SubElement(r_pr, tag("b"))
+        etree.SubElement(r_pr, tag("bCs"))
+    if strike:
+        etree.SubElement(r_pr, tag("strike"), {tag("val"): "1"})
+    if color_hex:
+        etree.SubElement(r_pr, tag("color"), {tag("val"): color_hex.upper()})
+    etree.SubElement(r_pr, tag("noProof"))
+    if rtl:
+        etree.SubElement(r_pr, tag("rtl"))
+        etree.SubElement(r_pr, tag("lang"), {tag("val"): "en-US", tag("bidi"): "ar-SA"})
+    else:
+        etree.SubElement(r_pr, tag("lang"), {tag("val"): "en-US"})
+    t_el = etree.SubElement(r_el, tag("t"))
+    t_el.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t_el.text = text
+    return r_el
+
+
 def _prepend_legend_block(root, findings: list[dict]) -> None:
-    """Prepend RTL color legend & category counts block to body in color-by-category deliverables."""
+    """Prepend a clean RTL shaded header + 2-column bordered mini-table legend (no BiDi scrambling or squiggles)."""
     body = root.find(tag("body"))
     if body is None:
         return
     counts: dict[str, int] = {}
     for f in findings:
-        k = "scientific" if f.get("classification") == "SCIENTIFIC_REVIEW" else f.get("category", "style")
-        if k in ("padding", "digression"):
+        cat_raw = f.get("category", "style")
+        if cat_raw == "scientific_hedging":
+            k = "scientific_hedging"
+        elif f.get("classification") == "SCIENTIFIC_REVIEW":
+            k = "scientific"
+        elif cat_raw in ("padding", "digression"):
             k = "redundancy"
+        elif cat_raw in CATEGORY_PALETTE:
+            k = cat_raw
+        else:
+            k = "style"
         counts[k] = counts.get(k, 0) + 1
-    p_el = etree.Element(tag("p"))
-    p_pr = etree.SubElement(p_el, tag("pPr"))
+
+    ordered_cats = [
+        cat
+        for cat in (
+            "spelling",
+            "grammar",
+            "punctuation",
+            "style",
+            "redundancy",
+            "diacritization",
+            "scientific",
+            "scientific_hedging",
+            "methodology",
+            "terminology",
+        )
+        if counts.get(cat, 0) > 0
+    ]
+
+    # Header paragraph at w:body/w:p[1] (clean RTL, shaded, no spellcheck squiggles)
+    p_head = etree.Element(tag("p"))
+    p_pr = etree.SubElement(p_head, tag("pPr"))
+    etree.SubElement(p_pr, tag("keepNext"))
+    p_bdr = etree.SubElement(p_pr, tag("pBdr"))
+    for side in ("top", "left", "right"):
+        etree.SubElement(p_bdr, tag(side), {tag("val"): "single", tag("sz"): "6", tag("space"): "4", tag("color"): "CBD5E1"})
+    etree.SubElement(p_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "F1F5F9"})
+    etree.SubElement(p_pr, tag("spacing"), {tag("before"): "60", tag("after"): "0"})
     etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
-    r_head = etree.SubElement(p_el, tag("r"))
-    r_pr_h = etree.SubElement(r_head, tag("rPr"))
-    etree.SubElement(r_pr_h, tag("b"))
-    t_h = etree.SubElement(r_head, tag("t"))
-    t_h.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
-    t_h.text = "[مفتاح الألوان وملخص الفئات — SIRAG] "
-    for cat in ("diacritization", "spelling", "grammar", "style", "redundancy", "scientific"):
-        info = CATEGORY_PALETTE[cat]
-        cnt = counts.get(cat, 0)
-        if cnt == 0:
-            continue
-        r_c = etree.SubElement(p_el, tag("r"))
-        r_pr = etree.SubElement(r_c, tag("rPr"))
-        etree.SubElement(r_pr, tag("color"), {tag("val"): info["color"]})
-        if info["strike"]:
-            etree.SubElement(r_pr, tag("strike"), {tag("val"): "1"})
-        t_c = etree.SubElement(r_c, tag("t"))
-        t_c.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
-        t_c.text = f"■ {info['label_ar']} ({cnt})  "
-    body.insert(0, p_el)
+    p_head.append(_make_legend_run(f"[مفتاح الألوان وملخص الفئات — SIRAG]  |  إجمالي الملاحظات: {sum(counts.values())}", color_hex="0F172A", bold=True))
+
+    if not ordered_cats:
+        body.insert(0, p_head)
+        return
+
+    # 2-column RTL bordered mini-table isolating every category cleanly
+    tbl = etree.Element(tag("tbl"))
+    tbl_pr = etree.SubElement(tbl, tag("tblPr"))
+    etree.SubElement(tbl_pr, tag("tblW"), {tag("w"): "5000", tag("type"): "pct"})
+    etree.SubElement(tbl_pr, tag("bidiVisual"))
+    tbl_bdr = etree.SubElement(tbl_pr, tag("tblBorders"))
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        etree.SubElement(tbl_bdr, tag(side), {tag("val"): "single", tag("sz"): "4", tag("space"): "0", tag("color"): "CBD5E1"})
+    tbl_mar = etree.SubElement(tbl_pr, tag("tblCellMar"))
+    for side, w_val in (("top", "70"), ("bottom", "70"), ("left", "120"), ("right", "120")):
+        etree.SubElement(tbl_mar, tag(side), {tag("w"): w_val, tag("type"): "dxa"})
+
+    for idx in range(0, len(ordered_cats), 2):
+        tr = etree.SubElement(tbl, tag("tr"))
+        pair = ordered_cats[idx : idx + 2]
+        while len(pair) < 2:
+            pair.append(None)
+        for cat in pair:
+            tc = etree.SubElement(tr, tag("tc"))
+            tc_pr = etree.SubElement(tc, tag("tcPr"))
+            etree.SubElement(tc_pr, tag("tcW"), {tag("w"): "2500", tag("type"): "pct"})
+            etree.SubElement(tc_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "F8FAFC"})
+            cp = etree.SubElement(tc, tag("p"))
+            cp_pr = etree.SubElement(cp, tag("pPr"))
+            etree.SubElement(cp_pr, tag("spacing"), {tag("before"): "20", tag("after"): "20"})
+            etree.SubElement(cp_pr, tag("bidi"), {tag("val"): "1"})
+            if cat is not None:
+                info = CATEGORY_PALETTE[cat]
+                cnt = counts[cat]
+                # Isolate colored square (never struck through), colored label, and neutral count
+                cp.append(_make_legend_run("■ ", color_hex=info["color"], bold=True, strike=False))
+                cp.append(_make_legend_run(info["label_ar"], color_hex=info["color"], bold=True, strike=bool(info["strike"])))
+                cp.append(_make_legend_run(f"  ({cnt})", color_hex="334155", bold=False, strike=False))
+
+    # Spacer paragraph after mini-table
+    p_sp = etree.Element(tag("p"))
+    sp_pr = etree.SubElement(p_sp, tag("pPr"))
+    etree.SubElement(sp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "100"})
+    etree.SubElement(sp_pr, tag("bidi"), {tag("val"): "1"})
+
+    body.insert(0, p_sp)
+    body.insert(0, tbl)
+    body.insert(0, p_head)
 
 P14_REDUNDANCY_PATTERNS = (
     (
@@ -620,7 +713,7 @@ def _eligible_paragraphs(root):
             excluded.append({"paragraph_index": i, "reason": "protected_xml_construct"})
             continue
         runs = p.findall(tag("r"))
-        if any(len(r.findall(tag("t"))) != 1 or any(ch.tag not in (tag("rPr"), tag("t")) for ch in r) for r in runs) or any(ch.tag not in (tag("pPr"), tag("r")) for ch in p):
+        if any(len(r.findall(tag("t"))) != 1 or any(ch.tag not in (tag("rPr"), tag("t")) for ch in r) for r in runs) or any(ch.tag not in (tag("pPr"), tag("r"), tag("proofErr")) for ch in p):
             excluded.append({"paragraph_index": i, "reason": "complex_run_or_child"})
             continue
         eligible[i] = p
@@ -864,6 +957,8 @@ def _populate_comment_paragraph(cp: etree._Element, text: str) -> None:
 
 
 def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_red=True, comment_author="Reviewer", color_by_category=False):
+    for pe in list(p.findall(tag("proofErr"))):
+        p.remove(pe)
     orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
     limit = len(orig_text)
     applied_ids = []
@@ -1035,6 +1130,8 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
         by_category: dict[str, list[str]] = {}
         for p_idx in sorted(by_para):
             p = paragraphs[p_idx]
+            for pe in list(p.findall(tag("proofErr"))):
+                p.remove(pe)
             orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
             expected_text = orig_text
             for f in sorted(by_para[p_idx], key=lambda x: x["location"]["start"], reverse=True):
@@ -1303,7 +1400,7 @@ def run_unified_review(
                 dom_cat = cats_in_para[0] if len(cats_in_para) == 1 else "style"
                 prop_hex, _, _ = _category_style(dom_cat, group[0].get("classification", ""), color_by_category=color_by_category)
                 p_prop = _build_red_proposal_paragraph(proposal_line, color_hex=prop_hex if color_by_category else "C00000", italic=False)
-                p_reason = _build_red_proposal_paragraph(reason_line, color_hex="8B0000", italic=True)
+                p_reason = _build_red_proposal_paragraph(reason_line, color_hex="DB2777" if color_by_category else "8B0000", italic=True)
                 p.addnext(p_reason)
                 p.addnext(p_prop)
 
@@ -1418,6 +1515,7 @@ def run_unified_review(
             "commented_count": len(commented_ids),
             "commented_finding_ids": commented_ids,
             **citation_report,
+            "word_actionability_note": "Passive comments-only mode: clicking Reply or Resolve in Microsoft Word does not edit manuscript text. Use mode='track-and-comments' for native Word Accept/Reject Track Changes.",
             "native_rendering": "NOT_RUN",
         }
 
@@ -1466,6 +1564,7 @@ def run_unified_review(
             "unreviewed_parts": audit["unreviewed_parts"],
             "paragraphs_excluded": audit["paragraphs_excluded"],
             "native_rendering": "NOT_RUN",
+            "word_actionability_note": "Passive visual/comment mode: clicking Reply or Resolve in Microsoft Word does not edit manuscript text. Use mode='track-and-comments' for native Word Accept/Reject Track Changes.",
             "limitations": "Original text unchanged; #C00000 marking applied cleanly on copy. Visual rendering in Microsoft Word/LibreOffice requires separate inspection.",
         }
 

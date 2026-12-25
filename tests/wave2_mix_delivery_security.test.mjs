@@ -6,13 +6,14 @@ import path from "node:path";
 import test from "node:test";
 
 import {
+  DELIVERABLE_PROFILES,
   compileMixPlan,
   exportMixProfile,
   isMixProfileValidForSource,
   renderAdaptiveMixMenu,
 } from "../core/role-router/mix-planner.mjs";
 import { setMixSelection, startSession } from "../core/role-router/advisory-session.mjs";
-import { extractTaskContract } from "../core/role-router/router.mjs";
+import { classifyNaturalIntent, extractTaskContract } from "../core/role-router/router.mjs";
 import {
   adaptManifestV1ToV2,
   deliveryGate,
@@ -96,6 +97,29 @@ test("Wave 2 Mix Mode: deterministic 6-stage order, Scope Lock, Tiered Apply Pol
   assert.equal(menu.mode, "mix");
   assert.ok(menu.presets.length >= 4);
   assert.ok(menu.text_menu.includes("scientific_hedging"));
+  assert.ok(DELIVERABLE_PROFILES.includes("track-and-comments"));
+  assert.ok(menu.text_menu.includes("track-and-comments"));
+
+  // Default Microsoft Word editorial presets & apply fallback use track-and-comments (Accept/Reject + RTL comments)
+  const thesisPlan = compileMixPlan({ preset: "thesis-pre-submission" });
+  assert.equal(thesisPlan.valid, true);
+  assert.equal(thesisPlan.single_select.deliverable_profile, "track-and-comments");
+  assert.equal(thesisPlan.unified_docx_review_spec.mode, "track-and-comments");
+  assert.equal(thesisPlan.unified_docx_review_spec.author_by_category, true);
+  assert.equal(thesisPlan.unified_docx_review_spec.attach_rationale_comments, true);
+
+  const applyFallback = compileMixPlan({
+    selected_categories: ["spelling", "grammar"],
+    single_select: { write_mode: "apply" },
+  });
+  assert.equal(applyFallback.valid, true);
+  assert.equal(applyFallback.single_select.deliverable_profile, "track-and-comments");
+
+  // Natural-language Arabic & English routing maps Word Track Changes / Accept-Reject intents to track-and-comments
+  const nlTrackAr = classifyNaturalIntent("راجع الملف بتتبع التغييرات عشان أعمل قبول ورفض في وورد");
+  assert.equal(nlTrackAr.deliverable_profile, "track-and-comments");
+  const nlTrackEn = classifyNaturalIntent("Review this docx with Track Changes");
+  assert.equal(nlTrackEn.deliverable_profile, "track-and-comments");
 });
 
 test("Wave 2 Mix Mode integrates cleanly with advisory-session and router autonomy detection", () => {

@@ -42,6 +42,7 @@ export const ALKP_MODES = Object.freeze(["OFF", "AUTO", "LITE", "STANDARD", "EXP
 export const WRITE_MODES = Object.freeze(["suggest", "apply"]);
 export const DELIVERABLE_PROFILES = Object.freeze([
   "audit",
+  "track-and-comments",
   "color-by-category",
   "annotated-full-copy",
   "track",
@@ -55,7 +56,7 @@ export const MIX_PRESETS = Object.freeze({
     label_ar: "مراجعة رسالة قبل التسليم",
     label_en: "Thesis pre-submission review",
     selected_categories: ["spelling", "grammar", "punctuation", "redundancy", "style", "scientific_hedging", "contradiction", "numbering"],
-    single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "color-by-category" },
+    single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "track-and-comments" },
   },
   "paper-publication-ready": {
     label_ar: "تجهيز ورقة للنشر العلمي",
@@ -67,7 +68,7 @@ export const MIX_PRESETS = Object.freeze({
     label_ar: "ضبط لغوي وتشكيل احترافي",
     label_en: "Arabic proofreading & diacritization",
     selected_categories: ["spelling", "grammar", "punctuation", "diacritization"],
-    single_select: { diacritization_mode: "D2", alkp_mode: "LITE", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "color-by-category" },
+    single_select: { diacritization_mode: "D2", alkp_mode: "LITE", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "track-and-comments" },
   },
   "geospatial-research-audit": {
     label_ar: "تدقيق بحث جغرافي/مكاني شامل",
@@ -129,7 +130,8 @@ export function renderAdaptiveMixMenu({ hasDocx = true, hasGis = false, locale =
         return `- **${g.title}**: ` + g.items.map((it, idx) => `(${idx + 1}) ${it.label} [\`${it.id}\`]`).join(" · ");
       }
       if (g.options) return `- **${g.title}**: ${g.options.join(" | ")}`;
-      return `- **${g.title}**: ${g.write_modes.join("/")} — ${g.deliverable_profiles.join(" | ")}`;
+      return `- **${g.title}**: ${g.write_modes.join("/")} — ${g.deliverable_profiles.join(" | ")}`
+        + (isAr ? " (الموصى به لـ Microsoft Word: `track-and-comments` لأزرار قبول/رفض التعديلات + تعليقات الشرح)" : " (Recommended for Microsoft Word: `track-and-comments` for native Accept/Reject Track Changes + rationale comments)");
     }),
   ];
 
@@ -164,7 +166,12 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
   const diaMode = single.diacritization_mode ?? (uniqueCats.includes("diacritization") ? "D1" : "D0");
   const alkpMode = single.alkp_mode ?? (uniqueCats.includes("style") ? "STANDARD" : "OFF");
   const writeMode = single.write_mode ?? "suggest";
-  const deliverableProfile = single.deliverable_profile ?? (writeMode === "suggest" ? "audit" : "color-by-category");
+  const explicitDeliverable = rawSelection.single_select?.deliverable_profile;
+  const deliverableProfile =
+    explicitDeliverable ??
+    (presetId === "custom"
+      ? (writeMode === "suggest" ? "audit" : "track-and-comments")
+      : (single.deliverable_profile ?? (writeMode === "suggest" ? "audit" : "track-and-comments")));
   const scopeGranularity = rawSelection.scope_granularity || "document";
 
   if (!DIACRITIZATION_LEVELS.includes(diaMode)) throw Error(`Invalid diacritization_mode: ${diaMode}`);
@@ -176,7 +183,7 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
   // Conflict Guard
   const conflicts = [];
   const warnings = [];
-  const mutatingProfiles = new Set(["color-by-category", "annotated-full-copy", "track", "clean-revised-copy", "corrected-paragraphs"]);
+  const mutatingProfiles = new Set(["track-and-comments", "color-by-category", "annotated-full-copy", "track", "clean-revised-copy", "corrected-paragraphs"]);
   if (writeMode === "suggest" && mutatingProfiles.has(deliverableProfile)) {
     conflicts.push({
       code: "WRITE_MODE_PROFILE_CONFLICT",
@@ -300,6 +307,8 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
     unified_docx_review_spec: {
       mode: deliverableProfile === "color-by-category" ? "mark-red" : deliverableProfile,
       color_by_category: deliverableProfile === "color-by-category",
+      author_by_category: deliverableProfile === "track-and-comments" || deliverableProfile === "track",
+      attach_rationale_comments: deliverableProfile === "track-and-comments",
       categories: reviewCats,
       diacritization_mode: diaMode === "D0" ? null : diaMode,
       alkp_mode: alkpMode,

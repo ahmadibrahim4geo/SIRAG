@@ -91,7 +91,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 6. `sirag_source_learning_plan` — بناء مصفوفة التعلّم من المصادر وفصل `FULL_TEXT/ABSTRACT` عن `METADATA_ONLY` واستبعاد `UNAVAILABLE`.
 7. `sirag_search_methods` — البحث في موسوعة البطاقات المنهجية الـ101 الأساسية (ضمن `128` منهجية متتبَّعة بإضافة `27` منهجية v2.0).
 8. `sirag_advisory_session` — إدارة الحوار وقرارات المنتج والخطة وأدلة أدوار الهيئة البحثية. [خطوات التشغيل](../docs/RESEARCH_PRODUCTION_ROUTES.md#researcher-dialogue-and-research-board)
-9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (`audit` / `mark-red` / `red-comments` / `track` / `corrected-copy` / `corrected-paragraphs` مع اشتراط `write_approved: true` و`edits_approved: true` في أوضاع التعديل).
+9. `sirag_review_manuscript` — مراجعة النصوص أو ملفات `.docx` عبر محرك التدقيق الموحد (الافتراضي الموصى به لـ Microsoft Word: `track-and-comments` لأزرار القبول والرفض `Accept/Reject` + تعليقات الشرح العربية؛ مع دعم `audit` / `track` / `decision-audit` / `clean-revised-copy` / `corrected-paragraphs` والأوضاع البصرية الصامتة `mark-red` / `red-comments` عند الطلب الصريح).
 10. `sirag_build_formatted_docx` — بناء ملف DOCX أكاديمي منسّق وفق بروفايل الخطوط المختار عبر `rigor_to_docx.py` (يتطلب `write_approved: true`).
 11. `sirag_audit_academic_evidence` — فحص روابط الادعاءات والفقرات والمصادر والأهداف.
 12. `sirag_review_flow` — مطابقة سجلات الدراسات وأعداد المراجعة المنهجية وحساب اتفاق المحكمين (`Cohen's kappa`) وتدقيق `RoB 2`/`ROBINS-I`/`NOS`/`QUADAS-2`.
@@ -140,7 +140,7 @@ python -m zipfile -e dist/native/sirag-codex-plugin-dev.zip dist/native
 
 ### مثال (ب): تدقيق مخطوطة DOCX وتمييز الأخطاء باللون الأحمر دون تغيير النص الأصلي
 - **المستخدم:** `/sirag أفحص الملف manuscript.docx وميّز الأخطاء الإملائية والنحوية باللون الأحمر، واضبط الأسلوب مع الحفاظ على التوثيق.`
-- **SIRAG:** يشرح الفارق بين `CONFIRMED_ERROR` و`STYLE_SUGGESTION`، يطلب اختيار وضع المخرجات (`mark-red` أو `red-comments` أو `track` أو `corrected-copy` أو `corrected-paragraphs`)، ويحفظ النسخة الأصلية ببصمة SHA-256 قبل إنشاء النسخة المراجعة.
+- **SIRAG:** يشرح الفارق بين `CONFIRMED_ERROR` و`STYLE_SUGGESTION`، يرشّح الوضع التفاعلي الافتراضي لـ Microsoft Word (`track-and-comments` بأزرار قبول/رفض التعديلات وتعليقات الشرح، مع خيارات `mark-red` أو `red-comments` أو `clean-revised-copy` أو `corrected-paragraphs` عند الطلب الصريح)، ويحفظ النسخة الأصلية ببصمة SHA-256 قبل إنشاء النسخة المراجعة.
 
 ### مثال (ج): تجميع مصادر الطيران المجانية والجزئية والمدفوعة في تقرير أكاديمي
 - **المستخدم:** `$sirag جهّز تقريرًا علميًا بمصادر تحميل بيانات المطارات والخطوط الجوية والمجالات الجوية مصنفة حسب المجانية والقيود.`

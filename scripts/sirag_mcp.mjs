@@ -646,14 +646,18 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_review_manuscript",
-    description: "Review raw text or an authorized .docx manuscript via SIRAG's unified spelling/grammar/rhetoric/redline engine. File output modes require write_approved=true and an explicit new target_path.",
+    description: "Review raw text or an authorized .docx manuscript via SIRAG's unified spelling/grammar/rhetoric/redline engine. File output modes require write_approved=true and an explicit new target_path. For interactive Microsoft Word review where the researcher expects clickable Accept / Reject buttons, ALWAYS prefer mode='track-and-comments' (with author_by_category=true); passive modes ('red-comments', 'mark-red', 'comments-only') ONLY highlight text or attach Word comments (Reply/Resolve only — clicking Reply/Resolve in Microsoft Word NEVER applies text changes).",
     inputSchema: {
       type: "object",
       properties: {
         source_path: { type: "string" },
         session_state: { type: "object" },
         text: { type: "string" },
-        mode: { type: "string", enum: ["audit", "mark-red", "red-comments", "comments-only", "red-corrected-copy", "annotated-full-copy", "track", "track-and-comments", "decision-audit", "corrected-copy", "clean-revised-copy", "corrected-paragraphs"] },
+        mode: {
+          type: "string",
+          enum: ["audit", "track-and-comments", "track", "decision-audit", "annotated-full-copy", "clean-revised-copy", "corrected-copy", "red-corrected-copy", "corrected-paragraphs", "mark-red", "red-comments", "comments-only"],
+          description: "Output mode. Recommended default for Microsoft Word review copies: 'track-and-comments' (genuine OOXML Track Changes w:del/w:ins for Accept/Reject on direct fixes + clean RTL Comments for rationale and scientific/style notes). Use 'red-comments'/'mark-red'/'comments-only' ONLY when the researcher explicitly requests non-actionable highlighting or margin comments without Track Changes."
+        },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
         track_categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },

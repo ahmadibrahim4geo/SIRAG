@@ -295,12 +295,20 @@ def format_researcher_comment_lines(
         lines.append(("السبب: ", rationale))
         if diff_summary:
             lines.append(("تفصيل الضبط: ", diff_summary))
+        lines.append((
+            "للتنفيذ في Word: ",
+            "انقر بزر الفأرة الأيمن على التعديل في المتن ← قبول/رفض (Accept/Reject)، أو من تبويب مراجعة (Review)؛ أزرار Reply/Resolve خاصة بالتعليق فقط.",
+        ))
     else:
         lines.append((f"ملاحظة للمراجعة — {lbl_ar}", ""))
         lines.append(("المشكلة والسبب: ", rationale))
         if isinstance(suggestion, str) and suggestion != original:
             sugg_text = "حذف العبارة" if suggestion == "" else f"«{suggestion}»"
             lines.append(("البديل المقترح (بقرار الباحث): ", sugg_text))
+            lines.append((
+                "تنبيه الاستخدام: ",
+                "أُدرجت هذه الملاحظة كتعليق دون تغيير تلقائي للمتن (تتطلب قرار الباحث يدويًا؛ أزرار Reply/Resolve للتعليق فقط).",
+            ))
         else:
             lines.append(("الإجراء المطلوب: ", "قرار الباحث دون تعديل تلقائي على متن النص."))
         if diff_summary:
@@ -463,9 +471,23 @@ def _update_settings_for_native_review(
         return {}
     settings = etree.fromstring(z.read("word/settings.xml"), parser())
     modified = False
-    if enable_track_revisions and settings.find(tag("trackRevisions")) is None:
-        settings.insert(0, etree.Element(tag("trackRevisions")))
-        modified = True
+    if enable_track_revisions:
+        if settings.find(tag("trackRevisions")) is None:
+            settings.insert(0, etree.Element(tag("trackRevisions")))
+            modified = True
+        rev_view = settings.find(tag("revisionView"))
+        if rev_view is None:
+            rev_view = etree.Element(
+                tag("revisionView"),
+                {tag("markup"): "1", tag("comments"): "1", tag("insDel"): "1", tag("formatting"): "1"},
+            )
+            settings.insert(0, rev_view)
+            modified = True
+        else:
+            for attr in ("markup", "comments", "insDel"):
+                if rev_view.get(tag(attr)) == "0":
+                    rev_view.set(tag(attr), "1")
+                    modified = True
     if enable_modern_comment_compat:
         compat = settings.find(tag("compat"))
         if compat is None:
@@ -587,6 +609,9 @@ def apply_native_word_review(
             if not (0 <= p_idx < len(paragraphs)):
                 raise ValueError(f"Paragraph index out of range: {p_idx}")
             p = paragraphs[p_idx]
+            # Strip benign Word spell/grammar squiggle markers on touched paragraphs so splicing runs stays schema-clean
+            for pe in list(p.findall(tag("proofErr"))):
+                p.remove(pe)
             in_table = bool(p.xpath("ancestor::w:tbl", namespaces=NS))
             orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
             expected_accepted = orig_text

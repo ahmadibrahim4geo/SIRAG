@@ -1097,9 +1097,10 @@
                 <label for="wbOutputMode" data-i18n="lblOutputMode">صيغة مخرجات التدقيق / DOCX</label>
                 <select id="wbOutputMode" onchange="buildPrompt()">
                   <option value="auto-research" data-ar="تلقائي حسب الطلب" data-en="Auto by request">تلقائي حسب الطلب</option>
+                  <option value="track-and-comments" data-ar="track-and-comments — تتبع التغييرات + تعليقات RTL (الافتراضي لـ Word: قبول/رفض)" data-en="track-and-comments — Native Track Changes + RTL Comments (Word Accept/Reject default)">track-and-comments — تتبع التغييرات + تعليقات RTL (الافتراضي لـ Word: قبول/رفض)</option>
                   <option value="audit" data-ar="audit — تقرير تدقيق فقط (قراءة فقط)" data-en="audit — Diagnostic report only (read-only)">audit — تقرير تدقيق فقط (قراءة فقط)</option>
-                  <option value="mark-red" data-ar="mark-red — تمييز الأخطاء بالأحمر #C00000" data-en="mark-red — Highlight errors in #C00000 red">mark-red — تمييز الأخطاء بالأحمر #C00000</option>
-                  <option value="red-comments" data-ar="red-comments — تمييز أحمر + تعليقات Word" data-en="red-comments — Red highlight + Word comments">red-comments — تمييز أحمر + تعليقات Word</option>
+                  <option value="mark-red" data-ar="mark-red — تمييز بصري فقط بالأحمر #C00000" data-en="mark-red — Visual-only #C00000 highlight">mark-red — تمييز بصري فقط بالأحمر #C00000</option>
+                  <option value="red-comments" data-ar="red-comments — تمييز بصري + تعليقات فقط (Reply/Resolve دون قبول تلقائي)" data-en="red-comments — Visual highlight + passive comments only (Reply/Resolve)">red-comments — تمييز بصري + تعليقات فقط (Reply/Resolve دون قبول تلقائي)</option>
                   <option value="track" data-ar="track — تتبع التغييرات الحقيقي w:ins/w:del" data-en="track — Native Word Track Changes w:ins/w:del">track — تتبع التغييرات الحقيقي w:ins/w:del</option>
                   <option value="corrected-copy" data-ar="corrected-copy — نسخة مصححة مفصولة + حفظ الأصل" data-en="corrected-copy — Clean approved copy (original preserved)">corrected-copy — نسخة مصححة مفصولة + حفظ الأصل</option>
                   <option value="corrected-paragraphs" data-ar="corrected-paragraphs — الفقرات المعدلة فقط وتلوين التغيير" data-en="corrected-paragraphs — Revised paragraphs with changed words colored">corrected-paragraphs — الفقرات المعدلة فقط وتلوين التغيير</option>
@@ -1278,7 +1279,7 @@
 
             <label class="checkbox-row">
               <input type="checkbox" id="wbColorByCategory" checked onchange="buildPrompt()">
-              <span data-i18n="lblColorByCategory">تمييز الألوان حسب الفئة ومفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ركاكة #B45309 · حشو #7C3AED · تشكيل #0B4D2C)</span>
+              <span data-i18n="lblColorByCategory">تمييز الألوان حسب الفئة وجدول مفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ترقيم #4D7C0F · ركاكة #0E7490 · حشو #7C3AED · تشكيل #0B4D2C · تنبيه علمي #DB2777 · تحوّط #334155)</span>
             </label>
             <label class="checkbox-row">
               <input type="checkbox" id="wbPreserveVoice" checked onchange="buildPrompt()">
@@ -1857,7 +1858,7 @@ const I18N = {
     lblConnectivity: "وضع الاتصال والشبكة",
     lblDeliveryBundle: "حزمة وتنظيم المخرجات",
     lblDiaDiffMode: "عرض فروق التشكيل (DIA Diff)",
-    lblColorByCategory: "تمييز الألوان حسب الفئة ومفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ركاكة #B45309 · حشو #7C3AED · تشكيل #0B4D2C)",
+    lblColorByCategory: "تمييز الألوان حسب الفئة وجدول مفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ترقيم #4D7C0F · ركاكة #0E7490 · حشو #7C3AED · تشكيل #0B4D2C · تنبيه علمي #DB2777 · تحوّط #334155)",
     lblPreserveVoice: "الحفاظ على صوت الباحث وأسلوبه العلمي قدر الإمكان",
     btnAlkpSave: "حفظ التفضيلات محليًا",
     btnAlkpReset: "استعادة الافتراضي",
@@ -1945,7 +1946,7 @@ const I18N = {
     lblConnectivity: "Connectivity & Privacy Mode",
     lblDeliveryBundle: "Output Delivery Bundle",
     lblDiaDiffMode: "Diacritization Diff Display (DIA)",
-    lblColorByCategory: "Color-code categories & top legend (Spelling #C00000 · Grammar #1D4ED8 · Style #B45309 · Padding #7C3AED · DIA #0B4D2C)",
+    lblColorByCategory: "Color-code categories & RTL legend table (Spelling #C00000 · Grammar #1D4ED8 · Punctuation #4D7C0F · Style #0E7490 · Padding #7C3AED · DIA #0B4D2C · Scientific #DB2777 · Hedging #334155)",
     lblPreserveVoice: "Preserve author voice and valid stylistic variants",
     btnAlkpSave: "Save Preferences Locally",
     btnAlkpReset: "Reset Defaults",
@@ -2140,7 +2141,7 @@ const ROUTE_PRESETS = {
   },
   "proofread": {
     modes: ["arabic-proofreading", "english-proofreading", "scientific-review", "contradiction-detection"],
-    cli: "MCP: sirag_review_manuscript | sirag_audit_academic_text\nCLI: python scripts/unified_docx_review.py input.docx --mode mark-red --target reviewed.docx\nCLI: python scripts/unified_docx_review.py input.docx --mode red-comments --target comments.docx",
+    cli: "MCP: sirag_review_manuscript (mode='track-and-comments', author_by_category=true) | sirag_audit_academic_text\nCLI: python scripts/unified_docx_review.py input.docx --mode track-and-comments --author-by-category --target reviewed.docx\nCLI: python scripts/unified_docx_review.py reviewed.docx --mode decision-audit",
     arTask: "مراجعة وتحكيم وتدقيق نص أو مخطوطة علمية (تمييز أحمر #C00000، تعليقات Word، نحو وصرف وبلاغة)",
     enTask: "Perform scoped proofreading (syntax, morphology, rhetoric/grammar, #C00000 DOCX redline & comments)",
     arExtra: "راجع النص الملصق أو الفقرات المختارة من نسخة Word المحددة في الجلسة. اذكر موضع الاقتراح وسببه، واحمِ الأرقام والمراجع. أنشئ نسخة مستقلة فقط عند طلبها.",
@@ -2445,7 +2446,7 @@ function applyPattern(presetKey) {
     document.getElementById("wbIntent").value = "proofread";
     document.getElementById("wbGenre").value = "scientific-review";
     document.getElementById("wbPolicy").value = "REPORT_ONLY";
-    document.getElementById("wbOutputMode").value = "red-comments";
+    document.getElementById("wbOutputMode").value = "track-and-comments";
   } else if (presetKey === "docx-format") {
     clearAll();
     wb.wbWork.value = "format";

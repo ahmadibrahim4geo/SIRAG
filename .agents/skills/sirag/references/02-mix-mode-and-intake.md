@@ -55,9 +55,9 @@ During `Plan` and `Research`, consult the researcher on every proposed map, tabl
 - **Full Research Creation (`research-creation-full` — auto-opened by `Research` after `Plan` approval):**
   - **Always-ON (automatic, zero extra prompts):** Spelling + Grammar + Punctuation + Academic Arabic Style (`ALKP: STANDARD`) + Anti-Padding (`ACR++`) + Scientific Hedging + Contradiction & Numeric Consistency (`N5`) + Citation/Evidence Audit + **Dual Self-Critique (`Role R + Role E`)** + Heading/Numbering/RTL Formatting.
   - **Opt-In Controls (explicit researcher choice):** Diacritization (`D0` none | `D1` critical | `D2` balanced | `D4` full | `D5` case endings), Translation (`none` | `abstract_and_terms` | `bilingual`), Data Source Policy, and Visuals Ownership.
-- **Thesis Pre-Submission (`thesis-pre-submission`):** Spelling + Grammar + Redundancy (`ACR++`) + Formal Arabic Style (`ALKP: STANDARD`) + Scientific Hedging + Contradictions + Numbering/TOC + Color-by-Category DOCX + Categorized Report.
+- **Thesis Pre-Submission (`thesis-pre-submission`):** Spelling + Grammar + Redundancy (`ACR++`) + Formal Arabic Style (`ALKP: STANDARD`) + Scientific Hedging + Contradictions + Numbering/TOC + Native Word Hybrid Review (`track-and-comments` with real Accept/Reject Track Changes + RTL Comments) + Categorized Report.
 - **Paper Publication Ready (`paper-publication-ready`):** Scientific Hedging + Contradictions + Local Citation Audit + Redundancy + Spelling/Grammar/Style + Annotated Full Copy.
-- **Arabic Language & Diacritization (`arabic-language-diacritization`):** Spelling + Grammar + Punctuation + Diacritization (`D1` or `D2`) + Color-by-Category.
+- **Arabic Language & Diacritization (`arabic-language-diacritization`):** Spelling + Grammar + Punctuation + Diacritization (`D1` or `D2`) + Native Word Hybrid Review (`track-and-comments` for clickable Accept/Reject in Microsoft Word).
 - **Geospatial Research Audit (`geospatial-research-audit`):** Scientific Hedging + Maps/CRS Audit + Tables/Stats Audit + Contradictions + Language + Numbering.
 - **Custom Mix (`custom`):** Researcher checks only the desired items.
 

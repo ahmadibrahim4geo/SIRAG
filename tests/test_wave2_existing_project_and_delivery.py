@@ -89,7 +89,9 @@ class TestWave2ExistingProjectAndDelivery(unittest.TestCase):
             self.assertEqual(v2["reused_raw_dir"], "Raw_Data")
 
     def test_scientific_hedging_color_and_categorized_report_section(self):
-        self.assertEqual(unified_docx_review.CATEGORY_PALETTE["scientific_hedging"]["color"], "0F4C81")
+        self.assertEqual(unified_docx_review.CATEGORY_PALETTE["scientific_hedging"]["color"], "334155")
+        self.assertEqual(unified_docx_review.CATEGORY_PALETTE["scientific"]["color"], "DB2777")
+        self.assertEqual(unified_docx_review.CATEGORY_PALETTE["style"]["color"], "0E7490")
         md = unified_docx_review.build_categorized_report_markdown({
             "source_sha256": "a" * 64,
             "findings": [
@@ -104,7 +106,7 @@ class TestWave2ExistingProjectAndDelivery(unittest.TestCase):
             ],
         })
         self.assertIn("التحوّط العلمي ومعايرة قوة الادعاء", md)
-        self.assertIn("#0F4C81", md)
+        self.assertIn("#334155", md)
 
     def test_delivery_finalizer_path_safety_and_redaction(self):
         self.assertEqual(redact_local_path(r"C:\Users\ahmad\Desktop\a.docx"), "<USER_HOME>/Desktop/a.docx")

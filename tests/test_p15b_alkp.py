@@ -480,8 +480,11 @@ class TestAlkpIntegrationsPackagingAndUi(unittest.TestCase):
                 strikes = root_xml.xpath(".//w:rPr/w:strike/@w:val", namespaces=NS)
                 legend_txt = "".join(root_xml.xpath(".//w:body/w:p[1]//w:t/text()", namespaces=NS))
                 self.assertIn("[مفتاح الألوان وملخص الفئات — SIRAG]", legend_txt)
+                self.assertTrue(root_xml.xpath(".//w:body/w:tbl[1]//w:bidiVisual", namespaces=NS))
+                self.assertTrue(root_xml.xpath(".//w:body/w:tbl[1]//w:noProof", namespaces=NS))
                 self.assertIn("C00000", colors)
                 self.assertIn("7C3AED", colors)
+                self.assertIn("DB2777", colors)
                 self.assertGreaterEqual(len(strikes), 1)
                 self.assertIn("0B4D2C", colors)
 
@@ -513,7 +516,7 @@ class TestAlkpIntegrationsPackagingAndUi(unittest.TestCase):
                 {"id": "AP2", "category": "redundancy", "order": 1, "direction": "rtl", "original": "العدد الإجمالي الكلي للآبار.", "replacement": "إجمالي الآبار."},
             ])
             html_out = ap.as_html(ap_rows, color_by_category=True)
-            self.assertIn("#B45309", html_out)
+            self.assertIn("#0E7490", html_out)
             self.assertIn("#7C3AED", html_out)
             self.assertIn("line-through", html_out)
             ap_docx = tmp_p / "ap_col.docx"

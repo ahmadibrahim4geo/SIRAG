@@ -330,6 +330,75 @@ class TestWordNativeReview(unittest.TestCase):
             self.assertFalse(res2["submission_ready"])
             self.assertGreaterEqual(res2["pending_revisions_count"], 2)
 
+    def test_word_prooferr_in_table_cell_and_word_actionability_guidance(self):
+        from docx import Document
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        import unified_docx_review as udr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "word_saved_table.docx"
+            out_track = root / "word_saved_table_track.docx"
+            out_rc = root / "word_saved_table_rc.docx"
+
+            d = Document()
+            tbl = d.add_table(rows=2, cols=1)
+            # Cell 0: table cell with Microsoft Word w:proofErr spell squiggle markers (like real Word-saved files)
+            p0 = tbl.cell(0, 0).paragraphs[0]
+            pe_s = OxmlElement("w:proofErr")
+            pe_s.set(qn("w:type"), "spellStart")
+            pe_e = OxmlElement("w:proofErr")
+            pe_e.set(qn("w:type"), "spellEnd")
+            r_pre = p0.add_run("يجب ")
+            p0._p.append(pe_s)
+            r_err = p0.add_run("إستخدام")
+            p0._p.append(pe_e)
+            p0.add_run(" المنهج المعتمد.")
+            # Cell 1: ordinal spelling fix passed as contextual finding (mirrors live table scenario)
+            tbl.cell(1, 0).text = "ثانيا: الدراسات السابقة"
+            d.save(src)
+
+            extra = [
+                {
+                    "finding_id": "ORD-01",
+                    "location": {"paragraph_index": 1, "start": 0, "end": len("ثانيا:")},
+                    "original": "ثانيا:",
+                    "suggestion": "ثانيًا:",
+                    "category": "spelling",
+                    "classification": "CONFIRMED_ERROR",
+                    "confidence": "confirmed",
+                    "rationale": "تنوين الفتح في الترتيب «ثانيًا:».",
+                    "detector": "ai-contextual",
+                }
+            ]
+
+            res = udr.run_unified_review(
+                src,
+                mode="track-and-comments",
+                target=out_track,
+                categories=["spelling"],
+                extra_findings=extra,
+                author_by_category=True,
+            )
+            self.assertEqual(res["tracked_count"], 2)
+            with zipfile.ZipFile(out_track) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                c_raw = z.read("word/comments.xml").decode("utf-8")
+                settings_raw = z.read("word/settings.xml").decode("utf-8")
+                # proofErr stripped cleanly on touched paragraph and tracked revisions emitted in both cells
+                self.assertEqual(doc_xml.xpath(".//w:proofErr", namespaces=NS), [])
+                self.assertEqual(doc_xml.xpath(".//w:tbl//w:del//w:delText/text()", namespaces=NS), ["إستخدام", "ثانيا:"])
+                self.assertEqual(doc_xml.xpath(".//w:tbl//w:ins//w:t/text()", namespaces=NS), ["استخدام", "ثانيًا:"])
+                self.assertIn("revisionView", settings_raw)
+                self.assertIn("Accept/Reject", c_raw)
+                self.assertIn("Reply/Resolve", c_raw)
+                self.assertNotIn("CONFIRMED_ERROR", c_raw)
+
+            # Passive red-comments discloses non-actionability in Microsoft Word
+            res_rc = udr.run_unified_review(src, mode="red-comments", target=out_rc, categories=["spelling"])
+            self.assertIn("track-and-comments", res_rc.get("word_actionability_note", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

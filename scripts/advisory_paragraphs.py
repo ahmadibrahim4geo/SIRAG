@@ -12,9 +12,9 @@ LANGUAGE={"spelling","grammar","punctuation","style","paragraph","redundancy","p
 CATEGORY_STYLE={
     "spelling":("C00000","إملاء قطعي",False),
     "grammar":("1D4ED8","نحو وصرف",False),
-    "punctuation":("0F766E","علامات الترقيم",False),
-    "style":("B45309","ركاكة وأسلوب",False),
-    "paragraph":("B45309","صياغة فقرة",False),
+    "punctuation":("4D7C0F","علامات الترقيم",False),
+    "style":("0E7490","ركاكة وأسلوب",False),
+    "paragraph":("0E7490","صياغة فقرة",False),
     "redundancy":("7C3AED","حشو وتكرار",True),
     "padding":("7C3AED","حشو يمكن حذفه",True),
     "digression":("7C3AED","استطراد غير وظيفي",True),
@@ -84,11 +84,22 @@ def as_docx(rows,target,color_by_category=False):
         bidi=OxmlElement("w:bidi");bidi.set(qn("w:val"),"1");lp._p.get_or_add_pPr().append(bidi)
         lr=lp.add_run("[مفتاح الألوان — SIRAG] ")
         lr.bold=True
-        for cat,(hex_c,lbl,strike) in CATEGORY_STYLE.items():
-            if any(r.get("category")==cat for r in rows):
-                cr=lp.add_run(f"■ {lbl}  ")
-                cr.font.color.rgb=RGBColor.from_string(hex_c)
-                if strike:cr.font.strike=True
+        lr._r.get_or_add_rPr().append(OxmlElement("w:noProof"))
+        lr._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
+        active_items=[(cat,spec) for cat,spec in CATEGORY_STYLE.items() if any(r.get("category")==cat for r in rows)]
+        for idx_i,(_cat,(hex_c,lbl,strike)) in enumerate(active_items):
+            if idx_i>0:
+                sep=lp.add_run("  |  ")
+                sep.font.color.rgb=RGBColor.from_string("94A3B8")
+                sep._r.get_or_add_rPr().append(OxmlElement("w:noProof"))
+            sq=lp.add_run("■ ")
+            sq.font.color.rgb=RGBColor.from_string(hex_c)
+            sq._r.get_or_add_rPr().append(OxmlElement("w:noProof"))
+            cr=lp.add_run(lbl)
+            cr.font.color.rgb=RGBColor.from_string(hex_c)
+            if strike:cr.font.strike=True
+            cr._r.get_or_add_rPr().append(OxmlElement("w:noProof"))
+            cr._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
     for row in rows:
         cat=row.get("category","style")
         hex_c,_,strike=CATEGORY_STYLE.get(cat,("C00000","",False)) if color_by_category else ("C00000","",False)
