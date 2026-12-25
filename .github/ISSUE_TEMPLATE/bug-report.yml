@@ -1,0 +1,51 @@
+name: "Bug Report (بلاغ عطل برمجي)"
+description: "Report a reproducible software, CLI, MCP, DOCX, or packaging defect in SIRAG."
+title: "[Bug] "
+labels: ["bug", "triage:new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the defect with minimal reproducible steps. **Never** paste private thesis manuscripts, personal coordinates, or API keys.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Host Platform / المنصة"
+      options:
+        - "Antigravity (Plugin / Global Skill)"
+        - "Claude Code / Claude.ai"
+        - "Cursor"
+        - "Codex CLI / ChatGPT"
+        - "Gemini CLI"
+        - "GitHub Copilot"
+        - "OpenCode"
+        - "Local Python / Node CLI"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "SIRAG Version & OS / إصدار سِراج ونظام التشغيل"
+      placeholder: "e.g., v4.7.0 on Windows 11 / Python 3.12 / Node 22"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce / خطوات إعادة الإنتاج"
+      description: "Exact command, mode, or sanitized workflow that triggered the issue."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected Result / النتيجة المتوقعة"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Observed Result & Error Output / النتيجة الفعلية ورسالة الخطأ"
+      description: "Include redacted error output or receipt status if available."
+    validations:
+      required: true
