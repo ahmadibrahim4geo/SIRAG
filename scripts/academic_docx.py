@@ -130,11 +130,6 @@ def format_p(p,profile,role,direction,level=None,style_id=None):
             setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"]},R_ORDER)
         elif LAT.search(t) and not AR.search(t):setprop(rp,"rtl",{"val":0},R_ORDER)
         if heading or role=="title":setprop(rp,"b",{"val":1},R_ORDER);setprop(rp,"bCs",{"val":1},R_ORDER)
-        # International academic standard (APA/Chicago/IEEE): in-text citations must use standard black (#000000), never red/decorative colors
-        if role in ("body","table","reference") and re.search(r"(?:\([^()]{2,120}(?:19|20)\d{2}[a-zأ-ي]?(?:[^()]{0,40})?\)|\[\s*\d+(?:\s*[-–—,،]\s*\d+)*\s*\])",t):
-            c_el=rp.find(tag("color"))
-            if c_el is not None and (c_el.get(tag("val")) or "").strip().lstrip("#").upper() not in ("","AUTO","000000","0D0D0D","111111","1A1A1A","1F2937","0F172A","222222"):
-                c_el.attrib.clear();c_el.set(tag("val"),"000000")
 
 def format_document(source,target,config):
     s=Path(source).resolve(strict=True);t=Path(target)
@@ -178,6 +173,9 @@ def format_document(source,target,config):
                     else:sid=f"Heading{level}"
                 else:sid="SIRAGBodyEN" if (doc_dir=="rtl" and d=="ltr") else "Normal"
             format_p(ps[i],p,role,d,level,style_id=sid)
+        # International academic citation standard: normalize cross-run / Arabic-Indic / institutional colored citations to black (#000000)
+        from word_native_review import normalize_colored_citations_to_black
+        citations_normalized_to_black,_=normalize_colored_citations_to_black(root,track_rpr_change=False)
         table_ids=config.get("rtl_table_indices",[])
         if not isinstance(table_ids,list) or any(type(i) is not int or not 0<=i<len(tables) for i in table_ids) or len(set(table_ids))!=len(table_ids):raise ValueError("Explicit table indices required")
         for i in table_ids:
@@ -220,6 +218,22 @@ def format_document(source,target,config):
             q=copy.deepcopy(el)
             for node in q.xpath(".//w:pPr|.//w:rPr|.//w:tblPr|.//w:trPr|.//w:sectPr",namespaces=NS):
                 if node.getparent() is not None:node.getparent().remove(node)
+            # Coalesce adjacent plain text-only w:r nodes so formatting-only run splits (e.g., normalizing colored citations to #000000) do not trip content integrity while any text/field/image/math change still fails strictly.
+            for pnode in q.xpath(".//w:p",namespaces=NS):
+                kids=list(pnode)
+                i=0
+                while i+1<len(kids):
+                    a,b=kids[i],kids[i+1]
+                    if a.tag==tag("r") and b.tag==tag("r") and len(a)==1 and len(b)==1 and a[0].tag==tag("t") and b[0].tag==tag("t"):
+                        a[0].text=(a[0].text or "")+(b[0].text or "")
+                        a[0].attrib.pop("{http://www.w3.org/XML/1998/namespace}space",None)
+                        pnode.remove(b);kids.pop(i+1)
+                    else:
+                        if a.tag==tag("r") and len(a)==1 and a[0].tag==tag("t"):
+                            a[0].attrib.pop("{http://www.w3.org/XML/1998/namespace}space",None)
+                        i+=1
+                if kids and kids[-1].tag==tag("r") and len(kids[-1])==1 and kids[-1][0].tag==tag("t"):
+                    kids[-1][0].attrib.pop("{http://www.w3.org/XML/1998/namespace}space",None)
             return etree.tostring(q,method="c14n")
         if toc is not None:
             parent=q.getparent();pos=parent.index(q);parent.remove(q)
@@ -248,7 +262,7 @@ def format_document(source,target,config):
     with zipfile.ZipFile(s) as a,zipfile.ZipFile(t) as b:
         if b.testzip() is not None or (not apply_semantic and a.namelist()!=b.namelist()) or any(a.read(n)!=b.read(n) for n in a.namelist() if n not in changed_parts):raise RuntimeError("Unexpected package part change")
     if digest(s)!=before:raise RuntimeError("Source changed")
-    return {"status":"PARTIAL","source_sha256":before,"output_sha256":digest(t),"formatted_body_paragraphs":len(used)-len(skipped),"protected_paragraphs_skipped":skipped,"rtl_tables":table_ids,"toc_refresh":"REQUIRED_IN_WORD" if toc is not None else "NOT_REQUESTED","profile_id":p["profile_id"],"before":original,"after":final,"formatting_diff_manifest":diff_manifest,"native_rendering":"NOT_RUN","font_availability":"NOT_RUN","limitations":"Formatting only; no scientific prose added, no fake TOC page numbers, no headers/footnotes/citation-field changes. Actual layout, fonts and TOC refresh require native rendering."}
+    return {"status":"PARTIAL","source_sha256":before,"output_sha256":digest(t),"formatted_body_paragraphs":len(used)-len(skipped),"protected_paragraphs_skipped":skipped,"citations_normalized_to_black":citations_normalized_to_black,"rtl_tables":table_ids,"toc_refresh":"REQUIRED_IN_WORD" if toc is not None else "NOT_REQUESTED","profile_id":p["profile_id"],"before":original,"after":final,"formatting_diff_manifest":diff_manifest,"native_rendering":"NOT_RUN","font_availability":"NOT_RUN","limitations":"Formatting only; no scientific prose added, no fake TOC page numbers, no headers/footnotes/citation-field changes. Actual layout, fonts and TOC refresh require native rendering."}
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("source");a.add_argument("--config");a.add_argument("--target");x=a.parse_args()
     c=json.loads(Path(x.config).read_text(encoding="utf-8")) if x.config else {}

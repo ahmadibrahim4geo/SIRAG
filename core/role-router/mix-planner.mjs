@@ -52,6 +52,12 @@ export const DELIVERABLE_PROFILES = Object.freeze([
 export const SCOPE_GRANULARITIES = Object.freeze(["document", "chapter", "section", "paragraph"]);
 
 export const MIX_PRESETS = Object.freeze({
+  "diagnostic-color-review": {
+    label_ar: "المرحلة 1 — مراجعة تشخيصية ملونة بالتعليقات (النص الأصلي غير معدَّل)",
+    label_en: "Stage 1 — Diagnostic color-coded review with comments (original text untouched)",
+    selected_categories: ["spelling", "grammar", "punctuation", "redundancy", "style", "scientific_hedging", "contradiction", "sources"],
+    single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "color-by-category" },
+  },
   "thesis-pre-submission": {
     label_ar: "مراجعة رسالة قبل التسليم",
     label_en: "Thesis pre-submission review",
@@ -131,7 +137,9 @@ export function renderAdaptiveMixMenu({ hasDocx = true, hasGis = false, locale =
       }
       if (g.options) return `- **${g.title}**: ${g.options.join(" | ")}`;
       return `- **${g.title}**: ${g.write_modes.join("/")} — ${g.deliverable_profiles.join(" | ")}`
-        + (isAr ? " (الموصى به لـ Microsoft Word: `track-and-comments` لأزرار قبول/رفض التعديلات + تعليقات الشرح)" : " (Recommended for Microsoft Word: `track-and-comments` for native Accept/Reject Track Changes + rationale comments)");
+        + (isAr
+          ? " (المرحلة 1 التشخيصية قبل التعديل: `color-by-category` نص أصلي غير معدَّل بألوان الفئات + تعليقات مقترحات واضحة؛ والمرحلة 2 بعد الموافقة: `clean-revised-copy` لنسخة منقّحة نظيفة، أو `track-and-comments` لأزرار قبول/رفض التعديلات في Microsoft Word)"
+          : " (Stage 1 diagnostic before editing: `color-by-category` untouched original text with category colors + clean proposal comments; Stage 2 after approval: `clean-revised-copy` for clean final copy OR `track-and-comments` for native Word Accept/Reject Track Changes)");
     }),
   ];
 
@@ -305,10 +313,11 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
     stages,
     routes,
     unified_docx_review_spec: {
-      mode: deliverableProfile === "color-by-category" ? "mark-red" : deliverableProfile,
+      workflow_stage: deliverableProfile === "color-by-category" ? "stage1_diagnostic" : "stage2_apply",
+      mode: deliverableProfile === "color-by-category" ? "red-comments" : deliverableProfile,
       color_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments",
-      author_by_category: deliverableProfile === "track-and-comments" || deliverableProfile === "track",
-      attach_rationale_comments: deliverableProfile === "track-and-comments",
+      author_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments" || deliverableProfile === "track",
+      attach_rationale_comments: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments",
       categories: reviewCats,
       diacritization_mode: diaMode === "D0" ? null : diaMode,
       alkp_mode: alkpMode,

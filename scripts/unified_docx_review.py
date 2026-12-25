@@ -19,9 +19,15 @@ from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_rang
 from cross_run_review import apply_spans, run_fragment
 from word_revisions import track as track_revisions, eligible as track_eligible
 from word_native_review import (
+    _update_settings_for_native_review,
+    append_structured_comment,
     apply_native_word_review,
     audit_reviewed_docx_decisions,
+    find_colored_citation_spans,
+    format_researcher_comment_lines,
     normalize_colored_citations_to_black,
+    prepare_comments_parts_safe,
+    resolve_review_author,
     translate_morph_diagnosis_ar,
 )
 import advisory_paragraphs as ap
@@ -73,6 +79,7 @@ CATEGORY_PALETTE = {
     "methodology": {"color": "334155", "label_ar": "ملاحظة منهجية", "strike": False},
     "scientific_hedging": {"color": "334155", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
     "scientific": {"color": "DB2777", "label_ar": "تنبيه علمي/دلالي", "strike": False},
+    "citation": {"color": "000000", "label_ar": "تنبيه توثيق ومراجع (يُوحَّد للأسود)", "strike": False},
 }
 
 
@@ -227,13 +234,14 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
             "diacritization",
             "scientific",
             "scientific_hedging",
+            "citation",
             "methodology",
             "terminology",
         )
         if counts.get(cat, 0) > 0
     ]
 
-    # Header paragraph at w:body/w:p[1] (clean RTL, shaded, no spellcheck squiggles)
+    # Header paragraph at w:body/w:p[1] (clean RTL, shaded, no spellcheck squiggles — isolated on cover sheet)
     p_head = etree.Element(tag("p"))
     p_pr = etree.SubElement(p_head, tag("pPr"))
     etree.SubElement(p_pr, tag("keepNext"))
@@ -243,7 +251,13 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
     etree.SubElement(p_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "F1F5F9"})
     etree.SubElement(p_pr, tag("spacing"), {tag("before"): "60", tag("after"): "0"})
     etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
-    p_head.append(_make_legend_run(f"[مفتاح الألوان وملخص الفئات — SIRAG]  |  إجمالي الملاحظات: {sum(counts.values())}", color_hex="0F172A", bold=True))
+    p_head.append(
+        _make_legend_run(
+            f"[مفتاح الألوان وملخص الفئات — SIRAG]  |  بطاقة مراجعة تمهيدية (تُحذف قبل التسليم)  |  إجمالي الملاحظات: {sum(counts.values())}",
+            color_hex="0F172A",
+            bold=True,
+        )
+    )
 
     if not ordered_cats:
         body.insert(0, p_head)
@@ -304,22 +318,24 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
             )
         )
     else:
-        p_guide.append(_make_legend_run("طريقة التعامل مع هذا الملف: ", color_hex="0F172A", bold=True))
+        p_guide.append(_make_legend_run("طريقة التعامل مع نسخة التشخيص الملونة (المرحلة الأولى): ", color_hex="0F172A", bold=True))
         p_guide.append(
             _make_legend_run(
-                "التلوين للمعاينة البصرية حسب فئة الملاحظة دون تعديل تلقائي للمتن (زرا Reply/Resolve في التعليقات يغلقان التعليق فقط). وللقبول والرفض المباشر بضغطة واحدة في Microsoft Word استخدم وضع track-and-comments.",
+                "هذه نسخة تشخيصية تحفظ نصك الأصلي كاملًا دون تعديل أو ازدواج كلمات؛ كل موضع ملوّن مربوط بتعليق جانبي يعرض الأصل والمقترح والسبب. بعد مراجعتك وموافقتك اطلب من سِراج المرحلة الثانية لإصدار النسخة النهائية المنقّحة النظيفة (بدون ألوان أو تعليقات ومع توحيد لون التوثيق إلى الأسود القياسي) أو نسخة تفاعلية بتتبع التغييرات (Accept / Reject).",
                 color_hex="334155",
                 bold=False,
             )
         )
 
-    # Spacer paragraph after legend block
-    p_sp = etree.Element(tag("p"))
-    sp_pr = etree.SubElement(p_sp, tag("pPr"))
-    etree.SubElement(sp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "80"})
-    etree.SubElement(sp_pr, tag("bidi"), {tag("val"): "1"})
+    # Dedicated page break isolating the cover-sheet review card from the manuscript's real cover page
+    p_brk = etree.Element(tag("p"))
+    brk_pr = etree.SubElement(p_brk, tag("pPr"))
+    etree.SubElement(brk_pr, tag("spacing"), {tag("before"): "0", tag("after"): "0"})
+    etree.SubElement(brk_pr, tag("bidi"), {tag("val"): "1"})
+    r_brk = etree.SubElement(p_brk, tag("r"))
+    etree.SubElement(r_brk, tag("br"), {tag("type"): "page"})
 
-    body.insert(0, p_sp)
+    body.insert(0, p_brk)
     body.insert(0, p_guide)
     body.insert(0, tbl)
     body.insert(0, p_head)
@@ -667,7 +683,8 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
             raise ValueError(f"Invalid external finding offset for paragraph {p_index}")
         if ext.get("original") != text[s:e]:
             raise ValueError(f"External finding mismatch at P{p_index:03d} [{s}:{e}]")
-        if any(s < b and e > a for a, b in protected):
+        is_citation_color_alert = ext.get("rule_id") == "CITATION-COLOR-NONSTANDARD" and ext.get("suggestion") is None
+        if not is_citation_color_alert and any(s < b and e > a for a, b in protected):
             continue
         cls = ext.get("classification", "STYLE_SUGGESTION")
         if cls not in CLASSIFICATIONS:
@@ -686,7 +703,9 @@ def analyze_paragraph_text(text, p_index=0, categories=None, protected_terms=Non
         })
 
     active, deferred = _merge_nonoverlapping([
-        item for item in raw if not any(item["start"] < end and item["end"] > start for start, end in protected)
+        item for item in raw
+        if (item.get("rule_id") == "CITATION-COLOR-NONSTANDARD" and item.get("suggestion") is None)
+        or not any(item["start"] < end and item["end"] > start for start, end in protected)
     ])
     findings = []
     for k, item in enumerate(active, start=1):
@@ -872,9 +891,30 @@ def audit_docx(source, categories=None, protected_terms=None, skip_paragraph_ind
                 located_quotes.extend((p_idx, quote) for quote in find_quotations(text))
                 if dia_review is not None:
                     dia_findings, skipped_spans, probe = _diacritization_findings(text, p, p_idx, dia_config, dia_backend)
-                    current_findings = [*(extra_findings or ()), *dia_findings]
+                    current_findings = [*(current_findings or ()), *dia_findings]
                     deferred_overlaps.extend(skipped_spans)
                     dia_review["paragraph_backends"][p_idx] = probe
+                if categories is None or "citation" in categories:
+                    cit_color_hits = find_colored_citation_spans(p)
+                    if cit_color_hits:
+                        cit_color_findings = [
+                            {
+                                "location": {"paragraph_index": p_idx, "start": h["start"], "end": h["end"]},
+                                "category": "citation",
+                                "original": h["text"],
+                                "suggestion": None,
+                                "classification": "CONFIRMED_ERROR",
+                                "confidence": "confirmed",
+                                "detector": "citation-typography",
+                                "rule_id": "CITATION-COLOR-NONSTANDARD",
+                                "rationale": (
+                                    f"التوثيق داخل المتن مكتوب بلون غير الأسود القياسي ({', '.join('#' + c for c in h['colors'])})؛ "
+                                    "وفق المعايير الأكاديمية الدولية (APA / Chicago / IEEE) يجب أن يُكتب التوثيق باللون الأسود القياسي (#000000)."
+                                ),
+                            }
+                            for h in cit_color_hits
+                        ]
+                        current_findings = [*(current_findings or ()), *cit_color_findings]
             f_list, d_list = analyze_paragraph_text(
                 text,
                 p_index=p_idx,
@@ -992,7 +1032,20 @@ def _populate_comment_paragraph(cp: etree._Element, text: str) -> None:
     ct.text = text
 
 
-def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_red=True, comment_author="Reviewer", color_by_category=False):
+def _mark_paragraph_red_spans(
+    p,
+    spans,
+    comments_el=None,
+    next_cid=0,
+    *,
+    mark_red=True,
+    comment_author="Reviewer",
+    color_by_category=False,
+    clean_bundle=None,
+    author="SIRAG",
+    author_by_category=False,
+    timestamp=None,
+):
     for pe in list(p.findall(tag("proofErr"))):
         p.remove(pe)
     orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
@@ -1021,7 +1074,11 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_re
         for rr, _, _, _ in overlapping:
             p.remove(rr)
 
-        hex_c, strike_flag, lbl_ar = _category_style(f.get("category", "spelling"), f.get("classification", ""), color_by_category=color_by_category)
+        cat = str(f.get("category", "spelling") or "spelling")
+        cls = str(f.get("classification", "") or "")
+        hex_c, strike_flag, lbl_ar = _category_style(cat, cls, color_by_category=color_by_category)
+        # Never color in-text citations red/decorative in diagnostic mode (keep anchored comment only)
+        eff_mark_red = mark_red and not (color_by_category and cat == "citation")
         fragments = []
         first_target_idx = None
         last_target_idx = None
@@ -1031,14 +1088,14 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_re
             if seg_start > 0:
                 fragments.append(_clone_run_slice(rr, v[:seg_start], mark_red=False))
             first_target_idx = len(fragments) if first_target_idx is None else first_target_idx
-            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=mark_red, color_hex=hex_c, strike=strike_flag))
+            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=eff_mark_red, color_hex=hex_c, strike=strike_flag))
             last_target_idx = len(fragments) - 1
             if seg_end < len(v):
                 fragments.append(_clone_run_slice(rr, v[seg_end:], mark_red=False))
 
         nodes_to_insert = []
         cid_used = None
-        if comments_el is not None:
+        if clean_bundle is not None or comments_el is not None:
             cid_used = next_cid
             next_cid += 1
             k_attr = {tag("id"): str(cid_used)}
@@ -1051,14 +1108,29 @@ def _mark_paragraph_red_spans(p, spans, comments_el=None, next_cid=0, *, mark_re
                     ref_r = etree.Element(tag("r"))
                     etree.SubElement(ref_r, tag("commentReference"), k_attr)
                     nodes_to_insert.append(ref_r)
-            c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): comment_author})
-            cp = etree.SubElement(c_el, tag("p"))
-            sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
-            diff_str = ""
-            dd = f.get("diacritic_diff")
-            if isinstance(dd, dict) and dd.get("summary_ar"):
-                diff_str = f" | تفصيل الحركات: {dd['summary_ar']}"
-            _populate_comment_paragraph(cp, f"[{f['classification']} | {lbl_ar} | {f['category']}] {f['rationale']}{sug}{diff_str}")
+            if clean_bundle is not None:
+                eff_author, eff_initials = resolve_review_author(
+                    cat, cls, author=author, author_by_category=author_by_category
+                )
+                lines, rtl = format_researcher_comment_lines(f, is_tracked_rationale=False)
+                append_structured_comment(
+                    clean_bundle,
+                    cid=cid_used,
+                    author=eff_author,
+                    initials=eff_initials,
+                    timestamp=timestamp or "2026-01-01T00:00:00Z",
+                    lines=lines,
+                    rtl=rtl,
+                )
+            else:
+                c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): comment_author})
+                cp = etree.SubElement(c_el, tag("p"))
+                sug = f" | البديل المقترح: {f['suggestion']}" if f.get("suggestion") is not None else ""
+                diff_str = ""
+                dd = f.get("diacritic_diff")
+                if isinstance(dd, dict) and dd.get("summary_ar"):
+                    diff_str = f" | تفصيل الحركات: {dd['summary_ar']}"
+                _populate_comment_paragraph(cp, f"[{f['classification']} | {lbl_ar} | {f['category']}] {f['rationale']}{sug}{diff_str}")
         else:
             nodes_to_insert = fragments
 
@@ -1247,8 +1319,9 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
 
         if red_mode and color_by_category:
             _prepend_legend_block(root, findings)
+        citations_normalized_count = 0
         if not red_mode:
-            normalize_colored_citations_to_black(root, track_rpr_change=False)
+            citations_normalized_count, _ = normalize_colored_citations_to_black(root, track_rpr_change=False)
         changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
         if comments_el is not None:
             changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
@@ -1270,6 +1343,7 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
         "output_sha256": digest(target_path),
         "applied_count": len(applied_ids),
         "applied_ids": applied_ids,
+        "citations_normalized_to_black_count": citations_normalized_count,
         "category_evidence_summary": {cat: {"count": len(ids), "finding_ids": ids} for cat, ids in sorted(by_category.items())},
         "native_rendering": "NOT_RUN",
     }
@@ -1560,23 +1634,52 @@ def run_unified_review(
     if mode in ("mark-red", "red-comments"):
         if t.suffix.lower() != ".docx":
             raise ValueError("DOCX output path required")
+        use_clean_comments = (mode == "red-comments") and bool(color_by_category or author_by_category)
         with zipfile.ZipFile(s) as z:
             safe_members(z)
             root = load_main(z)
             paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
-            comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist()) if mode == "red-comments" else (None, 0, {})
+            clean_bundle = None
+            comments_el = None
+            extra_parts = {}
+            next_cid = 0
+            if use_clean_comments:
+                clean_bundle = prepare_comments_parts_safe(z)
+                next_cid = clean_bundle["next_id"]
+                extra_parts = dict(clean_bundle["extra_parts"])
+            elif mode == "red-comments":
+                comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
+            from datetime import datetime, timezone
+            ts_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             by_para = {}
             for f in eligible_findings:
                 by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
             marked_ids = []
             for p_idx in sorted(by_para):
-                ids_done, next_cid = _mark_paragraph_red_spans(paragraphs[p_idx], by_para[p_idx], comments_el, next_cid, color_by_category=color_by_category)
+                ids_done, next_cid = _mark_paragraph_red_spans(
+                    paragraphs[p_idx],
+                    by_para[p_idx],
+                    comments_el,
+                    next_cid,
+                    color_by_category=color_by_category,
+                    clean_bundle=clean_bundle,
+                    author=author,
+                    author_by_category=author_by_category,
+                    timestamp=ts_now,
+                )
                 marked_ids.extend(ids_done)
             if color_by_category:
-                _prepend_legend_block(root, eligible_findings)
+                _prepend_legend_block(root, eligible_findings, is_track_mode=False)
             doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             changed = {"word/document.xml": doc_bytes, **extra_parts}
-            if comments_el is not None:
+            if clean_bundle is not None and marked_ids:
+                changed["word/comments.xml"] = etree.tostring(clean_bundle["comments"], encoding="UTF-8", xml_declaration=True, standalone=True)
+                if clean_bundle["comments_ext"] is not None:
+                    changed["word/commentsExtended.xml"] = etree.tostring(clean_bundle["comments_ext"], encoding="UTF-8", xml_declaration=True, standalone=True)
+                if clean_bundle["comments_ids"] is not None:
+                    changed["word/commentsIds.xml"] = etree.tostring(clean_bundle["comments_ids"], encoding="UTF-8", xml_declaration=True, standalone=True)
+                changed.update(_update_settings_for_native_review(z, enable_track_revisions=False, enable_modern_comment_compat=True))
+            elif comments_el is not None:
                 changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
             with zipfile.ZipFile(t, "x", compression=zipfile.ZIP_DEFLATED) as out:
                 for item in z.infolist():

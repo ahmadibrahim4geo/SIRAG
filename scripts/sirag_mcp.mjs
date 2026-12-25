@@ -646,7 +646,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_review_manuscript",
-    description: "Review raw text or an authorized .docx manuscript via SIRAG's unified spelling/grammar/rhetoric/redline engine. File output modes require write_approved=true and an explicit new target_path. For interactive Microsoft Word review where the researcher expects clickable Accept / Reject buttons, ALWAYS prefer mode='track-and-comments' (with author_by_category=true); passive modes ('red-comments', 'mark-red', 'comments-only') ONLY highlight text or attach Word comments (Reply/Resolve only — clicking Reply/Resolve in Microsoft Word NEVER applies text changes).",
+    description: "Review raw text or an authorized .docx manuscript via SIRAG's unified two-stage spelling/grammar/rhetoric/redline engine. File output modes require write_approved=true and an explicit new target_path. TWO-STAGE WORKFLOW: (1) Stage 1 Clean Diagnostic Copy (recommended first whenever the researcher wants to inspect errors in color before modifying text): mode='red-comments' with color_by_category=true and author_by_category=true — keeps 100% untouched original wording (zero word duplication/table distortion), renders exact high-contrast category colors + dedicated cover-sheet page break, attaches clean Arabic RTL comments ('الأصل ← المقترح' + 'السبب') with Modern Comments support, and flags non-black colored in-text citations (CITATION-COLOR-NONSTANDARD) without editing them. (2) Stage 2 After Researcher Approval — ALWAYS explicitly offer the researcher a choice between: (a) mode='clean-revised-copy' (clean final revised copy with zero colors/comments and all colored in-text citations normalized to academic black #000000), OR (b) mode='track-and-comments' with author_by_category=true (interactive Microsoft Word Track Changes w:del/w:ins with native Accept/Reject buttons + RTL comments + citations normalized to #000000). Note: in Microsoft Word, Stage 1 comments only show Reply/Resolve and never auto-edit document text.",
     inputSchema: {
       type: "object",
       properties: {
@@ -656,7 +656,7 @@ export const MCP_TOOLS = [
         mode: {
           type: "string",
           enum: ["audit", "track-and-comments", "track", "decision-audit", "annotated-full-copy", "clean-revised-copy", "corrected-copy", "red-corrected-copy", "corrected-paragraphs", "mark-red", "red-comments", "comments-only"],
-          description: "Output mode. Recommended default for Microsoft Word review copies: 'track-and-comments' (genuine OOXML Track Changes w:del/w:ins for Accept/Reject on direct fixes + clean RTL Comments for rationale and scientific/style notes). Use 'red-comments'/'mark-red'/'comments-only' ONLY when the researcher explicitly requests non-actionable highlighting or margin comments without Track Changes."
+          description: "Output mode. Stage 1 diagnostic default (before editing): 'red-comments' with color_by_category=true & author_by_category=true (untouched original text + exact category colors + clean RTL proposal comments + dedicated cover page break). Stage 2 after researcher approval: 'clean-revised-copy' (clean final revised copy, citations normalized to #000000) OR 'track-and-comments' (genuine OOXML Track Changes w:del/w:ins for Word Accept/Reject + clean RTL comments + citations normalized to #000000)."
         },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },

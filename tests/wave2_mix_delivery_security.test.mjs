@@ -115,7 +115,19 @@ test("Wave 2 Mix Mode: deterministic 6-stage order, Scope Lock, Tiered Apply Pol
   assert.equal(applyFallback.valid, true);
   assert.equal(applyFallback.single_select.deliverable_profile, "track-and-comments");
 
-  // Natural-language Arabic & English routing maps Word Track Changes / Accept-Reject intents to track-and-comments
+  // Stage 1 diagnostic color-coded preset & color-by-category map cleanly to red-comments + RTL comments
+  const diagPlan = compileMixPlan({ preset: "diagnostic-color-review" });
+  assert.equal(diagPlan.valid, true);
+  assert.equal(diagPlan.single_select.deliverable_profile, "color-by-category");
+  assert.equal(diagPlan.unified_docx_review_spec.workflow_stage, "stage1_diagnostic");
+  assert.equal(diagPlan.unified_docx_review_spec.mode, "red-comments");
+  assert.equal(diagPlan.unified_docx_review_spec.color_by_category, true);
+  assert.equal(diagPlan.unified_docx_review_spec.author_by_category, true);
+  assert.equal(diagPlan.unified_docx_review_spec.attach_rationale_comments, true);
+
+  // Natural-language Arabic & English routing maps Stage 1 color review and Word Track Changes cleanly
+  const nlColorAr = classifyNaturalIntent("اعمل نسخة ملونة بالتعليقات للمرحلة الأولى");
+  assert.equal(nlColorAr.deliverable_profile, "color-by-category");
   const nlTrackAr = classifyNaturalIntent("راجع الملف بتتبع التغييرات عشان أعمل قبول ورفض في وورد");
   assert.equal(nlTrackAr.deliverable_profile, "track-and-comments");
   const nlTrackEn = classifyNaturalIntent("Review this docx with Track Changes");

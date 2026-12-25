@@ -481,6 +481,139 @@ class TestWordNativeReview(unittest.TestCase):
             self.assertEqual(len(aud["pending_finding_ids"]), 1)
             self.assertEqual(len(aud["open_comment_finding_ids"]), 1)
 
+    def test_stage1_diagnostic_red_comments_clean_rtl_page_break_and_cross_run_arabic_indic_citations(self):
+        from docx import Document
+        from docx.shared import RGBColor
+        import unified_docx_review as udr
+        import academic_docx
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src = root / "stage1_citations.docx"
+            out_stage1 = root / "stage1_diagnostic.docx"
+            out_stage2_clean = root / "stage2_clean.docx"
+            out_fmt = root / "stage2_formatted.docx"
+
+            d = Document()
+            # P0: spelling error + split cross-run red Arabic-Indic citation + yearless green institutional citation
+            p0 = d.add_paragraph()
+            p0.add_run("اعتمدت الدراسة على إستخدام الإشعاع الشمسي ")
+            # Split across 3 runs with red color
+            for chunk in ("(حسن، ", "٢٠٢١، ", "ص١٣)"):
+                rc = p0.add_run(chunk)
+                rc.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            p0.add_run(" وفق بيانات ")
+            r_inst = p0.add_run("(الهيئة العامة للاستعلامات)")
+            r_inst.font.color.rgb = RGBColor(0x00, 0x80, 0x00)
+            p0.add_run(" وبيانات ")
+            r_cab = p0.add_run("(الصفحة الرسمية لرئاسة مجلس الوزراء)")
+            r_cab.font.color.rgb = RGBColor(0xFF, 0x00, 0x00)
+            p0.add_run(".")
+            # P1: scientific alert + intentional red non-citation word that MUST NOT be touched by citation normalizer
+            p1 = d.add_paragraph()
+            p1.add_run("تثبت النتائج قطعًا أن جميع المحطات متماثلة ")
+            r_noncit = p1.add_run("(تنبيه تحريري)")
+            r_noncit.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            d.save(src)
+
+            extra = [
+                {
+                    "finding_id": "SCI-STG1-01",
+                    "location": {"paragraph_index": 1, "start": 0, "end": len("تثبت النتائج قطعًا")},
+                    "original": "تثبت النتائج قطعًا",
+                    "suggestion": "تشير النتائج الأولية إلى",
+                    "category": "scientific",
+                    "classification": "SCIENTIFIC_REVIEW",
+                    "confidence": "context_required",
+                    "rationale": "تعميم قطعي يحتاج إلى تقييد بحدود العينة.",
+                    "detector": "ai-contextual",
+                }
+            ]
+
+            # Stage 1: Clean diagnostic copy (original text untouched, exact category colors, clean Arabic RTL comments, cover page break)
+            r1 = udr.run_unified_review(
+                src,
+                mode="red-comments",
+                target=out_stage1,
+                categories=["spelling", "scientific", "citation"],
+                extra_findings=extra,
+                color_by_category=True,
+                author_by_category=True,
+            )
+            self.assertEqual(r1["status"], "PARTIAL")
+            self.assertTrue(r1["original_text_preserved"])
+            self.assertGreaterEqual(r1["marked_count"], 5)  # spelling + scientific + 3 colored citations
+
+            with zipfile.ZipFile(out_stage1) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                c_raw = z.read("word/comments.xml").decode("utf-8")
+                settings_raw = z.read("word/settings.xml").decode("utf-8")
+                doc_text = "".join(doc_xml.xpath(".//w:body//w:t/text()", namespaces=NS))
+                # Zero Track Changes mutations in Stage 1 (original wording 100% untouched)
+                self.assertEqual(doc_xml.xpath(".//w:del", namespaces=NS), [])
+                self.assertEqual(doc_xml.xpath(".//w:ins", namespaces=NS), [])
+                # Dedicated cover-sheet page break after legend table
+                self.assertTrue(doc_xml.xpath(".//w:body/w:p/w:r/w:br[@w:type='page']", namespaces=NS))
+                self.assertIn("بطاقة مراجعة تمهيدية", doc_text)
+                self.assertIn("نسخة التشخيص الملونة (المرحلة الأولى)", doc_text)
+                self.assertIn("تنبيه توثيق ومراجع", doc_text)
+                # Exact category colors preserved in Stage 1
+                sp_colors = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'إستخدام')]/w:rPr/w:color/@w:val", namespaces=NS)
+                sci_colors = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'تثبت النتائج قطعًا')]/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertIn("C00000", sp_colors)
+                self.assertIn("DB2777", sci_colors)
+                # Clean Arabic RTL comments + categorized authors + Modern Comments (zero raw codes / zero 'Reviewer')
+                self.assertIn("الأصل ← المقترح:", c_raw)
+                self.assertIn("SIRAG - إملاء وترقيم", c_raw)
+                self.assertIn("SIRAG - منهج وأدلة", c_raw)
+                self.assertNotIn("Reviewer", c_raw)
+                self.assertNotIn("CONFIRMED_ERROR", c_raw)
+                self.assertNotIn("SCIENTIFIC_REVIEW", c_raw)
+                self.assertIn("word/commentsExtended.xml", z.namelist())
+                self.assertIn('w:val="15"', settings_raw)
+                # Stage 1 flags colored citations in comments WITHOUT mutating their color yet
+                self.assertIn("التوثيق داخل المتن مكتوب بلون غير الأسود القياسي", c_raw)
+                inst_colors_s1 = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'الهيئة العامة للاستعلامات')]/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertIn("008000", inst_colors_s1)
+
+            # Stage 2 Option A: clean-revised-copy normalizes ALL 3 colored citations (cross-run, Arabic-Indic, institutional) to #000000
+            r2 = udr.run_unified_review(
+                src,
+                mode="clean-revised-copy",
+                target=out_stage2_clean,
+                categories=["spelling", "citation"],
+                approved=True,
+            )
+            self.assertEqual(r2["citations_normalized_to_black_count"], 3)
+            with zipfile.ZipFile(out_stage2_clean) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                for needle in ("٢٠٢١", "الهيئة العامة للاستعلامات", "الصفحة الرسمية لرئاسة مجلس الوزراء"):
+                    cols = doc_xml.xpath(f".//w:body//w:p/w:r[contains(w:t, '{needle}')]/w:rPr/w:color/@w:val", namespaces=NS)
+                    self.assertEqual(cols, ["000000"], f"Expected #000000 for {needle}, got {cols}")
+                # Non-citation red parenthesis stays untouched
+                noncit_cols = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'تنبيه تحريري')]/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertEqual(noncit_cols, ["C00000"])
+
+            # academic_docx.format_document also normalizes all 3 cross-run / institutional colored citations to #000000
+            profile = json.loads((ROOT / "templates/academic-documents/profiles.json").read_text(encoding="utf-8"))["fallback_ar"]
+            fmt_res = academic_docx.format_document(
+                src,
+                out_fmt,
+                {
+                    "formatting_approved": True,
+                    "scope": "format-only",
+                    "source_sha256": academic_docx.digest(src),
+                    "profile": profile,
+                    "paragraphs": [],
+                },
+            )
+            self.assertEqual(fmt_res["citations_normalized_to_black"], 3)
+            with zipfile.ZipFile(out_fmt) as z:
+                doc_xml = etree.fromstring(z.read("word/document.xml"))
+                for needle in ("٢٠٢١", "الهيئة العامة للاستعلامات", "الصفحة الرسمية لرئاسة مجلس الوزراء"):
+                    cols = doc_xml.xpath(f".//w:body//w:p/w:r[contains(w:t, '{needle}')]/w:rPr/w:color/@w:val", namespaces=NS)
+                    self.assertEqual(cols, ["000000"], f"Expected #000000 in formatted docx for {needle}, got {cols}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -139,19 +139,96 @@ _ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
 _FACT_TOKENS_RE = re.compile(r"https?://\S+|10\.\d{4,9}/\S+|[+\-−]?\d+(?:[.,٫٬]\d+)*(?:[%٪])?")
 _INTERNAL_MORPH_RE = re.compile(r"الوسم الصرفي السياقي\s+([A-Z_]+)\s+وأساسه\s+([A-Z_]+)\.?")
 _IN_TEXT_CITATION_RE = re.compile(
-    r"(?:\([^()]{2,120}(?:19|20)\d{2}[a-zأ-ي]?(?:[^()]{0,40})?\)|\[\s*\d+(?:\s*[-–—,،]\s*\d+)*\s*\])"
+    r"(?:"
+    # Parenthetical citation with Latin (19xx/20xx) or Arabic-Indic (١٩xx/٢٠xx) year
+    r"\([^()]{2,180}(?:(?:19|20)\d{2}|(?:١٩|٢٠)[٠-٩]{2})[a-zA-Zأ-ي]?(?:[^()]{0,60})?\)"
+    r"|"
+    # Parenthetical institutional / official / page-locator citation (even without year)
+    r"\([^()]{0,180}(?:الهيئة\s+العامة|هيئة\s+الطاقة|الصفحة\s+الرسمية|الموقع\s+الرسمي|موقع\s+\S+|رئاسة\s+مجلس\s+الوزراء|مجلس\s+الوزراء|الجهاز\s+المركزي|وزارة\s+\S+|المركز\s+المصري|مرجع\s+سابق|المصدر\s+السابق|ص\s*[0-9٠-٩]+|pp?\.\s*\d+|et\s+al\.|ibid\.?)[^()]{0,80}\)"
+    r"|"
+    # Bracketed numeric citation [1], [1-3], [١٢]
+    r"\[\s*[0-9٠-٩]+(?:\s*[-–—,،]\s*[0-9٠-٩]+)*\s*\]"
+    r")"
 )
 _DARK_BLACK_HEX = frozenset({"", "AUTO", "000000", "0D0D0D", "111111", "1A1A1A", "1F2937", "0F172A", "222222"})
 
 
 def is_nonstandard_citation_color(color_val: str | None) -> bool:
-    """Return True if a run color is a non-black chromatic color (e.g., red) violating academic citation standards."""
+    """Return True if a run color is a non-black chromatic color (e.g., red/green) violating academic citation standards."""
     if not color_val:
         return False
     norm = str(color_val).strip().lstrip("#").upper()
     if norm in _DARK_BLACK_HEX:
         return False
     return bool(re.fullmatch(r"[0-9A-F]{6}", norm))
+
+
+def _set_run_black_color(
+    r: etree._Element,
+    *,
+    track_rpr_change: bool,
+    author: str,
+    timestamp: str,
+    next_id: int,
+) -> tuple[bool, int]:
+    """Reset a run's non-black w:color to academic black #000000 (optionally with w:rPrChange)."""
+    r_pr = r.find(tag("rPr"))
+    if r_pr is None:
+        return False, next_id
+    c_el = r_pr.find(tag("color"))
+    if c_el is None:
+        return False, next_id
+    if not is_nonstandard_citation_color(c_el.get(tag("val"))):
+        return False, next_id
+    if track_rpr_change:
+        old_rpr = copy.deepcopy(r_pr)
+        for existing_chg in old_rpr.findall(tag("rPrChange")):
+            old_rpr.remove(existing_chg)
+        c_el.attrib.clear()
+        c_el.set(tag("val"), "000000")
+        chg = etree.SubElement(
+            r_pr,
+            tag("rPrChange"),
+            {tag("id"): str(next_id), tag("author"): author, tag("date"): timestamp},
+        )
+        next_id += 1
+        chg.append(old_rpr)
+    else:
+        c_el.attrib.clear()
+        c_el.set(tag("val"), "000000")
+    return True, next_id
+
+
+def find_colored_citation_spans(p: etree._Element) -> list[dict[str, Any]]:
+    """Detect in-text citations (even split across multiple runs) that carry non-black chromatic color."""
+    if p.xpath("ancestor::w:del|ancestor::w:ins|ancestor::w:fldSimple|ancestor::w:sdt", namespaces=NS):
+        return []
+    plain_runs: list[tuple[etree._Element, str, int, int]] = []
+    pos = 0
+    for r in p.findall(tag("r")):
+        t_el = r.find(tag("t"))
+        if t_el is None or t_el.text is None:
+            continue
+        v = t_el.text
+        plain_runs.append((r, v, pos, pos + len(v)))
+        pos += len(v)
+    if not plain_runs:
+        return []
+    full_text = "".join(v for _, v, _, _ in plain_runs)
+    hits: list[dict[str, Any]] = []
+    for m in _IN_TEXT_CITATION_RE.finditer(full_text):
+        a, b = m.span()
+        colored_hexes: list[str] = []
+        for r, _v, lo, hi in plain_runs:
+            if lo < b and hi > a:
+                r_pr = r.find(tag("rPr"))
+                c_el = r_pr.find(tag("color")) if r_pr is not None else None
+                val = c_el.get(tag("val")) if c_el is not None else None
+                if is_nonstandard_citation_color(val):
+                    colored_hexes.append(str(val).upper())
+        if colored_hexes:
+            hits.append({"start": a, "end": b, "text": m.group(0), "colors": sorted(set(colored_hexes))})
+    return hits
 
 
 def normalize_colored_citations_to_black(
@@ -162,49 +239,65 @@ def normalize_colored_citations_to_black(
     timestamp: str | None = None,
     next_id: int = 1,
 ) -> tuple[int, int]:
-    """Normalize non-black (e.g., red) in-text citation runs to academic black (#000000).
+    """Normalize non-black (e.g., red/green) in-text citations across single or split runs to academic black (#000000).
 
     Per international academic publishing standards (APA 7th / Chicago / IEEE / Arab thesis rules),
     in-text citations must match standard body text black (#000000), never red or decorative colors.
-    Returns (normalized_count, updated_next_id).
+    Returns (normalized_citation_count, updated_next_id).
     """
     ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     normalized = 0
-    for r in root.xpath(".//w:body//w:p/w:r", namespaces=NS):
-        if r.xpath("ancestor::w:del|ancestor::w:ins|ancestor::w:fldSimple|ancestor::w:sdt", namespaces=NS):
+    for p in root.xpath(".//w:body//w:p", namespaces=NS):
+        hits = find_colored_citation_spans(p)
+        if not hits:
             continue
-        t_el = r.find(tag("t"))
-        if t_el is None or not t_el.text:
-            continue
-        txt = t_el.text.strip()
-        if not txt or not _IN_TEXT_CITATION_RE.search(txt):
-            continue
-        r_pr = r.find(tag("rPr"))
-        if r_pr is None:
-            continue
-        c_el = r_pr.find(tag("color"))
-        if c_el is None:
-            continue
-        cur_val = c_el.get(tag("val"))
-        if not is_nonstandard_citation_color(cur_val):
-            continue
-        if track_rpr_change:
-            old_rpr = copy.deepcopy(r_pr)
-            for existing_chg in old_rpr.findall(tag("rPrChange")):
-                old_rpr.remove(existing_chg)
-            c_el.attrib.clear()
-            c_el.set(tag("val"), "000000")
-            chg = etree.SubElement(
-                r_pr,
-                tag("rPrChange"),
-                {tag("id"): str(next_id), tag("author"): author, tag("date"): ts},
-            )
-            next_id += 1
-            chg.append(old_rpr)
-        else:
-            c_el.attrib.clear()
-            c_el.set(tag("val"), "000000")
-        normalized += 1
+        # Process spans in reverse order so boundary run splits keep earlier offsets intact
+        for hit in reversed(hits):
+            a, b = hit["start"], hit["end"]
+            plain_runs: list[tuple[etree._Element, str, int, int]] = []
+            pos = 0
+            for r in p.findall(tag("r")):
+                t_el = r.find(tag("t"))
+                if t_el is None or t_el.text is None:
+                    continue
+                v = t_el.text
+                plain_runs.append((r, v, pos, pos + len(v)))
+                pos += len(v)
+            overlapping = [(r, v, lo, hi) for (r, v, lo, hi) in plain_runs if lo < b and hi > a]
+            if not overlapping:
+                continue
+            touched_any = False
+            for r, v, lo, hi in reversed(overlapping):
+                r_pr = r.find(tag("rPr"))
+                c_el = r_pr.find(tag("color")) if r_pr is not None else None
+                if c_el is None or not is_nonstandard_citation_color(c_el.get(tag("val"))):
+                    continue
+                seg_start = max(lo, a) - lo
+                seg_end = min(hi, b) - lo
+                if seg_start == 0 and seg_end == len(v):
+                    ok, next_id = _set_run_black_color(
+                        r, track_rpr_change=track_rpr_change, author=author, timestamp=ts, next_id=next_id
+                    )
+                    touched_any = touched_any or ok
+                else:
+                    # Split boundary run so only the citation slice is normalized to black
+                    idx_r = p.index(r)
+                    p.remove(r)
+                    parts: list[etree._Element] = []
+                    if seg_start > 0:
+                        parts.append(_clone_run_for_revision(r, v[:seg_start], deleted=False))
+                    mid = _clone_run_for_revision(r, v[seg_start:seg_end], deleted=False)
+                    ok, next_id = _set_run_black_color(
+                        mid, track_rpr_change=track_rpr_change, author=author, timestamp=ts, next_id=next_id
+                    )
+                    touched_any = touched_any or ok
+                    parts.append(mid)
+                    if seg_end < len(v):
+                        parts.append(_clone_run_for_revision(r, v[seg_end:], deleted=False))
+                    for off, node in enumerate(parts):
+                        p.insert(idx_r + off, node)
+            if touched_any:
+                normalized += 1
     return normalized, next_id
 
 
@@ -365,12 +458,16 @@ def format_researcher_comment_lines(
             lines.append(("تفصيل الضبط: ", diff_summary))
     else:
         lines.append((f"ملاحظة للمراجعة — {lbl_ar}", ""))
-        lines.append(("المشكلة والسبب: ", rationale))
         if isinstance(suggestion, str) and suggestion != original:
-            sugg_text = "حذف العبارة" if suggestion == "" else f"«{suggestion}»"
-            lines.append(("البديل المقترح (بقرار الباحث): ", sugg_text))
+            if suggestion == "":
+                lines.append(("المقترح: ", f"حذف «{original}»"))
+            elif original == "":
+                lines.append(("المقترح: ", f"إدراج «{suggestion}»"))
+            else:
+                lines.append(("الأصل ← المقترح: ", f"«{original}» ← «{suggestion}»"))
         else:
             lines.append(("الإجراء المطلوب: ", "قرار الباحث دون تعديل تلقائي على متن النص."))
+        lines.append(("السبب: ", rationale))
         if diff_summary:
             lines.append(("تفصيل الضبط: ", diff_summary))
         if fallback_reason == "mixed_formatting_cross_run":

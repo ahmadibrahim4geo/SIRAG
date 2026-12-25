@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "gate": "NATIVE_WORD_HYBRID_REVIEW_COM",
-  "executed_at": "2026-12-25T12:05:27.932201+00:00",
+  "executed_at": "2026-12-25T13:09:16.250965+00:00",
   "os": "Windows-11-10.0.26300-SP0",
   "word_version": "16.0",
   "status": "PASS",
-  "original_sha256": "162064b9ce152e1ce03507e60ddcf2c93e5e074eb2ca0d73830a732c5d7ac8de",
-  "hybrid_output_sha256": "63f370ad7aa921c5f72016fcc0ce93d2c5fed1ab10dd01b926f1df3702d98a7c",
+  "original_sha256": "3321cd04b29eca4d05fde2acf4dd16054a55a8b0c4678dee3d9a0e82c73d94e5",
+  "hybrid_output_sha256": "b5a9b70b45d56240801a00ef4df6e130aac497967e2295f721ade2bde9f2851b",
   "tracked_count": 4,
   "comment_only_count": 1,
   "checks": {

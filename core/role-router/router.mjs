@@ -233,6 +233,9 @@ function detectDeliverableProfile(raw, p) {
   if (has(/(?:علم|علّم|لون|لوّن|ميز|ميّز|اظهر)\s+(?:الاخطاء|الخطا).*(?:دون|بدون|من\s+غير)\s+تصحيح|mark[-_\s]?red|marked[-_\s]original/iu)) {
     profiles.push("marked-original-copy");
   }
+  if (has(/(?:نسخ[ةه]\s+ملون[ةه]|مراجع[ةه]\s+ملون[ةه]|المرحل[ةه]\s+(?:الاولى|الأولى|1)\s+(?:ملون|تشخيص)|color[-_\s]?by[-_\s]?category)/iu) && !profiles.includes("marked-original-copy")) {
+    profiles.push("color-by-category");
+  }
   if (has(/(?:صحح|تصحيح).*(?:بالاحمر|احمر)|red[-_\s]corrected/iu) && !profiles.includes("annotated-full-copy")) {
     profiles.push("red-corrected-copy");
   }
