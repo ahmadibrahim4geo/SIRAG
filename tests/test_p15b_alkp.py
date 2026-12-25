@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,7 +113,7 @@ class TestAlkpSchemasAndDataIntegrity(unittest.TestCase):
 class TestAlkpRetrieverAuditorAndContract(unittest.TestCase):
     def test_sqlite_fts5_integrity_and_budget_modes(self) -> None:
         self.assertTrue(DB_PATH.is_file())
-        with sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True) as con:
+        with closing(sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)) as con:
             self.assertEqual(con.execute("SELECT COUNT(*) FROM rules").fetchone()[0], 558)
             self.assertEqual(con.execute("SELECT COUNT(*) FROM lessons").fetchone()[0], 111)
             self.assertEqual(con.execute("SELECT COUNT(*) FROM examples_fts").fetchone()[0], 368)

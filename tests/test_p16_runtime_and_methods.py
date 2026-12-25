@@ -9,6 +9,7 @@ import math
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -247,11 +248,10 @@ class TestP16SemanticPrecisionDbAndMethods(unittest.TestCase):
         import sqlite3
         with tempfile.TemporaryDirectory() as td:
             db = Path(td) / "places.sqlite"
-            con = sqlite3.connect(db)
-            con.execute("CREATE TABLE places (id INTEGER PRIMARY KEY, name TEXT, val REAL)")
-            con.execute("INSERT INTO places VALUES (1, 'Cairo', 10.5)")
-            con.commit()
-            con.close()
+            with closing(sqlite3.connect(db)) as con:
+                con.execute("CREATE TABLE places (id INTEGER PRIMARY KEY, name TEXT, val REAL)")
+                con.execute("INSERT INTO places VALUES (1, 'Cairo', 10.5)")
+                con.commit()
 
             ok = db_ad.query_sqlite_readonly(db, "SELECT id, name, val FROM places WHERE id=?", (1,))
             self.assertEqual(ok["status"], "QUERY_READONLY_OK")
