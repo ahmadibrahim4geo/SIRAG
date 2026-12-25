@@ -93,9 +93,7 @@ def find_unmarked_quran_spans(
     if not text:
         return []
     if verifier is not None:
-        index = _build_bigram_index(
-            ((s, a, t) for (s, a), t in verifier.verses.items()), min_words=min_words
-        )
+        index = verifier.get_bigram_index(min_words=min_words)
     else:
         cache_key = os.environ.get("SIRAG_CACHE_DIR") or str(Path.home() / "AppData/Local/SIRAG/cache")
         index = _load_bigram_index(cache_key)
@@ -205,8 +203,21 @@ class QuranVerifier:
         self.provenance = provenance
         self.verses = {(sura, aya): text for sura, aya, text in verses}
         self.bare_index: dict[str, list[tuple[int, int]]] = {}
+        self._bigram_indexes: dict[int, dict[tuple[str, str], list[tuple[tuple[str, ...], list[tuple[int, int]]]]]] = {}
         for ref, text in self.verses.items():
             self.bare_index.setdefault(strip_word_marks(_comparison(text)), []).append(ref)
+
+    def get_bigram_index(
+        self, min_words: int = 3
+    ) -> dict[tuple[str, str], list[tuple[tuple[str, ...], list[tuple[int, int]]]]]:
+        cached = self._bigram_indexes.get(min_words)
+        if cached is None:
+            cached = _build_bigram_index(
+                ((s, a, t) for (s, a), t in self.verses.items()),
+                min_words=min_words,
+            )
+            self._bigram_indexes[min_words] = cached
+        return cached
 
     @classmethod
     def from_cache(cls) -> "QuranVerifier":

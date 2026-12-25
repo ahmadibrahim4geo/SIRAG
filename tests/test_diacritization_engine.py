@@ -184,6 +184,23 @@ class TestDiacritizationEngine(unittest.TestCase):
         self.assertEqual(out4, "قال تعالى: ﴿عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ﴾")
         self.assertTrue(changes4[0]["brackets_added"])
 
+    def test_verifier_caches_bigram_index_across_calls(self):
+        from unittest.mock import patch
+        import scripts.diacritization.quran_verifier as qv
+
+        verifier = QuranVerifier(
+            [(1, 1, "عِبَارَةٌ مَرْجِعِيَّةٌ كَامِلَةٌ مُخْتَبَرَةٌ")],
+            {"dataset": "synthetic_unit_test"},
+        )
+        sent = "وفي السياق عبارة مرجعية كاملة مختبرة."
+        with patch.object(qv, "_build_bigram_index", wraps=qv._build_bigram_index) as spy:
+            hits1 = find_unmarked_quran_spans(sent, verifier=verifier)
+            hits2 = find_unmarked_quran_spans(sent, verifier=verifier)
+            self.assertEqual(spy.call_count, 1)
+        self.assertEqual(hits1, hits2)
+        self.assertEqual(len(hits1), 1)
+        self.assertEqual(hits1[0].reference, (1, 1))
+
 
 if __name__ == "__main__":
     unittest.main()
