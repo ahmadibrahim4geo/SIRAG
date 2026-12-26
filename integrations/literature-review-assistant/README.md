@@ -1,6 +1,6 @@
 # Literature Review Assistant
 
-Version 1.0.0, verified locally on Windows. Extract the standalone ZIP and install the literature-review-assistant directory using the host's skill installation convention. In the SIRAG framework find it in integrations/literature-review-assistant. The CLI needs Node 20 or newer. Library commands need Python 3.11 or newer with SQLite FTS5. PDF reading uses optional local PyMuPDF. Approved OCR uses local Tesseract and installed language data. Linux acceptance and a live licensed-provider session are tracked separately as deferred work.
+Version 1.1.0, verified locally on Windows and via GitHub Actions Linux CI (`lra-linux-offline`). Extract the standalone ZIP and install the literature-review-assistant directory using the host's skill installation convention. In the SIRAG framework find it in integrations/literature-review-assistant. The CLI needs Node 20 or newer. Library commands need Python 3.11 or newer with SQLite FTS5. PDF reading uses optional local PyMuPDF. Approved OCR uses SIRAG Hybrid 3-Tier offline OCR when available (falling back to local Tesseract and installed language data). A live licensed-provider session is tracked separately as deferred work.
 
 Run **node scripts/lra.mjs --help** from the skill directory. Supply a JSON path or pass a hyphen to read UTF-8 standard input. Set LRA_PYTHON to a trusted absolute interpreter path if needed.
 

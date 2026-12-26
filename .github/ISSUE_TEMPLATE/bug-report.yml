@@ -26,7 +26,7 @@ body:
     id: version
     attributes:
       label: "SIRAG Version & OS / إصدار سِراج ونظام التشغيل"
-      placeholder: "e.g., v4.7.0 on Windows 11 / Python 3.12 / Node 22"
+      placeholder: "e.g., v4.8.0 on Windows 11 / Python 3.12 / Node 22"
     validations:
       required: true
   - type: textarea

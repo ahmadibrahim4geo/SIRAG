@@ -102,7 +102,7 @@ def parse_bib(text: str) -> list[dict[str, Any]]:
 
 
 def _default_http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 15) -> tuple[int, str]:
-    req = urllib.request.Request(url, headers=headers or {"User-Agent": "SIRAG/4.7.0 (citation-verifier)"})
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "SIRAG/4.8.0 (citation-verifier)"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return int(resp.status), resp.read().decode("utf-8", errors="replace")
@@ -197,7 +197,7 @@ def verify_entry(
         }
 
     getter = http_get or (lambda u, h=None: _default_http_get(u, h))
-    headers = {"User-Agent": f"SIRAG/4.7.0 (mailto:{mailto})" if mailto else "SIRAG/4.7.0"}
+    headers = {"User-Agent": f"SIRAG/4.8.0 (mailto:{mailto})" if mailto else "SIRAG/4.8.0"}
     had_lookup_error = False
 
     def _lookup_doi(target_doi: str) -> tuple[dict[str, Any] | None, str | None, str | None]:

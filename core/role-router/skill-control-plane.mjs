@@ -1,5 +1,5 @@
 /**
- * SIRAG v4.7.0 — Unified Skill Control Plane, Contextual Mode Launcher & Full-Activation Ledger.
+ * SIRAG v4.8.0 — Unified Skill Control Plane, Contextual Mode Launcher & Full-Activation Ledger.
  *
  * Eliminates silent partial activation by binding every interaction mode (`research`, `plan`,
  * `mix`, `quick`, `guided`, `expert`, `delegated`, `tutor`, `writing_coach`) to explicit mandatory

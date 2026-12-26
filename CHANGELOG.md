@@ -1,8 +1,8 @@
 # Changelog
 
-**Current release version:** `4.7.0`.
+**Current release version:** `4.8.0`.
 
-## [Unreleased — Local] — Deep Research & Evidence Engine (DR-P0..DR-P7) & Researcher Voice Preservation — 2026-12-26
+## [4.8.0] — Deep Research & Evidence Engine (LRA v1.1.0), Researcher Voice Preservation & Full Chatbot/Agent Parity — 2026-12-26
 
 - **Researcher Voice Preservation vs. New-Draft Human Prose Policy (`core/role-router/skill-control-plane.mjs`, `scripts/academic_writing_authenticity.mjs`, `SKILL.md`, `standalone/SKILL.md`, `references/01-honesty-and-evidence.md`):**
   - Codified the explicit dual authenticity policy (`writing_modes_policy.edit_existing` vs. `draft_new`) across all 9 interaction modes: editing an existing manuscript preserves the researcher's personal voice, phrasing spirit, and cadence via minimal surgical refinement without flattening into AI prose; authoring new research/sections follows natural human scholarly prose (`ai_probability: null`, `evasion_supported: false`).

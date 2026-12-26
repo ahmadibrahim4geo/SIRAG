@@ -23,12 +23,12 @@
     "search_index": false,
     "base_url": "https://ahmadibrahim4geo.github.io/SIRAG",
     "published_release": {
-      "tag": "v4.7.0",
-      "url": "https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.7.0"
+      "tag": "v4.8.0",
+      "url": "https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.8.0"
     },
     "facts": {
       "name": "SIRAG",
-      "version": "4.7.0",
+      "version": "4.8.0",
       "description": "Scientific Intelligence for Research and Analysis in Geography — bilingual academic writing, native Word hybrid Track Changes + RTL Comments review (track-and-comments) & round-trip decision-audit, mandatory anti-freelance intake gate, 9 interaction modes (including Tutor #8 & Writing Coach #9) with 1-line summaries + Option 10 auto-select, AWT v2.0 / H01–H08 natural human academic prose & Clean Researcher-Facing Language Layer, corpus-first Deep Search (WHY/HOW/WHAT 3-way scan & Socratic refinement), 128 searchable tracked methods, Unified 44-Tool Full-Parity Runtime across Plugin/Global Skill/Project Skill (MCP + sirag_cli.mjs), Hybrid 3-Tier Local Offline OCR (Waraqa + PaddleOCR-VL-1.8 + Tesseract), co-produced DOCX visual placeholders, Delivery Finalizer v2, ALKP, LRA, and SGME V2.0.",
       "quickstart_cmd": "python scripts/quality-check.py",
       "test_cmd": "node scripts/run_node_tests.mjs && python -m unittest discover -s tests -p \"test_*.py\"",
