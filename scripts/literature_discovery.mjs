@@ -694,6 +694,8 @@ export function buildThreeWayLiteratureScan(papers=[],{
  topic=null,
  search_coverage=null,
  locale="ar",
+ counter_evidence_checked=null,
+ contradiction_pairs=null,
 }={}){
  if(!Array.isArray(papers)||papers.length===0)throw Error("Non-empty reviewed papers array required for three-way scan");
  const seen=new Set();
@@ -755,6 +757,7 @@ export function buildThreeWayLiteratureScan(papers=[],{
  }
 
  const strongestCandidates=rows.filter(r=>!r.retracted_excluded_from_strongest&&r.access_level==="FULL_TEXT"&&r.what.scoped_finding!=="NOT_EXTRACTED");
+ const clusterKeys=new Set(papers.map(p=>clean(p?.independence_cluster_id||p?.derived_from_study_id||p?.shared_dataset_id||p?.id||p?.work_id||p?.doi,160)).filter(Boolean));
  const coverageNote=clean(search_coverage,400)||"UNSPECIFIED_COVERAGE_NO_GLOBAL_NOVELTY_CLAIM";
  const isAr=String(locale||"ar").toLowerCase().startsWith("ar");
 
@@ -763,6 +766,7 @@ export function buildThreeWayLiteratureScan(papers=[],{
   scan_type:"THREE_WAY_WHY_HOW_WHAT",
   topic:clean(topic,300),
   total_papers:rows.length,
+  independent_cluster_count:clusterKeys.size,
   access_breakdown:accessBreakdown,
   retracted_flagged_ids:retractedIds,
   papers:rows,
@@ -771,13 +775,16 @@ export function buildThreeWayLiteratureScan(papers=[],{
    distinct_methods:[...methodsSet],
    distinct_regions:[...regionsSet],
    distinct_scales:[...scalesSet],
+   independent_cluster_count:clusterKeys.size,
+   counter_evidence_checked:counter_evidence_checked===true,
+   contradiction_pairs:Array.isArray(contradiction_pairs)?contradiction_pairs:[],
    strongest_full_text_findings:strongestCandidates.map(r=>({id:r.id,title:r.title,finding:r.what.scoped_finding,locator:r.what.locator})),
    unresolved_gaps:gaps,
    search_coverage_qualifier:coverageNote,
    novelty_claim_allowed:false,
    summary_note:isAr
-    ? "مقارنة منظمة وفق WHY/HOW/WHAT مع ربط كل فجوة بحدود تغطية البحث ومستوى الوصول الفعلي للنص."
-    : "Structured WHY/HOW/WHAT comparison binding every gap strictly to actual search coverage and text access level.",
+    ? "مقارنة منظمة وفق WHY/HOW/WHAT مع ربط كل فجوة بحدود تغطية البحث ومستوى الوصول الفعلي للنص وتجميع استقلالية المصادر."
+    : "Structured WHY/HOW/WHAT comparison binding every gap strictly to actual search coverage, text access level, and source independence.",
   },
  };
 }

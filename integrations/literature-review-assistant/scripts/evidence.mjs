@@ -1,5 +1,5 @@
 import {fingerprint, isHash, isoDate, present, requireThat, stableId} from './contracts.mjs';
-import {publicLink} from './records.mjs';
+import {clusterSourceIndependence, publicLink} from './records.mjs';
 
 const typeMap = new Map([
   ['randomized-intervention', 'RoB 2'], ['nonrandomized-intervention', 'ROBINS-I'],
@@ -268,4 +268,213 @@ export function assembleChapter({section_id, title, paragraphs, references, ledg
   const markdown = `# ${title}\n\n${paragraphs.map(block => block.text).join('\n\n')}\n\n## ${header}\n\n${renderReferences(references)}\n`;
   return {status: 'PASS', section_id, markdown, input_sha256: fingerprint({section_id,paragraphs,references,ledger}),
     limitations: ['Structural parity and reviewed evidence links. Scientific and language judgment remain with the supplied reviews.']};
+}
+
+export function buildSubQuestionMatrix({question, sub_questions = [], searches = [], studies = [], claims = []}) {
+  requireThat(present(question) && Array.isArray(sub_questions) && sub_questions.length > 0 && sub_questions.length <= 50,
+    'Question and bounded sub_questions required');
+  const rows = sub_questions.map((sq, index) => {
+    requireThat(present(sq?.id) && present(sq?.text), `Sub-question ${index + 1} requires id and text`);
+    const linkedSearches = searches.filter(s => sq.search_ids?.includes(s.search_id));
+    const linkedStudies = studies.filter(st => sq.study_ids?.includes(st.study_id));
+    const linkedClaims = claims.filter(c => sq.claim_ids?.includes(c.claim_id) || c.sub_question_id === sq.id);
+    const supporting = linkedClaims.reduce((n, c) => n + (c.evidence ?? []).filter(e => e.stance === 'supports').length, 0);
+    const counter = linkedClaims.reduce((n, c) => n + (c.evidence ?? []).filter(e => ['contradicts','qualifies','null'].includes(e.stance)).length, 0);
+    const gaps = [];
+    if (!linkedSearches.length) gaps.push('NO_EXECUTED_SEARCH');
+    if (!linkedStudies.length) gaps.push('NO_RETRIEVED_STUDIES');
+    if (supporting > 0 && counter === 0 && sq.counter_evidence_checked !== true) gaps.push('COUNTER_EVIDENCE_NOT_SEARCHED');
+    return {
+      sub_question_id: sq.id,
+      sub_question: sq.text,
+      queries_executed: linkedSearches.length,
+      studies_retrieved: linkedStudies.length,
+      supporting_evidence_links: supporting,
+      counter_or_qualifying_links: counter,
+      counter_evidence_checked: sq.counter_evidence_checked === true,
+      gaps,
+      coverage_status: gaps.length === 0 ? 'COVERED' : linkedStudies.length > 0 ? 'PARTIAL' : 'GAP',
+    };
+  });
+  return {
+    status: rows.every(r => r.coverage_status === 'COVERED') ? 'PASS' : 'PARTIAL',
+    question,
+    sub_questions: rows,
+    covered_count: rows.filter(r => r.coverage_status === 'COVERED').length,
+    partial_or_gap_count: rows.filter(r => r.coverage_status !== 'COVERED').length,
+  };
+}
+
+const COMPARE_DIMENSIONS = ['aoi', 'period', 'spatial_resolution', 'method', 'sample_size', 'metric', 'unit', 'assumptions'];
+export function analyzeContradictions({studies = [], pairs = []}) {
+  requireThat(Array.isArray(studies) && Array.isArray(pairs), 'studies and pairs arrays required');
+  const byId = new Map(studies.map(s => [s.study_id ?? s.id, s]));
+  const analyzed = pairs.map((pair, idx) => {
+    const a = byId.get(pair.study_a_id), b = byId.get(pair.study_b_id);
+    requireThat(a && b, `Contradiction pair ${idx + 1} references unknown study_id`);
+    const differences = [];
+    for (const dim of COMPARE_DIMENSIONS) {
+      const va = a.context?.[dim] ?? a[dim] ?? null;
+      const vb = b.context?.[dim] ?? b[dim] ?? null;
+      if (va !== null && vb !== null && String(va).trim().toLowerCase() !== String(vb).trim().toLowerCase()) {
+        differences.push({dimension: dim, study_a: va, study_b: vb});
+      }
+    }
+    const structuralDims = new Set(['aoi', 'period', 'spatial_resolution', 'metric', 'unit', 'method']);
+    const structuralDiffs = differences.filter(d => structuralDims.has(d.dimension));
+    const classification = structuralDiffs.length > 0 ? 'NON_COMPARABLE' : 'TRUE_CONFLICT_CANDIDATE';
+    return {
+      pair_id: pair.pair_id ?? stableId('contradiction', [pair.study_a_id, pair.study_b_id, pair.claim_topic ?? idx]),
+      study_a_id: pair.study_a_id,
+      study_b_id: pair.study_b_id,
+      claim_topic: pair.claim_topic ?? null,
+      classification,
+      pooling_or_averaging_allowed: false,
+      differing_dimensions: differences,
+      explanation: classification === 'NON_COMPARABLE'
+        ? `Findings differ across structural dimensions (${structuralDiffs.map(d => d.dimension).join(', ')}); cannot be pooled or generalized causally.`
+        : 'Contexts align on declared dimensions; treat as genuine empirical conflict requiring methodological appraisal.',
+    };
+  });
+  return {
+    status: 'PASS',
+    total_pairs: analyzed.length,
+    non_comparable_count: analyzed.filter(p => p.classification === 'NON_COMPARABLE').length,
+    true_conflict_count: analyzed.filter(p => p.classification === 'TRUE_CONFLICT_CANDIDATE').length,
+    pairs: analyzed,
+  };
+}
+
+export function planCounterEvidencePass({claim_text, topic, locale = 'ar', executed_counter_queries = [], counter_hits_found = 0}) {
+  requireThat(present(claim_text ?? topic), 'claim_text or topic required');
+  const core = (topic ?? claim_text).trim();
+  const isAr = String(locale).toLowerCase().startsWith('ar');
+  const suggested = isAr
+    ? [
+        `${core} AND (قيود OR تناقض OR عدم ثبات OR لا أثر)`,
+        `${core} AND (limitations OR null result OR no effect OR confounding OR counter-evidence)`,
+      ]
+    : [
+        `${core} AND (limitations OR "no significant effect" OR "null result" OR conflicting OR confounding)`,
+        `${core} AND (critique OR replication failure OR sensitivity OR alternative explanation)`,
+      ];
+  const searched = Array.isArray(executed_counter_queries) && executed_counter_queries.length > 0;
+  return {
+    status: searched ? 'PASS' : 'NOT_RUN',
+    counter_evidence_checked: searched,
+    suggested_queries: suggested,
+    executed_counter_queries,
+    counter_hits_found: Number.isSafeInteger(counter_hits_found) ? counter_hits_found : 0,
+    epistemic_warning: searched && counter_hits_found === 0
+      ? 'Zero counter-evidence hits in the executed queries does NOT establish absence of contrary evidence.'
+      : !searched
+        ? 'Counter-evidence pass has not yet been executed; strong conclusions must remain provisional.'
+        : 'Counter-evidence observed and must be reflected via explicit qualification or hedging.',
+  };
+}
+
+export function deepComparativeSynthesis({question, sub_questions = [], studies = [], reports = [], claims = [], assets = [], sections = [], searches = [], contradiction_pairs = [], counter_pass = null, locale = 'ar'}) {
+  const clustering = clusterSourceIndependence(reports.length ? reports : studies);
+  const matrix = sub_questions.length ? buildSubQuestionMatrix({question, sub_questions, searches, studies, claims}) : null;
+  const contradictions = analyzeContradictions({studies, pairs: contradiction_pairs});
+  const audit = claims.length ? auditEvidence({claims, reports, studies, assets, sections}) : {status: 'NOT_RUN', issues: [], links: [], claims_checked: 0};
+  const counterAudit = counter_pass ? planCounterEvidencePass({...counter_pass, locale}) : planCounterEvidencePass({topic: question, locale});
+  const whyHowWhat = studies.map(st => ({
+    study_id: st.study_id ?? st.id,
+    why: st.why ?? st.objective ?? 'NOT_EXTRACTED',
+    how: {
+      method: st.method ?? st.context?.method ?? 'NOT_INSPECTED',
+      aoi: st.aoi ?? st.context?.aoi ?? 'UNSPECIFIED',
+      period: st.period ?? st.context?.period ?? 'UNSPECIFIED',
+      crs: st.crs ?? st.context?.crs ?? 'UNKNOWN',
+      spatial_resolution: st.spatial_resolution ?? st.context?.spatial_resolution ?? 'UNSPECIFIED',
+      unit: st.unit ?? st.context?.unit ?? 'UNSPECIFIED',
+    },
+    what: st.what ?? st.finding ?? 'NOT_EXTRACTED',
+    limitations: st.limitations ?? [],
+  }));
+  return {
+    status: audit.status === 'PASS' && (!matrix || matrix.status === 'PASS') && counterAudit.counter_evidence_checked ? 'PASS' : 'PARTIAL',
+    question,
+    unique_works_count: clustering.total_records,
+    independent_evidence_clusters_count: clustering.independent_evidence_clusters_count,
+    independence: clustering,
+    sub_question_matrix: matrix,
+    why_how_what: whyHowWhat,
+    contradictions,
+    counter_evidence: counterAudit,
+    evidence_audit: audit,
+    limitations: ['Counts of papers or links never establish certainty; unverified or non-comparable claims stay explicitly flagged.'],
+  };
+}
+
+const OVERCLAIM_PATTERNS = Object.freeze([
+  {code: 'UNIVERSAL_RARITY_OR_FIRST', re: /(?:نادرة\s+جدًا|نادر\s+جدًا|أول\s+دراسة|لا\s+توجد\s+أي\s+دراسة|\bfirst\s+ever\b|\bno\s+stud(?:y|ies)\s+exist\b|\bvery\s+rare\b)/iu,
+    hedge_ar: 'في حدود الاستعلامات وقواعد البيانات والفترة المحددة في هذه المراجعة، أمكن تحديد عدد محدود من الدراسات المطابقة لمعايير الإدراج.',
+    hedge_en: 'Within the executed queries, databases, and time window of this review, a limited number of eligible studies were identified.'},
+  {code: 'ABSOLUTE_CERTAINTY_OR_CAUSAL', re: /(?:يثبت\s+قطعًا|ثبت\s+قطعًا|السبب\s+الوحيد|دائمًا\s+يؤدي|جميع\s+الدراسات\s+تؤكد|\bproves?\s+conclusively\b|\bsole\s+cause\b|\ball\s+studies\s+confirm\b)/iu,
+    hedge_ar: 'تشير الأدلة المستعرضة ضمن نطاق العينة والمنهجية المعلنة إلى علاقة مرجّحة مع بقاء القيود المنهجية قائمة.',
+    hedge_en: 'Reviewed evidence within the stated sample and design indicates a plausible association subject to methodological limitations.'},
+]);
+
+export function auditDeepResearchClaims({ledger, word_review_stage = 'stage1_red_comments', locale = 'ar', review_actions = []}) {
+  const audit = auditEvidence(ledger);
+  const isAr = String(locale).toLowerCase().startsWith('ar');
+  const hedgingFindings = [];
+  for (const claim of ledger.claims ?? []) {
+    for (const pat of OVERCLAIM_PATTERNS) {
+      const m = pat.re.exec(claim.claim_text ?? '');
+      if (m) {
+        hedgingFindings.push({
+          claim_id: claim.claim_id,
+          code: pat.code,
+          matched_phrase: m[0],
+          hedge_proposal: isAr ? pat.hedge_ar : pat.hedge_en,
+          auto_apply: false,
+          word_anchor_mode: 'COMMENT_ONLY',
+        });
+      }
+    }
+    if (claim.counter_evidence_checked === false) {
+      hedgingFindings.push({
+        claim_id: claim.claim_id,
+        code: 'COUNTER_EVIDENCE_UNCHECKED',
+        matched_phrase: null,
+        hedge_proposal: isAr ? 'استكمل جولة البحث المضاد قبل اعتماد صيغة جازمة.' : 'Complete counter-evidence pass before finalizing strong wording.',
+        auto_apply: false,
+        word_anchor_mode: 'COMMENT_ONLY',
+      });
+    }
+  }
+  const decisionLog = (review_actions ?? []).map(act => {
+    const action = String(act?.action ?? 'resolve').toLowerCase();
+    requireThat(['resolve', 'apply', 'defer', 'reject'].includes(action), 'Unsupported review action');
+    const authorized = act.authorized === true;
+    return {
+      claim_id: act.claim_id,
+      action,
+      modifies_manuscript_text: action === 'apply' && authorized,
+      status: action === 'apply' && !authorized ? 'BLOCKED_AUTHORIZATION_REQUIRED' : 'RECORDED',
+      note: action === 'resolve'
+        ? 'Resolve closes comment status only and never edits manuscript text.'
+        : action === 'apply' && authorized
+          ? 'Authorized edit queued for post-edit H07 verification.'
+          : 'No text edit executed.',
+    };
+  });
+  const blockedActions = decisionLog.filter(d => d.status === 'BLOCKED_AUTHORIZATION_REQUIRED');
+  return {
+    status: audit.status === 'PASS' && hedgingFindings.length === 0 && blockedActions.length === 0 ? 'PASS' : 'PARTIAL',
+    evidence_audit: audit,
+    hedging_findings: hedgingFindings,
+    word_review_contract: {
+      stage: word_review_stage,
+      stage1_preserves_original_text: true,
+      scientific_notes_as_comments_only: true,
+      resolve_never_edits_text: true,
+      apply_requires_explicit_authorization: true,
+      post_edit_h07_verification_required: true,
+    },
+    review_decisions: decisionLog,
+  };
 }

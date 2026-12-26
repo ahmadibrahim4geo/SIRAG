@@ -2,6 +2,23 @@
 
 **Current release version:** `4.7.0`.
 
+## [Unreleased — Local] — Deep Research & Evidence Engine (DR-P0..DR-P7) & Researcher Voice Preservation — 2026-12-26
+
+- **Researcher Voice Preservation vs. New-Draft Human Prose Policy (`core/role-router/skill-control-plane.mjs`, `scripts/academic_writing_authenticity.mjs`, `SKILL.md`, `standalone/SKILL.md`, `references/01-honesty-and-evidence.md`):**
+  - Codified the explicit dual authenticity policy (`writing_modes_policy.edit_existing` vs. `draft_new`) across all 9 interaction modes: editing an existing manuscript preserves the researcher's personal voice, phrasing spirit, and cadence via minimal surgical refinement without flattening into AI prose; authoring new research/sections follows natural human scholarly prose (`ai_probability: null`, `evasion_supported: false`).
+  - Added `writing_task_mode` (`"edit_existing" | "draft_new"`) to `preparePreDraftAuthenticityContext` (`AWT-PRE`), fixed a `style_profile` variable casing bug when consented style profiles are passed, and added `formatResearchProgressForResearcher` strictly obeying `CLEAN_RESEARCHER_LANGUAGE_POLICY`.
+- **Unified Multi-Provider Discovery, Open Access & Hybrid 3-Tier OCR (`integrations/literature-review-assistant/scripts/discovery.mjs`, `sirag-adapter.mjs`, `library.py`):**
+  - Activated paginated standalone discovery with year filters, retry/backoff, and checkpointing across `openalex`, `doaj`, `arxiv`, `hal`, `zenodo`, and `eric` alongside `crossref` and `europe_pmc`; enabled post-fetch year filtering in `sirag-search` without breaking `sirag-mcp-lock.json`.
+  - Extended `resolveOpenAccess` backward-compatibly with optional multi-source lawful OA resolution (`openaire`, `europe_pmc`, `unpaywall`, `core`) tracking `publisher_url` vs. `actual_read_url`, `manuscript_version`, and `declared_license`; added `buildArabicQueryVariants`, `providerStatus`, and `normalizeAccessTier`.
+  - Bridged `LRA/scripts/library.py` PDF OCR to SIRAG's Hybrid 3-Tier Local Offline OCR (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`) with `ocr_tier` tagging and graceful standalone Tesseract fallback.
+- **SQLite FTS5 v3 Evidence Memory & Resumable Checkpoints (`integrations/literature-review-assistant/scripts/library.py`, `lra.mjs`):**
+  - Implemented safe `user_version=2 → 3` migration with automatic `.v2.bak` backup, FTS5 `rebuild-index`, project-isolated `evidence_memory` enforcing `V10-R14` (no unlicensed full-text bodies, TTL expiration, retraction/hash invalidation), and scope-hash-bound `run_checkpoints`.
+- **Source Independence Clustering, Counter-Evidence Pass, Contradiction Matrix & PRISMA Guard (`integrations/literature-review-assistant/scripts/records.mjs`, `evidence.mjs`, `contracts.mjs`, `schemas/review-v1.schema.json`, `scripts/literature_discovery.mjs`):**
+  - Added `clusterSourceIndependence` (preventing derivative reports from inflating independent evidence counts), `buildSubQuestionMatrix`, `analyzeContradictions` (`NON_COMPARABLE` vs. `TRUE_CONFLICT_CANDIDATE`, disallowing forced pooling), `planCounterEvidencePass`, `deepComparativeSynthesis`, and `auditDeepResearchClaims` (overclaim hedging + Two-Stage Word `Resolve` vs. `Apply` separation).
+  - Added `DEPTH_PROFILES` (`focused`, `comparative`, `deep`, `extended`), `evaluateStoppingPolicy` (forbidding early-stop saturation on systematic/PRISMA reviews), `detectPromptInjection`, and strict `validateRemoteUrl` SSRF guard; extended `review-v1.schema.json` `interaction` enum to all 9 SIRAG modes.
+- **Verification (`integrations/literature-review-assistant/tests/deep_research.test.mjs`, `tests/deep_research_and_voice.test.mjs`, `execution/DR/`):**
+  - Added full `DR-T01..DR-T22` acceptance test coverage, verified `sirag-mcp-lock.json` zero drift across all 12 locked tools, and verified LRA + SIRAG Node + Python quality checks locally (not pushed or released).
+
 ## [4.7.0] — Native Word Hybrid Review (`track-and-comments`), Span-Level Track Changes, Clean Arabic RTL Comments, Modern Comments Preservation & Round-Trip Decision Audit — 2026-12-18
 
 - **Native Word Hybrid Review Engine (`scripts/word_native_review.py`, `scripts/unified_docx_review.py`):**

@@ -61,6 +61,88 @@ export function reconcileRecords(records) {
     candidates: [...suggestions.values()].filter(matches => matches.size > 1).map(matches => [...matches])};
 }
 
+export function clusterSourceIndependence(records) {
+  requireThat(Array.isArray(records) && records.length <= 10000, 'Bounded records array required');
+  const clusters = new Map();
+  const annotated = [];
+  for (let i = 0; i < records.length; i++) {
+    const entry = records[i];
+    requireThat(entry && typeof entry === 'object' && present(entry.title ?? entry.title_original ?? entry.report_id ?? entry.study_id),
+      'Each record requires a title or stable ID');
+    const id = entry.report_id ?? entry.study_id ?? entry.id ?? stableId('work', [entry.title ?? entry.title_original, i]);
+    const doi = normalizeDoi(entry.doi ?? entry.identifiers?.doi);
+    const pmid = entry.pmid ?? entry.identifiers?.pmid ?? null;
+    const derivedFrom = present(entry.derived_from_study_id) ? entry.derived_from_study_id.trim()
+      : present(entry.original_study_id) ? entry.original_study_id.trim()
+      : present(entry.derived_from_report_id) ? entry.derived_from_report_id.trim() : null;
+    const sharedDataset = present(entry.shared_dataset_id) ? entry.shared_dataset_id.trim() : null;
+    const titleNorm = normalizeText(entry.title ?? entry.title_original ?? '');
+
+    let clusterBasis, status;
+    if (derivedFrom) {
+      clusterBasis = ['derived', derivedFrom];
+      status = 'derivative';
+    } else if (sharedDataset) {
+      clusterBasis = ['dataset', sharedDataset];
+      status = 'shared_dataset';
+    } else if (doi) {
+      clusterBasis = ['doi', doi];
+      status = 'independent';
+    } else if (pmid && /^\d+$/u.test(String(pmid))) {
+      clusterBasis = ['pmid', String(pmid)];
+      status = 'independent';
+    } else if (entry.independence_uncertain === true) {
+      clusterBasis = ['uncertain', id];
+      status = 'uncertain';
+    } else {
+      clusterBasis = ['work', entry.study_id ?? id];
+      status = 'independent';
+    }
+    const clusterId = stableId('cluster', clusterBasis);
+    const existing = clusters.get(clusterId);
+    if (existing) {
+      if (status === 'independent') {
+        status = existing.title_norm && titleNorm && existing.title_norm === titleNorm ? 'duplicate_version' : 'derivative';
+      }
+      existing.member_ids.push(id);
+      if (derivedFrom && !existing.root_study_id) existing.root_study_id = derivedFrom;
+    } else {
+      clusters.set(clusterId, {
+        independence_cluster_id: clusterId,
+        basis: clusterBasis[0],
+        root_study_id: derivedFrom ?? entry.study_id ?? id,
+        shared_dataset_id: sharedDataset,
+        title_norm: titleNorm,
+        member_ids: [id],
+      });
+    }
+    annotated.push({
+      id,
+      title: entry.title ?? entry.title_original ?? null,
+      independence_cluster_id: clusterId,
+      independence_status: status,
+      derived_from_study_id: derivedFrom,
+      shared_dataset_id: sharedDataset,
+    });
+  }
+  const clusterList = [...clusters.values()].map(({title_norm: _ignore, ...rest}) => ({
+    ...rest,
+    member_count: rest.member_ids.length,
+    contains_derivatives: rest.member_ids.length > 1 || rest.basis === 'derived' || rest.basis === 'dataset',
+  }));
+  const uncertainCount = annotated.filter(r => r.independence_status === 'uncertain').length;
+  return {
+    status: 'PASS',
+    total_records: records.length,
+    independent_evidence_clusters_count: clusterList.length,
+    derivative_or_duplicate_count: records.length - clusterList.length,
+    uncertain_independence_count: uncertainCount,
+    clusters: clusterList,
+    records: annotated,
+    limitations: ['Independence clustering relies on observed identifiers, shared dataset tags, and declared provenance; undeclared reuse stays uncertain.'],
+  };
+}
+
 export function checkIdentity(expected, observation) {
   requireThat(present(expected?.title) && present(observation?.title) && present(observation.locator) &&
     isoDate(observation.checked_at), 'Compared original, locator and actual check date required');

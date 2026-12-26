@@ -110,8 +110,10 @@ export async function integratedDiscovery(call, input) {
   const {summary, session_state} = await currentSession(call, input.session_state, input.session_sha256);
   const {search, contract} = input;
   approvePublicQuery(search, contract);
-  requireThat(['crossref','openalex','doaj'].includes(search.provider_id) && !Object.keys(search.filters ?? {}).length,
-    'SIRAG discovery accepts supported providers without LRA year filters. Use standalone paginated discovery for filters.');
+  const filterKeys = Object.keys(search.filters ?? {});
+  requireThat(['crossref','openalex','doaj'].includes(search.provider_id) &&
+    filterKeys.every(k => ['from_year','through_year'].includes(k)),
+    'SIRAG discovery accepts crossref, openalex, or doaj with optional from_year/through_year filters.');
   requireThat(summary.academic_product?.source_policy !== 'provided-only' && session_state.contract.network_policy === 'ALLOW' &&
     session_state.contract.data_policy !== 'LOCAL_ONLY' && session_state.contract.action_approvals?.includes('network') &&
     session_state.contract.approved_public_search_query === search.exact_query && session_state.contract.query_contains_private_data === false,
@@ -120,7 +122,22 @@ export async function integratedDiscovery(call, input) {
   const executedAt = new Date().toISOString();
   const result = await call('sirag_discover_literature', {query:search.exact_query, providers:[search.provider_id],
     rows:Math.min(search.limit,20), approve_network:true, query_contains_private_data:false});
-  return {status:'PARTIAL', search, result, executed_at:executedAt, coverage:'SIRAG_BOUNDED_SINGLE_CALL'};
+  const {from_year: fromYear, through_year: throughYear} = search.filters ?? {};
+  let filteredResult = result;
+  let yearFilterApplied = false;
+  if ((fromYear || throughYear) && Array.isArray(result?.records)) {
+    yearFilterApplied = true;
+    const kept = result.records.filter(r => {
+      const y = Number(r?.year);
+      if (!Number.isSafeInteger(y)) return true;
+      if (fromYear && y < fromYear) return false;
+      if (throughYear && y > throughYear) return false;
+      return true;
+    });
+    filteredResult = {...result, records: kept, filtered_out_by_year: result.records.length - kept.length};
+  }
+  return {status:'PARTIAL', search, result: filteredResult, executed_at:executedAt,
+    year_filter_applied_post_fetch: yearFilterApplied, coverage:'SIRAG_BOUNDED_SINGLE_CALL'};
 }
 
 export function crosswalkEvidence(chapter, canonicalSources, objectiveIds, heading, documentType) {

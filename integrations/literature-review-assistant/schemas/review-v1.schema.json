@@ -28,7 +28,10 @@
       "type": "object", "required": ["project_id","question","discipline","review_type","protocol_version","scope","locales"],
       "properties": {"project_id":{"$ref":"#/$defs/text"},"question":{"$ref":"#/$defs/text"},"discipline":{"$ref":"#/$defs/text"},
         "review_type":{"enum":["narrative","systematic","scoping","rapid","integrative","evidence-map","umbrella","bibliometric","qualitative","meta-analysis","chapter","audit","update"]},
-        "protocol_version":{"$ref":"#/$defs/text"},"scope":{"type":"object"},"interaction":{"enum":["Quick","Guided","Expert"]},
+        "protocol_version":{"$ref":"#/$defs/text"},"scope":{"type":"object"},
+        "interaction":{"enum":["Research","Plan","Mix","Quick","Guided","Expert","Delegated","Tutor","Writing Coach"]},
+        "depth_profile":{"enum":["focused","comparative","deep","extended"]},
+        "stopping_policy":{"type":"object","properties":{"saturation_allowed":{"type":"boolean"},"citation_verification_relaxed":{"const":false}}},
         "section_ids":{"$ref":"#/$defs/ids"},"cutoff":{"type":["string","null"],"format":"date"},
         "locales":{"type":"object","required":["output","search","sources"],"properties":{"output":{"$ref":"#/$defs/text"},"search":{"$ref":"#/$defs/ids"},"sources":{"$ref":"#/$defs/ids"}}}}
     },
@@ -48,7 +51,11 @@
       "properties":{"report_id":{"$ref":"#/$defs/text"},"title_original":{"$ref":"#/$defs/text"},"canonical_source_id":{"type":["string","null"]},
         "authors":{"type":"array"},"year":{"type":["integer","null"]},"identifiers":{"type":"object"},
         "identity_status":{"enum":["verified","unverified","mismatch"]},"update_status":{"$ref":"#/$defs/text"},
-        "access_level":{"enum":["full","partial","abstract","metadata","unavailable","uninspected"]},"file_ids":{"$ref":"#/$defs/ids"}}
+        "access_level":{"enum":["full","partial","abstract","metadata","unavailable","uninspected"]},"file_ids":{"$ref":"#/$defs/ids"},
+        "independence_cluster_id":{"type":["string","null"]},
+        "derived_from_study_id":{"type":["string","null"]},
+        "independence_status":{"enum":["independent","derivative","shared_dataset","duplicate_version","uncertain"]},
+        "open_access_resolution":{"type":"object"}}
     },
     "Study": {
       "type":"object","required":["study_id","linked_report_ids","design"],
@@ -89,7 +96,10 @@
     "Claim": {
       "type":"object","required":["claim_id","claim_text","section_id","evidence"],
       "properties":{"claim_id":{"$ref":"#/$defs/text"},"claim_text":{"$ref":"#/$defs/text"},"section_id":{"$ref":"#/$defs/text"},
-        "evidence":{"type":"array","items":{"$ref":"#/$defs/ClaimEvidence"}}}
+        "evidence":{"type":"array","items":{"$ref":"#/$defs/ClaimEvidence"}},
+        "counter_evidence_checked":{"type":"boolean"},
+        "contradiction_links":{"type":"array","items":{"type":"object"}},
+        "hedge_proposal":{"type":["string","null"]}}
     },
     "GapRecord": {
       "type":"object","required":["gap_id","gap_type","statement","search_scope","search_ids","supporting_claim_ids","limitations","suggested_question"],

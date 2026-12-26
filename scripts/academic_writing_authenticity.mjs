@@ -969,10 +969,13 @@ export function preparePreDraftAuthenticityContext({
   available_sources = [],
   available_results = [],
   style_profile = null,
+  writing_task_mode = "draft_new",
 } = {}) {
   const contexts = loadAwtDisciplineContexts();
   const sectionCtx = contexts.sections[section_role] || contexts.sections.introduction;
   const disciplineProfile = discipline && contexts.disciplines[discipline] ? contexts.disciplines[discipline] : null;
+  const normalizedWritingMode = writing_task_mode === "edit_existing" ? "edit_existing" : "draft_new";
+  const preserveResearcherVoice = normalizedWritingMode === "edit_existing";
   const hasEvidence = (Array.isArray(available_sources) && available_sources.length > 0) ||
     (Array.isArray(available_results) && available_results.length > 0);
   const missingInputs = [];
@@ -981,12 +984,25 @@ export function preparePreDraftAuthenticityContext({
   if (["results", "discussion", "conclusion"].includes(section_role) && !available_results.length) {
     missingInputs.push("measured_results");
   }
+  const voiceGuardrailsAr = preserveResearcherVoice
+    ? [
+        "حافظ على روح الباحث وطريقته وأسلوبه الشخصي في الكتابة؛ حسّن الصياغة موضعيًا نحو أقرب أسلوب علمي رصين دون تحويل النص إلى كتابة آلية أو طمس بصمة الباحث.",
+        "لا تُعِد صياغة الجمل السليمة علميًا ولغويًا لمجرد التنميق، والتزم بتعديلات موضعية دقيقة تحفظ المعنى والمصطلح.",
+      ]
+    : [
+        "التزم بالأسلوب الأكاديمي البشري الطبيعي الرصين عند صياغة النص الجديد: متنوع الإيقاع، مباشر، ومسند بالدليل دون قوالب الذكاء الاصطناعي النمطية.",
+      ];
   return {
     schema_version: "2.0.0",
     stage: "AWT_PRE",
     document_kind,
     section_role,
     section_heading: section_heading || section_role,
+    writing_task_mode: normalizedWritingMode,
+    preserve_researcher_voice: preserveResearcherVoice,
+    voice_preservation_policy: preserveResearcherVoice
+      ? "PRESERVE_RESEARCHER_VOICE_SURGICAL_SCIENTIFIC_REFINEMENT"
+      : "NATURAL_HUMAN_ACADEMIC_PROSE_NEW_DRAFT",
     contract_bound: Boolean(task_contract),
     approved_outline_count: Array.isArray(approved_outline) ? approved_outline.length : 0,
     matched_model_id: matchSectionModel(section_role, section_role),
@@ -995,14 +1011,16 @@ export function preparePreDraftAuthenticityContext({
     evidence_ready: hasEvidence,
     missing_inputs: missingInputs,
     drafting_mode: missingInputs.length ? "GUIDANCE_AND_PLACEHOLDERS_ONLY" : "EVIDENCE_BOUND_DRAFTING",
-    style_profile_active: Boolean(style_profile && styleProfile.consent?.approved === true),
+    style_profile_active: Boolean(style_profile && style_profile.consent?.approved === true),
     guardrails_ar: [
+      ...voiceGuardrailsAr,
       "لا تبدأ بافتتاح كوني عام (AWT-01)؛ ادخل مباشرةً إلى الظاهرة والنطاق والسؤال.",
       "لا تكتب نسبًا أو أرقامًا أو مراجع غير موجودة في المواد المأذون بها (AWT-03 / AWT-06 / AWT-23).",
       "عاير قوة الادعاء وفق نوع الدليل؛ لا تحول الارتباط إلى سببية (AWT-09 / AWT-16).",
       ...(disciplineProfile?.key_guardrails || []),
     ],
     ai_probability: null,
+    evasion_supported: false,
     authorship: "NOT_DETERMINED",
   };
 }

@@ -29,8 +29,24 @@ export const NATURAL_HUMAN_WRITING_MANDATE = Object.freeze({
     "tutor",
     "writing_coach",
   ]),
-  principle_ar: "تلتزم جميع أوضاع سِراج التسعة (بما فيها المُعلِّم والكاتب) بالكتابة بأسلوب بشري أكاديمي طبيعي رصين: مباشر، مسنود بالدليل والمكان والزمن، متنوع الإيقاع والتركيب، خالٍ تمامًا من قوالب الذكاء الاصطناعي النمطية أو الحشو الإنشائي.",
-  principle_en: "All 9 SIRAG modes (including Tutor and Writing Coach) write in natural, authentic human scholarly prose: direct, evidence-anchored, varied in sentence rhythm and structure, and free of mechanical AI clichés or template padding.",
+  principle_ar: "تلتزم جميع أوضاع سِراج التسعة (بما فيها المُعلِّم والكاتب) بالكتابة بأسلوب بشري أكاديمي طبيعي رصين، مع تفريق صارم بين حالتين: (1) عند تعديل أو مراجعة نصّ للباحث: الحفاظ على روح الباحث وطريقته وأسلوبه الشخصي في الكتابة وتنقيح النص موضعيًا نحو أقرب صياغة علمية سليمة دون طمس شخصيته أو تحويل النص إلى صياغة آلية؛ (2) عند كتابة بحث جديد أو أقسام جديدة: صياغة أكاديمية بشرية طبيعية مباشرة ومسندة بالدليل ومتنوعة الإيقاع وخالية تمامًا من قوالب الذكاء الاصطناعي النمطية أو الحشو الإنشائي.",
+  principle_en: "All 9 SIRAG modes (including Tutor and Writing Coach) enforce authentic human scholarly prose under a strict dual policy: (1) when editing or revising a researcher's own manuscript, preserve the researcher's personal voice, phrasing spirit, and scholarly cadence—refining surgically toward rigorous academic expression without flattening the text into generic AI prose; (2) when authoring new research or sections, write in natural, direct, evidence-anchored human academic prose with varied rhythm and zero AI clichés or template padding.",
+  writing_modes_policy: Object.freeze({
+    edit_existing: Object.freeze({
+      preserve_researcher_voice: true,
+      surgical_refinement_only: true,
+      never_flatten_into_ai_prose: true,
+      rule_ar: "عند تعديل بحث قائم للباحث: حافظ على روح الباحث وطريقته في العرض وبنية جمله السليمة؛ عدّل موضعيًا فقط ما يلزم لرفع الدقة العلمية واللغة إلى أقرب أسلوب أكاديمي رصين، ولا تُعِد صياغة فقرات الباحث السليمة بقوالب الذكاء الاصطناعي النمطية.",
+      rule_en: "When editing a researcher's existing manuscript: preserve the author's voice, phrasing spirit, and sound sentence structures; refine surgically only where needed to elevate clarity and scholarly rigor, never rewriting sound paragraphs into formulaic AI prose.",
+    }),
+    draft_new: Object.freeze({
+      natural_human_academic_prose: true,
+      varied_rhythm_and_direct_openings: true,
+      zero_ai_cliche_templates: true,
+      rule_ar: "عند إنشاء بحث جديد أو مسودة قسم جديد: اكتب بأسلوب أكاديمي بشري طبيعي رصين يبدأ مباشرةً بالظاهرة والنطاق والدليل، متنوع الإيقاع والتركيب، خالٍ من الافتتاحيات الكونية والروابط الآلية المكدسة والحشو الإنشائي.",
+      rule_en: "When drafting new research or new sections: write in natural, authentic human scholarly prose that opens directly with the phenomenon, scope, and evidence, varies sentence rhythm naturally, and avoids grandiose openings, stacked mechanical transitions, and filler hype.",
+    }),
+  }),
   forbidden_ai_tells_ar: Object.freeze([
     "الافتتاحيات الكونية الفضفاضة مثل «في عالم يتسارع فيه…» أو «تُعدّ … من أهم الظواهر في العصر الحديث» (AWT-01).",
     "تكديس الروابط الآلية المتكررة مثل «علاوة على ذلك… بالإضافة إلى ذلك… فضلاً عن ذلك… ومن الجدير بالذكر…» (AWT-03/AWT-08).",
@@ -1103,4 +1119,51 @@ export function auditActivationCompleteness(ledger, receipts = [], options = {})
     invalid_receipts: invalidReceipts,
     stages: stageReport,
   };
+}
+
+/**
+ * Deep Research depth profiles wired into SIRAG's 9 existing modes (no 10th mode).
+ * Enforces explicit PRISMA separation: early stopping on saturation is forbidden for systematic reviews.
+ */
+export const DEEP_RESEARCH_DEPTH_PROFILES = Object.freeze({
+  focused: Object.freeze({ id: "focused", max_works: 10, max_rounds: 2, target_minutes: 5, saturation_rounds: 2, allow_early_stop_non_systematic: true }),
+  comparative: Object.freeze({ id: "comparative", max_works: 30, max_rounds: 4, target_minutes: 20, saturation_rounds: 2, allow_early_stop_non_systematic: true }),
+  deep: Object.freeze({ id: "deep", max_works: 80, max_rounds: 8, target_minutes: 60, saturation_rounds: 2, allow_early_stop_non_systematic: true }),
+  extended: Object.freeze({ id: "extended", max_works: 500, max_rounds: 10, target_minutes: null, saturation_rounds: null, allow_early_stop_non_systematic: false, requires_explicit_budget_approval: true }),
+});
+
+/**
+ * Format deep-research progress strictly in clean, natural academic prose for the researcher
+ * (CLEAN_RESEARCHER_LANGUAGE_POLICY: zero internal codes like H07, Role R/E, E-T0..E-T5, DR-P0..P7, status_v14).
+ */
+export function formatResearchProgressForResearcher(metrics = {}, locale = "ar") {
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const uniqueWorks = Number(metrics.unique_works ?? 0);
+  const independentClusters = Number(metrics.independent_clusters ?? uniqueWorks);
+  const fullTextRead = Number(metrics.full_text_read ?? 0);
+  const abstractsOnly = Number(metrics.abstracts_only ?? 0);
+  const metadataOnly = Number(metrics.metadata_only ?? 0);
+  const contradictions = Number(metrics.contradictions_found ?? 0);
+  const gaps = Number(metrics.open_gaps ?? 0);
+  const counterChecked = metrics.counter_evidence_checked === true;
+  const isAutomatedOnly = metrics.human_reviewed !== true;
+
+  if (isAr) {
+    return [
+      `ملخص تقدم المراجعة والأدلة العلمية:`,
+      `- الأعمال الفريدة المسترجعة: ${uniqueWorks} عملًا (تمثل ${independentClusters} مجموعة دليل مستقلة بعد تجميع النسخ والتقارير المشتقة).`,
+      `- مستوى قراءة النصوص: ${fullTextRead} نصّ كامل مقروء، ${abstractsOnly} ملخص فقط، و${metadataOnly} سجل بيانات وصفية فقط.`,
+      `- التعارضات والفجوات المرصودة: ${contradictions} حالة تعارض/عدم قابلية للمقارنة، و${gaps} فجوة بحثية مقيدة بنطاق البحث.`,
+      `- فحص الأدلة المضادة: ${counterChecked ? "تم تنفيذ جولة بحث مضاد وموثّقة" : "لم تُنفّذ جولة البحث المضاد بعد؛ تبقى الاستنتاجات مبدئية"}.`,
+      `- حدود التحقق: ${isAutomatedOnly ? "هذه المراجعة آلية ومبنية على فحص المصادر المتاحة، وليست بديلاً عن التحكيم البشري المتخصص." : "تتضمن مراجعة بشرية موثّقة."}`,
+    ].join("\n");
+  }
+  return [
+    `Research & Evidence Progress Summary:`,
+    `- Unique works retrieved: ${uniqueWorks} (representing ${independentClusters} independent evidence clusters after grouping duplicates and derivative reports).`,
+    `- Text inspection depth: ${fullTextRead} full texts read, ${abstractsOnly} abstracts only, and ${metadataOnly} metadata-only records.`,
+    `- Observed conflicts and gaps: ${contradictions} contradiction or non-comparability cases, and ${gaps} coverage-qualified gaps.`,
+    `- Counter-evidence pass: ${counterChecked ? "Executed and logged" : "Not yet executed; conclusions remain provisional"}.`,
+    `- Verification scope: ${isAutomatedOnly ? "This check is automated and grounded in inspected sources, not independent human peer review." : "Includes documented human review."}`,
+  ].join("\n");
 }

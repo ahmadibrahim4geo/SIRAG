@@ -1299,6 +1299,7 @@
   "tests/climate_landscape.test.mjs",
   "tests/core.test.mjs",
   "tests/crossref.test.mjs",
+  "tests/deep_research_and_voice.test.mjs",
   "tests/documents/academic-routing.test.mjs",
   "tests/documents/advisory-dialogue.test.mjs",
   "tests/documents/advisory-session.test.mjs",

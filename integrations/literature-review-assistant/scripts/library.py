@@ -139,7 +139,7 @@ def minimal_ooxml(path, max_chars, max_rows):
                 metadata=metadata, limit_reached=len(blocks) < total or remaining < 0)
 
 
-def read_snapshot(data, suffix, *, enable_ocr=False, pdf_tables=False, max_chars=50_000, max_pages=100):
+def read_snapshot(data, suffix, *, enable_ocr=False, ocr_engine='auto', pdf_tables=False, max_chars=50_000, max_pages=100):
     if suffix in {'.bib', '.ris', '.csv', '.json'}:
         return dict(inspected_scope='metadata', blocks=[], coverage={}, limitations=['Reference export; no article text'])
     with tempfile.TemporaryDirectory(prefix='lra-read-') as folder:
@@ -183,14 +183,32 @@ def read_snapshot(data, suffix, *, enable_ocr=False, pdf_tables=False, max_chars
             result['coverage'].update(readable_pages=sum(bool(block['text'].strip()) for block in blocks),
                                       unreadable_pages=[i for i, block in enumerate(blocks, 1) if not block['text'].strip()])
             if result['coverage']['unreadable_pages']:
-                if enable_ocr and find_tesseract_binary() and result['coverage']['total_pages'] <= max_pages:
-                    ocr = extract_source_pages(local, enable_ocr=True)
+                ocr_ready = False
+                if enable_ocr and result['coverage']['total_pages'] <= max_pages:
+                    if find_tesseract_binary():
+                        ocr_ready = True
+                    else:
+                        try:
+                            from adapters.ocr.ocr_router import list_available_ocr_engines
+                            ocr_ready = any(list_available_ocr_engines().values())
+                        except Exception:
+                            ocr_ready = False
+                if ocr_ready:
+                    try:
+                        ocr = extract_source_pages(local, enable_ocr=True, ocr_engine=ocr_engine)
+                    except TypeError:
+                        ocr = extract_source_pages(local, enable_ocr=True)
+                    tiers_used = []
                     for i in result['coverage']['unreadable_pages']:
                         page = ocr['pages'][i - 1]
                         length = min(4_000, max_chars - sum(len(block['text']) for block in blocks))
+                        tier = page.get('ocr_engine') or page.get('engine') or 'tesseract'
+                        if tier not in tiers_used:
+                            tiers_used.append(tier)
                         blocks[i - 1].update(text=page['text'][:length], confidence=page['confidence'],
-                                             unreviewed_ocr=True, truncated=len(page['text']) > length)
+                                             ocr_tier=tier, unreviewed_ocr=True, truncated=len(page['text']) > length)
                     result['coverage']['ocr_performed'] = any(block.get('unreviewed_ocr') for block in blocks)
+                    result['coverage']['ocr_tiers_used'] = tiers_used
                 else:
                     limitations.append('OCR unavailable, outside the page budget, or not authorized')
             limitations.append('PDF label metadata is unverified. Figures and table cells require visual review.')
@@ -252,6 +270,7 @@ def inventory(spec):
                     entry['retrieval_status'] = 'saved_copy'
                 if spec.get('include_text') is True:
                     entry.update(read_snapshot(data, suffix, enable_ocr=spec.get('ocr') is True,
+                                               ocr_engine=spec.get('ocr_engine', 'auto'),
                                                pdf_tables=spec.get('pdf_tables') is True))
                     if sha(stable_read(path, file_bytes)) != key:
                         entry.pop('blocks', None)
@@ -281,20 +300,59 @@ def inventory(spec):
             'reader_completeness': 'PARTIAL' if spec.get('include_text') else 'NOT_RUN'}
 
 
-def index(spec):
-    db = inspected_path(spec['database'], final_missing=True)
+MEMORY_RIGHTS = {'CLEARED', 'REFERENCE_ONLY', 'UNKNOWN', 'RESTRICTED'}
+MEMORY_ACCESS = {'FULL_TEXT', 'ABSTRACT_AVAILABLE', 'METADATA_ONLY', 'LINK_ONLY', 'UNAVAILABLE'}
+MEMORY_PUB = {'CURRENT', 'CORRECTED', 'RETRACTED', 'WITHDRAWN', 'EXPRESSION_OF_CONCERN', 'UNVERIFIED'}
+BAD_PUB_STATUSES = {'RETRACTED', 'WITHDRAWN', 'EXPRESSION_OF_CONCERN'}
+
+
+def _open_lra_db(db_path, *, migrate=True):
+    db = inspected_path(db_path, final_missing=True)
+    backup_path = None
+    prior_version = 0
     if db.exists():
         with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as old:
             if old.execute('PRAGMA application_id').fetchone()[0] != INDEX_APPLICATION_ID:
                 raise ValueError('Refusing to use an existing non-LRA database')
-    with sqlite3.connect(db) as conn:
-        conn.execute(f'PRAGMA application_id={INDEX_APPLICATION_ID}')
-        conn.executescript('''CREATE TABLE IF NOT EXISTS documents (file_id TEXT PRIMARY KEY, title TEXT,
-            author TEXT, language TEXT, publication_year INTEGER);
-            CREATE TABLE IF NOT EXISTS locations (file_id TEXT, locator TEXT, original TEXT,
-            PRIMARY KEY(file_id, locator)); CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(file_id UNINDEXED,
-            locator UNINDEXED, text, tokenize='unicode61');''')
-        conn.execute('PRAGMA user_version=2')
+            prior_version = old.execute('PRAGMA user_version').fetchone()[0]
+        if migrate and 0 < prior_version < 3:
+            candidate_backup = db.with_suffix(db.suffix + f'.v{prior_version}.bak')
+            if not candidate_backup.exists():
+                candidate_backup.write_bytes(stable_read(db, 200_000_000))
+                backup_path = str(candidate_backup)
+    conn = sqlite3.connect(db)
+    conn.execute(f'PRAGMA application_id={INDEX_APPLICATION_ID}')
+    if migrate:
+        conn.executescript('''
+            CREATE TABLE IF NOT EXISTS documents (
+                file_id TEXT PRIMARY KEY, title TEXT, author TEXT, language TEXT, publication_year INTEGER
+            );
+            CREATE TABLE IF NOT EXISTS locations (
+                file_id TEXT, locator TEXT, original TEXT, PRIMARY KEY(file_id, locator)
+            );
+            CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(
+                file_id UNINDEXED, locator UNINDEXED, text, tokenize='unicode61'
+            );
+            CREATE TABLE IF NOT EXISTS evidence_memory (
+                project_id TEXT NOT NULL, source_id TEXT NOT NULL, version TEXT NOT NULL,
+                sha256 TEXT NOT NULL, rights_status TEXT NOT NULL, access_status TEXT NOT NULL,
+                publication_status TEXT NOT NULL, checked_at TEXT NOT NULL, freshness_ttl_days INTEGER NOT NULL,
+                locator TEXT NOT NULL, title TEXT, doi TEXT,
+                invalidated INTEGER NOT NULL DEFAULT 0, invalidation_reason TEXT,
+                PRIMARY KEY(project_id, source_id)
+            );
+            CREATE TABLE IF NOT EXISTS run_checkpoints (
+                run_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, scope_sha256 TEXT NOT NULL,
+                depth_profile TEXT, status TEXT NOT NULL, payload_json TEXT NOT NULL, updated_at TEXT NOT NULL
+            );
+        ''')
+        conn.execute('PRAGMA user_version=3')
+    return conn, prior_version, backup_path
+
+
+def index(spec):
+    conn, prior_version, backup_path = _open_lra_db(spec['database'], migrate=True)
+    with conn:
         inserted = 0
         for entry in spec['manifest']['files']:
             if entry.get('error') or not re.fullmatch(r'sha256:[a-f0-9]{64}', entry.get('file_id', '')):
@@ -324,7 +382,159 @@ def index(spec):
                     conn.execute('INSERT INTO words VALUES (?,?,?)', (*row[:2], normalize_for_fts(row[2])))
                     if not row[1].startswith('metadata '):
                         inserted += 1
-        return {'status': 'PASS', 'inserted': inserted, 'sqlite': sqlite3.sqlite_version, 'index_format': 2}
+        result = {'status': 'PASS', 'inserted': inserted, 'sqlite': sqlite3.sqlite_version, 'index_format': 3}
+        if backup_path:
+            result['migrated_from'] = prior_version
+            result['migration_backup'] = backup_path
+        return result
+
+
+def rebuild_index(spec):
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        conn.execute('DELETE FROM words')
+        rows = conn.execute('SELECT file_id, locator, original FROM locations').fetchall()
+        for file_id, locator, original in rows:
+            conn.execute('INSERT INTO words VALUES (?,?,?)', (file_id, locator, normalize_for_fts(original)))
+    return {'status': 'PASS', 'rebuilt_rows': len(rows), 'index_format': 3}
+
+
+def _parse_iso(ts):
+    if not isinstance(ts, str) or not ts.strip():
+        raise ValueError('Valid ISO timestamp required')
+    return datetime.datetime.fromisoformat(ts.replace('Z', '+00:00'))
+
+
+def memory_upsert(spec):
+    project_id = spec.get('project_id')
+    if not isinstance(project_id, str) or not project_id.strip() or spec.get('consent') is not True:
+        raise ValueError('Explicit project_id and consent=true required')
+    rec = spec.get('record')
+    if not isinstance(rec, dict):
+        raise ValueError('Evidence record object required')
+    # V10-R14: Never store unlicensed full-text bodies in evidence memory
+    if ('full_text_body' in rec or 'raw_text' in rec) and rec.get('rights_status') != 'CLEARED':
+        raise ValueError('Unlicensed full-text body cannot be stored in evidence memory (V10-R14)')
+    for field in ('source_id', 'version', 'locator'):
+        if not isinstance(rec.get(field), str) or not rec[field].strip():
+            raise ValueError(f'{field} required')
+    if not isinstance(rec.get('sha256'), str) or not re.fullmatch(r'[a-f0-9]{64}', rec['sha256']):
+        raise ValueError('Valid sha256 required')
+    if rec.get('rights_status') not in MEMORY_RIGHTS or rec.get('access_status') not in MEMORY_ACCESS or rec.get('publication_status') not in MEMORY_PUB:
+        raise ValueError('Invalid rights_status, access_status, or publication_status')
+    _parse_iso(rec.get('checked_at'))
+    ttl = rec.get('freshness_ttl_days')
+    if type(ttl) is not int or not 1 <= ttl <= 3650:
+        raise ValueError('freshness_ttl_days integer 1..3650 required')
+    bad_pub = rec['publication_status'] in BAD_PUB_STATUSES
+    invalidated = 1 if bad_pub else 0
+    reason = f'PUBLICATION_STATUS:{rec["publication_status"]}' if bad_pub else None
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        conn.execute('''INSERT INTO evidence_memory VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(project_id, source_id) DO UPDATE SET
+            version=excluded.version, sha256=excluded.sha256, rights_status=excluded.rights_status,
+            access_status=excluded.access_status, publication_status=excluded.publication_status,
+            checked_at=excluded.checked_at, freshness_ttl_days=excluded.freshness_ttl_days,
+            locator=excluded.locator, title=excluded.title, doi=excluded.doi,
+            invalidated=excluded.invalidated, invalidation_reason=excluded.invalidation_reason''',
+            (project_id.strip(), rec['source_id'].strip(), rec['version'].strip(), rec['sha256'],
+             rec['rights_status'], rec['access_status'], rec['publication_status'], rec['checked_at'],
+             ttl, rec['locator'].strip(), rec.get('title'), rec.get('doi'), invalidated, reason))
+    return {'status': 'PASS', 'project_id': project_id.strip(), 'source_id': rec['source_id'].strip(),
+            'invalidated': bool(invalidated), 'invalidation_reason': reason}
+
+
+def memory_query(spec):
+    project_id = spec.get('project_id')
+    if not isinstance(project_id, str) or not project_id.strip() or spec.get('consent') is not True:
+        raise ValueError('Explicit project_id and consent=true required')
+    now_dt = _parse_iso(spec.get('now'))
+    source_id = spec.get('source_id')
+    if not isinstance(source_id, str) or not source_id.strip():
+        raise ValueError('source_id required')
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        row = conn.execute('''SELECT source_id,version,sha256,rights_status,access_status,publication_status,
+            checked_at,freshness_ttl_days,locator,title,doi,invalidated,invalidation_reason
+            FROM evidence_memory WHERE project_id=? AND source_id=?''',
+            (project_id.strip(), source_id.strip())).fetchone()
+    if not row:
+        return {'status': 'NOT_FOUND', 'usable': False, 'record': None, 'reasons': ['SOURCE_NOT_IN_MEMORY']}
+    keys = ('source_id','version','sha256','rights_status','access_status','publication_status',
+            'checked_at','freshness_ttl_days','locator','title','doi','invalidated','invalidation_reason')
+    record = dict(zip(keys, row))
+    record['invalidated'] = bool(record['invalidated'])
+    reasons = []
+    if record['invalidated']:
+        reasons.append(record['invalidation_reason'] or 'INVALIDATED')
+    obs_sha = spec.get('observed_sha256')
+    if obs_sha is not None and obs_sha != record['sha256']:
+        reasons.append('SOURCE_HASH_CHANGED')
+    eff_pub = spec.get('observed_publication_status') or record['publication_status']
+    if eff_pub in BAD_PUB_STATUSES:
+        reasons.append(f'PUBLICATION_STATUS:{eff_pub}')
+    age_days = (now_dt - _parse_iso(record['checked_at'])).total_seconds() / 86400.0
+    if age_days < 0 or age_days > record['freshness_ttl_days']:
+        reasons.append('FRESHNESS_EXPIRED')
+    if reasons:
+        return {'status': 'WITHHOLD_REVALIDATE', 'usable': False, 'record': record, 'reasons': reasons}
+    return {'status': 'VALID_CACHED_IDENTITY_AND_LOCATOR', 'usable': True, 'record': record, 'reasons': []}
+
+
+def memory_invalidate(spec):
+    project_id = spec.get('project_id')
+    source_id = spec.get('source_id')
+    reason = spec.get('reason')
+    if not all(isinstance(v, str) and v.strip() for v in (project_id, source_id, reason)):
+        raise ValueError('project_id, source_id, and reason required')
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        changed = conn.execute('UPDATE evidence_memory SET invalidated=1, invalidation_reason=? WHERE project_id=? AND source_id=?',
+                               (reason.strip(), project_id.strip(), source_id.strip())).rowcount
+    if not changed:
+        raise ValueError('Unknown source_id for this project')
+    return {'status': 'PASS', 'project_id': project_id.strip(), 'source_id': source_id.strip(), 'invalidated': True}
+
+
+def checkpoint_save(spec):
+    for field in ('run_id', 'project_id', 'scope_sha256', 'status'):
+        if not isinstance(spec.get(field), str) or not spec[field].strip():
+            raise ValueError(f'{field} required')
+    if not re.fullmatch(r'[a-f0-9]{64}', spec['scope_sha256']):
+        raise ValueError('Valid 64-hex scope_sha256 required')
+    payload = json.dumps(spec.get('payload', {}), ensure_ascii=False)
+    updated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        conn.execute('''INSERT INTO run_checkpoints VALUES (?,?,?,?,?,?,?)
+            ON CONFLICT(run_id) DO UPDATE SET
+            project_id=excluded.project_id, scope_sha256=excluded.scope_sha256,
+            depth_profile=excluded.depth_profile, status=excluded.status,
+            payload_json=excluded.payload_json, updated_at=excluded.updated_at''',
+            (spec['run_id'].strip(), spec['project_id'].strip(), spec['scope_sha256'],
+             spec.get('depth_profile'), spec['status'].strip(), payload, updated_at))
+    return {'status': 'PASS', 'run_id': spec['run_id'].strip(), 'scope_sha256': spec['scope_sha256'], 'updated_at': updated_at}
+
+
+def checkpoint_load(spec):
+    run_id = spec.get('run_id')
+    project_id = spec.get('project_id')
+    if not isinstance(run_id, str) or not run_id.strip() or not isinstance(project_id, str) or not project_id.strip():
+        raise ValueError('run_id and project_id required')
+    conn, _, _ = _open_lra_db(spec['database'], migrate=True)
+    with conn:
+        row = conn.execute('SELECT run_id,project_id,scope_sha256,depth_profile,status,payload_json,updated_at FROM run_checkpoints WHERE run_id=? AND project_id=?',
+                           (run_id.strip(), project_id.strip())).fetchone()
+    if not row:
+        return {'status': 'NOT_FOUND', 'resumable': False, 'checkpoint': None}
+    ckpt = {'run_id': row[0], 'project_id': row[1], 'scope_sha256': row[2],
+            'depth_profile': row[3], 'status': row[4], 'payload': json.loads(row[5]), 'updated_at': row[6]}
+    expected_scope = spec.get('expected_scope_sha256')
+    if expected_scope and expected_scope != ckpt['scope_sha256']:
+        return {'status': 'INVALIDATED_SCOPE_CHANGED', 'resumable': False, 'checkpoint': ckpt,
+                'reason': 'APPROVED_SCOPE_OR_PROTOCOL_CHANGED'}
+    return {'status': 'PASS', 'resumable': True, 'checkpoint': ckpt}
 
 
 def query(spec):
@@ -451,12 +661,21 @@ if __name__ == '__main__':
     sys.stdin.reconfigure(encoding='utf-8-sig')
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['inventory', 'index', 'query', 'validate', 'package'])
+    parser.add_argument('command', choices=[
+        'inventory', 'index', 'query', 'validate', 'package',
+        'rebuild-index', 'memory-upsert', 'memory-query', 'memory-invalidate',
+        'checkpoint-save', 'checkpoint-load',
+    ])
     args = parser.parse_args()
     spec = json.load(sys.stdin)
     try:
-        print(json.dumps({'inventory': inventory, 'index': index, 'query': query, 'validate': validate,
-                          'package':source_package}[args.command](spec), ensure_ascii=False))
+        dispatch = {
+            'inventory': inventory, 'index': index, 'query': query, 'validate': validate,
+            'package': source_package, 'rebuild-index': rebuild_index,
+            'memory-upsert': memory_upsert, 'memory-query': memory_query, 'memory-invalidate': memory_invalidate,
+            'checkpoint-save': checkpoint_save, 'checkpoint-load': checkpoint_load,
+        }
+        print(json.dumps(dispatch[args.command](spec), ensure_ascii=False))
     except (ValueError, KeyError, OSError, sqlite3.Error) as error:
         print(json.dumps({'status': 'FAIL', 'error': str(error)}, ensure_ascii=False))
         sys.exit(1)

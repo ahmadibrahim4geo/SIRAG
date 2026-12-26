@@ -3,12 +3,12 @@ import {spawnSync} from 'node:child_process';
 import {closeSync, existsSync, fsyncSync, linkSync, lstatSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, rmdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {authorize, fingerprint, permits, planReview, present, requireThat, VERSION} from './contracts.mjs';
-import {discover, licensedRoute, planSearch, providerRegistry, resolveIdentity, resolveOpenAccess} from './discovery.mjs';
-import {checkIdentity, citationNetwork, exportReferences, importReferences, matrixCsv, migrateCsv, publicLink,
+import {authorize, DEPTH_PROFILES, detectPromptInjection, evaluateStoppingPolicy, fingerprint, permits, planReview, present, requireThat, validateCheckpointScope, VERSION} from './contracts.mjs';
+import {buildArabicQueryVariants, discover, licensedRoute, normalizeAccessTier, planSearch, providerRegistry, providerStatus, resolveIdentity, resolveOpenAccess} from './discovery.mjs';
+import {checkIdentity, citationNetwork, clusterSourceIndependence, exportReferences, importReferences, matrixCsv, migrateCsv, publicLink,
   reconcileRecords, restoreReferenceExport, screening} from './records.mjs';
-import {appraisalProfile, assembleChapter, auditEvidence, checkAppraisals, checkExtractions, compareReviews,
-  fixedEffect, gapMatrix, thematicSynthesis} from './evidence.mjs';
+import {analyzeContradictions, appraisalProfile, assembleChapter, auditDeepResearchClaims, auditEvidence, buildSubQuestionMatrix, checkAppraisals, checkExtractions, compareReviews,
+  deepComparativeSynthesis, fixedEffect, gapMatrix, planCounterEvidencePass, thematicSynthesis} from './evidence.mjs';
 import {connectSirag, currentSession, integratedChapter, integratedDiscovery, integratedRoleReceipt, sessionBinding} from './sirag-adapter.mjs';
 
 const script = name => fileURLToPath(new URL(name, import.meta.url));
@@ -85,7 +85,7 @@ function inventory(input) {
 function localIndex(input, command) {
   const {contract, spec} = input;
   authorize(contract,'read');
-  if (command === 'index') authorize(contract,'index','write');
+  if (['index','rebuild-index','memory-upsert','memory-invalidate','checkpoint-save'].includes(command)) authorize(contract,'index','write');
   requireThat(spec.database === contract.index_path && present(spec.database), 'Exact index path approval required');
   return python(command, spec);
 }
@@ -122,23 +122,42 @@ const operations = {
   init: input => planReview(input.spec),
   inventory,
   index: input => localIndex(input,'index'),
+  'rebuild-index': input => localIndex(input,'rebuild-index'),
   query: input => localIndex(input,'query'),
+  'memory-upsert': input => localIndex(input,'memory-upsert'),
+  'memory-query': input => localIndex(input,'memory-query'),
+  'memory-invalidate': input => localIndex(input,'memory-invalidate'),
+  'checkpoint-save': input => localIndex(input,'checkpoint-save'),
+  'checkpoint-load': input => localIndex(input,'checkpoint-load'),
   providers: () => providerRegistry,
+  'provider-status': input => input?.provider_id ? providerStatus(input.provider_id) : Object.fromEntries(Object.keys(providerRegistry).map(id => [id, providerStatus(id)])),
+  'arabic-variants': input => buildArabicQueryVariants(input.query),
+  'depth-profiles': () => DEPTH_PROFILES,
+  'stopping-policy': input => evaluateStoppingPolicy(input),
+  'validate-checkpoint': input => validateCheckpointScope(input.checkpoint, input.current),
+  'scan-untrusted': input => detectPromptInjection(input.text),
+  'access-tier': input => ({access_tier: normalizeAccessTier(input.record)}),
   discover: input => ({status:'NOT_RUN', searches:planSearch(input.spec)}),
   search: input => discover(input.search,input.contract),
   resume: input => discover(input.search,input.contract,{checkpoint:input.checkpoint}),
-  'open-access': input => resolveOpenAccess(input.doi,input.contract),
+  'open-access': input => resolveOpenAccess(input.doi,input.contract,{sources: input.sources ?? ['openaire']}),
   'resolve-identity': input => resolveIdentity(input.expected,input.contract),
   'licensed-route': input => licensedRoute(input.provider,input.contract,input.host),
   import: input => { authorize(input.contract, 'read'); return importReferences(input.format,input.text); },
   migrate: input => { authorize(input.contract, 'read'); return migrateCsv(input.text,input.kind); },
   reconcile: input => reconcileRecords(input.records),
+  'cluster-independence': input => clusterSourceIndependence(input.records),
   verify: input => checkIdentity(input.expected,input.observed),
   screen: input => screening(input.spec),
   extract: input => checkExtractions(input.extractions,input.studies,input.reports,input.assets),
   appraisal: input => input.appraisals ? checkAppraisals(input.appraisals,input.ledger) : appraisalProfile(input.discipline,input.design),
   audit: input => auditEvidence(input.ledger),
+  'audit-claims': input => auditDeepResearchClaims(input),
   synthesize: input => thematicSynthesis(input.ledger),
+  'sub-questions': input => buildSubQuestionMatrix(input),
+  contradictions: input => analyzeContradictions(input),
+  'counter-evidence': input => planCounterEvidencePass(input),
+  'deep-synthesis': input => deepComparativeSynthesis(input),
   gaps: input => gapMatrix(input.spec),
   bibliometrics: input => citationNetwork(input.records),
   'meta-analysis': input => fixedEffect(input.spec),

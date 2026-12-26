@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "V1.1",
+  "recorded_at": "2026-12-26T16:35:00+02:00",
+  "baseline_commit_sha": "40b8b3cfcb03826cb9419770c32637fed2601136",
+  "branch": "main",
+  "published_to_github": false,
+  "status_v14": "PARTIAL",
+  "phases": {
+    "DR-P0": "PASS",
+    "DR-P1": "PASS",
+    "DR-P2": "PASS",
+    "DR-P3": "PASS",
+    "DR-P4": "PASS",
+    "DR-P5": "PASS",
+    "DR-P6": "PASS",
+    "DR-P7_LOCAL_WINDOWS": "PASS",
+    "DR-P7_LINUX_SECOND_OS": "NOT_RUN",
+    "DR-P7_LIVE_LICENSED_PROVIDER": "BLOCKED_EXTERNAL",
+    "DR-P7_EXTERNAL_HUMAN_E_T5": "DEFERRED_ROADMAP"
+  },
+  "verified_suites": {
+    "lra_node_and_dr_t01_t22": {
+      "command": "python scripts/run_lra_quality.py dist/lra-dr-v1.1",
+      "total": 213,
+      "pass": 212,
+      "fail": 0,
+      "skipped": 1,
+      "dr_scenarios_passed": "22/22 PASS",
+      "sirag_mcp_lock_tools": "12/12 PASS (44 overall tools)"
+    },
+    "lra_bundles": {
+      "standalone_zip": "dist/lra-dr-v1.1/literature-review-assistant-1.0.0.zip",
+      "standalone_sha256": "96fdd9eb1b720f7caf9e5f5275c1b41a6610a3e93684e35d242f02640c173705",
+      "standalone_members": 33,
+      "integrated_zip": "dist/lra-dr-v1.1/sirag-framework-with-lra-1.0.0.zip",
+      "integrated_sha256": "65e9859144b9525dc832a3150f5ffd6a278fcdebc1bb34d242810fc93bde42ac",
+      "integrated_members": 1539
+    },
+    "tracked_plugin_archives": {
+      "count": 10,
+      "checksum_file": "plugins/packages/SHA256SUMS"
+    },
+    "voice_preservation_and_clean_language": {
+      "test_file": "tests/deep_research_and_voice.test.mjs",
+      "pass": "4/4 PASS",
+      "invariants": {
+        "ai_probability": null,
+        "evasion_supported": false,
+        "edit_existing_preserve_researcher_voice": true,
+        "draft_new_natural_human_prose": true
+      }
+    },
+    "sirag_quality_check_full": {
+      "command": "python scripts/quality-check.py",
+      "status": "PASS",
+      "canonical_registry_sync": "IN_SYNC (61 skills, 128 methods, 44 mcp, 16 board_roles, drift: 0)",
+      "overclaim_lint": "0 warning(s), 0 critical(s)",
+      "tracked_archives_sync": "PASS_TRACKED_CANONICAL_BYTES (10/10, stale: 0)",
+      "node_component_suite": "562/562 PASS (0 fail, 0 skipped)",
+      "python_offline_unit_suite": "511 tests OK (20 skipped)"
+    }
+  },
+  "disclosed_limits": [
+    "Linux second-OS acceptance remains NOT_RUN on this Windows workstation.",
+    "Optional live licensed provider session remains BLOCKED_EXTERNAL pending external credentials.",
+    "Optional local python jsonschema package absent in system Python; schema enum parity verified directly while live jsonschema validation remains NOT_RUN when package absent.",
+    "Independent external human peer review (E-T5) remains DEFERRED_ROADMAP."
+  ]
+}

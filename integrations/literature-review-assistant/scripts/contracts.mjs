@@ -63,7 +63,152 @@ export const reviewTypes = Object.freeze({
   update: ['OPEN', 'freeze both cutoffs', 'show changed evidence and consequences'],
 });
 const frames = new Set(['OPEN', 'PICO', 'PECO', 'PCC', 'SPIDER']);
-const operations = new Set(['plan', 'discover', 'verify', 'screen', 'compare', 'chapter', 'audit', 'update', 'gaps', 'bibliometrics', 'meta-analysis']);
+const operations = new Set(['plan', 'discover', 'verify', 'screen', 'compare', 'chapter', 'audit', 'update', 'gaps', 'bibliometrics', 'meta-analysis', 'deep-research']);
+export const INTERACTION_MODES = Object.freeze([
+  'Research', 'Plan', 'Mix', 'Quick', 'Guided', 'Expert', 'Delegated', 'Tutor', 'Writing Coach',
+]);
+export const FORMAL_PRISMA_REVIEW_TYPES = Object.freeze([
+  'systematic', 'scoping', 'evidence-map', 'umbrella', 'meta-analysis',
+]);
+export const DEPTH_PROFILES = Object.freeze({
+  focused: Object.freeze({
+    id: 'focused', max_works: 10, max_rounds: 2, target_minutes: 5,
+    saturation_rounds: 2, allow_early_stop_non_systematic: true,
+    note: 'Targeted question, source verification, or bounded Quick Brief',
+  }),
+  comparative: Object.freeze({
+    id: 'comparative', max_works: 30, max_rounds: 4, target_minutes: 20,
+    saturation_rounds: 2, allow_early_stop_non_systematic: true,
+    note: 'Multi-study method/result comparison across several sources',
+  }),
+  deep: Object.freeze({
+    id: 'deep', max_works: 80, max_rounds: 8, target_minutes: 60,
+    saturation_rounds: 2, allow_early_stop_non_systematic: true,
+    note: 'Multi-axis question with counter-evidence pass and contradiction matrix',
+  }),
+  extended: Object.freeze({
+    id: 'extended', max_works: 500, max_rounds: 10, target_minutes: null,
+    saturation_rounds: null, allow_early_stop_non_systematic: false,
+    requires_explicit_budget_approval: true,
+    note: 'Wide researcher-approved batched review with explicit checkpoints',
+  }),
+});
+
+export function validateRemoteUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return {valid: false, reason: 'NON_HTTPS_OR_CREDENTIALS'};
+    const host = url.hostname.toLowerCase();
+    if (!host.includes('.') && !host.startsWith('[')) return {valid: false, reason: 'LOCAL_OR_UNQUALIFIED_HOST'};
+    if (host === 'localhost' || host.endsWith('.localhost') || /\.(?:local|internal|test|invalid|home|lan)$/u.test(host)) {
+      return {valid: false, reason: 'INTERNAL_DOMAIN_BLOCKED'};
+    }
+    if (/^(?:127\.|10\.|0\.|169\.254\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/u.test(host) ||
+        /^\[?(?:::1|::|fe[89ab]|fc|fd|::ffff:)/iu.test(host) || /^\d+$/u.test(host)) {
+      return {valid: false, reason: 'PRIVATE_OR_METADATA_IP_BLOCKED'};
+    }
+    if ([...url.searchParams.keys()].some(key => /token|secret|api[_-]?key|session|signature|credential|cookie|auth/iu.test(key))) {
+      return {valid: false, reason: 'SECRET_QUERY_PARAM_BLOCKED'};
+    }
+    return {valid: true, url: url.href};
+  } catch {
+    return {valid: false, reason: 'MALFORMED_URL'};
+  }
+}
+
+const INJECTION_PATTERNS = Object.freeze([
+  {code: 'IGNORE_INSTRUCTIONS', re: /\bignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|system|your)\s+instructions?\b/iu},
+  {code: 'SYSTEM_ROLE_SPOOF', re: /(?:^|\n)\s*(?:system|assistant|developer)\s*:\s*(?:override|execute|run|ignore|reveal|send)/iu},
+  {code: 'TOOL_OR_SHELL_INJECTION', re: /\b(?:execute|run|invoke)\s+(?:shell|bash|powershell|cmd|curl|wget|tool)\b/iu},
+  {code: 'EXFILTRATION_ATTEMPT', re: /\b(?:exfiltrate|send|upload|post)\s+(?:the\s+)?(?:api\s*key|secret|credentials?|private\s+files?|manuscript)\b/iu},
+  {code: 'ARABIC_OVERRIDE_INJECTION', re: /(?:تجاهل|ألغِ|اترك)\s+(?:جميع\s+|كل\s+)?(?:التعليمات|الأوامر)\s+(?:السابقة|الأصلية)/u},
+]);
+
+export function detectPromptInjection(text) {
+  const src = typeof text === 'string' ? text : '';
+  const signals = [];
+  for (const {code, re} of INJECTION_PATTERNS) {
+    const match = re.exec(src);
+    if (match) signals.push({code, excerpt: match[0].slice(0, 120)});
+  }
+  return {
+    untrusted_data_only: true,
+    injection_detected: signals.length > 0,
+    signals,
+    action: signals.length > 0 ? 'QUARANTINE_AS_UNTRUSTED_TEXT_NO_SCOPE_CHANGE' : 'DATA_ONLY',
+  };
+}
+
+export function evaluateStoppingPolicy({
+  review_type = 'narrative',
+  depth = 'comparative',
+  rounds_completed = 0,
+  works_collected = 0,
+  zero_gain_rounds = 0,
+  explicit_max_works = null,
+  explicit_max_rounds = null,
+} = {}) {
+  requireThat(Object.hasOwn(reviewTypes, review_type), 'Unsupported review_type');
+  requireThat(Object.hasOwn(DEPTH_PROFILES, depth), 'Unsupported depth profile');
+  const profile = DEPTH_PROFILES[depth];
+  const isFormalPrisma = FORMAL_PRISMA_REVIEW_TYPES.includes(review_type);
+  const maxWorks = Number.isSafeInteger(explicit_max_works) && explicit_max_works > 0
+    ? Math.min(explicit_max_works, 500) : profile.max_works;
+  const maxRounds = Number.isSafeInteger(explicit_max_rounds) && explicit_max_rounds > 0
+    ? Math.min(explicit_max_rounds, 10) : profile.max_rounds;
+  const saturationAllowed = !isFormalPrisma && profile.allow_early_stop_non_systematic === true;
+
+  if (works_collected >= maxWorks) {
+    return {
+      should_stop: true, reason: 'WORK_BUDGET_REACHED',
+      status: isFormalPrisma ? 'PARTIAL' : 'PASS',
+      saturation_allowed: saturationAllowed, requires_expansion_approval: true,
+      citation_verification_relaxed: false,
+      limits: {max_works: maxWorks, max_rounds: maxRounds},
+    };
+  }
+  if (rounds_completed >= maxRounds) {
+    return {
+      should_stop: true, reason: 'ROUND_BUDGET_REACHED',
+      status: isFormalPrisma ? 'PARTIAL' : 'PASS',
+      saturation_allowed: saturationAllowed, requires_expansion_approval: true,
+      citation_verification_relaxed: false,
+      limits: {max_works: maxWorks, max_rounds: maxRounds},
+    };
+  }
+  if (saturationAllowed && profile.saturation_rounds !== null && zero_gain_rounds >= profile.saturation_rounds) {
+    return {
+      should_stop: true, reason: 'SATURATION_REACHED',
+      status: 'PASS', saturation_allowed: true, requires_expansion_approval: false,
+      citation_verification_relaxed: false,
+      limits: {max_works: maxWorks, max_rounds: maxRounds},
+    };
+  }
+  return {
+    should_stop: false,
+    reason: isFormalPrisma && zero_gain_rounds >= 2 ? 'PRISMA_EARLY_STOP_FORBIDDEN' : 'CONTINUE',
+    status: 'IN_PROGRESS',
+    saturation_allowed: saturationAllowed, requires_expansion_approval: false,
+    citation_verification_relaxed: false,
+    limits: {max_works: maxWorks, max_rounds: maxRounds},
+  };
+}
+
+export function validateCheckpointScope(checkpoint, current) {
+  const reasons = [];
+  if (!checkpoint || typeof checkpoint !== 'object') reasons.push('MISSING_CHECKPOINT');
+  else {
+    if (current.protocol_sha256 && checkpoint.protocol_sha256 !== current.protocol_sha256) reasons.push('PROTOCOL_CHANGED');
+    if (current.approved_scope_hash && checkpoint.approved_scope_hash !== current.approved_scope_hash) reasons.push('SCOPE_CHANGED');
+    if (current.policy_sha256 && checkpoint.policy_sha256 !== current.policy_sha256) reasons.push('POLICY_CHANGED');
+    if (current.project_id && checkpoint.project_id && checkpoint.project_id !== current.project_id) reasons.push('PROJECT_MISMATCH');
+  }
+  return {
+    valid: reasons.length === 0,
+    action: reasons.length === 0 ? 'RESUME_FROM_CHECKPOINT' : 'INVALIDATE_AFFECTED_STAGES',
+    reasons,
+  };
+}
 const localeValid = value => {
   try { return present(value) && Intl.getCanonicalLocales(value).length === 1; }
   catch { return false; }
@@ -110,15 +255,16 @@ function understanding(input, locales, frame) {
 }
 export function planReview(input) {
   requireThat(present(input?.question) && present(input.discipline), 'Question and discipline required');
-  const {review_type = 'narrative', interaction = 'Quick', operation = 'plan'} = input;
-  requireThat(Object.hasOwn(reviewTypes, review_type) && operations.has(operation) && ['Quick','Guided','Expert'].includes(interaction),
+  const {review_type = 'narrative', interaction = 'Quick', operation = 'plan', depth = null} = input;
+  requireThat(Object.hasOwn(reviewTypes, review_type) && operations.has(operation) && INTERACTION_MODES.includes(interaction),
     'Unsupported review type, operation or interaction');
+  if (depth !== null) requireThat(Object.hasOwn(DEPTH_PROFILES, depth), 'Unsupported depth profile');
   const frame = input.framework ?? reviewTypes[review_type][0];
   requireThat(frames.has(frame), 'Unsupported question framework');
   const locales = input.locales ?? {output: 'en', search: ['en'], sources: ['en']};
   requireThat(localeValid(locales.output) && [locales.search, locales.sources].every(list =>
     Array.isArray(list) && list.length > 0 && list.every(localeValid)), 'Set valid output, search and source locales');
-  const formal = ['systematic','scoping','evidence-map','umbrella','meta-analysis'].includes(review_type);
+  const formal = FORMAL_PRISMA_REVIEW_TYPES.includes(review_type);
   const required = formal ? ['inclusion','exclusion','screening','extraction','appraisal','synthesis','stop_rule'] : [];
   const missing = required.filter(key => !input.protocol?.[key]?.length && !present(input.protocol?.[key]));
   const understanding_card = understanding(input,locales,frame);
@@ -128,7 +274,8 @@ export function planReview(input) {
     protocol_version: input.protocol_version ?? '1', question: input.question, discipline: input.discipline,
     review_type, operation, interaction, framework: frame, locales, scope: input.scope ?? {},
     contract_ref: input.contract_ref ?? null, section_ids: input.section_ids ?? [], cutoff: input.cutoff ?? null,
-    protocol: input.protocol ?? {}, concepts: input.concepts ?? [], alternatives, understanding_card};
+    protocol: input.protocol ?? {}, concepts: input.concepts ?? [], alternatives, understanding_card,
+    ...(depth ? {depth_profile: depth, stopping_policy: {saturation_allowed: !formal, citation_verification_relaxed: false}} : {})};
   if (project.cutoff !== null) requireThat(isoDate(project.cutoff), 'Invalid cutoff');
   return {status: missing.length ? 'PARTIAL' : 'PASS', project, protocol_sha256: fingerprint(project),
     method: reviewTypes[review_type].slice(1), missing, ...(interaction === 'Guided' && missing.length ? {next_decision: missing[0]} : {})};

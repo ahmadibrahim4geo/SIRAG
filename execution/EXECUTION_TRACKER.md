@@ -1,5 +1,10 @@
 # V10 execution working tracker
 
+## Deep Research & Evidence Development (`DR-P0..DR-P7`) & Researcher Voice Preservation — 2026-12-26
+
+Executed locally from baseline `main @ 40b8b3cf` (`v4.7.0`, working tree clean). See [baseline matrix](DR/DR_P0_BASELINE.json), [closure report](DR/DR_CLOSURE_REPORT_AR.md), and [acceptance receipt](DR/DR_ACCEPTANCE_RECEIPT.json).
+- **Status:** `PARTIAL` (local Windows acceptance, `DR-T01..DR-T22`, `sirag-mcp-lock.json` `12/12` zero-drift, LRA bundles, and `quality-check.py` executed and verified; Linux second-OS check, optional live licensed provider session, and optional external human expert adjudication remain `NOT_RUN` / `BLOCKED_EXTERNAL` / `DEFERRED_ROADMAP`). No Git push or GitHub Release executed.
+
 ## Literature Review Assistant
 
 Version 1.0.0 passed [local Windows acceptance](LRA/WINDOWS_ACCEPTANCE_AR.md). Linux and the optional licensed session are deferred to P15; see the [atomic task ledger](LRA/TASKS.json).

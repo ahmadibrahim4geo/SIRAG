@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "DR-P0",
+  "recorded_at": "2026-12-26T16:18:00+02:00",
+  "git_branch": "main",
+  "git_commit_sha": "40b8b3cfcb03826cb9419770c32637fed2601136",
+  "working_tree_clean_before_start": true,
+  "sirag_version": "4.7.0",
+  "lra_version": "1.0.0",
+  "canonical_counts_baseline": {
+    "specialist_skills": 61,
+    "tracked_methods": 128,
+    "board_roles": 16,
+    "mcp_cli_tools": 44,
+    "lra_locked_mcp_tools": 12
+  },
+  "baseline_tests_observed": {
+    "lra_node_suite": {
+      "status": "PASS",
+      "total": 193,
+      "pass": 192,
+      "fail": 0,
+      "skipped": 1,
+      "note": "Baseline run on Windows before DR-P1..DR-P7 edits"
+    }
+  },
+  "overlap_and_gap_matrix": [
+    {
+      "capability": "9 Interaction Modes + Option 10 + Control Plane",
+      "status": "EXISTS_AND_WORKING",
+      "location": "core/role-router/skill-control-plane.mjs",
+      "action": "EXTEND_WITH_DEPTH_PROFILES_AND_VOICE_PRESERVATION"
+    },
+    {
+      "capability": "LRA Multi-Provider Discovery & Cursor Pagination",
+      "status": "PARTIAL",
+      "location": "integrations/literature-review-assistant/scripts/discovery.mjs",
+      "gap": "Only crossref and europe_pmc execute standalone; openalex, doaj, arxiv, hal, zenodo, eric return BLOCKED_EXTERNAL or reject year filters via sirag-adapter.mjs",
+      "action": "UNIFY_AND_ACTIVATE_ALL_OPEN_PROVIDERS"
+    },
+    {
+      "capability": "Lawful Open-Access Resolution",
+      "status": "PARTIAL",
+      "location": "integrations/literature-review-assistant/scripts/discovery.mjs:resolveOpenAccess",
+      "gap": "OpenAIRE only; lacks multi-source fallback chain (Europe PMC, Unpaywall, CORE) and manuscript version/publisher-vs-read URL normalization",
+      "action": "EXTEND_BACKWARD_COMPATIBLY"
+    },
+    {
+      "capability": "Local PDF Reading & OCR",
+      "status": "PARTIAL",
+      "location": "integrations/literature-review-assistant/scripts/library.py",
+      "gap": "Uses Tesseract only instead of SIRAG v4.7.0 Hybrid 3-Tier Offline OCR (Waraqa + PaddleOCR-VL-1.8 + Tesseract)",
+      "action": "BRIDGE_HYBRID_3_TIER_OCR"
+    },
+    {
+      "capability": "Local Evidence Memory & SQLite FTS5 Library",
+      "status": "FRAGMENTED",
+      "location": "integrations/literature-review-assistant/scripts/library.py + core/evidence/evidence-memory-v10.mjs",
+      "gap": "SQLite FTS5 v2 lacks persistent project-isolated evidence_memory (V10-R14) and run_checkpoints tables",
+      "action": "SAFE_MIGRATE_V2_TO_V3_WITH_BACKUP"
+    },
+    {
+      "capability": "Source Independence & Derivative Clustering",
+      "status": "MISSING",
+      "location": "integrations/literature-review-assistant/scripts/records.mjs",
+      "gap": "No clustering of derivative/secondary reports sharing a study or dataset to prevent double-counting independent evidence",
+      "action": "IMPLEMENT_NEW"
+    },
+    {
+      "capability": "Dedicated Counter-Evidence Pass & Non-Comparability Contradiction Matrix",
+      "status": "MISSING",
+      "location": "integrations/literature-review-assistant/scripts/evidence.mjs + scripts/literature_discovery.mjs",
+      "gap": "Stance tags exist in auditEvidence but no dedicated disconfirmation pass, sub-question coverage matrix, or structured non-comparability diagnosis",
+      "action": "IMPLEMENT_NEW"
+    },
+    {
+      "capability": "Depth Profiles, PRISMA vs Saturation Guard & Prompt-Injection Defense",
+      "status": "PARTIAL",
+      "location": "integrations/literature-review-assistant/scripts/contracts.mjs",
+      "gap": "No explicit Focused/Comparative/Deep/Extended profiles, PRISMA anti-early-stopping guard, or untrusted-content injection detector",
+      "action": "IMPLEMENT_IN_CONTRACTS"
+    },
+    {
+      "capability": "LRA Review Schema 9-Mode Alignment",
+      "status": "OUTDATED",
+      "location": "integrations/literature-review-assistant/schemas/review-v1.schema.json",
+      "gap": "interaction enum limited to Quick|Guided|Expert instead of all 9 SIRAG modes",
+      "action": "EXTEND_BACKWARD_COMPATIBLY"
+    },
+    {
+      "capability": "Researcher Voice Preservation vs New-Draft Human Prose Mandate",
+      "status": "PARTIAL",
+      "location": "core/role-router/skill-control-plane.mjs + scripts/academic_writing_authenticity.mjs + SKILL.md",
+      "gap": "Needs explicit operational split preserving researcher voice/spirit when editing existing manuscripts while enforcing authentic human academic prose on new drafts",
+      "action": "REINFORCE_ACROSS_ENGINE_AND_SKILL_DOCS"
+    }
+  ]
+}
