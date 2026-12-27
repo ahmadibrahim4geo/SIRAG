@@ -238,9 +238,11 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
                 raise ValueError("Ordered section blocks must be objects")
             blocks = [dict(block) for block in sec["blocks"]]
             for block in blocks:
-                if block.get("kind") == "paragraph":
-                    text = cad.require_text(block.get("text"), "paragraph")
+                kind = block.get("kind")
+                if kind in ("paragraph", "reference", "ref_heading"):
+                    text = cad.require_text(block.get("text"), kind)
                     block.setdefault("direction", detect_text_direction(text, sec_dir))
+                if kind == "paragraph":
                     total_words += len(text.split())
 
         sections_out.append({

@@ -201,18 +201,25 @@ export async function integratedChapter(call, input) {
   const content = evidence.sections[0].paragraphs;
   for (const paragraph of content) paragraph.text = display(paragraph.text);
   for (const claim of evidence.claims) claim.text = display(claim.text);
-  if (input.include_bibliography === true) {
+  const includeBibliography = input.include_bibliography === true;
+  const blocks = content.map(({text}) => ({kind:'paragraph',text}));
+  if (includeBibliography) {
     const label = session_state.locale.startsWith('ar') ? 'المراجع' : 'References';
-    for (const [index, text] of [label,...formatted.entries].entries()) {
-      content.push({id:heading.id+'-bibliography-'+index,text,claim_ids:[],citation_ids:[],claim_inventory_reviewed:true});
-    }
+    const references = orderedIds.map((source_id,index) => ({kind:'reference',source_id,text:formatted.entries[index]}));
+    const textById = new Map(references.map(({source_id,text}) => [source_id,text]));
+    evidence.sources = evidence.sources.map(source => {
+      const text = textById.get(source.id);
+      requireThat(source.reference_text === undefined || source.reference_text === text,
+        'Rendered bibliography differs from the reviewed reference text');
+      return {...source,reference_text:text};
+    });
+    blocks.push({kind:'ref_heading',text:label},...references);
   }
   const spec = {creation_approved:true, content_approved:true, genre, title:input.document_title ?? heading.title,
-    language:session_state.locale.split('-')[0], delivery_mode:'final', title_page:false, toc:false,
+    language:session_state.locale.split('-')[0], delivery_mode:includeBibliography ? 'final' : 'draft', title_page:false, toc:false,
     show_document_title:present(input.document_title) && input.document_title !== heading.title,
     page_number_footer:input.page_number_footer === true, ...(input.numbering ? {numbering:input.numbering} : {}),
-    source_ids, sections:[{id:heading.id,heading:heading.title,level:heading.level,
-      paragraphs:content.map(paragraph => paragraph.text)}], evidence};
+    source_ids, sections:[{id:heading.id,heading:heading.title,level:heading.level,content_reviewed:true,blocks}], evidence};
   const report = await call('sirag_build_formatted_docx', {spec, session_state, target_path:input.target_path, write_approved:true});
   return {status:report.output_sha256 && report.evidence_gate?.status === 'DECLARATIONS_CONSISTENT' ? 'PASS' : 'PARTIAL',
     document:report,bibliography:formatted.entries,citation_number_to_source:orderedIds,

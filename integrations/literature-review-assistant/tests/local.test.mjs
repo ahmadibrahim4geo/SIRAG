@@ -231,18 +231,29 @@ test('E20 real SIRAG MCP produces a scoped DOCX with canonical evidence',{skip:!
   if(oldRoot===undefined) delete process.env.SIRAG_WORKSPACE_ROOT; else process.env.SIRAG_WORKSPACE_ROOT=oldRoot;
   t.after(()=>sirag.close());
   const {session_state}=await session(sirag,c), target_path=path.join(c.root,'fixture-chapter.docx');
-  const r=await integratedChapter(sirag.call,{session_state,session_sha256:sessionBinding(session_state),content_reviewed:true,
+  const input={session_state,session_sha256:sessionBinding(session_state),content_reviewed:true,
     contract:{...c.contract,docx_path:target_path},target_path,chapter:chapterFixture(),document_type:'standalone-chapter',
     include_bibliography:true,page_number_footer:true,numbering:{continuous_pages:{start:7,cover:'visible'}},
     canonical_sources:[{id:primary.id,title:primary.title,creator:'Test fixture',year:'2023',publisher:'Fixture corpus',
       local_source_id:'local:'+fileSha,metadata_verified:true,publication_status:'NOT_APPLICABLE_REVIEWED',type:'article'}],
-    objectives:[{id:'objective',text:'Compare fixture reports',method_section_ids:['method'],result_section_ids:['literature']}]});
+    objectives:[{id:'objective',text:'Compare fixture reports',method_section_ids:['method'],result_section_ids:['literature']}]};
+  const r=await integratedChapter(sirag.call,input);
   assert.equal(r.document.evidence_gate.status,'DECLARATIONS_CONSISTENT',JSON.stringify(r));
   assert.equal(digest(readFileSync(target_path)),r.document.output_sha256);
   const xml=spawnSync(python,['-c','import sys,zipfile; a=zipfile.ZipFile(sys.argv[1]); sys.stdout.buffer.write(a.read("word/document.xml"))',target_path],{encoding:'utf8'});
   assert.match(xml.stdout,/تختلف نتائج التغذية/);assert.match(xml.stdout,/\[1\]/);assert.match(xml.stdout,/المراجع/);
   assert.equal((xml.stdout.match(/الدراسات السابقة/g)??[]).length,1);assert.doesNotMatch(xml.stdout,/@source-1/);
   assert.deepEqual(r.citation_number_to_source,['source-1']);assert.equal(r.status,'PASS');assert.equal(r.rendering,'NOT_RUN');
+  const rendered=spawnSync(python,['-c','import json, sys; from docx import Document; print(json.dumps([p.text for p in Document(sys.argv[1]).paragraphs]))',target_path],{encoding:'utf8'});
+  assert.equal(rendered.status,0,rendered.stderr);
+  assert.deepEqual(JSON.parse(rendered.stdout).slice(-2),['المراجع',...r.bibliography]);
+  const draftPath=path.join(c.root,'fixture-chapter-draft.docx');
+  const draft=await integratedChapter(sirag.call,{...input,target_path:draftPath,
+    contract:{...c.contract,docx_path:draftPath},include_bibliography:false});
+  assert.equal(draft.status,'PARTIAL');
+  assert.equal(draft.document.delivery_mode,'draft');
+  assert.deepEqual(draft.bibliography,r.bibliography);
+  assert.equal(digest(readFileSync(draftPath)),draft.document.output_sha256);
   if (process.env.LRA_CHAPTER_FIXTURE_OUT) writeFileSync(process.env.LRA_CHAPTER_FIXTURE_OUT,readFileSync(target_path),{flag:'wx'});
 });
 test('SIRAG role receipt binds a real automated screening output to current role input',async t=>{

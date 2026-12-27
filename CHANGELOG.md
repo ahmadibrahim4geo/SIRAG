@@ -9,6 +9,7 @@
 - Added editor profiles for Word and LibreOffice Writer, including cross-editor table indexes and native field-refresh checks. Recorded fixture results in the [execution tracker](execution/EXECUTION_TRACKER.md).
 - Synchronized the Arabic and English README files, landing page, and reviewer guide with the development workflow.
 - Updated the CI Pillow pin to `13.0.0` for the maintainer's image-handling security fixes.
+- Refreshed the Literature Review Assistant's advisory-session and DOCX schema fingerprints. Integrated chapters with a bibliography now send source-linked reference blocks through the final evidence check, and chapters delivered with a separate bibliography remain drafts.
 
 ## [4.8.0] — 5 Clear Personas, Bilingual Skill Shortcuts, Reviewer 3-File Pipeline, Deep Research Engine (LRA v1.1.0) & Researcher Voice Preservation — 2026-12-27
 
